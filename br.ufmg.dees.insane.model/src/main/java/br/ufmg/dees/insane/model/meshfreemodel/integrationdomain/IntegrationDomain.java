@@ -239,10 +239,21 @@ public class IntegrationDomain implements Serializable {
   }
   
   /**
-   * Assigns the initial state of this integration domain.
+   * Assigns the initial state of this integration domain. (Still used????)
    */
   public void assignInitialState(){
-    //TODO
+    
+    this.initDegenerations();
+    ListIterator<IntegrationCell> intCells = this.getIntegrationCells().listIterator();
+    while (intCells.hasNext()) {
+      IntegrationCell intCell = intCells.next();
+      ListIterator<Degeneration> dgs = intCell.getDegenerations().listIterator();
+      while (dgs.hasNext()) {
+        Degeneration dg = dgs.next();
+        dg.init();
+      }
+    }
+    
   }
 
   /**
@@ -278,6 +289,31 @@ public class IntegrationDomain implements Serializable {
    */
   public void setIntegrationOrder(int[] integrationOrder) {
     this.integrationOrder = integrationOrder;
+  }
+
+  /**
+   * Update all the variable of this integration domain.
+   */
+  public void update() {
+    
+    ListIterator<IntegrationCell> intCells = this.getIntegrationCells().listIterator();
+    while (intCells.hasNext()) {
+      IntegrationCell intCell = intCells.next();
+      intCell.update();
+    }
+    
+  }
+
+  /**
+   * Tells the degeneration that the non-linear analysis iteration has ended. Then, the degeneration makes what it is
+   * supposed to do (default: does nothing).<br>
+   */
+  public void setIterationEnd() {
+    ListIterator<IntegrationCell> intCells = this.getIntegrationCells().listIterator();
+    while (intCells.hasNext()) {
+      IntegrationCell intCell = intCells.next();
+      intCell.setIterationEnd();
+    }
   }
   
   

@@ -28,10 +28,14 @@ package br.ufmg.dees.insane.assembler;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
 import java.util.ListIterator;
+import java.util.Set;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue;
@@ -43,6 +47,9 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
 
 /**
  * A class representing an assembler for a meshfree model equation Ax" + Bx' + Cx = R - F
@@ -90,7 +97,7 @@ public class MeshfreeAssembler implements Assembler, Serializable {
    * degrees of freedom of the model.
    */
   private int sizeOfXp;
-  
+
   /* (non-Javadoc)
    * @see br.ufmg.dees.insane.assembler.Assembler#getModel()
    */
@@ -309,10 +316,10 @@ public class MeshfreeAssembler implements Assembler, Serializable {
 
   @Override
   public IMatrix getCuu() throws Exception {
-    
+
     //Inizialization of the stiffness matrix
     IMatrix kr = new IMatrix(sizeOfXu, sizeOfXu);
-    
+
     /*
      * Getting the contribution to the stiffness matrix of the support domains
      */
@@ -320,24 +327,24 @@ public class MeshfreeAssembler implements Assembler, Serializable {
     ListIterator<IntegrationDomain> integrationDomains = this.model
         .getIntegrationDomains().listIterator();
     IntegrationDomain intDom;
-    
+
     //Loop over the quadrature domains
     while (integrationDomains.hasNext()) {
       intDom = integrationDomains.next();
-      
+
       //The list of integration cells
       ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
       IntegrationCell intCell;
       while (intCells.hasNext()) {
         intCell = intCells.next();
-        
+
         //The list of integration points/support domains
         ListIterator<Degeneration> degenerations = intCell.getDegenerations().listIterator();
         SupportDomain sd;
         while (degenerations.hasNext()) {
           sd = (SupportDomain) degenerations.next().getMeshFreeValues()
               .get(Degeneration.SUPPORT_DOMAIN);
-          
+
           //The equations of the nodes of this support domain
           int[] redEquations = this.getSupportDomainEquations(sd);
           //The stiffness matrix of this support domain
@@ -356,7 +363,7 @@ public class MeshfreeAssembler implements Assembler, Serializable {
         } //End degenerations loop
       } //End integration cells loop
     } //End quadrature domains loop
-    
+
     /*
      * Getting the contribution to the stiffness matrix of the nodal stiffness
      */
@@ -374,7 +381,7 @@ public class MeshfreeAssembler implements Assembler, Serializable {
         }
       }
     }
-    
+
     return kr;
   }
 
@@ -560,37 +567,37 @@ public class MeshfreeAssembler implements Assembler, Serializable {
 
   @Override
   public IVector getEp() {
-    
+
     //Initialize the vector of nodal forces
     IVector fv = new IVector(this.sizeOfXu);
-    
+
     //----------------------------------------------------
     //Getting the contributions of the applied loads
-    
+
     //Loop over the list of values defining the loads
     ListIterator<Values> valuesList = this.model.getCurrentMeshfreeLoadings().listIterator();
     Values valuesSet;
-    
+
     while (valuesList.hasNext()) {
       valuesSet = valuesList.next();
-      
+
       //Loop over the lists of domain values contained in the Values object
       ListIterator<DomainValue> domainValues = valuesSet.getDomainValues();
       DomainValue domainValue;
-      
+
       while (domainValues.hasNext()) {
         domainValue = domainValues.next();
-        
+
         //Loop over the integration points/support domains of each domain value
         ListIterator<Degeneration> integrationPoints = domainValue.getIntegrationPoints()
             .listIterator();
         SupportDomain sd;
         int ipCounter = 0; //A counter for the integration points
-        
+
         while (integrationPoints.hasNext()) {
-          
+
           sd = (SupportDomain) integrationPoints.next().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
-          
+
           //The vector of equivalent nodal forces associated to this support domain
           IVector sdEqNodalForces = sd.getE(domainValue, ipCounter);
           //The equations of the nodes of this support domain
@@ -603,77 +610,20 @@ public class MeshfreeAssembler implements Assembler, Serializable {
             }
           } //End loop support domain degrees of freedom
         } //End loop over integration points of a domain value
-        
+
         ipCounter++;
-        
+
       } //End loop over the domain values of a set of values
     } //End loop over the sets of values of this load combination
-    
+
     //----------------------------------------------------
     //Getting the contribution of the natural boundary
     //TODO
     //----------------------------------------------------
-    
+
     return fv;
   }
-  
-//  @Override
-//  public IVector getEp() {
-//    
-//    //Initialize the vector of nodal forces
-//    IVector fv = new IVector(this.sizeOfXu);
-//    
-//    //---------------------------------------------------------
-//    //Getting the contribution of the applied load
-//    
-//    /*
-//     * Getting the list of integration domains interested by natural 
-//     * boundary conditions. They can be both internal of boundary domains. 
-//     */
-//    ListIterator<IntegrationDomain> integrationDomains = this.model
-//        .getNaturalIntegrationDomains().listIterator();
-//    IntegrationDomain intDom;
-//    
-//    //Loop over the integration domains
-//    while (integrationDomains.hasNext()) {
-//      intDom = integrationDomains.next();
-//      
-//      //Loop over the integration cells of an integration domain
-//      ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
-//      IntegrationCell intCell;
-//      while (intCells.hasNext()) {
-//        intCell = intCells.next();
-//        
-//        //Loop over the support domains
-//        ListIterator<Degeneration> degenerations = intCell.getDegenerations().listIterator();
-//        SupportDomain sd;
-//        while (degenerations.hasNext()) {
-//          sd = (SupportDomain) degenerations.next().getMeshFreeValues()
-//              .get(Degeneration.SUPPORT_DOMAIN);
-//          
-//          //The equations of the nodes of this support domain
-//          int[] equations = this.getSupportDomainEquations(sd);
-//          
-//          //The vector of nodal forces of this support domain
-//          IVector ep = sd.getE();
-//          
-//          //Adding the contributions of this support domain to the global vector
-//          for (int i = 0; i < sd.getNumberOfDegreesOfFreedom(); i++) {
-//            int coeffA = equations[i];
-//            if (coeffA > 0) {
-//              fv.setElement(coeffA - 1, fv.getElement(coeffA - 1) + ep.getElement(i));
-//            }
-//          } 
-//        }
-//      }
-//    }
-//    //---------------------------------------------------------
-//    //Getting the contribution of the natural boundary
-//    //TODO
-//    
-//    //---------------------------------------------------------
-//    return fv;
-//  }
+
 
   /* (non-Javadoc)
    * @see br.ufmg.dees.insane.assembler.Assembler#getEu()
@@ -963,186 +913,295 @@ public class MeshfreeAssembler implements Assembler, Serializable {
     return null;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#numberEquations()
-   */
   @Override
   public void numberEquations() {
-    // TODO Auto-generated method stub
+
+    //Inits the node value for the equation at each node
+    this.initEquations();
+
+    Node node;
+    ArrayList<Node> listNodes = this.getModel().getNodesList();
+    // Loop over the nodes of the model
+    for (int k = 0; k < listNodes.size(); k++) {
+      node = listNodes.get(k);
+      // Loop over the dofs of each node
+      for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+        // Unconstrained dof
+        if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
+          /*
+           * Check if the dof is slave. If so, it is not numbered. Its number is assigned outside the first loop over
+           * the nodes, when all the other dofs have already been defined.
+           */
+          // TODO slave dofs are assumed to be externally unconstrained
+          if (!node.nodeValuesContainsKey(Node.MASTER_SLAVE_DOF) || node.getNodeValues(Node.MASTER_SLAVE_DOF).getStringPointValue(i).equals("false")) { // No master-slave
+            this.setSizeOfXu(this.getSizeOfXu() + 1);
+            node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
+            this.setSizeOfX(this.getSizeOfX() + 1);
+          }
+          // Constrained dof
+        } else {
+          this.setSizeOfXp(this.getSizeOfXp() + 1);
+          node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, -this.getSizeOfXp());
+          this.setSizeOfX(this.getSizeOfX() + 1);
+        }
+      }
+    }
+
+    /*
+     * Slave dofs numbering. To each slave dof, the number of the correspondent master dof is assigned
+     */
+    for (int k = 0; k < listNodes.size(); k++) {
+      node = listNodes.get(k);
+      // Loop over the dofs of the selected node
+      for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+        if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) == 0 && node.nodeValuesContainsKey(Node.MASTER_SLAVE_DOF)) {
+          String masterLabel = node.getNodeValues(Node.MASTER_SLAVE_DOF).getStringPointValue(i);
+          int masterEq = this.getModel().getNode(masterLabel).getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+          node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, masterEq);
+        }
+      }
+    }
 
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#initEquations()
-   */
   @Override
   public void initEquations() {
-    // TODO Auto-generated method stub
+
+    this.setSizeOfX(0);
+    this.setSizeOfXu(0);
+    this.setSizeOfXp(0);
+    Node node;
+    ListIterator<Node> nodes = this.model.getNodesList().listIterator();
+    while (nodes.hasNext()) {
+      IntPointValues ipv = new IntPointValues();
+      node = nodes.next();
+      for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+        ipv.addPointValue(0);
+      }
+      node.setNodeValues(Node.EQUATIONS, ipv);
+    }
 
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#init()
-   */
   @Override
   public void init() {
-    // TODO Auto-generated method stub
-
+    this.model.init();
+    this.numberEquations();
+    this.initLoading();
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#init(br.ufmg.dees.insane.model.femmodel.node.Node)
-   */
   @Override
   public void init(Node node) {
-    // TODO Auto-generated method stub
-
+    throw new UnsupportedOperationException("Operation not supported");
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#init(java.util.ArrayList)
-   */
   @Override
   public void init(ArrayList<Node> nodesList) {
-    // TODO Auto-generated method stub
-
+    throw new UnsupportedOperationException("Operation not supported");
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#numberEquations(br.ufmg.dees.insane.model.femmodel.node.Node)
-   */
   @Override
   public void numberEquations(Node node) {
-    // TODO Auto-generated method stub
-
+    throw new UnsupportedOperationException("Operation not supported");
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#numberEquations(java.util.ArrayList)
-   */
   @Override
   public void numberEquations(ArrayList<Node> nodesList) {
-    // TODO Auto-generated method stub
-
+    throw new UnsupportedOperationException("Operation not supported");
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#assignInitialState()
-   */
   @Override
   public void assignInitialState() {
-    // TODO Auto-generated method stub
+    
+    Iterator<Node> iteratorNode = this.getModel().getNodesList().iterator();
+    while (iteratorNode.hasNext()) {
+      Node node = iteratorNode.next();
+      node.assignInitialState();
+    }
+    ListIterator<IntegrationDomain> intDomains = this.model.getIntegrationDomains().listIterator();
+    while (intDomains.hasNext()) {
+      IntegrationDomain intDomain = intDomains.next();
+      intDomain.assignInitialState();
+    }
 
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#initLoading()
-   */
   @Override
   public void initLoading() {
-    // TODO Auto-generated method stub
+
+    //Reset the nodal value DUAL_VARIABLE at each node
+    Iterator<Node> iterator = this.getModel().getNodesList().iterator();
+    while (iterator.hasNext()) {
+      Node node = iterator.next();
+      DoublePointValues dualVar = new DoublePointValues();
+      for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+        dualVar.addPointValue(0.0);
+      }
+      node.setNodeValues(Node.DUAL_VARIABLE, dualVar);
+    }
+
+    //Reset the list of current loadings
+    this.model.setCurrentMeshfreeLoadings(new ArrayList<Values>());
 
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#addLoading(br.ufmg.dees.insane.util.loads.LoadCombination)
-   */
   @Override
   public void addLoading(LoadCombination lc) {
-    // TODO Auto-generated method stub
+
+    this.addLoading(lc, 0.0);
 
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#setLoading(br.ufmg.dees.insane.util.loads.LoadCase)
-   */
-  @Override
-  public void setLoading(LoadCase lcase) {
-    // TODO Auto-generated method stub
-
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#setProportionalLoad()
-   */
-  @Override
-  public IVector setProportionalLoad() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#setConstantLoad()
-   */
-  @Override
-  public IVector setConstantLoad() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#addLoading(br.ufmg.dees.insane.util.loads.LoadCombination, double)
-   */
   @Override
   public void addLoading(LoadCombination lc, double time) {
-    // TODO Auto-generated method stub
+
+    //Reset the current loads
+    this.initLoading();
+
+    //Loop over the load cases of the informed load combination
+    ListIterator<LoadCase> loadCases = lc.getLoadCasesList().listIterator();
+    LoadCase loadCase;
+    while (loadCases.hasNext()) {
+
+      //The current load case
+      loadCase = loadCases.next();
+
+      //The set of loadings of this load case
+      Values loading = this.model.getMeshFreeLoadings(loadCase.getLabel());
+
+      //Setting the nodal loads
+      HashMap<Node, PointValues> lmap = loading.getNodalValues();
+      Set<Node> keys = lmap.keySet();
+      Iterator<Node> iter = keys.iterator();
+      while (iter.hasNext()) {
+        Node node = iter.next();
+        DoublePointValues dpv = new DoublePointValues((DoublePointValues) lmap.get(node));
+        dpv.scale(loadCase.getValue(time));
+        node.addNodeValues(Node.DUAL_VARIABLE, dpv);
+      }
+
+      //Add the current loading the list of current meshfree loadings
+      this.model.addCurrentMeshfreeLoading(loading);
+    }
 
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#setLoading(br.ufmg.dees.insane.util.loads.LoadCase, double)
-   */
   @Override
-  public void setLoading(LoadCase lcase, double time) {
-    // TODO Auto-generated method stub
+  public void setLoading(LoadCase lcase) {
+
+    this.setLoading(lcase, 0.0);
 
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#setProportionalLoad(double)
-   */
   @Override
-  public IVector setProportionalLoad(double time) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
+  public void setLoading(LoadCase loadCase, double time) {
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#setConstantLoad(double)
-   */
-  @Override
-  public IVector setConstantLoad(double time) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
+    //Reset the current loads
+    this.initLoading();
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#update()
-   */
-  @Override
-  public void update() throws Exception {
-    // TODO Auto-generated method stub
+    //The set of loadings of this load case
+    Values loading = this.model.getMeshFreeLoadings(loadCase.getLabel());
 
-  }
+    //Setting the nodal loads
+    HashMap<Node, PointValues> lmap = loading.getNodalValues();
+    Set<Node> keys = lmap.keySet();
+    Iterator<Node> iter = keys.iterator();
+    while (iter.hasNext()) {
+      Node node = iter.next();
+      DoublePointValues dpv = new DoublePointValues((DoublePointValues) lmap.get(node));
+      dpv.scale(loadCase.getValue(time));
+      node.addNodeValues(Node.DUAL_VARIABLE, dpv);
+    }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#clean()
-   */
-  @Override
-  public void clean() {
-    // TODO Auto-generated method stub
+    //Add the current loading the list of current meshfree loadings
+    this.model.addCurrentMeshfreeLoading(loading);
 
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#setIterationEnd()
+  /**
+   * Returns the Cup*Xp of this Assembler FemModel.
+   * 
+   * <p>The data is stored in the same order of equations.<br>
+   * Ex.: CupXp[0] is related to equation -1.
+   * @return The Cup*Xp of this Assembler FemModel.
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
+   *           substitution of system.exit)
    */
-  @Override
-  public void setIterationEnd() {
-    // TODO Auto-generated method stub
-
+  protected IVector getCupXp() throws Exception {
+    IMatrix cup = this.getCup();
+    IVector fed = new IVector(cup.getNumRow());
+    fed.mul(cup, this.getXp());
+    fed.negate();
+    return (fed);
   }
   
+  @Override
+  public IVector setProportionalLoad() throws Exception {
+    return this.setProportionalLoad(0.0);
+  }
+
+  @Override
+  public IVector setConstantLoad() throws Exception {
+    return this.setConstantLoad(0.0);
+  }
+
+  @Override
+  public IVector setProportionalLoad(double time) throws Exception {
+    IVector efv = new IVector(this.getSizeOfXu());
+    efv.zero();
+    LoadCombination lcomb = this.getModel().getLoadCombinationsList().get(0);
+    Iterator<LoadCase> ite = lcomb.getLoadCasesList().iterator();
+    while (ite.hasNext()) {
+      LoadCase lcase = ite.next();
+      if (lcase.isIncremental()) {
+        this.setLoading(lcase, time);
+        efv = this.getEp();
+        IVector aux = new IVector(this.getSizeOfXu());
+        aux.sub(this.getNp(), this.getCupXp());
+        efv.add(aux);
+      }
+    }
+    return efv;
+  }
+
+  @Override
+  public IVector setConstantLoad(double time) throws Exception {
+    IVector efv = new IVector(this.getSizeOfXu());
+    efv.zero();
+    LoadCombination lcomb = this.getModel().getLoadCombinationsList().get(0);
+    Iterator<LoadCase> ite = lcomb.getLoadCasesList().iterator();
+    while (ite.hasNext()) {
+      LoadCase lcase = ite.next();
+      if (!lcase.isIncremental()) {
+        this.setLoading(lcase, time);
+        efv = this.getEp();
+        IVector aux = new IVector(this.getSizeOfXu());
+        aux.sub(this.getNp(), this.getCupXp());
+        efv.add(aux);
+      }
+    }
+    return efv;
+  }
+
+  @Override
+  public void update() throws Exception {
+    this.model.update();
+  }
+
+  @Override
+  public void clean() {
+    this.model.clean();
+  }
+
+  @Override
+  public void setIterationEnd() {
+    ListIterator<IntegrationDomain> intDomains = this.model.getIntegrationDomains().listIterator();
+    while (intDomains.hasNext()) {
+      IntegrationDomain intDomain = intDomains.next();
+      intDomain.setIterationEnd();
+    }
+  }
+
   private int[] getSupportDomainEquations(SupportDomain sd) {
     // TODO Auto-generated method stub
     return null;

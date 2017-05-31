@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.meshfreemodel;
 
 import java.util.ArrayList;
+import java.util.ListIterator;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.meshboundary.Boundary;
@@ -452,6 +453,26 @@ public class MeshfreeModel extends Model {
   public ArrayList<Values> getMeshfreeLoadings() {
     return meshfreeLoadings;
   }
+  
+  /**
+   * Returns the meshfree loadings associated to the informed label.
+   * @param a the label which the searched meshfree loading is associated to
+   * @return the meshfree loading associated to the informed label
+   */
+  public Values getMeshFreeLoadings(String a) {
+    
+    Values value;
+    
+    //Loop over the list of meshfree loadings
+    ListIterator<Values> values = this.meshfreeLoadings.listIterator();
+    while (values.hasNext()) {
+      value = values.next();
+      if (value.getLabel().equals(a)) {
+        return value;
+      }
+    }
+    return null;
+  }
 
   /**
    * Set the list of loadings.
@@ -562,13 +583,8 @@ public class MeshfreeModel extends Model {
     
   }
   
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.Model#clean()
-   */
   @Override
   public void clean() {
-    // TODO Auto-generated method stub
-
   }
 
   /* (non-Javadoc)
@@ -580,13 +596,18 @@ public class MeshfreeModel extends Model {
 
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.Model#update()
-   */
   @Override
   public void update() throws Exception {
-    // TODO Auto-generated method stub
-
+    this.setChanged();
+    this.hasChanged();
+    this.notifyObservers(this);
+    
+    //Update the integration domains
+    ListIterator<IntegrationDomain> intDomains = this.getIntegrationDomains().listIterator();
+    while (intDomains.hasNext()) {
+      IntegrationDomain intDomain = intDomains.next();
+      intDomain.update();
+    }
   }
 
 }

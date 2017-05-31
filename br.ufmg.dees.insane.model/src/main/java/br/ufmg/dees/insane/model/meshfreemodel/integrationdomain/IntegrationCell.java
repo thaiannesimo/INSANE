@@ -317,4 +317,27 @@ public abstract class IntegrationCell {
     return null;
   }
 
+  /**
+   * Update this integration cell.
+   */
+  public void update() {
+    ListIterator<Degeneration> dgs = this.getDegenerations().listIterator();
+    while (dgs.hasNext()) {
+      Degeneration dg = dgs.next();
+      dg.update();
+    }
+  }
+
+  /**
+   * Tells the degeneration that the non-linear analysis iteration has ended. Then, the degeneration makes what it is
+   * supposed to do (default: does nothing).<br>
+   */
+  public void setIterationEnd() {
+    ListIterator<Degeneration> dgs = this.getDegenerations().listIterator();
+    while (dgs.hasNext()) {
+      Degeneration dg = dgs.next();
+      dg.setIterationEnd();
+    }
+  }
+
 }
