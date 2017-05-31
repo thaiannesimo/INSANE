@@ -26,22 +26,130 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.generalvalue;
 
-import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import java.util.ListIterator;
+
+import br.ufmg.dees.insane.analysismodel.AreaValue;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.femmodel.shape.Q16;
+import br.ufmg.dees.insane.model.femmodel.shape.Q4;
+import br.ufmg.dees.insane.model.femmodel.shape.Q8;
+import br.ufmg.dees.insane.model.femmodel.shape.Q9;
+import br.ufmg.dees.insane.model.femmodel.shape.T10;
+import br.ufmg.dees.insane.model.femmodel.shape.T3;
+import br.ufmg.dees.insane.model.femmodel.shape.T6;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.QuadrilateralIntCell;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.TriangularIntCell;
+import br.ufmg.dees.insane.util.values.PointValue;
 
 /**
+ * A class representing a generic value distributed in an area.
+ * 
  * @author Lapo Gori
  * @since april 2017
  *
  */
 public class DomainAreaValue extends DomainValue {
 
+  
+
+  /**
+   * Constructor that creates an instance of this class and 
+   * set its integration cell. 
+   */
+  public DomainAreaValue() {
+    
+    super();
+    
+    /*
+     * Creation of the integration cell, triangular or quadrilateral depending on the number of 
+     * points that define the value.
+     */
+    switch (this.getValue().size()) {
+    case 3:
+      this.setIntCell(new TriangularIntCell());
+      break;
+    case 4:
+      this.setIntCell(new QuadrilateralIntCell());  
+      break;
+    case 6:
+      this.setIntCell(new TriangularIntCell());
+      break;
+    case 8:
+      this.setIntCell(new QuadrilateralIntCell());
+      break;
+    case 9:
+      this.setIntCell(new TriangularIntCell());
+      break;
+    case 10:
+      this.setIntCell(new TriangularIntCell());
+      break;
+    case 16:
+      this.setIntCell(new QuadrilateralIntCell());
+      break;
+    default:
+      break;
+    }
+    
+  }
 
   /* (non-Javadoc)
    * @see br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue#init(int)
    */
   @Override
   public void init() {
-    // TODO Auto-generated method stub
+    
+    //The number of vertices of this area value
+    int numberOfVertices = this.getValue().size();
+    
+    //Setting the incidence of the cell
+    ListIterator<PointValue> pointValues = this.getValue().listIterator();
+    while (pointValues.hasNext()) {
+      this.getIntCell().addVertex(pointValues.next().getCoord());
+    }
+    
+    //Setting the shape function
+    switch (numberOfVertices) {
+    case 3:
+      this.getIntCell().setShape(new T3());
+      break;
+    case 4:
+      this.getIntCell().setShape(new Q4());
+      break;
+    case 6:
+      this.getIntCell().setShape(new T6());
+      break;
+    case 8:
+      this.getIntCell().setShape(new Q8());
+      break;
+    case 9:
+      this.getIntCell().setShape(new Q9());
+      break;
+    case 10:
+      this.getIntCell().setShape(new T10());
+      break;
+    case 16:
+      this.getIntCell().setShape(new Q16());
+      break;
+    default:
+      break;
+    }
+    
+    //Setting the analysis model and the base analysis model
+    AreaValue am = new AreaValue();
+    am.setBaseAnalysisModel(this.getBaseAnalysisModel());
+    this.getIntCell().setAnalysisModel(am);
+    
+    //Init the integration cell and the degenerations
+    this.getIntCell().createDegenerations(this.getIntegrationOrder());
+    this.getIntCell().initDegenerations(this.getIntegrationOrder());
+    ListIterator<Degeneration> degenerations = this.getIntCell().getDegenerations().listIterator();
+    Degeneration degeneration;
+    while (degenerations.hasNext()) {
+      degeneration = degenerations.next();
+      degeneration.init();
+    }
+    
+    
 
   }
 
