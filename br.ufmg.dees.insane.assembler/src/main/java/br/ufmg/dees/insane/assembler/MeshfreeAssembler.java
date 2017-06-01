@@ -99,76 +99,44 @@ public class MeshfreeAssembler implements Assembler, Serializable {
    */
   private int sizeOfXp;
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#getModel()
-   */
   @Override
   public Model getModel() {
-    // TODO Auto-generated method stub
-    return null;
+    return this.model;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#setModel(br.ufmg.dees.insane.model.Model)
-   */
   @Override
   public void setModel(Model model) {
-    // TODO Auto-generated method stub
-
+    this.model = (MeshfreeModel) model;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#getSizeOfX()
-   */
   @Override
   public int getSizeOfX() {
-    // TODO Auto-generated method stub
-    return 0;
+    return this.sizeOfX;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#setSizeOfX(int)
-   */
   @Override
   public void setSizeOfX(int a) {
-    // TODO Auto-generated method stub
-
+   this.sizeOfX = a;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#getSizeOfXu()
-   */
   @Override
   public int getSizeOfXu() {
-    // TODO Auto-generated method stub
-    return 0;
+    return this.sizeOfXu;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#setSizeOfXu(int)
-   */
   @Override
   public void setSizeOfXu(int a) {
-    // TODO Auto-generated method stub
-
+    this.sizeOfXu = a;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#getSizeOfXp()
-   */
   @Override
   public int getSizeOfXp() {
-    // TODO Auto-generated method stub
-    return 0;
+    return this.sizeOfXp;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#setSizeOfXp(int)
-   */
   @Override
   public void setSizeOfXp(int a) {
-    // TODO Auto-generated method stub
-
+    this.sizeOfXp = a;
   }
 
   /* (non-Javadoc)
