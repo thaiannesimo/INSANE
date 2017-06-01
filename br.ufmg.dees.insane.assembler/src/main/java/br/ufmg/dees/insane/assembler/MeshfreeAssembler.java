@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue;
 import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.Values;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -1202,9 +1203,36 @@ public class MeshfreeAssembler implements Assembler, Serializable {
     }
   }
 
+  /**
+   * Number the equations of a support domain, reading the equation numbers 
+   * of its support nodes (the method numberNodeEquations() must have been 
+   * previously called)
+   * 
+   * <p>Positive numbers are related to possible displacements.<br>
+   * Negative numbers are related to restraints to that displacement.<br>
+   * Zero is related to invalid displacement to that type of AnalysisModel.
+   * 
+   * @param sd the support domain 
+   * @return the equation numbers of this support domain
+   */
   private int[] getSupportDomainEquations(SupportDomain sd) {
-    // TODO Auto-generated method stub
-    return null;
+    
+    //initialization of the array of equations
+    int[] equations = new int[sd.getNumberOfDegreesOfFreedom()];
+    //Loop over the nodes of the support domain
+    ListIterator<MeshfreeNode> nodes = sd.getNodesList().listIterator();
+    MeshfreeNode node;
+    int i = 0;
+    while (nodes.hasNext()) {
+      node = nodes.next();
+      //Loop over the degrees of freedom of the node
+      int nDofs = node.getNumberOfDegreesOfFreedom();
+      for (int j = 0; j < nDofs; j++) {
+        equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
+      }
+      i += nDofs;
+    }
+    return equations;
   }
 
 }
