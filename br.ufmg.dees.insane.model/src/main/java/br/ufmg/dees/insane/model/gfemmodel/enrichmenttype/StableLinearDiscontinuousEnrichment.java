@@ -73,11 +73,10 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint,
       ElementNode currentNode, Element element) {
     ArrayList<Double> multipliers = new ArrayList<Double>();
-   
-    double a = naturalCoordsInGlobalCoords.getElement(0);
-    double b = naturalCoordsInGlobalCoords.getElement(1);
-//    double c = naturalCoordsInGlobalCoords.getElement(2);
     
+    double xI = currentNode.getX();
+    double yI = currentNode.getY();
+   
     PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
     double h = scf.getDoublePointValue(0);
 
@@ -113,8 +112,8 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
 
     if (abxac < 0) { // On the right of the vector ab.
       multipliers.add(1.0);
-      multipliers.add((a-analysisPoint.getX())/h);
-      multipliers.add((b-analysisPoint.getY())/h);
+      multipliers.add((analysisPoint.getX()-xI)/h);
+      multipliers.add((analysisPoint.getY()-yI)/h);
     } else { // On the left or on the vector ab.
       multipliers.add(0.0);
       multipliers.add(0.0);
@@ -164,8 +163,8 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
 
         if (abxad < 0) { // On the right of the vector ab.
           multipliersNew.add(1.0);
-          multipliersNew.add((aNew-analysisPoint.getX())/h);
-          multipliersNew.add((bNew-analysisPoint.getY())/h);
+          multipliersNew.add((aNew-xI)/h);
+          multipliersNew.add((bNew-yI)/h);
         } else { // On the left or on the vector ab.
           multipliersNew.add(0.0);
           multipliersNew.add(0.0);
@@ -202,6 +201,9 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
   public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
       double[] integPoint, ElementNode currentNode, Element localElement) {
     ArrayList<Double> xDerivedMult = new ArrayList<Double>();
+    
+    double xI = currentNode.getX();
+    double yI = currentNode.getY();
 
     PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
     double h = scf.getDoublePointValue(0);
@@ -345,8 +347,8 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
 
         if (abxad < 0) { // On the right of the vector ab.
           multipliersNew.add(1.0);
-          multipliersNew.add((aNew-analysisPoint.getX())/h);
-          multipliersNew.add((bNew-analysisPoint.getY())/h);
+          multipliersNew.add((aNew-xI)/h);
+          multipliersNew.add((bNew-yI)/h);
         } else { // On the left or on the vector ab.
           multipliersNew.add(0.0);
           multipliersNew.add(0.0);
@@ -382,6 +384,9 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
   public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double [] integPoint,
       ElementNode currentNode, Element localElement) {
     ArrayList<Double> yDerivedMult = new ArrayList<Double>();
+    
+    double xI = currentNode.getX();
+    double yI = currentNode.getY();
 
     PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
     double h = scf.getDoublePointValue(0);
@@ -525,8 +530,8 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
 
         if (abxad < 0) { // On the right of the vector ab.
           multipliersNew.add(1.0);
-          multipliersNew.add((aNew-analysisPoint.getX())/h);
-          multipliersNew.add((bNew-analysisPoint.getY())/h);
+          multipliersNew.add((aNew-xI)/h);
+          multipliersNew.add((bNew-yI)/h);
         } else { // On the left or on the vector ab.
           multipliersNew.add(0.0);
           multipliersNew.add(0.0);
