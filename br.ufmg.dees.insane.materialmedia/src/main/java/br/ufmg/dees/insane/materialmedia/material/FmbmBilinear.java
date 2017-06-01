@@ -31,25 +31,23 @@ import java.util.HashMap;
 
 /**
  * A class representing Fracture Mechanics Based Material Bilinear.
- * 
  * @author Samuel Silva Penna
  * @since 12/06/2008
  */
-public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Serializable {
+public class FmbmBilinear extends FractureMechanicsBasedMaterials implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
   /**
    * Constructs a Concrete bilinear Material.
    */
-  public FMBMBilinear() {
+  public FmbmBilinear() {
     this.setLabel("FMBMBilinear");
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
   }
 
   /**
    * Constructs a Concrete bilinear Material and sets its keys.
-   * 
    * @param e0 e0
    * @param e2 e2
    * @param fc fc
@@ -59,7 +57,7 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
    * @param gf gf
    * @param bth bth
    */
-  public FMBMBilinear(double e0, double ni, double e2, double fc, double ft, double lc, double gf, double bth) {
+  public FmbmBilinear(double e0, double ni, double e2, double fc, double ft, double lc, double gf, double bth) {
     this.setLabel("FMBMBilinear");
     this.setMaterialValues(new HashMap<String, Double>(8));
     this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
@@ -89,7 +87,7 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
     double x = 0.0;
 
     if (e11 > 0.0) {
-      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZERO()) {
+      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZero()) {
         e11 = et;
       }
       if (e11 <= et) {
@@ -100,12 +98,12 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
       }
 
       if (Math.abs(e11) > eut) {
-        x = FractureMechanicsBasedMaterials.getZERO();
+        x = FractureMechanicsBasedMaterials.getZero();
       }
     }
 
     if (e11 < 0.0) {
-      if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZERO()) {
+      if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZero()) {
         e11 = ec;
       }
       if (Math.abs(e11) < ec) {
@@ -116,7 +114,7 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
       }
 
       if (Math.abs(e11) > euc) {
-        x = FractureMechanicsBasedMaterials.getZERO();
+        x = FractureMechanicsBasedMaterials.getZero();
       }
     }
 
@@ -144,7 +142,7 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
     double x = 0.0;
 
     if (e11 > 0.0) {
-      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZERO()) {
+      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZero()) {
         e11 = et;
       }
       if (e11 <= et) {
@@ -160,7 +158,7 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
     }
 
     if (e11 < 0.0) {
-      if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZERO()) {
+      if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZero()) {
         e11 = ec;
       }
       if (Math.abs(e11) < ec) {
@@ -198,7 +196,7 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
     double x = 0;
 
     if (e11 > 0.0) {
-      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZERO()) {
+      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZero()) {
         e11 = et;
       }
       if (e11 <= et) {
@@ -208,12 +206,12 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
         x = (ft * (eut - e11)) / (e11 * (eut - et));
       }
       if (Math.abs(e11) > eut) {
-        x = FractureMechanicsBasedMaterials.getZERO();
+        x = FractureMechanicsBasedMaterials.getZero();
       }
     }
 
     if (e11 < 0.0) {
-      if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZERO()) {
+      if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZero()) {
         e11 = ec;
       }
       if (Math.abs(e11) < ec) {
@@ -223,7 +221,7 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
         x = ((-e2) * (-e11 - ec * (1.0 - (e0 / (-e2))))) / (-e11);
       }
       if (Math.abs(e11) > euc) {
-        x = FractureMechanicsBasedMaterials.getZERO();
+        x = FractureMechanicsBasedMaterials.getZero();
       }
     }
 
@@ -231,8 +229,8 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
       x = e0;
     }
 
-    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZERO()) {
-      x = FractureMechanicsBasedMaterials.getZERO();
+    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZero()) {
+      x = FractureMechanicsBasedMaterials.getZero();
     }
 
     return x;
@@ -255,7 +253,7 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
     double x = 0;
 
     if (e11 > 0.0) {
-      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZERO()) {
+      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZero()) {
         e11 = et;
       }
       if (e11 <= et) {
@@ -270,7 +268,7 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
     }
 
     if (e11 < 0.0) {
-      if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZERO()) {
+      if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZero()) {
         e11 = ec;
       }
       if (Math.abs(e11) < ec) {

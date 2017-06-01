@@ -42,7 +42,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since 23/01/2011
  */
-public class MlfiCmVolumetricDamageModelFilter extends MLFConstitutiveModelFilter implements Serializable {
+public class MlfiCmVolumetricDamageModelFilter extends MlfConstitutiveModelFilter implements Serializable {
 
   private static final long serialVersionUID = 1L;
 

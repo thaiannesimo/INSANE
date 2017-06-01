@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMOliver;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmOliver;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -45,7 +45,7 @@ import java.util.HashMap;
  * @author Rodrigo Peixoto
  * @since 18/01/2017
  */
-public class SlfiCmNonLocalOliver extends SLFICMOliver implements NonLocalApproach, Serializable {
+public class SlfiCmNonLocalOliver extends SlfiCmOliver implements NonLocalApproach, Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -60,7 +60,7 @@ public class SlfiCmNonLocalOliver extends SLFICMOliver implements NonLocalApproa
     strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
 
     double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
-    cv.put(SLFICMOliver.EQUIVALENT_STRAIN, eqvs);
+    cv.put(SlfiCmOliver.EQUIVALENT_STRAIN, eqvs);
   }
 
   @Override
@@ -68,13 +68,13 @@ public class SlfiCmNonLocalOliver extends SLFICMOliver implements NonLocalApproa
 
     this.updateNonLocalVariables(e, am, mat, cv, previous);
 
-    double eqvStrain = (Double) cv.get(SLFICMOliver.EQUIVALENT_STRAIN);
-    double preMaxStrain = (Double) previous.get(SLFICMOliver.KAPPA);
+    double eqvStrain = (Double) cv.get(SlfiCmOliver.EQUIVALENT_STRAIN);
+    double preMaxStrain = (Double) previous.get(SlfiCmOliver.KAPPA);
     double curEqvs = eqvStrain;
     if (preMaxStrain <= curEqvs) {
-      cv.put(SLFICMOliver.KAPPA, curEqvs);
+      cv.put(SlfiCmOliver.KAPPA, curEqvs);
     } else {
-      cv.put(SLFICMOliver.KAPPA, preMaxStrain);
+      cv.put(SlfiCmOliver.KAPPA, preMaxStrain);
     }
     this.unLoadLaw(e, am, mat, cv, previous);
   }
@@ -90,7 +90,7 @@ public class SlfiCmNonLocalOliver extends SLFICMOliver implements NonLocalApproa
       Degeneration dg = degenerations.get(i);
       points.add(i, dg.getRepresentation().getCartesianCoords());
 
-      double eqvStrain = (Double) dg.getRepresentation().getConstitutiveVariables(SLFICMOliver.EQUIVALENT_STRAIN);
+      double eqvStrain = (Double) dg.getRepresentation().getConstitutiveVariables(SlfiCmOliver.EQUIVALENT_STRAIN);
 
       double[] vec = new double[1];
       vec[0] = eqvStrain;
@@ -109,7 +109,7 @@ public class SlfiCmNonLocalOliver extends SLFICMOliver implements NonLocalApproa
     nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
     nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
     IVector nonLocalValues = nlocal.getSpatialAverageVector();
-    cv.put(SLFICMOliver.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
+    cv.put(SlfiCmOliver.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
   }
 
 }

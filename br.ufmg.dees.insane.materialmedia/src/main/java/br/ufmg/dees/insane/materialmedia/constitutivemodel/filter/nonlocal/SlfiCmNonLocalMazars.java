@@ -27,9 +27,9 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMJu;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMMazars;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMSimoJu;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmJu;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazars;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSimoJu;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
@@ -49,7 +49,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since 15/07/2015
  */
-public class SlfiCmNonLocalMazars extends SLFICMMazars implements NonLocalApproach, Serializable {
+public class SlfiCmNonLocalMazars extends SlfiCmMazars implements NonLocalApproach, Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -63,29 +63,29 @@ public class SlfiCmNonLocalMazars extends SLFICMMazars implements NonLocalApproa
     Tensor strainTensor = new Tensor(2);
     IMatrix acv = am.getInternalVariablesTensor(e, mat.getPs());
     strainTensor.setTensor(acv);
-    cv.put(SLFICMMazars.STRAIN_TENSOR, strainTensor);
+    cv.put(SlfiCmMazars.STRAIN_TENSOR, strainTensor);
 
     Tensor strainEigenvalues = new Tensor(2);
     IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(acv);
     IMatrix values = r3.getD();
     strainEigenvalues.setTensor(values);
-    cv.put(SLFICMMazars.STRAIN_EIGENVALUES, strainEigenvalues);
+    cv.put(SlfiCmMazars.STRAIN_EIGENVALUES, strainEigenvalues);
 
     IMatrix eigenvectors = new IMatrix(3, 3);
     eigenvectors = new IMatrix(r3.getV());
     eigenvectors.transpose();
-    cv.put(SLFICMMazars.STRAIN_EIGENVECTORS, eigenvectors);
+    cv.put(SlfiCmMazars.STRAIN_EIGENVECTORS, eigenvectors);
 
     double eqvs = this.getEquivalentStrain(strainEigenvalues);
-    cv.put(SLFICMMazars.EQUIVALENT_STRAIN, eqvs);
+    cv.put(SlfiCmMazars.EQUIVALENT_STRAIN, eqvs);
 
     Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
     Tensor stress = elasticTensor.ijkldotkl(strainTensor);
-    cv.put(SLFICMMazars.STRESS_TENSOR, stress);
+    cv.put(SlfiCmMazars.STRESS_TENSOR, stress);
 
     Tensor principalStress = new Tensor(2);
     principalStress = elasticTensor.ijkldotkl(strainEigenvalues);
-    cv.put(SLFICMMazars.STRESS_EIGENVALUES, principalStress);
+    cv.put(SlfiCmMazars.STRESS_EIGENVALUES, principalStress);
 
     Tensor positiveStress = getDecomposedStress(principalStress, 1);
     Tensor negativeStress = getDecomposedStress(principalStress, -1);
@@ -107,23 +107,23 @@ public class SlfiCmNonLocalMazars extends SLFICMMazars implements NonLocalApproa
     double alphaC = 1.0 - alphaT;
     double dAlphaC = -dAlphaT;
 
-    cv.put(SLFICMMazars.ALPHA_T, alphaT);
-    cv.put(SLFICMMazars.ALPHA_C, alphaC);
-    cv.put(SLFICMMazars.D_ALPHA_T, dAlphaT);
-    cv.put(SLFICMMazars.D_ALPHA_C, dAlphaC);
+    cv.put(SlfiCmMazars.ALPHA_T, alphaT);
+    cv.put(SlfiCmMazars.ALPHA_C, alphaC);
+    cv.put(SlfiCmMazars.D_ALPHA_T, dAlphaT);
+    cv.put(SlfiCmMazars.D_ALPHA_C, dAlphaC);
   }
 
   @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     this.updateNonLocalVariables(e, am, mat, cv, previous);
 
-    double eqvStrain = (Double) cv.get(SLFICMMazars.EQUIVALENT_STRAIN);
-    double preMaxStrain = (Double) previous.get(SLFICMMazars.KAPPA);
+    double eqvStrain = (Double) cv.get(SlfiCmMazars.EQUIVALENT_STRAIN);
+    double preMaxStrain = (Double) previous.get(SlfiCmMazars.KAPPA);
     double curEqvs = eqvStrain;
     if (preMaxStrain <= curEqvs) {
-      cv.put(SLFICMJu.KAPPA, curEqvs);
+      cv.put(SlfiCmJu.KAPPA, curEqvs);
     } else {
-      cv.put(SLFICMJu.KAPPA, preMaxStrain);
+      cv.put(SlfiCmJu.KAPPA, preMaxStrain);
     }
     this.unLoadLaw(e, am, mat, cv, previous);
   }
@@ -139,7 +139,7 @@ public class SlfiCmNonLocalMazars extends SLFICMMazars implements NonLocalApproa
       Degeneration dg = degenerations.get(i);
       points.add(i, dg.getRepresentation().getCartesianCoords());
 
-      double eqvStrain = (Double) dg.getRepresentation().getConstitutiveVariables(SLFICMMazars.EQUIVALENT_STRAIN);
+      double eqvStrain = (Double) dg.getRepresentation().getConstitutiveVariables(SlfiCmMazars.EQUIVALENT_STRAIN);
 
       double[] vec = new double[1];
       vec[0] = eqvStrain;
@@ -158,7 +158,7 @@ public class SlfiCmNonLocalMazars extends SLFICMMazars implements NonLocalApproa
     nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
     nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
     IVector nonLocalValues = nlocal.getSpatialAverageVector();
-    cv.put(SLFICMSimoJu.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
+    cv.put(SlfiCmSimoJu.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
   }
 
 }

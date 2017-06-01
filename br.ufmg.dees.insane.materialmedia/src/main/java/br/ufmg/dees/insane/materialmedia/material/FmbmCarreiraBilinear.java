@@ -30,28 +30,24 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing Concrete with Bilinear tension law and Carreira
- * compression law.
- * 
+ * A class representing Concrete with Bilinear tension law and Carreira compression law.
  * @author Samuel Silva Penna
  * @since 12/06/2008
  */
-public class FMBMCarreiraBilinear extends FractureMechanicsBasedMaterials implements Serializable {
+public class FmbmCarreiraBilinear extends FractureMechanicsBasedMaterials implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
   /**
-   * Constructs a Concrete bilinear Material in tension and Carreira in
-   * compression.
+   * Constructs a Concrete bilinear Material in tension and Carreira in compression.
    */
-  public FMBMCarreiraBilinear() {
+  public FmbmCarreiraBilinear() {
     this.setLabel("FMBMCarreiraBilinear");
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
   }
 
   /**
    * Constructs a Concrete bilinear Material and sets its keys.
-   * 
    * @param e0 e0
    * @param e2 e2
    * @param fc fc
@@ -62,8 +58,7 @@ public class FMBMCarreiraBilinear extends FractureMechanicsBasedMaterials implem
    * @param gf gf
    * @param bth bth
    */
-  public FMBMCarreiraBilinear(double e0, double e2, double fc, double ec, double ft, double ni, double lc, double gf,
-      double bth) {
+  public FmbmCarreiraBilinear(double e0, double e2, double fc, double ec, double ft, double ni, double lc, double gf, double bth) {
     this.setLabel("FMBMCarreiraBilinear");
     this.setMaterialValues(new HashMap<String, Double>(9));
     this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
@@ -99,7 +94,7 @@ public class FMBMCarreiraBilinear extends FractureMechanicsBasedMaterials implem
 
     if (e11 > 0.0) {
 
-      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZERO()) {
+      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZero()) {
         e11 = et;
       }
 
@@ -111,15 +106,14 @@ public class FMBMCarreiraBilinear extends FractureMechanicsBasedMaterials implem
       }
 
       if (Math.abs(e11) > eut) {
-        x = FractureMechanicsBasedMaterials.getZERO();
+        x = FractureMechanicsBasedMaterials.getZero();
       }
     }
 
     if (e11 <= 0.0) {
-      x = (fc * kc / ec) * (((-kc * Math.pow((-e11 / ec), kc)) / Math.pow((kc - 1.0 + Math.pow((-e11 / ec), kc)), 2.0))
-          + 1.0 / (kc - 1.0 + Math.pow((-e11 / ec), kc)));
+      x = (fc * kc / ec) * (((-kc * Math.pow((-e11 / ec), kc)) / Math.pow((kc - 1.0 + Math.pow((-e11 / ec), kc)), 2.0)) + 1.0 / (kc - 1.0 + Math.pow((-e11 / ec), kc)));
       if (x == 0.0) {
-        x = FractureMechanicsBasedMaterials.getZERO();
+        x = FractureMechanicsBasedMaterials.getZero();
       }
     }
     return x;
@@ -147,7 +141,7 @@ public class FMBMCarreiraBilinear extends FractureMechanicsBasedMaterials implem
 
     // Tracao
     if (e11 > 0.0) {
-      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZERO()) {
+      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZero()) {
         e11 = et;
       }
       if (e11 <= et) {
@@ -164,8 +158,7 @@ public class FMBMCarreiraBilinear extends FractureMechanicsBasedMaterials implem
 
     // Compressao
     if (e11 < 0.0) {
-      x = (fc * (kc * kc) * Math.pow(((-e11) / ec), kc - 1.0))
-          / (e0 * (ec * ec) * Math.pow(kc - 1.0 + Math.pow((-e11) / ec, kc), 2));
+      x = (fc * (kc * kc) * Math.pow(((-e11) / ec), kc - 1.0)) / (e0 * (ec * ec) * Math.pow(kc - 1.0 + Math.pow((-e11) / ec, kc), 2));
     }
 
     if (e11 == 0.0) {
@@ -203,20 +196,19 @@ public class FMBMCarreiraBilinear extends FractureMechanicsBasedMaterials implem
         x = (ft * (eut - e11)) / (e11 * (eut - et));
       }
       if (Math.abs(e11) > eut) {
-        x = FractureMechanicsBasedMaterials.getZERO();
+        x = FractureMechanicsBasedMaterials.getZero();
       }
     }
 
     if (e11 <= 0.0) {
-      x = (fc * kc / ec) * (((-kc * Math.pow((-e11 / ec), kc)) / Math.pow((kc - 1.0 + Math.pow((-e11 / ec), kc)), 2.0))
-          + 1.0 / (kc - 1.0 + Math.pow((-e11 / ec), kc)));
+      x = (fc * kc / ec) * (((-kc * Math.pow((-e11 / ec), kc)) / Math.pow((kc - 1.0 + Math.pow((-e11 / ec), kc)), 2.0)) + 1.0 / (kc - 1.0 + Math.pow((-e11 / ec), kc)));
       if (x == 0.0) {
-        x = FractureMechanicsBasedMaterials.getZERO();
+        x = FractureMechanicsBasedMaterials.getZero();
       }
     }
 
-    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZERO()) {
-      x = FractureMechanicsBasedMaterials.getZERO();
+    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZero()) {
+      x = FractureMechanicsBasedMaterials.getZero();
     }
 
     return x;
@@ -244,7 +236,7 @@ public class FMBMCarreiraBilinear extends FractureMechanicsBasedMaterials implem
 
     // Tracao
     if (e11 > 0.0) {
-      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZERO()) {
+      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZero()) {
         e11 = et;
       }
       if (e11 <= et) {
@@ -269,4 +261,5 @@ public class FMBMCarreiraBilinear extends FractureMechanicsBasedMaterials implem
 
     return x;
   }
+
 }

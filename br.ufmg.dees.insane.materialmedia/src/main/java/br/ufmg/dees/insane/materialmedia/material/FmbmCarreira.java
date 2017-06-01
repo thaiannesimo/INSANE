@@ -31,25 +31,23 @@ import java.util.HashMap;
 
 /**
  * A class representing FMBMCarreira.
- * 
  * @author Samuel silva Penna
  * @since 08/07/2008
  */
-public class FMBMCarreira extends FractureMechanicsBasedMaterials implements Serializable {
+public class FmbmCarreira extends FractureMechanicsBasedMaterials implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
   /**
    * Constructs a FMBM Carreira Material. and its shear factor to 1.
    */
-  public FMBMCarreira() {
+  public FmbmCarreira() {
     this.setLabel("FMBMCarreira");
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
   }
 
   /**
    * The Constructor method for this class.
-   * 
    * @param e0 e0
    * @param ni ni
    * @param fc fc
@@ -58,7 +56,7 @@ public class FMBMCarreira extends FractureMechanicsBasedMaterials implements Ser
    * @param et et
    * @param bth bth
    */
-  public FMBMCarreira(double e0, double ni, double fc, double ec, double ft, double et, double bth) {
+  public FmbmCarreira(double e0, double ni, double fc, double ec, double ft, double et, double bth) {
     this.setLabel("FMBMCarreira");
     this.setMaterialValues(new HashMap<String, Double>(7));
     this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
@@ -94,16 +92,14 @@ public class FMBMCarreira extends FractureMechanicsBasedMaterials implements Ser
 
     double x = 0.0;
     if (e11 > 0.0) {
-      x = (ft * kt / et) * (((-kt * Math.pow((e11 / et), kt)) / Math.pow((kt - 1.0 + Math.pow((e11 / et), kt)), 2.0))
-          + 1.0 / (kt - 1.0 + Math.pow((e11 / et), kt)));
+      x = (ft * kt / et) * (((-kt * Math.pow((e11 / et), kt)) / Math.pow((kt - 1.0 + Math.pow((e11 / et), kt)), 2.0)) + 1.0 / (kt - 1.0 + Math.pow((e11 / et), kt)));
     }
     if (e11 <= 0.0) {
-      x = (fc * kc / ec) * (((-kc * Math.pow((-e11 / ec), kc)) / Math.pow((kc - 1.0 + Math.pow((-e11 / ec), kc)), 2.0))
-          + 1.0 / (kc - 1.0 + Math.pow((-e11 / ec), kc)));
+      x = (fc * kc / ec) * (((-kc * Math.pow((-e11 / ec), kc)) / Math.pow((kc - 1.0 + Math.pow((-e11 / ec), kc)), 2.0)) + 1.0 / (kc - 1.0 + Math.pow((-e11 / ec), kc)));
     }
 
-    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZERO()) {
-      x = FractureMechanicsBasedMaterials.getZERO();
+    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZero()) {
+      x = FractureMechanicsBasedMaterials.getZero();
     }
 
     return x;
@@ -134,21 +130,19 @@ public class FMBMCarreira extends FractureMechanicsBasedMaterials implements Ser
     double x = 0.0;
     // Tracao
     if (e11 > 0.0) {
-      x = (ft * (kt * kt) * Math.pow(e11 / et, kt - 1.0))
-          / (e0 * (et * et) * Math.pow(kt - 1.0 + Math.pow((e11) / et, kt), 2));
+      x = (ft * (kt * kt) * Math.pow(e11 / et, kt - 1.0)) / (e0 * (et * et) * Math.pow(kt - 1.0 + Math.pow((e11) / et, kt), 2));
     }
     // Compressao
     if (e11 < 0) {
-      x = (fc * (kc * kc) * Math.pow(((-e11) / ec), kc - 1.0))
-          / (e0 * (ec * ec) * Math.pow(kc - 1.0 + Math.pow((-e11) / ec, kc), 2));
+      x = (fc * (kc * kc) * Math.pow(((-e11) / ec), kc - 1.0)) / (e0 * (ec * ec) * Math.pow(kc - 1.0 + Math.pow((-e11) / ec, kc), 2));
     }
 
-    if (Math.abs(e11) < FractureMechanicsBasedMaterials.getZERO()) {
+    if (Math.abs(e11) < FractureMechanicsBasedMaterials.getZero()) {
       x = 0.0;
     }
 
-    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZERO()) {
-      x = FractureMechanicsBasedMaterials.getZERO();
+    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZero()) {
+      x = FractureMechanicsBasedMaterials.getZero();
     }
 
     return x;
@@ -189,8 +183,8 @@ public class FMBMCarreira extends FractureMechanicsBasedMaterials implements Ser
       x = ((fc * kc * (-e11 / ec)) / (kc - 1.0 + Math.pow((-e11 / ec), kc))) / -e11;
     }
 
-    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZERO()) {
-      x = FractureMechanicsBasedMaterials.getZERO();
+    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZero()) {
+      x = FractureMechanicsBasedMaterials.getZero();
     }
 
     return x;
@@ -220,7 +214,7 @@ public class FMBMCarreira extends FractureMechanicsBasedMaterials implements Ser
 
     double x = 0;
 
-    // Tracao
+    // Tension
     if (e11 > 0) {
       x = 1.0 - (1.0 / (e0 * (e11))) * ((ft * kt * (e11 / et)) / (kt - 1.0 + Math.pow(e11 / et, kt)));
     }
@@ -229,12 +223,12 @@ public class FMBMCarreira extends FractureMechanicsBasedMaterials implements Ser
       x = 0.0;
     }
 
-    // Compressao
+    // Compression
     if (e11 < 0.0) {
       x = 1.0 - (1.0 / (e0 * (-e11))) * ((fc * kc * ((-e11) / ec)) / (kc - 1.0 + Math.pow((-e11) / ec, kc)));
     }
 
-    if (Math.abs(e11) < FractureMechanicsBasedMaterials.getZERO()) {
+    if (Math.abs(e11) < FractureMechanicsBasedMaterials.getZero()) {
       x = 0.0;
     }
 

@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMLemaitreChaboche;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmLemaitreChaboche;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -47,7 +47,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since 14/07/2015
  */
-public class SlfiCmNonLocalLemaitreChaboche extends SLFICMLemaitreChaboche implements NonLocalApproach, Serializable {
+public class SlfiCmNonLocalLemaitreChaboche extends SlfiCmLemaitreChaboche implements NonLocalApproach, Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -64,7 +64,7 @@ public class SlfiCmNonLocalLemaitreChaboche extends SLFICMLemaitreChaboche imple
     strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
 
     double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
-    cv.put(SLFICMLemaitreChaboche.EQUIVALENT_STRAIN, eqvs);
+    cv.put(SlfiCmLemaitreChaboche.EQUIVALENT_STRAIN, eqvs);
   }
 
   @Override
@@ -72,13 +72,13 @@ public class SlfiCmNonLocalLemaitreChaboche extends SLFICMLemaitreChaboche imple
       HashMap<Object, Object> previous) throws Exception {
     this.updateNonLocalVariables(e, am, mat, cv, previous);
 
-    double eqvStrain = (Double) cv.get(SLFICMLemaitreChaboche.EQUIVALENT_STRAIN);
-    double preMaxStrain = (Double) previous.get(SLFICMLemaitreChaboche.KAPPA);
+    double eqvStrain = (Double) cv.get(SlfiCmLemaitreChaboche.EQUIVALENT_STRAIN);
+    double preMaxStrain = (Double) previous.get(SlfiCmLemaitreChaboche.KAPPA);
     double curEqvs = eqvStrain;
     if (preMaxStrain <= curEqvs) {
-      cv.put(SLFICMLemaitreChaboche.KAPPA, curEqvs);
+      cv.put(SlfiCmLemaitreChaboche.KAPPA, curEqvs);
     } else {
-      cv.put(SLFICMLemaitreChaboche.KAPPA, preMaxStrain);
+      cv.put(SlfiCmLemaitreChaboche.KAPPA, preMaxStrain);
     }
     this.unLoadLaw(e, am, mat, cv, previous);
   }
@@ -96,7 +96,7 @@ public class SlfiCmNonLocalLemaitreChaboche extends SLFICMLemaitreChaboche imple
       points.add(i, dg.getRepresentation().getCartesianCoords());
 
       double eqvStrain = (Double) dg.getRepresentation()
-          .getConstitutiveVariables(SLFICMLemaitreChaboche.EQUIVALENT_STRAIN);
+          .getConstitutiveVariables(SlfiCmLemaitreChaboche.EQUIVALENT_STRAIN);
 
       double[] vec = new double[1];
       vec[0] = eqvStrain;
@@ -115,7 +115,7 @@ public class SlfiCmNonLocalLemaitreChaboche extends SLFICMLemaitreChaboche imple
     nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
     nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
     IVector nonLocalValues = nlocal.getSpatialAverageVector();
-    cv.put(SLFICMLemaitreChaboche.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
+    cv.put(SlfiCmLemaitreChaboche.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
   }
 
 }

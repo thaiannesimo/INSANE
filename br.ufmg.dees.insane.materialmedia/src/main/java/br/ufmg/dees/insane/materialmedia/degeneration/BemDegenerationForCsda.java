@@ -32,8 +32,8 @@ import br.ufmg.dees.insane.analysismodel.BemPlaneStrain;
 import br.ufmg.dees.insane.analysismodel.BemPlaneStress;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMOliver;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMSimoJu;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmOliver;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSimoJu;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.SimoJuMaterial;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialForCsda;
@@ -518,7 +518,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
           } else {
 
-            if (((UnifiedConstitutiveModel) repr.getCm()).getFilter() instanceof SLFICMOliver) {
+            if (((UnifiedConstitutiveModel) repr.getCm()).getFilter() instanceof SlfiCmOliver) {
 
               IMatrix aux = am.getActiveInternalVariablesTensor(strain);
               IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
@@ -600,7 +600,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
             }
 
-            if (((UnifiedConstitutiveModel) repr.getCm()).getFilter() instanceof SLFICMSimoJu) {
+            if (((UnifiedConstitutiveModel) repr.getCm()).getFilter() instanceof SlfiCmSimoJu) {
 
               IMatrix aux = am.getActiveInternalVariablesTensor(strain);
               IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);

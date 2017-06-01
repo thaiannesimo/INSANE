@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMSIDamageMazars;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazars;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
@@ -49,7 +49,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since 25/05/2010
  */
-public class SlfiCmNonLocalSiDamageMazars extends SLFICMSIDamageMazars implements NonLocalApproach, Serializable {
+public class SlfiCmNonLocalSiDamageMazars extends SlfiCmSiDamageMazars implements NonLocalApproach, Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -72,7 +72,7 @@ public class SlfiCmNonLocalSiDamageMazars extends SLFICMSIDamageMazars implement
     // cv.put(SLFICMSIDamageMazars.STRAIN_EIGENVALUES, strainEigenvalues);
 
     double eqvs = this.getEquivalentStrain(strainEigenvalues);
-    cv.put(SLFICMSIDamageMazars.EQUIVALENT_STRAIN, eqvs);
+    cv.put(SlfiCmSiDamageMazars.EQUIVALENT_STRAIN, eqvs);
   }
 
   @Override

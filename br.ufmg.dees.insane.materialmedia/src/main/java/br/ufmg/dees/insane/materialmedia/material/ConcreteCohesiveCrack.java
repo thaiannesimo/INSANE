@@ -33,8 +33,8 @@ import java.util.HashMap;
 import java.util.List;
 
 /**
+ * ConcreteCohesiveCrack.
  * @author Kelson Wolff
- * 
  */
 public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
 
@@ -60,10 +60,9 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
   private double maxKapa;
 
   /**
-   * 
+   * Constructor.
    */
   public ConcreteCohesiveCrack() {
-    // TODO Auto-generated constructor stub
     this.setLabel("ConcreteCohesiveCrack");
     this.setMaterialValues(new HashMap<String, Double>(6));
     this.kapaList = new ArrayList<Double>();
@@ -71,6 +70,7 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
   }
 
   /**
+   * Constructor.
    * @param elast E
    * @param shearmod G
    * @param ni v
@@ -91,7 +91,6 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
 
   /**
    * The constructor of this class.
-   * 
    * @param elast E
    * @param shearmod G
    * @param ni v
@@ -100,8 +99,7 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
    * @param ft resistence limit
    * @param dint Initial Crack Shear Stiffness
    */
-  public ConcreteCohesiveCrack(double elast, double shearmod, double ni, double thermalcoeff, double gf, double ft,
-      double dint) {
+  public ConcreteCohesiveCrack(double elast, double shearmod, double ni, double thermalcoeff, double gf, double ft, double dint) {
     // super(elast, shearmod, ni, thermalcoeff);
     this.setMaterialValues(ConcreteCohesiveCrack.ELASTICITY, elast);
     this.setMaterialValues(ConcreteCohesiveCrack.SHEAR_MODULUS, shearmod);
@@ -115,7 +113,6 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
 
   /**
    * The constructor of this class.
-   * 
    * @param elast Elasticity
    * @param ni Poisson
    * @param gf Fracture Energy
@@ -132,7 +129,7 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
   }
 
   /**
-   * 
+   * getKapaList.
    * @param i index
    * @return value
    */
@@ -141,7 +138,15 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
   }
 
   /**
-   * 
+   * Returns the kapaList.
+   * @return the kapaList
+   */
+  public List<Double> getKapaList() {
+    return kapaList;
+  }
+
+  /**
+   * setKapaList.
    * @param i index
    * @param kapa value
    */
@@ -150,13 +155,7 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
   }
 
   /**
-   * @return the kapaList
-   */
-  public List<Double> getKapaList() {
-    return kapaList;
-  }
-
-  /**
+   * Returns the maxKapa.
    * @return the maxKapa
    */
   public double getMaxKapa() {
@@ -164,6 +163,7 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
   }
 
   /**
+   * Sets the maxKapa.
    * @param maxKapa the maxKapa to set
    */
   public void setMaxKapa(double maxKapa) {

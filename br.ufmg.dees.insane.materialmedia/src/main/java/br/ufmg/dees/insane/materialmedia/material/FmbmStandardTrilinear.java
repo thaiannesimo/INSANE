@@ -30,28 +30,25 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing Fracture Mechanics Based Material Bilinear in
- * compression and trilinear in tension.
- * 
+ * A class representing Fracture Mechanics Based Material Bilinear in compression and trilinear in tension.
  * @author Samuel Silva Penna, Tatiana Ribeiro.
  * @since 13/04/2009
  */
-public class FMBMStandardTrilinear extends FractureMechanicsBasedMaterials implements Serializable {
+public class FmbmStandardTrilinear extends FractureMechanicsBasedMaterials implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
   /**
    * Constructs a Concrete bilinear Material.
    */
-  public FMBMStandardTrilinear() {
+  public FmbmStandardTrilinear() {
     this.setLabel("FMBMStandardTrilinear");
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
   }
 
   /**
-   * Constructs a Concrete bilinear in compression and three-linear in tension
-   * Material and sets its keys. The constructor of this class.
-   * 
+   * Constructs a Concrete bilinear in compression and three-linear in tension Material and sets its keys. The
+   * constructor of this class.
    * @param e0 e0
    * @param ni ni
    * @param e2 e2
@@ -63,8 +60,7 @@ public class FMBMStandardTrilinear extends FractureMechanicsBasedMaterials imple
    * @param gf gf
    * @param bth bth
    */
-  public FMBMStandardTrilinear(double e0, double ni, double e2, double fc, double ft, double alpha, double sp1,
-      double lc, double gf, double bth) {
+  public FmbmStandardTrilinear(double e0, double ni, double e2, double fc, double ft, double alpha, double sp1, double lc, double gf, double bth) {
     this.setLabel("FMBMStandardTrilinear");
     this.setMaterialValues(new HashMap<String, Double>(10));
     this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
@@ -103,7 +99,7 @@ public class FMBMStandardTrilinear extends FractureMechanicsBasedMaterials imple
     double x = 0.0;
 
     if (e11 > 0.0) {
-      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZERO()) {
+      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZero()) {
         e11 = et;
       }
 
@@ -121,12 +117,12 @@ public class FMBMStandardTrilinear extends FractureMechanicsBasedMaterials imple
       }
 
       if (e11 > eut) {
-        x = FractureMechanicsBasedMaterials.getZERO();
+        x = FractureMechanicsBasedMaterials.getZero();
       }
     }
 
     if (e11 < 0.0) {
-      if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZERO()) {
+      if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZero()) {
         e11 = ec;
       }
 
@@ -138,7 +134,7 @@ public class FMBMStandardTrilinear extends FractureMechanicsBasedMaterials imple
       }
 
       if (Math.abs(e11) > euc) {
-        x = FractureMechanicsBasedMaterials.getZERO();
+        x = FractureMechanicsBasedMaterials.getZero();
       }
     }
 
@@ -146,8 +142,8 @@ public class FMBMStandardTrilinear extends FractureMechanicsBasedMaterials imple
       x = e0;
     }
 
-    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZERO()) {
-      x = FractureMechanicsBasedMaterials.getZERO();
+    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZero()) {
+      x = FractureMechanicsBasedMaterials.getZero();
     }
 
     return x;
@@ -177,7 +173,7 @@ public class FMBMStandardTrilinear extends FractureMechanicsBasedMaterials imple
     double x = 0.0;
 
     if (e11 > 0.0) {
-      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZERO()) {
+      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZero()) {
         e11 = et;
       }
 
@@ -185,8 +181,7 @@ public class FMBMStandardTrilinear extends FractureMechanicsBasedMaterials imple
         x = 0.0;
       }
       if (e11 > et && e11 < ep2) {
-        x = ((-1.0) / e0) * ((-ft) / (e11 * e11)
-            - (ft * (1 - alpha) * e11 - ft * (1 - alpha) * (e11 - ep1)) / (e11 * e11 * ep1 * (sp1 - 1)));
+        x = ((-1.0) / e0) * ((-ft) / (e11 * e11) - (ft * (1 - alpha) * e11 - ft * (1 - alpha) * (e11 - ep1)) / (e11 * e11 * ep1 * (sp1 - 1)));
       }
 
       if (e11 > ep2) {
@@ -199,7 +194,7 @@ public class FMBMStandardTrilinear extends FractureMechanicsBasedMaterials imple
     }
 
     if (e11 < 0.0) {
-      if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZERO()) {
+      if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZero()) {
         e11 = ec;
       }
 
@@ -246,7 +241,7 @@ public class FMBMStandardTrilinear extends FractureMechanicsBasedMaterials imple
     double x = 0.0;
 
     if (e11 > 0.0) {
-      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZERO()) {
+      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZero()) {
         e11 = et;
       }
 
@@ -262,12 +257,12 @@ public class FMBMStandardTrilinear extends FractureMechanicsBasedMaterials imple
       }
 
       if (e11 > eut) {
-        x = FractureMechanicsBasedMaterials.getZERO();
+        x = FractureMechanicsBasedMaterials.getZero();
       }
     }
 
     if (e11 < 0.0) {
-      if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZERO()) {
+      if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZero()) {
         e11 = ec;
       }
 
@@ -278,7 +273,7 @@ public class FMBMStandardTrilinear extends FractureMechanicsBasedMaterials imple
         x = ((-e2) * (-e11 - ec * (1.0 - (e0 / (-e2))))) / (-e11);
       }
       if (Math.abs(e11) > euc) {
-        x = FractureMechanicsBasedMaterials.getZERO();
+        x = FractureMechanicsBasedMaterials.getZero();
       }
 
     }
@@ -287,8 +282,8 @@ public class FMBMStandardTrilinear extends FractureMechanicsBasedMaterials imple
       x = e0;
     }
 
-    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZERO()) {
-      x = FractureMechanicsBasedMaterials.getZERO();
+    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZero()) {
+      x = FractureMechanicsBasedMaterials.getZero();
     }
 
     return x;
@@ -318,7 +313,7 @@ public class FMBMStandardTrilinear extends FractureMechanicsBasedMaterials imple
     double x = 0.0;
 
     if (e11 > 0.0) {
-      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZERO()) {
+      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZero()) {
         e11 = et;
       }
 
@@ -339,7 +334,7 @@ public class FMBMStandardTrilinear extends FractureMechanicsBasedMaterials imple
     }
 
     if (e11 < 0.0) {
-      if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZERO()) {
+      if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZero()) {
         e11 = ec;
       }
 
@@ -361,4 +356,5 @@ public class FMBMStandardTrilinear extends FractureMechanicsBasedMaterials imple
 
     return x;
   }
+
 }

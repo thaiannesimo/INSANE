@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMSODamageDeBorstFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSoDamageDeBorstFilter;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -45,7 +45,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since 26/05/2010
  */
-public class SlfoCmNonLocalSoDamageDeBorstFilter extends SLFOCMSODamageDeBorstFilter implements NonLocalApproach, Serializable {
+public class SlfoCmNonLocalSoDamageDeBorstFilter extends SlfoCmSoDamageDeBorstFilter implements NonLocalApproach, Serializable {
 
   private static final long serialVersionUID = 1L;
 

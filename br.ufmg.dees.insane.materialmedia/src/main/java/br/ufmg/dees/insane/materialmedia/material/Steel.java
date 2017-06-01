@@ -29,18 +29,17 @@ package br.ufmg.dees.insane.materialmedia.material;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.OnePointConstModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMPseudoRankine;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMSODamageDeBorstFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmPseudoRankine;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSoDamageDeBorstFilter;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 
 import java.util.ArrayList;
 
 /**
  * A class representing Steel Material.
- *
  * @author Jamile Fuina
  * @since 12/06/2008
  */
@@ -68,11 +67,9 @@ public abstract class Steel extends Material implements Damageable {
     if (a instanceof OnePointConstModel) {
       return true;
     }
-    if (a instanceof UCMSingleLoadingFunction) {
-      if (!(((UCMSingleLoadingFunction) a).getFilter() instanceof IsotropicConstitutiveModelFilter)
-          && !(((UCMSingleLoadingFunction) a).getFilter() instanceof ElastoPlasticConstitutiveModelFilter)
-          && !(((UCMSingleLoadingFunction) a).getFilter() instanceof SLFOCMPseudoRankine)
-          && !(((UCMSingleLoadingFunction) a).getFilter() instanceof SLFOCMSODamageDeBorstFilter)) {
+    if (a instanceof UcmSingleLoadingFunction) {
+      if (!(((UcmSingleLoadingFunction) a).getFilter() instanceof IsotropicConstitutiveModelFilter) && !(((UcmSingleLoadingFunction) a).getFilter() instanceof ElastoPlasticConstitutiveModelFilter)
+          && !(((UcmSingleLoadingFunction) a).getFilter() instanceof SlfoCmPseudoRankine) && !(((UcmSingleLoadingFunction) a).getFilter() instanceof SlfoCmSoDamageDeBorstFilter)) {
         return true;
       }
     }

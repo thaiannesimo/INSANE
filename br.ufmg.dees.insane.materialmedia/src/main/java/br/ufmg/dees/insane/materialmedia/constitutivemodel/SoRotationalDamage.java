@@ -30,8 +30,8 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.PlaneStrain;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMSODamageDeBorstFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SORotationalDamageFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSoDamageDeBorstFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SoRotationalDamageFilter;
 import br.ufmg.dees.insane.materialmedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
@@ -50,13 +50,13 @@ public class SoRotationalDamage extends ScalarDamageConstitutiveModel implements
 
   private static final long serialVersionUID = 1L;
 
-  private SORotationalDamageFilter filter;
+  private SoRotationalDamageFilter filter;
 
   /**
    * The default constructor.
    */
   public SoRotationalDamage() {
-    filter = new SORotationalDamageFilter();
+    filter = new SoRotationalDamageFilter();
   }
 
   @Override
@@ -120,7 +120,7 @@ public class SoRotationalDamage extends ScalarDamageConstitutiveModel implements
     IMatrix values = ievd.getD();
 
     IMatrix strainEigenvalues = new IMatrix(values);
-    cv.put(SLFOCMSODamageDeBorstFilter.STRAIN_EIGENVALUES, strainEigenvalues);
+    cv.put(SlfoCmSoDamageDeBorstFilter.STRAIN_EIGENVALUES, strainEigenvalues);
 
     IMatrix ev = new IMatrix(ievd.getV());
     ev.transpose();

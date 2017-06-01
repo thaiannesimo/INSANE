@@ -36,20 +36,20 @@ import br.ufmg.dees.insane.continuouspointmodel.TimoPoint;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MicromorphicElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmVolumetricDamageModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMDruckerPrager;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMDruckerPragerMixH;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMLemaitre;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMMaterialPointVonMises;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMMicropolarVonMises;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMMohrCoulomb;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMOttosen;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMRankine;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMTresca;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMVMisesMixHardening;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMVonMises;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCM_UnidimensionalPlasticity;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFMMLeukartRamm;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMSpaceFrameFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmDruckerPrager;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmDruckerPragerMixH;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmLemaitre;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmMaterialPointVonMises;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmMicropolarVonMises;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmMohrCoulomb;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmOttosen;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmRankine;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmTresca;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmUnidimensionalPlasticity;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmVMisesMixHardening;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmVonMises;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfmmLeukartRamm;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSpaceFrameFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.MlfiCmNonLocalVolumetricDamageModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.LeukartRammMaterial;
@@ -170,46 +170,46 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     this.getFilter().updateConstitutivesVariables(e, am, mat, cv, previous);
     IVector stress = null;
-    if (this.getFilter() instanceof SLFEPCMVonMises) {
+    if (this.getFilter() instanceof SlfepCmVonMises) {
       ((ElastoPlasticConstitutiveModelFilter) this.getFilter()).getReturnMappingAlgorithm().returnMappingAlgorithm(e, ((ElastoPlasticConstitutiveModelFilter) this.getFilter()), am, mat, cv, previous);
       Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
       stress = am.getActiveDualInternalVariablesVector(s.getTensor());
-    } else if (this.getFilter() instanceof SLFEPCMMicropolarVonMises) {
+    } else if (this.getFilter() instanceof SlfepCmMicropolarVonMises) {
       ((MicromorphicElastoPlasticConstitutiveModelFilter) this.getFilter()).returnMappingAlgorithm(e, am, mat, cv, previous);
       Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
       stress = am.getActiveDualInternalVariablesVector(s.getTensor());
-    } else if (this.getFilter() instanceof SLFEPCMLemaitre) {
-      ((SLFEPCMLemaitre) this.getFilter()).returnMapping(e, am, mat, cv, previous);
+    } else if (this.getFilter() instanceof SlfepCmLemaitre) {
+      ((SlfepCmLemaitre) this.getFilter()).returnMapping(e, am, mat, cv, previous);
       Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
       stress = am.getActiveDualInternalVariablesVector(s.getTensor());
     } else if (this.getFilter() instanceof MlfiCmVolumetricDamageModelFilter || this.getFilter() instanceof MlfiCmNonLocalVolumetricDamageModelFilter) {
       Tensor s = (Tensor) cv.get(MlfiCmVolumetricDamageModelFilter.STRESS_TENSOR);
       stress = am.getActiveDualInternalVariablesVector(s.getTensor());
-    } else if (this.getFilter() instanceof SLFEPCMTresca) {
+    } else if (this.getFilter() instanceof SlfepCmTresca) {
       ((ElastoPlasticConstitutiveModelFilter) this.getFilter()).getReturnMappingAlgorithm().returnMappingAlgorithm(e, ((ElastoPlasticConstitutiveModelFilter) this.getFilter()), am, mat, cv, previous);
       Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
       stress = am.getActiveDualInternalVariablesVector(s.getTensor());
-    } else if (this.getFilter() instanceof SLFEPCMVMisesMixHardening) {
+    } else if (this.getFilter() instanceof SlfepCmVMisesMixHardening) {
       ((ElastoPlasticConstitutiveModelFilter) this.getFilter()).getReturnMappingAlgorithm().returnMappingAlgorithm(e, ((ElastoPlasticConstitutiveModelFilter) this.getFilter()), am, mat, cv, previous);
       Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
       stress = am.getActiveDualInternalVariablesVector(s.getTensor());
-    } else if (this.getFilter() instanceof SLFEPCMDruckerPrager) {
+    } else if (this.getFilter() instanceof SlfepCmDruckerPrager) {
       ((ElastoPlasticConstitutiveModelFilter) this.getFilter()).getReturnMappingAlgorithm().returnMappingAlgorithm(e, ((ElastoPlasticConstitutiveModelFilter) this.getFilter()), am, mat, cv, previous);
       Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
       stress = am.getActiveDualInternalVariablesVector(s.getTensor());
-    } else if (this.getFilter() instanceof SLFEPCMDruckerPragerMixH) {
+    } else if (this.getFilter() instanceof SlfepCmDruckerPragerMixH) {
       ((ElastoPlasticConstitutiveModelFilter) this.getFilter()).getReturnMappingAlgorithm().returnMappingAlgorithm(e, ((ElastoPlasticConstitutiveModelFilter) this.getFilter()), am, mat, cv, previous);
       Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
       stress = am.getActiveDualInternalVariablesVector(s.getTensor());
-    } else if (this.getFilter() instanceof SLFEPCMMohrCoulomb) {
+    } else if (this.getFilter() instanceof SlfepCmMohrCoulomb) {
       ((ElastoPlasticConstitutiveModelFilter) this.getFilter()).getReturnMappingAlgorithm().returnMappingAlgorithm(e, ((ElastoPlasticConstitutiveModelFilter) this.getFilter()), am, mat, cv, previous);
       Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
       stress = am.getActiveDualInternalVariablesVector(s.getTensor());
-    } else if (this.getFilter() instanceof SLFEPCMRankine) {
+    } else if (this.getFilter() instanceof SlfepCmRankine) {
       ((ElastoPlasticConstitutiveModelFilter) this.getFilter()).getReturnMappingAlgorithm().returnMappingAlgorithm(e, ((ElastoPlasticConstitutiveModelFilter) this.getFilter()), am, mat, cv, previous);
       Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
       stress = am.getActiveDualInternalVariablesVector(s.getTensor());
-    } else if (this.getFilter() instanceof SLFEPCMOttosen) {
+    } else if (this.getFilter() instanceof SlfepCmOttosen) {
       ((ElastoPlasticConstitutiveModelFilter) this.getFilter()).getReturnMappingAlgorithm().returnMappingAlgorithm(e, ((ElastoPlasticConstitutiveModelFilter) this.getFilter()), am, mat, cv, previous);
       Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
       stress = am.getActiveDualInternalVariablesVector(s.getTensor());
@@ -223,25 +223,25 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
   @Override
   public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     IVector stress = null;
-    if (this.getFilter() instanceof SLFMMLeukartRamm) {
-      stress = (IVector) cv.get(SLFMMLeukartRamm.STRESS);
-    } else if (this.getFilter() instanceof SLFEPCMMaterialPointVonMises) {
+    if (this.getFilter() instanceof SlfmmLeukartRamm) {
+      stress = (IVector) cv.get(SlfmmLeukartRamm.STRESS);
+    } else if (this.getFilter() instanceof SlfepCmMaterialPointVonMises) {
       // ((SLFEPCMMaterialPointVonMises)
       // this.getFilter()).closestPointProjection(e, cpm, mat, cv, previous);
       Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
       stress = cpm.getActiveDualInternalVariablesVector(s.getTensor());
-    } else if (this.getFilter() instanceof SLFEPCM_UnidimensionalPlasticity) {
+    } else if (this.getFilter() instanceof SlfepCmUnidimensionalPlasticity) {
       // ((SLFEPCMMaterialPointVonMises)
       // this.getFilter()).closestPointProjection(e, cpm, mat, cv, previous);
       this.getFilter().updateConstitutivesVariables(e, cpm, mat, cv, previous);
-      Tensor s = (Tensor) cv.get(SLFEPCM_UnidimensionalPlasticity.STRESS);
+      Tensor s = (Tensor) cv.get(SlfepCmUnidimensionalPlasticity.STRESS);
       stress = cpm.getActiveDualInternalVariablesVector(s.getTensor());
-      cv.put(SLFEPCM_UnidimensionalPlasticity.STRESS, stress);
+      cv.put(SlfepCmUnidimensionalPlasticity.STRESS, stress);
     } else {
       this.getFilter().updateConstitutivesVariables(e, cpm, mat, cv, previous);
       IMatrix secantTensor = cpm.reduceToMatrix(this.getFilter().getSecantTensor(cpm, mat, cv));
       stress = secantTensor.mul(e);
-      cv.put(SLFOCMSpaceFrameFilter.STRESS, stress);
+      cv.put(SlfoCmSpaceFrameFilter.STRESS, stress);
     }
     return stress;
   }

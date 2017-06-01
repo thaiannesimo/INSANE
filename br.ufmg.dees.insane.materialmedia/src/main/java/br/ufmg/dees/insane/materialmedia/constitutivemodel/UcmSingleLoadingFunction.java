@@ -29,8 +29,8 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCM_UnidimensionalPlasticity;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMSpaceFrameFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmUnidimensionalPlasticity;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSpaceFrameFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -110,7 +110,7 @@ public class UcmSingleLoadingFunction extends UnifiedConstitutiveModel implement
     Tensor deltaL = new Tensor(delta.scale(hardSoft));
     tangentOperator = new Tensor(secantOperator.add2(deltaL));
     IMatrix r = cpm.reduceToMatrix(tangentOperator);
-    if (this.getFilter() instanceof SLFOCMSpaceFrameFilter || this.getFilter() instanceof SLFEPCM_UnidimensionalPlasticity) {
+    if (this.getFilter() instanceof SlfoCmSpaceFrameFilter || this.getFilter() instanceof SlfepCmUnidimensionalPlasticity) {
       IMatrix pointCoords = new IMatrix(3, 1);
       IPoint3d mpCoords = ((IPoint3d) cv.get(OnePointConstModel.COORDS));
       pointCoords.setElement(0, 0, mpCoords.getX());

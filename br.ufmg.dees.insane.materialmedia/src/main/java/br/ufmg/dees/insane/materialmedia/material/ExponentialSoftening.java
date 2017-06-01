@@ -37,7 +37,6 @@ import java.util.HashMap;
 
 /**
  * A class representing Damage Material.
- * 
  * @author Samuel Silva Penna
  * @since May 2009
  */
@@ -50,7 +49,7 @@ public class ExponentialSoftening extends Material implements Damageable, Serial
   /** The initial modulus of elasticity of this Material. */
   public static final String E0 = "E0";
 
-  /** The secante damage value. */
+  /** The secant damage value. */
   public static final String W1 = "W1";
 
   /** The tangent damage value. */
@@ -103,7 +102,6 @@ public class ExponentialSoftening extends Material implements Damageable, Serial
 
   /**
    * Constructs a Concrete bilinear Material and sets its keys.
-   * 
    * @param e0 e0
    * @param ni ni
    * @param ko ko
@@ -184,7 +182,6 @@ public class ExponentialSoftening extends Material implements Damageable, Serial
 
   /**
    * Return an specified secant material properties.
-   * 
    * @param eps equivalente strain.
    * @return an secant material properties
    */
@@ -215,7 +212,6 @@ public class ExponentialSoftening extends Material implements Damageable, Serial
 
   /**
    * Return an specified tangent material properties.
-   * 
    * @param eps equivalente strain.
    * @return an tangent material properties
    */
@@ -229,8 +225,7 @@ public class ExponentialSoftening extends Material implements Damageable, Serial
         w = 0.0;
       }
       if (eps > ko) {
-        w = (ko / Math.pow(eps, 2.0)) * (Math.exp(-((eps - ko) / (kf - ko))))
-            + ko * (1.0 / (kf - ko)) * (Math.exp(-((eps - ko) / (kf - ko))));
+        w = (ko / Math.pow(eps, 2.0)) * (Math.exp(-((eps - ko) / (kf - ko)))) + ko * (1.0 / (kf - ko)) * (Math.exp(-((eps - ko) / (kf - ko))));
       }
     }
 
@@ -245,6 +240,14 @@ public class ExponentialSoftening extends Material implements Damageable, Serial
     return w;
   }
 
+  /**
+   * getDamageS.
+   * @param eps eps
+   * @param aux aux
+   * @param kf kf
+   * @param ko ko
+   * @return w
+   */
   public double getDamageS(double eps, double aux, double kf, double ko) {
     double w = 0;
 
@@ -268,6 +271,14 @@ public class ExponentialSoftening extends Material implements Damageable, Serial
     return w;
   }
 
+  /**
+   * getDamageT.
+   * @param eps eps
+   * @param aux aux
+   * @param kf kf
+   * @param ko ko
+   * @return w
+   */
   public double getDamageT(double eps, double aux, double kf, double ko) {
     double w = 0;
 
@@ -276,8 +287,7 @@ public class ExponentialSoftening extends Material implements Damageable, Serial
         w = 0.0;
       }
       if (eps > ko) {
-        w = (ko / Math.pow(eps, 2.0)) * (Math.exp(-((eps - ko) / (kf - ko))))
-            + ko * (1.0 / (kf - ko)) * (Math.exp(-((eps - ko) / (kf - ko))));
+        w = (ko / Math.pow(eps, 2.0)) * (Math.exp(-((eps - ko) / (kf - ko)))) + ko * (1.0 / (kf - ko)) * (Math.exp(-((eps - ko) / (kf - ko))));
       }
     }
 
@@ -299,10 +309,9 @@ public class ExponentialSoftening extends Material implements Damageable, Serial
 
   /**
    * The method return the getZERO.
-   * 
    * @return the zERO
    */
-  public static double getZERO() {
+  public static double getZero() {
     return ZERO;
   }
 

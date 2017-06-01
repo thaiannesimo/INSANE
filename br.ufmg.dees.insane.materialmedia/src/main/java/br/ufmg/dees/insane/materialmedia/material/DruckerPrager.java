@@ -28,9 +28,9 @@ package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.VonMisesConstModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMDruckerPrager;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmDruckerPrager;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.util.ArrayList;
@@ -38,7 +38,6 @@ import java.util.HashMap;
 
 /**
  * A class representing Material's Drucker Prager.
- * 
  * @author Danilo Bento Oliveira
  * @since 25/03/2015
  * @version
@@ -62,10 +61,8 @@ public class DruckerPrager extends ElastoPlasticMaterial {
   }
 
   /**
-   * Constructs a Drucker-Prager Material and sets its type to "DruckerPrager",
-   * its elasticity modulus to elast, its poisson ratio to ni, its yielding
-   * stress to fy and its hardening modulus to hardening.
-   * 
+   * Constructs a Drucker-Prager Material and sets its type to "DruckerPrager", its elasticity modulus to elast, its
+   * poisson ratio to ni, its yielding stress to fy and its hardening modulus to hardening.
    * @param elast elast
    * @param hardening hardening
    * @param ni ni
@@ -73,8 +70,7 @@ public class DruckerPrager extends ElastoPlasticMaterial {
    * @param frictional frictional
    * @param dilatancy dilatancy
    */
-  public DruckerPrager(double elast, double hardening, double ni, double fy, double frictional, double dilatancy,
-      double aprox) {
+  public DruckerPrager(double elast, double hardening, double ni, double fy, double frictional, double dilatancy, double aprox) {
     this.setLabel("DruckerPrager");
     this.setMaterialValues(new HashMap<String, Double>(6));
     this.setMaterialValues(Material.ELASTICITY, elast);
@@ -87,11 +83,9 @@ public class DruckerPrager extends ElastoPlasticMaterial {
   }
 
   /**
-   * Constructs a Von Mises Material and sets its type to "DruckerPrager", its
-   * elasticity modulus to elast, its poisson ratio to ni, its yielding stress
-   * to fy Kinematic Hardening to mixed hardening and its hardening modulus to
+   * Constructs a Von Mises Material and sets its type to "DruckerPrager", its elasticity modulus to elast, its poisson
+   * ratio to ni, its yielding stress to fy Kinematic Hardening to mixed hardening and its hardening modulus to
    * hardening.
-   * 
    * @param elast elast
    * @param hardening hardening
    * @param kinematichardening kinematichardening
@@ -100,8 +94,7 @@ public class DruckerPrager extends ElastoPlasticMaterial {
    * @param frictional frictional
    * @param dilatancy dilatancy
    */
-  public DruckerPrager(double elast, double hardening, double kinematichardening, double ni, double fy,
-      double frictional, double dilatancy, double aprox) {
+  public DruckerPrager(double elast, double hardening, double kinematichardening, double ni, double fy, double frictional, double dilatancy, double aprox) {
     this.setLabel("DruckerPrager");
     this.setMaterialValues(new HashMap<String, Double>(8));
     this.setMaterialValues(Material.ELASTICITY, elast);
@@ -133,31 +126,27 @@ public class DruckerPrager extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt11.
    * @param e11 e11
    * @return pt11
    */
   private double getPt11(double e11) {
     double x = 0;
-    if (e11 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
+    if (e11 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue();
     }
-    if (e11 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()
-        & e11 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-            / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
+    if (e11 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()
+        & e11 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue();
     }
-    if (e11 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
+    if (e11 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue();
     }
     return x;
   }
 
   /**
-   * 
+   * getPt12.
    * @param e12 e12
    * @return pt12
    */
@@ -166,7 +155,7 @@ public class DruckerPrager extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt13.
    * @param e13 e13
    * @return pt13
    */
@@ -175,7 +164,7 @@ public class DruckerPrager extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt21.
    * @param e21 e21
    * @return pt21
    */
@@ -184,31 +173,27 @@ public class DruckerPrager extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt22.
    * @param e22 e22
    * @return pt22
    */
   private double getPt22(double e22) {
     double x = 0;
-    if (e22 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
+    if (e22 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue();
     }
-    if (e22 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()
-        & e22 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-            / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
+    if (e22 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()
+        & e22 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue();
     }
-    if (e22 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
+    if (e22 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue();
     }
     return x;
   }
 
   /**
-   * 
+   * getPt23.
    * @param e23 e23
    * @return pt23
    */
@@ -217,7 +202,7 @@ public class DruckerPrager extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt31.
    * @param e31 e31
    * @return pt31
    */
@@ -226,7 +211,7 @@ public class DruckerPrager extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt32.
    * @param e32 e32
    * @return pt32
    */
@@ -235,31 +220,27 @@ public class DruckerPrager extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt33.
    * @param e33 e33
    * @return pt33
    */
   private double getPt33(double e33) {
     double x = 0;
-    if (e33 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
+    if (e33 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue();
     }
-    if (e33 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()
-        & e33 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-            / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
+    if (e33 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()
+        & e33 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue();
     }
-    if (e33 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
+    if (e33 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue();
     }
     return x;
   }
 
   /**
-   * 
+   * getPt44.
    * @param e44 e44
    * @return pt44
    */
@@ -268,7 +249,7 @@ public class DruckerPrager extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt55.
    * @param e55 e55
    * @return pt55
    */
@@ -277,7 +258,7 @@ public class DruckerPrager extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt66.
    * @param e66 e66
    * @return pt66
    */
@@ -304,39 +285,29 @@ public class DruckerPrager extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPs11.
    * @param e11 e11
    * @return ps11
    */
   private double getPs11(double e11) {
     double x = 0;
-    if (e11 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
-      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-          + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
-              * (e11 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-                  / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()))))
-          / e11;
+    if (e11 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
+      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
+          * (e11 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue())))) / e11;
     }
-    if (e11 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()
-        & e11 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-            / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
+    if (e11 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()
+        & e11 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue();
     }
-    if (e11 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
-      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-          + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
-              * (-e11 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-                  / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()))))
-          / -e11;
+    if (e11 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
+      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
+          * (-e11 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue())))) / -e11;
     }
     return x;
   }
 
   /**
-   * 
+   * getPs12.
    * @param e12 e12
    * @return ps12
    */
@@ -345,7 +316,7 @@ public class DruckerPrager extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPs13.
    * @param e13 e13
    * @return ps13
    */
@@ -354,7 +325,7 @@ public class DruckerPrager extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPs21.
    * @param e21 e21
    * @return ps21
    */
@@ -363,39 +334,29 @@ public class DruckerPrager extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPs22.
    * @param e22 e22
    * @return ps22
    */
   private double getPs22(double e22) {
     double x = 0;
-    if (e22 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
-      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-          + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
-              * (e22 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-                  / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()))))
-          / e22;
+    if (e22 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
+      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
+          * (e22 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue())))) / e22;
     }
-    if (e22 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()
-        & e22 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-            / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
+    if (e22 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()
+        & e22 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue();
     }
-    if (e22 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
-      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-          + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
-              * (e22 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-                  / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()))))
-          / e22;
+    if (e22 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
+      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
+          * (e22 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue())))) / e22;
     }
     return x;
   }
 
   /**
-   * 
+   * getPs23.
    * @param e23 e23
    * @return ps23
    */
@@ -404,7 +365,7 @@ public class DruckerPrager extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPs31.
    * @param e31 e31
    * @return ps31
    */
@@ -413,7 +374,7 @@ public class DruckerPrager extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPs32.
    * @param e32 e32
    * @return ps32
    */
@@ -422,33 +383,23 @@ public class DruckerPrager extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPs33.
    * @param e33 e33
    * @return ps33
    */
   private double getPs33(double e33) {
     double x = 0;
-    if (e33 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
-      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-          + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
-              * (e33 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-                  / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()))))
-          / e33;
+    if (e33 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
+      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
+          * (e33 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue())))) / e33;
     }
-    if (e33 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()
-        & e33 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-            / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
+    if (e33 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()
+        & e33 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue();
     }
-    if (e33 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
-      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-          + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
-              * (e33 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-                  / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()))))
-          / e33;
+    if (e33 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue()) {
+      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
+          * (e33 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(DruckerPrager.ELASTICITY).doubleValue())))) / e33;
     }
     return x;
   }
@@ -465,8 +416,8 @@ public class DruckerPrager extends ElastoPlasticMaterial {
   public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
     if (a instanceof VonMisesConstModel) {
       return true;
-    } else if (a instanceof UCMSingleLoadingFunction) {
-      if (((UCMSingleLoadingFunction) a).getFilter() instanceof SLFEPCMDruckerPrager) {
+    } else if (a instanceof UcmSingleLoadingFunction) {
+      if (((UcmSingleLoadingFunction) a).getFilter() instanceof SlfepCmDruckerPrager) {
         return true;
       }
     }
@@ -474,7 +425,8 @@ public class DruckerPrager extends ElastoPlasticMaterial {
   }
 
   @Override
-  public double getBulkModulus() { // Bulk Modulus - M�dulo Volum�trico
+  public double getBulkModulus() { // Bulk Modulus - Módulo Volumétrico
     return 0;
   }
+
 }

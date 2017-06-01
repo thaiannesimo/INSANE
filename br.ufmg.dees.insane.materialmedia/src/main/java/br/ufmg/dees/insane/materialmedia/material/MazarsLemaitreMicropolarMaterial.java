@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMMicropolarMazarsLemaitre;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarMazarsLemaitre;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -40,22 +40,18 @@ import java.util.HashMap;
 
 /**
  * A class representing a Mazars-Lemaitre model for a micro-polar material.
- * 
  * @author Lapo Gori
  * @since march 2015
- *
  */
-public class MazarsLemaitreMicropolarMaterial extends Material
-    implements MicromorphicMaterial, Damageable, Serializable {
+public class MazarsLemaitreMicropolarMaterial extends Material implements MicromorphicMaterial, Damageable, Serializable {
 
   private static final long serialVersionUID = 1L;
 
   private InelasticLaw damageLaw;
 
   /**
-   * Constructs a micro-polar Mazars-Lemaitre material, defines its label to
-   * <tt>MazarsLemaitreMicropolarMaterial</tt> and initializes an empty map of
-   * material values.
+   * Constructs a micro-polar Mazars-Lemaitre material, defines its label to <tt>MazarsLemaitreMicropolarMaterial</tt>
+   * and initializes an empty map of material values.
    */
   public MazarsLemaitreMicropolarMaterial() {
 
@@ -65,21 +61,16 @@ public class MazarsLemaitreMicropolarMaterial extends Material
   }
 
   /**
-   * Constructs a micro-polar Mazars-Lemaitre material, defines its label to
-   * <tt>MazarsLemaitreMicropolarMaterial</tt> and initializes the map of
-   * material values with the informed values.
-   * 
+   * Constructs a micro-polar Mazars-Lemaitre material, defines its label to <tt>MazarsLemaitreMicropolarMaterial</tt>
+   * and initializes the map of material values with the informed values.
    * @param elasticity the elasticity coefficient
    * @param poisson the Poisson's modulus
    * @param bendingLength the bending length
    * @param torsionLength the torsion length
-   * @param alpha the proportionality coefficient among strain and stress
-   *          antisymmetric tensors
-   * @param eta the proportionality coefficient among strain and couple-stress
-   *          antisymmetric tensors
+   * @param alpha the proportionality coefficient among strain and stress antisymmetric tensors
+   * @param eta the proportionality coefficient among strain and couple-stress antisymmetric tensors
    */
-  public MazarsLemaitreMicropolarMaterial(double elasticity, double poisson, double bendingLength, double torsionLength,
-      double alpha, double eta) {
+  public MazarsLemaitreMicropolarMaterial(double elasticity, double poisson, double bendingLength, double torsionLength, double alpha, double eta) {
 
     this.setLabel("MazarsLemaitreMicropolarMaterial");
     this.setMaterialValues(new HashMap<String, Double>(6));
@@ -93,15 +84,12 @@ public class MazarsLemaitreMicropolarMaterial extends Material
   }
 
   /**
-   * Constructs a micro-polar Mazars-Lemaitre material, defines its label to
-   * <tt>MazarsLemaitreMicropolarMaterial</tt> and initializes the map of
-   * material values with the informed values.
-   * 
+   * Constructs a micro-polar Mazars-Lemaitre material, defines its label to <tt>MazarsLemaitreMicropolarMaterial</tt>
+   * and initializes the map of material values with the informed values.
    * @param elasticity the elasticity coefficient
    * @param poisson the Poisson's modulus
    * @param bendingLength the bending length
-   * @param alpha the proportionality coefficient among strain and stress
-   *          antisymmetric tensors
+   * @param alpha the proportionality coefficient among strain and stress antisymmetric tensors
    */
   public MazarsLemaitreMicropolarMaterial(double elasticity, double poisson, double bendingLength, double alpha) {
 
@@ -118,10 +106,8 @@ public class MazarsLemaitreMicropolarMaterial extends Material
   public IMatrix getPs() {
 
     /*
-     * Returns the 6 x 6 matrix of material values
-     * 
-     * | E v v Lt eta eta | | v E v eta Lt eta | | v v E eta eta Lf | | Lf alpha
-     * alpha G 0 0 | | alpha Lf alpha 0 G 0 | | alpha alpha Lf 0 0 G |
+     * Returns the 6 x 6 matrix of material values | E v v Lt eta eta | | v E v eta Lt eta | | v v E eta eta Lf | | Lf
+     * alpha alpha G 0 0 | | alpha Lf alpha 0 G 0 | | alpha alpha Lf 0 0 G |
      */
 
     double elasticity = 0.0;
@@ -204,6 +190,16 @@ public class MazarsLemaitreMicropolarMaterial extends Material
   }
 
   @Override
+  public IMatrix getPs(IMatrix e) {
+    return this.getPs();
+  }
+
+  protected double getPs(double e11) {
+    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    return e0;
+  }
+
+  @Override
   public IMatrix getPt() {
     return this.getPs();
   }
@@ -213,23 +209,12 @@ public class MazarsLemaitreMicropolarMaterial extends Material
     return this.getPt();
   }
 
-  @Override
-  public IMatrix getPs(IMatrix e) {
-    return this.getPs();
-  }
-
   protected double getPt(double e11) {
     return 0.0;
   }
 
-  protected double getPs(double e11) {
-    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-    return e0;
-  }
-
   /**
    * Return the Secant Damage.
-   * 
    * @param eps strain.
    * @return damage
    */
@@ -239,7 +224,6 @@ public class MazarsLemaitreMicropolarMaterial extends Material
 
   /**
    * Return the Tangent Damage.
-   * 
    * @param eps strain.
    * @return damage
    */
@@ -249,7 +233,6 @@ public class MazarsLemaitreMicropolarMaterial extends Material
 
   /**
    * Return the DamageLaw.
-   * 
    * @return the damageLaw the DamageLaw.
    */
   public InelasticLaw getDamageLaw() {
@@ -258,37 +241,22 @@ public class MazarsLemaitreMicropolarMaterial extends Material
 
   /**
    * Set the DamageLaw to damageLaw.
-   * 
    * @param damageLaw the damageLaw to set
    */
   public void setDamageLaw(InelasticLaw damageLaw) {
     this.damageLaw = damageLaw;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.Material#getConstitutiveModels()
-   * @return list.
-   */
+  @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.Material#isCombinable(br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel,
-   *      br.ufmg.dees.insane.analysismodel.AnalysisModel)
-   * @param constModel const model
-   * @param am am.
-   * @return true or false
-   */
   @Override
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-    if (constModel instanceof UCMSingleLoadingFunction) {
-      if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFICMMicropolarMazarsLemaitre) {
+    if (constModel instanceof UcmSingleLoadingFunction) {
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmMicropolarMazarsLemaitre) {
         return true;
       }
     }

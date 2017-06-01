@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.predefinedmodels.selectors;
 
 import br.ufmg.dees.insane.materialmedia.material.ElastoPlasticMaterial;
-import br.ufmg.dees.insane.materialmedia.material.FMBMCarreiraIngraffea;
+import br.ufmg.dees.insane.materialmedia.material.FmbmCarreiraIngraffea;
 import br.ufmg.dees.insane.materialmedia.material.JuMaterial;
 import br.ufmg.dees.insane.materialmedia.material.LemaitreChabocheMaterial;
 import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
@@ -93,7 +93,7 @@ public class MaterialSelector {
       }
 
       if (Solver.getMaterial().equals(M_CARREIRA_CHU_BOONE_INGRAFFEA)) {
-        model.add(new FMBMCarreiraIngraffea());
+        model.add(new FmbmCarreiraIngraffea());
         return;
       }
 
@@ -289,14 +289,14 @@ public class MaterialSelector {
 
     model.getMaterialsList().get(pos).setMaterialValues(Material.ELASTICITY, de);
     model.getMaterialsList().get(pos).setMaterialValues(Material.POISSON, dnu);
-    model.getMaterialsList().get(pos).setMaterialValues(FMBMCarreiraIngraffea.E0, de);
-    model.getMaterialsList().get(pos).setMaterialValues(FMBMCarreiraIngraffea.GF, params[0]);
-    model.getMaterialsList().get(pos).setMaterialValues(FMBMCarreiraIngraffea.H, params[1]);
-    model.getMaterialsList().get(pos).setMaterialValues(FMBMCarreiraIngraffea.BTH, params[2]);
-    model.getMaterialsList().get(pos).setMaterialValues(FMBMCarreiraIngraffea.F_C, params[3]);
-    model.getMaterialsList().get(pos).setMaterialValues(FMBMCarreiraIngraffea.F_T, params[4]);
-    model.getMaterialsList().get(pos).setMaterialValues(FMBMCarreiraIngraffea.E_T, params[5]);
-    model.getMaterialsList().get(pos).setMaterialValues(FMBMCarreiraIngraffea.E_C, params[6]);
+    model.getMaterialsList().get(pos).setMaterialValues(FmbmCarreiraIngraffea.E0, de);
+    model.getMaterialsList().get(pos).setMaterialValues(FmbmCarreiraIngraffea.GF, params[0]);
+    model.getMaterialsList().get(pos).setMaterialValues(FmbmCarreiraIngraffea.H, params[1]);
+    model.getMaterialsList().get(pos).setMaterialValues(FmbmCarreiraIngraffea.BTH, params[2]);
+    model.getMaterialsList().get(pos).setMaterialValues(FmbmCarreiraIngraffea.F_C, params[3]);
+    model.getMaterialsList().get(pos).setMaterialValues(FmbmCarreiraIngraffea.F_T, params[4]);
+    model.getMaterialsList().get(pos).setMaterialValues(FmbmCarreiraIngraffea.E_T, params[5]);
+    model.getMaterialsList().get(pos).setMaterialValues(FmbmCarreiraIngraffea.E_C, params[6]);
 
   }
 

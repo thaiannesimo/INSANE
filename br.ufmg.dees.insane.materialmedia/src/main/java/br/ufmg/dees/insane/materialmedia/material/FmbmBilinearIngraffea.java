@@ -30,28 +30,24 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing Concrete with Ingraffea tension law and Bilinear
- * compression law.
- * 
+ * A class representing Concrete with Ingraffea tension law and Bilinear compression law.
  * @author Samuel Silva Penna
  * @since 12/06/2008
  */
-public class FMBMBilinearIngraffea extends FractureMechanicsBasedMaterials implements Serializable {
+public class FmbmBilinearIngraffea extends FractureMechanicsBasedMaterials implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
   /**
-   * Constructs a Concrete bilinear Material in compression and Ingraffea
-   * material in tension.
+   * Constructs a Concrete bilinear Material in compression and Ingraffea material in tension.
    */
-  public FMBMBilinearIngraffea() {
+  public FmbmBilinearIngraffea() {
     this.setLabel("FMBMBilinearIngraffea");
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
   }
 
   /**
    * The Constructor method for this class.
-   * 
    * @param e0 e0
    * @param ni ni
    * @param e2 e2
@@ -61,7 +57,7 @@ public class FMBMBilinearIngraffea extends FractureMechanicsBasedMaterials imple
    * @param gf gf
    * @param bth bth
    */
-  public FMBMBilinearIngraffea(double e0, double ni, double e2, double fc, double ft, double h, double gf, double bth) {
+  public FmbmBilinearIngraffea(double e0, double ni, double e2, double fc, double ft, double h, double gf, double bth) {
     this.setLabel("FMBMBilinearIngraffea");
     this.setMaterialValues(new HashMap<String, Double>(8));
     this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
@@ -93,7 +89,7 @@ public class FMBMBilinearIngraffea extends FractureMechanicsBasedMaterials imple
     // Ingraffea
     if (e11 > 0.0) {
 
-      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZERO()) {
+      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZero()) {
         e11 = et;
       }
 
@@ -107,7 +103,7 @@ public class FMBMBilinearIngraffea extends FractureMechanicsBasedMaterials imple
 
     if (e11 <= 0) {
 
-      if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZERO()) {
+      if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZero()) {
         e11 = ec;
       }
 
@@ -119,12 +115,12 @@ public class FMBMBilinearIngraffea extends FractureMechanicsBasedMaterials imple
       }
 
       if (Math.abs(e11) > euc) {
-        x = FractureMechanicsBasedMaterials.getZERO();
+        x = FractureMechanicsBasedMaterials.getZero();
       }
     }
 
-    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZERO()) {
-      x = FractureMechanicsBasedMaterials.getZERO();
+    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZero()) {
+      x = FractureMechanicsBasedMaterials.getZero();
     }
 
     return x;
@@ -149,7 +145,7 @@ public class FMBMBilinearIngraffea extends FractureMechanicsBasedMaterials imple
     // Ingrafea
     if (e11 > 0.0) {
 
-      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZERO()) {
+      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZero()) {
         e11 = et;
       }
 
@@ -163,7 +159,7 @@ public class FMBMBilinearIngraffea extends FractureMechanicsBasedMaterials imple
 
     // Bilinear
     if (e11 < 0.0) {
-      if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZERO()) {
+      if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZero()) {
         e11 = ec;
       }
       if (Math.abs(e11) < ec) {
@@ -218,12 +214,12 @@ public class FMBMBilinearIngraffea extends FractureMechanicsBasedMaterials imple
         x = ((-e2) * (-e11 - ec * (1.0 - (e0 / (-e2))))) / (-e11);
       }
       if (Math.abs(e11) > euc) {
-        x = FractureMechanicsBasedMaterials.getZERO();
+        x = FractureMechanicsBasedMaterials.getZero();
       }
     }
 
-    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZERO()) {
-      x = FractureMechanicsBasedMaterials.getZERO();
+    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZero()) {
+      x = FractureMechanicsBasedMaterials.getZero();
     }
 
     return x;
@@ -256,7 +252,7 @@ public class FMBMBilinearIngraffea extends FractureMechanicsBasedMaterials imple
 
     // compression law Bilinear
     if (e11 < 0.0) {
-      if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZERO()) {
+      if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZero()) {
         e11 = ec;
       }
       if (Math.abs(e11) < ec) {
@@ -276,4 +272,5 @@ public class FMBMBilinearIngraffea extends FractureMechanicsBasedMaterials imple
 
     return x;
   }
+
 }

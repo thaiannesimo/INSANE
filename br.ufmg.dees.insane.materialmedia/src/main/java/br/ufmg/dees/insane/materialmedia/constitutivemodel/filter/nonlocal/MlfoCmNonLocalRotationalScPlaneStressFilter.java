@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMRotationalSCPlaneStressFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScPlaneStressFilter;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
@@ -47,7 +47,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since 23/06/2010
  */
-public class MlfoCmNonLocalRotationalScPlaneStressFilter extends MLFOCMRotationalSCPlaneStressFilter implements Serializable, NonLocalApproach {
+public class MlfoCmNonLocalRotationalScPlaneStressFilter extends MlfoCmRotationalScPlaneStressFilter implements Serializable, NonLocalApproach {
 
   private static final long serialVersionUID = 1L;
 
@@ -62,13 +62,13 @@ public class MlfoCmNonLocalRotationalScPlaneStressFilter extends MLFOCMRotationa
 
     Tensor strainEigenvalues = new Tensor(2);
     strainEigenvalues.setTensor(values);
-    cv.put(MLFOCMRotationalSCPlaneStressFilter.STRAIN_EIGENVALUES, strainEigenvalues);
+    cv.put(MlfoCmRotationalScPlaneStressFilter.STRAIN_EIGENVALUES, strainEigenvalues);
 
     IMatrix eigenvectors = new IMatrix(3, 3);
     eigenvectors = new IMatrix(ievd.getV());
     eigenvectors.transpose();
     IMatrix transMatrix = am.getStrainTransformationMatrix(eigenvectors);
-    cv.put(MLFOCMRotationalSCPlaneStressFilter.TRANSFORMATION_MATRIX, transMatrix);
+    cv.put(MlfoCmRotationalScPlaneStressFilter.TRANSFORMATION_MATRIX, transMatrix);
   }
 
   @Override
@@ -89,7 +89,7 @@ public class MlfoCmNonLocalRotationalScPlaneStressFilter extends MLFOCMRotationa
       Degeneration dg = degenerations.get(i);
       points.add(i, dg.getRepresentation().getCartesianCoords());
 
-      Tensor aux = ((Tensor) dg.getRepresentation().getConstitutiveVariables(MLFOCMRotationalSCPlaneStressFilter.STRAIN_EIGENVALUES));
+      Tensor aux = ((Tensor) dg.getRepresentation().getConstitutiveVariables(MlfoCmRotationalScPlaneStressFilter.STRAIN_EIGENVALUES));
       double ev1 = aux.getElement(0, 0);
       double ev2 = aux.getElement(1, 1);
 
@@ -118,7 +118,7 @@ public class MlfoCmNonLocalRotationalScPlaneStressFilter extends MLFOCMRotationa
     Tensor evl = new Tensor(2);
     evl.setValue(1, 1, nonLocalValues.getElement(0));
     evl.setValue(2, 2, nonLocalValues.getElement(1));
-    cv.put(MLFOCMRotationalSCPlaneStressFilter.STRAIN_EIGENVALUES, evl);
+    cv.put(MlfoCmRotationalScPlaneStressFilter.STRAIN_EIGENVALUES, evl);
 
     // SpatialAverage nlocal2 = new SpatialAverage();
     // nlocal2.setPoints(points);

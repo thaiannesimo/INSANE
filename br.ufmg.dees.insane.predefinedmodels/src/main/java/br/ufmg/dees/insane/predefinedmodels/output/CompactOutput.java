@@ -27,8 +27,8 @@
 package br.ufmg.dees.insane.predefinedmodels.output;
 
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMVonMises;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmVonMises;
 import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsda;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -111,10 +111,10 @@ public class CompactOutput {
           out.write(printPreviousVariable(model, Degeneration.IVAR, Solver.getWrite()));
           out.write(printPreviousVariable(model, Degeneration.DIVAR, Solver.getWrite()));
 
-          if (model.getConstitutiveModelsList().get(0) instanceof UCMSingleLoadingFunction) {
-            if (((UCMSingleLoadingFunction) model.getConstitutiveModelsList().get(0))
-                .getFilter() instanceof SLFEPCMVonMises) {
-              out.write(printPreviousVariable(model, SLFEPCMVonMises.PLASTIC_STRAIN, Solver.getWrite()));
+          if (model.getConstitutiveModelsList().get(0) instanceof UcmSingleLoadingFunction) {
+            if (((UcmSingleLoadingFunction) model.getConstitutiveModelsList().get(0))
+                .getFilter() instanceof SlfepCmVonMises) {
+              out.write(printPreviousVariable(model, SlfepCmVonMises.PLASTIC_STRAIN, Solver.getWrite()));
             }
           }
 

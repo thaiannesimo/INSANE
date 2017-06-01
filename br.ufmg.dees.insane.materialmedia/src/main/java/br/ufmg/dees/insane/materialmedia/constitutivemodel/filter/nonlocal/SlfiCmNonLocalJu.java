@@ -27,8 +27,8 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMJu;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMSimoJu;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmJu;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSimoJu;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -47,7 +47,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since 12/05/2010
  */
-public class SlfiCmNonLocalJu extends SLFICMJu implements NonLocalApproach, Serializable {
+public class SlfiCmNonLocalJu extends SlfiCmJu implements NonLocalApproach, Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -62,7 +62,7 @@ public class SlfiCmNonLocalJu extends SLFICMJu implements NonLocalApproach, Seri
     Tensor strainTensor = new Tensor(2);
     strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
     double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
-    cv.put(SLFICMJu.EQUIVALENT_STRAIN, eqvs);
+    cv.put(SlfiCmJu.EQUIVALENT_STRAIN, eqvs);
   }
 
   @Override
@@ -70,13 +70,13 @@ public class SlfiCmNonLocalJu extends SLFICMJu implements NonLocalApproach, Seri
       HashMap<Object, Object> previous) throws Exception {
     this.updateNonLocalVariables(e, am, mat, cv, previous);
 
-    double eqvStrain = (Double) cv.get(SLFICMJu.EQUIVALENT_STRAIN);
-    double preMaxStrain = (Double) previous.get(SLFICMJu.KAPPA);
+    double eqvStrain = (Double) cv.get(SlfiCmJu.EQUIVALENT_STRAIN);
+    double preMaxStrain = (Double) previous.get(SlfiCmJu.KAPPA);
     double curEqvs = eqvStrain;
     if (preMaxStrain <= curEqvs) {
-      cv.put(SLFICMJu.KAPPA, curEqvs);
+      cv.put(SlfiCmJu.KAPPA, curEqvs);
     } else {
-      cv.put(SLFICMJu.KAPPA, preMaxStrain);
+      cv.put(SlfiCmJu.KAPPA, preMaxStrain);
     }
     this.unLoadLaw(e, am, mat, cv, previous);
   }
@@ -93,7 +93,7 @@ public class SlfiCmNonLocalJu extends SLFICMJu implements NonLocalApproach, Seri
       Degeneration dg = degenerations.get(i);
       points.add(i, dg.getRepresentation().getCartesianCoords());
 
-      double eqvStrain = (Double) dg.getRepresentation().getConstitutiveVariables(SLFICMSimoJu.EQUIVALENT_STRAIN);
+      double eqvStrain = (Double) dg.getRepresentation().getConstitutiveVariables(SlfiCmSimoJu.EQUIVALENT_STRAIN);
 
       double[] vec = new double[1];
       vec[0] = eqvStrain;
@@ -112,7 +112,7 @@ public class SlfiCmNonLocalJu extends SLFICMJu implements NonLocalApproach, Seri
     nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
     nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
     IVector nonLocalValues = nlocal.getSpatialAverageVector();
-    cv.put(SLFICMSimoJu.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
+    cv.put(SlfiCmSimoJu.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
   }
 
 }

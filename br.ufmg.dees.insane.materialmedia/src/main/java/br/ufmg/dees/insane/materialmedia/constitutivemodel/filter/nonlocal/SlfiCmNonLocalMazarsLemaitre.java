@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMMazarsLemaitre;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsLemaitre;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -45,7 +45,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since 23/04/2015
  */
-public class SlfiCmNonLocalMazarsLemaitre extends SLFICMMazarsLemaitre implements Serializable, NonLocalApproach {
+public class SlfiCmNonLocalMazarsLemaitre extends SlfiCmMazarsLemaitre implements Serializable, NonLocalApproach {
 
   private static final long serialVersionUID = 1L;
 
@@ -62,7 +62,7 @@ public class SlfiCmNonLocalMazarsLemaitre extends SLFICMMazarsLemaitre implement
     strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
 
     double eqvs = this.getEquivalentStrain(strainTensor);
-    cv.put(SLFICMMazarsLemaitre.EQUIVALENT_STRAIN, eqvs);
+    cv.put(SlfiCmMazarsLemaitre.EQUIVALENT_STRAIN, eqvs);
   }
 
   @Override

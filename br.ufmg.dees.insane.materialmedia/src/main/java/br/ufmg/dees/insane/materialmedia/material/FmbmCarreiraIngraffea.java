@@ -32,28 +32,24 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing Concrete with Ingrafea tension law and Carreira
- * compression law.
- * 
+ * A class representing Concrete with Ingrafea tension law and Carreira compression law.
  * @author Samuel Silva Penna
  * @since 12/06/2008
  */
-public class FMBMCarreiraIngraffea extends FractureMechanicsBasedMaterials implements Serializable, Documentable {
+public class FmbmCarreiraIngraffea extends FractureMechanicsBasedMaterials implements Serializable, Documentable {
 
   private static final long serialVersionUID = 1L;
 
   /**
-   * Constructs a Concrete Carreira Material in compression and Ingraffea
-   * Material in tension.
+   * Constructs a Concrete Carreira Material in compression and Ingraffea Material in tension.
    */
-  public FMBMCarreiraIngraffea() {
+  public FmbmCarreiraIngraffea() {
     this.setLabel("FMBMCarreiraIngraffea");
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
   }
 
   /**
    * The Constructor method for this class.
-   * 
    * @param e0 e0
    * @param ni ni
    * @param lc lc
@@ -63,8 +59,7 @@ public class FMBMCarreiraIngraffea extends FractureMechanicsBasedMaterials imple
    * @param ec ec
    * @param bth bth
    */
-  public FMBMCarreiraIngraffea(double e0, double ni, double lc, double gf, double fc, double ft, double ec,
-      double bth) {
+  public FmbmCarreiraIngraffea(double e0, double ni, double lc, double gf, double fc, double ft, double ec, double bth) {
     this.setLabel("FMBMCarreiraIngraffea");
     this.setMaterialValues(new HashMap<String, Double>(8));
     this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
@@ -100,7 +95,7 @@ public class FMBMCarreiraIngraffea extends FractureMechanicsBasedMaterials imple
     // Ingrafea
     if (e11 > 0.0) {
 
-      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZERO()) {
+      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZero()) {
         e11 = et;
       }
 
@@ -114,16 +109,15 @@ public class FMBMCarreiraIngraffea extends FractureMechanicsBasedMaterials imple
 
     // Carreira
     if (e11 < 0) {
-      x = (fc * kc / ec) * (((-kc * Math.pow((-e11 / ec), kc)) / Math.pow((kc - 1.0 + Math.pow((-e11 / ec), kc)), 2.0))
-          + 1.0 / (kc - 1.0 + Math.pow((-e11 / ec), kc)));
+      x = (fc * kc / ec) * (((-kc * Math.pow((-e11 / ec), kc)) / Math.pow((kc - 1.0 + Math.pow((-e11 / ec), kc)), 2.0)) + 1.0 / (kc - 1.0 + Math.pow((-e11 / ec), kc)));
     }
 
-    if (Math.abs(e11) < FractureMechanicsBasedMaterials.getZERO()) {
+    if (Math.abs(e11) < FractureMechanicsBasedMaterials.getZero()) {
       x = e0;
     }
 
-    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZERO()) {
-      x = FractureMechanicsBasedMaterials.getZERO();
+    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZero()) {
+      x = FractureMechanicsBasedMaterials.getZero();
     }
 
     return x;
@@ -152,7 +146,7 @@ public class FMBMCarreiraIngraffea extends FractureMechanicsBasedMaterials imple
     // Ingrafea
     if (e11 > 0.0) {
 
-      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZERO()) {
+      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZero()) {
         e11 = et;
       }
 
@@ -166,16 +160,15 @@ public class FMBMCarreiraIngraffea extends FractureMechanicsBasedMaterials imple
 
     // Carreira
     if (e11 < 0) {
-      x = (fc * (kc * kc) * Math.pow(((-e11) / ec), kc - 1.0))
-          / (e0 * (ec * ec) * Math.pow(kc - 1.0 + Math.pow((-e11) / ec, kc), 2));
+      x = (fc * (kc * kc) * Math.pow(((-e11) / ec), kc - 1.0)) / (e0 * (ec * ec) * Math.pow(kc - 1.0 + Math.pow((-e11) / ec, kc), 2));
     }
 
-    if (Math.abs(e11) < FractureMechanicsBasedMaterials.getZERO()) {
+    if (Math.abs(e11) < FractureMechanicsBasedMaterials.getZero()) {
       x = 0.0;
     }
 
-    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZERO()) {
-      x = FractureMechanicsBasedMaterials.getZERO();
+    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZero()) {
+      x = FractureMechanicsBasedMaterials.getZero();
     }
 
     return x;
@@ -215,12 +208,12 @@ public class FMBMCarreiraIngraffea extends FractureMechanicsBasedMaterials imple
       x = ((fc * kc * (-e11 / ec)) / (kc - 1.0 + Math.pow((-e11 / ec), kc))) / -e11;
     }
 
-    if (Math.abs(e11) < FractureMechanicsBasedMaterials.getZERO()) {
+    if (Math.abs(e11) < FractureMechanicsBasedMaterials.getZero()) {
       x = e0;
     }
 
-    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZERO()) {
-      x = FractureMechanicsBasedMaterials.getZERO();
+    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZero()) {
+      x = FractureMechanicsBasedMaterials.getZero();
     }
 
     return x;
@@ -261,12 +254,12 @@ public class FMBMCarreiraIngraffea extends FractureMechanicsBasedMaterials imple
       x = 1.0 - (1.0 / (e0 * (-e11))) * ((fc * kc * ((-e11) / (ec))) / (kc - 1.0 + Math.pow((-e11) / ec, kc)));
     }
 
-    if (Math.abs(e11) < FractureMechanicsBasedMaterials.getZERO()) {
+    if (Math.abs(e11) < FractureMechanicsBasedMaterials.getZero()) {
       x = 0.0;
     }
 
-    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZERO()) {
-      x = FractureMechanicsBasedMaterials.getZERO();
+    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZero()) {
+      x = FractureMechanicsBasedMaterials.getZero();
     }
 
     return x;

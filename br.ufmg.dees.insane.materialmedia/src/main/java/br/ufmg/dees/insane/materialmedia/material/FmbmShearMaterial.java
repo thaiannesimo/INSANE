@@ -31,28 +31,26 @@ import java.util.HashMap;
 
 /**
  * A class representing FMBMCarreira.
- * 
  * @author Samuel silva Penna
  * @since 21/11/2012
  */
-public class FMBMShearMaterial extends FractureMechanicsBasedMaterials implements Serializable {
+public class FmbmShearMaterial extends FractureMechanicsBasedMaterials implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
   /**
    * Constructs a FMBM Carreira Material. and its shear factor to 1.
    */
-  public FMBMShearMaterial() {
+  public FmbmShearMaterial() {
     this.setLabel("FMBMShearMaterial");
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
   }
 
   /**
    * The Constructor method for this class.
-   * 
    * @param e0 e0
    * @param ni ni
-   * @param d0II d0II
+   * @param d02 d0II
    * @param tu tu
    * @param gfs gfs
    * @param lc lc
@@ -60,13 +58,12 @@ public class FMBMShearMaterial extends FractureMechanicsBasedMaterials implement
    * @param fc fc
    * @param ft ft
    */
-  public FMBMShearMaterial(double e0, double ni, double d0II, double tu, double gfs, double lc, double bth, double fc,
-      double ft) {
+  public FmbmShearMaterial(double e0, double ni, double d02, double tu, double gfs, double lc, double bth, double fc, double ft) {
     this.setLabel("FMBMShearMaterial");
     this.setMaterialValues(new HashMap<String, Double>(9));
     this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
     this.setMaterialValues(Material.POISSON, ni);
-    this.setMaterialValues(FractureMechanicsBasedMaterials.D_0_II, d0II);
+    this.setMaterialValues(FractureMechanicsBasedMaterials.D_0_II, d02);
     this.setMaterialValues(FractureMechanicsBasedMaterials.T_U, tu);
     this.setMaterialValues(FractureMechanicsBasedMaterials.GF_S, gfs);
     this.setMaterialValues(FractureMechanicsBasedMaterials.H, lc);
@@ -87,7 +84,7 @@ public class FMBMShearMaterial extends FractureMechanicsBasedMaterials implement
 
     e11 = Math.abs(e11);
 
-    if (Math.abs(e11 - gammaL) <= FractureMechanicsBasedMaterials.getZERO()) {
+    if (Math.abs(e11 - gammaL) <= FractureMechanicsBasedMaterials.getZero()) {
       e11 = gammaL;
     }
     if (e11 <= gammaL) {
@@ -98,7 +95,7 @@ public class FMBMShearMaterial extends FractureMechanicsBasedMaterials implement
     }
 
     if (Math.abs(e11) > gammaUt) {
-      x = FractureMechanicsBasedMaterials.getZERO();
+      x = FractureMechanicsBasedMaterials.getZero();
     }
 
     if (e11 == 0.0) {
@@ -120,15 +117,14 @@ public class FMBMShearMaterial extends FractureMechanicsBasedMaterials implement
 
     e11 = Math.abs(e11);
 
-    if (Math.abs(e11 - gammaL) <= FractureMechanicsBasedMaterials.getZERO()) {
+    if (Math.abs(e11 - gammaL) <= FractureMechanicsBasedMaterials.getZero()) {
       e11 = gammaL;
     }
     if (e11 <= gammaL) {
       x = 0.0;
     }
     if (e11 > gammaL) {
-      x = (tauMax * (e11 - gammaUt)) / (e0 * (e11 * e11) * (gammaL - gammaUt))
-          - ((tauMax) / (e0 * e11 * (gammaL - gammaUt)));
+      x = (tauMax * (e11 - gammaUt)) / (e0 * (e11 * e11) * (gammaL - gammaUt)) - ((tauMax) / (e0 * e11 * (gammaL - gammaUt)));
     }
 
     if (Math.abs(e11) > gammaUt) {
@@ -154,7 +150,7 @@ public class FMBMShearMaterial extends FractureMechanicsBasedMaterials implement
 
     e11 = Math.abs(e11);
 
-    if (Math.abs(e11 - gammaL) <= FractureMechanicsBasedMaterials.getZERO()) {
+    if (Math.abs(e11 - gammaL) <= FractureMechanicsBasedMaterials.getZero()) {
       e11 = gammaL;
     }
     if (e11 <= gammaL) {
@@ -164,15 +160,15 @@ public class FMBMShearMaterial extends FractureMechanicsBasedMaterials implement
       x = (tauMax * (gammaUt - e11)) / (e11 * (gammaUt - gammaL));
     }
     if (Math.abs(e11) > gammaUt) {
-      x = FractureMechanicsBasedMaterials.getZERO();
+      x = FractureMechanicsBasedMaterials.getZero();
     }
 
     if (e11 == 0.0) {
       x = e0;
     }
 
-    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZERO()) {
-      x = FractureMechanicsBasedMaterials.getZERO();
+    if (Math.abs(x) < FractureMechanicsBasedMaterials.getZero()) {
+      x = FractureMechanicsBasedMaterials.getZero();
     }
 
     return x;
@@ -190,7 +186,7 @@ public class FMBMShearMaterial extends FractureMechanicsBasedMaterials implement
 
     e11 = Math.abs(e11);
 
-    if (Math.abs(e11 - gammaL) <= FractureMechanicsBasedMaterials.getZERO()) {
+    if (Math.abs(e11 - gammaL) <= FractureMechanicsBasedMaterials.getZero()) {
       e11 = gammaL;
     }
     if (e11 <= gammaL) {

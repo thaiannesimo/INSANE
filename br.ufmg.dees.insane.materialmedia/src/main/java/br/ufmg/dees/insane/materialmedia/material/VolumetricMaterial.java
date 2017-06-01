@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMMultipleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFICMVolumetricDamageModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmMultipleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmVolumetricDamageModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
@@ -39,7 +39,6 @@ import java.util.HashMap;
 
 /**
  * A class representing a Volumetric degrading material.
- * 
  * @author Samuel Silva Penna
  * @since March 2011
  */
@@ -60,7 +59,6 @@ public class VolumetricMaterial extends Material implements Serializable {
 
   /**
    * The Constructor method for this class.
-   * 
    * @param e0 e0
    * @param ni ni
    */
@@ -76,7 +74,6 @@ public class VolumetricMaterial extends Material implements Serializable {
     double elasticity = 0;
     double poisson = 0;
     double shearModulus = 0;
-    double shearFactor = 0;
     if (this.getMaterialValues().containsKey(Material.ELASTICITY)) {
       elasticity = this.getMaterialValues(Material.ELASTICITY);
     }
@@ -90,6 +87,8 @@ public class VolumetricMaterial extends Material implements Serializable {
     } else {
       shearModulus = elasticity / (2.0 * (1.0 + poisson));
     }
+
+    double shearFactor = 0;
 
     IMatrix ps = new IMatrix(6, 6);
     ps.setElement(0, 0, elasticity);
@@ -114,22 +113,8 @@ public class VolumetricMaterial extends Material implements Serializable {
   }
 
   @Override
-  public IMatrix getPt() {
-    return this.getPs();
-  }
-
-  @Override
-  public IMatrix getPt(IMatrix e) {
-    return this.getPt();
-  }
-
-  @Override
   public IMatrix getPs(IMatrix e) {
     return this.getPs();
-  }
-
-  protected double getPt(double e11) {
-    return 0.0;
   }
 
   protected double getPs(double e11) {
@@ -142,9 +127,22 @@ public class VolumetricMaterial extends Material implements Serializable {
     return e0;
   }
 
+  @Override
+  public IMatrix getPt() {
+    return this.getPs();
+  }
+
+  @Override
+  public IMatrix getPt(IMatrix e) {
+    return this.getPt();
+  }
+
+  protected double getPt(double e11) {
+    return 0.0;
+  }
+
   /**
    * Return the Secant Damage.
-   * 
    * @param eps strain.
    * @return damage
    */
@@ -154,7 +152,6 @@ public class VolumetricMaterial extends Material implements Serializable {
 
   /**
    * Return the Tangent Damage.
-   * 
    * @param eps strain.
    * @return damage
    */
@@ -164,7 +161,6 @@ public class VolumetricMaterial extends Material implements Serializable {
 
   /**
    * Return the Secant Damage.
-   * 
    * @param eps strain.
    * @return damage
    */
@@ -174,7 +170,6 @@ public class VolumetricMaterial extends Material implements Serializable {
 
   /**
    * Return the Tangent Damage.
-   * 
    * @param eps strain.
    * @return damage
    */
@@ -184,7 +179,6 @@ public class VolumetricMaterial extends Material implements Serializable {
 
   /**
    * Return the DamageLaw.
-   * 
    * @return the tensionLaw the DamageLaw.
    */
   public InelasticLaw getVolumetricTensionLaw() {
@@ -193,16 +187,14 @@ public class VolumetricMaterial extends Material implements Serializable {
 
   /**
    * Set the DamageLaw to tensionLaw.
-   * 
-   * @param vTL the tensionLaw to set
+   * @param vTl the tensionLaw to set
    */
-  public void setVolumetricTensionLaw(InelasticLaw vTL) {
-    this.volumetricTensionLaw = vTL;
+  public void setVolumetricTensionLaw(InelasticLaw vTl) {
+    this.volumetricTensionLaw = vTl;
   }
 
   /**
    * Return the DamageLaw.
-   * 
    * @return the compressionLaw the DamageLaw.
    */
   public InelasticLaw getVolumetricCompressionLaw() {
@@ -211,39 +203,26 @@ public class VolumetricMaterial extends Material implements Serializable {
 
   /**
    * Set the DamageLaw to compressionLaw.
-   * 
-   * @param vCL the compressionLaw to set
+   * @param vCl the compressionLaw to set
    */
-  public void setVolumetricCompressionLaw(InelasticLaw vCL) {
-    this.volumetricCompressionLaw = vCL;
+  public void setVolumetricCompressionLaw(InelasticLaw vCl) {
+    this.volumetricCompressionLaw = vCl;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.Material#getConstitutiveModels()
-   * @return list.
-   */
+  @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.Material#isCombinable(br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel,
-   *      br.ufmg.dees.insane.analysismodel.AnalysisModel)
-   * @param constModel const model
-   * @param am am.
-   * @return true or false
-   */
+  @Override
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-    if (constModel instanceof UCMMultipleLoadingFunction) {
-      if (((UCMMultipleLoadingFunction) constModel).getFilter() instanceof MLFICMVolumetricDamageModelFilter) {
+    if (constModel instanceof UcmMultipleLoadingFunction) {
+      if (((UcmMultipleLoadingFunction) constModel).getFilter() instanceof MlfiCmVolumetricDamageModelFilter) {
         return true;
       }
     }
     return false;
   }
+
 }

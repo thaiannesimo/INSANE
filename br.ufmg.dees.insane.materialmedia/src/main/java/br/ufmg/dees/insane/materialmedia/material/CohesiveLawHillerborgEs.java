@@ -29,14 +29,12 @@ package br.ufmg.dees.insane.materialmedia.material;
 import java.io.Serializable;
 
 /**
- * 
  * Class that represents the exponential cohesive law.
- * 
  * @author Saulo Silvestre de Castro
  * @since December 2012
  */
 
-public class CohesiveLawHillerborgES implements BondLaw, Serializable {
+public class CohesiveLawHillerborgEs implements BondLaw, Serializable {
 
   private static final long serialVersionUID = 1L;
   private double ft = 1;
@@ -48,19 +46,18 @@ public class CohesiveLawHillerborgES implements BondLaw, Serializable {
   /**
    * Constructor without parameters.
    */
-  public CohesiveLawHillerborgES() {
+  public CohesiveLawHillerborgEs() {
     this.setLabel("CohesiveLawHillerborgES");
   }
 
   /**
    * Constructor with parameters.
-   * 
    * @param ft ft
    * @param gf gf
    * @param we we
    * @param wc wc
    */
-  public CohesiveLawHillerborgES(double ft, double gf, double we, double wc) {
+  public CohesiveLawHillerborgEs(double ft, double gf, double we, double wc) {
     this.setLabel("CohesiveLawHillerborgES");
     this.ft = ft;
     this.gf = gf;
@@ -68,21 +65,18 @@ public class CohesiveLawHillerborgES implements BondLaw, Serializable {
     this.wc = wc;
   }
 
-  /**
-   * @return label
-   */
+  @Override
   public String getLabel() {
     return label;
   }
 
-  /**
-   * @param label the label to set
-   */
+  @Override
   public void setLabel(String label) {
     this.label = label;
   }
 
   /**
+   * Returns the ft.
    * @return the ft
    */
   public double getFt() {
@@ -90,6 +84,7 @@ public class CohesiveLawHillerborgES implements BondLaw, Serializable {
   }
 
   /**
+   * Sets the ft.
    * @param ft the ft to set
    */
   public void setFt(double ft) {
@@ -97,6 +92,7 @@ public class CohesiveLawHillerborgES implements BondLaw, Serializable {
   }
 
   /**
+   * Return the gf.
    * @return the gf
    */
   public double getGf() {
@@ -104,6 +100,7 @@ public class CohesiveLawHillerborgES implements BondLaw, Serializable {
   }
 
   /**
+   * Sets the gf.
    * @param gf the gf to set
    */
   public void setGf(double gf) {
@@ -111,6 +108,7 @@ public class CohesiveLawHillerborgES implements BondLaw, Serializable {
   }
 
   /**
+   * Returns the we.
    * @return the we
    */
   public double getWe() {
@@ -118,6 +116,7 @@ public class CohesiveLawHillerborgES implements BondLaw, Serializable {
   }
 
   /**
+   * Sets the we.
    * @param we the we to set
    */
   public void setWe(double we) {
@@ -125,6 +124,7 @@ public class CohesiveLawHillerborgES implements BondLaw, Serializable {
   }
 
   /**
+   * Returns the wc.
    * @return the wc
    */
   public double getWc() {
@@ -132,6 +132,7 @@ public class CohesiveLawHillerborgES implements BondLaw, Serializable {
   }
 
   /**
+   * Sets the wc.
    * @param wc the wc to set
    */
   public void setWc(double wc) {
@@ -140,7 +141,6 @@ public class CohesiveLawHillerborgES implements BondLaw, Serializable {
 
   /**
    * Returns the value of tangent modulus for a given w.
-   * 
    * @param w w
    * @return Tangent modulus
    */
@@ -162,7 +162,6 @@ public class CohesiveLawHillerborgES implements BondLaw, Serializable {
 
   /**
    * Returns the value of secant modulus for a given w.
-   * 
    * @param w w
    * @return Secant modulus
    */
@@ -185,7 +184,6 @@ public class CohesiveLawHillerborgES implements BondLaw, Serializable {
 
   /**
    * Returns the value of stress for a given w.
-   * 
    * @param w w
    * @return stress
    */
@@ -208,4 +206,5 @@ public class CohesiveLawHillerborgES implements BondLaw, Serializable {
     }
     return stress;
   }
+
 }
