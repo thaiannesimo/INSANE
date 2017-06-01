@@ -68,9 +68,10 @@ public class MeshfreeAssemblerTest {
   public void setUp() throws Exception {
     
     /*
-     * Initializing the model
+     * Initializing the model and the assembler
      */
     model = new MeshfreeModel();
+    assembler = new MeshfreeAssembler();
     
     /*
      * Setting the nodes
@@ -226,7 +227,13 @@ public class MeshfreeAssemblerTest {
      * Setting the assembler
      */
     assembler.setModel(model);
-    assembler.init();
+    /*
+     * I'm not calling assembler.init(). That method indeed calls the init() 
+     * metod of the data manager!
+     */
+    assembler.numberEquations();
+    assembler.initLoading();
+//    assembler.init();
     assembler.setSizeOfXu(14);
     
     
