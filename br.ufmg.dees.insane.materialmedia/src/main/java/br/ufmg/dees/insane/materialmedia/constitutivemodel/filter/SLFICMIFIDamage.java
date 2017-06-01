@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.material.IFIMaterial;
+import br.ufmg.dees.insane.materialmedia.material.IfiMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
@@ -201,8 +201,8 @@ public class SLFICMIFIDamage extends IsotropicConstitutiveModelFilter implements
     // } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >=
     // 0.0 && fp > 0.0) {
     // Loading with damage
-    curSDAMAGE = ((IFIMaterial) mat).getDamage(curEQVStrain);
-    curTDAMAGE = ((IFIMaterial) mat).getInelasticModulus(curEQVStrain);
+    curSDAMAGE = ((IfiMaterial) mat).getDamage(curEQVStrain);
+    curTDAMAGE = ((IfiMaterial) mat).getInelasticModulus(curEQVStrain);
     // } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
     // // Unloading
     // curSDAMAGE = prevSDAMAGE;
@@ -245,7 +245,7 @@ public class SLFICMIFIDamage extends IsotropicConstitutiveModelFilter implements
     previous.put(SLFICMIFIDamage.STRAIN_TENSOR, strp);
 
     previous.put(SLFICMIFIDamage.LOADING_FUNCTION, new Double(0.0));
-    double k0 = ((IFIMaterial) mat).getDamageLaw().getKappa0();
+    double k0 = ((IfiMaterial) mat).getDamageLaw().getKappa0();
     previous.put(SLFICMIFIDamage.KAPPA, k0);
 
     cv.put(SLFICMIFIDamage.SCALAR_VALUE, new Double(0.0));

@@ -43,11 +43,10 @@ import java.util.HashMap;
 
 /**
  * This class represents a damage constitutive model.
- * 
  * @author Samuel Silva Penna
  * @since 12/06/2008
  */
-public class SORotationalDamage extends ScalarDamageConstitutiveModel implements Serializable {
+public class SoRotationalDamage extends ScalarDamageConstitutiveModel implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -56,7 +55,7 @@ public class SORotationalDamage extends ScalarDamageConstitutiveModel implements
   /**
    * The default constructor.
    */
-  public SORotationalDamage() {
+  public SoRotationalDamage() {
     filter = new SORotationalDamageFilter();
   }
 
@@ -67,10 +66,10 @@ public class SORotationalDamage extends ScalarDamageConstitutiveModel implements
 
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-    IMatrix dSL = this.filter.getConstitutiveMatrix(am, mat, cv);
+    IMatrix dSl = this.filter.getConstitutiveMatrix(am, mat, cv);
     IMatrix delta = this.filter.getTangetOperatorMatrix(am, mat, cv);
 
-    dSL.add(delta);
+    dSl.add(delta);
 
     // the strains transformation matrix
     IMatrix te = (IMatrix) cv.get(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX);
@@ -79,7 +78,7 @@ public class SORotationalDamage extends ScalarDamageConstitutiveModel implements
     tet.transpose();
 
     // Operation local to global
-    tet.mul(dSL);
+    tet.mul(dSl);
     tet.mul(te);
 
     IMatrix temp = new IMatrix(tet);
@@ -93,7 +92,7 @@ public class SORotationalDamage extends ScalarDamageConstitutiveModel implements
   @Override
   public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     // Local secant matrix
-    IMatrix dSL = this.filter.getConstitutiveMatrix(am, mat, cv);
+    IMatrix dSl = this.filter.getConstitutiveMatrix(am, mat, cv);
 
     // the strains transformation matrix
     IMatrix te = (IMatrix) cv.get(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX);
@@ -102,7 +101,7 @@ public class SORotationalDamage extends ScalarDamageConstitutiveModel implements
     tet.transpose();
 
     // Operation local to global
-    tet.mul(dSL);
+    tet.mul(dSl);
     tet.mul(te);
 
     IMatrix temp = new IMatrix(tet);
@@ -114,8 +113,7 @@ public class SORotationalDamage extends ScalarDamageConstitutiveModel implements
   }
 
   @Override
-  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     IMatrix aux = am.getActiveInternalVariablesTensor(e);
     aux.trim(2, 2);
     IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
@@ -143,24 +141,23 @@ public class SORotationalDamage extends ScalarDamageConstitutiveModel implements
 
     // Computing the history variable.
     double preMaxStrain = (Double) previous.get(ScalarDamageConstitutiveModel.KAPPA);
-    double curEQVS = evCur;
-    if (preMaxStrain <= curEQVS) {
-      cv.put(ScalarDamageConstitutiveModel.KAPPA, curEQVS);
+    double curEqvS = evCur;
+    if (preMaxStrain <= curEqvS) {
+      cv.put(ScalarDamageConstitutiveModel.KAPPA, curEqvS);
     } else {
       cv.put(ScalarDamageConstitutiveModel.KAPPA, preMaxStrain);
     }
 
     this.unLoadLaw((IMatrix) cv.get(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES), am, mat, cv, previous);
 
-    IMatrix dCS = mountCs(am, mat, cv);
-    IVector res = dCS.mul(e);
+    IMatrix dCs = mountCs(am, mat, cv);
+    IVector res = dCs.mul(e);
 
     return res;
   }
 
   /**
    * The eqv starin.
-   * 
    * @param eigenvalues IMatrix eigenvalues
    * @return Mazar's equivalent strain
    */
@@ -192,15 +189,15 @@ public class SORotationalDamage extends ScalarDamageConstitutiveModel implements
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    int nIV = am.getNumberOfInternalVariables();
+    int nIv = am.getNumberOfInternalVariables();
 
     cv.put("IS_LOADING", new Boolean(true));
 
-    previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IMatrix(nIV, nIV));
-    previous.put(ScalarDamageConstitutiveModel.STRESS_EIGENVALUES, new IMatrix(nIV, nIV));
-    previous.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, new IMatrix(nIV, nIV));
+    previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IMatrix(nIv, nIv));
+    previous.put(ScalarDamageConstitutiveModel.STRESS_EIGENVALUES, new IMatrix(nIv, nIv));
+    previous.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, new IMatrix(nIv, nIv));
     previous.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));
-    previous.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(nIV, nIV));
+    previous.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(nIv, nIv));
     previous.put(ScalarDamageConstitutiveModel.IS_DAMAGE, new Boolean(false));
 
     previous.put(ScalarDamageConstitutiveModel.SDAMAGE, ((ExponentialDamage) mat).getDamage(0.0));
@@ -211,10 +208,10 @@ public class SORotationalDamage extends ScalarDamageConstitutiveModel implements
     previous.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
     previous.put(ScalarDamageConstitutiveModel.KAPPA, k0);
 
-    cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(nIV, nIV));
-    cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IMatrix(nIV, nIV));
-    cv.put(ScalarDamageConstitutiveModel.STRESS_EIGENVALUES, new IMatrix(nIV, nIV));
-    cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, new IMatrix(nIV, nIV));
+    cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(nIv, nIv));
+    cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IMatrix(nIv, nIv));
+    cv.put(ScalarDamageConstitutiveModel.STRESS_EIGENVALUES, new IMatrix(nIv, nIv));
+    cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, new IMatrix(nIv, nIv));
     cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));
     cv.put(ScalarDamageConstitutiveModel.SDAMAGE, new Double(0.0));
     cv.put(ScalarDamageConstitutiveModel.TDAMAGE, new Double(0.0));
@@ -226,27 +223,20 @@ public class SORotationalDamage extends ScalarDamageConstitutiveModel implements
 
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-    previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES,
-        cv.get(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES));
-    previous.put(ScalarDamageConstitutiveModel.STRESS_EIGENVALUES,
-        cv.get(ScalarDamageConstitutiveModel.STRESS_EIGENVALUES));
-    previous.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX,
-        cv.get(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX));
-    previous.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN,
-        cv.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN));
+    previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, cv.get(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES));
+    previous.put(ScalarDamageConstitutiveModel.STRESS_EIGENVALUES, cv.get(ScalarDamageConstitutiveModel.STRESS_EIGENVALUES));
+    previous.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, cv.get(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX));
+    previous.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, cv.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN));
     previous.put(ScalarDamageConstitutiveModel.SDAMAGE, cv.get(ScalarDamageConstitutiveModel.SDAMAGE));
     previous.put(ScalarDamageConstitutiveModel.TDAMAGE, cv.get(ScalarDamageConstitutiveModel.TDAMAGE));
     previous.put(ScalarDamageConstitutiveModel.IS_DAMAGE, cv.get(ScalarDamageConstitutiveModel.IS_DAMAGE));
-    previous.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION,
-        cv.get(ScalarDamageConstitutiveModel.LOADING_FUNCTION));
+    previous.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, cv.get(ScalarDamageConstitutiveModel.LOADING_FUNCTION));
     previous.put(ScalarDamageConstitutiveModel.KAPPA, cv.get(ScalarDamageConstitutiveModel.KAPPA));
     previous.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS));
   }
 
   /**
-   * Checks the AnalysisModel and Material of the constitutiveModel owner, and
-   * throws the exception, if necessary.
-   * 
+   * Checks the AnalysisModel and Material of the constitutiveModel owner, and throws the exception, if necessary.
    * @param am The AnalysisModel to check.
    * @param mat The Material to check.
    * @throws Exception An Exception can be thrown

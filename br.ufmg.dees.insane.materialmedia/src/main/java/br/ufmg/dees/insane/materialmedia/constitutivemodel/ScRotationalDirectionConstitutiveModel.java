@@ -38,16 +38,15 @@ import java.util.HashMap;
 
 /**
  * This class represents a seared constitutive model.
- * 
  * @author Samuel Silva Penna
  * @since 12/06/2008
  */
-public class SCRotationalDirectionConstitutiveModel extends SmearedCrackingConstitutiveModel implements Serializable {
+public class ScRotationalDirectionConstitutiveModel extends SmearedCrackingConstitutiveModel implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
   /** Constructs this Constitutive Model. */
-  public SCRotationalDirectionConstitutiveModel() {
+  public ScRotationalDirectionConstitutiveModel() {
 
   }
 
@@ -66,7 +65,7 @@ public class SCRotationalDirectionConstitutiveModel extends SmearedCrackingConst
     this.check(am, mat);
 
     // Local secant matrix
-    IMatrix dSL = this.getFilter().getConstitutiveMatrix(am, mat, cv);
+    IMatrix dSl = this.getFilter().getConstitutiveMatrix(am, mat, cv);
 
     // the strains transformation matrix
     IMatrix te = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX);
@@ -75,7 +74,7 @@ public class SCRotationalDirectionConstitutiveModel extends SmearedCrackingConst
     tet.transpose();
 
     // Operation local to global
-    tet.mul(dSL);
+    tet.mul(dSl);
     tet.mul(te);
 
     IMatrix temp = new IMatrix(tet);
@@ -87,8 +86,7 @@ public class SCRotationalDirectionConstitutiveModel extends SmearedCrackingConst
   }
 
   @Override
-  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     this.check(am, mat);
 
     cv.put(SmearedCrackingConstitutiveModel.STRAINS, e);
@@ -110,8 +108,8 @@ public class SCRotationalDirectionConstitutiveModel extends SmearedCrackingConst
 
     this.unLoadLaw(eigenvalues, am, mat, cv, previous);
 
-    IMatrix dCS = mountCs(am, mat, cv);
-    IVector res = dCS.mul(e);
+    IMatrix dCs = mountCs(am, mat, cv);
+    IVector res = dCs.mul(e);
 
     IVector stresEingevalues = am.getPrincipalValues(res);
     cv.put(SmearedCrackingConstitutiveModel.STRESS_EIGENVALUES, stresEingevalues);
@@ -121,7 +119,7 @@ public class SCRotationalDirectionConstitutiveModel extends SmearedCrackingConst
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    int nIV = am.getNumberOfInternalVariables();
+    int nIv = am.getNumberOfInternalVariables();
     IMatrix e = new IMatrix(3, 3);
 
     previous.put(SmearedCrackingConstitutiveModel.MAT_CS, mat.getPs(e));
@@ -130,19 +128,19 @@ public class SCRotationalDirectionConstitutiveModel extends SmearedCrackingConst
     double et = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T);
     double ec = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C);
 
-    previous.put(SmearedCrackingConstitutiveModel.STRESS_EIGENVALUES, new IVector(nIV));
-    previous.put(SmearedCrackingConstitutiveModel.STRAINS, new IVector(nIV));
-    previous.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES, new IVector(nIV));
-    previous.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(nIV, nIV));
+    previous.put(SmearedCrackingConstitutiveModel.STRESS_EIGENVALUES, new IVector(nIv));
+    previous.put(SmearedCrackingConstitutiveModel.STRAINS, new IVector(nIv));
+    previous.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES, new IVector(nIv));
+    previous.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(nIv, nIv));
     previous.put(SmearedCrackingConstitutiveModel.KAPPA_1, et);
     previous.put(SmearedCrackingConstitutiveModel.KAPPA_2, ec);
     previous.put(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_1, 0.0);
     previous.put(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_2, 0.0);
 
-    cv.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(nIV, nIV));
-    cv.put(SmearedCrackingConstitutiveModel.STRAINS, new IVector(nIV));
-    cv.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES, new IVector(nIV));
-    cv.put(SmearedCrackingConstitutiveModel.STRESS_EIGENVALUES, new IVector(nIV));
+    cv.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(nIv, nIv));
+    cv.put(SmearedCrackingConstitutiveModel.STRAINS, new IVector(nIv));
+    cv.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES, new IVector(nIv));
+    cv.put(SmearedCrackingConstitutiveModel.STRESS_EIGENVALUES, new IVector(nIv));
     cv.put(SmearedCrackingConstitutiveModel.MAT_CS, mat.getPs(e));
     cv.put(SmearedCrackingConstitutiveModel.MAT_CT, mat.getPt(e));
     cv.put(SmearedCrackingConstitutiveModel.KAPPA_1, et);
@@ -154,18 +152,14 @@ public class SCRotationalDirectionConstitutiveModel extends SmearedCrackingConst
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(SmearedCrackingConstitutiveModel.STRAINS, cv.get(SmearedCrackingConstitutiveModel.STRAINS));
-    previous.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES,
-        cv.get(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES));
-    previous.put(SmearedCrackingConstitutiveModel.STRESS_EIGENVALUES,
-        cv.get(SmearedCrackingConstitutiveModel.STRESS_EIGENVALUES));
+    previous.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES, cv.get(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES));
+    previous.put(SmearedCrackingConstitutiveModel.STRESS_EIGENVALUES, cv.get(SmearedCrackingConstitutiveModel.STRESS_EIGENVALUES));
     previous.put(SmearedCrackingConstitutiveModel.MAT_CS, cv.get(SmearedCrackingConstitutiveModel.MAT_CS));
     previous.put(SmearedCrackingConstitutiveModel.MAT_CT, cv.get(SmearedCrackingConstitutiveModel.MAT_CT));
     previous.put(SmearedCrackingConstitutiveModel.KAPPA_1, cv.get(SmearedCrackingConstitutiveModel.KAPPA_1));
     previous.put(SmearedCrackingConstitutiveModel.KAPPA_2, cv.get(SmearedCrackingConstitutiveModel.KAPPA_2));
-    previous.put(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_1,
-        cv.get(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_1));
-    previous.put(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_2,
-        cv.get(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_2));
+    previous.put(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_1, cv.get(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_1));
+    previous.put(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_2, cv.get(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_2));
   }
 
 }

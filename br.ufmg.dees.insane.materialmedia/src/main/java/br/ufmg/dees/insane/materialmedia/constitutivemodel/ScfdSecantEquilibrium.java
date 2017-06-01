@@ -36,16 +36,15 @@ import java.util.HashMap;
 
 /**
  * This class represents a seared constitutive model.
- * 
  * @author Samuel Silva Penna
  * @since 12/06/2008
  */
-public class SCFDSecantEquilibrium extends SCFixedDirectionConstitutiveModel implements Serializable {
+public class ScfdSecantEquilibrium extends ScFixedDirectionConstitutiveModel implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
   /** Constructs this Constitutive Model. */
-  public SCFDSecantEquilibrium() {
+  public ScfdSecantEquilibrium() {
     FixedSmearedCrackingModelFilter filter = new FixedSmearedCrackingModelFilter();
     this.setFilter(filter);
   }
@@ -59,7 +58,8 @@ public class SCFDSecantEquilibrium extends SCFixedDirectionConstitutiveModel imp
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     this.check(am, mat);
     // Global secant matrix
-    IMatrix dSL = mountCs(am, mat, cv);
-    return dSL;
+    IMatrix dSl = mountCs(am, mat, cv);
+    return dSl;
   }
+
 }

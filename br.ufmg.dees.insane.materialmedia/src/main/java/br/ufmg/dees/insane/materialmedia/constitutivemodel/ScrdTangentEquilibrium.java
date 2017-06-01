@@ -36,31 +36,58 @@ import java.util.HashMap;
 
 /**
  * This class represents a seared constitutive model.
- * 
  * @author Samuel Silva Penna
  * @since 12/06/2008
  */
-public class SCRDSecantEquilibrium extends SCRotationalDirectionConstitutiveModel implements Serializable {
+public class ScrdTangentEquilibrium extends ScRotationalDirectionConstitutiveModel implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
   /** Constructs this Constitutive Model. */
-  public SCRDSecantEquilibrium() {
+  public ScrdTangentEquilibrium() {
     RotationalSmearedCrackingModelFilter filter = new RotationalSmearedCrackingModelFilter();
     this.setFilter(filter);
   }
 
   @Override
+  public int getNumberOfPreviousVariables() {
+    return 4;
+  }
+
+  @Override
+  public int getNumberOfVariables() {
+    return 8;
+  }
+
+  @Override
   public String getLabel() {
-    return "SCRDSecantEquilibrium";
+    return "SCRDTangentEquilibrium";
   }
 
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     this.check(am, mat);
-    // Global secant matrix
-    IMatrix dSL = mountCs(am, mat, cv);
-    return dSL;
+
+    // Local secant matrix
+    IMatrix dSl = this.getFilter().getConstitutiveMatrix(am, mat, cv);
+
+    // Local secant matrix differentiation
+    IMatrix derivedMatrix = this.getFilter().getTangetOperatorMatrix(am, mat, cv);
+    dSl.add(derivedMatrix);
+
+    // the strains transformation matrix
+    IMatrix te = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX);
+    IMatrix tet = new IMatrix(te);
+    tet.transpose();
+
+    // the operation local to global
+    tet.mul(dSl);
+    tet.mul(te);
+
+    IMatrix rotationalMatrix = ((RotationalSmearedCrackingModelFilter) this.getFilter()).rotationalParcel(am, mat, cv);
+    tet.add(rotationalMatrix);
+
+    return tet;
   }
 
 }

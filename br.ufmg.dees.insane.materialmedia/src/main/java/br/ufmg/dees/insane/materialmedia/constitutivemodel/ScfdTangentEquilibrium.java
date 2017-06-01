@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.RotationalSmearedCrackingModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.FixedSmearedCrackingModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
@@ -36,17 +36,16 @@ import java.util.HashMap;
 
 /**
  * This class represents a seared constitutive model.
- * 
  * @author Samuel Silva Penna
  * @since 12/06/2008
  */
-public class SCRDTangentEquilibrium extends SCRotationalDirectionConstitutiveModel implements Serializable {
+public class ScfdTangentEquilibrium extends ScFixedDirectionConstitutiveModel implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
   /** Constructs this Constitutive Model. */
-  public SCRDTangentEquilibrium() {
-    RotationalSmearedCrackingModelFilter filter = new RotationalSmearedCrackingModelFilter();
+  public ScfdTangentEquilibrium() {
+    FixedSmearedCrackingModelFilter filter = new FixedSmearedCrackingModelFilter();
     this.setFilter(filter);
   }
 
@@ -62,33 +61,38 @@ public class SCRDTangentEquilibrium extends SCRotationalDirectionConstitutiveMod
 
   @Override
   public String getLabel() {
-    return "SCRDTangentEquilibrium";
+    return "SCFDTangentEquilibrium";
   }
 
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     this.check(am, mat);
 
-    // Local secant matrix
-    IMatrix dSL = this.getFilter().getConstitutiveMatrix(am, mat, cv);
+    // Local matrix
+    IMatrix dSl = this.getFilter().getConstitutiveMatrix(am, mat, cv);
 
-    // Local secant matrix differentiation
+    // Local derived secant matrix
     IMatrix derivedMatrix = this.getFilter().getTangetOperatorMatrix(am, mat, cv);
-    dSL.add(derivedMatrix);
+
+    // Computing the local tangent matrix
+    dSl.add(derivedMatrix);
 
     // the strains transformation matrix
     IMatrix te = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX);
+
     IMatrix tet = new IMatrix(te);
     tet.transpose();
 
-    // the operation local to global
-    tet.mul(dSL);
+    // Operation local to global
+    tet.mul(dSl);
     tet.mul(te);
 
-    IMatrix rotationalMatrix = ((RotationalSmearedCrackingModelFilter) this.getFilter()).rotationalParcel(am, mat, cv);
-    tet.add(rotationalMatrix);
+    IMatrix temp = new IMatrix(tet);
+    temp.transpose();
+    temp.add(tet);
+    temp.scale(0.5);
 
-    return tet;
+    return temp;
   }
 
 }

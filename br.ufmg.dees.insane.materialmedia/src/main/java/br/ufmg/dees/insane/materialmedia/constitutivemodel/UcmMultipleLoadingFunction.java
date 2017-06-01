@@ -27,8 +27,10 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
@@ -37,26 +39,21 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * This class represents a unified constitutive model with multiples loading
- * function.
- * 
+ * This class represents a unified constitutive model with multiples loading function.
  * @author Samuel Silva Penna
  * @since 12/05/2010
  */
-public class UCMMLFBiDissipativeModel extends UnifiedConstitutiveModel implements Serializable {
+public class UcmMultipleLoadingFunction extends UnifiedConstitutiveModel implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
   /** Constructs this Constitutive Model. */
-  public UCMMLFBiDissipativeModel() {
+  public UcmMultipleLoadingFunction() {
 
   }
 
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-    // int jact = (Integer)cv.get(MLFICMBiDissipativeDamageModelFilter.J_ACT);
-    IMatrix r;
-    // if(jact!=0){
     Tensor tangentOperator;
     Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am, mat, cv));
     Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(am, mat, cv));
@@ -65,37 +62,65 @@ public class UCMMLFBiDissipativeModel extends UnifiedConstitutiveModel implement
     Tensor delta = new Tensor(damageGrad.mijvecnkl(loadingGrad));
     Tensor deltaL = new Tensor(hardSoft.nmdotnmijkl(delta));
     tangentOperator = new Tensor(secantOperator.add2(deltaL));
-    r = am.reduceToMatrix(tangentOperator);
-    // IMatrix rt = new IMatrix(r);
-    // rt.transpose();
-    // r.add(rt);
-    // r.scale(0.5);
+    IMatrix r = am.reduceToMatrix(tangentOperator);
+    if (cv.containsKey(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX)) {
+      IMatrix t = new IMatrix((IMatrix) cv.get(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX));
+      IMatrix tt = new IMatrix(t);
+      tt.transpose();
+      tt.mul(r);
+      tt.mul(t);
+      r = tt;
+    }
 
-    // IMatrix aux =
-    // am.reduceToMatrix(((MLFICMBiDissipativeDamageModelFilter)this.getFilter()).getTangentOperator(am,
-    // mat, cv));
-    // IMatrix rt1 = new IMatrix(aux);
-    // rt1.transpose();
-    // aux.add(rt1);
-    // aux.scale(0.5);
-    // r = aux;
-
-    // }else{
-    // Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am,
-    // mat, cv));
-    // r = am.reduceToMatrix(secantOperator);
-    // }
+    if (this.getFilter().isSymmetrized()) {
+      IMatrix rt = new IMatrix(r);
+      rt.transpose();
+      r.add(rt);
+      r.scale(0.5);
+    }
 
     return r;
   }
 
   @Override
-  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
-    this.getFilter().updateConstitutivesVariables(e, am, mat, cv, previous);
-    Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
-    IVector stress = am.getActiveDualInternalVariablesVector(s.getTensor());
-    return stress;
+  public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+    Tensor tangentOperator;
+    Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(cpm, mat, cv));
+    Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv));
+    Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(cpm, mat, cv));
+    Tensor hardSoft = this.getFilter().getHardeningSofteningPotential(cpm, mat, cv);
+    Tensor delta = new Tensor(damageGrad.mijvecnkl(loadingGrad));
+    Tensor deltaL = new Tensor(hardSoft.nmdotnmijkl(delta));
+    tangentOperator = new Tensor(secantOperator.add2(deltaL));
+    IMatrix r = cpm.reduceToMatrix(tangentOperator);
+    if (cv.containsKey(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX)) {
+      IMatrix t = new IMatrix((IMatrix) cv.get(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX));
+      IMatrix tt = new IMatrix(t);
+      tt.transpose();
+      tt.mul(r);
+      tt.mul(t);
+      r = tt;
+    }
+
+    IMatrix rt = new IMatrix(r);
+    rt.transpose();
+    r.add(rt);
+    r.scale(0.5);
+
+    IMatrix pointCoords = new IMatrix(3, 1);
+    IPoint3d mpCoords = ((IPoint3d) cv.get(OnePointConstModel.COORDS));
+    pointCoords.setElement(0, 0, mpCoords.getX());
+    pointCoords.setElement(1, 0, mpCoords.getY());
+    pointCoords.setElement(2, 0, mpCoords.getZ());
+    IMatrix l = cpm.getInternalVariableOperator(null, null, null, pointCoords);
+    IMatrix matProps = mat.getPt(cpm.toTensor((IVector) cv.get(OnePointConstModel.STRAINS)));
+
+    IMatrix ct = new IMatrix(l.getNumCol(), l.getNumCol());
+    IMatrix aux = new IMatrix(l.getNumCol(), l.getNumRow());
+    aux.mulTransposeLeft(l, r);
+    ct.mul(aux, l);
+    cpm.modifyInternalVariableOperator(ct, matProps);
+    return ct;
   }
 
   @Override

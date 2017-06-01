@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.FixedSmearedCrackingModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.RotationalSmearedCrackingModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
@@ -36,64 +36,30 @@ import java.util.HashMap;
 
 /**
  * This class represents a seared constitutive model.
- * 
  * @author Samuel Silva Penna
  * @since 12/06/2008
  */
-public class SCFDTangentEquilibrium extends SCFixedDirectionConstitutiveModel implements Serializable {
+public class ScrdSecantEquilibrium extends ScRotationalDirectionConstitutiveModel implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
   /** Constructs this Constitutive Model. */
-  public SCFDTangentEquilibrium() {
-    FixedSmearedCrackingModelFilter filter = new FixedSmearedCrackingModelFilter();
+  public ScrdSecantEquilibrium() {
+    RotationalSmearedCrackingModelFilter filter = new RotationalSmearedCrackingModelFilter();
     this.setFilter(filter);
   }
 
   @Override
-  public int getNumberOfPreviousVariables() {
-    return 4;
-  }
-
-  @Override
-  public int getNumberOfVariables() {
-    return 8;
-  }
-
-  @Override
   public String getLabel() {
-    return "SCFDTangentEquilibrium";
+    return "SCRDSecantEquilibrium";
   }
 
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     this.check(am, mat);
-
-    // Local matrix
-    IMatrix dSL = this.getFilter().getConstitutiveMatrix(am, mat, cv);
-
-    // Local derived secant matrix
-    IMatrix derivedMatrix = this.getFilter().getTangetOperatorMatrix(am, mat, cv);
-
-    // Computing the local tangent matrix
-    dSL.add(derivedMatrix);
-
-    // the strains transformation matrix
-    IMatrix te = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX);
-
-    IMatrix tet = new IMatrix(te);
-    tet.transpose();
-
-    // Operation local to global
-    tet.mul(dSL);
-    tet.mul(te);
-
-    IMatrix temp = new IMatrix(tet);
-    temp.transpose();
-    temp.add(tet);
-    temp.scale(0.5);
-
-    return temp;
+    // Global secant matrix
+    IMatrix dSl = mountCs(am, mat, cv);
+    return dSl;
   }
 
 }

@@ -118,8 +118,8 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
     double lambda = this.getLambda(am, mat, cv);
     double sigma = mat.getMaterialValues(Ottosen.YIELDING)
         + ((IVector) cv.get(SLFEPCMOttosen.INTERNAL_VARIABLES)).getElement(0);
-    double a = ((Ottosen) mat).geta();
-    double b = ((Ottosen) mat).getb();
+    double a = ((Ottosen) mat).getA();
+    double b = ((Ottosen) mat).getB();
     double h = 2.0 * Math.sqrt((a * j2 + sigma * (lambda * Math.sqrt(j2) + b * I1)));
     double dfdI1 = b * sigma / h;
     return dfdI1;
@@ -173,8 +173,8 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
     double dLambdaDO = this.getdLambdadTheta(am, mat, cv);
     double sigma = mat.getMaterialValues(Ottosen.YIELDING)
         + ((IVector) cv.get(SLFEPCMOttosen.INTERNAL_VARIABLES)).getElement(0);
-    double a = ((Ottosen) mat).geta();
-    double b = ((Ottosen) mat).getb();
+    double a = ((Ottosen) mat).getA();
+    double b = ((Ottosen) mat).getB();
     double h = 2.0 * Math.sqrt((a * j2 + sigma * (lambda * Math.sqrt(j2) + b * I1)));
     double dOdj2 = (3.0 * Math.sqrt(3.0) * j3) / (4.0 * Math.pow(j2, 2.5));
     double dfdj2 = (a + sigma * (lambda / (2.0 * Math.sqrt(j2)) + dLambdaDO * dOdj2 * Math.sqrt(j2))) / h;
@@ -256,8 +256,8 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
     double dLambdaDO = this.getdLambdadTheta(am, mat, cv);
     double sigma = mat.getMaterialValues(Ottosen.YIELDING)
         + ((IVector) cv.get(SLFEPCMOttosen.INTERNAL_VARIABLES)).getElement(0);
-    double a = ((Ottosen) mat).geta();
-    double b = ((Ottosen) mat).getb();
+    double a = ((Ottosen) mat).getA();
+    double b = ((Ottosen) mat).getB();
     double h = 2.0 * Math.sqrt((a * j2 + sigma * (lambda * Math.sqrt(j2) + b * I1)));
     double dOdj3 = -Math.sqrt(3.0) / (2.0 * Math.pow(j2, 1.5));
     double dfdj3 = sigma * dLambdaDO * dOdj3 * Math.sqrt(j2) / h;
@@ -444,8 +444,8 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
     double I1 = this.getI1(cv);
     double sigma = mat.getMaterialValues(Ottosen.YIELDING);
     double q = ((IVector) cv.get(SLFEPCMOttosen.INTERNAL_VARIABLES)).getElement(0);
-    double a = ((Ottosen) mat).geta();
-    double b = ((Ottosen) mat).getb();
+    double a = ((Ottosen) mat).getA();
+    double b = ((Ottosen) mat).getB();
     double lambda = this.getLambda(am, mat, cv);
     double phi = Math.sqrt((a * j2 + (sigma + q) * (lambda * Math.sqrt(j2) + b * I1))) - (sigma + q);
     return phi;
@@ -586,8 +586,8 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
     double lambda = this.getLambda(am, mat, cv);
     double sigma = mat.getMaterialValues(Ottosen.YIELDING)
         + ((IVector) cv.get(SLFEPCMOttosen.INTERNAL_VARIABLES)).getElement(0);
-    double a = ((Ottosen) mat).geta();
-    double b = ((Ottosen) mat).getb();
+    double a = ((Ottosen) mat).getA();
+    double b = ((Ottosen) mat).getB();
     double h = 2.0 * Math.sqrt((a * j2 + sigma * (lambda * Math.sqrt(j2) + b * I1)));
     double dfdq = 1.0 - (lambda * Math.sqrt(j2) + b * I1) / h;
     fYGIV.setElement(0, dfdq);
@@ -642,8 +642,8 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
     double dOdj3 = -Math.sqrt(3.0) / (2.0 * Math.pow(j2, 1.5));
     Tensor dlds = (dJ2ds.scale2(dOdj2)).add2(dJ3ds.scale2(dOdj3)).scale2(dLambdaDO);
     double sigma = ((IVector) cv.get(SLFEPCMOttosen.INTERNAL_VARIABLES)).getElement(0);
-    double a = ((Ottosen) mat).geta();
-    double b = ((Ottosen) mat).getb();
+    double a = ((Ottosen) mat).getA();
+    double b = ((Ottosen) mat).getB();
 
     double h = Math.sqrt((a * j2 + sigma * (lambda * Math.sqrt(j2) + b * I1)));
     Tensor g = this.getInelasticGrad(am, mat, cv);
@@ -690,8 +690,8 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
       double j2 = this.getJ2(cv);
       double lambda = this.getLambda(am, mat, cv);
       double sigma = ((IVector) cv.get(SLFEPCMOttosen.INTERNAL_VARIABLES)).getElement(0);
-      double a = ((Ottosen) mat).geta();
-      double b = ((Ottosen) mat).getb();
+      double a = ((Ottosen) mat).getA();
+      double b = ((Ottosen) mat).getB();
       double h = 4.0 * Math.pow((a * j2 + sigma * (lambda * Math.sqrt(j2) + b * I1)), 1.5);
       double f = -Math.pow(lambda * Math.sqrt(j2) + b * I1, 2.0) / h;
       d2fdq2.setElement(0, 0, f);
@@ -730,8 +730,8 @@ public class SLFEPCMOttosen extends ElastoPlasticConstitutiveModelFilter impleme
     double dOdj3 = -Math.sqrt(3.0) / (2.0 * Math.pow(j2, 1.5));
     Tensor dlds = (dJ2ds.scale2(dOdj2)).add2(dJ3ds.scale2(dOdj3)).scale2(dLambdaDO);
     double sigma = ((IVector) cv.get(SLFEPCMOttosen.INTERNAL_VARIABLES)).getElement(0);
-    double a = ((Ottosen) mat).geta();
-    double b = ((Ottosen) mat).getb();
+    double a = ((Ottosen) mat).getA();
+    double b = ((Ottosen) mat).getB();
 
     double h = Math.sqrt((a * j2 + sigma * (lambda * Math.sqrt(j2) + b * I1)));
     Tensor g = this.getInelasticGrad(am, mat, cv);

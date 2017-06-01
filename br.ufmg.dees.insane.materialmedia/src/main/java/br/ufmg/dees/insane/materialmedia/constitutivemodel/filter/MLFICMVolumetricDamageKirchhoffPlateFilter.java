@@ -101,8 +101,8 @@ public class MLFICMVolumetricDamageKirchhoffPlateFilter extends MLFConstitutiveM
 
   @Override
   public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
-    double wt = (Double) cv.get(MLFICMVolumetricDamageModelFilter.W_P);
-    double wc = (Double) cv.get(MLFICMVolumetricDamageModelFilter.W_N);
+    double wt = (Double) cv.get(MlfiCmVolumetricDamageModelFilter.W_P);
+    double wc = (Double) cv.get(MlfiCmVolumetricDamageModelFilter.W_N);
 
     double e0 = mat.getMaterialValues(Material.ELASTICITY);
     double v = mat.getMaterialValues(Material.POISSON);
@@ -114,7 +114,7 @@ public class MLFICMVolumetricDamageKirchhoffPlateFilter extends MLFConstitutiveM
     double kp = (1.0 - wt) * k0;
     double kn = (1.0 - wc) * k0;
 
-    Tensor strain = (Tensor) cv.get(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR);
+    Tensor strain = (Tensor) cv.get(MlfiCmVolumetricDamageModelFilter.STRAIN_TENSOR);
     double tre = strain.getElement(0, 0) + strain.getElement(1, 1) + strain.getElement(2, 2);
     double hp = this.getHeavyside(tre);
     double hn = this.getHeavyside(-tre);
@@ -143,8 +143,8 @@ public class MLFICMVolumetricDamageKirchhoffPlateFilter extends MLFConstitutiveM
 
   @Override
   public Tensor getInelasticPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
-    double wt = (Double) cv.get(MLFICMVolumetricDamageModelFilter.W_P);
-    double wc = (Double) cv.get(MLFICMVolumetricDamageModelFilter.W_N);
+    double wt = (Double) cv.get(MlfiCmVolumetricDamageModelFilter.W_P);
+    double wc = (Double) cv.get(MlfiCmVolumetricDamageModelFilter.W_N);
 
     double e0 = mat.getMaterialValues(Material.ELASTICITY);
     double v = mat.getMaterialValues(Material.POISSON);
@@ -152,7 +152,7 @@ public class MLFICMVolumetricDamageKirchhoffPlateFilter extends MLFConstitutiveM
     double m0 = e0 / (2.0 * (1.0 + v));
     double k0 = e0 / (3.0 * (1 - v));
 
-    Tensor strain = (Tensor) cv.get(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR);
+    Tensor strain = (Tensor) cv.get(MlfiCmVolumetricDamageModelFilter.STRAIN_TENSOR);
     double tre = strain.getElement(0, 0) + strain.getElement(1, 1) + strain.getElement(2, 2);
     double trp = this.getPositiveTrace(strain);
     double trn = this.getNegativeTrace(strain);
@@ -185,7 +185,7 @@ public class MLFICMVolumetricDamageKirchhoffPlateFilter extends MLFConstitutiveM
 
   @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    Tensor strain = (Tensor) cv.get(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR);
+    Tensor strain = (Tensor) cv.get(MlfiCmVolumetricDamageModelFilter.STRAIN_TENSOR);
     double tre = strain.getElement(0, 0) + strain.getElement(1, 1) + strain.getElement(2, 2);
     double hp = this.getHeavyside(tre);
     double hn = this.getHeavyside(-tre);
@@ -207,8 +207,8 @@ public class MLFICMVolumetricDamageKirchhoffPlateFilter extends MLFConstitutiveM
   @Override
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor h = new Tensor(2);
-    double dwpdkp = (Double) cv.get(MLFICMVolumetricDamageModelFilter.DW_P);
-    double dwndkn = (Double) cv.get(MLFICMVolumetricDamageModelFilter.DW_N);
+    double dwpdkp = (Double) cv.get(MlfiCmVolumetricDamageModelFilter.DW_P);
+    double dwndkn = (Double) cv.get(MlfiCmVolumetricDamageModelFilter.DW_N);
     h.setElement(0, 0, dwpdkp);
     h.setElement(1, 1, dwndkn);
     h.setElement(2, 2, 0.0);
@@ -226,8 +226,8 @@ public class MLFICMVolumetricDamageKirchhoffPlateFilter extends MLFConstitutiveM
    */
   protected Tensor computeStressTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) {
-    double wt = (Double) cv.get(MLFICMVolumetricDamageModelFilter.W_P);
-    double wc = (Double) cv.get(MLFICMVolumetricDamageModelFilter.W_N);
+    double wt = (Double) cv.get(MlfiCmVolumetricDamageModelFilter.W_P);
+    double wc = (Double) cv.get(MlfiCmVolumetricDamageModelFilter.W_N);
 
     double e0 = mat.getMaterialValues(Material.ELASTICITY);
     double v = mat.getMaterialValues(Material.POISSON);
@@ -242,7 +242,7 @@ public class MLFICMVolumetricDamageKirchhoffPlateFilter extends MLFConstitutiveM
     double kp = (1.0 - wt) * k0;
     double kn = (1.0 - wc) * k0;
 
-    Tensor strain = (Tensor) cv.get(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR);
+    Tensor strain = (Tensor) cv.get(MlfiCmVolumetricDamageModelFilter.STRAIN_TENSOR);
     double tre = strain.getElement(0, 0) + strain.getElement(1, 1) + strain.getElement(2, 2);
     double trp = this.getPositiveTrace(strain);
     double trn = this.getNegativeTrace(strain);
@@ -278,12 +278,12 @@ public class MLFICMVolumetricDamageKirchhoffPlateFilter extends MLFConstitutiveM
       HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     Tensor strain = new Tensor(2);
     strain.setTensor(cpm.getActiveInternalVariablesTensor(e));
-    cv.put(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR, strain);
+    cv.put(MlfiCmVolumetricDamageModelFilter.STRAIN_TENSOR, strain);
 
     this.unLoadLaw(e, null, mat, cv, previous);
 
     Tensor stress = this.computeStressTensor(null, mat, cv, previous);
-    cv.put(MLFICMVolumetricDamageModelFilter.STRESS_TENSOR, stress);
+    cv.put(MlfiCmVolumetricDamageModelFilter.STRESS_TENSOR, stress);
   }
 
   /**
@@ -298,7 +298,7 @@ public class MLFICMVolumetricDamageKirchhoffPlateFilter extends MLFConstitutiveM
    */
   protected void unLoadLaw(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
       HashMap<Object, Object> previous) throws Exception {
-    Tensor strain = (Tensor) cv.get(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR);
+    Tensor strain = (Tensor) cv.get(MlfiCmVolumetricDamageModelFilter.STRAIN_TENSOR);
     double trp = this.getPositiveTrace(strain);
     double trn = this.getNegativeTrace(strain);
 
@@ -307,10 +307,10 @@ public class MLFICMVolumetricDamageKirchhoffPlateFilter extends MLFConstitutiveM
     double dwpdkp = ((VolumetricMaterial) mat).getInelasticVolumetricTensionModulus(trp);
     double dwndkn = ((VolumetricMaterial) mat).getInelasticVolumetricCompressionModulus(-trn);
 
-    double kpCur = (Double) cv.get(MLFICMVolumetricDamageModelFilter.KAPPA_P);
-    double knCur = (Double) cv.get(MLFICMVolumetricDamageModelFilter.KAPPA_N);
-    double kpPrev = (Double) previous.get(MLFICMVolumetricDamageModelFilter.KAPPA_P);
-    double knPrev = (Double) previous.get(MLFICMVolumetricDamageModelFilter.KAPPA_N);
+    double kpCur = (Double) cv.get(MlfiCmVolumetricDamageModelFilter.KAPPA_P);
+    double knCur = (Double) cv.get(MlfiCmVolumetricDamageModelFilter.KAPPA_N);
+    double kpPrev = (Double) previous.get(MlfiCmVolumetricDamageModelFilter.KAPPA_P);
+    double knPrev = (Double) previous.get(MlfiCmVolumetricDamageModelFilter.KAPPA_N);
 
     double k0P = ((VolumetricMaterial) mat).getVolumetricTensionLaw().getKappa0();
     double k0N = ((VolumetricMaterial) mat).getVolumetricCompressionLaw().getKappa0();
@@ -328,14 +328,14 @@ public class MLFICMVolumetricDamageKirchhoffPlateFilter extends MLFConstitutiveM
       knCur = -k0N;
     }
 
-    cv.put(MLFICMVolumetricDamageModelFilter.KAPPA_P, kpCur);
-    cv.put(MLFICMVolumetricDamageModelFilter.KAPPA_N, knCur);
+    cv.put(MlfiCmVolumetricDamageModelFilter.KAPPA_P, kpCur);
+    cv.put(MlfiCmVolumetricDamageModelFilter.KAPPA_N, knCur);
 
     double ft = trp - kpCur;
     if (Math.abs(ft) < 0.00000001) {
       ft = 0.0;
     }
-    double ftp = ft - (Double) previous.get(MLFICMVolumetricDamageModelFilter.LOADING_FUNCTION_P);
+    double ftp = ft - (Double) previous.get(MlfiCmVolumetricDamageModelFilter.LOADING_FUNCTION_P);
     double ktp = kpCur - kpPrev;
     if (ft <= 0.000000001 && ktp == 0.0 && ftp >= 0.0 && kpCur == k0P) {
       // Elastic behavior
@@ -347,19 +347,19 @@ public class MLFICMVolumetricDamageKirchhoffPlateFilter extends MLFConstitutiveM
       dwpdkp = ((VolumetricMaterial) mat).getInelasticVolumetricTensionModulus(trp);
     } else if (ft <= 0.0 && ktp == 0.0 && ftp < 0.0) {
       // Unloading
-      wp = (Double) previous.get(MLFICMVolumetricDamageModelFilter.W_P);
-      dwpdkp = (Double) previous.get(MLFICMVolumetricDamageModelFilter.DW_P);
+      wp = (Double) previous.get(MlfiCmVolumetricDamageModelFilter.W_P);
+      dwpdkp = (Double) previous.get(MlfiCmVolumetricDamageModelFilter.DW_P);
     } else if (ft <= 0.000000001 && ktp == 0.0 && ftp > 0.0 && kpCur != k0P) {
       // Reloading
-      wp = (Double) previous.get(MLFICMVolumetricDamageModelFilter.W_P);
-      dwpdkp = (Double) previous.get(MLFICMVolumetricDamageModelFilter.DW_P);
+      wp = (Double) previous.get(MlfiCmVolumetricDamageModelFilter.W_P);
+      dwpdkp = (Double) previous.get(MlfiCmVolumetricDamageModelFilter.DW_P);
     } else {
       wp = ((VolumetricMaterial) mat).getVolumetricTensionDamage(trp);
       dwpdkp = ((VolumetricMaterial) mat).getInelasticVolumetricTensionModulus(trp);
     }
 
     double fc = Math.abs(trn) - Math.abs(knCur);
-    double fcp = fc - (Double) previous.get(MLFICMVolumetricDamageModelFilter.LOADING_FUNCTION_N);
+    double fcp = fc - (Double) previous.get(MlfiCmVolumetricDamageModelFilter.LOADING_FUNCTION_N);
     double kcp = Math.abs(knCur) - Math.abs(knPrev);
     if (fc <= 0.0 && kcp == 0.0 && fcp >= 0.0 && Math.abs(knCur) == k0N) {
       // Elastic behavior
@@ -371,21 +371,21 @@ public class MLFICMVolumetricDamageKirchhoffPlateFilter extends MLFConstitutiveM
       dwndkn = ((VolumetricMaterial) mat).getInelasticVolumetricCompressionModulus(-trn);
     } else if (fc <= 0.0 && kcp == 0.0 && fcp < 0.0) {
       // Unloading
-      wn = (Double) previous.get(MLFICMVolumetricDamageModelFilter.W_N);
-      dwndkn = (Double) previous.get(MLFICMVolumetricDamageModelFilter.DW_N);
+      wn = (Double) previous.get(MlfiCmVolumetricDamageModelFilter.W_N);
+      dwndkn = (Double) previous.get(MlfiCmVolumetricDamageModelFilter.DW_N);
     } else if (fc <= 0.0 && kcp == 0.0 && fcp > 0.0 && Math.abs(knCur) != k0N) {
       // Reloading
-      wn = (Double) previous.get(MLFICMVolumetricDamageModelFilter.W_N);
-      dwndkn = (Double) previous.get(MLFICMVolumetricDamageModelFilter.DW_N);
+      wn = (Double) previous.get(MlfiCmVolumetricDamageModelFilter.W_N);
+      dwndkn = (Double) previous.get(MlfiCmVolumetricDamageModelFilter.DW_N);
     } else {
       wn = ((VolumetricMaterial) mat).getVolumetricCompressionDamage(-trn);
       dwndkn = ((VolumetricMaterial) mat).getInelasticVolumetricCompressionModulus(-trn);
     }
 
-    cv.put(MLFICMVolumetricDamageModelFilter.W_P, wp);
-    cv.put(MLFICMVolumetricDamageModelFilter.W_N, wn);
-    cv.put(MLFICMVolumetricDamageModelFilter.DW_P, dwpdkp);
-    cv.put(MLFICMVolumetricDamageModelFilter.DW_N, dwndkn);
+    cv.put(MlfiCmVolumetricDamageModelFilter.W_P, wp);
+    cv.put(MlfiCmVolumetricDamageModelFilter.W_N, wn);
+    cv.put(MlfiCmVolumetricDamageModelFilter.DW_P, dwpdkp);
+    cv.put(MlfiCmVolumetricDamageModelFilter.DW_N, dwndkn);
 
     double[] dv = new double[2];
     dv[0] = wp;
@@ -455,25 +455,25 @@ public class MLFICMVolumetricDamageKirchhoffPlateFilter extends MLFConstitutiveM
     double k0P = ((VolumetricMaterial) mat).getVolumetricTensionLaw().getKappa0();
     double k0N = ((VolumetricMaterial) mat).getVolumetricCompressionLaw().getKappa0();
 
-    cv.put(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR, t);
-    cv.put(MLFICMVolumetricDamageModelFilter.W_P, 0.0);
-    cv.put(MLFICMVolumetricDamageModelFilter.W_N, 0.0);
-    cv.put(MLFICMVolumetricDamageModelFilter.DW_P, 0.0);
-    cv.put(MLFICMVolumetricDamageModelFilter.DW_P, 0.0);
-    cv.put(MLFICMVolumetricDamageModelFilter.KAPPA_P, k0P);
-    cv.put(MLFICMVolumetricDamageModelFilter.KAPPA_N, k0N);
-    cv.put(MLFICMVolumetricDamageModelFilter.LOADING_FUNCTION_P, -k0P);
-    cv.put(MLFICMVolumetricDamageModelFilter.LOADING_FUNCTION_N, -k0N);
+    cv.put(MlfiCmVolumetricDamageModelFilter.STRAIN_TENSOR, t);
+    cv.put(MlfiCmVolumetricDamageModelFilter.W_P, 0.0);
+    cv.put(MlfiCmVolumetricDamageModelFilter.W_N, 0.0);
+    cv.put(MlfiCmVolumetricDamageModelFilter.DW_P, 0.0);
+    cv.put(MlfiCmVolumetricDamageModelFilter.DW_P, 0.0);
+    cv.put(MlfiCmVolumetricDamageModelFilter.KAPPA_P, k0P);
+    cv.put(MlfiCmVolumetricDamageModelFilter.KAPPA_N, k0N);
+    cv.put(MlfiCmVolumetricDamageModelFilter.LOADING_FUNCTION_P, -k0P);
+    cv.put(MlfiCmVolumetricDamageModelFilter.LOADING_FUNCTION_N, -k0N);
 
-    previous.put(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR, t);
-    previous.put(MLFICMVolumetricDamageModelFilter.W_P, 0.0);
-    previous.put(MLFICMVolumetricDamageModelFilter.W_N, 0.0);
-    previous.put(MLFICMVolumetricDamageModelFilter.DW_P, 0.0);
-    previous.put(MLFICMVolumetricDamageModelFilter.DW_N, 0.0);
-    previous.put(MLFICMVolumetricDamageModelFilter.KAPPA_P, k0P);
-    previous.put(MLFICMVolumetricDamageModelFilter.KAPPA_N, k0N);
-    previous.put(MLFICMVolumetricDamageModelFilter.LOADING_FUNCTION_P, -k0P);
-    previous.put(MLFICMVolumetricDamageModelFilter.LOADING_FUNCTION_N, -k0N);
+    previous.put(MlfiCmVolumetricDamageModelFilter.STRAIN_TENSOR, t);
+    previous.put(MlfiCmVolumetricDamageModelFilter.W_P, 0.0);
+    previous.put(MlfiCmVolumetricDamageModelFilter.W_N, 0.0);
+    previous.put(MlfiCmVolumetricDamageModelFilter.DW_P, 0.0);
+    previous.put(MlfiCmVolumetricDamageModelFilter.DW_N, 0.0);
+    previous.put(MlfiCmVolumetricDamageModelFilter.KAPPA_P, k0P);
+    previous.put(MlfiCmVolumetricDamageModelFilter.KAPPA_N, k0N);
+    previous.put(MlfiCmVolumetricDamageModelFilter.LOADING_FUNCTION_P, -k0P);
+    previous.put(MlfiCmVolumetricDamageModelFilter.LOADING_FUNCTION_N, -k0N);
 
     cv.put(Degeneration.IVAR, new IVector(cpm.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(cpm.getNumberOfDualInternalVariables()));
@@ -482,16 +482,16 @@ public class MLFICMVolumetricDamageKirchhoffPlateFilter extends MLFConstitutiveM
 
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-    previous.put(MLFICMVolumetricDamageModelFilter.KAPPA_P, cv.get(MLFICMVolumetricDamageModelFilter.KAPPA_P));
-    previous.put(MLFICMVolumetricDamageModelFilter.KAPPA_N, cv.get(MLFICMVolumetricDamageModelFilter.KAPPA_N));
-    previous.put(MLFICMVolumetricDamageModelFilter.LOADING_FUNCTION_P,
-        cv.get(MLFICMVolumetricDamageModelFilter.LOADING_FUNCTION_P));
-    previous.put(MLFICMVolumetricDamageModelFilter.LOADING_FUNCTION_N,
-        cv.get(MLFICMVolumetricDamageModelFilter.LOADING_FUNCTION_N));
-    previous.put(MLFICMVolumetricDamageModelFilter.W_P, cv.get(MLFICMVolumetricDamageModelFilter.W_P));
-    previous.put(MLFICMVolumetricDamageModelFilter.W_N, cv.get(MLFICMVolumetricDamageModelFilter.W_N));
-    previous.put(MLFICMVolumetricDamageModelFilter.DW_P, cv.get(MLFICMVolumetricDamageModelFilter.DW_P));
-    previous.put(MLFICMVolumetricDamageModelFilter.DW_N, cv.get(MLFICMVolumetricDamageModelFilter.DW_N));
+    previous.put(MlfiCmVolumetricDamageModelFilter.KAPPA_P, cv.get(MlfiCmVolumetricDamageModelFilter.KAPPA_P));
+    previous.put(MlfiCmVolumetricDamageModelFilter.KAPPA_N, cv.get(MlfiCmVolumetricDamageModelFilter.KAPPA_N));
+    previous.put(MlfiCmVolumetricDamageModelFilter.LOADING_FUNCTION_P,
+        cv.get(MlfiCmVolumetricDamageModelFilter.LOADING_FUNCTION_P));
+    previous.put(MlfiCmVolumetricDamageModelFilter.LOADING_FUNCTION_N,
+        cv.get(MlfiCmVolumetricDamageModelFilter.LOADING_FUNCTION_N));
+    previous.put(MlfiCmVolumetricDamageModelFilter.W_P, cv.get(MlfiCmVolumetricDamageModelFilter.W_P));
+    previous.put(MlfiCmVolumetricDamageModelFilter.W_N, cv.get(MlfiCmVolumetricDamageModelFilter.W_N));
+    previous.put(MlfiCmVolumetricDamageModelFilter.DW_P, cv.get(MlfiCmVolumetricDamageModelFilter.DW_P));
+    previous.put(MlfiCmVolumetricDamageModelFilter.DW_N, cv.get(MlfiCmVolumetricDamageModelFilter.DW_N));
   }
 
 }

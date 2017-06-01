@@ -42,19 +42,17 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * This class represents a unified constitutive model with a single loading
- * function.
- * 
+ * This class represents a unified constitutive model with a single loading function.
  * @author Samuel Silva Penna, Anderson Renato Vobornik Wolenski
  * @since 12/05/2010
  * @version 09/01/2012, last modified January 2012
  */
-public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implements Serializable {
+public class UcmSingleLoadingFunction extends UnifiedConstitutiveModel implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
   /** Constructs this Constitutive Model. */
-  public UCMSingleLoadingFunction() {
+  public UcmSingleLoadingFunction() {
   }
 
   @Override
@@ -64,9 +62,7 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
     Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(am, mat, cv));
     Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(am, mat, cv));
     double hardSoft = this.getFilter().getHardeningSofteningPotential(am, mat, cv).getElement(0, 0);
-    Tensor delta = new Tensor(damageGrad.ijveckl(loadingGrad)); // ijVECkl is
-                                                                // replaced by
-                                                                // tensProd
+    Tensor delta = new Tensor(damageGrad.ijveckl(loadingGrad)); // ijVECkl is replaced by tensProd
     IMatrix r;
     if (this.getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
       if (((Double) cv.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER)) == 0.0) {
@@ -104,8 +100,7 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
   }
 
   @Override
-  public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws Exception {
+  public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     Tensor tangentOperator;
     Tensor secantOperator = this.getFilter().getSecantTensor(cpm, mat, cv);
     Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv));
@@ -115,8 +110,7 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
     Tensor deltaL = new Tensor(delta.scale(hardSoft));
     tangentOperator = new Tensor(secantOperator.add2(deltaL));
     IMatrix r = cpm.reduceToMatrix(tangentOperator);
-    if (this.getFilter() instanceof SLFOCMSpaceFrameFilter
-        || this.getFilter() instanceof SLFEPCM_UnidimensionalPlasticity) {
+    if (this.getFilter() instanceof SLFOCMSpaceFrameFilter || this.getFilter() instanceof SLFEPCM_UnidimensionalPlasticity) {
       IMatrix pointCoords = new IMatrix(3, 1);
       IPoint3d mpCoords = ((IPoint3d) cv.get(OnePointConstModel.COORDS));
       pointCoords.setElement(0, 0, mpCoords.getX());
@@ -141,9 +135,7 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
     Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(cpm, mat, cv));
     Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv));
     double hardSoft = this.getFilter().getHardeningSofteningPotential(cpm, mat, cv).getValue();
-    Tensor delta = new Tensor(damageGrad.ijveckl(loadingGrad)); // ijVECkl2 is
-                                                                // replaced by
-                                                                // tensProd
+    Tensor delta = new Tensor(damageGrad.ijveckl(loadingGrad)); // ijVECkl2 is replaced by tensProd
     Tensor deltaL = new Tensor(delta.scale2(hardSoft));
     Tensor tangentOperator = new Tensor(secantOperator.ijkladdijkl(deltaL));
     return tangentOperator;
