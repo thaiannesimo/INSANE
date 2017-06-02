@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.geometry.computationalgeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPolygon;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -1037,8 +1038,8 @@ public final class ComputationalGeometry {
    * Checks whether a circle (represented by its center and radius) is completely 
    * inside a polygon.
    *  
-   * @param center The circle's center.
-   * @param radius The circle's radio.
+   * @param center The circle center.
+   * @param radius The circle radio.
    * @param polygon List of boundary edges of the polygon.
    * @return <code>true</code> if the circle is completely inside or 
    *         <code>false</code> otherwise. 
@@ -1067,12 +1068,12 @@ public final class ComputationalGeometry {
   
   /**
    * Checks whether a circle (represented by its center and radius) is completely 
-   * inside a polygon. The distances between the circle and the polygon's edges 
+   * inside a polygon. The distances between the circle and the polygon edges 
    * are limited by a factor which sets some minimal distance within those 
    * geometrical entities. 
    *  
-   * @param center The circle's center.
-   * @param radius The circle's radio.
+   * @param center The circle center.
+   * @param radius The circle radio.
    * @param polygon List of boundary edges of the polygon.
    * @param minDistLimiter Factor which acts as a limiter of minimum distance.
    * @return <code>true</code> if the circle is completely inside or 
@@ -1104,10 +1105,10 @@ public final class ComputationalGeometry {
    * Checks whether a circle (represented by its center and radius) overlaps 
    * another circle (literally overlaps or simply touches the other one).
    *  
-   * @param center1 The first circle's center.
-   * @param radius1 The first circle's radius.
-   * @param center2 The second circle's center.
-   * @param radius2 The second circle's radius.
+   * @param center1 The first circle center.
+   * @param radius1 The first circle radius.
+   * @param center2 The second circle center.
+   * @param radius2 The second circle radius.
    * @return <code>true</code> if they overlap or 
    *         <code>false</code> otherwise. 
    */
@@ -1126,10 +1127,10 @@ public final class ComputationalGeometry {
    * another circle (1). The distance between the two circles is limited by a 
    * factor which sets some minimal distance within them. 
    *  
-   * @param center1 The first circle's center.
-   * @param radius1 The first circle's radius.
-   * @param center2 The second circle's center.
-   * @param radius2 The second circle's radius.
+   * @param center1 The first circle center.
+   * @param radius1 The first circle radius.
+   * @param center2 The second circle center.
+   * @param radius2 The second circle radius.
    * @param minDistLimiter Factor which acts as a limiter of minimum distance between 
    *     the two circles. 
    * @return <code>true</code> if they overlap or 
@@ -1144,62 +1145,62 @@ public final class ComputationalGeometry {
     }
     return overlap;
   }
-  
-  
+   
+//  /**
+//   * Returns the bounding box of a polygon, i.e., the minimum and maximum IPoint3d
+//   * of the polygon. 2D Only (XY).
+//   * 
+//   * </p>(Sorts the vertices by X and Y coords. and returns the extremes of the list)
+//   * 
+//   * @param polygon List containing the boundary edges of a polygon.
+//   * @return List containing the extreme vertices of the boundary.
+//   */
+//  public static ArrayList<IPoint3d> getBoundingBoxPoints(ArrayList<Edge> polygon) {
+//    ArrayList<Vertex> boundaryVertices = new ArrayList<Vertex>();
+//    for (int i = 0; i < polygon.size(); i++) {
+//      Edge edge = polygon.get(i);
+//      boundaryVertices.add(edge.getVStart());
+//      boundaryVertices.add(edge.getVEnd());
+//    }
+//    
+//    // Sort by X
+//    ArrayList<Vertex> sortedBoundaryByX = new ArrayList<Vertex>(boundaryVertices);
+//    sortBySelectionX(sortedBoundaryByX);
+//    
+//    // Sort by Y
+//    ArrayList<Vertex> sortedBoundaryByY = new ArrayList<Vertex>(boundaryVertices);
+//    sortBySelectionX(sortedBoundaryByY);
+//    
+//    // Min and max X coord.
+//    double minX = sortedBoundaryByX.get(0).getCoords().toVector().getElement(0);
+//    double maxX = sortedBoundaryByX.get(sortedBoundaryByX.size() - 1)
+//        .getCoords().toVector().getElement(0);
+//    
+//    // Min and max Y coord.
+//    double minY = sortedBoundaryByY.get(0).getCoords().toVector().getElement(1);
+//    double maxY = sortedBoundaryByY.get(sortedBoundaryByY.size() - 1)
+//        .getCoords().toVector().getElement(1);
+//    
+//    // List containing the extreme coordinates
+//    ArrayList<IPoint3d> extremeVertices = new ArrayList<IPoint3d>();
+//    IPoint3d min = new IPoint3d(minX, minY, 0);
+//    IPoint3d max = new IPoint3d(maxX, maxY, 0);
+//    extremeVertices.add(min);
+//    extremeVertices.add(max);
+//    
+//    return extremeVertices; 
+//  }
   
   /**
    * Returns the bounding box of a polygon , i.e., the minimum and maximum X 
-   * and Y coordinates of the polygon. 2D Only.
+   * and Y coordinates of the polygon. 2D Only (XY).
    * 
-   * </p>(Sorts the vertices by X and Y coords. and returns the extremes of the list)
-   * 
-   * @param polygon List containing the boundary edges of a polygon.
-   * @return List containing the extremum coords (Pmin, Pmax) of the boundary.
-   */
-  public static ArrayList<IPoint3d> getBoundingBoxPoints(ArrayList<Edge> polygon) {
-    ArrayList<Vertex> boundaryVertices = new ArrayList<Vertex>();
-    for (int i = 0; i < polygon.size(); i++) {
-      Edge edge = polygon.get(i);
-      boundaryVertices.add(edge.getVStart());
-      boundaryVertices.add(edge.getVEnd());
-    }
-    
-    // Sort by X
-    ArrayList<Vertex> sortedBoundaryByX = new ArrayList<Vertex>(boundaryVertices);
-    sortBySelectionX(sortedBoundaryByX);
-    // Sort by Y
-    ArrayList<Vertex> sortedBoundaryByY = new ArrayList<Vertex>(boundaryVertices);
-    sortBySelectionX(sortedBoundaryByY);
-    
-    // Min and max X coord.
-    double minX = sortedBoundaryByX.get(0).getCoords().toVector().getElement(0);
-    double maxX = sortedBoundaryByX.get(sortedBoundaryByX.size() - 1)
-        .getCoords().toVector().getElement(0);
-    // Min and max Y coord.
-    double minY = sortedBoundaryByY.get(0).getCoords().toVector().getElement(1);
-    double maxY = sortedBoundaryByY.get(sortedBoundaryByY.size() - 1)
-        .getCoords().toVector().getElement(1);
-    
-    // List containing the extreme coordinates
-    ArrayList<IPoint3d> extremeVertices = new ArrayList<IPoint3d>();
-    IPoint3d min = new IPoint3d(minX, minY, 0);
-    IPoint3d max = new IPoint3d(maxX, maxY, 0);
-    extremeVertices.add(min);
-    extremeVertices.add(max);
-    
-    return extremeVertices; 
-  }
-  
-  /**
-   * Returns the bounding box of a polygon , i.e., the minimum and maximum X 
-   * and Y coordinates of the polygon. 2D Only.
-   * 
-   * </p>(Sorts the vertices by X and Y coords. and returns the extremes of the list)
+   * <p>(Sorts the vertices by X and Y coords. and returns the extremes of the list)
    * 
    * @param polygon List containing the boundary vertices of a polygon.
    * @return List containing the extremum coords (Xmin, Xmax, Ymin, Ymax) of the boundary.
    */
-  public static double[] getBoundingBoxCoordinates(ArrayList<Vertex> polygon) {
+  public static double[] getMaxBoundingBox(ArrayList<Vertex> polygon) {
 
     ArrayList<Vertex> aux = new ArrayList<Vertex>(polygon);
     
@@ -1213,6 +1214,7 @@ public final class ComputationalGeometry {
     double minX = sortedBoundaryByX.get(0).getCoords().toVector().getElement(0);
     double maxX = sortedBoundaryByX.get(sortedBoundaryByX.size() - 1)
         .getCoords().toVector().getElement(0);
+    
     // Min and max Y coord.
     double minY = sortedBoundaryByY.get(0).getCoords().toVector().getElement(1);
     double maxY = sortedBoundaryByY.get(sortedBoundaryByY.size() - 1)
@@ -1229,7 +1231,7 @@ public final class ComputationalGeometry {
    * given polygon.  
    * 
    * </p>Identical to isPointInPolygon(), but this method receive
-   * a list of Vertex's, instead of IPoint3d's. 
+   * a list of Vertex(s), instead of IPoint3d(s). 
    * 
    * @param point The point to check.
    * @param vertices The polygon to check.
@@ -1279,7 +1281,7 @@ public final class ComputationalGeometry {
   
   /**
    * Tests if the line segment from (initialPoint1) to (finalPoint1) intersects
-   * the line segment from (initialPoint2) to (finalPoint2). 2D Only.
+   * the line segment from (initialPoint2) to (finalPoint2). 2D Only (XY).
    * 
    * <p>ADAPTED FROM: Achin Kumar 
    * 
@@ -1313,7 +1315,7 @@ public final class ComputationalGeometry {
     int checkLine2AndFinalPoint1 = getRelativePosition(initialPoint2, finalPoint2, finalPoint1);
     
     /* If the relative position indicators of two colinear points have different signs
-     * (i.e. the initial point and the final point are on different sides of the other line),
+     * (i.e. the initial point and the final point are on different sides of the other line);
      * then its line crosses the other one  
      */
     boolean intersect = ((checkLine1AndInitPoint2 * checkLine1AndFinalPoint2) <= 0) 
@@ -1407,7 +1409,7 @@ public final class ComputationalGeometry {
   /**
    * Assuming that the passed edges form a closed polygon, this method
    * tells whether the given point lies inside or outside the polygon
-   * using the Ray Casting Method. 2D only.
+   * using the Ray Casting Method. 2D only (XY).
    * 
    * <p>ADAPTED FROM: Achin Kumar 
    * 
@@ -1421,9 +1423,12 @@ public final class ComputationalGeometry {
    *         <code>false</code> otherwise.
    */
   public static boolean isPointInPolygonByRayCast(ArrayList<Edge> polygon, IPoint3d point) {
+    
+    // Shooting a horizontal ray from the given point to +infinity
     IPoint3d pointInInfinity = new IPoint3d(Double.MAX_VALUE, point.getY());
     int intersectionCount = 0;
-        
+    
+    // Picking an edge and checking the intersection between the ray and the edge.
     for (Edge edge : polygon) {
       IPoint3d initialPoint1 = edge.getVStart().getCoords();
       IPoint3d finalPoint1 = edge.getVEnd().getCoords();
@@ -1435,8 +1440,9 @@ public final class ComputationalGeometry {
     
     // System.out.println("Intersections: " + intersectionCount);
     
-    // If intersectionCount is even the point is outside the polygon; 
-    // if it is odd, the point lies inside the polygon.
+    /* If intersectionCount is even the point is outside the polygon;
+     * if it is odd, the point lies inside the polygon.
+     */
     return (intersectionCount % 2 != 0);    
   }
   
@@ -1456,6 +1462,38 @@ public final class ComputationalGeometry {
       isInside = true;
     }
     return isInside;
+  }
+  
+  /**
+   * Returns the area of a generic polygon. Will find the area of any polygon, given 
+   * the coordinates of each vertex. This will work for triangles, regular and 
+   * irregular polygons, convex or concave polygons. This method will produce the 
+   * wrong answer for self-intersecting polygons, where one side crosses over another. 
+   * 
+   * <p>(This method is equivalent to IPolygon.getArea()).
+   * 
+   * <p>Adapted from: http://www.mathopenref.com/coordpolygonarea.html
+   * 
+   * @param polygon A list containing the vertices of a polygon. 
+   * @return The area of this polygon.
+   * @see IPolygon
+   */
+  public double getPolygonArea(ArrayList<IPoint3d> polygon) {
+    int numPoints = polygon.size();
+    double cumulativeArea = 0.0;
+    for (int i = 0; i < numPoints; i++) {
+      if ((i + 1) > numPoints) {
+        cumulativeArea += polygon.get(numPoints).getX() * polygon.get(0).getY() 
+            - polygon.get(0).getX() * polygon.get(numPoints).getY();
+        
+      } else {
+        cumulativeArea += polygon.get(i).getX() * polygon.get(i + 1).getY() 
+            - polygon.get(i + 1).getX() * polygon.get(i).getY();
+      }    
+    }
+    double area = Math.abs(cumulativeArea) / 2.0;
+    
+    return area;
   }
      
 } // end of this class
