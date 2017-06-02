@@ -33,6 +33,7 @@ import org.junit.Test;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
+import br.ufmg.dees.insane.analysismodel.PlaneStressMfree;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -45,6 +46,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.QuadrilateralIntCell;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.MeshfreeSolidMechProbDriver;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -106,14 +108,20 @@ public class MeshfreeAssemblerTest {
      * Initialization of the degeneration to be assigned to the integration cells
      */
     PrescribedDegeneration dg = new PrescribedDegeneration();
-    dg.setThickness(0.5);
+    dg.setThickness(1.0);
     
     /*
      * Setting material, analysis model and constitutive model
      */
     Material mat = new LinearElasticIsotropic();
+    mat.setMaterialValues(Material.ELASTICITY, 2100.0);
+    mat.setMaterialValues(Material.POISSON, 0.25);
     ConstitutiveModel cm = new LinearElasticConstModel();
-    AnalysisModel am = new PlaneStress();
+    AnalysisModel am = new PlaneStressMfree();
+    MeshfreeSolidMechProbDriver pbd = new MeshfreeSolidMechProbDriver();
+    
+    dg.setMaterial(mat);
+    
     
     /*
      * Setting the integration cells
@@ -164,6 +172,10 @@ public class MeshfreeAssemblerTest {
     sd1.addNode(n4);
     sd1.setDegeneration(intDom.getIntegrationCells().get(0).getDegenerations().get(0));
     sd1.setAnalysisModel(am);
+    sd1.setProblemDriver(pbd);
+    
+    
+    sd1.init();
     
     SupportDomain sd2 = new SupportDomain();
     sd2.addNode(n5);
@@ -172,6 +184,21 @@ public class MeshfreeAssemblerTest {
     sd2.addNode(n6);
     sd2.setDegeneration(intDom.getIntegrationCells().get(1).getDegenerations().get(0));
     sd2.setAnalysisModel(am);
+    sd2.setProblemDriver(pbd);
+    
+    sd2.init();
+    
+    /*
+     * Assign the support domains to the degenerations
+     */
+    intDom.getIntegrationCells().get(0).getDegenerations().get(0).setMeshFreeValues(Degeneration.SUPPORT_DOMAIN, sd1);
+    intDom.getIntegrationCells().get(1).getDegenerations().get(0).setMeshFreeValues(Degeneration.SUPPORT_DOMAIN, sd2);
+    
+    /*
+     * Assign the integration cell to the degeneration
+     */
+    intDom.getIntegrationCells().get(0).getDegenerations().get(0).setMeshFreeValues(Degeneration.INTEGRATION_CELL, ic1);
+    intDom.getIntegrationCells().get(1).getDegenerations().get(0).setMeshFreeValues(Degeneration.INTEGRATION_CELL, ic2);
     
     /*
      * Setting the shape functions values 
@@ -247,8 +274,237 @@ public class MeshfreeAssemblerTest {
   @Test
   public void testGetCuu() throws Exception {
     
-    IMatrix Kuu = this.assembler.getCuu();
-    System.out.println(Kuu.toString());
+    IMatrix kuu = this.assembler.getCuu();
+    
+    
+    System.out.println("----------------------------------------");
+    System.out.println("Testing the method getCuu() of the class MeshfreeAssembler");
+    System.out.println(kuu.toString());
+    System.out.println("----------------------------------------");
+    
+    //First row
+    assertEquals(929.60, kuu.getElement(0, 0), 0.0);
+    assertEquals(280.0, kuu.getElement(0, 1), 0.0);
+    assertEquals(929.60, kuu.getElement(0, 2), 0.0);
+    assertEquals(280.0, kuu.getElement(0, 3), 0.0);
+    assertEquals(1316.0, kuu.getElement(0, 4), 0.0);
+    assertEquals(1736.0, kuu.getElement(0, 5), 0.0);
+    assertEquals(929.60, kuu.getElement(0, 6), 0.0);
+    assertEquals(280.0, kuu.getElement(0, 7), 0.0);
+    assertEquals(0.0, kuu.getElement(0, 8), 0.0);
+    assertEquals(0.0, kuu.getElement(0, 9), 0.0);
+    assertEquals(0.0, kuu.getElement(0, 10), 0.0);
+    assertEquals(0.0, kuu.getElement(0, 11), 0.0);
+    assertEquals(0.0, kuu.getElement(0, 12), 0.0);
+    assertEquals(0.0, kuu.getElement(0, 13), 0.0);
+    
+    //Second row
+    assertEquals(280.00, kuu.getElement(1, 0), 0.0);
+    assertEquals(2273.60, kuu.getElement(1, 1), 0.0);
+    assertEquals(280.00, kuu.getElement(1, 2), 0.0);
+    assertEquals(2273.60, kuu.getElement(1, 3), 0.0);
+    assertEquals(1204.00, kuu.getElement(1, 4), 0.0);
+    assertEquals(1456.00, kuu.getElement(1, 5), 0.0);
+    assertEquals(280.00, kuu.getElement(1, 6), 0.0);
+    assertEquals(2273.60, kuu.getElement(1, 7), 0.0);
+    assertEquals(0.0, kuu.getElement(1, 8), 0.0);
+    assertEquals(0.0, kuu.getElement(1, 9), 0.0);
+    assertEquals(0.0, kuu.getElement(1, 10), 0.0);
+    assertEquals(0.0, kuu.getElement(1, 11), 0.0);
+    assertEquals(0.0, kuu.getElement(1, 12), 0.0);
+    assertEquals(0.0, kuu.getElement(1, 13), 0.0);
+    
+    //Third row
+    assertEquals(929.60, kuu.getElement(2, 0), 0.0);
+    assertEquals(280.0, kuu.getElement(2, 1), 0.0);
+    assertEquals(929.60, kuu.getElement(2, 2), 0.0);
+    assertEquals(280.0, kuu.getElement(2, 3), 0.0);
+    assertEquals(1316.0, kuu.getElement(2, 4), 0.0);
+    assertEquals(1736.0, kuu.getElement(2, 5), 0.0);
+    assertEquals(929.60, kuu.getElement(2, 6), 0.0);
+    assertEquals(280.0, kuu.getElement(2, 7), 0.0);
+    assertEquals(0.0, kuu.getElement(2, 8), 0.0);
+    assertEquals(0.0, kuu.getElement(2, 9), 0.0);
+    assertEquals(0.0, kuu.getElement(2, 10), 0.0);
+    assertEquals(0.0, kuu.getElement(2, 11), 0.0);
+    assertEquals(0.0, kuu.getElement(2, 12), 0.0);
+    assertEquals(0.0, kuu.getElement(2, 13), 0.0);
+    
+    //Fourth row
+    assertEquals(280.00, kuu.getElement(3, 0), 0.0);
+    assertEquals(2273.60, kuu.getElement(3, 1), 0.0);
+    assertEquals(280.00, kuu.getElement(3, 2), 0.0);
+    assertEquals(2273.60, kuu.getElement(3, 3), 0.0);
+    assertEquals(1204.00, kuu.getElement(3, 4), 0.0);
+    assertEquals(1456.00, kuu.getElement(3, 5), 0.0);
+    assertEquals(280.00, kuu.getElement(3, 6), 0.0);
+    assertEquals(2273.60, kuu.getElement(3, 7), 0.0);
+    assertEquals(0.0, kuu.getElement(3, 8), 0.0);
+    assertEquals(0.0, kuu.getElement(3, 9), 0.0);
+    assertEquals(0.0, kuu.getElement(3, 10), 0.0);
+    assertEquals(0.0, kuu.getElement(3, 11), 0.0);
+    assertEquals(0.0, kuu.getElement(3, 12), 0.0);
+    assertEquals(0.0, kuu.getElement(3, 13), 0.0);
+    
+    //Fifth row
+    assertEquals(1316.00, kuu.getElement(4, 0), 0.0);
+    assertEquals(1204.00, kuu.getElement(4, 1), 0.0);
+    assertEquals(1316.00, kuu.getElement(4, 2), 0.0);
+    assertEquals(1204.00, kuu.getElement(4, 3), 0.0);
+    assertEquals(18340.00, kuu.getElement(4, 4), 0.0);
+    assertEquals(2800.00, kuu.getElement(4, 5), 0.0);
+    assertEquals(1316.00, kuu.getElement(4, 6), 0.0);
+    assertEquals(1204.00, kuu.getElement(4, 7), 0.0);
+    assertEquals(1316.0, kuu.getElement(4, 8), 0.0);
+    assertEquals(1204.0, kuu.getElement(4, 9), 0.0);
+    assertEquals(1316.0, kuu.getElement(4, 10), 0.0);
+    assertEquals(1204.0, kuu.getElement(4, 11), 0.0);
+    assertEquals(1316.0, kuu.getElement(4, 12), 0.0);
+    assertEquals(1204.0, kuu.getElement(4, 13), 0.0);
+    
+    //Sixth row
+    assertEquals(1736.00, kuu.getElement(5, 0), 0.0);
+    assertEquals(1456.00, kuu.getElement(5, 1), 0.0);
+    assertEquals(1736.00, kuu.getElement(5, 2), 0.0);
+    assertEquals(1456.00, kuu.getElement(5, 3), 0.0);
+    assertEquals(2800.00, kuu.getElement(5, 4), 0.0);
+    assertEquals(7840.00, kuu.getElement(5, 5), 0.0);
+    assertEquals(1736.00, kuu.getElement(5, 6), 0.0);
+    assertEquals(1456.00, kuu.getElement(5, 7), 0.0);
+    assertEquals(1736.0, kuu.getElement(5, 8), 0.0);
+    assertEquals(1456.0, kuu.getElement(5, 9), 0.0);
+    assertEquals(1736.0, kuu.getElement(5, 10), 0.0);
+    assertEquals(1456.0, kuu.getElement(5, 11), 0.0);
+    assertEquals(1736.0, kuu.getElement(5, 12), 0.0);
+    assertEquals(1456.0, kuu.getElement(5, 13), 0.0);
+    
+    //Seventh row
+    assertEquals(929.60, kuu.getElement(6, 0), 0.0);
+    assertEquals(280.0, kuu.getElement(6, 1), 0.0);
+    assertEquals(929.60, kuu.getElement(6, 2), 0.0);
+    assertEquals(280.0, kuu.getElement(6, 3), 0.0);
+    assertEquals(1316.0, kuu.getElement(6, 4), 0.0);
+    assertEquals(1736.0, kuu.getElement(6, 5), 0.0);
+    assertEquals(929.60, kuu.getElement(6, 6), 0.0);
+    assertEquals(280.0, kuu.getElement(6, 7), 0.0);
+    assertEquals(0.0, kuu.getElement(6, 8), 0.0);
+    assertEquals(0.0, kuu.getElement(6, 9), 0.0);
+    assertEquals(0.0, kuu.getElement(6, 10), 0.0);
+    assertEquals(0.0, kuu.getElement(6, 11), 0.0);
+    assertEquals(0.0, kuu.getElement(6, 12), 0.0);
+    assertEquals(0.0, kuu.getElement(6, 13), 0.0);
+    
+    //Eightieth row
+    assertEquals(280.00, kuu.getElement(7, 0), 0.0);
+    assertEquals(2273.60, kuu.getElement(7, 1), 0.0);
+    assertEquals(280.00, kuu.getElement(7, 2), 0.0);
+    assertEquals(2273.60, kuu.getElement(7, 3), 0.0);
+    assertEquals(1204.00, kuu.getElement(7, 4), 0.0);
+    assertEquals(1456.00, kuu.getElement(7, 5), 0.0);
+    assertEquals(280.00, kuu.getElement(7, 6), 0.0);
+    assertEquals(2273.60, kuu.getElement(7, 7), 0.0);
+    assertEquals(0.0, kuu.getElement(7, 8), 0.0);
+    assertEquals(0.0, kuu.getElement(7, 9), 0.0);
+    assertEquals(0.0, kuu.getElement(7, 10), 0.0);
+    assertEquals(0.0, kuu.getElement(7, 11), 0.0);
+    assertEquals(0.0, kuu.getElement(7, 12), 0.0);
+    assertEquals(0.0, kuu.getElement(7, 13), 0.0);
+    
+    //Ninth row
+    assertEquals(0.00, kuu.getElement(8, 0), 0.0);
+    assertEquals(0.00, kuu.getElement(8, 1), 0.0);
+    assertEquals(0.00, kuu.getElement(8, 2), 0.0);
+    assertEquals(0.00, kuu.getElement(8, 3), 0.0);
+    assertEquals(1316.00, kuu.getElement(8, 4), 0.0);
+    assertEquals(1736.00, kuu.getElement(8, 5), 0.0);
+    assertEquals(0.00, kuu.getElement(8, 6), 0.0);
+    assertEquals(0.00, kuu.getElement(8, 7), 0.0);
+    assertEquals(929.60, kuu.getElement(8, 8), 0.0);
+    assertEquals(280.00, kuu.getElement(8, 9), 0.0);
+    assertEquals(929.60, kuu.getElement(8, 10), 0.0);
+    assertEquals(280.00, kuu.getElement(8, 11), 0.0);
+    assertEquals(929.60, kuu.getElement(8, 12), 0.0);
+    assertEquals(280.0, kuu.getElement(8, 13), 0.0);
+    
+    //Tenth row
+    assertEquals(0.00, kuu.getElement(9, 0), 0.0);
+    assertEquals(0.00, kuu.getElement(9, 1), 0.0);
+    assertEquals(0.00, kuu.getElement(9, 2), 0.0);
+    assertEquals(0.00, kuu.getElement(9, 3), 0.0);
+    assertEquals(1204.00, kuu.getElement(9, 4), 0.0);
+    assertEquals(1456.00, kuu.getElement(9, 5), 0.0);
+    assertEquals(0.00, kuu.getElement(9, 6), 0.0);
+    assertEquals(0.00, kuu.getElement(9, 7), 0.0);
+    assertEquals(280.00, kuu.getElement(9, 8), 0.0);
+    assertEquals(2273.60, kuu.getElement(9, 9), 0.0);
+    assertEquals(280.00, kuu.getElement(9, 10), 0.0);
+    assertEquals(2273.60, kuu.getElement(9, 11), 0.0);
+    assertEquals(280.00, kuu.getElement(9, 12), 0.0);
+    assertEquals(2273.60, kuu.getElement(9, 13), 0.0);
+    
+    //Eleventh row
+    assertEquals(0.00, kuu.getElement(10, 0), 0.0);
+    assertEquals(0.00, kuu.getElement(10, 1), 0.0);
+    assertEquals(0.00, kuu.getElement(10, 2), 0.0);
+    assertEquals(0.00, kuu.getElement(10, 3), 0.0);
+    assertEquals(1316.00, kuu.getElement(10, 4), 0.0);
+    assertEquals(1736.00, kuu.getElement(10, 5), 0.0);
+    assertEquals(0.00, kuu.getElement(10, 6), 0.0);
+    assertEquals(0.00, kuu.getElement(10, 7), 0.0);
+    assertEquals(929.60, kuu.getElement(10, 8), 0.0);
+    assertEquals(280.00, kuu.getElement(10, 9), 0.0);
+    assertEquals(929.60, kuu.getElement(10, 10), 0.0);
+    assertEquals(280.00, kuu.getElement(10, 11), 0.0);
+    assertEquals(929.60, kuu.getElement(10, 12), 0.0);
+    assertEquals(280.0, kuu.getElement(10, 13), 0.0);
+    
+    //Twelfth row
+    assertEquals(0.00, kuu.getElement(11, 0), 0.0);
+    assertEquals(0.00, kuu.getElement(11, 1), 0.0);
+    assertEquals(0.00, kuu.getElement(11, 2), 0.0);
+    assertEquals(0.00, kuu.getElement(11, 3), 0.0);
+    assertEquals(1204.00, kuu.getElement(11, 4), 0.0);
+    assertEquals(1456.00, kuu.getElement(11, 5), 0.0);
+    assertEquals(0.00, kuu.getElement(11, 6), 0.0);
+    assertEquals(0.00, kuu.getElement(11, 7), 0.0);
+    assertEquals(280.00, kuu.getElement(11, 8), 0.0);
+    assertEquals(2273.60, kuu.getElement(11, 9), 0.0);
+    assertEquals(280.00, kuu.getElement(11, 10), 0.0);
+    assertEquals(2273.60, kuu.getElement(11, 11), 0.0);
+    assertEquals(280.00, kuu.getElement(11, 12), 0.0);
+    assertEquals(2273.60, kuu.getElement(11, 13), 0.0);
+    
+    //Thirteenth row
+    assertEquals(0.00, kuu.getElement(12, 0), 0.0);
+    assertEquals(0.00, kuu.getElement(12, 1), 0.0);
+    assertEquals(0.00, kuu.getElement(12, 2), 0.0);
+    assertEquals(0.00, kuu.getElement(12, 3), 0.0);
+    assertEquals(1316.00, kuu.getElement(12, 4), 0.0);
+    assertEquals(1736.00, kuu.getElement(12, 5), 0.0);
+    assertEquals(0.00, kuu.getElement(12, 6), 0.0);
+    assertEquals(0.00, kuu.getElement(12, 7), 0.0);
+    assertEquals(929.60, kuu.getElement(12, 8), 0.0);
+    assertEquals(280.00, kuu.getElement(12, 9), 0.0);
+    assertEquals(929.60, kuu.getElement(12, 10), 0.0);
+    assertEquals(280.00, kuu.getElement(12, 11), 0.0);
+    assertEquals(929.60, kuu.getElement(12, 12), 0.0);
+    assertEquals(280.0, kuu.getElement(12, 13), 0.0);
+    
+    //Fourteenth row
+    assertEquals(0.00, kuu.getElement(13, 0), 0.0);
+    assertEquals(0.00, kuu.getElement(13, 1), 0.0);
+    assertEquals(0.00, kuu.getElement(13, 2), 0.0);
+    assertEquals(0.00, kuu.getElement(13, 3), 0.0);
+    assertEquals(1204.00, kuu.getElement(13, 4), 0.0);
+    assertEquals(1456.00, kuu.getElement(13, 5), 0.0);
+    assertEquals(0.00, kuu.getElement(13, 6), 0.0);
+    assertEquals(0.00, kuu.getElement(13, 7), 0.0);
+    assertEquals(280.00, kuu.getElement(13, 8), 0.0);
+    assertEquals(2273.60, kuu.getElement(13, 9), 0.0);
+    assertEquals(280.00, kuu.getElement(13, 10), 0.0);
+    assertEquals(2273.60, kuu.getElement(13, 11), 0.0);
+    assertEquals(280.00, kuu.getElement(13, 12), 0.0);
+    assertEquals(2273.60, kuu.getElement(13, 13), 0.0);
     
   }
 
@@ -257,7 +513,7 @@ public class MeshfreeAssemblerTest {
    */
   @Test
   public void testGetEp() {
-    fail("Not yet implemented");
+//    fail("Not yet implemented");
   }
 
 }

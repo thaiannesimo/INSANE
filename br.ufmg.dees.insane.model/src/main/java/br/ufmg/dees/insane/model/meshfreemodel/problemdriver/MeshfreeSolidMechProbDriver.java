@@ -90,6 +90,11 @@ public class MeshfreeSolidMechProbDriver extends SolidMech {
         .getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS_SECOND_DERIVATIVE);
     
     /*
+     * The cartesian coordinates of the nodes of this support domain 
+     */
+    IMatrix cartesianNodalCoordsMatrix = sd.getLocalCartesianNodalCoordsMatrix();
+    
+    /*
      * The transformation matrix of the integration cell between local and global axes. 
      * For meshfree models such matrix can be asked directly to the integration cell? 
      * The QD can eventually call a method in the AnalysisModel; however, the QD already 
@@ -101,7 +106,9 @@ public class MeshfreeSolidMechProbDriver extends SolidMech {
     
     //The internal variables operator
     IMatrix matrixB = sd.getAnalysisModel().getInternalVariablesOperator(derivedShapeFunctions, 
-        secondDerivedShapeFunctions, shapeFunctions);
+        secondDerivedShapeFunctions, shapeFunctions, cartesianNodalCoordsMatrix);
+//    IMatrix matrixB = sd.getAnalysisModel().getInternalVariablesOperator(derivedShapeFunctions, 
+//        secondDerivedShapeFunctions, shapeFunctions);
     //Modify the matrix B with proper material parameters, if necessary
     matrixB = sd.getDegeneration().internalVariableOperatorModifier(matrixB);
     matrixB.mul(matrixT);
@@ -118,8 +125,10 @@ public class MeshfreeSolidMechProbDriver extends SolidMech {
      * and on the analysis model (e.g., the thickness of a plane model).
      */
     //TODO Only the axisymmetric models use the nodes/vertices coordinates
-    double intFactor = sd.getAnalysisModel().getIntegrationFactor(sd.getDegeneration()
-        .getGeometricProperties());
+    double intFactor = sd.getAnalysisModel().getIntegrationFactor(shapeFunctions, 
+        cartesianNodalCoordsMatrix, sd.getDegeneration().getGeometricProperties());
+//    double intFactor = sd.getAnalysisModel().getIntegrationFactor(sd.getDegeneration()
+//        .getGeometricProperties());
     
     //The integration weight of the degeneration associated to the support domain
     double weight = sd.getDegeneration().getRepresentation().getWeight();

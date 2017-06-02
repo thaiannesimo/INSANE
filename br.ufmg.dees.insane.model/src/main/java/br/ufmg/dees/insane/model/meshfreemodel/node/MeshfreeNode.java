@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.model.meshfreemodel.node;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 /**
  * A class representing a node of a meshfree model.
@@ -39,6 +40,11 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class MeshfreeNode extends Node {
 
   private static final long serialVersionUID = 1L;
+  
+  /** 
+   * The DOF Labels. 
+   */
+  private StringPointValues dofLabels;
   
   /**
    * Construct a meshfree node.
@@ -66,6 +72,22 @@ public class MeshfreeNode extends Node {
   public MeshfreeNode(Vertex ver) {
     super(ver.getCoords());
     this.vertex = ver;
+  }
+
+  /**
+   * Returns the dofs labels of this node.
+   * @return the dofs labels of this node
+   */
+  public StringPointValues getDofLabels() {
+    return dofLabels;
+  }
+
+  /**
+   * Set the dofs labels of this meshfree node
+   * @param dofLabels the dofs labels to set
+   */
+  public void setDofLabels(StringPointValues dofLabels) {
+    this.dofLabels = dofLabels;
   }
 
   /**

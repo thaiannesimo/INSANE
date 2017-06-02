@@ -28,10 +28,12 @@ package br.ufmg.dees.insane.model.meshfreemodel.supportdomain;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue;
@@ -40,6 +42,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MfreeShape;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 /**
  * A class representing a support domain (SD) for a meshfree model. A 
@@ -296,6 +299,78 @@ public class SupportDomain implements Serializable {
     return this.getProblemDriver().getE(this, domainValue, ipCounter);
   }
   
-  
+  /**
+   * Init this support domain.
+   */
+  public void init() {
+    
+    this.setDofLabels();
+//    this.setElementGlobalIndexes();
+//    this.setProblemDriver();
+    
+  }
 
+  /**
+   * Set the DOFs labels for the node of this support domain.
+   */
+  private void setDofLabels() {
+    ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDofLabels(this.getNodesList().size());
+    //Loop over the nodes
+    ListIterator<MeshfreeNode> nodes = this.getNodesList().listIterator();
+    int i = 0;
+    StringPointValues oldDOFs = new StringPointValues();
+    StringPointValues newDOFs = new StringPointValues();
+    while (nodes.hasNext()) {
+      MeshfreeNode node = nodes.next();
+      newDOFs = nodalDOFlabels.get(i);
+      node.setDofLabels(newDOFs);
+      if (node.getNodeValues(Node.DOF_LABELS) == null) {
+        this.getNode(i).init(newDOFs);
+      } else {
+        oldDOFs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
+        if (newDOFs.getSize() > oldDOFs.getSize()) {
+          this.getNode(i).init(newDOFs);
+        }
+      }
+      i++;
+    }
+    }
+
+  /**
+   * Returns the node in the specified position of the nodes list.
+   * @param i the position of the node in the list
+   * @return the node in the specified position
+   */
+  private Node getNode(int i) {
+    return this.nodesList.get(i);
+  }
+
+  /**
+   * Returns the local cartesian nodal coordinates of the nodes of this 
+   * support domain.
+   * @return a matrix containing the cartesian coordinatesof the nodes of this support domain
+   */
+  public IMatrix getLocalCartesianNodalCoordsMatrix() {
+    return this.getAnalysisModel().getLocalCartesianNodalCoordsMatrix(this.getGlobalCartesianNodalCoordsMatrix());
+  }
+
+  /**
+   * Returns the global cartesian nodal coordinates of the nodes of this 
+   * support domain.
+   * @return a matrix containing the global cartesian coordinates of the nodes of this support domain
+   */
+  private IMatrix getGlobalCartesianNodalCoordsMatrix() {
+    IMatrix cN = new IMatrix(this.getNodesList().size(), this.getAnalysisModel().getDominion());
+    ListIterator<MeshfreeNode> nds = this.getNodesList().listIterator();
+    int position = 0;
+    while (nds.hasNext()) {
+      Node node = nds.next();
+      for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
+        cN.setElement((position), i, node.getCoords()[i]);
+      }
+      position++;
+    }
+    return (cN);
+  }
+    
 }
