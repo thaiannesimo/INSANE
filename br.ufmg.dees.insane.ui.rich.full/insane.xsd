@@ -268,12 +268,20 @@
   <xs:element name="ParticleParameters">
     <xs:complexType>
       <xs:sequence>
-        <xs:element name="MaxSieveSize" type="xs:double" />
-        <xs:element name="MinSieveSize" type="xs:double" />
-        <xs:element name="VolumeFraction" type="xs:double" />
-        <xs:element name="MatrixWidthFactor" type="xs:double" />
-        <xs:element name="FullerCurveExp" type="xs:double" />
-        <xs:element name="ParticleType" type="xs:string" />
+        <!-- Both Continuous and Prescribed Type -->
+        <xs:element minOccurs="1" name="DistributionType" type="xs:string" />
+        <xs:element minOccurs="1" name="ParticleFraction" type="xs:double" />
+        <xs:element minOccurs="1" name="DistributionFactor" type="xs:double" />
+        <xs:element minOccurs="1" name="ParticleType" type="xs:string" />
+        <xs:element minOccurs="0" name="MaterialLabelsList" type="xs:string" />
+        <xs:element minOccurs="0" name="ParticleIrregularityParameters" type="xs:string" />
+        <!-- Continuous Curve -->
+        <xs:element minOccurs="0" name="MaxSieveSize" type="xs:double" />
+        <xs:element minOccurs="0" name="MinSieveSize" type="xs:double" />
+        <xs:element minOccurs="0" name="FullerCurveExp" type="xs:double" />
+        <!-- Prescribed Curve -->
+        <xs:element minOccurs="0" name="Sieves" type="xs:string" />
+        <xs:element minOccurs="0" name="PassingPercentage" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
