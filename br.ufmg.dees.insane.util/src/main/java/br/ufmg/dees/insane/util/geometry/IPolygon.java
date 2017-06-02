@@ -100,5 +100,30 @@ public class IPolygon implements Serializable {
   public void setLabel(String label) {
     this.label = label;
   }
+  
+  /**
+   * Returns the area of this IPolygon.
+   * 
+   * <p>Adapted from: http://www.mathopenref.com/coordpolygonarea.html
+   * 
+   * @return The area of this polygon.
+   */
+  public double getArea() {
+    int numPoints = this.pointsList.size();
+    double cumulativeArea = 0.0;
+    for (int i = 0; i < numPoints; i++) {
+      if (i+1 > numPoints) {
+        cumulativeArea += this.pointsList.get(numPoints).getX() * this.pointsList.get(0).getY() 
+            - this.pointsList.get(0).getX() * this.pointsList.get(numPoints).getY();
+        
+      } else {
+        cumulativeArea += this.pointsList.get(i).getX() * this.pointsList.get(i + 1).getY() 
+            - this.pointsList.get(i + 1).getX() * this.pointsList.get(i).getY();
+      }    
+    }
+    double area = Math.abs(cumulativeArea) / 2.0;
+    
+    return area;
+  }
 
 }

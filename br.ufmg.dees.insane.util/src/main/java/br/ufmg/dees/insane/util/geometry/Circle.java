@@ -41,6 +41,8 @@ public class Circle extends Curve implements Serializable {
   private IPoint3d pStart;
   private IPoint3d[] auxiliarPoints;
   private int drawPlane = 1;
+  
+  private double radius;
 
   /** The default constructor. */
   public Circle() {
@@ -55,6 +57,21 @@ public class Circle extends Curve implements Serializable {
   public Circle(IPoint3d center, IPoint3d pStart) {
     this.pCenter = center;
     this.pStart = pStart;
+    this.makeAuxiliarPoints();
+  }
+  
+  /**
+   * Alternative to instantiate the Circle, using the center and the radius.
+   *  
+   * @param center The circle center.
+   * @param radius The circle radius.
+   */
+  public Circle(IPoint3d center, double radius) {
+    this.pCenter = center;
+    this.radius = radius;
+    this.pStart.setX(this.pCenter.getX() - this.radius);
+    this.pStart.setY(this.pCenter.getY());
+    this.pStart.setZ(this.pCenter.getZ());
     this.makeAuxiliarPoints();
   }
 
@@ -95,6 +112,15 @@ public class Circle extends Curve implements Serializable {
     double r = this.pCenter.distance(this.pStart);
     return r;
   }
+  
+  /** Alternative method to get the radius if the Circle was instantiated with
+   * the information of radius and pCenter.
+   * 
+   * @return the radius
+   */
+  public double getRadius2() {
+    return this.radius;
+  }
 
   /**
    * @return the pStart
@@ -102,7 +128,7 @@ public class Circle extends Curve implements Serializable {
   public IPoint3d getPStart() {
     return pStart;
   }
-
+  
   /**
    * @param start
    *          the pStart to set
@@ -110,7 +136,7 @@ public class Circle extends Curve implements Serializable {
   public void setPStart(IPoint3d start) {
     pStart = start;
   }
-
+   
   @Override
   public void setNParts(int np) {
     super.setNParts(np);
