@@ -2286,7 +2286,7 @@ public class HalfEdgeDataStructure implements Serializable {
   }
   
   /**
-   * This method fills the data structure of this HEDS, based on a list of vertices.
+   * This method fills the data structure os a HEDS, based on a list of vertices.
    * 
    * @param vertices List of vertices of this face.
    * @param id Label
@@ -2347,10 +2347,10 @@ public class HalfEdgeDataStructure implements Serializable {
           loop.getHalfEdgeList().add(he);
           edges.add(edge);
         }
+        
       } else { // other vertices
         
-        // Same processes from above.
-        
+        // Same processes from above.        
         edge = new Edge(vertices.get(i), vertices.get(i + 1));     
 
         if (checkEdge(edge, this.getEdgesList())) {
@@ -2365,18 +2365,6 @@ public class HalfEdgeDataStructure implements Serializable {
           edges.add(edge);
         }
       }
-      // --- check
-//      System.out.println("\n" + (i + 1) + "a aresta");
-//      System.out.println("VStart: " + edge.getVStart().getId() + " VEnd: " + edge.getVEnd().getId());
-//      System.out.println("Edge: " + edge.getId());
-//      System.out.println("RightHalfEdge: " + edge.getRightHalfEdge().toString());
-//      System.out.println("RightHalfEdgeLoop: " + edge.getRightHalfEdge().getLoop().getId());
-//      System.out.println("LeftHalfEdge: " + edge.getLeftHalfEdge().toString());
-//      if (edge.getLeftHalfEdge().getLoop() == null) {
-//        System.out.println("LeftHalfEdgeLoop: null") ;
-//      } else {
-//        System.out.println("LeftHalfEdgeLoop: " + edge.getLeftHalfEdge().getLoop().getId());
-//      }
       
     }
     // Creating a face
@@ -2384,9 +2372,6 @@ public class HalfEdgeDataStructure implements Serializable {
     loop.setFace(face);
     faces.add(face);
     
-    // --- check
-//    System.out.println("\nFace: " + face.getId());
-//    System.out.println("FaceLoop: " + loop.getId());
   }
   
   /**
