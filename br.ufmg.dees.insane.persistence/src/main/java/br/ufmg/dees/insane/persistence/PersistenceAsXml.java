@@ -548,6 +548,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fillDiscontinuityByGFEMListFromFile(fileName);
       fillIsWithCrackPropagationFromFile(fileName);
     }
+    
+    if (model instanceof MesostructureModel) {
+      fillParticleParametersFromFile(fileName);
+    }
   }
 
   /**
@@ -1725,11 +1729,49 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("BemModel")) {
           model = new BemModel();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("MesostructureModel")) {
-          model = new MesostructureModel();
-          // Read "<ParticleParameters...>"
-          OMElement ppElement = modelElement.getFirstChildWithName(new QName(ns, "ParticleParameters"));
+          model = new MesostructureModel();     
+          
+        } else {
+          Exception e = new Exception("Invalid Model Class");
+          IConsole.println(e.getMessage());
+        }
+      }
+      
+    } catch (Exception e) {
+      IConsole.println("Error fill model: method fillModelFromFile(String fileName)");
+      IConsole.println("Exception:\n" + e.getMessage());
+    }
+  }
+
+  /**
+   * This method reads the parameters to generate a random particle distribution, 
+   * which will be represented by a MesostructureModel.
+   * 
+   * @param fileName The data file.
+   * @throws Exception An exception corresponding to a problem in reading the data.
+   */
+  public void fillParticleParametersFromFile(String fileName) {
+
+    try {
+      OMElement root = readXmlFile(fileName);
+      String ns = root.getNamespace().getNamespaceURI();
+      OMElement xmlElement;
+      String text;
+
+      // Read "<Model ...>"
+      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+    
+      // Read "<ParticleParameters...>"
+      OMElement ppElement = modelElement.getFirstChildWithName(new QName(ns, "ParticleParameters"));
+      
+      // Read distribution type (continuous or prescribed)
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, "DistributionType"));
+      if (!(xmlElement == null)) {
+        String distText = xmlElement.getText().trim();
+        ((MesostructureModel) model).setDistributionType(distText);
+        if (distText.equals("Continuous")) {
           // Read sieve bounds
-          OMElement xmlElement = ppElement.getFirstChildWithName(new QName(ns, "MaxSieveSize"));
+          xmlElement = ppElement.getFirstChildWithName(new QName(ns, "MaxSieveSize"));
           if (!(xmlElement == null)) {
             text = xmlElement.getText().trim();
             if (Sieves.getCompleteSieveSerie().contains(Double.parseDouble(text))) {
@@ -1749,39 +1791,96 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               IConsole.println(e.getMessage());
             }
           }
-          // Read volume fraction
-          xmlElement = ppElement.getFirstChildWithName(new QName(ns, "VolumeFraction"));
-          if (!(xmlElement == null)) {
-            text = xmlElement.getText().trim();
-            ((MesostructureModel) model).setVolumeFraction(Double.parseDouble(text));
-          }
-          // Read gamma factor (matrix width around particle)
-          xmlElement = ppElement.getFirstChildWithName(new QName(ns, "MatrixWidthFactor"));
-          if (!(xmlElement == null)) {
-            text = xmlElement.getText().trim();
-            ((MesostructureModel) model).setMatrixWidthFactor(Double.parseDouble(text));
-          }
+          
           // Read Fuller curve exponent
           xmlElement = ppElement.getFirstChildWithName(new QName(ns, "FullerCurveExp"));
           if (!(xmlElement == null)) {
             text = xmlElement.getText().trim();
             ((MesostructureModel) model).setFullerExp(Double.parseDouble(text));
           }
-          // Read particle type
-          xmlElement = ppElement.getFirstChildWithName(new QName(ns, "ParticleType"));
+          
+        } // end 'Continuous'
+        
+        if (distText.equals("Prescribed")) {
+          // Read sieves' sizes of some prescribed granulometric test (#)
+          xmlElement = ppElement.getFirstChildWithName(new QName(ns, "Sieves"));
           if (!(xmlElement == null)) {
             text = xmlElement.getText().trim();
-            ((MesostructureModel) model).setParticleType(text);
-          }         
-        } else {
-          Exception e = new Exception("Invalid Model Class");
-          IConsole.println(e.getMessage());
-        }
+            StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+            ArrayList<Double> aux = new ArrayList<Double>();
+            while (stk.hasMoreElements()) {
+              aux.add(Double.parseDouble(stk.nextToken()));                  
+            }
+            ((MesostructureModel) model).setSieves(aux);
+          }
+          
+          /* Read the passing percentage (%) of each sieve size. In the same order
+           * as the <Sieves> array. The 1st % is equivalent to the quantity passing 
+           * to the 1st #, the 2nd % corresponds to the 2nd #, and so on.
+           */
+          xmlElement = ppElement.getFirstChildWithName(new QName(ns, "PassingPercentage"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+            ArrayList<Double> aux = new ArrayList<Double>();
+            while (stk.hasMoreElements()) {
+              aux.add(Double.parseDouble(stk.nextToken()));                  
+            }
+            ((MesostructureModel) model).setPassingPercentage(aux);
+          }        
+        } // end 'Prescribed'
+        
+      } // end DistributionType
+   
+      // Read particle fraction (volume or area fraction of particles)
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, "ParticleFraction"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((MesostructureModel) model).setParticleFraction(Double.parseDouble(text));
       }
+      
+      // Read distribution factor (minimum distance limiter)
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, "DistributionFactor"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((MesostructureModel) model).setDistributionFactor(Double.parseDouble(text));
+      }
+
+      // Read particle type
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, "ParticleType"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((MesostructureModel) model).setParticleType(text);
+      }
+      
+      // Read material labels list
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, "MaterialLabelsList"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+        ArrayList<String> aux = new ArrayList<String>();
+        while (stk.hasMoreElements()) {
+          aux.add(stk.nextToken());                  
+        }
+        ((MesostructureModel) model).setMaterials(aux);
+      }
+      
+      // Read angular and radial deviation for irregular particles
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, "ParticleIrregularityParameters"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+        ArrayList<String> aux = new ArrayList<String>();
+        while (stk.hasMoreElements()) {
+          aux.add(stk.nextToken());                  
+        }
+        ((MesostructureModel) model).setMaterials(aux);
+      }
+      
     } catch (Exception e) {
-      IConsole.println("Error fill model: method fillModelFromFile(String fileName)");
-      IConsole.println("Exception:\n" + e.getMessage());
+      System.out.println("Error fill Particle Parameters");
     }
+    
   }
 
   /**
