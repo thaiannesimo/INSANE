@@ -26,6 +26,12 @@
 
 package br.ufmg.dees.insane.model.modeldatamanager;
 
+import java.text.NumberFormat;
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.ListIterator;
+import java.util.Locale;
+
 import br.ufmg.dees.insane.analysismodel.Plane;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
@@ -35,17 +41,12 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.mesostructuremodel.IrregularParticle;
 import br.ufmg.dees.insane.model.mesostructuremodel.MesostructureModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.Particle;
 import br.ufmg.dees.insane.model.mesostructuremodel.Sieves;
 import br.ufmg.dees.insane.model.mesostructuremodel.SphericalParticle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
-import java.text.NumberFormat;
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.ListIterator;
-import java.util.Locale;
 
 /**
  * This class represents a data manager for random particle distributions. The
@@ -55,21 +56,25 @@ import java.util.Locale;
  * @author Humberto Monteiro
  *
  */
-public class MesostructureModelDataManager extends ModelDataManager {
+public class ParticleDataManager extends ModelDataManager {
 
   /** A list of placed particles. */
   private ArrayList<Particle> particleList = new ArrayList<>();
   
   /** The half edge data structure of the model. Used to perform geometric checks. */
   private HalfEdgeDataStructure heds;
+  
+  // Some global variables for the summary
+  private double area;
+  private double leftArea;
      
   /** The default constructor. */
-  public MesostructureModelDataManager() {
+  public ParticleDataManager() {
     
   }
   
   /** A constructor for the particle data manager. */
-  public MesostructureModelDataManager(MesostructureModel model) {
+  public ParticleDataManager(MesostructureModel model) {
     this.setModel(model);
   }
 
@@ -87,37 +92,40 @@ public class MesostructureModelDataManager extends ModelDataManager {
    * This method generates and places random size and position particles inside 
    * the domain of the model.
    * It uses a heuristic-stochastic algorithm (take-and-place algorithm) to place 
-   * the random particles one by one. 
-   * Three conditions are necessary: 
+   * the random particles one by one.
+
+   * <p>Three conditions are necessary: 
    * 
-   * </p>(1) The random particle position must lie inside the domain;
+   * <p>(1) The random particle position must lie inside the domain;
    * 
-   * </p>(2) The distances particle-to-particle and particle-to-boundary must 
+   * <p>(2) The distances particle-to-particle and particle-to-boundary must 
    * respect a minimum width;
    * 
-   * </p>(3) The particles cannot overlap.
+   * <p>(3) The particles cannot overlap.
    * 
-   * </p> Condition (1) is verified by a 'point-in-polygon'-like algorithm. Conditions
+   * <p>Condition (1) is verified by a 'point-in-polygon'-like algorithm. Conditions
    * (2) and (3) are checked by enlarging the size of the current particle by a factor
-   * (1 + matrixWidthFactor) which represents a distance limiter. Smaller factor values 
-   * lead to more packed distributions.  
+   * (1 + distributionFactor) which represents a distance limiter. Smaller factor values 
+   * lead to more packed distributions.
    * 
-   * @return A list of placed particles.
+   * <p> Attention should be paid to the values of particleFraction and 
+   * distributionFactor. Larger particleFraction(s) demand smaller distributionFactor(s).
+   * In general, bad prescribed granulometric curves, i.e., open and gap gradations, 
+   * cause problems in the placement process.
+   * 
    */
-  public ArrayList<Particle> takeAndPlace() {
+  public void takeAndPlace() {
     
     NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
     numberFormat.setMaximumFractionDigits(3);
     numberFormat.setMinimumFractionDigits(3);
     
     // Some initial parameters
-    ArrayList<Double> gradingInterval = getGradingInterval();
-    double maxSieveSieze = ((MesostructureModel) this.getModel()).getMaxSieveSize();
-    double minSieveSieze = ((MesostructureModel) this.getModel()).getMinSieveSize();
-    double fullerExp = ((MesostructureModel) this.getModel()).getFullerExp();
+    String distributionType = ((MesostructureModel) this.getModel()).getDistributionType();
     String particleType = ((MesostructureModel) this.getModel()).getParticleType();
-    double minDistLimiter = ((MesostructureModel) this.getModel()).getMatrixWidthFactor();
-    double volumeFraction = ((MesostructureModel) this.getModel()).getVolumeFraction();
+    double minDistLimiter = ((MesostructureModel) this.getModel()).getDistributionFactor();
+    double particleFraction = ((MesostructureModel) this.getModel()).getParticleFraction();
+    ArrayList<Double> gradingInterval = getGradingInterval(distributionType);
     
     // TWO DIMENSIONAL PROBLEM
     if (this.getModel().getGlobalAnalysisModel() instanceof Plane) {
@@ -131,7 +139,7 @@ public class MesostructureModelDataManager extends ModelDataManager {
           this.heds.getVerticesList(boundaryEdges));
       
       // Getting the domain bounding box
-      double[] boundBox = ComputationalGeometry.getBoundingBoxCoordinates(boundaryVertices);
+      double[] boundBox = ComputationalGeometry.getMaxBoundingBox(boundaryVertices);
       double minX = boundBox[0];
       double maxX = boundBox[1];
       double minY = boundBox[2];
@@ -159,18 +167,41 @@ public class MesostructureModelDataManager extends ModelDataManager {
         double nextSieveSize = gradingInterval.get(i + 1);
         
         // Computing the area of particles to be generated in the grading segment
-        double currentPassingPercentage = getPassingPercentage(currentSieveSize, 
-            maxSieveSieze, minSieveSieze, fullerExp);
-        double nextPassingPercentage = getPassingPercentage(nextSieveSize, 
-            maxSieveSieze, minSieveSieze, fullerExp);
-        double maxPassingPercentage = getPassingPercentage(maxSieveSieze, 
-            maxSieveSieze, minSieveSieze, fullerExp);
-        double minPassingPercentage = getPassingPercentage(minSieveSieze, 
-            maxPassingPercentage, minSieveSieze, fullerExp);        
-        double segmentPercentage = (currentPassingPercentage - nextPassingPercentage) 
-             / (maxPassingPercentage - minPassingPercentage);
-        double segmentArea = segmentPercentage * volumeFraction * domainArea;
-        
+        double segmentArea = 0.0;
+        switch (distributionType) {
+          case "Continuous":
+            double maxSieveSieze = ((MesostructureModel) this.getModel()).getMaxSieveSize();
+            double minSieveSieze = ((MesostructureModel) this.getModel()).getMinSieveSize();
+            double fullerExp = ((MesostructureModel) this.getModel()).getFullerExp();
+      
+            double currentPassingPercentage = getPassingPercentage(currentSieveSize, 
+                maxSieveSieze, minSieveSieze, fullerExp);
+            double nextPassingPercentage = getPassingPercentage(nextSieveSize, 
+                maxSieveSieze, minSieveSieze, fullerExp);
+            double maxPassingPercentage = getPassingPercentage(maxSieveSieze, 
+                maxSieveSieze, minSieveSieze, fullerExp);
+            double minPassingPercentage = getPassingPercentage(minSieveSieze, 
+                maxPassingPercentage, minSieveSieze, fullerExp);
+            double segmentPercentage = (currentPassingPercentage - nextPassingPercentage)
+                / (maxPassingPercentage - minPassingPercentage);
+            segmentArea = segmentPercentage * particleFraction * domainArea;     
+            break;
+            
+          case "Prescribed":
+            ArrayList<Double> sieves = ((MesostructureModel) this.getModel()).getSieves();
+            ArrayList<Double> passPerc = ((MesostructureModel) this.getModel())
+                .getPassingPercentage();
+      
+            currentPassingPercentage = getPassingPercentage(currentSieveSize, sieves, passPerc);
+            nextPassingPercentage = getPassingPercentage(nextSieveSize, sieves, passPerc);
+            segmentPercentage = (currentPassingPercentage - nextPassingPercentage);
+            segmentArea = segmentPercentage * particleFraction * domainArea; 
+            break;
+            
+          default:
+            break;
+        }
+
         double currentArea = segmentArea + remainingArea;
         remainingArea = currentArea;
         double particleArea = 0;
@@ -184,7 +215,7 @@ public class MesostructureModelDataManager extends ModelDataManager {
         placeLoop: while (remainingArea >= inferiorBoundArea) {
                     
           // # BEGIN PLACE PROCESS #
-          // Generating a random position inside the domain's bounding box
+          // Generating a random position inside the domain bounding box
           double randX = Math.random();
           double randY = Math.random();
           
@@ -209,10 +240,8 @@ public class MesostructureModelDataManager extends ModelDataManager {
             
             /* Checking if the generated particle is completely inside the domain;
              * verifies a minimum distance between particle and boundary.
-             */
-            boolean isParticleInside = ComputationalGeometry.checkCircleInsidePolygon(
-                particle.getPosition(), particle.getCharacteristicDimension(), 
-                boundaryEdges, minDistLimiter);
+             */            
+            boolean isParticleInside = isParticleInside(particle, boundaryEdges, minDistLimiter);
             
             if (isParticleInside) {
               
@@ -244,18 +273,17 @@ public class MesostructureModelDataManager extends ModelDataManager {
                     radius1, center2, radius2, minDistLimiter);
                 
                 /* If the current particle overlap any already placed particle in the list,
-                 * break this inner loop (after trying to resize the particle)
+                 * break this inner loop
                  */
-                // int resizeAttempts = 0;
                 if (overlap) {
                   continue placeLoop;
-                  // TODO Verify resize the particles 
+                  // TODO Verify: resize the particles 
                   
                 } // end if overlap check
                 
               } // end while particlListIterator (overlapLoop)
               
-              /* Add the particle to the list and subtract the particle's 
+              /* Add the particle to the list and subtract the particle 
                * area from the remaining area
                */
               remainingArea -= particleArea;
@@ -264,12 +292,8 @@ public class MesostructureModelDataManager extends ModelDataManager {
               String summary = numberFormat.format(particle.getPosition().getX()) 
               + " " + numberFormat.format(particle.getPosition().getY()) + " "  
               + numberFormat.format(particle.getCharacteristicDimension()) + ",";  
-              System.out.println(summary);
-              
-              //System.out.println(remainingArea);
-              
-              //getPlaceProcessSummary();              
-              
+              System.out.println(summary);       
+           
             } else {
               continue placeLoop;
               
@@ -287,51 +311,39 @@ public class MesostructureModelDataManager extends ModelDataManager {
       /* Comparing the relation of the actual area of placed particles 
        * and the prescribed area (related to the volumeFraction)
        */
-      double placeRatio = (volumeFraction * domainArea - remainingArea) 
-          / (volumeFraction * domainArea);
+      double placeRatio = (particleFraction * domainArea - remainingArea) 
+          / (particleFraction * domainArea);
       System.out.println("\nPlace ratio = " + placeRatio);
       
+      leftArea = remainingArea;
+      area = domainArea;
       
-      // Three dimensional problem
+//    // Three dimensional problem
+      // TODO 3D case
 //    } else if (this.getModel().getGlobalAnalysisModel() instanceof Solid) {
-//      // # BEGIN TAKE PROCESS #
-//      double remainingVolume = 0;
-//      double domainVolume = 100;
-//      for (int i = 0; i < gradingInterval.size(); i++) {
-//        // Picking the grading segment
-//        double currentSieveSize = gradingInterval.get(i);
-//        double nextSieveSize = gradingInterval.get(i + 1);
-//        // Computing the volume of particles to be generated in the grading segment
-//        double passingPercentage = getPassingPercentage(currentSieveSize,
-//            ((MesostructureModel) this.getModel()).getMaxSieveSize(),
-//            ((MesostructureModel) this.getModel()).getMinSieveSize(),
-//            ((MesostructureModel) this.getModel()).getFullerExp());
-//        double passingVolume = passingPercentage * ((MesostructureModel) this.getModel()).getVolumeFraction()
-//            * domainVolume;
-//        double currentVolume = passingVolume + remainingVolume;
-//        remainingVolume = currentVolume;
-//        double particleVolume = 0;
-//        // While the remaining volume is greater than a single particle in the grading segment, create new particles
-//        while (remainingVolume >= particleVolume) {
-//          // Generating a random size particle
-//          double eta = Math.random();
-//          double currentDimension = nextSieveSize + eta * (currentSieveSize - nextSieveSize);
-//          Particle particle = createParticle(((MesostructureModel) this.getModel()).getParticleType(), currentDimension);
-//          // Computing the particle's volume and subtracting it from the remaining volume
-//          particleVolume = particle.getVolume();
-//          // # BEGIN PLACE PROCESS #
-//          // TODO Colocar a particula
-//          
-//          remainingVolume = remainingVolume - particleVolume;
-//          particleList.add(particle);
-//        }
-//      } // end else if tridimensional prob
+//
+//    } // end else if tridimensional prob
 
       
     } // end if 2D or 3D check
-    
-    return null;
 
+  }
+
+  public boolean isParticleInside(Particle particle, ArrayList<Edge> boundaryEdges, 
+      double minDistLimiter) {   
+    boolean isParticleInside = false;
+    
+    if (particle instanceof SphericalParticle) {
+      isParticleInside = ComputationalGeometry.checkCircleInsidePolygon(
+          particle.getPosition(), particle.getCharacteristicDimension(), 
+          boundaryEdges, minDistLimiter);
+    }
+    
+    if (particle instanceof IrregularParticle) {
+      
+    }
+
+    return isParticleInside;
   }
   
   /**
@@ -367,24 +379,40 @@ public class MesostructureModelDataManager extends ModelDataManager {
   }
   
   /**
-   * Returns a list containing the grading interval based on the inputed sieves sizes.
+   * Returns a list containing the grading interval based on the distribution type
+   * (Continuous or Prescribed). 
    * 
-   * @return The list containing the sieves.
+   * @param distributionType The type of granulometric curve.
+   * @return The list containing all the sieves within a given serie.
    */
-  public ArrayList<Double> getGradingInterval() {
-    ArrayList<Double> sievesList = Sieves.getCompleteSieveSerie();
-    Double maxSieveSize = ((MesostructureModel) this.getModel()).getMaxSieveSize();
-    Double minSieveSize = ((MesostructureModel) this.getModel()).getMinSieveSize();
-    int maxSieveIndex = sievesList.indexOf(maxSieveSize);
-    int minSieveIndex = sievesList.indexOf(minSieveSize);
-    ArrayList<Double> gradingInterval = new ArrayList<Double>(sievesList.subList(maxSieveIndex, 
-        minSieveIndex + 1));
+  public ArrayList<Double> getGradingInterval(String distributionType) {
+    ArrayList<Double> gradingInterval = new ArrayList<Double>();
+    
+    switch (distributionType) {
+      case "Continuous":
+        ArrayList<Double> sievesList = Sieves.getCompleteSieveSerie();
+        Double maxSieveSize = ((MesostructureModel) this.getModel()).getMaxSieveSize();
+        Double minSieveSize = ((MesostructureModel) this.getModel()).getMinSieveSize();
+        int maxSieveIndex = sievesList.indexOf(maxSieveSize);
+        int minSieveIndex = sievesList.indexOf(minSieveSize);
+        gradingInterval = new ArrayList<Double>(sievesList.subList(maxSieveIndex, 
+            minSieveIndex + 1));
+        break;
+        
+      case "Prescribed":
+        gradingInterval = ((MesostructureModel) this.getModel()).getSieves();
+        break;
+        
+      default:
+        break;
+    }
+
     return gradingInterval;
   }
 
   /**
    * Returns the passing percentage of particles through a sieve size. The
-   * computation is based on a Fuller's type granulometric curve.
+   * computation is based on a Fuller's type granulometric curve ('Continuous').
    * 
    * @param currentSieveSize The size of the current sieve.
    * @param maxSieveSize The maximum sieve size of the particle distribution.
@@ -402,16 +430,39 @@ public class MesostructureModelDataManager extends ModelDataManager {
   }
   
   /**
+   * Returns the passing percentage of particles through a sieve size. 'Prescribed'
+   * granulometric curve. 
+   * 
+   * @param currentSieveSize The size of the current sieve.
+   * @param sieves List of prescribed sieves.
+   * @param passPerc List of prescribed passing percentages.
+   * @return The passing percentage of particles.
+   */
+  public double getPassingPercentage(double currentSieveSize, ArrayList<Double> sieves, 
+      ArrayList<Double> passPerc) { 
+    int currentSieveIndex = sieves.indexOf(currentSieveSize);
+    double percentage = passPerc.get(currentSieveIndex);    
+    return percentage;
+  }
+  
+  /**
    * Creates a particle with some prescribed properties.
    * 
-   * @param type The particle's type (geometry).
+   * @param type The particle type (geometry).
    * @param characteristicDimension The characteristic dimension of the particle.
    * @return A particle.
    */
   public Particle createParticle(String type, double characteristicDimension) {
     Particle particle = null;
+    
     if (type.equals(SphericalParticle.class.getSimpleName())) {
       particle = new SphericalParticle(characteristicDimension);      
+    }
+    
+    if (type.equals(IrregularParticle.class.getSimpleName())) {
+      particle = new IrregularParticle(characteristicDimension);
+      
+      
     }
     return particle;
   }
@@ -419,7 +470,7 @@ public class MesostructureModelDataManager extends ModelDataManager {
   /**
    * Creates a particle with some prescribed properties.
    * 
-   * @param type The particle's type (geometry).
+   * @param type The particle type (geometry).
    * @param characteristicDimension The characteristic dimension of the particle.
    * @param position The position of the particle center.
    * @param material The material of the particle.
@@ -429,18 +480,24 @@ public class MesostructureModelDataManager extends ModelDataManager {
   public Particle createParticle(String type, IPoint3d position, double characteristicDimension, 
       Material material, ConstitutiveModel constModel) {
     Particle particle = null;
+    
     if (type.equals(SphericalParticle.class.getSimpleName())) {
       particle = new SphericalParticle(position, 
+          characteristicDimension, material, constModel);      
+    }
+    
+    if (type.equals(IrregularParticle.class.getSimpleName())) {
+      particle = new IrregularParticle(position, 
           characteristicDimension, material, constModel);      
     }
     return particle;
   }
   
   /**
-   * Prints a summary of the particle's placement process. 
+   * Prints a summary of the particle placement process. 
    */
   public void getPlaceProcessSummary() {
-    NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.GERMANY);
+    NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
     numberFormat.setMaximumFractionDigits(3);
     numberFormat.setMinimumFractionDigits(3);
     
@@ -448,6 +505,7 @@ public class MesostructureModelDataManager extends ModelDataManager {
 
     summary += "\n Number of particles: " + this.particleList.size() + "\n";
     
+    // Centers and radii
     for (int i = 0; i < this.particleList.size(); i++) {
       Particle p = this.particleList.get(i);
       summary += "\n " + (i + 1) + " " + numberFormat.format(p.getPosition().getX()) 
@@ -455,16 +513,24 @@ public class MesostructureModelDataManager extends ModelDataManager {
           + numberFormat.format(p.getCharacteristicDimension());  
     }
     
-//    for (int i = 0; i < this.particleList.size(); i++) {
-//      Particle p = this.particleList.get(i);
-//      summary += "\n (" + (i + 1) + ") " + "center: " + "[" + numberFormat.format(p.getPosition().getX()) 
-//          + "; " + numberFormat.format(p.getPosition().getY()) + "; " 
-//          + numberFormat.format(p.getPosition().getZ()) + "]" 
-//          + " size: " + numberFormat.format(p.getCharacteristicDimension());  
-//    }
-//    
+    double particleFraction = ((MesostructureModel) this.getModel()).getParticleFraction();
+    double placeRatio = (particleFraction * area - leftArea) 
+        / (particleFraction * area);
+    
+    // Place ratio
+    summary += "\n " + placeRatio;
+    
     System.out.println(summary);
        
+  }
+  
+  public void setMaterials() {
+    
+  }
+  
+  
+  public ArrayList<Particle> getParticleList() {
+    return particleList;
   }
   
   //!!!! TESTE !!!!  
@@ -475,7 +541,7 @@ public class MesostructureModelDataManager extends ModelDataManager {
     // Initial parameters
     String particleType = ((MesostructureModel) this.getModel()).getParticleType();
     ArrayList<Particle> partList = new ArrayList<>();
-    double minDistLimiter = ((MesostructureModel) this.getModel()).getMatrixWidthFactor();
+    double minDistLimiter = ((MesostructureModel) this.getModel()).getDistributionFactor();
     
     // Picking the domain
     ArrayList<Edge> boundaryEdges = this.heds.getBoundaryEdges();
@@ -533,9 +599,7 @@ public class MesostructureModelDataManager extends ModelDataManager {
     
     for (int i = 0; i < partList.size(); i++) {      
       Particle particle = partList.get(i);
-      // Check particle inside
-      boolean isParticleInside = ComputationalGeometry.checkCircleInsidePolygon(
-          particle.getPosition(), particle.getCharacteristicDimension(), boundaryEdges, minDistLimiter);
+      boolean isParticleInside = isParticleInside(particle, boundaryEdges, minDistLimiter);
       System.out.println("Is Particle Inside The Domain?");
       System.out.println("Particle " + (i + 1) + ": " + isParticleInside);
     }
