@@ -30,16 +30,17 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-import java.util.HashMap;
-
 /**
- * This class represents a general particle. The particle is particularly useful
- * to generate mesostructures of granular materials in which two phases are
- * distinguished (heterogeneity and matrix), like concrete (coarse aggregate +
- * cementitious matrix).
+ * This class represents a generic particle. Basically, a particle is composed
+ * by its position, a characteristic dimension, its shape (format) and some 
+ * other properties (related to its constitution).
+ * 
+ * <p>The particle is particularly useful to generate mesostructures of granular 
+ * materials in which two phases are distinguished (heterogeneity and matrix), 
+ * like concrete (coarse aggregate + cementitious matrix).
  * 
  * @author Humberto Monteiro
- *
+ * 
  */
 public abstract class Particle {
 
@@ -51,13 +52,7 @@ public abstract class Particle {
 
   /** The position of the particle center. */
   private IPoint3d position;
-
-  /** The particle's volume. */
-  private double volume;
   
-  /** The particle's area. */ 
-  private double area;
-
   /** The particle's material. */
   private Material material;
   
@@ -117,6 +112,13 @@ public abstract class Particle {
   public void setPosition(IPoint3d position) {
     this.position = position;
   }
+  
+  /**
+   * Returns the shape of this particle (Circle, Polygon, etc.).
+   * 
+   * @return The shape (format) of the particle.
+   */
+  public abstract Object getShape();
 
   /**
    * Returns the volume of the particle center.
@@ -126,29 +128,11 @@ public abstract class Particle {
   public abstract double getVolume();
 
   /**
-   * Sets the volume of the particle center.
-   * 
-   * @param volume The volume of the particle.
-   */
-  public void setVolume(double volume) {
-    this.volume = volume;
-  }
-
-  /**
    * Returns the area of the particle center.
    * 
    * @return area The area of the particle.
    */
   public abstract double getArea();
-
-  /**
-   * Sets the area of the particle center.
-   * 
-   * @param area The area of the particle.
-   */
-  public void setArea(double area) {
-    this.area = area;
-  }
 
   /**
    * Returns the material of the particle.

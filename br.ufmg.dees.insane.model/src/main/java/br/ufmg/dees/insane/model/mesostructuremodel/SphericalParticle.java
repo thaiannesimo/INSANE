@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.mesostructuremodel;
 
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -37,12 +38,12 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  *
  */
 public class SphericalParticle extends Particle {
-
+  
   /** The default constructor. */
   public SphericalParticle() {
 
   }
-  
+    
   /**
    * A constructor method for a spherical particle.
    * 
@@ -62,6 +63,16 @@ public class SphericalParticle extends Particle {
     this.setCharacteristicDimension(radius);
     this.setPosition(position);
   }
+  
+  /**
+   * A constructor method for a spherical particle.
+   * 
+   * @param circle A circle representing the shape of the particle.
+   */
+  public SphericalParticle(Circle circle) {
+    this.setCharacteristicDimension(circle.getRadius());
+    this.setPosition(circle.getCenter());
+  }
 
   /**
    * A constructor method for a spherical particle.
@@ -78,15 +89,22 @@ public class SphericalParticle extends Particle {
     this.setMaterial(material);
     this.setConstitutiveModel(constModel);
   }
-
+  
+  @Override
   public double getVolume() {
     double volume = 4.0 / 3.0 * Math.PI * Math.pow(this.getCharacteristicDimension(), 3);
     return volume;
   }
   
+  @Override
   public double getArea() {
     double area = Math.PI * Math.pow(this.getCharacteristicDimension(), 2);
     return area;
   }
 
+  @Override
+  public Object getShape() {
+    return new Circle(this.getPosition(), this.getCharacteristicDimension());
+  }
+  
 }
