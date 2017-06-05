@@ -421,7 +421,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 //          System.out.println("mode-I SIF is " + KI);
 //          System.out.println("mode-II SIF is " + KII);
           
-          ArrayList<Element> elem = new ArrayList<Element>();
+//          ArrayList<Element> elem = new ArrayList<Element>();
 //          elem.add(this.getLocalAssembler().getModel().getElement("E121"));
 //          elem.add(this.getLocalAssembler().getModel().getElement("E193"));
 //          elem.add(this.getLocalAssembler().getModel().getElement("E315"));
