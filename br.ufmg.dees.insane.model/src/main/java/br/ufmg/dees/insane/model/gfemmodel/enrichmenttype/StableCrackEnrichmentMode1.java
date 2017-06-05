@@ -134,17 +134,17 @@ public class StableCrackEnrichmentMode1 extends EnrichmentType {
     // in x
     phi = phiEps * cost - phiEta * sent;
     phiI = phiIEps * cost - phiIEta * sent;
-    // if (phiI != 0) {
-    // phi = (phi / phiI) - 1;
-    // }
+     if (phiI != 0) {
+     phi = (phi / phiI) - 1;
+     }
     multipliersX.add(phi);
 
     // in y
     phi = phiEps * sent + phiEta * cost;
     phiI = phiIEps * sent + phiIEta * cost;
-    // if (phiI != 0) {
-    // phi = (phi / phiI) - 1;
-    // }
+     if (phiI != 0) {
+     phi = (phi / phiI) - 1;
+     }
     multipliersY.add(phi);
 
     // ------------------------------------------------------------------------------------------
@@ -190,16 +190,16 @@ public class StableCrackEnrichmentMode1 extends EnrichmentType {
       // in x
       phiNewX = phiEpsNew * cost - phiEtaNew * sent;
       phiI = phiIEps * cost - phiIEta * sent;
-      // if (phiI != 0) {
-      // phiNewX = (phiNewX / phiI) - 1;
-      // }
+       if (phiI != 0) {
+       phiNewX = (phiNewX / phiI) - 1;
+       }
 
       // in y
       phiNewY = phiEpsNew * sent + phiEtaNew * cost;
       phiI = phiIEps * sent + phiIEta * cost;
-      // if (phiI != 0) {
-      // phiNewY = (phiNewY / phiI) - 1;
-      // }
+       if (phiI != 0) {
+       phiNewY = (phiNewY / phiI) - 1;
+       }
 
       if (problemDimension == 2) {
         double newValue = originalShapeFunction.getElement(contNode) * phiNewX;
@@ -335,10 +335,10 @@ public class StableCrackEnrichmentMode1 extends EnrichmentType {
     dPHIdx = dPHIepsDeps * Math.pow(cost, 2) + dPHIetaDeta * Math.pow(sent, 2)
         - (dPHIepsDeta + dPHIetaDeps) * sent * cost;
     phiI = PHI_i_eps * cost - PHI_i_eta * sent;
-    // if (phiI != 0) {
-    // dPHIdx = dPHIdx / phiI; // ! Normalizando e zerando no ponto
+     if (phiI != 0) {
+     dPHIdx = dPHIdx / phiI; // ! Normalizando e zerando no ponto
     // // x_i,y_i
-    // }
+     }
     xDerivedMult1.add(dPHIdx);
 
     // Original Gradient of the Enrichment Functions in Y direction
@@ -346,9 +346,9 @@ public class StableCrackEnrichmentMode1 extends EnrichmentType {
     dPHIdx = (dPHIepsDeps - dPHIetaDeta) * (sent * cost) - dPHIepsDeta * Math.pow(sent, 2)
         + dPHIetaDeps * Math.pow(cost, 2);
     phiI = PHI_i_eps * sent + PHI_i_eta * cost;
-    // if (phiI != 0) {
-    // dPHIdx = dPHIdx / phiI; // ! Normalizando e zerando no ponto x_i, y_i
-    // }
+     if (phiI != 0) {
+     dPHIdx = dPHIdx / phiI; // ! Normalizando e zerando no ponto x_i, y_i
+     }
     xDerivedMult2.add(dPHIdx);
 
     // **************************************************************************************
@@ -449,16 +449,16 @@ public class StableCrackEnrichmentMode1 extends EnrichmentType {
       // in x
       phiNewX = phiEpsNew * cost - phiEtaNew * sent;
       phiI = phiIEps * cost - phiIEta * sent;
-      // if (phiI != 0) {
-      // phiNewX = (phiNewX / phiI) - 1;
-      // }
+       if (phiI != 0) {
+       phiNewX = (phiNewX / phiI) - 1;
+       }
 
       // in y
       phiNewY = phiEpsNew * sent + phiEtaNew * cost;
       phiI = phiIEps * sent + phiIEta * cost;
-      // if (phiI != 0) {
-      // phiNewY = (phiNewY / phiI) - 1;
-      // }
+       if (phiI != 0) {
+       phiNewY = (phiNewY / phiI) - 1;
+       }
 
       if (problemDimension == 2) {
         double newValue = puGlobalDerivedShapeFunction.getElement(0, contNode) * phiNewX;
@@ -595,9 +595,9 @@ public class StableCrackEnrichmentMode1 extends EnrichmentType {
     dPHIdy = (dPHIepsDeps - dPHIetaDeta) * (sent * cost) - dPHIetaDeps * Math.pow(sent, 2)
         + dPHIepsDeta * Math.pow(cost, 2);
     phiI = PHI_i_eps * cost - PHI_i_eta * sent;
-    // if (phiI != 0) {
-    // dPHIdy = dPHIdy / phiI; // ! Normalizando e zerando no ponto x_i,y_i
-    // }
+     if (phiI != 0) {
+     dPHIdy = dPHIdy / phiI; // ! Normalizando e zerando no ponto x_i,y_i
+     }
     yDerivedMult1.add(dPHIdy);
 
     // Original Gradient of the Enrichment Functions in Y direction
@@ -605,9 +605,9 @@ public class StableCrackEnrichmentMode1 extends EnrichmentType {
     dPHIdy = dPHIepsDeps * Math.pow(sent, 2) + dPHIetaDeta * Math.pow(cost, 2)
         + (dPHIepsDeta + dPHIetaDeps) * sent * cost;
     phiI = PHI_i_eps * sent + PHI_i_eta * cost;
-    // if (phiI != 0) {
-    // dPHIdy = dPHIdy / phiI; // ! Normalizando e zerando no ponto x_i,y_i
-    // }
+     if (phiI != 0) {
+     dPHIdy = dPHIdy / phiI; // ! Normalizando e zerando no ponto x_i,y_i
+     }
     yDerivedMult2.add(dPHIdy);
 
     // **************************************************************************************
@@ -708,16 +708,16 @@ public class StableCrackEnrichmentMode1 extends EnrichmentType {
       // in x
       phiNewX = phiEpsNew * cost - phiEtaNew * sent;
       phiI = phiIEps * cost - phiIEta * sent;
-      // if (phiI != 0) {
-      // phiNewX = (phiNewX / phiI) - 1;
-      // }
+       if (phiI != 0) {
+       phiNewX = (phiNewX / phiI) - 1;
+       }
 
       // in y
       phiNewY = phiEpsNew * sent + phiEtaNew * cost;
       phiI = phiIEps * sent + phiIEta * cost;
-      // if (phiI != 0) {
-      // phiNewY = (phiNewY / phiI) - 1;
-      // }
+       if (phiI != 0) {
+       phiNewY = (phiNewY / phiI) - 1;
+       }
 
       if (problemDimension == 2) {
         double newValue = puGlobalDerivedShapeFunction.getElement(0, contNode) * phiNewX;
