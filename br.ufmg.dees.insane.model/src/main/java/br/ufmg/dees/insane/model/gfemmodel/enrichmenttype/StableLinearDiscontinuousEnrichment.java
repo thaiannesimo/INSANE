@@ -151,11 +151,6 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
                                                                   // the same
                                                                   // multiplier)
 
-      for (int contParameter = 0; contParameter < multipliers.size(); contParameter++) {// runs
-                                                                                                  // through
-                                                                                                  // the
-                                                                                                  // enrichment
-                                                                                                  // column
         IPoint3d ad = new IPoint3d(aNew - firstPoint.getX(), bNew - firstPoint.getY(),
             cNew - firstPoint.getZ());
 
@@ -170,7 +165,7 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
           multipliersNew.add(0.0);
           multipliersNew.add(0.0);
         }
-      }
+      
       ArrayList<Double> value = new ArrayList<Double>(multipliers.size());
       for (int i = 0; i < multipliers.size(); i++) {
         value.add(originalShapeFunction.getElement(contNode) * multipliersNew.get(i));
@@ -188,8 +183,12 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
       ArrayList<Double> stableMultiplyFunc = new ArrayList<Double>();
 
       for (int j = 0; j < multipliers.size(); j++) {
-        stableMultiplyFunc.add(multipliers.get(j) - shapeAux.get(j));
-
+        if (Math.abs(multipliers.get(j) - shapeAux.get(j)) <= 1.0E-15){
+          stableMultiplyFunc.add(0.0);
+        } else {
+            stableMultiplyFunc.add(multipliers.get(j) - shapeAux.get(j));
+        
+      }
       }
       generalMul.add(stableMultiplyFunc);
     }
@@ -334,12 +333,6 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
                                                                   // dofs have
                                                                   // the same
                                                                   // multiplier)
-
-      for (int contParameter = 0; contParameter < xDerivedMult.size(); contParameter++) {// runs
-                                                                                                  // through
-                                                                                                  // the
-                                                                                                  // enrichment
-                                                                                                  // column
         IPoint3d ad = new IPoint3d(aNew - firstPoint.getX(), bNew - firstPoint.getY(),
             cNew - firstPoint.getZ());
 
@@ -353,7 +346,7 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
           multipliersNew.add(0.0);
           multipliersNew.add(0.0);
           multipliersNew.add(0.0);
-        }
+        
       }
       ArrayList<Double> newValue = new ArrayList<Double>();
       for (int i = 0; i < xDerivedMult.size(); i++) {
@@ -518,11 +511,7 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
                                                                   // the same
                                                                   // multiplier)
 
-      for (int contParameter = 0; contParameter < yDerivedMult.size(); contParameter++) {// runs
-                                                                                                  // through
-                                                                                                  // the
-                                                                                                  // enrichment
-                                                                                                  // column
+   
         IPoint3d ad = new IPoint3d(aNew - firstPoint.getX(), bNew - firstPoint.getY(),
             cNew - firstPoint.getZ());
 
@@ -537,10 +526,10 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
           multipliersNew.add(0.0);
           multipliersNew.add(0.0);
         }
-      }
+      
       ArrayList<Double> newValue = new ArrayList<Double>();
       for (int i = 0; i < yDerivedMult.size(); i++) {
-        newValue.add(puGlobalDerivedShapeFunction.getElement(0, contNode) * multipliersNew.get(i));
+        newValue.add(puGlobalDerivedShapeFunction.getElement(1, contNode) * multipliersNew.get(i));
         newYDerivedShapeFunction.set(i, newValue.get(i) + newYDerivedShapeFunction.get(i));
       }
     }
