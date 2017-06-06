@@ -40,14 +40,11 @@ import java.util.List;
 import java.util.ListIterator;
 
 /**
+ * EnrichmentFunction.
  * @author Kelson Wolff
- * 
  */
 public abstract class EnrichmentFunction implements java.io.Serializable {
 
-  /**
-   * Comment for <code>serialVersionUID</code>.
-   */
   private static final long serialVersionUID = 1L;
 
   private String label;
@@ -56,7 +53,7 @@ public abstract class EnrichmentFunction implements java.io.Serializable {
   private PointValues enrichedDofLabels;
 
   /**
-   * 
+   * Constructor.
    */
   public EnrichmentFunction() {
     this.label = null;
@@ -108,7 +105,6 @@ public abstract class EnrichmentFunction implements java.io.Serializable {
   }
 
   /**
-   * 
    * @param enrItem The enrichment item to set.
    */
   public void setMyEnrItem(EnrichmentItem enrItem) {
@@ -118,9 +114,8 @@ public abstract class EnrichmentFunction implements java.io.Serializable {
   }
 
   /**
-   * If the myEnrItems List parameter contains the provided enrItem, then sets
-   * the provided EnrichmentItem enrItem to the activeEnrItem parameter.
-   * 
+   * If the myEnrItems List parameter contains the provided enrItem, then sets the provided EnrichmentItem enrItem to
+   * the activeEnrItem parameter.
    * @param enrItem enrItem
    */
   public void findActiveEnrichmentItem(EnrichmentItem enrItem) {
@@ -134,11 +129,9 @@ public abstract class EnrichmentFunction implements java.io.Serializable {
   }
 
   /**
-   * Gets the DOFs(Degrees of Freedom) labels enriched by this Enrichment
-   * Function. The object returned is a StringPointValues that holds the
-   * enriched DOF labels of this EnrichmentFunction properly concatenated with
-   * this EnrichmentFunction label.
-   * 
+   * Gets the DOFs(Degrees of Freedom) labels enriched by this Enrichment Function. The object returned is a
+   * StringPointValues that holds the enriched DOF labels of this EnrichmentFunction properly concatenated with this
+   * EnrichmentFunction label.
    * @return the enrichedDofLabels
    */
   public PointValues getEnrichedDofLabels() {
@@ -154,9 +147,7 @@ public abstract class EnrichmentFunction implements java.io.Serializable {
   }
 
   /**
-   * Sets the provided DOFs(Degrees of Freedom) labels that must be enriched by
-   * this Enrichment Function.
-   * 
+   * Sets the provided DOFs(Degrees of Freedom) labels that must be enriched by this Enrichment Function.
    * @param enrichedDofLabels the enrichedDofLabels to set
    */
   public void setEnrichedDofLabels(PointValues enrichedDofLabels) {
@@ -164,6 +155,7 @@ public abstract class EnrichmentFunction implements java.io.Serializable {
   }
 
   /**
+   * evaluateYourSelfAt.
    * @param e element
    * @param p point
    * @return value
@@ -171,6 +163,7 @@ public abstract class EnrichmentFunction implements java.io.Serializable {
   public abstract double evaluateYourSelfAt(XfemElement e, IPoint3d p);
 
   /**
+   * evaluateYourSelfAt.
    * @param e element
    * @param gp dg
    * @return value
@@ -178,6 +171,7 @@ public abstract class EnrichmentFunction implements java.io.Serializable {
   public abstract double evaluateYourSelfAt(XfemElement e, Degeneration gp);
 
   /**
+   * evaluateYourSelfAt.
    * @param e element
    * @param n element node
    * @param gp dg
@@ -186,18 +180,21 @@ public abstract class EnrichmentFunction implements java.io.Serializable {
   public abstract double evaluateYourSelfAt(XfemElement e, XfemElementNode n, Degeneration gp);
 
   /**
+   * evaluateYourSelfAt.
    * @param n element node
    * @return value
    */
   public abstract double evaluateYourSelfAt(XfemElementNode n);
 
   /**
+   * evaluateYourGradAt.
    * @param gp dg
    * @return value
    */
   public abstract IMatrix evaluateYourGradAt(Degeneration gp);
 
   /**
+   * evaluateYourGradAt.
    * @param p point
    * @return value
    */

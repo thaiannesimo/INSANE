@@ -30,30 +30,22 @@ import br.ufmg.dees.insane.model.xfemmodel.geometryentity.GeometryEntity;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 
 /**
+ * LevelSetDescription.
  * @author Kelson Wolff
- *
  */
 public class LevelSetDescription extends GeometryDescription {
 
-  /**
-   * Comment for <code>serialVersionUID</code>.
-   */
   private static final long serialVersionUID = 1L;
 
   /**
-   * 
+   * Constructor.
    */
   public LevelSetDescription() {
     super();
-    // TODO Auto-generated constructor stub
   }
 
   @Override
-  /**
-   * 
-   */
   public boolean interactsWith(XfemElement e, GeometryEntity gE) {
-    // TODO Auto-generated method stub
     return false;
   }
 

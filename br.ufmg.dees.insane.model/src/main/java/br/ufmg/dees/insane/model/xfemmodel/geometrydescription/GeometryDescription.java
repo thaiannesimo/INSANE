@@ -30,8 +30,8 @@ import br.ufmg.dees.insane.model.xfemmodel.geometryentity.GeometryEntity;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 
 /**
+ * GeometryDescription.
  * @author Kelson Wolff
- *
  */
 public abstract class GeometryDescription implements java.io.Serializable {
 
@@ -41,20 +41,19 @@ public abstract class GeometryDescription implements java.io.Serializable {
   private static final long serialVersionUID = 1L;
 
   /**
-   * 
+   * Constructor.
    */
   public GeometryDescription() {
     // TODO Auto-generated constructor stub
   }
 
   /**
-   * Returns true if the provided element e interacts with provided geometry gE
-   * and false if there is no interaction between them.
-   * 
+   * Returns true if the provided element e interacts with provided geometry gE and false if there is no interaction
+   * between them.
    * @param e The provided XFEMElement.
    * @param gE The provided GeometryEntity.
-   * @return True if the provided element e interacts with provided geometry gE
-   *         and false if there is no interaction between them.
+   * @return True if the provided element e interacts with provided geometry gE and false if there is no interaction
+   *         between them.
    */
   public abstract boolean interactsWith(XfemElement e, GeometryEntity gE);
 

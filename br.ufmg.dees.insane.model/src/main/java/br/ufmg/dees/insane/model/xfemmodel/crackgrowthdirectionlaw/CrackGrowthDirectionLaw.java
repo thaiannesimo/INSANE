@@ -29,25 +29,22 @@ package br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw;
 import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.CrackTip;
 
 /**
+ * CrackGrowthDirectionLaw.
  * @author Kelson Wolff.
- * 
  */
 public abstract class CrackGrowthDirectionLaw implements java.io.Serializable {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
 
   /**
-   * 
+   * Constructor.
    */
   public CrackGrowthDirectionLaw() {
     // TODO Auto-generated constructor stub
   }
 
   /**
-   * 
+   * computeGrowthAngle.
    * @param aTip aTip
    * @return angle
    */
