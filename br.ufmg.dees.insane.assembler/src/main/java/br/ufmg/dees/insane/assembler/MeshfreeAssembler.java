@@ -538,7 +538,7 @@ public class MeshfreeAssembler implements Assembler, Serializable {
   public IVector getEp() {
 
     //Initialize the vector of nodal forces
-    IVector fv = new IVector(this.sizeOfXu);
+    IVector efv = new IVector(this.sizeOfXu);
 
     //----------------------------------------------------
     //Getting the contributions of the applied loads
@@ -575,7 +575,7 @@ public class MeshfreeAssembler implements Assembler, Serializable {
           for (int i = 0; i < sd.getNumberOfDegreesOfFreedom(); i++) {
             int coeffA = equations[i];
             if (coeffA > 0) {
-              fv.setElement(coeffA - 1, fv.getElement(coeffA - 1) + sdEqNodalForces.getElement(i));
+              efv.setElement(coeffA - 1, efv.getElement(coeffA - 1) + sdEqNodalForces.getElement(i));
             }
           } //End loop support domain degrees of freedom
         } //End loop over integration points of a domain value
@@ -585,12 +585,7 @@ public class MeshfreeAssembler implements Assembler, Serializable {
       } //End loop over the domain values of a set of values
     } //End loop over the sets of values of this load combination
 
-    //----------------------------------------------------
-    //Getting the contribution of the natural boundary
-    //TODO
-    //----------------------------------------------------
-
-    return fv;
+    return efv;
   }
 
 
