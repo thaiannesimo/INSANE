@@ -538,22 +538,40 @@ public class MeshfreeAssembler implements Assembler, Serializable {
     return (aux);
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#setXu(br.ufmg.dees.insane.util.linearalgebra.IVector)
-   */
   @Override
   public void setXu(IVector xu) {
-    // TODO Auto-generated method stub
-
+    ListIterator<Node> nodes = this.model.getNodesList().listIterator();
+    MeshfreeNode node;
+    while (nodes.hasNext()) {
+      node = (MeshfreeNode) nodes.next();
+      for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+        if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
+          node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(i, 
+              xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+        }
+      }
+    }
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#getXu()
-   */
   @Override
   public IVector getXu() {
-    // TODO Auto-generated method stub
-    return null;
+    
+    IVector aux = new IVector(this.getSizeOfXu());
+    aux.zero();
+    ListIterator<Node> nodes = model.getNodesList().listIterator();
+    int k;
+    while (nodes.hasNext()) {
+      MeshfreeNode node = (MeshfreeNode) nodes.next();
+      if (node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+          k = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+          if (k > 0) {
+            aux.setElement(k - 1, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+          }
+        }
+      }
+    }
+    return (aux);
   }
 
   /* (non-Javadoc)
