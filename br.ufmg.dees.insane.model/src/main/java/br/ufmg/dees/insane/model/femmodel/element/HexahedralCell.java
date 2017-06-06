@@ -325,7 +325,7 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
       // ElementNode node = nodes.next();
       MfreeNode node = nodes.next();
       newDOFs = nodalDOFlabels.get(i);
-      node.setDofLables(newDOFs);
+      node.setDofLabels(newDOFs);
       if ((node.getNodeValues(Node.DOF_LABELS) == null) || (node.getNodeValues(MfreeNode.MLS_PARAMETERS) == null)) {
         this.getMfreeNode(i).init(newDOFs);
       } else {
@@ -353,14 +353,14 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
     Iterator<MfreeNode> nodes = getSupportDomain().iterator();
     while (nodes.hasNext()) {
       node = nodes.next();
-      StringPointValues dofLabels = node.getDofLables();
+      StringPointValues dofLabels = node.getDofLabels();
       int nDOF = dofLabels.getSize();
       IntPointValues indexes = new IntPointValues();
       for (int j = 0; j < nDOF; j++) {
         int index = this.getGlobalAnalysisModel().getDofIndex(dofLabels.getStringPointValue(j), nDOF);
         indexes.addPointValue(index);
       }
-      node.setGlobalDOFIndexes(indexes);
+      node.setGlobalDofIndexes(indexes);
     }
   }
 
@@ -745,12 +745,12 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
       MfreeNode node = nodes.next();
       // ElementNode node = nodes.next();
       // PointValues pv = node.getNodeValues(Node.DOF_LABELS);
-      StringPointValues dofLabels = node.getDofLables();
+      StringPointValues dofLabels = node.getDofLabels();
       int nDOF = dofLabels.getSize();
       for (int i = 0; i < nDOF; i++) {
         if (nDOF == getGlobalAnalysisModel().getNumberOfDof(1)) {
           elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS)
-              .getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
+              .getDoublePointValue(node.getGlobalDofIndexes().getIntPointValue(i));
           // elmNodeStateVariables[k + j] =
           // node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
         } else {
@@ -784,12 +784,12 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
       MfreeNode node = nodes.next();
       // ElementNode node = nodes.next();
       // PointValues pv = node.getNodeValues(Node.DOF_LABELS);
-      StringPointValues dofLabels = node.getDofLables();
+      StringPointValues dofLabels = node.getDofLabels();
       int nDOF = dofLabels.getSize();
       for (int i = 0; i < nDOF; i++) {
         if (nDOF == getGlobalAnalysisModel().getNumberOfDof(1)) {
           elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS)
-              .getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
+              .getDoublePointValue(node.getGlobalDofIndexes().getIntPointValue(i));
           // elmNodeStateVariables[k + j] =
           // node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
         } else {

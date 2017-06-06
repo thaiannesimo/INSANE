@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.model.mfreemodel.influencedomain;
 
 /**
  * A class representing an Influence Domain geometry.
- *
  * @author Ramon Silva, Roque Pitangueira
  * @since September 2009, last modified September 2009
  */
@@ -39,7 +38,6 @@ public class Brick extends Tensorial {
    * Default constructor for a unit brick also setting its domain dimension.
    */
   public Brick() {
-    // System.out.println("Brick default constructor");
     setSideX(1.0);
     setSideY(1.0);
     setSideZ(1.0);
@@ -48,13 +46,11 @@ public class Brick extends Tensorial {
 
   /**
    * Constructs a brick also setting its domain dimension.
-   * 
    * @param sideX x-axis half length.
    * @param sideY y-axis half length.
    * @param sideZ z-axis half length.
    */
   public Brick(double sideX, double sideY, double sideZ) {
-    // System.out.println("Brick constructor");
     setSideX(sideX);
     setSideY(sideY);
     setSideZ(sideZ);

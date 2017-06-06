@@ -460,7 +460,7 @@ public class PolynomialEnrichment extends EnrichmentType {
 
     ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
 
-    int originalDOFs = currentMfreeNode.getDofLables().getSize(); // n�mero de
+    int originalDOFs = currentMfreeNode.getDofLabels().getSize(); // n�mero de
                                                                   // graus de
                                                                   // liberdade
                                                                   // n�o
@@ -515,7 +515,7 @@ public class PolynomialEnrichment extends EnrichmentType {
     // all nodal dofs have the same multiplier, then:
     ArrayList<ArrayList<Double>> generalXDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    int originalDOFs = currentMfreeNode.getDofLables().getSize(); // n�mero de
+    int originalDOFs = currentMfreeNode.getDofLabels().getSize(); // n�mero de
                                                                   // graus de
                                                                   // liberdade
                                                                   // n�o
@@ -566,7 +566,7 @@ public class PolynomialEnrichment extends EnrichmentType {
     // all nodal dofs have the same multiplier, then:
     ArrayList<ArrayList<Double>> generalYDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    int originalDOFs = currentMfreeNode.getDofLables().getSize(); // n�mero de
+    int originalDOFs = currentMfreeNode.getDofLabels().getSize(); // n�mero de
                                                                   // graus de
                                                                   // liberdade
                                                                   // n�o
@@ -616,7 +616,7 @@ public class PolynomialEnrichment extends EnrichmentType {
     // all nodal dofs have the same multiplier, then:
     ArrayList<ArrayList<Double>> generalZDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    int originalDOFs = currentMfreeNode.getDofLables().getSize(); // n�mero de
+    int originalDOFs = currentMfreeNode.getDofLabels().getSize(); // n�mero de
                                                                   // graus de
                                                                   // liberdade
                                                                   // n�o

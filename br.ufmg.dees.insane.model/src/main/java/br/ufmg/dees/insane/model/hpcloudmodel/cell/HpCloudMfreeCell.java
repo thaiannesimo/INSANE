@@ -315,12 +315,12 @@ public class HpCloudMfreeCell extends ParametricElement {
       MfreeNode node = nodes.next();
       // ElementNode node = nodes.next();
       // PointValues pv = node.getNodeValues(Node.DOF_LABELS);
-      StringPointValues dofLabels = node.getDofLables();
+      StringPointValues dofLabels = node.getDofLabels();
       int nDOF = dofLabels.getSize();
       for (int i = 0; i < nDOF; i++) {
         if (nDOF == getGlobalAnalysisModel().getNumberOfDof(1)) {
           elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS)
-              .getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
+              .getDoublePointValue(node.getGlobalDofIndexes().getIntPointValue(i));
           // elmNodeStateVariables[k + j] =
           // node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
         } else {

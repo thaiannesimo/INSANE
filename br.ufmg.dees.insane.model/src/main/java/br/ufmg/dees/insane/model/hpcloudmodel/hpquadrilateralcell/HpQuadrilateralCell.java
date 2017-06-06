@@ -584,7 +584,7 @@ public class HpQuadrilateralCell extends QuadrilateralCell {
       // ElementNode node = nodes.next();
       MfreeNode node = nodes.next();
       newDOFs = nodalDOFlabels.get(i);
-      node.setDofLables(newDOFs);
+      node.setDofLabels(newDOFs);
       // System.out.println(node.getNodeValues(Node.DOF_LABELS));
       // System.out.println(node.getNodeValues(MfreeNode.MLS_PARAMETERS));
       if (node.getNodeValues(Node.DOF_LABELS) == null) {
@@ -616,14 +616,14 @@ public class HpQuadrilateralCell extends QuadrilateralCell {
     Iterator<MfreeNode> nodes = getSupportDomain().iterator();
     while (nodes.hasNext()) {
       node = nodes.next();
-      StringPointValues dofLabels = node.getDofLables();
+      StringPointValues dofLabels = node.getDofLabels();
       int nDOF = dofLabels.getSize();
       IntPointValues indexes = new IntPointValues();
       for (int j = 0; j < nDOF; j++) {
         int index = this.getGlobalAnalysisModel().getDofIndex(dofLabels.getStringPointValue(j), nDOF);
         indexes.addPointValue(index);
       }
-      node.setGlobalDOFIndexes(indexes);
+      node.setGlobalDofIndexes(indexes);
     }
   }
 
@@ -1071,12 +1071,12 @@ public class HpQuadrilateralCell extends QuadrilateralCell {
       MfreeNode node = nodes.next();
       // ElementNode node = nodes.next();
       // PointValues pv = node.getNodeValues(Node.DOF_LABELS);
-      StringPointValues dofLabels = node.getDofLables();
+      StringPointValues dofLabels = node.getDofLabels();
       int nDOF = dofLabels.getSize();
       for (int i = 0; i < nDOF; i++) {
         if (nDOF == getGlobalAnalysisModel().getNumberOfDof(1)) {
           elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS)
-              .getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
+              .getDoublePointValue(node.getGlobalDofIndexes().getIntPointValue(i));
           // elmNodeStateVariables[k + j] =
           // node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
         } else {
@@ -1131,7 +1131,7 @@ public class HpQuadrilateralCell extends QuadrilateralCell {
       for (int i = 0; i < nDOF; i++) {
         if (nDOF == getGlobalAnalysisModel().getNumberOfDof(1)) {
           elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS)
-              .getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
+              .getDoublePointValue(node.getGlobalDofIndexes().getIntPointValue(i));
           // elmNodeStateVariables[k + j] =
           // node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
         } else {

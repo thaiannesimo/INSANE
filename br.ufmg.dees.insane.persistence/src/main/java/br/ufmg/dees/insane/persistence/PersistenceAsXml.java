@@ -860,7 +860,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           mfNodes.get(i).setNodeValues(MfreeNode.VORONOIVERTICES, voronoiNodalVertices);
         }
 
-        ((MfreeModel) model).improveSCNInaturalBorder();
+        ((MfreeModel) model).improveScniNaturalBorder();
 
       }
     } catch (Exception e) {

@@ -1015,7 +1015,7 @@ public class HpCloudModel extends MfreeModel {
    * over a line load. "Breno Rafael"
    */
   @SuppressWarnings("unchecked")
-  public void improveSCNInaturalBorder() {
+  public void improveScniNaturalBorder() {
     ArrayList<Element> natElm = this.getMfreeBoundaryElementsList(NATURAL_BOUNDARIES);
     ArrayList<MfreeNode> mfNodes = this.getMfreeNodesList();
     ArrayList<ElementLineLoad> elementLoads = new ArrayList<ElementLineLoad>();
