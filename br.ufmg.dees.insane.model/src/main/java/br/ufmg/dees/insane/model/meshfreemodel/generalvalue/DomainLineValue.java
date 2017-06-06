@@ -29,7 +29,6 @@ package br.ufmg.dees.insane.model.meshfreemodel.generalvalue;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysismodel.LineValue;
-import br.ufmg.dees.insane.analysismodel.ValueAnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.femmodel.shape.L3;
