@@ -520,13 +520,22 @@ public class MeshfreeAssembler implements Assembler, Serializable {
     return kr;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#getX()
-   */
   @Override
   public IVector getX() {
-    // TODO Auto-generated method stub
-    return null;
+    IVector aux = new IVector(this.getSizeOfX());
+    aux.zero();
+    int cont = 0;
+    IVector xu = this.getXu();
+    for (int i = 0; i < this.getSizeOfXu(); i++) {
+      aux.setElement(cont, xu.getElement(i));
+      cont++;
+    }
+    IVector xp = this.getXp();
+    for (int i = 0; i < this.getSizeOfXp(); i++) {
+      aux.setElement(cont, xp.getElement(i));
+      cont++;
+    }
+    return (aux);
   }
 
   /* (non-Javadoc)
