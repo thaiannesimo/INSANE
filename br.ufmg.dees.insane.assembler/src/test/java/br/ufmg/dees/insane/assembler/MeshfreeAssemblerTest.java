@@ -32,7 +32,6 @@ import org.junit.Before;
 import org.junit.Test;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.analysismodel.PlaneStressMfree;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
@@ -42,7 +41,9 @@ import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.shape.Q4;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
-import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainLineValue;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.Values;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.QuadrilateralIntCell;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
@@ -51,6 +52,9 @@ import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
+import br.ufmg.dees.insane.util.values.PointValue;
 
 /**
  * A class for testing the MeshfreeAssembler class.
@@ -249,6 +253,130 @@ public class MeshfreeAssemblerTest {
      * Adding the integration domain to the model
      */
     model.addIntegrationDomain(intDom);
+    
+    /*
+     * Setting the loads
+     * 
+     */
+    Values loadValues = new Values();
+    
+    /*
+     * First line load
+     */
+    DomainLineValue loadLine1 = new DomainLineValue();
+    loadLine1.getIntegrationPoints().add(new PrescribedDegeneration());
+    
+    //Point values 
+    PointValue pt1L1 = new PointValue();
+    pt1L1.setCoord(new IPoint3d(0.5, 1.5));
+    DoublePointValues dpValpt1L1 = new DoublePointValues();
+    dpValpt1L1.addPointValue(0.0);
+    dpValpt1L1.addPointValue(1.0);
+    pt1L1.setValue(dpValpt1L1);
+    
+    PointValue pt2L1 = new PointValue();
+    pt2L1.setCoord(new IPoint3d(2.5, 1.5));
+    DoublePointValues dpValpt2L1 = new DoublePointValues();
+    dpValpt2L1.addPointValue(0.0);
+    dpValpt2L1.addPointValue(1.0);
+    pt2L1.setValue(dpValpt2L1);
+    
+    loadLine1.addValue(pt1L1);
+    loadLine1.addValue(pt2L1);
+    
+    //Attributes
+    loadLine1.setNature(DomainValue.DUAL_VARIABLE);
+    int[] loadLineIntOrder = {1, 0, 0};
+    loadLine1.setIntegrationOrder(loadLineIntOrder);
+    loadLine1.setBaseAnalysisModel(am);
+    
+    //Setting the constitutive model and the material of the integration cell
+    loadLine1.getIntCell().setConstitutiveModel(cm);
+    loadLine1.getIntCell().setMaterial(mat);
+    
+    loadLine1.init();
+    
+    //Support domain
+    SupportDomain load1Sd = new SupportDomain();
+    load1Sd.setDegeneration(loadLine1.getIntegrationPoints().get(0));
+    load1Sd.setAnalysisModel(loadLine1.getIntCell().getAnalysisModel());
+    
+    load1Sd.addNode(n1);
+    load1Sd.addNode(n3);
+    load1Sd.addNode(n4);
+    load1Sd.addNode(n5);
+    
+    load1Sd.setProblemDriver(new MeshfreeSolidMechProbDriver());
+    load1Sd.setAnalysisModel(loadLine1.getBaseAnalysisModel());
+    
+    loadLine1.getIntCell().getDegenerations().get(0).getMeshFreeValues().put(Degeneration.SUPPORT_DOMAIN, load1Sd);
+    
+    //Setting the shape functions
+    double[] load1ShapeVector = {0.25, 0.25, 0.25, 0.25};
+    IVector load1ShapeFunctions = new IVector(load1ShapeVector);
+    load1Sd.getDegeneration().setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS, load1ShapeFunctions);
+    load1Sd.getDegeneration().setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS_FIRST_DERIVATIVE, new IMatrix(2, 4));
+    
+    /*
+     * Second line load
+     */
+    DomainLineValue loadLine2 = new DomainLineValue();
+    loadLine2.getIntegrationPoints().add(new PrescribedDegeneration());
+    
+    //Point values 
+    PointValue pt1L2 = new PointValue();
+    pt1L2.setCoord(new IPoint3d(3.5, 1.0));
+    DoublePointValues dpValpt1L2 = new DoublePointValues();
+    dpValpt1L2.addPointValue(1.0);
+    dpValpt1L2.addPointValue(0.0);
+    pt1L2.setValue(dpValpt1L2);
+    
+    PointValue pt2L2 = new PointValue();
+    pt2L2.setCoord(new IPoint3d(3.5, 0.5));
+    DoublePointValues dpValpt2L2 = new DoublePointValues();
+    dpValpt2L2.addPointValue(1.0);
+    dpValpt2L2.addPointValue(0.0);
+    pt2L2.setValue(dpValpt2L2);
+    
+    loadLine2.addValue(pt1L2);
+    loadLine2.addValue(pt2L2);
+    
+    //Attributes
+    loadLine2.setNature(DomainValue.DUAL_VARIABLE);
+    loadLine2.setIntegrationOrder(loadLineIntOrder);
+    loadLine2.setBaseAnalysisModel(am);
+    
+    //Setting the constitutive model and the material of the integration cell
+    loadLine2.getIntCell().setConstitutiveModel(cm);
+    loadLine2.getIntCell().setMaterial(mat);
+    
+    loadLine2.init();
+    
+    //Support domain
+    SupportDomain load2Sd = new SupportDomain();
+    load2Sd.setDegeneration(loadLine2.getIntegrationPoints().get(0));
+    load2Sd.setAnalysisModel(loadLine2.getIntCell().getAnalysisModel());
+    
+    load2Sd.addNode(n5);
+    load2Sd.addNode(n6);
+    load2Sd.addNode(n7);
+    
+    load2Sd.setProblemDriver(new MeshfreeSolidMechProbDriver());
+    load2Sd.setAnalysisModel(loadLine2.getBaseAnalysisModel());
+    
+    loadLine2.getIntCell().getDegenerations().get(0).getMeshFreeValues().put(Degeneration.SUPPORT_DOMAIN, load2Sd);
+    
+    //Setting the shape functions
+    double[] load2ShapeVector = {0.25, 0.25, 0.25};
+    IVector load2ShapeFunctions = new IVector(load2ShapeVector);
+    load2Sd.getDegeneration().setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS, load2ShapeFunctions);
+    load2Sd.getDegeneration().setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS_FIRST_DERIVATIVE, new IMatrix(2, 3));
+    
+    //Adding the load lines to the Values object
+    loadValues.addLineValue(loadLine1);
+    loadValues.addLineValue(loadLine2);
+    
+    model.addMeshfreeLoading(loadValues);
     
     /*
      * Setting the assembler
@@ -513,7 +641,31 @@ public class MeshfreeAssemblerTest {
    */
   @Test
   public void testGetEp() {
-//    fail("Not yet implemented");
+    
+    this.model.addCurrentMeshfreeLoading(this.model.getMeshfreeLoadings().get(0));
+
+    IVector feq = this.assembler.getEp();
+    
+    System.out.println("----------------------------------------");
+    System.out.println("Testing the method getEp() of the class MeshfreeAssembler");
+    System.out.println(feq.toString());
+    System.out.println("----------------------------------------");
+    
+    assertEquals(0.0, feq.getElement(0), 0.0);
+    assertEquals(0.5, feq.getElement(1), 0.0);
+    assertEquals(0.0, feq.getElement(2), 0.0);
+    assertEquals(0.0, feq.getElement(3), 0.0);
+    assertEquals(0.0, feq.getElement(4), 0.0);
+    assertEquals(0.5, feq.getElement(5), 0.0);
+    assertEquals(0.0, feq.getElement(6), 0.0);
+    assertEquals(0.5, feq.getElement(7), 0.0);
+    assertEquals(0.125, feq.getElement(8), 0.0);
+    assertEquals(0.5, feq.getElement(9), 0.0);
+    assertEquals(0.125, feq.getElement(10), 0.0);
+    assertEquals(0.0, feq.getElement(11), 0.0);
+    assertEquals(0.125, feq.getElement(12), 0.0);
+    assertEquals(0.0, feq.getElement(13), 0.0);
+    
   }
 
 }
