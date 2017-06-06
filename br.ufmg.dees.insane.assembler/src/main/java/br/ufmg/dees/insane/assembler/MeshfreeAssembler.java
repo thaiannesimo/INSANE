@@ -588,14 +588,64 @@ public class MeshfreeAssembler implements Assembler, Serializable {
     return efv;
   }
 
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#getEu()
-   */
   @Override
   public IVector getEu() {
-    // TODO Auto-generated method stub
-    return null;
+    
+    if (this.getSizeOfXp() == 0) {
+      IVector refv0 = new IVector(1);
+      refv0.zero();
+      return refv0;
+    }
+    
+    IVector refv = new IVector(this.getSizeOfXp());
+    refv.zero();
+    
+  //----------------------------------------------------
+    //Getting the contributions of the applied loads
+
+    //Loop over the list of values defining the loads
+    ListIterator<Values> valuesList = this.model.getCurrentMeshfreeLoadings().listIterator();
+    Values valuesSet;
+
+    while (valuesList.hasNext()) {
+      valuesSet = valuesList.next();
+
+      //Loop over the lists of domain values contained in the Values object
+      ListIterator<DomainValue> domainValues = valuesSet.getDomainValues();
+      DomainValue domainValue;
+
+      while (domainValues.hasNext()) {
+        domainValue = domainValues.next();
+
+        //Loop over the integration points/support domains of each domain value
+        ListIterator<Degeneration> integrationPoints = domainValue.getIntegrationPoints()
+            .listIterator();
+        SupportDomain sd;
+        int ipCounter = 0; //A counter for the integration points
+
+        while (integrationPoints.hasNext()) {
+
+          sd = (SupportDomain) integrationPoints.next().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+
+          //The vector of equivalent nodal forces associated to this support domain
+          IVector sdEqNodalForces = sd.getE(domainValue, ipCounter);
+          //The equations of the nodes of this support domain
+          int[] equations = this.getSupportDomainEquations(sd);
+          //Adding the contributions of this support domain to the global vector
+          for (int i = 0; i < sd.getNumberOfDegreesOfFreedom(); i++) {
+            int coeffA = equations[i];
+            if (coeffA < 0) {
+              refv.setElement((-coeffA) - 1, refv.getElement((-coeffA) - 1) + sdEqNodalForces.getElement(i));
+            }
+          } //End loop support domain degrees of freedom
+        } //End loop over integration points of a domain value
+
+        ipCounter++;
+
+      } //End loop over the domain values of a set of values
+    } //End loop over the sets of values of this load combination
+
+    return refv;
   }
 
   /* (non-Javadoc)
