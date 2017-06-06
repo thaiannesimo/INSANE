@@ -535,7 +535,7 @@ public class MeshfreeAssembler implements Assembler, Serializable {
       aux.setElement(cont, xp.getElement(i));
       cont++;
     }
-    return (aux);
+    return aux;
   }
 
   @Override
@@ -571,25 +571,45 @@ public class MeshfreeAssembler implements Assembler, Serializable {
         }
       }
     }
-    return (aux);
+    return aux;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#setXp()
-   */
   @Override
   public void setXp() {
-    // TODO Auto-generated method stub
-
+    
+    ListIterator<Node> nodes = model.getNodesList().listIterator();
+    while (nodes.hasNext()) {
+      MeshfreeNode node = (MeshfreeNode) nodes.next();
+      if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE) && node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+          double value = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i) + node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i);
+          ((DoublePointValues) node.getNodeValues(Node.STATE_VARIABLE)).setPointValueAsDouble(i, value);
+        }
+      }
+    }
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#getXp()
-   */
   @Override
   public IVector getXp() {
-    // TODO Auto-generated method stub
-    return null;
+    
+    IVector pdv = new IVector(this.getSizeOfXp());
+    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+    while (nodes.hasNext()) {
+      MeshfreeNode node = (MeshfreeNode) nodes.next();
+      // Storing nodes' equivalent DualVariable vector to model's prescribed X
+      // vector
+      for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+        int a = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+        if (a < 0) {
+          if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+            pdv.setElement(-a - 1, node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i));
+          } else {
+            pdv.setElement(-a - 1, 0.0);
+          }
+        }
+      }
+    }
+    return pdv;
   }
 
   /* (non-Javadoc)
