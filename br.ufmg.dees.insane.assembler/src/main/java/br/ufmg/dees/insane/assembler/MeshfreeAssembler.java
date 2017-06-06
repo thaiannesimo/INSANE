@@ -525,13 +525,21 @@ public class MeshfreeAssembler implements Assembler, Serializable {
     return null;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#getE()
-   */
   @Override
   public IVector getE() {
-    // TODO Auto-generated method stub
-    return null;
+    IVector e = new IVector(this.getSizeOfX());
+    e.zero();
+    IVector ep = this.getEp();
+    for (int i = 0; i < ep.getSize(); i++) {
+      e.setElement(i, ep.getElement(i));
+    }
+    IVector eu = this.getEu();
+    int cont = 0;
+    for (int i = ep.getSize(); i < e.getSize(); i++) {
+      e.setElement(i, eu.getElement(cont));
+      cont++;
+    }
+    return (e);
   }
 
   @Override
@@ -600,7 +608,7 @@ public class MeshfreeAssembler implements Assembler, Serializable {
     IVector refv = new IVector(this.getSizeOfXp());
     refv.zero();
     
-  //----------------------------------------------------
+    //----------------------------------------------------
     //Getting the contributions of the applied loads
 
     //Loop over the list of values defining the loads
