@@ -217,16 +217,16 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
       endTime = System.currentTimeMillis();
       System.out.println("Solver type: " + solverName + " took " + (endTime - startTime) + "ms");
-       System.out.println("Condition number is: " + cuu.cond2norm());
-       if (!(cuu instanceof SparseMatrix) && !(cuu instanceof SkylineMatrix))
-       {
-       IConsole.println("\nCondition number is: " + cuu.normInf() *
-       cuu.inverse().normInf());
-       }
-       if (cuu instanceof SparseMatrix) {
-       IConsole.println("Umfpack condition number estimate is: " +
-       ((SparseMatrix) cuu).getConditionNumber());
-       }
+//       System.out.println("Condition number is: " + cuu.cond2norm());
+//       if (!(cuu instanceof SparseMatrix) && !(cuu instanceof SkylineMatrix))
+//       {
+//       IConsole.println("\nCondition number is: " + cuu.normInf() *
+//       cuu.inverse().normInf());
+//       }
+//       if (cuu instanceof SparseMatrix) {
+//       IConsole.println("Umfpack condition number estimate is: " +
+//       ((SparseMatrix) cuu).getConditionNumber());
+//       }
       IVector xuEn = sel.getXVector();
       assembler.setXu(sel.getXVector());
 
