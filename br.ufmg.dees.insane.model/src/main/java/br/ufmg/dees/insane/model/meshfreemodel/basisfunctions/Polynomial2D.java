@@ -40,31 +40,114 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 public class Polynomial2D extends PolynomialBasisFunctions {
 
   @Override
-  public IVector getBasisFunctions(IPoint3d x) {
-    // TODO Auto-generated method stub
-    return null;
+  public IVector getBasisFunctions(IPoint3d point) {
+
+    //Initialization of the vector of basis functions
+    IVector f = new IVector(this.getnBasisFunctions());
+
+    //The coordinates of the point
+    double x = point.getX();
+    double y = point.getY();
+
+    //The number of monomials, given by order +1
+    int nM = this.getOrder() + 1;
+
+    int k = 0;
+    for (int i = 0; i < nM; i++) {
+      for (int j = 0; j < nM; j++) {
+        if ((i + j) <= this.getOrder()) {
+          f.setElement(k, Math.pow(x, j) * Math.pow(y, i));
+          k++;
+        }
+      }
+    }
+    return f;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions#getDerivedBasisFunctions(br.ufmg.dees.insane.util.geometry.IPoint3d)
-   */
   @Override
-  public IMatrix getDerivedBasisFunctions(IPoint3d x) {
-    // TODO Auto-generated method stub
-    return null;
-  }
+  public IMatrix getDerivedBasisFunctions(IPoint3d point) {
 
-  @Override
-  protected void computeNumberOfBasisFunctions() {
-    this.getnBasisFunctions() = 
-  }
-
-  @Override
-  protected void computePolynomialOrder() {
-    // TODO Auto-generated method stub
+    //Initialization of the first derivatives matrix
+    IMatrix df = new IMatrix(this.getnBasisFunctions(), 2);
     
+    //The coordinates of the point
+    double x = point.getX();
+    double y = point.getY();
+
+    //The number of monomials, given by order +1
+    int nM = this.getOrder() + 1;
+
+    // dp/dx
+    int k = 0;
+    for (int i = 0; i < nM; i++) {
+      for (int j = 0; j < nM; j++) {
+        if ((i + j) <= this.getOrder()) {
+          if (j == 0) {
+            df.setElement(k, 0, 0.0);
+          } else {
+            df.setElement(k, 0, (j * Math.pow(x, (j - 1))) * Math.pow(y, i));
+          }
+          k++;
+        }
+      }
+    }
+
+    // dp/dy
+    k = 0;
+    for (int i = 0; i < nM; i++) {
+      for (int j = 0; j < nM; j++) {
+        if ((i + j) <= this.getOrder()) {
+          // if ((y == 0) && (i == 0)) {
+          if (i == 0) {
+            df.setElement(k, 1, 0.0);
+          } else {
+            df.setElement(k, 1, Math.pow(x, j) * (i * Math.pow(y, (i - 1))));
+          }
+          k++;
+        }
+      }
+    }
+    
+    return df;
   }
-  
-  
+
+  @Override
+  protected int computeNumberOfBasisFunctions(int order) {
+    return (int) (0.5 * (order + 1) * (order + 2));
+  }
+
+  @Override
+  protected int computePolynomialOrder(int nBasisFunctions) {
+
+    //The number of basis functions
+    int nB = this.getnBasisFunctions();
+
+    //The polynomial order
+    int p;
+
+    /*
+     * Setting the polynomial order. Only a number of 1, 3 and 6 basis 
+     * functions is accounted for. Three basis functions should correspond 
+     * to a PIM method with T3 selection scheme, while 6 basis functions 
+     * should refer to a T6 selection scheme.
+     */
+    switch (nB) {
+    case 1:
+      p = 0;
+      break;
+    case 3:
+      p = 1;
+      break;
+    case 6:
+      p = 2;
+      break;
+    default:
+      throw new UnsupportedOperationException("Operation not supported");
+    }
+    return p;
+  }
+
+
+
 
 }

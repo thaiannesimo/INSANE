@@ -59,7 +59,7 @@ public abstract class PolynomialBasisFunctions extends BasisFunctions {
    */
   public void setOrder(int order) {
     this.order = order;
-    this.computeNumberOfBasisFunctions();
+    this.nBasisFunctions = this.computeNumberOfBasisFunctions(order);
   }
 
   /**
@@ -76,20 +76,26 @@ public abstract class PolynomialBasisFunctions extends BasisFunctions {
    */
   public void setnBasisFunctions(int nBasisFunctions) {
     this.nBasisFunctions = nBasisFunctions;
-    this.computePolynomialOrder();
+    this.order = this.computePolynomialOrder(nBasisFunctions);
   }
   
   /**
-   * Compute the number of basis functions from the 
-   * maximum polynomial order.
+   * Compute the number of basis functions for the informed polynomial 
+   * order.
+   * @param order the polynomial order
+   * @return the computed number of basis functions
    */
-  protected abstract void computeNumberOfBasisFunctions();
+  protected abstract int computeNumberOfBasisFunctions(int order);
   
   /**
-   * Compute the maximum polynomial order from the 
-   * number of basis functions.
+   * Compute the polynomial order for the informed number of 
+   * basis functions. Only a number of basis functions such that 
+   * the polynomial order is complete is accepted.
+   * @param nBasisFunctions the number of basis functions
+   * @return the computer order
    */
-  protected abstract void computePolynomialOrder();
+  protected abstract int computePolynomialOrder(int nBasisFunctions);
+
 
 
 }
