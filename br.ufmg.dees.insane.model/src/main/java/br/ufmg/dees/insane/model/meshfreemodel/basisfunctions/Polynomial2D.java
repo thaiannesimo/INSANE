@@ -52,6 +52,10 @@ public class Polynomial2D extends PolynomialBasisFunctions {
     //The number of monomials, given by order +1
     int nM = this.getOrder() + 1;
 
+    /*
+     * Setting the vector. The basis functions are ordered as:
+     * 1, x, x², x³, ..., y, xy, x²y, x³y, ...
+     */
     int k = 0;
     for (int i = 0; i < nM; i++) {
       for (int j = 0; j < nM; j++) {
@@ -77,6 +81,22 @@ public class Polynomial2D extends PolynomialBasisFunctions {
     //The number of monomials, given by order +1
     int nM = this.getOrder() + 1;
 
+    /*
+     * Setting the matrix of basis functions first derivatives. The components are 
+     * ordered as:
+     * 0      0
+     * 1      0 
+     * 2x     0 
+     * 3x²    0
+     * .      .
+     * .      .
+     * .      .
+     * 0      1
+     * y      x
+     * 2xy    x²
+     * 3x²y   x³
+     */
+    
     // dp/dx
     int k = 0;
     for (int i = 0; i < nM; i++) {
@@ -97,7 +117,6 @@ public class Polynomial2D extends PolynomialBasisFunctions {
     for (int i = 0; i < nM; i++) {
       for (int j = 0; j < nM; j++) {
         if ((i + j) <= this.getOrder()) {
-          // if ((y == 0) && (i == 0)) {
           if (i == 0) {
             df.setElement(k, 1, 0.0);
           } else {

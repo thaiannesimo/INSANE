@@ -42,17 +42,17 @@ public abstract class BasisFunctions {
 
   /**
    * Returns the values of the basis functions at the informed point.
-   * @param x the point at which the basis functions are evaluated
+   * @param point the point at which the basis functions are evaluated
    * @return the values of the basis functions at the informed point
    */
-  public abstract IVector getBasisFunctions(IPoint3d x);
+  public abstract IVector getBasisFunctions(IPoint3d point);
   
   /**
    * Returns the values of the first derivatives of the basis functions 
    * at the informed point.
-   * @param x the point at which the derived basis functions are evaluated
+   * @param point the point at which the derived basis functions are evaluated
    * @return the values of the first derivatives of the basis functions at the informed point
    */
-  public abstract IMatrix getDerivedBasisFunctions(IPoint3d x);
+  public abstract IMatrix getDerivedBasisFunctions(IPoint3d point);
 
 }
