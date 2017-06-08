@@ -268,7 +268,7 @@ public class TriangularCell extends Triangular {
    * Sets DOF labels.
    */
   @Override
-  public void setDOFLabels() {
+  public void setDofLabels() {
     ArrayList<MfreeNode> incidence = getSupportDomain();
     ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDofLabels(incidence.size());
     Iterator<MfreeNode> nodes = incidence.iterator();

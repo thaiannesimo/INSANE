@@ -301,7 +301,7 @@ public class BarCell extends Bar {
    * Sets DOF labels.
    */
   @Override
-  public void setDOFLabels() {
+  public void setDofLabels() {
     ArrayList<MfreeNode> incidence = getSupportDomain();
     ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDofLabels(incidence.size());
     Iterator<MfreeNode> nodes = incidence.iterator();
@@ -492,7 +492,7 @@ public class BarCell extends Bar {
       Degeneration dgn = dgs.next();
       dgn.init();
     }
-    this.setDOFLabels();
+    this.setDofLabels();
     this.setElementGlobalIndexes();
     this.setProblemDriver();
   }

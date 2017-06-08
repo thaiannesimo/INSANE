@@ -32,14 +32,13 @@ import java.util.ArrayList;
 
 /**
  * A class storing all data related to the crack to calculate SIF for LEFM.
- * 
  * @author Mohammad Malekan, Felicio Barros
  * @since June 2016
  */
 public class CrackData {
   private int[] crackModes;
-  private double analyticKI;
-  private double analyticKII;
+  private double analyticK1;
+  private double analyticK2;
   private ArrayList<String> crackEdgeNodes = new ArrayList<String>();
   private ArrayList<Double> crackTipPoint = new ArrayList<Double>();
   private double crackDirectionAngle;
@@ -63,20 +62,20 @@ public class CrackData {
     this.crackModes = crackModes;
   }
 
-  public double getAnalyticKI() {
-    return analyticKI;
+  public double getAnalyticK1() {
+    return analyticK1;
   }
 
-  public void setAnalyticKI(double analyticKI) {
-    this.analyticKI = analyticKI;
+  public void setAnalyticK1(double analyticK1) {
+    this.analyticK1 = analyticK1;
   }
 
-  public double getAnalyticKII() {
-    return analyticKII;
+  public double getAnalyticK2() {
+    return analyticK2;
   }
 
-  public void setAnalyticKII(double analyticKII) {
-    this.analyticKII = analyticKII;
+  public void setAnalyticK2(double analyticK2) {
+    this.analyticK2 = analyticK2;
   }
 
   public ArrayList<String> getCrackEdgeNodes() {

@@ -135,7 +135,7 @@ public class ReinforcedElement extends CompositeElement {
     return pointCoords;
   }
 
-  public void setDOFLabels() {
+  public void setDofLabels() {
 
     ArrayList<ElementNode> incidence = this.getParentIncidence();
     ArrayList<StringPointValues> nodalDOFlabels = ((CompositeReinforcedConcrete) (this.getAnalysisModel()))
@@ -268,7 +268,7 @@ public class ReinforcedElement extends CompositeElement {
       Degeneration dgn = dgs.next();
       dgn.init();
     }
-    this.setDOFLabels();
+    this.setDofLabels();
     super.setElementGlobalIndexes();
     super.setProblemDriver();
   }

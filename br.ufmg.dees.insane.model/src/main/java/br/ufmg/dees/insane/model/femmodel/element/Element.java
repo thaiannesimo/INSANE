@@ -453,7 +453,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
       Degeneration dgn = dgs.next();
       dgn.init();
     }
-    this.setDOFLabels();
+    this.setDofLabels();
     this.setElementGlobalIndexes();
     this.setProblemDriver();
   }
@@ -672,7 +672,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * 
    * @return The number of enriched degrees of freedom.
    */
-  public int getNumberOfEnrichedDOF() {
+  public int getNumberOfEnrichedDof() {
     ListIterator<ElementNode> nds = this.getIncidence().listIterator();
     int ndf = 0;
     while (nds.hasNext()) {
@@ -849,7 +849,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
   /**
    * Sets DOF labels.
    */
-  public void setDOFLabels() {
+  public void setDofLabels() {
     ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDofLabels(incidence.size());
     ListIterator<ElementNode> nodes = incidence.listIterator();
     int i = 0;
@@ -1308,7 +1308,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * @param mp mp
    * @return vector
    */
-  public IVector getMPInternalVariables(Degeneration dg, String mplabel, MaterialPoint mp) {
+  public IVector getMpInternalVariables(Degeneration dg, String mplabel, MaterialPoint mp) {
     return dg.getMpInternalVariables(mplabel, this.getDegenerationInternalVariables(dg), mp);
   }
 
@@ -1321,7 +1321,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * @return The IVector containing the InternalVariables in a provided material
    *         point of a degeneration.
    */
-  public IVector getMPInternalVariables(Degeneration dg, String mplabel) {
+  public IVector getMpInternalVariables(Degeneration dg, String mplabel) {
     return dg.getMpInternalVariables(mplabel, this.getDegenerationInternalVariables(dg));
   }
 
@@ -1336,8 +1336,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * @throws Exception An Exception can be thrown
    */
   @SuppressWarnings("unchecked")
-  public IVector getMPDualInternalVariables(Degeneration dg, String mplabel) throws Exception {
-    IVector mpInternalVariables = this.getMPInternalVariables(dg, mplabel);
+  public IVector getMpDualInternalVariables(Degeneration dg, String mplabel) throws Exception {
+    IVector mpInternalVariables = this.getMpInternalVariables(dg, mplabel);
     double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
     // Verify if there are initial strains to be subtracted:
     if (this.elementValuesContainsKey(LINE_INITIAL_INTERNAL_VARIABLE)) {
@@ -1433,7 +1433,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
    */
   @SuppressWarnings("unchecked")
   public IVector getMPDualInternalVariables(Degeneration dg, String mpLabel, MaterialPoint mp) throws Exception {
-    IVector mpInternalVariables = this.getMPInternalVariables(dg, mpLabel, mp);
+    IVector mpInternalVariables = this.getMpInternalVariables(dg, mpLabel, mp);
     double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
     // Verify if there are initial strains to be subtracted:
     if (this.elementValuesContainsKey(LINE_INITIAL_INTERNAL_VARIABLE)) {

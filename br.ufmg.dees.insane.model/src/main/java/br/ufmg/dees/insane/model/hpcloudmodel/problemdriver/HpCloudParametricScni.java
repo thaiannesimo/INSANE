@@ -165,7 +165,7 @@ public class HpCloudParametricScni extends HpCloudParametric {
     int ip = nodalIntegrationCell.getIntegrationOrder()[0];
     // int suportDomainOriginalDOFS =
     // nodalIntegrationCell.getNumberOfDegreesOfFreedom();
-    int enrichedNodalDOFs = nodalIntegrationCell.getNumberOfEnrichedDOF();
+    int enrichedNodalDOFs = nodalIntegrationCell.getNumberOfEnrichedDof();
     int originalNodalDOFs = nodalIntegrationCell.getAnalysisModel().getNumberOfDof(1);
     double area = nodalIntegrationCell.getArea();
 
