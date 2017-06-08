@@ -73,6 +73,27 @@ public class GFemPlaneStrain extends PlaneStrain implements GFemAnalysisModel {
     }
     return b;
   }
+  
+ //pra não linearidade geométrica
+  @Override
+  public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c, IMatrix u) {
+    int nNos = dG.getNumCol();
+    IMatrix b = new IMatrix(3, (2 * nNos));
+
+    IMatrix l = new IMatrix(2, 2);
+    l.mul(dG, u);
+    l.transpose();
+
+    for (int i = 0; i < nNos; i++) {
+      b.setElement(0, 2 * i, dG.getElement(0, i) * l.getElement(0, 0));
+      b.setElement(0, 2 * i + 1, dG.getElement(0, i) * l.getElement(1, 0));
+      b.setElement(1, 2 * i, dG.getElement(1, i) * l.getElement(0, 1));
+      b.setElement(1, 2 * i + 1, dG.getElement(1, i) * l.getElement(1, 1));
+      b.setElement(2, 2 * i, dG.getElement(0, i) * l.getElement(0, 1) + dG.getElement(1, i) * l.getElement(0, 0));
+      b.setElement(2, 2 * i + 1, dG.getElement(0, i) * l.getElement(1, 1) + dG.getElement(1, i) * l.getElement(1, 0));
+    }
+    return b;
+  }
 
   // @Override
   // public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector

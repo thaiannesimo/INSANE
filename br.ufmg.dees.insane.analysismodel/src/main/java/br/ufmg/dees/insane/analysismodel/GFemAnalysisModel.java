@@ -46,6 +46,16 @@ public interface GFemAnalysisModel {
    * @return IMatrix
    */
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c);
+  
+  /**
+   * @param dG IMatrix
+   * @param d2 IMatrix
+   * @param n IMatrix
+   * @param c IMatrix
+   * @param u IMatrix
+   * @return IMatrix
+   */  
+  public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c, IMatrix u);//para geometricamente nao linear
 
   /**
    * @param dl IMatrix
