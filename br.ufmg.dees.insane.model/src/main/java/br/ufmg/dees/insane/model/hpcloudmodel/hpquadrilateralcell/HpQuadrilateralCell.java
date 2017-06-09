@@ -122,7 +122,7 @@ public class HpQuadrilateralCell extends QuadrilateralCell {
     this.parametricElement.setIntegrationOrder(integrationOrder);
 
     this.setProblemDriver();
-    this.setDOFLabels();
+    this.setDofLabels();
     this.initDegenerations();
 
     ListIterator<Degeneration> dgs = this.getDegenerations().listIterator();
@@ -571,7 +571,7 @@ public class HpQuadrilateralCell extends QuadrilateralCell {
    * Sets DOF labels.
    */
   @Override
-  public void setDOFLabels() {
+  public void setDofLabels() {
     // TreeSet<MfreeNode> incidence = getSupportDomain();
     ArrayList<MfreeNode> incidence = getSupportDomain();
     ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDofLabels(incidence.size());

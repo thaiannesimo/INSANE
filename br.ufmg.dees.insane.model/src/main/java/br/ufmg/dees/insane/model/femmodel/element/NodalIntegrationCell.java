@@ -406,7 +406,7 @@ public class NodalIntegrationCell extends ParametricElement {
    * Sets DOF labels.
    */
   @Override
-  public void setDOFLabels() {
+  public void setDofLabels() {
     ArrayList<MfreeNode> sd = getSupportDomain();
     ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDofLabels(sd.size());
     Iterator<MfreeNode> nodes = sd.iterator();
@@ -544,7 +544,7 @@ public class NodalIntegrationCell extends ParametricElement {
     }
     this.initDegenerations();
     this.getDegenerations().get(0).init();
-    this.setDOFLabels();
+    this.setDofLabels();
     this.setElementGlobalIndexes();
     ((MfreeNode) this.getIncidence().get(0).getNode()).setNodalIntegrationCell(this);
   }

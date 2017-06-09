@@ -38,12 +38,10 @@ import java.util.ListIterator;
 
 /**
  * A class representing a stress method to calculate SIF for LEFM.
- * 
  * @author Mohammad Malekan, Felicio Barros
  * @since June 2016
- * @see A comparison of stress intensity factors obtained through crack closure
- *      integral and other approaches using eXtended EFGM, Muthu et al, Comput
- *      Mech (2013) 52:587-605
+ * @see A comparison of stress intensity factors obtained through crack closure integral and other approaches using
+ *      eXtended EFGM, Muthu et al, Comput Mech (2013) 52:587-605
  */
 public class StressMethod {
   private Model model;
@@ -66,9 +64,8 @@ public class StressMethod {
   }
 
   /**
-   * A method to obtain the element(s) around the crack tip, except those
-   * elements that intersected completely by the crack.
-   * 
+   * A method to obtain the element(s) around the crack tip, except those elements that intersected completely by the
+   * crack.
    * @return list of element(s)
    */
   public ArrayList<Element> getCrackTipElements() {
@@ -87,8 +84,7 @@ public class StressMethod {
         }
       }
       if (elemIntersectedByCrack) {
-        if (ComputationalGeometry.isPointInOrOnPolygon(new IPoint3d(crackTipPoint.get(0), crackTipPoint.get(1)),
-            element.getVertices())) {
+        if (ComputationalGeometry.isPointInOrOnPolygon(new IPoint3d(crackTipPoint.get(0), crackTipPoint.get(1)), element.getVertices())) {
           listOfElement.add(element);
           break;
         }
@@ -99,10 +95,8 @@ public class StressMethod {
 
   /**
    * A method to obtain Sigma22(Sigma_yy) for each Gauss point of each element.
-   * 
-   * @return list of doubles, first element of the inner array is the Sigma_yy,
-   *         second one is r and third one is theta.
-   * @throws Exception
+   * @return list of doubles, first element of the inner array is the Sigma_yy, second one is r and third one is theta.
+   * @throws Exception exception
    */
   public ArrayList<ArrayList<Double>> getSigma22() throws Exception {
     ArrayList<ArrayList<Double>> sigma22 = new ArrayList<ArrayList<Double>>();
@@ -120,7 +114,7 @@ public class StressMethod {
         Degeneration degeneration = gns.next();
         double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
         double[] natCoordsInCartesian = aux.getCartesianPointCoords(naturalCoords).getVector();
-        double r = this.geometricProperties(crackTipNaturalCoords, natCoordsInCartesian).get(0);
+        final double r = this.geometricProperties(crackTipNaturalCoords, natCoordsInCartesian).get(0);
         double theta = this.geometricProperties(crackTipNaturalCoords, natCoordsInCartesian).get(1);
         theta = theta - theta0;
         if (theta > Math.PI) {
@@ -142,27 +136,23 @@ public class StressMethod {
 
   /**
    * A method to calculate modeI SIF from the Sigma_yy around the crack.
-   * 
    * @return double KI
-   * @throws Exception
+   * @throws Exception exception
    */
-  public double getKI() throws Exception {
-    double KItemp = 0;
+  public double getK1() throws Exception {
+    double k1Temp = 0;
     for (int i = 0; i < this.getSigma22().size(); i++) {
-      double aux = Math.cos(this.getSigma22().get(i).get(2) / 2)
-          * (1 + (Math.sin(this.getSigma22().get(i).get(2) / 2) * Math.sin(3 * this.getSigma22().get(i).get(2) / 2)));
-      KItemp += Math.sqrt(2 * Math.PI * this.getSigma22().get(i).get(1)) * this.getSigma22().get(i).get(0) / aux;
+      double aux = Math.cos(this.getSigma22().get(i).get(2) / 2) * (1 + (Math.sin(this.getSigma22().get(i).get(2) / 2) * Math.sin(3 * this.getSigma22().get(i).get(2) / 2)));
+      k1Temp += Math.sqrt(2 * Math.PI * this.getSigma22().get(i).get(1)) * this.getSigma22().get(i).get(0) / aux;
     }
 
-    return KItemp / this.getSigma22().size();
+    return k1Temp / this.getSigma22().size();
   }
 
   /**
    * A method to obtain Sigma12(Tau_xy) for each Gauss point of each element.
-   * 
-   * @return list of doubles, first element of the inner array is the Sigma_xy,
-   *         second one is r and third one is theta.
-   * @throws Exception
+   * @return list of doubles, first element of the inner array is the Sigma_xy, second one is r and third one is theta.
+   * @throws Exception exception
    */
   public ArrayList<ArrayList<Double>> getSigma12() throws Exception {
     ArrayList<ArrayList<Double>> sigma12 = new ArrayList<ArrayList<Double>>();
@@ -193,24 +183,21 @@ public class StressMethod {
 
   /**
    * A method to calculate modeII SIF from the Sigma_xy around the crack.
-   * 
    * @return double KII
-   * @throws Exception
+   * @throws Exception exception
    */
-  public double getKII() throws Exception {
-    double KIItemp = 0;
+  public double getK2() throws Exception {
+    double k2Temp = 0;
     for (int i = 0; i < this.getSigma12().size(); i++) {
-      double aux = Math.cos(this.getSigma12().get(i).get(2) / 2)
-          * (1 - (Math.sin(this.getSigma12().get(i).get(2) / 2) * Math.sin(3 * this.getSigma12().get(i).get(2) / 2)));
-      KIItemp += Math.sqrt(2 * Math.PI * this.getSigma12().get(i).get(1)) * this.getSigma12().get(i).get(0) / aux;
+      double aux = Math.cos(this.getSigma12().get(i).get(2) / 2) * (1 - (Math.sin(this.getSigma12().get(i).get(2) / 2) * Math.sin(3 * this.getSigma12().get(i).get(2) / 2)));
+      k2Temp += Math.sqrt(2 * Math.PI * this.getSigma12().get(i).get(1)) * this.getSigma12().get(i).get(0) / aux;
     }
 
-    return KIItemp / this.getSigma12().size();
+    return k2Temp / this.getSigma12().size();
   }
 
   /**
    * return r & theta of a point in relation to the crack tip.
-   * 
    * @param coordinates coordinates.
    * @return list.
    */
@@ -222,7 +209,8 @@ public class StressMethod {
     double a = coordinates[0];
     double b = coordinates[1];
 
-    double lx, ly;
+    double lx;
+    double ly;
 
     double x0 = crackTip[0];
     double y0 = crackTip[1];

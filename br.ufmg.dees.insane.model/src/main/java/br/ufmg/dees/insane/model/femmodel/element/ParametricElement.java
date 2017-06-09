@@ -113,13 +113,13 @@ public abstract class ParametricElement extends Element {
   }
 
   @Override
-  public IVector getMPInternalVariables(Degeneration dg, String mplabel) {
+  public IVector getMpInternalVariables(Degeneration dg, String mplabel) {
     return dg.getMpInternalVariables(mplabel, this.getDegenerationInternalVariables(dg));
   }
 
   @Override
-  public IVector getMPDualInternalVariables(Degeneration dg, String mplabel) throws Exception {
-    return dg.getMpDualInternalVariables(mplabel, this.getMPInternalVariables(dg, mplabel));
+  public IVector getMpDualInternalVariables(Degeneration dg, String mplabel) throws Exception {
+    return dg.getMpDualInternalVariables(mplabel, this.getMpInternalVariables(dg, mplabel));
   }
 
   /**

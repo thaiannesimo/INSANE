@@ -284,7 +284,7 @@ public class HpCloudMfreeCell extends ParametricElement {
     this.parametricElement.setIntegrationOrder(integrationOrder);
 
     this.parametricElement.setProblemDriver();
-    this.parametricElement.setDOFLabels();
+    this.parametricElement.setDofLabels();
     this.parametricElement.initDegenerations();
 
     // this.initDegenerations();
@@ -1126,8 +1126,8 @@ public class HpCloudMfreeCell extends ParametricElement {
    * 
    * @return The number of degrees of freedom.
    */
-  public int getNumberOfEnrichedDOF() {
-    return this.parametricElement.getNumberOfEnrichedDOF();
+  public int getNumberOfEnrichedDof() {
+    return this.parametricElement.getNumberOfEnrichedDof();
   }
 
   /**

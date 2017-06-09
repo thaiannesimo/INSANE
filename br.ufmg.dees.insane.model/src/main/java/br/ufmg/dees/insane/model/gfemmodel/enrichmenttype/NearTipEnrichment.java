@@ -40,15 +40,13 @@ import java.util.ArrayList;
 
 /**
  * A class representing a near tip enrichment.
- * 
  * @author Mohammad Malekan, Felicio Barros
  * @since June 2016
- * @see Enriched element-free galerkin methods for crack tip fields, Fleming et
- *      al., Int. J. Numer. Meth. Engng, 40(8):1483-1504, 1997.
+ * @see Enriched element-free galerkin methods for crack tip fields, Fleming et al., Int. J. Numer. Meth. Engng,
+ *      40(8):1483-1504, 1997.
  */
 public class NearTipEnrichment extends EnrichmentType {
 
-  private CrackGrowthByGfem crackgrowthByGFEM;
   private String label;
   private ArrayList<Double> initialPoint = new ArrayList<Double>();
   private double theta0; // distance between direction of the crack (in the
@@ -67,11 +65,7 @@ public class NearTipEnrichment extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
-
-    double xi = currentNode.getX();
-    double yi = currentNode.getY();
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
 
     // double cost = Math.cos(this.theta0);
     // double sint = Math.sin(this.theta0);
@@ -100,35 +94,35 @@ public class NearTipEnrichment extends EnrichmentType {
     // thetai = thetai + 2 * Math.PI;
     // }
 
-    double B1 = Math.sqrt(r) * Math.sin(theta / 2);
+    double b1 = Math.sqrt(r) * Math.sin(theta / 2);
     // double B1IEps = Math.sqrt(ri) * Math.sin(thetai / 2);
 
-    double B2 = Math.sqrt(r) * Math.cos(theta / 2);
+    double b2 = Math.sqrt(r) * Math.cos(theta / 2);
     // double B2IEps = Math.sqrt(ri) * Math.cos(thetai / 2);
 
-    double B3 = Math.sqrt(r) * Math.sin(theta / 2) * Math.sin(theta);
+    double b3 = Math.sqrt(r) * Math.sin(theta / 2) * Math.sin(theta);
     // double B3IEps = Math.sqrt(ri) * Math.sin(thetai / 2) * Math.sin(thetai);
 
-    double B4 = Math.sqrt(r) * Math.cos(theta / 2) * Math.sin(theta);
+    double b4 = Math.sqrt(r) * Math.cos(theta / 2) * Math.sin(theta);
     // double B4IEps = Math.sqrt(ri) * Math.cos(thetai / 2) * Math.sin(thetai);
 
     ArrayList<Double> multipliersBx = new ArrayList<Double>();
-    ArrayList<Double> multipliersBy = new ArrayList<Double>();
     // ArrayList<Double> multipliersB3 = new ArrayList<Double>();
     // ArrayList<Double> multipliersB4 = new ArrayList<Double>();
 
     // double B1, B2, B3, B4;
     // B1 = B1Eps * cost - phiEta * sent;
     // phiI = phiIEps * cost - phiIEta * sent;
-    multipliersBx.add(B1);
-    multipliersBx.add(B2);
-    multipliersBx.add(B3);
-    multipliersBx.add(B4);
+    multipliersBx.add(b1);
+    multipliersBx.add(b2);
+    multipliersBx.add(b3);
+    multipliersBx.add(b4);
 
-    multipliersBy.add(B1);
-    multipliersBy.add(B2);
-    multipliersBy.add(B3);
-    multipliersBy.add(B4);
+    ArrayList<Double> multipliersBy = new ArrayList<Double>();
+    multipliersBy.add(b1);
+    multipliersBy.add(b2);
+    multipliersBy.add(b3);
+    multipliersBy.add(b4);
     // multipliersB3.add(B3);
     // multipliersB4.add(B4);
 
@@ -144,17 +138,32 @@ public class NearTipEnrichment extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+    return null;
+  }
 
-    double x0 = initialPoint.get(0);
-    double y0 = initialPoint.get(1);
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-    double r = this.geometricProperties(naturalCoordsInGlobalCoords).get(0);
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element element) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode currentMfreeNode, Element element, ParametricElement parametricElement, AnalysisModel analysisModel) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
+
     double theta = this.geometricProperties(naturalCoordsInGlobalCoords).get(1);
-
-    double sint = Math.sin(this.theta0);
-    double cost = Math.cos(this.theta0);
 
     theta = theta - this.theta0;
     if (theta > Math.PI) {
@@ -177,75 +186,75 @@ public class NearTipEnrichment extends EnrichmentType {
       thetaI = thetaI + 2 * Math.PI;
     }
 
+    double r = this.geometricProperties(naturalCoordsInGlobalCoords).get(0);
     // derivatives w.r.t the Epsilon
-    double B1_I = Math.sqrt(ri) * Math.sin(thetaI / 2);
+    double b1I = Math.sqrt(ri) * Math.sin(thetaI / 2);
     double dB1Deps = -Math.pow(r, -1 / 2) * Math.sin(theta / 2) / 2;
 
-    double B2_I = Math.sqrt(ri) * Math.cos(thetaI / 2);
-    double dB2Deps = Math.pow(r, -1 / 2) * Math.cos(theta / 2) / 2;
-
-    double B3_I = Math.sqrt(ri) * Math.sin(thetaI / 2) * Math.sin(thetaI);
-    double dB3Deps = -Math.pow(r, -1 / 2) * Math.sin(3 * theta / 2) * Math.sin(theta) / 2;
-
-    double B4_I = Math.sqrt(ri) * Math.cos(thetaI / 2) * Math.sin(thetaI);
-    double dB4Deps = -Math.pow(r, -1 / 2) * Math.cos(3 * theta / 2) * Math.sin(theta) / 2;
-
-    // derivatives w.r.t the eta
     double dB1Deta = Math.pow(r, -1 / 2) * Math.cos(theta / 2) / 2;
-    double dB2Deta = Math.pow(r, -1 / 2) * Math.sin(theta / 2) / 2;
-    double dB3Deta = Math.pow(r, -1 / 2) * (Math.sin(theta / 2) + Math.sin(3 * theta / 2) * Math.cos(theta)) / 2;
-    double dB4Deta = Math.pow(r, -1 / 2) * (Math.cos(theta / 2) + Math.cos(3 * theta / 2) * Math.cos(theta)) / 2;
 
     double phiI = 0;
     double dBdx = 0;
 
+    double sint = Math.sin(this.theta0);
+    double cost = Math.cos(this.theta0);
+
     // w.r.t X
-    ArrayList<Double> multipliersDBx = new ArrayList<Double>();
     // B1
     dBdx = dB1Deps * cost - dB1Deta * sint;
-    phiI = B1_I * cost - B1_I * sint;
+    phiI = b1I * cost - b1I * sint;
     if (phiI != 0) {
       dBdx = dBdx / phiI; // !Normalizing on the point (x_i, y_i)
     }
+    ArrayList<Double> multipliersDBx = new ArrayList<Double>();
     multipliersDBx.add(dBdx);
 
     // B2
+    double b2I = Math.sqrt(ri) * Math.cos(thetaI / 2);
+    double dB2Deps = Math.pow(r, -1 / 2) * Math.cos(theta / 2) / 2;
+    double dB2Deta = Math.pow(r, -1 / 2) * Math.sin(theta / 2) / 2;
     dBdx = dB2Deps * cost - dB2Deta * sint;
-    phiI = B2_I * cost - B2_I * sint;
+    phiI = b2I * cost - b2I * sint;
     if (phiI != 0) {
       dBdx = dBdx / phiI;
     }
     multipliersDBx.add(dBdx);
 
     // B3
+    double b3I = Math.sqrt(ri) * Math.sin(thetaI / 2) * Math.sin(thetaI);
+    double dB3Deps = -Math.pow(r, -1 / 2) * Math.sin(3 * theta / 2) * Math.sin(theta) / 2;
+    double dB3Deta = Math.pow(r, -1 / 2) * (Math.sin(theta / 2) + Math.sin(3 * theta / 2) * Math.cos(theta)) / 2;
     dBdx = dB3Deps * cost - dB3Deta * sint;
-    phiI = B3_I * cost - B3_I * sint;
+    phiI = b3I * cost - b3I * sint;
     if (phiI != 0) {
       dBdx = dBdx / phiI;
     }
     multipliersDBx.add(dBdx);
 
     // B4
+    double b4I = Math.sqrt(ri) * Math.cos(thetaI / 2) * Math.sin(thetaI);
+    double dB4Deps = -Math.pow(r, -1 / 2) * Math.cos(3 * theta / 2) * Math.sin(theta) / 2;
+    double dB4Deta = Math.pow(r, -1 / 2) * (Math.cos(theta / 2) + Math.cos(3 * theta / 2) * Math.cos(theta)) / 2;
     dBdx = dB4Deps * cost - dB4Deta * sint;
-    phiI = B4_I * cost - B4_I * sint;
+    phiI = b4I * cost - b4I * sint;
     if (phiI != 0) {
       dBdx = dBdx / phiI;
     }
     multipliersDBx.add(dBdx);
 
     // w.r.t Y
-    ArrayList<Double> multipliersDBy = new ArrayList<Double>();
     // B1
     dBdx = dB1Deps * sint + dB1Deta * cost;
-    phiI = B1_I * sint + B1_I * cost;
+    phiI = b1I * sint + b1I * cost;
     if (phiI != 0) {
       dBdx = dBdx / phiI;
     }
+    ArrayList<Double> multipliersDBy = new ArrayList<Double>();
     multipliersDBy.add(dBdx);
 
     // B2
     dBdx = dB2Deps * sint + dB2Deta * cost;
-    phiI = B2_I * sint + B2_I * cost;
+    phiI = b2I * sint + b2I * cost;
     if (phiI != 0) {
       dBdx = dBdx / phiI;
     }
@@ -253,7 +262,7 @@ public class NearTipEnrichment extends EnrichmentType {
 
     // B3
     dBdx = dB3Deps * sint + dB3Deta * cost;
-    phiI = B3_I * sint + B3_I * cost;
+    phiI = b3I * sint + b3I * cost;
     if (phiI != 0) {
       dBdx = dBdx / phiI;
     }
@@ -261,7 +270,7 @@ public class NearTipEnrichment extends EnrichmentType {
 
     // B4
     dBdx = dB4Deps * sint + dB4Deta * cost;
-    phiI = B4_I * sint + B4_I * cost;
+    phiI = b4I * sint + b4I * cost;
     if (phiI != 0) {
       dBdx = dBdx / phiI;
     }
@@ -277,17 +286,39 @@ public class NearTipEnrichment extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-    double x0 = initialPoint.get(0);
-    double y0 = initialPoint.get(1);
+  @Override
+  public ArrayList<Double> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element localElement) {
+    ArrayList<Double> xDerivedMult = new ArrayList<Double>();
+    return xDerivedMult;
+  }
 
-    double r = this.geometricProperties(naturalCoordsInGlobalCoords).get(0);
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element localElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
+
     double theta = this.geometricProperties(naturalCoordsInGlobalCoords).get(1);
-
-    double sint = Math.sin(this.theta0);
-    double cost = Math.cos(this.theta0);
 
     theta = theta - this.theta0;
     if (theta > Math.PI) {
@@ -310,75 +341,73 @@ public class NearTipEnrichment extends EnrichmentType {
       thetaI = thetaI + 2 * Math.PI;
     }
 
-    // derivatives w.r.t the Epsilon
-    double B1_I = Math.sqrt(ri) * Math.sin(thetaI / 2);
-    double dB1Deps = -Math.pow(r, -1 / 2) * Math.sin(theta / 2) / 2;
-
-    double B2_I = Math.sqrt(ri) * Math.cos(thetaI / 2);
-    double dB2Deps = Math.pow(r, -1 / 2) * Math.cos(theta / 2) / 2;
-
-    double B3_I = Math.sqrt(ri) * Math.sin(thetaI / 2) * Math.sin(thetaI);
-    double dB3Deps = -Math.pow(r, -1 / 2) * Math.sin(3 * theta / 2) * Math.sin(theta) / 2;
-
-    double B4_I = Math.sqrt(ri) * Math.cos(thetaI / 2) * Math.sin(thetaI);
-    double dB4Deps = -Math.pow(r, -1 / 2) * Math.cos(3 * theta / 2) * Math.sin(theta) / 2;
-
-    // derivatives w.r.t the eta
-    double dB1Deta = Math.pow(r, -1 / 2) * Math.cos(theta / 2) / 2;
-    double dB2Deta = Math.pow(r, -1 / 2) * Math.sin(theta / 2) / 2;
-    double dB3Deta = Math.pow(r, -1 / 2) * (Math.sin(theta / 2) + Math.sin(3 * theta / 2) * Math.cos(theta)) / 2;
-    double dB4Deta = Math.pow(r, -1 / 2) * (Math.cos(theta / 2) + Math.cos(3 * theta / 2) * Math.cos(theta)) / 2;
+    double r = this.geometricProperties(naturalCoordsInGlobalCoords).get(0);
 
     double phiI = 0;
     double dBdx = 0;
 
+    double sint = Math.sin(this.theta0);
+    double cost = Math.cos(this.theta0);
+
     // w.r.t X
-    ArrayList<Double> multipliersDBx = new ArrayList<Double>();
     // B1
+    double b1I = Math.sqrt(ri) * Math.sin(thetaI / 2);
+    double dB1Deps = -Math.pow(r, -1 / 2) * Math.sin(theta / 2) / 2;
+    double dB1Deta = Math.pow(r, -1 / 2) * Math.cos(theta / 2) / 2;
     dBdx = dB1Deps * cost - dB1Deta * sint;
-    phiI = B1_I * cost - B1_I * sint;
+    phiI = b1I * cost - b1I * sint;
     if (phiI != 0) {
       dBdx = dBdx / phiI; // !Normalizing on the point (x_i, y_i)
     }
+    ArrayList<Double> multipliersDBx = new ArrayList<Double>();
     multipliersDBx.add(dBdx);
 
     // B2
+    double b2I = Math.sqrt(ri) * Math.cos(thetaI / 2);
+    double dB2Deps = Math.pow(r, -1 / 2) * Math.cos(theta / 2) / 2;
+    double dB2Deta = Math.pow(r, -1 / 2) * Math.sin(theta / 2) / 2;
     dBdx = dB2Deps * cost - dB2Deta * sint;
-    phiI = B2_I * cost - B2_I * sint;
+    phiI = b2I * cost - b2I * sint;
     if (phiI != 0) {
       dBdx = dBdx / phiI;
     }
     multipliersDBx.add(dBdx);
 
     // B3
+    double b3I = Math.sqrt(ri) * Math.sin(thetaI / 2) * Math.sin(thetaI);
+    double dB3Deps = -Math.pow(r, -1 / 2) * Math.sin(3 * theta / 2) * Math.sin(theta) / 2;
+    double dB3Deta = Math.pow(r, -1 / 2) * (Math.sin(theta / 2) + Math.sin(3 * theta / 2) * Math.cos(theta)) / 2;
     dBdx = dB3Deps * cost - dB3Deta * sint;
-    phiI = B3_I * cost - B3_I * sint;
+    phiI = b3I * cost - b3I * sint;
     if (phiI != 0) {
       dBdx = dBdx / phiI;
     }
     multipliersDBx.add(dBdx);
 
     // B4
+    double b4I = Math.sqrt(ri) * Math.cos(thetaI / 2) * Math.sin(thetaI);
+    double dB4Deps = -Math.pow(r, -1 / 2) * Math.cos(3 * theta / 2) * Math.sin(theta) / 2;
+    double dB4Deta = Math.pow(r, -1 / 2) * (Math.cos(theta / 2) + Math.cos(3 * theta / 2) * Math.cos(theta)) / 2;
     dBdx = dB4Deps * cost - dB4Deta * sint;
-    phiI = B4_I * cost - B4_I * sint;
+    phiI = b4I * cost - b4I * sint;
     if (phiI != 0) {
       dBdx = dBdx / phiI;
     }
     multipliersDBx.add(dBdx);
 
     // w.r.t Y
-    ArrayList<Double> multipliersDBy = new ArrayList<Double>();
     // B1
     dBdx = dB1Deps * sint + dB1Deta * cost;
-    phiI = B1_I * sint + B1_I * cost;
+    phiI = b1I * sint + b1I * cost;
     if (phiI != 0) {
       dBdx = dBdx / phiI;
     }
+    ArrayList<Double> multipliersDBy = new ArrayList<Double>();
     multipliersDBy.add(dBdx);
 
     // B2
     dBdx = dB2Deps * sint + dB2Deta * cost;
-    phiI = B2_I * sint + B2_I * cost;
+    phiI = b2I * sint + b2I * cost;
     if (phiI != 0) {
       dBdx = dBdx / phiI;
     }
@@ -386,7 +415,7 @@ public class NearTipEnrichment extends EnrichmentType {
 
     // B3
     dBdx = dB3Deps * sint + dB3Deta * cost;
-    phiI = B3_I * sint + B3_I * cost;
+    phiI = b3I * sint + b3I * cost;
     if (phiI != 0) {
       dBdx = dBdx / phiI;
     }
@@ -394,7 +423,7 @@ public class NearTipEnrichment extends EnrichmentType {
 
     // B4
     dBdx = dB4Deps * sint + dB4Deta * cost;
-    phiI = B4_I * sint + B4_I * cost;
+    phiI = b4I * sint + b4I * cost;
     if (phiI != 0) {
       dBdx = dBdx / phiI;
     }
@@ -409,6 +438,36 @@ public class NearTipEnrichment extends EnrichmentType {
     return yDerivedMult;
   }
 
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element localElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<Double> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
   /**
    * @param coordinates coordinates.
    * @return list.
@@ -421,7 +480,8 @@ public class NearTipEnrichment extends EnrichmentType {
     double a = coordinates.getElement(0);
     double b = coordinates.getElement(1);
 
-    double lx, ly;
+    double lx;
+    double ly;
 
     double x0 = initialPoint.get(0);
     double y0 = initialPoint.get(1);
@@ -463,6 +523,7 @@ public class NearTipEnrichment extends EnrichmentType {
   }
 
   /**
+   * Returns theta0.
    * @return theta0
    */
   public double getTheta0() {
@@ -470,6 +531,7 @@ public class NearTipEnrichment extends EnrichmentType {
   }
 
   /**
+   * Sets theta0.
    * @param theta0 theta0
    */
   public void setTheta0(double theta0) {
@@ -477,6 +539,7 @@ public class NearTipEnrichment extends EnrichmentType {
   }
 
   /**
+   * Returns initialPoint.
    * @return initialPoint
    */
   public ArrayList<Double> getInitialPoint() {
@@ -484,36 +547,56 @@ public class NearTipEnrichment extends EnrichmentType {
   }
 
   /**
+   * Sets initialPoint.
    * @param initialPoint points.
    */
   public void setInitialPoint(ArrayList<Double> initialPoint) {
     this.initialPoint = initialPoint;
   }
 
-  public void setDiscontinuity(CrackGrowthByGfem crackgrowthByGFEM, IPoint3d initialPoint) {
-    this.crackgrowthByGFEM = crackgrowthByGFEM;
+  /**
+   * setDiscontinuity.
+   * @param crackgrowthByGfem crackgrowthByGfem
+   * @param initialPoint initialPoint
+   */
+  public void setDiscontinuity(CrackGrowthByGfem crackgrowthByGfem, IPoint3d initialPoint) {
     for (int i = 0; i < initialPoint.getCoords().length; i++) {
       this.initialPoint.add(i, initialPoint.getCoords()[i]);
     }
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g, ElementNode currentNode, Element localElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<Double> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
     // TODO Auto-generated method stub
     return null;
   }
@@ -549,65 +632,6 @@ public class NearTipEnrichment extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    return null;
-  }
-
-  @Override
-  public ArrayList<Double> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element localElement) {
-
-    ArrayList<Double> xDerivedMult = new ArrayList<Double>();
-
-    return xDerivedMult;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
-      Element element, ParametricElement parametricElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
-      ElementNode currentNode, Element localElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
   public Shape getOriginalShape() {
     // TODO Auto-generated method stub
     return null;
@@ -617,60 +641,6 @@ public class NearTipEnrichment extends EnrichmentType {
   public void setOriginalShape(Shape originalShape) {
     // TODO Auto-generated method stub
 
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
-      ElementNode currentNode, Element element) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
-      ElementNode currentNode, Element localElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
-      ElementNode currentNode, Element localElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<Double> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<Double> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode currentMfreeNode,
-      Element element, ParametricElement parametricElement, AnalysisModel analysisModel) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
-      Element element, ParametricElement parametricElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
-      Element element, ParametricElement parametricElement) {
-    // TODO Auto-generated method stub
-    return null;
   }
 
 }

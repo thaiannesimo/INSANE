@@ -312,7 +312,7 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
    * Sets DOF labels.
    */
   @Override
-  public void setDOFLabels() {
+  public void setDofLabels() {
     // TreeSet<MfreeNode> incidence = getSupportDomain();
     ArrayList<MfreeNode> incidence = getSupportDomain();
     ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDofLabels(incidence.size());

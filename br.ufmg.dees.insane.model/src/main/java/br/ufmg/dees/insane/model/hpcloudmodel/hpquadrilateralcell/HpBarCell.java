@@ -140,7 +140,7 @@ public class HpBarCell extends Bar {
     // this.addDegeneration(this.getDegenerations().get(0));
     // }
     this.setProblemDriver();
-    this.setDOFLabels();
+    this.setDofLabels();
     this.initDegenerations();
     ListIterator<Degeneration> dgs = this.getDegenerations().listIterator();
     while (dgs.hasNext()) {
@@ -201,7 +201,7 @@ public class HpBarCell extends Bar {
    * Sets DOF labels.
    */
   @Override
-  public void setDOFLabels() {
+  public void setDofLabels() {
     ArrayList<MfreeNode> incidence = getSupportDomain();
     ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDofLabels(incidence.size());
     Iterator<MfreeNode> nodes = incidence.iterator();

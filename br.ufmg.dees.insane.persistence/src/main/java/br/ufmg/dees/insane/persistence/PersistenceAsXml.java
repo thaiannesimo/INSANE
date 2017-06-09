@@ -12101,7 +12101,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                         fmt.applyPattern("0.000E00");
                         // IVector strain = (IVector)
                         // elemDegenerationPoint.getConstitutiveVariables(MicroplaneConstitutiveModelFilter.STRESS);
-                        IVector strain = elm.getMPInternalVariables(dg, elemDegenerationPoint.getLabel());
+                        IVector strain = elm.getMpInternalVariables(dg, elemDegenerationPoint.getLabel());
                         for (int i = 0; i < elemDegenerationPoint.getContinuousPointModel().getNumberOfInternalVariables(); i++) {
                           elmPointStrain.addChild(fac.createOMText(String.valueOf(fmt.format(strain.getElement(i)))));
                           if (i != elemDegenerationPoint.getContinuousPointModel().getNumberOfInternalVariables() - 1) {

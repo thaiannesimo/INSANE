@@ -309,7 +309,7 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
    * 
    * @return The number of enriched degrees of freedom.
    */
-  public int getNumberOfEnrichedDOF() {
+  public int getNumberOfEnrichedDof() {
     ListIterator<ElementNode> nds = this.getIncidence().listIterator();
 
     int ndf = 0;
@@ -465,7 +465,7 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   }
 
   @Override
-  public void setDOFLabels() {
+  public void setDofLabels() {
     ArrayList<MfreeNode> sd = getSupportDomain();
     ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDofLabels(sd.size());
     Iterator<MfreeNode> nodes = sd.iterator();
@@ -606,7 +606,7 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
       dgn.init();
     }
     this.setProblemDriver();
-    this.setDOFLabels();
+    this.setDofLabels();
     this.initDegenerations();
     this.getDegenerations().get(0).init();
     // this.setDOFLabels();
