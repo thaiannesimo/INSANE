@@ -26,244 +26,161 @@
 
 package br.ufmg.dees.insane.model.mesostructuremodel;
 
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.model.femmodel.FemModel;
-import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.mesostructuremodel.setupper.Setupable;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
-import java.util.ListIterator;
+import java.util.LinkedList;
 
 /**
  * Model which encapsulates the information of some particle distribution 
- * that represents the mesostructure of a generic granular material and 
+ * that represents the mesostructure of a generic particulate material and 
  * the numerical method model to handle the particles and solve the problem. 
- * 
- * <p>For this class, the FEM is used to treat the random particle distribution.
- * Three cases are possible:
- * 
- * <p>(1) CONFORM MESH: After a specific routine had generated the particles,
- * another routine re-meshes the inputed model and establish a conform triangular
- * (and random) mesh within the domain. // TODO
- * 
- * <p>(2) NON-CONFORM MESH 1 (MULTI-PHASE ELEMENT APPROACH): On the initial 
- * inputed mesh, the particles geometries are superimposed and to each 
- * integration point a specific material is appointed, depending on where this 
- * point lies (whether it is inside a particle or whether it lies outside the 
- * particles).
- * 
- * <p>(3) NON-CONFORM MESH 2 (PIXEL/VOXEL APPROACH): On the initial inputed 
- * mesh, the particles geometries are superimposed and to each element cut by
- * the particle boundary and inside of it, a routine assigns the properties of
- * the particle.
  * 
  * @author Humberto Monteiro
  * 
  */
-public class MesostructureModel extends FemModel {
-
-  /** Serial number. */
-  private static final long serialVersionUID = 1L;
+public class MesostructureModel extends Model {
   
-  /** Distribution type ('Continuous' or 'Prescribed'). */
-  private String distributionType;
-   
-  // Continuous curve parameters
-  /** Superior sieve bound. */
-  private double maxSieveSize;
+  /** The numerical model to be used to solve the problem. */
+  private Model numericalModel;
   
-  /** Inferior sieve bound. */
-  private double minSieveSize;
-    
-  /** The exponent of the Fuller's granulometric curve. */
-  private double fullerExp;
- 
-  // Prescribed curve parameters
-  /** Sieves from a granulometric test. */
-  private ArrayList<Double> sieves;
-  
-  /** Passing percentage through each sieve. */
-  private ArrayList<Double> passingPercentage;
-  
-  // Common parameters
-  /** Particle's fraction (area or volume fraction of particles).
-   * For coarse aggregates in concrete: ~0.4-0.5. 
-   */
-  private double particleFraction;
-  
-  /** Factor which determines the minimum width of matrix around the particles. */
-  private double distributionFactor;
-  
-  /** The type of particles used. Ex: SphericalParticle. */
-  private String particleType;
-  
-  /** List of materials of the particles. */
-  private ArrayList<String> materials;
-  
-  /** List of angular and radial deviation parameters for irregular particles. */
-  private ArrayList<String> irregularityParameters;
+  /** The class responsible to setup numericalModel with the particle information. */
+  private Setupable setupper;
   
   /** The data manager. */
   private ParticleDataManager dataManager;
   
-  /** A constructor for this class. */
+  /** The default constructor. */
   public MesostructureModel() {
-    super();
+
   }
-  
-  /** A constructor for this class. 'Prescribed' granulometric curve.
-   * 
-   * @param sieves Array of sieve sizes of some granulometric test.
-   * @param passPerc Array of passing percentages through each sieve size.
-   * @param distFact Factor which determines the minimum width of matrix around the particles.
-   * @param partFrac Volume or area fraction of particles.
-   * @param particleType The type of particles used.
-   * */
-  public MesostructureModel(ArrayList<Double> sieves, ArrayList<Double> passPerc, 
-      double distFact, double partFrac, String particleType) {
-    super();
-    this.setSieves(sieves);
-    this.setPassingPercentage(passPerc);
-    this.setDistributionFactor(distFact);  
-    this.setParticleType(particleType);
-    this.setParticleFraction(partFrac);
-  }
-  
+    
   /**
-   * A constructor for this class. 'Continuous' granulometric curve. 
-   * 
-   * @param maxSieveSize Superior sieve bound.
-   * @param minSieveSize Inferior sieve bound.
-   * @param partFrac Volume or area fraction of particles.
-   * @param distFact Factor which determines the minimum width of matrix around the particles.
-   * @param n Fuller exponent (optimum: 0.45-0.5)
-   * @param particleType The type of particles used.
-   */
-  public MesostructureModel(double maxSieveSize, double minSieveSize, double partFrac, 
-      double distFact, double n, String particleType) {
-    super();
-    this.setMaxSieveSize(maxSieveSize);
-    this.setMinSieveSize(minSieveSize);
-    this.setParticleFraction(partFrac);
-    this.setDistributionFactor(distFact);
-    this.setFullerExp(n);
-    this.setParticleType(particleType);
-  }
-  
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.model.femmodel.FemModel#init()
+   * Boots up this model; the class who manages the particle information is 
+   * activated, all the ('real') numerical model variables are initialized and
+   * and the configuration process (setup) of the numerical model is performed.
    */
   public void init() {
-    super.init();
-    dataManager = new ParticleDataManager(this);
+    HalfEdgeDataStructure heds = getMyHalfEdgeDataStructure();
+    dataManager.setHalfEdgeDataStructure(heds);
+    dataManager.setModel(this);
     dataManager.init();
-    ArrayList<Particle> particles = dataManager.getParticleList();
+//    numericalModel.init();
+//    setupper.setup();
+  }
+  
+  // TODO mudar o modo de preenchimento da HEDS. avaliar se deixa aqui ou se manda
+  // pro setupper, pois o prenchimento do HEDS do BEM seria diferente. Acho que esse
+  // metodo funciona pra FEM, GFEM e MFREE.
+  /**
+   * Fill the Half Edge Data Structure of the model. The HEDS will be used to 
+   * perform geometric operations inside the data manager.
+   * 
+   * @return The model geometry given by a Half Edge Data Structure.
+   */
+  public HalfEdgeDataStructure getMyHalfEdgeDataStructure() {
+    HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
     
-    // (1) CONFORM MESH: TODO
+    //Fill vertices list
+    int numNodes = this.getNodesList().size();
+    for (int i = 0; i < numNodes; i++) {
+      String id = this.getNodesList().get(i).getLabel();
+      double[] coordsVector = this.getNodesList().get(i).getCoords();
+      IPoint3d coordsIpoint = new IPoint3d(coordsVector); 
+      Vertex vertex = new Vertex(id, coordsIpoint);
+      heds.getVerticesList().add(i, vertex);
+    }
     
-    // (2) NON-CONFORM MESH 1 (MULTI-PHASE ELEMENT APPROACH):
+    // Fill edge, loop and face lists 
+    int numElem = this.getElementsList().size();
+    for (int i = 0; i < numElem; i++) {
+      LinkedList<Vertex> vertices = new LinkedList<Vertex>();
+      ArrayList<ElementNode> incidence = this.getElementsList().get(i).getIncidence();
+      for (int j = 0; j < incidence.size(); j++) {
+        Vertex vertex = heds.getVerticesList()
+            .get(Integer.parseInt(incidence.get(j).getLabel()) - 1);
+        vertices.add(vertex);        
+      }
+      heds.fillHalfEdgeDataStructureFromFace(vertices, Integer.toString(i + 1));
+    }  
+//    System.out.println(heds.getSummary());
     
-    // (3) NON-CONFORM MESH 2 (PIXEL/VOXEL APPROACH): TODO
-    
+    return heds;
   }
-
-  public double getMaxSieveSize() {
-    return maxSieveSize;
-  }
-
-  public void setMaxSieveSize(double maxSieveSize) {
-    this.maxSieveSize = maxSieveSize;
-  }
-
-  public double getMinSieveSize() {
-    return minSieveSize;
-  }
-
-  public void setMinSieveSize(double minSieveSize) {
-    this.minSieveSize = minSieveSize;
-  }
-
-  public double getParticleFraction() {
-    return particleFraction;
-  }
-
-  public void setParticleFraction(double volumeFraction) {
-    this.particleFraction = volumeFraction;
-  }
-
-  public double getDistributionFactor() {
-    return distributionFactor;
-  }
-
-  public void setDistributionFactor(double matrixWidthFactor) {
-    this.distributionFactor = matrixWidthFactor;
-  }
-
-  public double getFullerExp() {
-    return fullerExp;
-  }
-
-  public void setFullerExp(double fullerExp) {
-    this.fullerExp = fullerExp;
-  }
-
-  public String getParticleType() {
-    return particleType;
-  }
-
-  public void setParticleType(String particleType) {
-    this.particleType = particleType;
-  }
-
-  public ArrayList<String> getMaterials() {
-    return materials;
-  }
-
-  public void setMaterials(ArrayList<String> materials) {
-    this.materials = materials;
-  }
-
+  
+  /**
+   * Returns the data manager.
+   * 
+   * @return The particle data manager.
+   */
   public ParticleDataManager getDataManager() {
     return dataManager;
   }
 
+  /**
+   * Sets the data manager.
+   * 
+   * @param dataManager The particle data manager.
+   */
   public void setDataManager(ParticleDataManager dataManager) {
     this.dataManager = dataManager;
   }
-
-  public ArrayList<Double> getPassingPercentage() {
-    return passingPercentage;
+  
+  /**
+   * Returns the numerical model of this model.
+   * 
+   * @return The numerical model of this model.
+   */
+  public Model getNumericalModel() {
+    return numericalModel;
+  }
+  
+  /**
+   * Sets the numerical model of this model.
+   * 
+   * @param numericalModel A numerical model to this model.
+   */
+  public void setNumericalModel(Model numericalModel) {
+    this.numericalModel = numericalModel;
   }
 
-  public void setPassingPercentage(ArrayList<Double> passingPercentage) {
-    this.passingPercentage = passingPercentage;
+  /**
+   * Returns the setupper of this model.
+   * 
+   * @return The settuper of this model.
+   */
+  public Setupable getSetupper() {
+    return setupper;
+  }
+  
+  /**
+   * Sets the setupper of this model.
+   * 
+   * @param setup A settuper to this model.
+   */
+  public void setSetupper(Setupable setup) {
+    this.setupper = setup;
   }
 
-  public ArrayList<Double> getSieves() {
-    return sieves;
+  @Override
+  public void clean() {
+    this.numericalModel.clean();    
   }
 
-  public void setSieves(ArrayList<Double> sieves) {
-    this.sieves = sieves;
+  @Override
+  public void cleanResults() {
+    this.numericalModel.cleanResults();    
   }
 
-  public String getDistributionType() {
-    return distributionType;
-  }
-
-  public void setDistributionType(String distributionType) {
-    this.distributionType = distributionType;
-  }
-
-  public ArrayList<String> getIrregularityParameters() {
-    return irregularityParameters;
-  }
-
-  public void setIrregularityParameters(ArrayList<String> irregularityParameters) {
-    this.irregularityParameters = irregularityParameters;
+  @Override
+  public void update() throws Exception {
+    this.numericalModel.update();    
   }
 
 }
