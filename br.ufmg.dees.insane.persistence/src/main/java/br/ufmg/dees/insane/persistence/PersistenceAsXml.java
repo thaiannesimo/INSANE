@@ -268,7 +268,8 @@ import br.ufmg.dees.insane.model.hpcloudmodel.hpquadrilateralcell.HpQuadrilatera
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametric;
 import br.ufmg.dees.insane.model.mesostructuremodel.MesostructureModel;
-import br.ufmg.dees.insane.model.mesostructuremodel.Sieves;
+import br.ufmg.dees.insane.model.mesostructuremodel.particles.Sieves;
+import br.ufmg.dees.insane.model.mesostructuremodel.setupper.FemSetupper;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.model.mfreemodel.influencedomain.Brick;
 import br.ufmg.dees.insane.model.mfreemodel.influencedomain.Circle;
@@ -283,6 +284,7 @@ import br.ufmg.dees.insane.model.mfreemodel.shape.MfreeShape;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape2D;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape2DShifted;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape3DShifted;
+import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw.BellShapedFunctionDirection;
 import br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw.CrackGrowthDirectionLaw;
@@ -1742,15 +1744,19 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       IConsole.println("Exception:\n" + e.getMessage());
     }
   }
-
+  
   /**
-   * This method reads the parameters to generate a random particle distribution, 
-   * which will be represented by a MesostructureModel.
-   * 
+   * This method reads the parameters to generate a random particle distribution,
+   * and sets the data in the Particle Data Manager.
+   *   
    * @param fileName The data file.
    * @throws Exception An exception corresponding to a problem in reading the data.
    */
   public void fillParticleParametersFromFile(String fileName) {
+
+    // Instantiating the data manager and setting it in the model
+    ParticleDataManager dataManager = new ParticleDataManager();
+    ((MesostructureModel) this.getModel()).setDataManager(dataManager); 
 
     try {
       OMElement root = readXmlFile(fileName);
@@ -1764,46 +1770,67 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       // Read "<ParticleParameters...>"
       OMElement ppElement = modelElement.getFirstChildWithName(new QName(ns, "ParticleParameters"));
       
-      // Read distribution type (continuous or prescribed)
+      /* Read "<NumericalModel...>"
+       * (if you want to use the random particle generator with your numerical method,
+       * insert here another conditional and instantiate the numericalModel and the
+       * setupper attributes of MesostructureModel using the (numerical) model you want.)
+       */
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, "NumericalModel"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        if (text.equals(FemModel.class.getSimpleName())) {
+          ((MesostructureModel) this.getModel()).setNumericalModel(new FemModel());
+          ((MesostructureModel) this.getModel()).setSetupper(new FemSetupper());
+        }
+        if (text.equals(GFemModel.class.getSimpleName())) {
+          ((MesostructureModel) this.getModel()).setNumericalModel(new GFemModel());
+          //TODO GfemSetup
+        }
+        // etc.
+
+      }
+      
+      // Read "<DistributionType...>" (continuous or prescribed)
       xmlElement = ppElement.getFirstChildWithName(new QName(ns, "DistributionType"));
       if (!(xmlElement == null)) {
         String distText = xmlElement.getText().trim();
-        ((MesostructureModel) model).setDistributionType(distText);
+        dataManager.setDistributionType(distText);
         if (distText.equals("Continuous")) {
-          // Read sieve bounds
+          // Read sieve bounds "<MaxSieveSize...>"
           xmlElement = ppElement.getFirstChildWithName(new QName(ns, "MaxSieveSize"));
           if (!(xmlElement == null)) {
             text = xmlElement.getText().trim();
             if (Sieves.getCompleteSieveSerie().contains(Double.parseDouble(text))) {
-              ((MesostructureModel) model).setMaxSieveSize(Double.parseDouble(text));
+              dataManager.setMaxSieveSize(Double.parseDouble(text));
             } else {
               Exception e = new Exception("Invalid Sieve Size - Check ABNT NBR 7211:2005");
               IConsole.println(e.getMessage());
             }
-          }
+          } 
+          // "<MinxSieveSize...>"
           xmlElement = ppElement.getFirstChildWithName(new QName(ns, "MinSieveSize"));
           if (!(xmlElement == null)) {
             text = xmlElement.getText().trim();
             if (Sieves.getCompleteSieveSerie().contains(Double.parseDouble(text))) {
-              ((MesostructureModel) model).setMinSieveSize(Double.parseDouble(text));
+              dataManager.setMinSieveSize(Double.parseDouble(text));
             } else {
               Exception e = new Exception("Invalid Sieve Size - Check ABNT NBR 7211:2005");
               IConsole.println(e.getMessage());
             }
           }
           
-          // Read Fuller curve exponent
+          // Read "<FullerCurveExp...>"...
           xmlElement = ppElement.getFirstChildWithName(new QName(ns, "FullerCurveExp"));
           if (!(xmlElement == null)) {
             text = xmlElement.getText().trim();
-            ((MesostructureModel) model).setFullerExp(Double.parseDouble(text));
+            dataManager.setFullerExp(Double.parseDouble(text));
           }
           
         } // end 'Continuous'
         
         if (distText.equals("Prescribed")) {
-          // Read sieves' sizes of some prescribed granulometric test (#)
-          xmlElement = ppElement.getFirstChildWithName(new QName(ns, "Sieves"));
+          // Read "<Sizes...>" (sieves sizes of some prescribed granulometric test (#))
+          xmlElement = ppElement.getFirstChildWithName(new QName(ns, "Sizes"));
           if (!(xmlElement == null)) {
             text = xmlElement.getText().trim();
             StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
@@ -1811,14 +1838,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             while (stk.hasMoreElements()) {
               aux.add(Double.parseDouble(stk.nextToken()));                  
             }
-            ((MesostructureModel) model).setSieves(aux);
+            dataManager.setSizes(aux);
           }
           
-          /* Read the passing percentage (%) of each sieve size. In the same order
+          /* Read "<Percentage...>"
+           * (the passing percentage (%) of each sieve size. In the same order
            * as the <Sieves> array. The 1st % is equivalent to the quantity passing 
-           * to the 1st #, the 2nd % corresponds to the 2nd #, and so on.
+           * to the 1st #, the 2nd % corresponds to the 2nd #, and so on.)
            */
-          xmlElement = ppElement.getFirstChildWithName(new QName(ns, "PassingPercentage"));
+          xmlElement = ppElement.getFirstChildWithName(new QName(ns, "Percentage"));
           if (!(xmlElement == null)) {
             text = xmlElement.getText().trim();
             StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
@@ -1826,34 +1854,36 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             while (stk.hasMoreElements()) {
               aux.add(Double.parseDouble(stk.nextToken()));                  
             }
-            ((MesostructureModel) model).setPassingPercentage(aux);
+            dataManager.setPrescribedPercentage(aux);
           }        
         } // end 'Prescribed'
         
       } // end DistributionType
    
-      // Read particle fraction (volume or area fraction of particles)
+      // Read "<ParticleFraction...>"(volume or area fraction of particles)
       xmlElement = ppElement.getFirstChildWithName(new QName(ns, "ParticleFraction"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        ((MesostructureModel) model).setParticleFraction(Double.parseDouble(text));
+        dataManager.setParticleFraction(Double.parseDouble(text));
       }
       
-      // Read distribution factor (minimum distance limiter)
+      // Read "<DistributionFactor...>" (minimum distance limiter)
       xmlElement = ppElement.getFirstChildWithName(new QName(ns, "DistributionFactor"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        ((MesostructureModel) model).setDistributionFactor(Double.parseDouble(text));
+        dataManager.setDistributionFactor(Double.parseDouble(text));
       }
 
-      // Read particle type
+      // Read "<ParticleType...>" 
       xmlElement = ppElement.getFirstChildWithName(new QName(ns, "ParticleType"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        ((MesostructureModel) model).setParticleType(text);
+        dataManager.setParticleType(text);
       }
       
-      // Read material labels list
+      /* Read "<MaterialLabelsList...>" 
+       * (the order indicates which material is matrix and which is aggregate)
+       */
       xmlElement = ppElement.getFirstChildWithName(new QName(ns, "MaterialLabelsList"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
@@ -1862,11 +1892,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         while (stk.hasMoreElements()) {
           aux.add(stk.nextToken());                  
         }
-        ((MesostructureModel) model).setMaterials(aux);
+        dataManager.setMaterialLabels(aux);
       }
       
-      // Read angular and radial deviation for irregular particles
-      xmlElement = ppElement.getFirstChildWithName(new QName(ns, "ParticleIrregularityParameters"));
+      /* Read "<MaterialLabelsList...>" 
+       * (the order indicates which material is matrix and which is aggregate)
+       */
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, "DegenerationLabelsList"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
@@ -1874,7 +1906,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         while (stk.hasMoreElements()) {
           aux.add(stk.nextToken());                  
         }
-        ((MesostructureModel) model).setMaterials(aux);
+        dataManager.setDegenerationLabels(aux);
+      }
+      
+      /* Read "<ParticleIrregularityParameters...>" 
+       * (angular and radial deviation for irregular particles)
+       */
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, "IrregularityParameters"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+        ArrayList<Double> aux = new ArrayList<Double>();
+        while (stk.hasMoreElements()) {
+          aux.add(Double.parseDouble(stk.nextToken()));                  
+        }
+        dataManager.setIrregularityParameters(aux);
       }
       
     } catch (Exception e) {
