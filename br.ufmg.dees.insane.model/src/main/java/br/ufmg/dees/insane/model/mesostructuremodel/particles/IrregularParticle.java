@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.model.mesostructuremodel;
+package br.ufmg.dees.insane.model.mesostructuremodel.particles;
 
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -41,7 +41,7 @@ import java.util.ArrayList;
  */
 public class IrregularParticle extends Particle {
   
-  /** The particle shape (format) */
+  /** The particle shape (format). */
   private IPolygon shape;
   
   /** The default constructor. */
@@ -70,7 +70,7 @@ public class IrregularParticle extends Particle {
   /**
    * A constructor method for a irregular particle.
    * 
-   * @param points A polygon representing the shape of the particle.
+   * @param points A set of polygon points representing the shape of the particle.
    */
   public IrregularParticle(ArrayList<IPoint3d> points) {
     IPolygon polygon = new IPolygon(points);
@@ -87,6 +87,22 @@ public class IrregularParticle extends Particle {
     this.setCharacteristicDimension(meanWidth);
     this.setPosition(position);
   }
+  
+  /**
+   * A constructor method for a irregular particle.
+   * 
+   * @param position The position of the particle center.
+   * @param points A set of polygon points representing the shape of the particle.
+   * @param meanWidth The characteristic dimension of the particle.
+   */
+  public IrregularParticle(IPoint3d position, ArrayList<IPoint3d> points, 
+      double meanWidth) {
+    this.setCharacteristicDimension(meanWidth);
+    this.setPosition(position);
+    IPolygon polygon = new IPolygon(points);
+    this.setShape(polygon);
+  }
+
 
   /**
    * A constructor method for a spherical particle.
