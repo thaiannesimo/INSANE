@@ -1003,5 +1003,31 @@ public final class ComputationalGeometry {
       return null;
     }
   }
+  
+  /**
+   * Verifies if the line made by the points pInitialL1 and pFinalL1 belongs to
+   * the line made by pInitialL2 e pFinalL2
+   * 
+   * @param pInitialL1
+   *          The initial point of the straight line L1
+   * @param pFinalL1
+   *          The final point of the straight line L1
+   * @param pInitialL2
+   *          The initial point of the straight line L2
+   * @param pFinalL2
+   *          The final point of the straight line L2
+   * @return True if the line 1 belongs to line 2 and false if it doesn't.
+   *         Developed by Thaianne Oliveira
+   */
+
+  public static boolean isSegmentOnStraightLine(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2,
+      IPoint3d pFinalL2) {
+    if (ComputationalGeometry.isPointOnStraightLine(pInitialL1, pInitialL2, pFinalL2)
+        && ComputationalGeometry.isPointOnStraightLine(pFinalL1, pInitialL2, pFinalL2)) {
+      return true;
+    } else {
+      return false;
+    }
+  }
 
 } // end of this class
