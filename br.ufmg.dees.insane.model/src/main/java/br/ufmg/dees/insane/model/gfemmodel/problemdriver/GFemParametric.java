@@ -95,7 +95,7 @@ public class GFemParametric extends SolidMech {
 		while (le.hasNext()) {
 			Element aux = le.next();
 			ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
-			GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
+			AnalysisModel analysisModel = aux.getAnalysisModel();
 			EnrichedShape shape = (EnrichedShape) aux.getShape();
 			IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
 			while (gns.hasNext()) {
@@ -303,7 +303,7 @@ public class GFemParametric extends SolidMech {
 			}
 
 			// add Line Equivalent Node Values for Global Elements
-			if (((GFemElement) e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+			if (e.elementValuesContainsKey(ParametricElement.GLOBAL_ELEMENT)) {
 				ArrayList<Integer> boundaryInformation = (ArrayList<Integer>) e.getElementValues("BOUNDARY_INFORMATION");
 			}
 
