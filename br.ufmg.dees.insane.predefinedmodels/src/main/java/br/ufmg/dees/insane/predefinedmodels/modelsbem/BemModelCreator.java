@@ -206,9 +206,9 @@ public class BemModelCreator {
 
     BemProblemDriver pd = ((BemProblemDriver) model.getProblemDriver());
 
-    pd.setFirstBIE(Solver.getFirstBie().toString(), Solver.getFirstBieBoundaryFormulation().toString(), Solver.getFirstBieDomainFormulation().toString());
+    pd.setFirstBie(Solver.getFirstBie().toString(), Solver.getFirstBieBoundaryFormulation().toString(), Solver.getFirstBieDomainFormulation().toString());
 
-    pd.setSecondBIE(Solver.getSecondBie().toString(), Solver.getSecondBieBoundaryFormulation().toString(), Solver.getSecondBieDomainFormulation().toString());
+    pd.setSecondBie(Solver.getSecondBie().toString(), Solver.getSecondBieBoundaryFormulation().toString(), Solver.getSecondBieDomainFormulation().toString());
     pd.setInitialFieldLabel(Solver.getNonLinearInitialField());
 
     String pdLabel = BemProblemDriver.class.getSimpleName() + "." + pd.getFundamentalSolution().getClass().getSimpleName() + "." + Solver.getFirstBie() + "." + Solver.getFirstBieBoundaryFormulation()

@@ -140,7 +140,7 @@ public class BemExplicit extends BemAssembler {
     // equal to NONE. *)
 
     if (pd.getSecondBieKey() != BemProblemDriver.NONE
-        && pd.getSecondBIEBoundaryFormulationKey() == BemProblemDriver.NONE) {
+        && pd.getSecondBieBoundaryFormulationKey() == BemProblemDriver.NONE) {
       model.extrapolateToBoundaryNodesSecondAndThirdBie();
     }
 
@@ -164,7 +164,7 @@ public class BemExplicit extends BemAssembler {
       for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
         final BemNode ccp = (BemNode) nl.next();
 
-        String formulation = pd.getFirstBIEFormulationKey(ccp); // (*D*)
+        String formulation = pd.getFirstBieFormulationKey(ccp); // (*D*)
 
         if (ccp.isInternal() && ccp.isActive() && formulation != null && !formulation.equals(BemProblemDriver.NONE)) { // (*D*)
 
@@ -201,7 +201,7 @@ public class BemExplicit extends BemAssembler {
             for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
               final BemNode ccp = (BemNode) nl.next();
 
-              String formulation = pd.getFirstBIEFormulationKey(ccp); // (*D*)
+              String formulation = pd.getFirstBieFormulationKey(ccp); // (*D*)
 
               if (ccp.isInternal() && ccp.isActive() && formulation != null && !formulation.equals(BemProblemDriver.NONE)) { // (*D*)
 
@@ -303,11 +303,11 @@ public class BemExplicit extends BemAssembler {
       for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
         final BemNode ccp = (BemNode) nl.next();
 
-        String formulation = pd.getSecondBIEFormulationKey(ccp); // (*D*)
+        String formulation = pd.getSecondBieFormulationKey(ccp); // (*D*)
 
         if (ccp.isActive() && formulation != null && !formulation.equals(BemProblemDriver.NONE)) { // (*D*)
 
-          model.setSolutionOnNodeDegenerationConstitutiveVariables(ccp, evaluateSecondBie(ccp), pd.getSecondBIEVariableLabel()); // (*D*)
+          model.setSolutionOnNodeDegenerationConstitutiveVariables(ccp, evaluateSecondBie(ccp), pd.getSecondBieVariableLabel()); // (*D*)
           print("CP: " + ccp.getLabel() + " ...[ok] \n");
 
         }
@@ -340,13 +340,13 @@ public class BemExplicit extends BemAssembler {
             for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
               final BemNode ccp = (BemNode) nl.next();
 
-              String formulation = pd.getSecondBIEFormulationKey(ccp); // (*D*)
+              String formulation = pd.getSecondBieFormulationKey(ccp); // (*D*)
 
               if (ccp.isActive() && formulation != null && !formulation.equals(BemProblemDriver.NONE)) { // (*D*)
 
                 if (bLimit <= check && check <= uLimit) {
 
-                  model.setSolutionOnNodeDegenerationConstitutiveVariables(ccp, evaluateSecondBie(ccp), pd.getSecondBIEVariableLabel()); // (*D*)
+                  model.setSolutionOnNodeDegenerationConstitutiveVariables(ccp, evaluateSecondBie(ccp), pd.getSecondBieVariableLabel()); // (*D*)
                   print("CP: " + ccp.getLabel() + " ...[ok] \n");
 
                 }
@@ -382,7 +382,7 @@ public class BemExplicit extends BemAssembler {
     BemAnalysisModel am = (BemAnalysisModel) getModel().getGlobalAnalysisModel();
     BemProblemDriver pd = ((BemProblemDriver) getModel().getProblemDriver());
 
-    String formulation = pd.getSecondBIEFormulationKey(ccp);
+    String formulation = pd.getSecondBieFormulationKey(ccp);
 
     // (* nSBVar - number of second BIE variables. *)
     int nSbVar = am.getNumberOfDualInternalVariables();
@@ -532,7 +532,7 @@ public class BemExplicit extends BemAssembler {
             if (dpv != null) {
 
               FundamentalSolution fs = ((BemProblemDriver) getModel().getProblemDriver()).getFundamentalSolution();
-              IMatrix mFreeTerm = fs.getSecondBieFreeTerm(e.getSecondBIEInternalElementFreeTerm(), ccp.getDgn().getMaterial().getMaterialValues());
+              IMatrix mFreeTerm = fs.getSecondBieFreeTerm(e.getSecondBieInternalElementFreeTerm(), ccp.getDgn().getMaterial().getMaterialValues());
 
               // ------------------------------------------
 
@@ -578,7 +578,7 @@ public class BemExplicit extends BemAssembler {
 
     if (formulation.equals(BemProblemDriver.SELFREGULAR) || formulation.equals(BemProblemDriver.BOUNDARY_RECOVERY)) {
 
-      IMatrix mRecoveryT = ((BemProblemDriver) getModel().getProblemDriver()).getDisplacementGradientSecondBIETMatrix(ccp, am);
+      IMatrix mRecoveryT = ((BemProblemDriver) getModel().getProblemDriver()).getDisplacementGradientSecondBieTMatrix(ccp, am);
       recoveredBoundaryValues.add(mRecoveryT.mul(nodalDisplacementGradient.get("AVERAGE")));
 
       if (am instanceof BemPlateReissnerMindlin) {

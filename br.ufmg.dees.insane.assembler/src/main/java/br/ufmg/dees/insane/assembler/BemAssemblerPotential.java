@@ -488,7 +488,7 @@ public class BemAssemblerPotential extends BemAssembler {
     for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
       final BemNode ccp = (BemNode) nl.next();
 
-      String formulation = pd.getFirstBIEFormulationKey(ccp);
+      String formulation = pd.getFirstBieFormulationKey(ccp);
 
       if (ccp.isInternal() && ccp.isActive() 
           && formulation != null && !formulation.equals(BemProblemDriver.NONE)) {

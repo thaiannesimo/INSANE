@@ -80,8 +80,8 @@ public class Bem2DEquivalenceTest extends TestCase {
   public void setUp() {
 
     problemDriver.setFundamentalSolution(fs);
-    problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.CLASSICAL, BemProblemDriver.CLASSICAL);
-    problemDriver.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE, BemProblemDriver.CLASSICAL, BemProblemDriver.CLASSICAL);
+    problemDriver.setFirstBie(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.CLASSICAL, BemProblemDriver.CLASSICAL);
+    problemDriver.setSecondBie(BemProblemDriver.DUAL_INTERNAL_VARIABLE, BemProblemDriver.CLASSICAL, BemProblemDriver.CLASSICAL);
 
     mat.setMaterialValues(Material.ELASTICITY, 26710.3);
     mat.setMaterialValues(Material.POISSON, 0.245);

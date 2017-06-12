@@ -43,7 +43,6 @@ import java.util.ListIterator;
 
 /**
  * A class which responsible for the regular integration.
- * 
  * @author Rodrigo Peixoto
  * @since August 2013
  */
@@ -56,8 +55,7 @@ public class BemRegularTriangularElementsIntegrator extends BemIntegrator {
   public static final int COORDINATE_KERNEL = 3;
 
   @Override
-  public void integrate(HashMap<String, IMatrix> coefficientsMap, String kernelKey, int[] kernelToIntegrate,
-      BemElement e, BemNode cp, FundamentalSolution fs) {
+  public void integrate(HashMap<String, IMatrix> coefficientsMap, String kernelKey, int[] kernelToIntegrate, BemElement e, BemNode cp, FundamentalSolution fs) {
 
     HashMap<String, int[]> integrations = new HashMap<String, int[]>();
     integrations.put(kernelKey, kernelToIntegrate);
@@ -66,9 +64,7 @@ public class BemRegularTriangularElementsIntegrator extends BemIntegrator {
   }
 
   /**
-   * Integration drive for specified numbers of Hammer integration Points and
-   * subelements.
-   * 
+   * Integration drive for specified numbers of Hammer integration Points and subelements.
    * @param coefficientsMap A hash map to hold the integration coefficients.
    * @param kernelKey The string of the current kernel.
    * @param kernelToIntegrate A int[] with the kernel to be integrated.
@@ -77,8 +73,7 @@ public class BemRegularTriangularElementsIntegrator extends BemIntegrator {
    * @param io The integration order to be used.
    * @param fs The fundamental solution.
    */
-  public void integrate(HashMap<String, IMatrix> coefficientsMap, String kernelKey, int[] kernelToIntegrate,
-      BemElement e, BemNode cp, int io, FundamentalSolution fs) {
+  public void integrate(HashMap<String, IMatrix> coefficientsMap, String kernelKey, int[] kernelToIntegrate, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
 
     HashMap<String, int[]> integrations = new HashMap<String, int[]>();
     integrations.put(kernelKey, kernelToIntegrate);
@@ -88,24 +83,20 @@ public class BemRegularTriangularElementsIntegrator extends BemIntegrator {
 
   /**
    * Evaluates BEM regular integrations.
-   * 
    * @param coefficientsMap A hash map to hold the integration coefficients.
-   * @param integrations A hash map containing various id key tags to identify:
-   *          what to integrate, which type of regular integration to perform,
-   *          and where to store.
+   * @param integrations A hash map containing various id key tags to identify: what to integrate, which type of regular
+   *          integration to perform, and where to store.
    * @param e The element to be integrated.
    * @param cp The collocation node.
    * @param io The integration order to be used.
    * @param fs The fundamental solution.
    */
-  public static void integrate(HashMap<String, IMatrix> coefficientsMap, HashMap<String, int[]> integrations,
-      BemElement e, BemNode cp, int io, FundamentalSolution fs) {
+  public static void integrate(HashMap<String, IMatrix> coefficientsMap, HashMap<String, int[]> integrations, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
 
     ArrayList<double[]> gaussPoints = new ArrayList<double[]>();
     ArrayList<Double> gaussWeights = new ArrayList<Double>();
 
-    IntegrationPoint.fillArrayWithIntegrationPoints(e.getShape().getNumberOfNaturalCoords(), io,
-        IntegrationPoint.TRIANG_AREA_GAUSS, gaussPoints, gaussWeights);
+    IntegrationPoint.fillArrayWithIntegrationPoints(e.getShape().getNumberOfNaturalCoords(), io, IntegrationPoint.TRIANG_AREA_GAUSS, gaussPoints, gaussWeights);
 
     initMatrices(coefficientsMap, integrations, e, fs);
 
@@ -117,8 +108,7 @@ public class BemRegularTriangularElementsIntegrator extends BemIntegrator {
 
     int nse = getNumberOfSubElements(e, cp);
 
-    ListIterator<IMatrix> naturalCoordsTransfMatrices = ((BT3) shape)
-        .getListOfSubElementsTransformationMatrices(nse, lb).listIterator();
+    ListIterator<IMatrix> naturalCoordsTransfMatrices = ((BT3) shape).getListOfSubElementsTransformationMatrices(nse, lb).listIterator();
 
     while (naturalCoordsTransfMatrices.hasNext()) {
 
@@ -135,8 +125,7 @@ public class BemRegularTriangularElementsIntegrator extends BemIntegrator {
         jac = jac / (nse * nse);
         IVector vNormal = e.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
-        IPoint3d cartesianGaussPoint = new IPoint3d(
-            e.getCartesianPointCoords(mNaturalCoordsTransf, gaussPoint, lb).toDoubleArray());
+        IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(mNaturalCoordsTransf, gaussPoint, lb).toDoubleArray());
 
         for (int r = 0; r < integrations.size(); r++) {
 
@@ -155,9 +144,13 @@ public class BemRegularTriangularElementsIntegrator extends BemIntegrator {
 
   }
 
+  @Override
+  public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
+    throw new UnsupportedOperationException("Regular integration not allowed.");
+  }
+
   /**
    * Get the number of subelements for regular integration.
-   * 
    * @param be The boundary element to be integrated.
    * @param cp The current collocation node.
    * @return The number of subelements.
@@ -203,19 +196,14 @@ public class BemRegularTriangularElementsIntegrator extends BemIntegrator {
   }
 
   /**
-   * Initiates the integration matrices setting the size of each one on the
-   * coefficientsMap.
-   * 
-   * @param coefficientsMap A hash map which will hold the integration
-   *          coefficients.
-   * @param integrations A hash map containing various id key tags to identify:
-   *          what to integrate, which type of regular integration to perform,
-   *          and where to store.
+   * Initiates the integration matrices setting the size of each one on the coefficientsMap.
+   * @param coefficientsMap A hash map which will hold the integration coefficients.
+   * @param integrations A hash map containing various id key tags to identify: what to integrate, which type of regular
+   *          integration to perform, and where to store.
    * @param e The element to be integrated.
    * @param fs The fundamental solution.
    */
-  private static void initMatrices(HashMap<String, IMatrix> coefficientsMap, HashMap<String, int[]> integrations,
-      BemElement e, FundamentalSolution fs) {
+  private static void initMatrices(HashMap<String, IMatrix> coefficientsMap, HashMap<String, int[]> integrations, BemElement e, FundamentalSolution fs) {
 
     for (int r = 0; r < integrations.size(); r++) {
 
@@ -226,24 +214,23 @@ public class BemRegularTriangularElementsIntegrator extends BemIntegrator {
 
       switch (typekey) {
 
-      case BemRegularIntegrator.KERNEL:
-        break;
+        case BemRegularIntegrator.KERNEL:
+          break;
 
-      case BemRegularIntegrator.SHAPE_KERNEL:
-        coefficients.setSize(coefficients.getNumRow(), coefficients.getNumCol() * e.getIncidence().size());
-        break;
+        case BemRegularIntegrator.SHAPE_KERNEL:
+          coefficients.setSize(coefficients.getNumRow(), coefficients.getNumCol() * e.getIncidence().size());
+          break;
 
-      case BemRegularIntegrator.NORMAL_KERNEL:
-        coefficients.setSize(coefficients.getNumRow(), coefficients.getNumRow());
-        break;
+        case BemRegularIntegrator.NORMAL_KERNEL:
+          coefficients.setSize(coefficients.getNumRow(), coefficients.getNumRow());
+          break;
 
-      case BemRegularIntegrator.COORDINATE_KERNEL:
-        coefficients.setSize(coefficients.getNumRow(),
-            e.getAnalysisModel().getDominion() * e.getAnalysisModel().getDominion());
-        break;
+        case BemRegularIntegrator.COORDINATE_KERNEL:
+          coefficients.setSize(coefficients.getNumRow(), e.getAnalysisModel().getDominion() * e.getAnalysisModel().getDominion());
+          break;
 
-      default:
-        throw new UnsupportedOperationException("Undefined regular integration type!");
+        default:
+          throw new UnsupportedOperationException("Undefined regular integration type!");
       }
 
       coefficientsMap.put(integrations.keySet().toArray()[r].toString(), coefficients);
@@ -254,10 +241,8 @@ public class BemRegularTriangularElementsIntegrator extends BemIntegrator {
 
   /**
    * Considers the peculiarities of the various types of regular integrations.
-   * 
-   * @param typekey An id key tag for which type of regular integration been
-   *          performed (see the static key integers defined in
-   *          BemRegularIntegrator class).
+   * @param typekey An id key tag for which type of regular integration been performed (see the static key integers
+   *          defined in BemRegularIntegrator class).
    * @param coefficients The matrix to hold the integration coefficients.
    * @param kernel The kernel being integrated.
    * @param am The element's analysis model.
@@ -266,39 +251,33 @@ public class BemRegularTriangularElementsIntegrator extends BemIntegrator {
    * @param cartesianGaussPoint The integration point Cartesian coordinates.
    * @return The coefficients matrix.
    */
-  private static IMatrix integrationType(int typekey, IMatrix coefficients, BemAnalysisModel am, IMatrix kernel,
-      IVector shapeFunction, IVector vNormal, IPoint3d cartesianGaussPoint) {
+  private static IMatrix integrationType(int typekey, IMatrix coefficients, BemAnalysisModel am, IMatrix kernel, IVector shapeFunction, IVector vNormal, IPoint3d cartesianGaussPoint) {
 
     switch (typekey) {
 
-    case BemRegularIntegrator.KERNEL:
-      coefficients.add(kernel, 0, 0);
-      break;
+      case BemRegularIntegrator.KERNEL:
+        coefficients.add(kernel, 0, 0);
+        break;
 
-    case BemRegularIntegrator.SHAPE_KERNEL:
-      for (int k = 0; k < shapeFunction.getSize(); k++) {
-        coefficients.add(kernel.scale2(shapeFunction.getElement(k)), 0, kernel.getNumCol() * k);
-      }
-      break;
-    case BemRegularIntegrator.NORMAL_KERNEL:
-      coefficients.add(kernel.mul2(am.getDisplacementGradientNMatrix(vNormal)));
-      break;
+      case BemRegularIntegrator.SHAPE_KERNEL:
+        for (int k = 0; k < shapeFunction.getSize(); k++) {
+          coefficients.add(kernel.scale2(shapeFunction.getElement(k)), 0, kernel.getNumCol() * k);
+        }
+        break;
+      case BemRegularIntegrator.NORMAL_KERNEL:
+        coefficients.add(kernel.mul2(am.getDisplacementGradientNMatrix(vNormal)));
+        break;
 
-    case BemRegularIntegrator.COORDINATE_KERNEL:
-      coefficients.add(kernel.mul2(am.getDisplacementGradientXMatrix(cartesianGaussPoint.getCoords())));
-      break;
+      case BemRegularIntegrator.COORDINATE_KERNEL:
+        coefficients.add(kernel.mul2(am.getDisplacementGradientXMatrix(cartesianGaussPoint.getCoords())));
+        break;
 
-    default:
-      throw new UnsupportedOperationException("Undefined regular integration type!");
+      default:
+        throw new UnsupportedOperationException("Undefined regular integration type!");
     }
 
     return coefficients;
 
-  }
-
-  @Override
-  public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
-    throw new UnsupportedOperationException("Regular integration not allowed.");
   }
 
 }

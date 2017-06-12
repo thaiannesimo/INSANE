@@ -629,15 +629,15 @@ public abstract class BemAssembler implements Assembler {
 
     BemProblemDriver pd = (BemProblemDriver) bemmodel.getProblemDriver();
 
-    if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.CLASSICAL)) {
+    if (pd.getFirstBieBoundaryFormulationKey().equals(BemProblemDriver.CLASSICAL)) {
       firstBieFormulationBoundary = new DiagonalTermsClassical();
     }
 
-    if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.SELFREGULAR)) {
+    if (pd.getFirstBieBoundaryFormulationKey().equals(BemProblemDriver.SELFREGULAR)) {
       firstBieFormulationBoundary = new DiagonalTermsSelfRegular();
     }
 
-    if (pd.getFirstBIEBoundaryFormulationKey().equals(BemProblemDriver.INDIRECTCPV)) {
+    if (pd.getFirstBieBoundaryFormulationKey().equals(BemProblemDriver.INDIRECTCPV)) {
       if (bemmodel.getGlobalAnalysisModel() instanceof BemPlateReissnerMindlin) {
         firstBieFormulationBoundary = new DiagonalTermsIndirectCpvPlates();
       } else {
@@ -645,11 +645,11 @@ public abstract class BemAssembler implements Assembler {
       }
     }
 
-    if (pd.getFirstBIEDomainFormulationKey().equals(BemProblemDriver.CLASSICAL)) {
+    if (pd.getFirstBieDomainFormulationKey().equals(BemProblemDriver.CLASSICAL)) {
       firstBieFormulationDomain = new DiagonalTermsClassical();
     }
 
-    if (pd.getFirstBIEDomainFormulationKey().equals(BemProblemDriver.SELFREGULAR)) {
+    if (pd.getFirstBieDomainFormulationKey().equals(BemProblemDriver.SELFREGULAR)) {
       firstBieFormulationDomain = new DiagonalTermsSelfRegular();
     }
 
