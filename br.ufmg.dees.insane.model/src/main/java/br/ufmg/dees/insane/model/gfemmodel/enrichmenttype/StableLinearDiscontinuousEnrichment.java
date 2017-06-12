@@ -110,7 +110,7 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
 
     double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
 
-    if (abxac < 0) { // On the right of the vector ab.
+    if (abxac <= 0) { // On the right of the vector ab.
       multipliers.add(1.0);
       multipliers.add((analysisPoint.getX()-xI)/h);
       multipliers.add((analysisPoint.getY()-yI)/h);
@@ -156,7 +156,7 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
 
         double abxad = ab.getX() * ad.getY() - ab.getY() * ad.getX();
 
-        if (abxad < 0) { // On the right of the vector ab.
+        if (abxad <= 0) { // On the right of the vector ab.
           multipliersNew.add(1.0);
           multipliersNew.add((aNew-xI)/h);
           multipliersNew.add((bNew-yI)/h);
@@ -299,7 +299,7 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
 
     double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
 
-    if (abxac < 0) { // On the right of the vector ab.
+    if (abxac <= 0) { // On the right of the vector ab.
       xDerivedMult.add(0.0);
       xDerivedMult.add(1/h);
       xDerivedMult.add(0.0);
@@ -338,7 +338,7 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
 
         double abxad = ab.getX() * ad.getY() - ab.getY() * ad.getX();
 
-        if (abxad < 0) { // On the right of the vector ab.
+        if (abxad <= 0) { // On the right of the vector ab.
           multipliersNew.add(1.0);
           multipliersNew.add((aNew-xI)/h);
           multipliersNew.add((bNew-yI)/h);
@@ -476,7 +476,7 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
 
     double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
 
-    if (abxac < 0) { // On the right of the vector ab.
+    if (abxac <= 0) { // On the right of the vector ab.
       yDerivedMult.add(0.0);
       yDerivedMult.add(0.0);
       yDerivedMult.add(1/h);
@@ -517,7 +517,7 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
 
         double abxad = ab.getX() * ad.getY() - ab.getY() * ad.getX();
 
-        if (abxad < 0) { // On the right of the vector ab.
+        if (abxad <= 0) { // On the right of the vector ab.
           multipliersNew.add(1.0);
           multipliersNew.add((aNew-xI)/h);
           multipliersNew.add((bNew-yI)/h);
