@@ -464,7 +464,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   /**
    * 
    */
-  private DiscontinuityBySGfem discontinuity = new DiscontinuityBySGfem();
+  
 
   /**
    * Initialize this persistence.
