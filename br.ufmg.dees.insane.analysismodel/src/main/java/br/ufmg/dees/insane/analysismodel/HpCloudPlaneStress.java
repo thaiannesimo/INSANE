@@ -73,6 +73,7 @@ public class HpCloudPlaneStress extends PlaneStressMfree {
     return b;
   }
 
+
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
     IMatrix matrixN = new IMatrix(2, 2 * (n.getNumCol()));
