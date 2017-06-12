@@ -75,6 +75,7 @@ import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
+import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -1741,12 +1742,27 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     ArrayList<Element> sonListElement = new ArrayList<Element>();
     for (int i = 0; i < sonListString.size(); i++) {
       for (int j = 0; j < this.localAssemblerList.size(); j++) {
+        
+        if (this.localAssemblerList.get(j).getModel() instanceof MfreeModel){ 
+        for (int k = 0; k < ((HpCloudModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().size(); k++) {
+        //for (int k = 0; k < this.localAssemblerList.get(j).getModel().getElementsList().size(); k++) {
+          System.out.println("GlobalLocal StringToElement: Entrei no for");
+          //if (sonListString.get(i) == this.localAssemblerList.get(j).getModel().getElementsList().get(k).getLabel()) {
+           if (sonListString.get(i) == ((HpCloudModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().get(k).getLabel()) {
+          
+             sonListElement.add(((HpCloudModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().get(k));
+             //sonListElement.add(this.localAssemblerList.get(j).getModel().getElementsList().get(k));
+          }
+        }
+        
+        }else{
         for (int k = 0; k < this.localAssemblerList.get(j).getModel().getElementsList().size(); k++) {
           System.out.println("GlobalLocal StringToElement: Entrei no for");
           if (sonListString.get(i) == this.localAssemblerList.get(j).getModel().getElementsList().get(k).getLabel()) {
-            sonListElement.add(this.localAssemblerList.get(j).getModel().getElementsList().get(k));
+              sonListElement.add(this.localAssemblerList.get(j).getModel().getElementsList().get(k));
           }
         }
+        } 
       }
     }
     return sonListElement;
