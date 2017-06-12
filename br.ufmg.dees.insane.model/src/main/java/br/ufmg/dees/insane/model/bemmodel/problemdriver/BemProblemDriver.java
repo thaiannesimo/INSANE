@@ -481,12 +481,12 @@ public class BemProblemDriver extends ProblemDriver {
   }
 
   @Override
-  public String getMPInternalVariableLabel() {
+  public String getMpInternalVariableLabel() {
     return "Strain";
   }
 
   @Override
-  public String getMPInternalDualVariableLabel() {
+  public String getMpInternalDualVariableLabel() {
     return "Stress";
   }
 

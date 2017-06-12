@@ -31,11 +31,10 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing a shape function for the triangular element T6QP.
- * 
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
  * @since June 2004, last modified September 2007
  */
-public class T6QP extends NcsTriangular {
+public class T6Qp extends NcsTriangular {
 
   private static final long serialVersionUID = 1L;
 
@@ -136,12 +135,12 @@ public class T6QP extends NcsTriangular {
 
   @Override
   public NaturalCoordsShape getAreaShape() {
-    return new T6QP();
+    return new T6Qp();
   }
 
   @Override
   public NaturalCoordsShape getVolumeShape() {
-    return new T6QP();
+    return new T6Qp();
   }
 
   @Override

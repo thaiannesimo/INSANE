@@ -115,7 +115,7 @@ public class PolynomialEnrichment extends EnrichmentType {
     // all nodal dofs have the same multiplier, then:
     ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
 
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
 
     for (int i = 0; i < originalDofs; i++) {
       generalMul.add(multipliers);
@@ -154,7 +154,7 @@ public class PolynomialEnrichment extends EnrichmentType {
     // all nodal dofs have the same multiplier, then:
     ArrayList<ArrayList<Double>> generalXDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
 
     for (int i = 0; i < originalDofs; i++) {
       generalXDerivedMult.add(yDerivedMult);
@@ -240,7 +240,7 @@ public class PolynomialEnrichment extends EnrichmentType {
     // all nodal dofs have the same multiplier, then:
     ArrayList<ArrayList<Double>> generalXDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
 
     for (int i = 0; i < originalDofs; i++) {
       generalXDerivedMult.add(xDerivedMult);
@@ -341,7 +341,7 @@ public class PolynomialEnrichment extends EnrichmentType {
     // all nodal dofs have the same multiplier, then:
     ArrayList<ArrayList<Double>> generalYDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
 
     for (int i = 0; i < originalDofs; i++) {
       generalYDerivedMult.add(yDerivedMult);
@@ -441,7 +441,7 @@ public class PolynomialEnrichment extends EnrichmentType {
     // all nodal dofs have the same multiplier, then:
     ArrayList<ArrayList<Double>> generalZDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
 
     for (int i = 0; i < originalDofs; i++) {
       generalZDerivedMult.add(zDerivedMult);

@@ -33,9 +33,8 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
- * A class representing a shape function for L3 discontinuous elements. When
- * lambda = 1.0 behave as continuous. OBS. Nodes numbered differently from L3.
- * 
+ * A class representing a shape function for L3 discontinuous elements. When lambda = 1.0 behave as continuous. OBS.
+ * Nodes numbered differently from L3.
  * @since June 2011
  */
 public class BL3 extends L3 implements SubElementable, Serializable {
@@ -55,13 +54,6 @@ public class BL3 extends L3 implements SubElementable, Serializable {
   }
 
   @Override
-  public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
-
-    return getDerivedShapeFunction(g, cN, new double[] { 1.0, 1.0 });
-
-  }
-
-  @Override
   public IVector getShapeFunction(double[] g, IMatrix cN, double[] lb) {
 
     double xi = g[0];
@@ -76,6 +68,13 @@ public class BL3 extends L3 implements SubElementable, Serializable {
     n.setElement(2, ((xi + d1) * (d2 - xi)) / (d1 * d2));
 
     return (n);
+
+  }
+
+  @Override
+  public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
+
+    return getDerivedShapeFunction(g, cN, new double[] { 1.0, 1.0 });
 
   }
 

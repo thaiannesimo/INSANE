@@ -633,7 +633,7 @@ public class MfreeModel extends FemModel {
     ListIterator<Node> i = getNodesList().listIterator();
     while (i.hasNext()) {
       Node node = i.next();
-      node.clearDOFLables();
+      node.clearDofLables();
     }
 
     // List of mesh free nodes.

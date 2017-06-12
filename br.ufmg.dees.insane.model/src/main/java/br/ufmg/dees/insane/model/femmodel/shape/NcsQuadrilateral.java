@@ -42,7 +42,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing the shape functions of quadrilateral C0 elements.
- * 
  * @author Samuel Penna & Roque Pitangueira
  * @since September 2007
  */
@@ -96,8 +95,7 @@ public abstract class NcsQuadrilateral extends NaturalCoordsShape implements Ser
     int cont = 0;
     for (int m = 0; m < (this.getIntegrationOrder()); m++) {
       for (int q = 0; q < (this.getIntegrationOrder()); q++) {
-        weight.setElement(cont,
-            ip.getWeight(this.getIntegrationOrder() - 1, m) * ip.getWeight(this.getIntegrationOrder() - 1, q));
+        weight.setElement(cont, ip.getWeight(this.getIntegrationOrder() - 1, m) * ip.getWeight(this.getIntegrationOrder() - 1, q));
         cont++;
       }
     }

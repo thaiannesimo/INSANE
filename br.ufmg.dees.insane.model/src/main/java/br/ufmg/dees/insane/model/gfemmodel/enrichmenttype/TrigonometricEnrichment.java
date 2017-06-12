@@ -132,7 +132,7 @@ public class TrigonometricEnrichment extends EnrichmentType {
 
     // Considering the same multipliers for all nodal DOFs
     ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
     for (int i = 0; i < originalDofs; i++) {
       generalMul.add(multipliers);
     }
@@ -212,7 +212,7 @@ public class TrigonometricEnrichment extends EnrichmentType {
 
     // Considering the same multipliers for all nodal DOFs
     ArrayList<ArrayList<Double>> generalXDerivedMult = new ArrayList<ArrayList<Double>>();
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
     for (int i = 0; i < originalDofs; i++) {
       generalXDerivedMult.add(yDerivedMult);
     }

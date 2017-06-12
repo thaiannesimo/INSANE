@@ -44,9 +44,8 @@ import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 import java.util.ListIterator;
 
 /**
- * A class representing the technique of selective integration used to prevent
- * the "locking" in the analysis of thin plates of Reissner-Mindlin.
- *
+ * A class representing the technique of selective integration used to prevent the "locking" in the analysis of thin
+ * plates of Reissner-Mindlin.
  * @author Samir Silva, Roque Pitangueira
  * @since 20/07/2006
  */
@@ -81,18 +80,15 @@ public class ReissnerMindlinThinPlate extends Parametric {
       double[] naturalCoordsBending = degeneration.getRepresentation().getNaturalcoords().toDouble();
       IVector shapeFunction = shape.getShapeFunction(naturalCoordsBending, cartesianNodalCoordsMatrix);
       IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoordsBending, cartesianNodalCoordsMatrix);
-      IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoordsBending,
-          cartesianNodalCoordsMatrix);
-      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction,
-          shapeFunction, cartesianNodalCoordsMatrix);
+      IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoordsBending, cartesianNodalCoordsMatrix);
+      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
       IMatrix bBending = this.getInternalVariableOperatorBending(matrixB);
       IMatrix matrixC = degeneration.mountC();
       IMatrix kB = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
       kB.mulTransposeLeft(bBending, matrixC);
       stiffnessMatrixBending.mul(kB, bBending);
       double weightBending = degeneration.getRepresentation().getWeight();
-      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
-          degeneration.getGeometricProperties());
+      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
       double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
       double coeff = e.getElmCoefficient();
       stiffnessMatrixBending.setScale(weightBending * jac * intFactor * coeff);
@@ -126,10 +122,8 @@ public class ReissnerMindlinThinPlate extends Parametric {
         double[] naturalCoordsShear = representation.getNaturalcoords().toDouble();
         shapeFunction = shape.getShapeFunction(naturalCoordsShear, cartesianNodalCoordsMatrix);
         derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoordsShear, cartesianNodalCoordsMatrix);
-        secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoordsShear,
-            cartesianNodalCoordsMatrix);
-        matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction,
-            shapeFunction, cartesianNodalCoordsMatrix);
+        secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoordsShear, cartesianNodalCoordsMatrix);
+        matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
         IMatrix bShear = this.getInternalVariableOperatorShear(matrixB);
         IMatrix kS = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
         kS.mulTransposeLeft(bShear, matrixC);
@@ -151,7 +145,6 @@ public class ReissnerMindlinThinPlate extends Parametric {
 
   /**
    * Mounts the internal variable operator bending matrix (BB).
-   * 
    * @param b matrix complete 5 x 5.
    * @return bBending matrix, part of B matrix complete relative the bending.
    */
@@ -167,7 +160,6 @@ public class ReissnerMindlinThinPlate extends Parametric {
 
   /**
    * Mounts the internal variable operator shear matrix (BS).
-   * 
    * @param b matrix complete 5 x 5.
    * @return bShear matrix, part of B matrix complete relative the shear.
    */
