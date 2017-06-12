@@ -102,7 +102,7 @@ public class StableDiscontinuousEnrichment extends EnrichmentType {
 
     double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
 
-    if (abxac < 0) { // On the right of the vector ab.
+    if (abxac <= 0) { // On the right of the vector ab.
       multipliers.add(1.0);
     } else { // On the left or on the vector ab.
       multipliers.add(0.0);
@@ -144,7 +144,7 @@ public class StableDiscontinuousEnrichment extends EnrichmentType {
 
         double abxad = ab.getX() * ad.getY() - ab.getY() * ad.getX();
 
-        if (abxad < 0) { // On the right of the vector ab.
+        if (abxad <= 0) { // On the right of the vector ab.
           multipliersNew.add(1.0);
         } else { // On the left or on the vector ab.
           multipliersNew.add(0.0);
@@ -304,7 +304,7 @@ public class StableDiscontinuousEnrichment extends EnrichmentType {
 
         double abxad = ab.getX() * ad.getY() - ab.getY() * ad.getX();
 
-        if (abxad < 0) { // On the right of the vector ab.
+        if (abxad <= 0) { // On the right of the vector ab.
           multipliersNew.add(1.0);
         } else { // On the left or on the vector ab.
           multipliersNew.add(0.0);
@@ -463,7 +463,7 @@ public class StableDiscontinuousEnrichment extends EnrichmentType {
 
         double abxad = ab.getX() * ad.getY() - ab.getY() * ad.getX();
 
-        if (abxad < 0) { // On the right of the vector ab.
+        if (abxad <= 0) { // On the right of the vector ab.
           multipliersNew.add(1.0);
         } else { // On the left or on the vector ab.
           multipliersNew.add(0.0);
