@@ -58,5 +58,24 @@ public abstract class RadialFunction {
    * @return the values of the derivatives of this radial function
    */
   public abstract IVector getDerivedRadialFunctio(IPoint3d point, IPoint3d center);
+  
+  /**
+   * Computes the radius of this radial function.
+   * @param point the point at which the radius is evaluated
+   * @param center the center of this radial function
+   * @return the radius
+   */
+  protected double computeRadius(IPoint3d point, IPoint3d center) {
+    
+    double x = point.getX();
+    double y = point.getY();
+    double z = point.getZ();
+    
+    double xc = center.getX();
+    double yc = center.getY();
+    double zc = center.getZ();
+ 
+    return Math.sqrt(Math.pow((x - xc), 2.0) + Math.pow((y - yc), 2.0) + Math.pow((z - zc), 2.0));
+  }
 
 }

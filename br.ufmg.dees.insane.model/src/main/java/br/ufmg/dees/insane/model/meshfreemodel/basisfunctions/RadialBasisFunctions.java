@@ -26,7 +26,10 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.basisfunctions;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.radialfunction.RadialFunction;
 
 /**
  * A class representing a generic radial basis function.
@@ -37,59 +40,47 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public abstract class RadialBasisFunctions extends BasisFunctions {
   
   /**
-   * The central point of this radial basis function.
+   * The radial function used to compose this base.
    */
-  private IPoint3d center;
-
-  /**
-   * Construct an empty radial basis function.
-   */
-  public RadialBasisFunctions() {
-    super();
-  }
-
-  /**
-   * Construct a generic radial basis function and set 
-   * its central point.
-   * @param center the center of this rbf
-   */
-  public RadialBasisFunctions(IPoint3d center) {
-    super();
-    this.center = center;
-  }
-
-  /**
-   * Returns the center of this radial basis function.
-   * @return the center of this radial basis function
-   */
-  public IPoint3d getCenter() {
-    return center;
-  }
-
-  /**
-   * Set the center of this radial basis function.
-   * @param center the center to set
-   */
-  public void setCenter(IPoint3d center) {
-    this.center = center;
-  }
+  private RadialFunction rf;
   
   /**
-   * Computes the radius of this radial basis function.
-   * @param point the point at which the radius is evaluated
-   * @return the radius
+   * The central points of this radial basis function.
    */
-  protected double computeRadius(IPoint3d point) {
-    
-    double x = point.getX();
-    double y = point.getY();
-    double z = point.getZ();
-    
-    double xc = this.center.getX();
-    double yc = this.center.getY();
-    double zc = this.center.getZ();
- 
-    return Math.sqrt(Math.pow((x - xc), 2.0) + Math.pow((y - yc), 2.0) + Math.pow((z - zc), 2.0));
+  private ArrayList<IPoint3d> centers = new ArrayList<>();
+
+  /**
+   * Returns the radial function of this basis.
+   * @return the radial function of this basis
+   */
+  public RadialFunction getRf() {
+    return rf;
   }
+
+  /**
+   * Set the radial function of this basis
+   * @param rf the radial function to set
+   */
+  public void setRf(RadialFunction rf) {
+    this.rf = rf;
+  }
+
+  /**
+   * Returns the list of centers for this radial basis function.
+   * @return the centers for this radial basis function
+   */
+  public ArrayList<IPoint3d> getCenters() {
+    return centers;
+  }
+
+  /**
+   * Set the list of centers for this radial basis function.
+   * @param centers the the list of centers for this radial basis function to set
+   */
+  public void setCenters(ArrayList<IPoint3d> centers) {
+    this.centers = centers;
+  }
+  
+  
 
 }
