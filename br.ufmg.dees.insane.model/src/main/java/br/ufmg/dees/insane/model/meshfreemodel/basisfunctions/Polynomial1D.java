@@ -78,7 +78,7 @@ public class Polynomial1D extends PolynomialBasisFunctions {
     
     //Setting the matrix, starting from the second line
     for (int i = 1; i < this.getnBasisFunctions(); i++) {
-      df.setElement(i, 1, i * Math.pow(x, (i - 1)));
+      df.setElement(i, 0, i * Math.pow(x, (i - 1)));
     }
     
     return df;
