@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.model.mesostructuremodel.setupper;
 
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
+
 /**
  * This interface should be implemented by any class whose instances are intended
  * to handle the information of a random distribution of particles. Each numerical 
@@ -43,8 +46,9 @@ public interface Setupable {
   /**
    * This method setups the numerical model with the information of a random 
    * distribution of particles. It performs the communication between a numerical 
-   * model (FemModel, GfemModel, MfreeModel etc.) and the MesostructureModel.
+   * model (FemModel, GfemModel, MfreeModel etc.) and the MesostructureModel, 
+   * represented by a distribution of particles made by the dataManager.
    */
-  public abstract void setup();
+  public abstract void setup(Model numericalModel, ParticleDataManager dataManager);
 
 }
