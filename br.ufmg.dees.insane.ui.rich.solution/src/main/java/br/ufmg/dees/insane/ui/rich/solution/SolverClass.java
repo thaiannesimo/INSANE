@@ -110,6 +110,7 @@ public class SolverClass implements Runnable {
         } else {
           a = new NonLocalFemAssembler();
         }
+        // added mesomodel check HM
       } else if (p.getModel() instanceof GFemModel) {
         if (p.getSolution() instanceof GlobalLocal) {
           if (p.getSolution().getGlobalSolverType() == 200 || p.getSolution().getGlobalSolverType() == 201
@@ -149,7 +150,9 @@ public class SolverClass implements Runnable {
         } else {
           a = new BemImplicit();
         }
-      } else if (p.getModel() instanceof FemModel || p.getModel() instanceof MesostructureModel) {
+        // added || mesomodel check HM
+      } else if (p.getModel() instanceof FemModel || 
+          ((MesostructureModel) p.getModel()).getNumericalModel() instanceof FemModel) {
         if (p.getSolution().getSolverType() == 9) {
           a = new FemAssemblerSkyline();
         } else if (p.getSolution().getSolverType() == 100) {
@@ -162,9 +165,21 @@ public class SolverClass implements Runnable {
       }
 
       p.setId("Main");
-      p.init();
-      a.setModel(p.getModel());
-      p.getModel().addObserver(p);
+      p.init(); 
+      // TODO tenho que passar o modelo ja configurado pro assembler
+      // entao tenho que chamar o datamanager e o setupper fora do mesomodel
+      if (p.getModel() instanceof MesostructureModel) {
+        ((MesostructureModel) p.getModel()).initDataManager();
+        ((MesostructureModel) p.getModel()).setupNumericalModel();
+        a.setModel(((MesostructureModel) p.getModel()).getNumericalModel());
+        ((MesostructureModel) p.getModel()).getNumericalModel().addObserver(p);
+        // p.getModel().addObserver(p);
+        // a.setModel(p.getModel());
+        
+      } else { // original
+        a.setModel(p.getModel());
+        p.getModel().addObserver(p);
+      }    
       if (isSynchSolver) {
         p.addObserver(syncSolverManager);
       }
