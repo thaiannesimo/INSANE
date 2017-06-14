@@ -27,8 +27,10 @@
 package br.ufmg.dees.insane.model.meshfreemodel.basisfunctions;
 
 import java.util.ArrayList;
+import java.util.ListIterator;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.radialfunction.RadialFunction;
 
 /**
@@ -48,6 +50,24 @@ public abstract class RadialBasisFunctions extends BasisFunctions {
    * The central points of this radial basis function.
    */
   private ArrayList<IPoint3d> centers = new ArrayList<>();
+
+  /**
+   * Constructs and empty radial basis function.
+   */
+  public RadialBasisFunctions() {
+    super();
+  }
+
+  /**
+   * Construct a radial basis function and set its radial function and centers.
+   * @param rf the radial function of the basis
+   * @param centers the centers of the radial functions
+   */
+  public RadialBasisFunctions(RadialFunction rf, ArrayList<IPoint3d> centers) {
+    super();
+    this.rf = rf;
+    this.centers = centers;
+  }
 
   /**
    * Returns the radial function of this basis.
@@ -80,7 +100,24 @@ public abstract class RadialBasisFunctions extends BasisFunctions {
   public void setCenters(ArrayList<IPoint3d> centers) {
     this.centers = centers;
   }
-  
-  
 
+  @Override
+  public IVector getBasisFunctions(IPoint3d point) {
+    
+    //Initialization of the vector of basis functions values
+    IVector f = new IVector(this.centers.size());
+    
+    //Iteration over the centers
+    ListIterator<IPoint3d> centralpoints = this.centers.listIterator();
+    int counter = 0;
+    
+    while (centralpoints.hasNext()) {
+      IPoint3d center = centralpoints.next();
+      f.setElement(counter, this.rf.getRadialFunction(point, center));
+      counter++;
+    }
+    
+    return f;
+  }
+  
 }
