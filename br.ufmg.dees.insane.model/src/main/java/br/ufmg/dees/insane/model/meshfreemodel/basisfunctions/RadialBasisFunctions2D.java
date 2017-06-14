@@ -76,7 +76,9 @@ public class RadialBasisFunctions2D extends RadialBasisFunctions {
       
       //The derivative of the radial function with respect to y
       double dy = 2.0 * (point.getY() - center.getY()) * dr;
-      df.setElement(counter, 0, dy);
+      df.setElement(counter, 1, dy);
+      
+      counter++;
     }
 
     return df;

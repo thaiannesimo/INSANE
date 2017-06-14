@@ -76,11 +76,13 @@ public class RadialBasisFunctions3D extends RadialBasisFunctions {
 
       //The derivative of the radial function with respect to y
       double dy = 2.0 * (point.getY() - center.getY()) * dr;
-      df.setElement(counter, 0, dy);
+      df.setElement(counter, 1, dy);
       
       //The derivative of the radial function with respect to z
       double dz = 2.0 * (point.getZ() - center.getZ()) * dr;
-      df.setElement(counter, 0, dz);
+      df.setElement(counter, 2, dz);
+      
+      counter++;
     }
 
     return df;
