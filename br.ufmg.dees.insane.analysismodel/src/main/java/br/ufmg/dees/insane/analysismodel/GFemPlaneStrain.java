@@ -94,6 +94,21 @@ public class GFemPlaneStrain extends PlaneStrain implements GFemAnalysisModel {
     }
     return b;
   }
+  
+  //pra não linearidade geométrica matriz nao linear
+  @Override
+  public IMatrix getNonLinearInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
+    int nNos = dG.getNumCol();
+    IMatrix b = new IMatrix(4, 2 * nNos);
+    
+    for (int i = 0; i < nNos; i++) {
+      b.setElement(0, 2 * i, dG.getElement(0, i));
+      b.setElement(1, 2 * i, dG.getElement(1, i));
+      b.setElement(2, 2 * i + 1, dG.getElement(0, i));
+      b.setElement(3, 2 * i + 1, dG.getElement(1, i));
+    }
+    return b;
+  }
 
   // @Override
   // public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector

@@ -57,6 +57,33 @@ public interface GFemAnalysisModel {
    */  
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c, IMatrix u);//para geometricamente nao linear
 
+  
+//Methods for geometrically nonlinear analysis
+ /**
+  * Returns the Non-Linear Internal Variable Operator matrix related to
+  * analysis model type (Ex: matrix B).
+  * 
+  * @param d The matrix containing local derivates of shape functions.
+  * @param d2 The matrix containing local second derivates of shape functions.
+  * @param n The vector containing shape functions in natural coordinates.
+  * @param c The matrix containing nodal coordinates in cartesian system.
+  * @return The matrix representing the transformation between internal
+  *         variable and state variable (B)
+  */
+ public IMatrix getNonLinearInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c);
+ 
+ 
+//Methods for geometrically nonlinear analysis
+ /**
+  * Returns the dual internal variables matrix for a point used in non-linear
+  * analysis.
+  * 
+  * @param a The IVector containing dual internal variables in the point.
+  * @return The dual internal variables matrix for a point used in non-linear
+  *         analysis.
+  */
+  public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a);
+   
   /**
    * @param dl IMatrix
    * @param cN IMatrix

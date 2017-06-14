@@ -109,6 +109,36 @@ public class GFemPlaneStress extends PlaneStress implements GFemAnalysisModel {
     return b;
   }
   
+  
+  //pra não linearidade geométrica matriz nao linear
+  @Override
+  public IMatrix getNonLinearInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
+    int nNos = dG.getNumCol();
+    IMatrix b = new IMatrix(4, 2 * nNos);
+    
+    for (int i = 0; i < nNos; i++) {
+      b.setElement(0, 2 * i, dG.getElement(0, i));
+      b.setElement(1, 2 * i, dG.getElement(1, i));
+      b.setElement(2, 2 * i + 1, dG.getElement(0, i));
+      b.setElement(3, 2 * i + 1, dG.getElement(1, i));
+    }
+    return b;
+  }
+  
+ //pra não linearidade geométrica matriz nao linear
+  @Override
+  public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
+    IMatrix mat = new IMatrix(4, 4);
+    mat.setElement(0, 0, a.getElement(0));
+    mat.setElement(0, 1, a.getElement(2));
+    mat.setElement(1, 1, a.getElement(1));
+    mat.setElement(1, 0, a.getElement(2));
+    mat.setElement(2, 2, a.getElement(0));
+    mat.setElement(2, 3, a.getElement(2));
+    mat.setElement(3, 3, a.getElement(1));
+    mat.setElement(3, 2, a.getElement(2));
+    return mat;
+  }  
 
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
