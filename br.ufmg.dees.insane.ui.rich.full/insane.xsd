@@ -269,11 +269,11 @@
     <xs:complexType>
       <xs:sequence>
         <!-- Both Continuous and Prescribed Type -->
-        <xs:element minOccurs="1" name="NumericalModel" type="xs:string" />
-        <xs:element minOccurs="1" name="DistributionType" type="xs:string" />
-        <xs:element minOccurs="1" name="ParticleFraction" type="xs:double" />
-        <xs:element minOccurs="1" name="DistributionFactor" type="xs:double" />
-        <xs:element minOccurs="1" name="ParticleType" type="xs:string" />
+        <xs:element minOccurs="0" name="NumericalModel" type="xs:string" />
+        <xs:element minOccurs="0" name="DistributionType" type="xs:string" />
+        <xs:element minOccurs="0" name="ParticleFraction" type="xs:double" />
+        <xs:element minOccurs="0" name="DistributionFactor" type="xs:double" />
+        <xs:element minOccurs="0" name="ParticleType" type="xs:string" />
         <xs:element minOccurs="0" name="MaterialLabelsList" type="xs:string" />
         <xs:element minOccurs="0" name="DegenerationLabelsList" type="xs:string" />
         <xs:element minOccurs="0" name="IrregularityParameters" type="xs:string" />
