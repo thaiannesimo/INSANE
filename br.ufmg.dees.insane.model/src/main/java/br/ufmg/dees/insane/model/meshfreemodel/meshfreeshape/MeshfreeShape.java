@@ -96,6 +96,9 @@ public abstract class MeshfreeShape {
    * @return the subclass associated to the informed label
    */
   public static MeshfreeShape createInstance(String st) {
+    if (st.equals(PimShape.class.getSimpleName())) {
+      return new PimShape();
+    }
     return null;
   }
 
