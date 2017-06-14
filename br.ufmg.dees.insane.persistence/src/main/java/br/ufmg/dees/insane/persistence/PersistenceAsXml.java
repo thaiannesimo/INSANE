@@ -1731,7 +1731,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("BemModel")) {
           model = new BemModel();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("MesostructureModel")) {
-          model = new MesostructureModel();     
+          model = new MesostructureModel(); 
           
         } else {
           Exception e = new Exception("Invalid Model Class");
@@ -1746,8 +1746,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
   
   /**
-   * This method reads the parameters to generate a random particle distribution,
-   * and sets the data in the Particle Data Manager.
+   * This method reads the parameters to handle the material mesostructure, i.e., 
+   * the data to generate a random particle distribution (stored in the Particle Data 
+   * Manager).   
    *   
    * @param fileName The data file.
    * @throws Exception An exception corresponding to a problem in reading the data.
@@ -1784,6 +1785,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         }
         if (text.equals(GFemModel.class.getSimpleName())) {
           ((MesostructureModel) this.getModel()).setNumericalModel(new GFemModel());
+          fillEnrichmentListFromFile(fileName);
+          fillPenaltyParameterFromFile(fileName);
+          fillKappaCauchyFromFile(fileName);
           //TODO GfemSetup
         }
         // etc.
@@ -1807,7 +1811,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               IConsole.println(e.getMessage());
             }
           } 
-          // "<MinxSieveSize...>"
+          // "<MinSieveSize...>"
           xmlElement = ppElement.getFirstChildWithName(new QName(ns, "MinSieveSize"));
           if (!(xmlElement == null)) {
             text = xmlElement.getText().trim();
@@ -1843,7 +1847,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           
           /* Read "<Percentage...>"
            * (the passing percentage (%) of each sieve size. In the same order
-           * as the <Sieves> array. The 1st % is equivalent to the quantity passing 
+           * as the <Sizes> array. The 1st % is equivalent to the quantity passing 
            * to the 1st #, the 2nd % corresponds to the 2nd #, and so on.)
            */
           xmlElement = ppElement.getFirstChildWithName(new QName(ns, "Percentage"));
@@ -1882,7 +1886,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       }
       
       /* Read "<MaterialLabelsList...>" 
-       * (the order indicates which material is matrix and which is aggregate)
+       * (the order indicates which material is matrix and which one is aggregate)
        */
       xmlElement = ppElement.getFirstChildWithName(new QName(ns, "MaterialLabelsList"));
       if (!(xmlElement == null)) {
@@ -1895,8 +1899,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         dataManager.setMaterialLabels(aux);
       }
       
-      /* Read "<MaterialLabelsList...>" 
-       * (the order indicates which material is matrix and which is aggregate)
+      /* Read "<DegenerationLabelsList...>" 
+       * (the order indicates which material is matrix and which one is aggregate)
        */
       xmlElement = ppElement.getFirstChildWithName(new QName(ns, "DegenerationLabelsList"));
       if (!(xmlElement == null)) {
@@ -1909,7 +1913,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         dataManager.setDegenerationLabels(aux);
       }
       
-      /* Read "<ParticleIrregularityParameters...>" 
+      /* Read "<IrregularityParameters...>" 
        * (angular and radial deviation for irregular particles)
        */
       xmlElement = ppElement.getFirstChildWithName(new QName(ns, "IrregularityParameters"));
@@ -7225,6 +7229,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         if (model instanceof MfreeModel) {
           ((MfreeModel) model).setPenaltyParameter(penaltyParameter);
         }
+        
       }
     } catch (Exception e) {
       System.out.println("Error fill Penalty Parameter!");
@@ -7254,7 +7259,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         kappa = Double.parseDouble(text);
-        ((GFemModel) model).setKappaParameter(kappa);
+        ((GFemModel) model).setKappaParameter(kappa);     
       } // end of if (!(xmlElement==null))
     } catch (Exception e) {
       System.out.println("Error fill Kappa Parameter!");
@@ -7605,7 +7610,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               ((HpCloudModel) model).add(enrich);
             } else {
               ((GFemModel) model).add(enrich);
-            }
+            } 
           }
         }
       }
