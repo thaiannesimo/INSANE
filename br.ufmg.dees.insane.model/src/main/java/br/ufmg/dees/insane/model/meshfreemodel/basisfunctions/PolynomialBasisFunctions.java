@@ -39,11 +39,6 @@ public abstract class PolynomialBasisFunctions extends BasisFunctions {
    * The maximum order of this polynomial basis. 
    */
   private int order;
-  
-  /**
-   * The number of elements that compose the set of functions.
-   */
-  private int nBasisFunctions;
 
   /**
    * Returns the maximum order of the polynomial terms of this basis.
@@ -59,23 +54,12 @@ public abstract class PolynomialBasisFunctions extends BasisFunctions {
    */
   public void setOrder(int order) {
     this.order = order;
-    this.nBasisFunctions = this.computeNumberOfBasisFunctions(order);
+    super.setnBasisFunctions(this.computeNumberOfBasisFunctions(order));
   }
 
-  /**
-   * Returns the number of basis functions.
-   * @return the the number of basis functions
-   */
-  public int getnBasisFunctions() {
-    return nBasisFunctions;
-  }
-
-  /**
-   * Set the number of basis functions.
-   * @param nBasisFunctions the number of basis functions to set
-   */
+  @Override
   public void setnBasisFunctions(int nBasisFunctions) {
-    this.nBasisFunctions = nBasisFunctions;
+    super.setnBasisFunctions(nBasisFunctions);
     this.order = this.computePolynomialOrder(nBasisFunctions);
   }
   

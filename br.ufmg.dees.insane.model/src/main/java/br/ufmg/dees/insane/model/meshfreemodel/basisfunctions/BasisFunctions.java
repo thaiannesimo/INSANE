@@ -39,6 +39,11 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  *
  */
 public abstract class BasisFunctions {
+  
+  /**
+   * The number of elements that compose the set of functions.
+   */
+  private int nBasisFunctions;
 
   /**
    * Returns the values of the basis functions at the informed point.
@@ -51,10 +56,26 @@ public abstract class BasisFunctions {
    * Returns the values of the first derivatives of the basis functions 
    * at the informed point. The first column contains the derivatives 
    * with respect to x, the second the ones with respect to y and the 
-   * third one the derivatives with respect to z.
+   * third one the derivative with respect to z.
    * @param point the point at which the derived basis functions are evaluated
    * @return the values of the first derivatives of the basis functions at the informed point
    */
   public abstract IMatrix getDerivedBasisFunctions(IPoint3d point);
+
+  /**
+   * Returns the number of functions of this basis.
+   * @return the number of functions of this basis
+   */
+  public int getnBasisFunctions() {
+    return nBasisFunctions;
+  }
+
+  /**
+   * Set the number of functions of this basis.
+   * @param nBasisFunctions the number of functions to set
+   */
+  public void setnBasisFunctions(int nBasisFunctions) {
+    this.nBasisFunctions = nBasisFunctions;
+  }
 
 }
