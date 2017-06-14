@@ -31,14 +31,24 @@ import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 /**
  * A class representing a selection strategy for the support nodes.
  * @author Lapo Gori
- * @since 9 de mar de 2017
+ * @since june 2017
  *
  */
 public abstract class SupportNodesStrategy {
   
   /**
-   * Inits the support domains.
+   * Set the support domains of this model, using a 
+   * proper searching strategy.
    */
   public abstract void initSupportDomains(MeshfreeModel model);
+  
+  /**
+   * Creates an instance of this class according to the informed string.
+   * @param st the string defining the subclass
+   * @return the subclass associated to the informed label
+   */
+  public static SupportNodesStrategy createInstance(String st) {
+    return null;
+  }
 
 }
