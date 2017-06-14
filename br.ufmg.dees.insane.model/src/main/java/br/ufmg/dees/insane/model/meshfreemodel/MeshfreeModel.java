@@ -30,7 +30,6 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.meshboundary.Boundary;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.Values;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
@@ -85,10 +84,10 @@ public class MeshfreeModel extends Model {
    */
   private ArrayList<IntegrationDomain> integrationDomains = new ArrayList<IntegrationDomain>();
   
-  /**
-   * The list of integration domains of this model placed on the boundary.
-   */
-  private ArrayList<IntegrationDomain> boundaryIntegrationDomains = new ArrayList<IntegrationDomain>();
+//  /**
+//   * The list of integration domains of this model placed on the boundary.
+//   */
+//  private ArrayList<IntegrationDomain> boundaryIntegrationDomains = new ArrayList<IntegrationDomain>();
   
 //  /**
 //   * The list of integration domains (both internal or on the boundary) interested by 
@@ -284,30 +283,30 @@ public class MeshfreeModel extends Model {
     this.integrationDomains.add(qd);
   }
 
-  /**
-   * Returns the boundary integration domains of this model.
-   * @return the boundary integration domains
-   */
-  public ArrayList<IntegrationDomain> getBoundaryIntegrationDomains() {
-    return boundaryIntegrationDomains;
-  }
-
-  /**
-   * Set the boundary integration domains of this model.
-   * @param boundaryIntegrationDomains the boundary integration domains to set
-   */
-  public void setBoundaryIntegrationDomains(ArrayList<IntegrationDomain> boundaryIntegrationDomains) {
-    this.boundaryIntegrationDomains = boundaryIntegrationDomains;
-  }
-  
-  /**
-   * Add an integration domain to the list of boundary integration 
-   * domains of this model.
-   * @param id the integration domain to add
-   */
-  public void addBoundaryIntegrationDomain(IntegrationDomain id) {
-    this.boundaryIntegrationDomains.add(id);
-  }
+//  /**
+//   * Returns the boundary integration domains of this model.
+//   * @return the boundary integration domains
+//   */
+//  public ArrayList<IntegrationDomain> getBoundaryIntegrationDomains() {
+//    return boundaryIntegrationDomains;
+//  }
+//
+//  /**
+//   * Set the boundary integration domains of this model.
+//   * @param boundaryIntegrationDomains the boundary integration domains to set
+//   */
+//  public void setBoundaryIntegrationDomains(ArrayList<IntegrationDomain> boundaryIntegrationDomains) {
+//    this.boundaryIntegrationDomains = boundaryIntegrationDomains;
+//  }
+//  
+//  /**
+//   * Add an integration domain to the list of boundary integration 
+//   * domains of this model.
+//   * @param id the integration domain to add
+//   */
+//  public void addBoundaryIntegrationDomain(IntegrationDomain id) {
+//    this.boundaryIntegrationDomains.add(id);
+//  }
 
 //  /**
 //   * Returns the list of integration domains interested by 

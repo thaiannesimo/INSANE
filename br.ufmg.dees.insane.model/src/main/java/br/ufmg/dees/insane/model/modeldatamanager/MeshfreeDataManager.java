@@ -53,11 +53,6 @@ public class MeshfreeDataManager extends ModelDataManager {
    * The strategy for the integration domains creation.
    */
   private IntegrationDomainStrategy integrationDomainsStrategy;
-  
-  //------------------------------------------------------------------------
-  /*
-   * Getters and setters
-   */
 
   /**
    * Returns the strategy for nodes distribution.
@@ -90,12 +85,10 @@ public class MeshfreeDataManager extends ModelDataManager {
   public void setIntegrationDomainsStrategy(IntegrationDomainStrategy integrationDomainsStrategy) {
     this.integrationDomainsStrategy = integrationDomainsStrategy;
   }
-  
-  //------------------------------------------------------------------------
-  
+    
   @Override
   public MeshfreeModel getModel() {
-    return this.getModel();
+    return (MeshfreeModel) super.getModel();
   }
   
   @Override
