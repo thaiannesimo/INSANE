@@ -29,7 +29,9 @@ package br.ufmg.dees.insane.model.mesostructuremodel;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.setupper.Setupable;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -62,18 +64,29 @@ public class MesostructureModel extends Model {
   }
     
   /**
-   * Boots up this model; the class who manages the particle information is 
-   * activated, all the ('real') numerical model variables are initialized and
-   * and the configuration process (setup) of the numerical model is performed.
+   * Boots up this model.
    */
   public void init() {
-    HalfEdgeDataStructure heds = getMyHalfEdgeDataStructure();
-    dataManager.setHalfEdgeDataStructure(heds);
-    dataManager.setModel(this);
-    dataManager.init();
-//    numericalModel.init();
-//    setupper.setup();
+    this.numericalModel.init();
   }
+  
+  /**
+   * Triggers the class who manages the particle information.
+   */
+  public void initDataManager() {
+    this.dataManager.setHalfEdgeDataStructure(this.getMyHalfEdgeDataStructure());
+    this.dataManager.setModel(this);
+    this.dataManager.init();    
+  }
+  
+  /**
+   * Triggers the configuration process (setup) of the numerical model.
+   */
+  public void setupNumericalModel() {
+    this.mirror(); 
+    this.setupper.setup(numericalModel, (ParticleDataManager) dataManager);    
+  }
+  
   
   // TODO mudar o modo de preenchimento da HEDS. avaliar se deixa aqui ou se manda
   // pro setupper, pois o prenchimento do HEDS do BEM seria diferente. Acho que esse
@@ -112,6 +125,35 @@ public class MesostructureModel extends Model {
 //    System.out.println(heds.getSummary());
     
     return heds;
+  }
+  
+  /**
+   * This method mirrors the MesostructureModel data - read in the input process 
+   * (in Persistence) - to the numericalModel attribute, which will be used to solve
+   * the problem. The copied data refers to the basic Model attributes common to all
+   * models. Further data, specific to certain models, were added directly to numericalModel
+   * in Persistence.
+   */
+  public void mirror() {
+    this.numericalModel.getAnalysisModelsList().addAll(this.getAnalysisModelsList());
+    this.numericalModel.getConstitutiveModelsList().addAll(this.getConstitutiveModelsList());
+    this.numericalModel.setConstraintImpositionMethod(this.getConstraintImpositionMethod());
+    this.numericalModel.getContinuousPointModelsList().addAll(this.getContinuousPointModelsList());
+    this.numericalModel.setCurrentLoadCombination(this.getCurrentLoadCombination());
+    this.numericalModel.getDegenerationsList().addAll(this.getDegenerationsList());
+    this.numericalModel.getElementsList().addAll(this.getElementsList());
+    this.numericalModel.getElementsToTriangulation().addAll(this.getElementsToTriangulation());
+    this.numericalModel.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
+    this.numericalModel.setIntegrationScheme(this.getIntegrationScheme());
+    this.numericalModel.setLabel(this.getLabel());
+    this.numericalModel.getLoadCombinationsList().addAll(this.getLoadCombinationsList());
+    this.numericalModel.getLoadingList().addAll(this.getLoadingList());
+    this.numericalModel.getMaterialsList().addAll(this.getMaterialsList());
+    this.numericalModel.getNodesList().addAll(this.getNodesList());
+    this.numericalModel.setPenaltyParameter(this.getPenaltyParameter());
+    this.numericalModel.setProblemDriver(this.getProblemDriver());
+    this.numericalModel.getScalarFunctionsList().addAll(this.getScalarFunctionsList());
+    this.numericalModel.getShapesList().addAll(this.getShapesList());    
   }
   
   /**
