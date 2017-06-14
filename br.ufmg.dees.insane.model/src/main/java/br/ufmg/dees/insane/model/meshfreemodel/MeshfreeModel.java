@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.geometry.meshboundary.Boundary;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.Values;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
-import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SuppNodesSelectionStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistributionStrategy;
 import br.ufmg.dees.insane.model.modeldatamanager.MeshfreeDataManager;
 
@@ -126,7 +126,7 @@ public class MeshfreeModel extends Model {
   /**
    * The selection strategy for the support nodes selection.
    */
-  private SuppNodesSelectionStrategy suppNodesSelectionStrategy;
+  private SupportNodesStrategy suppNodesSelectionStrategy;
   
   /**
    * The list of loadings of this meshfree model, as provided 
@@ -432,7 +432,7 @@ public class MeshfreeModel extends Model {
    * Returns the object representing the selection strategy for the support nodes.
    * @return the object representing the selection strategy for the support nodes
    */
-  public SuppNodesSelectionStrategy getSuppNodesSelectionStrategy() {
+  public SupportNodesStrategy getSuppNodesSelectionStrategy() {
     return suppNodesSelectionStrategy;
   }
 
@@ -440,7 +440,7 @@ public class MeshfreeModel extends Model {
    * Set the object representing the selection strategy for the support nodes.
    * @param suppNodesSelectionStrategy the object representing the selection strategy to set
    */
-  public void setSuppNodesSelectionStrategy(SuppNodesSelectionStrategy suppNodesSelectionStrategy) {
+  public void setSuppNodesSelectionStrategy(SupportNodesStrategy suppNodesSelectionStrategy) {
     this.suppNodesSelectionStrategy = suppNodesSelectionStrategy;
   }
 

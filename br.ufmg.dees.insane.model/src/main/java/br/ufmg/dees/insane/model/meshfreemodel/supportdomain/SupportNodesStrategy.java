@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
  * @since 9 de mar de 2017
  *
  */
-public abstract class SuppNodesSelectionStrategy {
+public abstract class SupportNodesStrategy {
   
   /**
    * Inits the support domains.

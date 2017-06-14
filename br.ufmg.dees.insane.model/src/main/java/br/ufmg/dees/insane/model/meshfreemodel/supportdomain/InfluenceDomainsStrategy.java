@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
  * @since 9 de mar de 2017
  *
  */
-public class InfluenceDomainsStrategy extends SuppNodesSelectionStrategy {
+public class InfluenceDomainsStrategy extends SupportNodesStrategy {
 
 
   @Override
