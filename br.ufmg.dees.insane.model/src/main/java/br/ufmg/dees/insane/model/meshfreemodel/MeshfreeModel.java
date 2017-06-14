@@ -66,12 +66,11 @@ public class MeshfreeModel extends Model {
    */
   private HalfEdgeDataStructure inputDomainTopology;
   
-  /**
-   * This object represents the data structure of the boundary of the 
-   * domain as provided by the input file.
-   */
-  //TODO ????????????????????????????
-  private Boundary inputBoundaryTopology;
+//  /**
+//   * This object represents the data structure of the boundary of the 
+//   * domain as provided by the input file.
+//   */
+//  private Boundary inputBoundaryTopology;
   
   /**
    * This object represents the data structure of the domain, as 
@@ -91,27 +90,26 @@ public class MeshfreeModel extends Model {
    */
   private ArrayList<IntegrationDomain> boundaryIntegrationDomains = new ArrayList<IntegrationDomain>();
   
-  /**
-   * The list of integration domains (both internal or on the boundary) interested by 
-   * natural boundary conditions. This list should be filled by the assembler inside 
-   * the method "addLoading": once a support domain is endowed with a certain load, 
-   * the integration domain which the support domain belongs to is added to this list. 
-   * This should save some time during the assembly phase.
-   */
-  private ArrayList<IntegrationDomain> naturalIntegrationDomains = new ArrayList<IntegrationDomain>();
-  
-  /**
-   * The list of integration domains placed on the essential boundary of the 
-   * domain of the problem.
-   */
-  private ArrayList<IntegrationDomain> essentialBoundaryIntegrationDomains = new ArrayList<IntegrationDomain>();
-  
-  /**
-   * The list of integration domains placed on the essential boundary of the 
-   * domain of the problem.
-   */
-  //TODO ????????????????????? serve?
-  private ArrayList<IntegrationDomain> naturalBoundaryIntegrationDomains = new ArrayList<IntegrationDomain>();
+//  /**
+//   * The list of integration domains (both internal or on the boundary) interested by 
+//   * natural boundary conditions. This list should be filled by the assembler inside 
+//   * the method "addLoading": once a support domain is endowed with a certain load, 
+//   * the integration domain which the support domain belongs to is added to this list. 
+//   * This should save some time during the assembly phase.
+//   */
+//  private ArrayList<IntegrationDomain> naturalIntegrationDomains = new ArrayList<IntegrationDomain>();
+//  
+//  /**
+//   * The list of integration domains placed on the essential boundary of the 
+//   * domain of the problem.
+//   */
+//  private ArrayList<IntegrationDomain> essentialBoundaryIntegrationDomains = new ArrayList<IntegrationDomain>();
+//  
+//  /**
+//   * The list of integration domains placed on the essential boundary of the 
+//   * domain of the problem.
+//   */
+//  private ArrayList<IntegrationDomain> naturalBoundaryIntegrationDomains = new ArrayList<IntegrationDomain>();
   
   /**
    * Indicates the scheme adopted for the support nodes selection strategy.
@@ -230,21 +228,21 @@ public class MeshfreeModel extends Model {
     this.inputDomainTopology = inputDomainTopology;
   }
 
-  /**
-   * Returns the input topology of the domain boundary.
-   * @return the input topology of the domain boundary
-   */
-  public Boundary getInputBoundaryTopology() {
-    return inputBoundaryTopology;
-  }
+//  /**
+//   * Returns the input topology of the domain boundary.
+//   * @return the input topology of the domain boundary
+//   */
+//  public Boundary getInputBoundaryTopology() {
+//    return inputBoundaryTopology;
+//  }
 
-  /**
-   * Set the input topology of the domain boundary.
-   * @param inputBoundaryTopology the input topology of the domain boundary to set
-   */
-  public void setInputBoundaryTopology(Boundary inputBoundaryTopology) {
-    this.inputBoundaryTopology = inputBoundaryTopology;
-  }
+//  /**
+//   * Set the input topology of the domain boundary.
+//   * @param inputBoundaryTopology the input topology of the domain boundary to set
+//   */
+//  public void setInputBoundaryTopology(Boundary inputBoundaryTopology) {
+//    this.inputBoundaryTopology = inputBoundaryTopology;
+//  }
 
   /**
    * Returns the domain topology.
@@ -311,90 +309,90 @@ public class MeshfreeModel extends Model {
     this.boundaryIntegrationDomains.add(id);
   }
 
-  /**
-   * Returns the list of integration domains interested by 
-   * natural boundary conditions. 
-   * @return the list of integration domains interested by natural boundary conditions
-   */
-  public ArrayList<IntegrationDomain> getNaturalIntegrationDomains() {
-    return naturalIntegrationDomains;
-  }
-
-  /**
-   * Set the list of integration domains interested by natural boundary conditions.
-   * @param naturalIntegrationDomains the list to set
-   */
-  public void setNaturalIntegrationDomains(ArrayList<IntegrationDomain> naturalIntegrationDomains) {
-    this.naturalIntegrationDomains = naturalIntegrationDomains;
-  }
-  
-  /**
-   * Add an integration domain to the list of integration domains interested 
-   * by natural boundary conditions.
-   * @param intDom the integration domain to be added
-   */
-  public void addNaturalIntegrationDomain(IntegrationDomain intDom) {
-    this.naturalIntegrationDomains.add(intDom);
-  }
-
-  /**
-   * Returns the list of the integration domains placed on the 
-   * essential boundary of the problem.
-   * @return the list of integration domains placed on the essential boundary of the problem
-   */
-  public ArrayList<IntegrationDomain> getEssentialBoundaryIntegrationDomains() {
-    return essentialBoundaryIntegrationDomains;
-  }
-
-  /**
-   * Set the list of integration domains placed on the essential 
-   * boundary of the problem.
-   * @param essentialBoundaryIntegrationDomains the list of essential boundary integration 
-   *        domains to set
-   */
-  public void setEssentialBoundaryIntegrationDomains(ArrayList<IntegrationDomain> 
-        essentialBoundaryIntegrationDomains) {
-    this.essentialBoundaryIntegrationDomains = essentialBoundaryIntegrationDomains;
-  }
-  
-  /**
-   * Add an integration domain to the list of essential boundary integration 
-   * domains of this model.
-   * @param qd the integration domain to be added to the list of essential 
-   *        boundary integration domains
-   */
-  public void addEssentialBoundaryIntegrationDomain(IntegrationDomain qd) {
-    this.essentialBoundaryIntegrationDomains.add(qd);
-  }
-
-  /**
-   * Returns the list of the integration domains placed on the 
-   * natural boundary of the problem.
-   * @return the list of natural boundary integration domains
-   */
-  public ArrayList<IntegrationDomain> getNaturalBoundaryIntegrationDomains() {
-    return naturalBoundaryIntegrationDomains;
-  }
-
-  /**
-   * Set the list of integration domains places on the natural
-   * boundary of the problem.
-   * @param naturalBoundaryIntegrationDomains the natural boundary integation domains to set
-   */
-  public void setNaturalBoundaryIntegrationDomains(ArrayList<IntegrationDomain> 
-        naturalBoundaryIntegrationDomains) {
-    this.naturalBoundaryIntegrationDomains = naturalBoundaryIntegrationDomains;
-  }
-  
-  /**
-   * Add an integration domain to the list of natural boundary integration 
-   * domains of the model.
-   * @param intDom the integration domain to be added to the list of natural 
-   *        boundary integration domains
-   */
-  public void addNaturalBoundaryIntegrationDomain(IntegrationDomain intDom) {
-    this.naturalBoundaryIntegrationDomains.add(intDom);
-  }
+//  /**
+//   * Returns the list of integration domains interested by 
+//   * natural boundary conditions. 
+//   * @return the list of integration domains interested by natural boundary conditions
+//   */
+//  public ArrayList<IntegrationDomain> getNaturalIntegrationDomains() {
+//    return naturalIntegrationDomains;
+//  }
+//
+//  /**
+//   * Set the list of integration domains interested by natural boundary conditions.
+//   * @param naturalIntegrationDomains the list to set
+//   */
+//  public void setNaturalIntegrationDomains(ArrayList<IntegrationDomain> naturalIntegrationDomains) {
+//    this.naturalIntegrationDomains = naturalIntegrationDomains;
+//  }
+//  
+//  /**
+//   * Add an integration domain to the list of integration domains interested 
+//   * by natural boundary conditions.
+//   * @param intDom the integration domain to be added
+//   */
+//  public void addNaturalIntegrationDomain(IntegrationDomain intDom) {
+//    this.naturalIntegrationDomains.add(intDom);
+//  }
+//
+//  /**
+//   * Returns the list of the integration domains placed on the 
+//   * essential boundary of the problem.
+//   * @return the list of integration domains placed on the essential boundary of the problem
+//   */
+//  public ArrayList<IntegrationDomain> getEssentialBoundaryIntegrationDomains() {
+//    return essentialBoundaryIntegrationDomains;
+//  }
+//
+//  /**
+//   * Set the list of integration domains placed on the essential 
+//   * boundary of the problem.
+//   * @param essentialBoundaryIntegrationDomains the list of essential boundary integration 
+//   *        domains to set
+//   */
+//  public void setEssentialBoundaryIntegrationDomains(ArrayList<IntegrationDomain> 
+//        essentialBoundaryIntegrationDomains) {
+//    this.essentialBoundaryIntegrationDomains = essentialBoundaryIntegrationDomains;
+//  }
+//  
+//  /**
+//   * Add an integration domain to the list of essential boundary integration 
+//   * domains of this model.
+//   * @param qd the integration domain to be added to the list of essential 
+//   *        boundary integration domains
+//   */
+//  public void addEssentialBoundaryIntegrationDomain(IntegrationDomain qd) {
+//    this.essentialBoundaryIntegrationDomains.add(qd);
+//  }
+//
+//  /**
+//   * Returns the list of the integration domains placed on the 
+//   * natural boundary of the problem.
+//   * @return the list of natural boundary integration domains
+//   */
+//  public ArrayList<IntegrationDomain> getNaturalBoundaryIntegrationDomains() {
+//    return naturalBoundaryIntegrationDomains;
+//  }
+//
+//  /**
+//   * Set the list of integration domains places on the natural
+//   * boundary of the problem.
+//   * @param naturalBoundaryIntegrationDomains the natural boundary integation domains to set
+//   */
+//  public void setNaturalBoundaryIntegrationDomains(ArrayList<IntegrationDomain> 
+//        naturalBoundaryIntegrationDomains) {
+//    this.naturalBoundaryIntegrationDomains = naturalBoundaryIntegrationDomains;
+//  }
+//  
+//  /**
+//   * Add an integration domain to the list of natural boundary integration 
+//   * domains of the model.
+//   * @param intDom the integration domain to be added to the list of natural 
+//   *        boundary integration domains
+//   */
+//  public void addNaturalBoundaryIntegrationDomain(IntegrationDomain intDom) {
+//    this.naturalBoundaryIntegrationDomains.add(intDom);
+//  }
 
   /**
    * Returns the scheme adopted for the support nodes selection.
@@ -572,13 +570,25 @@ public class MeshfreeModel extends Model {
      * peculiar model.
      */
     this.dataManager.init();
+    
+    this.initIntegrationDomains();
+    
+    this.initSupportDomains();
 
   }
 
+  /**
+   * Initialization of the integration domains.
+   */
+  public void initIntegrationDomains() {
+    
+  }
+  
+  /**
+   * Set the support domains of this model.
+   */
   public void initSupportDomains() {
-    
-    //TODO
-    
+    this.suppNodesSelectionStrategy.initSupportDomains(this);
   }
   
   @Override
