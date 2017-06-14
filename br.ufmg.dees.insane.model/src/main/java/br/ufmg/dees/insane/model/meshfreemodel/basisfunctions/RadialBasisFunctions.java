@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.model.meshfreemodel.basisfunctions;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.radialfunction.RadialFunction;
@@ -49,7 +50,7 @@ public abstract class RadialBasisFunctions extends BasisFunctions {
   /**
    * The central points of this radial basis function.
    */
-  private ArrayList<IPoint3d> centers = new ArrayList<>();
+  private ArrayList<MeshfreeNode> centers = new ArrayList<>();
 
   /**
    * Constructs and empty radial basis function.
@@ -63,10 +64,11 @@ public abstract class RadialBasisFunctions extends BasisFunctions {
    * @param rf the radial function of the basis
    * @param centers the centers of the radial functions
    */
-  public RadialBasisFunctions(RadialFunction rf, ArrayList<IPoint3d> centers) {
+  public RadialBasisFunctions(RadialFunction rf, ArrayList<MeshfreeNode> centers) {
     super();
     this.rf = rf;
     this.centers = centers;
+    this.setnBasisFunctions(centers.size());
   }
 
   /**
@@ -89,7 +91,7 @@ public abstract class RadialBasisFunctions extends BasisFunctions {
    * Returns the list of centers for this radial basis function.
    * @return the centers for this radial basis function
    */
-  public ArrayList<IPoint3d> getCenters() {
+  public ArrayList<MeshfreeNode> getCenters() {
     return centers;
   }
 
@@ -97,7 +99,7 @@ public abstract class RadialBasisFunctions extends BasisFunctions {
    * Set the list of centers for this radial basis function.
    * @param centers the the list of centers for this radial basis function to set
    */
-  public void setCenters(ArrayList<IPoint3d> centers) {
+  public void setCenters(ArrayList<MeshfreeNode> centers) {
     this.centers = centers;
   }
 
@@ -108,11 +110,11 @@ public abstract class RadialBasisFunctions extends BasisFunctions {
     IVector f = new IVector(this.centers.size());
     
     //Iteration over the centers
-    ListIterator<IPoint3d> centralpoints = this.centers.listIterator();
+    ListIterator<MeshfreeNode> centralpoints = this.centers.listIterator();
     int counter = 0;
     
     while (centralpoints.hasNext()) {
-      IPoint3d center = centralpoints.next();
+      IPoint3d center = centralpoints.next().getPoint();
       f.setElement(counter, this.rf.getRadialFunction(point, center));
       counter++;
     }

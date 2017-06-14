@@ -33,6 +33,7 @@ import java.util.ArrayList;
 import org.junit.Before;
 import org.junit.Test;
 
+import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -51,6 +52,8 @@ public class RadialBasisFunctions2DTest {
   private IPoint3d center2;
   private MultiquadricRf mqrf;
   private RadialBasisFunctions2D rbf;
+  private MeshfreeNode n1;
+  private MeshfreeNode n2;
   
   /**
    * @throws java.lang.Exception
@@ -61,10 +64,12 @@ public class RadialBasisFunctions2DTest {
     this.point = new IPoint3d(5.0, 2.0);
     this.center1 = new IPoint3d(1.0, 1.0);
     this.center2 = new IPoint3d(0.0, 0.0);
+    this.n1 = new MeshfreeNode(center1);
+    this.n2 = new MeshfreeNode(center2);
     this.mqrf = new MultiquadricRf(2.0, 2.0);
-    ArrayList<IPoint3d> centers = new ArrayList<>();
-    centers.add(center1);
-    centers.add(center2);
+    ArrayList<MeshfreeNode> centers = new ArrayList<>();
+    centers.add(n1);
+    centers.add(n2);
     this.rbf = new RadialBasisFunctions2D(mqrf, centers);
     
   }

@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.model.meshfreemodel.basisfunctions;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.radialfunction.RadialFunction;
@@ -51,7 +52,7 @@ public class RadialBasisFunctions3D extends RadialBasisFunctions {
    * @param rf the radial function of the basis
    * @param centers the centers of the radial functions
    */
-  public RadialBasisFunctions3D(RadialFunction rf, ArrayList<IPoint3d> centers) {
+  public RadialBasisFunctions3D(RadialFunction rf, ArrayList<MeshfreeNode> centers) {
     super(rf, centers);
   }
 
@@ -62,10 +63,10 @@ public class RadialBasisFunctions3D extends RadialBasisFunctions {
     IMatrix df = new IMatrix(this.getCenters().size(), 3);
 
     //Iteration over the centers
-    ListIterator<IPoint3d> centers = this.getCenters().listIterator();
+    ListIterator<MeshfreeNode> centers = this.getCenters().listIterator();
     int counter = 0;
     while (centers.hasNext()) {
-      IPoint3d center = centers.next();
+      IPoint3d center = centers.next().getPoint();
 
       //The derivative of the radial function with respect to the radius
       double dr = this.getRf().getDerivedRadialFunction(point, center);

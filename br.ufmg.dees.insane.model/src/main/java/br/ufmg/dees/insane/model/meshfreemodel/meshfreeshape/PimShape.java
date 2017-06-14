@@ -35,7 +35,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
- * A class representing a shape function for point interpolation methods (PIM).
+ * A class representing a shape function for point interpolation methods (PIM) 
+ * and radial point interpolation methods (RPIM).
  * @author Lapo Gori
  * @since june 2017
  *
@@ -80,19 +81,20 @@ public class PimShape extends MeshfreeShape {
 
     //The shape functions vector
     IVector aux = this.getBasisFunction().getBasisFunctions(point);
-    aux.mul(aux, pqInv);
+    IVector aux2 = new IVector(aux.getSize());
+    aux2.mul(aux, pqInv);
 
     //The shape derivatives matrix
-    IMatrix aux2 = this.getBasisFunction().getDerivedBasisFunctions(point);
-    aux2.transpose(); //number of columns equals to the number of nodes
-    aux2.mul(pqInv);
+    IMatrix aux3 = this.getBasisFunction().getDerivedBasisFunctions(point);
+    aux3.transpose(); //number of columns equals to the number of nodes
+    aux3.mul(pqInv);
 
     //Initialization of the matrix containing the shape functions and their derivatives
-    IMatrix sf = new IMatrix(aux2.getNumRow() + 1, supportNodes.size());
+    IMatrix sf = new IMatrix(aux3.getNumRow() + 1, supportNodes.size());
 
     //Setting the values in the matrix
-    sf.setRow(0, aux);
-    aux2.copySubMatrix(0, 0, aux2.getNumRow(), supportNodes.size(), 1, 0, sf);
+    sf.setRow(0, aux2);
+    aux3.copySubMatrix(0, 0, aux3.getNumRow(), supportNodes.size(), 1, 0, sf);
 
 
     return sf;

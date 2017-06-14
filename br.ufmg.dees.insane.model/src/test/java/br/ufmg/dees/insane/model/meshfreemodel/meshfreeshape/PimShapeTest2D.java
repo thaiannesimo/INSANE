@@ -41,7 +41,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
- * A JUnit test case for the class PimShape, considering a two-dimensiona domani.
+ * A JUnit test case for the class PimShape, considering a two-dimensional domain 
+ * and polynomial basis functions.
  * @author Lapo Gori
  * @since june 2017
  *
