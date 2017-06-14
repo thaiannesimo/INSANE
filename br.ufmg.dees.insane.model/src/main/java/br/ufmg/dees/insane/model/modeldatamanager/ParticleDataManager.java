@@ -123,6 +123,9 @@ public class ParticleDataManager extends ModelDataManager {
   // Some global variables for the summary
   private double area;
   private double leftArea;
+  private long startTime;
+  private long endTime;
+  
   // # END SPECIFIC DATA MANAGER ATTRIBUTES #
     
   // # BEGIN CONSTRUCTORS #
@@ -140,8 +143,10 @@ public class ParticleDataManager extends ModelDataManager {
   // # BEGIN CLASS METHODS #
   @Override
   public void init() {
+    startTime = System.currentTimeMillis();
     takeAndPlace();
     //test();
+    endTime = System.currentTimeMillis();
     getPlaceProcessSummary();
 
   }
@@ -168,7 +173,7 @@ public class ParticleDataManager extends ModelDataManager {
    * 
    * <p>Attention should be paid to the values of particleFraction and 
    * distributionFactor. Larger particleFraction(s) demand smaller distributionFactor(s).
-   * In general, bad prescribed granulometric curves, i.e., open and gap gradations, 
+   * In general, bad prescribed grading curves, i.e., open and gap gradations, 
    * cause problems in the placement process.
    * 
    * <p>(see Wang, Z., Kwan, A. and Chan, H. (1999); Wriggers, P. and Moftah, S. (2006))
@@ -202,15 +207,13 @@ public class ParticleDataManager extends ModelDataManager {
       double maxY = boundBox[3];
       
       // Getting the domain area
-      double domainArea = 0;
-      for (int i = 0; i < this.heds.getFacesList().size(); i++) {
-        Face face = this.heds.getFacesList().get(i);
-        ArrayList<Vertex> faceVertices = this.heds.getVerticesFromFace(face);
-        double faceArea = ComputationalGeometry.crossProduct(faceVertices.get(0),
-            faceVertices.get(1),faceVertices.get(faceVertices.size() - 1));
-        domainArea += faceArea;    
+      ArrayList<IPoint3d> boundaryPoints = new ArrayList<IPoint3d>(); 
+      for (Vertex boundVert : boundaryVertices) {
+        IPoint3d boundPoint = boundVert.getCoords();
+        boundaryPoints.add(boundPoint);
       }
-     
+      double domainArea = ComputationalGeometry.getPolygonArea(boundaryPoints);
+      
       for (int i = 0; i < gradingInterval.size(); i++) {
         
         // Checking if all the sieves were used
@@ -264,6 +267,12 @@ public class ParticleDataManager extends ModelDataManager {
          */
         Particle inferiorBound = this.createParticle("SphericalParticle", nextSieveSize / 2);
         double inferiorBoundArea = inferiorBound.getArea();
+        
+//        double ratioTolerance = 0.90;
+//        if ((particleFraction * domainArea - remainingArea) / (particleFraction * domainArea) 
+//            >= ratioTolerance * this.particleFraction * domainArea ) {
+//          break;
+//        }
         
         /* While the remaining area is greater than the smaller particle in the grading segment,
          * create new particles
@@ -361,6 +370,8 @@ public class ParticleDataManager extends ModelDataManager {
       // For the summary
       leftArea = remainingArea;
       area = domainArea;
+      
+      
       
       // Three dimensional problem
       // TODO 3D case
@@ -611,17 +622,28 @@ public class ParticleDataManager extends ModelDataManager {
     numberFormat.setMaximumFractionDigits(3);
     numberFormat.setMinimumFractionDigits(3);
     
-    String summary = "\n% **** LIST OF PLACED PARTICLES ****\n";
+    String summary = "\n% ****** LIST OF PLACED PARTICLES ******\n";
 
     summary += "\n% Number of particles: " + this.particleList.size() + "\n";
+    
+    // Place ratio
+    double particleFraction = this.particleFraction;
+    double placeRatio = (particleFraction * area - leftArea) 
+        / (particleFraction * area);
+    
+    summary += "\n% Place ratio: " + placeRatio + "\n";
+    
+    // Take and place duration
+    long time = endTime - startTime;
+    summary += "\n% Take-and-place duration: " + numberFormat.format(time) + "ms \n";
     
     // Preparing the string
     switch (this.particleType) {
     
       case "SphericalParticle":
         summary += "\n% Particle type: 'SphericalParticle' \n";
-        summary += "\n% PARTICLE PROPERTIES <X,Y,R>: \n";
-        summary += "p=[";
+        summary += "\n% ---- PARTICLE PROPERTIES <X,Y,R> ---- \n";
+        summary += "\np=[";
         for (int i = 0; i < this.particleList.size(); i++) {
           Particle p = this.particleList.get(i);
           summary += "\n " + numberFormat.format(p.getPosition().getX()) 
@@ -636,7 +658,7 @@ public class ParticleDataManager extends ModelDataManager {
          * plot the particles in OCTAVE/MATLAB more easily.
          */
         summary += "\n% Particle type: 'IrregularParticle' \n";
-        summary += "\n% PARTICLE VERTICES COORDINATES <X,Y>:";
+        summary += "\n% -- PARTICLE VERTICES COORDINATES <X,Y> -- \n";
         summary += "\np=[";
         String first = "";
         String name = "";
@@ -681,13 +703,6 @@ public class ParticleDataManager extends ModelDataManager {
       default:
         break;
     }
-    
-    double particleFraction = this.particleFraction;
-    double placeRatio = (particleFraction * area - leftArea) 
-        / (particleFraction * area);
-    
-    // Place ratio
-    summary += "\n" + "\n% PLACE RATIO:" + placeRatio;
     
     System.out.println(summary);
        
