@@ -48,16 +48,14 @@ public abstract class RadialFunction {
   public abstract double getRadialFunction(IPoint3d point, IPoint3d center);
   
   /**
-   * Returns the values of the derivatives of this radial function 
-   * at the informed point and center. The values are ordered as 
-   * 
-   * (dr / dx, dr /dy, dr / dz)
+   * Returns the first derivative of the radial function with respect 
+   * to the radius, at the informed point and center.
    * 
    * @param point the point at which the radial function is evaluated
    * @param center the center of this radial function
    * @return the values of the derivatives of this radial function
    */
-  public abstract IVector getDerivedRadialFunctio(IPoint3d point, IPoint3d center);
+  public abstract double getDerivedRadialFunction(IPoint3d point, IPoint3d center);
   
   /**
    * Computes the radius of this radial function.
