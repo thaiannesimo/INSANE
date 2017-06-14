@@ -1,4 +1,44 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package br.ufmg.dees.insane.model.mesostructuremodel.setupper;
+
+import java.util.ArrayList;
+
+import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.mesostructuremodel.particles.IrregularParticle;
+import br.ufmg.dees.insane.model.mesostructuremodel.particles.Particle;
+import br.ufmg.dees.insane.model.mesostructuremodel.particles.SphericalParticle;
+import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 /**
  * The FEM is used to treat the random particle distribution.
@@ -30,9 +70,58 @@ public class FemSetupper implements Setupable {
   }
 
   @Override
-  public void setup() {
-    // TODO Auto-generated method stub
+  public void setup(Model numericalModel, ParticleDataManager dataManager) {
     
-  }
+    // (3) NON-CONFORM MESH 2 (PIXEL/VOXEL APPROACH)    
+
+    for (Element element : numericalModel.getElementsList()) {    
+      ArrayList<ElementNode> elementNodes = element.getIncidence();
+      ArrayList<IPoint3d> elementVertices = new ArrayList<IPoint3d>();
+      
+      for (ElementNode elementNode : elementNodes) {
+        IPoint3d vertice = elementNode.getPoint();
+        elementVertices.add(vertice);
+      }
+      
+      IPoint3d barycentre = ComputationalGeometry.barycentre2(elementVertices).getCoords();
+      
+      /* Check whether the element barycentre is inside a particle or not;
+       * if it is, replace the inputed degeneration by the one related to the particle
+       */
+      for (Particle particle : dataManager.getParticleList()) {
+        boolean isInsideParticle = false;
+        
+        if (particle instanceof SphericalParticle) {
+          isInsideParticle = ComputationalGeometry.isPointInCircle(barycentre, 
+              particle.getPosition(), particle.getCharacteristicDimension());
+        }
+        if (particle instanceof IrregularParticle) {
+          isInsideParticle = ComputationalGeometry.isPointInPolygonByRayCast2(
+              ((IPolygon) particle.getShape()).getPointsList(), barycentre);
+        }
+        
+        if (isInsideParticle) {
+          // Removing the inputed element degeneration
+          element.getDegenerations().remove(0);     
+          
+          /* Getting the particle degeneration name from the 'dataManager'; 
+           * it's the 2nd label from the list 
+           */
+          String partDeg = dataManager.getDegenerationLabels().get(1);
+          
+          // Getting the particle degeneration object from 'numericalModel'   
+          Degeneration deg  = numericalModel.getDegeneration(partDeg);
+          
+          // Replacing the 'first' inputed degeneration by the correct deg. 
+          element.getDegenerations().add(0, deg);
+        
+        } // end if isInsideParticle
+        
+      } // end for each particle
+           
+    } //  end for each element
+  
+  } // end setup()
+  
 
 }
