@@ -1102,9 +1102,12 @@ public final class ComputationalGeometry {
       IPoint3d center2, double radius2, double minDistLimiter) {
     boolean overlap = false;
     double distance = center1.distance(center2);
-    double minRadius = Math.min(radius1, radius2);
-    double maxRadius = Math.max(radius1, radius2);
-    if (distance <= maxRadius + (1 + minDistLimiter) * minRadius) {
+//    double minRadius = Math.min(radius1, radius2);
+//    double maxRadius = Math.max(radius1, radius2);
+//    if (distance <= maxRadius + (1 + minDistLimiter) * minRadius) {
+//      overlap = true;
+//    }
+    if (distance <= radius1 + (1 + minDistLimiter) * radius2) {
       overlap = true;
     }
     return overlap;
@@ -1123,13 +1126,16 @@ public final class ComputationalGeometry {
    */
   public static double[] getAxisAlignedBoundingBox(ArrayList<Vertex> polygon) {
 
-    ArrayList<Vertex> aux = new ArrayList<Vertex>(polygon);
+    // Creating two auxiliary list because sorting methods modify the original object
+    // TODO 'fix' the sorting methods
+    ArrayList<Vertex> auxX = new ArrayList<Vertex>(polygon);
+    ArrayList<Vertex> auxY = new ArrayList<Vertex>(polygon);
     
     // Sort by X
-    ArrayList<Vertex> sortedBoundaryByX = sortBySelectionX(polygon);
+    ArrayList<Vertex> sortedBoundaryByX = sortBySelectionX(auxX);
     
     // Sort by Y
-    ArrayList<Vertex> sortedBoundaryByY = sortBySelectionY(aux);
+    ArrayList<Vertex> sortedBoundaryByY = sortBySelectionY(auxY);
     
     // Min. and max. X coord.
     double minX = sortedBoundaryByX.get(0).getCoords().toVector().getElement(0);
@@ -1147,60 +1153,7 @@ public final class ComputationalGeometry {
     return extremeVertices; 
   }
   
-  /**
-   * Returns true if the given point is inside the boundary of the
-   * given polygon.  
-   * 
-   * <p>(Identical to isPointInPolygon(), but this method receive
-   * a list of Vertex(s), instead of IPoint3d(s)).
-   * 
-   * @author Humberto Monteiro
-   * 
-   * @param point The point to check.
-   * @param vertices The polygon to check.
-   * @return <code>true</code> if the point is inside the boundary, 
-   *         <code>false</code> otherwise. 
-   */
-  public static boolean isPointInPolygon2(IPoint3d point, List<? extends Vertex> vertices) {
-    
-    int verticesNum = vertices.size();
-
-    if (verticesNum < 3) {
-      return false;
-    }
-
-    IPoint3d initialP;
-    IPoint3d finalP;
-    for (int i = 0; i < vertices.size(); i++) {
-      initialP = vertices.get(i).getCoords();
-      if ((i + 1) != vertices.size()) {
-        finalP = vertices.get(i + 1).getCoords();
-      } else {
-        finalP = vertices.get(0).getCoords();
-      }
-      if (isPointOnStraightLine(point, initialP, finalP)) {
-        return false;
-      }
-    }
-
-    double px = point.getX();
-    double py = point.getY();
-    boolean oddNodes = false;
-    double x2 = vertices.get(verticesNum - 1).getCoords().getX();
-    double y2 = vertices.get(verticesNum - 1).getCoords().getY();
-    double x1;
-    double y1;
-    for (int i = 0; i < verticesNum; x2 = x1, y2 = y1, ++i) {
-      x1 = vertices.get(i).getCoords().getX();
-      y1 = vertices.get(i).getCoords().getY();
-      if (((y1 < py) && (y2 >= py)) || (y1 >= py) && (y2 < py)) {
-        if ((py - y1) / (y2 - y1) * (x2 - x1) < (px - x1)) {
-          oddNodes = !oddNodes;
-        }
-      }
-    }
-    return oddNodes;
-  }
+  
   
   /**
    * Tests if the line segment from (initialPoint1) to (finalPoint1) intersects
@@ -1375,6 +1328,32 @@ public final class ComputationalGeometry {
     return (intersectionCount % 2 != 0);    
   }
   
+  public static boolean isPointInPolygonByRayCast2(ArrayList<IPoint3d> polygon, IPoint3d point) {
+    
+    // Shooting a horizontal ray from the given point to +infinity
+    IPoint3d pointInInfinity = new IPoint3d(Double.MAX_VALUE, point.getY());
+    int intersectionCount = 0;
+    
+    // Picking an edge and checking the intersection between the ray and the edge.
+    for (int i = 0; i < polygon.size(); i++) {
+      int nextIndex = i + 1;
+      IPoint3d initialPoint1 = polygon.get(i);
+      IPoint3d finalPoint1 = polygon.get((nextIndex % polygon.size()));
+      
+      if (intersects2(initialPoint1, finalPoint1, point, pointInInfinity)) {
+        intersectionCount++;   
+      }
+    }
+    
+    // System.out.println("Intersections: " + intersectionCount);
+    
+    /* If intersectionCount is even the point is outside the polygon;
+     * if it is odd, the point lies inside the polygon.
+     */
+    return (intersectionCount % 2 != 0);    
+  }
+  
+  
   /**
    * Checks whether a given point is inside a circle or not.
    * 
@@ -1407,7 +1386,7 @@ public final class ComputationalGeometry {
    * 
    * @author Humberto Monteiro
    * 
-   * @param polygon A list containing the vertices of a polygon. 
+   * @param polygon An ordered list containing the vertices of a polygon. 
    * @return The area of this polygon.
    * @see IPolygon
    */
@@ -1415,15 +1394,11 @@ public final class ComputationalGeometry {
     int numPoints = polygon.size();
     double cumulativeArea = 0.0;
     for (int i = 0; i < numPoints; i++) {
-      if ((i + 1) > numPoints) {
-        cumulativeArea += polygon.get(numPoints).getX() * polygon.get(0).getY() 
-            - polygon.get(0).getX() * polygon.get(numPoints).getY();
-        
-      } else {
-        cumulativeArea += polygon.get(i).getX() * polygon.get(i + 1).getY() 
-            - polygon.get(i + 1).getX() * polygon.get(i).getY();
-      }    
+      int nextIndex = i + 1;
+      cumulativeArea += polygon.get(i).getX() * polygon.get(nextIndex % numPoints).getY() 
+          - polygon.get(nextIndex % numPoints).getX() * polygon.get(i).getY();
     }
+    
     double area = Math.abs(cumulativeArea) / 2.0;
     
     return area;
@@ -1700,6 +1675,8 @@ public final class ComputationalGeometry {
   /**
    * Returns the closest point to inputPoint on the segment 
    * linePoint1-to-linePoint2. 2D only (XY).
+   * 
+   * ADAPTED FROM:
    * 
    * @author Humberto Monteiro
    *  
