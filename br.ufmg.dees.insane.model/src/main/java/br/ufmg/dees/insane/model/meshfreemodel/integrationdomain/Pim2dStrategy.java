@@ -83,8 +83,8 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
     //Generation of the background integration domains based on the triangular faces
     this.generateBackgroundDomains();
     
-    //Generation of the boundary domains
-    this.generateBoundaryDomains();
+    //Generation of the boundary domains (SERVONO ????)//TODO
+//    this.generateBoundaryDomains();
   }
 
   /**
@@ -243,58 +243,58 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
     } //End of the cycle over the faces
   }
   
-  private void generateBoundaryDomains() {
-    
-    //Counter for the domain label
-    int labelIndex = 1;
-    
-    //The list of boundary edges
-    ExtractBoundaryEdges exBoundary = new ExtractBoundaryEdges(this.getDomainDataStructure());
-    
-    //List iterator for the boundary edges
-    ListIterator<Edge> edges = exBoundary.getBoundaryEdges().listIterator();
-    Edge edge;
-    
-    while (edges.hasNext()) {
-      
-      edge = edges.next();
-      
-      //The face of this edge
-      Face face;
-      HalfEdge rhed = edge.getRightHalfEdge();
-      HalfEdge lhed = edge.getLeftHalfEdge();
-      if (rhed.getLoop().getFace() != null) {
-        face = rhed.getLoop().getFace();
-      } else {
-        face = lhed.getLoop().getFace();
-      }
-      
-      //Instance of the boundary integration domain
-      IntegrationDomain intDom = new IntegrationDomain("BD-" + Integer.toString(labelIndex));
-      
-      //Instance of the linear integration cell
-      IntegrationCell intCell = new UnidimensionalIntCell();
-      
-      //Setting the parameters of the cell
-      //TODO //See which analysis model should be associated to the linear cell
-      intCell.setAnalysisModel((AnalysisModel) face.getValues().get(MeshfreeModel.ANALYSIS_MODEL));
-      intCell.setConstitutiveModel((ConstitutiveModel) face.getValues().get(MeshfreeModel.CONSTITUTIVE_MODEL));
-      intCell.setMaterial((Material) face.getValues().get(MeshfreeModel.MATERIAL));
-      
-      //Adding the vertices
-      intCell.addVertex(edge.getVStart().getCoords());
-      intCell.addVertex(edge.getVEnd().getCoords());
-      
-      //Adding the integration cell to the integration domain
-      intDom.addIntegrationCell(intCell);
-      
-      //Setting the integration order
-      intDom.setIntegrationOrder(this.getBoundaryInterationOrder());
-      
-      //Adding the domain to the list in the model
-      this.getModel().addBoundaryIntegrationDomain(intDom);
-      
-    } //End of the loop on the edges
-  }
+//  private void generateBoundaryDomains() {
+//    
+//    //Counter for the domain label
+//    int labelIndex = 1;
+//    
+//    //The list of boundary edges
+//    ExtractBoundaryEdges exBoundary = new ExtractBoundaryEdges(this.getDomainDataStructure());
+//    
+//    //List iterator for the boundary edges
+//    ListIterator<Edge> edges = exBoundary.getBoundaryEdges().listIterator();
+//    Edge edge;
+//    
+//    while (edges.hasNext()) {
+//      
+//      edge = edges.next();
+//      
+//      //The face of this edge
+//      Face face;
+//      HalfEdge rhed = edge.getRightHalfEdge();
+//      HalfEdge lhed = edge.getLeftHalfEdge();
+//      if (rhed.getLoop().getFace() != null) {
+//        face = rhed.getLoop().getFace();
+//      } else {
+//        face = lhed.getLoop().getFace();
+//      }
+//      
+//      //Instance of the boundary integration domain
+//      IntegrationDomain intDom = new IntegrationDomain("BD-" + Integer.toString(labelIndex));
+//      
+//      //Instance of the linear integration cell
+//      IntegrationCell intCell = new UnidimensionalIntCell();
+//      
+//      //Setting the parameters of the cell
+//      //TODO //See which analysis model should be associated to the linear cell
+//      intCell.setAnalysisModel((AnalysisModel) face.getValues().get(MeshfreeModel.ANALYSIS_MODEL));
+//      intCell.setConstitutiveModel((ConstitutiveModel) face.getValues().get(MeshfreeModel.CONSTITUTIVE_MODEL));
+//      intCell.setMaterial((Material) face.getValues().get(MeshfreeModel.MATERIAL));
+//      
+//      //Adding the vertices
+//      intCell.addVertex(edge.getVStart().getCoords());
+//      intCell.addVertex(edge.getVEnd().getCoords());
+//      
+//      //Adding the integration cell to the integration domain
+//      intDom.addIntegrationCell(intCell);
+//      
+//      //Setting the integration order
+//      intDom.setIntegrationOrder(this.getBoundaryInterationOrder());
+//      
+//      //Adding the domain to the list in the model
+//      this.getModel().addBoundaryIntegrationDomain(intDom);
+//      
+//    } //End of the loop on the edges
+//  }
 
 }
