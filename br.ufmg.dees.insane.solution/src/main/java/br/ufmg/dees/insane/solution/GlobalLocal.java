@@ -364,6 +364,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
           sel.setBVector(new IVector(localAssembler.getSizeOfXu()));
           IVector v = localAssembler.getNp();
+          System.out.println("globalocal: Np" + v);
           sel.addToBVector(v);
           sel.addToBVector(localAssembler.getEp());
           sel.addToBVector(this.getLocalCupXp());
@@ -487,6 +488,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           ((FemAssembler) globalAssembler).addRestraints(restraintCombination);
         }
         IVector v = globalAssembler.getNp();
+        System.out.println("globalocal: Np" + v);
+        
         sel.addToBVector(v);
         sel.addToBVector(globalAssembler.getEp());
         sel.addToBVector(this.getCupXp());

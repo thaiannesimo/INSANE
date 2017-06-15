@@ -93,8 +93,8 @@ public class HpCloudParametric extends SolidMech {
     IMatrix cellStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
     ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
     AnalysisModel analysisModel = e.getAnalysisModel();
-    Shape shape = e.getShape(); // Funes de forma do FEM
-    // MfreeShape mfShape = e.getMfreeShape();
+    Shape shape = e.getShape(); // Fem Shape Functions
+
     IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
 
     ArrayList<MfreeNode> sd = e.getSupportDomain();
@@ -123,11 +123,13 @@ public class HpCloudParametric extends SolidMech {
       IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 
-      ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues()
-          .get(Degeneration.SUPPORT_DOMAIN);
+      ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
       couplingElement = (Element) degeneration.getMeshFreeValues().get(Degeneration.COUPLING_ELEMENT);
+      
+     //i think the enriched shapefunctions are stored at the Degeneration.Shape_Functions
       IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
-
+     // System.out.println();
+      
       IMatrix phi = new IMatrix(cartesianNodalCoordsMatrix.getNumCol(), aux.getNumCol()); // 11/01/2015
 
       // aux.getRow(0, phi);

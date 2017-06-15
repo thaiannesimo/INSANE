@@ -94,6 +94,8 @@ public class GFemParametric extends SolidMech {
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 		while (le.hasNext()) {
 			Element aux = le.next();
+			
+			if(aux instanceof GFemElement){
 			ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
 			AnalysisModel analysisModel = aux.getAnalysisModel();
 			EnrichedShape shape = (EnrichedShape) aux.getShape();
@@ -106,13 +108,13 @@ public class GFemParametric extends SolidMech {
 				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, aux);
 				IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 				IMatrix matrixB;
-				if(aux instanceof GFemElement){
+		//		if(aux instanceof GFemElement){
 				  IMatrix shapeFunction = shape.getShapeFunction(naturalCoords, aux);
 				  matrixB = ((GFemAnalysisModel) analysisModel).getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-				}else{
-				  IVector shapeFunction = new IVector(1);
-				  matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-				}
+	//			}else{
+		//		  IVector shapeFunction = new IVector(1);
+		//		  matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+		//		}
 				matrixB = degeneration.internalVariableOperatorModifier(matrixB);
 				IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
 				IMatrix matrixC = degeneration.mountC();
@@ -130,7 +132,13 @@ public class GFemParametric extends SolidMech {
 				matrixT.mul(stiffnessMatrix);
 				finalStiffnessMatrix.add(matrixT);
 			}
+		}else{
+		  finalStiffnessMatrix = aux.getC();
 		}
+		}
+			
+		System.out.println("gfemparametric - getC - stiff matrix (0;0) " + finalStiffnessMatrix.getElement(0, 0));
+			
 		return (finalStiffnessMatrix);
 	}
 

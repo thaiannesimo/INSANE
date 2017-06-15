@@ -359,7 +359,7 @@ public class GFemAssembler extends FemAssembler {
         }
       }
       // Adding concentrated "restraints" related with penalty method
-      double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
+      double penaltyFactor = this.getModel().getPenaltyParameter(); // taking penalty factor from model
       if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE_RESTRAINT)) {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
           if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
