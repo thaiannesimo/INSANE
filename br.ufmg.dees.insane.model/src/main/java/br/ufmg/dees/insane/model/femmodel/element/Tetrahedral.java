@@ -104,7 +104,7 @@ public class Tetrahedral extends ParametricElement {
 
   @Override
   public double getElmCoefficient() {
-    return (0.16666666666666667);
+    return ((double) 1.0 / (double) 6.0);
   }
 
   @Override

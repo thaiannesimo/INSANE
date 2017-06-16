@@ -1,11 +1,44 @@
+/**
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package br.ufmg.dees.insane.model.gfemmodel.discontinuity;
 
 import CGAL.Kernel.Point_3;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchEnrichment3D;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.SignEnrichment3D;
+import br.ufmg.dees.insane.util.geometry.INaturalCoords;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
@@ -20,7 +53,7 @@ import java.util.Vector;
  * @since April, 2017
  * @see http://journals.ub.uni-heidelberg.de/index.php/emcl-pp/article/view/17635
  * @see http://nbn-resolving.de/urn:nbn:de:bsz:16-emclpp-176351
- *
+ * @see Insane GitLab GFEM_3D branch
  */
 public class SurfaceDiscontinuityByGfem {
 
@@ -36,6 +69,12 @@ public class SurfaceDiscontinuityByGfem {
   /** The tool box for geometric handling between solid 3D mesh and surface discontinuity. */
   private DiscontinuityGeometryHandler3D geometryHandler;
   
+  /** The sign enrichment. */
+  private SignEnrichment3D signEnrichment = new SignEnrichment3D();
+  
+  /** The branch enrichment. */
+  private BranchEnrichment3D branchEnrichment = new BranchEnrichment3D();
+  
   /** The FEM Model. */
   private Model model;
 
@@ -45,8 +84,11 @@ public class SurfaceDiscontinuityByGfem {
   /** List of elements that interact with this discontinuity. */
   private ArrayList<Element> elemDiscontinuity = new ArrayList<Element>();
 
-  /** List of enriched nodes to represent this discontinuity. */
-  private ArrayList<Node> enrichedNodes = new ArrayList<Node>();
+  /** List of sign function enriched nodes to represent this discontinuity. */
+  private ArrayList<Node> signFunctionEnrichedNodes = new ArrayList<Node>();
+  
+  /** List of branch function enriched nodes to represent this discontinuity. */
+  private ArrayList<Node> branchFunctionEnrichedNodes = new ArrayList<Node>();
   
   /** Number of integration points to be applied over solid integral computations. */
   private int numberOfIntegrationPoints;
@@ -73,6 +115,8 @@ public class SurfaceDiscontinuityByGfem {
     this.numberOfIntegrationPoints = numIntPoint;
     this.geometryHandler = new DiscontinuityGeometryHandler3D();
     this.geometryHandler.init(this.solid, this.surface);
+    this.signEnrichment.setDiscontinuity(this);
+    this.branchEnrichment.setDiscontinuity(this);
     this.buildCrack();
   }
   
@@ -114,8 +158,32 @@ public class SurfaceDiscontinuityByGfem {
       Element currentTetrahedron = this.elements.get(solidTetrahedronId);
       this.initiateElement(currentTetrahedron, solidTetrahedronId, connect, neighboursOfFaces, pointsInCurrentTetrahedron, pointIsAbove, 
           signEnrichedVertexIds, branchEnrichedVertexIds, tetrahedronConnectTriangle, triangleInFaceId, triangleAbove);
+      this.addNewIntegrationPointsToElement(currentTetrahedron);
     }
     this.enrichingNodes();
+    ListIterator<Element> elms = this.elements.listIterator();
+    while (elms.hasNext()) {
+      Element elm = elms.next();
+      ListIterator<ElementNode> nodes = elm.getIncidence().listIterator();
+      Vector<Boolean> elementEnrichmentEquations = new Vector<Boolean>();
+      while (nodes.hasNext()) {
+        Node node = nodes.next().getNode();
+        StringPointValues dofLabels = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
+        int numberOfStdDofs = 3;
+        ListIterator<String> lbls = dofLabels.getStringPointValue().listIterator();
+        int counter = 0;
+        while (lbls.hasNext()) {
+          if (counter < numberOfStdDofs) {
+            elementEnrichmentEquations.addElement(false);
+            counter++;
+          } else {
+            elementEnrichmentEquations.addElement(true);
+          }
+          lbls.next();
+        }
+      }
+      elm.getElementValues().put("ENRICHMENT_EQUATIONS", elementEnrichmentEquations);
+    }
     this.update();
   }
   
@@ -419,7 +487,7 @@ public class SurfaceDiscontinuityByGfem {
     mTetrahedronIsSeparatedAndPartiallySeparated[0] = mTetrahedronIsSeparated;
     mTetrahedronIsSeparatedAndPartiallySeparated[1] = mTetrahedronIsPartiallySeparated;
     return mTetrahedronIsSeparatedAndPartiallySeparated;
-  }
+  } 
   
   private void getGaussIntegrationPoints(Vector<IMatrix> integrationPoints, Vector<Double> integrationWeights) {
     int numberOfIntegrationPointsTet = 1;
@@ -441,7 +509,7 @@ public class SurfaceDiscontinuityByGfem {
         intPoints[0] = 0.25;
         intPoints[1] = 0.25;
         intPoints[2] = 0.25;
-        intWeights[0] = (double) 1.0 / (double) 6.0;
+        intWeights[0] = (double) 1.0;
         break;
       case 4:
         intPoints[0] = alpha1;
@@ -653,7 +721,7 @@ public class SurfaceDiscontinuityByGfem {
           currentTetrahedronPoint.setElement(i, 0, currentCoords.getElement(i, 0) 
               + CoordsReferenceCube.getElement(tetrahedronConnectOfCube8[tetrahedronNumberInCube][j], i) / (double)(int)elm.getElementValues("mNumberOfSegments"));
         }
-        coordsCurrentTetrahedronInCube.add(currentTetrahedronPoint);
+        coordsCurrentTetrahedronInCube.add(currentTetrahedronPoint); 
       }
       for (int integrationPointNumberTet = 0; integrationPointNumberTet < numberOfIntegrationPointsTet; integrationPointNumberTet++) {
         currentGaussIntegrationPoint = ((Vector<IMatrix>)elm.getElementValues("mGaussIntPoints")).get(integrationPointNumberTet);
@@ -694,6 +762,7 @@ public class SurfaceDiscontinuityByGfem {
   /**
    * Enriching the nodes to represent this surface discontinuity through GFEM.
    */
+  @SuppressWarnings("unchecked")
   private void enrichingNodes() {
     
     ArrayList<Node> nodesToBeEnrichedWithSignFunction = new ArrayList<Node>();
@@ -722,23 +791,23 @@ public class SurfaceDiscontinuityByGfem {
     }
     
     ArrayList<String> dofLabels = elements.get(0).getAnalysisModel().getDOFLabels().getPointValue();
+    ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
     
     for (int i = 0; i < nodesToBeEnrichedWithSignFunction.size(); i++) {
       // Assigns enrichment.
-      /*if (nodesToBeEnriched.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
-        ((ArrayList<EnrichmentType>) nodesToBeEnriched.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE))
-            .add(enrichment);
+      if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+        ((ArrayList<EnrichmentType>) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE))
+            .add(signEnrichment);
       } else {
-        ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
-        enrich.add(enrichment);
-        nodesToBeEnriched.get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrich);
-      }*/
+        enrich.add(signEnrichment);
+        nodesToBeEnrichedWithSignFunction.get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrich);
+      }
 
-      // Includes DOFLabels relating to enrichment.
+      // Includes DOFLabels relating to sign function enrichment.
       if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
         for (int j = 0; j < dofLabels.size(); j++) {
           ((StringPointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.DOF_LABELS))
-              .addPointValue("SurfaceDiscontinuityByGFEM" + "-" + label + "-" + dofLabels.get(j));
+              .addPointValue("SignFunction" + "-" + label + "-" + dofLabels.get(j));
         }
       } else {
         StringPointValues spvDofLabels = new StringPointValues();
@@ -746,7 +815,7 @@ public class SurfaceDiscontinuityByGfem {
           spvDofLabels.addPointValue(dofLabels.get(j));
         }
         for (int j = 0; j < dofLabels.size(); j++) {
-          spvDofLabels.addPointValue("SurfaceDiscontinuityByGFEM" + "-" + label + "-" + dofLabels.get(j));
+          spvDofLabels.addPointValue("SignFunction" + "-" + label + "-" + dofLabels.get(j));
         }
         nodesToBeEnrichedWithSignFunction.get(i).setNodeValues(Node.DOF_LABELS, spvDofLabels);
       }
@@ -754,11 +823,10 @@ public class SurfaceDiscontinuityByGfem {
       // Includes restraint relating to enrichment.
       if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
         for (int j = 0; j < dofLabels.size(); j++) {
-          // ((BooleanPointValues)
-          // nodesToBeEnriched.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
-          ((BooleanPointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.RESTRAINTS))
+          ((BooleanPointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+          /*((BooleanPointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.RESTRAINTS))
               .addPointValue(((BooleanPointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.RESTRAINTS))
-                  .getBooleanPointValue(j));
+                  .getBooleanPointValue(j));*/
         }
       }
 
@@ -858,14 +926,162 @@ public class SurfaceDiscontinuityByGfem {
         }
       }
     }
+    
+    for (int i = 0; i < nodesToBeEnrichedWithBranchFunction.size(); i++) {
+      // Assigns enrichment.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+        ((ArrayList<EnrichmentType>) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE))
+            .add(branchEnrichment);
+      } else {
+        enrich.add(branchEnrichment);
+        nodesToBeEnrichedWithBranchFunction.get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrich);
+      }
+
+      // Includes DOFLabels relating to branch function enrichment.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((StringPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DOF_LABELS))
+              .addPointValue("SignFunction" + "-" + label + "-" + dofLabels.get(j));
+        }
+      } else {
+        StringPointValues spvDofLabels = new StringPointValues();
+        for (int j = 0; j < dofLabels.size(); j++) {
+          spvDofLabels.addPointValue(dofLabels.get(j));
+        }
+        for (int j = 0; j < dofLabels.size(); j++) {
+          spvDofLabels.addPointValue("SignFunction" + "-" + label + "-" + dofLabels.get(j));
+        }
+        nodesToBeEnrichedWithBranchFunction.get(i).setNodeValues(Node.DOF_LABELS, spvDofLabels);
+      }
+
+      // Includes restraint relating to enrichment.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((BooleanPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+          /*((BooleanPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.RESTRAINTS))
+              .addPointValue(((BooleanPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.RESTRAINTS))
+                  .getBooleanPointValue(j));*/
+        }
+      }
+
+      // Includes mass relating to enrichment, if the node requires this
+      // information.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_A)).addPointValue(0.0);
+        }
+      }
+
+      // Includes damping relating to enrichment, if the node requires this
+      // information.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_B)).addPointValue(0.0);
+        }
+      }
+
+      // Includes spring relating to enrichment, if the node requires this
+      // information.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
+        }
+      }
+
+      // Includes pre state variable relating to enrichment, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE))
+              .addPointValue(0.0);
+        }
+      }
+
+      // Includes element pre state variable relating to enrichment, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE))
+              .addPointValue(0.0);
+        }
+      }
+
+      // Includes pre derivede state variable relating to enrichment, if the
+      // node requires this information.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE))
+              .addPointValue(0.0);
+        }
+      }
+
+      // Includes state variable relating to enrichment, if the node requires
+      // this information.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+        }
+      }
+
+      // Includes derived state variable relating to enrichment, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE))
+              .addPointValue(0.0);
+        }
+      }
+
+      // Includes second derived state variable relating to enrichment, if the
+      // node requires this information.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE))
+              .addPointValue(0.0);
+        }
+      }
+
+      // Includes unknown dual variable relating to enrichment, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE))
+              .addPointValue(0.0);
+        }
+      }
+
+      // Includes nodal loads relating to enrichment, if the node requires this
+      // information.
+      for (int j = 0; j < model.getLoadingList().size(); j++) {
+        if (model.getLoadingList().get(j).getNodalValues().containsKey(nodesToBeEnrichedWithBranchFunction.get(i))) {
+          for (int k = 0; k < dofLabels.size(); k++) {
+            model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithBranchFunction.get(i)).addPointValue(0.0);
+          }
+        }
+      }
+    }
 
     // Stores the nodes that were enriched with sign function.
-    enrichedNodes.addAll(nodesToBeEnrichedWithSignFunction);
+    signFunctionEnrichedNodes.addAll(nodesToBeEnrichedWithSignFunction);
 
-    // Print the enriched nodes due to this discontinuity.
-    System.out.println("\nEnriched nodes due to the discontinuity: " + label + ": \n");
-    for (int i = 0; i < enrichedNodes.size(); i++) {
-      System.out.println(enrichedNodes.get(i).getLabel());
+    if (!signFunctionEnrichedNodes.isEmpty()) {
+      // Print the enriched nodes due to this discontinuity.
+      System.out.println("\nSign Function Enriched nodes due to the surface discontinuity: " + label + ": \n");
+      for (int i = 0; i < signFunctionEnrichedNodes.size(); i++) {
+        System.out.println(signFunctionEnrichedNodes.get(i).getLabel());
+      }
+    }
+    
+    
+    // Stores the nodes that were enriched with branch function.
+    branchFunctionEnrichedNodes.addAll(nodesToBeEnrichedWithBranchFunction);
+    
+    if (!branchFunctionEnrichedNodes.isEmpty()) {
+      // Print the enriched nodes due to this discontinuity.
+      System.out.println("\nBranch Function Enriched nodes due to the surface discontinuity: " + label + ": \n");
+      for (int i = 0; i < branchFunctionEnrichedNodes.size(); i++) {
+        System.out.println(branchFunctionEnrichedNodes.get(i).getLabel());
+      }
     }
   }
   
@@ -882,6 +1098,60 @@ public class SurfaceDiscontinuityByGfem {
     }
     // this.geometryHandler.init(this.solid, this.surface);
     // this.buildCrack();
+    
+  }
+  
+  /**
+   * Adds new integration point to an Insane element due to surface discontinuity.
+   * @param elm The Insane Element
+   */
+  @SuppressWarnings("unchecked")
+  public void addNewIntegrationPointsToElement(Element elm) {
+    Material mat = elm.getParametricElm().getDegenerations().get(0).getMaterial();
+    elm.getParametricElm().getDegenerations().clear();
+    int numberOfDgns = ((Vector<IMatrix>)elm.getElementValues("mGlobalIntegrationPoints")).size();
+    int k = 1;
+    for (int i = 0; i < numberOfDgns; i++) {
+      Vector<IMatrix> localIntPoints = ((Vector<IMatrix>)elm.getElementValues("mLocalIntegrationPoints"));
+      double csi1 = localIntPoints.get(i).getElement(0, 0);
+      double csi2 = localIntPoints.get(i).getElement(1, 0);
+      double csi3 = localIntPoints.get(i).getElement(2, 0);
+      INaturalCoords nc = new INaturalCoords();
+      nc.setCsi1(csi1);
+      nc.setCsi2(csi2);
+      nc.setCsi3(csi3);
+      nc.setCsi4((1.0 - csi1 - csi2 - csi3));
+      /*nc.setCsi1((1.0 - csi1 - csi2 - csi3));
+      nc.setCsi2(csi1);
+      nc.setCsi3(csi2);
+      nc.setCsi4(csi3);*/
+      Representation representation = new Representation();
+      representation.setNaturalcoords(nc);
+      representation.setWeight(((Vector<Double>)elm.getElementValues("mIntegrationWeights")).get(i));
+      representation.setAnalysisModel(elm.getAnalysisModel());
+      representation.setCm(elm.getConstitutiveModel());
+      double x = ((Vector<IMatrix>)elm.getElementValues("mGlobalIntegrationPoints")).get(i).getElement(0, 0);
+      double y = ((Vector<IMatrix>)elm.getElementValues("mGlobalIntegrationPoints")).get(i).getElement(1, 0);
+      double z = ((Vector<IMatrix>)elm.getElementValues("mGlobalIntegrationPoints")).get(i).getElement(2, 0);
+      representation.setCartesianCoords(new IPoint3d(x, y, z));
+      PrescribedDegeneration newDgn = new PrescribedDegeneration();
+      newDgn.setRepresentation(representation);
+      newDgn.setLabel("IP-" + k);
+      newDgn.setMaterial(mat);
+      elm.getParametricElm().getDegenerations().add(newDgn);
+      k++;
+    }
+  }
+
+  public DiscontinuityGeometryHandler3D getGeometryHandler() {
+    return geometryHandler;
+  }
+  
+  /**
+   * @return the label
+   */
+  public String getLabel() {
+    return label;
   }
   
 }

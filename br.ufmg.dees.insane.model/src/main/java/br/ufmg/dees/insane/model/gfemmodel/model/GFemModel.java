@@ -133,7 +133,7 @@ public class GFemModel extends FemModel {
       this.evaluateCracksPropagation();
       if (!onlyOneCrack) {
         this.evaluateCracksNucleation();
-      } else if (this.discontinuities.size() == 0) {
+      } else if (this.discontinuities.size() == 0 && this.discontinuities2.size() == 0) {
         this.evaluateCracksNucleation();
       }
     }
@@ -396,6 +396,9 @@ public class GFemModel extends FemModel {
   private void evaluateCracksPropagation() {
     for (int i = 0; i < discontinuities.size(); i++) {
       discontinuities.get(i).update();
+    }
+    for (int j = 0; j < discontinuities2.size(); j++) {
+      discontinuities2.get(j).update();
     }
   }
 

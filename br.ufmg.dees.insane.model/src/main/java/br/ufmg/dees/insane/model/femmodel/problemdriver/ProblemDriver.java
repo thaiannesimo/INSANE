@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GxFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametric;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametricScni;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudPhysicallyNonLinear;
@@ -494,6 +495,9 @@ public abstract class ProblemDriver implements Serializable {
     }
     if (s.equals("GFemPhysicallyNonLinear")) {
       return new GFemPhysicallyNonLinear();
+    }
+    if (s.equals("GxFemPhysicallyNonLinear")) {
+      return new GxFemPhysicallyNonLinear();
     }
     if (s.equals("ReissnerMindlinThinPlate")) {
       return new ReissnerMindlinThinPlate();

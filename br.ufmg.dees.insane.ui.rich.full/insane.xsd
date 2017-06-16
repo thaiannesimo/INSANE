@@ -1330,6 +1330,7 @@
         <xs:element maxOccurs="unbounded" minOccurs="0"
           ref="PathPoint" />
 	<xs:element maxOccurs="1" minOccurs="0" ref="SolidFileName" />
+	<xs:element maxOccurs="1" minOccurs="0" ref="NumberOfIntegrationPoints" />
 	<xs:element maxOccurs="1" minOccurs="0" ref="SurfaceDiscontinuityFileName" />
       </xs:sequence>
       <xs:attribute name="class" type="xs:NCName" use="required" />
@@ -1341,6 +1342,7 @@
   <xs:element name="SecondPoint" type="xs:string" />
   <xs:element name="PathPoint" type="xs:string" />
   <xs:element name="SolidFileName" type="xs:string" />
+  <xs:element name="NumberOfIntegrationPoints" type="xs:string" />
   <xs:element name="SurfaceDiscontinuityFileName" type="xs:string" />
 
   <!-- ************************************************************************************************************************** -->

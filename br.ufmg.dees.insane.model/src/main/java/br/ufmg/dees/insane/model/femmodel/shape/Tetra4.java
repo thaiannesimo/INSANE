@@ -109,20 +109,20 @@ public class Tetra4 extends NcsTetrahedral implements Serializable {
     IMatrix natCoords = new IMatrix(3, 4);
 
     // coordenadas naturais de xi
-    natCoords.setElement(0, 0, 1);
-    natCoords.setElement(0, 1, 0);
+    natCoords.setElement(0, 0, 0);
+    natCoords.setElement(0, 1, 1);
     natCoords.setElement(0, 2, 0);
     natCoords.setElement(0, 3, 0);
     // coordenadas naturais de eta
     natCoords.setElement(1, 0, 0);
-    natCoords.setElement(1, 1, 1);
-    natCoords.setElement(1, 2, 0);
+    natCoords.setElement(1, 1, 0);
+    natCoords.setElement(1, 2, 1);
     natCoords.setElement(1, 3, 0);
     // coordenadas naturais de zeta
     natCoords.setElement(2, 0, 0);
     natCoords.setElement(2, 1, 0);
-    natCoords.setElement(2, 2, 1);
-    natCoords.setElement(2, 3, 0);
+    natCoords.setElement(2, 2, 0);
+    natCoords.setElement(2, 3, 1);
 
     return natCoords;
   }

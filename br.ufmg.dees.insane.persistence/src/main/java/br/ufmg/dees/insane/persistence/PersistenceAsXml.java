@@ -229,6 +229,7 @@ import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GxFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudHexahedralCell;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudMfreeCell;
@@ -5093,7 +5094,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               // end a Read "<IntegrationPointType>"
             }
 
-            if (this.getModel().getProblemDriver() instanceof GFemParametric || this.getModel().getProblemDriver() instanceof GFemPhysicallyNonLinear) {
+            if (this.getModel().getProblemDriver() instanceof GFemParametric || this.getModel().getProblemDriver() instanceof GFemPhysicallyNonLinear
+                || this.getModel().getProblemDriver() instanceof GxFemPhysicallyNonLinear) {
               Element oldElm = elm;
               elm = new GFemElement();
               elm.setParametricElm(oldElm);
@@ -7715,7 +7717,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     fillFileFromElementsOutputData();
 
     if (model instanceof GFemModel) {
-      if (((GFemModel) model).getDiscontinuities().size() != 0) {
+      if (((GFemModel) model).getDiscontinuities().size() != 0 || ((GFemModel) model).getDiscontinuities2().size() != 0) {
         fillFileFromDiscontinuitiesByGfemOutputData();
       }
       if (((GFemModel) model).isWithCrackPropagation()) {
@@ -10359,6 +10361,26 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           }
 
         } // End of creating elements "Discontinuity"
+      } else if (DiscontinuityType.equals("SurfaceDiscontinuityByGFEM")) {
+        // All the objects which will be serializes are referenced here
+        SurfaceDiscontinuityByGfem discontinuity;
+
+        // ***DISCONTINUITIES TREE***
+
+        // Creating element "DiscontinuityList"
+        OMElement elmDiscontinuityList = fac.createOMElement("DiscontinuityList", "http://www.dees.ufmg.br", null);
+        elmModel.addChild(elmDiscontinuityList);
+
+        // Creating DOM elements "Discontinuity"
+        ListIterator<SurfaceDiscontinuityByGfem> discontinuities = ((GFemModel) model).getDiscontinuities2().listIterator();
+        while (discontinuities.hasNext()) {
+          discontinuity = discontinuities.next();
+          // Creating element "Discontinuity"
+          OMElement elmDiscontinuity = fac.createOMElement("Discontinuity", "http://www.dees.ufmg.br", null);
+          elmDiscontinuity.addAttribute("class", "" + discontinuity.getClass().getSimpleName(), null);
+          elmDiscontinuity.addAttribute("label", "" + discontinuity.getLabel(), null);
+          elmDiscontinuityList.addChild(elmDiscontinuity);
+        } // End of creating elements "Discontinuity"
       }
 
       docOutput = root;
@@ -10502,6 +10524,27 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               elmDiscontinuity.addChild(elmPathPoint);
             }
           }
+
+        } // End of creating elements "Discontinuity"
+      } else if (DiscontinuityType.equals("SurfaceDiscontinuityByGfem")) {
+        // All the objects which will be serializes are referenced here
+        SurfaceDiscontinuityByGfem discontinuity;
+
+        // ***DISCONTINUITIES TREE***
+
+        // Creating element "DiscontinuityList"
+        OMElement elmDiscontinuityList = fac.createOMElement("DiscontinuityList", "http://www.dees.ufmg.br", null);
+        elmModel.addChild(elmDiscontinuityList);
+
+        // Creating DOM elements "Discontinuity"
+        ListIterator<SurfaceDiscontinuityByGfem> discontinuities = ((GFemModel) model).getDiscontinuities2().listIterator();
+        while (discontinuities.hasNext()) {
+          discontinuity = discontinuities.next();
+          // Creating element "Discontinuity"
+          OMElement elmDiscontinuity = fac.createOMElement("Discontinuity", "http://www.dees.ufmg.br", null);
+          elmDiscontinuity.addAttribute("class", "" + discontinuity.getClass().getSimpleName(), null);
+          elmDiscontinuity.addAttribute("label", "" + discontinuity.getLabel(), null);
+          elmDiscontinuityList.addChild(elmDiscontinuity);
 
         } // End of creating elements "Discontinuity"
       }

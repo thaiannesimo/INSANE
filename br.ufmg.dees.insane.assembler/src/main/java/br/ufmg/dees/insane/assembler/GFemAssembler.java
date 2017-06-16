@@ -47,6 +47,7 @@ import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.values.PointValue;
 import br.ufmg.dees.insane.util.values.ValueCase;
@@ -414,6 +415,28 @@ public class GFemAssembler extends FemAssembler {
         }
       }
     }
+    /*while (elements.hasNext()) {
+      Element element = elements.next();
+      IVector e = element.getE();
+      ListIterator<ElementNode> nodes = element.getIncidence().listIterator();
+      int i = 0;
+      int j = 0;
+      int k = 0;
+      while (nodes.hasNext()) {
+        ElementNode elmNode = nodes.next();
+        Node node  = elmNode.getNode();
+        k = elmNode.getNumberOfOnlyFemDOFs();
+        ListIterator<Integer> nodeEquations = node.getNodeValues("EQUATIONS").getIntPointValue().listIterator();
+        while (nodeEquations.hasNext()) {
+          int nodeEquation = nodeEquations.next();
+          if (nodeEquation > 0) {
+            efv.setElement(nodeEquation - 1, efv.getElement(nodeEquation - 1) + e.getElement(i + j));
+            i++;
+          }
+        }
+        j = j + k;
+      }
+    }*/
     // Adding forces related with penalty method
     double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
     if (penaltyFactor != 0) {
