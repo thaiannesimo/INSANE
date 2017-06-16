@@ -81,6 +81,7 @@ import br.ufmg.dees.insane.continuouspointmodel.MicroplanePointOzbolt;
 import br.ufmg.dees.insane.continuouspointmodel.ReissnerMindlinPlaneShellPoint;
 import br.ufmg.dees.insane.continuouspointmodel.ReissnerMindlinPlatePoint;
 import br.ufmg.dees.insane.continuouspointmodel.TimoPoint;
+import br.ufmg.dees.insane.continuouspointmodel.TimoPoint2D;
 import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.Voronoi;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
@@ -203,7 +204,7 @@ import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
-import br.ufmg.dees.insane.model.femmodel.element.CoRotationalBar;
+import br.ufmg.dees.insane.model.femmodel.element.CoRotBar;
 import br.ufmg.dees.insane.model.femmodel.element.CompositeElement;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.FrameElement;
@@ -4789,6 +4790,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                       cpm = new TimoPoint();
                       model.add(cpm);
                     }
+                  } else if (text.equals("TimoPoint2D")) {
+                    if (model.getContinuousPointModel(text) == null) {
+                      cpm = new TimoPoint2D();
+                      model.add(cpm);
+                    }
                   } else if (text.equals("EulerPoint")) {
                     if (model.getContinuousPointModel(text) == null) {
                       cpm = new EulerPoint();
@@ -5184,15 +5190,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             elm = Element.createInstance(elmID);
             elm.setShape(model.getShape(shapeID));
             elm.setMyProblemDriver(model.getProblemDriver());
-            if (elmID.equals("ParametricElement.CoRotationalBar")) {
+            if (elmID.equals("ParametricElement.CoRotBar")) {
               // Read "<IntegrationPointType>" para Elements do tipo
               // "ParametricElement.CoRotationalBar"
               xmlElement = elementNode.getFirstChildWithName(new QName(ns, "IntegrationPointType"));
               if (!(xmlElement == null)) {
                 text = xmlElement.getText().trim();
-                ((CoRotationalBar) elm).setIntegrationPointType(Integer.parseInt(text));
+                ((CoRotBar) elm).setIntegrationPointType(Integer.parseInt(text));
               } else {
-                ((CoRotationalBar) elm).setIntegrationPointType(0);
+                ((CoRotBar) elm).setIntegrationPointType(0);
               }
               // end a Read "<IntegrationPointType>"
             }
@@ -12461,9 +12467,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                       OMElement elmIPCoord = fac.createOMElement("IPCoord", "http://www.dees.ufmg.br", null);
                       fmt.applyPattern("0.000E00");
                       IVector ipCoords = elm
-                          .getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
+                          .getCartesianPointCoords(dg.getRepresentation()
+                              .getNaturalcoords().toDouble());
                       for (int i = 0; i < ipCoords.getSize(); i++) {
-                        elmIPCoord.addChild(fac.createOMText(String.valueOf(fmt.format(ipCoords.getElement(i)))));
+                        elmIPCoord.addChild(fac.createOMText(String.valueOf(fmt
+                            .format(ipCoords.getElement(i)))));
                         if (i != ipCoords.getSize() - 1) {
                           elmIPCoord.addChild(fac.createOMText(" "));
                         }

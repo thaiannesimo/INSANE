@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCM_UnidimensionalPlasticity;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMSpaceFrameFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.Slfocmplaneframefilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfocmPlaneFrameFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -111,13 +111,14 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
     Tensor secantOperator = this.getFilter().getSecantTensor(cpm, mat, cv);
     Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv));
     Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(cpm, mat, cv));
-    double hardSoft = this.getFilter().getHardeningSofteningPotential(cpm, mat, cv).getElement(0, 0);
+    double hardSoft = this.getFilter()
+        .getHardeningSofteningPotential(cpm, mat, cv).getElement(0, 0);
     Tensor delta = new Tensor(damageGrad.ijveckl(loadingGrad));
     Tensor deltaL = new Tensor(delta.scale(hardSoft));
     tangentOperator = new Tensor(secantOperator.add2(deltaL));
     IMatrix r = cpm.reduceToMatrix(tangentOperator);
     if (this.getFilter() instanceof SLFOCMSpaceFrameFilter
-        || this.getFilter() instanceof Slfocmplaneframefilter
+        || this.getFilter() instanceof SlfocmPlaneFrameFilter
         || this.getFilter() instanceof SLFEPCM_UnidimensionalPlasticity) {
       IMatrix pointCoords = new IMatrix(3, 1);
       IPoint3d mpCoords = ((IPoint3d) cv.get(OnePointConstModel.COORDS));

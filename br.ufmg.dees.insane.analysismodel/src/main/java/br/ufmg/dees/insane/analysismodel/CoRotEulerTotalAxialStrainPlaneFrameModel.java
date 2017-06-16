@@ -28,33 +28,33 @@ package br.ufmg.dees.insane.analysismodel;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import java.io.Serializable;
 
 /**
- * Analysis model for an Euler-Bernoulli unidimensional element using linear approximations
- * for both the axial and bending generalized strains, as proposed by Yshii (2002).  
+ * Analysis model for an Euler-Bernoulli unidimensional element using a non-linear approximation
+ * for the axial generalized strain and a linear approximation for the bending generalized strain,
+ * as proposed by Yshii (2002).  
  * 
  * @author Joao Felipe Melo, Roque Pitangueira
  * @since May 2017
  */
-public class CoRotationaleulerlstrainplaneframemodel extends CoRotationaleulerplaneframemodel {
+public class CoRotEulerTotalAxialStrainPlaneFrameModel 
+    extends CoRotEulerPlaneFrameModel implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc}
-  */
   @Override
   public String getLabel() {
-    return "CoRotationaleulerlstrainplaneframemodel";
+    return "CoRotEulerTotalAxialStrainPlaneFrameModel";
   }
   
   /**
-  *  Constructs a CoRotationalLinearEulerPlaneFrame analysis model.
-  */
-  public CoRotationaleulerlstrainplaneframemodel() {
+   *  Constructs a CoRotationalNonLinearEulerPlaneFrame analysis model.
+   */
+  public CoRotEulerTotalAxialStrainPlaneFrameModel() {
   }
-  
+
   /**
-   * 
    * @param u displacements.
    * @param cn nodal coordinates.
    * @param nc natural coordinate.
@@ -64,9 +64,13 @@ public class CoRotationaleulerlstrainplaneframemodel extends CoRotationaleulerpl
   public IMatrix getInternalVariablesOperator(IMatrix u, IMatrix cn, double nc, IVector coRotRot) {
     
     double lo = this.getL0(cn);
+    double thetaZ1 = coRotRot.getElement(0);
+    double thetaZ2 = coRotRot.getElement(1);
     
     IMatrix b = new IMatrix(2, 3);
     b.setElement(0, 0, 1 / lo);
+    b.setElement(0, 1, (4 * thetaZ1 - thetaZ2) / 30);
+    b.setElement(0, 2, (4 * thetaZ2 - thetaZ1) / 30);
     b.setElement(1, 1, 4 / lo - 3 * (nc + 1) / lo);
     b.setElement(1, 2, 2 / lo - 3 * (nc + 1) / lo);
 
@@ -78,22 +82,25 @@ public class CoRotationaleulerlstrainplaneframemodel extends CoRotationaleulerpl
     
     double u2 = this.getCoRotatedAxialDeformation(u, cn);
     
-    IMatrix b;
-    b = this.getInternalVariablesOperator(u, cn, nc, coRotRot);
+    IMatrix b = this.getInternalVariablesOperator(u, cn, nc, coRotRot);
+    
+    IMatrix bnonlinear = b;
+    bnonlinear.setElement(0, 1, b.getElement(0, 1) * 0.5);
+    bnonlinear.setElement(0, 2, b.getElement(0, 2) * 0.5);
     
     IVector dc = new IVector(3);
     dc.setElement(0, u2);
     dc.setElement(1, coRotRot.getElement(0));
-    dc.setElement(2, coRotRot.getElement(1));
+    dc.setElement(2, coRotRot.getElement(1)); 
   
-    return b.mul(dc);
+    return bnonlinear.mul(dc);
   }
   
   @Override
   public IVector getStressStrainApproximationOrder() {
     
     IVector order = new IVector(2);
-    order.setElement(0, 1);
+    order.setElement(0, 2);
     order.setElement(1, 1);
     
     return order;
@@ -101,9 +108,26 @@ public class CoRotationaleulerlstrainplaneframemodel extends CoRotationaleulerpl
   
   @Override
   public IMatrix getSecondDerivativeOfStrains(int i) {
-    IMatrix m = new IMatrix(3, 3);
-    return m;
+    
+    if (i == 0) {
+      
+      IMatrix m = new IMatrix(3, 3);
+
+      m.setElement(1, 1,  4);
+      m.setElement(1, 2, -1);
+      m.setElement(2, 1, -1);
+      m.setElement(2, 2,  4);
+
+      m.scale(0.03333333333);
+      
+      return m;
+      
+    } else {
+      
+      IMatrix m = new IMatrix(3, 3);
+      return m;
+    
+    } 
   }
-  
   
 }

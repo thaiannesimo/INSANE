@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.continuouspointmodel.KirchhoffPlatePoint;
 import br.ufmg.dees.insane.continuouspointmodel.MicroplanePoint;
 import br.ufmg.dees.insane.continuouspointmodel.ReissnerMindlinPlatePoint;
 import br.ufmg.dees.insane.continuouspointmodel.TimoPoint;
+import br.ufmg.dees.insane.continuouspointmodel.TimoPoint2D;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFICMVolumetricDamageModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MicromorphicElastoPlasticConstitutiveModelFilter;
@@ -51,7 +52,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMVonMise
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCM_UnidimensionalPlasticity;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFMMLeukartRamm;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMSpaceFrameFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.Slfocmplaneframefilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfocmPlaneFrameFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.MLFICM_NonLocal_VolumetricDamageModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.LeukartRammMaterial;
@@ -283,12 +284,12 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
         cv.put(SLFOCMSpaceFrameFilter.STRESS, stress);
       }
       
-      if (this.getFilter() instanceof Slfocmplaneframefilter) {
+      if (this.getFilter() instanceof SlfocmPlaneFrameFilter) {
         
         this.getFilter().updateConstitutivesVariables(e, cpm, mat, cv, previous);
         IMatrix secantTensor = cpm.reduceToMatrix(this.getFilter().getSecantTensor(cpm, mat, cv));
         stress = secantTensor.mul(e);
-        cv.put(Slfocmplaneframefilter.STRESS, stress);
+        cv.put(SlfocmPlaneFrameFilter.STRESS, stress);
       }
       
       //      this.getFilter().updateConstitutivesVariables(e, cpm, mat, cv, previous);
@@ -388,7 +389,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
         || cpm instanceof MicroplanePoint || cpm instanceof EulerPoint2D
         || cpm instanceof ReissnerMindlinPlatePoint
         // Including the others ContinuousPointModel.
-        || cpm instanceof TimoPoint)) {
+        || cpm instanceof TimoPoint || cpm instanceof TimoPoint2D)) {
       throw new ContinuousPointModelNotValid(this.getLabel() + " and " + cpm.getLabel());
     }
   }

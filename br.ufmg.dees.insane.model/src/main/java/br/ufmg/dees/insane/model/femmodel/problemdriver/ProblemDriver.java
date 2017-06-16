@@ -430,9 +430,9 @@ public abstract class ProblemDriver implements Serializable {
     ipds.add(new FluidFlow());
     ipds.add(new Frame());
     ipds.add(new FrameGeometricallyNonLinear());
-    ipds.add(new GeometricallyphysicallynonlinearCorotational());
-    ipds.add(new GeometricallynonlineareulerlstrainplaneframemodelCorotational());
-    ipds.add(new GeometricallynonlineareulernlstrainplaneframemodelCorotational());
+    ipds.add(new CoRotGeometricallyPhysicallyNonLinear());
+    ipds.add(new CoRotEulerLinearAxialStrainPlaneFrame());
+    ipds.add(new CoRotEulerTotalAxialStrainPlaneFrame());
     ipds.add(new GeometricallyNonLinearTl());
     ipds.add(new GeometricallyNonLinearUl());
     ipds.add(new KirchhoffThinPlate());
@@ -468,19 +468,19 @@ public abstract class ProblemDriver implements Serializable {
     if (s.equals("FrameGeometricallyNonLinear")) {
       return new FrameGeometricallyNonLinear();
     }
-    if (s.equals("GeometricallynonlineareulernlstrainplaneframemodelCorotational")) {
-      return new GeometricallynonlineareulernlstrainplaneframemodelCorotational();
+    if (s.equals("CoRotEulerTotalAxialStrainPlaneFrame")) {
+      return new CoRotEulerTotalAxialStrainPlaneFrame();
     }
-    if (s.equals("GeometricallynonlineareulerlstrainplaneframemodelCorotational")) {
-      return new GeometricallynonlineareulerlstrainplaneframemodelCorotational();
+    if (s.equals("CoRotEulerLinearAxialStrainPlaneFrame")) {
+      return new CoRotEulerLinearAxialStrainPlaneFrame();
     }
-    if (s.equals("GeometricallyphysicallynonlinearCorotational")) {
-      return new GeometricallyphysicallynonlinearCorotational();
+    if (s.equals("CoRotGeometricallyPhysicallyNonLinear")) {
+      return new CoRotGeometricallyPhysicallyNonLinear();
     }
-    if (s.equals("GeometricallyNonLinearTL")) {
+    if (s.equals("GeometricallyNonLinearTl")) {
       return new GeometricallyNonLinearTl();
     }
-    if (s.equals("GeometricallyNonLinearUL")) {
+    if (s.equals("GeometricallyNonLinearUl")) {
       return new GeometricallyNonLinearUl();
     }
     if (s.equals("KirchhoffThinPlate")) {

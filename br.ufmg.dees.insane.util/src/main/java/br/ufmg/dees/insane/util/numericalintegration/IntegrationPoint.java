@@ -53,7 +53,6 @@ public class IntegrationPoint {
   public static final int VOLUME_GAUSS = 3;
   public static final int LOGARITHMIC = 4;
   public static final int TRIANG_AREA_GAUSS = 5;
-  public static final int GAUSS_LOBATTO = 6;
 
   /**
    * Returns the gaussCoord of this IntegrationPoint.
@@ -156,13 +155,13 @@ public class IntegrationPoint {
    * Returns an object GaussPoint or GaussLobattoPoint for ParametricElement.Bar
    * Elements.
    * 
-   * @param integrationPointType
+   * @param ipt
    *          0 for GaussPoint, 2 for GaussLobattoPoint.
    * @return GaussPoint or GaussLobattoPoint object.
    */
-  public static IntegrationPoint createBarIntegrationPoints(int integrationPointType) {
+  public static IntegrationPoint createBarIntegrationPoints(int ipt) {
 
-    switch (integrationPointType) {
+    switch (ipt) {
 
       case 0:
         return new GaussPoint();

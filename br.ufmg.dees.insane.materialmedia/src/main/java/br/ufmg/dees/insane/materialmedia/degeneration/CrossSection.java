@@ -27,6 +27,8 @@
 package br.ufmg.dees.insane.materialmedia.degeneration;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.CoRotPlaneFrameModel;
+import br.ufmg.dees.insane.analysismodel.CoRotTimoshenkoPlaneFrameModel;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.OnePointConstModel;
@@ -162,7 +164,7 @@ public class CrossSection extends Degeneration implements Serializable {
 
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof TimoshenkoSpaceFrame || am instanceof EulerSpaceFrame) {
+    if (am instanceof TimoshenkoSpaceFrame || am instanceof EulerSpaceFrame || am instanceof CoRotTimoshenkoPlaneFrameModel) {
       return true;
     }
     return false;

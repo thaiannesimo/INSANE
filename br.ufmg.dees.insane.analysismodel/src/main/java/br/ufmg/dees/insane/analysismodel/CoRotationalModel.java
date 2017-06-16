@@ -36,7 +36,7 @@ import java.io.Serializable;
  * @author Joao Felipe Melo, Roque Pitangueira
  * @since May 2017
  */
-public abstract class GeometricallynonlinearAnalysismodel 
+public abstract class CoRotationalModel 
     extends AnalysisModel implements Serializable {
 
   private static final long serialVersionUID = 1L;
@@ -44,7 +44,7 @@ public abstract class GeometricallynonlinearAnalysismodel
   /** 
    * Constructs a Line analysis model.
    */
-  public GeometricallynonlinearAnalysismodel() {
+  public CoRotationalModel() {
   }
 
   /**
@@ -57,40 +57,40 @@ public abstract class GeometricallynonlinearAnalysismodel
   */
   @Override
   public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
-    IMatrix aux = new IMatrix(1, 6);
-    aux.setElement(0, 0, e.getElement(0, 0));
-    aux.setElement(0, 1, e.getElement(1, 1));
-    aux.setElement(0, 2, e.getElement(1, 2));
-    aux.setElement(0, 3, e.getElement(0, 3));
-    aux.setElement(0, 4, e.getElement(1, 4));
-    aux.setElement(0, 5, e.getElement(1, 5));
+//    IMatrix aux = new IMatrix(1, 6);
+//    aux.setElement(0, 0, e.getElement(0, 0));
+//    aux.setElement(0, 1, e.getElement(1, 1));
+//    aux.setElement(0, 2, e.getElement(1, 2));
+//    aux.setElement(0, 3, e.getElement(0, 3));
+//    aux.setElement(0, 4, e.getElement(1, 4));
+//    aux.setElement(0, 5, e.getElement(1, 5));
     return e;
   }
 
-  /** {@inheritDoc}
-  */
-  @Override
-  public IMatrix getGeometricOperator(IVector n1) {
-    IVector n1l = new IVector(2);
-    n1l.setElement(0, n1.getElement(0));
-    n1l.setElement(1, n1.getElement(3));
-    IMatrix geoOp = new IMatrix(3, 3 * n1l.getSize());
-    for (int i = 0; i < (n1l.getSize()); i++) {
-      for (int j = 0; j < 3; j++) {
-        geoOp.setElement(j, (3 * i) + j, n1l.getElement(i));
-      }
-    }
-    return geoOp;
-  }
+//  /** {@inheritDoc}
+//  */
+//  @Override
+//  public IMatrix getGeometricOperator(IVector n1) {
+//    IVector n1l = new IVector(2);
+//    n1l.setElement(0, n1.getElement(0));
+//    n1l.setElement(1, n1.getElement(3));
+//    IMatrix geoOp = new IMatrix(3, 3 * n1l.getSize());
+//    for (int i = 0; i < (n1l.getSize()); i++) {
+//      for (int j = 0; j < 3; j++) {
+//        geoOp.setElement(j, (3 * i) + j, n1l.getElement(i));
+//      }
+//    }
+//    return geoOp;
+//  }
 
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
     IMatrix matrixN = new IMatrix(this.getNdf(), this.getNdf() * n.getSize());
-    for (int i = 0; i < (n.getSize()); i++) {
-      for (int j = 0; j < (this.getNdf()); j++) {
-        matrixN.setElement(j, ((this.getNdf()) * i) + j, n.getElement(i));
-      }
-    }
+//    for (int i = 0; i < (n.getSize()); i++) {
+//      for (int j = 0; j < (this.getNdf()); j++) {
+//        matrixN.setElement(j, ((this.getNdf()) * i) + j, n.getElement(i));
+//      }
+//    }
     return matrixN;
   }
   

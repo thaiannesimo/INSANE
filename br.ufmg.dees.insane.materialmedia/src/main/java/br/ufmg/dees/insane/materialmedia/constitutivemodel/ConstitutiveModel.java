@@ -84,7 +84,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMMicropol
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMPseudoRankine;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMSODamageDeBorstFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMSpaceFrameFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.Slfocmplaneframefilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfocmPlaneFrameFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.MLFICM_NonLocal_VolumetricDamageModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.MLFOCM_NonLocal_RotationalSCPlaneStressFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SLFICM_NonLocal_DeVree;
@@ -693,10 +693,10 @@ public abstract class ConstitutiveModel {
       SLFEPCMVonMises filter = new SLFEPCMVonMises();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
-    if (constModel.equals("SLFOCM_PlaneFrame")) {
+    if (constModel.equals("Slfocm_PlaneFrame")) {
       cm = new UCMSingleLoadingFunction();
-      ((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_PlaneFrame");
-      Slfocmplaneframefilter filter = new Slfocmplaneframefilter();
+      ((UnifiedConstitutiveModel) cm).setLabel("Slfocm_PlaneFrame");
+      SlfocmPlaneFrameFilter filter = new SlfocmPlaneFrameFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFEPCM_Tresca")) {

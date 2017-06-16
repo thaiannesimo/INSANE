@@ -1060,10 +1060,22 @@ public class FillHedsFromElementsData {
               }
               createFace(heModel, vlist, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
-                .equals("Bar.CoRotationalBar.HermiteL2")
+                .equals("Bar.CoRotBar.HermiteL2")
                 || elementNode.getAttributeValue(new 
                     QName(null, "class")).trim().equals("HermiteL2")) {
               solid.setValue("Shape", "HermiteL2");
+              LinkedList<Vertex> vlist = new LinkedList<Vertex>();
+              for (int i = 0; i < incidence.size(); i++) {
+                Vertex v = verticesMap.get(incidence.get(i));
+                v.getFacesId().add(label);
+                vlist.add(v);
+              }
+              createFace(heModel, vlist, label, solid);
+            } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
+                .equals("Bar.CoRotBar.L2")
+                || elementNode.getAttributeValue(new 
+                    QName(null, "class")).trim().equals("L2")) {
+              solid.setValue("Shape", "L2");
               LinkedList<Vertex> vlist = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {
                 Vertex v = verticesMap.get(incidence.get(i));
@@ -1131,7 +1143,7 @@ public class FillHedsFromElementsData {
               }
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
-                .equals("CoRotationalFrameElement.LinearCubic1DCart")) {
+                .equals("CoRotFrameElement.LinearCubic1DCart")) {
               solid.setValue("Shape", "LinearCubic1DCart");
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {

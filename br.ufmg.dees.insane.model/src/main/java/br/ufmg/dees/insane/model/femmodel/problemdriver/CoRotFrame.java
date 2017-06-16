@@ -27,9 +27,9 @@
 package br.ufmg.dees.insane.model.femmodel.problemdriver;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.GeometricallynonlinearAnalysismodel;
+import br.ufmg.dees.insane.analysismodel.CoRotationalModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.model.femmodel.element.CoRotationalFrameElement;
+import br.ufmg.dees.insane.model.femmodel.element.CoRotFrameElement;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.load.AreaEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.AreaInitialStrainEquivalentNodalValue;
@@ -62,13 +62,13 @@ import java.util.ListIterator;
  * @author Jonatas Medeiros, Joao Felipe Melo and Roque Pitangueira
  * @since May 2010, last modified May 2017
  */
-public abstract class GeometricallynonlinearplaneframemodelCorotational extends Frame {
+public abstract class CoRotFrame extends Frame {
 
   private static final long serialVersionUID = 1L;
 
   @Override
   public String getLabel() {
-    return "GeometricallynonlinearplaneframemodelCorotational";
+    return "CoRotFrame";
   }
 
 
@@ -219,9 +219,9 @@ public abstract class GeometricallynonlinearplaneframemodelCorotational extends 
     AnalysisModel am = e.getAnalysisModel();
     IMatrix u = e.getCartesianNodalDisplacementsMatrix();
     IMatrix cn = e.getCartesianNodalCoordsMatrix();
-    IVector coRotRot = ((CoRotationalFrameElement) e).getCoRotatedRotations();
-    double alfa = ((CoRotationalFrameElement) e).getAlfa();
-    IMatrix coRotTransf = ((GeometricallynonlinearAnalysismodel) am)
+    IVector coRotRot = ((CoRotFrameElement) e).getCoRotatedRotations();
+    double alfa = ((CoRotFrameElement) e).getAlfa();
+    IMatrix coRotTransf = ((CoRotationalModel) am)
         .getCoRotationalTransformationMatrix(u, cn, alfa);
 
     IMatrix finalStiffnessMatrix = new IMatrix(6, 6);
@@ -235,7 +235,7 @@ public abstract class GeometricallynonlinearplaneframemodelCorotational extends 
 
       double nc = dg.getRepresentation().getNaturalcoords().getCsi1();
 
-      IMatrix b = ((GeometricallynonlinearAnalysismodel) am)
+      IMatrix b = ((CoRotationalModel) am)
           .getInternalVariablesOperator(u, cn, nc, coRotRot);
 
       IMatrix klocalaux = new IMatrix(3, 2);
@@ -248,7 +248,7 @@ public abstract class GeometricallynonlinearplaneframemodelCorotational extends 
       IMatrix kglobal = new IMatrix(6, 6);
       kglobal.mul(kglobalaux, coRotTransf);
 
-      double jac = ((GeometricallynonlinearAnalysismodel) am).getJacobianTransformation(cn);
+      double jac = ((CoRotationalModel) am).getJacobianTransformation(cn);
       double weight = dg.getRepresentation().getWeight();
       double coeff = e.getElmCoefficient();
       double integrationCoef = (weight * jac * coeff);
@@ -264,8 +264,8 @@ public abstract class GeometricallynonlinearplaneframemodelCorotational extends 
   public IMatrix getIncrementalC(Element e) throws Exception {
     IMatrix k = new IMatrix(6, 6);
     k.add(this.getConstitutiveStiffnessMatrix(e));
-    k.add(this.getGeometricStiffnessMatrix(e));
-    k.add(this.getHigherOrderGeometricStiffnessMatrix(e));
+    k.add(this.getFirstOrderGeometricStiffnessMatrix(e));
+    k.add(this.getSecondOrderGeometricStiffnessMatrix(e));
     return k;
   }
   
@@ -285,7 +285,7 @@ public abstract class GeometricallynonlinearplaneframemodelCorotational extends 
    * @return matrix
    * @throws Exception An Exception can be thrown
    */
-  public IMatrix getGeometricStiffnessMatrix(Element e) throws Exception {
+  public IMatrix getFirstOrderGeometricStiffnessMatrix(Element e) throws Exception {
     return new IMatrix(6, 6);
   }
   
@@ -295,7 +295,7 @@ public abstract class GeometricallynonlinearplaneframemodelCorotational extends 
    * @return matrix
    * @throws Exception An Exception can be thrown
    */
-  public IMatrix getHigherOrderGeometricStiffnessMatrix(Element e) throws Exception {
+  public IMatrix getSecondOrderGeometricStiffnessMatrix(Element e) throws Exception {
     return new IMatrix(6, 6);
   }
 }

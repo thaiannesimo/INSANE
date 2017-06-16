@@ -27,41 +27,33 @@
 package br.ufmg.dees.insane.model.femmodel.element;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.CoRotationalPlaneFrame;
+import br.ufmg.dees.insane.analysismodel.CoRotationalModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.model.femmodel.problemdriver.GeometricallynonlineareulerlstrainplaneframemodelCorotational;
-import br.ufmg.dees.insane.model.femmodel.problemdriver.GeometricallynonlineareulernlstrainplaneframemodelCorotational;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
- * This class represents a Frame Element prepared to deal with large displacements,
+ * This class represents a Bar element prepared to deal with large displacements,
  * following the Co-Corotational framework. The QUADRANT_TRACKING variable is essential
- * to this framework and it is the main addition of this class to the previous Frame class.
+ * to this framework and it is the main addition of this class to the previous Bar class.
  * 
  * @author Joao Felipe Melo and Roque Pitangueira
  * @since May 2017
  *
  */
-public class CoRotationalFrameElement extends FrameElement {
+public class CoRotBar extends Bar {
 
   private static final long serialVersionUID = 1L;
-
+  
   /** The key for actions at extremities. */
   public static final String QUADRANT_TRACKING = "QUADRANT_TRACKING";
-  
-  /**
-   * Constructs a FrameElement.
-   */
-  public CoRotationalFrameElement() {
-  }
   
   @Override
   public void update() {
   }
-  
+
   /**
-   * It initiates the variables in common with Bar plus the QUADRANT_TRACKING variable.
+   * It initiates the variables in common with Bar and the QUADRANT_TRACKING variable.
    */
   public void init() {
     super.init();
@@ -113,6 +105,7 @@ public class CoRotationalFrameElement extends FrameElement {
     return l;
   }
 
+
   /**
    * Returns the initial global angle of the element.
    * @return alfa initial
@@ -156,31 +149,31 @@ public class CoRotationalFrameElement extends FrameElement {
     double ly = this.getL0Y() + displacement.getElement(1, 1) - displacement.getElement(0, 1);
     double l = Math.pow((lx * lx) + (ly * ly), 0.5);
 
-    double a = Math.acos(lx / l); 
+    double angle = Math.acos(lx / l); 
     
     if (l == 0.0) {
-      a = 0.0;
+      angle = 0.0;
     }
     if (l == 0.0) {
-      a = 0.0;
+      angle = 0.0;
     }
     if (lx > 0.0) {
       if (ly * lx < 0.0) {
-        a = -a;
+        angle = -angle;
       }
     } else if (lx < 0.0) {
       if (ly * lx > 0.0) {
-        a = -a;
+        angle = -angle;
       }
     } else if (lx == 0.0) {
       if (ly <= 0.0) {
-        a = (-Math.PI) / 2.0;
+        angle = (-Math.PI) / 2.0;
       }
     } 
     
-    double corrector = this.getAngleCorrector(a);
+    double corrector = this.getAngleCorrector(angle);
     
-    double correctedAngle = a + corrector;
+    double correctedAngle = angle + corrector;
     
     return correctedAngle;
   }
@@ -192,14 +185,21 @@ public class CoRotationalFrameElement extends FrameElement {
    */
   public double getAngleQuadrant(double angle) {
     
-    double quadrant = 1;
+    double cos = Math.cos(angle);
+    double sin = Math.sin(angle);
+        
+    double quadrant = 0;
     
-    if (angle > Math.PI / 2) {
-      quadrant = 2;
-    }
-    if (angle < 0) {
-      quadrant = 4;
-      if (angle < Math.PI / 2) {
+    if (cos >= 0) {
+      if (sin >= 0) {
+        quadrant = 1;
+      } else {
+        quadrant = 4;
+      }
+    } else {
+      if (sin >= 0) {
+        quadrant = 2;
+      } else {
         quadrant = 3;
       }
     }
@@ -211,7 +211,7 @@ public class CoRotationalFrameElement extends FrameElement {
    * Sets the value of the QUADRANT_TRACKING vector.
    * @param a the angle in radians
    */
-  public void setQuadrantTracking(double a) {
+  private void setQuadrantTracking(double a) {
     
     double actualQuadrant = this.getAngleQuadrant(a + 0.0);
     IVector quadrants = this.getQuadrantTracking();
@@ -231,7 +231,7 @@ public class CoRotationalFrameElement extends FrameElement {
         i = 10;
       }
     }
-    this.setElementValues(CoRotationalFrameElement.QUADRANT_TRACKING, quadrants);
+    this.setElementValues(CoRotFrameElement.QUADRANT_TRACKING, quadrants);
   }
   
   /**
@@ -292,17 +292,17 @@ public class CoRotationalFrameElement extends FrameElement {
     
     quadrants.setElement(0, initialQuadrant);
     
-    this.setElementValues(CoRotationalFrameElement.QUADRANT_TRACKING, quadrants);
+    this.setElementValues(CoRotFrameElement.QUADRANT_TRACKING, quadrants);
   }
   
   /**
    * Returns the quadrant tracking vector of the element.
    * @return Quadrant Tracking vector
    */
-  public IVector getQuadrantTracking() {
-    return (IVector) this.getElementValues(CoRotationalFrameElement.QUADRANT_TRACKING);
+  private IVector getQuadrantTracking() {
+    return (IVector) this.getElementValues(CoRotFrameElement.QUADRANT_TRACKING);
   }
-
+  
   /**
    * Returns a vector with the rotations measured from the co-rotated configuration.
    * @return returns the rotations of the nodes from the co-rotated configuration
@@ -345,24 +345,25 @@ public class CoRotationalFrameElement extends FrameElement {
       pair.setElement(1, quadrants.getElement(i + 1));
       
       if (pair.getElement(0) == 2 & pair.getElement(1) == 3) {
+        
         if (direction == 0) {
           direction = 1;
         } 
         if (direction == 1) {
-          corrector = 2 * Math.PI;
+          corrector = corrector + 2 * Math.PI;
         }
-        
         if (direction == 2) {
           corrector = 0;
         }
       }
+      
       if (pair.getElement(0) == 3 & pair.getElement(1) == 2) {
 
         if (direction == 0) {
           direction = 2;
         }
         if (direction == 2) {
-          corrector = -2 * Math.PI;
+          corrector = corrector - 2 * Math.PI;
         }
         if (direction == 1) {
           corrector = 0;
@@ -371,78 +372,25 @@ public class CoRotationalFrameElement extends FrameElement {
     }
     return corrector;
   }
-
+    
   /**
    * Return the Internal Variables in a provided point.
    * 
    * @param dg The Degeneration located in the point.
    * @return The IVector containing the Internal Variables in a provided point
    */
-  public IVector getPointInternalVariables(Degeneration dg) {   
-
+  public IVector getPointInternalVariables(Degeneration dg) {
+    
     AnalysisModel am = this.getAnalysisModel();
-    IMatrix u = this.getCartesianNodalDisplacementsMatrix();
     IMatrix cn = this.getCartesianNodalCoordsMatrix();
+    IMatrix u = this.getCartesianNodalDisplacementsMatrix();
+    IVector coRotRot = this.getCoRotatedRotations();
+
     double nc = dg.getRepresentation().getNaturalcoords().getCsi1();
-    IVector coRotRot = this.getCoRotatedRotations();
     
-    IVector v = ((CoRotationalPlaneFrame) am).getInternalVariablesVector(u, cn, nc, coRotRot);
-    
+    IVector v = ((CoRotationalModel) am)
+        .getInternalVariablesVector(u, cn, nc, coRotRot);
+
     return v;
-  }
-
-  /**
-   * Return the IMatrix containing the Internal Variables in all element nodes. 
-   * This method places all Internal Variables at each node in one column of output matrix.
-   * 
-   * @return nodalInternalVar The Internal Variables in all element nodes.
-   */
-  public IMatrix getNodalPointInternalVariables() {
-
-    AnalysisModel am = this.getAnalysisModel();
-    
-    IMatrix u = this.getCartesianNodalDisplacementsMatrix();
-    IMatrix cn = this.getCartesianNodalCoordsMatrix();
-    IVector coRotRot = this.getCoRotatedRotations();
-    
-    IMatrix intVariables = new IMatrix(2, 2);
-    
-    IVector nodesPosition = new IVector(2);
-    nodesPosition.setElement(0, -1);
-    nodesPosition.setElement(1, 1);
-    
-    for (int i = 0; i < nodesPosition.getSize(); i++) {
-      IVector v = ((CoRotationalPlaneFrame) am)
-          .getInternalVariablesVector(u, cn, nodesPosition.getElement(i), coRotRot);
-    
-      intVariables.setColumn(i, v);
-    }
-    return intVariables;
-  }
-  
-  @Override
-  public IMatrix getNodalPointDualInternalVariables() throws Exception {
-
-    IVector initialForces = new IVector(6);
-    
-    if (this.getProblemDriver() 
-        instanceof GeometricallynonlineareulernlstrainplaneframemodelCorotational) {
-      initialForces = ((GeometricallynonlineareulernlstrainplaneframemodelCorotational)
-          this.getProblemDriver()).getF(this);
-    }
-    
-    if (this.getProblemDriver() 
-        instanceof GeometricallynonlineareulerlstrainplaneframemodelCorotational) {
-      initialForces = ((GeometricallynonlineareulerlstrainplaneframemodelCorotational)
-          this.getProblemDriver()).getF(this);
-    }
-    
-    IMatrix forces = new IMatrix(2, 2);
-    
-    forces.setElement(0, 0, initialForces.getElement(0));
-    forces.setElement(1, 0, initialForces.getElement(2));
-    forces.setElement(0, 1, initialForces.getElement(3));
-    forces.setElement(1, 1, initialForces.getElement(5));
-    return forces;
   }
 }

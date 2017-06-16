@@ -27,8 +27,8 @@
 package br.ufmg.dees.insane.model.femmodel.problemdriver;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.GeometricallynonlinearAnalysismodel;
-import br.ufmg.dees.insane.model.femmodel.element.CoRotationalFrameElement;
+import br.ufmg.dees.insane.analysismodel.CoRotationalModel;
+import br.ufmg.dees.insane.model.femmodel.element.CoRotFrameElement;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.FrameElement;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -36,21 +36,21 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * Problem driver for geometrically non-linear analysis of Euler-Bernoulli plane frame elements with
- * only the linear strain parcel. For more details: Yshii (2002).
+ * only the linear strain parcel. For more details: Melo (2017).
  * Element: CoRotationalFrameElement
  * AnalysisModel: CoRotationalLStrainPlaneFrameModel
  * 
  * @author Jonatas Medeiros, Joao Felipe Melo, and Roque Pitangueira
  * @since May 2010, last modified May 2017
  */
-public class GeometricallynonlineareulerlstrainplaneframemodelCorotational 
-    extends GeometricallynonlinearplaneframemodelCorotational {
+public class CoRotEulerLinearAxialStrainPlaneFrame 
+    extends CoRotFrame {
 
   private static final long serialVersionUID = 1L;
 
   @Override
   public String getLabel() {
-    return "GeometricallynonlineareulerlstrainplaneframemodelCorotational";
+    return "CoRotEulerLinearAxialStrainPlaneFrame";
   }
 
   /** {@inheritDoc}
@@ -62,9 +62,9 @@ public class GeometricallynonlineareulerlstrainplaneframemodelCorotational
     double i = e1.getPropertiesArray()[6];
     double a = e1.getPropertiesArray()[7];
 
-    double l = ((CoRotationalFrameElement) e).getL();
-    double lo = ((CoRotationalFrameElement) e).getL0();
-    double alfa = ((CoRotationalFrameElement) e).getAlfa();
+    double l = ((CoRotFrameElement) e).getL();
+    double lo = ((CoRotFrameElement) e).getL0();
+    double alfa = ((CoRotFrameElement) e).getAlfa();
   
     double s = Math.sin(alfa);
     double c = Math.cos(alfa);
@@ -124,7 +124,7 @@ public class GeometricallynonlineareulerlstrainplaneframemodelCorotational
 
   /** {@inheritDoc}
   */  
-  public IMatrix getGeometricStiffnessMatrix(Element e) {
+  public IMatrix getFirstOrderGeometricStiffnessMatrix(Element e) {
 
     FrameElement e1 = (FrameElement) e;
     double elasticity = e1.getPropertiesArray()[1];
@@ -133,26 +133,26 @@ public class GeometricallynonlineareulerlstrainplaneframemodelCorotational
     double ea = elasticity * a;
     double ei = elasticity * iz;
 
-    double l = ((CoRotationalFrameElement) e).getL();
-    double lo = ((CoRotationalFrameElement) e).getL0();
+    double l = ((CoRotFrameElement) e).getL();
+    double lo = ((CoRotFrameElement) e).getL0();
 
     IMatrix u = e.getCartesianNodalDisplacementsMatrix();
     IMatrix cn = e.getCartesianNodalCoordsMatrix();
 
     AnalysisModel am = e.getAnalysisModel();
 
-    double alfa = ((CoRotationalFrameElement) e).getAlfa();
+    double alfa = ((CoRotFrameElement) e).getAlfa();
     double s = Math.sin(alfa);
     double c = Math.cos(alfa);
     double s2 = s * s;
     double c2 = c * c;
     double l2 = l * l;
 
-    IVector coRotRot = ((CoRotationalFrameElement) e).getCoRotatedRotations();
+    IVector coRotRot = ((CoRotFrameElement) e).getCoRotatedRotations();
     double thetaZ1 = coRotRot.getElement(0);
     double thetaZ2 = coRotRot.getElement(1);
 
-    double u2 = ((GeometricallynonlinearAnalysismodel) am).getCoRotatedAxialDeformation(u, cn);
+    double u2 = ((CoRotationalModel) am).getCoRotatedAxialDeformation(u, cn);
 
     IMatrix kg = new IMatrix(6, 6);
 
@@ -195,6 +195,8 @@ public class GeometricallynonlineareulerlstrainplaneframemodelCorotational
     return kg;
   }
 
+  /** {@inheritDoc}
+  */  
   @Override
   public IVector getF(Element e) {
     
@@ -207,10 +209,10 @@ public class GeometricallynonlineareulerlstrainplaneframemodelCorotational
 
     AnalysisModel am = e.getAnalysisModel();
 
-    double l = ((CoRotationalFrameElement) e).getL();
-    double lo = ((CoRotationalFrameElement) e).getL0();
+    double l = ((CoRotFrameElement) e).getL();
+    double lo = ((CoRotFrameElement) e).getL0();
 
-    IVector coRotRot = ((CoRotationalFrameElement) e).getCoRotatedRotations();
+    IVector coRotRot = ((CoRotFrameElement) e).getCoRotatedRotations();
     double thetaZ1 = coRotRot.getElement(0);
     double thetaZ2 = coRotRot.getElement(1);
 
@@ -225,8 +227,8 @@ public class GeometricallynonlineareulerlstrainplaneframemodelCorotational
     flocal.setElement(4, -(6 * ei * (thetaZ1 + thetaZ2)) / (l * lo));
     flocal.setElement(5, (2 * ei * (thetaZ1 + 2 * thetaZ2)) / lo);
 
-    double alfa = ((CoRotationalFrameElement) e).getAlfa();
-    IMatrix ttranspose = new IMatrix(((GeometricallynonlinearAnalysismodel) am)
+    double alfa = ((CoRotFrameElement) e).getAlfa();
+    IMatrix ttranspose = new IMatrix(((CoRotationalModel) am)
         .getTransformationMatrix(alfa));
     ttranspose.transpose();
 

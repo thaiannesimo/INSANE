@@ -37,15 +37,26 @@ import java.io.Serializable;
  * @author Joao Felipe Melo and Roque Pitangueira
  * @since May 2017
  */
-public class CoRotationaleulerplaneframemodel 
-    extends CoRotationalPlaneFrame implements Serializable {
+public class CoRotEulerPlaneFrameModel 
+    extends CoRotPlaneFrameModel implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
   /**
    * Constucts a  CoRotationalNonLinearEulerPlaneFrameModel analysis model.
    */
-  public CoRotationaleulerplaneframemodel() {
+  public CoRotEulerPlaneFrameModel() {
+  }
+  
+  @Override
+  public IMatrix getGeometricOperator(IVector n1) {
+    IMatrix g = new IMatrix(3, n1.getSize());
+    for (int i = 0; i < (n1.getSize() / 3.0); i++) {
+      g.setElement(0, 3 * i, n1.getElement(i * 3));
+      g.setElement(1, 3 * i + 1, n1.getElement(i * 3));
+      g.setElement(2, 3 * i + 2, n1.getElement(i * 3));
+    }
+    return g;
   }
 
   @Override

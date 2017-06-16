@@ -307,6 +307,9 @@ public abstract class ContinuousPointModel {
     if (TimoPoint.class.getSimpleName().equals(continuousPModel)) {
       cpm = new TimoPoint();
     }
+    if (TimoPoint2D.class.getSimpleName().equals(continuousPModel)) {
+      cpm = new TimoPoint2D();
+    }
     return cpm;
   }
 }

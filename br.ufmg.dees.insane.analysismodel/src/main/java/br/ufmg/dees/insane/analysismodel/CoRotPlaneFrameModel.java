@@ -36,14 +36,14 @@ import java.util.ArrayList;
  * @author Joao Felipe Melo and Roque Pitangueira
  * @since May 2017
  */
-public class CoRotationalPlaneFrame extends GeometricallynonlinearAnalysismodel {
+public class CoRotPlaneFrameModel extends CoRotationalModel {
 
   private static final long serialVersionUID = 1L;
   
   /**
    * Constructs a new PlaneFrame.
    */
-  public CoRotationalPlaneFrame() {
+  public CoRotPlaneFrameModel() {
   }
   
   @Override

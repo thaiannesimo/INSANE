@@ -1148,8 +1148,8 @@ public abstract class AnalysisModel implements Serializable {
     amModelList.add(new SpaceFrame());
     amModelList.add(new SpaceTruss());
     amModelList.add(new TimoshenkoSpaceFrame());
-    amModelList.add(new CoRotationaleulerlstrainplaneframemodel());
-    amModelList.add(new CoRotationaleulernlstrainplaneframemodel());
+    amModelList.add(new CoRotEulerLinearAxialStrainPlaneFrameModel());
+    amModelList.add(new CoRotEulerTotalAxialStrainPlaneFrameModel());
     return amModelList;
   }
 
@@ -1192,8 +1192,8 @@ public abstract class AnalysisModel implements Serializable {
     iams.add(new SpaceFrame());
     iams.add(new SpaceTruss());
     iams.add(new TimoshenkoSpaceFrame());
-    iams.add(new CoRotationaleulerlstrainplaneframemodel());
-    iams.add(new CoRotationaleulernlstrainplaneframemodel());
+    iams.add(new CoRotEulerLinearAxialStrainPlaneFrameModel());
+    iams.add(new CoRotEulerTotalAxialStrainPlaneFrameModel());
     return iams;
   }
 
@@ -1258,11 +1258,14 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(CkzPlaneShell.class.getSimpleName())) {
       return new CkzPlaneShell();
     }
-    if (s.equals(CoRotationaleulerlstrainplaneframemodel.class.getSimpleName())) {
-      return new CoRotationaleulerlstrainplaneframemodel();
+    if (s.equals(CoRotEulerLinearAxialStrainPlaneFrameModel.class.getSimpleName())) {
+      return new CoRotEulerLinearAxialStrainPlaneFrameModel();
     }
-    if (s.equals(CoRotationaleulernlstrainplaneframemodel.class.getSimpleName())) {
-      return new CoRotationaleulernlstrainplaneframemodel();
+    if (s.equals(CoRotEulerTotalAxialStrainPlaneFrameModel.class.getSimpleName())) {
+      return new CoRotEulerTotalAxialStrainPlaneFrameModel();
+    }
+    if (s.equals(CoRotTimoshenkoPlaneFrameModel.class.getSimpleName())) {
+      return new CoRotTimoshenkoPlaneFrameModel();
     } 
     if (s.equals(CowperKirchhoffPlate.class.getSimpleName())) {
       return new CowperKirchhoffPlate();
