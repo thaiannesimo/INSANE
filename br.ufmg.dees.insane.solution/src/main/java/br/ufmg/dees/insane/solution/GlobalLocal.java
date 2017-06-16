@@ -1757,21 +1757,22 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         
         if (this.localAssemblerList.get(j).getModel() instanceof MfreeModel){ 
         for (int k = 0; k < ((HpCloudModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().size(); k++) {
-        //for (int k = 0; k < this.localAssemblerList.get(j).getModel().getElementsList().size(); k++) {
-          System.out.println("GlobalLocal StringToElement: Entrei no for");
-          //if (sonListString.get(i) == this.localAssemblerList.get(j).getModel().getElementsList().get(k).getLabel()) {
-           if (sonListString.get(i) == ((HpCloudModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().get(k).getLabel()) {
-          
-             sonListElement.add(((HpCloudModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().get(k));
-             //sonListElement.add(this.localAssemblerList.get(j).getModel().getElementsList().get(k));
+        
+         if (sonListString.get(i) == ((HpCloudModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().get(k).getLabel()) {
+              Element e = ((HpCloudModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().get(k);
+              System.out.println("GlobalLocal StringToElement: incidence " + e.getIncidence());
+              System.out.println("GlobalLocal StringToElement: globalanalysismodel " + e.getGlobalAnalysisModel());
+              
+              sonListElement.add(((HpCloudModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().get(k));
+            
           }
         }
         
         }else{
         for (int k = 0; k < this.localAssemblerList.get(j).getModel().getElementsList().size(); k++) {
-          System.out.println("GlobalLocal StringToElement: Entrei no for");
-          if (sonListString.get(i) == this.localAssemblerList.get(j).getModel().getElementsList().get(k).getLabel()) {
+         if (sonListString.get(i) == this.localAssemblerList.get(j).getModel().getElementsList().get(k).getLabel()) {
               sonListElement.add(this.localAssemblerList.get(j).getModel().getElementsList().get(k));
+              System.out.println("GlobalLocal StringToElement:" + this.localAssemblerList.get(j).getModel().getElementsList().get(k).getGlobalAnalysisModel());
           }
         }
         } 

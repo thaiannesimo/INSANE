@@ -154,7 +154,7 @@ public class GFemParametric extends SolidMech {
 		while (le.hasNext()) {
 
 			e = le.next();
-
+			if(e instanceof GFemElement){
 			// add Point Equivalent Node Values
 			if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE_RESTRAINT)) {
 				ArrayList<PointValue> dualVariables = (ArrayList<PointValue>) e.getElementValues().get(Element.POINT_DUAL_VARIABLE_RESTRAINT);
@@ -211,6 +211,9 @@ public class GFemParametric extends SolidMech {
 					EquivalentNodalGeneralValue equivalenteNodalValues = new VolumeEquivalentNodalGeneralValue(e, el);
 					finalStiffnessMatrixPM.add(equivalenteNodalValues.getStiffnessMatrixPM());
 				}
+			}
+			}else{
+			  e.getCpm();
 			}
 		}
 		return finalStiffnessMatrixPM;
@@ -294,7 +297,7 @@ public class GFemParametric extends SolidMech {
 		while (le.hasNext()) {
 
 			e = le.next();
-
+			if(e instanceof GFemElement){
 			// add Point Equivalent Node Values
 			if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {
 				ArrayList<PointLoad> dualVariables = (ArrayList<PointLoad>) e.getElementValues().get(Element.POINT_DUAL_VARIABLE);
@@ -344,6 +347,9 @@ public class GFemParametric extends SolidMech {
 				}
 			}
 
+	   }else{
+       e.getE();
+     }
 		}
 		return e1;
 	}

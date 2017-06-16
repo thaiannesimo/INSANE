@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.hpcloudmodel.problemdriver;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
+import br.ufmg.dees.insane.analysismodel.HpCloudPlaneStress;
 import br.ufmg.dees.insane.analysismodel.Line;
 import br.ufmg.dees.insane.analysismodel.Plane;
 import br.ufmg.dees.insane.analysismodel.Solid;
@@ -1563,13 +1564,18 @@ public class HpCloudParametric extends SolidMech {
    //  e).getParametricElm().getGlobalAnalysisModel();
     // AnalysisModel boundaryElementAnalysisModel = ((HpCloudMfreeCell)
     // e).getParametricElm().getAnalysisModel();
-    AnalysisModel globalAnalysisModel = e.getGlobalAnalysisModel();
+   
+     AnalysisModel globalAnalysisModel = e.getGlobalAnalysisModel();
+    //AnalysisModel globalAnalysisModel = new HpCloudPlaneStress();
+    
     AnalysisModel boundaryElementAnalysisModel = e.getParametricElm().getAnalysisModel();
     Shape shapeFEM = e.getShape();
     IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
     ArrayList<MfreeNode> sd = e.getSupportDomain();
 
     int nod = e.getShape().getNumberOfNodes();
+    System.out.println("hpcloudparametric getN globalanalysismodel " + globalAnalysisModel);
+    //no globalanalaysismodel is found if we are dealing with hpcloud local elements
     int d = globalAnalysisModel.getDominion();
     IMatrix prescribedT = new IMatrix(nod, d);
     for (int dir = 0; dir < d; ++dir) {
