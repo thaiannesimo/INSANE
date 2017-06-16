@@ -366,6 +366,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           IVector v = localAssembler.getNp();
           System.out.println("globalocal: Np" + v);
           sel.addToBVector(v);
+          System.out.println("globalocal: Ep" + localAssembler.getEp());
           sel.addToBVector(localAssembler.getEp());
           sel.addToBVector(this.getLocalCupXp());
           IMatrix cuu = localAssembler.getCuu();
@@ -491,9 +492,11 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         System.out.println("globalocal: Np" + v);
         
         sel.addToBVector(v);
+        System.out.println("globalocal: Ep" + localAssembler.getEp());
         sel.addToBVector(globalAssembler.getEp());
         sel.addToBVector(this.getCupXp());
         IMatrix cuu = globalAssembler.getCuu();
+        System.out.println("globallocal - getCuu - cuu matrix " + cuu);
         sel.setAMatrix(cuu);
 
         // Choice of the solver:
@@ -598,6 +601,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
    */
   private IVector getCupXp() throws Exception {
     IMatrix cup = globalAssembler.getCup();
+    System.out.println("GlobalLocal - getCupXp " + cup);
+    
     IVector fed = new IVector(cup.getNumRow());
     fed.mul(cup, globalAssembler.getXp());
     fed.negate();

@@ -168,7 +168,7 @@ public class GFemAssembler extends FemAssembler {
       }
     }
     // Adding stiffness related with penalty method
-    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
+    double penaltyFactor = this.getModel().getPenaltyParameter(); // taking penalty factor from model
     if (penaltyFactor != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
