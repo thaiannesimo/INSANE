@@ -70,7 +70,7 @@ public class AboutDialog extends EnhancedDialog {
   public AboutDialog(InsaneInterface parent) {
     super(parent, "", true);
 
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.full.langpack.UiRichFull",
+    ResourceBundle bundle = ResourceBundle.getBundle("UiRichFull",
         parent.getLocale());
 
     this.setTitle(bundle.getString("aboutTitle"));
