@@ -104,7 +104,7 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
     }
 
     this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", intFrame.getLocale());
-    this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
+    this.bundle2 = ResourceBundle.getBundle("UiRichMeshJogl",
         intFrame.getOwner().getLocale());
     this.setTitle(bundle2.getString("dlgCNLATitle"));
     initialize();

@@ -98,7 +98,7 @@ public class ChooseCombinableDialog extends JDialog {
     this.intFrame = parent;
     this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection",
         intFrame.getOwner().getLocale());
-    this.bundle3 = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
+    this.bundle3 = ResourceBundle.getBundle("UiRichMeshJogl",
         intFrame.getOwner().getLocale());
 
     if (intFrame instanceof InternalInterfacePlaneMesh) {

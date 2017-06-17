@@ -81,7 +81,7 @@ public class CreateNewAreaLoadDialog extends JDialog implements ActionListener {
     this.areaLoadNames = dlg.getAllAreaLoadId();
     this.allLoadNames = dlg.getAllLoadId();
     this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", intFrame.getLocale());
-    this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
+    this.bundle2 = ResourceBundle.getBundle("UiRichMeshJogl",
         intFrame.getOwner().getLocale());
     this.setTitle(bundle2.getString("dlgCNALTitle"));
     initialize();
