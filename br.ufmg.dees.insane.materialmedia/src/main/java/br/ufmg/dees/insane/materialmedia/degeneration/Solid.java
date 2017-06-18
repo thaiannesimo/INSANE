@@ -27,7 +27,6 @@
 package br.ufmg.dees.insane.materialmedia.degeneration;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -35,51 +34,34 @@ import java.util.HashMap;
 
 /**
  * A class representing Solid Degeneration.
- * 
  * @author Marcos Fonseca
  * @since 02/12/2005
  */
 public class Solid extends Degeneration {
 
   private static final long serialVersionUID = 1L;
-  
-  /** The material of this Degeneration. */
-  private Material material;
 
   @Override
   public void init() {
-    Representation repr = this.getRepresentation();
-    repr.init();
-    repr.getCm().init(repr.getPreviousVariables(), repr.getConstitutiveVariables(), repr.getAnalysisModel(),
-        this.getMaterial());
+    // TODO
+    super.init();
   }
 
   @Override
   public IMatrix mountC() throws Exception {
-    Representation repr = this.getRepresentation();
-    AnalysisModel am = repr.getAnalysisModel();
-    return am.modifyDualInternalVariablesOperator(
-        repr.getCm().mountC(am, this.getMaterial(), repr.getConstitutiveVariables()), this.getGeometricProperties());
+    // TODO
+    return null;
   }
 
   @Override
   public IMatrix mountCt() throws Exception {
-    Representation repr = this.getRepresentation();
-    AnalysisModel am = repr.getAnalysisModel();
-    return am.modifyDualInternalVariablesOperator(
-        repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables()), this.getGeometricProperties());
+    // TODO
+    return null;
   }
 
   @Override
   public IVector mountDualInternalVariableVector(IVector v) throws Exception {
-    Representation repr = this.getRepresentation();
-    AnalysisModel am = repr.getAnalysisModel();
-    IVector stress = repr.getCm().mountDualInternalVariableVector(v, am, this.getMaterial(),
-        repr.getConstitutiveVariables(), repr.getPreviousVariables());
-    stress = am.modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
-    this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
-    this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, stress);
-    return stress;
+    return null;
   }
 
   @Override
@@ -105,20 +87,6 @@ public class Solid extends Degeneration {
   @Override
   public void setDegenerationValues(String key, double d) {
     // TODO Auto-generated method stub
-
-  }
-  
-  @Override
-  public Material getMaterial() {
-    return (material);
   }
 
-  /**
-   * Sets the material of the Degeneration.
-   * 
-   * @param a The material of the Degeneration.
-   */
-  public void setMaterial(Material a) {
-    material = a;
-  }
 }

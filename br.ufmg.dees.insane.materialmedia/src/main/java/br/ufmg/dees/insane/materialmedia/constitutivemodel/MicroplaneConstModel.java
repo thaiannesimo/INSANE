@@ -42,7 +42,6 @@ import java.io.Serializable;
 
 /**
  * A class representing a MicroplaneConstModel.
- * 
  * @author Jamile Fuina 01/08/2007
  */
 public abstract class MicroplaneConstModel extends ConstitutiveModel implements Serializable {
@@ -68,20 +67,9 @@ public abstract class MicroplaneConstModel extends ConstitutiveModel implements 
     }
   }
 
-  @Override
-  public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof PlaneStrain || am instanceof Line1D || am instanceof Line2D || am instanceof Line3D
-        || am instanceof Solid || am instanceof Axisymmetric || am instanceof PlaneStressMicroplane
-        || am instanceof PlaneStress) {
-      return true;
-    }
-    return false;
-  }
-
   /**
-   * Checks the ContinuousPointModel and Material of the constitutiveModel
-   * owner, and throws the exception, if necessary.
-   * 
+   * Checks the ContinuousPointModel and Material of the constitutiveModel owner, and throws the exception, if
+   * necessary.
    * @param am The ContinuousPointModel to check.
    * @param mat The Material to check.
    * @throws Exception - An exception to the not valid materials
@@ -100,9 +88,7 @@ public abstract class MicroplaneConstModel extends ConstitutiveModel implements 
   }
 
   /**
-   * Checks the AnalysisModel and Material of the constitutiveModel owner, and
-   * throws the exception, if necessary.
-   * 
+   * Checks the AnalysisModel and Material of the constitutiveModel owner, and throws the exception, if necessary.
    * @param am The AnalysisModel to check.
    * @param mat The Material to check.
    * @throws Exception - An exception to the not valid materials
@@ -118,6 +104,15 @@ public abstract class MicroplaneConstModel extends ConstitutiveModel implements 
       e.printStackTrace();
       throw new Exception("Error MaterialNotValid: " + e.getLocalizedMessage());
     }
+  }
+
+  @Override
+  public boolean isCombinable(AnalysisModel am) {
+    if (am instanceof PlaneStrain || am instanceof Line1D || am instanceof Line2D || am instanceof Line3D || am instanceof Solid || am instanceof Axisymmetric || am instanceof PlaneStressMicroplane
+        || am instanceof PlaneStress) {
+      return true;
+    }
+    return false;
   }
 
 }

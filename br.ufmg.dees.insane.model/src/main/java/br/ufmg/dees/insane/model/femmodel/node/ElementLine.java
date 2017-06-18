@@ -32,7 +32,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a element Edge.
- * 
  * @author Samuel Penna, Roque Pitangueira
  * @since October 2007, last modified October 2007
  */
@@ -43,7 +42,6 @@ public class ElementLine extends ElementGeometricEntity implements java.io.Seria
 
   /**
    * Constructs a ElementLine and sets its list of nodes.
-   * 
    * @param nodes The nodes of this ElementLine.
    */
   public ElementLine(ArrayList<ElementNode> nodes) {
@@ -52,7 +50,6 @@ public class ElementLine extends ElementGeometricEntity implements java.io.Seria
 
   /**
    * Constructs a ElementLine and sets its attributes.
-   * 
    * @param nodes The nodes of this Line
    * @param shape The shape function of this Line
    */

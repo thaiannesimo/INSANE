@@ -29,10 +29,7 @@ package br.ufmg.dees.insane.materialmedia.material;
 import java.io.Serializable;
 
 /**
- * 
- * Class that represents the bond law proposed by Eligehausen for monotonic
- * loading.
- * 
+ * Class that represents the bond law proposed by Eligehausen for monotonic loading.
  * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
  * @since August 2012,last modified July 2012
  */
@@ -47,7 +44,7 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
 
   private double s3 = 0.011;
 
-  private double alfa = 0.4;
+  private double alpha = 0.4;
 
   private double tmax = 13500;
 
@@ -63,7 +60,6 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
 
   /**
    * Constructor with parameters.
-   * 
    * @param s1 s1
    * @param s2 s2
    * @param s3 s3
@@ -76,12 +72,13 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
     this.s1 = s1;
     this.s2 = s2;
     this.s3 = s3;
-    this.alfa = alfa;
+    this.alpha = alfa;
     this.tf = tf;
     this.tmax = tmax;
   }
 
   /**
+   * getS1.
    * @return the s1
    */
   public double getS1() {
@@ -89,6 +86,7 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
   }
 
   /**
+   * setS1.
    * @param s1 the s1 to set
    */
   public void setS1(double s1) {
@@ -96,6 +94,7 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
   }
 
   /**
+   * getS2.
    * @return the s2
    */
   public double getS2() {
@@ -103,6 +102,7 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
   }
 
   /**
+   * setS2.
    * @param s2 the s2 to set
    */
   public void setS2(double s2) {
@@ -110,6 +110,7 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
   }
 
   /**
+   * getS3.
    * @return the s3
    */
   public double getS3() {
@@ -117,6 +118,7 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
   }
 
   /**
+   * setS3.
    * @param s3 the s3 to set
    */
   public void setS3(double s3) {
@@ -124,20 +126,23 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
   }
 
   /**
-   * @return the alfa
+   * Returns the alpha.
+   * @return the alpha
    */
-  public double getAlfa() {
-    return alfa;
+  public double getAlpha() {
+    return alpha;
   }
 
   /**
-   * @param alfa the alfa to set
+   * Sets the alpha.
+   * @param alpha the alpha to set
    */
-  public void setAlfa(double alfa) {
-    this.alfa = alfa;
+  public void setAlpha(double alpha) {
+    this.alpha = alpha;
   }
 
   /**
+   * Returns the tmax.
    * @return the tmax
    */
   public double getTmax() {
@@ -145,6 +150,7 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
   }
 
   /**
+   * Sets the tmax.
    * @param tmax the tmax to set
    */
   public void setTmax(double tmax) {
@@ -152,6 +158,7 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
   }
 
   /**
+   * Returns the tf.
    * @return the tf
    */
   public double getTf() {
@@ -159,29 +166,26 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
   }
 
   /**
+   * Sets the tf.
    * @param tf the tf to set
    */
   public void setTf(double tf) {
     this.tf = tf;
   }
 
-  /**
-   * @return the label
-   */
+  @Override
   public String getLabel() {
     return label;
   }
 
-  /**
-   * @param label the label to set
-   */
+
+  @Override
   public void setLabel(String label) {
     this.label = label;
   }
 
   /**
    * Returns the value of tangent modulus for a given slip.
-   * 
    * @param slip slip
    * @return Tangent modulus
    */
@@ -194,7 +198,7 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
     }
 
     if (s < s1 || s == s1) {
-      ct = this.alfa * this.tmax * Math.pow(s / this.s1, (this.alfa - 1)) * (1 / this.s1);
+      ct = this.alpha * this.tmax * Math.pow(s / this.s1, (this.alpha - 1)) * (1 / this.s1);
     }
     if ((s > this.s1 && s < this.s2) || (s > this.s3)) {
       ct = 0.00000001;
@@ -210,7 +214,6 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
 
   /**
    * Returns the value of secant modulus for a given slip.
-   * 
    * @param slip Slip
    * @return Secant modulus
    */
@@ -226,7 +229,6 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
 
   /**
    * Returns the value of stress for a given slip.
-   * 
    * @param slip slip
    * @return stress
    */
@@ -235,7 +237,7 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
     double aux = Math.abs(slip);
     double stress = 0;
     if (aux < this.s1 || aux == this.s1) {
-      stress = this.tmax * Math.pow((aux / this.s1), this.alfa);
+      stress = this.tmax * Math.pow((aux / this.s1), this.alpha);
     }
     if (aux > this.s1 && aux < this.s2 || aux == this.s2) {
       stress = this.tmax;
@@ -250,4 +252,5 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
 
     return stress;
   }
+
 }

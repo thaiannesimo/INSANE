@@ -790,7 +790,7 @@ public class SurfaceDiscontinuityByGfem {
       }
     }
     
-    ArrayList<String> dofLabels = elements.get(0).getAnalysisModel().getDOFLabels().getPointValue();
+    ArrayList<String> dofLabels = elements.get(0).getAnalysisModel().getDofLabels().getPointValue();
     ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
     
     for (int i = 0; i < nodesToBeEnrichedWithSignFunction.size(); i++) {

@@ -47,7 +47,6 @@ import java.util.List;
 
 /**
  * A class representing a tetrahedral parametric element.
- * 
  * @author Marcelo Lucas, Roque Pitangueira
  * @since June 2004
  */
@@ -66,9 +65,6 @@ public class Tetrahedral extends ParametricElement {
     } else {
       Degeneration dgn = new Solid();
       dgn.setOriginalLabel(dg.getOriginalLabel());
-      if ((dgn instanceof Solid) && (dg instanceof Solid)) {
-        ((Solid) dgn).setMaterial(dg.getMaterial());
-      }
       
       for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
         try {
@@ -86,12 +82,12 @@ public class Tetrahedral extends ParametricElement {
     int k = 1;
     IntegrationPoint ip = new VolumeGaussPoint();
     for (int i = 0; i < (this.getIntegrationOrder()[0]); i++) {
-      Representation representation = new Representation();
       INaturalCoords nc = new INaturalCoords();
       nc.setCsi1(ip.getCoord(this.getIntegrationOrder()[0] - 1, (4 * i)));
       nc.setCsi2(ip.getCoord(this.getIntegrationOrder()[0] - 1, (4 * i + 1)));
       nc.setCsi3(ip.getCoord(this.getIntegrationOrder()[0] - 1, (4 * i + 2)));
       nc.setCsi4(ip.getCoord(this.getIntegrationOrder()[0] - 1, (4 * i + 3)));
+      Representation representation = new Representation();
       representation.setNaturalcoords(nc);
       representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0] - 1, i));
       representation.setAnalysisModel(this.getAnalysisModel());
@@ -130,6 +126,6 @@ public class Tetrahedral extends ParametricElement {
   @Override
   public void setListOfSegments(List<Segment> listOfSegments) {
     // TODO Auto-generated method stub
-
   }
+
 }

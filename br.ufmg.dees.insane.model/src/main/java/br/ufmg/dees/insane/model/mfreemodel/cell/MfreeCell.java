@@ -39,44 +39,34 @@ import java.util.TreeSet;
 
 /**
  * A class representing a Mesh Free cell.
- *
  * @author Ramon Silva, Roque Pitangueira
  * @since May 2009, last modified September 2009
  **/
 public abstract class MfreeCell extends ParametricElement {
-  // public interface MfreeCell { //extends ParametricElement {
   private static final long serialVersionUID = 1L;
 
   /** The Mesh Free Shape of this Cell. */
   private MfreeShape mfShape;
 
-  // /** The Element upon which this cell is based on. */
-  // private Element e;
-
   /**
-   * Cell's support domain, which is a list of all field nodes whose influence
-   * domains touch the cell's interior or boundaries.
+   * Cell's support domain, which is a list of all field nodes whose influence domains touch the cell's interior or
+   * boundaries.
    */
   private ArrayList<MfreeNode> sd;
 
-  /**
-   * @return the mfShape
-   */
+  @Override
   public MfreeShape getMfreeShape() {
     return mfShape;
   }
 
-  /**
-   * @param mfShape the mfShape to set
-   */
+  @Override
   public void setMfreeShape(MfreeShape mfShape) {
     this.mfShape = mfShape;
   }
 
   /**
-   * Sets cell's support domain, which is comprised of all field nodes whose
-   * influence domains touch the cell's interior or boundaries.
-   * 
+   * Sets cell's support domain, which is comprised of all field nodes whose influence domains touch the cell's interior
+   * or boundaries.
    * @param nodes The nodes.
    */
   public void setSupportDomain(ArrayList<MfreeNode> nodes) {
@@ -85,32 +75,23 @@ public abstract class MfreeCell extends ParametricElement {
 
   /**
    * Gets cell's support domain.
-   * 
    * @return This cell's support domain.
    */
   public ArrayList<MfreeNode> getSupportDomain() {
-    // public TreeSet<MfreeNode> getSupportDomain() {
     return this.sd;
   }
 
   /**
    * Finds this cell's support domain.
-   * 
    * @param domainNodes The ArrayList of MfreeNode of the problem domain.
    * @return This cell's support domain.
    */
   public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes) {
-    // public TreeSet<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode>
-    // domainNodes) {
     ArrayList<ElementNode> incidence = getIncidence(); // this cell's incidence
-    TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making
-                                                      // the cell's support
-                                                      // domain
-    ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node
-                                                                // iterator
+    TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making the cell's support domain
+    ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node iterator
 
-    // Asks each domain node whether it is inside the influence domain of cell's
-    // incidence nodes
+    // Asks each domain node whether it is inside the influence domain of cell's incidence nodes
     while (nodes.hasNext()) {
       MfreeNode node = nodes.next();
       for (int i = 0; i < incidence.size(); i++) {
@@ -132,19 +113,15 @@ public abstract class MfreeCell extends ParametricElement {
 
   /**
    * Finds this cell's support domain given a TreeSet of mesh free nodes.
-   * 
    * @param domainNodes The TreeSet of MfreeNode of the problem domain.
    * @return A TreeSet containing this cell's support domain.
    */
   public TreeSet<MfreeNode> findCellSupportDomain(TreeSet<MfreeNode> domainNodes) {
     ArrayList<ElementNode> incidence = getIncidence(); // this cell's incidence
-    TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making
-                                                      // the cell's support
-                                                      // domain
+    TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making the cell's support domain
     Iterator<MfreeNode> nodes = domainNodes.iterator(); // a node iterator
 
-    // Asks each domain node whether it is inside the influence domain of cell's
-    // incidence nodes
+    // Asks each domain node whether it is inside the influence domain of cell's incidence nodes
     while (nodes.hasNext()) {
       MfreeNode node = nodes.next();
       for (int i = 0; i < incidence.size(); i++) {
@@ -153,36 +130,16 @@ public abstract class MfreeCell extends ParametricElement {
         }
       }
     }
-
-    // Eventually, I should convert the TreeSet to an ArrayList since some
-    // methods
-    // expect such an object
-    // TODO Think about changing this decision by replacing these methods'
-    // signatures
-    // ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
-    // Iterator<MfreeNode> nodeIterator = sn.iterator();
-    // int eqn = 0;
-    // while (nodeIterator.hasNext()) {
-    // MfreeNode node = nodeIterator.next();
-    // // Number the equations of this node
-    // int nDOF = node.getNumberOfDegreesOfFreedom();
-    // for (int j = 0; j < nDOF; j++) {
-    // node.getNodeValues(MfreeNode.EQUATIONS).setPointValueAsInt(j, eqn);
-    // eqn++;
-    // }
-    // dn.add(node);
-    // }
     return sn;
   }
 
   /**
    * Return the number of degress of freedom of this MfreeCell.
-   * 
    * @return The number of degrees of freedom.
    */
   @Override
   public int getNumberOfDegreesOfFreedom() {
-    return this.getAnalysisModel().getNumberOfDOF(this.sd.size());
+    return this.getAnalysisModel().getNumberOfDof(this.sd.size());
   }
 
   /**
@@ -192,7 +149,6 @@ public abstract class MfreeCell extends ParametricElement {
 
   /**
    * Gets this cell's list of all coupling elements.
-   * 
    * @return elemList This cell's list of all coupling elements.
    */
   public ArrayList<Element> getElemenList() {
@@ -201,7 +157,6 @@ public abstract class MfreeCell extends ParametricElement {
 
   /**
    * Sets the list of coupling elements to this cell.
-   * 
    * @param el This cell's list of all coupling elements.
    */
   public void setElementList(ArrayList<Element> el) {

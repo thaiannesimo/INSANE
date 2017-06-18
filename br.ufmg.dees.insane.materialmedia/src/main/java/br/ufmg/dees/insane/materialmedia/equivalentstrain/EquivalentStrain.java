@@ -34,7 +34,6 @@ import java.util.HashMap;
 
 /**
  * This abstract class represents the Equivalent Strain.
- * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 26/07/2012
  * @version 15/09/2013, last modified September 2013.
@@ -51,7 +50,6 @@ public abstract class EquivalentStrain implements Serializable {
 
   /**
    * This method return the value of the Equivalent Strain.
-   * 
    * @param splitStrain The Strain Tensor.
    * @param mat The material.
    * @param cv The Constitutive Variables.
@@ -61,31 +59,31 @@ public abstract class EquivalentStrain implements Serializable {
 
   /**
    * This method is a factory of the Equivalent Strain.
-   * 
    * @param s an string Identifying an Equivalent Strain.
    * @return a instance of an specified Equivalent Strain.
    */
   public static EquivalentStrain createInstance(String s) {
     // Creating a instance of a Equivalent Strain.
     EquivalentStrain eqvStrain = null;
-    if (s.equals(JuVDEquivStrain.class.getSimpleName())) {
-      eqvStrain = new JuVDEquivStrain();
+    if (s.equals(JuVdEquivStrain.class.getSimpleName())) {
+      eqvStrain = new JuVdEquivStrain();
     }
-    if (s.equals(LemaitreVDEquivStrain.class.getSimpleName())) {
-      eqvStrain = new LemaitreVDEquivStrain();
+    if (s.equals(LemaitreVdEquivStrain.class.getSimpleName())) {
+      eqvStrain = new LemaitreVdEquivStrain();
     }
-    if (s.equals(MazarsVDEquivStrain.class.getSimpleName())) {
-      eqvStrain = new MazarsVDEquivStrain();
+    if (s.equals(MazarsVdEquivStrain.class.getSimpleName())) {
+      eqvStrain = new MazarsVdEquivStrain();
     }
-    if (s.equals(SimoJuVDEquivStrain.class.getSimpleName())) {
-      eqvStrain = new SimoJuVDEquivStrain();
+    if (s.equals(SimoJuVdEquivStrain.class.getSimpleName())) {
+      eqvStrain = new SimoJuVdEquivStrain();
     }
-    if (s.equals(ThermodynamicVDEquivStrain.class.getSimpleName())) {
-      eqvStrain = new ThermodynamicVDEquivStrain();
+    if (s.equals(ThermodynamicVdEquivStrain.class.getSimpleName())) {
+      eqvStrain = new ThermodynamicVdEquivStrain();
     }
-    if (s.equals(VreeVDEquivStrain.class.getSimpleName())) {
-      eqvStrain = new VreeVDEquivStrain();
+    if (s.equals(VreeVdEquivStrain.class.getSimpleName())) {
+      eqvStrain = new VreeVdEquivStrain();
     }
     return eqvStrain;
   }
+
 }

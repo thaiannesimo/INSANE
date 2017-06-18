@@ -31,7 +31,6 @@ import java.util.HashMap;
 
 /**
  * A class representing an Exponential Damage law. (Peerlings et. al., 1996).
- * 
  * @author Samuel Silva Penna
  * @since 30/08/2012
  * @version 14/02/2013
@@ -55,7 +54,6 @@ public class DamageLawExponential extends InelasticLaw implements Serializable {
 
   /**
    * Constructs a DamageLaw Exponential.
-   * 
    * @param parameters The parameters of the Inelastic Law
    */
   public DamageLawExponential(HashMap<String, Double> parameters) {
@@ -70,7 +68,6 @@ public class DamageLawExponential extends InelasticLaw implements Serializable {
 
   /**
    * Return the list of parameters default.
-   * 
    * @return the list of parameters default.
    */
   public static final HashMap<String, Double> getParametersDefault() {
@@ -83,7 +80,6 @@ public class DamageLawExponential extends InelasticLaw implements Serializable {
 
   /**
    * Constructs a DamageLaw Exponential.
-   * 
    * @param kappa the kappa to set
    * @param alpha the alpha to set
    * @param betha the betha to set
@@ -134,8 +130,7 @@ public class DamageLawExponential extends InelasticLaw implements Serializable {
         // dw = (kappa / Math.pow(eps, 2.0)) * (1.0 - alpha + alpha *
         // Math.exp((-betha * (eps - kappa)))) + (kappa / eps) * (alpha * betha
         // * Math.exp((-betha * (eps - kappa))));
-        dw = (kappa / Math.pow(eps, 2.0))
-            * (1.0 + alpha * ((1 + eps * betha) * Math.exp((-betha * (eps - kappa))) - 1));
+        dw = (kappa / Math.pow(eps, 2.0)) * (1.0 + alpha * ((1 + eps * betha) * Math.exp((-betha * (eps - kappa))) - 1));
       }
     }
     if (eps < 0.0) {
@@ -152,7 +147,6 @@ public class DamageLawExponential extends InelasticLaw implements Serializable {
 
   /**
    * Return the double.
-   * 
    * @return the alpha the double.
    */
   public double getAlpha() {
@@ -161,7 +155,6 @@ public class DamageLawExponential extends InelasticLaw implements Serializable {
 
   /**
    * Set the double to alpha.
-   * 
    * @param alpha the alpha to set
    */
   public void setAlpha(double alpha) {
@@ -170,7 +163,6 @@ public class DamageLawExponential extends InelasticLaw implements Serializable {
 
   /**
    * Return the double.
-   * 
    * @return the betha the double.
    */
   public double getBetha() {
@@ -179,7 +171,6 @@ public class DamageLawExponential extends InelasticLaw implements Serializable {
 
   /**
    * Set the double to betha.
-   * 
    * @param betha the betha to set
    */
   public void setBetha(double betha) {
@@ -188,7 +179,6 @@ public class DamageLawExponential extends InelasticLaw implements Serializable {
 
   /**
    * Return the double.
-   * 
    * @return the kappa the double.
    */
   public double getKappa() {
@@ -197,10 +187,10 @@ public class DamageLawExponential extends InelasticLaw implements Serializable {
 
   /**
    * Set the double to kappa.
-   * 
    * @param kappa the kappa to set
    */
   public void setKappa(double kappa) {
     this.kappa = kappa;
   }
+
 }

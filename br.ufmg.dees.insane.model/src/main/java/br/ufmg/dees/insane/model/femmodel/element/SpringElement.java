@@ -46,7 +46,6 @@ import java.util.ListIterator;
 
 /**
  * A class representing a frame element.
- * 
  * @author Flavio Fonseca, Roque Pitangueira, Samir Silva, Samuel Penna
  * @since September 2003, last modified October 2007
  */
@@ -97,14 +96,11 @@ public class SpringElement extends Element {
 
   /**
    * Returns this FrameElement's PrescribedDegeneration's Material's Elasticity.
-   * 
    * @return This FrameElement's PrescribedDegeneration's Material's Elasticity
    */
   public double getElasticity() {
-    if (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial()
-        .getMaterialValues(Material.ELASTICITY) != null) {
-      return (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial()
-          .getMaterialValues(Material.ELASTICITY));
+    if (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.ELASTICITY) != null) {
+      return (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial().getMaterialValues(Material.ELASTICITY));
     } else {
       return 0;
     }
@@ -112,7 +108,6 @@ public class SpringElement extends Element {
 
   /**
    * Returns this FrameElement's initial equivalent nodal forces.
-   * 
    * @return This FrameElement's initial equivalent nodal forces
    */
   public double[] getInitialEquivalentNodalForces() {
@@ -122,15 +117,13 @@ public class SpringElement extends Element {
     ElementNode en = this.getIncidence().get(0);
     if (en.elementNodeValuesContainsKey(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE)) {
       for (int i = 0; i < ndf / 2; i++) {
-        eqForce[i] = en.getElementNodeValues(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE)
-            .getDoublePointValue(i);
+        eqForce[i] = en.getElementNodeValues(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE).getDoublePointValue(i);
       }
     }
     en = this.getIncidence().get(1);
     if (en.elementNodeValuesContainsKey(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE)) {
       for (int i = 0; i < ndf / 2; i++) {
-        eqForce[i + ndf / 2] = en.getElementNodeValues(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE)
-            .getDoublePointValue(i);
+        eqForce[i + ndf / 2] = en.getElementNodeValues(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE).getDoublePointValue(i);
       }
     }
     return eqForce;
@@ -138,7 +131,6 @@ public class SpringElement extends Element {
 
   /**
    * Returns an array with this FrameElement's properties.
-   * 
    * @return An array with this FrameElement's properties
    */
   public double[] getPropertiesArray() {
@@ -181,7 +173,7 @@ public class SpringElement extends Element {
     ListIterator<ElementNode> nds = this.getIncidence().listIterator();
     int position = 0;
 
-    StringPointValues dof = this.getAnalysisModel().getDOFLabels(1).get(0);
+    StringPointValues dof = this.getAnalysisModel().getDofLabels(1).get(0);
     int indexDx = -1;
     int indexDy = -1;
     int indexDz = -1;
@@ -224,8 +216,7 @@ public class SpringElement extends Element {
     while (nodes.hasNext()) {
       ElementNode node = nodes.next();
       for (int i = 0; i < 3; i++) {
-        elmNodeCoords.setElement(i + j,
-            node.getCoords()[i] + node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+        elmNodeCoords.setElement(i + j, node.getCoords()[i] + node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
       }
       j = j + 3;
     }
@@ -234,7 +225,6 @@ public class SpringElement extends Element {
 
   /**
    * Sets this Frame Element's actions at extremities.
-   * 
    * @param f An IVector containing the actions at extremities
    */
   public void setActionsAtExtremities(IVector f) {
@@ -243,7 +233,6 @@ public class SpringElement extends Element {
 
   /**
    * Returns this Frame Element's actions at extremities.
-   * 
    * @return An IVector containing the actions at extremities
    */
   public IVector getActionsAtExtremities() {
@@ -255,8 +244,7 @@ public class SpringElement extends Element {
   }
 
   /**
-   * Sets this Frame Element's actions at extremities at previous iteration as
-   * the current actions at extremities.<br>
+   * Sets this Frame Element's actions at extremities at previous iteration as the current actions at extremities.<br>
    * Used in non-linear analysis.
    */
   public void setActionsAtExtremitiesPreviousIteration() {
@@ -264,10 +252,8 @@ public class SpringElement extends Element {
   }
 
   /**
-   * Returns this Frame Element's actions at extremities at previous
-   * iteration.<br>
+   * Returns this Frame Element's actions at extremities at previous iteration.<br>
    * Used in non-linear analysis.
-   * 
    * @return An IVector containing the actions at extremities
    */
   public IVector getActionsAtExtremitiesPreviousIteration() {
@@ -286,7 +272,6 @@ public class SpringElement extends Element {
 
   /**
    * Returns the previous cartesian nodal displacements vector of this Element.
-   * 
    * @return The previous cartesian nodal displacements vector.
    */
   public IVector getCartesianNodalDisplacementsVectorPreviousIteration() {
@@ -307,7 +292,6 @@ public class SpringElement extends Element {
 
   /**
    * Transforms a point from local to global coordinate system.
-   * 
    * @param p A point in local coordinate system
    * @return The point in global coordinate system.
    */
@@ -324,7 +308,6 @@ public class SpringElement extends Element {
 
   /**
    * Transforms a point from global to local coordinate system.
-   * 
    * @param p A point in global coordinate system
    * @return The point in local coordinate system.
    */
@@ -349,11 +332,11 @@ public class SpringElement extends Element {
       e.printStackTrace();
       return null;
     }
-    int nDOF = this.getAnalysisModel().getDOFLabels().getSize();
-    IMatrix forces = new IMatrix(nDOF, 2);
-    for (int i = 0; i < nDOF; i++) {
+    int nDof = this.getAnalysisModel().getDofLabels().getSize();
+    IMatrix forces = new IMatrix(nDof, 2);
+    for (int i = 0; i < nDof; i++) {
       forces.setElement(i, 0, initialForces.getElement(i));
-      forces.setElement(i, 1, initialForces.getElement(i + nDOF));
+      forces.setElement(i, 1, initialForces.getElement(i + nDof));
     }
     return forces;
   }
@@ -373,6 +356,6 @@ public class SpringElement extends Element {
   @Override
   public void setListOfSegments(List<Segment> listOfSegments) {
     // TODO Auto-generated method stub
-
   }
+
 }

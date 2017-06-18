@@ -36,12 +36,9 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import java.util.HashMap;
 
 /**
- * A class representing a unified elasto-plastic constitutive model filter for a
- * micro-morphic continuum.
- * 
+ * A class representing a unified elasto-plastic constitutive model filter for a micro-morphic continuum.
  * @author Lapo Gori
  * @since january 2015
- *
  */
 public abstract class MicromorphicElastoPlasticConstitutiveModelFilter extends ElastoPlasticConstitutiveModelFilter {
 
@@ -56,6 +53,7 @@ public abstract class MicromorphicElastoPlasticConstitutiveModelFilter extends E
   private boolean conv = false;
 
   /**
+   * returnMappingAlgorithm.
    * @param e e
    * @param am am
    * @param mat mat
@@ -63,8 +61,7 @@ public abstract class MicromorphicElastoPlasticConstitutiveModelFilter extends E
    * @param previous previous
    * @throws ReturnNotAchieved ReturnNotAchieved
    */
-  public void returnMappingAlgorithm(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
-      HashMap<Object, Object> previous) throws ReturnNotAchieved {
+  public void returnMappingAlgorithm(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws ReturnNotAchieved {
     // Simo and Hughes "Closest Point" Algorithm
     Tensor totalStrain = new Tensor(2, 6);
     totalStrain.setTensor(am.getActiveInternalVariablesTensor(e));
@@ -82,9 +79,7 @@ public abstract class MicromorphicElastoPlasticConstitutiveModelFilter extends E
       // computing the elastic stresses
       Tensor elasticStrain = totalStrain.sub3(plasticStrain);
       Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
-      Tensor sigma = elasticTensor.ijkldotkl(elasticStrain); // ijklDOTkl
-                                                             // replaced with
-                                                             // cont
+      Tensor sigma = elasticTensor.ijkldotkl(elasticStrain); // ijklDOTkl replaced with cont
       cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
       // computing hardening law
       q = this.getInternalVariables(am, mat, alpha, cv);
@@ -112,9 +107,7 @@ public abstract class MicromorphicElastoPlasticConstitutiveModelFilter extends E
         conv = false;
       }
 
-      // 3. Computing the elastic moduli and the tangent consistent moduli and
-      // the inverse of
-      // [A] matrix
+      // 3. Computing the elastic moduli and the tangent consistent moduli and the inverse of [A] matrix
       IMatrix d = this.getModuliTangentConsistent(am, mat, cv, previous);
       IMatrix invA = this.getHeissianMatrix(d, am, mat, cv, previous);
       IMatrix a = invA.inverse();
@@ -132,14 +125,14 @@ public abstract class MicromorphicElastoPlasticConstitutiveModelFilter extends E
       IMatrix operator = this.getOperator(d, am, mat, cv, previous);
       IVector aux6 = operator.mul(aux5);
 
-      Tensor plasticStrainsINC = this.getPlasticStrainsIncrements(aux6, am);
-      IVector internalVariablesINC = this.getInternalVariblesIncrements(aux6, am);
+      Tensor plasticStrainsInc = this.getPlasticStrainsIncrements(aux6, am);
+      IVector internalVariablesInc = this.getInternalVariblesIncrements(aux6, am);
 
       // 6. Updating the state variables and the consistency parameters
-      plasticStrain = plasticStrain.add2(plasticStrainsINC);
+      plasticStrain = plasticStrain.add2(plasticStrainsInc);
       cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
 
-      alpha = alpha.add2(internalVariablesINC);
+      alpha = alpha.add2(internalVariablesInc);
       cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
 
       dGamma += d2Gamma;
@@ -158,6 +151,6 @@ public abstract class MicromorphicElastoPlasticConstitutiveModelFilter extends E
     IVector aux = new IVector(intvar);
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
 
-  } // end of "closest point" method
+  }
 
 }

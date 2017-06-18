@@ -54,9 +54,7 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
- * A class defining a parametric physically non-linear solid mech problem
- * driver.
- * 
+ * A class defining a parametric physically non-linear solid mech problem driver.
  * @author Luciana Camara, Roque Pitangueira, Marcos Fonseca, Flavio Fonseca
  * @since May 2005, last modified 05 May 2014
  */
@@ -81,14 +79,11 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
       IMatrix shapeFunction = shape.getShapeFunction(naturalCoords, e);
-      IMatrix originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords,
-          cartesianNodalCoordsMatrix);
+      final IMatrix originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, e);
 
-      IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords,
-          cartesianNodalCoordsMatrix);
-      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction,
-          shapeFunction, cartesianNodalCoordsMatrix);
+      IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
       IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
       IMatrix matrixC = degeneration.mountCt();
@@ -97,8 +92,7 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
       stiffnessMatrix.mul(k1, matrixB);
       double weight = degeneration.getRepresentation().getWeight();
       double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
-      double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix,
-          degeneration.getGeometricProperties());
+      double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
       stiffnessMatrix.setScale(weight * jac * coeff);
       IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
@@ -120,13 +114,11 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
         pIni = (IPoint3d) ((GFemElement) e).getElm().getElementValues(keys.get(i) + "-" + CrackGrowthByGfem.ELM_FIRST_POINT);
         pFin = (IPoint3d) ((GFemElement) e).getElm().getElementValues(keys.get(i) + "-" + CrackGrowthByGfem.ELM_SECOND_POINT);
       }
-      IVector crackOrientation = new IVector(
-          new IPoint3d(pFin.getX() - pIni.getX(), pFin.getY() - pIni.getY(), pFin.getZ() - pIni.getZ()));
+      IVector crackOrientation = new IVector(new IPoint3d(pFin.getX() - pIni.getX(), pFin.getY() - pIni.getY(), pFin.getZ() - pIni.getZ()));
       double scale = 1.0 / crackOrientation.norm();
       crackOrientation.scale(scale);
 
-      // The transformation matrix of the global system (XYZ) to the crack local
-      // system (normal x tangential).
+      // The transformation matrix of the global system (XYZ) to the crack local system (normal x tangential).
       int dominion = e.getAnalysisModel().getDominion();
       IMatrix l = new IMatrix(dominion, dominion);
       if (dominion == 2) {
@@ -146,19 +138,14 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
       while (gns.hasNext()) {
         Degeneration degeneration = gns.next();
         double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-        IVector crackOpening = ((GFemElement) e).getCrackOpening(naturalCoords, keys.get(i),
-            ((GFemElement) e).getDiscontinuityType());
+        IVector crackOpening = ((GFemElement) e).getCrackOpening(naturalCoords, keys.get(i), ((GFemElement) e).getDiscontinuityType());
         Representation representation = degeneration.getRepresentation();
-        IMatrix tLocal = ((CohesiveCrackConstModel) representation.getCm()).mountC(crackOpening, e.getAnalysisModel(),
-            degeneration.getMaterial(), representation.getConstitutiveVariables());
+        IMatrix tLocal = ((CohesiveCrackConstModel) representation.getCm()).mountC(crackOpening, e.getAnalysisModel(), degeneration.getMaterial(), representation.getConstitutiveVariables());
         IMatrix tGlobal = lt.mul2(tLocal).mul2(l);
 
-        IMatrix localDerivates = ((EnrichedShape) e.getShape()).getOriginalShape()
-            .getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-        IVector shapeFunction = ((EnrichedShape) e.getShape()).getOriginalShape().getShapeFunction(naturalCoords,
-            cartesianNodalCoordsMatrix);
-        IMatrix n = e.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction,
-            cartesianNodalCoordsMatrix);
+        IMatrix localDerivates = ((EnrichedShape) e.getShape()).getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        IVector shapeFunction = ((EnrichedShape) e.getShape()).getOriginalShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        IMatrix n = e.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, cartesianNodalCoordsMatrix);
 
         IMatrix nCrack = new IMatrix(n.getNumRow(), numberOfDegreesOfFreedom);
 
@@ -180,13 +167,8 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
         IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, tGlobal.getNumCol());
         k1.mulTransposeLeft(nCrack, tGlobal);
         stiffnessMatrix.mul(k1, nCrack);
-        double weight = degeneration.getRepresentation().getWeight(); // Computes
-                                                                      // the
-                                                                      // Jacobian
-                                                                      // transformation
-                                                                      // (detJ).
-        double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
-            degeneration.getGeometricProperties());
+        double weight = degeneration.getRepresentation().getWeight(); // Computes the Jacobian transformation (detJ).
+        double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
         stiffnessMatrix.setScale(weight * integrationFactor);
         finalStiffnessMatrix.add(stiffnessMatrix);
       }
@@ -207,13 +189,10 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
       IMatrix shapeFunction = shape.getShapeFunction(naturalCoords, e);
-      IMatrix originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords,
-          cartesianNodalCoordsMatrix);
+      final IMatrix originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, e);
-      IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords,
-          cartesianNodalCoordsMatrix);
-      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction,
-          shapeFunction, cartesianNodalCoordsMatrix);
+      IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
       IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
       IMatrix matrixC = degeneration.mountCs();
@@ -222,8 +201,7 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
       stiffnessMatrix.mul(k1, matrixB);
       double weight = degeneration.getRepresentation().getWeight();
       double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
-      double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix,
-          degeneration.getGeometricProperties());
+      double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient();
       stiffnessMatrix.setScale(weight * jac * integrationFactor * coeff);
       IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
@@ -237,11 +215,11 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
 
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof Line || am instanceof Plane || am instanceof PolarPlane || am instanceof TimoshenkoSpaceFrame
-        || am instanceof EulerSpaceFrame || am instanceof ReissnerMindlinPlate || am instanceof KirchhoffPlate
-        || am instanceof Solid) {
+    if (am instanceof Line || am instanceof Plane || am instanceof PolarPlane || am instanceof TimoshenkoSpaceFrame || am instanceof EulerSpaceFrame || am instanceof ReissnerMindlinPlate
+        || am instanceof KirchhoffPlate || am instanceof Solid) {
       return true;
     }
     return false;
   }
+
 }

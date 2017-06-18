@@ -35,7 +35,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a Bond analysis model in 3D.
- * 
  * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
  * @since September 2012,last modified August 2012
  */
@@ -50,7 +49,7 @@ public class ContactPointSolid extends ContactAnalysisModel {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     int dof = n * this.getNdf();
     return dof;
   }
@@ -61,7 +60,7 @@ public class ContactPointSolid extends ContactAnalysisModel {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
@@ -70,9 +69,9 @@ public class ContactPointSolid extends ContactAnalysisModel {
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -80,7 +79,7 @@ public class ContactPointSolid extends ContactAnalysisModel {
   }
 
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dx") || s.trim().equals("Dy") || s.trim().equals("Dz")) {
       b = true;
@@ -89,7 +88,7 @@ public class ContactPointSolid extends ContactAnalysisModel {
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dx")) {
       return 0;
     } else if (s.trim().equals("Dy")) {
@@ -113,6 +112,11 @@ public class ContactPointSolid extends ContactAnalysisModel {
     return t;
   }
 
+  /**
+   * Returns Transformation Matrix.
+   * @param angles angles
+   * @return Transformation Matrix
+   */
   public IMatrix getTransformationMatrix(IMatrix angles) {
 
     IMatrix t = new IMatrix(3, 3);

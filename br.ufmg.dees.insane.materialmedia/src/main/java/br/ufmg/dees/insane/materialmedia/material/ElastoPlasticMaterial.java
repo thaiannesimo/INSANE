@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
  * A class representing Elasto Plastic Material.
- *
  * @author Jamile Fuina
  * @since 12/06/2008
  * @version 11/11/2012, Anelize Monteiro
@@ -106,7 +105,6 @@ public abstract class ElastoPlasticMaterial extends Material implements Hardenab
 
   /**
    * Return the inelasticLaw.
-   * 
    * @return the inelasticLaw the inelasticLaw.
    */
   public InelasticLaw getDamageLaw() {
@@ -115,7 +113,6 @@ public abstract class ElastoPlasticMaterial extends Material implements Hardenab
 
   /**
    * Set the inelasticLaw to inelasticLaw.
-   * 
    * @param inelasticLaw the inelasticLaw to set
    */
   public void setDamageLaw(InelasticLaw inelasticLaw) {
@@ -123,7 +120,8 @@ public abstract class ElastoPlasticMaterial extends Material implements Hardenab
   }
 
   /**
-   * @return f
+   * getBulkModulus.
+   * @return BulkModulus (not supported)
    */
   public double getBulkModulus() {
     throw new UnsupportedOperationException("Operation not supported");

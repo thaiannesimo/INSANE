@@ -29,8 +29,10 @@ package br.ufmg.dees.insane.predefinedmodels.main;
 import br.ufmg.dees.insane.analysismodel.BemHeatTransfer2D;
 import br.ufmg.dees.insane.analysismodel.BemPlateReissnerMindlin;
 import br.ufmg.dees.insane.assembler.BemAssembler;
+import br.ufmg.dees.insane.assembler.BemAssemblerPotential;
 import br.ufmg.dees.insane.assembler.BemExplicit;
 import br.ufmg.dees.insane.assembler.BemImplicit;
+import br.ufmg.dees.insane.assembler.NonLocalBemImplicit;
 import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterMukherjee;
 import br.ufmg.dees.insane.assembler.bemdiagonalevaluation.BemImplicitAdapterStandard;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -48,10 +50,14 @@ import br.ufmg.dees.insane.predefinedmodels.selectors.ShapeTypeSelector;
  */
 public class Solver {
 
-  public static final String MAIN_FOLDER = "C:\\INSANE\\ARQUIVOS\\";
+  // -------------------------------------------------------------------------------
+
+  public static final String MAIN_FOLDER = "C:\\Insane\\files\\";
+
+  // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_PETERSSON1981;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_ARREAINGRAFFEA1982;
   private static MethodSelector method = MethodSelector.AUTO;
 
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
@@ -59,6 +65,12 @@ public class Solver {
 
   private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
+  
+  private static ConstModelType cmt = ConstModelType.LOCAL;
+  private static DistributionFunction df = DistributionFunction.GAUSSIAN;
+  private static double nonLocalDimL = 30.;
+  private static double nonLocalConst = 0.5;
+  
   private static String analysis = AnalysisSelector.AUTO;
 
   private static String solverType = AnalysisSelector.CROUT;
@@ -86,12 +98,12 @@ public class Solver {
 
   private static String nonLinearInitialField = Degeneration.IVAR;
 
-  private static Integer discretizationFactorInitial = 0;
-  private static Integer discretizationFactorFinal = 0;
+  private static Integer discretizationFactorInitial = 1;
+  private static Integer discretizationFactorFinal = 1;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 80;
-  private static Integer numberOfStepsFinal = 80;
+  private static Integer numberOfStepsInitial = 160;
+  private static Integer numberOfStepsFinal = 160;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
@@ -116,6 +128,8 @@ public class Solver {
   private static boolean progressiveCellActivation = true;
 
   private static boolean allowStrayNodes = false;
+  
+  private static boolean internalPoints = true;
 
   private static BoundaryContinuity boundaryElementsContinuity = BoundaryContinuity.IMPOSE_CONTINUITY;
   private static Double boundaryLambda = 0.7;
@@ -188,6 +202,20 @@ public class Solver {
     AnalysisSelector.checkMethodType();
     AnalysisSelector.checkAnalysisType();
     ConstitutiveModelSelector.checkConstitutiveModelType();
+    
+    if (!getBemAssembler().equals(AssemblerSelector.NONLOCAL_IMPLICIT) 
+        && getConstitutiveModelType().equals(ConstModelType.NON_LOCAL)) {
+      System.out.print("\nA non-local constitutive model requires "
+          + "a non-local assembler. \n\n");
+      throw new UnsupportedOperationException();
+    }
+    
+    if (getBemAssembler().equals(AssemblerSelector.NONLOCAL_IMPLICIT) 
+        && !getConstitutiveModelType().equals(ConstModelType.NON_LOCAL)) {
+      System.out.print("\nA non-local assembler is not compatible "
+          + "with local constitutive models. \n\n");
+      throw new UnsupportedOperationException();
+    }
 
     if (!getFirstBieDomainFormulation().equals(FirstBieFormulation.C) && !getFirstBieDomainFormulation().equals(FirstBieFormulation.SR) && getDomainDiscretization()) {
       System.out.print("\nSelect an adequate first BIE formulation for domain " + "evaluation (CLASSICAL or SELFREGULAR). \n\n");
@@ -528,6 +556,20 @@ public class Solver {
   public static boolean getJumpStartLoad() {
     return jumpStartLoad;
   }
+  
+  /**
+   * @return The L dimension for non-local constitutive models distribution.
+   */
+  public static double getNonLocalDimL() {
+    return nonLocalDimL;
+  }
+  
+  /**
+   * @return The constant for non-local constitutive models distribution.
+   */
+  public static double getNonLocalConstant() {
+    return nonLocalConst;
+  }
 
   /**
    * @param parAssembler A AssemblerSelector.
@@ -595,6 +637,20 @@ public class Solver {
    */
   public static ModelSelector getProblem() {
     return problem;
+  }
+  
+  /**
+   * @return The constitutive model type (local x non-local).
+   * */
+  public static ConstModelType getConstitutiveModelType() {
+    return cmt;
+  }
+  
+  /**
+   * @return The distribution function for non-local constitutive models.
+   * */
+  public static DistributionFunction getDistributionFunction() {
+    return df;
   }
 
   /**
@@ -788,6 +844,13 @@ public class Solver {
    */
   public static boolean getProgressiveCellActivation() {
     return progressiveCellActivation;
+  }
+  
+  /**
+   * @return The internalPoints.
+   */
+  public static boolean getInternalPoints() {
+    return internalPoints;
   }
 
   /**
@@ -1049,13 +1112,16 @@ public class Solver {
    */
   public enum AssemblerSelector {
 
-    EXPLICIT, IMPLICIT, IMPLICITR;
+    POTENTIAL,EXPLICIT, IMPLICIT, IMPLICITR, NONLOCAL_IMPLICIT;
 
     /**
      * @return A BemAssembler.
      */
     public static BemAssembler create() {
 
+      if (Solver.getBemAssembler().equals(POTENTIAL)) {
+        return new BemAssemblerPotential();
+      }
       if (Solver.getBemAssembler().equals(EXPLICIT)) {
         return new BemExplicit();
       }
@@ -1065,11 +1131,38 @@ public class Solver {
       if (Solver.getBemAssembler().equals(IMPLICITR)) {
         return new BemImplicit(new BemImplicitAdapterMukherjee());
       }
+      if (Solver.getBemAssembler().equals(NONLOCAL_IMPLICIT)) {
+        return new NonLocalBemImplicit();
+      }
 
       System.out.print("\n\nUndefined BemAssembler. \n\n");
       throw new UnsupportedOperationException();
 
     }
+
+  }
+  
+  /**
+   * A list with constitutive models types (local x non-local).
+   */
+  public enum ConstModelType {
+
+    LOCAL,
+    NON_LOCAL,
+
+  }
+  
+  /**
+   * A list with distribution functions for non-local constitutive models.
+   */
+  public enum DistributionFunction {
+
+    BELL,
+    CONSTANT,
+    GAUSSIAN,
+    LINEAR,
+    STEP,
+    NONE,
 
   }
 
@@ -1099,6 +1192,7 @@ public class Solver {
     // - 2D Potential
 
     BEM_POTENTIAL_RECTANGULAR_STRIP,
+    BEM_POTENTIAL_CYLINDER,
 
     // - 3D Potential
 
@@ -1106,10 +1200,31 @@ public class Solver {
 
     // - 2D Elasticity
 
-    BEM_PERFORATED_STRIP_1, BEM_PERFORATED_STRIP_2_DOMAIN_TYPE_I, BEM_PERFORATED_STRIP_2_DOMAIN_TYPE_II, BEM_PERFORATED_STRIP_4, BEM_RECTANGULAR_STRIP_1,
-    BEM_RECTANGULAR_STRIP_2, BEM_RECTANGULAR_STRIP_4, BEM_DAMAGED_BEAM, BEM_PRESSURIZED_CYLINDER_4, BEM_STRIP_MULTIPLE_HOLES_4, BEM_VNOTCHED_STRIP_2,
-    BEM_MODELVI, BEM_MODELIX, BEM_TENSION_TEST_SPECIMEN_4, BEM_TWO_NOTCHED_STRIP, BEM_TWO_NOTCHED_STRIP_2, BEM_CRACK_OPENING_TYPE_I, BEM_RECTANGULAR_NOTCHED_STRIP,
+    BEM_PERFORATED_STRIP_1,
+    BEM_PERFORATED_STRIP_2_DOMAIN_TYPE_I,
+    BEM_PERFORATED_STRIP_2_DOMAIN_TYPE_II,
+    BEM_PERFORATED_STRIP_4,
+    BEM_RECTANGULAR_STRIP_1,
+    BEM_RECTANGULAR_STRIP_2,
+    BEM_RECTANGULAR_STRIP_4,
+    BEM_NOTCHED_RECTANGULAR_STRIP_4,
+    BEM_DAMAGED_BEAM,
+    BEM_PRESSURIZED_CYLINDER_4,
+    BEM_STRIP_MULTIPLE_HOLES_4,
+    BEM_VNOTCHED_STRIP_2,
+    BEM_MODELVI,
+    BEM_MODELIX,
+    BEM_TENSION_TEST_SPECIMEN_4,
+    BEM_TWO_NOTCHED_STRIP,
+    BEM_TWO_NOTCHED_STRIP_2,
+    BEM_CRACK_OPENING_TYPE_I,
+    BEM_RECTANGULAR_NOTCHED_STRIP,
     BEM_3_POINT_BENDING_NOTCHED_BEAM,
+    BEM_2D_BEAM1,
+    BEM_2D_BEAM2,
+    BEM_3POINT_BENDING_BEAM,
+    BEM_L_PANEL,
+    BEM_SIMPLE_BEAM,
 
     // - 2D Elasticity Infinite Domain
 
@@ -1122,6 +1237,8 @@ public class Solver {
     // - Strong Discontinuity analysis
 
     BEM_CSDA_PETERSSON1981,
+    BEM_CSDA_ARREAINGRAFFEA1982,
+    BEM_CSDA_SHI2000
 
   }
 

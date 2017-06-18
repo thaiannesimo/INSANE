@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMLemaitreChaboche;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmLemaitreChaboche;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -40,7 +40,6 @@ import java.util.HashMap;
 
 /**
  * A class representing a Volumetric degrading material.
- * 
  * @author Samuel Silva Penna
  * @since March 2011
  */
@@ -60,7 +59,6 @@ public class LemaitreChabocheMaterial extends Material implements Damageable, Se
 
   /**
    * The Constructor method for this class.
-   * 
    * @param e0 e0
    * @param ni ni
    */
@@ -76,7 +74,6 @@ public class LemaitreChabocheMaterial extends Material implements Damageable, Se
     double elasticity = 0;
     double poisson = 0;
     double shearModulus = 0;
-    double shearFactor = 0;
     if (this.getMaterialValues().containsKey(Material.ELASTICITY)) {
       elasticity = this.getMaterialValues(Material.ELASTICITY);
     }
@@ -90,6 +87,8 @@ public class LemaitreChabocheMaterial extends Material implements Damageable, Se
     } else {
       shearModulus = elasticity / (2.0 * (1.0 + poisson));
     }
+
+    double shearFactor = 0;
 
     IMatrix ps = new IMatrix(6, 6);
     ps.setElement(0, 0, elasticity);
@@ -114,6 +113,16 @@ public class LemaitreChabocheMaterial extends Material implements Damageable, Se
   }
 
   @Override
+  public IMatrix getPs(IMatrix e) {
+    return this.getPs();
+  }
+
+  protected double getPs(double e11) {
+    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    return e0;
+  }
+
+  @Override
   public IMatrix getPt() {
     return this.getPs();
   }
@@ -123,23 +132,12 @@ public class LemaitreChabocheMaterial extends Material implements Damageable, Se
     return this.getPt();
   }
 
-  @Override
-  public IMatrix getPs(IMatrix e) {
-    return this.getPs();
-  }
-
   protected double getPt(double e11) {
     return 0.0;
   }
 
-  protected double getPs(double e11) {
-    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-    return e0;
-  }
-
   /**
    * Return the Secant Damage.
-   * 
    * @param eps strain.
    * @return damage
    */
@@ -149,7 +147,6 @@ public class LemaitreChabocheMaterial extends Material implements Damageable, Se
 
   /**
    * Return the Tangent Damage.
-   * 
    * @param eps strain.
    * @return damage
    */
@@ -159,7 +156,6 @@ public class LemaitreChabocheMaterial extends Material implements Damageable, Se
 
   /**
    * Return the DamageLaw.
-   * 
    * @return the damageLaw the DamageLaw.
    */
   public InelasticLaw getDamageLaw() {
@@ -168,36 +164,22 @@ public class LemaitreChabocheMaterial extends Material implements Damageable, Se
 
   /**
    * Set the DamageLaw to damageLaw.
-   * 
    * @param damageLaw the damageLaw to set
    */
   public void setDamageLaw(InelasticLaw damageLaw) {
     this.damageLaw = damageLaw;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.Material#getConstitutiveModels()
-   * @return list.
-   */
+  @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.Material#isCombinable(br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel,
-   *      br.ufmg.dees.insane.analysismodel.AnalysisModel)
-   * @param constModel const model
-   * @param am am.
-   * @return true or false
-   */
+  @Override
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-    if (constModel instanceof UCMSingleLoadingFunction) {
-      if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFICMLemaitreChaboche) {
+    if (constModel instanceof UcmSingleLoadingFunction) {
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmLemaitreChaboche) {
         return true;
       }
     }

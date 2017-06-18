@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
  * A class representing Plane.
- * 
  * @author Jamile Fuina
  * @since 05/05/2005
  */
@@ -49,7 +48,6 @@ public abstract class Plate extends AnalysisModel {
 
   /**
    * Returns the rotation matrix of an edge in a frame in the space.
-   * 
    * @param cN The matrix containing nodal coordinates in cartesian system.
    * @return The rotation matrix of an edge for the type of AnalysisModel.
    */
@@ -70,4 +68,5 @@ public abstract class Plate extends AnalysisModel {
     t.setElement(2, 2, 1.0);
     return t;
   }
+
 }

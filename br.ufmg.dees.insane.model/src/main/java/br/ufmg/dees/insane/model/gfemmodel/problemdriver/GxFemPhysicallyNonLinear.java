@@ -169,7 +169,7 @@ public class GxFemPhysicallyNonLinear extends GFemParametric {
         // Applies INSANE GFem partitioning to stiffnessMatrix matrix
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         Vector<Boolean> elementEnrichmentEquations = (Vector<Boolean>) aux.getElementValues("ENRICHMENT_EQUATIONS");
-        int nEnrichColumns = aux.getNumberOfEnrichedDOF();
+        int nEnrichColumns = aux.getNumberOfEnrichedDof();
         nStdCols = aux.getNumberOfDegreesOfFreedom() - nEnrichColumns;
         IMatrix tempStiffnessMatrix1 = new IMatrix(stiffnessMatrix.getNumRow(), stiffnessMatrix.getNumCol());
         
@@ -188,7 +188,7 @@ public class GxFemPhysicallyNonLinear extends GFemParametric {
           }
         }
         
-        int nEnrichRows = aux.getNumberOfEnrichedDOF();
+        int nEnrichRows = aux.getNumberOfEnrichedDof();
         int nStdRows = aux.getNumberOfDegreesOfFreedom() - nEnrichRows;
         IMatrix tempStiffnessMatrix2 = new IMatrix(stiffnessMatrix.getNumRow(), stiffnessMatrix.getNumCol());
         

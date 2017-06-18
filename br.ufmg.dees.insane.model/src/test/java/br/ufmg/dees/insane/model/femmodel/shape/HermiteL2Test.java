@@ -33,7 +33,6 @@ import junit.framework.TestCase;
 
 /**
  * A class representing HermiteL2Test.
- * 
  * @author Marcos Fonseca
  * @since 16/01/2006
  */
@@ -96,4 +95,5 @@ public class HermiteL2Test extends TestCase {
       assertEquals("error", resp.getElement(0, i), hl2.getSecondDerivedShapeFunction(a, null).getElement(0, i), 0.0001);
     }
   }
+
 }

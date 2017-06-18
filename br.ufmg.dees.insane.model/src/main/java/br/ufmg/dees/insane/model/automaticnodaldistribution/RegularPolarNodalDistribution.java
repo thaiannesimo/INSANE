@@ -35,7 +35,6 @@ import java.util.List;
 
 /**
  * A class to automatic polar regular nodal distribution.
- * 
  * @author Breno Faria & Pitangueira, Roque
  * @since 06/2014
  */
@@ -92,7 +91,6 @@ public class RegularPolarNodalDistribution extends AutomaticNodalDistribution {
     List<Node> nodes = new ArrayList<Node>();
 
     for (int i = 0; i < this.getDomainVertices().size(); ++i) {
-      int nPoints = this.getBorderNodesNumber().get(i);
       point1 = this.getDomainVertices().get(i);
       if (i == this.getDomainVertices().size() - 1) {
         point2 = this.getDomainVertices().get(0);
@@ -102,6 +100,7 @@ public class RegularPolarNodalDistribution extends AutomaticNodalDistribution {
 
       Node node = new Node(point1);
       nodes.add(node);
+      int nPoints = this.getBorderNodesNumber().get(i);
       for (int j = 1; j < nPoints + 1; ++j) {
         double dx = point1.getX() + (point2.getX() - point1.getX()) / (nPoints + 1.0) * j;
         double dy = point1.getY() + (point2.getY() - point1.getY()) / (nPoints + 1.0) * j;
@@ -158,8 +157,8 @@ public class RegularPolarNodalDistribution extends AutomaticNodalDistribution {
   }
 
   /**
-   * 
-   * @return the radius constant increment, calculated with dx and dy.
+   * Returns the radius constant increment, calculated with dx and dy.
+   * @return the radius constant increment, calculated with dx and dy
    */
   public double getR() {
     // return Math.sqrt(getDx() * getDx() + getDy() * getDy());
@@ -167,8 +166,8 @@ public class RegularPolarNodalDistribution extends AutomaticNodalDistribution {
   }
 
   /**
-   * 
-   * @return the angle constant increment, calculated with dx and dy.
+   * Returns the angle constant increment, calculated with dx and dy.
+   * @return the angle constant increment, calculated with dx and dy
    */
   public double getTeta() {
     // double teta = Math.acos(getDx() / getR());
@@ -178,4 +177,5 @@ public class RegularPolarNodalDistribution extends AutomaticNodalDistribution {
     // return teta;
     return getDy() * Math.PI / 180;
   }
+
 }

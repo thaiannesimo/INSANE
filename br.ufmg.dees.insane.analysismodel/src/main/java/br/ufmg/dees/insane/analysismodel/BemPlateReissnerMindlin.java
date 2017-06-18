@@ -34,7 +34,6 @@ import java.util.HashMap;
 
 /**
  * A class representing a BemPlateReissnerMindlin analysis model.
- * 
  * @author Adimar Fernandes Maia.
  * @since September 2012.
  */
@@ -48,7 +47,7 @@ public class BemPlateReissnerMindlin extends BemPlane {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 3 * n;
   }
 
@@ -63,7 +62,7 @@ public class BemPlateReissnerMindlin extends BemPlane {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Rx");
     spv.addPointValue("Ry");
@@ -73,15 +72,13 @@ public class BemPlateReissnerMindlin extends BemPlane {
 
   @Override
   public String[] getInternalVariablesLabels() {
-    String[] dLabels = { "GeneralizedStrains_kxx", "GeneralizedStrains_kxy", "GeneralizedStrains_kyy",
-        "GeneralizedStrains_gxz", "GeneralizedStrains_gyz" };
+    String[] dLabels = { "GeneralizedStrains_kxx", "GeneralizedStrains_kxy", "GeneralizedStrains_kyy", "GeneralizedStrains_gxz", "GeneralizedStrains_gyz" };
     return dLabels;
   }
 
   @Override
   public String[] getDualInternalVariablesLabels() {
-    String[] dLabels = { "GeneralizedStress_Mxx", "GeneralizedStress_Mxy", "GeneralizedStress_Myy",
-        "GeneralizedStress_Qxz", "GeneralizedStress_Qyz" };
+    String[] dLabels = { "GeneralizedStress_Mxx", "GeneralizedStress_Mxy", "GeneralizedStress_Myy", "GeneralizedStress_Qxz", "GeneralizedStress_Qyz" };
     return dLabels;
   }
 
@@ -118,7 +115,7 @@ public class BemPlateReissnerMindlin extends BemPlane {
   public IMatrix getDisplacementGradientBMatrix(HashMap<String, Double> matValues, IMatrix dl, IMatrix cN) {
 
     int iNodesPerElem = cN.getNumRow();
-    int iDoF = getNumberOfDOF(1);
+    int iDoF = getNumberOfDof(1);
 
     double dNu = matValues.get("POISSON");
 
@@ -175,7 +172,6 @@ public class BemPlateReissnerMindlin extends BemPlane {
 
   /**
    * Free term to be added in the vector recoveredBoundaryValues.
-   * 
    * @param matValues HashMap
    * @return coefficients
    */
@@ -195,7 +191,6 @@ public class BemPlateReissnerMindlin extends BemPlane {
 
   /**
    * Free term to be added in the vector recoveredBoundaryValues.
-   * 
    * @param vNormal Normal vector
    * @return coefficients
    */
@@ -216,9 +211,7 @@ public class BemPlateReissnerMindlin extends BemPlane {
   }
 
   /**
-   * This matrix is responsible to transform the local node value into the
-   * global node value.
-   * 
+   * This matrix is responsible to transform the local node value into the global node value.
    * @param vNormal Normal vector
    * @return the local transformation matrix.
    */
@@ -239,4 +232,5 @@ public class BemPlateReissnerMindlin extends BemPlane {
 
     return mT;
   }
+  
 }

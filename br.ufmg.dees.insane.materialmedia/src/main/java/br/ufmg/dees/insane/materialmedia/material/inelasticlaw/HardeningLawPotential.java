@@ -30,9 +30,8 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing a general hardening function derivative of a general
- * hardening curve with respect to e. These curves are shown in some papers.
- * 
+ * A class representing a general hardening function derivative of a general hardening curve with respect to e. These
+ * curves are shown in some papers.
  * @author Anelize Borges Monteiro, Samuel Silva Penna, Roque Pitangueira
  * @since 06/03/2013
  */
@@ -50,17 +49,16 @@ public class HardeningLawPotential extends InelasticLaw implements Serializable 
   private double fy;
 
   /**
-   * Constructs a HSEExponentialGeneral. Hardening curve: fy(e) = a * [kappa +
-   * (n * e)]^b Hardening function: H(e) = b * a / [kappa + (n * e)]^1 - b
+   * Constructs a HSEExponentialGeneral.<br>
+   * Hardening curve: fy(e) = a * [kappa + (n * e)]^b Hardening function: H(e) = b * a / [kappa + (n * e)]^1 - b
    */
   public HardeningLawPotential() {
     this.setLabel("HSEExponentialGeneral");
   }
 
   /**
-   * Constructs a HSEExponentialGeneral. Hardening curve: fy(e) = a * [kappa +
-   * (n * e)]^b Hardening function: H(e) = b * a / [kappa + (n * e)]^1 - b
-   * 
+   * Constructs a HSEExponentialGeneral.<br>
+   * Hardening curve: fy(e) = a * [kappa + (n * e)]^b Hardening function: H(e) = b * a / [kappa + (n * e)]^1 - b
    * @param parameters The parameters of the Inelastic Law
    */
   public HardeningLawPotential(HashMap<String, Double> parameters) {
@@ -78,7 +76,6 @@ public class HardeningLawPotential extends InelasticLaw implements Serializable 
 
   /**
    * Return the list of parameters default.
-   * 
    * @return the list of parameters default.
    */
   public static final HashMap<String, Double> getParametersDefault() {
@@ -113,98 +110,112 @@ public class HardeningLawPotential extends InelasticLaw implements Serializable 
   }
 
   /**
-   * @return the parameter a.
+   * Returns the parameter a.
+   * @return the parameter a
    */
   public double getA() {
     return a;
   }
 
   /**
-   * @param a to set the parameter a.
+   * Sets the parameter a.
+   * @param a to set the parameter a
    */
   public void setA(double a) {
     this.a = a;
   }
 
   /**
-   * @return the parameter b.
+   * Returns the parameter b.
+   * @return the parameter b
    */
   public double getB() {
     return b;
   }
 
   /**
-   * @param b to set the parameter b.
+   * Sets the parameter b.
+   * @param b to set the parameter b
    */
   public void setB(double b) {
     this.b = b;
   }
 
   /**
-   * @return the parameter n.
+   * Returns the parameter n.
+   * @return the parameter n
    */
   public double getN() {
     return n;
   }
 
   /**
-   * @param n to set the parameter n.
+   * Sets the parameter n.
+   * @param n to set the parameter n
    */
   public void setN(double n) {
     this.n = n;
   }
 
   /**
-   * @return the parameter k0.
+   * Returns the parameter k0.
+   * @return the parameter k0
    */
   public double getK0() {
     return k0;
   }
 
   /**
-   * @param k0 to set the parameter k0.
+   * Sets the parameter k0.
+   * @param k0 to set the parameter k0
    */
   public void setK0(double k0) {
     this.k0 = k0;
   }
 
   /**
-   * @return the initial yield stress.
+   * Returns the initial yield stress.
+   * @return the initial yield stress
    */
   public double getFy() {
     return fy;
   }
 
   /**
-   * @param fy to set the initial yield stress.
+   * Sets the initial yield stress.
+   * @param fy to set the initial yield stress
    */
   public void setFy(double fy) {
     this.fy = fy;
   }
 
   /**
-   * @return the hardening/softening modulus.
+   * Returns the hardening/softening modulus.
+   * @return the hardening/softening modulus
    */
   public double getHardeningModulus() {
     return hardeningModulus;
   }
 
   /**
-   * @param hardeningModulus hardening/softening to set.
+   * Sets the hardening/softening modulus.
+   * @param hardeningModulus hardening/softening to set
    */
   public void setHardeningModulus(double hardeningModulus) {
     this.hardeningModulus = hardeningModulus;
   }
 
   /**
-   * @return the hardening/softening modulus.
+   * Returns the hardening/softening modulus.
+   * @return the hardening/softening modulus
    */
   public double getInelaticModulus() {
     return hardeningModulus;
   }
 
   /**
-   * @param inelaticModulus the hardening/softening to set.
+   * Sets the hardening/softening modulus.
+   * @param inelaticModulus the hardening/softening to set
    */
   public void setInelaticModulus(double inelaticModulus) {
     this.hardeningModulus = inelaticModulus;

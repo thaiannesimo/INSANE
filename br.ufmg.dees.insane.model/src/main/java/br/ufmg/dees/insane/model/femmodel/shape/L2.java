@@ -34,7 +34,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a shape function for the element L2.
- * 
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
  * @since Jully 2004, last modified Sempember 2007
  */

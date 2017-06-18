@@ -35,7 +35,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a shape function for the T10 tetrahedral element.
- * 
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira, Phillipe Alves
  * @since November 2004, last modified April 2011
  */

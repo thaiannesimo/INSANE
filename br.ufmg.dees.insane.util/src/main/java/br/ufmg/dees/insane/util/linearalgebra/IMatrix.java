@@ -2268,4 +2268,83 @@ public class IMatrix implements Serializable, Cloneable {
 
     }
   }
+  
+  /**
+   * Search for null rows.
+   * 
+   * @return nullRows An array of integers with the index number of null rows.
+   */
+  public int[] searchForNullRows() {
+    
+    int cont = 0;    
+    int[] rows = new int[this.getNumRow()];
+    
+    for (int i = 0; i < this.getNumRow(); i++) {
+      
+      int aux = 0;
+      
+      for (int j = 0; j < this.getNumCol(); j++) {
+        
+        if (this.getElement(i, j) == 0.0) {
+          aux++;
+        }
+        
+      }
+      
+      if (aux == this.getNumCol()) {
+        rows[cont] = i + 1;
+        cont++;
+      }
+      
+    }
+    
+    int[] nullRows = new int[cont];
+    
+    for (int k = 0; k < cont; k++) {
+      nullRows[k] = rows[k];
+    }
+    
+    return nullRows;
+    
+  }
+  
+  /**
+   * Search for null columns.
+   * 
+   * @return nullCols An array of integers with the index number of null columns.
+   */
+  public int[] searchForNullCols() {
+    
+    int cont = 0;    
+    int[] cols = new int[this.getNumCol()];
+    
+    for (int i = 0; i < this.getNumCol(); i++) {
+      
+      int aux = 0;
+      
+      for (int j = 0; j < this.getNumRow(); j++) {
+        
+        if (this.getElement(j, i) == 0.0) {
+          aux++;
+        }
+        
+      }
+      
+      if (aux == this.getNumRow()) {
+        cols[cont] = i + 1;
+        cont++;
+      }
+      
+    }
+    
+    int[] nullCols = new int[cont];
+    
+    for (int k = 0; k < cont; k++) {
+      nullCols[k] = cols[k];
+    }
+    
+    return nullCols;
+    
+  }
+  
 }

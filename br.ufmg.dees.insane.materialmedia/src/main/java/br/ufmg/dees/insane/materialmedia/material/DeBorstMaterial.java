@@ -28,9 +28,9 @@ package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMSODamageDeBorstFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SLFOCM_NonLocal_SODamageDeBorst_Filter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSoDamageDeBorstFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfoCmNonLocalSoDamageDeBorstFilter;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
@@ -39,6 +39,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
+ * DeBorstMaterial.
  * @author Samuel Silva Penna
  * @since March 2011
  */
@@ -46,7 +47,7 @@ public class DeBorstMaterial extends DamageableMaterial implements Damageable, S
 
   private static final long serialVersionUID = 1L;
 
-  /** The Retention Coeficient . */
+  /** The Retention Coefficient . */
   public static final String BTH = "Bth";
 
   /**
@@ -59,7 +60,6 @@ public class DeBorstMaterial extends DamageableMaterial implements Damageable, S
 
   /**
    * The Constructor method for this class.
-   * 
    * @param e0 e0
    * @param ni ni
    * @param bth shear retention factor.
@@ -108,6 +108,17 @@ public class DeBorstMaterial extends DamageableMaterial implements Damageable, S
   }
 
   @Override
+  public IMatrix getPs(IMatrix e) {
+    return this.getPs();
+  }
+
+  @Override
+  protected double getPs(double e11) {
+    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    return e0;
+  }
+
+  @Override
   public IMatrix getPt() {
     return this.getPs();
   }
@@ -118,47 +129,23 @@ public class DeBorstMaterial extends DamageableMaterial implements Damageable, S
   }
 
   @Override
-  public IMatrix getPs(IMatrix e) {
-    return this.getPs();
-  }
-
-  @Override
   protected double getPt(double e11) {
     return 0.0;
   }
 
   @Override
-  protected double getPs(double e11) {
-    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-    return e0;
-  }
-
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.Material#getConstitutiveModels()
-   * @return list.
-   */
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.Material#isCombinable(br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel,
-   *      br.ufmg.dees.insane.analysismodel.AnalysisModel)
-   * @param constModel const model
-   * @param am am.
-   * @return true or false
-   */
+  @Override
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-    if (constModel instanceof UCMSingleLoadingFunction) {
-      if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFOCMSODamageDeBorstFilter) {
+    if (constModel instanceof UcmSingleLoadingFunction) {
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfoCmSoDamageDeBorstFilter) {
         return true;
       }
-      if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFOCM_NonLocal_SODamageDeBorst_Filter) {
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfoCmNonLocalSoDamageDeBorstFilter) {
         return true;
       }
     }

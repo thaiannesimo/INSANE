@@ -37,7 +37,6 @@ import java.util.HashMap;
 
 /**
  * A class representing Damage Material.
- * 
  * @author Samuel Silva Penna
  * @since May 2009
  */
@@ -67,7 +66,6 @@ public class VolumetricDamage extends Material implements Damageable, Serializab
 
   /**
    * Constructs a Volumetric Damage Material and sets its keys.
-   * 
    * @param e0 e0
    * @param ni ni
    * @param a1 a1
@@ -135,7 +133,6 @@ public class VolumetricDamage extends Material implements Damageable, Serializab
 
   /**
    * Return an specified secant material properties.
-   * 
    * @param ev equivalente strain.
    * @return an secant material properties
    */
@@ -144,8 +141,7 @@ public class VolumetricDamage extends Material implements Damageable, Serializab
     double tol = 700;
     // tension
     if (ev > 0.0) {
-      double a = Math.pow(Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A1),
-          this.getMaterialValues(MicroplaneMaterial.P1));
+      double a = Math.pow(Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A1), this.getMaterialValues(MicroplaneMaterial.P1));
       if (a > tol) {
         a = tol;
       }
@@ -153,10 +149,8 @@ public class VolumetricDamage extends Material implements Damageable, Serializab
     }
     // compression
     if (ev <= 0.0) {
-      double a1 = Math.pow(1.0 + Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A),
-          -this.getMaterialValues(MicroplaneMaterial.P));
-      double b1 = Math.pow(Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.B),
-          this.getMaterialValues(MicroplaneMaterial.Q));
+      double a1 = Math.pow(1.0 + Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A), -this.getMaterialValues(MicroplaneMaterial.P));
+      double b1 = Math.pow(Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.B), this.getMaterialValues(MicroplaneMaterial.Q));
       law = (a1 + b1);
     }
     return law;
@@ -164,7 +158,6 @@ public class VolumetricDamage extends Material implements Damageable, Serializab
 
   /**
    * Return an specified tangent material properties.
-   * 
    * @param ev equivalente strain.
    * @return an tangent material properties
    */
@@ -173,8 +166,7 @@ public class VolumetricDamage extends Material implements Damageable, Serializab
     double tol = 700;
     // tension
     if (ev > 0.0) {
-      double a = Math.pow(Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A1),
-          this.getMaterialValues(MicroplaneMaterial.P1));
+      double a = Math.pow(Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A1), this.getMaterialValues(MicroplaneMaterial.P1));
       if (a > tol) {
         a = tol;
       }
@@ -184,10 +176,8 @@ public class VolumetricDamage extends Material implements Damageable, Serializab
     if (ev <= 0.0) {
       double a2 = 1.0 + Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A);
       double b2 = Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.B);
-      volGrad = Math.pow(a2, -this.getMaterialValues(MicroplaneMaterial.P))
-          + Math.pow(b2, this.getMaterialValues(MicroplaneMaterial.Q))
-          + ev * (this.getMaterialValues(MicroplaneMaterial.P) / this.getMaterialValues(MicroplaneMaterial.A))
-              * Math.pow(a2, -this.getMaterialValues(MicroplaneMaterial.P) - 1.0)
+      volGrad = Math.pow(a2, -this.getMaterialValues(MicroplaneMaterial.P)) + Math.pow(b2, this.getMaterialValues(MicroplaneMaterial.Q))
+          + ev * (this.getMaterialValues(MicroplaneMaterial.P) / this.getMaterialValues(MicroplaneMaterial.A)) * Math.pow(a2, -this.getMaterialValues(MicroplaneMaterial.P) - 1.0)
           + this.getMaterialValues(MicroplaneMaterial.Q) * Math.pow(b2, this.getMaterialValues(MicroplaneMaterial.Q));
     }
     return volGrad;
@@ -208,10 +198,9 @@ public class VolumetricDamage extends Material implements Damageable, Serializab
 
   /**
    * The method return the getZERO.
-   * 
    * @return the zERO
    */
-  public static double getZERO() {
+  public static double getZero() {
     return ZERO;
   }
 
