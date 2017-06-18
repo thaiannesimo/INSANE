@@ -500,7 +500,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         sel.addToBVector(ep);
         sel.addToBVector(this.getCupXp());
         IMatrix cuu = globalAssembler.getCuu();
-        System.out.println("globallocal - getCuu - cuu matrix " + cuu);
+      //  System.out.println("globallocal - getCuu - cuu matrix " + cuu);
         sel.setAMatrix(cuu);
 
         // Choice of the solver:
@@ -605,7 +605,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
    */
   private IVector getCupXp() throws Exception {
     IMatrix cup = globalAssembler.getCup();
-    System.out.println("GlobalLocal - getCupXp cup" + cup);
+ //   System.out.println("GlobalLocal - getCupXp cup" + cup);
     
     IVector fed = new IVector(cup.getNumRow());
     fed.mul(cup, globalAssembler.getXp());
@@ -1759,9 +1759,9 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         for (int k = 0; k < ((HpCloudModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().size(); k++) {
         
          if (sonListString.get(i) == ((HpCloudModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().get(k).getLabel()) {
-              Element e = ((HpCloudModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().get(k);
-              System.out.println("GlobalLocal StringToElement: incidence " + e.getIncidence());
-              System.out.println("GlobalLocal StringToElement: globalanalysismodel " + e.getGlobalAnalysisModel());
+           //   Element e = ((HpCloudModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().get(k);
+          //    System.out.println("GlobalLocal StringToElement: incidence " + e.getIncidence());
+          //    System.out.println("GlobalLocal StringToElement: globalanalysismodel " + e.getGlobalAnalysisModel());
               
               sonListElement.add(((HpCloudModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().get(k));
             
