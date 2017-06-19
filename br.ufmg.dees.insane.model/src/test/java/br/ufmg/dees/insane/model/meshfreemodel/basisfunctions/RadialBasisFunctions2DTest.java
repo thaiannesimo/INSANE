@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.radialfunction.MultiquadricRf;
+import br.ufmg.dees.insane.util.radialfunction.RadialFunction;
 
 /**
  * A JUnit test case for the class {@link RadialBasisFunctions2D#}
@@ -50,7 +51,7 @@ public class RadialBasisFunctions2DTest {
   private IPoint3d point;
   private IPoint3d center1;
   private IPoint3d center2;
-  private MultiquadricRf mqrf;
+  private RadialFunction mqrf;
   private RadialBasisFunctions2D rbf;
   private MeshfreeNode n1;
   private MeshfreeNode n2;
