@@ -55,6 +55,15 @@ import java.util.ListIterator;
 public class ComputeInteractionIntegral {
   private Model model;
   private CrackData crackData;
+  
+  public ComputeInteractionIntegral () {
+  }
+  
+  public ComputeInteractionIntegral (Model model, CrackData crackData) {
+    this.model = model;
+    this.crackData = crackData;
+  }
+  
 
   /**
    * compute the interaction integral for SIF calculation. Steps: 1- detection

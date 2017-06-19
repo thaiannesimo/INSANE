@@ -26,6 +26,11 @@
 
 package br.ufmg.dees.insane.solution;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Observable;
+import java.util.Observer;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.Beam;
@@ -55,11 +60,13 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.ComputeInteractionIntegral;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
+import br.ufmg.dees.insane.solution.jintegral.CrackData;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.FlameMatrix;
@@ -70,10 +77,6 @@ import br.ufmg.dees.insane.util.linearalgebra.SkylineMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
-
-import java.io.Serializable;
-import java.util.Observable;
-import java.util.Observer;
 
 /**
  * A class representing a Linear Solver.
@@ -284,6 +287,27 @@ public class SteadyState extends Solution implements Observer, Serializable {
         System.out.println("Degrees of freedom = " + nGL);
         // System.out.println(" Strain Energy = " + strainEnergy);
         // System.out.println("Degrees of freedom = " + nGL);
+        
+        ComputeInteractionIntegral interacIntegral;
+        double thetaCrack = 3.14159265359; //0.0;
+        ArrayList<Double> crackTipPoint = new ArrayList<Double>();
+        crackTipPoint.add(3.5);
+        crackTipPoint.add(8.0);
+        double integRadius = 5.0;
+        int [] fractureModes = {1};
+        ArrayList<String> elementsIntersectedByCrack = new ArrayList<String>();
+        elementsIntersectedByCrack.add("E11");
+        elementsIntersectedByCrack.add("E12");
+        br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.CrackData crackD = new br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.CrackData();
+        crackD.setCrackDirectionAngle(thetaCrack);
+        crackD.setCrackModes(fractureModes);
+        crackD.setCrackTipPoint(crackTipPoint);
+        crackD.setIntegralRadiusMultiplier(integRadius);
+        crackD.setElemIntersectedByCrack(elementsIntersectedByCrack);
+        interacIntegral = new ComputeInteractionIntegral (this.assembler.getModel(), crackD);
+        System.out.println("mode I SIF = " + interacIntegral.getInteractionIntegral().get(0));
+        System.out.println("mode II SIF = " + interacIntegral.getInteractionIntegral().get(1));
+//        System.out.println("mode III SIF = " + interacIntegral.getInteractionIntegralPlate().get(2));
       }
 
     } else {
