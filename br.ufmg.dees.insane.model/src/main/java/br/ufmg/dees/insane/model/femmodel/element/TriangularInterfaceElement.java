@@ -1,5 +1,6 @@
 package br.ufmg.dees.insane.model.femmodel.element;
 
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -34,32 +35,79 @@ public class TriangularInterfaceElement extends Triangular{
     double dist1 = this.getNode(1).distance(this.getNode(2));
     double dist2 = this.getNode(2).distance(this.getNode(3));
     double dist3 = this.getNode(1).distance(this.getNode(3));
-    double h = 0;
-    double b = 0;
+    double i = 0;
+    double j = 0;
+    double k = 0;
+    Node n1 = null;
+    Node n2 = null;
+    Node n3 = null;
       if(dist1 < dist2){
         if(dist2 < dist3){
-          h = dist1;
-          b = dist2;
+          i = dist1;
+          j = dist2;
+          k = dist3;
+          n1 = this.getNode(2);
+          n2 = this.getNode(1);
+          n3 = this.getNode(3);
         }else if(dist3 < dist1){
-          h = dist3;
-          b = dist1;
+          i = dist3;
+          j = dist1;
+          k = dist2;
+          n1 = this.getNode(1);
+          n2 = this.getNode(3);
+          n3 = this.getNode(2);
         }else
-          h = dist1;
-          b = dist3;
+          i = dist1;
+          j = dist3;
+          k = dist2;
+          n1 = this.getNode(1);
+          n2 = this.getNode(2);
+          n3 = this.getNode(3);
         }else if(dist2 < dist1){
         if(dist1 < dist3){
-          h = dist2;
-          b = dist1;
+          i = dist2;
+          j = dist1;
+          k = dist3;
+          n1 = this.getNode(2);
+          n2 = this.getNode(3);
+          n3 = this.getNode(1);
         }else if(dist3 < dist2){
-          h = dist3;
-          b = dist2;
+          i = dist3;
+          j = dist2;
+          k = dist1;
+          n1 = this.getNode(3);
+          n2 = this.getNode(1);
+          n3 = this.getNode(2);
         }else
-          h = dist2;
-          b = dist3;
+          i = dist2;
+          j = dist3;
+          k = dist1;
+          n1 = this.getNode(3);
+          n2 = this.getNode(2);
+          n3 = this.getNode(1);
       }
       
-      this.setElementValues(TriangularInterfaceElement.HEIGHT, h);
-      this.setElementValues(TriangularInterfaceElement.BASE, b);
+      Node n1_proj = null;
+      Node n2_l = null;
+      Node n1_l = null;
+      Node n3_l = null;
+      n2_l.setX(n2.getX() - n2.getX());
+      n2_l.setY(n2.getY() - n2.getY());
+      n2_l.setZ(n2.getZ() - n2.getZ());
+      n1_l.setX(n1.getX() - n2.getX());
+      n1_l.setY(n1.getY() - n2.getY());
+      n1_l.setZ(n1.getZ() - n2.getZ());
+      n3_l.setX(n3.getX() - n2.getX());
+      n3_l.setY(n3.getY() - n2.getY());
+      n3_l.setZ(n3.getZ() - n2.getZ());
+      double cosTeta = (n3.getX()-n2.getX())/(k);
+      double senTeta = (n3.getY()-n2.getY())/(k);
+      n1_proj.setX(n1_l.getX());
+      n1_proj.setY(n2_l.getY());
+      n1_proj.setZ(n1_l.getZ());
+      //falta calcular a rotação do ponto n1_proj
+      this.setElementValues(TriangularInterfaceElement.HEIGHT, n1_l.distance(n1_proj));
+      this.setElementValues(TriangularInterfaceElement.BASE, k);
     
     double cosTeta1 = (this.getCartesianNodalCoordsMatrix().getElement(1, 0) - this.getCartesianNodalCoordsMatrix().getElement(0, 0))/dist1;
     double cosTeta2 = (this.getCartesianNodalCoordsMatrix().getElement(1, 0) - this.getCartesianNodalCoordsMatrix().getElement(2, 0))/dist2;
@@ -104,12 +152,12 @@ public class TriangularInterfaceElement extends Triangular{
     IVector e_hat = new IVector(3);
     
     e_tilde.setElement(0, 0);
-    e_tilde.setElement(1, (u3.getElement(1)-u2.getElement(1))*(1/b));
-    e_tilde.setElement(2, (u3.getElement(0)-u2.getElement(0))*(1/(2*b)));
+    e_tilde.setElement(1, (u3.getElement(1)-u2.getElement(1))*(1/k));
+    e_tilde.setElement(2, (u3.getElement(0)-u2.getElement(0))*(1/(2*k)));
     
     e_hat.setElement(1, 0);
-    e_hat.setElement(0, (u1.getElement(0)-u2.getElement(0))*(1/h));
-    e_hat.setElement(2, (u1.getElement(1)-u2.getElement(0))*(1/(2*h)));
+    e_hat.setElement(0, (u1.getElement(0)-u2.getElement(0))*(1/(n1_l.distance(n1_proj))));
+    e_hat.setElement(2, (u1.getElement(1)-u2.getElement(0))*(1/(2*(n1_l.distance(n1_proj)))));
     
     IVector e = e_tilde.add2(e_hat);
     
