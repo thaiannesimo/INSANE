@@ -26,7 +26,12 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.generalvalue;
 
-import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import java.util.ListIterator;
+
+import br.ufmg.dees.insane.analysismodel.PointValue;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.femmodel.shape.L1;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.PointIntegrationCell;
 
 /**
  * @author Lapo Gori
@@ -35,13 +40,38 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
  */
 public class DomainPointValue extends DomainValue {
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue#init(int)
+  /**
+   * Creates a domain point value and set its integration cell.
    */
+  public DomainPointValue() {
+    super();
+    //Create a new unidimensional cell
+    this.setIntCell(new PointIntegrationCell()); 
+  }
+
   @Override
   public void init() {
-    // TODO Auto-generated method stub
+    //Setting the incidence of the cell
+    this.getIntCell().addVertex(this.getValue().get(0).getCoord());
+    //Setting the shape function
+    this.getIntCell().setShape(new L1());
+
+
+    //Setting the analysis model and the base analysis model
+    PointValue am = new PointValue();
+    am.setBaseAnalysisModel(this.getBaseAnalysisModel());
+    this.getIntCell().setAnalysisModel(am);
+
+
+    //Init the integration cell and the degenerations
+    this.getIntCell().createDegenerations(this.getIntegrationOrder());
+    this.getIntCell().initDegenerations(this.getIntegrationOrder());
+    ListIterator<Degeneration> degenerations = this.getIntCell().getDegenerations().listIterator();
+    Degeneration degeneration;
+    while (degenerations.hasNext()) {
+      degeneration = degenerations.next();
+      degeneration.init();
+    }
 
   }
-  
 }
