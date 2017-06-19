@@ -377,8 +377,6 @@ public class HpCloudParametric extends SolidMech {
 
   @Override
   public IVector getE(Element e) {
-    // return new IVector(e.getNumberOfDegreesOfFreedom()); //null;
-    // }
     IVector e1 = new IVector(e.getNumberOfDegreesOfFreedom());
     if (e instanceof HpBarCell || e instanceof HpQuadrilateralCell || e instanceof HexahedralCell
         || e instanceof TriangularCell || e instanceof HpCloudMfreeCell || e instanceof HpCloudHexahedralCell) {
@@ -1565,8 +1563,14 @@ public class HpCloudParametric extends SolidMech {
     // AnalysisModel boundaryElementAnalysisModel = ((HpCloudMfreeCell)
     // e).getParametricElm().getAnalysisModel();
    
-     AnalysisModel globalAnalysisModel = e.getParametricElm().getGlobalAnalysisModel();
-    //AnalysisModel globalAnalysisModel = new HpCloudPlaneStress();
+     //17/08/17 - Débora - buscando o global analysis model no Parametric Element de element. Ele não esta vazio. 
+     //AnalysisModel globalAnalysisModel = e.getParametricElm().getGlobalAnalysisModel();
+   
+     //17/08/17 - Débora - linha de codigo original 
+     AnalysisModel globalAnalysisModel = e.getGlobalAnalysisModel();
+     
+     //17/08/17 - Débora - Alternativa para tentar ver se o problema era somente o global analysis model 
+     //AnalysisModel globalAnalysisModel = new HpCloudPlaneStress();
     
     AnalysisModel boundaryElementAnalysisModel = e.getParametricElm().getAnalysisModel();
     Shape shapeFEM = e.getShape();
@@ -1574,15 +1578,20 @@ public class HpCloudParametric extends SolidMech {
     ArrayList<MfreeNode> sd = e.getSupportDomain();
 
     int nod = e.getShape().getNumberOfNodes();
+    System.out.println("hpcloudparametric getN e " + e);
     System.out.println("hpcloudparametric getN globalanalysismodel " + globalAnalysisModel);
     //no globalanalaysismodel is found if we are dealing with hpcloud local elements
+    
     int d = globalAnalysisModel.getDominion();
     IMatrix prescribedT = new IMatrix(nod, d);
     for (int dir = 0; dir < d; ++dir) {
       for (int node = 0; node < nod; ++node) {
-         Node n = e.getParametricElm().getNode(node).getNode();
-       // Node n = e.getNode(node).getNode();
-        prescribedT.addElement(node, dir, n.getNodeValues(Node.PRE_DUAL_VARIABLE).getDoublePointValue(dir));
+       //  Node n = e.getParametricElm().getNode(node).getNode();
+        Node n = e.getNode(node).getNode();
+     
+         System.out.println("hpcloudparametric getN getnodevalues " + n.getNodeValues(Node.PRE_DUAL_VARIABLE));
+         
+             prescribedT.addElement(node, dir, n.getNodeValues(Node.PRE_DUAL_VARIABLE).getDoublePointValue(dir));
       }
     }
 
