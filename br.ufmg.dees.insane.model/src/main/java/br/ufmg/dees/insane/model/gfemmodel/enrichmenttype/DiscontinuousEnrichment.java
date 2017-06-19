@@ -54,6 +54,11 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   private CrackGrowthByGfem discontinuityCrack;
   private DiscontinuityByGfem discontinuity;
   private String discontinuityType;
+  
+  /**
+   * String that identifies the discontinuity that belongs to DiscontinuousEnrichment 
+   */
+  private String discontinuityLabel;
 
   @Override
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
@@ -65,16 +70,16 @@ public class DiscontinuousEnrichment extends EnrichmentType {
     IPoint3d analysisPoint = null;
     if (this.discontinuityType.equals("DiscontinuityByGFEM")) {
       if (this.discontinuity.getElemDiscontinuity().contains(element)) {
-        firstPoint = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
-        secondPoint = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+        firstPoint = (IPoint3d) element.getElementValues(discontinuityLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+        secondPoint = (IPoint3d) element.getElementValues(discontinuityLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
         analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
       } else {
         for (int i = 0; i < this.discontinuity.getElemDiscontinuity().size(); i++) {
           if (this.discontinuity.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
             firstPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
-                .getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+                .getElementValues(discontinuityLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
             secondPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
-                .getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+                .getElementValues(discontinuityLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
             break;
           }
         }
@@ -109,7 +114,7 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 
     double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
 
-    if (abxac < 0) { // On the right of the vector ab.
+    if (abxac <= 0) { // On the right of the vector ab.
       multipliers.add(1.0);
     } else { // On the left or on the vector ab.
       multipliers.add(0.0);
@@ -364,6 +369,23 @@ public class DiscontinuousEnrichment extends EnrichmentType {
       ElementNode currentNode) {
     // TODO Auto-generated method stub
     return null;
+  }
+  
+  /**
+   * 
+   * @return discontinuityLabel
+   */
+
+  public String getDiscontinuityLabel() {
+    return discontinuityLabel;
+  }
+  
+  /**
+   * @param discontinuityLabel Label of discontinuity used
+   */
+
+  public void setDiscontinuityLabel(String discontinuityLabel) {
+    this.discontinuityLabel = discontinuityLabel;
   }
 
   /**

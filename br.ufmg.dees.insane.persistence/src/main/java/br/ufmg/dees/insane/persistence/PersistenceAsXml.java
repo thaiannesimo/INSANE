@@ -7435,6 +7435,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 ((StableLinearDiscontinuousEnrichment) enrich).setDiscontinuityLabel(discontinuityLabel);
             }
             }
+            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("DiscontinuousEnrichment")) {
+              enrich = new DiscontinuousEnrichment();
+              enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "DiscontinuityLabel"));
+              String discontinuityLabel = "";
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                discontinuityLabel = stk.nextToken();
+                ((DiscontinuousEnrichment) enrich).setDiscontinuityLabel(discontinuityLabel);
+            }
+            }
             if (model instanceof HpCloudModel) {
               ((HpCloudModel) model).add(enrich);
             } else {
@@ -7511,8 +7523,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               } // end of Read "<SecondPoint ...>"
               
               if (discontinuityType.equals("DiscontinuityByGfem")) {
-                  ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
-                  } else if (discontinuityType.equals("crackGrowthByGfem")) {
+//                  ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
+                double contEnrich = ((GFemModel) model).getEnrichList().size();
+                for (int i = 0; i <contEnrich; i++){
+                  enrich = ((GFemModel) model).getEnrichList().get(i);
+                  if (enrich instanceof DiscontinuousEnrichment){
+                    if (((DiscontinuousEnrichment) enrich).getDiscontinuityLabel().trim().equals(label.trim())){
+                      ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model, (DiscontinuousEnrichment) enrich));
+                    }
+                  }
+                }
+              }
+                   else if (discontinuityType.equals("crackGrowthByGfem")) {
                 ((GFemModel) model).getDiscontinuities1().add(new CrackGrowthByGfem(firstPoint, secondPoint, label, model, this.qCrack, this.lambda, this.theta0));               
               } else if (discontinuityType.equals("DiscontinuityBySGfem")) {
                 double contEnrich = ((GFemModel) model).getEnrichList().size();

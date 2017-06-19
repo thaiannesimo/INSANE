@@ -589,7 +589,7 @@ public class LinearEquationSystems implements Serializable {
     ke.normPrincDiag(tij, k);
     kn.set(ke);
 
-    babuskaPerturb = 1e-10;
+    babuskaPerturb = 1e-12;
     ke.addPerturbDiag(babuskaPerturb);
 
     IVector u0 = preconditionedConjugateGradientsSolver(ke, fn);
