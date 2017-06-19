@@ -75,6 +75,17 @@ public abstract class Degeneration implements Serializable {
   public static final String J = "J";
 
   /* The keys for mesh free data */
+  /**
+   * A key for the identification of the label of the 
+   * face which this degeneration belongs to.
+   */
+  public static final String FACE_ID = "FACE_ID";
+  
+  /**
+   * A key for the identification of the support nodes searching strategy 
+   * of this degeneration. 
+   */
+  public static final String SUPPORT_NODES_STRATEGY = "SUPPORT_NODES_STRATEGY";
 
   public static final String SUPPORT_DOMAIN = "SUPPORT_DOMAIN";
   
@@ -135,12 +146,10 @@ public abstract class Degeneration implements Serializable {
   /** The mesh free values of this Degeneration. */
   private HashMap<String, Object> meshFreeValues = new HashMap<>();
   
-  /** Constructs a Prescribed Degeneration. */
+  /** 
+   * Constructs a Prescribed Degeneration.
+   */
   public Degeneration() {
-    // this.meshFreeValues = new HashMap<String, Object>(3);
-    // this.setDegenerationValues(Degeneration.COUPLING_ELEMENT, 0.0);
-    // this.setDegenerationValues(Degeneration.SHAPE_FUNCTIONS, 0.0);
-    // this.setDegenerationValues(Degeneration.SUPPORT_DOMAIN, 0.0);
   }
 
   /**

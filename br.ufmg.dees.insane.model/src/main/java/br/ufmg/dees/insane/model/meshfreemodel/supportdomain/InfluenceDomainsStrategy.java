@@ -39,7 +39,7 @@ public class InfluenceDomainsStrategy extends SupportNodesStrategy {
 
 
   @Override
-  public void initSupportDomains(MeshfreeModel model) {
+  public void setSupportDomains(MeshfreeModel model) {
     // TODO Auto-generated method stub
 
   }

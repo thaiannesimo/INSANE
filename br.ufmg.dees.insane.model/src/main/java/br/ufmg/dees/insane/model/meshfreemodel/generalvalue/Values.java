@@ -33,7 +33,6 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
-import br.ufmg.dees.insane.util.values.PointValue;
 
 /**
  * A class representing a set of values for a meshfree model. A map 
@@ -247,6 +246,18 @@ public class Values implements Serializable {
    */
   public void addVolumeValues(DomainVolumeValue volumeV) {
     this.volumeValues.add(volumeV);
+  }
+  
+  /**
+   * Init the values of this set of values.
+   */
+  public void init() {
+    
+    ListIterator<DomainValue> values = this.getDomainValues();
+    while (values.hasNext()) {
+      values.next().init();
+    }
+    
   }
   
   /**

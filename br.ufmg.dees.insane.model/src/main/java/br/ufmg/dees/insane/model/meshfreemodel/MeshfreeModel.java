@@ -26,12 +26,16 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel;
 
+import java.awt.List;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue;
 import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.Values;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistributionStrategy;
@@ -123,7 +127,7 @@ public class MeshfreeModel extends Model {
   /**
    * The selection strategy for the support nodes selection.
    */
-  private SupportNodesStrategy suppNodesSelectionStrategy;
+  private SupportNodesStrategy supportNodesSelectionStrategy;
   
   /**
    * The list of loadings of this meshfree model, as provided 
@@ -430,7 +434,7 @@ public class MeshfreeModel extends Model {
    * @return the object representing the selection strategy for the support nodes
    */
   public SupportNodesStrategy getSuppNodesSelectionStrategy() {
-    return suppNodesSelectionStrategy;
+    return supportNodesSelectionStrategy;
   }
 
   /**
@@ -438,7 +442,7 @@ public class MeshfreeModel extends Model {
    * @param suppNodesSelectionStrategy the object representing the selection strategy to set
    */
   public void setSuppNodesSelectionStrategy(SupportNodesStrategy suppNodesSelectionStrategy) {
-    this.suppNodesSelectionStrategy = suppNodesSelectionStrategy;
+    this.supportNodesSelectionStrategy = suppNodesSelectionStrategy;
   }
 
   /**
@@ -572,7 +576,9 @@ public class MeshfreeModel extends Model {
     
     this.initIntegrationDomains();
     
-    this.initSupportDomains();
+    this.initMeshfreeLoadings();
+    
+    this.findSupportDomains();
 
   }
 
@@ -580,14 +586,67 @@ public class MeshfreeModel extends Model {
    * Initialization of the integration domains.
    */
   public void initIntegrationDomains() {
-    
+    ListIterator<IntegrationDomain> intDoms = this.integrationDomains.listIterator();
+    while (intDoms.hasNext()) {
+      intDoms.next().init();
+    } 
+  }
+  
+  /**
+   * Initialization of the meshfree loadings.
+   */
+  public void initMeshfreeLoadings() {
+    ListIterator<Values> values = this.meshfreeLoadings.listIterator();
+    while (values.hasNext()) {
+      values.next().init();
+    }
+  }
+  
+  /**
+   * Initialization of the meshfree restraints.
+   */
+  public void initMeshfreeRestraints() {
+    ListIterator<Values> values = this.meshfreeRestraints.listIterator();
+    while (values.hasNext()) {
+      values.next().init();
+    }
   }
   
   /**
    * Set the support domains of this model.
    */
-  public void initSupportDomains() {
-    this.suppNodesSelectionStrategy.initSupportDomains(this);
+  public void findSupportDomains() {
+    
+    //Loop over the integration domains
+    ListIterator<IntegrationDomain> intDoms = this.integrationDomains.listIterator();
+    while (intDoms.hasNext()) {
+      IntegrationDomain intDom = intDoms.next();
+      //Loop over the integration cells of each integration domain
+      ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
+      while (intCells.hasNext()) {
+        IntegrationCell intCell = intCells.next();
+        //Loop over the integration points of each integration cell
+        ListIterator<Degeneration> dgs = intCell.getDegenerations().listIterator();
+        while (dgs.hasNext()) {
+          this.supportNodesSelectionStrategy.findSupportDomain(dgs.next());
+        }
+      }
+    }
+    
+    //Loop over the loadings
+    ListIterator<Values> loadings = this.meshfreeLoadings.listIterator();
+    while (loadings.hasNext()) {
+      //Loop over the domain values
+      ListIterator<DomainValue> values = loadings.next().getDomainValues();
+      while (values.hasNext()) {
+        //Loop over the integration points
+        ListIterator<Degeneration> dgs = values.next().getIntegrationPoints().listIterator();
+        while (dgs.hasNext()) {
+          this.supportNodesSelectionStrategy.findSupportDomain(dgs.next());
+        }
+      }
+    }
+    
   }
   
   @Override

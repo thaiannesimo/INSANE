@@ -154,6 +154,9 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
             + centroid.getX() * (midP2.getY() - vertex.getCoords().getY()) 
             + midP2.getX() * (vertex.getCoords().getY() - centroid.getY())) / 2.0 ;
         
+        //Add the face id to the mashfree values map of the degeneration of this face
+        ((Degeneration) face.getValue(MeshfreeModel.DEGENERATION)).getMeshFreeValues().put(Degeneration.FACE_ID, face.getId());
+        
         //Generation of the two one-dimensional integration cells of this face
         UnidimensionalIntCell cell1 = new UnidimensionalIntCell();
         cell1.setAnalysisModel((AnalysisModel) face.getValue(MeshfreeModel.ANALYSIS_MODEL));

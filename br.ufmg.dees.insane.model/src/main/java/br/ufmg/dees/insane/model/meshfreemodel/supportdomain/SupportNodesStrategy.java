@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.supportdomain;
 
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 
 /**
@@ -37,11 +39,38 @@ import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 public abstract class SupportNodesStrategy {
   
   /**
+   * The model associated to this support nodes searching strategy.
+   */
+  private Model model;
+  
+  /**
    * Set the support domains of this model, using a 
    * proper searching strategy.
    */
-  public abstract void initSupportDomains(MeshfreeModel model);
+  public abstract void setSupportDomains(MeshfreeModel model);
   
+  /**
+   * Find the support domain of the informed degeneration.
+   * @param dg a degeneration
+   */
+  public abstract void findSupportDomain(Degeneration dg);
+  
+  /**
+   * Returns the model of this support nodes searching strategy.
+   * @return the model of this support nodes searching strategy
+   */
+  public Model getModel() {
+    return model;
+  }
+
+  /**
+   * Set the model of this support nodes searching strategy.
+   * @param model the model to set
+   */
+  public void setModel(Model model) {
+    this.model = model;
+  }
+
   /**
    * Creates an instance of this class according to the informed string.
    * @param st the string defining the subclass
