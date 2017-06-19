@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.util.values.PointValue;
  * @since april 2017
  *
  */
-public class DomainAreaValue extends DomainValue {
+public class DomainAreaValue extends DomainFieldValue {
 
   
 

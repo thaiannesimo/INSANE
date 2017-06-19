@@ -29,11 +29,8 @@ package br.ufmg.dees.insane.model.meshfreemodel.generalvalue;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.ValueAnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.values.PointValue;
 
 /**
  * A class representing a generic value in a domain. 
@@ -53,20 +50,20 @@ public abstract class DomainValue {
    */
   private String nature;
   
-  /**
-   * A list of point values defining this domain value.
-   */
-  private ArrayList<PointValue> value = new ArrayList<>();
-  
-  /**
-   * The integration cell associated to this field domain value.
-   */
-  private IntegrationCell intCell;
-  
-  /**
-   * The integration order used to integrate this field domain value.
-   */
-  private int[] integrationOrder; 
+//  /**
+//   * A list of point values defining this domain value.
+//   */
+//  private ArrayList<PointValue> value = new ArrayList<>();
+//  
+//  /**
+//   * The integration cell associated to this field domain value.
+//   */
+//  private IntegrationCell intCell;
+//  
+//  /**
+//   * The integration order used to integrate this field domain value.
+//   */
+//  private int[] integrationOrder; 
   
   /**
    * The base analysis model of this domain value.
@@ -215,62 +212,62 @@ public abstract class DomainValue {
     this.nature = nature;
   }
   
-  /**
-   * Return the list of point values defining this domain value.
-   * @return the list of point values
-   */
-  public ArrayList<PointValue> getValue() {
-    return value;
-  }
-
-  /**
-   * Set the list of point values defining this domain value.
-   * @param value the list of point values to set
-   */
-  public void setValue(ArrayList<PointValue> value) {
-    this.value = value;
-  }
-  
-  /**
-   * Add a point value to the list of point values defining 
-   * this domain value.
-   * @param value the point value to be added to the list
-   */
-  public void addValue(PointValue value) {
-    this.value.add(value);
-  }
-
-  /**
-   * Returns the integration cell of this domain field variable.
-   * @return the integration cell of this domain field variable
-   */
-  public IntegrationCell getIntCell() {
-    return intCell;
-  }
-
-  /**
-   * Set the integration cell of this domain field variable.
-   * @param intCell the integration cell to set
-   */
-  public void setIntCell(IntegrationCell intCell) {
-    this.intCell = intCell;
-  }
-
-  /**
-   * Returns the integration order of this field domain value.
-   * @return the integration order 
-   */
-  public int[] getIntegrationOrder() {
-    return integrationOrder;
-  }
-
-  /**
-   * Set the integration order of this field domain value.
-   * @param integrationOrder the integration order to set
-   */
-  public void setIntegrationOrder(int[] integrationOrder) {
-    this.integrationOrder = integrationOrder;
-  }
+//  /**
+//   * Return the list of point values defining this domain value.
+//   * @return the list of point values
+//   */
+//  public ArrayList<PointValue> getValue() {
+//    return value;
+//  }
+//
+//  /**
+//   * Set the list of point values defining this domain value.
+//   * @param value the list of point values to set
+//   */
+//  public void setValue(ArrayList<PointValue> value) {
+//    this.value = value;
+//  }
+//  
+//  /**
+//   * Add a point value to the list of point values defining 
+//   * this domain value.
+//   * @param value the point value to be added to the list
+//   */
+//  public void addValue(PointValue value) {
+//    this.value.add(value);
+//  }
+//
+//  /**
+//   * Returns the integration cell of this domain field variable.
+//   * @return the integration cell of this domain field variable
+//   */
+//  public IntegrationCell getIntCell() {
+//    return intCell;
+//  }
+//
+//  /**
+//   * Set the integration cell of this domain field variable.
+//   * @param intCell the integration cell to set
+//   */
+//  public void setIntCell(IntegrationCell intCell) {
+//    this.intCell = intCell;
+//  }
+//
+//  /**
+//   * Returns the integration order of this field domain value.
+//   * @return the integration order 
+//   */
+//  public int[] getIntegrationOrder() {
+//    return integrationOrder;
+//  }
+//
+//  /**
+//   * Set the integration order of this field domain value.
+//   * @param integrationOrder the integration order to set
+//   */
+//  public void setIntegrationOrder(int[] integrationOrder) {
+//    this.integrationOrder = integrationOrder;
+//  }
 
   /**
    * Returns the base analysis model of this domain value.
@@ -292,9 +289,7 @@ public abstract class DomainValue {
    * Returns the integration points associated to this domain value.
    * @return the integration points associated to this domain value
    */
-  public ArrayList<Degeneration> getIntegrationPoints() {
-    return this.getIntCell().getDegenerations();
-  }
+  public abstract ArrayList<Degeneration> getIntegrationPoints();
   
   /**
    * Init this domain value.
@@ -306,29 +301,6 @@ public abstract class DomainValue {
    * Returns a vector containing all the values of this domain value.
    * @return a vector containing the values of this domain value
    */
-  public IVector getValuesVector() {
-    
-    /*
-     * The size of the values vector, as the product of the 
-     * number of vertices of the integration cell and the 
-     * number of degrees of freedom of the base analysis model.
-     */
-    int nOfVertices = this.getIntCell().getIncidence().size();
-    int nOfDofs = ((ValueAnalysisModel) this.getIntCell().getAnalysisModel()).getBaseAnalysisModel().getDofLabels().getSize();
-    int size = nOfVertices * nOfDofs;
-    
-    //Initialization of the values vector
-    IVector v = new IVector(size);
-    
-    //Loop over the point values
-    for (int i = 0; i < nOfVertices; i++) {
-      //Loop over the values inside each point value
-      for (int j = 0; j < nOfDofs; j++) {
-        v.setElement(2 * i + j, this.value.get(i).getValue(j));  
-      }
-    }
-    return v;
-    
-  }
+  public abstract IVector getValuesVector();
 
 }

@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.util.values.PointValue;
  * @since april 2017
  *
  */
-public class DomainLineValue extends DomainValue { 
+public class DomainLineValue extends DomainFieldValue { 
 
   /**
    * Constructor that creates an instance of this class and 

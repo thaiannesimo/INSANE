@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
  * @since april 2017
  *
  */
-public class DomainVolumeValue extends DomainValue {
+public class DomainVolumeValue extends DomainFieldValue {
 
   /* (non-Javadoc)
    * @see br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue#init(int)

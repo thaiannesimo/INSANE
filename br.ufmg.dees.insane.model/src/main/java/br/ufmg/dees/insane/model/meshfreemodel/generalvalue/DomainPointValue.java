@@ -26,52 +26,82 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.generalvalue;
 
-import java.util.ListIterator;
-
-import br.ufmg.dees.insane.analysismodel.PointValue;
+import java.util.ArrayList;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.model.femmodel.shape.L1;
-import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.PointIntegrationCell;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.values.PointValue;
 
 /**
+ * A class representing a domain point value.
  * @author Lapo Gori
  * @since april 2017
  *
  */
 public class DomainPointValue extends DomainValue {
+  
+  /**
+   * The point value defining this domain point value.
+   */
+  private PointValue pointValue;
+  
+  /**
+   * The degeneration associated to this domain point value.
+   */
+  private Degeneration dg;
 
   /**
-   * Creates a domain point value and set its integration cell.
+   * Returns the point value of this domain point value.
+   * @return the point value of this domain point value
    */
-  public DomainPointValue() {
-    super();
-    //Create a new unidimensional cell
-    this.setIntCell(new PointIntegrationCell()); 
+  public PointValue getPointvalue() {
+    return pointValue;
+  }
+
+  /**
+   * Set the point value defining this domain point value.
+   * @param pointvalue the point value to set
+   */
+  public void setPointvalue(PointValue pointvalue) {
+    this.pointValue = pointvalue;
+  }
+
+  /**
+   * Returns the degeneration associated to this domain point value.
+   * @return the degeneration associated to this domain point value
+   */
+  public Degeneration getDg() {
+    return dg;
+  }
+
+  /**
+   * Set the degeneration associated to this domain point value.
+   * @param dg the degeneration to set
+   */
+  public void setDg(Degeneration dg) {
+    this.dg = dg;
+  }
+
+  @Override
+  public ArrayList<Degeneration> getIntegrationPoints() {
+    ArrayList<Degeneration> dgs = new ArrayList<>();
+    dgs.add(this.dg);
+    return dgs;
   }
 
   @Override
   public void init() {
-    //Setting the incidence of the cell
-    this.getIntCell().addVertex(this.getValue().get(0).getCoord());
-    //Setting the shape function
-    this.getIntCell().setShape(new L1());
-
-
-    //Setting the analysis model and the base analysis model
-    PointValue am = new PointValue();
-    am.setBaseAnalysisModel(this.getBaseAnalysisModel());
-    this.getIntCell().setAnalysisModel(am);
-
-
-    //Init the integration cell and the degenerations
-    this.getIntCell().createDegenerations(this.getIntegrationOrder());
-    this.getIntCell().initDegenerations(this.getIntegrationOrder());
-    ListIterator<Degeneration> degenerations = this.getIntCell().getDegenerations().listIterator();
-    Degeneration degeneration;
-    while (degenerations.hasNext()) {
-      degeneration = degenerations.next();
-      degeneration.init();
-    }
-
+    
+    //Init the degeneration
+    
+    // TODO Auto-generated method stub
+    
   }
+
+  @Override
+  public IVector getValuesVector() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+
 }

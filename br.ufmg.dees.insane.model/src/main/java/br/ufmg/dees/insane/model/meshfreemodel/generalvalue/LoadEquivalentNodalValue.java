@@ -48,30 +48,30 @@ public class LoadEquivalentNodalValue extends MeshfreeEquivalentNodalValue {
     IVector feq = new IVector(this.getSd().getNumberOfDegreesOfFreedom());
     
     //The natural coordinates of the integration point
-    double[] iPointNaturalCoords = ((NaturalCoordsShape) this.getDomainValue().getIntCell().getShape())
+    double[] iPointNaturalCoords = ((NaturalCoordsShape) ((DomainFieldValue) this.getDomainValue()).getIntCell().getShape())
         .getIntegrationPointsNaturalCoords(this.getDomainValue().getIntegrationPoints().size())
         .getColumn(this.getIpCounter()).toDoubleArray();
     
     //The weight of the integration point
-    double iPointWeight = ((NaturalCoordsShape) this.getDomainValue().getIntCell().getShape())
+    double iPointWeight = ((NaturalCoordsShape) ((DomainFieldValue) this.getDomainValue()).getIntCell().getShape())
         .getIntegrationPointsWeights(this.getDomainValue().getIntegrationPoints().size())
-        .getElement(getIpCounter());
+        .getElement(this.getIpCounter());
     
     //Shape functions of the load
-    IVector loadShapeFunctions = this.getDomainValue().getIntCell().getShape()
+    IVector loadShapeFunctions = ((DomainFieldValue) this.getDomainValue()).getIntCell().getShape()
         .getShapeFunction(iPointNaturalCoords, null);
-    IMatrix loadShapeFunctionsDer = this.getDomainValue().getIntCell().getShape()
+    IMatrix loadShapeFunctionsDer = ((DomainFieldValue) this.getDomainValue()).getIntCell().getShape()
         .getDerivedShapeFunction(iPointNaturalCoords, null);
     
     //The matrix of shape functions interpolating the load
-    IMatrix loadInterpolator = this.getDomainValue().getIntCell().getAnalysisModel()
+    IMatrix loadInterpolator = ((DomainFieldValue) this.getDomainValue()).getIntCell().getAnalysisModel()
         .getStateVariablesOperator(loadShapeFunctionsDer, loadShapeFunctions, null);
     
     //The vector of domain values
     IVector domValues = this.getDomainValue().getValuesVector();
     
     //The Jacobian transformation
-    double jac = this.getDomainValue().getIntCell().getJacobianTransformation(this.getSd().getDegeneration());
+    double jac = ((DomainFieldValue) this.getDomainValue()).getIntCell().getJacobianTransformation(this.getSd().getDegeneration());
     
     //The support domain shape functions matrix
     IVector aux1 = (IVector) this.getSd().getDegeneration().getMeshFreeValues()
