@@ -34,7 +34,6 @@ import java.io.Serializable;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Map;
-import jeigen.DenseMatrix;
 
 /**
  * A double precision, general, dynamically re-sizable, two-dimensional matrix
@@ -1670,32 +1669,6 @@ public class IMatrix implements Serializable, Cloneable {
     }
     return inverse;
   }
-  
-  /**
-   * Returns the inverse of this matrix using jeigen.
-   * 
-   * @return The inverse matrix of this matrix
-   * @see https://github.com/hughperkins/jeigen
-   */
-  public final IMatrix inverseJeigen() {
-    if (this.numRow != this.numCol) {
-      throw (new MismatchedSizeException("IMatrix.inverse() demands a square matrix."));
-    }
-    IMatrix inverse = new IMatrix(this.numRow, this.numCol);
-    DenseMatrix thisMatrix = new DenseMatrix(this.matrix);
-    DenseMatrix identityMatrix = DenseMatrix.eye(this.numRow);
-    //DenseMatrix inv = thisMatrix.ldltSolve(identityMatrix);
-    DenseMatrix inv = thisMatrix.fullPivHouseholderQRSolve(identityMatrix);
-    DenseMatrix testIdentity = inv.mmul(thisMatrix);
-    DenseMatrix testZero = identityMatrix.sub(testIdentity);
-    
-    for (int i = 0; i < this.numRow; i++) {
-      for (int j = 0; j < this.numCol; j++) {
-        inverse.setElement(i, j, inv.get(i, j));
-      }
-    }
-    return inverse;
-  }
 
   /**
    * LU Decomposition for generic method with lii defined This matrix must be a
@@ -1843,7 +1816,7 @@ public class IMatrix implements Serializable, Cloneable {
     IMatrix ata = new IMatrix(this.numCol, this.numCol);
     at.transpose(this);
     ata.mul(at, this);
-    inv.mul(ata.inverseJeigen(), at);
+    inv.mul(ata.inverse(), at);
     return inv;
   }
 
