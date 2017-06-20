@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class providing equivalent nodal values at the nodes of a support domain, 
- * associated to a load value prescribed in the integration domain which 
+ * associated to a field load prescribed in the integration domain which 
  * the support domain belongs to.
  * 
  * @author Lapo Gori

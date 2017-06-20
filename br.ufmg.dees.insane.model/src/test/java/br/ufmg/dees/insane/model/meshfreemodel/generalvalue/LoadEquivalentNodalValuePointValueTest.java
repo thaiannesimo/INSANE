@@ -31,10 +31,13 @@ import static org.junit.Assert.*;
 import org.junit.Before;
 import org.junit.Test;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
@@ -53,7 +56,7 @@ import br.ufmg.dees.insane.util.values.PointValue;
  */
 public class LoadEquivalentNodalValuePointValueTest {
 
-  private LoadEquivalentNodalValue equivalentNodalVal = new LoadEquivalentNodalValue();
+  private PointLoadEquivalentNodalValue equivalentNodalVal = new PointLoadEquivalentNodalValue();
 
   @Before
   public void setUp() throws Exception {
@@ -62,31 +65,39 @@ public class LoadEquivalentNodalValuePointValueTest {
      * Setting the domain value.
      */
     DomainPointValue domainValue = new  DomainPointValue();
+    
+    //The point 
+    IPoint3d point = new IPoint3d(1.0, 0.5);
+    
+    //Analysis model and constitutive model
+    AnalysisModel am = new PlaneStress();
+    LinearElasticConstModel cm = new LinearElasticConstModel();
+    LinearElasticIsotropic mat = new LinearElasticIsotropic();
 
     //Setting the initial degeneration (should be the same of the base support domain)
     domainValue.getIntegrationPoints().add(new PrescribedDegeneration());
+    Representation rep = new Representation();
+    rep.setAnalysisModel(am);
+    rep.setCm(cm);
+    rep.setCartesianCoords(point);
+    
+    PrescribedDegeneration dg = new PrescribedDegeneration();
+    dg.setRepresentation(rep);
+    domainValue.setDg(dg);
 
     //Setting the point value
     PointValue pt = new PointValue();
-    pt.setCoord(new IPoint3d(1.0, 0.5));
+    pt.setCoord(point);
     DoublePointValues doublePointVal = new DoublePointValues();
     doublePointVal.addPointValue(1.0);
     doublePointVal.addPointValue(2.0);
     pt.setValue(doublePointVal);
 
-    domainValue.addValue(pt);
+    domainValue.setPointvalue(pt);
 
     //Setting the attributes
-    domainValue.setNature(DomainValue.DUAL_VARIABLE);
-    int[] integrationOrder = {1, 0, 0};
-    domainValue.setIntegrationOrder(integrationOrder);
-    domainValue.setBaseAnalysisModel(new PlaneStress());
-
-    //Setting the constitutive model and the material of the integration cell
-    LinearElasticConstModel cm = new LinearElasticConstModel();
-    LinearElasticIsotropic mat = new LinearElasticIsotropic();
-    domainValue.getIntCell().setConstitutiveModel(cm);
-    domainValue.getIntCell().setMaterial(mat);
+    domainValue.setNature(DomainValue.POINT_DUAL_VARIABLE);
+    domainValue.setBaseAnalysisModel(am);
 
     domainValue.init();
     
@@ -94,8 +105,8 @@ public class LoadEquivalentNodalValuePointValueTest {
      * Setting the support domain
      */
     SupportDomain sd = new SupportDomain();
-    sd.setDegeneration(domainValue.getIntegrationPoints().get(0));
-    sd.setAnalysisModel(domainValue.getIntCell().getAnalysisModel());
+    sd.setDegeneration(domainValue.getDg());
+    sd.setAnalysisModel(domainValue.getBaseAnalysisModel());
     
     //Setting the nodes
     
@@ -121,7 +132,7 @@ public class LoadEquivalentNodalValuePointValueTest {
      */
     equivalentNodalVal.setDomainValue(domainValue);
     equivalentNodalVal.setSd(sd);
-    equivalentNodalVal.setIpCounter(0);
+//    equivalentNodalVal.setIpCounter(0);
 
 
   }

@@ -90,17 +90,26 @@ public class DomainPointValue extends DomainValue {
 
   @Override
   public void init() {
-    
-    //Init the degeneration
-    
-    // TODO Auto-generated method stub
-    
+    /*
+     * Init the degeneration. The degeneration should be created and its 
+     * properties filled during the creation of this domain point value.
+     */
+    this.dg.init();
   }
 
   @Override
   public IVector getValuesVector() {
-    // TODO Auto-generated method stub
-    return null;
+    
+    //Number of degrees of freedom of the analysis model
+    int numberOfDofs = this.getBaseAnalysisModel().getDofLabels().getSize();
+    //Initialization of the vector
+    IVector v = new IVector(numberOfDofs);
+    //Loop over the point values
+    for (int i = 0; i < numberOfDofs; i++){
+      v.setElement(i, this.pointValue.getValue(i));
+    }
+    
+    return v;
   }
 
 
