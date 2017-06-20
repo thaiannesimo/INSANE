@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @since may 2017
  *
  */
-public class LoadEquivalentNodalValue extends MeshfreeEquivalentNodalValue {
+public class FieldLoadEquivalentNodalValue extends MeshfreeEquivalentNodalValue {
   
   @Override
   public IVector getEquivalentNodalValues() {

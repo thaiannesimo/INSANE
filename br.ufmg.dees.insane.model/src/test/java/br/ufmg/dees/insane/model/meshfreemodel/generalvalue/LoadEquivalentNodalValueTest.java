@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.util.values.PointValue;
  */
 public class LoadEquivalentNodalValueTest {
   
-  private LoadEquivalentNodalValue equivalentNodalVal = new LoadEquivalentNodalValue();
+  private FieldLoadEquivalentNodalValue equivalentNodalVal = new FieldLoadEquivalentNodalValue();
 
   /**
    * @throws java.lang.Exception

@@ -50,8 +50,6 @@ import br.ufmg.dees.insane.util.values.PointValue;
  */
 public class DomainAreaValue extends DomainFieldValue {
 
-  
-
   /**
    * Constructor that creates an instance of this class and 
    * set its integration cell. 
@@ -92,9 +90,6 @@ public class DomainAreaValue extends DomainFieldValue {
     
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue#init(int)
-   */
   @Override
   public void init() {
     
