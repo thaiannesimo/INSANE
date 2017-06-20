@@ -83,7 +83,7 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
     dlg.updateLineLoadsId();
     this.lineLoadNames = dlg.getAllLineLoadsId();
     this.allLoadNames = dlg.getAllLoadId();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", intFrame.getLocale());
+    this.bundle = ResourceBundle.getBundle("UiRichPrep", intFrame.getLocale());
     this.bundle2 = ResourceBundle.getBundle("UiRichMeshJogl",
         intFrame.getOwner().getLocale());
     this.setTitle(bundle2.getString("dlgCNLLTitle"));

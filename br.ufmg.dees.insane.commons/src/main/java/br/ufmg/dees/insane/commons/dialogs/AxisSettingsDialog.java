@@ -92,7 +92,7 @@ public class AxisSettingsDialog extends JDialog implements ActionListener {
     this.intFrame = (InternalInterface) parent;
     this.frame = (InsaneInterface) intFrame.getOwner();
     this.state = (ViewState) ((IView) this.intFrame.getView()).getViewState();
-    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
+    bundle = ResourceBundle.getBundle("UiRichPrep", frame.getLocale());
     this.setTitle(bundle.getString("dlgAxis_msg1"));
     NumberFormat nf = NumberFormat.getNumberInstance(Locale.UK);
     nf.setMaximumFractionDigits(3);

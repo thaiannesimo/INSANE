@@ -149,7 +149,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 
     this.intFrame = parent;
     this.state = (ViewState) ((IView) this.intFrame.getView()).getViewState();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
 
     this.vertexVisualizable = state.getVertexVisualizable();

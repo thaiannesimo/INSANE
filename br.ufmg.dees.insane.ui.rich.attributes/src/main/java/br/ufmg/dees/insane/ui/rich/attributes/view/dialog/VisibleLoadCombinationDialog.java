@@ -99,7 +99,7 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
     this.frame = (InsaneInterface) intFrame.getOwner();
     this.viewState = ((AttributesViewState) ((IView) intFrame.getView()).getViewState());
     this.combinable = intFrame.getCombinable();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
+    this.bundle = ResourceBundle.getBundle("UiRichPrep",
         intFrame.getOwner().getLocale());
     this.bundle2 = ResourceBundle.getBundle("UiRichMeshJogl",
         intFrame.getOwner().getLocale());

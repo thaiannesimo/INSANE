@@ -85,7 +85,7 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
     this.combinable = intFrame.getCombinable();
     this.loadingNames = combinable.getLoadingsLabels();
     this.loadings = loadings;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", intFrame.getLocale());
+    this.bundle = ResourceBundle.getBundle("UiRichPrep", intFrame.getLocale());
     this.bundle2 = ResourceBundle.getBundle("UiRichMeshJogl",
         intFrame.getOwner().getLocale());
     this.setTitle(bundle2.getString("loading"));

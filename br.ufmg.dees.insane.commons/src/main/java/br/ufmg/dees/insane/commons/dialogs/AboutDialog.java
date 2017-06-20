@@ -184,7 +184,7 @@ public class AboutDialog extends EnhancedDialog {
 
       FontMetrics fm = g.getFontMetrics();
 
-      ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons",
+      ResourceBundle bundle = ResourceBundle.getBundle("Commons",
           parent.getCurrentLocale());
       String version = bundle.getString("gVersion") + " " + InsaneProperties.getVersion();
       g.setFont(new Font("Dialog", Font.PLAIN, 15));

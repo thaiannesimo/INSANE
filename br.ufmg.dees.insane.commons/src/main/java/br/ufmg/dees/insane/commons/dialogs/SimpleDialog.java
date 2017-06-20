@@ -71,7 +71,7 @@ public abstract class SimpleDialog extends JComponent implements ActionListener 
    * @return The associated command
    */
   public int showDialog(InternalInterface parent, String title) {
-    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons", parent.getLocale());
+    bundle = ResourceBundle.getBundle("Commons", parent.getLocale());
 
     dlg = new JDialog(parent.getOwner(), title, true);
     dlg.setModal(true);
@@ -115,7 +115,7 @@ public abstract class SimpleDialog extends JComponent implements ActionListener 
    * @return The associated command
    */
   public int showDialog(JFrame parent, String title) {
-    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", parent.getLocale());
+    bundle = ResourceBundle.getBundle("UiRichPrep", parent.getLocale());
 
     dlg = new JDialog(parent, title, true);
     dlg.setSize(new Dimension(300, 200));

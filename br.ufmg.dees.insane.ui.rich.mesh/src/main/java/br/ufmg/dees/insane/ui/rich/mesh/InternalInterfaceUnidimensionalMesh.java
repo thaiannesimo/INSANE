@@ -723,7 +723,7 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh i
   @Override
   public void setAllLabels(Locale currentLoc) {
     this.currentLocale = currentLoc;
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", currentLocale);
+    ResourceBundle bundle = ResourceBundle.getBundle("UiRichPrep", currentLocale);
 
     // Menu File
     menuFile.setText(bundle.getString("uiMnuFile"));
