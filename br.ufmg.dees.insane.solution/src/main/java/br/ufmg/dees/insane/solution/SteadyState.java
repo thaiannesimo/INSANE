@@ -60,7 +60,9 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.ComputeInteractionIntegral;
+import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressMethod;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
@@ -220,16 +222,19 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
       endTime = System.currentTimeMillis();
       System.out.println("Solver type: " + solverName + " took " + (endTime - startTime) + "ms");
-       System.out.println("Condition number is: " + cuu.cond2norm());
-       if (!(cuu instanceof SparseMatrix) && !(cuu instanceof SkylineMatrix))
-       {
-       IConsole.println("\nCondition number is: " + cuu.normInf() *
-       cuu.inverse().normInf());
-       }
-       if (cuu instanceof SparseMatrix) {
-       IConsole.println("Umfpack condition number estimate is: " +
-       ((SparseMatrix) cuu).getConditionNumber());
-       }
+      
+      // Calculating the Condition Number
+//       System.out.println("Condition number is: " + cuu.cond2norm());
+//       if (!(cuu instanceof SparseMatrix) && !(cuu instanceof SkylineMatrix))
+//       {
+//       IConsole.println("\nCondition number is: " + cuu.normInf() *
+//       cuu.inverse().normInf());
+//       }
+//       if (cuu instanceof SparseMatrix) {
+//       IConsole.println("Umfpack condition number estimate is: " +
+//       ((SparseMatrix) cuu).getConditionNumber());
+//       }
+      
       IVector xuEn = sel.getXVector();
       assembler.setXu(sel.getXVector());
 
@@ -288,16 +293,38 @@ public class SteadyState extends Solution implements Observer, Serializable {
         // System.out.println(" Strain Energy = " + strainEnergy);
         // System.out.println("Degrees of freedom = " + nGL);
         
+        // SIF by JIntegral
         ComputeInteractionIntegral interacIntegral;
-        double thetaCrack = 3.14159265359; //0.0;
+        double thetaCrack = 3.141592653589793; //0.0;
         ArrayList<Double> crackTipPoint = new ArrayList<Double>();
         crackTipPoint.add(3.5);
-        crackTipPoint.add(8.0);
-        double integRadius = 5.0;
+        crackTipPoint.add(0.0);
+        double integRadius = 3.0;
         int [] fractureModes = {1};
         ArrayList<String> elementsIntersectedByCrack = new ArrayList<String>();
-        elementsIntersectedByCrack.add("E11");
-        elementsIntersectedByCrack.add("E12");
+        elementsIntersectedByCrack.add("E24");
+        elementsIntersectedByCrack.add("E25");
+        elementsIntersectedByCrack.add("E24");
+        elementsIntersectedByCrack.add("E25");
+        elementsIntersectedByCrack.add("E23");
+        elementsIntersectedByCrack.add("E23");
+        elementsIntersectedByCrack.add("E23");
+        elementsIntersectedByCrack.add("E23");
+//        elementsIntersectedByCrack.add("");
+//        elementsIntersectedByCrack.add("E24");
+//        elementsIntersectedByCrack.add("E25");
+//        elementsIntersectedByCrack.add("E24");
+//        elementsIntersectedByCrack.add("E25");
+//        elementsIntersectedByCrack.add("E23");
+//        elementsIntersectedByCrack.add("E23");
+//        elementsIntersectedByCrack.add("E23");
+//        elementsIntersectedByCrack.add("E23");
+//        elementsIntersectedByCrack.add("");
+//        elementsIntersectedByCrack.add("E23");
+//        elementsIntersectedByCrack.add("E23");
+//        elementsIntersectedByCrack.add("E23");
+//        elementsIntersectedByCrack.add("E23");
+//        elementsIntersectedByCrack.add("");
         br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.CrackData crackD = new br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.CrackData();
         crackD.setCrackDirectionAngle(thetaCrack);
         crackD.setCrackModes(fractureModes);
@@ -308,6 +335,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
         System.out.println("mode I SIF = " + interacIntegral.getInteractionIntegral().get(0));
         System.out.println("mode II SIF = " + interacIntegral.getInteractionIntegral().get(1));
 //        System.out.println("mode III SIF = " + interacIntegral.getInteractionIntegralPlate().get(2));
+        
       }
 
     } else {
