@@ -628,7 +628,7 @@ public class MeshfreeModel extends Model {
         //Loop over the integration points of each integration cell
         ListIterator<Degeneration> dgs = intCell.getDegenerations().listIterator();
         while (dgs.hasNext()) {
-          this.supportNodesSelectionStrategy.findSupportDomain(dgs.next());
+          this.supportNodesSelectionStrategy.findSupportDomain(dgs.next(), this.domainTopology);
         }
       }
     }
@@ -642,7 +642,7 @@ public class MeshfreeModel extends Model {
         //Loop over the integration points
         ListIterator<Degeneration> dgs = values.next().getIntegrationPoints().listIterator();
         while (dgs.hasNext()) {
-          this.supportNodesSelectionStrategy.findSupportDomain(dgs.next());
+          this.supportNodesSelectionStrategy.findSupportDomain(dgs.next(), this.domainTopology);
         }
       }
     }

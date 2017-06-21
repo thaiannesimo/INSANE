@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.supportdomain;
 
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
@@ -38,38 +39,34 @@ import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
  */
 public abstract class SupportNodesStrategy {
   
-  /**
-   * The model associated to this support nodes searching strategy.
-   */
-  private Model model;
+//  /**
+//   * The model associated to this support nodes searching strategy.
+//   */
+//  private MeshfreeModel model;
   
   /**
-   * Set the support domains of this model, using a 
-   * proper searching strategy.
-   */
-  public abstract void setSupportDomains(MeshfreeModel model);
-  
-  /**
-   * Find the support domain of the informed degeneration.
+   * Find the support domain of the informed degeneration using the 
+   * informed half-edge data structure.
    * @param dg a degeneration
+   * @param domainTopology the half-edge data structure
    */
-  public abstract void findSupportDomain(Degeneration dg);
+  public abstract void findSupportDomain(Degeneration dg, HalfEdgeDataStructure domainTopology);
   
-  /**
-   * Returns the model of this support nodes searching strategy.
-   * @return the model of this support nodes searching strategy
-   */
-  public Model getModel() {
-    return model;
-  }
-
-  /**
-   * Set the model of this support nodes searching strategy.
-   * @param model the model to set
-   */
-  public void setModel(Model model) {
-    this.model = model;
-  }
+//  /**
+//   * Returns the model of this support nodes searching strategy.
+//   * @return the model of this support nodes searching strategy
+//   */
+//  public MeshfreeModel getModel() {
+//    return model;
+//  }
+//
+//  /**
+//   * Set the model of this support nodes searching strategy.
+//   * @param model the model to set
+//   */
+//  public void setModel(MeshfreeModel model) {
+//    this.model = model;
+//  }
 
   /**
    * Creates an instance of this class according to the informed string.
