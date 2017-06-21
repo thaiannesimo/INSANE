@@ -659,7 +659,7 @@ public class ParticleDataManager extends ModelDataManager {
          */
         summary += "\n% Particle type: 'IrregularParticle' \n";
         summary += "\n% -- PARTICLE VERTICES COORDINATES <X,Y> -- \n";
-        summary += "\np=[";
+
         String first = "";
         String name = "";
         for (int i = 0; i < this.particleList.size(); i++) {
@@ -675,11 +675,17 @@ public class ParticleDataManager extends ModelDataManager {
             point += numberFormat.format(pt.getX()) + " " 
                 + numberFormat.format(pt.getY()) + "\n"; 
           }
-          summary += name + point + first + "]\n";   
+          summary += name + point + first + "];\n";   
         }
-        summary += "];";
+
+        summary += "\np=[";
+        for (int i = 0; i < this.particleList.size(); i++) {  
+          summary += "p" + (i + 1) + ";";
+        }
+        summary += "];\n";
+        
         summary += "\n% MINIMUM BOUNDING BOX OF EACH PARTICLE";
-        summary += "\nmmb=[";
+        String aux = "\nmmb=[";
         for (int i = 0; i < this.particleList.size(); i++) {
           Particle p = this.particleList.get(i);
           ArrayList<IPoint3d> shape = ((IPolygon) p.getShape()).getPointsList();
@@ -695,9 +701,14 @@ public class ParticleDataManager extends ModelDataManager {
             point += numberFormat.format(pt.getX()) + " " 
                 + numberFormat.format(pt.getY()) + "\n"; 
           }
-          summary += name + point + first + "]\n";   
+          summary += name + point + first + "]\n";  
+          
+          aux += "mmb" + (i + 1) + ";";
         }
-        summary += "];";
+        aux += "];\n";
+        
+        summary += aux;
+        
         break;
   
       default:
