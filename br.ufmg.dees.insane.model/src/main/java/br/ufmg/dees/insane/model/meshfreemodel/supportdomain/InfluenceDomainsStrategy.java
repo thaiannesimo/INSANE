@@ -26,22 +26,24 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.supportdomain;
 
-import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 
 /**
  * A class representing a strategy for support nodes selection 
  * via nodal influence domains.
  * @author Lapo Gori
- * @since 9 de mar de 2017
+ * @since june 2017
  *
  */
 public class InfluenceDomainsStrategy extends SupportNodesStrategy {
 
-
   @Override
-  public void setSupportDomains(MeshfreeModel model) {
+  public void findSupportDomain(Degeneration dg, HalfEdgeDataStructure domainTopology) {
     // TODO Auto-generated method stub
-
+    
   }
+
+
 
 }
