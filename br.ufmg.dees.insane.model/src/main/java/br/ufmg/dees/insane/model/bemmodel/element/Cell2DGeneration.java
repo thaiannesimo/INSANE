@@ -62,7 +62,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
         for (BemElement be : aiie) {
           if (!newbes.contains(be)) {
             newbes.add(be);
-          }
+          } 
         }
       }
 
