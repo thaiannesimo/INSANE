@@ -125,7 +125,6 @@ public class ParticleDataManager extends ModelDataManager {
   private double leftArea;
   private long startTime;
   private long endTime;
-  
   // # END SPECIFIC DATA MANAGER ATTRIBUTES #
     
   // # BEGIN CONSTRUCTORS #
@@ -145,7 +144,6 @@ public class ParticleDataManager extends ModelDataManager {
   public void init() {
     startTime = System.currentTimeMillis();
     takeAndPlace();
-    //test();
     endTime = System.currentTimeMillis();
     getPlaceProcessSummary();
 
@@ -565,7 +563,9 @@ public class ParticleDataManager extends ModelDataManager {
     }
     
     if (this.particleType.equals(IrregularParticle.class.getSimpleName())) {
-      // TODO colocar referencia
+      /* Crossover between WANG, Z. ET AL. (1999) and MIKE OUNSWORTH's suggestion
+       * to generate random shaped polygons (https://goo.gl/Qu21i9)
+       */
       // Some variables
       int numVerts = this.irregularityParameters.get(0).intValue();
       double angularDelta = this.irregularityParameters.get(1).doubleValue();
@@ -818,8 +818,8 @@ public class ParticleDataManager extends ModelDataManager {
    * Sets the Fuller's grading curve exponent. 'Continuous'
    * grading curve parameter.
    * 
-   * @param fullerExp A exponent for the grading curve (0.45<n<0.70)
-   *    see Wriggers and Moftah (2006).
+   * @param fullerExp A exponent for the grading curve (0.45 < n < 0.70)
+   *     see Wriggers and Moftah (2006).
    */
   public void setFullerExp(double fullerExp) {
     this.fullerExp = fullerExp;
@@ -978,161 +978,22 @@ public class ParticleDataManager extends ModelDataManager {
   public void setHalfEdgeDataStructure(HalfEdgeDataStructure heds) {
     this.heds = heds;
   }
+  
+  /**
+   * Returns the place ratio, i.e., how much the placed particles 
+   * occupy the particleFraction. 
+   * 
+   * <p>Ratios close to 0.99 or greater are obtained in general. 
+   * 
+   * @return The place ratio.
+   */
+  public double getPlaceRatio() {
+    double particleFraction = this.particleFraction;
+    double placeRatio = (particleFraction * area - leftArea) 
+        / (particleFraction * area);
+  
+    return placeRatio;
+  }
   // # END GETTERS AND SETTERS #
 
-  
-  //!!!! TESTE !!!!  
-  /**
-   * Test method.
-   */
-  public static void main(String[] args) {
-    
-    // Fill HEDS
-    /* 
-     * 4------------3
-     * |            | 10cm
-     * |            |
-     * 1------------2
-     *      20cm
-     */
-    HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
-    // Vertices
-    Vertex v1 = new Vertex("v1", new IPoint3d(0,0,0));
-    Vertex v2 = new Vertex("v2", new IPoint3d(20,0,0));
-    Vertex v3 = new Vertex("v3", new IPoint3d(20,10,0));
-    Vertex v4 = new Vertex("v4", new IPoint3d(0,10,0));
-    heds.getVerticesList().add(v1);
-    heds.getVerticesList().add(v2);
-    heds.getVerticesList().add(v3);
-    heds.getVerticesList().add(v4);
-    //Edges
-    Edge e1 = new Edge(v1, v2);
-    Edge e2 = new Edge(v2, v3);
-    Edge e3 = new Edge(v3, v4);
-    Edge e4 = new Edge(v4, v1);
-    heds.getEdgesList().add(e1);
-    heds.getEdgesList().add(e2);
-    heds.getEdgesList().add(e3);
-    heds.getEdgesList().add(e4);
-    //Half edges
-    HalfEdge he11 = new HalfEdge(v1, e1);
-    HalfEdge he12 = new HalfEdge(v2, e1);
-    HalfEdge he21 = new HalfEdge(v2, e2);
-    HalfEdge he22 = new HalfEdge(v3, e2);
-    HalfEdge he31 = new HalfEdge(v3, e3);
-    HalfEdge he32 = new HalfEdge(v4, e3);
-    HalfEdge he41 = new HalfEdge(v4, e4);
-    HalfEdge he42 = new HalfEdge(v1, e4);
-    //Loops
-    Loop l1 = new Loop("l1");
-    //Face
-    Face f1 = new Face("f1", l1);
-    heds.getFacesList().add(f1);
-    //Setup HEDS
-    l1.setFace(f1);
-    he12.setLoop(l1);
-    he22.setLoop(l1);
-    he32.setLoop(l1);
-    he42.setLoop(l1); 
-    e1.setRightHalfEdge(he12);
-    e2.setRightHalfEdge(he22);
-    e3.setRightHalfEdge(he32);
-    e4.setRightHalfEdge(he42);
-    e1.setLeftHalfEdge(he11);
-    e2.setLeftHalfEdge(he21);
-    e3.setLeftHalfEdge(he31);
-    e4.setLeftHalfEdge(he41);
-    //Get boundary
-    ArrayList<Edge> boundary = heds.getBoundaryEdges();
-    ArrayList<Vertex> boundaryVert = new ArrayList<>(heds.getVerticesList(boundary));
-    double[] boundBox = ComputationalGeometry.getAxisAlignedBoundingBox(boundaryVert);
-    
-    //Create particle
-    // Set particle parameters
-    ParticleDataManager pdm = new ParticleDataManager();
-    pdm.setParticleType("IrregularParticle");
-    ArrayList<Double> irr = new ArrayList<Double>();
-    irr.add(0,4.0);
-    irr.add(1,0.0);
-    irr.add(2,0.0);
-    pdm.setIrregularityParameters(irr);
-    pdm.setParticleFraction(0.4);
-    pdm.setDistributionFactor(0.3);
-    pdm.setDistributionType("Continuous");
-    pdm.setFullerExp(0.5);
-    pdm.setMaxSieveSize(2.5);
-    pdm.setMinSieveSize(1.9);
-    
-    double rand1 = Math.random();
-    double x1 = boundBox[0] + (boundBox[1] - boundBox[0]) * rand1;
-    double y1 = boundBox[2] + (boundBox[3] - boundBox[2]) * rand1;
-    double rand2 = Math.random();
-    double x2 = boundBox[0] + (boundBox[1] - boundBox[0]) * rand2;
-    double y2 = boundBox[2] + (boundBox[3] - boundBox[2]) * rand2;
-    double rand3 = Math.random();
-    double x3 = boundBox[0] + (boundBox[1] - boundBox[0]) * rand3;
-    double y3 = boundBox[2] + (boundBox[3] - boundBox[2]) * rand3;
-    double rand4 = Math.random();
-    double up = 2.5;
-    double low = 1.9;
-    double size = low + (up - low) * rand4;
-    Particle p1 = pdm.createParticle(new IPoint3d(10.0, 8.0, 0.0), 2);
-    Particle p2 = pdm.createParticle(new IPoint3d(10.0, 4.0, 0.0), 2);
-    Particle p3 = pdm.createParticle(new IPoint3d(4.0, 6.0, 0.0), 1);
-    
-    //Summary
-    System.out.println("Particles");
-    String print = "";
-    String first = "";
-    print += "p1 = [";
-    for (int i = 0; i < IPolygon.class.cast(p1.getShape()).getPointsList().size(); i++) {
-      IPoint3d p = IPolygon.class.cast(p1.getShape()).getPointsList().get(i);
-      if (i == 0) {
-        first = p.getX() + " " + p.getY();
-      }
-      print += p.getX() + " " + p.getY() + ",\n";
-    }
-    print += first + "]\n" + "\np2 = [";
-    for (int i = 0; i < IPolygon.class.cast(p2.getShape()).getPointsList().size(); i++) {
-      IPoint3d p = IPolygon.class.cast(p2.getShape()).getPointsList().get(i);
-      if (i == 0) {
-        first = p.getX() + " " + p.getY();
-      }
-      print += p.getX() + " " + p.getY() + ",\n";
-    }
-    print += first + "]\n" + "\np3 = [";
-    for (int i = 0; i < IPolygon.class.cast(p3.getShape()).getPointsList().size(); i++) {
-      IPoint3d p = IPolygon.class.cast(p3.getShape()).getPointsList().get(i);
-      if (i == 0) {
-        first = p.getX() + " " + p.getY();
-      }
-      print += p.getX() + " " + p.getY() + ",\n";
-    }
-    print += first + "]\n";
-    print += "\nA1 = " + p1.getArea() + " A2 = " + p2.getArea() + " A3 = " + p3.getArea();
-    System.out.println(print);
-    
-    ArrayList plist = new ArrayList();
-    plist.add(p1);
-    plist.add(p2);
-    plist.add(p3);
-    
-    System.out.println("\nIsInsideDomain");
-    for (int i = 0; i < plist.size(); i++) {
-      boolean isIn = pdm.isParticleInside((Particle)plist.get(i), boundary, pdm.getDistributionFactor());
-      System.out.println(isIn);
-    }
-
-    boolean ovlp1 = pdm.checkOverlap(p1, p2);
-    boolean ovlp2 = pdm.checkOverlap(p1, p3);
-    boolean ovlp3 = pdm.checkOverlap(p2, p3);
-    
-    System.out.println("\nOverlapping");
-    System.out.println(ovlp1);
-    System.out.println(ovlp2);
-    System.out.println(ovlp3);
-    
-  }
-  // !!!! TESTE !!!!
-
-}
+} // end class
