@@ -27,12 +27,10 @@
 package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ExtractBoundaryEdges;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -147,12 +145,13 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
             (vertex.getCoords().getY() + triangleVertices[1].getY()) / 2.0);
         
         //The area of the integration domain
-        area += Math.abs(vertex.getCoords().getX() * (midP1.getY() - centroid.getY()) 
+        double area1= Math.abs(vertex.getCoords().getX() * (midP1.getY() - centroid.getY()) 
             + midP1.getX() * (centroid.getY() - vertex.getCoords().getY()) 
             + centroid.getX() * (vertex.getCoords().getY() - midP1.getY())) / 2.0 ;
-        area += Math.abs(vertex.getCoords().getX() * (centroid.getY() - midP2.getY()) 
+        double area2 = Math.abs(vertex.getCoords().getX() * (centroid.getY() - midP2.getY()) 
             + centroid.getX() * (midP2.getY() - vertex.getCoords().getY()) 
             + midP2.getX() * (vertex.getCoords().getY() - centroid.getY())) / 2.0 ;
+        area = area1 + area2;
         
         //Add the face id to the mashfree values map of the degeneration of this face
         ((Degeneration) face.getValue(MeshfreeModel.DEGENERATION)).getMeshFreeValues().put(Degeneration.FACE_ID, face.getId());
@@ -176,6 +175,10 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
         cell2.addVertex(midP2);
         cell2.setShape(new L2());
         
+        //Setting the outward normal of the cells
+        cell1.addValue(IntegrationCell.OUTWARD_NORMAL, this.computeOutwardNormal(midP1, centroid, vertex, area1, face));
+        cell2.addValue(IntegrationCell.OUTWARD_NORMAL, this.computeOutwardNormal(midP2, centroid, vertex, area2, face));
+        
         //Adding the cells to the domain
         domain.addIntegrationCell(cell1);
         domain.addIntegrationCell(cell2);
@@ -197,6 +200,51 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
     } //End loop over the vertices
   }
   
+  /**
+   * Compute the outward normal of the line between the points A and B. The outward direction 
+   * is the one opposite to the position of the point O with respect to the line AB. A trial normal 
+   * is evaluated using the coordinates of the points A and B; its direction is then defined 
+   * considering its position with respect to the point O. The outward normal is the one that 
+   * doesn't belong to the triangle ABO.
+   * @param pointA the first point defining the line
+   * @param pointB the second point defining the line
+   * @param pointO the point defining the inward position
+   * @param area the area of the triangle ABO
+   * @param face the face where the integration cells are constructed
+   * @return the X and Y components of the outward normal
+   */
+  private double[] computeOutwardNormal(IPoint3d pointA, IPoint3d pointB, Vertex pointO, double area, Face face) {
+    //Initialization of the outward normal
+    double[] normal = new double[2];
+    //The length of the segment AB
+    double lengthAB = Math.sqrt(Math.pow(pointA.getX() - pointB.getX(), 2) 
+        + Math.pow(pointA.getY() - pointB.getY(), 2));
+    //The trial normal
+    double nx = - (pointB.getY() - pointA.getY()) / lengthAB;
+    double ny = (pointB.getX() - pointA.getX()) / lengthAB;
+    //The heigth of the triangle from the point O
+    double d = 2.0 * area / lengthAB;
+    /*
+     * Checking if the trial normal is outward
+     */
+    //Scaled normal direction for the definition of a point to be checked with the is-inside condition on the face
+    double hx = 0.5 * d * nx;
+    double hy = 0.5 * d * ny;
+    //Creation of a points defined as the sum of O with the vector h, to be checked with the is-inside condition
+    Vertex k = new Vertex();
+    k.setCoords(new IPoint3d(pointO.getCoords().getX() + hx, pointO.getCoords().getY() + hy));
+    boolean isInside = k.isInsideWn(face);
+    if (isInside) {
+      normal[0] = nx;
+      normal[1] = ny;
+    } else {
+      normal[0] = -nx;
+      normal[1] = -ny;
+    }
+    
+    return normal;
+  }
+
   /**
    * Generates the triangular background integration domains of a 
    * planar PIM model. These domains are used to integrate the vector 

@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -81,6 +82,17 @@ public abstract class IntegrationCell {
    * The material associated to this integration cell.
    */
   private Material material;
+  
+  /**
+   * A map containing a set of values associated to this integration cell.
+   */
+  private HashMap<String, Object> values = new HashMap<>();
+  
+  /**
+   * The label used to identify the outward normal of this integration cell; 
+   * this is used in combination with PIM model. 
+   */
+  public static final String OUTWARD_NORMAL = "OUTWARD_NORMAL";
 
   /**
    * Creates a new empty IntegrationCell object.
@@ -222,6 +234,31 @@ public abstract class IntegrationCell {
    */
   public void setMaterial(Material material) {
     this.material = material;
+  }
+
+  /**
+   * Returns the set of values associated to this integration cell.
+   * @return the values associated to this integration cell
+   */
+  public HashMap<String, Object> getValues() {
+    return values;
+  }
+
+  /**
+   * Set the set of values associated to this integration cell.
+   * @param values the values to set
+   */
+  public void setValues(HashMap<String, Object> values) {
+    this.values = values;
+  }
+  
+  /**
+   * Add a value to the set of values.
+   * @param st the string identifying the value
+   * @param obj the value
+   */
+  public void addValue(String st, Object obj) {
+    this.values.put(st, obj);
   }
 
   /**

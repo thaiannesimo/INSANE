@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.PimMeshfreeModel;
@@ -102,6 +103,7 @@ public class TestPim2DStrategy {
     face.setValue(MeshfreeModel.ANALYSIS_MODEL, new PlaneStress());
     face.setValue(MeshfreeModel.CONSTITUTIVE_MODEL, new LinearElasticConstModel());
     face.setValue(MeshfreeModel.MATERIAL, new LinearElasticIsotropic());
+    face.setValue(MeshfreeModel.DEGENERATION, new PrescribedDegeneration());
     
     //Adding the element to the half-edge data structure
     heds = new HalfEdgeDataStructure();

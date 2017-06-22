@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.meshfreemodel;
 
 import java.awt.List;
+import java.net.InterfaceAddress;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
@@ -279,6 +280,22 @@ public class MeshfreeModel extends Model {
     this.integrationDomains = integrationDomains;
   }
   
+  /**
+   * Returns the integration domain associated to the informed label.
+   * @param st the label of the integration domain
+   * @return the integration domain associated to the indormed label
+   */
+  public IntegrationDomain getIntegrationDomain(String st) {
+    ListIterator<IntegrationDomain> domains = this.getIntegrationDomains().listIterator();
+    while (domains.hasNext()) {
+      IntegrationDomain domain = domains.next();
+      if (domain.getLabel().equals(st)) {
+        return domain;
+      }
+    }
+    return null;
+  }
+   
   /**
    * Add a quadrature domain to the integration domains list of this model.
    * @param qd the integration domain to be added to the model
