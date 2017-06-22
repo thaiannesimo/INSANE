@@ -137,7 +137,7 @@ public class GFemParametric extends SolidMech {
 		}
 		}
 			
-		System.out.println("gfemparametric - getC - stiff matrix (0;0) " + finalStiffnessMatrix.getElement(0, 0));
+		//System.out.println("gfemparametric - getC - stiff matrix (0;0) " + finalStiffnessMatrix.getElement(0, 0));
 			
 		return (finalStiffnessMatrix);
 	}
@@ -348,7 +348,10 @@ public class GFemParametric extends SolidMech {
 			}
 
 	   }else{
-       e.getE();
+	     //Débora 19/06/2017
+	     //tenho que reogarnizar um jeito correto de obter as forças nodais nos elementos locais quando for hp-cloud. 
+	     //no hp-cloud model no step 2, ele busca as infos no boundary mfree elements. como ter acesso aos boudaryfreeelements neste momento? 
+      e.getE();
      }
 		}
 		return e1;
