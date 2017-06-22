@@ -151,7 +151,7 @@ public class GFemParametric extends SolidMech {
         while (it.hasNext()) {
           PointValue el = it.next();
           EquivalentNodalGeneralValue equivalenteNodalValues = new PointEquivalentNodalGeneralValue(e, el);
-          finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPM());
+          finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
         }
       }
 
@@ -162,7 +162,7 @@ public class GFemParametric extends SolidMech {
         while (it.hasNext()) {
           ElementValue el = it.next();
           EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, el);
-          finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPM());
+          finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
         }
       }
 
@@ -171,7 +171,7 @@ public class GFemParametric extends SolidMech {
         // ArrayList<Integer> boundaryInformation = (ArrayList<Integer>)
         // e.getElementValues("BOUNDARY_INFORMATION");
         EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, null);
-        finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPMFromElement());
+        finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPmFromElement());
       }
 
       // add Line Equivalent Node Values for Global Local solution
@@ -194,7 +194,7 @@ public class GFemParametric extends SolidMech {
         while (it.hasNext()) {
           ElementValue el = it.next();
           EquivalentNodalGeneralValue equivalenteNodalValues = new AreaEquivalentNodalGeneralValue(e, el);
-          finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPM());
+          finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
         }
       }
 
@@ -205,7 +205,7 @@ public class GFemParametric extends SolidMech {
         while (it.hasNext()) {
           ElementValue el = it.next();
           EquivalentNodalGeneralValue equivalenteNodalValues = new VolumeEquivalentNodalGeneralValue(e, el);
-          finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPM());
+          finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
         }
       }
     }
@@ -232,7 +232,7 @@ public class GFemParametric extends SolidMech {
         while (it.hasNext()) {
           PointValue el = it.next();
           EquivalentNodalGeneralValue equivalenteNodalValues = new PointEquivalentNodalGeneralValue(e, el);
-          finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPM());
+          finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
         }
       }
 
@@ -243,7 +243,7 @@ public class GFemParametric extends SolidMech {
         while (it.hasNext()) {
           ElementValue el = it.next();
           EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, el);
-          finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPM());
+          finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
         }
       }
 
@@ -265,7 +265,7 @@ public class GFemParametric extends SolidMech {
         while (it.hasNext()) {
           ElementValue el = it.next();
           EquivalentNodalGeneralValue equivalenteNodalValues = new AreaEquivalentNodalGeneralValue(e, el);
-          finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPM());
+          finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
         }
       }
 
@@ -276,7 +276,7 @@ public class GFemParametric extends SolidMech {
         while (it.hasNext()) {
           ElementValue el = it.next();
           EquivalentNodalGeneralValue equivalenteNodalValues = new VolumeEquivalentNodalGeneralValue(e, el);
-          finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPM());
+          finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
         }
       }
     }

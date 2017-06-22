@@ -248,7 +248,7 @@ public class GFemElement extends ParametricElement {
       int nDof = dofLabels.getSize();
       for (int i = 0; i < nDof; i++) {
         if (nDof == elm.getGlobalAnalysisModel().getNumberOfDof(1)) {
-          elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
+          elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(node.getGlobalDofIndexes().getIntPointValue(i));
         } else {
           elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
         }
@@ -862,8 +862,8 @@ public class GFemElement extends ParametricElement {
   }
 
   @Override
-  public IVector getMPDualInternalVariables(Degeneration dg, String mpLabel, MaterialPoint mp) throws Exception {
-    return this.elm.getMPDualInternalVariables(dg, mpLabel, mp);
+  public IVector getMpDualInternalVariables(Degeneration dg, String mpLabel, MaterialPoint mp) throws Exception {
+    return this.elm.getMpDualInternalVariables(dg, mpLabel, mp);
   }
 
   /**

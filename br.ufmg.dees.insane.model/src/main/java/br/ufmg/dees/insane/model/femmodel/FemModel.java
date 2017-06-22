@@ -50,7 +50,7 @@ public class FemModel extends Model implements java.io.Serializable {
     ListIterator<Node> i = this.getNodesList().listIterator();
     while (i.hasNext()) {
       Node node = i.next();
-      node.clearDOFLables();
+      node.clearDofLables();
     }
     ListIterator<Element> j = this.getElementsList().listIterator();
     while (j.hasNext()) {

@@ -33,7 +33,6 @@ import java.io.Serializable;
 
 /**
  * A class representing a shape function for quadrilateral element Q8QP.
- * 
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
  * @since May 2004, last modified September 2007
  */
@@ -52,11 +51,9 @@ public class Q8QP1 extends NcsQuadrilateral implements Serializable {
     double n1 = 0.5 * (a - 1) * (a + 1) * (b - 1);
     double n2 = -0.25 * (a + 1) * (b - 1) + 0.5 * (a + 1) * (b - 1) * (b + 1) - 0.25 * (a + 1) * (a - 1) * (b - 1);
     double n3 = -(0.6666666666) * (a + 1) * (b - 1) * (b + 1);
-    double n4 = 0.25 * (a + 1) * (b + 1) + (0.166666666) * (a + 1) * (b - 1) * (b + 1)
-        + 0.25 * (a + 1) * (a - 1) * (b + 1);
+    double n4 = 0.25 * (a + 1) * (b + 1) + (0.166666666) * (a + 1) * (b - 1) * (b + 1) + 0.25 * (a + 1) * (a - 1) * (b + 1);
     double n5 = -0.5 * (a - 1) * (a + 1) * (b + 1);
-    double n6 = -0.25 * (a - 1) * (b + 1) - (0.166666666) * (a - 1) * (b - 1) * (b + 1)
-        + 0.25 * (a + 1) * (a - 1) * (b + 1);
+    double n6 = -0.25 * (a - 1) * (b + 1) - (0.166666666) * (a - 1) * (b - 1) * (b + 1) + 0.25 * (a + 1) * (a - 1) * (b + 1);
     double n7 = (0.6666666666) * (a - 1) * (b + 1) * (b - 1);
 
     n.setElement(0, n0);
@@ -83,11 +80,9 @@ public class Q8QP1 extends NcsQuadrilateral implements Serializable {
     double dl1 = 0.5 * (a - 1) * (b - 1) + 0.5 * (a + 1) * (b - 1);
     double dl2 = 0.5 * (b - 1) * (b + 1) - 0.25 * (b - 1) * (a + 1) - 0.25 * (a - 1) * (b - 1) - 0.25 * b + 0.25;
     double dl3 = -(0.6666666666) * (b - 1) * (b + 1);
-    double dl4 = 0.25 * b + 0.25 * (b + 1) * (a + 1) + 0.25 * (a - 1) * (b + 1) + (0.166666666) * (b - 1) * (b + 1)
-        + 0.25;
+    double dl4 = 0.25 * b + 0.25 * (b + 1) * (a + 1) + 0.25 * (a - 1) * (b + 1) + (0.166666666) * (b - 1) * (b + 1) + 0.25;
     double dl5 = -0.5 * (a + 1) * (b + 1) - 0.5 * (a - 1) * (b + 1);
-    double dl6 = 0.25 * (b + 1) * (a + 1) + 0.25 * (a - 1) * (b + 1) - (0.166666666) * (b - 1) * (b + 1) - 0.25 * b
-        - 0.25;
+    double dl6 = 0.25 * (b + 1) * (a + 1) + 0.25 * (a - 1) * (b + 1) - (0.166666666) * (b - 1) * (b + 1) - 0.25 * b - 0.25;
     double dl7 = (0.6666666666) * (b - 1) * (b + 1);
 
     // derivadas em relacao a eta (a = xi e b = eta)
@@ -95,11 +90,9 @@ public class Q8QP1 extends NcsQuadrilateral implements Serializable {
     double dl9 = 0.5 * (a - 1) * (a + 1);
     double dl10 = 0.5 * (b - 1) * (a + 1) - 0.25 * (a - 1) * (a + 1) - 0.25 * a + 0.5 * (b + 1) * (a + 1) - 0.25;
     double dl11 = -(0.6666666666) * (b - 1) * (a + 1) - (0.6666666666) * (b + 1) * (a + 1);
-    double dl12 = 0.25 * a + 0.25 * (a - 1) * (a + 1) + (0.166666666) * (b - 1) * (a + 1)
-        + (0.166666666) * (b + 1) * (a + 1) + 0.25;
+    double dl12 = 0.25 * a + 0.25 * (a - 1) * (a + 1) + (0.166666666) * (b - 1) * (a + 1) + (0.166666666) * (b + 1) * (a + 1) + 0.25;
     double dl13 = -0.5 * (a - 1) * (a + 1);
-    double dl14 = 0.25 * (a - 1) * (a + 1) - 0.25 * a - (0.166666666) * (b - 1) * (a - 1)
-        - (0.166666666) * (b + 1) * (a - 1) + 0.25;
+    double dl14 = 0.25 * (a - 1) * (a + 1) - 0.25 * a - (0.166666666) * (b - 1) * (a - 1) - (0.166666666) * (b + 1) * (a - 1) + 0.25;
     double dl15 = (0.6666666666) * (b - 1) * (a - 1) + (0.6666666666) * (b + 1) * (a - 1);
 
     // derivadas em relacao a xi na linha 0 da IMatrix

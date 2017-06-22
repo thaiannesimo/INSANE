@@ -41,7 +41,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a shape in one dimension and cartesian coordinates.
- *
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2003, last modified August 2007
  */
@@ -51,9 +50,7 @@ public abstract class CcsUnidimensional extends CartesianCoordsShape implements 
 
   /**
    * Returns the lenght of an 1D element.
-   * 
-   * @param cN A matrix containing the nodal cartesian coordinates of the
-   *          initial and final nodes
+   * @param cN A matrix containing the nodal cartesian coordinates of the initial and final nodes
    * @return the length of the 1D element (ex.: FrameElement)
    */
   protected double getLenght(IMatrix cN) {
@@ -72,12 +69,9 @@ public abstract class CcsUnidimensional extends CartesianCoordsShape implements 
   }
 
   /**
-   * Returs an IPoint3d containing the cartesian coordinates corresponding to
-   * the specified natural coordinates.
-   * 
+   * Returs an IPoint3d containing the cartesian coordinates corresponding to the specified natural coordinates.
    * @param natCoords The natural coords
-   * @param cN A matrix containing the nodal cartesian coordinates of the
-   *          initial and final nodes
+   * @param cN A matrix containing the nodal cartesian coordinates of the initial and final nodes
    * @return the cartesian coordinates
    */
   private IPoint3d getCartesianCoords(double[] natCoords, IMatrix cN) {

@@ -174,7 +174,7 @@ public class Bem2DProblemsTest extends TestCase {
     e2d.setShape(new BL3());
 
     problemDriver.setFundamentalSolution(fs);
-    problemDriver.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE, BemProblemDriver.CLASSICAL, BemProblemDriver.CLASSICAL);
+    problemDriver.setSecondBie(BemProblemDriver.DUAL_INTERNAL_VARIABLE, BemProblemDriver.CLASSICAL, BemProblemDriver.CLASSICAL);
 
     for (int i = 0; i < model.getElementsList().size(); i++) {
       BemElement e = ((BemElement) model.getElementsList().get(i));
@@ -1773,7 +1773,7 @@ public class Bem2DProblemsTest extends TestCase {
     compareTwoVectors(sol1, sol2, 1e-8);
 
     BemProblemDriver pd = (BemProblemDriver) c.getProblemDriver();
-    pd.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE, BemProblemDriver.CLASSICAL, BemProblemDriver.CLASSICAL);
+    pd.setSecondBie(BemProblemDriver.DUAL_INTERNAL_VARIABLE, BemProblemDriver.CLASSICAL, BemProblemDriver.CLASSICAL);
 
     c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
     c.getC(cp1, coefficients, BemElement.SECOND_BIE);
@@ -1787,7 +1787,7 @@ public class Bem2DProblemsTest extends TestCase {
     IVector sol4 = mVijkl.mul(residualStrain);
     compareTwoVectors(sol3, sol4, 1e-8);
 
-    pd.setSecondBIE(BemProblemDriver.INTERNAL_VARIABLE, BemProblemDriver.CLASSICAL, BemProblemDriver.CLASSICAL);
+    pd.setSecondBie(BemProblemDriver.INTERNAL_VARIABLE, BemProblemDriver.CLASSICAL, BemProblemDriver.CLASSICAL);
 
     c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
     c.getC(cp1, coefficients, BemElement.SECOND_BIE);
@@ -1829,7 +1829,7 @@ public class Bem2DProblemsTest extends TestCase {
     sol2 = mRijk.mul(residualStrain);
     compareTwoVectors(sol1, sol2, 1e-8);
 
-    pd.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE, BemProblemDriver.CLASSICAL, BemProblemDriver.CLASSICAL);
+    pd.setSecondBie(BemProblemDriver.DUAL_INTERNAL_VARIABLE, BemProblemDriver.CLASSICAL, BemProblemDriver.CLASSICAL);
 
     c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
     c.getC(cp1, coefficients, BemElement.SECOND_BIE);
@@ -1843,7 +1843,7 @@ public class Bem2DProblemsTest extends TestCase {
     sol4 = mVijkl.mul(residualStrain);
     compareTwoVectors(sol3, sol4, 1e-8);
 
-    pd.setSecondBIE(BemProblemDriver.INTERNAL_VARIABLE, BemProblemDriver.CLASSICAL, BemProblemDriver.CLASSICAL);
+    pd.setSecondBie(BemProblemDriver.INTERNAL_VARIABLE, BemProblemDriver.CLASSICAL, BemProblemDriver.CLASSICAL);
 
     c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
     c.getC(cp1, coefficients, BemElement.SECOND_BIE);

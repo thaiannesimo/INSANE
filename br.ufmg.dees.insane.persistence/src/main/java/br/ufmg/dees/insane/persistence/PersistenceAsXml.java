@@ -206,7 +206,7 @@ import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Q8QP1;
 import br.ufmg.dees.insane.model.femmodel.shape.Q8QP2;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.femmodel.shape.T6QP;
+import br.ufmg.dees.insane.model.femmodel.shape.T6Qp;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.ComputeInteractionIntegral;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.CrackData;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressMethod;
@@ -11053,7 +11053,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         // Creating elements "Mfree Nodal Strains"
         if (model.getIntegrationScheme().equals(Model.SCNI)) {
           int intVar = ((MfreeModel) this.model).getMfreeNode(node.getLabel()).getNodalIntegrationCell().getAnalysisModel().getNumberOfInternalVariables();
-          OMElement nodeStrains = fac.createOMElement(this.getModel().getProblemDriver().getMPInternalVariableLabel(), "http://www.dees.ufmg.br", null);
+          OMElement nodeStrains = fac.createOMElement(this.getModel().getProblemDriver().getMpInternalVariableLabel(), "http://www.dees.ufmg.br", null);
           fmt.applyPattern("0.000000000E00");
           for (int i = 0; i < intVar; i++) {
             nodeStrains.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.MFREE_NODAL_STRAINS).getDoublePointValue(i)))));
@@ -11064,7 +11064,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmNodeValues.addChild(nodeStrains);
 
           // Creating elements "Mfree Nodal Stresses"
-          OMElement nodeStresses = fac.createOMElement(this.getModel().getProblemDriver().getMPInternalDualVariableLabel(), "http://www.dees.ufmg.br", null);
+          OMElement nodeStresses = fac.createOMElement(this.getModel().getProblemDriver().getMpInternalDualVariableLabel(), "http://www.dees.ufmg.br", null);
           fmt.applyPattern("0.000000000E00");
           for (int i = 0; i < intVar; i++) {
             nodeStresses.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.MFREE_NODAL_STRESSES).getDoublePointValue(i)))));
@@ -12500,7 +12500,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
             while (enIter.hasNext()) {
               ElementNode en = enIter.next();
-              if (!(elm instanceof FrameElement) || !(shape instanceof Q8QP1) || !(shape instanceof Q8QP2) || !(shape instanceof T6QP)) {
+              if (!(elm instanceof FrameElement) || !(shape instanceof Q8QP1) || !(shape instanceof Q8QP2) || !(shape instanceof T6Qp)) {
                 existsElementNodeValues = true;
                 OMElement elmNode = fac.createOMElement("ElmNode", "http://www.dees.ufmg.br", null);
                 elmNode.addAttribute("label", "" + en.getLabel(), null);
@@ -12606,7 +12606,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             }
             while (enIter2.hasNext()) {
               ElementNode en = enIter2.next();
-              if (!(elm instanceof FrameElement) || !(shape instanceof Q8QP1) || !(shape instanceof Q8QP2) || !(shape instanceof T6QP)) {
+              if (!(elm instanceof FrameElement) || !(shape instanceof Q8QP1) || !(shape instanceof Q8QP2) || !(shape instanceof T6Qp)) {
                 existsElementNodeValues = true;
                 // Creating element "Liberations"
                 if (en.elementNodeValuesContainsKey(ElementNode.LIBERATIONS)) {
@@ -12851,7 +12851,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
             while (enIter.hasNext()) {
               ElementNode en = enIter.next();
-              if (!(elm instanceof FrameElement) || !(shape instanceof Q8QP1) || !(shape instanceof Q8QP2) || !(shape instanceof T6QP)) {
+              if (!(elm instanceof FrameElement) || !(shape instanceof Q8QP1) || !(shape instanceof Q8QP2) || !(shape instanceof T6Qp)) {
                 existsElementNodeValues = true;
                 OMElement elmNode = fac.createOMElement("ElmNode", "http://www.dees.ufmg.br", null);
                 elmNode.addAttribute("label", "" + en.getLabel(), null);

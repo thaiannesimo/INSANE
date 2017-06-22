@@ -39,125 +39,135 @@ import java.util.ArrayList;
 
 /**
  * A class representing a shape function in natural coords.
- *
- * @author Flavio Fonseca, Marcelo Lucas, Roque Pitangueira, Samir Silva, Samuel
- *         Silva Penna
+ * @author Flavio Fonseca, Marcelo Lucas, Roque Pitangueira, Samir Silva, Samuel Silva Penna
  * @since September 2003, last modified 24/08/2012
  */
 
 public abstract class Shape {
 
   /**
-   * Returns the IVector containing the values of shape function evaluated in
-   * provided points.
-   * 
-   * @param g The array containing the natural coordinates in which the shape
-   *          function will be evaluated.
+   * Returns the IVector containing the values of shape function evaluated in provided points.
+   * @param g The array containing the natural coordinates in which the shape function will be evaluated.
    * @param cN The matrix containing nodal coordinates in Cartesian system.
-   * @return The IVector containing the values of shape function evaluated in
-   *         provided points.
+   * @return The IVector containing the values of shape function evaluated in provided points.
    */
   public IVector getShapeFunction(double[] g, IMatrix cN) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
-   * Returns the IMatrix containing the values of shape function derived and
-   * evaluated in provided points.
-   * 
-   * @param g The array containing the natural coordinates in which the shape
-   *          function will be evaluated.
-   * @param cN The matrix containing nodal coordinates in Cartesian system.
-   * @return The IMatrix containing the values of shape function derived in and
-   *         evaluated in provided points.
-   */
-  public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
-    throw new UnsupportedOperationException("Operation not supported");
-  }
-
-  /**
-   * Returns the IVector containing the values of shape function evaluated in
-   * provided points.
-   * 
-   * @param g The array containing the natural coordinates in which the shape
-   *          function will be evaluated.
+   * Returns the IVector containing the values of shape function evaluated in provided points.
+   * @param g The array containing the natural coordinates in which the shape function will be evaluated.
    * @param cN The matrix containing nodal coordinates in Cartesian system.
    * @param lb The shift parameter.
-   * @return The IVector containing the values of shape function evaluated in
-   *         provided points.
+   * @return The IVector containing the values of shape function evaluated in provided points.
    */
   public IVector getShapeFunction(double[] g, IMatrix cN, double[] lb) {
     return getShapeFunction(g, cN);
   }
 
   /**
-   * Returns the IMatrix containing the values of shape function derived and
-   * evaluated in provided points.
-   * 
-   * @param g The array containing the natural coordinates in which the shape
-   *          function will be evaluated.
+   * Returns the IVector containing the values of shape function evaluated in provided points (calculated in global
+   * coordinates - for gfem shape function).
+   * @param naturalCoords The array containing the natural coordinates in which the shape function will be evaluated.
+   * @param natCoordsInGlobCoords The naturalCoords mapped in global coords.
+   * @param cartesianNodalCoordsMatrix The matrix containing nodal coordinates in cartesian system.
+   * @param incidence The ArrayList containing elements' nodes.
+   * @return The IVector containing the values of shape function evaluated in provided points.
+   */
+  public IVector getShapeFunction(double[] naturalCoords, IVector natCoordsInGlobCoords, IMatrix cartesianNodalCoordsMatrix, ArrayList<ElementNode> incidence) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /**
+   * Returns the IVector containing the values of shape function evaluated in provided points (calculated in global
+   * coordinates - for gfem shape function).
+   * @param naturalCoords The array containing the natural coordinates in which the shape function will be evaluated.
+   * @param cartesianNodalCoordsMatrix The matrix containing nodal coordinates in cartesian system.
+   * @param incidence The ArrayList containing elements' nodes.
+   * @return The IVector containing the values of shape function evaluated in provided points.
+   */
+  public IVector getShapeFunction(double[] naturalCoords, IMatrix cartesianNodalCoordsMatrix, ArrayList<ElementNode> incidence) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /**
+   * Returns the IMatrix containing the values of shape function derived and evaluated in provided points.
+   * @param g The array containing the natural coordinates in which the shape function will be evaluated.
+   * @param cN The matrix containing nodal coordinates in Cartesian system.
+   * @return The IMatrix containing the values of shape function derived in and evaluated in provided points.
+   */
+  public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+
+  /**
+   * Returns the IMatrix containing the values of shape function derived and evaluated in provided points.
+   * @param g The array containing the natural coordinates in which the shape function will be evaluated.
    * @param cN The matrix containing nodal coordinates in Cartesian system.
    * @param lb The shift parameter.
-   * @return The IMatrix containing the values of shape function derived in and
-   *         evaluated in provided points.
+   * @return The IMatrix containing the values of shape function derived in and evaluated in provided points.
    */
   public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN, double[] lb) {
     return getDerivedShapeFunction(g, cN);
   }
 
   /**
-   * Returns the IMatrix containing the values of shape function derived twice
-   * and evaluated in provided points.
-   * 
-   * @param g The array containing the natural coordinates in which the shape
-   *          function will be evaluated.
+   * Returns the IMatrix containing the values of shape function derived and evaluated in provided points (calculated in
+   * global coordinates - for gfem derived shape function).
+   * @param naturalCoords The array containing the natural coordinates in which the shape function will be evaluated.
+   * @param natCoordsInGlobCoords The naturalCoords mapped in global coords.
+   * @param cartesianNodalCoordsMatrix The matrix containing nodal coordinates in Cartesian system.
+   * @param incidence The ArrayList containing elements' nodes.
+   * @return The IMatrix containing the values of shape function derived in and evaluated in provided points.
+   */
+  public IMatrix getDerivedShapeFunction(double[] naturalCoords, IVector natCoordsInGlobCoords, IMatrix cartesianNodalCoordsMatrix, ArrayList<ElementNode> incidence) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  /**
+   * Returns the IMatrix containing the values of shape function derived twice and evaluated in provided points.
+   * @param g The array containing the natural coordinates in which the shape function will be evaluated.
    * @param cN The matrix containing nodal coordinates in Cartesian system.
-   * @return The IMatrix containing the values of shape function derived twice
-   *         in and evaluated in provided points.
+   * @return The IMatrix containing the values of shape function derived twice in and evaluated in provided points.
    */
   public abstract IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cN);
 
   /**
-   * Return the IMatrix containing nodal coordinates of this shape in natural
-   * system.
-   * 
+   * Return the IMatrix containing nodal coordinates of this shape in natural system.
    * @return The IMatrix with nodal coordinates of this shape in natural system.
    */
   public abstract IMatrix getNaturalNodalCoords();
 
   /**
    * Returns the type of this Shape function.
-   * 
    * @return The type of this shape function.
    */
   public abstract String getType();
 
   /**
-   * Returns the number of points in one direction to exact integration of this
-   * shape function times itself.
-   * 
+   * Returns the number of points in one direction to exact integration of this shape function times itself.
    * @return The number of points to exact integration
    */
   public abstract int getIntegrationOrder();
 
   /**
-   * Returns the integration order to exact integration of the derived of this
-   * shape function times itself.
-   * 
+   * Returns the integration order to exact integration of the derived of this shape function times itself.
    * @return An array of 3 positions with the integration orders.
    */
   public abstract int[] getDerivedIntegrationOrder();
 
   /**
    * Returns the number of nodes of this shape.
-   * 
    * @return The number of nodes of this shape.
    */
   public abstract int getNumberOfNodes();
 
   /**
    * Returns the number of natural coords of this shape.
-   * 
    * @return The number of natural coords of this shape.
    */
   public int getNumberOfNaturalCoords() {
@@ -166,7 +176,6 @@ public abstract class Shape {
 
   /**
    * Returns the lines that describes this shape.
-   * 
    * @param incidence The element nodes
    * @return The lines that describes this shape.
    */
@@ -174,7 +183,6 @@ public abstract class Shape {
 
   /**
    * Returns the areas that describes this shape.
-   * 
    * @param incidence The element nodes
    * @return The areas that describes this shape.
    */
@@ -182,7 +190,6 @@ public abstract class Shape {
 
   /**
    * Returns the volumes that describes this shape.
-   * 
    * @param incidence The element nodes
    * @return The volumes that describes this shape.
    */
@@ -190,33 +197,30 @@ public abstract class Shape {
 
   /**
    * Returns the shape that describes the volume geometry of this shape.
-   * 
    * @return The volume shape of this shape.
    */
   public abstract Shape getVolumeShape();
 
   /**
    * Returns the shape that describes the area geometry of this shape.
-   * 
    * @return The area shape of this shape.
    */
   public abstract Shape getAreaShape();
 
   /**
    * Returns the shape that describes the line geometry of this shape.
-   * 
    * @return The line shape of this shape.
    */
   public abstract Shape getLineShape();
 
   /**
    * Returns the element instance associated with this shape.
-   * 
    * @return The element instance associated with this shape
    */
   public abstract Element getElement();
 
   /**
+   * Returns a list of node weiths to be used in a nodal integration scheme.
    * @param l the length of this element
    * @return a list of node weiths to be used in a nodal integration scheme
    */
@@ -225,47 +229,7 @@ public abstract class Shape {
   }
 
   /**
-   * Returns the IVector containing the values of shape function evaluated in
-   * provided points (calculated in global coordinates - for gfem shape
-   * function).
-   * 
-   * @param naturalCoords The array containing the natural coordinates in which
-   *          the shape function will be evaluated.
-   * @param natCoordsInGlobCoords The naturalCoords mapped in global coords.
-   * @param cartesianNodalCoordsMatrix The matrix containing nodal coordinates
-   *          in cartesian system.
-   * @param incidence The ArrayList containing elements' nodes.
-   * @return The IVector containing the values of shape function evaluated in
-   *         provided points.
-   */
-  public IVector getShapeFunction(double[] naturalCoords, IVector natCoordsInGlobCoords,
-      IMatrix cartesianNodalCoordsMatrix, ArrayList<ElementNode> incidence) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /**
-   * Returns the IVector containing the values of shape function evaluated in
-   * provided points (calculated in global coordinates - for gfem shape
-   * function).
-   * 
-   * @param naturalCoords The array containing the natural coordinates in which
-   *          the shape function will be evaluated.
-   * @param cartesianNodalCoordsMatrix The matrix containing nodal coordinates
-   *          in cartesian system.
-   * @param incidence The ArrayList containing elements' nodes.
-   * @return The IVector containing the values of shape function evaluated in
-   *         provided points.
-   */
-  public IVector getShapeFunction(double[] naturalCoords, IMatrix cartesianNodalCoordsMatrix,
-      ArrayList<ElementNode> incidence) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /**
    * Sets the PU shape (for GFem model).
-   * 
    * @param oldShape The PU shape to be set.
    */
   public void setOriginalShape(Shape oldShape) {
@@ -275,7 +239,6 @@ public abstract class Shape {
 
   /**
    * Returns the OriginalShape (PU shape from original FEM shape).
-   * 
    * @return The OriginalShape (PU shape from original FEM shape).
    */
   public Shape getOriginalShape() {
@@ -283,28 +246,7 @@ public abstract class Shape {
   }
 
   /**
-   * Returns the IMatrix containing the values of shape function derived and
-   * evaluated in provided points (calculated in global coordinates - for gfem
-   * derived shape function).
-   * 
-   * @param naturalCoords The array containing the natural coordinates in which
-   *          the shape function will be evaluated.
-   * @param natCoordsInGlobCoords The naturalCoords mapped in global coords.
-   * @param cartesianNodalCoordsMatrix The matrix containing nodal coordinates
-   *          in Cartesian system.
-   * @param incidence The ArrayList containing elements' nodes.
-   * @return The IMatrix containing the values of shape function derived in and
-   *         evaluated in provided points.
-   */
-  public IMatrix getDerivedShapeFunction(double[] naturalCoords, IVector natCoordsInGlobCoords,
-      IMatrix cartesianNodalCoordsMatrix, ArrayList<ElementNode> incidence) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /**
    * Checks if an given analysisModel is combinable with this Shape.
-   * 
    * @param a The element model to be checked.
    * @return Returns true if the analysis model is combinable with this Shape.
    */
@@ -312,7 +254,6 @@ public abstract class Shape {
 
   /**
    * Generates a list of the shapes that combine with a given analysis model.
-   * 
    * @param elm The given analysis model
    * @return An array with the shapes that combine with the given analysis model
    */
@@ -330,7 +271,6 @@ public abstract class Shape {
 
   /**
    * Returns a list with all instanciable shapes.
-   * 
    * @return A list with all instanciable shapes.
    */
   public static ArrayList<Shape> getInstanciables() {
@@ -355,7 +295,7 @@ public abstract class Shape {
     is.add(new Q8());
     is.add(new Q8QP1());
     is.add(new Q8QP2());
-    is.add(new Q8QPC());
+    is.add(new Q8QPc());
     is.add(new Q9());
     is.add(new Q9H());
     is.add(new Q16());
@@ -366,7 +306,7 @@ public abstract class Shape {
     is.add(new T10());
     is.add(new T3());
     is.add(new T6());
-    is.add(new T6QP());
+    is.add(new T6Qp());
     is.add(new Tetra10());
     is.add(new Tetra4());
     is.add(new EnrichedShape());
@@ -376,7 +316,6 @@ public abstract class Shape {
 
   /**
    * Creates a instance of Shape according with its label.
-   * 
    * @param s The string label of the Shape to be created
    * @return A instance of Shape according with its label
    */
@@ -453,8 +392,8 @@ public abstract class Shape {
     if (s.equals(Q8QP2.class.getSimpleName())) {
       return new Q8QP2();
     }
-    if (s.equals(Q8QPC.class.getSimpleName())) {
-      return new Q8QPC();
+    if (s.equals(Q8QPc.class.getSimpleName())) {
+      return new Q8QPc();
     }
     if (s.equals(Q9.class.getSimpleName())) {
       return new Q9();
@@ -504,8 +443,8 @@ public abstract class Shape {
     if (s.equals(T6.class.getSimpleName())) {
       return new T6();
     }
-    if (s.equals(T6QP.class.getSimpleName())) {
-      return new T6QP();
+    if (s.equals(T6Qp.class.getSimpleName())) {
+      return new T6Qp();
     }
     if (s.equals(Tetra10.class.getSimpleName())) {
       return new Tetra10();

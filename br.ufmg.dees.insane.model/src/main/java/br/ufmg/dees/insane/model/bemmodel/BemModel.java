@@ -1534,8 +1534,8 @@ public class BemModel extends Model implements java.io.Serializable {
 
     BemProblemDriver pd = ((BemProblemDriver) this.getProblemDriver());
     return (bn.isActive()
-        && (bn.isInternal() && pd.getSecondBIEDomainFormulationKey() != BemProblemDriver.NONE
-        || !bn.isInternal() && pd.getSecondBIEBoundaryFormulationKey() != BemProblemDriver.NONE));
+        && (bn.isInternal() && pd.getSecondBieDomainFormulationKey() != BemProblemDriver.NONE
+        || !bn.isInternal() && pd.getSecondBieBoundaryFormulationKey() != BemProblemDriver.NONE));
 
   }
 

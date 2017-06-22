@@ -39,9 +39,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * A class which is responsible for 2D weakly singular integrations of
- * triangular linear and constant elements.
- * 
+ * A class which is responsible for 2D weakly singular integrations of triangular linear and constant elements.
  * @author Rodrigo Peixoto
  * @since November 2013
  */
@@ -90,19 +88,18 @@ public class Weakly2DTriangularElements extends BemIntegrator {
     double elemArea = Math.abs(d1 * d2 - d3 * d4) / 2.0;
 
     IVector a = new IVector(3);
-    IVector b = new IVector(3);
-    IVector c = new IVector(3);
-
     a.setElement(0, lp.getElement(1, 1) - lp.getElement(2, 1));
     a.setElement(1, lp.getElement(2, 1) - lp.getElement(0, 1));
     a.setElement(2, lp.getElement(0, 1) - lp.getElement(1, 1));
     a.scale(1.0 / (2.0 * elemArea));
 
+    IVector b = new IVector(3);
     b.setElement(0, lp.getElement(2, 0) - lp.getElement(1, 0));
     b.setElement(1, lp.getElement(0, 0) - lp.getElement(2, 0));
     b.setElement(2, lp.getElement(1, 0) - lp.getElement(0, 0));
     b.scale(1.0 / (2.0 * elemArea));
 
+    IVector c = new IVector(3);
     c.setElement(0, lp.getElement(1, 0) * lp.getElement(2, 1) - lp.getElement(2, 0) * lp.getElement(1, 1));
     c.setElement(1, lp.getElement(2, 0) * lp.getElement(0, 1) - lp.getElement(0, 0) * lp.getElement(2, 1));
     c.setElement(2, lp.getElement(0, 0) * lp.getElement(1, 1) - lp.getElement(1, 0) * lp.getElement(0, 1));
@@ -165,8 +162,8 @@ public class Weakly2DTriangularElements extends BemIntegrator {
 
           IVector vNormal2 = new IVector(2);
 
-          IMatrix kernel = fs.getKernel(key, lcp, getAuxiliarPointForFSEvaluation(ri, lcp), vNormal2, materialvalues);
-          kernel.scale(lcp.distance(getAuxiliarPointForFSEvaluation(ri, lcp)));
+          IMatrix kernel = fs.getKernel(key, lcp, getAuxiliarPointForFsEvaluation(ri, lcp), vNormal2, materialvalues);
+          kernel.scale(lcp.distance(getAuxiliarPointForFsEvaluation(ri, lcp)));
 
           int pos = 0;
 
@@ -191,14 +188,12 @@ public class Weakly2DTriangularElements extends BemIntegrator {
   }
 
   /**
-   * Determines an auxiliar point for evaluation of fundamental solutions given
-   * a local natural coordinate.
-   * 
+   * Determines an auxiliar point for evaluation of fundamental solutions given a local natural coordinate.
    * @param d The vector with director cosines.
    * @param cp The collocation point.
    * @return pAux The auxiliar point.
    */
-  public IPoint3d getAuxiliarPointForFSEvaluation(IVector d, IPoint3d cp) {
+  public IPoint3d getAuxiliarPointForFsEvaluation(IVector d, IPoint3d cp) {
 
     IPoint3d pAux = new IPoint3d(cp.getX() + d.getElement(0), cp.getY() + d.getElement(1));
 
@@ -208,7 +203,6 @@ public class Weakly2DTriangularElements extends BemIntegrator {
 
   /**
    * Evaluates the cartesian integration point from local natural coordinate.
-   * 
    * @param p1 The first point.
    * @param p2 The second point.
    * @param localNaturalCoord The natural coordinate.
@@ -229,7 +223,6 @@ public class Weakly2DTriangularElements extends BemIntegrator {
 
   /**
    * Divide an edge in segments for numerical integration.
-   * 
    * @param cp The collocation point.
    * @param p1 The first point.
    * @param p2 The second point.
@@ -265,9 +258,7 @@ public class Weakly2DTriangularElements extends BemIntegrator {
 
   /**
    * Translates the element to a local cartesian coordinates system.
-   * 
-   * @param limitPoints A matrix with element's boundary points to be
-   *          translated.
+   * @param limitPoints A matrix with element's boundary points to be translated.
    * @param p The point which is the origin of the local coordinates system.
    */
   public void translateElementToLocalCoordsSystem(IMatrix limitPoints, IPoint3d p) {

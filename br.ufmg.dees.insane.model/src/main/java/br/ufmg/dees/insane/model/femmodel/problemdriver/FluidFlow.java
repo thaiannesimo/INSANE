@@ -33,7 +33,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class defining a fluid flow problem driver.
- *
  * @author Luciana Camara, Roque Pitangueira
  * @since May 2005
  */
@@ -119,13 +118,13 @@ public class FluidFlow extends ProblemDriver {
   }
 
   @Override
-  public String getMPInternalDualVariableLabel() {
+  public String getMpInternalDualVariableLabel() {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public String getMPInternalVariableLabel() {
+  public String getMpInternalVariableLabel() {
     // TODO Auto-generated method stub
     return null;
   }

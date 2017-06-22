@@ -310,8 +310,8 @@ public class Bem3DElasticLinearElementsTest extends TestCase {
     }
 
     BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();
-    problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
-    problemDriver.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
+    problemDriver.setFirstBie(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
+    problemDriver.setSecondBie(BemProblemDriver.DUAL_INTERNAL_VARIABLE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
 
     IVector eSrBoundarySolution = BemTestsAuxiliaryClass.evaluateSolutionVector(assembler, problemDriver, loadCase);
     model.setBoundarySolutionOnNodes(eSrBoundarySolution);
@@ -322,7 +322,7 @@ public class Bem3DElasticLinearElementsTest extends TestCase {
     BemTestsAuxiliaryClass.compareTwoVectors(getInternalSolutionReference(), eSrInternalDisplacementSolution, 1e-6, print);
 
     assembler.evaluateSecondBie();
-    IVector eSrStressSolution = model.getSecondVariableFromActiveInitialFieldNodes(problemDriver.getSecondBIEVariableLabel());
+    IVector eSrStressSolution = model.getSecondVariableFromActiveInitialFieldNodes(problemDriver.getSecondBieVariableLabel());
     BemTestsAuxiliaryClass.compareTwoVectors(getStressSolutionReference(), eSrStressSolution, 1e-6, print);
 
   }

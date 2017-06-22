@@ -408,8 +408,8 @@ public class Bem2DElasticTestLoading3 extends TestCase {
 
     BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();
 
-    problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
-    problemDriver.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE, BemProblemDriver.BOUNDARY_RECOVERY, BemProblemDriver.SELFREGULAR);
+    problemDriver.setFirstBie(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
+    problemDriver.setSecondBie(BemProblemDriver.DUAL_INTERNAL_VARIABLE, BemProblemDriver.BOUNDARY_RECOVERY, BemProblemDriver.SELFREGULAR);
 
     // --------------------------------------------------------------------------------------------------
 

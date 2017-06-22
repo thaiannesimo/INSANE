@@ -137,7 +137,7 @@ public class BemTestsAuxiliaryClass {
     if (set[0] instanceof BemExplicit) {
       BemExplicit eAssembler = (BemExplicit) set[0];
       String firstBieKey = (String) set[2];
-      problemDriver.setFirstBIE(firstBieKey, (String) set[1], BemProblemDriver.SELFREGULAR);
+      problemDriver.setFirstBie(firstBieKey, (String) set[1], BemProblemDriver.SELFREGULAR);
 
       solutions[solutionKeys.indexOf(BemTestsAuxiliaryClass.BOUNDARYSOLUTION)][setKey] = evaluateSolutionVector(eAssembler, problemDriver, loadCase);
       ((BemModel) eAssembler.getModel()).setBoundarySolutionOnNodes(solutions[solutionKeys.indexOf(BemTestsAuxiliaryClass.BOUNDARYSOLUTION)][setKey]);
@@ -149,16 +149,16 @@ public class BemTestsAuxiliaryClass {
 
       if (solutionKeys.contains(BemTestsAuxiliaryClass.SECONDBIE_STRESS)) {
         String secondBieKey = (String) set[3];
-        problemDriver.setSecondBIE(secondBieKey, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
-        String variable = problemDriver.getSecondBIEVariableLabel();
+        problemDriver.setSecondBie(secondBieKey, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
+        String variable = problemDriver.getSecondBieVariableLabel();
         eAssembler.evaluateSecondBie();
         solutions[solutionKeys.indexOf(BemTestsAuxiliaryClass.SECONDBIE_STRESS)][setKey] = model.getSecondVariableFromActiveInitialFieldNodes(variable);
       }
 
       if (solutionKeys.contains(BemTestsAuxiliaryClass.SECONDBIE_STRAIN)) {
         String secondBieKey = (String) set[4];
-        problemDriver.setSecondBIE(secondBieKey, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
-        String variable = problemDriver.getSecondBIEVariableLabel();
+        problemDriver.setSecondBie(secondBieKey, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
+        String variable = problemDriver.getSecondBieVariableLabel();
         eAssembler.evaluateSecondBie();
         solutions[solutionKeys.indexOf(BemTestsAuxiliaryClass.SECONDBIE_STRAIN)][setKey] = model.getSecondVariableFromActiveInitialFieldNodes(variable);
       }
@@ -170,8 +170,8 @@ public class BemTestsAuxiliaryClass {
       BemImplicit iAssembler = (BemImplicit) set[0];
       String firstBieKey = (String) set[2];
       String secondBieKey = (String) set[3];
-      problemDriver.setFirstBIE(firstBieKey, (String) set[1], BemProblemDriver.SELFREGULAR);
-      problemDriver.setSecondBIE(secondBieKey, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
+      problemDriver.setFirstBie(firstBieKey, (String) set[1], BemProblemDriver.SELFREGULAR);
+      problemDriver.setSecondBie(secondBieKey, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
 
       iAssembler.getModel().setProblemDriver(problemDriver);
       iAssembler.init();
@@ -189,7 +189,7 @@ public class BemTestsAuxiliaryClass {
 
       if (solutionKeys.contains(BemTestsAuxiliaryClass.SECONDBIE_STRAIN)) {
         secondBieKey = (String) set[4];
-        problemDriver.setSecondBIE(secondBieKey, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
+        problemDriver.setSecondBie(secondBieKey, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
 
         iAssembler.init();
         iAssembler.setLoading(loadCase);

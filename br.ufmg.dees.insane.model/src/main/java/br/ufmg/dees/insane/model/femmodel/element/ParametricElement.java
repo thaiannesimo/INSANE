@@ -34,7 +34,6 @@ import java.util.ListIterator;
 
 /**
  * A class representing a parametric element.
- * 
  * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca
  * @since June 2004, last modified September 2007
  */
@@ -54,7 +53,6 @@ public abstract class ParametricElement extends Element {
 
   /**
    * Gets the integration order of this element.
-   * 
    * @return Returns the integration order of this element.
    */
   public int[] getIntegrationOrder() {
@@ -63,7 +61,6 @@ public abstract class ParametricElement extends Element {
 
   /**
    * Sets the integration order of this element.
-   * 
    * @param io The IntegrationOrder to set.
    */
   public void setIntegrationOrder(int[] io) {
@@ -77,10 +74,8 @@ public abstract class ParametricElement extends Element {
 
   /**
    * Returns the Dual Internal Variables in a degeneration.
-   * 
    * @param dg The degeneration.
-   * @return The IVector containing the Dual Internal Variables in a material
-   *         point
+   * @return The IVector containing the Dual Internal Variables in a material point
    * @throws Exception An Exception can be thrown
    */
   public IVector getDegenerationDualInternalVariables(Degeneration dg) throws Exception {
@@ -89,10 +84,8 @@ public abstract class ParametricElement extends Element {
 
   /**
    * Returns the Cauchy Dual Internal Variables in a degeneration.
-   * 
    * @param dg The degeneration.
-   * @return The IVector containing the Cauchy Dual Internal Variables in a
-   *         material point
+   * @return The IVector containing the Cauchy Dual Internal Variables in a material point
    * @throws Exception An Exception can be thrown
    */
   public IVector getDegenerationCauchyDualInternalVariables(Degeneration dg) throws Exception {
@@ -100,12 +93,9 @@ public abstract class ParametricElement extends Element {
   }
 
   /**
-   * Returns the Second Piola-Kirchhoff Dual Internal Variables in a
-   * degeneration.
-   * 
+   * Returns the Second Piola-Kirchhoff Dual Internal Variables in a degeneration.
    * @param dg The degeneration.
-   * @return The IVector containing the Second Piola-Kirchhoff Dual Internal
-   *         Variables in a material point
+   * @return The IVector containing the Second Piola-Kirchhoff Dual Internal Variables in a material point
    * @throws Exception An Exception can be thrown
    */
   public IVector getDegenerationPiolaDualInternalVariables(Degeneration dg) throws Exception {
@@ -123,16 +113,13 @@ public abstract class ParametricElement extends Element {
   }
 
   /**
-   * Returns the array containing the DualInternalVariables in all
-   * degenerations.
-   * 
+   * Returns the array containing the DualInternalVariables in all degenerations.
    * @return mpDualInternalVariables The active stress in all degenerations.
    * @throws Exception An Exception can be thrown
    */
   public double[][] getDegenerationsDualInternalVariables() throws Exception {
     Degeneration degeneration;
-    double[][] dgDualInternalVariables = new double[getDegenerations()
-        .size()][(this.getAnalysisModel().getNumberOfDualInternalVariables())];
+    double[][] dgDualInternalVariables = new double[getDegenerations().size()][(this.getAnalysisModel().getNumberOfDualInternalVariables())];
     ListIterator<Degeneration> dgs = getDegenerations().listIterator();
     int i = 0;
     while (dgs.hasNext()) {
@@ -156,8 +143,7 @@ public abstract class ParametricElement extends Element {
 
   @Override
   public IVector getCartesianPointCoords(double[] point) {
-    IMatrix matrixN = this.getAnalysisModel()
-        .getGeometricOperator(this.getShape().getShapeFunction(point, this.getCartesianNodalCoordsMatrix()));
+    IMatrix matrixN = this.getAnalysisModel().getGeometricOperator(this.getShape().getShapeFunction(point, this.getCartesianNodalCoordsMatrix()));
     IVector pointCoords = new IVector(matrixN.getNumRow());
 
     pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector());
@@ -184,18 +170,17 @@ public abstract class ParametricElement extends Element {
   }
 
   /**
-   * Inits the integration order of this element with the default integration
-   * order informed by the shape. If another integration order was previously
-   * informed, as to reduce it, this method does nothing.
+   * Inits the integration order of this element with the default integration order informed by the shape. If another
+   * integration order was previously informed, as to reduce it, this method does nothing.
    */
   private void initIntegrationOrder() {
     if (integrationOrder == null) {
       integrationOrder = this.getShape().getDerivedIntegrationOrder();
     }
     if (integrationOrder[0] == 0) {
-      int[] defaultIO = this.getShape().getDerivedIntegrationOrder();
-      for (int i = 0; i < defaultIO.length; i++) {
-        integrationOrder[i] = defaultIO[i];
+      int[] defaultIo = this.getShape().getDerivedIntegrationOrder();
+      for (int i = 0; i < defaultIo.length; i++) {
+        integrationOrder[i] = defaultIo[i];
       }
     }
   }
@@ -208,4 +193,5 @@ public abstract class ParametricElement extends Element {
       degeneration.setIterationEnd();
     }
   }
+
 }
