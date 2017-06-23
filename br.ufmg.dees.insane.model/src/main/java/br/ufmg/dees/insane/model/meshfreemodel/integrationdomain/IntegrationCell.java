@@ -89,6 +89,11 @@ public abstract class IntegrationCell {
   private HashMap<String, Object> values = new HashMap<>();
   
   /**
+   * The integration domain which this integration cell belongs to.
+   */
+  private IntegrationDomain integrationDomain;
+  
+  /**
    * The label used to identify the outward normal of this integration cell; 
    * this is used in combination with PIM model. 
    */
@@ -259,6 +264,22 @@ public abstract class IntegrationCell {
    */
   public void addValue(String st, Object obj) {
     this.values.put(st, obj);
+  }
+
+  /**
+   * Returns the integration domain which this integration cell belongs to.
+   * @return the integration domain which this integration cell belongs to
+   */
+  public IntegrationDomain getIntegrationDomain() {
+    return integrationDomain;
+  }
+
+  /**
+   * Set the integration domain which this integration cell belongs to
+   * @param integrationDomain the integration domain to set
+   */
+  public void setIntegrationDomain(IntegrationDomain integrationDomain) {
+    this.integrationDomain = integrationDomain;
   }
 
   /**

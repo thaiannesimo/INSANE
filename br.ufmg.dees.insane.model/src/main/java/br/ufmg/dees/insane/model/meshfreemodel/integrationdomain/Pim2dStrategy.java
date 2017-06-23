@@ -151,7 +151,7 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
         double area2 = Math.abs(vertex.getCoords().getX() * (centroid.getY() - midP2.getY()) 
             + centroid.getX() * (midP2.getY() - vertex.getCoords().getY()) 
             + midP2.getX() * (vertex.getCoords().getY() - centroid.getY())) / 2.0 ;
-        area = area1 + area2;
+        area += area1 + area2;
         
         //Add the face id to the mashfree values map of the degeneration of this face
         ((Degeneration) face.getValue(MeshfreeModel.DEGENERATION)).getMeshFreeValues().put(Degeneration.FACE_ID, face.getId());
@@ -165,6 +165,7 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
         cell1.addVertex(midP1);
         cell1.addVertex(centroid);
         cell1.setShape(new L2());
+        cell1.setIntegrationDomain(domain);
         
         UnidimensionalIntCell cell2 = new UnidimensionalIntCell();
         cell2.setAnalysisModel((AnalysisModel) face.getValue(MeshfreeModel.ANALYSIS_MODEL));
@@ -174,6 +175,7 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
         cell2.addVertex(centroid);
         cell2.addVertex(midP2);
         cell2.setShape(new L2());
+        cell2.setIntegrationDomain(domain);
         
         //Setting the outward normal of the cells
         cell1.addValue(IntegrationCell.OUTWARD_NORMAL, this.computeOutwardNormal(midP1, centroid, vertex, area1, face));
@@ -186,8 +188,8 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
       } //End loop over the faces connected to the vertex
       
       //Setting the area into the integration domain values
-      domain.setValue(IntegrationDomain.DOMAIN_AREA, area);
-      
+      domain.setValue(IntegrationDomain.SMOOTHING_AREA, area);
+            
       //Setting the integration order
       domain.setIntegrationOrder(this.getIntegrationOrder());
       

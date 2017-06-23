@@ -1688,6 +1688,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           model = new GFemModel();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("BemModel")) {
           model = new BemModel();
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("MeshfreeModel")) {
+          
         } else {
           Exception e = new Exception("Invalid Model Class");
           IConsole.println(e.getMessage());
@@ -13391,7 +13393,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       // preparing to write the file
       OutputStream os = new FileOutputStream(resultFile);
       XMLStreamWriter writer = factory.createXMLStreamWriter(os);
-      
+
       // write the xml headers
       doc.serialize(os);
       os.write("\n".getBytes());
@@ -13672,5 +13674,5 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   public void setId(String id) {
     this.id = id;
   }
-  
+
 }

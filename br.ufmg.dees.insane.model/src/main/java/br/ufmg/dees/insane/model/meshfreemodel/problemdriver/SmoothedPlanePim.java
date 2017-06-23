@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.meshfreemodel.problemdriver;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
@@ -109,9 +110,13 @@ public class SmoothedPlanePim extends MeshfreeSolidMech {
      * Is different from one only for triangular (1/2) and tetrahedral (1/6)
      * cells (i.e., the ones that use area or volume coordinates)?
      */
+    /* TODO Serve? */
     double coeff = intCell.getCoordIntegrationFactor();
 
     stiffnessMatrix.setScale(weight * jac * intFactor * coeff);
+    
+    //Scaling the stiffness matrix with the area of the smoothing domain
+    stiffnessMatrix.setScale((double) intCell.getIntegrationDomain().getValues().get(IntegrationDomain.SMOOTHING_AREA));
 
     return stiffnessMatrix;
 

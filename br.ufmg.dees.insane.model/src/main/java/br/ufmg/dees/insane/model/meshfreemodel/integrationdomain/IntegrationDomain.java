@@ -94,13 +94,13 @@ public class IntegrationDomain implements Serializable {
    * The string for the map values associated to the area of the 
    * integration cell.
    */
-  public static final String DOMAIN_AREA = "DOMAIN_AREA";
+  public static final String SMOOTHING_AREA = "SMOOTHING_AREA";
   
   /**
    * The string for the map values associated to the volume of the 
    * integration cell.
    */
-  public static final String DOMAIN_VOLUME = "DOMAIN_VOLUME";
+  public static final String SMOOTHING_VOLUME = "SMOOTHING_VOLUME";
   
   /**
    * Constructs an empty integration domain.
