@@ -33,6 +33,7 @@ import org.junit.Test;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneStressMfree;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressMeshfree;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -121,7 +122,7 @@ public class MeshfreeAssemblerTest {
     mat.setMaterialValues(Material.ELASTICITY, 2100.0);
     mat.setMaterialValues(Material.POISSON, 0.25);
     ConstitutiveModel cm = new LinearElasticConstModel();
-    AnalysisModel am = new PlaneStressMfree();
+    AnalysisModel am = new PlaneStressMeshfree();
     MeshfreeSolidMech pbd = new MeshfreeSolidMech();
     
     dg.setMaterial(mat);
@@ -207,47 +208,35 @@ public class MeshfreeAssemblerTest {
     /*
      * Setting the shape functions values 
      */
+    IMatrix shape1 = new IMatrix(3, 4);
     double[] nVec1 = {0.25, 0.25, 0.25, 0.25};
-    IVector shape1 = new IVector(nVec1);
+    shape1.setRow(0, nVec1);
+    shape1.setElement(1, 0, 0.1);
+    shape1.setElement(2, 0, 0.5);
+    shape1.setElement(1, 1, 1.0);
+    shape1.setElement(2, 1, 0.25);
+    shape1.setElement(1, 2, 0.1);
+    shape1.setElement(2, 2, 0.5);
+    shape1.setElement(1, 3, 0.1);
+    shape1.setElement(2, 3, 0.5);
+    
+    IMatrix shape2 = new IMatrix(3, 4);
     double[] nVec2 = {0.25, 0.25, 0.25, 0.25};
-    IVector shape2 = new IVector(nVec2);
+    shape2.setRow(0, nVec2);
+    shape2.setElement(1, 0, 0.1);
+    shape2.setElement(2, 0, 0.5);
+    shape2.setElement(1, 1, 0.1);
+    shape2.setElement(2, 1, 0.5);
+    shape2.setElement(1, 2, 1.0);
+    shape2.setElement(2, 2, 0.25);
+    shape2.setElement(1, 3, 0.1);
+    shape2.setElement(2, 3, 0.5);
+    
+    
     intDom.getIntegrationCells().get(0).getDegenerations().get(0)
       .setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS, shape1);
     intDom.getIntegrationCells().get(1).getDegenerations().get(0)
       .setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS, shape2);
-    
-    /*
-     * Setting the shape functions derivatives
-     */
-    IMatrix shapeDer1 = new IMatrix(2, 4);
-    shapeDer1.setElement(0, 0, 0.1);
-    shapeDer1.setElement(1, 0, 0.5);
-    shapeDer1.setElement(0, 1, 1.0);
-    shapeDer1.setElement(1, 1, 0.25);
-    shapeDer1.setElement(0, 2, 0.1);
-    shapeDer1.setElement(1, 2, 0.5);
-    shapeDer1.setElement(0, 3, 0.1);
-    shapeDer1.setElement(1, 3, 0.5);
-    
-    IMatrix shapeDer2 = new IMatrix(2, 4);
-    shapeDer2.setElement(0, 0, 0.1);
-    shapeDer2.setElement(1, 0, 0.5);
-    shapeDer2.setElement(0, 1, 0.1);
-    shapeDer2.setElement(1, 1, 0.5);
-    shapeDer2.setElement(0, 2, 1.0);
-    shapeDer2.setElement(1, 2, 0.25);
-    shapeDer2.setElement(0, 3, 0.1);
-    shapeDer2.setElement(1, 3, 0.5);
-    
-    intDom.getIntegrationCells().get(0).getDegenerations().get(0)
-      .setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS_FIRST_DERIVATIVE, shapeDer1);
-    intDom.getIntegrationCells().get(1).getDegenerations().get(0)
-      .setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS_FIRST_DERIVATIVE, shapeDer2);
-    
-    intDom.getIntegrationCells().get(0).getDegenerations().get(0)
-      .setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS_SECOND_DERIVATIVE, null);
-    intDom.getIntegrationCells().get(1).getDegenerations().get(0)
-      .setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS_SECOND_DERIVATIVE, null);
     
     /*
      * Adding the integration domain to the model
@@ -312,10 +301,10 @@ public class MeshfreeAssemblerTest {
     loadLine1.getIntCell().getDegenerations().get(0).getMeshFreeValues().put(Degeneration.SUPPORT_DOMAIN, load1Sd);
     
     //Setting the shape functions
+    IMatrix load1ShapeFunctions = new IMatrix(3, 4);
     double[] load1ShapeVector = {0.25, 0.25, 0.25, 0.25};
-    IVector load1ShapeFunctions = new IVector(load1ShapeVector);
+    load1ShapeFunctions.setRow(0, load1ShapeVector);
     load1Sd.getDegeneration().setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS, load1ShapeFunctions);
-    load1Sd.getDegeneration().setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS_FIRST_DERIVATIVE, new IMatrix(2, 4));
     
     /*
      * Second line load
@@ -367,10 +356,10 @@ public class MeshfreeAssemblerTest {
     loadLine2.getIntCell().getDegenerations().get(0).getMeshFreeValues().put(Degeneration.SUPPORT_DOMAIN, load2Sd);
     
     //Setting the shape functions
+    IMatrix load2ShapeFunctions = new IMatrix(3, 3);
     double[] load2ShapeVector = {0.25, 0.25, 0.25};
-    IVector load2ShapeFunctions = new IVector(load2ShapeVector);
+    load2ShapeFunctions.setRow(0, load2ShapeVector);
     load2Sd.getDegeneration().setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS, load2ShapeFunctions);
-    load2Sd.getDegeneration().setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS_FIRST_DERIVATIVE, new IMatrix(2, 3));
     
     //Adding the load lines to the Values object
     loadValues.addLineValue(loadLine1);

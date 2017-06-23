@@ -52,7 +52,7 @@ public class MeshfreeSolidMech extends SolidMech {
   public String getLabel() {
     return "MeshfreeSolidMech";
   }
-  
+
   /* (non-Javadoc)
    * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getA(br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain)
    */
@@ -73,64 +73,57 @@ public class MeshfreeSolidMech extends SolidMech {
 
   @Override
   public IMatrix getC(SupportDomain sd, IntegrationCell intCell) throws Exception {
-    
+
     //The number of DOFs of the support domain, defining the size of the stiffness matrix
     int numberOfDegreesOfFreedom = sd.getNumberOfDegreesOfFreedom();
-    
+
     IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-    
+
     //The shape functions and their derivatives
-    IVector shapeFunctions = (IVector) sd.getDegeneration()
+    IMatrix shapeFunctions = (IMatrix) sd.getDegeneration()
         .getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
-    IMatrix derivedShapeFunctions = (IMatrix) sd.getDegeneration()
-        .getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS_FIRST_DERIVATIVE);
-    IMatrix secondDerivedShapeFunctions = (IMatrix) sd.getDegeneration()
-        .getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS_SECOND_DERIVATIVE);
-    
+
     /*
      * The cartesian coordinates of the nodes of this support domain 
      */
     IMatrix cartesianNodalCoordsMatrix = sd.getLocalCartesianNodalCoordsMatrix();
-    
+
     /*
-     * The transformation matrix of the integration cell between local and global axes. 
-     * For meshfree models such matrix can be asked directly to the integration cell? 
-     * The QD can eventually call a method in the AnalysisModel; however, the QD already 
-     * contains the informations on the geometry of the domain and its parametrization, 
-     * that have not to be calculated in the problem driver.
+     * The transformation matrix of the integration cell between local and global axes. It 
+     * should be obtained calling the proper method in the analysis model of the integration 
+     * cell. 
      */
-    IMatrix matrixT = sd.getAnalysisModel().getTransformationMatrix(derivedShapeFunctions, 
+    IMatrix matrixT = sd.getAnalysisModel().getTransformationMatrix(shapeFunctions, 
         intCell.getGlobalCartesianVerticesCoordsMatrix());
-    
+
     //The internal variables operator
-    IMatrix matrixB = sd.getAnalysisModel().getInternalVariablesOperator(derivedShapeFunctions, 
-        secondDerivedShapeFunctions, shapeFunctions, cartesianNodalCoordsMatrix);
-//    IMatrix matrixB = sd.getAnalysisModel().getInternalVariablesOperator(derivedShapeFunctions, 
-//        secondDerivedShapeFunctions, shapeFunctions);
+    IMatrix matrixB = sd.getAnalysisModel().getMeshfreeInternalVariablesOperator(shapeFunctions, 
+        cartesianNodalCoordsMatrix);
+    
     //Modify the matrix B with proper material parameters, if necessary
     matrixB = sd.getDegeneration().internalVariableOperatorModifier(matrixB);
     matrixB.mul(matrixT);
-    
+
     //The constitutive matrix
     IMatrix matrixC = sd.getDegeneration().mountC();
-    
+
     IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
     k1.mulTransposeLeft(matrixB, matrixC);
     stiffnessMatrix.mul(k1, matrixB);
-    
+
     /*
      * The integration factor, depending on the geometrical properties of the degeneration 
      * and on the analysis model (e.g., the thickness of a plane model).
      */
     //TODO Only the axisymmetric models use the nodes/vertices coordinates
-    double intFactor = sd.getAnalysisModel().getIntegrationFactor(shapeFunctions, 
+    double intFactor = sd.getAnalysisModel().getMeshfreeIntegrationFactor(shapeFunctions, 
         cartesianNodalCoordsMatrix, sd.getDegeneration().getGeometricProperties());
-//    double intFactor = sd.getAnalysisModel().getIntegrationFactor(sd.getDegeneration()
-//        .getGeometricProperties());
-    
+    //    double intFactor = sd.getAnalysisModel().getIntegrationFactor(sd.getDegeneration()
+    //        .getGeometricProperties());
+
     //The integration weight of the degeneration associated to the support domain
     double weight = sd.getDegeneration().getRepresentation().getWeight();
-    
+
     //The Jacobian of transformation of the integration cell
     double jac = intCell.getJacobianTransformation(sd.getDegeneration());
     /*
@@ -139,15 +132,15 @@ public class MeshfreeSolidMech extends SolidMech {
      * cells (i.e., the ones that use area or volume coordinates)?
      */
     double coeff = intCell.getCoordIntegrationFactor();
-    
+
     stiffnessMatrix.setScale(weight * jac * intFactor * coeff);
-    
+
     return stiffnessMatrix;
   }
 
   @Override
   public IVector getE(SupportDomain sd, DomainValue domainValue, int ipCounter) {
-    
+
     /*
      * Creating an instance of the class MeshfreeEquivalentNodalValue depending on the 
      * type of value defined by the variable domainValue.
@@ -156,7 +149,7 @@ public class MeshfreeSolidMech extends SolidMech {
     eqNodalValue.setSd(sd);
     eqNodalValue.setDomainValue(domainValue);
     eqNodalValue.setIpCounter(ipCounter);
-    
+
     return eqNodalValue.getEquivalentNodalValues();
   }
 
