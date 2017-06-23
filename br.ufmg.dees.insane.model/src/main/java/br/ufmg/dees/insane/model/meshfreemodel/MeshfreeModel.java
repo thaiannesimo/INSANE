@@ -26,8 +26,6 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel;
 
-import java.awt.List;
-import java.net.InterfaceAddress;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
