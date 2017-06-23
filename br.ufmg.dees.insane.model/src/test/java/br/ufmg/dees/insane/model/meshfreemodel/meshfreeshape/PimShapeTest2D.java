@@ -36,6 +36,8 @@ import org.junit.Test;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.Polynomial2D;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
+import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
+import br.ufmg.dees.insane.model.meshfreemodel.shape.PimShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -77,7 +79,7 @@ public class PimShapeTest2D {
   }
 
   /**
-   * Test method for {@link br.ufmg.dees.insane.model.meshfreemodel.meshfreeshape.PimShape#getShapeFunction(br.ufmg.dees.insane.util.geometry.IPoint3d, java.util.ArrayList)}.
+   * Test method for {@link br.ufmg.dees.insane.model.meshfreemodel.shape.PimShape#getShapeFunction(br.ufmg.dees.insane.util.geometry.IPoint3d, java.util.ArrayList)}.
    */
   @Test
   public void testGetShapeFunction() {
@@ -98,7 +100,7 @@ public class PimShapeTest2D {
   }
 
   /**
-   * Test method for {@link br.ufmg.dees.insane.model.meshfreemodel.meshfreeshape.PimShape#getShapeFunctionAndDerivative(br.ufmg.dees.insane.util.geometry.IPoint3d, java.util.ArrayList)}.
+   * Test method for {@link br.ufmg.dees.insane.model.meshfreemodel.shape.PimShape#getShapeFunctionAndDerivative(br.ufmg.dees.insane.util.geometry.IPoint3d, java.util.ArrayList)}.
    */
   @Test
   public void testGetShapeFunctionAndDerivative() {
