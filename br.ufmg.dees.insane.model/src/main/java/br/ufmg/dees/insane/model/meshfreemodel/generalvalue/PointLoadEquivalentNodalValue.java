@@ -48,10 +48,8 @@ public class PointLoadEquivalentNodalValue extends MeshfreeEquivalentNodalValue 
     IVector domValues = this.getDomainValue().getValuesVector();
 
     //The support domain shape functions matrix
-    IVector aux1 = (IVector) this.getSd().getDegeneration().getMeshFreeValues()
-        .get(Degeneration.MESHFREE_SHAPE_FUNCTIONS); 
-    IMatrix aux2 = (IMatrix) this.getSd().getDegeneration().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS_FIRST_DERIVATIVE);
-    IMatrix n = this.getSd().getAnalysisModel().getStateVariablesOperator(aux2, aux1, null);
+    IMatrix shape = (IMatrix) this.getSd().getDegeneration().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
+    IMatrix n = this.getSd().getAnalysisModel().getMeshfreeStateVariablesOperator(shape, null);
     IMatrix nT = n.transpose3();
 
     feq = nT.mul(domValues);

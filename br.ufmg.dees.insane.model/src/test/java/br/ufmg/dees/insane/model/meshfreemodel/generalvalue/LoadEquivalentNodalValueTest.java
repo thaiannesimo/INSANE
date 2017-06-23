@@ -121,11 +121,11 @@ public class LoadEquivalentNodalValueTest {
     sd.addNode(node4);
     
     //Setting the shape functions
+    IMatrix shape = new IMatrix(3, 4);
     double[] shapeVector = {0.25, 0.25, 0.25, 0.25};
-    IVector shapeFunctions = new IVector(shapeVector);
-    IMatrix shapeFunctionsDerivatives = new IMatrix(2, 4);
-    sd.getDegeneration().setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS, shapeFunctions);
-    sd.getDegeneration().setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS_FIRST_DERIVATIVE, shapeFunctionsDerivatives);
+    shape.setRow(0, shapeVector);
+
+    sd.getDegeneration().setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS, shape);
     
     /*
      * Setting the load equivalent nodal values class

@@ -596,7 +596,14 @@ public class MeshfreeModel extends Model {
     this.initMeshfreeLoadings();
     
     this.findSupportDomains();
+    
+    this.computeShapeFunctions();
 
+  }
+
+  public void computeShapeFunctions() {
+    // TODO Auto-generated method stub
+    
   }
 
   /**

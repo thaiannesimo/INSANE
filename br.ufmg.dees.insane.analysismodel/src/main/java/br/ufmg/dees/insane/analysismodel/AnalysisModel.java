@@ -68,25 +68,35 @@ public abstract class AnalysisModel implements Serializable {
   public abstract IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c);
 
   /**
-   * Returns the Internal Variable Operator matrix related to analysis model
-   * type (Ex: matrix B). This method doesn't require the use of the nodal 
-   * coordinates. The nodal coordinates for the formation of the B matrix are 
-   * requested only by axisymmetric models.
-   * 
-   * @param derivedShapeFunctions the matrix containing the local (or global, in case of 
-   *        meshfree models) derivatives of the shape functions
-   * @param secondDerivedShapeFunctions the matrix containing the local (or global, in case 
-   *        of meshfree models) second derivatives of the shape functions
-   * @param shapeFunctions the vector containing the shape functions
-   * @return the matrix representing the transformation between internal variables and state 
-   *         variables (usually indicated as B)
+   * Returns the matrix representing the internal variables operator 
+   * according to the analysis model (the matrix B). This method receives 
+   * as input a matrix containing the shape functions and their derivatives, 
+   * and a matrix containing cartesian nodal coordinates.
+   * @param shape a matrix containing the shape functions and their derivatives
+   * @param coords a matrix containing cartesian nodal coordinates
+   * @return the internal variables operator matrix
    */
-  //TODO ??????????????????????????????????????????????????????????
-  public IMatrix getInternalVariablesOperator(IMatrix derivedShapeFunctions, IMatrix secondDerivedShapeFunctions,
-      IVector shapeFunctions) {
+  public IMatrix getMeshfreeInternalVariablesOperator(IMatrix shape, IMatrix coords) {
     throw new UnsupportedOperationException("Operation not supported");
   }
-  
+
+  /**
+   * Returns the matrix representing the internal variables operator 
+   * according to the analysis model (the matrix B). This method receives 
+   * as input a matrix containing the shape functions and their derivatives, 
+   * a matrix containing cartesian nodal coordinates, and a doubles array 
+   * containing the components of the outward normal vector of the integration 
+   * cell which this analysis model is associated to.
+   * @param shape a matrix containing the shape functions and their derivatives
+   * @param coords a matrix containing cartesian nodal coordinates
+   * @param outwardNormal the array containing the components of the outward normal
+   * @return the matrix representing the transformation between internal
+   *         variable and state variable (usually indicated as B)
+   */
+  public IMatrix getSmoothedInternalVariablesOperator(IMatrix shape, IMatrix coords, double[] outwardNormal) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+
   /**
    * Returns the Internal Variable operator matrix related to analysis model type.
    * @param d The matrix containing derivates of the shape functions.
@@ -100,8 +110,8 @@ public abstract class AnalysisModel implements Serializable {
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     throw new UnsupportedOperationException("Operation not supported");
   }
-  
-  
+
+
 
   /**
    * Mounts the matrix of the material properties for the analysis model type.
@@ -244,6 +254,27 @@ public abstract class AnalysisModel implements Serializable {
   public abstract IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c);
 
   /**
+   * Returns the state variables operator matrix according to this analysis model. This method 
+   * should be used by meshfree methods, for which the shape functions and their derivatives 
+   * are stored inside the same matrix.
+   * @param shape a matrix containing the shape functions and their derivatives
+   * @param coords a matrix containing cartesian nodal coordinates
+   * @return the state variables operator matrix
+   */
+  public IMatrix getMeshfreeStateVariablesOperator(IMatrix shape, IMatrix coords) {
+
+    //Shape functions
+    IVector phi = new IVector(shape.getNumCol());
+    shape.getRow(0, phi);
+
+    //Shape functions derivatives
+    IMatrix dphi = new IMatrix(shape.getNumRow() - 1, shape.getNumCol());
+    shape.copySubMatrix(1, 0, shape.getNumRow() - 1, shape.getNumCol(), 0, 0, dphi);
+
+    return this.getStateVariablesOperator(dphi, phi, coords);
+  }
+
+  /**
    * getStateVariablesOperator.
    * @param d IMatrix
    * @param n IMatrix
@@ -324,7 +355,27 @@ public abstract class AnalysisModel implements Serializable {
   public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
     throw new UnsupportedOperationException("Operation not supported");
   }
-  
+
+  /**
+   * Returns the integration factor according to the analysis model type. This method 
+   * should be used with meshfree models, for which the shape functions and their 
+   * derivatives are collected in a single matrix.
+   * @param shapeFunctions a matrix containing the shape functions and their derivatives
+   * @param cartesianNodalCoordsMatrix a matrix containing cartesian nodal coordinates
+   * @param geometricProperties the geometric properties of the degeneration at which the 
+   *        integration factor must be evaluated
+   * @return the integration factor
+   */
+  public double getMeshfreeIntegrationFactor(IMatrix shape, IMatrix cartesianNodalCoordsMatrix,
+      GeometricProperties geometricProperties) {
+    
+    //Shape functions
+    IVector phi = new IVector(shape.getNumCol());
+    shape.getRow(0, phi);
+
+    return this.getIntegrationFactor(phi, cartesianNodalCoordsMatrix, geometricProperties);
+  }
+
   /**
    * Returns the integration factor according to analysis model type.
    * 
@@ -1339,10 +1390,5 @@ public abstract class AnalysisModel implements Serializable {
   public Tensor getSkewDeviatoricProjector() {
     throw new UnsupportedOperationException("Operation not supported");
   }
-
-  
-
-  
-
 }
 

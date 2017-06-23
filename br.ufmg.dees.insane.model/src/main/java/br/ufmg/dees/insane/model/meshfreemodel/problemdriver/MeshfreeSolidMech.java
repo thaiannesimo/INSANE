@@ -44,13 +44,13 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @since february 2017
  *
  */
-public class MeshfreeSolidMechProbDriver extends SolidMech {
+public class MeshfreeSolidMech extends SolidMech {
 
   private static final long serialVersionUID = 1L;
 
   @Override
   public String getLabel() {
-    return "MeshfreeSolidMechProbDriver";
+    return "MeshfreeSolidMech";
   }
   
   /* (non-Javadoc)

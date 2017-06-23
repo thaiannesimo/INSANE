@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.Values;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.QuadrilateralIntCell;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
-import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.MeshfreeSolidMechProbDriver;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.MeshfreeSolidMech;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -122,7 +122,7 @@ public class MeshfreeAssemblerTest {
     mat.setMaterialValues(Material.POISSON, 0.25);
     ConstitutiveModel cm = new LinearElasticConstModel();
     AnalysisModel am = new PlaneStressMfree();
-    MeshfreeSolidMechProbDriver pbd = new MeshfreeSolidMechProbDriver();
+    MeshfreeSolidMech pbd = new MeshfreeSolidMech();
     
     dg.setMaterial(mat);
     
@@ -306,7 +306,7 @@ public class MeshfreeAssemblerTest {
     load1Sd.addNode(n4);
     load1Sd.addNode(n5);
     
-    load1Sd.setProblemDriver(new MeshfreeSolidMechProbDriver());
+    load1Sd.setProblemDriver(new MeshfreeSolidMech());
     load1Sd.setAnalysisModel(loadLine1.getBaseAnalysisModel());
     
     loadLine1.getIntCell().getDegenerations().get(0).getMeshFreeValues().put(Degeneration.SUPPORT_DOMAIN, load1Sd);
@@ -361,7 +361,7 @@ public class MeshfreeAssemblerTest {
     load2Sd.addNode(n6);
     load2Sd.addNode(n7);
     
-    load2Sd.setProblemDriver(new MeshfreeSolidMechProbDriver());
+    load2Sd.setProblemDriver(new MeshfreeSolidMech());
     load2Sd.setAnalysisModel(loadLine2.getBaseAnalysisModel());
     
     loadLine2.getIntCell().getDegenerations().get(0).getMeshFreeValues().put(Degeneration.SUPPORT_DOMAIN, load2Sd);
