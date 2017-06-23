@@ -812,7 +812,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJogl implemen
     btnNewMdl.setToolTipText(bundle.getString("uiItemNew"));
     btnOpen.setToolTipText(bundle.getString("uiOpen"));
     btnSave.setToolTipText(bundle.getString("uiSave"));
-    btnSaveAs.setToolTipText(bundle.getString("uiSave As"));
+    btnSaveAs.setToolTipText(bundle.getString("uiSaveAs"));
 
     // Menu and Toolbar Modify
     menuModify.setText(bundle.getString("uiMnuModify"));

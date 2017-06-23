@@ -729,7 +729,7 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh i
     menuFile.setText(bundle.getString("uiMnuFile"));
     itemOpen.setText(bundle.getString("uiOpen"));
     itemSave.setText(bundle.getString("uiSave"));
-    itemSaveAs.setText(bundle.getString("uiSave As"));
+    itemSaveAs.setText(bundle.getString("uiSaveAs"));
     itemClose.setText(bundle.getString("uiClose"));
     itemPrint.setText(bundle.getString("uiPrint"));
     itemExit.setText(bundle.getString("uiExit"));
