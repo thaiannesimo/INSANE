@@ -47,4 +47,15 @@ public class TriangularIntCell extends IntegrationCell {
 
   }
 
+  /* (non-Javadoc)
+   * @see br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell#getCoordIntegrationFactor()
+   */
+  @Override
+  public double getCoordIntegrationFactor() {
+    // TODO Auto-generated method stub
+    return super.getCoordIntegrationFactor();
+  }
+  
+  
+
 }
