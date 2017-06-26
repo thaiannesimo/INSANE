@@ -119,7 +119,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
 
       for (int i = 0; i < bpoints.length; i++) {
 
-        BemNode bn = new BemNode(bpoints[i]);
+        BemNode bn = new BemNode(bpoints[i]); 
 
         for (BemElement ae : activeElems) {
 
