@@ -69,6 +69,28 @@ public class BemModel extends Model implements java.io.Serializable {
   private final ArrayList<Node> geometricNodes = new ArrayList<Node>();
 
   private CellGenerationCriteria cellGenCrit;
+  
+  /**
+   * A list of eligible nodes for verification by Cell Generation Criteria.
+   */
+  private ArrayList<BemNode> pseudoBoundary;
+  
+  /**
+   * Returns a list with eligible nodes for verification.
+   * @return pseudoBoundary.
+   */
+  public ArrayList<BemNode> getPseudoBoundary() {
+    return pseudoBoundary;
+  }
+
+  /**
+   * Modify the list of eligible nodes.
+   * @param pseudoBoundary.
+   */
+  public void setPseudoBoundary(ArrayList<BemNode> pseudoBoundary) {
+    this.pseudoBoundary = pseudoBoundary;
+  }
+
 
   /**
    * A method to return the cell generation criteria.
@@ -335,6 +357,21 @@ public class BemModel extends Model implements java.io.Serializable {
 
     removeNodesWithoutElementsAndUpdateAllBoundaryConditions();
 
+  }
+  
+  /**
+   * A method to initiate the pseudoBoundary list:
+   * A list with eligible nodes to be verified for cells generations criteria.
+   */
+  public void initPseudoBoundary() {
+    
+    for (Iterator<Node> nl = getNodesList().iterator(); nl.hasNext();) {
+      BemNode bn = (BemNode) nl.next();
+      if (bn.isActive() && !bn.isInternal()) {
+        pseudoBoundary.add(bn);
+      }
+    }
+    
   }
 
   /**

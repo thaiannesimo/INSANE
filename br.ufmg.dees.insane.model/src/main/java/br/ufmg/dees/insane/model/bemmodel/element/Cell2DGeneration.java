@@ -39,11 +39,12 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import java.util.ArrayList;
 
 /**
- * A class representing a criterion to activate internal boundary elements for non-linear analysis.
- * @since January 2015
+ * A class representing a criterion to generate internal boundary elements for non-linear analysis.
+ * @since June 2017
  */
 public class Cell2DGeneration extends CellGenerationCriteria {
 
+ 
   /**
    * Returns a List of inactive internal elements to be activated.
    * @param model A bemModel.
@@ -51,9 +52,10 @@ public class Cell2DGeneration extends CellGenerationCriteria {
    */
   public ArrayList<BemElement> check(BemModel model) {
 
+    
     ArrayList<BemElement> newbes = new ArrayList<BemElement>();
 
-    ArrayList<BemNode> elNodes = getEligibleNodesList(model);
+    ArrayList<BemNode> elNodes = model.getPseudoBoundary();
 
     for (BemNode node : elNodes) {
 
@@ -79,7 +81,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
    */
   public static boolean checkNode(BemNode node) {
 
-    if ((node.getDgn().getRepresentation().getCm() instanceof UnifiedConstitutiveModel) && !(node.getDgn() instanceof BemDegenerationForCsda)) {
+    if ((node.getDgn().getRepresentation().getCm() instanceof UnifiedConstitutiveModel)) {
 
       if (((UnifiedConstitutiveModel) node.getDgn().getRepresentation().getCm()).getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
         if (((IVector) node.getDgn().getRepresentation().getConstitutiveVariables(ElastoPlasticConstitutiveModelFilter.ALPHA)).getElement(0) != 0.0) {
@@ -91,58 +93,9 @@ public class Cell2DGeneration extends CellGenerationCriteria {
         }
       }
 
-    }
-
-    if (node.getDgn() instanceof BemDegenerationForCsda) {
-      return ((BemDegenerationForCsda) node.getDgn()).getDiscontActiveStatus();
-    }
+    } 
 
     return false;
-
-  }
-
-  /**
-   * Returns a list of eligible nodes: nodes to be verified for activate an adjacent internal element.
-   * @param model A bemmodel.
-   * @return a list of eligible nodes.
-   */
-  public static ArrayList<BemNode> getEligibleNodesList(BemModel model) {
-
-    ArrayList<BemNode> elNodes = new ArrayList<BemNode>();
-
-    ArrayList<BemElement> activeElems = model.getActiveElementsList();
-    ArrayList<BemElement> inactiveCells = model.getInactiveInternalElementsList();
-
-    for (BemElement iie : inactiveCells) {
-
-      IPoint3d[] bpoints = iie.getElementsBoundaryPointsList();
-
-      for (int i = 0; i < bpoints.length; i++) {
-
-        BemNode bn = new BemNode(bpoints[i]); 
-
-        for (BemElement ae : activeElems) {
-
-          if (ae.coincidesWithAnElementBoundaryPoint(bn) && !(ae instanceof BemConstantElement)) {
-            int incNum = ae.coincidesWithWhichBoundaryPoint(bn);
-            if (!elNodes.contains((BemNode) ae.getIncidence().get(incNum).getNode())) {
-              elNodes.add((BemNode) ae.getIncidence().get(incNum).getNode());
-            }
-          }
-
-          if (ae.coincidesWithAnElementBoundaryPoint(bn) && ae instanceof BemConstantElement) {
-            if (!elNodes.contains((BemNode) ae.getIncidence().get(0).getNode())) {
-              elNodes.add((BemNode) ae.getIncidence().get(0).getNode());
-            }
-          }
-
-        }
-
-      }
-
-    }
-
-    return elNodes;
 
   }
 
@@ -228,5 +181,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
     return aiiElems;
 
   }
+  
+ 
 
 }
