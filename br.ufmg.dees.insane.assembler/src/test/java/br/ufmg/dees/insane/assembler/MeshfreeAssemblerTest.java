@@ -34,6 +34,7 @@ import org.junit.Test;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneStressMfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressMeshfree;
+import br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssembler;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -385,7 +386,7 @@ public class MeshfreeAssemblerTest {
   }
 
   /**
-   * Test method for {@link br.ufmg.dees.insane.assembler.MeshfreeAssembler#getCuu()}.
+   * Test method for {@link br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssembler#getCuu()}.
    * @throws Exception 
    */
   @Test
@@ -626,7 +627,7 @@ public class MeshfreeAssemblerTest {
   }
 
   /**
-   * Test method for {@link br.ufmg.dees.insane.assembler.MeshfreeAssembler#getEp()}.
+   * Test method for {@link br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssembler#getEp()}.
    */
   @Test
   public void testGetEp() {
