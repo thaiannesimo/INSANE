@@ -1631,7 +1631,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
   @Override
   public void setAllLabels(Locale currrentLoc) {
     this.currentLocale = currrentLoc;
-    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection",
+    bundle = ResourceBundle.getBundle("UiRichCrosssection",
         currentLocale);
     this.setTitle(bundle.getString("INSANECrossSectionTitle") + InsaneProperties.getVersion());
 
@@ -1799,7 +1799,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
     rotationButton.setToolTipText(bundle.getString("toolTipRotate"));
     moveButton.setToolTipText(bundle.getString("toolTipMove"));
 
-    ResourceBundle bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", currentLocale);
+    ResourceBundle bundle2 = ResourceBundle.getBundle("UiRichPrep", currentLocale);
     // modify tool bar
     // Menu and Toolbar Modify
     menuModify.setText(bundle2.getString("uiMnuModify"));

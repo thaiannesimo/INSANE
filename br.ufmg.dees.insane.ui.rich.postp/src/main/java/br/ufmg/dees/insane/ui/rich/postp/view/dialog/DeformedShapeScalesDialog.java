@@ -84,7 +84,7 @@ public final class DeformedShapeScalesDialog extends JDialog {
    * @param vs The view state
    */
   public DeformedShapeScalesDialog(InsaneInterface parent, ViewState vs) {
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp",
+    this.bundle = ResourceBundle.getBundle("UiRichPostp",
         parent.getLocale());
     this.setTitle(bundle.getString("dlgMeshStateScaleTitle"));
 

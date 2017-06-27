@@ -60,7 +60,7 @@ public class LastZoomCommand implements Command {
   @Override
   public void execute() {
 
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons",
+    ResourceBundle bundle = ResourceBundle.getBundle("Commons",
         parent.getOwner().getLocale());
     ((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomPrevious"));
 

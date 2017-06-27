@@ -91,7 +91,7 @@ public class NewFrameGeoModelDialog extends JDialog implements ActionListener {
   public NewFrameGeoModelDialog(InsaneInterface parent) {
     this.frame = parent;
     this.dlg = this;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
+    this.bundle = ResourceBundle.getBundle("UiRichPrep", frame.getLocale());
     this.w = 900;
     this.getCommands();
     init();

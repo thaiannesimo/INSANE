@@ -65,8 +65,7 @@ public class SolverClassJogl implements Runnable {
    * Runs the solver.
    */
   public void run() {
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.solution.langpack.UiRichSolution",
-        parent.getCurrentLocale());
+    ResourceBundle bundle = ResourceBundle.getBundle("UiRichSolution", parent.getCurrentLocale());
     try {
       Thread.sleep(500);
       Assembler a = new FemAssembler();

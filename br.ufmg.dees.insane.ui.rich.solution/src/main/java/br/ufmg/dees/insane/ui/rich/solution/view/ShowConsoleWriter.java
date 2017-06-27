@@ -61,8 +61,7 @@ public class ShowConsoleWriter implements Runnable {
    * Runs class.
    */
   public void run() {
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.solution.langpack.UiRichSolution",
-        parent.getCurrentLocale());
+    ResourceBundle bundle = ResourceBundle.getBundle("UiRichSolution", parent.getCurrentLocale());
     try {
       console.setLocationRelativeTo(parent);
       // parent.addInternalFrame(console);
@@ -83,6 +82,7 @@ public class ShowConsoleWriter implements Runnable {
 
   /**
    * .
+   * 
    * @return the console
    */
   public InsaneStepConsoleWriter getConsole() {
@@ -91,6 +91,7 @@ public class ShowConsoleWriter implements Runnable {
 
   /**
    * .
+   * 
    * @param console the console to set
    */
   public void setConsole(InsaneStepConsoleWriter console) {

@@ -67,7 +67,7 @@ public class NewJoglModelCommand implements Command {
    * Makes the model.
    */
   public void execute() {
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
+    ResourceBundle bundle = ResourceBundle.getBundle("UiRichPrep",
         frame.getLocale());
 
     if (ModelList.getModelList().size() == 0) {

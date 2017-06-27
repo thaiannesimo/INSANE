@@ -114,7 +114,7 @@ public class FaceSettingsDialog extends JDialog {
    */
   public FaceSettingsDialog(Frame parent, boolean modal) {
     super(parent, modal);
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp",
+    this.bundle = ResourceBundle.getBundle("UiRichPostp",
         intFrame.getOwner().getLocale());
     initComponents();
   }
@@ -129,7 +129,7 @@ public class FaceSettingsDialog extends JDialog {
     super(parent.getOwner(), modal);
     this.intFrame = parent;
     this.state = (PostpViewState) ((IView) this.intFrame.getView()).getViewState();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp",
+    this.bundle = ResourceBundle.getBundle("UiRichPostp",
         intFrame.getOwner().getLocale());
     initComponents();
   }

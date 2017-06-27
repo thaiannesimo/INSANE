@@ -62,7 +62,7 @@ public class SelectWindowCommand implements Command {
   /** Execute method. */
   public void execute() {
     // ResourceBundle bundle =
-    // ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons",
+    // ResourceBundle.getBundle("Commons",
     // parent.getOwner().getLocale());
     // ((InsaneInterface)
     // parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg1"));

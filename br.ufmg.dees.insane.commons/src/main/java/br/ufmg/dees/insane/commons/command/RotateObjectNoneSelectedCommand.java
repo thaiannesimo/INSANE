@@ -50,7 +50,7 @@ public class RotateObjectNoneSelectedCommand implements Command {
    */
   public RotateObjectNoneSelectedCommand(InternalInterface parent) {
     this.intFrame = parent;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
   }
 
