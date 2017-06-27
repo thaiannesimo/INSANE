@@ -93,7 +93,7 @@ public class DrawUniversalBeamDialog extends JDialog {
     super(parent.getOwner(), modal);
     this.intFrame = parent;
     this.state = (CrossSectionViewState) ((IView) intFrame.getView()).getViewState();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection",
+    this.bundle = ResourceBundle.getBundle("UiRichCrosssection",
         intFrame.getOwner().getLocale());
     initComponents();
   }

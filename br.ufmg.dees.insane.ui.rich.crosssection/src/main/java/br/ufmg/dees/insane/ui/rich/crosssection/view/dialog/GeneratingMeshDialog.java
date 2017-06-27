@@ -68,7 +68,7 @@ public class GeneratingMeshDialog extends JDialog implements ActionListener, Run
     this.intFrame = parent;
     this.thread = thread;
     // this.bundle =
-    // ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    // ResourceBundle.getBundle("DrawingAreaJogl",
     // intFrame.getOwner().getLocale());
   }
 
