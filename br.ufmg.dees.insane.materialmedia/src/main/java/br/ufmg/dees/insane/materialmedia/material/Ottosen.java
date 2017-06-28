@@ -28,9 +28,9 @@ package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.VonMisesConstModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMOttosen;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmOttosen;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.util.ArrayList;
@@ -38,7 +38,6 @@ import java.util.HashMap;
 
 /**
  * A class representing Material's Ottosen.
- * 
  * @author Danilo Bento Oliveira
  * @since 03/06/2015
  * @version
@@ -65,16 +64,15 @@ public class Ottosen extends ElastoPlasticMaterial {
   }
 
   /**
-   * Constructs a Ottosen Material and sets its type to "Ottosen", its
-   * elasticity modulus to elast, its poisson ratio to ni, its yielding stress
-   * to fy and its hardening modulus to hardening.
-   * 
+   * Constructs a Ottosen Material and sets its type to "Ottosen", its elasticity modulus to elast, its poisson ratio to
+   * ni, its yielding stress to fy and its hardening modulus to hardening.
    * @param elast elast
    * @param hardening hardening
    * @param ni ni
    * @param fy fy
-   * @param F_CM F_CM
-   * @param F_CTM F_CTM
+   * @param fcm fcm
+   * @param fctm fctm
+   * @param calibra calibra
    */
   public Ottosen(double elast, double hardening, double ni, double fy, double fcm, double fctm, double calibra) {
     this.setLabel("Ottosen");
@@ -89,21 +87,17 @@ public class Ottosen extends ElastoPlasticMaterial {
   }
 
   /**
-   * Constructs a Ottosen Material and sets its type to "Ottosen", its
-   * elasticity modulus to elast, its poisson ratio to ni, its yielding stress
-   * to fy Kinematic Hardening to mixed hardening and its hardening modulus to
-   * hardening.
-   * 
+   * Constructs a Ottosen Material and sets its type to "Ottosen", its elasticity modulus to elast, its poisson ratio to
+   * ni, its yielding stress to fy Kinematic Hardening to mixed hardening and its hardening modulus to hardening.
    * @param elast elast
    * @param hardening hardening
    * @param kinematichardening kinematichardening
    * @param ni ni
    * @param fy fy
-   * @param frictional frictional
-   * @param dilatancy dilatancy
+   * @param fctm fctm
+   * @param calibra calibra
    */
-  public Ottosen(double elast, double hardening, double kinematichardening, double ni, double fy, double fcm,
-      double fctm, double calibra) {
+  public Ottosen(double elast, double hardening, double kinematichardening, double ni, double fy, double fcm, double fctm, double calibra) {
     this.setLabel("Ottosen");
     this.setMaterialValues(new HashMap<String, Double>(8));
     this.setMaterialValues(Material.ELASTICITY, elast);
@@ -118,24 +112,27 @@ public class Ottosen extends ElastoPlasticMaterial {
 
   /**
    * Returns the K parameter of this Material.
-   * 
    * @return The K parameter.
    */
 
   public double getK() {
-    double K;
+    double k;
     if (this.getMaterialValues(CALIBRATION) == 1.0) {
-      K = this.getMaterialValues(F_CTM) / this.getMaterialValues(F_CM);
+      k = this.getMaterialValues(F_CTM) / this.getMaterialValues(F_CM);
     }
     if (this.getMaterialValues(CALIBRATION) == 2.0) {
-      K = this.getMaterialValues(F_CTM) / this.getMaterialValues(F_CM);
+      k = this.getMaterialValues(F_CTM) / this.getMaterialValues(F_CM);
     } else {
-      K = this.getMaterialValues(F_CM) / 100;
+      k = this.getMaterialValues(F_CM) / 100;
     }
-    return K;
+    return k;
   }
 
-  public double geta() {
+  /**
+   * getA.
+   * @return a
+   */
+  public double getA() {
     double a = 0.0;
     double k = this.getK();
     if (this.getMaterialValues(CALIBRATION) == 1.0) {
@@ -158,7 +155,11 @@ public class Ottosen extends ElastoPlasticMaterial {
     return a;
   }
 
-  public double getb() {
+  /**
+   * getB.
+   * @return b
+   */
+  public double getB() {
     double b = 0.0;
     double k = this.getK();
     if (this.getMaterialValues(CALIBRATION) == 1.0) {
@@ -181,6 +182,10 @@ public class Ottosen extends ElastoPlasticMaterial {
     return b;
   }
 
+  /**
+   * getc1.
+   * @return c1
+   */
   public double getc1() {
     double c1 = 0.0;
     double k = this.getK();
@@ -204,6 +209,10 @@ public class Ottosen extends ElastoPlasticMaterial {
     return c1;
   }
 
+  /**
+   * getc2.
+   * @return c2
+   */
   public double getc2() {
     double c2 = 0.0;
     double k = this.getK();
@@ -246,31 +255,27 @@ public class Ottosen extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt11.
    * @param e11 e11
    * @return pt11
    */
   private double getPt11(double e11) {
     double x = 0;
-    if (e11 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
+    if (e11 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue();
     }
-    if (e11 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()
-        & e11 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-            / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
+    if (e11 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()
+        & e11 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(Ottosen.ELASTICITY).doubleValue();
     }
-    if (e11 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
+    if (e11 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue();
     }
     return x;
   }
 
   /**
-   * 
+   * getPt12.
    * @param e12 e12
    * @return pt12
    */
@@ -279,7 +284,7 @@ public class Ottosen extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt13.
    * @param e13 e13
    * @return pt13
    */
@@ -288,7 +293,7 @@ public class Ottosen extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt21.
    * @param e21 e21
    * @return pt21
    */
@@ -297,31 +302,27 @@ public class Ottosen extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt22.
    * @param e22 e22
    * @return pt22
    */
   private double getPt22(double e22) {
     double x = 0;
-    if (e22 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
+    if (e22 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue();
     }
-    if (e22 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()
-        & e22 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-            / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
+    if (e22 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()
+        & e22 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(Ottosen.ELASTICITY).doubleValue();
     }
-    if (e22 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
+    if (e22 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue();
     }
     return x;
   }
 
   /**
-   * 
+   * getPt23.
    * @param e23 e23
    * @return pt23
    */
@@ -330,7 +331,7 @@ public class Ottosen extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt31.
    * @param e31 e31
    * @return pt31
    */
@@ -339,7 +340,7 @@ public class Ottosen extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt32.
    * @param e32 e32
    * @return pt32
    */
@@ -348,31 +349,27 @@ public class Ottosen extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt33.
    * @param e33 e33
    * @return pt33
    */
   private double getPt33(double e33) {
     double x = 0;
-    if (e33 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
+    if (e33 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue();
     }
-    if (e33 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()
-        & e33 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-            / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
+    if (e33 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()
+        & e33 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(Ottosen.ELASTICITY).doubleValue();
     }
-    if (e33 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
+    if (e33 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue();
     }
     return x;
   }
 
   /**
-   * 
+   * getPt44.
    * @param e44 e44
    * @return pt44
    */
@@ -381,7 +378,7 @@ public class Ottosen extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt55.
    * @param e55 e55
    * @return pt55
    */
@@ -390,7 +387,7 @@ public class Ottosen extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt66.
    * @param e66 e66
    * @return pt66
    */
@@ -417,39 +414,29 @@ public class Ottosen extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPs11.
    * @param e11 e11
    * @return ps11
    */
   private double getPs11(double e11) {
     double x = 0;
-    if (e11 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
-      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-          + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
-              * (e11 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-                  / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()))))
-          / e11;
+    if (e11 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
+      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
+          * (e11 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue())))) / e11;
     }
-    if (e11 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()
-        & e11 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-            / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
+    if (e11 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()
+        & e11 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(Ottosen.ELASTICITY).doubleValue();
     }
-    if (e11 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
-      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-          + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
-              * (-e11 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-                  / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()))))
-          / -e11;
+    if (e11 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
+      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
+          * (-e11 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue())))) / -e11;
     }
     return x;
   }
 
   /**
-   * 
+   * getPs12.
    * @param e12 e12
    * @return ps12
    */
@@ -458,7 +445,7 @@ public class Ottosen extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPs13.
    * @param e13 e13
    * @return ps13
    */
@@ -467,7 +454,7 @@ public class Ottosen extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPs21.
    * @param e21 e21
    * @return ps21
    */
@@ -476,39 +463,29 @@ public class Ottosen extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPs22.
    * @param e22 e22
    * @return ps22
    */
   private double getPs22(double e22) {
     double x = 0;
-    if (e22 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
-      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-          + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
-              * (e22 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-                  / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()))))
-          / e22;
+    if (e22 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
+      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
+          * (e22 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue())))) / e22;
     }
-    if (e22 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()
-        & e22 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-            / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
+    if (e22 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()
+        & e22 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(Ottosen.ELASTICITY).doubleValue();
     }
-    if (e22 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
-      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-          + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
-              * (e22 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-                  / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()))))
-          / e22;
+    if (e22 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
+      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
+          * (e22 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue())))) / e22;
     }
     return x;
   }
 
   /**
-   * 
+   * getPs23.
    * @param e23 e23
    * @return ps23
    */
@@ -517,7 +494,7 @@ public class Ottosen extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPs31.
    * @param e31 e31
    * @return ps31
    */
@@ -526,7 +503,7 @@ public class Ottosen extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPs32.
    * @param e32 e32
    * @return ps32
    */
@@ -535,33 +512,23 @@ public class Ottosen extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPs33.
    * @param e33 e33
    * @return ps33
    */
   private double getPs33(double e33) {
     double x = 0;
-    if (e33 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
-      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-          + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
-              * (e33 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-                  / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()))))
-          / e33;
+    if (e33 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
+      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
+          * (e33 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue())))) / e33;
     }
-    if (e33 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()
-        & e33 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-            / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
+    if (e33 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()
+        & e33 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(Ottosen.ELASTICITY).doubleValue();
     }
-    if (e33 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
-      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-          + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
-              * (e33 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-                  / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()))))
-          / e33;
+    if (e33 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue()) {
+      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
+          * (e33 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(Ottosen.ELASTICITY).doubleValue())))) / e33;
     }
     return x;
   }
@@ -578,8 +545,8 @@ public class Ottosen extends ElastoPlasticMaterial {
   public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
     if (a instanceof VonMisesConstModel) {
       return true;
-    } else if (a instanceof UCMSingleLoadingFunction) {
-      if (((UCMSingleLoadingFunction) a).getFilter() instanceof SLFEPCMOttosen) {
+    } else if (a instanceof UcmSingleLoadingFunction) {
+      if (((UcmSingleLoadingFunction) a).getFilter() instanceof SlfepCmOttosen) {
         return true;
       }
     }
@@ -587,7 +554,8 @@ public class Ottosen extends ElastoPlasticMaterial {
   }
 
   @Override
-  public double getBulkModulus() { // Bulk Modulus - M�dulo Volum�trico
+  public double getBulkModulus() { // Bulk Modulus
     return 0;
   }
+
 }

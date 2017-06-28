@@ -33,9 +33,11 @@ import java.util.ArrayList;
 /** An abstract class for cells generation criteria. */
 public abstract class CellGenerationCriteria {
 
-  /** Returns a List of new internal elements.
+  /**
+   * Returns a List of new internal elements.
    * @param model A BemModel.
-   * @return newbes A list of internal elements. */
+   * @return newbes A list of internal elements.
+   */
   public abstract ArrayList<BemElement> check(BemModel model);
 
 }

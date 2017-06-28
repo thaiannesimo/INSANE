@@ -33,7 +33,6 @@ import java.io.Serializable;
 
 /**
  * A class representing a shape function for contactlL4 element.
- * 
  * @author Saulo Silvestre, Roque Penna, Roque Pitangueira
  * @since September 2012
  */

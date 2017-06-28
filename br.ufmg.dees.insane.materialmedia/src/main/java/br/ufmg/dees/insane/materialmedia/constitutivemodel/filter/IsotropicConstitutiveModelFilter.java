@@ -36,7 +36,6 @@ import java.util.HashMap;
 
 /**
  * This class represents a unified constitutive model filter.
- * 
  * @author Samuel Silva Penna
  * @since 12/05/2010
  */

@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMMazars;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazars;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
@@ -38,14 +38,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * A class representing Damage Material by Mazars, 1989. See article Continuum
- * Damage Theory -- Application to concrete. by J. Mazars and G. Pijaudier-Cabot
- * - ASCE vol. 115, n. 2, 1989
- * 
- * In this article the original Mazars (Mazars's phd theses, 1984) model is
- * revisited. This implementation represents the damage evolution and the
- * material propertis applied in SLFICMMazars.
- * 
+ * A class representing Damage Material by Mazars, 1989. See article Continuum Damage Theory -- Application to concrete.
+ * by J. Mazars and G. Pijaudier-Cabot - ASCE vol. 115, n. 2, 1989<br>
+ * In this article the original Mazars (Mazars's phd theses, 1984) model is revisited. This implementation represents
+ * the damage evolution and the material propertis applied in SLFICMMazars.
  * @author Samuel Silva Penna
  * @since May 2009
  */
@@ -105,7 +101,6 @@ public class MazarsDamage extends Material implements Damageable, Serializable {
 
   /**
    * Constructs a Concrete bilinear Material and sets its keys.
-   * 
    * @param e0 e0
    * @param ni ni
    * @param aT aT
@@ -196,7 +191,6 @@ public class MazarsDamage extends Material implements Damageable, Serializable {
 
   /**
    * Return an specified secant material properties.
-   * 
    * @param eps equivalente strain.
    * @return an secant material properties
    */
@@ -228,7 +222,6 @@ public class MazarsDamage extends Material implements Damageable, Serializable {
 
   /**
    * Return an specified tangent material properties.
-   * 
    * @param eps equivalente strain.
    * @return an tangent material properties
    */
@@ -258,6 +251,14 @@ public class MazarsDamage extends Material implements Damageable, Serializable {
     return w;
   }
 
+  /**
+   * getDamageS.
+   * @param eps eps
+   * @param alpha alpha
+   * @param betha betha
+   * @param ko ko
+   * @return w
+   */
   public double getDamageS(double eps, double alpha, double betha, double ko) {
     double w = 0;
 
@@ -280,6 +281,14 @@ public class MazarsDamage extends Material implements Damageable, Serializable {
     return w;
   }
 
+  /**
+   * getDamageT.
+   * @param eps eps
+   * @param alpha alpha
+   * @param betha betha
+   * @param ko ko
+   * @return w
+   */
   public double getDamageT(double eps, double alpha, double betha, double ko) {
     double w = 0;
 
@@ -310,17 +319,16 @@ public class MazarsDamage extends Material implements Damageable, Serializable {
 
   /**
    * The method return the getZERO.
-   * 
-   * @return the zERO
+   * @return the zero
    */
-  public static double getZERO() {
+  public static double getZero() {
     return ZERO;
   }
 
   @Override
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-    if (constModel instanceof UCMSingleLoadingFunction) {
-      if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFICMMazars) {
+    if (constModel instanceof UcmSingleLoadingFunction) {
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmMazars) {
         return true;
       }
     }

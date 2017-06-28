@@ -39,7 +39,6 @@ import java.util.HashMap;
 
 /**
  * ThermalMaterial class.
- * 
  */
 public class ThermalIsotropicMaterial extends Material implements Serializable {
 
@@ -80,16 +79,30 @@ public class ThermalIsotropicMaterial extends Material implements Serializable {
   }
 
   @Override
+  public IMatrix getPt() {
+    double conductivity = 0;
+    if (this.getMaterialValues().containsKey(Material.CONDUCTIVITY)) {
+      conductivity = this.getMaterialValues(Material.CONDUCTIVITY);
+    }
+    IMatrix pt = new IMatrix(3, 3);
+    pt.setElement(0, 0, conductivity);
+    pt.setElement(0, 1, 0);
+    pt.setElement(0, 2, 0);
+    pt.setElement(1, 0, 0);
+    pt.setElement(1, 1, conductivity);
+    pt.setElement(1, 2, 0);
+    pt.setElement(2, 0, 0);
+    pt.setElement(2, 1, 0);
+    pt.setElement(2, 2, conductivity);
+    return pt;
+  }
+
+  @Override
   public IMatrix getPs(IMatrix e) {
     return this.getPt();
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.Material#getConstitutiveModels()
-   * @return list.
-   */
+  @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
     al.add(new LinearHeatTransferConstitutiveModel());
@@ -97,6 +110,7 @@ public class ThermalIsotropicMaterial extends Material implements Serializable {
   }
 
   /**
+   * isCombinable.
    * @param a cm
    * @return true or false
    */
@@ -119,6 +133,7 @@ public class ThermalIsotropicMaterial extends Material implements Serializable {
     return false;
   }
 
+  @Override
   public HashMap<String, Double> getMaterialValues(AnalysisModel am) {
     HashMap<String, Double> materialValues = new HashMap<String, Double>();
     if (am instanceof HeatTransfer) {
@@ -127,24 +142,6 @@ public class ThermalIsotropicMaterial extends Material implements Serializable {
       materialValues = this.getMaterialValues();
     }
     return materialValues;
-  }
-
-  public IMatrix getPt() {
-    double conductivity = 0;
-    if (this.getMaterialValues().containsKey(Material.CONDUCTIVITY)) {
-      conductivity = this.getMaterialValues(Material.CONDUCTIVITY);
-    }
-    IMatrix pt = new IMatrix(3, 3);
-    pt.setElement(0, 0, conductivity);
-    pt.setElement(0, 1, 0);
-    pt.setElement(0, 2, 0);
-    pt.setElement(1, 0, 0);
-    pt.setElement(1, 1, conductivity);
-    pt.setElement(1, 2, 0);
-    pt.setElement(2, 0, 0);
-    pt.setElement(2, 1, 0);
-    pt.setElement(2, 2, conductivity);
-    return pt;
   }
 
 }

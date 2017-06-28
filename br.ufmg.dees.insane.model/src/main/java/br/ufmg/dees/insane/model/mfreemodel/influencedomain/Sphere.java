@@ -30,7 +30,6 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A class representing an Influence Domain geometry.
- *
  * @author Ramon Silva, Roque Pitangueira
  * @since September 2009, last modified September 2009
  */
@@ -49,7 +48,6 @@ public class Sphere extends Radial {
 
   /**
    * Constructs a circle also setting its domain dimension.
-   * 
    * @param r radius.
    */
   public Sphere(double r) {
@@ -64,4 +62,5 @@ public class Sphere extends Radial {
     double az = x.getZ() - center.getZ();
     return (((ax * ax) + (ay * ay) + (az * az) - (getRadius() * getRadius())) <= ZERO);
   }
+
 }

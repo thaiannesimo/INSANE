@@ -120,12 +120,12 @@ public class DiagramSelectionDialog extends JDialog {
     this.intFrame = parent;
     this.state = (PostpViewState) ((IView) parent.getView()).getViewState();
     // this.bundle =
-    // ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp",
+    // ResourceBundle.getBundle("UiRichPostp",
     // parent.getOwner().getLocale());
     // initComponents();
     // setUp();
     // this.bundle =
-    // ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp",
+    // ResourceBundle.getBundle("UiRichPostp",
     // parent.getOwner().getLocale());
     new Thread(new Runnable() {
       public void run() {

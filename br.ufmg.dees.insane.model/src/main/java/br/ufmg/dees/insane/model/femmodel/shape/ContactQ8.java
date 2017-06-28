@@ -33,7 +33,6 @@ import java.io.Serializable;
 
 /**
  * A class representing a shape function for quadrilateral element ContactQ8.
- * 
  * @author Saulo silvestre, Samuel Penna, Roque Pitangueira
  * @since September 20012
  */

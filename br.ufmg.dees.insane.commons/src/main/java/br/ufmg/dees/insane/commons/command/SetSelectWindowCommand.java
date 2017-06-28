@@ -67,7 +67,7 @@ public class SetSelectWindowCommand implements Command {
   public void execute() {
     click++;
 
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons",
+    ResourceBundle bundle = ResourceBundle.getBundle("Commons",
         parent.getOwner().getLocale());
     IPoint3d point = ((IView) parent.getView()).getDrawingArea().getWorldPoint();
     IPoint3d[] shp = new IPoint3d[4];

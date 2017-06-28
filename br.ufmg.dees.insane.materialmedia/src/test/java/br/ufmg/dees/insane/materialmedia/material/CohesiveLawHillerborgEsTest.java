@@ -37,7 +37,7 @@ import junit.framework.TestCase;
  */
 public class CohesiveLawHillerborgEsTest extends TestCase {
 
-  private CohesiveLawHillerborgES cohesiveLawHillerborgEsTest;
+  private CohesiveLawHillerborgEs cohesiveLawHillerborgEsTest;
   private IVector w;
   private IVector stress;
   private IVector tagMod;
@@ -46,7 +46,7 @@ public class CohesiveLawHillerborgEsTest extends TestCase {
   @Override
   protected void setUp() {
 
-    cohesiveLawHillerborgEsTest = new CohesiveLawHillerborgES();
+    cohesiveLawHillerborgEsTest = new CohesiveLawHillerborgEs();
     w = new IVector(4);
     stress = new IVector(4);
     tagMod = new IVector(4);

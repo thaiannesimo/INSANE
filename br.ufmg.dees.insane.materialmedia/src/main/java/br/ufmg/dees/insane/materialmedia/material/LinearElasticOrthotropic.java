@@ -37,7 +37,6 @@ import java.util.HashMap;
 
 /**
  * A class representing LinearElasticOrthotropic.
- * 
  * @author Marcos Fonseca, Flavio Fonseca, Ramon P Silva, Jamile Fuina
  * @since 04/05/2005, last modified June 2008
  */
@@ -46,8 +45,8 @@ public class LinearElasticOrthotropic extends LinearMaterial implements Serializ
   private static final long serialVersionUID = 1L;
 
   /**
-   * Constructs a Linear Elastic Orthotropic Material and sets its type to
-   * "LinearElasticOrthotropic" and its shear factor to 1.
+   * Constructs a Linear Elastic Orthotropic Material and sets its type to "LinearElasticOrthotropic" and its shear
+   * factor to 1.
    */
   public LinearElasticOrthotropic() {
     this.setLabel("LinearElasticOrthotropic");
@@ -56,11 +55,9 @@ public class LinearElasticOrthotropic extends LinearMaterial implements Serializ
   }
 
   /**
-   * Constructs a Linear Elastic Orthotropic Material and sets its type to
-   * "Linear Elastic Orthotropic", its elasticity {11, 22, 33} modulus to E_{1,
-   * 2, 3}, its poisson ratio {12, 13, 23} to nu_{12, 13, 23}, its shear modulus
-   * {12, 13, 23} to G_{12, 13, 23} and its SHEAR_FACTOR to 1.
-   * 
+   * Constructs a Linear Elastic Orthotropic Material and sets its type to "Linear Elastic Orthotropic", its elasticity
+   * {11, 22, 33} modulus to E_{1, 2, 3}, its poisson ratio {12, 13, 23} to nu_{12, 13, 23}, its shear modulus {12, 13,
+   * 23} to G_{12, 13, 23} and its SHEAR_FACTOR to 1.
    * @param e1 e1
    * @param e2 e2
    * @param e3 e3
@@ -71,8 +68,7 @@ public class LinearElasticOrthotropic extends LinearMaterial implements Serializ
    * @param g13 g13
    * @param g23 g23
    */
-  public LinearElasticOrthotropic(double e1, double e2, double e3, double nu12, double nu13, double nu23, double g12,
-      double g13, double g23) {
+  public LinearElasticOrthotropic(double e1, double e2, double e3, double nu12, double nu13, double nu23, double g12, double g13, double g23) {
     this.setLabel("LinearElasticOrthotropic");
     this.setMaterialValues(new HashMap<String, Double>(9));
     this.setMaterialValues(Material.ELASTICITY, e1);
@@ -88,12 +84,9 @@ public class LinearElasticOrthotropic extends LinearMaterial implements Serializ
   }
 
   /**
-   * Constructs a Linear Elastic Orthotropic Material and sets its type to
-   * "Linear Elastic Orthotropic", its elasticity {11, 22, 33} modulus to E_{1,
-   * 2, 3}, its poisson ratio {12, 13, 23} to nu_{12, 13, 23}, its shear modulus
-   * {12, 13, 23} to G_{12, 13, 23}, its THERMAL_COEFF and its SHEAR_FACTOR to
-   * 1.
-   * 
+   * Constructs a Linear Elastic Orthotropic Material and sets its type to "Linear Elastic Orthotropic", its elasticity
+   * {11, 22, 33} modulus to E_{1, 2, 3}, its poisson ratio {12, 13, 23} to nu_{12, 13, 23}, its shear modulus {12, 13,
+   * 23} to G_{12, 13, 23}, its THERMAL_COEFF and its SHEAR_FACTOR to 1.
    * @param e1 e1
    * @param e2 e2
    * @param e3 e3
@@ -105,8 +98,7 @@ public class LinearElasticOrthotropic extends LinearMaterial implements Serializ
    * @param g23 g23
    * @param thermalcoeff thermalcoeff
    */
-  public LinearElasticOrthotropic(double e1, double e2, double e3, double nu12, double nu13, double nu23, double g12,
-      double g13, double g23, double thermalcoeff) {
+  public LinearElasticOrthotropic(double e1, double e2, double e3, double nu12, double nu13, double nu23, double g12, double g13, double g23, double thermalcoeff) {
     this.setLabel("LinearElasticOrthotropic");
     this.setMaterialValues(new HashMap<String, Double>(10));
     this.setMaterialValues(Material.ELASTICITY, e1);
@@ -123,11 +115,9 @@ public class LinearElasticOrthotropic extends LinearMaterial implements Serializ
   }
 
   /**
-   * Constructs a Linear Elastic Orthotropic Material and sets its type to
-   * "Linear Elastic Orthotropic", its elasticity {11, 22, 33} modulus to E_{1,
-   * 2, 3}, its poisson ratio {12, 13, 23} to nu_{12, 13, 23}, its shear modulus
-   * {12, 13, 23} to G_{12, 13, 23}, its THERMAL_COEFF, and its SHEAR_FACTOR.
-   * 
+   * Constructs a Linear Elastic Orthotropic Material and sets its type to "Linear Elastic Orthotropic", its elasticity
+   * {11, 22, 33} modulus to E_{1, 2, 3}, its poisson ratio {12, 13, 23} to nu_{12, 13, 23}, its shear modulus {12, 13,
+   * 23} to G_{12, 13, 23}, its THERMAL_COEFF, and its SHEAR_FACTOR.
    * @param e1 e1
    * @param e2 e2
    * @param e3 e3
@@ -140,8 +130,7 @@ public class LinearElasticOrthotropic extends LinearMaterial implements Serializ
    * @param thermalcoeff thermalcoeff
    * @param shearfactor shearfactor
    */
-  public LinearElasticOrthotropic(double e1, double e2, double e3, double nu12, double nu13, double nu23, double g12,
-      double g13, double g23, double thermalcoeff, double shearfactor) {
+  public LinearElasticOrthotropic(double e1, double e2, double e3, double nu12, double nu13, double nu23, double g12, double g13, double g23, double thermalcoeff, double shearfactor) {
     this.setLabel("LinearElasticOrthotropic");
     this.setMaterialValues(new HashMap<String, Double>(11));
     this.setMaterialValues(Material.ELASTICITY, e1);
@@ -278,4 +267,5 @@ public class LinearElasticOrthotropic extends LinearMaterial implements Serializ
     }
     return false;
   }
+
 }

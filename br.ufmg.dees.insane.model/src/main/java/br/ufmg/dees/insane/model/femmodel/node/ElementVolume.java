@@ -32,7 +32,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a element Volume.
- * 
  * @author Samuel Penna, Roque Pitangueira
  * @since October 2007, last modified October 2007
  */
@@ -43,7 +42,6 @@ public class ElementVolume extends ElementGeometricEntity implements java.io.Ser
 
   /**
    * Constructs a ElementVolume and sets its list of nodes.
-   * 
    * @param nodes The nodes of this ElementVolume.
    */
   public ElementVolume(ArrayList<ElementNode> nodes) {
@@ -52,7 +50,6 @@ public class ElementVolume extends ElementGeometricEntity implements java.io.Ser
 
   /**
    * Constructs a ElementVolume and sets its attributes.
-   * 
    * @param nodes The nodes of this Volume
    * @param shape The shape function of this Volume
    */

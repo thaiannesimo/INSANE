@@ -33,9 +33,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
- * A class which for 1D weakly and Strongly singular
- * integrations.
- * 
+ * A class which for 1D weakly and Strongly singular integrations.
  * @author Filipe Emanuel and Rodrigo Peixoto
  * @since April 2013
  */
@@ -46,8 +44,7 @@ public class BemAnalyticalIntegrator extends BemIntegrator {
 
     double beLength = be.getElementLength().getElement(0);
 
-    double c1 = fs.getAnalyticalIntegrationConstant(cp.getDgn().getMaterial()
-        .getMaterialValues(), beLength);
+    double c1 = fs.getAnalyticalIntegrationConstant(cp.getDgn().getMaterial().getMaterialValues(), beLength);
 
     Shape shape = be.getShape();
     int nodesPerElem = shape.getNumberOfNodes();
@@ -58,7 +55,7 @@ public class BemAnalyticalIntegrator extends BemIntegrator {
     coefficients.setSize(numRow, numCol * nodesPerElem);
 
     switch (key) {
-    
+
       case 0:
 
         for (int i = 0; i < numRow; i++) {
@@ -83,8 +80,7 @@ public class BemAnalyticalIntegrator extends BemIntegrator {
 
       default:
 
-        throw new UnsupportedOperationException(
-          "Error defining singular alytical integration: non-supported fundamental solution");
+        throw new UnsupportedOperationException("Error defining singular alytical integration: non-supported fundamental solution");
     }
 
   }

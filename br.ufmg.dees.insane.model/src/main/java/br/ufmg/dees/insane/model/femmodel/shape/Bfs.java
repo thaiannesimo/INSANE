@@ -32,9 +32,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import java.io.Serializable;
 
 /**
- * A class representing shape referring to the rectangular plate-bending element
- * conforming of four node developed by Bogner, Fox and Schmit, called BFS.
- * 
+ * A class representing shape referring to the rectangular plate-bending element conforming of four node developed by
+ * Bogner, Fox and Schmit, called BFS.
  * @author Samir Silva
  * @since 01/06/2006
  */
@@ -296,7 +295,6 @@ public class Bfs extends NcsQuadrilateral implements Serializable {
 
   /**
    * Returns the jacobian matrix.
-   * 
    * @param dl The matrix of local derivates.
    * @param cN The matrix of nodal coordinates.
    * @return dl * cN The jacobian matrix.
@@ -308,7 +306,7 @@ public class Bfs extends NcsQuadrilateral implements Serializable {
   }
 
   /**
-   * 
+   * getCte.
    * @param x x
    * @param y y
    * @return cte

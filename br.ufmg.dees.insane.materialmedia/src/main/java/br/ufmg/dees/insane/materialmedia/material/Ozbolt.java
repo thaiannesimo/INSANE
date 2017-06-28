@@ -36,7 +36,6 @@ import java.util.HashMap;
 
 /**
  * A class representing Ozbolt's material.
- * 
  * @author Jamile Fuina
  * @since 30/01/2008
  */
@@ -45,8 +44,7 @@ public class Ozbolt extends MicroplaneMaterial {
   private static final long serialVersionUID = 1L;
 
   /**
-   * Constructs a material used in the microplane constitutive model and sets
-   * its type to "Ozbolt".
+   * Constructs a material used in the microplane constitutive model and sets its type to "Ozbolt".
    */
   public Ozbolt() {
     this.setLabel("Ozbolt");
@@ -54,10 +52,8 @@ public class Ozbolt extends MicroplaneMaterial {
   }
 
   /**
-   * Constructs a material used in the microplane constitutive model and sets
-   * its type to "Ozbolt", its elasticity modulus to elast, its poisson ratio to
-   * nu and empirical constants of the material.
-   * 
+   * Constructs a material used in the microplane constitutive model and sets its type to "Ozbolt", its elasticity
+   * modulus to elast, its poisson ratio to nu and empirical constants of the material.
    * @param elast The modulus of elasticity of this Material.
    * @param nu The modulus of Poisson of this Material.
    * @param a1 Parameter of the volumetric and deviatoric laws in tension.
@@ -70,13 +66,11 @@ public class Ozbolt extends MicroplaneMaterial {
    * @param p2 Parameter of the deviatoric law in compression.
    * @param a3 Parameter of the tangential law in tension and compression.
    * @param p3 Parameter of the tangential law in tension and compression.
-   * @param etaO Parameter used to define the deviatoric and tangential initial
-   *          elasticity modulus.
+   * @param etaO Parameter used to define the deviatoric and tangential initial elasticity modulus.
    * @param ka Parameter of the tangential law.
    * @param a30 Parameter of the tangential law.
    */
-  public Ozbolt(double elast, double nu, double a1, double p1, double a, double b, double p, double q, double a2,
-      double p2, double a3, double p3, double etaO, double ka, double a30) {
+  public Ozbolt(double elast, double nu, double a1, double p1, double a, double b, double p, double q, double a2, double p2, double a3, double p3, double etaO, double ka, double a30) {
     this.setLabel("Ozbolt");
     this.setMaterialValues(new HashMap<String, Double>(13));
     this.setMaterialValues(Material.ELASTICITY, elast);
@@ -98,7 +92,6 @@ public class Ozbolt extends MicroplaneMaterial {
 
   /**
    * Returns the volumetric damage.
-   * 
    * @param ev The volumetric strain.
    * @return The law volumetric damage.
    */
@@ -107,8 +100,7 @@ public class Ozbolt extends MicroplaneMaterial {
     double tol = 700;
     // tension
     if (ev > 0.0) {
-      double a = Math.pow(Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A1),
-          this.getMaterialValues(MicroplaneMaterial.P1));
+      double a = Math.pow(Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A1), this.getMaterialValues(MicroplaneMaterial.P1));
       if (a > tol) {
         a = tol;
       }
@@ -116,10 +108,8 @@ public class Ozbolt extends MicroplaneMaterial {
     }
     // compression
     if (ev <= 0.0) {
-      double a1 = Math.pow(1.0 + Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A),
-          -this.getMaterialValues(MicroplaneMaterial.P));
-      double b1 = Math.pow(Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.B),
-          this.getMaterialValues(MicroplaneMaterial.Q));
+      double a1 = Math.pow(1.0 + Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A), -this.getMaterialValues(MicroplaneMaterial.P));
+      double b1 = Math.pow(Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.B), this.getMaterialValues(MicroplaneMaterial.Q));
       law = (a1 + b1);
     }
     return law;
@@ -127,7 +117,6 @@ public class Ozbolt extends MicroplaneMaterial {
 
   /**
    * Returns the deviatoric damage.
-   * 
    * @param ed The deviatoric strain.
    * @return The law deviatoric damage.
    */
@@ -136,8 +125,7 @@ public class Ozbolt extends MicroplaneMaterial {
     double tol = 700;
     // tension
     if (ed >= 0.0) {
-      double a = Math.pow(Math.abs(ed) / this.getMaterialValues(MicroplaneMaterial.A1),
-          this.getMaterialValues(MicroplaneMaterial.P1));
+      double a = Math.pow(Math.abs(ed) / this.getMaterialValues(MicroplaneMaterial.A1), this.getMaterialValues(MicroplaneMaterial.P1));
       if (a > tol) {
         a = tol;
       }
@@ -145,8 +133,7 @@ public class Ozbolt extends MicroplaneMaterial {
     }
     // compression
     if (ed < 0.0) {
-      double a = Math.pow(Math.abs(ed) / this.getMaterialValues(MicroplaneMaterial.A2),
-          this.getMaterialValues(MicroplaneMaterial.P2));
+      double a = Math.pow(Math.abs(ed) / this.getMaterialValues(MicroplaneMaterial.A2), this.getMaterialValues(MicroplaneMaterial.P2));
       if (a > tol) {
         a = tol;
       }
@@ -157,7 +144,6 @@ public class Ozbolt extends MicroplaneMaterial {
 
   /**
    * Returns the shear damage.
-   * 
    * @param tanComp The tangential component.
    * @param a3 A calculed parameter with others material parameters.
    * @return The law shear damage.
@@ -174,20 +160,16 @@ public class Ozbolt extends MicroplaneMaterial {
   }
 
   /**
-   * Returns the partial derivative of the volumetric damage loading function
-   * w.r.t. their history parameters.
-   * 
+   * Returns the partial derivative of the volumetric damage loading function w.r.t. their history parameters.
    * @param ev The volumtric strain.
-   * @return The partial derivative of the volumetric damage loading function
-   *         w.r.t. their history parameters.
+   * @return The partial derivative of the volumetric damage loading function w.r.t. their history parameters.
    */
   public double volDamageGrad(double ev) {
     double volGrad = 0.0;
     double tol = 700;
     // tension
     if (ev > 0.0) {
-      double a = Math.pow(Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A1),
-          this.getMaterialValues(MicroplaneMaterial.P1));
+      double a = Math.pow(Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A1), this.getMaterialValues(MicroplaneMaterial.P1));
       if (a > tol) {
         a = tol;
       }
@@ -197,30 +179,24 @@ public class Ozbolt extends MicroplaneMaterial {
     if (ev <= 0.0) {
       double a2 = 1.0 + Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A);
       double b2 = Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.B);
-      volGrad = Math.pow(a2, -this.getMaterialValues(MicroplaneMaterial.P))
-          + Math.pow(b2, this.getMaterialValues(MicroplaneMaterial.Q))
-          + ev * (this.getMaterialValues(MicroplaneMaterial.P) / this.getMaterialValues(MicroplaneMaterial.A))
-              * Math.pow(a2, -this.getMaterialValues(MicroplaneMaterial.P) - 1.0)
+      volGrad = Math.pow(a2, -this.getMaterialValues(MicroplaneMaterial.P)) + Math.pow(b2, this.getMaterialValues(MicroplaneMaterial.Q))
+          + ev * (this.getMaterialValues(MicroplaneMaterial.P) / this.getMaterialValues(MicroplaneMaterial.A)) * Math.pow(a2, -this.getMaterialValues(MicroplaneMaterial.P) - 1.0)
           + this.getMaterialValues(MicroplaneMaterial.Q) * Math.pow(b2, this.getMaterialValues(MicroplaneMaterial.Q));
     }
     return volGrad;
   }
 
   /**
-   * Returns the partial derivative of the deviatoric damage loading function
-   * w.r.t. their history parameters.
-   * 
+   * Returns the partial derivative of the deviatoric damage loading function w.r.t. their history parameters.
    * @param ed The deviatoric strain.
-   * @return The partial derivative of the deviatoric damage loading function
-   *         w.r.t. their history parameters.
+   * @return The partial derivative of the deviatoric damage loading function w.r.t. their history parameters.
    */
   public double devDamageGrad(double ed) {
     double devGrad = 0.0;
     double tol = 700;
     // tension
     if (ed >= 0.0) {
-      double a = Math.pow(Math.abs(ed) / this.getMaterialValues(MicroplaneMaterial.A1),
-          this.getMaterialValues(MicroplaneMaterial.P1));
+      double a = Math.pow(Math.abs(ed) / this.getMaterialValues(MicroplaneMaterial.A1), this.getMaterialValues(MicroplaneMaterial.P1));
       if (a > tol) {
         a = tol;
       }
@@ -228,8 +204,7 @@ public class Ozbolt extends MicroplaneMaterial {
     }
     // compression
     if (ed < 0.0) {
-      double a = Math.pow(Math.abs(ed) / this.getMaterialValues(MicroplaneMaterial.A2),
-          this.getMaterialValues(MicroplaneMaterial.P2));
+      double a = Math.pow(Math.abs(ed) / this.getMaterialValues(MicroplaneMaterial.A2), this.getMaterialValues(MicroplaneMaterial.P2));
       if (a > tol) {
         a = tol;
       }
@@ -239,13 +214,10 @@ public class Ozbolt extends MicroplaneMaterial {
   }
 
   /**
-   * Returns the partial derivative of the shear damage loading function w.r.t.
-   * their history parameters.
-   * 
+   * Returns the partial derivative of the shear damage loading function w.r.t. their history parameters.
    * @param tanComp The tangential component.
    * @param a3 A calculed parameter with others material parameters.
-   * @return The partial derivative of the shear damage loading function w.r.t.
-   *         their history parameters.
+   * @return The partial derivative of the shear damage loading function w.r.t. their history parameters.
    */
   public double shearDamageGrad(double tanComp, double a3) {
     double shearGrad = 0.0;
@@ -273,9 +245,7 @@ public class Ozbolt extends MicroplaneMaterial {
   @Override
   public double getEto() {
     double eto = 1.0 / 3.0 * this.getEvo()
-        * (((5.0 * (1.0 - 2.0 * this.getMaterialValues(Material.POISSON)))
-            / (1.0 + this.getMaterialValues(Material.POISSON)))
-            - (2.0 * this.getMaterialValues(MicroplaneMaterial.ETAO)));
+        * (((5.0 * (1.0 - 2.0 * this.getMaterialValues(Material.POISSON))) / (1.0 + this.getMaterialValues(Material.POISSON))) - (2.0 * this.getMaterialValues(MicroplaneMaterial.ETAO)));
     return eto;
   }
 
@@ -334,4 +304,5 @@ public class Ozbolt extends MicroplaneMaterial {
     }
     return false;
   }
+
 }

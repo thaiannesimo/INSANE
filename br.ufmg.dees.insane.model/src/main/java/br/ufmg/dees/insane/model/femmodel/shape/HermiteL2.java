@@ -33,7 +33,6 @@ import java.io.Serializable;
 
 /**
  * A class representing HermiteL2.
- * 
  * @author Marcos Fonseca, Roque Pitangueira
  * @since 15/12/2005
  */

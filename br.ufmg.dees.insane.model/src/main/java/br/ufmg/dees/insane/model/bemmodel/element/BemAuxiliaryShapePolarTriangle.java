@@ -32,9 +32,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import java.util.ArrayList;
 
 /**
- * An abstract class representing a parametric BEM DegenTriangle used for
- * singular integration.
- * 
+ * An abstract class representing a parametric BEM DegenTriangle used for singular integration.
  * @since July 2012
  */
 public class BemAuxiliaryShapePolarTriangle {
@@ -47,7 +45,6 @@ public class BemAuxiliaryShapePolarTriangle {
 
   /**
    * Constructor.
-   * 
    * @param iLocNd Singular node.
    * @param iTriN Number of degen shapes.
    */
@@ -66,248 +63,253 @@ public class BemAuxiliaryShapePolarTriangle {
 
     switch (iLocNd) {
 
-    case 0:
-      switch (iTriN) {
-      case 1:
-        mElementLocalNodes.add(0, n2);
-        mElementLocalNodes.add(1, n3);
-        mElementLocalNodes.add(2, n1);
-        mdBasicLength = 2.;
-        mdIntAngle = Math.PI / 4.;
-        mdSecAngle = Math.PI / 2.;
-        mdStartAngle = 0.;
+      case 0:
+        switch (iTriN) {
+          case 1:
+            mElementLocalNodes.add(0, n2);
+            mElementLocalNodes.add(1, n3);
+            mElementLocalNodes.add(2, n1);
+            mdBasicLength = 2.;
+            mdIntAngle = Math.PI / 4.;
+            mdSecAngle = Math.PI / 2.;
+            mdStartAngle = 0.;
+            break;
+          case 2:
+            mElementLocalNodes.add(0, n3);
+            mElementLocalNodes.add(1, n4);
+            mElementLocalNodes.add(2, n1);
+            mdBasicLength = Math.sqrt(8.);
+            mdIntAngle = Math.PI / 4.;
+            mdSecAngle = Math.PI / 4.;
+            mdStartAngle = Math.PI / 4.;
+            break;
+          default:
+            throw new UnsupportedOperationException("Operation not supported");
+        }
         break;
-      case 2:
-        mElementLocalNodes.add(0, n3);
-        mElementLocalNodes.add(1, n4);
-        mElementLocalNodes.add(2, n1);
-        mdBasicLength = Math.sqrt(8.);
-        mdIntAngle = Math.PI / 4.;
-        mdSecAngle = Math.PI / 4.;
-        mdStartAngle = Math.PI / 4.;
-        break;
-      default:
-        throw new UnsupportedOperationException("Operation not supported");
-      }
-      break;
 
-    case 1:
-      switch (iTriN) {
       case 1:
-        mElementLocalNodes.add(0, n3);
-        mElementLocalNodes.add(1, n4);
-        mElementLocalNodes.add(2, n2);
-        mdBasicLength = 2.;
-        mdIntAngle = Math.PI / 4.;
-        mdSecAngle = Math.PI / 2.;
-        mdStartAngle = Math.PI / 2.;
+        switch (iTriN) {
+          case 1:
+            mElementLocalNodes.add(0, n3);
+            mElementLocalNodes.add(1, n4);
+            mElementLocalNodes.add(2, n2);
+            mdBasicLength = 2.;
+            mdIntAngle = Math.PI / 4.;
+            mdSecAngle = Math.PI / 2.;
+            mdStartAngle = Math.PI / 2.;
+            break;
+          case 2:
+            mElementLocalNodes.add(0, n4);
+            mElementLocalNodes.add(1, n1);
+            mElementLocalNodes.add(2, n2);
+            mdBasicLength = Math.sqrt(8.);
+            mdIntAngle = Math.PI / 4.;
+            mdSecAngle = Math.PI / 4.;
+            mdStartAngle = 3. * Math.PI / 4.;
+            break;
+          default:
+            throw new UnsupportedOperationException("Operation not supported");
+        }
         break;
-      case 2:
-        mElementLocalNodes.add(0, n4);
-        mElementLocalNodes.add(1, n1);
-        mElementLocalNodes.add(2, n2);
-        mdBasicLength = Math.sqrt(8.);
-        mdIntAngle = Math.PI / 4.;
-        mdSecAngle = Math.PI / 4.;
-        mdStartAngle = 3. * Math.PI / 4.;
-        break;
-      default:
-        throw new UnsupportedOperationException("Operation not supported");
-      }
-      break;
 
-    case 2:
-      switch (iTriN) {
-      case 1:
-        mElementLocalNodes.add(0, n4);
-        mElementLocalNodes.add(1, n1);
-        mElementLocalNodes.add(2, n3);
-        mdBasicLength = 2.;
-        mdIntAngle = Math.PI / 4.;
-        mdSecAngle = Math.PI / 2.;
-        mdStartAngle = -Math.PI;
-        break;
       case 2:
-        mElementLocalNodes.add(0, n1);
-        mElementLocalNodes.add(1, n2);
-        mElementLocalNodes.add(2, n3);
-        mdBasicLength = Math.sqrt(8.);
-        mdIntAngle = Math.PI / 4.;
-        mdSecAngle = Math.PI / 4.;
-        mdStartAngle = -3. * Math.PI / 4.;
+        switch (iTriN) {
+          case 1:
+            mElementLocalNodes.add(0, n4);
+            mElementLocalNodes.add(1, n1);
+            mElementLocalNodes.add(2, n3);
+            mdBasicLength = 2.;
+            mdIntAngle = Math.PI / 4.;
+            mdSecAngle = Math.PI / 2.;
+            mdStartAngle = -Math.PI;
+            break;
+          case 2:
+            mElementLocalNodes.add(0, n1);
+            mElementLocalNodes.add(1, n2);
+            mElementLocalNodes.add(2, n3);
+            mdBasicLength = Math.sqrt(8.);
+            mdIntAngle = Math.PI / 4.;
+            mdSecAngle = Math.PI / 4.;
+            mdStartAngle = -3. * Math.PI / 4.;
+            break;
+          default:
+            throw new UnsupportedOperationException("Operation not supported");
+        }
         break;
-      default:
-        throw new UnsupportedOperationException("Operation not supported");
-      }
-      break;
 
-    case 3:
-      switch (iTriN) {
-      case 1:
-        mElementLocalNodes.add(0, n1);
-        mElementLocalNodes.add(1, n2);
-        mElementLocalNodes.add(2, n4);
-        mdBasicLength = 2.;
-        mdIntAngle = Math.PI / 4.;
-        mdSecAngle = Math.PI / 2.;
-        mdStartAngle = -Math.PI / 2.;
-        break;
-      case 2:
-        mElementLocalNodes.add(0, n2);
-        mElementLocalNodes.add(1, n3);
-        mElementLocalNodes.add(2, n4);
-        mdBasicLength = Math.sqrt(8.);
-        mdIntAngle = Math.PI / 4.;
-        mdSecAngle = Math.PI / 4.;
-        mdStartAngle = -Math.PI / 4.;
-        break;
-      default:
-        throw new UnsupportedOperationException("Operation not supported");
-      }
-      break;
-
-    case 4:
-      switch (iTriN) {
-      case 1:
-        mElementLocalNodes.add(0, n4);
-        mElementLocalNodes.add(1, n1);
-        mElementLocalNodes.add(2, n5);
-        mdBasicLength = Math.sqrt(5.);
-        mdIntAngle = Math.acos(1. / mdBasicLength);
-        mdSecAngle = Math.PI / 2. - mdIntAngle;
-        mdStartAngle = Math.PI / 2. + mdSecAngle;
-        break;
-      case 2:
-        mElementLocalNodes.add(0, n2);
-        mElementLocalNodes.add(1, n3);
-        mElementLocalNodes.add(2, n5);
-        mdBasicLength = 1.;
-        mdIntAngle = Math.acos(1. / Math.sqrt(5.));
-        mdSecAngle = Math.PI / 2.;
-        mdStartAngle = 0.;
-        break;
       case 3:
-        mElementLocalNodes.add(0, n3);
-        mElementLocalNodes.add(1, n4);
-        mElementLocalNodes.add(2, n5);
-        mdBasicLength = Math.sqrt(5.);
-        mdSecAngle = Math.acos(1. / mdBasicLength);
-        mdStartAngle = mdSecAngle;
-        mdIntAngle = Math.PI - 2. * mdSecAngle;
+        switch (iTriN) {
+          case 1:
+            mElementLocalNodes.add(0, n1);
+            mElementLocalNodes.add(1, n2);
+            mElementLocalNodes.add(2, n4);
+            mdBasicLength = 2.;
+            mdIntAngle = Math.PI / 4.;
+            mdSecAngle = Math.PI / 2.;
+            mdStartAngle = -Math.PI / 2.;
+            break;
+          case 2:
+            mElementLocalNodes.add(0, n2);
+            mElementLocalNodes.add(1, n3);
+            mElementLocalNodes.add(2, n4);
+            mdBasicLength = Math.sqrt(8.);
+            mdIntAngle = Math.PI / 4.;
+            mdSecAngle = Math.PI / 4.;
+            mdStartAngle = -Math.PI / 4.;
+            break;
+          default:
+            throw new UnsupportedOperationException("Operation not supported");
+        }
         break;
+
+      case 4:
+        switch (iTriN) {
+          case 1:
+            mElementLocalNodes.add(0, n4);
+            mElementLocalNodes.add(1, n1);
+            mElementLocalNodes.add(2, n5);
+            mdBasicLength = Math.sqrt(5.);
+            mdIntAngle = Math.acos(1. / mdBasicLength);
+            mdSecAngle = Math.PI / 2. - mdIntAngle;
+            mdStartAngle = Math.PI / 2. + mdSecAngle;
+            break;
+          case 2:
+            mElementLocalNodes.add(0, n2);
+            mElementLocalNodes.add(1, n3);
+            mElementLocalNodes.add(2, n5);
+            mdBasicLength = 1.;
+            mdIntAngle = Math.acos(1. / Math.sqrt(5.));
+            mdSecAngle = Math.PI / 2.;
+            mdStartAngle = 0.;
+            break;
+          case 3:
+            mElementLocalNodes.add(0, n3);
+            mElementLocalNodes.add(1, n4);
+            mElementLocalNodes.add(2, n5);
+            mdBasicLength = Math.sqrt(5.);
+            mdSecAngle = Math.acos(1. / mdBasicLength);
+            mdStartAngle = mdSecAngle;
+            mdIntAngle = Math.PI - 2. * mdSecAngle;
+            break;
+          default:
+            throw new UnsupportedOperationException("Operation not supported");
+        }
+        break;
+
+      case 5:
+        switch (iTriN) {
+          case 1:
+            mElementLocalNodes.add(0, n1);
+            mElementLocalNodes.add(1, n2);
+            mElementLocalNodes.add(2, n6);
+            mdBasicLength = Math.sqrt(5.);
+            mdIntAngle = Math.acos(1. / mdBasicLength);
+            mdSecAngle = Math.PI / 2. - mdIntAngle;
+            mdStartAngle = -Math.PI + mdSecAngle;
+            break;
+          case 2:
+            mElementLocalNodes.add(0, n3);
+            mElementLocalNodes.add(1, n4);
+            mElementLocalNodes.add(2, n6);
+            mdBasicLength = 1.;
+            mdIntAngle = Math.acos(1. / Math.sqrt(5.));
+            mdSecAngle = Math.PI / 2.;
+            mdStartAngle = Math.PI / 2.;
+            break;
+          case 3:
+            mElementLocalNodes.add(0, n4);
+            mElementLocalNodes.add(1, n1);
+            mElementLocalNodes.add(2, n6);
+            mdBasicLength = Math.sqrt(5.);
+            mdSecAngle = Math.acos(1. / mdBasicLength);
+            mdStartAngle = Math.PI / 2. + mdSecAngle;
+            mdIntAngle = Math.PI - 2. * mdSecAngle;
+            break;
+          default:
+            throw new UnsupportedOperationException("Operation not supported");
+        }
+        break;
+
+      case 6:
+        switch (iTriN) {
+          case 1:
+            mElementLocalNodes.add(0, n4);
+            mElementLocalNodes.add(1, n1);
+            mElementLocalNodes.add(2, n7);
+            mdBasicLength = 1.;
+            mdIntAngle = Math.acos(1. / Math.sqrt(5.));
+            mdSecAngle = Math.PI / 2.;
+            mdStartAngle = -Math.PI;
+            break;
+          case 2:
+            mElementLocalNodes.add(0, n2);
+            mElementLocalNodes.add(1, n3);
+            mElementLocalNodes.add(2, n7);
+            mdBasicLength = Math.sqrt(5.);
+            mdIntAngle = Math.acos(1. / mdBasicLength);
+            mdSecAngle = Math.PI / 2. - mdIntAngle;
+            mdStartAngle = -mdIntAngle;
+            break;
+          case 3:
+            mElementLocalNodes.add(0, n1);
+            mElementLocalNodes.add(1, n2);
+            mElementLocalNodes.add(2, n7);
+            mdBasicLength = Math.sqrt(5.);
+            mdSecAngle = Math.acos(1. / mdBasicLength);
+            mdIntAngle = Math.PI - 2. * mdSecAngle;
+            mdStartAngle = -(mdSecAngle + mdIntAngle);
+            break;
+          default:
+            throw new UnsupportedOperationException("Operation not supported");
+        }
+        break;
+
+      case 7:
+        switch (iTriN) {
+          case 1:
+            mElementLocalNodes.add(0, n1);
+            mElementLocalNodes.add(1, n2);
+            mElementLocalNodes.add(2, n8);
+            mdBasicLength = 1.;
+            mdIntAngle = Math.acos(1. / Math.sqrt(5.));
+            mdSecAngle = Math.PI / 2.;
+            mdStartAngle = -Math.PI / 2.;
+            break;
+          case 2:
+            mElementLocalNodes.add(0, n3);
+            mElementLocalNodes.add(1, n4);
+            mElementLocalNodes.add(2, n8);
+            mdBasicLength = Math.sqrt(5.);
+            mdIntAngle = Math.acos(1. / mdBasicLength);
+            mdSecAngle = Math.PI / 2. - mdIntAngle;
+            mdStartAngle = mdSecAngle;
+            break;
+          case 3:
+            mElementLocalNodes.add(0, n2);
+            mElementLocalNodes.add(1, n3);
+            mElementLocalNodes.add(2, n8);
+            mdBasicLength = Math.sqrt(5.);
+            mdSecAngle = Math.acos(1. / mdBasicLength);
+            mdIntAngle = Math.PI - 2. * mdSecAngle;
+            mdStartAngle = -0.5 * mdIntAngle;
+            break;
+          default:
+            throw new UnsupportedOperationException("Operation not supported");
+        }
+        break;
+
       default:
         throw new UnsupportedOperationException("Operation not supported");
-      }
-      break;
-
-    case 5:
-      switch (iTriN) {
-      case 1:
-        mElementLocalNodes.add(0, n1);
-        mElementLocalNodes.add(1, n2);
-        mElementLocalNodes.add(2, n6);
-        mdBasicLength = Math.sqrt(5.);
-        mdIntAngle = Math.acos(1. / mdBasicLength);
-        mdSecAngle = Math.PI / 2. - mdIntAngle;
-        mdStartAngle = -Math.PI + mdSecAngle;
-        break;
-      case 2:
-        mElementLocalNodes.add(0, n3);
-        mElementLocalNodes.add(1, n4);
-        mElementLocalNodes.add(2, n6);
-        mdBasicLength = 1.;
-        mdIntAngle = Math.acos(1. / Math.sqrt(5.));
-        mdSecAngle = Math.PI / 2.;
-        mdStartAngle = Math.PI / 2.;
-        break;
-      case 3:
-        mElementLocalNodes.add(0, n4);
-        mElementLocalNodes.add(1, n1);
-        mElementLocalNodes.add(2, n6);
-        mdBasicLength = Math.sqrt(5.);
-        mdSecAngle = Math.acos(1. / mdBasicLength);
-        mdStartAngle = Math.PI / 2. + mdSecAngle;
-        mdIntAngle = Math.PI - 2. * mdSecAngle;
-        break;
-      default:
-        throw new UnsupportedOperationException("Operation not supported");
-      }
-      break;
-
-    case 6:
-      switch (iTriN) {
-      case 1:
-        mElementLocalNodes.add(0, n4);
-        mElementLocalNodes.add(1, n1);
-        mElementLocalNodes.add(2, n7);
-        mdBasicLength = 1.;
-        mdIntAngle = Math.acos(1. / Math.sqrt(5.));
-        mdSecAngle = Math.PI / 2.;
-        mdStartAngle = -Math.PI;
-        break;
-      case 2:
-        mElementLocalNodes.add(0, n2);
-        mElementLocalNodes.add(1, n3);
-        mElementLocalNodes.add(2, n7);
-        mdBasicLength = Math.sqrt(5.);
-        mdIntAngle = Math.acos(1. / mdBasicLength);
-        mdSecAngle = Math.PI / 2. - mdIntAngle;
-        mdStartAngle = -mdIntAngle;
-        break;
-      case 3:
-        mElementLocalNodes.add(0, n1);
-        mElementLocalNodes.add(1, n2);
-        mElementLocalNodes.add(2, n7);
-        mdBasicLength = Math.sqrt(5.);
-        mdSecAngle = Math.acos(1. / mdBasicLength);
-        mdIntAngle = Math.PI - 2. * mdSecAngle;
-        mdStartAngle = -(mdSecAngle + mdIntAngle);
-        break;
-      default:
-        throw new UnsupportedOperationException("Operation not supported");
-      }
-      break;
-
-    case 7:
-      switch (iTriN) {
-      case 1:
-        mElementLocalNodes.add(0, n1);
-        mElementLocalNodes.add(1, n2);
-        mElementLocalNodes.add(2, n8);
-        mdBasicLength = 1.;
-        mdIntAngle = Math.acos(1. / Math.sqrt(5.));
-        mdSecAngle = Math.PI / 2.;
-        mdStartAngle = -Math.PI / 2.;
-        break;
-      case 2:
-        mElementLocalNodes.add(0, n3);
-        mElementLocalNodes.add(1, n4);
-        mElementLocalNodes.add(2, n8);
-        mdBasicLength = Math.sqrt(5.);
-        mdIntAngle = Math.acos(1. / mdBasicLength);
-        mdSecAngle = Math.PI / 2. - mdIntAngle;
-        mdStartAngle = mdSecAngle;
-        break;
-      case 3:
-        mElementLocalNodes.add(0, n2);
-        mElementLocalNodes.add(1, n3);
-        mElementLocalNodes.add(2, n8);
-        mdBasicLength = Math.sqrt(5.);
-        mdSecAngle = Math.acos(1. / mdBasicLength);
-        mdIntAngle = Math.PI - 2. * mdSecAngle;
-        mdStartAngle = -0.5 * mdIntAngle;
-        break;
-      default:
-        throw new UnsupportedOperationException("Operation not supported");
-      }
-      break;
-
-    default:
-      throw new UnsupportedOperationException("Operation not supported");
     }
 
   }
 
+  /**
+   * getMappingFunctionValues.
+   * @param rIntrCoords rIntrCoords
+   * @return IVector
+   */
   public IVector getMappingFunctionValues(double[] rIntrCoords) {
 
     IVector vMappingFunctionValues = new IVector(3);
@@ -328,6 +330,11 @@ public class BemAuxiliaryShapePolarTriangle {
 
   }
 
+  /**
+   * getMappingFunctionDeriv.
+   * @param rIntrCoords rIntrCoords
+   * @return IMatrix
+   */
   public IMatrix getMappingFunctionDeriv(double[] rIntrCoords) {
 
     IMatrix mMappingFunctionDeriv = new IMatrix(3, 2);
@@ -351,6 +358,11 @@ public class BemAuxiliaryShapePolarTriangle {
 
   }
 
+  /**
+   * getJacobian.
+   * @param rIntrCoords rIntrCoords
+   * @return double
+   */
   public double getJacobian(double[] rIntrCoords) {
 
     IMatrix mJacobianMatrix = new IMatrix(2, 2);
@@ -361,13 +373,16 @@ public class BemAuxiliaryShapePolarTriangle {
 
     mJacobianMatrix.mul(mLocalCoordinates, mMappingFunctionDeriv);
 
-    double jac = mJacobianMatrix.getElement(0, 0) * mJacobianMatrix.getElement(1, 1)
-        - mJacobianMatrix.getElement(0, 1) * mJacobianMatrix.getElement(1, 0);
+    double jac = mJacobianMatrix.getElement(0, 0) * mJacobianMatrix.getElement(1, 1) - mJacobianMatrix.getElement(0, 1) * mJacobianMatrix.getElement(1, 0);
 
     return jac;
 
   }
 
+  /**
+   * getAllLocalCoordinates.
+   * @return IMatrix
+   */
   public IMatrix getAllLocalCoordinates() {
     IMatrix rLocalCoordinates = new IMatrix(2, 3);
     for (int i = 0; i < 3; ++i) {
@@ -378,6 +393,11 @@ public class BemAuxiliaryShapePolarTriangle {
     return rLocalCoordinates;
   }
 
+  /**
+   * getIntrPtByDegenTriangle.
+   * @param rIntrCoords rIntrCoords
+   * @return double[]
+   */
   public double[] getIntrPtByDegenTriangle(double[] rIntrCoords) {
 
     IVector getMappingFunctionValues = getMappingFunctionValues(rIntrCoords);
@@ -396,6 +416,11 @@ public class BemAuxiliaryShapePolarTriangle {
     return intrPt;
   }
 
+  /**
+   * getIntrCoordOfLocNode.
+   * @param iLocNod iLocNod
+   * @return double[]
+   */
   public double[] getIntrCoordOfLocNode(int iLocNod) {
     double[] intrPt = new double[2];
     intrPt[0] = mElementLocalNodes.get(iLocNod)[0];
@@ -403,6 +428,12 @@ public class BemAuxiliaryShapePolarTriangle {
     return intrPt;
   }
 
+  /**
+   * getIntrPtByPolar.
+   * @param dRho dRho
+   * @param dTheta dTheta
+   * @return double[]
+   */
   public double[] getIntrPtByPolar(double dRho, double dTheta) {
 
     int[] vSing = mElementLocalNodes.get(2);
@@ -416,6 +447,11 @@ public class BemAuxiliaryShapePolarTriangle {
     return intrPt;
   }
 
+  /**
+   * getRhoBar.
+   * @param dTheta dTheta
+   * @return double
+   */
   public double getRhoBar(double dTheta) {
     assert (dTheta >= 0.);
     assert (dTheta <= Math.PI);
@@ -423,6 +459,11 @@ public class BemAuxiliaryShapePolarTriangle {
     return dRhoBar;
   }
 
+  /**
+   * getGlobalTheta.
+   * @param dTheta dTheta
+   * @return double
+   */
   public double getGlobalTheta(double dTheta) {
     double dGlTheta = dTheta + mdStartAngle;
     if (dGlTheta > Math.PI) {

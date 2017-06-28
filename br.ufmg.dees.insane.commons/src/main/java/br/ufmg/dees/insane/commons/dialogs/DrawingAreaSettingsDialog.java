@@ -112,7 +112,7 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
     this.frame = (InsaneInterface) intFrame.getOwner();
     this.state = ((IView) this.intFrame.getView()).getViewState();
     this.limits = (state.getLimits());
-    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons", frame.getLocale());
+    bundle = ResourceBundle.getBundle("Commons", frame.getLocale());
     this.setTitle(bundle.getString("dlgLimDialog_msg0"));
 
     setUpFormat();

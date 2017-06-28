@@ -42,9 +42,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * A class representing a triangular thin plate element. (Used in analysis with
- * analytical integration)
- * 
+ * A class representing a triangular thin plate element. (Used in analysis with analytical integration)
  * @author Samir Silva, Roque Pitangueira, Samuel Silva Penna
  * @since 13/09/2006, last modified 24/08/2012
  */
@@ -75,8 +73,7 @@ public class ThinPlateElementTriangular extends ThinPlateElement {
   @Override
   public IVector getCartesianPointCoords(double[] point) {
     Shape shp = new T3();
-    IMatrix matrixN = this.getAnalysisModel()
-        .getGeometricOperator(shp.getShapeFunction(point, this.getCartesianNodalCoordsMatrix()));
+    IMatrix matrixN = this.getAnalysisModel().getGeometricOperator(shp.getShapeFunction(point, this.getCartesianNodalCoordsMatrix()));
     IVector pointCoords = new IVector(matrixN.getNumRow());
     pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector());
     return pointCoords;
@@ -97,7 +94,6 @@ public class ThinPlateElementTriangular extends ThinPlateElement {
   @Override
   public void setListOfSegments(List<Segment> listOfSegments) {
     // TODO Auto-generated method stub
-
   }
 
 }

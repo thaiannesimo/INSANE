@@ -33,7 +33,6 @@ import java.io.Serializable;
 
 /**
  * A class representing a shape function for the quadrilateral element Q9.
- * 
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
  * @since December 2003, last modified September 2007
  */

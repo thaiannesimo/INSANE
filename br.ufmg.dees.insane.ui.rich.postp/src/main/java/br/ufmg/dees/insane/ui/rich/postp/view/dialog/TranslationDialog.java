@@ -85,8 +85,7 @@ public class TranslationDialog extends JDialog {
    */
   public TranslationDialog(GeneralInternalInterfacePostp parent) {
     this.intFrame = parent;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp",
-        parent.getLocale());
+    this.bundle = ResourceBundle.getBundle("UiRichPostp", parent.getLocale());
     initComponents();
   }
 

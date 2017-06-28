@@ -56,7 +56,6 @@ public class LineTemperatureVariationEquivalentNodalValue extends TemperatureVar
   public double getTransformationFactor(double[] naturalCoords) {
 
     PointLoad pf;
-    double delX, delY, delZ;
     IMatrix aux;
     IVector n = new IVector(this.getElmLoad().getPointLoadsList().size());
     IVector x = new IVector(this.getElmLoad().getPointLoadsList().size());
@@ -75,10 +74,11 @@ public class LineTemperatureVariationEquivalentNodalValue extends TemperatureVar
       z.setElement(i, ((pf.getCoord()).getZ()));
       i++;
     }
-    delX = n.dot(x); // n x x
-    delY = n.dot(y); // n x y
-    delZ = n.dot(z); // n x z
+    double delX = n.dot(x); // n x x
+    double delY = n.dot(y); // n x y
+    double delZ = n.dot(z); // n x z
 
     return (Math.sqrt((delX * delX) + (delY * delY) + (delZ * delZ)));
   }
+
 }
