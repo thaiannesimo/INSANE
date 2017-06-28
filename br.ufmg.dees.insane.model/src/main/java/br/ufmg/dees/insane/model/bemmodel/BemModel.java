@@ -177,6 +177,8 @@ public class BemModel extends Model implements java.io.Serializable {
       }
 
     }
+    
+    initPseudoBoundary();
 
     // TEMPORARY. Yet to see a better way to initialize it.
     ((BemProblemDriver) getProblemDriver())

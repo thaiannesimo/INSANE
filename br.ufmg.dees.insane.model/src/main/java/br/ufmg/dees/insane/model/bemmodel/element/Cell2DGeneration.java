@@ -60,7 +60,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
     for (BemNode node : elNodes) {
 
       if (checkNode(node)) {
-        ArrayList<BemElement> aiie = getAdjacentInactiveInternalElements(model, node);
+        ArrayList<BemElement> aiie = createAdjacentInternalElements(model, node);
         for (BemElement be : aiie) {
           if (!newbes.contains(be)) {
             newbes.add(be);
@@ -98,6 +98,69 @@ public class Cell2DGeneration extends CellGenerationCriteria {
     return false;
 
   }
+  
+  /**
+   * Returns a list with new internal elements which are adjacent to an eligible node.
+   * @param model bemmodel.
+   * @param node The eligible node.
+   * @return newInternalElements A list of elements which can be activated by the node.
+   */
+  private ArrayList<BemElement> createAdjacentInternalElements(BemModel model, BemNode node) {
+
+    ArrayList<BemElement> newInternalElements = new ArrayList<BemElement>();
+    
+    if (!node.isInternal()) {
+      newInternalElements = createIntenalElementsFromBoundaryNodes(model, node);
+    } else {
+      newInternalElements = createIntenalElementsFromInternalNodes(model, node);
+    }
+    
+    return newInternalElements;
+  }
+  
+  /**
+   * Creates Internal Elements from boundary nodes.
+   * @param model bemmodel.
+   * @param node The eligible node.
+   * @return The new internal elements created.
+   */
+  private ArrayList<BemElement> createIntenalElementsFromBoundaryNodes(BemModel model, BemNode node) {
+    
+    ArrayList<BemElement> newInternalElements = new ArrayList<BemElement>();
+    
+    ArrayList<BemElement> nodeBoundaryElements = model.getNodeBoundaryElements(node);
+    
+    for(BemElement be : nodeBoundaryElements) {
+      
+      for (int i = 0; i < be.getIncidence().size(); i++) {
+        
+        BemNode n = (BemNode) be.getIncidence().get(i).getNode();
+        
+        ArrayList<BemElement> adjacentInternalElements = model.getNodeInternalElements(n);
+        
+        if(adjacentInternalElements.size() == 0) {
+          
+          ArrayList<BemElement> adjacentBoundaryElments = model.getNodeBoundaryElements(n);
+          
+          
+          
+        }
+        
+      }
+
+      
+    }
+    
+    return newInternalElements;
+  }
+  
+  
+  private ArrayList<BemElement> createIntenalElementsFromInternalNodes(BemModel model, BemNode node) {
+    // TODO Auto-generated method stub
+    return null;
+  } 
+
+
 
   /**
    * Returns a list of Inactive internal elements which are adjacent to an eligible node.
