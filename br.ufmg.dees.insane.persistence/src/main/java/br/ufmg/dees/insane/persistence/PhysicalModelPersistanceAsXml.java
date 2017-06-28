@@ -132,7 +132,7 @@ public class PhysicalModelPersistanceAsXml {
    * Reads the xml input file and fills the PhysicalModel and the DataManager.
    * @param file the input xml file
    */
-  public void fillInsaneFromFile(File file) {
+  public void fillInsaneFromFile(String path) {
 
   }
 

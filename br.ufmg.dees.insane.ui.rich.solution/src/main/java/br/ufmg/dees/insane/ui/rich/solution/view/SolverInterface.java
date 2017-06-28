@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.SetPathLoadingSolverFilesCommand;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
+import br.ufmg.dees.insane.persistence.PhysicalModelPersistanceAsXml;
 import br.ufmg.dees.insane.ui.rich.solution.SolverClass;
 
 import java.awt.Color;
@@ -172,14 +173,14 @@ public class SolverInterface extends JFrame {
             ext = s.substring(i + 1).toLowerCase();
           }
           // Comparing the extension
-          if (!ext.equals("xml")) {
+          if (!ext.equals("xml") && !ext.equals("phmd")) {
             s = s + ".xml";
             File file = fileChooser.getSelectedFile();
             // Changing the file in case of no good extensions
             fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
           }
         }
-        if (fileChooser.getSelectedFile() != null) {
+        if (fileChooser.getSelectedFile() != null && !fileChooser.getSelectedFile().getName().endsWith(".phmd")) {
           path = fileChooser.getSelectedFile().getAbsolutePath();
           parentPath = fileChooser.getSelectedFile().getParent();
           name = fileChooser.getSelectedFile().getName();
@@ -190,6 +191,16 @@ public class SolverInterface extends JFrame {
           } catch (Exception e) {
             e.printStackTrace();
           }
+        } else if (fileChooser.getSelectedFile() != null && fileChooser.getSelectedFile().getName().endsWith(".phmd")) {
+          path = fileChooser.getSelectedFile().getAbsolutePath();
+          parentPath = fileChooser.getSelectedFile().getParent();
+          name = fileChooser.getSelectedFile().getName();
+          saveToPathTextField.setText(parentPath);
+          loadPathTextField.setText(path);
+          
+          PhysicalModelPersistanceAsXml physicalModelPersistence = new PhysicalModelPersistanceAsXml();
+          physicalModelPersistence.fillInsaneFromFile(path);
+          
         }
         // InsaneInterface.setSolverPath(parentPath);
       }
