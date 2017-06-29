@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<InsanePhysicalModel xmlns="http://www.dees.ufmg.br" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.dees.ufmg.br insane.xsd">
+  <Solution>
+    
+  </Solution>
+  <PhysicalModel>
+    
+    <HalfEdgeDataStructure>
+      <VertexList>
+	<Vertex label="1">
+	  <Coord>0.000E00 0.000E00 0.000E00</Coord>
+	</Vertex>
+	<Vertex label="2">
+	  <Coord>2.000E00 0.000E00 0.000E00</Coord>
+	</Vertex>
+	<Vertex label="3">
+	  <Coord>0.000E00 2.000E00 0.000E00</Coord>
+	</Vertex>
+	<Vertex label="4">
+	  <Coord>2.000E00 2.000E00 0.000E00</Coord>
+	</Vertex>
+	<Vertex label="5">
+	  <Coord>4.000E00 1.000E00 0.000E00</Coord>
+	</Vertex>
+      </VertexList>
+      <EdgeList>
+	<Edge label="1">
+	  <VertexIncidence>1 2</VertexIncidence>
+	  <Shape>Edge</Shape>
+	</Edge>
+	<Edge label="2">
+	  <VertexIncidence>1 3</VertexIncidence>
+	  <Shape>Edge</Shape>
+	</Edge>
+	<Edge label="3">
+	  <VertexIncidence>3 4</VertexIncidence>
+	  <Shape>Edge</Shape>
+	</Edge>
+	<Edge label="4">
+	  <VertexIncidence>4 5</VertexIncidence>
+	  <Shape>Edge</Shape>
+	</Edge>
+	<Edge label="5">
+	  <VertexIncidence>5 2</VertexIncidence>
+	  <Shape>Edge</Shape>
+	</Edge>
+      </EdgeList>
+      <FaceList>
+	<Face label="1">
+	  <EdgeIncidence>1 5 4 3 2</EdgeIncidence>
+	</Face>
+      </FaceList>
+    </HalfEdgeDataStructure>
+    
+    <Attributes>
+      
+      <RestraintList>
+      </RestraintList>
+      
+      <LoadingList>
+      </LoadingList>
+      
+      <ScalarFunctions>
+	<ScalarFunction type="ConstantFunction" label="Function-1.0">
+	  <Amplitude>1.000E00</Amplitude>
+	</ScalarFunction>
+      </ScalarFunctions>
+      
+      <LoadCombinations>
+	<LoadCombination label="LoadCombination1">
+	  <LoadCase loading="Loading 1" inc="true" scalarFunction="Function-1.0"></LoadCase>
+	</LoadCombination>
+      </LoadCombinations>
+      
+      
+    </Attributes>
+    
+  </PhysicalModel>
+  
+</InsanePhysicalModel>
