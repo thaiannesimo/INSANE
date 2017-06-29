@@ -29,8 +29,8 @@ package br.ufmg.dees.insane.ui.rich.solution.view;
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.SetPathLoadingSolverFilesCommand;
 import br.ufmg.dees.insane.commons.view.Interface;
+import br.ufmg.dees.insane.datamodelpersistence.PhysicalModelPersistanceAsXml;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
-import br.ufmg.dees.insane.persistence.PhysicalModelPersistanceAsXml;
 import br.ufmg.dees.insane.ui.rich.solution.SolverClass;
 
 import java.awt.Color;
