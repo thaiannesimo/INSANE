@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.persistence.datamodelpersistence;
 
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.modeldatamanager.MeshfreeDataManager;
 import br.ufmg.dees.insane.model.physicalModel.PhysicalModel;
 import br.ufmg.dees.insane.solution.Solution;
@@ -45,10 +44,19 @@ import br.ufmg.dees.insane.solution.Solution;
  */
 public class DataModel {
   
+  /**
+   * The physical model of this data model.
+   */
   private PhysicalModel physicalModel;
 
+  /**
+   * The solution of this data model.s
+   */
   private Solution solution;
   
+  /**
+   * The data manager associated to this data model.
+   */
   private MeshfreeDataManager dataManager;
   
   /**
@@ -56,6 +64,54 @@ public class DataModel {
    */
   public DataModel() {
     // TODO Auto-generated constructor stub
+  }
+
+  /**
+   * Returns the physical model.
+   * @return the physical model
+   */
+  public PhysicalModel getPhysicalModel() {
+    return physicalModel;
+  }
+
+  /**
+   * Set the physical model.
+   * @param physicalModel the physical model to set
+   */
+  public void setPhysicalModel(PhysicalModel physicalModel) {
+    this.physicalModel = physicalModel;
+  }
+
+  /**
+   * Returns the solution.
+   * @return the solution
+   */
+  public Solution getSolution() {
+    return solution;
+  }
+
+  /**
+   * Set the solution.
+   * @param solution the solution to set
+   */
+  public void setSolution(Solution solution) {
+    this.solution = solution;
+  }
+
+  /**
+   * Returns the data manager.
+   * @return the data manager
+   */
+  public MeshfreeDataManager getDataManager() {
+    return dataManager;
+  }
+
+  /**
+   * Set the data manager.
+   * @param dataManager the data manager to set
+   */
+  public void setDataManager(MeshfreeDataManager dataManager) {
+    this.dataManager = dataManager;
   }
 
 }
