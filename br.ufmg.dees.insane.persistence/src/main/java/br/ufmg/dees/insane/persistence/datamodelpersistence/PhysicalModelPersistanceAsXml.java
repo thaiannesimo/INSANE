@@ -44,7 +44,6 @@ import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.util.io.IConsole;
 
 /**
  * A class for the persistence of a physical model, composed by an half-edge data structure, 

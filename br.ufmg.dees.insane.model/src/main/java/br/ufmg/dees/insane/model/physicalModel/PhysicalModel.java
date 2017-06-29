@@ -45,10 +45,10 @@ public class PhysicalModel {
   private HalfEdgeDataStructure heds;
 
   /**
-   * 
+   * Constructs an empty physical model.
    */
   public PhysicalModel() {
-    // TODO Auto-generated constructor stub
+    
   }
 
   /**
