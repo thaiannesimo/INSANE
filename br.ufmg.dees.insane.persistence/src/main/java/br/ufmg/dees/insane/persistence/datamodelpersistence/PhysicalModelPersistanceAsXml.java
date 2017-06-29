@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.datamodelpersistence;
+package br.ufmg.dees.insane.persistence.datamodelpersistence;
 
 import java.io.File;
 import java.io.FileInputStream;
