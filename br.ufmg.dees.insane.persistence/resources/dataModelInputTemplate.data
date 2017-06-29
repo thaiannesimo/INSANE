@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<InsanePhysicalModel xmlns="http://www.dees.ufmg.br" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.dees.ufmg.br insane.xsd">
+<InsaneDataModel xmlns="http://www.dees.ufmg.br" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.dees.ufmg.br insane.xsd">
   <Solution>
     
   </Solution>
@@ -77,4 +77,4 @@
     
   </PhysicalModel>
   
-</InsanePhysicalModel>
+</InsaneDataModel>
