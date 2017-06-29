@@ -27,17 +27,24 @@
 package br.ufmg.dees.insane.persistence;
 
 import java.io.File;
+import java.io.FileInputStream;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ListIterator;
+
+import javax.xml.namespace.QName;
+import javax.xml.stream.XMLInputFactory;
+import javax.xml.stream.XMLStreamReader;
 
 import org.apache.axiom.om.OMAbstractFactory;
 import org.apache.axiom.om.OMElement;
 import org.apache.axiom.om.OMFactory;
 import org.apache.axiom.om.OMNamespace;
+import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.util.io.IConsole;
 
 /**
  * A class for the persistence of a physical model, composed by an half-edge data structure, 
@@ -87,7 +94,7 @@ public class PhysicalModelPersistanceAsXml {
    * The file name.
    */
   private String name;
-  
+
   /**
    * The file extension.
    */
@@ -134,6 +141,23 @@ public class PhysicalModelPersistanceAsXml {
    */
   public void fillInsaneFromFile(String path) {
 
+    try {
+      OMElement root = readXmlFile(path);
+      String ns = root.getNamespace().getNamespaceURI();
+
+      //Read the <Solution>
+      OMElement solutionElement = root.getFirstChildWithName(new QName(ns, "Solution"));
+      this.fillSolutionFromFile(solutionElement, ns);
+
+      //Read the <PhysicalModel>
+      OMElement physicalModelElement = root.getFirstChildWithName(new QName(ns, "PhysicalModel"));
+      this.fillPhysicalModelFromFile(solutionElement, ns);
+
+    } catch (Exception e) {
+      // TODO: handle exception
+    }
+
+
   }
 
   /**
@@ -160,17 +184,17 @@ public class PhysicalModelPersistanceAsXml {
     DecimalFormatSymbols fsym = new DecimalFormatSymbols();
     fsym.setDecimalSeparator('.');
     fmt.setDecimalFormatSymbols(fsym);
-//    fmt.applyPattern("0.000E00");
-    
+    //    fmt.applyPattern("0.000E00");
+
     //The vertices list
     OMElement elmVerticesList = fac.createOMElement("VerticesList", "http://www.dees.ufmg.br", null);
     ListIterator<Vertex> vertices = this.heds.getVerticesList().listIterator();
     Vertex vertex;
     while (vertices.hasNext()) {
-      
+
       //The vertex
       vertex = vertices.next();
-      
+
       //Creating the element "Vertex"
       OMElement elmVertex = fac.createOMElement("Vertex", "http://www.dees.ufmg.br", null);
       //Label
@@ -183,7 +207,7 @@ public class PhysicalModelPersistanceAsXml {
       elmCoord.addChild(fac.createOMText(" "));
       elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(vertex.getCoords().getZ()))));
       elmVertex.addChild(elmCoord);
-      
+
       elmVerticesList.addChild(elmVertex);
     }
 
@@ -253,5 +277,60 @@ public class PhysicalModelPersistanceAsXml {
     this.extension = extension;
   }
 
+  private OMElement readXmlFile(String filename) throws Exception {
+    // create the parser
+    XMLStreamReader parser;
+    try {
+      // Validates The XML file
+      //      String validationMsg = ValidateSaxStream.validateXml("file:///" + filename);
+      //      if (validationMsg.startsWith("Not validated!")) {
+      //        Exception e = new Exception(validationMsg);
+      //        IConsole.println("Error reading Xml File: method readXmlFile(String filename)");
+      //        IConsole.println("Exception:\n" + e.getMessage());
+      //        IConsole.setShow(true);
+      //        IConsole.getConsole().setVisible(true);
+      //      }
+      parser = XMLInputFactory.newInstance().createXMLStreamReader(new FileInputStream(filename));
+
+      // create the builder
+      StAXOMBuilder builder = new StAXOMBuilder(parser);
+
+      OMElement elem = builder.getDocumentElement();
+
+      return elem;
+    } catch (Exception e) {
+      //      IConsole.println("Error reading Xml File: method readXmlFile(String filename)");
+      //      IConsole.println("Exception:\n" + e.getLocalizedMessage());
+      //      IConsole.setShow(true);
+      //      IConsole.getConsole().setVisible(true);
+      //      throw new Exception(e.getLocalizedMessage());
+      throw new Exception();
+    }
+  }
+
+  private void fillSolutionFromFile(OMElement omElement, String ns) {
+
+  }
+
+  private void fillPhysicalModelFromFile(OMElement omElement, String ns) {
+
+    //Read the <HalfEdgeDataStructure>
+    OMElement hedsElement = omElement.getFirstChildWithName(new QName(ns, "HalfEdgeDataStructure"));
+    this.fillHedsFromFile(hedsElement, ns);
+
+    //Read the <Attributes>
+    OMElement attributesElement = omElement.getFirstChildWithName(new QName(ns, "Attributes"));
+    this.fillAttributesFromFile(attributesElement, ns);
+
+  }
+
+  private void fillHedsFromFile(OMElement omElement, String ns) {
+
+
+  }
+
+  private void fillAttributesFromFile(OMElement omElement, String ns) {
+
+  }
 
 }
