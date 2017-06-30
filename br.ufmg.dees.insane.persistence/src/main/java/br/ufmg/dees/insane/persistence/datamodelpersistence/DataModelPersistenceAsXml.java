@@ -106,7 +106,7 @@ public class DataModelPersistenceAsXml {
 
       //Read the <Solution>
       OMElement solutionElement = root.getFirstChildWithName(new QName(ns, "Solution"));
-      this.fillSolutionFromFile(solutionElement, ns);
+      this.dataModel.setSolution(PersistenceSolution.fillSolution(solutionElement, ns));
 
       //Read the <PhysicalModel>
       OMElement physicalModelElement = root.getFirstChildWithName(new QName(ns, "PhysicalModel"));
