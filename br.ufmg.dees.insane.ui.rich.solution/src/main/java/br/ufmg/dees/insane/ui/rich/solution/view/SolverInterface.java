@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.SetPathLoadingSolverFilesCommand;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
+import br.ufmg.dees.insane.persistence.datamodelpersistence.DataModelPersistenceAsXml;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.PhysicalModelPersistanceAsXml;
 import br.ufmg.dees.insane.ui.rich.solution.SolverClass;
 
@@ -198,8 +199,8 @@ public class SolverInterface extends JFrame {
           saveToPathTextField.setText(parentPath);
           loadPathTextField.setText(path);
           
-          PhysicalModelPersistanceAsXml physicalModelPersistence = new PhysicalModelPersistanceAsXml();
-          physicalModelPersistence.fillInsaneFromFile(path);
+          DataModelPersistenceAsXml dataModelPersistence = new DataModelPersistenceAsXml();
+          dataModelPersistence.fillDataModelFromFile(path);
           
         }
         // InsaneInterface.setSolverPath(parentPath);
