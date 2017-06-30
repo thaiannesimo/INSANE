@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @author Mohammad Malekan, Felicio Barros
  * @since June 2016
  * @see A comparison of stress intensity factors obtained through crack closure integral
- * and other approaches using eXtended EFGM, Muthu et al, Comput Mech (2013) 52:587-605
+ *      and other approaches using eXtended EFGM, Muthu et al, Comput Mech (2013) 52:587-605
  */
 public class StressMethod {
   private Model model;
@@ -119,10 +119,7 @@ public class StressMethod {
     double theta0 = this.thetaCrack;
     for (int i = 0; i < this.listOfCrackTipElements.size(); i++) {
       Element aux = this.listOfCrackTipElements.get(i);
-//        Element aux = this.crackTipElement;
       double[] crackTipNaturalCoords = {crackTipPoint.getX(), crackTipPoint.getY()};
-//      int[] auxGauss = {15, 15};
-//      ((ParametricElement) aux).setIntegrationOrder(auxGauss);
       ListIterator<GFemElement> le = ((ArrayList<GFemElement>) aux.getElementValues("LOCAL_ELEMENTS")).listIterator();
       while (le.hasNext()) {
         Element element = le.next();
@@ -168,16 +165,16 @@ public class StressMethod {
    * @return double KI
    * @throws Exception
    */
-  public double getKI() throws Exception {
+  public double getK1() throws Exception {
     ArrayList<ArrayList<Double>> sigma22 = this.getSigma22();
-    double KItemp = 0;
+    double K1temp = 0;
     for (int i = 0; i < sigma22.size(); i++) {
       double aux = Math.cos(sigma22.get(i).get(2) / 2) * 
           (1 + (Math.sin(sigma22.get(i).get(2) / 2) * Math.sin(3 * sigma22.get(i).get(2) / 2)));
-      KItemp += Math.sqrt(2 * Math.PI * sigma22.get(i).get(1)) * sigma22.get(i).get(0) / aux;
+      K1temp += Math.sqrt(2 * Math.PI * sigma22.get(i).get(1)) * sigma22.get(i).get(0) / aux;
     }
     
-    return KItemp / sigma22.size();
+    return K1temp / sigma22.size();
   }
   
   /**
@@ -187,14 +184,13 @@ public class StressMethod {
    */
   public double getKiPlate() throws Exception {
     ArrayList<ArrayList<Double>> M22 = this.getSigma22();
-    double KItemp = 0;
+    double K1temp = 0;
     for (int i = 0; i < M22.size(); i++) {
-      double aux = Math.cos(M22.get(i).get(2) / 2) * 
-          (1 - (Math.sin(M22.get(i).get(2) / 2) * Math.sin(3 * M22.get(i).get(2) / 2)));
-      KItemp += Math.sqrt(2 * M22.get(i).get(1)) * M22.get(i).get(0) / aux;
+      double aux = Math.cos(M22.get(i).get(2) / 2) * (1 - (Math.sin(M22.get(i).get(2) / 2) * Math.sin(3 * M22.get(i).get(2) / 2)));
+      K1temp += Math.sqrt(2 * M22.get(i).get(1)) * M22.get(i).get(0) / aux;
     }
     
-    return KItemp / M22.size();
+    return K1temp / M22.size();
   }
   
   /**
@@ -202,23 +198,22 @@ public class StressMethod {
    * @return ArrayList<ArrayList<Double>> KI
    * @throws Exception
    */
-  public ArrayList<ArrayList<Double>> getKIarray() throws Exception {
-    ArrayList<ArrayList<Double>> KI = new ArrayList<ArrayList<Double>>();
+  public ArrayList<ArrayList<Double>> getK1array() throws Exception {
+    ArrayList<ArrayList<Double>> K1 = new ArrayList<ArrayList<Double>>();
     ArrayList<ArrayList<Double>> sigma22 = this.getSigma22();
-    double KItemp = 0;
+    double K1temp = 0;
     for (int i = 0; i < sigma22.size(); i++) {
       ArrayList<Double> array = new ArrayList<Double>();
-      double aux = Math.cos(sigma22.get(i).get(2) / 2) * 
-          (1 + (Math.sin(sigma22.get(i).get(2) / 2) * Math.sin(3 * sigma22.get(i).get(2) / 2)));
-      KItemp = Math.sqrt(2 * Math.PI * sigma22.get(i).get(1)) * sigma22.get(i).get(0) / aux;
+      double aux = Math.cos(sigma22.get(i).get(2) / 2) * (1 + (Math.sin(sigma22.get(i).get(2) / 2) * Math.sin(3 * sigma22.get(i).get(2) / 2)));
+      K1temp = Math.sqrt(2 * Math.PI * sigma22.get(i).get(1)) * sigma22.get(i).get(0) / aux;
       //add r
       array.add(sigma22.get(i).get(1));
       //add theta
       array.add(sigma22.get(i).get(2));
-      array.add(KItemp);
-      KI.add(array);
+      array.add(K1temp);
+      K1.add(array);
     }
-    return KI;
+    return K1;
   }
     
   /**
@@ -232,8 +227,6 @@ public class StressMethod {
     for (int i = 0; i < this.listOfCrackTipElements.size(); i++) {
       Element aux = this.listOfCrackTipElements.get(i);
 //        Element aux = this.crackTipElement;
-//      int[] auxGauss = {15, 15};
-//      ((ParametricElement) aux).setIntegrationOrder(auxGauss);
       double[] crackTipNaturalCoords = {crackTipPoint.getX(), crackTipPoint.getY()};
       ListIterator<GFemElement> le = ((ArrayList<GFemElement>) aux.getElementValues("LOCAL_ELEMENTS")).listIterator();
       while (le.hasNext()) {
@@ -280,16 +273,15 @@ public class StressMethod {
    * @return double KII
    * @throws Exception
    */
-  public double getKII() throws Exception {
-    double KIItemp = 0;
+  public double getK2() throws Exception {
+    double K2temp = 0;
     ArrayList<ArrayList<Double>> sigma12 = this.getSigma12();
     for (int i = 0; i < sigma12.size(); i++) {
-      double aux = Math.cos(sigma12.get(i).get(2) / 2) * 
-          (1 - (Math.sin(sigma12.get(i).get(2) / 2) * Math.sin(3 * sigma12.get(i).get(2) / 2))); // for sigma_11
-      KIItemp += Math.sqrt(2 * Math.PI * sigma12.get(i).get(1)) * sigma12.get(i).get(0) / aux;
+      double aux = Math.cos(sigma12.get(i).get(2) / 2) * (1 - (Math.sin(sigma12.get(i).get(2) / 2) * Math.sin(3 * sigma12.get(i).get(2) / 2))); // for sigma_11
+      K2temp += Math.sqrt(2 * Math.PI * sigma12.get(i).get(1)) * sigma12.get(i).get(0) / aux;
     }
     
-    return KIItemp / sigma12.size();
+    return K2temp / sigma12.size();
   }
   
   /**
@@ -298,15 +290,14 @@ public class StressMethod {
    * @throws Exception
    */
   public double getKiiPlate() throws Exception {
-    double KIItemp = 0;
+    double K2temp = 0;
     ArrayList<ArrayList<Double>> M12 = this.getSigma12();
     for (int i = 0; i < M12.size(); i++) {
-      double aux = Math.cos(M12.get(i).get(2) / 2) * 
-          (1 - (Math.sin(M12.get(i).get(2) / 2) * Math.sin(3 * M12.get(i).get(2) / 2)));
-      KIItemp += Math.sqrt(2 * M12.get(i).get(1)) * M12.get(i).get(0) / aux;
+      double aux = Math.cos(M12.get(i).get(2) / 2) * (1 - (Math.sin(M12.get(i).get(2) / 2) * Math.sin(3 * M12.get(i).get(2) / 2)));
+      K2temp += Math.sqrt(2 * M12.get(i).get(1)) * M12.get(i).get(0) / aux;
     }
     
-    return KIItemp / M12.size();
+    return K2temp / M12.size();
   }
   
   /**
@@ -314,23 +305,23 @@ public class StressMethod {
    * @return ArrayList<ArrayList<Double>> KII
    * @throws Exception
    */
-  public ArrayList<ArrayList<Double>> getKIIarray() throws Exception {
-    ArrayList<ArrayList<Double>> KII = new ArrayList<ArrayList<Double>>();
+  public ArrayList<ArrayList<Double>> getK2array() throws Exception {
+    ArrayList<ArrayList<Double>> K2 = new ArrayList<ArrayList<Double>>();
     ArrayList<ArrayList<Double>> sigma12 = this.getSigma12();
-    double KItemp = 0;
+    double K2temp = 0;
     for (int i = 0; i < sigma12.size(); i++) {
       ArrayList<Double> array = new ArrayList<Double>();
       double aux = Math.cos(sigma12.get(i).get(2) / 2) * 
           (1 + (Math.sin(sigma12.get(i).get(2) / 2) * Math.sin(3 * sigma12.get(i).get(2) / 2)));
-      KItemp = Math.sqrt(2 * Math.PI * sigma12.get(i).get(1)) * sigma12.get(i).get(0) / aux;
+      K2temp = Math.sqrt(2 * Math.PI * sigma12.get(i).get(1)) * sigma12.get(i).get(0) / aux;
       //add r
       array.add(sigma12.get(i).get(1));
       //add theta
       array.add(sigma12.get(i).get(2));
-      array.add(KItemp);
-      KII.add(array);
+      array.add(K2temp);
+      K2.add(array);
     }
-    return KII;
+    return K2;
   }
   
   /**
@@ -393,12 +384,12 @@ public class StressMethod {
    * @throws Exception
    */
   public double getKiiiPlate() throws Exception {
-    double KIIItemp = 0;
+    double K3temp = 0;
     ArrayList<ArrayList<Double>> Q1 = this.getQ1();
     for (int i = 0; i < Q1.size(); i++) {
-      KIIItemp += -Math.sqrt(2 * Q1.get(i).get(1)) * Q1.get(i).get(0) / Math.sin(Q1.get(i).get(2) / 2);
+      K3temp += -Math.sqrt(2 * Q1.get(i).get(1)) * Q1.get(i).get(0) / Math.sin(Q1.get(i).get(2) / 2);
     }
-    return KIIItemp / Q1.size();
+    return K3temp / Q1.size();
   }
   
   /**
