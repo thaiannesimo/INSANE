@@ -104,13 +104,11 @@ public class DataModelPersistenceAsXml {
       OMElement root = readXmlFile(path);
       String ns = root.getNamespace().getNamespaceURI();
 
-      //Read the <Solution>
-      OMElement solutionElement = root.getFirstChildWithName(new QName(ns, "Solution"));
-      this.dataModel.setSolution(Persistence.fillSolutionFromFile(solutionElement, ns));
+      //Fill the solution
+      this.dataModel.setSolution(PersistenceMethods.fillSolutionFromFile(root, ns));
 
-      //Read the <PhysicalModel>
-      OMElement physicalModelElement = root.getFirstChildWithName(new QName(ns, "PhysicalModel"));
-      this.dataModel.setPhysicalModel(Persistence.fillPhysicalModelFromFile(solutionElement, ns));
+      //Fill the physical model
+      this.dataModel.setPhysicalModel(PersistenceMethods.fillPhysicalModelFromFile(root, ns));
       
     } catch (Exception e) {
       // TODO: handle exception

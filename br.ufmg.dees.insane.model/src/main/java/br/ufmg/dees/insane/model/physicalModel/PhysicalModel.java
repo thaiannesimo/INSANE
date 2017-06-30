@@ -26,7 +26,12 @@
 
 package br.ufmg.dees.insane.model.physicalModel;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.Values;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
 /**
  * A class representing a generic physical model, composed by 
@@ -43,6 +48,26 @@ public class PhysicalModel {
    * of this physical model.
    */
   private HalfEdgeDataStructure heds;
+  
+  /**
+   * The list of loadings.
+   */
+  private final ArrayList<Values> loadings = new ArrayList<Values>();
+  
+  /**
+   * The list of restraints.
+   */
+  private final  ArrayList<Values> restraints = new ArrayList<Values>();
+  
+  /** 
+   * This Model's loadCombination list. 
+   */
+  private final ArrayList<LoadCombination> loadCombinations = new ArrayList<LoadCombination>();
+
+  /**
+   * This Model's scalarFunction list. 
+   */
+  private final ArrayList<ScalarFunction> scalarFunctions = new ArrayList<ScalarFunction>();
 
   /**
    * Constructs an empty physical model.
@@ -66,6 +91,70 @@ public class PhysicalModel {
    */
   public void setHeds(HalfEdgeDataStructure heds) {
     this.heds = heds;
+  }
+
+  /**
+   * Returns the list of loadings.
+   * @return the loadings
+   */
+  public ArrayList<Values> getLoadings() {
+    return loadings;
+  }
+  
+  /**
+   * Add a loading to the list
+   * @param values the loading to add
+   */
+  public void addLoading(Values values) {
+    this.loadings.add(values);
+  }
+
+  /**
+   * Returns the list of restraints.
+   * @return the restraints
+   */
+  public ArrayList<Values> getRestraints() {
+    return restraints;
+  }
+  
+  /**
+   * Add a set of restraints.
+   * @param values the restraints to add
+   */
+  public void addRestraints(Values values) {
+    this.restraints.add(values);
+  }
+
+  /**
+   * Returns the list of load combinations.
+   * @return the load combinations
+   */
+  public ArrayList<LoadCombination> getLoadCombinations() {
+    return loadCombinations;
+  }
+  
+  /**
+   * Add a load combination to the list.
+   * @param lc a load combination
+   */
+  public void addLoadCombination(LoadCombination lc) {
+    this.loadCombinations.add(lc);
+  }
+
+  /**
+   * Returns the list of scalar functions.
+   * @return the scalar functions
+   */
+  public ArrayList<ScalarFunction> getScalarFunctions() {
+    return scalarFunctions;
+  }
+  
+  /**
+   * Add a scalar function to the list.
+   * @param sf a scalar function
+   */
+  public void addScalarFunction(ScalarFunction sf) {
+    this.scalarFunctions.add(sf);
   }
 
 }
