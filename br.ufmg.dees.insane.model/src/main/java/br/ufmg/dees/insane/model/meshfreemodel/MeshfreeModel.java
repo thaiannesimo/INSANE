@@ -132,25 +132,25 @@ public class MeshfreeModel extends Model {
    * The list of loadings of this meshfree model, as provided 
    * by the input file.
    */
-  private ArrayList<Values> meshfreeLoadings = new ArrayList<Values>();
+  private final ArrayList<Values> meshfreeLoadings = new ArrayList<Values>();
   
   /**
    * The list of restraints of this meshfree model, as provided 
    * by the input file and processed by the data manager.
    */
-  private ArrayList<Values> meshfreeRestraints = new ArrayList<Values>();
+  private final ArrayList<Values> meshfreeRestraints = new ArrayList<Values>();
   
   /**
    * The list of current loads applied to this meshfree model, 
    * as indicated by the loads combination that is being analyzed.
    */
-  private ArrayList<Values> currentMeshfreeLoadings = new ArrayList<Values>();
+  private final ArrayList<Values> currentMeshfreeLoadings = new ArrayList<Values>();
   
   /**
    * The list of current restraints applied to this meshfree model, 
    * as indicated by the restraints combination that is being analyzed.
    */
-  private ArrayList<Values> currentMeshfreeRestraints = new ArrayList<Values>();
+  private final ArrayList<Values> currentMeshfreeRestraints = new ArrayList<Values>();
   
   /**
    * A key for the analysis model definition in the 
@@ -488,13 +488,13 @@ public class MeshfreeModel extends Model {
     return null;
   }
 
-  /**
-   * Set the list of loadings.
-   * @param initialMfreeLoadings the list of loadings to set
-   */
-  public void setMeshfreeLoadings(ArrayList<Values> initialMfreeLoadings) {
-    this.meshfreeLoadings = initialMfreeLoadings;
-  }
+//  /**
+//   * Set the list of loadings.
+//   * @param initialMfreeLoadings the list of loadings to set
+//   */
+//  public void setMeshfreeLoadings(ArrayList<Values> initialMfreeLoadings) {
+//    this.meshfreeLoadings = initialMfreeLoadings;
+//  }
   
   /**
    * Add a set of values to the list of loads of this meshfree model.
@@ -512,13 +512,13 @@ public class MeshfreeModel extends Model {
     return meshfreeRestraints;
   }
 
-  /**
-   * Set the list of restraints.
-   * @param initialMfreeRestraints the list of restraints to set
-   */
-  public void setMeshfreeRestraints(ArrayList<Values> initialMfreeRestraints) {
-    this.meshfreeRestraints = initialMfreeRestraints;
-  }
+//  /**
+//   * Set the list of restraints.
+//   * @param initialMfreeRestraints the list of restraints to set
+//   */
+//  public void setMeshfreeRestraints(ArrayList<Values> initialMfreeRestraints) {
+//    this.meshfreeRestraints = initialMfreeRestraints;
+//  }
   
   /**
    * Add a set of values to the list of restraints of this meshfree model.
@@ -536,13 +536,13 @@ public class MeshfreeModel extends Model {
     return currentMeshfreeLoadings;
   }
 
-  /**
-   * Set the list of current loadings of the model.
-   * @param mfreeLoadings the list of current loadings to set
-   */
-  public void setCurrentMeshfreeLoadings(ArrayList<Values> mfreeLoadings) {
-    this.currentMeshfreeLoadings = mfreeLoadings;
-  }
+//  /**
+//   * Set the list of current loadings of the model.
+//   * @param mfreeLoadings the list of current loadings to set
+//   */
+//  public void setCurrentMeshfreeLoadings(ArrayList<Values> mfreeLoadings) {
+//    this.currentMeshfreeLoadings = mfreeLoadings;
+//  }
   
   /**
    * Add a set of values to the list of current loadings of 
@@ -561,13 +561,13 @@ public class MeshfreeModel extends Model {
     return currentMeshfreeRestraints;
   }
 
-  /**
-   * Set the list of restraints of the model.
-   * @param mfreeRestraints the list of restraints to set
-   */
-  public void setMfreeRestraints(ArrayList<Values> mfreeRestraints) {
-    this.currentMeshfreeRestraints = mfreeRestraints;
-  }
+//  /**
+//   * Set the list of restraints of the model.
+//   * @param mfreeRestraints the list of restraints to set
+//   */
+//  public void setMfreeRestraints(ArrayList<Values> mfreeRestraints) {
+//    this.currentMeshfreeRestraints = mfreeRestraints;
+//  }
   
   /**
    * Add a set of values to the list of current restaints of this 

@@ -1324,7 +1324,8 @@ public class MeshfreeAssembler implements Assembler, Serializable {
     }
 
     //Reset the list of current loadings
-    this.model.setCurrentMeshfreeLoadings(new ArrayList<Values>());
+    this.model.getCurrentMeshfreeLoadings().clear();
+//    this.model.setCurrentMeshfreeLoadings(new ArrayList<Values>());
 
   }
 
