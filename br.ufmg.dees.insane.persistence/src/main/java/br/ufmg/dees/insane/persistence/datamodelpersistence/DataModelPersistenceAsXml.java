@@ -106,11 +106,11 @@ public class DataModelPersistenceAsXml {
 
       //Read the <Solution>
       OMElement solutionElement = root.getFirstChildWithName(new QName(ns, "Solution"));
-      this.dataModel.setSolution(PersistenceSolution.fillSolution(solutionElement, ns));
+      this.dataModel.setSolution(Persistence.fillSolutionFromFile(solutionElement, ns));
 
       //Read the <PhysicalModel>
       OMElement physicalModelElement = root.getFirstChildWithName(new QName(ns, "PhysicalModel"));
-      this.fillPhysicalModelFromFile(solutionElement, ns);
+      this.dataModel.setPhysicalModel(Persistence.fillPhysicalModelFromFile(solutionElement, ns));
       
     } catch (Exception e) {
       // TODO: handle exception

@@ -33,6 +33,7 @@ import javax.xml.namespace.QName;
 import org.apache.axiom.om.OMElement;
 
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.ComputeInteractionIntegral;
+import br.ufmg.dees.insane.model.physicalModel.PhysicalModel;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
@@ -40,40 +41,64 @@ import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.solution.step.ToleranceControl;
 
 /**
- * A class that persists a solution.
+ * A container of static methods for te persistence of 
+ * different objects.
  * @author Lapo Gori
  * @since june 2017
  *
  */
-public class PersistenceSolution {
-  
-  public static Solution fillSolution(OMElement solElement, String ns) throws Exception {
-    
+public class Persistence {
+
+  /**
+   * Fill a solution from the input file.
+   * @param omElement the xml child representing the solution
+   * @param ns the namespace
+   * @return an instance of the class Solution
+   * @throws Exception
+   */
+  public static Solution fillSolutionFromFile(OMElement omElement, String ns) throws Exception {
+
     //The solution
     Solution solution;
-    
+
     ///The step of this solution.
     Step step;
-    
+
     //The iterative strategy of this solution
     IterativeStrategy is;
-    
+
     IterativeStrategy[] isVector;
     ArrayList<IterativeStrategy> isList;
-    
+
     //The tolerance control of this solution.
     ToleranceControl toleranceControl;
-    
+
     ComputeInteractionIntegral interacInteg;
-    
+
     //Initialize the solution
-    if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("SteadyState")) {
+    if ((omElement.getAttributeValue(new QName(null, "class"))).trim().equals("SteadyState")) {
       solution = new SteadyState();
     } else {
       throw new Exception("Invalid Solution Class");
     }
-    
+
     return solution;
+  }
+
+  /**
+   * Fill a physical model from the input file.
+   * @param omElement the xml child representing the solution
+   * @param ns the namespace
+   * @return an instance of the class PhysicalModel
+   */
+  public static PhysicalModel fillPhysicalModelFromFile(OMElement omElement, String ns) {
+    
+    //The physical model
+    PhysicalModel phmod;
+    
+    
+    
+    return null;
   }
 
 }
