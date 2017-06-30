@@ -5,7 +5,7 @@
   </Solution>
   <PhysicalModel>
     
-    <HalfEdgeDataStructure>
+    <GeometricModel>
       <VertexList>
 	<Vertex label="1">
 	  <Coord>0.000E00 0.000E00 0.000E00</Coord>
@@ -50,7 +50,7 @@
 	  <EdgeIncidence>1 5 4 3 2</EdgeIncidence>
 	</Face>
       </FaceList>
-    </HalfEdgeDataStructure>
+    </GeometricModel>
     
     <Attributes>
       
