@@ -525,7 +525,21 @@ public class PersistenceMethods {
                 }
                 //Add a DomainPointValue to the object Values
                 values.addPointValue(new DomainPointValue(pointValue));
+              } //End reading <PointLoad>
+              
+              //Reading a <LineLoad>
+              if (aux.getLocalName().trim().equals("LineLoad")) {
+                //Read the integration order
+                int intOrder = 0;
+                if (!(aux.getAttributeValue(new QName(null, "intOrder")) == null)) {
+                  intOrder = Integer.parseInt(aux.getAttributeValue(new QName(null, "intOrder")));
+                }
+                //Setting the ArrayList for the point loads
+                ArrayList<PointValue> pointValues = new ArrayList<>();
+                //Read the point loads of this line
+                
               }
+              
             }
           } //End of the iterations over the loads of a loadingElement
         }

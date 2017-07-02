@@ -42,6 +42,24 @@ import br.ufmg.dees.insane.util.values.PointValue;
  *
  */
 public abstract class DomainFieldValue extends DomainValue {
+  
+  /**
+   * Default empty constructor.
+   */
+  public DomainFieldValue() {
+    super();
+  }
+  
+  /**
+   * Construct a domain field value and set its value and integration order.
+   * @param value an array list containing the values of this domain field value
+   * @param integrationOrder the integration order
+   */
+  public DomainFieldValue(ArrayList<PointValue> value, int[] integrationOrder) {
+    super();
+    this.value = value;
+    this.integrationOrder = integrationOrder;
+  }
 
   /**
    * A list of point values defining this domain value.

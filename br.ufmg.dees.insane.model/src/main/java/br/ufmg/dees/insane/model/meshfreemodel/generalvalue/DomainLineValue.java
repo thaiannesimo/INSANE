@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.generalvalue;
 
+import java.util.ArrayList;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysismodel.LineValue;
@@ -49,13 +50,22 @@ public class DomainLineValue extends DomainFieldValue {
    * set its integration cell. 
    */
   public DomainLineValue() {
-    
     super();
-    
     //Create a new unidimensional cell
     this.setIntCell(new UnidimensionalIntCell()); 
-    
   }
+
+  /**
+   * Construct a domain line value and set its values and integration order.
+   * @param value the values of this line value
+   * @param integrationOrder the integration order
+   */
+  public DomainLineValue(ArrayList<PointValue> value, int[] integrationOrder) {
+    super(value, integrationOrder);
+    // TODO Auto-generated constructor stub
+  }
+
+
 
   @Override
   public void init() {
