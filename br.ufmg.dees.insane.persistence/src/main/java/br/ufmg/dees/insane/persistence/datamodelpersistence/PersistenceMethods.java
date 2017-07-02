@@ -454,8 +454,8 @@ public class PersistenceMethods {
     //Initialization of the loadings list
     ArrayList<Values> loadingsList;
 
-    //Set an auxiliary OMElement attribute
-    OMElement aux;
+    //Set an auxiliary OMElement attribute for the identification of a loading (Values object)
+    OMElement loading;
 
     //Set an auxiliary String attribute
     String text;
@@ -489,19 +489,19 @@ public class PersistenceMethods {
           Iterator<OMElement> loadsIterator = loadingElement.getChildElements();
           while (loadsIterator.hasNext()) {
 
-            aux = loadsIterator.next();
-            if (!(aux == null)) {
+            loading = loadsIterator.next();
+            if (!(loading == null)) {
               
               //Read a <NodeLoad>
-              if (aux.getLocalName().trim().equals("NodeLoad")) {
+              if (loading.getLocalName().trim().equals("NodeLoad")) {
                 /* TODO How to temporary store this information to fill the model later? */
               }
 
               //Read a <PointLoad>
-              if (aux.getLocalName().trim().equals("PointLoad")) {
+              if (loading.getLocalName().trim().equals("PointLoad")) {
                 pointValue = new PointValue();
                 //Read the coordinates
-                OMElement coords = aux.getFirstChildWithName(new QName(ns, "Point"));
+                OMElement coords = loading.getFirstChildWithName(new QName(ns, "Point"));
                 if (!(coords == null)) {
                   text = coords.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " ");
@@ -511,7 +511,7 @@ public class PersistenceMethods {
                   pointValue.setCoord(new IPoint3d(x, y, z));
                 }
                 //Read the point load
-                OMElement loadValue = aux.getFirstChildWithName(new QName(ns, "Load"));
+                OMElement loadValue = loading.getFirstChildWithName(new QName(ns, "Load"));
                 if (!(loadValue == null)) {
                   text = loadValue.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " ");
@@ -528,16 +528,48 @@ public class PersistenceMethods {
               } //End reading <PointLoad>
               
               //Reading a <LineLoad>
-              if (aux.getLocalName().trim().equals("LineLoad")) {
+              if (loading.getLocalName().trim().equals("LineLoad")) {
                 //Read the integration order
                 int intOrder = 0;
-                if (!(aux.getAttributeValue(new QName(null, "intOrder")) == null)) {
-                  intOrder = Integer.parseInt(aux.getAttributeValue(new QName(null, "intOrder")));
+                if (!(loading.getAttributeValue(new QName(null, "intOrder")) == null)) {
+                  intOrder = Integer.parseInt(loading.getAttributeValue(new QName(null, "intOrder")));
                 }
                 //Setting the ArrayList for the point loads
                 ArrayList<PointValue> pointValues = new ArrayList<>();
                 //Read the point loads of this line
-                
+                Iterator<OMElement> pointValuesIterator = loading.getChildElements();
+                while (pointValuesIterator.hasNext()) {
+                  //Read the <PointLoad>
+                  OMElement aux = pointValuesIterator.next();
+                  if (!(aux == null) && aux.getLocalName().trim().equals("PointLoad")) {
+                    pointValue = new PointValue();
+                    //Read the coordinates
+                    OMElement coords = loading.getFirstChildWithName(new QName(ns, "Point"));
+                    if (!(coords == null)) {
+                      text = coords.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      double x = Double.parseDouble(stk.nextToken());
+                      double y = Double.parseDouble(stk.nextToken());
+                      double z = Double.parseDouble(stk.nextToken());
+                      pointValue.setCoord(new IPoint3d(x, y, z));
+                    }
+                    //Read the point load
+                    OMElement loadValue = loading.getFirstChildWithName(new QName(ns, "Load"));
+                    if (!(loadValue == null)) {
+                      text = loadValue.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      DoublePointValues dpv = new DoublePointValues();
+                      int counter = 0;
+                      while (stk.hasMoreTokens()) {
+                        dpv.addDoublePointValue(counter, Double.parseDouble(stk.nextToken()));
+                        counter++;
+                      }
+                      pointValue.addValue(dpv);
+                    }
+                    //Add the point value to the list
+                    pointValues.add(pointValue);
+                  }
+                }
               }
               
             }
