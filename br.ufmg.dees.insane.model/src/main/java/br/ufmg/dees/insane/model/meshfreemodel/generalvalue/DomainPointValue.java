@@ -48,6 +48,24 @@ public class DomainPointValue extends DomainValue {
    * The degeneration associated to this domain point value.
    */
   private Degeneration dg;
+  
+  /**
+   * Default empty constructor.
+   */
+  public DomainPointValue() {
+    super();
+  }
+
+  /**
+   * Construct a domain point value and set its point value.
+   * @param pointValue a point value
+   */
+  public DomainPointValue(PointValue pointValue) {
+    super();
+    this.pointValue = pointValue;
+  }
+
+
 
   /**
    * Returns the point value of this domain point value.

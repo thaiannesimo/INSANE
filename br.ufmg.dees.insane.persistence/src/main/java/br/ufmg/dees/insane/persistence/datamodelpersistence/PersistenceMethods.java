@@ -46,6 +46,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.CreateHole;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainPointValue;
 import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue;
 import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.Values;
 import br.ufmg.dees.insane.model.physicalModel.PhysicalModel;
@@ -59,6 +60,7 @@ import br.ufmg.dees.insane.util.geometry.L3Curve;
 import br.ufmg.dees.insane.util.geometry.L4Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 import br.ufmg.dees.insane.util.values.PointValue;
 
@@ -76,7 +78,7 @@ public class PersistenceMethods {
    * @param omElement the xml child representing the solution
    * @param ns the namespace
    * @return an instance of the class Solution
-   * @throws Exception
+   * @throws Exception exception
    */
   public static Solution fillSolutionFromFile(OMElement omElement, String ns) throws Exception {
 
@@ -464,27 +466,32 @@ public class PersistenceMethods {
     //Set an auxiliary PointValue
     PointValue pointValue;
 
-    //Read the <LoadingList>
+    //Read the <LoadingList> (List of Values objects)
     OMElement loadingsListElement = omElement.getFirstChildWithName(new QName(ns, "LoadingList"));
 
     if (!(loadingsListElement == null)) {
+      
+      //Initialization of the loading list
+      loadingsList = new ArrayList<>();
+      
       //Iteration over the sets of loadings
       Iterator<OMElement> loadingsIterator = loadingsListElement.getChildElements();
       while (loadingsIterator.hasNext()) {
 
         OMElement loadingElement = loadingsIterator.next();
-        //Read each child <Loading>
+        //Read each child <Loading> (object Values)
         if (!(loadingElement == null) && loadingElement.getLocalName().trim().equals("Loading")) {
 
           //Initialize of a new values object and set its label
           values = new Values();
           values.setLabel(loadingElement.getAttributeValue(new QName(null, "label")));
-          //Read the each value of this set of loadings
+          //Read the each value of this set of loadings (read the elements inside the Values object)
           Iterator<OMElement> loadsIterator = loadingElement.getChildElements();
           while (loadsIterator.hasNext()) {
 
             aux = loadsIterator.next();
             if (!(aux == null)) {
+              
               //Read a <NodeLoad>
               if (aux.getLocalName().trim().equals("NodeLoad")) {
                 /* TODO How to temporary store this information to fill the model later? */
@@ -494,12 +501,35 @@ public class PersistenceMethods {
               if (aux.getLocalName().trim().equals("PointLoad")) {
                 pointValue = new PointValue();
                 //Read the coordinates
-                
+                OMElement coords = aux.getFirstChildWithName(new QName(ns, "Point"));
+                if (!(coords == null)) {
+                  text = coords.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  double x = Double.parseDouble(stk.nextToken());
+                  double y = Double.parseDouble(stk.nextToken());
+                  double z = Double.parseDouble(stk.nextToken());
+                  pointValue.setCoord(new IPoint3d(x, y, z));
+                }
+                //Read the point load
+                OMElement loadValue = aux.getFirstChildWithName(new QName(ns, "Load"));
+                if (!(loadValue == null)) {
+                  text = loadValue.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  DoublePointValues dpv = new DoublePointValues();
+                  int counter = 0;
+                  while (stk.hasMoreTokens()) {
+                    dpv.addDoublePointValue(counter, Double.parseDouble(stk.nextToken()));
+                    counter++;
+                  }
+                  pointValue.addValue(dpv);
+                }
+                //Add a DomainPointValue to the object Values
+                values.addPointValue(new DomainPointValue(pointValue));
               }
             }
-          }//End of the iterations over the loads of a loadingElement
+          } //End of the iterations over the loads of a loadingElement
         }
-      }//End of the iterations over the loadings
+      } //End of the iterations over the loadings
       
     } else {
       loadingsList = null;
