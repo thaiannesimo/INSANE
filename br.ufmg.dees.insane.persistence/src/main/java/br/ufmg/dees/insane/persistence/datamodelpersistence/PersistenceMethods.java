@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.persistence.datamodelpersistence;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -65,6 +64,9 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
+import br.ufmg.dees.insane.util.scalarfunction.HarmonicFunction;
+import br.ufmg.dees.insane.util.scalarfunction.RampFunction;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 import br.ufmg.dees.insane.util.values.PointValue;
 
@@ -158,8 +160,9 @@ public class PersistenceMethods {
    * @param omElement the xml child representing the solution
    * @param ns the namespace
    * @return an instance of the class PhysicalModel
+   * @throws Exception exception
    */
-  public static PhysicalModel fillPhysicalModelFromFile(OMElement omElement, String ns) {
+  public static PhysicalModel fillPhysicalModelFromFile(OMElement omElement, String ns) throws Exception {
 
     /* TODO set possible controls to check if some child is null ? */
 
@@ -1024,13 +1027,114 @@ public class PersistenceMethods {
     } else {
       restraintsList = null;
     }
-
     return restraintsList;
   }
 
-  public static ArrayList<ScalarFunction> fillScalarFunctionsFromFile(OMElement omElement, String ns) {
-    // TODO Auto-generated method stub
-    return null;
+  /**
+   * Return an ArrayList of ScalarFunction objects.
+   * @param omElement the child of the XML input file containing the scalar functions
+   * @param ns the namespace
+   * @return an ArrayList containing the ScalarFunction objects
+   * @throws Exception exception
+   */
+  @SuppressWarnings("unchecked")
+  public static ArrayList<ScalarFunction> fillScalarFunctionsFromFile(OMElement omElement, String ns) throws Exception {
+
+    //Initialization of the scalar functions list
+    ArrayList<ScalarFunction> scalarFunctionsList;
+
+    //Set an auxiliary ScalarFunction attribute for the identification of a scalar function
+    ScalarFunction scalarFunction;
+
+    //Set an auxiliary String attribute
+    String text;
+
+    //Auxiliary OMElement
+    OMElement aux;
+
+    //Read the <ScalarFunctions>
+    OMElement scalarFunctionsListElement = omElement.getFirstChildWithName(new QName(ns, "ScalarFunctions"));
+    if (!(scalarFunctionsListElement == null)) {
+
+      //Initilization of the scalar functions list
+      scalarFunctionsList = new ArrayList<>();
+
+      //Iteration over the scalar functions
+      Iterator<OMElement> scalarFunctionsIterator = scalarFunctionsListElement.getChildElements();
+      while (scalarFunctionsIterator.hasNext()) {
+
+        //Read each scalar function
+        OMElement scalarFunctionElement = scalarFunctionsIterator.next();
+        if (!(scalarFunctionElement == null) && (scalarFunctionElement.getLocalName().trim().equals("ScalarFunction"))) {
+          text = scalarFunctionElement.getAttributeValue(new QName(null, "type")).trim();
+          String label = scalarFunctionElement.getAttributeValue(new QName(null, "label")).trim();
+          if (text.equals("ConstantFunction")) {
+            scalarFunction = new ConstantFunction();
+          } else if (text.equals("RampFunction")) {
+            scalarFunction = new RampFunction();
+          } else if (text.equals("HarmonicFunction")) {
+            scalarFunction = new HarmonicFunction();
+          } else {
+            scalarFunction = null;
+            throw new Exception("Invalid ScalarFunction Element");
+          }
+          scalarFunction.setLabel(label);
+
+          // Read "<Amplitude>"
+          aux = scalarFunctionElement.getFirstChildWithName(new QName(ns, "Amplitude"));
+          if (!(aux == null)) {
+            scalarFunction.setAmplitude(Double.parseDouble(aux.getText().trim()));
+          } // end of Read "<Amplitude>"
+
+          // Read "<PhaseAngle>"
+          aux = scalarFunctionElement.getFirstChildWithName(new QName(ns, "PhaseAngle"));
+          if (!(aux == null)) {
+            scalarFunction.setPhaseAngle(Double.parseDouble(aux.getText().trim()));
+          } // end of Read "<PhaseAngle>"
+
+          // Read "<Period>"
+          aux = scalarFunctionElement.getFirstChildWithName(new QName(ns, "Period"));
+          if (!(aux == null)) {
+            scalarFunction.setPeriod(Double.parseDouble(aux.getText().trim()));
+          } // end of Read "<Period>"
+
+          // Read "<Frequency>"
+          aux = scalarFunctionElement.getFirstChildWithName(new QName(ns, "Frequency"));
+          if (!(aux == null)) {
+            ((HarmonicFunction) scalarFunction).setFrequency(Double.parseDouble(aux.getText().trim()));
+          } // end of Read "<Frequency>"
+
+          // Read "<EndAmplitude>"
+          aux = scalarFunctionElement.getFirstChildWithName(new QName(ns, "EndAmplitude"));
+          if (!(aux == null)) {
+            ((RampFunction) scalarFunction).setEndAmplitude(Double.parseDouble(aux.getText().trim()));
+          } // end of Read "<EndAmplitude>"
+
+          // Read "<Duration>"
+          aux = scalarFunctionElement.getFirstChildWithName(new QName(ns, "Duration"));
+          if (!(aux == null)) {
+            ((RampFunction) scalarFunction).setDuration(Double.parseDouble(aux.getText().trim()));
+          } // end of Read "<Duration>"
+
+          // Read "<FunctionStart>"
+          aux = scalarFunctionElement.getFirstChildWithName(new QName(ns, "FunctionStart"));
+          if (!(aux == null)) {
+            scalarFunction.setStart(Double.parseDouble(aux.getText().trim()));
+          } // end of Read "<FunctionStart>"
+
+          // Read "<FunctionEnd>"
+          aux = scalarFunctionElement.getFirstChildWithName(new QName(ns, "FunctionEnd"));
+          if (!(aux == null)) {
+            scalarFunction.setEnd(Double.parseDouble(aux.getText().trim()));
+          } // end of Read "<FunctionEnd>"
+          //Adding this scalar function to the list
+          scalarFunctionsList.add(scalarFunction);
+        } // end of read each ScalarFunction
+      } // end of while (scalarFunctionsIterator.hasNext())
+    } else {
+      scalarFunctionsList = null;
+    } // end of scalarFunctionsElement
+    return scalarFunctionsList;
   }
 
   public static ArrayList<LoadCombination> fillLoadCombinationsFromFile(OMElement omElement, String ns) {
