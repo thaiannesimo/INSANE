@@ -275,7 +275,7 @@ public class MeshfreeAssemblerTest {
     loadLine1.addValue(pt2L1);
     
     //Attributes
-    loadLine1.setNature(DomainValue.DUAL_VARIABLE);
+    loadLine1.setNature(DomainValue.FIELD_DUAL_VARIABLE);
     int[] loadLineIntOrder = {1, 0, 0};
     loadLine1.setIntegrationOrder(loadLineIntOrder);
     loadLine1.setBaseAnalysisModel(am);
@@ -332,7 +332,7 @@ public class MeshfreeAssemblerTest {
     loadLine2.addValue(pt2L2);
     
     //Attributes
-    loadLine2.setNature(DomainValue.DUAL_VARIABLE);
+    loadLine2.setNature(DomainValue.FIELD_DUAL_VARIABLE);
     loadLine2.setIntegrationOrder(loadLineIntOrder);
     loadLine2.setBaseAnalysisModel(am);
     

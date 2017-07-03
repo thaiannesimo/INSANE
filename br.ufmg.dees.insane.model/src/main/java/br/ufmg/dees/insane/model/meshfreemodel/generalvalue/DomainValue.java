@@ -73,27 +73,27 @@ public abstract class DomainValue {
   /**
    * A key representing a dual variable.
    */
-  public static final String DUAL_VARIABLE = "DUAL_VARIABLE";
+  public static final String FIELD_DUAL_VARIABLE = "FIELD_DUAL_VARIABLE";
   
   /**
    * A key representing a point dual variable.
    */
   public static final String POINT_DUAL_VARIABLE = "POINT_DUAL_VARIABLE";
   
-  /**
-   * A key representing a line dual variable.
-   */
-  public static final String LINE_DUAL_VARIABLE = "LINE_DUAL_VARIABLE";
-  
-  /**
-   * A key representing an area dual variable.
-   */
-  public static final String AREA_DUAL_VARIABLE = "AREA_DUAL_VARIABLE";
-  
-  /**
-   * A key representing a volume dual variable.
-   */
-  public static final String VOLUME_DUAL_VARIABLE = "VOLUME_DUAL_VARIABLE";
+//  /**
+//   * A key representing a line dual variable.
+//   */
+//  public static final String LINE_DUAL_VARIABLE = "LINE_DUAL_VARIABLE";
+//  
+//  /**
+//   * A key representing an area dual variable.
+//   */
+//  public static final String AREA_DUAL_VARIABLE = "AREA_DUAL_VARIABLE";
+//  
+//  /**
+//   * A key representing a volume dual variable.
+//   */
+//  public static final String VOLUME_DUAL_VARIABLE = "VOLUME_DUAL_VARIABLE";
   
   /**
    * A key representing an initial internal variable.

@@ -91,7 +91,7 @@ public class LoadEquivalentNodalValueTest {
 
 
     //Setting the attributes
-    domainValue.setNature(DomainValue.DUAL_VARIABLE);
+    domainValue.setNature(DomainValue.FIELD_DUAL_VARIABLE);
     domainValue.setBaseAnalysisModel(new PlaneStress());
 
     //Setting the constitutive model and the material of the integration cell

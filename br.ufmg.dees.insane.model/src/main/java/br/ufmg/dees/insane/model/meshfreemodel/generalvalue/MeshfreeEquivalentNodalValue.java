@@ -116,7 +116,7 @@ public abstract class MeshfreeEquivalentNodalValue {
    */
   public static MeshfreeEquivalentNodalValue createInstance(String st) {
     
-    if (st.equals(DomainValue.DUAL_VARIABLE)) {
+    if (st.equals(DomainValue.FIELD_DUAL_VARIABLE)) {
       return new FieldLoadEquivalentNodalValue();
     }
     
