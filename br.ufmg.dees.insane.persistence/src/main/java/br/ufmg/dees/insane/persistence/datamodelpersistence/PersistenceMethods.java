@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainLineValue;
 import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainPointValue;
 import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue;
 import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.Values;
-import br.ufmg.dees.insane.model.physicalModel.PhysicalModel;
+import br.ufmg.dees.insane.model.physicalmodel.PhysicalModel;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.util.geometry.Arc;
@@ -634,6 +634,7 @@ public class PersistenceMethods {
               }
             }
           } //End of the iterations over the loads of a loadingElement
+          loadingsList.add(values);
         }
       } //End of the iterations over the loadings
 
