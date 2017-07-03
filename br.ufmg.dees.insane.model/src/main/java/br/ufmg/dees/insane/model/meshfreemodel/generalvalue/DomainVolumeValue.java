@@ -26,14 +26,36 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.generalvalue;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.util.values.PointValue;
 
 /**
+ * A class representing a field value in a volume.
  * @author Lapo Gori
  * @since april 2017
  *
  */
 public class DomainVolumeValue extends DomainFieldValue {
+
+  /**
+   * Default empty constructor.
+   */
+  public DomainVolumeValue() {
+    super();
+  }
+
+  /**
+   * Construct a volume value, set its integration cell, its set of values, and 
+   * its integration order.
+   * @param value the set of values
+   * @param integrationOrder the integration order
+   */
+  public DomainVolumeValue(ArrayList<PointValue> value, int[] integrationOrder) {
+    super(value, integrationOrder);
+    // TODO Set the initialization of the integration cell
+  }
 
   /* (non-Javadoc)
    * @see br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue#init(int)
