@@ -46,6 +46,8 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.CreateHole;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainAreaValue;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainLineValue;
 import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainPointValue;
 import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue;
 import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.Values;
@@ -459,10 +461,10 @@ public class PersistenceMethods {
 
     //Set an auxiliary String attribute
     String text;
-    
+
     //Set and auxiliary DomainValue
     DomainValue value;
-    
+
     //Set an auxiliary PointValue
     PointValue pointValue;
 
@@ -470,10 +472,10 @@ public class PersistenceMethods {
     OMElement loadingsListElement = omElement.getFirstChildWithName(new QName(ns, "LoadingList"));
 
     if (!(loadingsListElement == null)) {
-      
+
       //Initialization of the loading list
       loadingsList = new ArrayList<>();
-      
+
       //Iteration over the sets of loadings
       Iterator<OMElement> loadingsIterator = loadingsListElement.getChildElements();
       while (loadingsIterator.hasNext()) {
@@ -491,7 +493,7 @@ public class PersistenceMethods {
 
             loading = loadsIterator.next();
             if (!(loading == null)) {
-              
+
               //Read a <NodeLoad>
               if (loading.getLocalName().trim().equals("NodeLoad")) {
                 /* TODO How to temporary store this information to fill the model later? */
@@ -524,15 +526,17 @@ public class PersistenceMethods {
                   pointValue.addValue(dpv);
                 }
                 //Add a DomainPointValue to the object Values
-                values.addPointValue(new DomainPointValue(pointValue));
+                DomainPointValue domainPointValue = new DomainPointValue(pointValue);
+                domainPointValue.setNature(DomainValue.POINT_DUAL_VARIABLE);
+                values.addPointValue(domainPointValue);
               } //End reading <PointLoad>
-              
+
               //Reading a <LineLoad>
               if (loading.getLocalName().trim().equals("LineLoad")) {
                 //Read the integration order
-                int intOrder = 0;
+                int[] intOrder = {0, 0, 0};
                 if (!(loading.getAttributeValue(new QName(null, "intOrder")) == null)) {
-                  intOrder = Integer.parseInt(loading.getAttributeValue(new QName(null, "intOrder")));
+                  intOrder[0] = Integer.parseInt(loading.getAttributeValue(new QName(null, "intOrder")));
                 }
                 //Setting the ArrayList for the point loads
                 ArrayList<PointValue> pointValues = new ArrayList<>();
@@ -570,13 +574,69 @@ public class PersistenceMethods {
                     pointValues.add(pointValue);
                   }
                 }
+                //Setting the DomainLineValue
+                DomainLineValue domainLineValue = new DomainLineValue(pointValues, intOrder);
+                domainLineValue.setNature(DomainValue.FIELD_DUAL_VARIABLE);
+                values.addLineValue(domainLineValue);
               }
-              
+              if (loading.getLocalName().trim().equals("AreaLoad")) {
+                //Read the integration order
+                int[] intOrder = {0, 0, 0};
+                if (!(loading.getAttributeValue(new QName(null, "intOrder")) == null)) {
+                  text = loading.getAttributeValue(new QName(null, "intOrder")).trim();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  intOrder[0] = Integer.parseInt(stk.nextToken());
+                  intOrder[1] = Integer.parseInt(stk.nextToken());
+                }
+                //Setting the ArrayList for the point loads
+                ArrayList<PointValue> pointValues = new ArrayList<>();
+                //Read the point loads of this area
+                Iterator<OMElement> pointValuesIterator = loading.getChildElements();
+                while (pointValuesIterator.hasNext()) {
+                  //Read the <PointLoad>
+                  OMElement aux = pointValuesIterator.next();
+                  if (!(aux == null) && aux.getLocalName().trim().equals("PointLoad")) {
+                    pointValue = new PointValue();
+                    //Read the coordinates
+                    OMElement coords = loading.getFirstChildWithName(new QName(ns, "Point"));
+                    if (!(coords == null)) {
+                      text = coords.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      double x = Double.parseDouble(stk.nextToken());
+                      double y = Double.parseDouble(stk.nextToken());
+                      double z = Double.parseDouble(stk.nextToken());
+                      pointValue.setCoord(new IPoint3d(x, y, z));
+                    }
+                    //Read the point load
+                    OMElement loadValue = loading.getFirstChildWithName(new QName(ns, "Load"));
+                    if (!(loadValue == null)) {
+                      text = loadValue.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      DoublePointValues dpv = new DoublePointValues();
+                      int counter = 0;
+                      while (stk.hasMoreTokens()) {
+                        dpv.addDoublePointValue(counter, Double.parseDouble(stk.nextToken()));
+                        counter++;
+                      }
+                      pointValue.addValue(dpv);
+                    }
+                    //Add the point value to the list
+                    pointValues.add(pointValue);
+                  }
+                }
+                //Setting the DomainAreaValue
+                DomainAreaValue domainAreaValue = new DomainAreaValue(pointValues, intOrder);
+                domainAreaValue.setNature(DomainValue.FIELD_DUAL_VARIABLE);
+                values.addAreaValue(domainAreaValue);
+              }
+              if (loading.getLocalName().trim().equals("VolumeLoad")) {
+                /* TODO */
+              }
             }
           } //End of the iterations over the loads of a loadingElement
         }
       } //End of the iterations over the loadings
-      
+
     } else {
       loadingsList = null;
     }
