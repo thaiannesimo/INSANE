@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.generalvalue;
 
+import java.util.ArrayList;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysismodel.AreaValue;
@@ -51,13 +52,20 @@ import br.ufmg.dees.insane.util.values.PointValue;
 public class DomainAreaValue extends DomainFieldValue {
 
   /**
-   * Constructor that creates an instance of this class and 
-   * set its integration cell. 
+   * Default empty constructor.
    */
   public DomainAreaValue() {
-    
     super();
-    
+  }
+
+  /**
+   * Construct an area value, set its integration cell, its point 
+   * values, and its integration order.
+   * @param value the point values composing this area value
+   * @param integrationOrder the integration order
+   */
+  public DomainAreaValue(ArrayList<PointValue> value, int[] integrationOrder) {
+    super(value, integrationOrder);
     /*
      * Creation of the integration cell, triangular or quadrilateral depending on the number of 
      * points that define the value.
@@ -87,21 +95,22 @@ public class DomainAreaValue extends DomainFieldValue {
     default:
       break;
     }
-    
   }
+
+
 
   @Override
   public void init() {
-    
+
     //The number of vertices of this area value
     int numberOfVertices = this.getValue().size();
-    
+
     //Setting the incidence of the cell
     ListIterator<PointValue> pointValues = this.getValue().listIterator();
     while (pointValues.hasNext()) {
       this.getIntCell().addVertex(pointValues.next().getCoord());
     }
-    
+
     //Setting the shape function
     switch (numberOfVertices) {
     case 3:
@@ -128,12 +137,12 @@ public class DomainAreaValue extends DomainFieldValue {
     default:
       break;
     }
-    
+
     //Setting the analysis model and the base analysis model
     AreaValue am = new AreaValue();
     am.setBaseAnalysisModel(this.getBaseAnalysisModel());
     this.getIntCell().setAnalysisModel(am);
-    
+
     //Init the integration cell and the degenerations
     this.getIntCell().createDegenerations(this.getIntegrationOrder());
     this.getIntCell().initDegenerations(this.getIntegrationOrder());
@@ -143,8 +152,8 @@ public class DomainAreaValue extends DomainFieldValue {
       degeneration = degenerations.next();
       degeneration.init();
     }
-    
-    
+
+
 
   }
 

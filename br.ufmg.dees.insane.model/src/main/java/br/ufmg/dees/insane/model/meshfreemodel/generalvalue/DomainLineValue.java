@@ -62,44 +62,45 @@ public class DomainLineValue extends DomainFieldValue {
    */
   public DomainLineValue(ArrayList<PointValue> value, int[] integrationOrder) {
     super(value, integrationOrder);
-    // TODO Auto-generated constructor stub
+    //Create a new unidimensional cell
+    this.setIntCell(new UnidimensionalIntCell()); 
   }
 
 
 
   @Override
   public void init() {
-    
+
     //The number of vertices of this line
     int numberOfVertices = this.getValue().size();
-    
+
     //Setting the incidence of the cell
     ListIterator<PointValue> pointValues = this.getValue().listIterator();
     while (pointValues.hasNext()) {
       this.getIntCell().addVertex(pointValues.next().getCoord());
     }
-    
+
     //Setting the shape function
     switch (numberOfVertices) {
-      case 2:
-        this.getIntCell().setShape(new L2());
-        break;
-      case 3:
-        this.getIntCell().setShape(new L3());
-        break;
-      case 4:
-        this.getIntCell().setShape(new L4());
-        break;
-      default:
-        break;
+    case 2:
+      this.getIntCell().setShape(new L2());
+      break;
+    case 3:
+      this.getIntCell().setShape(new L3());
+      break;
+    case 4:
+      this.getIntCell().setShape(new L4());
+      break;
+    default:
+      break;
     }
-    
+
     //Setting the analysis model and the base analysis model
     LineValue am = new LineValue();
     am.setBaseAnalysisModel(this.getBaseAnalysisModel());
     this.getIntCell().setAnalysisModel(am);
-    
-    
+
+
     //Init the integration cell and the degenerations
     this.getIntCell().createDegenerations(this.getIntegrationOrder());
     this.getIntCell().initDegenerations(this.getIntegrationOrder());
@@ -109,7 +110,7 @@ public class DomainLineValue extends DomainFieldValue {
       degeneration = degenerations.next();
       degeneration.init();
     }
-    
+
   }
 
 }
