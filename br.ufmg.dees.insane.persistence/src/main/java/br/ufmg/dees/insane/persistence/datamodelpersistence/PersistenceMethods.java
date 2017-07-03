@@ -61,6 +61,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.L3Curve;
 import br.ufmg.dees.insane.util.geometry.L4Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
+import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
@@ -80,6 +81,7 @@ import br.ufmg.dees.insane.util.values.PointValue;
 public class PersistenceMethods {
 
   public static final String LABEL = "Label";
+  public static final String TYPE = "Type";
 
   public static final String SOLUTION = "Solution";
   public static final String STEADY_STATE = "SteadyState";
@@ -125,6 +127,15 @@ public class PersistenceMethods {
   public static final String AREA_RESTRAINT = "AreaRestraint";
   public static final String VOLUME_RESTRAINT = "VolumeRestraint";
   public static final String NATURE = "Nature";
+
+  public static final String SCALAR_FUNCTIONS = "ScalarFunctions";
+  public static final String SCALAR_FUNCTION = "ScalarFunction";
+  
+  public static final String LOAD_COMBINATIONS = "LoadCombinations";
+  public static final String LOAD_COMBINATION = "LoadCombination";
+  public static final String LOAD_CASE = "LoadCase";
+  public static final String IS_INCREMENTAL = "inc";
+  
 
 
 
@@ -1053,7 +1064,7 @@ public class PersistenceMethods {
     OMElement aux;
 
     //Read the <ScalarFunctions>
-    OMElement scalarFunctionsListElement = omElement.getFirstChildWithName(new QName(ns, "ScalarFunctions"));
+    OMElement scalarFunctionsListElement = omElement.getFirstChildWithName(new QName(ns, PersistenceMethods.SCALAR_FUNCTIONS));
     if (!(scalarFunctionsListElement == null)) {
 
       //Initilization of the scalar functions list
@@ -1065,9 +1076,9 @@ public class PersistenceMethods {
 
         //Read each scalar function
         OMElement scalarFunctionElement = scalarFunctionsIterator.next();
-        if (!(scalarFunctionElement == null) && (scalarFunctionElement.getLocalName().trim().equals("ScalarFunction"))) {
-          text = scalarFunctionElement.getAttributeValue(new QName(null, "type")).trim();
-          String label = scalarFunctionElement.getAttributeValue(new QName(null, "label")).trim();
+        if (!(scalarFunctionElement == null) && (scalarFunctionElement.getLocalName().trim().equals(PersistenceMethods.SCALAR_FUNCTION))) {
+          text = scalarFunctionElement.getAttributeValue(new QName(null, PersistenceMethods.TYPE)).trim();
+          String label = scalarFunctionElement.getAttributeValue(new QName(null, PersistenceMethods.LABEL)).trim();
           if (text.equals("ConstantFunction")) {
             scalarFunction = new ConstantFunction();
           } else if (text.equals("RampFunction")) {
@@ -1137,9 +1148,66 @@ public class PersistenceMethods {
     return scalarFunctionsList;
   }
 
+  /**
+   * Returns an ArrayList containing the load combinations.
+   * @param omElement a child of the XML input file defining the load combinations
+   * @param ns the namespace
+   * @return the ArrayList containing the load combinations
+   */
   public static ArrayList<LoadCombination> fillLoadCombinationsFromFile(OMElement omElement, String ns) {
-    // TODO Auto-generated method stub
-    return null;
+
+    //Initialization of the load combinations list
+    ArrayList<LoadCombination> loadCombinationsList;
+
+    //Set an auxiliary LoadCombination attribute for the identification of a load combination
+    LoadCombination loadCombination;
+    
+    //Set an auxiliary LoadCase attribute
+    LoadCase loadCase;
+
+    //Set an auxiliary String attribute
+    String text;
+
+    //Auxiliary OMElement
+    OMElement aux;
+
+    //Reading the <LoadCombination>
+    OMElement loadCombinationsListElement = omElement.getFirstChildWithName(new QName(ns, PersistenceMethods.LOAD_COMBINATIONS));
+    if (!(loadCombinationsListElement == null)) {
+      //Initialization of the LoadCombination list
+      loadCombinationsList = new ArrayList<>();
+      
+      //Reading each child of the load combinations list
+      Iterator<OMElement> loadCombinationIterator = loadCombinationsListElement.getChildElements();
+      while (loadCombinationIterator.hasNext()) {
+        
+        OMElement loadCombinationElement = loadCombinationIterator.next();
+        // read each LoadCombination
+        if (!(loadCombinationElement == null) && (loadCombinationElement.getLocalName().trim().equals(PersistenceMethods.LOAD_COMBINATION))) {
+          loadCase = null;
+          loadCombination = new LoadCombination();
+          loadCombination.setLabel(loadCombinationElement.getAttributeValue(new QName(null, PersistenceMethods.LABEL)).trim());
+          // read all LoadCases
+          Iterator<OMElement> loadCaseIter = loadCombinationElement.getChildElements();
+          while (loadCaseIter.hasNext()) {
+            // Read each "<LoadCase ...>"
+            aux = loadCaseIter.next();
+            if (!(aux == null) && (aux.getLocalName().trim().equals(PersistenceMethods.LOAD_CASE))) {
+              text = aux.getText().trim();
+              loadCase = new LoadCase();
+              loadCase.setLabel(aux.getAttributeValue(new QName(null, PersistenceMethods.LOADING)).trim());
+              loadCase.setIsIncremental(Boolean.parseBoolean(aux.getAttributeValue(new QName(null, PersistenceMethods.IS_INCREMENTAL)).trim()));
+              loadCase.setScalarFunction(model.getScalarFunction(aux.getAttributeValue(new QName(null, PersistenceMethods.SCALAR_FUNCTION)).trim()));
+              loadCombination.add(loadCase);
+            } // end of Read each "<LoadCase ...>"
+          } // end of while (LoadCaseIter.hasNext()) {
+          loadCombinationsList.add(loadCombination);
+        } // end of each LoadCombination
+      } // end of while (LoadCombinationIter.hasNext()) {
+    } else {
+      loadCombinationsList = null;
+    } // end of LoadCombinationsElement
+    return loadCombinationsList;
   }
 
 
