@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.persistence.datamodelpersistence;
 
 import br.ufmg.dees.insane.model.modeldatamanager.MeshfreeDataManager;
-import br.ufmg.dees.insane.model.physicalModel.PhysicalModel;
+import br.ufmg.dees.insane.model.physicalmodel.PhysicalModel;
 import br.ufmg.dees.insane.solution.Solution;
 
 /**
@@ -60,10 +60,9 @@ public class DataModel {
   private MeshfreeDataManager dataManager;
   
   /**
-   * 
+   * Default empty constructor.
    */
   public DataModel() {
-    // TODO Auto-generated constructor stub
   }
 
   /**
