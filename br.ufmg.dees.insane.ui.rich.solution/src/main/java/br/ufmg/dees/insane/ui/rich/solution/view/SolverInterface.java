@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.SetPathLoadingSolverFilesCommand;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
+import br.ufmg.dees.insane.persistence.datamodelpersistence.DataModelPersistenceAsXml;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DataModelPersistenceAsXmlTest;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.PhysicalModelPersistanceAsXmlTest;
 import br.ufmg.dees.insane.ui.rich.solution.SolverClass;
@@ -181,7 +182,7 @@ public class SolverInterface extends JFrame {
             fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
           }
         }
-        if (fileChooser.getSelectedFile() != null && !fileChooser.getSelectedFile().getName().endsWith(".phmd")) {
+        if (fileChooser.getSelectedFile() != null && !fileChooser.getSelectedFile().getName().endsWith(".dtm")) {
           path = fileChooser.getSelectedFile().getAbsolutePath();
           parentPath = fileChooser.getSelectedFile().getParent();
           name = fileChooser.getSelectedFile().getName();
@@ -192,14 +193,14 @@ public class SolverInterface extends JFrame {
           } catch (Exception e) {
             e.printStackTrace();
           }
-        } else if (fileChooser.getSelectedFile() != null && fileChooser.getSelectedFile().getName().endsWith(".phmd")) {
+        } else if (fileChooser.getSelectedFile() != null && fileChooser.getSelectedFile().getName().endsWith(".dtm")) {
           path = fileChooser.getSelectedFile().getAbsolutePath();
           parentPath = fileChooser.getSelectedFile().getParent();
           name = fileChooser.getSelectedFile().getName();
           saveToPathTextField.setText(parentPath);
           loadPathTextField.setText(path);
           
-          DataModelPersistenceAsXmlTest dataModelPersistence = new DataModelPersistenceAsXmlTest();
+          DataModelPersistenceAsXml dataModelPersistence = new DataModelPersistenceAsXml();
           dataModelPersistence.fillDataModelFromFile(path);
           
         }
