@@ -62,7 +62,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
  * @since june 2017
  *
  */
-public class PhysicalModelPersistanceAsXml {
+public class PhysicalModelPersistanceAsXmlTest {
 
   /** 
    * Creating the axiom factory. 
@@ -102,7 +102,7 @@ public class PhysicalModelPersistanceAsXml {
   /**
    * Default empty constructor.
    */
-  public PhysicalModelPersistanceAsXml() {
+  public PhysicalModelPersistanceAsXmlTest() {
   }
 
   /**
@@ -111,7 +111,7 @@ public class PhysicalModelPersistanceAsXml {
    * @param heds the half-edge data structure
    * @param path the file path
    */
-  public PhysicalModelPersistanceAsXml(HalfEdgeDataStructure heds, String path) {
+  public PhysicalModelPersistanceAsXmlTest(HalfEdgeDataStructure heds, String path) {
     super();
     this.heds = heds;
     this.path = path;

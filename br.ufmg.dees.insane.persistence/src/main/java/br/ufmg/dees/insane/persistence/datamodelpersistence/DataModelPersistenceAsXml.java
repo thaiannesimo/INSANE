@@ -26,19 +26,36 @@
 
 package br.ufmg.dees.insane.persistence.datamodelpersistence;
 
-import java.io.FileInputStream;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.ListIterator;
+import java.util.StringTokenizer;
 
 import javax.xml.namespace.QName;
-import javax.xml.stream.XMLInputFactory;
-import javax.xml.stream.XMLStreamReader;
 
 import org.apache.axiom.om.OMElement;
-import org.apache.axiom.om.OMFactory;
-import org.apache.axiom.om.OMNamespace;
-import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 
-import br.ufmg.dees.insane.persistence.ValidateSaxStream;
-import br.ufmg.dees.insane.util.io.IConsole;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructFace;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.CreateHole;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.Values;
+import br.ufmg.dees.insane.model.physicalmodel.PhysicalModel;
+import br.ufmg.dees.insane.util.geometry.Arc;
+import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.L3Curve;
+import br.ufmg.dees.insane.util.geometry.L4Curve;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
 /**
  * A class for the persistence of a data model, composed by a physical model, 
@@ -46,41 +63,11 @@ import br.ufmg.dees.insane.util.io.IConsole;
  * the physical model.
  * 
  * @author Lapo Gori
- * @since june 2017
+ * @since july 2017
  *
  */
-public class DataModelPersistenceAsXml {
-  
-  /** 
-   * Creating the axiom factory. 
-   */
-  private static OMFactory fac;
+public class DataModelPersistenceAsXml extends Persistence {
 
-  /**
-   * Creating a name space.
-   */
-  private static OMNamespace omNs;
-
-  /**
-   * Creating the root element "InsanePhysicalModel".
-   */
-  private static OMElement root;
-  
-  /**
-   * The file path.
-   */
-  private String path;
-
-  /**
-   * The file name.
-   */
-  private String name;
-
-  /**
-   * The file extension.
-   */
-  private String extension = ".dtm";
-  
   /**
    * A data model.
    */
@@ -90,7 +77,6 @@ public class DataModelPersistenceAsXml {
    * Default empty constructor.
    */
   public DataModelPersistenceAsXml() {
-    // TODO Auto-generated constructor stub
   }
   
   /**
@@ -105,15 +91,339 @@ public class DataModelPersistenceAsXml {
       String ns = root.getNamespace().getNamespaceURI();
 
       //Fill the solution
-      this.dataModel.setSolution(PersistenceMethods.fillSolutionFromFile(root, ns));
+      this.dataModel.setSolution(this.fillSolutionFromFile(root, ns));
 
       //Fill the physical model
-      this.dataModel.setPhysicalModel(PersistenceMethods.fillPhysicalModelFromFile(root, ns));
+      this.dataModel.setPhysicalModel(this.fillPhysicalModelFromFile(root, ns));
       
     } catch (Exception e) {
       // TODO: handle exception
     }
     
+  }
+  
+  /**
+   * Fill a physical model from the input file.
+   * @param omElement the xml child representing the solution
+   * @param ns the namespace
+   * @return an instance of the class PhysicalModel
+   * @throws Exception exception
+   */
+  public PhysicalModel fillPhysicalModelFromFile(OMElement omElement, String ns) throws Exception {
+
+    //Read the <PhysicalModel>
+    OMElement physicalModelElement = omElement.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.PHYSICAL_MODEL));
+
+    //The physical model
+    PhysicalModel phmod = new PhysicalModel();
+
+    //Fill the geometric model
+    phmod.setHeds(this.fillGeometricModelFromFile(physicalModelElement, ns));
+
+    //Fill the attributes
+    OMElement attributesElement = physicalModelElement.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.ATTRIBUTES));
+
+    //Fill the loadings
+    ArrayList<Values> loadings = this.fillLoadingsFromFile(attributesElement, ns);
+    ListIterator<Values> loadValues = loadings.listIterator();
+    while (loadValues.hasNext()) {
+      phmod.addLoading(loadValues.next());
+    }
+
+    //Fill the restraints
+    ArrayList<Values> restraints = this.fillRestraintsFromFile(attributesElement, ns);
+    ListIterator<Values> rValues = restraints.listIterator();
+    while (rValues.hasNext()) {
+      phmod.addRestraints(rValues.next());
+    }
+
+    //Fill the scalar functions
+    ArrayList<ScalarFunction> scalarFunctionsList = this.fillScalarFunctionsFromFile(attributesElement, ns);
+    ListIterator<ScalarFunction> scalarFunctions = scalarFunctionsList.listIterator();
+    while (scalarFunctions.hasNext()) {
+      phmod.addScalarFunction(scalarFunctions.next());
+    }
+
+    //Fill the load combinations
+    ArrayList<LoadCombination> loadCombinationsList = this.fillLoadCombinationsFromFile(attributesElement, ns);
+    ListIterator<LoadCombination> loadCombinations = loadCombinationsList.listIterator();
+    while (loadCombinations.hasNext()) {
+      phmod.addLoadCombination(loadCombinations.next());
+    }
+    
+    return phmod;
+  }
+  
+  /**
+   * Fills a geometric model from the input file.
+   * @param omElement the xml child representing the geometric model
+   * @param ns the namespace
+   * @return an instance of the class HalfEdgeDataStructure
+   */
+  /* TODO to be reviewed */
+  @SuppressWarnings("unchecked")
+  public HalfEdgeDataStructure fillGeometricModelFromFile(OMElement omElement, String ns) {
+
+    HashMap<String, Vertex> verticesMap = new HashMap<String, Vertex>();
+    HashMap<String, Edge> edgesMap = new HashMap<String, Edge>();
+
+    //Initialization of the half-edge data structure
+    HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
+
+    //Read the <GeometricModel>
+    OMElement geomModelElement = omElement.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.GEOMETRIC_MODEL));
+
+    //Fills the vertices list
+    OMElement verticesListElement = geomModelElement.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.VERTEX_LIST));
+    LinkedList<Vertex> vertices = new LinkedList<>();
+
+    String text;
+    IPoint3d coord;
+    OMElement aux;
+
+    if (!(verticesListElement == null)) {
+      Iterator<Vertex> verticesListIter = verticesListElement.getChildElements();
+      while (verticesListIter.hasNext()) {
+        OMElement isVertex = (OMElement) verticesListIter.next();
+        // read each vertex
+        if (!(isVertex == null) && (isVertex.getLocalName().trim().equals(PersistenceMethodsTest.VERTEX))) {
+          Vertex vertex = new Vertex();
+          vertex.setId((isVertex.getAttributeValue(new QName(null, PersistenceMethodsTest.LABEL))).trim());
+          // Read "<Coord>"
+          aux = isVertex.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.COORDINATES));
+          if (!(aux == null)) {
+            text = aux.getText().trim();
+            coord = new IPoint3d();
+            StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+            coord.setX(Double.parseDouble(stk.nextToken()));
+            coord.setY(Double.parseDouble(stk.nextToken()));
+            if (stk.hasMoreTokens()) {
+              coord.setZ(Double.parseDouble(stk.nextToken()));
+            }
+            vertex.setCoords(coord);
+            vertices.add(vertex);
+            verticesMap.put(vertex.getId(), vertex);
+          } // end of Read "<Coord>"
+        }
+      } // end of read each vertex.
+    } // end of read vertex list.
+
+
+    //Fills the edges list
+    OMElement edgeListElement = geomModelElement.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.EDGE_LIST));
+
+    ConstructEdge opMe = new ConstructEdge(heds);
+    OMElement aux2;
+
+    // Read <EdgesList>
+    if (!(edgeListElement == null)) {
+      Iterator<Edge> edgeListIter = edgeListElement.getChildElements();
+      while (edgeListIter.hasNext()) {
+        OMElement isEdge = (OMElement) edgeListIter.next();
+        // read each edge
+        if (!(isEdge == null) && (isEdge.getLocalName().trim().equals(PersistenceMethodsTest.EDGE))) {
+          String label = (isEdge.getAttributeValue(new QName(null, "label"))).trim();
+          // Each edge has "Incidence"
+          // Read "<Incidence>"
+          aux = isEdge.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.VERTEX_INCIDENCE));
+          aux2 = isEdge.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.SHAPE));
+          if (!(aux == null)) {
+            text = aux.getText().trim();
+            String shape = aux2.getText().trim();
+            StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+
+            if (shape.equals(PersistenceMethodsTest.EDGE)) {
+
+              Vertex start = verticesMap.get(stk.nextToken());
+              Vertex end = verticesMap.get(stk.nextToken());
+
+              opMe.addEdge(start, end, label);
+              edgesMap.put(label, opMe.getEdge());
+
+            } else if (shape.equals(PersistenceMethodsTest.CIRCLE)) {
+
+              Vertex start = verticesMap.get(stk.nextToken());
+              Vertex end = verticesMap.get(stk.nextToken());
+              Vertex center = verticesMap.get(stk.nextToken());
+              center.setCtrlVertex(true);
+
+              Circle circle = new Circle(center.getCoords(), start.getCoords());
+              opMe.addEdge(start, end, center, circle, label);
+
+              edgesMap.put(label, opMe.getEdge());
+
+            } else if (shape.equals(PersistenceMethodsTest.ARC)) {
+
+              Vertex start = verticesMap.get(stk.nextToken());
+              Vertex end = verticesMap.get(stk.nextToken());
+              Vertex center = verticesMap.get(stk.nextToken());
+              IPoint3d iP3D = new IPoint3d(center.getCoords().getX() + 15.0, center.getCoords().getY(), center.getCoords().getZ());
+              center.setCtrlVertex(true);
+
+              Arc arc = new Arc(center.getCoords(), start.getCoords(), end.getCoords(), iP3D);
+              opMe.addEdge(start, end, center, arc, label);
+              edgesMap.put(label, opMe.getEdge());
+
+            } else if (shape.equals(PersistenceMethodsTest.L3_CURVE)) {
+
+              Vertex start = verticesMap.get(stk.nextToken());
+              Vertex end = verticesMap.get(stk.nextToken());
+              Vertex ctrl = verticesMap.get(stk.nextToken());
+              ctrl.setCtrlVertex(true);
+
+              L3Curve l3curve = new L3Curve(start.getCoords(), ctrl.getCoords(), end.getCoords());
+              opMe.addEdge(start, end, ctrl, l3curve, label);
+              edgesMap.put(label, opMe.getEdge());
+
+            } else if (shape.equals(PersistenceMethodsTest.QUADRATIC_CURVE)) {
+
+              Vertex start = verticesMap.get(stk.nextToken());
+              Vertex end = verticesMap.get(stk.nextToken());
+              Vertex ctrl = verticesMap.get(stk.nextToken());
+              ctrl.setCtrlVertex(true);
+
+              QuadraticCurve qcurve = new QuadraticCurve(start.getCoords(), ctrl.getCoords(), end.getCoords());
+              opMe.addEdge(start, end, ctrl, null, qcurve, label);
+              edgesMap.put(label, opMe.getEdge());
+
+            } else if (shape.equals(PersistenceMethodsTest.L4_CURVE)) {
+
+              Vertex start = verticesMap.get(stk.nextToken());
+              Vertex end = verticesMap.get(stk.nextToken());
+              Vertex ctrl1 = verticesMap.get(stk.nextToken());
+              Vertex ctrl2 = verticesMap.get(stk.nextToken());
+              ctrl1.setCtrlVertex(true);
+              ctrl2.setCtrlVertex(true);
+
+              L4Curve l4curve = new L4Curve(start.getCoords(), ctrl1.getCoords(), ctrl2.getCoords(), end.getCoords());
+              opMe.addEdge(start, end, ctrl1, ctrl2, l4curve, label);
+              edgesMap.put(label, opMe.getEdge());
+
+            } else if (shape.equals(PersistenceMethodsTest.CUBIC_CURVE)) {
+
+              Vertex start = verticesMap.get(stk.nextToken());
+              Vertex end = verticesMap.get(stk.nextToken());
+              Vertex ctrl1 = verticesMap.get(stk.nextToken());
+              Vertex ctrl2 = verticesMap.get(stk.nextToken());
+              ctrl1.setCtrlVertex(true);
+              ctrl2.setCtrlVertex(true);
+
+              CubicCurve cubiccurve = new CubicCurve(start.getCoords(), ctrl1.getCoords(), ctrl2.getCoords(), end.getCoords());
+              opMe.addEdge(start, end, ctrl1, ctrl2, cubiccurve, label);
+              edgesMap.put(label, opMe.getEdge());
+
+            }
+          } // end of Read "<Incidence>"
+        }
+      } // end of read each edge
+    } // end of read edges list.
+
+
+    //Fills the faces list
+    OMElement faceListElement = geomModelElement.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.FACE_LIST));
+
+    ConstructFace opMf = new ConstructFace(heds);
+    OMElement xmlElement;
+    OMElement xmlElementHole;
+
+    if (!(faceListElement == null)) {
+      Iterator<Face> faceListIter = faceListElement.getChildElements();
+      while (faceListIter.hasNext()) {
+        OMElement isFace = (OMElement) faceListIter.next();
+        // read each face
+        if (!(isFace == null) && (isFace.getLocalName().trim().equals(PersistenceMethodsTest.FACE))) {
+          // Face face = new Face();
+          // face.setId((isFace.getAttributeValue(new QName(null,
+          // "label"))).trim());
+
+          // Each face has "Incidence"
+          // Read "<Incidence>"
+          xmlElement = isFace.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.EDGE_INCIDENCE));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+            ArrayList<Edge> edgesList = new ArrayList<Edge>();
+
+            // If it a circular face
+            int i = stk.countTokens();
+            if (i == 1) {
+              String auxEdgeString = stk.nextToken();
+              Edge edge = edgesMap.get(auxEdgeString);
+              edgesList.add(edge);
+              // Adds the original face to the HEDS.
+              opMf.addCircularFace(edge);
+
+            } else {
+
+              int j = 0;
+
+              while (j < i) {
+                String auxEdgeString = stk.nextToken();
+                Edge edge = edgesMap.get(auxEdgeString);
+                edgesList.add(edge);
+                j++;
+              }
+
+              // Adds the original face to the HEDS.
+              LinkedList<HalfEdge> hEdgesOriginalFaceList = heds.getHalfEdgesToFace(edgesList);
+              opMf.addFace(hEdgesOriginalFaceList);
+            }
+            // end of Read "<Incidence>"
+
+            // Read "<Hole>"
+            Iterator<Edge> holeChildren = isFace.getChildrenWithName(new QName(ns, PersistenceMethodsTest.HOLE));
+
+            while (holeChildren.hasNext()) {
+              xmlElementHole = (OMElement) holeChildren.next();
+
+              if (!(xmlElementHole == null)) {
+
+                text = xmlElementHole.getText().trim();
+                StringTokenizer ltk = new StringTokenizer(text, " \t\n\r");
+                int hIncidenceLenght = ltk.countTokens();
+                ArrayList<Edge> holeEdgeList = new ArrayList<Edge>();
+                Face originalFace = heds.getFacesList().getLast();
+
+                // If it's not a circular hole
+                if (hIncidenceLenght != 1) {
+                  int m = 0;
+                  while (m < hIncidenceLenght) {
+                    String auxEdgeString = ltk.nextToken();
+                    Edge edge = edgesMap.get(auxEdgeString);
+                    holeEdgeList.add(edge);
+                    m++;
+                  }
+
+                  LinkedList<HalfEdge> holeHEdgesList = heds.getHalfEdgesToFace(holeEdgeList);
+
+                  // Adds the face of the hole to the HEDS
+                  opMf.addFace(holeHEdgesList);
+                  Face faceHole = heds.getFacesList().getLast();
+
+                  // Kills the internal face and creates the hole on the
+                  // original face
+                  CreateHole opKfme = new CreateHole(heds);
+                  opKfme.makeHole(originalFace, faceHole);
+
+                } else {
+
+                  String auxEdgeString = ltk.nextToken();
+                  Edge edge = edgesMap.get(auxEdgeString);
+
+                  // Kills the internal face and creates the hole on the
+                  // original face
+                  CreateHole opKfme = new CreateHole(heds);
+                  opKfme.makeCircularHole(originalFace, edge);
+
+                }
+              }
+            } // end of read each hole.
+          }
+        }
+      } // end read each face.
+    } // end of read faces list.
+
+    return heds;
   }
 
   /**
@@ -131,42 +441,5 @@ public class DataModelPersistenceAsXml {
   public void setDataModel(DataModel dataModel) {
     this.dataModel = dataModel;
   }
-  
-  /**
-   * Reads the root element from a xml file.
-   * @param filename The File Name that will be read
-   * @return The xml file root element - an Axiom OMElement object
-   * @throws Exception An Exception can be thrown
-   */
-  public OMElement readXmlFile(String filename) throws Exception {
-    // create the parser
-    XMLStreamReader parser;
-    try {
-      // Validates The XML file
-      String validationMsg = ValidateSaxStream.validateXmlDataModel("file:///" + filename);
-      if (validationMsg.startsWith("Not validated!")) {
-        Exception e = new Exception(validationMsg);
-        IConsole.println("Error reading Xml File: method readXmlFile(String filename)");
-        IConsole.println("Exception:\n" + e.getMessage());
-        IConsole.setShow(true);
-        IConsole.getConsole().setVisible(true);
-      }
-      parser = XMLInputFactory.newInstance().createXMLStreamReader(new FileInputStream(filename));
-
-      // create the builder
-      StAXOMBuilder builder = new StAXOMBuilder(parser);
-
-      // create the document element to send to the webservice (read from
-      // the file)!
-      OMElement elem = builder.getDocumentElement();
-      return elem;
-    } catch (Exception e) {
-      IConsole.println("Error reading Xml File: method readXmlFile(String filename)");
-      IConsole.println("Exception:\n" + e.getLocalizedMessage());
-      IConsole.setShow(true);
-      IConsole.getConsole().setVisible(true);
-      throw new Exception(e.getLocalizedMessage());
-    }
-  } // end of readXmlFile
 
 }

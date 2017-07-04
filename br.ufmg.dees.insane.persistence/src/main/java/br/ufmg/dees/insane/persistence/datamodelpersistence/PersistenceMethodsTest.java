@@ -78,7 +78,7 @@ import br.ufmg.dees.insane.util.values.PointValue;
  * @since june 2017
  *
  */
-public class PersistenceMethods {
+public class PersistenceMethodsTest {
 
   public static final String LABEL = "Label";
   public static final String TYPE = "Type";
@@ -151,13 +151,13 @@ public class PersistenceMethods {
   public static Solution fillSolutionFromFile(OMElement omElement, String ns) throws Exception {
 
     //Read the <Solution>
-    OMElement solutionElement = omElement.getFirstChildWithName(new QName(ns, PersistenceMethods.SOLUTION));
+    OMElement solutionElement = omElement.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.SOLUTION));
 
     //The solution
     Solution solution;
 
     //Initialize the solution
-    if ((solutionElement.getAttributeValue(new QName(null, "class"))).trim().equals(PersistenceMethods.STEADY_STATE)) {
+    if ((solutionElement.getAttributeValue(new QName(null, "class"))).trim().equals(PersistenceMethodsTest.STEADY_STATE)) {
       solution = new SteadyState();
     } else {
       throw new Exception("Invalid Solution Class");
@@ -178,40 +178,40 @@ public class PersistenceMethods {
     /* TODO set possible controls to check if some child is null ? */
 
     //Read the <PhysicalModel>
-    OMElement physicalModelElement = omElement.getFirstChildWithName(new QName(ns, PersistenceMethods.PHYSICAL_MODEL));
+    OMElement physicalModelElement = omElement.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.PHYSICAL_MODEL));
 
     //The physical model
     PhysicalModel phmod = new PhysicalModel();
 
     //Fill the geometric model
-    phmod.setHeds(PersistenceMethods.fillGeometricModelFromFile(physicalModelElement, ns));
+    phmod.setHeds(PersistenceMethodsTest.fillGeometricModelFromFile(physicalModelElement, ns));
 
     //Fill the attributes
-    OMElement attributesElement = physicalModelElement.getFirstChildWithName(new QName(ns, PersistenceMethods.ATTRIBUTES));
+    OMElement attributesElement = physicalModelElement.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.ATTRIBUTES));
 
     //Fill the loadings
-    ArrayList<Values> loadings = PersistenceMethods.fillLoadingsFromFile(attributesElement, ns);
+    ArrayList<Values> loadings = PersistenceMethodsTest.fillLoadingsFromFile(attributesElement, ns);
     ListIterator<Values> loadValues = loadings.listIterator();
     while (loadValues.hasNext()) {
       phmod.addLoading(loadValues.next());
     }
 
     //Fill the restraints
-    ArrayList<Values> restraints = PersistenceMethods.fillRestraintsFromFile(attributesElement, ns);
+    ArrayList<Values> restraints = PersistenceMethodsTest.fillRestraintsFromFile(attributesElement, ns);
     ListIterator<Values> rValues = restraints.listIterator();
     while (rValues.hasNext()) {
       phmod.addRestraints(rValues.next());
     }
 
     //Fill the scalar functions
-    ArrayList<ScalarFunction> scalarFunctionsList = PersistenceMethods.fillScalarFunctionsFromFile(attributesElement, ns);
+    ArrayList<ScalarFunction> scalarFunctionsList = PersistenceMethodsTest.fillScalarFunctionsFromFile(attributesElement, ns);
     ListIterator<ScalarFunction> scalarFunctions = scalarFunctionsList.listIterator();
     while (scalarFunctions.hasNext()) {
       phmod.addScalarFunction(scalarFunctions.next());
     }
 
     //Fill the load combinations
-    ArrayList<LoadCombination> loadCombinationsList = PersistenceMethods.fillLoadCombinationsFromFile(attributesElement, ns, scalarFunctionsList);
+    ArrayList<LoadCombination> loadCombinationsList = PersistenceMethodsTest.fillLoadCombinationsFromFile(attributesElement, ns, scalarFunctionsList);
     ListIterator<LoadCombination> loadCombinations = loadCombinationsList.listIterator();
     while (loadCombinations.hasNext()) {
       phmod.addLoadCombination(loadCombinations.next());
@@ -238,10 +238,10 @@ public class PersistenceMethods {
     HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
 
     //Read the <GeometricModel>
-    OMElement geomModelElement = omElement.getFirstChildWithName(new QName(ns, PersistenceMethods.GEOMETRIC_MODEL));
+    OMElement geomModelElement = omElement.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.GEOMETRIC_MODEL));
 
     //Fills the vertices list
-    OMElement verticesListElement = geomModelElement.getFirstChildWithName(new QName(ns, PersistenceMethods.VERTEX_LIST));
+    OMElement verticesListElement = geomModelElement.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.VERTEX_LIST));
     LinkedList<Vertex> vertices = new LinkedList<>();
 
     String text;
@@ -253,11 +253,11 @@ public class PersistenceMethods {
       while (verticesListIter.hasNext()) {
         OMElement isVertex = (OMElement) verticesListIter.next();
         // read each vertex
-        if (!(isVertex == null) && (isVertex.getLocalName().trim().equals(PersistenceMethods.VERTEX))) {
+        if (!(isVertex == null) && (isVertex.getLocalName().trim().equals(PersistenceMethodsTest.VERTEX))) {
           Vertex vertex = new Vertex();
-          vertex.setId((isVertex.getAttributeValue(new QName(null, PersistenceMethods.LABEL))).trim());
+          vertex.setId((isVertex.getAttributeValue(new QName(null, PersistenceMethodsTest.LABEL))).trim());
           // Read "<Coord>"
-          aux = isVertex.getFirstChildWithName(new QName(ns, PersistenceMethods.COORDINATES));
+          aux = isVertex.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.COORDINATES));
           if (!(aux == null)) {
             text = aux.getText().trim();
             coord = new IPoint3d();
@@ -277,7 +277,7 @@ public class PersistenceMethods {
 
 
     //Fills the edges list
-    OMElement edgeListElement = geomModelElement.getFirstChildWithName(new QName(ns, PersistenceMethods.EDGE_LIST));
+    OMElement edgeListElement = geomModelElement.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.EDGE_LIST));
 
     ConstructEdge opMe = new ConstructEdge(heds);
     OMElement aux2;
@@ -288,18 +288,18 @@ public class PersistenceMethods {
       while (edgeListIter.hasNext()) {
         OMElement isEdge = (OMElement) edgeListIter.next();
         // read each edge
-        if (!(isEdge == null) && (isEdge.getLocalName().trim().equals(PersistenceMethods.EDGE))) {
+        if (!(isEdge == null) && (isEdge.getLocalName().trim().equals(PersistenceMethodsTest.EDGE))) {
           String label = (isEdge.getAttributeValue(new QName(null, "label"))).trim();
           // Each edge has "Incidence"
           // Read "<Incidence>"
-          aux = isEdge.getFirstChildWithName(new QName(ns, PersistenceMethods.VERTEX_INCIDENCE));
-          aux2 = isEdge.getFirstChildWithName(new QName(ns, PersistenceMethods.SHAPE));
+          aux = isEdge.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.VERTEX_INCIDENCE));
+          aux2 = isEdge.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.SHAPE));
           if (!(aux == null)) {
             text = aux.getText().trim();
             String shape = aux2.getText().trim();
             StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
 
-            if (shape.equals(PersistenceMethods.EDGE)) {
+            if (shape.equals(PersistenceMethodsTest.EDGE)) {
 
               Vertex start = verticesMap.get(stk.nextToken());
               Vertex end = verticesMap.get(stk.nextToken());
@@ -307,7 +307,7 @@ public class PersistenceMethods {
               opMe.addEdge(start, end, label);
               edgesMap.put(label, opMe.getEdge());
 
-            } else if (shape.equals(PersistenceMethods.CIRCLE)) {
+            } else if (shape.equals(PersistenceMethodsTest.CIRCLE)) {
 
               Vertex start = verticesMap.get(stk.nextToken());
               Vertex end = verticesMap.get(stk.nextToken());
@@ -319,7 +319,7 @@ public class PersistenceMethods {
 
               edgesMap.put(label, opMe.getEdge());
 
-            } else if (shape.equals(PersistenceMethods.ARC)) {
+            } else if (shape.equals(PersistenceMethodsTest.ARC)) {
 
               Vertex start = verticesMap.get(stk.nextToken());
               Vertex end = verticesMap.get(stk.nextToken());
@@ -331,7 +331,7 @@ public class PersistenceMethods {
               opMe.addEdge(start, end, center, arc, label);
               edgesMap.put(label, opMe.getEdge());
 
-            } else if (shape.equals(PersistenceMethods.L3_CURVE)) {
+            } else if (shape.equals(PersistenceMethodsTest.L3_CURVE)) {
 
               Vertex start = verticesMap.get(stk.nextToken());
               Vertex end = verticesMap.get(stk.nextToken());
@@ -342,7 +342,7 @@ public class PersistenceMethods {
               opMe.addEdge(start, end, ctrl, l3curve, label);
               edgesMap.put(label, opMe.getEdge());
 
-            } else if (shape.equals(PersistenceMethods.QUADRATIC_CURVE)) {
+            } else if (shape.equals(PersistenceMethodsTest.QUADRATIC_CURVE)) {
 
               Vertex start = verticesMap.get(stk.nextToken());
               Vertex end = verticesMap.get(stk.nextToken());
@@ -353,7 +353,7 @@ public class PersistenceMethods {
               opMe.addEdge(start, end, ctrl, null, qcurve, label);
               edgesMap.put(label, opMe.getEdge());
 
-            } else if (shape.equals(PersistenceMethods.L4_CURVE)) {
+            } else if (shape.equals(PersistenceMethodsTest.L4_CURVE)) {
 
               Vertex start = verticesMap.get(stk.nextToken());
               Vertex end = verticesMap.get(stk.nextToken());
@@ -366,7 +366,7 @@ public class PersistenceMethods {
               opMe.addEdge(start, end, ctrl1, ctrl2, l4curve, label);
               edgesMap.put(label, opMe.getEdge());
 
-            } else if (shape.equals(PersistenceMethods.CUBIC_CURVE)) {
+            } else if (shape.equals(PersistenceMethodsTest.CUBIC_CURVE)) {
 
               Vertex start = verticesMap.get(stk.nextToken());
               Vertex end = verticesMap.get(stk.nextToken());
@@ -387,7 +387,7 @@ public class PersistenceMethods {
 
 
     //Fills the faces list
-    OMElement faceListElement = geomModelElement.getFirstChildWithName(new QName(ns, PersistenceMethods.FACE_LIST));
+    OMElement faceListElement = geomModelElement.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.FACE_LIST));
 
     ConstructFace opMf = new ConstructFace(heds);
     OMElement xmlElement;
@@ -398,14 +398,14 @@ public class PersistenceMethods {
       while (faceListIter.hasNext()) {
         OMElement isFace = (OMElement) faceListIter.next();
         // read each face
-        if (!(isFace == null) && (isFace.getLocalName().trim().equals(PersistenceMethods.FACE))) {
+        if (!(isFace == null) && (isFace.getLocalName().trim().equals(PersistenceMethodsTest.FACE))) {
           // Face face = new Face();
           // face.setId((isFace.getAttributeValue(new QName(null,
           // "label"))).trim());
 
           // Each face has "Incidence"
           // Read "<Incidence>"
-          xmlElement = isFace.getFirstChildWithName(new QName(ns, PersistenceMethods.EDGE_INCIDENCE));
+          xmlElement = isFace.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.EDGE_INCIDENCE));
           if (!(xmlElement == null)) {
             text = xmlElement.getText().trim();
             StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
@@ -438,7 +438,7 @@ public class PersistenceMethods {
             // end of Read "<Incidence>"
 
             // Read "<Hole>"
-            Iterator<Edge> holeChildren = isFace.getChildrenWithName(new QName(ns, PersistenceMethods.HOLE));
+            Iterator<Edge> holeChildren = isFace.getChildrenWithName(new QName(ns, PersistenceMethodsTest.HOLE));
 
             while (holeChildren.hasNext()) {
               xmlElementHole = (OMElement) holeChildren.next();
@@ -543,7 +543,7 @@ public class PersistenceMethods {
     PointValue pointValue;
 
     //Read the <LoadingList> (List of Values objects)
-    OMElement loadingsListElement = omElement.getFirstChildWithName(new QName(ns, PersistenceMethods.LOADING_LIST));
+    OMElement loadingsListElement = omElement.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.LOADING_LIST));
 
     if (!(loadingsListElement == null)) {
 
@@ -556,11 +556,11 @@ public class PersistenceMethods {
 
         OMElement loadingElement = loadingsIterator.next();
         //Read each child <Loading> (object Values)
-        if (!(loadingElement == null) && loadingElement.getLocalName().trim().equals(PersistenceMethods.LOADING)) {
+        if (!(loadingElement == null) && loadingElement.getLocalName().trim().equals(PersistenceMethodsTest.LOADING)) {
 
           //Initialize of a new values object and set its label
           values = new Values();
-          values.setLabel(loadingElement.getAttributeValue(new QName(null, PersistenceMethods.LABEL)));
+          values.setLabel(loadingElement.getAttributeValue(new QName(null, PersistenceMethodsTest.LABEL)));
           //Read the each value of this set of loadings (read the elements inside the Values object)
           Iterator<OMElement> loadsIterator = loadingElement.getChildElements();
           while (loadsIterator.hasNext()) {
@@ -569,15 +569,15 @@ public class PersistenceMethods {
             if (!(loading == null)) {
 
               //Read a <NodeLoad>
-              if (loading.getLocalName().trim().equals(PersistenceMethods.NODE_LOAD)) {
+              if (loading.getLocalName().trim().equals(PersistenceMethodsTest.NODE_LOAD)) {
                 /* TODO How to temporary store this information to fill the model later? */
               }
 
               //Read a <PointLoad>
-              if (loading.getLocalName().trim().equals(PersistenceMethods.POINT_LOAD)) {
+              if (loading.getLocalName().trim().equals(PersistenceMethodsTest.POINT_LOAD)) {
                 pointValue = new PointValue();
                 //Read the coordinates
-                OMElement coords = loading.getFirstChildWithName(new QName(ns, PersistenceMethods.POINT));
+                OMElement coords = loading.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.POINT));
                 if (!(coords == null)) {
                   text = coords.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " ");
@@ -587,7 +587,7 @@ public class PersistenceMethods {
                   pointValue.setCoord(new IPoint3d(x, y, z));
                 }
                 //Read the point load
-                OMElement loadValue = loading.getFirstChildWithName(new QName(ns, PersistenceMethods.VALUE));
+                OMElement loadValue = loading.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.VALUE));
                 if (!(loadValue == null)) {
                   text = loadValue.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " ");
@@ -604,11 +604,11 @@ public class PersistenceMethods {
               } //End reading <PointLoad>
 
               //Reading a <LineLoad>
-              if (loading.getLocalName().trim().equals(PersistenceMethods.LINE_LOAD)) {
+              if (loading.getLocalName().trim().equals(PersistenceMethodsTest.LINE_LOAD)) {
                 //Read the integration order
                 int[] intOrder = {0, 0, 0};
-                if (!(loading.getAttributeValue(new QName(null, PersistenceMethods.INTEGRATION_ORDER)) == null)) {
-                  intOrder[0] = Integer.parseInt(loading.getAttributeValue(new QName(null, PersistenceMethods.INTEGRATION_ORDER)));
+                if (!(loading.getAttributeValue(new QName(null, PersistenceMethodsTest.INTEGRATION_ORDER)) == null)) {
+                  intOrder[0] = Integer.parseInt(loading.getAttributeValue(new QName(null, PersistenceMethodsTest.INTEGRATION_ORDER)));
                 }
                 //Setting the ArrayList for the point loads
                 ArrayList<PointValue> pointValues = new ArrayList<>();
@@ -617,10 +617,10 @@ public class PersistenceMethods {
                 while (pointValuesIterator.hasNext()) {
                   //Read the <PointLoad>
                   OMElement aux = pointValuesIterator.next();
-                  if (!(aux == null) && aux.getLocalName().trim().equals(PersistenceMethods.POINT_LOAD)) {
+                  if (!(aux == null) && aux.getLocalName().trim().equals(PersistenceMethodsTest.POINT_LOAD)) {
                     pointValue = new PointValue();
                     //Read the coordinates
-                    OMElement coords = loading.getFirstChildWithName(new QName(ns, PersistenceMethods.POINT));
+                    OMElement coords = loading.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.POINT));
                     if (!(coords == null)) {
                       text = coords.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -630,7 +630,7 @@ public class PersistenceMethods {
                       pointValue.setCoord(new IPoint3d(x, y, z));
                     }
                     //Read the point load
-                    OMElement loadValue = loading.getFirstChildWithName(new QName(ns, PersistenceMethods.VALUE));
+                    OMElement loadValue = loading.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.VALUE));
                     if (!(loadValue == null)) {
                       text = loadValue.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -649,11 +649,11 @@ public class PersistenceMethods {
                 value.setNature(DomainValue.FIELD_DUAL_VARIABLE);
                 values.addLineValue((DomainLineValue) value);
               }
-              if (loading.getLocalName().trim().equals(PersistenceMethods.AREA_LOAD)) {
+              if (loading.getLocalName().trim().equals(PersistenceMethodsTest.AREA_LOAD)) {
                 //Read the integration order
                 int[] intOrder = {0, 0, 0};
-                if (!(loading.getAttributeValue(new QName(null, PersistenceMethods.INTEGRATION_ORDER)) == null)) {
-                  text = loading.getAttributeValue(new QName(null, PersistenceMethods.INTEGRATION_ORDER)).trim();
+                if (!(loading.getAttributeValue(new QName(null, PersistenceMethodsTest.INTEGRATION_ORDER)) == null)) {
+                  text = loading.getAttributeValue(new QName(null, PersistenceMethodsTest.INTEGRATION_ORDER)).trim();
                   StringTokenizer stk = new StringTokenizer(text, " ");
                   intOrder[0] = Integer.parseInt(stk.nextToken());
                   intOrder[1] = Integer.parseInt(stk.nextToken());
@@ -665,10 +665,10 @@ public class PersistenceMethods {
                 while (pointValuesIterator.hasNext()) {
                   //Read the <PointLoad>
                   OMElement aux = pointValuesIterator.next();
-                  if (!(aux == null) && aux.getLocalName().trim().equals(PersistenceMethods.POINT_LOAD)) {
+                  if (!(aux == null) && aux.getLocalName().trim().equals(PersistenceMethodsTest.POINT_LOAD)) {
                     pointValue = new PointValue();
                     //Read the coordinates
-                    OMElement coords = loading.getFirstChildWithName(new QName(ns, PersistenceMethods.POINT));
+                    OMElement coords = loading.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.POINT));
                     if (!(coords == null)) {
                       text = coords.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -678,7 +678,7 @@ public class PersistenceMethods {
                       pointValue.setCoord(new IPoint3d(x, y, z));
                     }
                     //Read the point load
-                    OMElement loadValue = loading.getFirstChildWithName(new QName(ns, PersistenceMethods.VALUE));
+                    OMElement loadValue = loading.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.VALUE));
                     if (!(loadValue == null)) {
                       text = loadValue.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -697,11 +697,11 @@ public class PersistenceMethods {
                 value.setNature(DomainValue.FIELD_DUAL_VARIABLE);
                 values.addAreaValue((DomainAreaValue) value);
               }
-              if (loading.getLocalName().trim().equals(PersistenceMethods.VOLUME_LOAD)) {
+              if (loading.getLocalName().trim().equals(PersistenceMethodsTest.VOLUME_LOAD)) {
                 //Read the integration order
                 int[] intOrder = {0, 0, 0};
-                if (!(loading.getAttributeValue(new QName(null, PersistenceMethods.INTEGRATION_ORDER)) == null)) {
-                  text = loading.getAttributeValue(new QName(null, PersistenceMethods.INTEGRATION_ORDER)).trim();
+                if (!(loading.getAttributeValue(new QName(null, PersistenceMethodsTest.INTEGRATION_ORDER)) == null)) {
+                  text = loading.getAttributeValue(new QName(null, PersistenceMethodsTest.INTEGRATION_ORDER)).trim();
                   StringTokenizer stk = new StringTokenizer(text, " ");
                   intOrder[0] = Integer.parseInt(stk.nextToken());
                   intOrder[1] = Integer.parseInt(stk.nextToken());
@@ -714,10 +714,10 @@ public class PersistenceMethods {
                 while (pointValuesIterator.hasNext()) {
                   //Read the <PointLoad>
                   OMElement aux = pointValuesIterator.next();
-                  if (!(aux == null) && aux.getLocalName().trim().equals(PersistenceMethods.POINT_LOAD)) {
+                  if (!(aux == null) && aux.getLocalName().trim().equals(PersistenceMethodsTest.POINT_LOAD)) {
                     pointValue = new PointValue();
                     //Read the coordinates
-                    OMElement coords = loading.getFirstChildWithName(new QName(ns, PersistenceMethods.POINT));
+                    OMElement coords = loading.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.POINT));
                     if (!(coords == null)) {
                       text = coords.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -727,7 +727,7 @@ public class PersistenceMethods {
                       pointValue.setCoord(new IPoint3d(x, y, z));
                     }
                     //Read the point load
-                    OMElement loadValue = loading.getFirstChildWithName(new QName(ns, PersistenceMethods.VALUE));
+                    OMElement loadValue = loading.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.VALUE));
                     if (!(loadValue == null)) {
                       text = loadValue.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -788,7 +788,7 @@ public class PersistenceMethods {
     PointValue pointValue;
 
     //Read the <RestraintList> (List of Values objects)
-    OMElement restraintsListElement = omElement.getFirstChildWithName(new QName(ns, PersistenceMethods.RESTRAINT_LIST));
+    OMElement restraintsListElement = omElement.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.RESTRAINT_LIST));
 
     if (!(restraintsListElement == null)) {
 
@@ -801,11 +801,11 @@ public class PersistenceMethods {
 
         OMElement restraintElement = restraintsIterator.next();
         //Read each child <Reastraint> (Values object)
-        if (!(restraintElement == null) && restraintElement.getLocalName().trim().equals(PersistenceMethods.RESTRAINT)) {
+        if (!(restraintElement == null) && restraintElement.getLocalName().trim().equals(PersistenceMethodsTest.RESTRAINT)) {
 
           //Initialization of a new Values object and set its label
           values = new Values();
-          values.setLabel(restraintElement.getAttributeValue(new QName(null, PersistenceMethods.LABEL)));
+          values.setLabel(restraintElement.getAttributeValue(new QName(null, PersistenceMethodsTest.LABEL)));
 
           //Read the each value of this set of restraints (read the elements inside the Values object)
           Iterator<OMElement> valuesIterator = restraintElement.getChildElements();
@@ -816,10 +816,10 @@ public class PersistenceMethods {
             if (!(restraint == null)) {
 
               //Read a <PointRestraint>
-              if (restraint.getLocalName().trim().equals(PersistenceMethods.POINT_RESTRAINT)) {
+              if (restraint.getLocalName().trim().equals(PersistenceMethodsTest.POINT_RESTRAINT)) {
                 pointValue = new PointValue();
                 //Reading the <Point>
-                OMElement coords = restraint.getFirstChildWithName(new QName(ns, PersistenceMethods.POINT));
+                OMElement coords = restraint.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.POINT));
                 if (!(coords == null)) {
                   text = coords.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " ");
@@ -829,7 +829,7 @@ public class PersistenceMethods {
                   pointValue.setCoord(new IPoint3d(x, y, z));
                 }
                 //Reading the <Value>
-                OMElement restValue = restraint.getFirstChildWithName(new QName(ns, PersistenceMethods.VALUE));
+                OMElement restValue = restraint.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.VALUE));
                 if (!(restValue == null)) {
                   text = restValue.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " ");
@@ -840,7 +840,7 @@ public class PersistenceMethods {
                   pointValue.setValue(dpv);
                 }
                 //Reading the <Nature> of this restraint
-                OMElement restNature = restraint.getFirstChildWithName(new QName(ns, PersistenceMethods.NATURE));
+                OMElement restNature = restraint.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.NATURE));
                 if (!(restNature == null)) {
                   text = restNature.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " ");
@@ -857,11 +857,11 @@ public class PersistenceMethods {
               } //End reading <PointRestraint>
 
               //Read a <LineRestraint>
-              if (restraint.getLocalName().trim().equals(PersistenceMethods.LINE_RESTRAINT)) {
+              if (restraint.getLocalName().trim().equals(PersistenceMethodsTest.LINE_RESTRAINT)) {
                 //Read the integration order
                 int[] intOrder = {0, 0, 0};
-                if (!(restraint.getAttributeValue(new QName(null, PersistenceMethods.INTEGRATION_ORDER)) == null)) {
-                  intOrder[0] = Integer.parseInt(restraint.getAttributeValue(new QName(null, PersistenceMethods.INTEGRATION_ORDER)));
+                if (!(restraint.getAttributeValue(new QName(null, PersistenceMethodsTest.INTEGRATION_ORDER)) == null)) {
+                  intOrder[0] = Integer.parseInt(restraint.getAttributeValue(new QName(null, PersistenceMethodsTest.INTEGRATION_ORDER)));
                 }
                 //Setting the ArrayList for the point loads
                 ArrayList<PointValue> pointValues = new ArrayList<>();
@@ -870,10 +870,10 @@ public class PersistenceMethods {
                 while (pointValuesIterator.hasNext()) {
                   //Read the <PointLoad>
                   OMElement aux = pointValuesIterator.next();
-                  if (!(aux == null) && aux.getLocalName().trim().equals(PersistenceMethods.POINT_RESTRAINT)) {
+                  if (!(aux == null) && aux.getLocalName().trim().equals(PersistenceMethodsTest.POINT_RESTRAINT)) {
                     pointValue = new PointValue();
                     //Read the <Point>
-                    OMElement coords = restraint.getFirstChildWithName(new QName(ns, PersistenceMethods.POINT));
+                    OMElement coords = restraint.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.POINT));
                     if (!(coords == null)) {
                       text = coords.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -883,7 +883,7 @@ public class PersistenceMethods {
                       pointValue.setCoord(new IPoint3d(x, y, z));
                     }
                     //Reading the <Value>
-                    OMElement restValue = restraint.getFirstChildWithName(new QName(ns, PersistenceMethods.VALUE));
+                    OMElement restValue = restraint.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.VALUE));
                     if (!(restValue == null)) {
                       text = restValue.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -894,7 +894,7 @@ public class PersistenceMethods {
                       pointValue.setValue(dpv);
                     }
                     //Reading the <Nature> of this restraint
-                    OMElement restNature = restraint.getFirstChildWithName(new QName(ns, PersistenceMethods.NATURE));
+                    OMElement restNature = restraint.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.NATURE));
                     if (!(restNature == null)) {
                       text = restNature.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -913,11 +913,11 @@ public class PersistenceMethods {
               } //End reading <LineRestraint>
 
               //Read an <AreaRestraint>
-              if (restraint.getLocalName().trim().equals(PersistenceMethods.AREA_RESTRAINT)) {
+              if (restraint.getLocalName().trim().equals(PersistenceMethodsTest.AREA_RESTRAINT)) {
                 //Read the integration order
                 int[] intOrder = {0, 0, 0};
-                if (!(restraint.getAttributeValue(new QName(null, PersistenceMethods.INTEGRATION_ORDER)) == null)) {
-                  text = restraint.getAttributeValue(new QName(null, PersistenceMethods.INTEGRATION_ORDER)).trim();
+                if (!(restraint.getAttributeValue(new QName(null, PersistenceMethodsTest.INTEGRATION_ORDER)) == null)) {
+                  text = restraint.getAttributeValue(new QName(null, PersistenceMethodsTest.INTEGRATION_ORDER)).trim();
                   StringTokenizer stk = new StringTokenizer(text, " ");
                   intOrder[0] = Integer.parseInt(stk.nextToken());
                   intOrder[1] = Integer.parseInt(stk.nextToken());
@@ -929,10 +929,10 @@ public class PersistenceMethods {
                 while (pointValuesIterator.hasNext()) {
                   //Read the <PointLoad>
                   OMElement aux = pointValuesIterator.next();
-                  if (!(aux == null) && aux.getLocalName().trim().equals(PersistenceMethods.POINT_RESTRAINT)) {
+                  if (!(aux == null) && aux.getLocalName().trim().equals(PersistenceMethodsTest.POINT_RESTRAINT)) {
                     pointValue = new PointValue();
                     //Read the <Point>
-                    OMElement coords = restraint.getFirstChildWithName(new QName(ns, PersistenceMethods.POINT));
+                    OMElement coords = restraint.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.POINT));
                     if (!(coords == null)) {
                       text = coords.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -942,7 +942,7 @@ public class PersistenceMethods {
                       pointValue.setCoord(new IPoint3d(x, y, z));
                     }
                     //Reading the <Value>
-                    OMElement restValue = restraint.getFirstChildWithName(new QName(ns, PersistenceMethods.VALUE));
+                    OMElement restValue = restraint.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.VALUE));
                     if (!(restValue == null)) {
                       text = restValue.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -953,7 +953,7 @@ public class PersistenceMethods {
                       pointValue.setValue(dpv);
                     }
                     //Reading the <Nature> of this restraint
-                    OMElement restNature = restraint.getFirstChildWithName(new QName(ns, PersistenceMethods.NATURE));
+                    OMElement restNature = restraint.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.NATURE));
                     if (!(restNature == null)) {
                       text = restNature.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -972,11 +972,11 @@ public class PersistenceMethods {
               } //End reading <AreaRestraint>
 
               //Read a <VolumeRestraint>
-              if (restraint.getLocalName().trim().equals(PersistenceMethods.VOLUME_RESTRAINT)) {
+              if (restraint.getLocalName().trim().equals(PersistenceMethodsTest.VOLUME_RESTRAINT)) {
                 //Read the integration order
                 int[] intOrder = {0, 0, 0};
-                if (!(restraint.getAttributeValue(new QName(null, PersistenceMethods.INTEGRATION_ORDER)) == null)) {
-                  text = restraint.getAttributeValue(new QName(null, PersistenceMethods.INTEGRATION_ORDER)).trim();
+                if (!(restraint.getAttributeValue(new QName(null, PersistenceMethodsTest.INTEGRATION_ORDER)) == null)) {
+                  text = restraint.getAttributeValue(new QName(null, PersistenceMethodsTest.INTEGRATION_ORDER)).trim();
                   StringTokenizer stk = new StringTokenizer(text, " ");
                   intOrder[0] = Integer.parseInt(stk.nextToken());
                   intOrder[1] = Integer.parseInt(stk.nextToken());
@@ -989,10 +989,10 @@ public class PersistenceMethods {
                 while (pointValuesIterator.hasNext()) {
                   //Read the <PointLoad>
                   OMElement aux = pointValuesIterator.next();
-                  if (!(aux == null) && aux.getLocalName().trim().equals(PersistenceMethods.POINT_RESTRAINT)) {
+                  if (!(aux == null) && aux.getLocalName().trim().equals(PersistenceMethodsTest.POINT_RESTRAINT)) {
                     pointValue = new PointValue();
                     //Read the <Point>
-                    OMElement coords = restraint.getFirstChildWithName(new QName(ns, PersistenceMethods.POINT));
+                    OMElement coords = restraint.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.POINT));
                     if (!(coords == null)) {
                       text = coords.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -1002,7 +1002,7 @@ public class PersistenceMethods {
                       pointValue.setCoord(new IPoint3d(x, y, z));
                     }
                     //Reading the <Value>
-                    OMElement restValue = restraint.getFirstChildWithName(new QName(ns, PersistenceMethods.VALUE));
+                    OMElement restValue = restraint.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.VALUE));
                     if (!(restValue == null)) {
                       text = restValue.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -1013,7 +1013,7 @@ public class PersistenceMethods {
                       pointValue.setValue(dpv);
                     }
                     //Reading the <Nature> of this restraint
-                    OMElement restNature = restraint.getFirstChildWithName(new QName(ns, PersistenceMethods.NATURE));
+                    OMElement restNature = restraint.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.NATURE));
                     if (!(restNature == null)) {
                       text = restNature.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -1064,7 +1064,7 @@ public class PersistenceMethods {
     OMElement aux;
 
     //Read the <ScalarFunctions>
-    OMElement scalarFunctionsListElement = omElement.getFirstChildWithName(new QName(ns, PersistenceMethods.SCALAR_FUNCTIONS));
+    OMElement scalarFunctionsListElement = omElement.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.SCALAR_FUNCTIONS));
     if (!(scalarFunctionsListElement == null)) {
 
       //Initilization of the scalar functions list
@@ -1076,9 +1076,9 @@ public class PersistenceMethods {
 
         //Read each scalar function
         OMElement scalarFunctionElement = scalarFunctionsIterator.next();
-        if (!(scalarFunctionElement == null) && (scalarFunctionElement.getLocalName().trim().equals(PersistenceMethods.SCALAR_FUNCTION))) {
-          text = scalarFunctionElement.getAttributeValue(new QName(null, PersistenceMethods.TYPE)).trim();
-          String label = scalarFunctionElement.getAttributeValue(new QName(null, PersistenceMethods.LABEL)).trim();
+        if (!(scalarFunctionElement == null) && (scalarFunctionElement.getLocalName().trim().equals(PersistenceMethodsTest.SCALAR_FUNCTION))) {
+          text = scalarFunctionElement.getAttributeValue(new QName(null, PersistenceMethodsTest.TYPE)).trim();
+          String label = scalarFunctionElement.getAttributeValue(new QName(null, PersistenceMethodsTest.LABEL)).trim();
           if (text.equals("ConstantFunction")) {
             scalarFunction = new ConstantFunction();
           } else if (text.equals("RampFunction")) {
@@ -1172,7 +1172,7 @@ public class PersistenceMethods {
     OMElement aux;
 
     //Reading the <LoadCombination>
-    OMElement loadCombinationsListElement = omElement.getFirstChildWithName(new QName(ns, PersistenceMethods.LOAD_COMBINATIONS));
+    OMElement loadCombinationsListElement = omElement.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.LOAD_COMBINATIONS));
     if (!(loadCombinationsListElement == null)) {
       //Initialization of the LoadCombination list
       loadCombinationsList = new ArrayList<>();
@@ -1183,24 +1183,24 @@ public class PersistenceMethods {
         
         OMElement loadCombinationElement = loadCombinationIterator.next();
         // read each LoadCombination
-        if (!(loadCombinationElement == null) && (loadCombinationElement.getLocalName().trim().equals(PersistenceMethods.LOAD_COMBINATION))) {
+        if (!(loadCombinationElement == null) && (loadCombinationElement.getLocalName().trim().equals(PersistenceMethodsTest.LOAD_COMBINATION))) {
           loadCase = null;
           loadCombination = new LoadCombination();
-          loadCombination.setLabel(loadCombinationElement.getAttributeValue(new QName(null, PersistenceMethods.LABEL)).trim());
+          loadCombination.setLabel(loadCombinationElement.getAttributeValue(new QName(null, PersistenceMethodsTest.LABEL)).trim());
           // read all LoadCases
           Iterator<OMElement> loadCaseIter = loadCombinationElement.getChildElements();
           while (loadCaseIter.hasNext()) {
             // Read each "<LoadCase ...>"
             aux = loadCaseIter.next();
-            if (!(aux == null) && (aux.getLocalName().trim().equals(PersistenceMethods.LOAD_CASE))) {
+            if (!(aux == null) && (aux.getLocalName().trim().equals(PersistenceMethodsTest.LOAD_CASE))) {
               text = aux.getText().trim();
               loadCase = new LoadCase();
-              loadCase.setLabel(aux.getAttributeValue(new QName(null, PersistenceMethods.LOADING)).trim());
-              loadCase.setIsIncremental(Boolean.parseBoolean(aux.getAttributeValue(new QName(null, PersistenceMethods.IS_INCREMENTAL)).trim()));
+              loadCase.setLabel(aux.getAttributeValue(new QName(null, PersistenceMethodsTest.LOADING)).trim());
+              loadCase.setIsIncremental(Boolean.parseBoolean(aux.getAttributeValue(new QName(null, PersistenceMethodsTest.IS_INCREMENTAL)).trim()));
               ListIterator<ScalarFunction> scalarFunctionsList = sfs.listIterator();
               while (scalarFunctionsList.hasNext()) {
                 ScalarFunction sf = scalarFunctionsList.next();
-                if (sf.getLabel().equals(aux.getAttributeValue(new QName(null, PersistenceMethods.SCALAR_FUNCTION)))) {
+                if (sf.getLabel().equals(aux.getAttributeValue(new QName(null, PersistenceMethodsTest.SCALAR_FUNCTION)))) {
                   loadCase.setScalarFunction(sf);
                 }
               }
