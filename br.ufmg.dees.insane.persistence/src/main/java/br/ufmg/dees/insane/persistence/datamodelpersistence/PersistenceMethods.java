@@ -72,7 +72,7 @@ import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 import br.ufmg.dees.insane.util.values.PointValue;
 
 /**
- * A container of static methods for te persistence of 
+ * A container of static methods for the persistence of 
  * different objects.
  * @author Lapo Gori
  * @since june 2017
@@ -211,7 +211,7 @@ public class PersistenceMethods {
     }
 
     //Fill the load combinations
-    ArrayList<LoadCombination> loadCombinationsList = PersistenceMethods.fillLoadCombinationsFromFile(attributesElement, ns);
+    ArrayList<LoadCombination> loadCombinationsList = PersistenceMethods.fillLoadCombinationsFromFile(attributesElement, ns, scalarFunctionsList);
     ListIterator<LoadCombination> loadCombinations = loadCombinationsList.listIterator();
     while (loadCombinations.hasNext()) {
       phmod.addLoadCombination(loadCombinations.next());
@@ -1154,7 +1154,7 @@ public class PersistenceMethods {
    * @param ns the namespace
    * @return the ArrayList containing the load combinations
    */
-  public static ArrayList<LoadCombination> fillLoadCombinationsFromFile(OMElement omElement, String ns) {
+  public static ArrayList<LoadCombination> fillLoadCombinationsFromFile(OMElement omElement, String ns, ArrayList<ScalarFunction> sfs) {
 
     //Initialization of the load combinations list
     ArrayList<LoadCombination> loadCombinationsList;
@@ -1197,7 +1197,13 @@ public class PersistenceMethods {
               loadCase = new LoadCase();
               loadCase.setLabel(aux.getAttributeValue(new QName(null, PersistenceMethods.LOADING)).trim());
               loadCase.setIsIncremental(Boolean.parseBoolean(aux.getAttributeValue(new QName(null, PersistenceMethods.IS_INCREMENTAL)).trim()));
-              loadCase.setScalarFunction(model.getScalarFunction(aux.getAttributeValue(new QName(null, PersistenceMethods.SCALAR_FUNCTION)).trim()));
+              ListIterator<ScalarFunction> scalarFunctionsList = sfs.listIterator();
+              while (scalarFunctionsList.hasNext()) {
+                ScalarFunction sf = scalarFunctionsList.next();
+                if (sf.getLabel().equals(aux.getAttributeValue(new QName(null, PersistenceMethods.SCALAR_FUNCTION)))) {
+                  loadCase.setScalarFunction(sf);
+                }
+              }
               loadCombination.add(loadCase);
             } // end of Read each "<LoadCase ...>"
           } // end of while (LoadCaseIter.hasNext()) {
