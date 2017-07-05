@@ -46,6 +46,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.Construct
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.CreateHole;
 import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.Values;
+import br.ufmg.dees.insane.model.modeldatamanager.ModelDataManager;
 import br.ufmg.dees.insane.model.physicalmodel.PhysicalModel;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
@@ -72,6 +73,11 @@ public class DataModelPersistenceAsXml extends Persistence {
    * A data model.
    */
   private DataModel dataModel;
+  
+  /**
+   * A data manager.
+   */
+  private ModelDataManager dataManager;
 
   /**
    * Default empty constructor.
@@ -440,6 +446,22 @@ public class DataModelPersistenceAsXml extends Persistence {
    */
   public void setDataModel(DataModel dataModel) {
     this.dataModel = dataModel;
+  }
+
+  /**
+   * Returns the model data manager.
+   * @return the model data manager
+   */
+  public ModelDataManager getDataManager() {
+    return dataManager;
+  }
+
+  /**
+   * Set the model data manager.
+   * @param dataManager the model data manager to set
+   */
+  public void setDataManager(ModelDataManager dataManager) {
+    this.dataManager = dataManager;
   }
 
 }
