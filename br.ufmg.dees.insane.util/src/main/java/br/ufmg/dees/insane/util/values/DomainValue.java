@@ -48,6 +48,11 @@ public class DomainValue implements Serializable {
    * The list of point values defining this value.
    */
   private ArrayList<PointValue> list = new ArrayList<>();
+  
+  /**
+   * The nature of this value.
+   */
+  private String nature;
 
   /**
    * Returns the list of point values.
@@ -88,4 +93,21 @@ public class DomainValue implements Serializable {
   public void setId(String id) {
     this.id = id;
   }
+  
+  /**
+   * Return the nature of this value.
+   * @return the nature of this value
+   */
+  public String getNature() {
+    return nature;
+  }
+
+  /**
+   * Set the nature of this value.
+   * @param nature the nature to set
+   */
+  public void setNature(String nature) {
+    this.nature = nature;
+  }
+  
 }
