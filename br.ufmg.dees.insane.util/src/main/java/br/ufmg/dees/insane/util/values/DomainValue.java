@@ -30,32 +30,47 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
- * A class representing a load.
+ * A class representing a generic value on the domain.
  * 
  * @author Debora Cordeiro, Roque Pitangueira
- * @since 19/10/2009
+ * @since 19/10/2009, modified on july 2017 by Lapo Gori
  */
 public class DomainValue implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
+  /**
+   * The label identifying this value.
+   */
   private String id;
-  private ArrayList<PointValue> list;
+  
+  /**
+   * The list of point values defining this value.
+   */
+  private ArrayList<PointValue> list = new ArrayList<>();
 
   /**
-   * Returns the list.
-   * @return the list
+   * Returns the list of point values.
+   * @return the list of point values
    */
   public ArrayList<PointValue> getList() {
     return list;
   }
 
   /**
-   * Sets the list.
+   * Sets the list of point values.
    * @param list the list to set
    */
   public void setList(ArrayList<PointValue> list) {
     this.list = list;
+  }
+  
+  /**
+   * Add the informed point value to the list.
+   * @param pv a point value
+   */
+  public void addPointValue(PointValue pv) {
+    this.list.add(pv);
   }
 
   /**
