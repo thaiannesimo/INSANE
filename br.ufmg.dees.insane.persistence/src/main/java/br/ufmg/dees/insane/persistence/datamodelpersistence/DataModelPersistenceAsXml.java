@@ -46,6 +46,11 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.Construct
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.CreateHole;
 import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.Values;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.Pim2dStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistributionStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.topology.RandomDistribution;
+import br.ufmg.dees.insane.model.modeldatamanager.MeshfreeDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.ModelDataManager;
 import br.ufmg.dees.insane.model.physicalmodel.PhysicalModel;
 import br.ufmg.dees.insane.util.geometry.Arc;
@@ -77,7 +82,7 @@ public class DataModelPersistenceAsXml extends Persistence {
   /**
    * A data manager.
    */
-  private ModelDataManager dataManager;
+  private MeshfreeDataManager dataManager;
 
   /**
    * Default empty constructor.
@@ -95,6 +100,8 @@ public class DataModelPersistenceAsXml extends Persistence {
       
       OMElement root = readXmlFile(path);
       String ns = root.getNamespace().getNamespaceURI();
+      
+      this.dataModel = new DataModel();
 
       //Fill the solution
       this.dataModel.setSolution(this.fillSolutionFromFile(root, ns));
@@ -102,12 +109,64 @@ public class DataModelPersistenceAsXml extends Persistence {
       //Fill the physical model
       this.dataModel.setPhysicalModel(this.fillPhysicalModelFromFile(root, ns));
       
+      //Fill the data manager
+      this.dataManager = this.fillDataManager(root, ns);
+      
     } catch (Exception e) {
       // TODO: handle exception
     }
     
   }
   
+  /**
+   * Fill a model data manager with the discretization strategy defined in the 
+   * input file.
+   * @param omElement the xml input file
+   * @param ns the namespace
+   * @return the data manager
+   * @throws Exception 
+   */
+  public MeshfreeDataManager fillDataManager(OMElement omElement, String ns) throws Exception {
+    
+    //Read the discretization strategy
+    OMElement discretizationStrategyElement = omElement.getFirstChildWithName(new QName(ns, Persistence.DISCRETIZATION_STRATEGY));
+    
+    //Data manager
+    MeshfreeDataManager dataManager;
+    
+    //The nodal distribution strategy
+    NodalDistributionStrategy nodesStrategy;
+    
+    //The integration domains strategy
+    IntegrationDomainStrategy intDomStrategy;
+    
+    if (!(discretizationStrategyElement == null)) {
+      dataManager = new MeshfreeDataManager();
+      
+      //Reading the nodal distribution strategy
+      OMElement nodesStrategyElement = discretizationStrategyElement.getFirstChildWithName(new QName(ns, Persistence.NODAL_DISTRIBUTION_STRATEGY));
+      if (nodesStrategyElement.getAttributeValue(new QName(null, "type")).trim().equals("random")) {
+        nodesStrategy = new RandomDistribution();
+        ((RandomDistribution) nodesStrategy).setSubdivisionSize(Double.parseDouble(nodesStrategyElement.getAttributeValue(new QName(null, "size")).trim()));
+      } else {
+        throw new Exception("Invalid NodalDistributionStrategy Class");
+      }
+      
+      //Reading the integration domains strategy
+      OMElement intDomStrategyElement = discretizationStrategyElement.getFirstChildWithName(new QName(ns, Persistence.INTEGRATION_DOMAINS_STRATEGY));
+      if (intDomStrategyElement.getAttributeValue(new QName(null, "type")).trim().equals("Pim2D")) {
+        intDomStrategy = new Pim2dStrategy();
+        //The integration order
+        
+      }
+      
+    } else {
+      throw new Exception("Error filling the data manager");
+    }
+   
+    return dataManager;
+  }
+
   /**
    * Fill a physical model from the input file.
    * @param omElement the xml child representing the solution
@@ -118,7 +177,7 @@ public class DataModelPersistenceAsXml extends Persistence {
   public PhysicalModel fillPhysicalModelFromFile(OMElement omElement, String ns) throws Exception {
 
     //Read the <PhysicalModel>
-    OMElement physicalModelElement = omElement.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.PHYSICAL_MODEL));
+    OMElement physicalModelElement = omElement.getFirstChildWithName(new QName(ns, Persistence.PHYSICAL_MODEL));
 
     //The physical model
     PhysicalModel phmod = new PhysicalModel();
@@ -127,7 +186,7 @@ public class DataModelPersistenceAsXml extends Persistence {
     phmod.setHeds(this.fillGeometricModelFromFile(physicalModelElement, ns));
 
     //Fill the attributes
-    OMElement attributesElement = physicalModelElement.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.ATTRIBUTES));
+    OMElement attributesElement = physicalModelElement.getFirstChildWithName(new QName(ns, Persistence.ATTRIBUTES));
 
     //Fill the loadings
     ArrayList<Values> loadings = this.fillLoadingsFromFile(attributesElement, ns);
@@ -177,10 +236,10 @@ public class DataModelPersistenceAsXml extends Persistence {
     HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
 
     //Read the <GeometricModel>
-    OMElement geomModelElement = omElement.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.GEOMETRIC_MODEL));
+    OMElement geomModelElement = omElement.getFirstChildWithName(new QName(ns, Persistence.GEOMETRIC_MODEL));
 
     //Fills the vertices list
-    OMElement verticesListElement = geomModelElement.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.VERTEX_LIST));
+    OMElement verticesListElement = geomModelElement.getFirstChildWithName(new QName(ns, Persistence.VERTEX_LIST));
     LinkedList<Vertex> vertices = new LinkedList<>();
 
     String text;
@@ -192,11 +251,11 @@ public class DataModelPersistenceAsXml extends Persistence {
       while (verticesListIter.hasNext()) {
         OMElement isVertex = (OMElement) verticesListIter.next();
         // read each vertex
-        if (!(isVertex == null) && (isVertex.getLocalName().trim().equals(PersistenceMethodsTest.VERTEX))) {
+        if (!(isVertex == null) && (isVertex.getLocalName().trim().equals(Persistence.VERTEX))) {
           Vertex vertex = new Vertex();
-          vertex.setId((isVertex.getAttributeValue(new QName(null, PersistenceMethodsTest.LABEL))).trim());
+          vertex.setId((isVertex.getAttributeValue(new QName(null, "label"))).trim());
           // Read "<Coord>"
-          aux = isVertex.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.COORDINATES));
+          aux = isVertex.getFirstChildWithName(new QName(ns, Persistence.COORDINATES));
           if (!(aux == null)) {
             text = aux.getText().trim();
             coord = new IPoint3d();
@@ -216,7 +275,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 
 
     //Fills the edges list
-    OMElement edgeListElement = geomModelElement.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.EDGE_LIST));
+    OMElement edgeListElement = geomModelElement.getFirstChildWithName(new QName(ns, Persistence.EDGE_LIST));
 
     ConstructEdge opMe = new ConstructEdge(heds);
     OMElement aux2;
@@ -227,18 +286,18 @@ public class DataModelPersistenceAsXml extends Persistence {
       while (edgeListIter.hasNext()) {
         OMElement isEdge = (OMElement) edgeListIter.next();
         // read each edge
-        if (!(isEdge == null) && (isEdge.getLocalName().trim().equals(PersistenceMethodsTest.EDGE))) {
+        if (!(isEdge == null) && (isEdge.getLocalName().trim().equals(Persistence.EDGE))) {
           String label = (isEdge.getAttributeValue(new QName(null, "label"))).trim();
           // Each edge has "Incidence"
           // Read "<Incidence>"
-          aux = isEdge.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.VERTEX_INCIDENCE));
-          aux2 = isEdge.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.SHAPE));
+          aux = isEdge.getFirstChildWithName(new QName(ns, Persistence.VERTEX_INCIDENCE));
+          aux2 = isEdge.getFirstChildWithName(new QName(ns, Persistence.SHAPE));
           if (!(aux == null)) {
             text = aux.getText().trim();
             String shape = aux2.getText().trim();
             StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
 
-            if (shape.equals(PersistenceMethodsTest.EDGE)) {
+            if (shape.equals(Persistence.EDGE)) {
 
               Vertex start = verticesMap.get(stk.nextToken());
               Vertex end = verticesMap.get(stk.nextToken());
@@ -246,7 +305,7 @@ public class DataModelPersistenceAsXml extends Persistence {
               opMe.addEdge(start, end, label);
               edgesMap.put(label, opMe.getEdge());
 
-            } else if (shape.equals(PersistenceMethodsTest.CIRCLE)) {
+            } else if (shape.equals(Persistence.CIRCLE)) {
 
               Vertex start = verticesMap.get(stk.nextToken());
               Vertex end = verticesMap.get(stk.nextToken());
@@ -258,7 +317,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 
               edgesMap.put(label, opMe.getEdge());
 
-            } else if (shape.equals(PersistenceMethodsTest.ARC)) {
+            } else if (shape.equals(Persistence.ARC)) {
 
               Vertex start = verticesMap.get(stk.nextToken());
               Vertex end = verticesMap.get(stk.nextToken());
@@ -270,7 +329,7 @@ public class DataModelPersistenceAsXml extends Persistence {
               opMe.addEdge(start, end, center, arc, label);
               edgesMap.put(label, opMe.getEdge());
 
-            } else if (shape.equals(PersistenceMethodsTest.L3_CURVE)) {
+            } else if (shape.equals(Persistence.L3_CURVE)) {
 
               Vertex start = verticesMap.get(stk.nextToken());
               Vertex end = verticesMap.get(stk.nextToken());
@@ -281,7 +340,7 @@ public class DataModelPersistenceAsXml extends Persistence {
               opMe.addEdge(start, end, ctrl, l3curve, label);
               edgesMap.put(label, opMe.getEdge());
 
-            } else if (shape.equals(PersistenceMethodsTest.QUADRATIC_CURVE)) {
+            } else if (shape.equals(Persistence.QUADRATIC_CURVE)) {
 
               Vertex start = verticesMap.get(stk.nextToken());
               Vertex end = verticesMap.get(stk.nextToken());
@@ -292,7 +351,7 @@ public class DataModelPersistenceAsXml extends Persistence {
               opMe.addEdge(start, end, ctrl, null, qcurve, label);
               edgesMap.put(label, opMe.getEdge());
 
-            } else if (shape.equals(PersistenceMethodsTest.L4_CURVE)) {
+            } else if (shape.equals(Persistence.L4_CURVE)) {
 
               Vertex start = verticesMap.get(stk.nextToken());
               Vertex end = verticesMap.get(stk.nextToken());
@@ -305,7 +364,7 @@ public class DataModelPersistenceAsXml extends Persistence {
               opMe.addEdge(start, end, ctrl1, ctrl2, l4curve, label);
               edgesMap.put(label, opMe.getEdge());
 
-            } else if (shape.equals(PersistenceMethodsTest.CUBIC_CURVE)) {
+            } else if (shape.equals(Persistence.CUBIC_CURVE)) {
 
               Vertex start = verticesMap.get(stk.nextToken());
               Vertex end = verticesMap.get(stk.nextToken());
@@ -326,7 +385,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 
 
     //Fills the faces list
-    OMElement faceListElement = geomModelElement.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.FACE_LIST));
+    OMElement faceListElement = geomModelElement.getFirstChildWithName(new QName(ns, Persistence.FACE_LIST));
 
     ConstructFace opMf = new ConstructFace(heds);
     OMElement xmlElement;
@@ -337,14 +396,14 @@ public class DataModelPersistenceAsXml extends Persistence {
       while (faceListIter.hasNext()) {
         OMElement isFace = (OMElement) faceListIter.next();
         // read each face
-        if (!(isFace == null) && (isFace.getLocalName().trim().equals(PersistenceMethodsTest.FACE))) {
+        if (!(isFace == null) && (isFace.getLocalName().trim().equals(Persistence.FACE))) {
           // Face face = new Face();
           // face.setId((isFace.getAttributeValue(new QName(null,
           // "label"))).trim());
 
           // Each face has "Incidence"
           // Read "<Incidence>"
-          xmlElement = isFace.getFirstChildWithName(new QName(ns, PersistenceMethodsTest.EDGE_INCIDENCE));
+          xmlElement = isFace.getFirstChildWithName(new QName(ns, Persistence.EDGE_INCIDENCE));
           if (!(xmlElement == null)) {
             text = xmlElement.getText().trim();
             StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
@@ -377,7 +436,7 @@ public class DataModelPersistenceAsXml extends Persistence {
             // end of Read "<Incidence>"
 
             // Read "<Hole>"
-            Iterator<Edge> holeChildren = isFace.getChildrenWithName(new QName(ns, PersistenceMethodsTest.HOLE));
+            Iterator<Edge> holeChildren = isFace.getChildrenWithName(new QName(ns, Persistence.HOLE));
 
             while (holeChildren.hasNext()) {
               xmlElementHole = (OMElement) holeChildren.next();
@@ -452,7 +511,7 @@ public class DataModelPersistenceAsXml extends Persistence {
    * Returns the model data manager.
    * @return the model data manager
    */
-  public ModelDataManager getDataManager() {
+  public MeshfreeDataManager getDataManager() {
     return dataManager;
   }
 
@@ -460,7 +519,7 @@ public class DataModelPersistenceAsXml extends Persistence {
    * Set the model data manager.
    * @param dataManager the model data manager to set
    */
-  public void setDataManager(ModelDataManager dataManager) {
+  public void setDataManager(MeshfreeDataManager dataManager) {
     this.dataManager = dataManager;
   }
 

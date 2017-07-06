@@ -1,8 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <InsaneDataModel xmlns="http://www.dees.ufmg.br" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.dees.ufmg.br insane.xsd">
+  
   <Solution>
     
   </Solution>
+  
+  <DiscretizationStrategy>
+    <NodalDistributionStrategy type="random" size="0.5"></NodalDistributionStrategy>
+    <IntegrationDomainsStrategy type="Pim2D" intOrd="1"></IntegrationDomainsStrategy>
+  </DiscretizationStrategy>
+  
+  <MeshfreeParameters method="PIM">
+  	<Domain>2</Domain>
+    <BasisFunctions>polynomial</BasisFunctions>
+    <SupportNodesSelectionScheme>T3</SupportNodesSelectionScheme>
+  </MeshfreeParameters>
+  
   <PhysicalModel>
     
     <GeometricModel>

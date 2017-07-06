@@ -37,7 +37,9 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
  */
 public abstract class NodalDistributionStrategy {
 
-  
+  /**
+   * Default empty constructor.
+   */
   public NodalDistributionStrategy() {
     
   }
