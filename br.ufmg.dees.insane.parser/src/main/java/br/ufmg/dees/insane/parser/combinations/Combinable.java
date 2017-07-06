@@ -26,12 +26,20 @@
 
 package br.ufmg.dees.insane.parser.combinations;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.material.BondLaw;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
@@ -55,12 +63,6 @@ import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.statistics.distributionfunction.DistributionFunction;
-
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedList;
-import java.util.ListIterator;
 
 /**
  * A class to represent a general combination between the classes of the fem
@@ -561,6 +563,8 @@ public abstract class Combinable implements Serializable {
   public ArrayList<String> getMaterialsKeys() {
     ArrayList<String> list = new ArrayList<String>();
     list.addAll(materialsMap.keySet());
+    
+    Collections.sort(list);
 
     return list;
   }
@@ -585,6 +589,8 @@ public abstract class Combinable implements Serializable {
   public ArrayList<String> getDegenerationsKeys() {
     ArrayList<String> list = new ArrayList<String>();
     list.addAll(degenerationsMap.keySet());
+    
+    Collections.sort(list);
 
     return list;
   }
@@ -609,6 +615,8 @@ public abstract class Combinable implements Serializable {
   public ArrayList<String> getEnrichmentsKeys() {
     ArrayList<String> list = new ArrayList<String>();
     list.addAll(enrichmentMap.keySet());
+    
+    Collections.sort(list);
 
     return list;
   }
@@ -634,6 +642,9 @@ public abstract class Combinable implements Serializable {
     ArrayList<String> list = new ArrayList<String>();
     try {
       list.addAll(discontinuityMap.keySet());
+      
+      Collections.sort(list);
+      
     } catch (NullPointerException e) {
 
     }
@@ -1106,6 +1117,16 @@ public abstract class Combinable implements Serializable {
   public ArrayList<String> getValidInelasticLawTypes() {
     return InelasticLaw.getInstanciables();
   }
+  
+  /**
+   * This method returns a String array list with the instanciable Bond Law
+   * classes.
+   * 
+   * @return BondLaw.getInstanciables() the string array list
+   */
+  public ArrayList<String> getValidBondLawTypes() {
+    return BondLaw.getInstanciables();
+  }
 
   /**
    * Return the parameters of the instance of InelasticLaw according with its
@@ -1121,6 +1142,20 @@ public abstract class Combinable implements Serializable {
     return InelasticLaw.getParameters(description);
   }
 
+  /**
+   * Return the parameters of the instance of BondLaw according with its
+   * description.
+   * 
+   * @param description The string description of the bondLaw whose the
+   *          parameters are required
+   * 
+   * @return A HashMap with the parameters of the instance of Bond Law
+   *         according with its description
+   */
+  public HashMap<String, Double> getBondLawParametersDefault(String description) {
+    return BondLaw.getParameters(description);
+  }
+  
   /**
    * Creates a instance of Inelastic Law according with its description.
    * 

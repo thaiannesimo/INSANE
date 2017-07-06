@@ -26,10 +26,17 @@
 
 package br.ufmg.dees.insane.parser.combinations;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedList;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
+import br.ufmg.dees.insane.analysismodel.GFemLine2D;
 import br.ufmg.dees.insane.analysismodel.GFemPlaneStrain;
 import br.ufmg.dees.insane.analysismodel.GFemPlaneStress;
+import br.ufmg.dees.insane.analysismodel.Line2D;
 import br.ufmg.dees.insane.analysismodel.Plane;
 import br.ufmg.dees.insane.analysismodel.PlaneStrain;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
@@ -42,6 +49,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.VolumetricDeviatoricMaterial;
 import br.ufmg.dees.insane.materialmedia.material.VolumetricMaterial;
@@ -50,6 +58,7 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponent
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawLinear;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
@@ -63,6 +72,7 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.Parametric;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.PhysicallyNonLinear;
+import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
@@ -107,11 +117,6 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedList;
-
 /**
  * A class to combine the numerical core classes resulting in a plane static
  * analysis by FEM or GFEM.
@@ -133,6 +138,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   private boolean withCrackPropagation;
 
   private boolean onlyOneCrack;
+  
+  private HalfEdgeDataStructure barsDataStructure = new HalfEdgeDataStructure();
 
   /* The keys of the applicable constitutive models */
 
@@ -1358,7 +1365,238 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       ((GFemModel) model).setWithCrackPropagation(true);
       ((GFemModel) model).setOnlyOneCrack(onlyOneCrack);
     }
+    
+    // Steel Reinforcing Bars
+    
+//    barsDataStructure = dataStructure.clone();   
+    
+    LinkedList<Edge> bars = barsDataStructure.getEdgesList();
+    
+//    for (int i = 0; i < bars.size(); i++) {
+//      
+//      bars.get(i).setValue(Material.ELASTICITY, 2.0e8);
+//      bars.get(i).setValue(Degeneration.AREA, 8e-2);
+//      
+//    }
+    
+    if (!bars.isEmpty()) {
+      
+      Edge bar;
+      
+      ArrayList<Material> barsMaterials = new ArrayList<Material>();
+      Material barMaterial;
+      double elasticity;
+      
+      ArrayList<PrescribedDegeneration> barsDegenerations = new ArrayList<PrescribedDegeneration>();
+      PrescribedDegeneration barDegeneration;
+      double area;
+      
+      ArrayList<Vertex> barIncidence = new ArrayList<Vertex>();
+     
+      // Defining bars constitutive model
+      
+      ConstitutiveModel barsConstitutiveModel;
+      
+      if (super.getConstitutiveModel() instanceof LinearElasticConstModel) {
+        barsConstitutiveModel = super.getConstitutiveModel();
+      } else {
+        barsConstitutiveModel = new LinearElasticConstModel();
+      }
+      
+      if (!model.getConstitutiveModelsList().contains(barsConstitutiveModel)) {
+        model.add(barsConstitutiveModel);
+      }
+      
+      // Defining bars analysis model
+      
+      AnalysisModel barsAnalysisModel;
+      
+      if (!isGFEM) {
+        barsAnalysisModel = new Line2D();
+      } else {
+        barsAnalysisModel = new GFemLine2D();
+      }
+      
+      // Defining bars shape
+      
+      Shape barsShape = new L2();
+      
+      // Creating bars materials
+      
+      boolean existingBarMaterial;
+      for (int i = 0; i < bars.size(); i++) {
+        
+        bar = bars.get(i);
+        elasticity = (Double) bar.getValues().get(Material.ELASTICITY);
+        
+        existingBarMaterial = false;
+        for (int j = 0; j < barsMaterials.size(); j++) {
+          
+          if (elasticity == barsMaterials.get(j).getMaterialValues(Material.ELASTICITY)) {
+            existingBarMaterial = true;
+            break;
+          }
+                
+        }
+        
+        if (!existingBarMaterial) {
+          barMaterial = new LinearElasticIsotropic();
+          barMaterial.setLabel("BarMaterial-" + (barsMaterials.size() + 1));
+          barMaterial.setMaterialValues(Material.ELASTICITY, elasticity);  
+          barsMaterials.add(barMaterial);
+          // super.getMaterialsMap().put(barMaterial.getLabel(), barMaterial);
+        }
+ 
+      } 
+      
+      // Creating bars degenerations and assigning them to the corresponding bars
+      
+      boolean existingBarDegeneration;
+      for (int i = 0; i < bars.size(); i++) {
+        
+        bar = bars.get(i);
+        elasticity = (Double) bar.getValues().get(Material.ELASTICITY);
+        area = (Double) bar.getValues().get(Degeneration.AREA);
+        
+        existingBarDegeneration = false;
+        for (int j = 0; j < barsDegenerations.size(); j++) {
+          
+          if (area == barsDegenerations.get(j).getArea()
+              && elasticity == barsDegenerations.get(j).getMaterial().getMaterialValues(Material.ELASTICITY)) {
+            existingBarDegeneration = true;
+            bar.setValue("DEGENERATION", barsDegenerations.get(j).getLabel());
+            break;
+          }
+          
+        }        
+        
+        if (!existingBarDegeneration) {
+          barDegeneration = new PrescribedDegeneration();
+          barDegeneration.setLabel("BarSection-" + (barsDegenerations.size() + 1));
+          barDegeneration.setOriginalLabel(barDegeneration.getLabel());
+          barDegeneration.setDegenerationValues(new HashMap<String, Double>());
+          barDegeneration.setArea(area);
+          barDegeneration.setHeight(0);
+          barDegeneration.setThickness(0);
+          
+          for (int j = 0; j < barsMaterials.size(); j++) {
+            
+            if (elasticity == barsMaterials.get(j).getMaterialValues(Material.ELASTICITY)) {              
+              barDegeneration.setMaterial(barsMaterials.get(j));
+              break;             
+            }
+            
+          }
+          
+          barsDegenerations.add(barDegeneration);
+          // super.getDegenerationsMap().put(barDegeneration.getLabel(), barDegeneration);
+          bar.setValue("DEGENERATION", barDegeneration.getLabel());
+        }
+        
+      }
+      
+      // Creating the unidimensional elements
+      
+      ParametricElement barElement;
+      for (int i = 0; i < bars.size(); i++) {
+        
+        bar = bars.get(i);
+        barElement = new Bar();
+        barElement.setLabel("Bar" + bar.getId());
+        barElement.setAnalysisModel(barsAnalysisModel);
+        barElement.setProblemDriver(super.getProblemDriver());
+        barElement.setShape(barsShape);
+        model.add(barElement.getShape());
+        barElement.setConstitutiveModel(barsConstitutiveModel);
+        
+//        barElement.addDegeneration((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION")));
+//
+//        /*****************************************/
+//        if (!model.getDegenerationsList().contains((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION")))) {
+//          model.add((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION")));
+//        }
+//
+//        if (!model.getMaterialsList().contains(((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial())) {
+//          model.add(((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial());
+//        }
+//        
+//        /*****************************************/
+            
+        for (int j = 0; j < barsDegenerations.size(); j++) {
+          
+          if (((String) bar.getValue("DEGENERATION")).equals(barsDegenerations.get(j).getLabel())) {
+            barElement.addDegeneration(barsDegenerations.get(j));
+            
+            if (!model.getDegenerationsList().contains(barsDegenerations.get(j))) {
+              model.add(barsDegenerations.get(j));
+            }
+            
+            if (!model.getMaterialsList().contains(barsDegenerations.get(j).getMaterial())) {
+              model.add((barsDegenerations.get(j)).getMaterial());
+            }
+                        
+            break;
+          }
+          
+        }
+        
+        barIncidence.clear();
+        barIncidence.add(bar.getVStart());
+        barIncidence.add(bar.getVEnd());
 
+        ArrayList<ElementNode> list = new ArrayList<ElementNode>();
+        for (int j = 0; j < barIncidence.size(); j++) {
+          ElementNode elementNode = new ElementNode();
+          elementNode.setNode(model.getNode(barIncidence.get(j).getId()));
+
+          DoublePointValues preDisplacements = new DoublePointValues();
+          preDisplacements.setPoint(barIncidence.get(j).getCoords());
+
+          for (int k = 0; k < dOFLabels.size(); k++) {
+            try {
+              preDisplacements.addPointValue((Double) barIncidence.get(j).getValue("PREDISPLACEMENT-" + dOFLabels.get(k)));
+            } catch (NullPointerException e) {
+              preDisplacements.addPointValue(0.0);
+            }
+          }
+
+          elementNode.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, preDisplacements);
+
+          /*****************************************/
+          elementNode.setAngle(0.0);
+          /*****************************************/
+
+          list.add(elementNode);
+        }
+
+        barElement.setIncidence(list);
+        
+        if (!isGFEM) {
+          
+          model.add(barElement);
+          
+        } else {
+          
+          int[] defaultIO = barElement.getShape().getDerivedIntegrationOrder();
+          int[] integrationOrder = new int[3];
+          
+          for (int j = 0; j < defaultIO.length; j++) {
+            integrationOrder[j] = 2 * defaultIO[j];
+          }
+          
+          barElement.setIntegrationOrder(integrationOrder);
+
+          GFemElement elm = new GFemElement();
+          elm.setParametricElm(barElement);
+
+          model.add(elm);
+              
+        }
+        
+      }
+          
+    }
+    
     return model;
   }
 

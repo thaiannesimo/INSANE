@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.material;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 /**
  * 
@@ -36,14 +37,17 @@ import java.io.Serializable;
  * @since December 2012
  */
 
-public class CohesiveLawHillerborgES implements BondLaw, Serializable {
+public class CohesiveLawHillerborgES extends BondLaw implements Serializable {
 
   private static final long serialVersionUID = 1L;
+  
+  public static final String DESCRIPTION = "Cohesive Law Hillerborg ES";
+  
   private double ft = 1;
   private double gf = 1;
   private double we = 1;
   private double wc = 1;
-  private String label = "HillerborgESCohesiveLaw";
+  private String label = "CohesiveLawHillerborgES";
 
   /**
    * Constructor without parameters.
@@ -68,6 +72,35 @@ public class CohesiveLawHillerborgES implements BondLaw, Serializable {
     this.wc = wc;
   }
 
+  /**
+   * Constructor with map.
+   * 
+   * @param parameters The parameters of the Bond Law
+   */
+  public CohesiveLawHillerborgES(HashMap<String, Double> parameters) {
+    this.setLabel("CohesiveLawHillerborgES");
+    super.setBondLawValues(parameters);
+    
+    this.ft = parameters.get(BondLaw.ft);
+    this.gf = parameters.get(BondLaw.gf);
+    this.we = parameters.get(BondLaw.we);
+    this.wc = parameters.get(BondLaw.wc);
+  }   
+  
+  /**
+   * Return the list of parameters default.
+   * 
+   * @return the list of parameters default.
+   */
+  public static final HashMap<String, Double> getParametersDefault() {
+    HashMap<String, Double> parametersDefault = new HashMap<String, Double>(4);
+    parametersDefault.put(BondLaw.ft, 0.0);
+    parametersDefault.put(BondLaw.gf, 0.0);
+    parametersDefault.put(BondLaw.we, 0.0);
+    parametersDefault.put(BondLaw.wc, 0.0);
+    return parametersDefault;  
+  }  
+   
   /**
    * @return label
    */

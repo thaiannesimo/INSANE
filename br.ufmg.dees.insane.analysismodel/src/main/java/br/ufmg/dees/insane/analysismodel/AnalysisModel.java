@@ -1272,6 +1272,9 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(GFemLine1D.class.getSimpleName())) {
       return new GFemLine1D();
     }
+    if (s.equals(GFemLine2D.class.getSimpleName())) {
+      return new GFemLine2D();
+    }
     if (s.equals(GFemPlaneStrain.class.getSimpleName())) {
       return new GFemPlaneStrain();
     }

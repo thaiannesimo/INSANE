@@ -50,7 +50,7 @@ public class Line2D extends Line {
 
   @Override
   public String getLabel() {
-    return "Line_2D";
+    return "Line2D";
   }
 
   @Override

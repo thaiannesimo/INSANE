@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.material;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 /**
  * 
@@ -36,20 +37,22 @@ import java.io.Serializable;
  * @since December 2012
  */
 
-public class CohesiveLawHillerborgLS implements BondLaw, Serializable {
+public class CohesiveLawHillerborgLS extends BondLaw implements Serializable {
 
   private static final long serialVersionUID = 1L;
+  
+  public static final String DESCRIPTION = "Cohesive Law Hillerborg LS";
 
   private double ft = 1;
   private double we = 1;
   private double wc = 1;
-  private String label = "HillerborgESCohesiveLaw";
+  private String label = "CohesiveLawHillerborgLS";
 
   /**
    * Constructor without parameters.
    */
   public CohesiveLawHillerborgLS() {
-    this.setLabel("HillerborgESCohesiveLaw");
+    this.setLabel("CohesiveLawHillerborgLS");
   }
 
   /**
@@ -58,15 +61,41 @@ public class CohesiveLawHillerborgLS implements BondLaw, Serializable {
    * @param ft ft
    * @param we we
    * @param wc wc
-   * @param gf gf
    */
-  public CohesiveLawHillerborgLS(double ft, double gf, double we, double wc) {
-    this.setLabel("HillerborgESCohesiveLaw");
+  public CohesiveLawHillerborgLS(double ft, double we, double wc) {
+    this.setLabel("CohesiveLawHillerborgLS");
     this.ft = ft;
     this.we = we;
     this.wc = wc;
   }
 
+  /**
+   * Constructor with map.
+   * 
+   * @param parameters The parameters of the Bond Law
+   */
+  public CohesiveLawHillerborgLS(HashMap<String, Double> parameters) {
+    this.setLabel("CohesiveLawHillerborgLS");
+    super.setBondLawValues(parameters);
+    
+    this.ft = parameters.get(BondLaw.ft);
+    this.we = parameters.get(BondLaw.we);
+    this.wc = parameters.get(BondLaw.wc);
+  } 
+  
+  /**
+   * Return the list of parameters default.
+   * 
+   * @return the list of parameters default.
+   */
+  public static final HashMap<String, Double> getParametersDefault() {
+    HashMap<String, Double> parametersDefault = new HashMap<String, Double>(3);
+    parametersDefault.put(BondLaw.ft, 0.0);
+    parametersDefault.put(BondLaw.we, 0.0);
+    parametersDefault.put(BondLaw.wc, 0.0);
+    return parametersDefault;   
+  } 
+  
   /**
    * @return label
    */

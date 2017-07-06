@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.material;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 /**
  * 
@@ -37,9 +38,11 @@ import java.io.Serializable;
  * @since August 2012,last modified July 2012
  */
 
-public class DoerrBondLaw implements BondLaw, Serializable {
+public class DoerrBondLaw extends BondLaw implements Serializable {
 
   private static final long serialVersionUID = 1L;
+  
+  public static final String DESCRIPTION = "Doerr Bond Law";
 
   private double alfa1 = 0.001;
 
@@ -55,7 +58,7 @@ public class DoerrBondLaw implements BondLaw, Serializable {
 
   private double sf = 5000;
 
-  private String label = "";
+  private String label = "DoerrBondLaw";
 
   /**
    * Constructor without parameters.
@@ -86,6 +89,40 @@ public class DoerrBondLaw implements BondLaw, Serializable {
     alfa = alfa1 * alfa2 * alfa3 * alfa4;
 
   }
+  
+  /**
+   * Constructor with map.
+   * 
+   * @param parameters The parameters of the Bond Law
+   */
+  public DoerrBondLaw(HashMap<String, Double> parameters) {
+    this.setLabel("DoerrBondLaw");
+    super.setBondLawValues(parameters);
+    
+    this.alfa1 = parameters.get(BondLaw.alfa1);
+    this.alfa2 = parameters.get(BondLaw.alfa2);
+    this.alfa3 = parameters.get(BondLaw.alfa3);
+    this.alfa4 = parameters.get(BondLaw.alfa4);
+    this.sf = parameters.get(BondLaw.sf);
+    this.fct = parameters.get(BondLaw.fct);
+    alfa = alfa1 * alfa2 * alfa3 * alfa4;
+  }   
+  
+  /**
+   * Return the list of parameters default.
+   * 
+   * @return the list of parameters default.
+   */
+  public static final HashMap<String, Double> getParametersDefault() {
+    HashMap<String, Double> parametersDefault = new HashMap<String, Double>(6);
+    parametersDefault.put(BondLaw.alfa1, 0.0);
+    parametersDefault.put(BondLaw.alfa2, 0.0);
+    parametersDefault.put(BondLaw.alfa3, 0.0);
+    parametersDefault.put(BondLaw.alfa4, 0.0);
+    parametersDefault.put(BondLaw.sf, 0.0);
+    parametersDefault.put(BondLaw.fct, 0.0);
+    return parametersDefault;   
+  }  
 
   /**
    * @return the alfa1
