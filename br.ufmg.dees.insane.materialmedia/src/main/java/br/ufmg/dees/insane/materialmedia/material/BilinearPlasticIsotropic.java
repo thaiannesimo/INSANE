@@ -44,7 +44,8 @@ public class BilinearPlasticIsotropic extends Steel implements Serializable {
    * Constructs a Bilinear Plastic Isotropic Material and sets its type to "BilinearPlasticIsotropic".
    */
   public BilinearPlasticIsotropic() {
-    this.setLabel("BilinearPlasticIsotropic");
+    String label = BilinearPlasticIsotropic.class.getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4));
     this.setMaterialValues(Material.ELASTICITY, 0.0);
     this.setMaterialValues(Material.SHEAR_MODULUS, 0.0);

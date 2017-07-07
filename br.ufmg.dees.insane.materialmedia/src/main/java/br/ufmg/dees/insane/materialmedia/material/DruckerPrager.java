@@ -56,7 +56,8 @@ public class DruckerPrager extends ElastoPlasticMaterial {
    * Constructs a Drucker Prager Material and sets its type to "DruckerPrager".
    */
   public DruckerPrager() {
-    this.setLabel("DruckerPrager");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(7));
   }
 
@@ -71,7 +72,8 @@ public class DruckerPrager extends ElastoPlasticMaterial {
    * @param dilatancy dilatancy
    */
   public DruckerPrager(double elast, double hardening, double ni, double fy, double frictional, double dilatancy, double aprox) {
-    this.setLabel("DruckerPrager");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6));
     this.setMaterialValues(Material.ELASTICITY, elast);
     this.setMaterialValues(DruckerPrager.FRICTIONAL_ANGLE, frictional);

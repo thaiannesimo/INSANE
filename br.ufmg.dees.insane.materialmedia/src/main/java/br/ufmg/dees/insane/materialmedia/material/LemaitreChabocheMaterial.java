@@ -53,7 +53,8 @@ public class LemaitreChabocheMaterial extends Material implements Damageable, Se
    * Constructs a Concrete bilinear Material.
    */
   public LemaitreChabocheMaterial() {
-    this.setLabel("LemaitreChabocheMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4, 1));
   }
 
@@ -63,7 +64,8 @@ public class LemaitreChabocheMaterial extends Material implements Damageable, Se
    * @param ni ni
    */
   public LemaitreChabocheMaterial(double e0, double ni) {
-    this.setLabel("LemaitreChabocheMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(3));
     this.setMaterialValues(Material.ELASTICITY, e0);
     this.setMaterialValues(Material.POISSON, ni);

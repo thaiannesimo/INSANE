@@ -47,7 +47,8 @@ public class ConcreteEC2 extends Concrete implements Serializable {
    * Constructs a Concrete NB1 Material and sets its poisson to 0.2.
    */
   public ConcreteEC2() {
-    this.setLabel("ConcreteEC2");
+    String label = ConcreteEC2.class.getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
     this.setMaterialValues(Material.POISSON, 0.2);
     this.setMaterialValues(Concrete.E_CM, 0.0);

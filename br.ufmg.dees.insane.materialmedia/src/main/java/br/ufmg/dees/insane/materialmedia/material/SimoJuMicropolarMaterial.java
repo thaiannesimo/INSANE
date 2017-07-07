@@ -54,8 +54,8 @@ public class SimoJuMicropolarMaterial extends Material implements MicromorphicMa
    * initializes an empty map of material values.
    */
   public SimoJuMicropolarMaterial() {
-
-    this.setLabel("SimoJuMicropolarMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6));
 
   }
@@ -71,8 +71,8 @@ public class SimoJuMicropolarMaterial extends Material implements MicromorphicMa
    * @param eta the proportionality coefficient among strain and couple-stress antisymmetric tensors
    */
   public SimoJuMicropolarMaterial(double elasticity, double poisson, double bendingLength, double torsionLength, double alpha, double eta) {
-
-    this.setLabel("SimoJuMicropolarMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6));
     this.setMaterialValues(Material.ELASTICITY, elasticity);
     this.setMaterialValues(Material.POISSON, poisson);

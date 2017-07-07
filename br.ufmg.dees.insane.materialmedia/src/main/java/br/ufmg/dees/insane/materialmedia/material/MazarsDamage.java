@@ -95,7 +95,8 @@ public class MazarsDamage extends Material implements Damageable, Serializable {
    * Constructs a Concrete bilinear Material.
    */
   public MazarsDamage() {
-    this.setLabel("MazarsDamage");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
   }
 
@@ -110,7 +111,8 @@ public class MazarsDamage extends Material implements Damageable, Serializable {
    * @param ko ko
    */
   public MazarsDamage(double e0, double ni, double aT, double aC, double bT, double bC, double ko) {
-    this.setLabel("MazarsDamage");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(7));
     this.setMaterialValues(MazarsDamage.E0, e0);
     this.setMaterialValues(Material.POISSON, ni);

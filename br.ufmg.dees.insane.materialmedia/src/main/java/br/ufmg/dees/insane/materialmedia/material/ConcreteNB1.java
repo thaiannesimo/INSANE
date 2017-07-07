@@ -47,7 +47,8 @@ public class ConcreteNB1 extends Concrete implements Serializable {
    * Constructs a Concrete NB1 Material and sets its poisson to 0.2 and its shear factor to 1.
    */
   public ConcreteNB1() {
-    this.setLabel("ConcreteNB1");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4, 1));
     this.setMaterialValues(Concrete.F_CK, 0.0);
     this.setMaterialValues(Material.POISSON, 0.2);

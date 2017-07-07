@@ -105,7 +105,8 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
    * Constructs a material used in the microplane constitutive model and sets its type to "LeukartRammMaterial".
    */
   public LeukartRammMaterial() {
-    this.setLabel("LeukartRammMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(3));
   }
 
@@ -116,7 +117,8 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
    * @param ratio Its Parameter that represents the ratio between the uniaxial compressive and tensile strength.
    */
   public LeukartRammMaterial(double elast, double nu, double ratio) {
-    this.setLabel("LeukartRammMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(3));
     this.setMaterialValues(Material.ELASTICITY, elast);
     this.setMaterialValues(Material.POISSON, nu);

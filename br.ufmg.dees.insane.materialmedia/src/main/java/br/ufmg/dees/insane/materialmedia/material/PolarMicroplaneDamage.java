@@ -82,7 +82,8 @@ public class PolarMicroplaneDamage extends Material implements MicromorphicMater
    * Constructs a material with the micropolar continuum used in the microplane damage constitutive model.
    */
   public PolarMicroplaneDamage() {
-    this.setLabel("PolarMicroplaneDamage");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(30));
   }
 

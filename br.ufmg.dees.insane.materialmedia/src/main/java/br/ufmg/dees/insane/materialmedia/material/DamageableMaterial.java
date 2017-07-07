@@ -51,7 +51,8 @@ public class DamageableMaterial extends Material implements Damageable, Serializ
    * Constructs a Concrete bilinear Material.
    */
   public DamageableMaterial() {
-    this.setLabel("DamageableMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4, 1));
   }
 
@@ -62,7 +63,8 @@ public class DamageableMaterial extends Material implements Damageable, Serializ
    * @param shearFactor shearFactor
    */
   public DamageableMaterial(double e0, double ni, double shearFactor) {
-    this.setLabel("DamageableMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(3));
     this.setMaterialValues(Material.ELASTICITY, e0);
     this.setMaterialValues(Material.POISSON, ni);

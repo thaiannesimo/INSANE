@@ -40,9 +40,11 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * A class representing a Mazars-like material to be used in combination with the constitutive model
- * SLFICMMicropolarSIDamageMazars, representing an extention to the micropolar theory of the simplified Mazars damage
- * model of Rene de Borst and Miguel A. Gutierrez, in International Journal of Fracture, vol 95, pp 261-277, 1999.
+ * A class representing a Mazars-like material to be used in combination with
+ * the constitutive model SLFICMMicropolarSIDamageMazars, representing an
+ * extention to the micropolar theory of the simplified Mazars damage model of
+ * Rene de Borst and Miguel A. Gutierrez, in International Journal of Fracture,
+ * vol 95, pp 261-277, 1999.
  * @author Lapo Gori
  * @since July 2016
  */
@@ -53,8 +55,9 @@ public class MazarsMicropolarMaterial extends Material implements MicromorphicMa
   private InelasticLaw damageLaw;
 
   /**
-   * Constructs a micropolar Mazars material, defines its label to <tt>MazarsMicropolarMaterial</tt> and initializes an
-   * empty map of material values.
+   * Constructs a micropolar Mazars material, defines its label to
+   * <tt>MazarsMicropolarMaterial</tt> and initializes an empty map of material
+   * values.
    */
   public MazarsMicropolarMaterial() {
 
@@ -64,18 +67,21 @@ public class MazarsMicropolarMaterial extends Material implements MicromorphicMa
   }
 
   /**
-   * Constructs a micropolar Mazars material, defines its label to <tt>MazarsMicropolarMaterial</tt> and initializes the
-   * map of material values with the informed values.
+   * Constructs a micropolar Mazars material, defines its label to
+   * <tt>MazarsMicropolarMaterial</tt> and initializes the map of material
+   * values with the informed values.
    * @param elasticity the elasticity coefficient
    * @param poisson the Poisson's modulus
    * @param bendingLength the bending length
    * @param torsionLength the torsion length
-   * @param alpha the proportionality coefficient among strain and stress antisymmetric tensors
-   * @param eta the proportionality coefficient among strain and couple-stress antisymmetric tensors
+   * @param alpha the proportionality coefficient among strain and stress
+   *          antisymmetric tensors
+   * @param eta the proportionality coefficient among strain and couple-stress
+   *          antisymmetric tensors
    */
   public MazarsMicropolarMaterial(double elasticity, double poisson, double bendingLength, double torsionLength, double alpha, double eta) {
-
-    this.setLabel("MazarsMicropolarMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6));
     this.setMaterialValues(Material.ELASTICITY, elasticity);
     this.setMaterialValues(Material.POISSON, poisson);
@@ -87,16 +93,18 @@ public class MazarsMicropolarMaterial extends Material implements MicromorphicMa
   }
 
   /**
-   * Constructs a micropolar Mazars material, defines its label to <tt>MazarsMicropolarMaterial</tt> and initializes the
-   * map of material values with the informed values.
+   * Constructs a micropolar Mazars material, defines its label to
+   * <tt>MazarsMicropolarMaterial</tt> and initializes the map of material
+   * values with the informed values.
    * @param elasticity the elasticity coefficient
    * @param poisson the Poisson's modulus
    * @param bendingLength the bending length
-   * @param alpha the proportionality coefficient among strain and stress antisymmetric tensors
+   * @param alpha the proportionality coefficient among strain and stress
+   *          antisymmetric tensors
    */
   public MazarsMicropolarMaterial(double elasticity, double poisson, double bendingLength, double alpha) {
-
-    this.setLabel("MazarsMicropolarMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6));
     this.setMaterialValues(Material.ELASTICITY, elasticity);
     this.setMaterialValues(Material.POISSON, poisson);
@@ -109,8 +117,9 @@ public class MazarsMicropolarMaterial extends Material implements MicromorphicMa
   public IMatrix getPs() {
 
     /*
-     * Returns the 6 x 6 matrix of material values | E v v Lt eta eta | | v E v eta Lt eta | | v v E eta eta Lf | | Lf
-     * alpha alpha G 0 0 | | alpha Lf alpha 0 G 0 | | alpha alpha Lf 0 0 G |
+     * Returns the 6 x 6 matrix of material values | E v v Lt eta eta | | v E v
+     * eta Lt eta | | v v E eta eta Lf | | Lf alpha alpha G 0 0 | | alpha Lf
+     * alpha 0 G 0 | | alpha alpha Lf 0 0 G |
      */
 
     double elasticity = 0.0;

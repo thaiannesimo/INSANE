@@ -72,7 +72,8 @@ public class PseudoRankineDamage extends Material implements Damageable, Seriali
    * Constructs a Concrete bilinear Material.
    */
   public PseudoRankineDamage() {
-    this.setLabel("PseudoRankineDamage");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
     variables = new HashMap<String, Object>();
   }
@@ -87,7 +88,8 @@ public class PseudoRankineDamage extends Material implements Damageable, Seriali
    * @param gf gf
    */
   public PseudoRankineDamage(double e0, double ni, double ft, double bth, double b, double gf) {
-    this.setLabel("PseudoRankineDamage");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(8, 1));
     this.setMaterialValues(Material.ELASTICITY, e0);
     this.setMaterialValues(FractureMechanicsBasedMaterials.F_T, ft);

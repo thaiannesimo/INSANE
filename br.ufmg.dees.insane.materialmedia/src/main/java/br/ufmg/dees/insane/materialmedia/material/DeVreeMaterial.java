@@ -55,7 +55,8 @@ public class DeVreeMaterial extends Material implements Serializable, Damageable
    * Constructs a Concrete bilinear Material.
    */
   public DeVreeMaterial() {
-    this.setLabel("DeVreeMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4, 1));
   }
 
@@ -66,7 +67,8 @@ public class DeVreeMaterial extends Material implements Serializable, Damageable
    * @param kr kr
    */
   public DeVreeMaterial(double e0, double ni, double kr) {
-    this.setLabel("DeVreeMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4));
     this.setMaterialValues(Material.ELASTICITY, e0);
     this.setMaterialValues(Material.POISSON, ni);

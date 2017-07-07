@@ -60,7 +60,8 @@ public class GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial extend
    * Default constructor.
    */
   public GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial() {
-    this.setLabel("GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
   }
 
@@ -75,7 +76,8 @@ public class GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial extend
    * @param bA The Cosserat shear reductive factor
    */
   public GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial(double e0, double ni, double bendingLength, double alpha, double bK, double bG, double bA) {
-    this.setLabel("GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(9));
     this.setMaterialValues(Material.ELASTICITY, e0);
     this.setMaterialValues(Material.POISSON, ni);

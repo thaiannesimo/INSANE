@@ -52,7 +52,8 @@ public class VonMises extends ElastoPlasticMaterial {
    * Constructs a Von Mises Material and sets its type to "VonMises".
    */
   public VonMises() {
-    this.setLabel("VonMises");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4));
   }
 
@@ -65,7 +66,8 @@ public class VonMises extends ElastoPlasticMaterial {
    * @param fy fy
    */
   public VonMises(double elast, double hardening, double ni, double fy) {
-    this.setLabel("VonMises");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4));
     this.setMaterialValues(Material.ELASTICITY, elast);
     this.setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, hardening);

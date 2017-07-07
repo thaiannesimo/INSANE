@@ -56,7 +56,8 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
    * It constructs a Lemaitre's material and sets its type to "Lemaitre".
    */
   public LemaitreMaterial() {
-    this.setLabel("LemaitreMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(3));
   }
 

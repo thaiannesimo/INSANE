@@ -52,7 +52,8 @@ public class VolumetricDeviatoricMaterial extends VolumetricMaterial implements 
    * Constructs a Concrete bilinear Material.
    */
   public VolumetricDeviatoricMaterial() {
-    this.setLabel("VolumetricDeviatoricMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
   }
 
@@ -62,7 +63,8 @@ public class VolumetricDeviatoricMaterial extends VolumetricMaterial implements 
    * @param ni ni
    */
   public VolumetricDeviatoricMaterial(double e0, double ni) {
-    this.setLabel("VolumetricDeviatoricMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
     this.setMaterialValues(Material.ELASTICITY, e0);
     this.setMaterialValues(Material.POISSON, ni);

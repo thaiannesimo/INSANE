@@ -80,7 +80,8 @@ public class BidissipativeMaterial extends Material implements Damageable, Seria
    * Constructs a Concrete bilinear Material.
    */
   public BidissipativeMaterial() {
-    this.setLabel("BidissipativeMaterial");
+    String label = BidissipativeMaterial.class.getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(18, 1));
   }
 

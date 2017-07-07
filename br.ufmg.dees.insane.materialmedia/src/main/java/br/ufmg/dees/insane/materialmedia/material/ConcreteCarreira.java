@@ -47,7 +47,8 @@ public class ConcreteCarreira extends Concrete implements Serializable {
    * Constructs a Concrete Carreira Material and sets its poisson to 0.2 and its shear factor to 1.
    */
   public ConcreteCarreira() {
-    this.setLabel("ConcreteCarreira");
+    String label = ConcreteCarreira.class.getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(7, 1));
     this.setMaterialValues(Concrete.E0, 0.0);
     this.setMaterialValues(Concrete.F_C, 0.0);

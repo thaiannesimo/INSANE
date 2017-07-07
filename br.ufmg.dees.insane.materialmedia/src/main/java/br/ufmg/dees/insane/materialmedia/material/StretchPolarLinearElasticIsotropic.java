@@ -48,7 +48,8 @@ public class StretchPolarLinearElasticIsotropic extends PolarLinearElasticIsotro
    */
   public StretchPolarLinearElasticIsotropic() {
     super();
-    this.setLabel("StretchPolarLinearElasticIsotropic");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(11));
   }
 
@@ -67,7 +68,8 @@ public class StretchPolarLinearElasticIsotropic extends PolarLinearElasticIsotro
    */
   public StretchPolarLinearElasticIsotropic(double elast, double ni, double alpha, double eta, double lf, double lt, double h, double c, double la) {
     super(elast, ni, alpha, eta, lf, lt);
-    this.setLabel("StretchPolarLinearElasticIsotropic");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(11));
     this.setMaterialValues(MicromorphicMaterial.H, h);
     this.setMaterialValues(MicromorphicMaterial.C, c);

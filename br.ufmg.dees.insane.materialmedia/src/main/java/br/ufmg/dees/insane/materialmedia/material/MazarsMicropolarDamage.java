@@ -95,7 +95,8 @@ public class MazarsMicropolarDamage extends Material implements MicromorphicMate
    * empty map of material values.
    */
   public MazarsMicropolarDamage() {
-    this.setLabel("MazarsMicropolarDamage");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
   }
 
@@ -113,7 +114,8 @@ public class MazarsMicropolarDamage extends Material implements MicromorphicMate
    * @param ko the equivalent deformation threshold value
    */
   public MazarsMicropolarDamage(double e0, double ni, double bendingLength, double alpha, double aT, double aC, double bT, double bC, double ko) {
-    this.setLabel("MazarsMicropolarDamage");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(9));
     this.setMaterialValues(Material.ELASTICITY, e0);
     this.setMaterialValues(Material.POISSON, ni);

@@ -53,7 +53,8 @@ public class ThermoForceMaterial extends Material implements Damageable, Seriali
    * Constructs a Concrete bilinear Material.
    */
   public ThermoForceMaterial() {
-    this.setLabel("ThermoForceMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
   }
 
@@ -63,7 +64,8 @@ public class ThermoForceMaterial extends Material implements Damageable, Seriali
    * @param ni ni
    */
   public ThermoForceMaterial(double e0, double ni) {
-    this.setLabel("ThermoForceMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
     this.setMaterialValues(Material.ELASTICITY, e0);
     this.setMaterialValues(Material.POISSON, ni);

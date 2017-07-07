@@ -42,7 +42,8 @@ public class FmbmBilinearIngraffea extends FractureMechanicsBasedMaterials imple
    * Constructs a Concrete bilinear Material in compression and Ingraffea material in tension.
    */
   public FmbmBilinearIngraffea() {
-    this.setLabel("FMBMBilinearIngraffea");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
   }
 
@@ -58,7 +59,8 @@ public class FmbmBilinearIngraffea extends FractureMechanicsBasedMaterials imple
    * @param bth bth
    */
   public FmbmBilinearIngraffea(double e0, double ni, double e2, double fc, double ft, double h, double gf, double bth) {
-    this.setLabel("FMBMBilinearIngraffea");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(8));
     this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
     this.setMaterialValues(FractureMechanicsBasedMaterials.E2, e2);
