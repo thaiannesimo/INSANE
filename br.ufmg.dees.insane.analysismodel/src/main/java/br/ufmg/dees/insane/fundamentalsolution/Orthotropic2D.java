@@ -26,25 +26,24 @@
 
 package br.ufmg.dees.insane.fundamentalsolution;
 
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.complexvariables.IComplex;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.HashMap;
 
 /**
- * A abstract class containing the Kelvin2D set of fundamental solutions which are shared for PlaneStrain and
+ * A abstract class containing the Orthotropic2D set of fundamental solutions which are shared for PlaneStrain and
  * PlaneStress analysis.
- * @author Luiza Barroso, Carolina Resende, Filipe Emanuel, Rodrigo Peixoto.
+ * @author Lucas Adolfo, Rodrigo Peixoto.
  * @since May 2011.
  */
 public abstract class Orthotropic2D extends FundamentalSolution {
 
-  private double[] dMu1 = {0.0, 0.0};
-  private double[] dMu2 = {0.0, 0.0};
+  private IComplex dMu1 = new IComplex();
+  private IComplex dMu2 = new IComplex();
   private IMatrix realP = new IMatrix(2, 2);
   private IMatrix imagP = new IMatrix(2, 2);
- 
+  
   /**
    * Evaluates the roots of the characteristic equation.
    * @param matValues A map containing the material properties values.  
@@ -55,16 +54,35 @@ public abstract class Orthotropic2D extends FundamentalSolution {
     double beta12 = -1.0 * matValues.get("POISSON12") / matValues.get("ELASTICITY");
     double beta22 = 1.0 / matValues.get("ELASTICITY22");
     double beta66 = 1.0 / matValues.get("SHEAR_MODULUS");
+    double b = (2.0 * beta12 + beta66) / (beta11);
+    double c = (beta22 / beta11);
     
-    
-    
-    // Substituir com os valores da primeira raiz
-    dMu1[0] = 0.0;
-    dMu1[1] = 0.0;
-    dMu2[0] = 0.0;
-    dMu2[1] = 0.0;
-    
-    
+    if (b * b - 4.0 * c >= 0) {
+      double z1 = (-b + Math.sqrt(b * b - 4.0 * c)) / 2.0;
+      double z2 = (-b - Math.sqrt(b * b - 4.0 * c)) / 2.0;
+      if (z1 >= 0.0) {
+        dMu1.setRealPart(Math.sqrt(z1));
+        dMu1.setImaginaryPart(0.0);              
+      } else { 
+        dMu1.setRealPart(0.0);
+        dMu1.setImaginaryPart(Math.sqrt(-1.0 * z1));
+      }
+      if (z2 >= 0.0) {
+        dMu2.setRealPart(Math.sqrt(z2)); 
+        dMu2.setImaginaryPart(0.0);
+      } else {
+        dMu2.setRealPart(0.0);
+        dMu2.setImaginaryPart(Math.sqrt(-1.0 * z2)); 
+      }
+    } else {
+      double alpha = ((-1.0 * b) / 2.0);
+      double beta = (Math.sqrt(4.0 * c - b * b) / 2.0);
+      dMu1.setRealPart(Math.sqrt((alpha + Math.sqrt(alpha * alpha + beta * beta)) / 2.0));  
+      dMu1.setImaginaryPart(Math.sqrt((-1.0 * alpha + Math.sqrt(alpha * alpha + beta * beta)) / 2.0)); 
+      dMu2.setRealPart(-1.0 * Math.sqrt((alpha + Math.sqrt(alpha * alpha + beta * beta)) / 2.0));  
+      dMu2.setImaginaryPart(Math.sqrt((-1.0 * alpha + Math.sqrt(alpha * alpha + beta * beta)) / 2.0)); 
+    }
+        
   }
   
   public void getMatrixP(HashMap<String, Double> matValues) {
