@@ -856,6 +856,7 @@ public class DataModelPersistenceAsXml extends Persistence {
                 //Add this restraint to the Values object
                 value = new DomainPointValue(pointValue);
                 value.setNature(DiscreteDomainValue.POINT_RESTRAINT);
+                value.setId(restraint.getAttributeValue(new QName(null, "label")));
                 values.addPointValue((DomainPointValue) value);
               } //End reading <PointRestraint>
 
@@ -912,6 +913,7 @@ public class DataModelPersistenceAsXml extends Persistence {
                 //Adding this line restraint to the list
                 value = new DomainLineValue(pointValues);
                 value.setNature(DiscreteDomainValue.LINE_RESTRAINT);
+                value.setId(restraint.getAttributeValue(new QName(null, "label")));
                 values.addLineValue((DomainLineValue) value);
               } //End reading <LineRestraint>
 
@@ -971,6 +973,7 @@ public class DataModelPersistenceAsXml extends Persistence {
                 //Adding this line restraint to the list
                 value = new DomainAreaValue(pointValues);
                 value.setNature(DiscreteDomainValue.AREA_RESTRAINT);
+                value.setId(restraint.getAttributeValue(new QName(null, "label")));
                 values.addAreaValue((DomainAreaValue) value);
               } //End reading <AreaRestraint>
 
@@ -1031,6 +1034,7 @@ public class DataModelPersistenceAsXml extends Persistence {
                 //Adding this volume restraint to the list
                 value = new DomainVolumeValue(pointValues);
                 value.setNature(DiscreteDomainValue.VOLUME_RESTRAINT);
+                value.setId(restraint.getAttributeValue(new QName(null, "label")));
                 values.addVolumeValue((DomainVolumeValue) value);
               } //End <VolumeRestraint>
             }

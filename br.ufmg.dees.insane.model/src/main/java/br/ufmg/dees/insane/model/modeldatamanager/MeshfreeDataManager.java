@@ -58,14 +58,14 @@ public class MeshfreeDataManager extends ModelDataManager {
   /**
    * A map representing a set of meshfree parameters for the model construction.
    */
-  private HashMap<String, Object> meshfreeParameters;
+  private HashMap<String, Object> discreteModelParameters;
 
   /**
    * Default empty constructor.
    */
   public MeshfreeDataManager() {
     super();
-    this.meshfreeParameters = new HashMap<>();
+    this.discreteModelParameters = new HashMap<>();
   }
 
   /**
@@ -104,16 +104,16 @@ public class MeshfreeDataManager extends ModelDataManager {
    * Return the map of meshfree parameters.
    * @return the map of meshfree parameters
    */
-  public HashMap<String, Object> getMeshfreeParameters() {
-    return meshfreeParameters;
+  public HashMap<String, Object> getDiscreteModelParameters() {
+    return discreteModelParameters;
   }
 
   /**
    * Set the map of meshfree parameters.
-   * @param meshfreeParameters the map of meshfree parameters to set
+   * @param parameters the map of meshfree parameters to set
    */
-  public void setMeshfreeParameters(HashMap<String, Object> meshfreeParameters) {
-    this.meshfreeParameters = meshfreeParameters;
+  public void setDiscreteModelParameters(HashMap<String, Object> parameters) {
+    this.discreteModelParameters = parameters;
   }
   
   /**
@@ -121,8 +121,8 @@ public class MeshfreeDataManager extends ModelDataManager {
    * @param key the key
    * @param parameter the parameter
    */
-  public void addmeshfreeParameter(String key, Object parameter) {
-    this.meshfreeParameters.put(key, parameter);
+  public void addDiscreteModelParameters(String key, Object parameter) {
+    this.discreteModelParameters.put(key, parameter);
   }
     
   @Override

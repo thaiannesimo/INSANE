@@ -5,18 +5,29 @@
     
   </Solution>
   
-  <DiscretizationStrategy>
+  <DiscreteModelParameters method="PIM" domain="2D">
   
-    <NodalDistributionStrategy type="random" size="0.5"></NodalDistributionStrategy>
-    <IntegrationDomainsStrategy type="Pim2D" intOrd="1"></IntegrationDomainsStrategy>
+  	<DiscretizationStrategy>
+    	<NodalDistributionStrategy type="random" size="0.5"></NodalDistributionStrategy>
+    	<IntegrationDomainsStrategy type="Pim2D" intOrd="1"></IntegrationDomainsStrategy>
+    </DiscretizationStrategy>
     
-  	<MeshfreeParameters method="PIM">
-  		<Domain>2</Domain>
+  	<MeshfreeShapeFunctions type="PIM">
     	<BasisFunctions>polynomial</BasisFunctions>
     	<SupportNodesSelectionScheme>T3</SupportNodesSelectionScheme>
-  	</MeshfreeParameters>
+  	</MeshfreeShapeFunctions>
+  	
+  	<RestraintsTreatment impositionMethod=lagrange>
+  		<IntegrationOrder restraint="LR1" intOrd="5">
+  		<IntegrationOrder restraint="LR2" intOrd="5">
+  		<IntegrationOrder restraint="LR3" intOrd="5">
+  	</RestraintsTreatment>
   
-  </DiscretizationStrategy>
+  	
+  
+  </DiscreteModelParameters>
+  
+  
   
   <PhysicalModel>
     
@@ -70,6 +81,20 @@
     <Attributes>
       
       <RestraintList>
+      	<Restraint label="R1">
+      		<LineRestraint label="LR1">
+				<PointRestraint>
+	  				<Point>250.0 0.0 0</Point>
+	  				<Value>0.0 0.0 0.0</Value>
+	  				<Nature>true true false</Nature>
+				</PointRestraint>
+				<PointRestraint>
+	  				<Point>281.25 0.0 0</Point>
+	  				<Value>0.0 0.0 0.0</Value>
+	  				<Nature>true true false</Nature>
+				</PointRestraint>
+      		</LineRestraint>
+      	</Restraint>
       </RestraintList>
       
       <LoadingList>
