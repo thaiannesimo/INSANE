@@ -30,9 +30,14 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveMo
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsda;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.shape.BL2;
+import br.ufmg.dees.insane.model.femmodel.shape.BL3;
+import br.ufmg.dees.insane.model.femmodel.shape.BQ4;
+import br.ufmg.dees.insane.model.femmodel.shape.BQ8;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -44,7 +49,34 @@ import java.util.ArrayList;
  */
 public class Cell2DGeneration extends CellGenerationCriteria {
 
- 
+  /**
+   * A double for scale new cells.
+   */
+  double beta = 1.0;  
+  
+  /**
+   * Get beta parameter.
+   * @return beta A double.
+   */
+  public double getBeta() {
+    return beta;
+  }
+
+  /**
+   * Set beta parameter.
+   * @param beta a double.
+   */
+  public void setBeta(double beta) {
+    this.beta = beta;
+  }
+  
+  public Cell2DGeneration() {
+  }
+  
+  public Cell2DGeneration(double b) {
+    beta = b;
+  }
+
   /**
    * Returns a List of inactive internal elements to be activated.
    * @param model A bemModel.
@@ -124,39 +156,47 @@ public class Cell2DGeneration extends CellGenerationCriteria {
    * @param n Node.
    * @return The internal node created.
    */
-  private BemNode createInternalNodeFromBoundaryNode(BemModel m, BemNode n, double a){
+  private BemNode createInternalNodeFromBoundaryNode(BemModel model, BemNode n) {
     
-    ArrayList<BemElement> adjElems = m.getNodeBoundaryElements(n);
+    ArrayList<BemElement> adjElems = model.getNodeBoundaryElements(n);
     
     IVector [] normals = new IVector [2];    
     
-    for(int i = 0; i < adjElems.size(); i++){
+    for (int i = 0; i < adjElems.size(); i++) {
       
       BemElement elem = adjElems.get(i);
       
-      for(int j = 0; j < elem.getIncidence().size(); j++){
+      for (int j = 0; j < elem.getIncidence().size(); j++) {
         BemNode nodeTest = (BemNode) elem.getIncidence().get(j).getNode();
-        if(nodeTest.coincides(n));
-        IVector normal = elem.getNodeNormal(n);
-        double norm = normal.norm();
-        normals[i] = normal.scale2(-1/norm);
+        if (nodeTest.coincides(n)) {
+          IVector normal = elem.getNodeNormal(n);
+          double norm = normal.norm();
+          normals[i] = normal.scale2(-1 / norm);
+        }
       }
     }
     
     //Calculating the average between 2 normal vectors.
     IVector mediaNormal = normals[0].add2(normals[1]);
     double norm = mediaNormal.norm();
-    IVector normalNormalized = mediaNormal.scale2(1/norm);
+    IVector normalNormalized = mediaNormal.scale2(1 / norm);
     
     double xn = n.getX();
     double yn = n.getY();
     
-    double x = xn + normalNormalized.getElement(0)*a;
-    double y = yn + normalNormalized.getElement(1)*a;
+    double x = xn + normalNormalized.getElement(0) * beta;
+    double y = yn + normalNormalized.getElement(1) * beta;
     
-    IPoint3d p = new IPoint3d (x, y);
+    IPoint3d p = new IPoint3d(x, y);
     
     BemNode newNode = new BemNode(p);
+    newNode.setInternal(true);
+    newNode.setActive(true);
+    newNode.setLabel("GN" + (model.getNodesList().size() + 1));
+    model.getNodesList().add(newNode);
+    
+    // to verify:
+    newNode.init(model.getGlobalAnalysisModel(), model.getMaterialsList().get(0), model.getConstitutiveModelsList().get(0));
     
     return newNode;
   }
@@ -166,7 +206,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
    * @param n Boundary node
    * @return Internal node created from Node n.
    */
-  private BemNode getInternalNodeCreatedFromBoundaryNode(BemNode n){
+  private BemNode getInternalNodeCreatedFromBoundaryNode(BemNode n) {
     
     BemNode internalNode = new BemNode();
     
@@ -177,9 +217,43 @@ public class Cell2DGeneration extends CellGenerationCriteria {
    * Generates an internal BemElement from a nodes list.
    * @return The internal BemElement created.
    */
-  private BemElement generateInternalBemElementFromNodesList(ArrayList<BemNode> nodesForCellGeneration){
+  private BemElement generateInternalElementFromNodesList(BemModel model, ArrayList<BemNode> nodesForCellGeneration) {
     
-    return null;
+    BemElement newElem = new BemElement();
+    
+    for (BemNode node : nodesForCellGeneration) {      
+      newElem.addNode(node);      
+    }
+    
+    newElem.setInternal(true);
+    newElem.setAnalysisModel(model.getGlobalAnalysisModel());
+    newElem.setConstitutiveModel(model.getConstitutiveModelsList().get(0));
+    newElem.setProblemDriver(model.getProblemDriver());
+    
+    BemNode bn = nodesForCellGeneration.get(0);
+    if (model.getNodeBoundaryElements(bn).get(0).getShape() instanceof BL2) {
+      newElem.setShape(new BQ4());
+    }
+    if (model.getNodeBoundaryElements(bn).get(0).getShape() instanceof BL3) {
+      newElem.setShape(new BQ8());
+    }
+        
+    newElem.setLabel("E" + (model.getElementsList().size() + 1));
+    newElem.initDefaultLambdaValues();
+    newElem.setActive(true);
+    model.add(newElem);
+    
+    Material mat = Material.createInstance(model.getMaterialsList().get(0).getLabel());
+    mat.setMaterialValues(model.getMaterialsList().get(0).getMaterialValues());
+    model.add(mat);
+    
+    newElem.init(model.getGlobalAnalysisModel(), mat, model.getConstitutiveModelsList().get(0));
+    //((BemNode) newElem.getIncidence().get(0).getNode()).init(model.getGlobalAnalysisModel(), mat, model.getConstitutiveModelsList().get(0));
+    newElem.addDegeneration(((BemNode) newElem.getIncidence().get(0).getNode()).getDgn());
+    model.add(newElem.getIncidence().get(0).getNode());
+    
+    return newElem;
+    
   }
   
   
@@ -191,10 +265,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
    */
   private ArrayList<BemElement> createIntenalElementsFromBoundaryNodes(BemModel model, BemNode node) {
     
-    ArrayList<BemElement> newInternalElements = new ArrayList<BemElement>();    
-                                                          
-    //Needs to define.
-    double beta = 1;    
+    ArrayList<BemElement> newInternalElements = new ArrayList<BemElement>();     
     
     ArrayList<BemElement> nodeBoundaryElements = model.getNodeBoundaryElements(node);
     
@@ -207,31 +278,26 @@ public class Cell2DGeneration extends CellGenerationCriteria {
       //----------------Creating cell from a boundary element-------------------
       for (int i = 0; i < be.getIncidence().size(); i++) {    
        
-          BemNode n = (BemNode) be.getIncidence().get(i).getNode();
-          
-//          if (model.getNodeInternalElements(node).size() != 2){
+        BemNode n = (BemNode) be.getIncidence().get(i).getNode();
             
-            nodesForCellGeneration.add(i, n);
+        nodesForCellGeneration.add(i, n);
           
-            ArrayList<BemElement> adjacentInternalElements = model.getNodeInternalElements(n);
+        ArrayList<BemElement> adjacentInternalElements = model.getNodeInternalElements(n);
           
           
-            if (adjacentInternalElements.size() == 0) {
-            
-              BemNode nodei = createInternalNodeFromBoundaryNode(model, n, beta);
-              nodesForCellGeneration.add((i + 2), nodei);
-              a++;
-            } else {
-              BemNode nodei = getInternalNodeCreatedFromBoundaryNode(n);
-              nodesForCellGeneration.add((i + 2), nodei);
-            }
- //         }
-      
-          
+        if (adjacentInternalElements.size() == 0) {            
+          BemNode nodei = createInternalNodeFromBoundaryNode(model, n);
+          nodesForCellGeneration.add((i + 2), nodei);
+          a++;
+        } else {
+          BemNode nodei = getInternalNodeCreatedFromBoundaryNode(n);
+          nodesForCellGeneration.add((i + 2), nodei);
         }
+          
+      }
       
-      if(a == 0){
-        BemElement newBemElement = generateInternalBemElementFromNodesList(nodesForCellGeneration);
+      if (a != 0) {
+        BemElement newBemElement = generateInternalElementFromNodesList(model, nodesForCellGeneration);
         newInternalElements.add(newBemElement);
       }
       //---------------Cell from a boundary element created--------------------
@@ -241,29 +307,28 @@ public class Cell2DGeneration extends CellGenerationCriteria {
   }
   
   //Provisório. Usar o método "getNormal()".
-  private  IVector getNormalOfLinearElement(BemElement bemElement){
-    
-    IVector normal = new IVector (2);
-    
-    BemNode n1 = (BemNode) bemElement.getIncidence().get(0).getNode();
-    BemNode n2 = (BemNode) bemElement.getIncidence().get(1).getNode();
-    
-    double x1 = n1.getX();
-    double x2 = n2.getX();
-    double y1 = n1.getY();
-    double y2 = n2.getY();
-    
-    double l = bemElement.getElementLength().getElement(1);
-    
-    double nx = (y1 - y2)/l;
-    double ny = (x1 - x2)/l;
-    
-    normal.addElement(0, nx);
-    normal.addElement(1, ny);
-    
-    return normal;
-  }
-  
+  //  private  IVector getNormalOfLinearElement(BemElement bemElement) {
+  //    
+  //    IVector normal = new IVector(2);
+  //    
+  //    BemNode n1 = (BemNode) bemElement.getIncidence().get(0).getNode();
+  //    BemNode n2 = (BemNode) bemElement.getIncidence().get(1).getNode();
+  //    
+  //    double x1 = n1.getX();
+  //    double x2 = n2.getX();
+  //    double y1 = n1.getY();
+  //    double y2 = n2.getY();
+  //    
+  //    double l = bemElement.getElementLength().getElement(1);
+  //    
+  //    double nx = (y1 - y2) / l;
+  //    double ny = (x1 - x2) / l;
+  //    
+  //    normal.addElement(0, nx);
+  //    normal.addElement(1, ny);
+  //    
+  //    return normal;
+  //  }
   
   private ArrayList<BemElement> createIntenalElementsFromInternalNodes(BemModel model, BemNode node) {
     // TODO Auto-generated method stub
