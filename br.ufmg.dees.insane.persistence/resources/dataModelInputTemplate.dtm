@@ -9,6 +9,7 @@
   
     <NodalDistributionStrategy type="random" size="0.5"></NodalDistributionStrategy>
     <IntegrationDomainsStrategy type="Pim2D" intOrd="1"></IntegrationDomainsStrategy>
+    
   	<MeshfreeParameters method="PIM">
   		<Domain>2</Domain>
     	<BasisFunctions>polynomial</BasisFunctions>

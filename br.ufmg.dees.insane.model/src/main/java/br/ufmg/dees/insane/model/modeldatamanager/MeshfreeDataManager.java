@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.modeldatamanager;
 
+import java.util.HashMap;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
@@ -53,6 +54,19 @@ public class MeshfreeDataManager extends ModelDataManager {
    * The strategy for the integration domains creation.
    */
   private IntegrationDomainStrategy integrationDomainsStrategy;
+  
+  /**
+   * A map representing a set of meshfree parameters for the model construction.
+   */
+  private HashMap<String, Object> meshfreeParameters;
+
+  /**
+   * Default empty constructor.
+   */
+  public MeshfreeDataManager() {
+    super();
+    this.meshfreeParameters = new HashMap<>();
+  }
 
   /**
    * Returns the strategy for nodes distribution.
@@ -84,6 +98,31 @@ public class MeshfreeDataManager extends ModelDataManager {
    */
   public void setIntegrationDomainsStrategy(IntegrationDomainStrategy integrationDomainsStrategy) {
     this.integrationDomainsStrategy = integrationDomainsStrategy;
+  }
+  
+  /**
+   * Return the map of meshfree parameters.
+   * @return the map of meshfree parameters
+   */
+  public HashMap<String, Object> getMeshfreeParameters() {
+    return meshfreeParameters;
+  }
+
+  /**
+   * Set the map of meshfree parameters.
+   * @param meshfreeParameters the map of meshfree parameters to set
+   */
+  public void setMeshfreeParameters(HashMap<String, Object> meshfreeParameters) {
+    this.meshfreeParameters = meshfreeParameters;
+  }
+  
+  /**
+   * Add a meshfree parameter to the map.
+   * @param key the key
+   * @param parameter the parameter
+   */
+  public void addmeshfreeParameter(String key, Object parameter) {
+    this.meshfreeParameters.put(key, parameter);
   }
     
   @Override
@@ -214,5 +253,7 @@ public class MeshfreeDataManager extends ModelDataManager {
     long endTime = System.currentTimeMillis();
     System.out.println(endTime - startTime + " ms");
   }
+
+
 
 }
