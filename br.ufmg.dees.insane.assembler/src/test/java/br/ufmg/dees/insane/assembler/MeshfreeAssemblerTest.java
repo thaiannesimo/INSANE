@@ -43,9 +43,9 @@ import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.shape.Q4;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainLineValue;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.Values;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteLineValue;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteDomainValue;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteValues;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.QuadrilateralIntCell;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
@@ -248,12 +248,12 @@ public class MeshfreeAssemblerTest {
      * Setting the loads
      * 
      */
-    Values loadValues = new Values();
+    DiscreteValues loadValues = new DiscreteValues();
     
     /*
      * First line load
      */
-    DomainLineValue loadLine1 = new DomainLineValue();
+    DiscreteLineValue loadLine1 = new DiscreteLineValue();
     loadLine1.getIntegrationPoints().add(new PrescribedDegeneration());
     
     //Point values 
@@ -275,7 +275,7 @@ public class MeshfreeAssemblerTest {
     loadLine1.addValue(pt2L1);
     
     //Attributes
-    loadLine1.setNature(DomainValue.FIELD_DUAL_VARIABLE);
+    loadLine1.setNature(DiscreteDomainValue.FIELD_DUAL_VARIABLE);
     int[] loadLineIntOrder = {1, 0, 0};
     loadLine1.setIntegrationOrder(loadLineIntOrder);
     loadLine1.setBaseAnalysisModel(am);
@@ -310,7 +310,7 @@ public class MeshfreeAssemblerTest {
     /*
      * Second line load
      */
-    DomainLineValue loadLine2 = new DomainLineValue();
+    DiscreteLineValue loadLine2 = new DiscreteLineValue();
     loadLine2.getIntegrationPoints().add(new PrescribedDegeneration());
     
     //Point values 
@@ -332,7 +332,7 @@ public class MeshfreeAssemblerTest {
     loadLine2.addValue(pt2L2);
     
     //Attributes
-    loadLine2.setNature(DomainValue.FIELD_DUAL_VARIABLE);
+    loadLine2.setNature(DiscreteDomainValue.FIELD_DUAL_VARIABLE);
     loadLine2.setIntegrationOrder(loadLineIntOrder);
     loadLine2.setBaseAnalysisModel(am);
     

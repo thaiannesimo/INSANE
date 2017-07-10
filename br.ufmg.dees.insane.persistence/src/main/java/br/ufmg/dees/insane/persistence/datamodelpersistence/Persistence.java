@@ -41,12 +41,12 @@ import org.apache.axiom.om.OMFactory;
 import org.apache.axiom.om.OMNamespace;
 import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainAreaValue;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainLineValue;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainPointValue;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainVolumeValue;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.Values;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteAreaValue;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteLineValue;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscretePointValue;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteDomainValue;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteVolumeValue;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteValues;
 import br.ufmg.dees.insane.persistence.ValidateSaxStream;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.SteadyState;
@@ -118,12 +118,12 @@ public class Persistence {
   /**
    * A list of loadings.
    */
-  private ArrayList<Values> loadingsList = new ArrayList<>();
+  private ArrayList<DiscreteValues> loadingsList = new ArrayList<>();
 
   /**
    * A list of restraints.
    */
-  private ArrayList<Values> restraintsList = new ArrayList<>();
+  private ArrayList<DiscreteValues> restraintsList = new ArrayList<>();
 
   public static final String SOLUTION = "Solution";
   public static final String STEADY_STATE = "SteadyState";
@@ -217,13 +217,13 @@ public class Persistence {
    * @param ns the namespace
    */
   @SuppressWarnings("unchecked")
-  public ArrayList<Values> fillLoadingsFromFile(OMElement omElement, String ns) {
+  public ArrayList<DiscreteValues> fillLoadingsFromFile(OMElement omElement, String ns) {
 
     //Initialization of a values object to fill the loadings list
-    Values values;
+    DiscreteValues values;
 
     //Initialization of the loadings list
-    ArrayList<Values> loadingsList;
+    ArrayList<DiscreteValues> loadingsList;
 
     //Set an auxiliary OMElement attribute for the identification of a loading (Values object)
     OMElement loading;
@@ -232,7 +232,7 @@ public class Persistence {
     String text;
 
     //Set and auxiliary DomainValue
-    DomainValue value;
+    DiscreteDomainValue value;
 
     //Set an auxiliary PointValue
     PointValue pointValue;
@@ -254,7 +254,7 @@ public class Persistence {
         if (!(loadingElement == null) && loadingElement.getLocalName().trim().equals(Persistence.LOADING)) {
 
           //Initialize of a new values object and set its label
-          values = new Values();
+          values = new DiscreteValues();
           values.setLabel(loadingElement.getAttributeValue(new QName(null, "label")));
           //Read the each value of this set of loadings (read the elements inside the Values object)
           Iterator<OMElement> loadsIterator = loadingElement.getChildElements();
@@ -293,9 +293,9 @@ public class Persistence {
                   pointValue.addValue(dpv);
                 }
                 //Add a DomainPointValue to the object Values
-                value = new DomainPointValue(pointValue);
-                value.setNature(DomainValue.POINT_DUAL_VARIABLE);
-                values.addPointValue((DomainPointValue) value);
+                value = new DiscretePointValue(pointValue);
+                value.setNature(DiscreteDomainValue.POINT_DUAL_VARIABLE);
+                values.addPointValue((DiscretePointValue) value);
               } //End reading <PointLoad>
 
               //Reading a <LineLoad>
@@ -340,9 +340,9 @@ public class Persistence {
                   }
                 }
                 //Setting the DomainLineValue
-                value = new DomainLineValue(pointValues, intOrder);
-                value.setNature(DomainValue.FIELD_DUAL_VARIABLE);
-                values.addLineValue((DomainLineValue) value);
+                value = new DiscreteLineValue(pointValues, intOrder);
+                value.setNature(DiscreteDomainValue.FIELD_DUAL_VARIABLE);
+                values.addLineValue((DiscreteLineValue) value);
               }
               if (loading.getLocalName().trim().equals(Persistence.AREA_LOAD)) {
                 //Read the integration order
@@ -388,9 +388,9 @@ public class Persistence {
                   }
                 }
                 //Setting the DomainAreaValue
-                value = new DomainAreaValue(pointValues, intOrder);
-                value.setNature(DomainValue.FIELD_DUAL_VARIABLE);
-                values.addAreaValue((DomainAreaValue) value);
+                value = new DiscreteAreaValue(pointValues, intOrder);
+                value.setNature(DiscreteDomainValue.FIELD_DUAL_VARIABLE);
+                values.addAreaValue((DiscreteAreaValue) value);
               }
               if (loading.getLocalName().trim().equals(Persistence.VOLUME_LOAD)) {
                 //Read the integration order
@@ -437,9 +437,9 @@ public class Persistence {
                   }
                 }
                 //Setting the DomainAreaValue
-                value = new DomainVolumeValue(pointValues, intOrder);
-                value.setNature(DomainValue.FIELD_DUAL_VARIABLE);
-                values.addVolumeValues((DomainVolumeValue) value);
+                value = new DiscreteVolumeValue(pointValues, intOrder);
+                value.setNature(DiscreteDomainValue.FIELD_DUAL_VARIABLE);
+                values.addVolumeValues((DiscreteVolumeValue) value);
               }
             }
           } //End of the iterations over the loads of a loadingElement
@@ -461,13 +461,13 @@ public class Persistence {
    * @param ns the namespace
    */
   @SuppressWarnings("unchecked")
-  public ArrayList<Values> fillRestraintsFromFile(OMElement omElement, String ns) {
+  public ArrayList<DiscreteValues> fillRestraintsFromFile(OMElement omElement, String ns) {
 
     //Initialization of a values object to fill the restraints list
-    Values values;
+    DiscreteValues values;
 
     //Initialization of the restraints list
-    ArrayList<Values> restraintsList;
+    ArrayList<DiscreteValues> restraintsList;
 
     //Set an auxiliary OMElement attribute for the identification of a restraints set (Values object)
     OMElement restraint;
@@ -476,7 +476,7 @@ public class Persistence {
     String text;
 
     //Set and auxiliary DomainValue
-    DomainValue value;
+    DiscreteDomainValue value;
 
     //Set an auxiliary PointValue
     PointValue pointValue;
@@ -498,7 +498,7 @@ public class Persistence {
         if (!(restraintElement == null) && restraintElement.getLocalName().trim().equals(Persistence.RESTRAINT)) {
 
           //Initialization of a new Values object and set its label
-          values = new Values();
+          values = new DiscreteValues();
           values.setLabel(restraintElement.getAttributeValue(new QName(null, "label")));
 
           //Read the each value of this set of restraints (read the elements inside the Values object)
@@ -545,9 +545,9 @@ public class Persistence {
                   pointValue.setNature(bpv);
                 }
                 //Add this restraint to the Values object
-                value = new DomainPointValue(pointValue);
-                value.setNature(DomainValue.POINT_RESTRAINT);
-                values.addPointValue((DomainPointValue) value);
+                value = new DiscretePointValue(pointValue);
+                value.setNature(DiscreteDomainValue.POINT_RESTRAINT);
+                values.addPointValue((DiscretePointValue) value);
               } //End reading <PointRestraint>
 
               //Read a <LineRestraint>
@@ -601,9 +601,9 @@ public class Persistence {
                   }
                 }
                 //Adding this line restraint to the list
-                value = new DomainLineValue(pointValues, intOrder);
-                value.setNature(DomainValue.LINE_RESTRAINT);
-                values.addLineValue((DomainLineValue) value);
+                value = new DiscreteLineValue(pointValues, intOrder);
+                value.setNature(DiscreteDomainValue.LINE_RESTRAINT);
+                values.addLineValue((DiscreteLineValue) value);
               } //End reading <LineRestraint>
 
               //Read an <AreaRestraint>
@@ -660,9 +660,9 @@ public class Persistence {
                   }
                 }
                 //Adding this line restraint to the list
-                value = new DomainAreaValue(pointValues, intOrder);
-                value.setNature(DomainValue.AREA_RESTRAINT);
-                values.addAreaValue((DomainAreaValue) value);
+                value = new DiscreteAreaValue(pointValues, intOrder);
+                value.setNature(DiscreteDomainValue.AREA_RESTRAINT);
+                values.addAreaValue((DiscreteAreaValue) value);
               } //End reading <AreaRestraint>
 
               //Read a <VolumeRestraint>
@@ -720,9 +720,9 @@ public class Persistence {
                   }
                 }
                 //Adding this volume restraint to the list
-                value = new DomainVolumeValue(pointValues, intOrder);
-                value.setNature(DomainValue.VOLUME_RESTRAINT);
-                values.addVolumeValues((DomainVolumeValue) value);
+                value = new DiscreteVolumeValue(pointValues, intOrder);
+                value.setNature(DiscreteDomainValue.VOLUME_RESTRAINT);
+                values.addVolumeValues((DiscreteVolumeValue) value);
               } //End <VolumeRestraint>
             }
           } //End of the iterations over the restraints of a restraintsElement
@@ -965,7 +965,7 @@ public class Persistence {
    * Returns the list of loadings.
    * @return the list of loadings
    */
-  public ArrayList<Values> getLoadingsList() {
+  public ArrayList<DiscreteValues> getLoadingsList() {
     return loadingsList;
   }
 
@@ -973,7 +973,7 @@ public class Persistence {
    * Set the list of loadings.
    * @param loadings the loadings to set
    */
-  public void setLoadingsList(ArrayList<Values> loadings) {
+  public void setLoadingsList(ArrayList<DiscreteValues> loadings) {
     this.loadingsList = loadings;
   }
 
@@ -981,7 +981,7 @@ public class Persistence {
    * Returns the list of restraints.
    * @return the list of restraints
    */
-  public ArrayList<Values> getRestraintsList() {
+  public ArrayList<DiscreteValues> getRestraintsList() {
     return restraintsList;
   }
 
@@ -989,7 +989,7 @@ public class Persistence {
    * Set the list of restraints.
    * @param restraints the restraints to set
    */
-  public void setRestraintsList(ArrayList<Values> restraints) {
+  public void setRestraintsList(ArrayList<DiscreteValues> restraints) {
     this.restraintsList = restraints;
   }
 

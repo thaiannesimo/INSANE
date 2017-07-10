@@ -37,12 +37,12 @@ import br.ufmg.dees.insane.util.values.PointValue;
  * @since april 2017
  *
  */
-public class DomainVolumeValue extends DomainFieldValue {
+public class DiscreteVolumeValue extends DiscreteFieldValue {
 
   /**
    * Default empty constructor.
    */
-  public DomainVolumeValue() {
+  public DiscreteVolumeValue() {
     super();
   }
 
@@ -52,7 +52,7 @@ public class DomainVolumeValue extends DomainFieldValue {
    * @param value the set of values
    * @param integrationOrder the integration order
    */
-  public DomainVolumeValue(ArrayList<PointValue> value, int[] integrationOrder) {
+  public DiscreteVolumeValue(ArrayList<PointValue> value, int[] integrationOrder) {
     super(value, integrationOrder);
     // TODO Set the initialization of the integration cell
   }

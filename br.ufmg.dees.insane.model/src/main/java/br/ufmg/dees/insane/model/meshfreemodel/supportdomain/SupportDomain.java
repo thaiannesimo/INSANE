@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteDomainValue;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MfreeShape;
@@ -294,7 +294,7 @@ public class SupportDomain implements Serializable {
    * @param ipCounter an index defining the integration point of the domain value that is being considered
    * @return the vector of equivalent nodal forces
    */
-  public IVector getE(DomainValue domainValue, int ipCounter) {
+  public IVector getE(DiscreteDomainValue domainValue, int ipCounter) {
     return this.getProblemDriver().getE(this, domainValue, ipCounter);
   }
   

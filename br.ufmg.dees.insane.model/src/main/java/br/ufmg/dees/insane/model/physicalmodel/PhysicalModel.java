@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.model.physicalmodel;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.Values;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteValues;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
@@ -47,17 +47,29 @@ public class PhysicalModel {
    * The half-edge data structure representing the geometry 
    * of this physical model.
    */
-  private HalfEdgeDataStructure heds;
+  private HalfEdgeDataStructure domainTopology;
+  
+//  /**
+//   * The half-edge data structure representing the geometry 
+//   * of the boundary of this physical model.
+//   */
+//  private HalfEdgeDataStructure boundaryTopology;
+  
+  /**
+   * The half-edge data structure representing the interfaces 
+   * of this physical model.
+   */
+  private HalfEdgeDataStructure interfaces;
   
   /**
    * The list of loadings.
    */
-  private final ArrayList<Values> loadings = new ArrayList<Values>();
+  private final ArrayList<DiscreteValues> loadings = new ArrayList<DiscreteValues>();
   
   /**
    * The list of restraints.
    */
-  private final  ArrayList<Values> restraints = new ArrayList<Values>();
+  private final  ArrayList<DiscreteValues> restraints = new ArrayList<DiscreteValues>();
   
   /** 
    * This Model's loadCombination list. 
@@ -81,23 +93,23 @@ public class PhysicalModel {
    * geometry of this physical model.
    * @return the half-edge data structure representing the geometry of this physical model
    */
-  public HalfEdgeDataStructure getHeds() {
-    return heds;
+  public HalfEdgeDataStructure getDomainTopology() {
+    return domainTopology;
   }
 
   /**
    * Set the half-edge data structure representing the geometry of this physical model
    * @param heds the half-edge data structure to set
    */
-  public void setHeds(HalfEdgeDataStructure heds) {
-    this.heds = heds;
+  public void setDomainTopology(HalfEdgeDataStructure heds) {
+    this.domainTopology = heds;
   }
 
   /**
    * Returns the list of loadings.
    * @return the loadings
    */
-  public ArrayList<Values> getLoadings() {
+  public ArrayList<DiscreteValues> getLoadings() {
     return loadings;
   }
   
@@ -105,7 +117,7 @@ public class PhysicalModel {
    * Add a loading to the list
    * @param values the loading to add
    */
-  public void addLoading(Values values) {
+  public void addLoading(DiscreteValues values) {
     this.loadings.add(values);
   }
 
@@ -113,7 +125,7 @@ public class PhysicalModel {
    * Returns the list of restraints.
    * @return the restraints
    */
-  public ArrayList<Values> getRestraints() {
+  public ArrayList<DiscreteValues> getRestraints() {
     return restraints;
   }
   
@@ -121,7 +133,7 @@ public class PhysicalModel {
    * Add a set of restraints.
    * @param values the restraints to add
    */
-  public void addRestraints(Values values) {
+  public void addRestraints(DiscreteValues values) {
     this.restraints.add(values);
   }
 

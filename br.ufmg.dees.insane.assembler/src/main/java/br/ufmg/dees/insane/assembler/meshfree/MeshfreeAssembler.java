@@ -38,8 +38,8 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.Values;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteDomainValue;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteValues;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
@@ -813,15 +813,15 @@ public class MeshfreeAssembler implements Assembler, Serializable {
     //Getting the contributions of the applied loads
 
     //Loop over the list of values defining the loads
-    ListIterator<Values> valuesList = this.model.getCurrentMeshfreeLoadings().listIterator();
-    Values valuesSet;
+    ListIterator<DiscreteValues> valuesList = this.model.getCurrentMeshfreeLoadings().listIterator();
+    DiscreteValues valuesSet;
 
     while (valuesList.hasNext()) {
       valuesSet = valuesList.next();
 
       //Loop over the lists of domain values contained in the Values object
-      ListIterator<DomainValue> domainValues = valuesSet.getDomainValues();
-      DomainValue domainValue;
+      ListIterator<DiscreteDomainValue> domainValues = valuesSet.getDomainValues();
+      DiscreteDomainValue domainValue;
 
       while (domainValues.hasNext()) {
         domainValue = domainValues.next();
@@ -873,15 +873,15 @@ public class MeshfreeAssembler implements Assembler, Serializable {
     //Getting the contributions of the applied loads
 
     //Loop over the list of values defining the loads
-    ListIterator<Values> valuesList = this.model.getCurrentMeshfreeLoadings().listIterator();
-    Values valuesSet;
+    ListIterator<DiscreteValues> valuesList = this.model.getCurrentMeshfreeLoadings().listIterator();
+    DiscreteValues valuesSet;
 
     while (valuesList.hasNext()) {
       valuesSet = valuesList.next();
 
       //Loop over the lists of domain values contained in the Values object
-      ListIterator<DomainValue> domainValues = valuesSet.getDomainValues();
-      DomainValue domainValue;
+      ListIterator<DiscreteDomainValue> domainValues = valuesSet.getDomainValues();
+      DiscreteDomainValue domainValue;
 
       while (domainValues.hasNext()) {
         domainValue = domainValues.next();
@@ -1351,7 +1351,7 @@ public class MeshfreeAssembler implements Assembler, Serializable {
       loadCase = loadCases.next();
 
       //The set of loadings of this load case
-      Values loading = this.model.getMeshFreeLoadings(loadCase.getLabel());
+      DiscreteValues loading = this.model.getMeshFreeLoadings(loadCase.getLabel());
 
       //Setting the nodal loads
       HashMap<Node, PointValues> lmap = loading.getNodalValues();
@@ -1384,7 +1384,7 @@ public class MeshfreeAssembler implements Assembler, Serializable {
     this.initLoading();
 
     //The set of loadings of this load case
-    Values loading = this.model.getMeshFreeLoadings(loadCase.getLabel());
+    DiscreteValues loading = this.model.getMeshFreeLoadings(loadCase.getLabel());
 
     //Setting the nodal loads
     HashMap<Node, PointValues> lmap = loading.getNodalValues();

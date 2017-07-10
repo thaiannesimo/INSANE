@@ -32,8 +32,8 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.Values;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteDomainValue;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteValues;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
@@ -132,25 +132,25 @@ public class MeshfreeModel extends Model {
    * The list of loadings of this meshfree model, as provided 
    * by the input file.
    */
-  private final ArrayList<Values> meshfreeLoadings = new ArrayList<Values>();
+  private final ArrayList<DiscreteValues> meshfreeLoadings = new ArrayList<DiscreteValues>();
   
   /**
    * The list of restraints of this meshfree model, as provided 
    * by the input file and processed by the data manager.
    */
-  private final ArrayList<Values> meshfreeRestraints = new ArrayList<Values>();
+  private final ArrayList<DiscreteValues> meshfreeRestraints = new ArrayList<DiscreteValues>();
   
   /**
    * The list of current loads applied to this meshfree model, 
    * as indicated by the loads combination that is being analyzed.
    */
-  private final ArrayList<Values> currentMeshfreeLoadings = new ArrayList<Values>();
+  private final ArrayList<DiscreteValues> currentMeshfreeLoadings = new ArrayList<DiscreteValues>();
   
   /**
    * The list of current restraints applied to this meshfree model, 
    * as indicated by the restraints combination that is being analyzed.
    */
-  private final ArrayList<Values> currentMeshfreeRestraints = new ArrayList<Values>();
+  private final ArrayList<DiscreteValues> currentMeshfreeRestraints = new ArrayList<DiscreteValues>();
   
   /**
    * A key for the analysis model definition in the 
@@ -464,7 +464,7 @@ public class MeshfreeModel extends Model {
    * Returns the list of loadings.
    * @return the list of loadings
    */
-  public ArrayList<Values> getMeshfreeLoadings() {
+  public ArrayList<DiscreteValues> getMeshfreeLoadings() {
     return meshfreeLoadings;
   }
   
@@ -473,12 +473,12 @@ public class MeshfreeModel extends Model {
    * @param a the label which the searched meshfree loading is associated to
    * @return the meshfree loading associated to the informed label
    */
-  public Values getMeshFreeLoadings(String a) {
+  public DiscreteValues getMeshFreeLoadings(String a) {
     
-    Values value;
+    DiscreteValues value;
     
     //Loop over the list of meshfree loadings
-    ListIterator<Values> values = this.meshfreeLoadings.listIterator();
+    ListIterator<DiscreteValues> values = this.meshfreeLoadings.listIterator();
     while (values.hasNext()) {
       value = values.next();
       if (value.getLabel().equals(a)) {
@@ -500,7 +500,7 @@ public class MeshfreeModel extends Model {
    * Add a set of values to the list of loads of this meshfree model.
    * @param values the values to add to the list
    */
-  public void addMeshfreeLoading(Values values) {
+  public void addMeshfreeLoading(DiscreteValues values) {
     this.meshfreeLoadings.add(values);
   }
 
@@ -508,7 +508,7 @@ public class MeshfreeModel extends Model {
    * Returns the list of restraints.
    * @return the list of restraints
    */
-  public ArrayList<Values> getMeshfreeRestraints() {
+  public ArrayList<DiscreteValues> getMeshfreeRestraints() {
     return meshfreeRestraints;
   }
 
@@ -524,7 +524,7 @@ public class MeshfreeModel extends Model {
    * Add a set of values to the list of restraints of this meshfree model.
    * @param values the values to be added to the list
    */
-  public void addMeshfreeRestraint(Values values) {
+  public void addMeshfreeRestraint(DiscreteValues values) {
     this.meshfreeRestraints.add(values);
   }
 
@@ -532,7 +532,7 @@ public class MeshfreeModel extends Model {
    * Returns the list of current loadings of the model.
    * @return the list of current loadings of the model
    */
-  public ArrayList<Values> getCurrentMeshfreeLoadings() {
+  public ArrayList<DiscreteValues> getCurrentMeshfreeLoadings() {
     return currentMeshfreeLoadings;
   }
 
@@ -549,7 +549,7 @@ public class MeshfreeModel extends Model {
    * this meshfree model.
    * @param values the valus to be added to the list
    */
-  public void addCurrentMeshfreeLoading(Values values) {
+  public void addCurrentMeshfreeLoading(DiscreteValues values) {
     this.currentMeshfreeLoadings.add(values);
   }
 
@@ -557,7 +557,7 @@ public class MeshfreeModel extends Model {
    * Returns the list of restraints of the model.
    * @return the list of restraints
    */
-  public ArrayList<Values> getMfreeRestraints() {
+  public ArrayList<DiscreteValues> getMfreeRestraints() {
     return currentMeshfreeRestraints;
   }
 
@@ -574,7 +574,7 @@ public class MeshfreeModel extends Model {
    * meshfree model.
    * @param values the values to be added to the list
    */
-  public void addCurrentmeshfreeRestraint(Values values) {
+  public void addCurrentmeshfreeRestraint(DiscreteValues values) {
     this.currentMeshfreeRestraints.add(values);
   }
 
@@ -618,7 +618,7 @@ public class MeshfreeModel extends Model {
    * Initialization of the meshfree loadings.
    */
   public void initMeshfreeLoadings() {
-    ListIterator<Values> values = this.meshfreeLoadings.listIterator();
+    ListIterator<DiscreteValues> values = this.meshfreeLoadings.listIterator();
     while (values.hasNext()) {
       values.next().init();
     }
@@ -628,7 +628,7 @@ public class MeshfreeModel extends Model {
    * Initialization of the meshfree restraints.
    */
   public void initMeshfreeRestraints() {
-    ListIterator<Values> values = this.meshfreeRestraints.listIterator();
+    ListIterator<DiscreteValues> values = this.meshfreeRestraints.listIterator();
     while (values.hasNext()) {
       values.next().init();
     }
@@ -656,10 +656,10 @@ public class MeshfreeModel extends Model {
     }
     
     //Loop over the loadings
-    ListIterator<Values> loadings = this.meshfreeLoadings.listIterator();
+    ListIterator<DiscreteValues> loadings = this.meshfreeLoadings.listIterator();
     while (loadings.hasNext()) {
       //Loop over the domain values
-      ListIterator<DomainValue> values = loadings.next().getDomainValues();
+      ListIterator<DiscreteDomainValue> values = loadings.next().getDomainValues();
       while (values.hasNext()) {
         //Loop over the integration points
         ListIterator<Degeneration> dgs = values.next().getIntegrationPoints().listIterator();

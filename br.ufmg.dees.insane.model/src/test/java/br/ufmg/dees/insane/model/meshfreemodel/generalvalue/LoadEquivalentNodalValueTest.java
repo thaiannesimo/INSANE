@@ -84,14 +84,14 @@ public class LoadEquivalentNodalValueTest {
 
     int[] integrationOrder = {1, 0, 0};
 
-    DomainLineValue domainValue = new DomainLineValue(pointValuesList, integrationOrder);
+    DiscreteLineValue domainValue = new DiscreteLineValue(pointValuesList, integrationOrder);
 
     //Setting the initial degeneration (should be the same of the base support domain)
     domainValue.getIntegrationPoints().add(new PrescribedDegeneration());
 
 
     //Setting the attributes
-    domainValue.setNature(DomainValue.FIELD_DUAL_VARIABLE);
+    domainValue.setNature(DiscreteDomainValue.FIELD_DUAL_VARIABLE);
     domainValue.setBaseAnalysisModel(new PlaneStress());
 
     //Setting the constitutive model and the material of the integration cell

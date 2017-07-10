@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.CreateHole;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.Values;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteValues;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.Pim2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistributionStrategy;
@@ -183,21 +183,21 @@ public class DataModelPersistenceAsXml extends Persistence {
     PhysicalModel phmod = new PhysicalModel();
 
     //Fill the geometric model
-    phmod.setHeds(this.fillGeometricModelFromFile(physicalModelElement, ns));
+    phmod.setDomainTopology(this.fillGeometricModelFromFile(physicalModelElement, ns));
 
     //Fill the attributes
     OMElement attributesElement = physicalModelElement.getFirstChildWithName(new QName(ns, Persistence.ATTRIBUTES));
 
     //Fill the loadings
-    ArrayList<Values> loadings = this.fillLoadingsFromFile(attributesElement, ns);
-    ListIterator<Values> loadValues = loadings.listIterator();
+    ArrayList<DiscreteValues> loadings = this.fillLoadingsFromFile(attributesElement, ns);
+    ListIterator<DiscreteValues> loadValues = loadings.listIterator();
     while (loadValues.hasNext()) {
       phmod.addLoading(loadValues.next());
     }
 
     //Fill the restraints
-    ArrayList<Values> restraints = this.fillRestraintsFromFile(attributesElement, ns);
-    ListIterator<Values> rValues = restraints.listIterator();
+    ArrayList<DiscreteValues> restraints = this.fillRestraintsFromFile(attributesElement, ns);
+    ListIterator<DiscreteValues> rValues = restraints.listIterator();
     while (rValues.hasNext()) {
       phmod.addRestraints(rValues.next());
     }

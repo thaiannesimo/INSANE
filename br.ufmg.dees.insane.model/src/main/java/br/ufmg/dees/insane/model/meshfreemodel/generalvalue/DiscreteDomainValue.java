@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @author Lapo Gori
  * @since april 2017
  */
-public abstract class DomainValue {
+public abstract class DiscreteDomainValue {
   
   /**
    * The label of this domain value.
@@ -158,14 +158,14 @@ public abstract class DomainValue {
   /**
    * Construct an empty domain value. 
    */
-  public DomainValue() {
+  public DiscreteDomainValue() {
   }
   
   /**
    * Construct a domain value and set its nature.
    * @param nature the nature of this domain value
    */
-  public DomainValue(String nature) {
+  public DiscreteDomainValue(String nature) {
     this.nature = nature;
   }
   
@@ -175,7 +175,7 @@ public abstract class DomainValue {
    * @param id the id of this domain value
    * @param nature the nature of this domain value
    */
-  public DomainValue(String id, String nature) {
+  public DiscreteDomainValue(String id, String nature) {
     this.id = id;
     this.nature = nature;
   }

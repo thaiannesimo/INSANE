@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.model.meshfreemodel.problemdriver;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.SolidMech;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DomainValue;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteDomainValue;
 import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.MeshfreeEquivalentNodalValue;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
@@ -139,7 +139,7 @@ public class MeshfreeSolidMech extends SolidMech {
   }
 
   @Override
-  public IVector getE(SupportDomain sd, DomainValue domainValue, int ipCounter) {
+  public IVector getE(SupportDomain sd, DiscreteDomainValue domainValue, int ipCounter) {
 
     /*
      * Creating an instance of the class MeshfreeEquivalentNodalValue depending on the 

@@ -49,12 +49,12 @@ import br.ufmg.dees.insane.util.values.PointValue;
  * @since april 2017
  *
  */
-public class DomainAreaValue extends DomainFieldValue {
+public class DiscreteAreaValue extends DiscreteFieldValue {
 
   /**
    * Default empty constructor.
    */
-  public DomainAreaValue() {
+  public DiscreteAreaValue() {
     super();
   }
 
@@ -64,7 +64,7 @@ public class DomainAreaValue extends DomainFieldValue {
    * @param value the point values composing this area value
    * @param integrationOrder the integration order
    */
-  public DomainAreaValue(ArrayList<PointValue> value, int[] integrationOrder) {
+  public DiscreteAreaValue(ArrayList<PointValue> value, int[] integrationOrder) {
     super(value, integrationOrder);
     /*
      * Creation of the integration cell, triangular or quadrilateral depending on the number of 

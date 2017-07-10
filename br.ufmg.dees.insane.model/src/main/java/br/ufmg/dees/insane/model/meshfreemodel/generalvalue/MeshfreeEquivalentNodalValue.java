@@ -48,7 +48,7 @@ public abstract class MeshfreeEquivalentNodalValue {
   /**
    * The object defining the value associated to the support domain.
    */
-  private DomainValue domainValue;
+  private DiscreteDomainValue domainValue;
   
   /**
    * Index defining the integration point of the domain value which the support domain correspond to.
@@ -81,7 +81,7 @@ public abstract class MeshfreeEquivalentNodalValue {
    * Returns the domain value.
    * @return the domain value
    */
-  public DomainValue getDomainValue() {
+  public DiscreteDomainValue getDomainValue() {
     return domainValue;
   }
 
@@ -89,7 +89,7 @@ public abstract class MeshfreeEquivalentNodalValue {
    * Set the domain value.
    * @param domainValue the domain value to set
    */
-  public void setDomainValue(DomainValue domainValue) {
+  public void setDomainValue(DiscreteDomainValue domainValue) {
     this.domainValue = domainValue;
   }
 
@@ -116,7 +116,7 @@ public abstract class MeshfreeEquivalentNodalValue {
    */
   public static MeshfreeEquivalentNodalValue createInstance(String st) {
     
-    if (st.equals(DomainValue.FIELD_DUAL_VARIABLE)) {
+    if (st.equals(DiscreteDomainValue.FIELD_DUAL_VARIABLE)) {
       return new FieldLoadEquivalentNodalValue();
     }
     

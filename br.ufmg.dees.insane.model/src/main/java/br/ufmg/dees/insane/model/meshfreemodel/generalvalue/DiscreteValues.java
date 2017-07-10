@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.util.pointvalues.PointValues;
  * @since march 2017
  *
  */
-public class Values implements Serializable {
+public class DiscreteValues implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -63,33 +63,33 @@ public class Values implements Serializable {
   /**
    * A set of point values.
    */
-  private ArrayList<DomainPointValue> pointValues;
+  private ArrayList<DiscretePointValue> pointValues;
   
   /**
    * A set of line values.
    */
-  private ArrayList<DomainLineValue> lineValues;
+  private ArrayList<DiscreteLineValue> lineValues;
   
   /**
    * A set of area values.
    */
-  private ArrayList<DomainAreaValue> areaValues;
+  private ArrayList<DiscreteAreaValue> areaValues;
   
   /**
    * A set of volume values.
    */
-  private ArrayList<DomainVolumeValue> volumeValues;
+  private ArrayList<DiscreteVolumeValue> volumeValues;
   
   /**
    * Constructs the set of values.
    */
-  public Values() {
+  public DiscreteValues() {
     this.nodalValues = new HashMap<Node, PointValues>();
     
-    this.pointValues = new ArrayList<DomainPointValue>();
-    this.lineValues = new ArrayList<DomainLineValue>();
-    this.areaValues = new ArrayList<DomainAreaValue>();
-    this.volumeValues = new ArrayList<DomainVolumeValue>();
+    this.pointValues = new ArrayList<DiscretePointValue>();
+    this.lineValues = new ArrayList<DiscreteLineValue>();
+    this.areaValues = new ArrayList<DiscreteAreaValue>();
+    this.volumeValues = new ArrayList<DiscreteVolumeValue>();
   }
 
   /**
@@ -156,7 +156,7 @@ public class Values implements Serializable {
    * Returns the list of point values.
    * @return the list of point values
    */
-  public ArrayList<DomainPointValue> getPointValues() {
+  public ArrayList<DiscretePointValue> getPointValues() {
     return pointValues;
   }
 
@@ -164,7 +164,7 @@ public class Values implements Serializable {
    * Set the list of point values.
    * @param pointValues the list of point values to set
    */
-  public void setPointValues(ArrayList<DomainPointValue> pointValues) {
+  public void setPointValues(ArrayList<DiscretePointValue> pointValues) {
     this.pointValues = pointValues;
   }
 
@@ -172,7 +172,7 @@ public class Values implements Serializable {
    * Add a point value to the list.
    * @param pv the point values to add
    */
-  public void addPointValue(DomainPointValue pv) {
+  public void addPointValue(DiscretePointValue pv) {
     this.pointValues.add(pv);
   }
   
@@ -180,7 +180,7 @@ public class Values implements Serializable {
    * Returns the list of line values.
    * @return the list of line values
    */
-  public ArrayList<DomainLineValue> getLineValues() {
+  public ArrayList<DiscreteLineValue> getLineValues() {
     return lineValues;
   }
 
@@ -188,7 +188,7 @@ public class Values implements Serializable {
    * Set the list of line values.
    * @param lineValues the list of line values to set
    */
-  public void setLineValues(ArrayList<DomainLineValue> lineValues) {
+  public void setLineValues(ArrayList<DiscreteLineValue> lineValues) {
     this.lineValues = lineValues;
   }
 
@@ -196,7 +196,7 @@ public class Values implements Serializable {
    * Add a line value to the list.
    * @param lineV the line value to be added to the list
    */
-  public void addLineValue(DomainLineValue lineV) {
+  public void addLineValue(DiscreteLineValue lineV) {
     this.lineValues.add(lineV);
   }
   
@@ -204,7 +204,7 @@ public class Values implements Serializable {
    * Returns the list of area values.
    * @return the list of area values
    */
-  public ArrayList<DomainAreaValue> getAreaValues() {
+  public ArrayList<DiscreteAreaValue> getAreaValues() {
     return areaValues;
   }
   
@@ -212,7 +212,7 @@ public class Values implements Serializable {
    * Set the list of area values.
    * @param areaValues the list of area values to set
    */
-  public void setAreaValues(ArrayList<DomainAreaValue> areaValues) {
+  public void setAreaValues(ArrayList<DiscreteAreaValue> areaValues) {
     this.areaValues = areaValues;
   }
 
@@ -220,7 +220,7 @@ public class Values implements Serializable {
    * Add an area value to the list.
    * @param areaV the area value to be added to the list
    */
-  public void addAreaValue(DomainAreaValue areaV) {
+  public void addAreaValue(DiscreteAreaValue areaV) {
     this.areaValues.add(areaV);
   }
   
@@ -228,7 +228,7 @@ public class Values implements Serializable {
    * Returns the list of volume values.
    * @return the list of volume values
    */
-  public ArrayList<DomainVolumeValue> getVolumeValues() {
+  public ArrayList<DiscreteVolumeValue> getVolumeValues() {
     return volumeValues;
   }
 
@@ -236,7 +236,7 @@ public class Values implements Serializable {
    * Set the list of volume values.
    * @param volumeValues the list of volume values to set
    */
-  public void setVolumeValues(ArrayList<DomainVolumeValue> volumeValues) {
+  public void setVolumeValues(ArrayList<DiscreteVolumeValue> volumeValues) {
     this.volumeValues = volumeValues;
   }
   
@@ -244,7 +244,7 @@ public class Values implements Serializable {
    * Add a volume value to the list.
    * @param volumeV the volume value to be added to the list
    */
-  public void addVolumeValues(DomainVolumeValue volumeV) {
+  public void addVolumeValues(DiscreteVolumeValue volumeV) {
     this.volumeValues.add(volumeV);
   }
   
@@ -253,7 +253,7 @@ public class Values implements Serializable {
    */
   public void init() {
     
-    ListIterator<DomainValue> values = this.getDomainValues();
+    ListIterator<DiscreteDomainValue> values = this.getDomainValues();
     while (values.hasNext()) {
       values.next().init();
     }
@@ -265,10 +265,10 @@ public class Values implements Serializable {
    * contained in the lists of this Values class.
    * @return a list iterator
    */
-  public ListIterator<DomainValue> getDomainValues() {
+  public ListIterator<DiscreteDomainValue> getDomainValues() {
     
     //Creating a list containing all the domain values
-    ArrayList<DomainValue> values = new ArrayList<DomainValue>();
+    ArrayList<DiscreteDomainValue> values = new ArrayList<DiscreteDomainValue>();
     values.addAll(this.pointValues);
     values.addAll(this.lineValues);
     values.addAll(this.areaValues);

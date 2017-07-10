@@ -43,13 +43,13 @@ import br.ufmg.dees.insane.util.values.PointValue;
  * @since april 2017
  *
  */
-public class DomainLineValue extends DomainFieldValue { 
+public class DiscreteLineValue extends DiscreteFieldValue { 
 
   /**
    * Constructor that creates an instance of this class and 
    * set its integration cell. 
    */
-  public DomainLineValue() {
+  public DiscreteLineValue() {
     super();
     //Create a new unidimensional cell
     this.setIntCell(new UnidimensionalIntCell()); 
@@ -60,7 +60,7 @@ public class DomainLineValue extends DomainFieldValue {
    * @param value the values of this line value
    * @param integrationOrder the integration order
    */
-  public DomainLineValue(ArrayList<PointValue> value, int[] integrationOrder) {
+  public DiscreteLineValue(ArrayList<PointValue> value, int[] integrationOrder) {
     super(value, integrationOrder);
     //Create a new unidimensional cell
     this.setIntCell(new UnidimensionalIntCell()); 

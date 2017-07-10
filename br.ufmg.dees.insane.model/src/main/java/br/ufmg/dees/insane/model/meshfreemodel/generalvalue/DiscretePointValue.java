@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.values.PointValue;
  * @since april 2017
  *
  */
-public class DomainPointValue extends DomainValue {
+public class DiscretePointValue extends DiscreteDomainValue {
   
   /**
    * The point value defining this domain point value.
@@ -52,7 +52,7 @@ public class DomainPointValue extends DomainValue {
   /**
    * Default empty constructor.
    */
-  public DomainPointValue() {
+  public DiscretePointValue() {
     super();
   }
 
@@ -60,7 +60,7 @@ public class DomainPointValue extends DomainValue {
    * Construct a domain point value and set its point value.
    * @param pointValue a point value
    */
-  public DomainPointValue(PointValue pointValue) {
+  public DiscretePointValue(PointValue pointValue) {
     super();
     this.pointValue = pointValue;
   }

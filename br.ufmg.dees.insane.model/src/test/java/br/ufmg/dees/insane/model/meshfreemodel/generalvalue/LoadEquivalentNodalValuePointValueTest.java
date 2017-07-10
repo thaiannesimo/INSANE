@@ -64,7 +64,7 @@ public class LoadEquivalentNodalValuePointValueTest {
     /*
      * Setting the domain value.
      */
-    DomainPointValue domainValue = new  DomainPointValue();
+    DiscretePointValue domainValue = new  DiscretePointValue();
     
     //The point 
     IPoint3d point = new IPoint3d(1.0, 0.5);
@@ -96,7 +96,7 @@ public class LoadEquivalentNodalValuePointValueTest {
     domainValue.setPointvalue(pt);
 
     //Setting the attributes
-    domainValue.setNature(DomainValue.POINT_DUAL_VARIABLE);
+    domainValue.setNature(DiscreteDomainValue.POINT_DUAL_VARIABLE);
     domainValue.setBaseAnalysisModel(am);
 
     domainValue.init();

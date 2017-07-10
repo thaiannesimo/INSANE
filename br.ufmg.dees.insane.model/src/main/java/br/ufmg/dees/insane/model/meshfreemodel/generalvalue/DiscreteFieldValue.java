@@ -41,12 +41,12 @@ import br.ufmg.dees.insane.util.values.PointValue;
  * @since juen 2017
  *
  */
-public abstract class DomainFieldValue extends DomainValue {
+public abstract class DiscreteFieldValue extends DiscreteDomainValue {
   
   /**
    * Default empty constructor.
    */
-  public DomainFieldValue() {
+  public DiscreteFieldValue() {
     super();
   }
   
@@ -55,7 +55,7 @@ public abstract class DomainFieldValue extends DomainValue {
    * @param value an array list containing the values of this domain field value
    * @param integrationOrder the integration order
    */
-  public DomainFieldValue(ArrayList<PointValue> value, int[] integrationOrder) {
+  public DiscreteFieldValue(ArrayList<PointValue> value, int[] integrationOrder) {
     super();
     this.value = value;
     this.integrationOrder = integrationOrder;
