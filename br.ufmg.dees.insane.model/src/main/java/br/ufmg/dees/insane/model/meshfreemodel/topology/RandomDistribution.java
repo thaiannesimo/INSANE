@@ -54,6 +54,9 @@ public class RandomDistribution extends NodalDistributionStrategy {
    */
   private double subdivisionSize;
 
+  /**
+   * Default empty constructor.
+   */
   public RandomDistribution() {
     super();
   }

@@ -197,8 +197,6 @@ public class MeshfreeDataManager extends ModelDataManager {
     ListIterator<Vertex> vertices = heds.getVerticesList().listIterator();
     Vertex vertex;
     MeshfreeNode node;
-    //A counter
-    int index = 1;
     
     while (vertices.hasNext()) {
       //A vertex
@@ -208,7 +206,6 @@ public class MeshfreeDataManager extends ModelDataManager {
       node = new MeshfreeNode(vertex.getCoords());
       
       //The label of the node, copied by the label of the vertex
-      //node.setLabel("nd-" + Integer.toString(index));
       node.setLabel(vertex.getId());
       
       /*
