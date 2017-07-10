@@ -1,0 +1,183 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.util.values;
+
+import java.util.ArrayList;
+
+/**
+ * A class representing a set of values.
+ * @author Lapo Gori
+ * @since july 2017
+ *
+ */
+public class ValuesSet {
+  
+  /**
+   * A label identifying this set of values. In case of a loading, 
+   * this attribute should be the loading label.
+   */
+  private String label;
+
+  /**
+   * A set of point values.
+   */
+  private ArrayList<PointValue> pointValues;
+  
+  /**
+   * A set of line values.
+   */
+  private ArrayList<DomainLineValue> lineValues;
+  
+  /**
+   * A set of area values.
+   */
+  private ArrayList<DomainAreaValue> areaValues;
+  
+  /**
+   * A set of volume values.
+   */
+  private ArrayList<DomainVolumeValue> volumeValues;
+
+  /**
+   * Default empty constructor.
+   */
+  public ValuesSet() {
+  }
+
+  /**
+   * Return the label of this set of values.
+   * @return the label
+   */
+  public String getLabel() {
+    return label;
+  }
+
+  /**
+   * Set the label of this set of values.
+   * @param label the label to set
+   */
+  public void setLabel(String label) {
+    this.label = label;
+  }
+
+  /**
+   * Return the list of point values of this set of values.
+   * @return the list of point values
+   */
+  public ArrayList<PointValue> getPointValues() {
+    return pointValues;
+  }
+
+  /**
+   * Set the list of point values.
+   * @param pointValues the list point values to set
+   */
+  public void setPointValues(ArrayList<PointValue> pointValues) {
+    this.pointValues = pointValues;
+  }
+  
+  /**
+   * Add a point value to the point values list.
+   * @param pv a point value
+   */
+  public void addPointValue(PointValue pv) {
+    this.pointValues.add(pv);
+  }
+
+  /**
+   * Return the list of line values.
+   * @return the list of line values
+   */
+  public ArrayList<DomainLineValue> getLineValues() {
+    return lineValues;
+  }
+
+  /**
+   * Set the list of line values.
+   * @param lineValues the list of line values to set
+   */
+  public void setLineValues(ArrayList<DomainLineValue> lineValues) {
+    this.lineValues = lineValues;
+  }
+
+  /**
+   * Add a line value to the line values list.
+   * @param dlv a line value
+   */
+  public void addLineValue(DomainLineValue dlv) {
+    this.lineValues.add(dlv);
+  }
+  
+  /**
+   * Return the list of area values.
+   * @return the list of area values
+   */
+  public ArrayList<DomainAreaValue> getAreaValues() {
+    return areaValues;
+  }
+
+  /**
+   * Set the list of area values.
+   * @param areaValues the list of area values to set
+   */
+  public void setAreaValues(ArrayList<DomainAreaValue> areaValues) {
+    this.areaValues = areaValues;
+  }
+  
+  /**
+   * Add an area value to the area values list.
+   * @param dav an area value
+   */
+  public void addAreaValue(DomainAreaValue dav) {
+    this.areaValues.add(dav);
+  }
+
+  /**
+   * Return the list of volume values.
+   * @return the list of volume values
+   */
+  public ArrayList<DomainVolumeValue> getVolumeValues() {
+    return volumeValues;
+  }
+
+  /**
+   * Set the list of volume values.
+   * @param volumeValues the list of volume values to set
+   */
+  public void setVolumeValues(ArrayList<DomainVolumeValue> volumeValues) {
+    this.volumeValues = volumeValues;
+  }
+  
+  /**
+   * Add a volume value to the list of volume values.
+   * @param dvv a volume value
+   */
+  public void addVolumeValue(DomainVolumeValue dvv) {
+    this.volumeValues.add(dvv);
+  }
+
+}

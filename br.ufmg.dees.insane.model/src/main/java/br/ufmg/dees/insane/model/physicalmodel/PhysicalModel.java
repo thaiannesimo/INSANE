@@ -29,9 +29,9 @@ package br.ufmg.dees.insane.model.physicalmodel;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteValues;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
+import br.ufmg.dees.insane.util.values.ValuesSet;
 
 /**
  * A class representing a generic physical model, composed by 
@@ -64,12 +64,12 @@ public class PhysicalModel {
   /**
    * The list of loadings.
    */
-  private final ArrayList<DiscreteValues> loadings = new ArrayList<DiscreteValues>();
+  private final ArrayList<ValuesSet> loadings = new ArrayList<ValuesSet>();
   
   /**
    * The list of restraints.
    */
-  private final  ArrayList<DiscreteValues> restraints = new ArrayList<DiscreteValues>();
+  private final  ArrayList<ValuesSet> restraints = new ArrayList<ValuesSet>();
   
   /** 
    * This Model's loadCombination list. 
@@ -109,7 +109,7 @@ public class PhysicalModel {
    * Returns the list of loadings.
    * @return the loadings
    */
-  public ArrayList<DiscreteValues> getLoadings() {
+  public ArrayList<ValuesSet> getLoadings() {
     return loadings;
   }
   
@@ -117,7 +117,7 @@ public class PhysicalModel {
    * Add a loading to the list
    * @param values the loading to add
    */
-  public void addLoading(DiscreteValues values) {
+  public void addLoading(ValuesSet values) {
     this.loadings.add(values);
   }
 
@@ -125,7 +125,7 @@ public class PhysicalModel {
    * Returns the list of restraints.
    * @return the restraints
    */
-  public ArrayList<DiscreteValues> getRestraints() {
+  public ArrayList<ValuesSet> getRestraints() {
     return restraints;
   }
   
@@ -133,7 +133,7 @@ public class PhysicalModel {
    * Add a set of restraints.
    * @param values the restraints to add
    */
-  public void addRestraints(DiscreteValues values) {
+  public void addRestraints(ValuesSet values) {
     this.restraints.add(values);
   }
 
