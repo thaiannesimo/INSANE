@@ -56,10 +56,26 @@ public class MeshfreeDataManager extends ModelDataManager {
   private IntegrationDomainStrategy integrationDomainsStrategy;
   
   /**
-   * A map representing a set of meshfree parameters for the model construction.
+   * A map representing a set of parameters for the model construction.
    */
   private HashMap<String, Object> discreteModelParameters;
-
+  
+  /**
+   * A map defining the correspondence between the geometric elements 
+   * of the physical model (edges, faces, etc) and is attributes, like as 
+   * materials, consitutive models, degenerations, etc.
+   */
+  private HashMap<String, Object> propertiesAssociation;
+  
+  public static final String METHOD = "Method";
+  public static final String DOMAIN = "Domain";
+  public static final String SHAPE_FUNCTIONS_LIST = "ShapeFunctionsList";
+  public static final String SHAPE_FUNCTION = "ShapeFunction";
+  public static final String BASIS_FUNCTIONS = "BasisFunctions";
+  public static final String SUPPORT_NODES_SCHEME = "SupportNodesScheme";
+  public static final String RESTRAINTS_IMPOSITION_METHOD = "RestraintsImpositionMethod";
+  public static final String RESTRAINTS_INTEGRATION_ORDER = "RestraintsIntegrationOrder";
+  
   /**
    * Default empty constructor.
    */
@@ -125,6 +141,31 @@ public class MeshfreeDataManager extends ModelDataManager {
     this.discreteModelParameters.put(key, parameter);
   }
     
+  /**
+   * Returns the map of the properties association.
+   * @return the map of the properties association
+   */
+  public HashMap<String, Object> getPropertiesAssociation() {
+    return propertiesAssociation;
+  }
+
+  /**
+   * Set the map of the properties association.
+   * @param propertiesAssociation the map of the properties association to set
+   */
+  public void setPropertiesAssociation(HashMap<String, Object> propertiesAssociation) {
+    this.propertiesAssociation = propertiesAssociation;
+  }
+  
+  /**
+   * Add a properties association. 
+   * @param key the key for the geometric element
+   * @param obj the properties associated
+   */
+  public void addPropertiesAssociation(String key, Object obj) {
+    this.propertiesAssociation.put(key, obj);
+  }
+
   @Override
   public MeshfreeModel getModel() {
     return (MeshfreeModel) super.getModel();

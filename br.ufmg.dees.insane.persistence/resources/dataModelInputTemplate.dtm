@@ -7,24 +7,36 @@
   
   <DiscreteModelParameters method="PIM" domain="2D">
   
+    <ProblemDriver>SmoothedPlanePim</ProblemDriver>
+    <GlobalAnalysisModel>PlaneStressMeshfree</GlobalAnalysisModel>
+  
   	<DiscretizationStrategy>
     	<NodalDistributionStrategy type="random" size="0.5"></NodalDistributionStrategy>
     	<IntegrationDomainsStrategy type="Pim2D" intOrd="1"></IntegrationDomainsStrategy>
     </DiscretizationStrategy>
     
-  	<MeshfreeShapeFunctions type="PIM">
-    	<BasisFunctions>polynomial</BasisFunctions>
-    	<SupportNodesSelectionScheme>T3</SupportNodesSelectionScheme>
-  	</MeshfreeShapeFunctions>
+    <ShapeFunctionsList>
+    	<ShapeFunction type="PIM" label="sh1">
+    		<BasisFunctions>polynomial</BasisFunctions>
+    		<SupportNodesSelectionScheme>T3</SupportNodesSelectionScheme>
+    	</ShapeFunction>
+    </ShapeFunctionsList>
   	
   	<RestraintsTreatment impositionMethod=lagrange>
   		<IntegrationOrder restraint="LR1" intOrd="5">
   		<IntegrationOrder restraint="LR2" intOrd="5">
   		<IntegrationOrder restraint="LR3" intOrd="5">
   	</RestraintsTreatment>
-  
   	
-  
+  	<PropertiesAssociation>
+  		<Face label="1">
+  			<AnalysisModel>PlaneStressMeshfree</AnalysisModel>
+        	<ConstitutiveModel>LinearElasticConstModel</ConstitutiveModel>
+        	<Degeneration>Section</Degeneration>
+        	<ShapeFunction>sh1</ShapeFunction>
+  		</Face>
+  	</PropertiesAssociation>
+  	
   </DiscreteModelParameters>
   
   
@@ -79,7 +91,21 @@
     </GeometricModel>
     
     <Attributes>
-      
+    
+      <MaterialList>
+      		<Material class="LinearElasticIsotropic" label="Material1">
+        		<Elasticity>2.0E8</Elasticity>
+        		<Poisson>0.3</Poisson>
+        		<ThermalCoeff>1.2E-5</ThermalCoeff>
+      		</Material>
+      </MaterialList>
+      <DegenerationList>
+      		<Degeneration class="PrescribedDegeneration" label="Section1">
+        		<CSMaterial>Material1</CSMaterial>
+        		<Thickness>1.0000000</Thickness>
+      		</Degeneration>
+   	  </DegenerationList>
+    	  
       <RestraintList>
       	<Restraint label="R1">
       		<LineRestraint label="LR1">
@@ -98,6 +124,7 @@
       </RestraintList>
       
       <LoadingList>
+      
       </LoadingList>
       
       <ScalarFunctions>

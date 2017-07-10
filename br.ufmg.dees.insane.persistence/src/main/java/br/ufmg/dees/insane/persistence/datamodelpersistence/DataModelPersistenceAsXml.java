@@ -92,12 +92,12 @@ public class DataModelPersistenceAsXml extends Persistence {
    * A data model.
    */
   private DataModel dataModel;
-  
+
   /**
    * A data manager.
    */
   private MeshfreeDataManager dataManager;
-  
+
   /**
    * A list of loadings.
    */
@@ -113,18 +113,18 @@ public class DataModelPersistenceAsXml extends Persistence {
    */
   public DataModelPersistenceAsXml() {
   }
-  
+
   /**
    * Fills the data model from an input file.
    * @param path the path of the input file
    */
   public void fillDataModelFromFile(String path) {
-    
+
     try {
-      
+
       OMElement root = readXmlFile(path);
       String ns = root.getNamespace().getNamespaceURI();
-      
+
       this.dataModel = new DataModel();
 
       //Fill the solution
@@ -132,16 +132,16 @@ public class DataModelPersistenceAsXml extends Persistence {
 
       //Fill the physical model
       this.dataModel.setPhysicalModel(this.fillPhysicalModelFromFile(root, ns));
-      
+
       //Fill the data manager
       this.dataManager = this.fillDataManager(root, ns);
-      
+
     } catch (Exception e) {
       // TODO: handle exception
     }
-    
+
   }
-  
+
   /**
    * Fill a model data manager with the discretization strategy defined in the 
    * input file.
@@ -151,52 +151,73 @@ public class DataModelPersistenceAsXml extends Persistence {
    * @throws Exception 
    */
   public MeshfreeDataManager fillDataManager(OMElement omElement, String ns) throws Exception {
-    
-    //Read the discretization strategy
-    OMElement discretizationStrategyElement = omElement.getFirstChildWithName(new QName(ns, Persistence.DISCRETIZATION_STRATEGY));
-    
+
     //Data manager
     MeshfreeDataManager dataManager;
-    
+
     //The nodal distribution strategy
     NodalDistributionStrategy nodesStrategy;
-    
+
     //The integration domains strategy
     IntegrationDomainStrategy intDomStrategy;
-    
+
     //Auxiliary string attribute
     String text;
-    
-    if (!(discretizationStrategyElement == null)) {
+
+    //Read the discrete model parameters
+    OMElement discreteModelParametersElement = omElement.getFirstChildWithName(new QName(ns, Persistence.DISCRETE_MODEL_PARAMETERS));  
+
+    if (!(discreteModelParametersElement == null)) {
+
+      //Initialization of the data manager
       dataManager = new MeshfreeDataManager();
-      
-      //Reading the nodal distribution strategy
-      OMElement nodesStrategyElement = discretizationStrategyElement.getFirstChildWithName(new QName(ns, Persistence.NODAL_DISTRIBUTION_STRATEGY));
-      if (nodesStrategyElement.getAttributeValue(new QName(null, "type")).trim().equals("random")) {
-        nodesStrategy = new RandomDistribution();
-        ((RandomDistribution) nodesStrategy).setSubdivisionSize(Double.parseDouble(nodesStrategyElement.getAttributeValue(new QName(null, "size")).trim()));
-      } else {
-        throw new Exception("Invalid NodalDistributionStrategy Class");
-      }
-      
-      //Reading the integration domains strategy
-      OMElement intDomStrategyElement = discretizationStrategyElement.getFirstChildWithName(new QName(ns, Persistence.INTEGRATION_DOMAINS_STRATEGY));
-      if (intDomStrategyElement.getAttributeValue(new QName(null, "type")).trim().equals("Pim2D")) {
-        intDomStrategy = new Pim2dStrategy();
-        //The integration order
-        int[] intOrder = {0, 0, 0};
-        if (!(intDomStrategyElement.getAttributeValue(new QName(null, "intOrd")) == null)) {
-          intOrder[0] = Integer.parseInt(intDomStrategyElement.getAttributeValue(new QName(null, "intOrd")).trim());
+
+      //Method and domain
+      String method = discreteModelParametersElement.getAttributeValue(new QName(null, "method")).trim();
+      String domain = discreteModelParametersElement.getAttributeValue(new QName(null, "domain"));
+      dataManager.addDiscreteModelParameters(MeshfreeDataManager.METHOD, method);
+      dataManager.addDiscreteModelParameters(MeshfreeDataManager.DOMAIN, domain);
+
+      //Read the <DiscretizationStrategy>
+      OMElement discretizationStrategyElement = discreteModelParametersElement.getFirstChildWithName(new QName(ns, Persistence.DISCRETIZATION_STRATEGY));
+
+      if (!(discretizationStrategyElement == null)) {
+
+        //Reading the nodal distribution strategy
+        OMElement nodesStrategyElement = discretizationStrategyElement.getFirstChildWithName(new QName(ns, Persistence.NODAL_DISTRIBUTION_STRATEGY));
+        if (nodesStrategyElement.getAttributeValue(new QName(null, "type")).trim().equals("random")) {
+          nodesStrategy = new RandomDistribution();
+          ((RandomDistribution) nodesStrategy).setSubdivisionSize(Double.parseDouble(nodesStrategyElement.getAttributeValue(new QName(null, "size")).trim()));
+        } else {
+          throw new Exception("Invalid NodalDistributionStrategy Class");
         }
-        intDomStrategy.setIntegrationOrder(intOrder);
+
+        //Reading the integration domains strategy
+        OMElement intDomStrategyElement = discretizationStrategyElement.getFirstChildWithName(new QName(ns, Persistence.INTEGRATION_DOMAINS_STRATEGY));
+        if (intDomStrategyElement.getAttributeValue(new QName(null, "type")).trim().equals("Pim2D")) {
+          intDomStrategy = new Pim2dStrategy();
+          //The integration order
+          int[] intOrder = {0, 0, 0};
+          if (!(intDomStrategyElement.getAttributeValue(new QName(null, "intOrd")) == null)) {
+            intOrder[0] = Integer.parseInt(intDomStrategyElement.getAttributeValue(new QName(null, "intOrd")).trim());
+          }
+          intDomStrategy.setIntegrationOrder(intOrder);
+        }
+      } //End of <DiscretizationStrategy>
+      
+      //Read the <MeshfreeShapeFunctions> 
+      OMElement meshfreeShapeElement = discreteModelParametersElement.getFirstChildWithName(new QName(ns, MeshfreeDataManager.SHAPE_FUNCTION));
+      
+      if (!(meshfreeShapeElement == null)) {
+        
       }
-      
-      //Reading the meshfree parameters
-      
+
+
     } else {
       throw new Exception("Error filling the data manager");
     }
-   
+
+
     return dataManager;
   }
 
@@ -248,10 +269,10 @@ public class DataModelPersistenceAsXml extends Persistence {
     while (loadCombinations.hasNext()) {
       phmod.addLoadCombination(loadCombinations.next());
     }
-    
+
     return phmod;
   }
-  
+
   /**
    * Fills a geometric model from the input file.
    * @param omElement the xml child representing the geometric model
@@ -523,7 +544,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 
     return heds;
   }
-  
+
   /**
    * Return an ArrayList of Values objects representing a set of loadings, as defined in the 
    * input file.
@@ -610,10 +631,10 @@ public class DataModelPersistenceAsXml extends Persistence {
               //Reading a <LineLoad>
               if (loading.getLocalName().trim().equals(Persistence.LINE_LOAD)) {
                 //Read the integration order
-//                int[] intOrder = {0, 0, 0};
-//                if (!(loading.getAttributeValue(new QName(null, "intOrd")) == null)) {
-//                  intOrder[0] = Integer.parseInt(loading.getAttributeValue(new QName(null, "intOrd")));
-//                }
+                //                int[] intOrder = {0, 0, 0};
+                //                if (!(loading.getAttributeValue(new QName(null, "intOrd")) == null)) {
+                //                  intOrder[0] = Integer.parseInt(loading.getAttributeValue(new QName(null, "intOrd")));
+                //                }
                 //Setting the ArrayList for the point loads
                 ArrayList<PointValue> pointValues = new ArrayList<>();
                 //Read the point loads of this line
@@ -655,13 +676,13 @@ public class DataModelPersistenceAsXml extends Persistence {
               }
               if (loading.getLocalName().trim().equals(Persistence.AREA_LOAD)) {
                 //Read the integration order
-//                int[] intOrder = {0, 0, 0};
-//                if (!(loading.getAttributeValue(new QName(null, "intOrd")) == null)) {
-//                  text = loading.getAttributeValue(new QName(null, "intOrd")).trim();
-//                  StringTokenizer stk = new StringTokenizer(text, " ");
-//                  intOrder[0] = Integer.parseInt(stk.nextToken());
-//                  intOrder[1] = Integer.parseInt(stk.nextToken());
-//                }
+                //                int[] intOrder = {0, 0, 0};
+                //                if (!(loading.getAttributeValue(new QName(null, "intOrd")) == null)) {
+                //                  text = loading.getAttributeValue(new QName(null, "intOrd")).trim();
+                //                  StringTokenizer stk = new StringTokenizer(text, " ");
+                //                  intOrder[0] = Integer.parseInt(stk.nextToken());
+                //                  intOrder[1] = Integer.parseInt(stk.nextToken());
+                //                }
                 //Setting the ArrayList for the point loads
                 ArrayList<PointValue> pointValues = new ArrayList<>();
                 //Read the point loads of this area
@@ -703,14 +724,14 @@ public class DataModelPersistenceAsXml extends Persistence {
               }
               if (loading.getLocalName().trim().equals(Persistence.VOLUME_LOAD)) {
                 //Read the integration order
-//                int[] intOrder = {0, 0, 0};
-//                if (!(loading.getAttributeValue(new QName(null, "intOrd")) == null)) {
-//                  text = loading.getAttributeValue(new QName(null, "intOrd")).trim();
-//                  StringTokenizer stk = new StringTokenizer(text, " ");
-//                  intOrder[0] = Integer.parseInt(stk.nextToken());
-//                  intOrder[1] = Integer.parseInt(stk.nextToken());
-//                  intOrder[2] = Integer.parseInt(stk.nextToken());
-//                }
+                //                int[] intOrder = {0, 0, 0};
+                //                if (!(loading.getAttributeValue(new QName(null, "intOrd")) == null)) {
+                //                  text = loading.getAttributeValue(new QName(null, "intOrd")).trim();
+                //                  StringTokenizer stk = new StringTokenizer(text, " ");
+                //                  intOrder[0] = Integer.parseInt(stk.nextToken());
+                //                  intOrder[1] = Integer.parseInt(stk.nextToken());
+                //                  intOrder[2] = Integer.parseInt(stk.nextToken());
+                //                }
                 //Setting the ArrayList for the point loads
                 ArrayList<PointValue> pointValues = new ArrayList<>();
                 //Read the point loads of this area
@@ -762,7 +783,7 @@ public class DataModelPersistenceAsXml extends Persistence {
     this.loadingsList = loadingsList;
     return loadingsList;
   }
-  
+
   /**
    * Return an ArrayList of Values objects representing a set of restraints, as defined in the 
    * input file.
@@ -863,10 +884,10 @@ public class DataModelPersistenceAsXml extends Persistence {
               //Read a <LineRestraint>
               if (restraint.getLocalName().trim().equals(Persistence.LINE_RESTRAINT)) {
                 //Read the integration order
-//                int[] intOrder = {0, 0, 0};
-//                if (!(restraint.getAttributeValue(new QName(null, "intOrd")) == null)) {
-//                  intOrder[0] = Integer.parseInt(restraint.getAttributeValue(new QName(null, "intOrd")));
-//                }
+                //                int[] intOrder = {0, 0, 0};
+                //                if (!(restraint.getAttributeValue(new QName(null, "intOrd")) == null)) {
+                //                  intOrder[0] = Integer.parseInt(restraint.getAttributeValue(new QName(null, "intOrd")));
+                //                }
                 //Setting the ArrayList for the point loads
                 ArrayList<PointValue> pointValues = new ArrayList<>();
                 //Read the point loads of this line
@@ -920,13 +941,13 @@ public class DataModelPersistenceAsXml extends Persistence {
               //Read an <AreaRestraint>
               if (restraint.getLocalName().trim().equals(Persistence.AREA_RESTRAINT)) {
                 //Read the integration order
-//                int[] intOrder = {0, 0, 0};
-//                if (!(restraint.getAttributeValue(new QName(null, "intOrd")) == null)) {
-//                  text = restraint.getAttributeValue(new QName(null, "intOrd")).trim();
-//                  StringTokenizer stk = new StringTokenizer(text, " ");
-//                  intOrder[0] = Integer.parseInt(stk.nextToken());
-//                  intOrder[1] = Integer.parseInt(stk.nextToken());
-//                }
+                //                int[] intOrder = {0, 0, 0};
+                //                if (!(restraint.getAttributeValue(new QName(null, "intOrd")) == null)) {
+                //                  text = restraint.getAttributeValue(new QName(null, "intOrd")).trim();
+                //                  StringTokenizer stk = new StringTokenizer(text, " ");
+                //                  intOrder[0] = Integer.parseInt(stk.nextToken());
+                //                  intOrder[1] = Integer.parseInt(stk.nextToken());
+                //                }
                 //Setting the ArrayList for the point loads
                 ArrayList<PointValue> pointValues = new ArrayList<>();
                 //Read the point loads of this line
@@ -980,14 +1001,14 @@ public class DataModelPersistenceAsXml extends Persistence {
               //Read a <VolumeRestraint>
               if (restraint.getLocalName().trim().equals(Persistence.VOLUME_RESTRAINT)) {
                 //Read the integration order
-//                int[] intOrder = {0, 0, 0};
-//                if (!(restraint.getAttributeValue(new QName(null, "intOrd")) == null)) {
-//                  text = restraint.getAttributeValue(new QName(null, "intOrd")).trim();
-//                  StringTokenizer stk = new StringTokenizer(text, " ");
-//                  intOrder[0] = Integer.parseInt(stk.nextToken());
-//                  intOrder[1] = Integer.parseInt(stk.nextToken());
-//                  intOrder[2] = Integer.parseInt(stk.nextToken());
-//                }
+                //                int[] intOrder = {0, 0, 0};
+                //                if (!(restraint.getAttributeValue(new QName(null, "intOrd")) == null)) {
+                //                  text = restraint.getAttributeValue(new QName(null, "intOrd")).trim();
+                //                  StringTokenizer stk = new StringTokenizer(text, " ");
+                //                  intOrder[0] = Integer.parseInt(stk.nextToken());
+                //                  intOrder[1] = Integer.parseInt(stk.nextToken());
+                //                  intOrder[2] = Integer.parseInt(stk.nextToken());
+                //                }
                 //Setting the ArrayList for the point loads
                 ArrayList<PointValue> pointValues = new ArrayList<>();
                 //Read the point loads of this line

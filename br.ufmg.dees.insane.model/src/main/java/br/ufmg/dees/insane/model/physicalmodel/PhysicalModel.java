@@ -29,6 +29,9 @@ package br.ufmg.dees.insane.model.physicalmodel;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 import br.ufmg.dees.insane.util.values.ValuesSet;
@@ -72,14 +75,29 @@ public class PhysicalModel {
   private final  ArrayList<ValuesSet> restraints = new ArrayList<ValuesSet>();
   
   /** 
-   * This Model's loadCombination list. 
+   * The list of load combinations.
    */
   private final ArrayList<LoadCombination> loadCombinations = new ArrayList<LoadCombination>();
 
   /**
-   * This Model's scalarFunction list. 
+   * The list of scalar functions.
    */
   private final ArrayList<ScalarFunction> scalarFunctions = new ArrayList<ScalarFunction>();
+  
+  /**
+   * The list of degenerations.
+   */
+  private final ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
+
+  /**
+   * The list of materials.
+   */
+  private final ArrayList<Material> materials = new ArrayList<Material>();
+
+  /**
+   * The list of constitutive models.
+   */
+  private final ArrayList<ConstitutiveModel> constitutiveModels = new ArrayList<ConstitutiveModel>();
 
   /**
    * Constructs an empty physical model.
@@ -167,6 +185,54 @@ public class PhysicalModel {
    */
   public void addScalarFunction(ScalarFunction sf) {
     this.scalarFunctions.add(sf);
+  }
+
+  /**
+   * Return the list of degenerations.
+   * @return the list of degenerations
+   */
+  public ArrayList<Degeneration> getDegenerations() {
+    return degenerations;
+  }
+  
+  /**
+   * Add a degeneration to the list.
+   * @param dg a degeneration
+   */
+  public void addDegeneration(Degeneration dg) {
+    this.degenerations.add(dg);
+  }
+
+  /**
+   * Return the list of materials.
+   * @return the list of materials
+   */
+  public ArrayList<Material> getMaterials() {
+    return materials;
+  }
+  
+  /**
+   * Add a material to the list;
+   * @param mat a material
+   */
+  public void addMaterial(Material mat) {
+    this.materials.add(mat);
+  }
+
+  /**
+   * Return the list of constitutive models.
+   * @return the list of constitutive models
+   */
+  public ArrayList<ConstitutiveModel> getConstitutiveModels() {
+    return constitutiveModels;
+  }
+  
+  /**
+   * Add a constitutive model to the list.
+   * @param cm a constitutive model
+   */
+  public void addConstitutiveModel(ConstitutiveModel cm) {
+    this.constitutiveModels.add(cm);
   }
 
 }
