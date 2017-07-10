@@ -119,39 +119,149 @@ public class Cell2DGeneration extends CellGenerationCriteria {
   }
   
   /**
+   * Creates an internal Node from a boundary node.
+   * @param m Modelo.
+   * @param n Node.
+   * @return The internal node created.
+   */
+  private BemNode createInternalNodeFromBoundaryNode(BemModel m, BemNode n, double a){
+    
+    ArrayList<BemElement> adjElems = m.getNodeBoundaryElements(n);
+    
+    IVector [] normals = new IVector [2];    
+    
+    for(int i = 0; i < adjElems.size(); i++){
+      
+      BemElement elem = adjElems.get(i);
+      
+      for(int j = 0; j < elem.getIncidence().size(); j++){
+        BemNode nodeTest = (BemNode) elem.getIncidence().get(j).getNode();
+        if(nodeTest.coincides(n));
+        IVector normal = elem.getNodeNormal(n);
+        double norm = normal.norm();
+        normals[i] = normal.scale2(-1/norm);
+      }
+    }
+    
+    //Calculating the average between 2 normal vectors.
+    IVector mediaNormal = normals[0].add2(normals[1]);
+    double norm = mediaNormal.norm();
+    IVector normalNormalized = mediaNormal.scale2(1/norm);
+    
+    double xn = n.getX();
+    double yn = n.getY();
+    
+    double x = xn + normalNormalized.getElement(0)*a;
+    double y = yn + normalNormalized.getElement(1)*a;
+    
+    IPoint3d p = new IPoint3d (x, y);
+    
+    BemNode newNode = new BemNode(p);
+    
+    return newNode;
+  }
+  
+  /**
+   * Returns the internal node created from a boundary node.
+   * @param n Boundary node
+   * @return Internal node created from Node n.
+   */
+  private BemNode getInternalNodeCreatedFromBoundaryNode(BemNode n){
+    
+    BemNode internalNode = new BemNode();
+    
+    return internalNode;
+  }
+  
+  /**
+   * Generates an internal BemElement from a nodes list.
+   * @return The internal BemElement created.
+   */
+  private BemElement generateInternalBemElementFromNodesList(ArrayList<BemNode> nodesForCellGeneration){
+    
+    return null;
+  }
+  
+  
+  /**
    * Creates Internal Elements from boundary nodes.
-   * @param model bemmodel.
+   * @param model bemModel.
    * @param node The eligible node.
    * @return The new internal elements created.
    */
   private ArrayList<BemElement> createIntenalElementsFromBoundaryNodes(BemModel model, BemNode node) {
     
-    ArrayList<BemElement> newInternalElements = new ArrayList<BemElement>();
+    ArrayList<BemElement> newInternalElements = new ArrayList<BemElement>();    
+                                                          
+    //Needs to define.
+    double beta = 1;    
     
     ArrayList<BemElement> nodeBoundaryElements = model.getNodeBoundaryElements(node);
     
-    for(BemElement be : nodeBoundaryElements) {
+    for (BemElement be : nodeBoundaryElements) {
       
-      for (int i = 0; i < be.getIncidence().size(); i++) {
-        
-        BemNode n = (BemNode) be.getIncidence().get(i).getNode();
-        
-        ArrayList<BemElement> adjacentInternalElements = model.getNodeInternalElements(n);
-        
-        if(adjacentInternalElements.size() == 0) {
+      int a = 0;
+      
+      ArrayList<BemNode> nodesForCellGeneration = new ArrayList<BemNode>();
+      
+      //----------------Creating cell from a boundary element-------------------
+      for (int i = 0; i < be.getIncidence().size(); i++) {    
+       
+          BemNode n = (BemNode) be.getIncidence().get(i).getNode();
           
-          ArrayList<BemElement> adjacentBoundaryElments = model.getNodeBoundaryElements(n);
+//          if (model.getNodeInternalElements(node).size() != 2){
+            
+            nodesForCellGeneration.add(i, n);
+          
+            ArrayList<BemElement> adjacentInternalElements = model.getNodeInternalElements(n);
           
           
+            if (adjacentInternalElements.size() == 0) {
+            
+              BemNode nodei = createInternalNodeFromBoundaryNode(model, n, beta);
+              nodesForCellGeneration.add((i + 2), nodei);
+              a++;
+            } else {
+              BemNode nodei = getInternalNodeCreatedFromBoundaryNode(n);
+              nodesForCellGeneration.add((i + 2), nodei);
+            }
+ //         }
+      
           
         }
-        
-      }
-
       
-    }
+      if(a == 0){
+        BemElement newBemElement = generateInternalBemElementFromNodesList(nodesForCellGeneration);
+        newInternalElements.add(newBemElement);
+      }
+      //---------------Cell from a boundary element created--------------------
+    }     
     
     return newInternalElements;
+  }
+  
+  //Provisório. Usar o método "getNormal()".
+  private  IVector getNormalOfLinearElement(BemElement bemElement){
+    
+    IVector normal = new IVector (2);
+    
+    BemNode n1 = (BemNode) bemElement.getIncidence().get(0).getNode();
+    BemNode n2 = (BemNode) bemElement.getIncidence().get(1).getNode();
+    
+    double x1 = n1.getX();
+    double x2 = n2.getX();
+    double y1 = n1.getY();
+    double y2 = n2.getY();
+    
+    double l = bemElement.getElementLength().getElement(1);
+    
+    double nx = (y1 - y2)/l;
+    double ny = (x1 - x2)/l;
+    
+    normal.addElement(0, nx);
+    normal.addElement(1, ny);
+    
+    return normal;
   }
   
   
