@@ -1,0 +1,634 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.persistence.datamodelpersistence;
+
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.StringTokenizer;
+
+import javax.xml.namespace.QName;
+
+import org.apache.axiom.om.OMElement;
+
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteAreaValue;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteDomainValue;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteLineValue;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscretePointValue;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteValues;
+import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteVolumeValue;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.values.PointValue;
+
+/**
+ * A class for the persistence of a discrete model.
+ * @author Lapo Gori
+ * @since july 2017
+ *
+ */
+public class DiscreteModelPersistenceAsXml extends Persistence {
+  
+  /**
+   * A list of loadings.
+   */
+  private ArrayList<DiscreteValues> loadingsList = new ArrayList<>();
+
+  /**
+   * A list of restraints.
+   */
+  private ArrayList<DiscreteValues> restraintsList = new ArrayList<>();
+
+  /**
+   * Default empty constructor.
+   */
+  public DiscreteModelPersistenceAsXml() {
+  }
+  
+  /**
+   * Return an ArrayList of Values objects representing a set of loadings, as defined in the 
+   * input file.
+   * @param omElement a child of the XML input file
+   * @param ns the namespace
+   */
+  @SuppressWarnings("unchecked")
+  public ArrayList<DiscreteValues> fillLoadingsFromFile(OMElement omElement, String ns) {
+
+    //Initialization of a values object to fill the loadings list
+    DiscreteValues values;
+
+    //Initialization of the loadings list
+    ArrayList<DiscreteValues> loadingsList;
+
+    //Set an auxiliary OMElement attribute for the identification of a loading (Values object)
+    OMElement loading;
+
+    //Set an auxiliary String attribute
+    String text;
+
+    //Set and auxiliary DomainValue
+    DiscreteDomainValue value;
+
+    //Set an auxiliary PointValue
+    PointValue pointValue;
+
+    //Read the <LoadingList> (List of Values objects)
+    OMElement loadingsListElement = omElement.getFirstChildWithName(new QName(ns, Persistence.LOADING_LIST));
+
+    if (!(loadingsListElement == null)) {
+
+      //Initialization of the loading list
+      loadingsList = new ArrayList<>();
+
+      //Iteration over the sets of loadings
+      Iterator<OMElement> loadingsIterator = loadingsListElement.getChildElements();
+      while (loadingsIterator.hasNext()) {
+
+        OMElement loadingElement = loadingsIterator.next();
+        //Read each child <Loading> (object Values)
+        if (!(loadingElement == null) && loadingElement.getLocalName().trim().equals(Persistence.LOADING)) {
+
+          //Initialize of a new values object and set its label
+          values = new DiscreteValues();
+          values.setLabel(loadingElement.getAttributeValue(new QName(null, "label")));
+          //Read the each value of this set of loadings (read the elements inside the Values object)
+          Iterator<OMElement> loadsIterator = loadingElement.getChildElements();
+          while (loadsIterator.hasNext()) {
+
+            loading = loadsIterator.next();
+            if (!(loading == null)) {
+
+              //Read a <NodeLoad>
+              if (loading.getLocalName().trim().equals(Persistence.NODE_LOAD)) {
+                /* TODO How to temporary store this information to fill the model later? */
+              }
+
+              //Read a <PointLoad>
+              if (loading.getLocalName().trim().equals(Persistence.POINT_LOAD)) {
+                pointValue = new PointValue();
+                //Read the coordinates
+                OMElement coords = loading.getFirstChildWithName(new QName(ns, Persistence.POINT));
+                if (!(coords == null)) {
+                  text = coords.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  double x = Double.parseDouble(stk.nextToken());
+                  double y = Double.parseDouble(stk.nextToken());
+                  double z = Double.parseDouble(stk.nextToken());
+                  pointValue.setCoord(new IPoint3d(x, y, z));
+                }
+                //Read the point load
+                OMElement loadValue = loading.getFirstChildWithName(new QName(ns, Persistence.VALUE));
+                if (!(loadValue == null)) {
+                  text = loadValue.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  DoublePointValues dpv = new DoublePointValues();
+                  while (stk.hasMoreTokens()) {
+                    dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+                  }
+                  pointValue.addValue(dpv);
+                }
+                //Add a DomainPointValue to the object Values
+                value = new DiscretePointValue(pointValue);
+                value.setNature(DiscreteDomainValue.POINT_DUAL_VARIABLE);
+                values.addPointValue((DiscretePointValue) value);
+              } //End reading <PointLoad>
+
+              //Reading a <LineLoad>
+              if (loading.getLocalName().trim().equals(Persistence.LINE_LOAD)) {
+                //Read the integration order
+                int[] intOrder = {0, 0, 0};
+                if (!(loading.getAttributeValue(new QName(null, "intOrd")) == null)) {
+                  intOrder[0] = Integer.parseInt(loading.getAttributeValue(new QName(null, "intOrd")));
+                }
+                //Setting the ArrayList for the point loads
+                ArrayList<PointValue> pointValues = new ArrayList<>();
+                //Read the point loads of this line
+                Iterator<OMElement> pointValuesIterator = loading.getChildElements();
+                while (pointValuesIterator.hasNext()) {
+                  //Read the <PointLoad>
+                  OMElement aux = pointValuesIterator.next();
+                  if (!(aux == null) && aux.getLocalName().trim().equals(Persistence.POINT_LOAD)) {
+                    pointValue = new PointValue();
+                    //Read the coordinates
+                    OMElement coords = loading.getFirstChildWithName(new QName(ns, Persistence.POINT));
+                    if (!(coords == null)) {
+                      text = coords.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      double x = Double.parseDouble(stk.nextToken());
+                      double y = Double.parseDouble(stk.nextToken());
+                      double z = Double.parseDouble(stk.nextToken());
+                      pointValue.setCoord(new IPoint3d(x, y, z));
+                    }
+                    //Read the point load
+                    OMElement loadValue = loading.getFirstChildWithName(new QName(ns, Persistence.VALUE));
+                    if (!(loadValue == null)) {
+                      text = loadValue.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      DoublePointValues dpv = new DoublePointValues();
+                      while (stk.hasMoreTokens()) {
+                        dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+                      }
+                      pointValue.addValue(dpv);
+                    }
+                    //Add the point value to the list
+                    pointValues.add(pointValue);
+                  }
+                }
+                //Setting the DomainLineValue
+                value = new DiscreteLineValue(pointValues, intOrder);
+                value.setNature(DiscreteDomainValue.FIELD_DUAL_VARIABLE);
+                values.addLineValue((DiscreteLineValue) value);
+              }
+              if (loading.getLocalName().trim().equals(Persistence.AREA_LOAD)) {
+                //Read the integration order
+                int[] intOrder = {0, 0, 0};
+                if (!(loading.getAttributeValue(new QName(null, "intOrd")) == null)) {
+                  text = loading.getAttributeValue(new QName(null, "intOrd")).trim();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  intOrder[0] = Integer.parseInt(stk.nextToken());
+                  intOrder[1] = Integer.parseInt(stk.nextToken());
+                }
+                //Setting the ArrayList for the point loads
+                ArrayList<PointValue> pointValues = new ArrayList<>();
+                //Read the point loads of this area
+                Iterator<OMElement> pointValuesIterator = loading.getChildElements();
+                while (pointValuesIterator.hasNext()) {
+                  //Read the <PointLoad>
+                  OMElement aux = pointValuesIterator.next();
+                  if (!(aux == null) && aux.getLocalName().trim().equals(Persistence.POINT_LOAD)) {
+                    pointValue = new PointValue();
+                    //Read the coordinates
+                    OMElement coords = loading.getFirstChildWithName(new QName(ns, Persistence.POINT));
+                    if (!(coords == null)) {
+                      text = coords.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      double x = Double.parseDouble(stk.nextToken());
+                      double y = Double.parseDouble(stk.nextToken());
+                      double z = Double.parseDouble(stk.nextToken());
+                      pointValue.setCoord(new IPoint3d(x, y, z));
+                    }
+                    //Read the point load
+                    OMElement loadValue = loading.getFirstChildWithName(new QName(ns, Persistence.VALUE));
+                    if (!(loadValue == null)) {
+                      text = loadValue.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      DoublePointValues dpv = new DoublePointValues();
+                      while (stk.hasMoreTokens()) {
+                        dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+                      }
+                      pointValue.addValue(dpv);
+                    }
+                    //Add the point value to the list
+                    pointValues.add(pointValue);
+                  }
+                }
+                //Setting the DomainAreaValue
+                value = new DiscreteAreaValue(pointValues, intOrder);
+                value.setNature(DiscreteDomainValue.FIELD_DUAL_VARIABLE);
+                values.addAreaValue((DiscreteAreaValue) value);
+              }
+              if (loading.getLocalName().trim().equals(Persistence.VOLUME_LOAD)) {
+                //Read the integration order
+                int[] intOrder = {0, 0, 0};
+                if (!(loading.getAttributeValue(new QName(null, "intOrd")) == null)) {
+                  text = loading.getAttributeValue(new QName(null, "intOrd")).trim();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  intOrder[0] = Integer.parseInt(stk.nextToken());
+                  intOrder[1] = Integer.parseInt(stk.nextToken());
+                  intOrder[2] = Integer.parseInt(stk.nextToken());
+                }
+                //Setting the ArrayList for the point loads
+                ArrayList<PointValue> pointValues = new ArrayList<>();
+                //Read the point loads of this area
+                Iterator<OMElement> pointValuesIterator = loading.getChildElements();
+                while (pointValuesIterator.hasNext()) {
+                  //Read the <PointLoad>
+                  OMElement aux = pointValuesIterator.next();
+                  if (!(aux == null) && aux.getLocalName().trim().equals(Persistence.POINT_LOAD)) {
+                    pointValue = new PointValue();
+                    //Read the coordinates
+                    OMElement coords = loading.getFirstChildWithName(new QName(ns, Persistence.POINT));
+                    if (!(coords == null)) {
+                      text = coords.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      double x = Double.parseDouble(stk.nextToken());
+                      double y = Double.parseDouble(stk.nextToken());
+                      double z = Double.parseDouble(stk.nextToken());
+                      pointValue.setCoord(new IPoint3d(x, y, z));
+                    }
+                    //Read the point load
+                    OMElement loadValue = loading.getFirstChildWithName(new QName(ns, Persistence.VALUE));
+                    if (!(loadValue == null)) {
+                      text = loadValue.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      DoublePointValues dpv = new DoublePointValues();
+                      while (stk.hasMoreTokens()) {
+                        dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+                      }
+                      pointValue.addValue(dpv);
+                    }
+                    //Add the point value to the list
+                    pointValues.add(pointValue);
+                  }
+                }
+                //Setting the DomainAreaValue
+                value = new DiscreteVolumeValue(pointValues, intOrder);
+                value.setNature(DiscreteDomainValue.FIELD_DUAL_VARIABLE);
+                values.addVolumeValues((DiscreteVolumeValue) value);
+              }
+            }
+          } //End of the iterations over the loads of a loadingElement
+          loadingsList.add(values);
+        }
+      } //End of the iterations over the loadings
+
+    } else {
+      loadingsList = null;
+    }
+    this.loadingsList = loadingsList;
+    return loadingsList;
+  }
+  
+  /**
+   * Return an ArrayList of Values objects representing a set of restraints, as defined in the 
+   * input file.
+   * @param omElement a child of the XML input file
+   * @param ns the namespace
+   */
+  @SuppressWarnings("unchecked")
+  public ArrayList<DiscreteValues> fillRestraintsFromFile(OMElement omElement, String ns) {
+
+    //Initialization of a values object to fill the restraints list
+    DiscreteValues values;
+
+    //Initialization of the restraints list
+    ArrayList<DiscreteValues> restraintsList;
+
+    //Set an auxiliary OMElement attribute for the identification of a restraints set (Values object)
+    OMElement restraint;
+
+    //Set an auxiliary String attribute
+    String text;
+
+    //Set and auxiliary DomainValue
+    DiscreteDomainValue value;
+
+    //Set an auxiliary PointValue
+    PointValue pointValue;
+
+    //Read the <RestraintList> (List of Values objects)
+    OMElement restraintsListElement = omElement.getFirstChildWithName(new QName(ns, Persistence.RESTRAINT_LIST));
+
+    if (!(restraintsListElement == null)) {
+
+      //Initialization of the restaints list
+      restraintsList = new ArrayList<>();
+
+      //Iteration over the set of restraints
+      Iterator<OMElement> restraintsIterator = restraintsListElement.getChildElements();
+      while (restraintsIterator.hasNext()) {
+
+        OMElement restraintElement = restraintsIterator.next();
+        //Read each child <Reastraint> (Values object)
+        if (!(restraintElement == null) && restraintElement.getLocalName().trim().equals(Persistence.RESTRAINT)) {
+
+          //Initialization of a new Values object and set its label
+          values = new DiscreteValues();
+          values.setLabel(restraintElement.getAttributeValue(new QName(null, "label")));
+
+          //Read the each value of this set of restraints (read the elements inside the Values object)
+          Iterator<OMElement> valuesIterator = restraintElement.getChildElements();
+          while (valuesIterator.hasNext()) {
+
+            //Read the current restraint
+            restraint = valuesIterator.next();
+            if (!(restraint == null)) {
+
+              //Read a <PointRestraint>
+              if (restraint.getLocalName().trim().equals(Persistence.POINT_RESTRAINT)) {
+                pointValue = new PointValue();
+                //Reading the <Point>
+                OMElement coords = restraint.getFirstChildWithName(new QName(ns, Persistence.POINT));
+                if (!(coords == null)) {
+                  text = coords.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  double x = Double.parseDouble(stk.nextToken());
+                  double y = Double.parseDouble(stk.nextToken());
+                  double z = Double.parseDouble(stk.nextToken());
+                  pointValue.setCoord(new IPoint3d(x, y, z));
+                }
+                //Reading the <Value>
+                OMElement restValue = restraint.getFirstChildWithName(new QName(ns, Persistence.VALUE));
+                if (!(restValue == null)) {
+                  text = restValue.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  DoublePointValues dpv = new DoublePointValues();
+                  while (stk.hasMoreTokens()) {
+                    dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+                  }
+                  pointValue.setValue(dpv);
+                }
+                //Reading the <Nature> of this restraint
+                OMElement restNature = restraint.getFirstChildWithName(new QName(ns, Persistence.NATURE));
+                if (!(restNature == null)) {
+                  text = restNature.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  BooleanPointValues bpv = new BooleanPointValues();
+                  while (stk.hasMoreTokens()) {
+                    bpv.addPointValue(Boolean.parseBoolean(stk.nextToken()));
+                  }
+                  pointValue.setNature(bpv);
+                }
+                //Add this restraint to the Values object
+                value = new DiscretePointValue(pointValue);
+                value.setNature(DiscreteDomainValue.POINT_RESTRAINT);
+                values.addPointValue((DiscretePointValue) value);
+              } //End reading <PointRestraint>
+
+              //Read a <LineRestraint>
+              if (restraint.getLocalName().trim().equals(Persistence.LINE_RESTRAINT)) {
+                //Read the integration order
+                int[] intOrder = {0, 0, 0};
+                if (!(restraint.getAttributeValue(new QName(null, "intOrd")) == null)) {
+                  intOrder[0] = Integer.parseInt(restraint.getAttributeValue(new QName(null, "intOrd")));
+                }
+                //Setting the ArrayList for the point loads
+                ArrayList<PointValue> pointValues = new ArrayList<>();
+                //Read the point loads of this line
+                Iterator<OMElement> pointValuesIterator = restraint.getChildElements();
+                while (pointValuesIterator.hasNext()) {
+                  //Read the <PointLoad>
+                  OMElement aux = pointValuesIterator.next();
+                  if (!(aux == null) && aux.getLocalName().trim().equals(Persistence.POINT_RESTRAINT)) {
+                    pointValue = new PointValue();
+                    //Read the <Point>
+                    OMElement coords = restraint.getFirstChildWithName(new QName(ns, Persistence.POINT));
+                    if (!(coords == null)) {
+                      text = coords.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      double x = Double.parseDouble(stk.nextToken());
+                      double y = Double.parseDouble(stk.nextToken());
+                      double z = Double.parseDouble(stk.nextToken());
+                      pointValue.setCoord(new IPoint3d(x, y, z));
+                    }
+                    //Reading the <Value>
+                    OMElement restValue = restraint.getFirstChildWithName(new QName(ns, Persistence.VALUE));
+                    if (!(restValue == null)) {
+                      text = restValue.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      DoublePointValues dpv = new DoublePointValues();
+                      while (stk.hasMoreTokens()) {
+                        dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+                      }
+                      pointValue.setValue(dpv);
+                    }
+                    //Reading the <Nature> of this restraint
+                    OMElement restNature = restraint.getFirstChildWithName(new QName(ns, Persistence.NATURE));
+                    if (!(restNature == null)) {
+                      text = restNature.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      BooleanPointValues bpv = new BooleanPointValues();
+                      while (stk.hasMoreTokens()) {
+                        bpv.addPointValue(Boolean.parseBoolean(stk.nextToken()));
+                      }
+                      pointValue.setNature(bpv);
+                    }
+                  }
+                }
+                //Adding this line restraint to the list
+                value = new DiscreteLineValue(pointValues, intOrder);
+                value.setNature(DiscreteDomainValue.LINE_RESTRAINT);
+                values.addLineValue((DiscreteLineValue) value);
+              } //End reading <LineRestraint>
+
+              //Read an <AreaRestraint>
+              if (restraint.getLocalName().trim().equals(Persistence.AREA_RESTRAINT)) {
+                //Read the integration order
+                int[] intOrder = {0, 0, 0};
+                if (!(restraint.getAttributeValue(new QName(null, "intOrd")) == null)) {
+                  text = restraint.getAttributeValue(new QName(null, "intOrd")).trim();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  intOrder[0] = Integer.parseInt(stk.nextToken());
+                  intOrder[1] = Integer.parseInt(stk.nextToken());
+                }
+                //Setting the ArrayList for the point loads
+                ArrayList<PointValue> pointValues = new ArrayList<>();
+                //Read the point loads of this line
+                Iterator<OMElement> pointValuesIterator = restraint.getChildElements();
+                while (pointValuesIterator.hasNext()) {
+                  //Read the <PointLoad>
+                  OMElement aux = pointValuesIterator.next();
+                  if (!(aux == null) && aux.getLocalName().trim().equals(Persistence.POINT_RESTRAINT)) {
+                    pointValue = new PointValue();
+                    //Read the <Point>
+                    OMElement coords = restraint.getFirstChildWithName(new QName(ns, Persistence.POINT));
+                    if (!(coords == null)) {
+                      text = coords.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      double x = Double.parseDouble(stk.nextToken());
+                      double y = Double.parseDouble(stk.nextToken());
+                      double z = Double.parseDouble(stk.nextToken());
+                      pointValue.setCoord(new IPoint3d(x, y, z));
+                    }
+                    //Reading the <Value>
+                    OMElement restValue = restraint.getFirstChildWithName(new QName(ns, Persistence.VALUE));
+                    if (!(restValue == null)) {
+                      text = restValue.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      DoublePointValues dpv = new DoublePointValues();
+                      while (stk.hasMoreTokens()) {
+                        dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+                      }
+                      pointValue.setValue(dpv);
+                    }
+                    //Reading the <Nature> of this restraint
+                    OMElement restNature = restraint.getFirstChildWithName(new QName(ns, Persistence.NATURE));
+                    if (!(restNature == null)) {
+                      text = restNature.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      BooleanPointValues bpv = new BooleanPointValues();
+                      while (stk.hasMoreTokens()) {
+                        bpv.addPointValue(Boolean.parseBoolean(stk.nextToken()));
+                      }
+                      pointValue.setNature(bpv);
+                    }
+                  }
+                }
+                //Adding this line restraint to the list
+                value = new DiscreteAreaValue(pointValues, intOrder);
+                value.setNature(DiscreteDomainValue.AREA_RESTRAINT);
+                values.addAreaValue((DiscreteAreaValue) value);
+              } //End reading <AreaRestraint>
+
+              //Read a <VolumeRestraint>
+              if (restraint.getLocalName().trim().equals(Persistence.VOLUME_RESTRAINT)) {
+                //Read the integration order
+                int[] intOrder = {0, 0, 0};
+                if (!(restraint.getAttributeValue(new QName(null, "intOrd")) == null)) {
+                  text = restraint.getAttributeValue(new QName(null, "intOrd")).trim();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  intOrder[0] = Integer.parseInt(stk.nextToken());
+                  intOrder[1] = Integer.parseInt(stk.nextToken());
+                  intOrder[2] = Integer.parseInt(stk.nextToken());
+                }
+                //Setting the ArrayList for the point loads
+                ArrayList<PointValue> pointValues = new ArrayList<>();
+                //Read the point loads of this line
+                Iterator<OMElement> pointValuesIterator = restraint.getChildElements();
+                while (pointValuesIterator.hasNext()) {
+                  //Read the <PointLoad>
+                  OMElement aux = pointValuesIterator.next();
+                  if (!(aux == null) && aux.getLocalName().trim().equals(Persistence.POINT_RESTRAINT)) {
+                    pointValue = new PointValue();
+                    //Read the <Point>
+                    OMElement coords = restraint.getFirstChildWithName(new QName(ns, Persistence.POINT));
+                    if (!(coords == null)) {
+                      text = coords.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      double x = Double.parseDouble(stk.nextToken());
+                      double y = Double.parseDouble(stk.nextToken());
+                      double z = Double.parseDouble(stk.nextToken());
+                      pointValue.setCoord(new IPoint3d(x, y, z));
+                    }
+                    //Reading the <Value>
+                    OMElement restValue = restraint.getFirstChildWithName(new QName(ns, Persistence.VALUE));
+                    if (!(restValue == null)) {
+                      text = restValue.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      DoublePointValues dpv = new DoublePointValues();
+                      while (stk.hasMoreTokens()) {
+                        dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+                      }
+                      pointValue.setValue(dpv);
+                    }
+                    //Reading the <Nature> of this restraint
+                    OMElement restNature = restraint.getFirstChildWithName(new QName(ns, Persistence.NATURE));
+                    if (!(restNature == null)) {
+                      text = restNature.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      BooleanPointValues bpv = new BooleanPointValues();
+                      while (stk.hasMoreTokens()) {
+                        bpv.addPointValue(Boolean.parseBoolean(stk.nextToken()));
+                      }
+                      pointValue.setNature(bpv);
+                    }
+                  }
+                }
+                //Adding this volume restraint to the list
+                value = new DiscreteVolumeValue(pointValues, intOrder);
+                value.setNature(DiscreteDomainValue.VOLUME_RESTRAINT);
+                values.addVolumeValues((DiscreteVolumeValue) value);
+              } //End <VolumeRestraint>
+            }
+          } //End of the iterations over the restraints of a restraintsElement
+          restraintsList.add(values);
+        }
+      } //End of the iterations over the restraints
+    } else {
+      restraintsList = null;
+    }
+    this.restraintsList = restraintsList;
+    return restraintsList;
+  }
+
+  /**
+   * Returns the list of loadings.
+   * @return the list of loadings
+   */
+  public ArrayList<DiscreteValues> getLoadingsList() {
+    return loadingsList;
+  }
+
+  /**
+   * Set the list of loadings.
+   * @param loadings the loadings to set
+   */
+  public void setLoadingsList(ArrayList<DiscreteValues> loadings) {
+    this.loadingsList = loadings;
+  }
+
+  /**
+   * Returns the list of restraints.
+   * @return the list of restraints
+   */
+  public ArrayList<DiscreteValues> getRestraintsList() {
+    return restraintsList;
+  }
+
+  /**
+   * Set the list of restraints.
+   * @param restraints the restraints to set
+   */
+  public void setRestraintsList(ArrayList<DiscreteValues> restraints) {
+    this.restraintsList = restraints;
+  }
+  
+  
+  
+  
+
+}

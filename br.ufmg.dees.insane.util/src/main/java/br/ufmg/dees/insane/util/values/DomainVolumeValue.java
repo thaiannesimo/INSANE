@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.util.values;
 
+import java.util.ArrayList;
+
 /**
  * A class representing a generic volume value.
  * @author Lapo Gori
@@ -40,6 +42,14 @@ public class DomainVolumeValue extends DomainValue {
    * Default empty constructor.
    */
   public DomainVolumeValue() {
+  }
+
+  /**
+   * Construct a volume value and set the list of its values.
+   * @param list the list of values
+   */
+  public DomainVolumeValue(ArrayList<PointValue> list) {
+    super(list);
   }
 
 }

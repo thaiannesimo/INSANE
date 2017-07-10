@@ -6,15 +6,16 @@
   </Solution>
   
   <DiscretizationStrategy>
+  
     <NodalDistributionStrategy type="random" size="0.5"></NodalDistributionStrategy>
     <IntegrationDomainsStrategy type="Pim2D" intOrd="1"></IntegrationDomainsStrategy>
-  </DiscretizationStrategy>
+  	<MeshfreeParameters method="PIM">
+  		<Domain>2</Domain>
+    	<BasisFunctions>polynomial</BasisFunctions>
+    	<SupportNodesSelectionScheme>T3</SupportNodesSelectionScheme>
+  	</MeshfreeParameters>
   
-  <MeshfreeParameters method="PIM">
-  	<Domain>2</Domain>
-    <BasisFunctions>polynomial</BasisFunctions>
-    <SupportNodesSelectionScheme>T3</SupportNodesSelectionScheme>
-  </MeshfreeParameters>
+  </DiscretizationStrategy>
   
   <PhysicalModel>
     

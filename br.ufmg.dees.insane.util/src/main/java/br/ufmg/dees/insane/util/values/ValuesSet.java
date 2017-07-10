@@ -45,7 +45,7 @@ public class ValuesSet {
   /**
    * A set of point values.
    */
-  private ArrayList<PointValue> pointValues;
+  private ArrayList<DomainPointValue> pointValues;
   
   /**
    * A set of line values.
@@ -88,7 +88,7 @@ public class ValuesSet {
    * Return the list of point values of this set of values.
    * @return the list of point values
    */
-  public ArrayList<PointValue> getPointValues() {
+  public ArrayList<DomainPointValue> getPointValues() {
     return pointValues;
   }
 
@@ -96,7 +96,7 @@ public class ValuesSet {
    * Set the list of point values.
    * @param pointValues the list point values to set
    */
-  public void setPointValues(ArrayList<PointValue> pointValues) {
+  public void setPointValues(ArrayList<DomainPointValue> pointValues) {
     this.pointValues = pointValues;
   }
   
@@ -104,7 +104,7 @@ public class ValuesSet {
    * Add a point value to the point values list.
    * @param pv a point value
    */
-  public void addPointValue(PointValue pv) {
+  public void addPointValue(DomainPointValue pv) {
     this.pointValues.add(pv);
   }
 

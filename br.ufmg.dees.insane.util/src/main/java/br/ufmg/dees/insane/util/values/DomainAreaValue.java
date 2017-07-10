@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.util.values;
 
+import java.util.ArrayList;
+
 /**
  * A class representing a value on an area.
  * @author Lapo Gori
@@ -41,5 +43,15 @@ public class DomainAreaValue extends DomainValue {
    */
   public DomainAreaValue() {
   }
+
+  /**
+   * Construct a domain area value and set it list of values.
+   * @param list the list of values.
+   */
+  public DomainAreaValue(ArrayList<PointValue> list) {
+    super(list);
+  }
+  
+  
 
 }

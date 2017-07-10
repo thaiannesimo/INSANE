@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.util.values;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 
 /**
  * A class representing a value on a line.
@@ -42,6 +43,14 @@ public class DomainLineValue extends DomainValue implements Serializable {
    * Default empty constructor.
    */
   public DomainLineValue() {
+  }
+
+  /**
+   * Construct a domain line value and set its values list.
+   * @param list the list of values
+   */
+  public DomainLineValue(ArrayList<PointValue> list) {
+    super(list);
   }
 
   /**

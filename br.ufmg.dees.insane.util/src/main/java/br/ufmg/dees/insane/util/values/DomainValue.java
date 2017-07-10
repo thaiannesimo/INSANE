@@ -55,6 +55,22 @@ public class DomainValue implements Serializable {
   private String nature;
 
   /**
+   * Default empty constructore.
+   */
+  public DomainValue() {
+    super();
+  }
+
+  /**
+   * Construct a domain value and set its values list.
+   * @param list the values list
+   */
+  public DomainValue(ArrayList<PointValue> list) {
+    super();
+    this.list = list;
+  }
+
+  /**
    * Returns the list of point values.
    * @return the list of point values
    */

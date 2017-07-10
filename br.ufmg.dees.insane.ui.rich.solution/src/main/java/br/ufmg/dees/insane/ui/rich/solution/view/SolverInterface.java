@@ -31,8 +31,6 @@ import br.ufmg.dees.insane.commons.command.SetPathLoadingSolverFilesCommand;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DataModelPersistenceAsXml;
-import br.ufmg.dees.insane.persistence.datamodelpersistence.DataModelPersistenceAsXmlTest;
-import br.ufmg.dees.insane.persistence.datamodelpersistence.PhysicalModelPersistanceAsXmlTest;
 import br.ufmg.dees.insane.ui.rich.solution.SolverClass;
 
 import java.awt.Color;

@@ -51,5 +51,16 @@ public class DomainPointValue extends DomainValue implements Serializable {
   public DomainPointValue(String id) {
     super.setId(id);
   }
+  
+  /**
+   * Construct a domain point value and set the point value.
+   * @param pv
+   */
+  public DomainPointValue(PointValue pv) {
+    super();
+    this.getList().add(pv);
+  }
+  
+  
 
 }
