@@ -79,6 +79,8 @@ public class MeshfreeDataManager extends ModelDataManager {
   public static final String ANALYSIS_MODEL = "AnalysisModel";
   public static final String CONSTITUTIVE_MODEL = "ConstituiveModel";
   public static final String DEGENERATION = "Degeneration";
+  public static final String PROBLEM_DRIVER = "ProblemDriver";
+  public static final String GLOBAL_ANALYSIS_MODEL = "GlobalAnalysisModel";
   
   /**
    * Default empty constructor.

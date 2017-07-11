@@ -138,6 +138,7 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureLa
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTorcionalLaw;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteDomainValue;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
@@ -259,6 +260,26 @@ public class DataModelPersistenceAsXml extends Persistence {
       String domain = discreteModelParametersElement.getAttributeValue(new QName(null, "domain")).trim();
       this.dataManager.addDiscreteModelParameters(MeshfreeDataManager.METHOD, method);
       this.dataManager.addDiscreteModelParameters(MeshfreeDataManager.DOMAIN, domain);
+      
+      //Reading <ProblemDriver>
+      if (!(discreteModelParametersElement.getFirstChildWithName(new QName(ns, "ProblemDriver")) == null)) {
+        String pdLabel = discreteModelParametersElement.getFirstChildWithName(new QName(ns, "ProblemDriver")).getText().trim();
+        ProblemDriver pd = ProblemDriver.createInstance(pdLabel);
+        this.dataManager.addDiscreteModelParameters(MeshfreeDataManager.PROBLEM_DRIVER, pd);
+      } else {
+        throw new Exception("Invalid Problem Driver");
+      }
+      
+      //Reading <GlobalAnalysisModel>
+      if (!(discreteModelParametersElement.getFirstChildWithName(new QName(ns, "GlobalAnalysisModel")) == null)) {
+        String gamLabel = discreteModelParametersElement.getFirstChildWithName(new QName(ns, "GlobalAnalysisModel")).getText().trim();
+        AnalysisModel gam = AnalysisModel.createInstance(gamLabel);
+        this.dataManager.addDiscreteModelParameters(MeshfreeDataManager.GLOBAL_ANALYSIS_MODEL, gam);
+      } else {
+        throw new Exception("Invalid Global Analysis Model");
+      }
+      
+      
 
       //Read the <DiscretizationStrategy>
       OMElement discretizationStrategyElement = discreteModelParametersElement.getFirstChildWithName(new QName(ns, Persistence.DISCRETIZATION_STRATEGY));
