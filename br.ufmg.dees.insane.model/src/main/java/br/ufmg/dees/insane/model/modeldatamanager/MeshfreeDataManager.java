@@ -65,7 +65,7 @@ public class MeshfreeDataManager extends ModelDataManager {
    * of the physical model (edges, faces, etc) and is attributes, like as 
    * materials, consitutive models, degenerations, etc.
    */
-  private HashMap<String, Object> propertiesAssociation;
+  private HashMap<String, Object> facesAttributes;
   
   public static final String METHOD = "Method";
   public static final String DOMAIN = "Domain";
@@ -76,6 +76,9 @@ public class MeshfreeDataManager extends ModelDataManager {
   public static final String RESTRAINTS_IMPOSITION_METHOD = "RestraintsImpositionMethod";
   public static final String RESTRAINTS_INTEGRATION_ORDER = "RestraintsIntegrationOrder";
   public static final String LOADINGS_INTEGRATION_ORDER = "LoadingsIntegrationOrder";
+  public static final String ANALYSIS_MODEL = "AnalysisModel";
+  public static final String CONSTITUTIVE_MODEL = "ConstituiveModel";
+  public static final String DEGENERATION = "Degeneration";
   
   /**
    * Default empty constructor.
@@ -146,16 +149,16 @@ public class MeshfreeDataManager extends ModelDataManager {
    * Returns the map of the properties association.
    * @return the map of the properties association
    */
-  public HashMap<String, Object> getPropertiesAssociation() {
-    return propertiesAssociation;
+  public HashMap<String, Object> getFacesAttributes() {
+    return facesAttributes;
   }
 
   /**
    * Set the map of the properties association.
-   * @param propertiesAssociation the map of the properties association to set
+   * @param facesAttributes the map of the properties association to set
    */
-  public void setPropertiesAssociation(HashMap<String, Object> propertiesAssociation) {
-    this.propertiesAssociation = propertiesAssociation;
+  public void setFacesAttributes(HashMap<String, Object> facesAttributes) {
+    this.facesAttributes = facesAttributes;
   }
   
   /**
@@ -163,8 +166,8 @@ public class MeshfreeDataManager extends ModelDataManager {
    * @param key the key for the geometric element
    * @param obj the properties associated
    */
-  public void addPropertiesAssociation(String key, Object obj) {
-    this.propertiesAssociation.put(key, obj);
+  public void addFaceAttribute(String key, Object obj) {
+    this.facesAttributes.put(key, obj);
   }
 
   @Override

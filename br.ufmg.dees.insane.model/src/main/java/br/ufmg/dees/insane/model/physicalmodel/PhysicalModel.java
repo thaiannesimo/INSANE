@@ -197,6 +197,22 @@ public class PhysicalModel {
   }
   
   /**
+   * Return the degeneration corresponding to the informed label.
+   * @param label a label
+   * @return the degeneration corresponding to the informed label
+   */
+  public Degeneration getDegeneration(String label) {
+    ListIterator<Degeneration> dgs = this.getDegenerations().listIterator();
+    while (dgs.hasNext()) {
+      Degeneration dg = dgs.next();
+      if (label.equals(dg.getLabel())) {
+        return dg;
+      }
+    }
+    return null;
+  }
+  
+  /**
    * Add a degeneration to the list.
    * @param dg a degeneration
    */
@@ -243,6 +259,22 @@ public class PhysicalModel {
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     return constitutiveModels;
   }
+  
+//  /**
+//   * Return the constitutive model corresponding to the informed label.
+//   * @param label a label
+//   * @return the constitutive model corresponding to the informed label
+//   */
+//  public ConstitutiveModel getConstitutiveModel(String label) {
+//    ListIterator<ConstitutiveModel> cms = this.getConstitutiveModels().listIterator();
+//    while (cms.hasNext()) {
+//      ConstitutiveModel cm = cms.next();
+//      if (label.equals(cm.getLabel())) {
+//        return cm;
+//      }
+//    }
+//    return null;
+//  }
   
   /**
    * Add a constitutive model to the list.

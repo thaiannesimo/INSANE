@@ -38,14 +38,14 @@
   		<IntegrationOrder object="LL3" intOrd="5 0 0">
   	</LoadingsTreatment>
   	
-  	<PropertiesAssociation>
-  		<Face label="1">
-  			<AnalysisModel>PlaneStressMeshfree</AnalysisModel>
-        	<ConstitutiveModel>LinearElasticConstModel</ConstitutiveModel>
-        	<Degeneration>Section</Degeneration>
-        	<ShapeFunction>sh1</ShapeFunction>
-  		</Face>
-  	</PropertiesAssociation>
+  	<FacesAttributes>
+  			<Face label="1">
+  				<AnalysisModel>PlaneStressMeshfree</AnalysisModel>
+        		<ConstitutiveModel>LinearElasticConstModel</ConstitutiveModel>
+        		<Degeneration>Section</Degeneration>
+        		<ShapeFunction>sh1</ShapeFunction>
+  			</Face>
+  	</FacesAttributes>
   	
   </DiscreteModelParameters>
   

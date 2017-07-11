@@ -37,6 +37,7 @@ import javax.xml.namespace.QName;
 
 import org.apache.axiom.om.OMElement;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
@@ -45,6 +46,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.CreateHole;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukart;
@@ -289,11 +291,12 @@ public class DataModelPersistenceAsXml extends Persistence {
         this.dataManager.setIntegrationDomainsStrategy(intDomStrategy);        
       } //End of <DiscretizationStrategy>
 
-      //Reading <ShapeFunctionsList>
-      MeshfreeShape shape;
+      //Reading <ShapeFunctionsList> 
       OMElement shapesListElement = discreteModelParametersElement.getFirstChildWithName(new QName(ns, "ShapeFunctionsList"));
 
       if (!(shapesListElement == null)) {
+        
+        MeshfreeShape shape;
 
         //List of meshfree shape functions
         ArrayList<MeshfreeShape> meshfreeShapesList = new ArrayList<>();
@@ -376,8 +379,45 @@ public class DataModelPersistenceAsXml extends Persistence {
         this.dataManager.addDiscreteModelParameters(MeshfreeDataManager.LOADINGS_INTEGRATION_ORDER, integrationOrders);   
       }
 
-      //Reading <PropertiesAssociation>
-
+      //Reading the attributes on the geometry
+      if (domain.equals("2D")) {
+                
+        OMElement facesAttributesElement = discreteModelParametersElement.getFirstChildWithName(new QName(ns, "FacesAttributes"));
+        Iterator<OMElement> facesAttributesiterator = facesAttributesElement.getChildElements();
+        while (facesAttributesiterator.hasNext()) {
+          OMElement faceAttributes = facesAttributesiterator.next();
+          HashMap<String, Object> faceAttributesMap = new HashMap<>();
+          //The face label
+          String faceLabel = faceAttributes.getAttributeValue(new QName(null, "label"));
+          //The analysis model
+          String amLabel = faceAttributes.getFirstChildWithName(new QName(ns, "AnalysisModel")).getText().trim();
+          AnalysisModel am = AnalysisModel.createInstance(amLabel);
+          //The constitutive model
+          String cmLabel = faceAttributes.getFirstChildWithName(new QName(ns, "ConstitutiveModel")).getText().trim();
+          ConstitutiveModel cm = ConstitutiveModel.createInstance(cmLabel, amLabel);
+          //The degeneration
+          String dgLabel = faceAttributes.getFirstChildWithName(new QName(ns, "Degeneration")).getText().trim();
+          Degeneration dg = this.dataModel.getPhysicalModel().getDegeneration(dgLabel);
+          //The shape function
+          String shapeLabel = faceAttributes.getFirstChildWithName(new QName(ns, "ShapeFunction")).getText().trim();
+          ArrayList<MeshfreeShape> shapes = (ArrayList<MeshfreeShape>) this.dataManager.getFacesAttributes().get(MeshfreeDataManager.SHAPE_FUNCTIONS_LIST);
+          ListIterator<MeshfreeShape> shapesList = shapes.listIterator();
+          while (shapesList.hasNext()) {
+            MeshfreeShape shape = shapesList.next();
+            if (shapeLabel.equals(shape.getLabel())) {
+              faceAttributesMap.put(MeshfreeDataManager.SHAPE_FUNCTION, shape);
+            }
+          }
+          
+          faceAttributesMap.put(MeshfreeDataManager.ANALYSIS_MODEL, am);
+          faceAttributesMap.put(MeshfreeDataManager.CONSTITUTIVE_MODEL, cm);
+          faceAttributesMap.put(MeshfreeDataManager.DEGENERATION, dg);
+          
+          //Adding the attributes of this face to the faces attributes map in the data manager
+          this.dataManager.addFaceAttribute(faceLabel, faceAttributesMap);
+        }
+      }
+      
     } else {
       throw new Exception("Error filling the data manager");
     }
