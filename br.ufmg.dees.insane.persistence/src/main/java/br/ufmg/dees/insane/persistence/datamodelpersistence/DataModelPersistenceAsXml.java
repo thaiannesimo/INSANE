@@ -31,6 +31,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ListIterator;
+import java.util.Observable;
 import java.util.StringTokenizer;
 
 import javax.xml.namespace.QName;
@@ -3558,6 +3559,12 @@ public class DataModelPersistenceAsXml extends Persistence {
    */
   public void setDataManager(MeshfreeDataManager dataManager) {
     this.dataManager = dataManager;
+  }
+
+  @Override
+  public void update(Observable o, Object arg) {
+    // TODO Auto-generated method stub
+    
   }
 
 }

@@ -78,7 +78,7 @@ public class SolverInterface extends JFrame {
   private JTextField loadPathTextField;
   private JTextField saveToPathTextField;
   private JFileChooser fileChooser = new JFileChooser();
-  private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "XML Files");
+  private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] {"xml", "dtm"}, "XML Files");
   private String path;
   private String parentPath = "";
   private String name;
@@ -173,7 +173,7 @@ public class SolverInterface extends JFrame {
             ext = s.substring(i + 1).toLowerCase();
           }
           // Comparing the extension
-          if (!ext.equals("xml") && !ext.equals("phmd")) {
+          if (!ext.equals("xml") && !ext.equals("dtm")) {
             s = s + ".xml";
             File file = fileChooser.getSelectedFile();
             // Changing the file in case of no good extensions
@@ -198,8 +198,13 @@ public class SolverInterface extends JFrame {
           saveToPathTextField.setText(parentPath);
           loadPathTextField.setText(path);
           
-          DataModelPersistenceAsXml dataModelPersistence = new DataModelPersistenceAsXml();
-          dataModelPersistence.fillDataModelFromFile(path);
+          try {
+            DataModelPersistenceAsXml dataModelPersistence = new DataModelPersistenceAsXml();
+            dataModelPersistence.fillDataModelFromFile(path);
+          } catch (Exception e) {
+            e.printStackTrace();
+          }
+          
           
         }
         // InsaneInterface.setSolverPath(parentPath);
@@ -319,7 +324,7 @@ public class SolverInterface extends JFrame {
    * Solves.
    */
   private void solve() {
-    if (path != null) {
+    if (path != null && !(path.endsWith(".dtm"))) {
       String aux = saveName.replace(".xml", "");
       persistence.setPath(savePath);
       persistence.setSubPath(aux);
@@ -354,6 +359,8 @@ public class SolverInterface extends JFrame {
         }
       };
       n.start();
+    } else if (path.endsWith(".dtm")) {
+      System.out.println("PROVA");
     } else {
       JLabel message = new JLabel();
       message.setFont(new Font("Arial", 0, 12));

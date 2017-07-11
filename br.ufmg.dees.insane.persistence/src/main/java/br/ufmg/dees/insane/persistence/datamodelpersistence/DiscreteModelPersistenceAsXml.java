@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.persistence.datamodelpersistence;
 
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.Observable;
 import java.util.StringTokenizer;
 
 import javax.xml.namespace.QName;
@@ -625,6 +626,12 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
    */
   public void setRestraintsList(ArrayList<DiscreteValues> restraints) {
     this.restraintsList = restraints;
+  }
+
+  @Override
+  public void update(Observable o, Object arg) {
+    // TODO Auto-generated method stub
+    
   }
   
   

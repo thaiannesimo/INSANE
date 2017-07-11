@@ -30,6 +30,8 @@ import java.io.FileInputStream;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
+import java.util.Observable;
+import java.util.Observer;
 import java.util.StringTokenizer;
 
 import javax.xml.namespace.QName;
@@ -68,7 +70,7 @@ import br.ufmg.dees.insane.util.values.PointValue;
  * @since july 2017
  *
  */
-public class Persistence {
+public abstract class Persistence extends Observable implements Observer {
 
   /** 
    * Creating the axiom factory. 
@@ -436,15 +438,16 @@ public class Persistence {
     // create the parser
     XMLStreamReader parser;
     try {
+      // TODO validation
       // Validates The XML file
-      String validationMsg = ValidateSaxStream.validateXmlDataModel("file:///" + filename);
-      if (validationMsg.startsWith("Not validated!")) {
-        Exception e = new Exception(validationMsg);
-        IConsole.println("Error reading Xml File: method readXmlFile(String filename)");
-        IConsole.println("Exception:\n" + e.getMessage());
-        IConsole.setShow(true);
-        IConsole.getConsole().setVisible(true);
-      }
+//      String validationMsg = ValidateSaxStream.validateXmlDataModel("file:///" + filename);
+//      if (validationMsg.startsWith("Not validated!")) {
+//        Exception e = new Exception(validationMsg);
+//        IConsole.println("Error reading Xml File: method readXmlFile(String filename)");
+//        IConsole.println("Exception:\n" + e.getMessage());
+//        IConsole.setShow(true);
+//        IConsole.getConsole().setVisible(true);
+//      }
       parser = XMLInputFactory.newInstance().createXMLStreamReader(new FileInputStream(filename));
 
       // create the builder
