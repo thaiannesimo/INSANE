@@ -45,18 +45,103 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.CreateHole;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteAreaValue;
+import br.ufmg.dees.insane.materialmedia.degeneration.CrossSection;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukart;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukartSimo;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukartVree;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicropolar;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicropolarSimo;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicropolarVree;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicrostretch;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicrostretchSimo;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicrostretchVree;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationOzbolt;
+import br.ufmg.dees.insane.materialmedia.degeneration.NonLinearPrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PlaneShellThickness;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Thickness;
+import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.XfemPrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.material.BidissipativeMaterial;
+import br.ufmg.dees.insane.materialmedia.material.BondLaw;
+import br.ufmg.dees.insane.materialmedia.material.BondMaterial;
+import br.ufmg.dees.insane.materialmedia.material.CohesiveLawHillerborgEs;
+import br.ufmg.dees.insane.materialmedia.material.CohesiveLawHillerborgLs;
+import br.ufmg.dees.insane.materialmedia.material.CohesiveLawXu;
+import br.ufmg.dees.insane.materialmedia.material.Concrete;
+import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
+import br.ufmg.dees.insane.materialmedia.material.DamageableMaterial;
+import br.ufmg.dees.insane.materialmedia.material.DeVreeMaterial;
+import br.ufmg.dees.insane.materialmedia.material.DeVreeMicropolarMaterial;
+import br.ufmg.dees.insane.materialmedia.material.DoerrBondLaw;
+import br.ufmg.dees.insane.materialmedia.material.DruckerPrager;
+import br.ufmg.dees.insane.materialmedia.material.ElastoPlasticMaterial;
+import br.ufmg.dees.insane.materialmedia.material.EligehausenBondLaw;
+import br.ufmg.dees.insane.materialmedia.material.ExponentialDamage;
+import br.ufmg.dees.insane.materialmedia.material.ExponentialSoftening;
+import br.ufmg.dees.insane.materialmedia.material.FractureMechanicsBasedMaterials;
+import br.ufmg.dees.insane.materialmedia.material.GeneralIsotropicDeviatoricVolumetricDamageableMaterial;
+import br.ufmg.dees.insane.materialmedia.material.GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial;
+import br.ufmg.dees.insane.materialmedia.material.HawkinsBondLaw;
+import br.ufmg.dees.insane.materialmedia.material.IfiMaterial;
+import br.ufmg.dees.insane.materialmedia.material.JuMaterial;
+import br.ufmg.dees.insane.materialmedia.material.JuMicropolarMaterial;
+import br.ufmg.dees.insane.materialmedia.material.LemaitreChabocheMaterial;
+import br.ufmg.dees.insane.materialmedia.material.LemaitreChabocheMicropolarMaterial;
+import br.ufmg.dees.insane.materialmedia.material.LemaitreMaterial;
+import br.ufmg.dees.insane.materialmedia.material.LeukartRammMaterial;
+import br.ufmg.dees.insane.materialmedia.material.LinearBondLaw;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.MazarsLemaitreMaterial;
+import br.ufmg.dees.insane.materialmedia.material.MazarsLemaitreMicropolarMaterial;
+import br.ufmg.dees.insane.materialmedia.material.MazarsMaterial;
+import br.ufmg.dees.insane.materialmedia.material.MazarsMicropolarMaterial;
+import br.ufmg.dees.insane.materialmedia.material.MazarsModifiedDamage;
+import br.ufmg.dees.insane.materialmedia.material.MicromorphicMaterial;
+import br.ufmg.dees.insane.materialmedia.material.MicroplaneMaterial;
+import br.ufmg.dees.insane.materialmedia.material.MomentCurvatureMaterial;
+import br.ufmg.dees.insane.materialmedia.material.Ottosen;
+import br.ufmg.dees.insane.materialmedia.material.PolarMicroplaneDamage;
+import br.ufmg.dees.insane.materialmedia.material.PseudoRankineDamage;
+import br.ufmg.dees.insane.materialmedia.material.SimoJuMaterial;
+import br.ufmg.dees.insane.materialmedia.material.SimoJuMicropolarMaterial;
+import br.ufmg.dees.insane.materialmedia.material.Steel;
+import br.ufmg.dees.insane.materialmedia.material.StretchPolarMicroplaneDamage;
+import br.ufmg.dees.insane.materialmedia.material.ThermalIsotropicMaterial;
+import br.ufmg.dees.insane.materialmedia.material.ThermoForceMaterial;
+import br.ufmg.dees.insane.materialmedia.material.VolumetricDeviatoricMaterial;
+import br.ufmg.dees.insane.materialmedia.material.VolumetricMaterial;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawBiLinear;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawContinuumPolynomial;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponential;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialGeers;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialJirasek;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawLinear;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawLinearGeneral;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawLinearJirasek;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawPolynomial;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawPotential;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawPotentialSimplified;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Hardenable;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawExponential;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawLinear;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawPotential;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawSouza;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureAxialLaw;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureBransonLaw;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureGhaliFavreLaw;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureLaw;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTable;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTorcionalLaw;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteDomainValue;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteLineValue;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscretePointValue;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteValues;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteVolumeValue;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.Pim2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistributionStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.RandomDistribution;
 import br.ufmg.dees.insane.model.modeldatamanager.MeshfreeDataManager;
-import br.ufmg.dees.insane.model.modeldatamanager.ModelDataManager;
 import br.ufmg.dees.insane.model.physicalmodel.PhysicalModel;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
@@ -99,16 +184,6 @@ public class DataModelPersistenceAsXml extends Persistence {
   private MeshfreeDataManager dataManager;
 
   /**
-   * A list of loadings.
-   */
-  private ArrayList<ValuesSet> loadingsList = new ArrayList<>();
-
-  /**
-   * A list of restraints.
-   */
-  private ArrayList<ValuesSet> restraintsList = new ArrayList<>();
-
-  /**
    * Default empty constructor.
    */
   public DataModelPersistenceAsXml() {
@@ -131,10 +206,13 @@ public class DataModelPersistenceAsXml extends Persistence {
       this.dataModel.setSolution(this.fillSolutionFromFile(root, ns));
 
       //Fill the physical model
-      this.dataModel.setPhysicalModel(this.fillPhysicalModelFromFile(root, ns));
+      this.fillPhysicalModelFromFile(root, ns);
+//      this.dataModel.setPhysicalModel(this.fillPhysicalModelFromFile(root, ns));
 
       //Fill the data manager
-      this.dataManager = this.fillDataManager(root, ns);
+      this.dataManager = new MeshfreeDataManager();
+      this.fillDataManager(root, ns);
+//      this.dataManager = this.fillDataManager(root, ns);
 
     } catch (Exception e) {
       // TODO: handle exception
@@ -150,10 +228,7 @@ public class DataModelPersistenceAsXml extends Persistence {
    * @return the data manager
    * @throws Exception 
    */
-  public MeshfreeDataManager fillDataManager(OMElement omElement, String ns) throws Exception {
-
-    //Data manager
-    MeshfreeDataManager dataManager;
+  public void fillDataManager(OMElement omElement, String ns) throws Exception {
 
     //The nodal distribution strategy
     NodalDistributionStrategy nodesStrategy;
@@ -170,13 +245,13 @@ public class DataModelPersistenceAsXml extends Persistence {
     if (!(discreteModelParametersElement == null)) {
 
       //Initialization of the data manager
-      dataManager = new MeshfreeDataManager();
+      this.dataManager = new MeshfreeDataManager();
 
       //Method and domain
       String method = discreteModelParametersElement.getAttributeValue(new QName(null, "method")).trim();
       String domain = discreteModelParametersElement.getAttributeValue(new QName(null, "domain"));
-      dataManager.addDiscreteModelParameters(MeshfreeDataManager.METHOD, method);
-      dataManager.addDiscreteModelParameters(MeshfreeDataManager.DOMAIN, domain);
+      this.dataManager.addDiscreteModelParameters(MeshfreeDataManager.METHOD, method);
+      this.dataManager.addDiscreteModelParameters(MeshfreeDataManager.DOMAIN, domain);
 
       //Read the <DiscretizationStrategy>
       OMElement discretizationStrategyElement = discreteModelParametersElement.getFirstChildWithName(new QName(ns, Persistence.DISCRETIZATION_STRATEGY));
@@ -191,6 +266,7 @@ public class DataModelPersistenceAsXml extends Persistence {
         } else {
           throw new Exception("Invalid NodalDistributionStrategy Class");
         }
+        this.dataManager.setNodalDistribution(nodesStrategy);
 
         //Reading the integration domains strategy
         OMElement intDomStrategyElement = discretizationStrategyElement.getFirstChildWithName(new QName(ns, Persistence.INTEGRATION_DOMAINS_STRATEGY));
@@ -202,23 +278,30 @@ public class DataModelPersistenceAsXml extends Persistence {
             intOrder[0] = Integer.parseInt(intDomStrategyElement.getAttributeValue(new QName(null, "intOrd")).trim());
           }
           intDomStrategy.setIntegrationOrder(intOrder);
+        } else {
+          throw new Exception("Invalid IntegrationDomainsStrategy Class");
         }
+        this.dataManager.setIntegrationDomainsStrategy(intDomStrategy);
       } //End of <DiscretizationStrategy>
-      
-      //Read the <MeshfreeShapeFunctions> 
-      OMElement meshfreeShapeElement = discreteModelParametersElement.getFirstChildWithName(new QName(ns, MeshfreeDataManager.SHAPE_FUNCTION));
-      
-      if (!(meshfreeShapeElement == null)) {
-        
-      }
 
+      //Read the <MeshfreeShapeFunctions> 
+      OMElement shapesListElement = discreteModelParametersElement.getFirstChildWithName(new QName(ns, MeshfreeDataManager.SHAPE_FUNCTIONS_LIST));
+
+      if (!(shapesListElement == null)) {
+        
+        //Iteration over the shape functions
+        Iterator<OMElement> shapesIterator = shapesListElement.getChildElements();
+        
+        
+        
+      } else {
+        throw new Exception("Invalid Shape Functions List Class");
+      }
 
     } else {
       throw new Exception("Error filling the data manager");
     }
 
-
-    return dataManager;
   }
 
   /**
@@ -228,13 +311,14 @@ public class DataModelPersistenceAsXml extends Persistence {
    * @return an instance of the class PhysicalModel
    * @throws Exception exception
    */
-  public PhysicalModel fillPhysicalModelFromFile(OMElement omElement, String ns) throws Exception {
+  public void fillPhysicalModelFromFile(OMElement omElement, String ns) throws Exception {
 
     //Read the <PhysicalModel>
     OMElement physicalModelElement = omElement.getFirstChildWithName(new QName(ns, Persistence.PHYSICAL_MODEL));
 
     //The physical model
     PhysicalModel phmod = new PhysicalModel();
+    this.dataModel.setPhysicalModel(phmod);
 
     //Fill the geometric model
     phmod.setDomainTopology(this.fillGeometricModelFromFile(physicalModelElement, ns));
@@ -243,18 +327,20 @@ public class DataModelPersistenceAsXml extends Persistence {
     OMElement attributesElement = physicalModelElement.getFirstChildWithName(new QName(ns, Persistence.ATTRIBUTES));
 
     //Fill the loadings
-    ArrayList<ValuesSet> loadings = this.fillLoadingsFromFile(attributesElement, ns);
-    ListIterator<ValuesSet> loadValues = loadings.listIterator();
-    while (loadValues.hasNext()) {
-      phmod.addLoading(loadValues.next());
-    }
+    this.fillLoadingsFromFile(attributesElement, ns);
+//    ArrayList<ValuesSet> loadings = this.fillLoadingsFromFile(attributesElement, ns);
+//    ListIterator<ValuesSet> loadValues = loadings.listIterator();
+//    while (loadValues.hasNext()) {
+//      phmod.addLoading(loadValues.next());
+//    }
 
     //Fill the restraints
-    ArrayList<ValuesSet> restraints = this.fillRestraintsFromFile(attributesElement, ns);
-    ListIterator<ValuesSet> rValues = restraints.listIterator();
-    while (rValues.hasNext()) {
-      phmod.addRestraints(rValues.next());
-    }
+    this.fillRestraintsFromFile(attributesElement, ns);
+//    ArrayList<ValuesSet> restraints = this.fillRestraintsFromFile(attributesElement, ns);
+//    ListIterator<ValuesSet> rValues = restraints.listIterator();
+//    while (rValues.hasNext()) {
+//      phmod.addRestraints(rValues.next());
+//    }
 
     //Fill the scalar functions
     ArrayList<ScalarFunction> scalarFunctionsList = this.fillScalarFunctionsFromFile(attributesElement, ns);
@@ -270,7 +356,17 @@ public class DataModelPersistenceAsXml extends Persistence {
       phmod.addLoadCombination(loadCombinations.next());
     }
 
-    return phmod;
+    //Fill the materials list
+    this.fillMaterialsFromFile(attributesElement, ns);
+    //    ArrayList<Material> materialsList = this.fillMaterialsFromFile(attributesElement, ns);
+    //    ListIterator<Material> materials = materialsList.listIterator();
+    //    while (materials.hasNext()) {
+    //      this.dataModel.getPhysicalModel().addMaterial(materials.next());
+    //    }
+    
+    //Fill the degenerations list
+    this.fillDegenerationsFromFile(attributesElement, ns);
+
   }
 
   /**
@@ -552,13 +648,13 @@ public class DataModelPersistenceAsXml extends Persistence {
    * @param ns the namespace
    */
   @SuppressWarnings("unchecked")
-  public ArrayList<ValuesSet> fillLoadingsFromFile(OMElement omElement, String ns) {
+  public void fillLoadingsFromFile(OMElement omElement, String ns) {
 
     //Initialization of a values object to fill the loadings list
     ValuesSet values;
 
     //Initialization of the loadings list
-    ArrayList<ValuesSet> loadingsList;
+//    ArrayList<ValuesSet> loadingsList;
 
     //Set an auxiliary OMElement attribute for the identification of a loading (Values object)
     OMElement loading;
@@ -578,7 +674,7 @@ public class DataModelPersistenceAsXml extends Persistence {
     if (!(loadingsListElement == null)) {
 
       //Initialization of the loading list
-      loadingsList = new ArrayList<>();
+//      loadingsList = new ArrayList<>();
 
       //Iteration over the sets of loadings
       Iterator<OMElement> loadingsIterator = loadingsListElement.getChildElements();
@@ -773,15 +869,11 @@ public class DataModelPersistenceAsXml extends Persistence {
               }
             }
           } //End of the iterations over the loads of a loadingElement
-          loadingsList.add(values);
+          this.dataModel.getPhysicalModel().addLoading(values);
+//          loadingsList.add(values);
         }
       } //End of the iterations over the loadings
-
-    } else {
-      loadingsList = null;
     }
-    this.loadingsList = loadingsList;
-    return loadingsList;
   }
 
   /**
@@ -791,13 +883,10 @@ public class DataModelPersistenceAsXml extends Persistence {
    * @param ns the namespace
    */
   @SuppressWarnings("unchecked")
-  public ArrayList<ValuesSet> fillRestraintsFromFile(OMElement omElement, String ns) {
+  public void fillRestraintsFromFile(OMElement omElement, String ns) {
 
     //Initialization of a values object to fill the restraints list
     ValuesSet values;
-
-    //Initialization of the restraints list
-    ArrayList<ValuesSet> restraintsList;
 
     //Set an auxiliary OMElement attribute for the identification of a restraints set (Values object)
     OMElement restraint;
@@ -815,9 +904,6 @@ public class DataModelPersistenceAsXml extends Persistence {
     OMElement restraintsListElement = omElement.getFirstChildWithName(new QName(ns, Persistence.RESTRAINT_LIST));
 
     if (!(restraintsListElement == null)) {
-
-      //Initialization of the restaints list
-      restraintsList = new ArrayList<>();
 
       //Iteration over the set of restraints
       Iterator<OMElement> restraintsIterator = restraintsListElement.getChildElements();
@@ -1060,14 +1146,2245 @@ public class DataModelPersistenceAsXml extends Persistence {
               } //End <VolumeRestraint>
             }
           } //End of the iterations over the restraints of a restraintsElement
-          restraintsList.add(values);
+          this.dataModel.getPhysicalModel().addRestraints(values);
         }
       } //End of the iterations over the restraints
-    } else {
-      restraintsList = null;
     }
-    this.restraintsList = restraintsList;
-    return restraintsList;
+  }
+
+  /**
+   * Fill the materials list.
+   * @param omElement the child of the xml input file containing the materials list
+   * @param ns the namespace
+   */
+  @SuppressWarnings("unchecked")
+  public void fillMaterialsFromFile(OMElement omElement, String ns) {
+
+    Material mat;
+
+    OMElement xmlElement;
+
+    String text;
+
+    // Read "<MaterialList ...>"
+    OMElement materialListElement = omElement.getFirstChildWithName(new QName(ns, "MaterialList"));
+    if (!(materialListElement == null)) {
+      Iterator<OMElement> materialListIter = materialListElement.getChildElements();
+      while (materialListIter.hasNext()) {
+        OMElement materialNode = materialListIter.next();
+        // read each Material
+        if (!(materialNode == null) && (materialNode.getLocalName().trim().equals("Material"))) {
+          // Read Attribute "<Material class=...>"
+          String material = materialNode.getAttributeValue(new QName(null, "class")).trim();
+          mat = Material.createInstance(material);
+
+          // Read Attribute "<Material label=...>"
+          mat.setLabel(materialNode.getAttributeValue(new QName(null, "label")).trim());
+
+          // Read Material elements
+          // Read "<Elasticity ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Elasticity"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Material.ELASTICITY, Double.parseDouble(text));
+          }
+          // Read "<Elasticity22 ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Elasticity22"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Material.ELASTICITY22, Double.parseDouble(text));
+          }
+          // Read "<Elasticity33 ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Elasticity33"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Material.ELASTICITY33, Double.parseDouble(text));
+          }
+          // Read "<Poisson ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Poisson"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Material.POISSON, Double.parseDouble(text));
+          }
+          // Read "<Poisson12 ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Poisson12"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Material.POISSON12, Double.parseDouble(text));
+          }
+          // Read "<Poisson13 ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Poisson13"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Material.POISSON13, Double.parseDouble(text));
+          }
+          // Read "<Poisson21 ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Poisson21"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Material.POISSON21, Double.parseDouble(text));
+          }
+          // Read "<Poisson23 ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Poisson23"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Material.POISSON23, Double.parseDouble(text));
+          }
+          // Read "<Poisson31 ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Poisson31"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Material.POISSON31, Double.parseDouble(text));
+          }
+          // Read "<Poisson32 ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Poisson32"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Material.POISSON32, Double.parseDouble(text));
+          }
+          // Read "<ThermalCoeff ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ThermalCoeff"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Material.THERMAL_COEFF, Double.parseDouble(text));
+          }
+          // Read "<Density ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Density"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Material.DENSITY, Double.parseDouble(text));
+          }
+          // Read "<DampingFactor ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "DampingFactor"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Material.DAMPING_FACTOR, Double.parseDouble(text));
+          }
+          // Read "<Ec0 ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ec0"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Concrete.E_C0, Double.parseDouble(text));
+          }
+          // Read "<Ecm ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ecm"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Concrete.E_CM, Double.parseDouble(text));
+          }
+          // Read "<Fcm ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Fcm"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Concrete.F_CM, Double.parseDouble(text));
+          }
+          // Read "<Dc1 ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Dc1"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Concrete.D_C1, Double.parseDouble(text));
+          }
+          // Read "<Dcu ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Dcu"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Concrete.D_CU, Double.parseDouble(text));
+          }
+          // Read "<ShearModulus ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ShearModulus"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Material.SHEAR_MODULUS, Double.parseDouble(text));
+          }
+          // Read "<ShearModulus ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ShearModulus13"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Material.SHEAR_MODULUS13, Double.parseDouble(text));
+          }
+          // Read "<ShearModulus ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ShearModulus23"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Material.SHEAR_MODULUS23, Double.parseDouble(text));
+          }
+          // Read "<ShearFactor ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ShearFactor"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Material.SHEAR_FACTOR, Double.parseDouble(text));
+          }
+          // Read "<Yielding ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Yielding"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Steel.YIELDING, Double.parseDouble(text));
+          }
+          // Read "<Yielding ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Yielding"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(ElastoPlasticMaterial.YIELDING, Double.parseDouble(text));
+          }
+          // Read "<Yielding ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Yielding"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(MicromorphicMaterial.YIELDING, Double.parseDouble(text));
+          }
+          // Read "<HardeningModulus ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningModulus"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, Double.parseDouble(text));
+          }
+          // Read "<KinematicHardeningModulus ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KinematicModulus"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(ElastoPlasticMaterial.KINEMATIC_HARDENING_MODULUS, Double.parseDouble(text));
+          }
+          // Read "<Frictional ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Frictional"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(DruckerPrager.FRICTIONAL_ANGLE, Double.parseDouble(text));
+          }
+          // Read "<Dilatancy ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Dilatancy"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(DruckerPrager.DILATANCY_ANGLE, Double.parseDouble(text));
+          }
+          // Read "<Aproach ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "MC_Aproach"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(DruckerPrager.MOHR_COULOMB_APROX, Double.parseDouble(text));
+          }
+          // Read "<F_cm ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Fcm"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Ottosen.F_CM, Double.parseDouble(text));
+          }
+          // Read "<F_ctm ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Fctm"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Ottosen.F_CTM, Double.parseDouble(text));
+          }
+          // Read "<Calibration ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Calibration"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Ottosen.CALIBRATION, Double.parseDouble(text));
+          }
+          // Read "<HardeningModulus ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningModulus"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(MicromorphicMaterial.HARDENING_MODULUS, Double.parseDouble(text));
+          }
+          // Read "<Fck ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Fck"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Concrete.F_CK, Double.parseDouble(text));
+          }
+          // Read "<Fc ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Fc"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Concrete.F_C, Double.parseDouble(text));
+          }
+          // Read "<Ft ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ft"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Concrete.F_T, Double.parseDouble(text));
+          }
+          // Read "<Ftr1 ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ftr1"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Concrete.F_T_R1, Double.parseDouble(text));
+          }
+          // Read "<Ftr3 ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ftr3"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Concrete.F_T_R3, Double.parseDouble(text));
+          }
+          // Read "<lcs ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "lcs"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Concrete.L_C_S, Double.parseDouble(text));
+          }
+          // Read "<alpha ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "alpha"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(FractureMechanicsBasedMaterials.ALPHA, Double.parseDouble(text));
+          }
+          // Read "<sp1 ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "sp1"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(FractureMechanicsBasedMaterials.SP1, Double.parseDouble(text));
+          }
+          // Read "<sp2 ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "sp2"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(FractureMechanicsBasedMaterials.SP2, Double.parseDouble(text));
+          }
+          // Read "<ec ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ec"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Concrete.E_C, Double.parseDouble(text));
+          }
+          // Read "<et ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "et"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Concrete.E_T, Double.parseDouble(text));
+          }
+          // Read "<E0 ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "E0"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Concrete.E0, Double.parseDouble(text));
+          }
+          // Read "<Es ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Es"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Concrete.E_S, Double.parseDouble(text));
+          }
+          // Read "<SurfaceShape ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "SurfaceShape"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(PseudoRankineDamage.SURFACE_SHAPE, Double.parseDouble(text));
+          }
+          // Read "<gf ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "gf"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Concrete.GF, Double.parseDouble(text));
+          }
+          // Read "<beta ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETA"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(Concrete.BETA, Double.parseDouble(text));
+          }
+          // Read "<Alpha ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Alpha"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(MicromorphicMaterial.ALPHA, Double.parseDouble(text));
+          }
+          // Read "<Eta ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Eta"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(MicromorphicMaterial.ETA, Double.parseDouble(text));
+          }
+          // Read "<LengthBending ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LengthBending"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(MicromorphicMaterial.LENGTH_BENDING, Double.parseDouble(text));
+          }
+          // Read "<LengthTorsion ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LengthTorsion"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(MicromorphicMaterial.LENGTH_TORSION, Double.parseDouble(text));
+          }
+          // Read "<a1 ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "a1"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(MicroplaneMaterial.A1, Double.parseDouble(text));
+          }
+          // Read "<p1 ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "p1"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(MicroplaneMaterial.P1, Double.parseDouble(text));
+          }
+          // Read "<a ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "a"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(MicroplaneMaterial.A, Double.parseDouble(text));
+          }
+          // Read "<b ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "b"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(MicroplaneMaterial.B, Double.parseDouble(text));
+          }
+          // Read "<p ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "p"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(MicroplaneMaterial.P, Double.parseDouble(text));
+          }
+          // Read "<q ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "q"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(MicroplaneMaterial.Q, Double.parseDouble(text));
+          }
+          // Read "<a2 ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "a2"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(MicroplaneMaterial.A2, Double.parseDouble(text));
+          }
+          // Read "<p2 ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "p2"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(MicroplaneMaterial.P2, Double.parseDouble(text));
+          }
+          // Read "<a3 ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "a3"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(MicroplaneMaterial.A3, Double.parseDouble(text));
+          }
+          // Read "<p3 ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "p3"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(MicroplaneMaterial.P3, Double.parseDouble(text));
+          }
+          // Read "<etaO ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "etaO"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(MicroplaneMaterial.ETAO, Double.parseDouble(text));
+          }
+          // Read "<ka ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ka"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(MicroplaneMaterial.KA, Double.parseDouble(text));
+          }
+          // Read "<a3O ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "a30"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(MicroplaneMaterial.A30, Double.parseDouble(text));
+          }
+          // Read "<Alfa ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Alfa"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(MicroplaneMaterial.ALFA, Double.parseDouble(text));
+          }
+          // Read "<Beta ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Beta"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(MicroplaneMaterial.BETA, Double.parseDouble(text));
+          }
+          // Read "<K0 ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "K0"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(MicroplaneMaterial.KO, Double.parseDouble(text));
+          }
+          // Read "<Ratio ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ratio"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(MicroplaneMaterial.RATIO, Double.parseDouble(text));
+          }
+          // Read "<C ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(MicromorphicMaterial.C, Double.parseDouble(text));
+          }
+          // Read "<H ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "H"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(MicromorphicMaterial.H, Double.parseDouble(text));
+          }
+          // Read "<LengthTension ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LengthTension"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(MicromorphicMaterial.LENGTH_TENSION, Double.parseDouble(text));
+          }
+          // Read "<AlfaStrainMic ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "AlfaStrainMic"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN, Double.parseDouble(text));
+          }
+          // Read "<AlfaCurvature ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "AlfaCurvature"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(StretchPolarMicroplaneDamage.ALFA_CURVATURE, Double.parseDouble(text));
+          }
+          // Read "<AlfaMicroexpansionGrad ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "AlfaMicroexpansionGrad"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION_GRAD, Double.parseDouble(text));
+          }
+          // Read "<BetaStrainMic ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BetaStrainMic"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN, Double.parseDouble(text));
+          }
+          // Read "<BetaCurvature ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BetaCurvature"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(StretchPolarMicroplaneDamage.BETA_CURVATURE, Double.parseDouble(text));
+          }
+          // Read "<BetaMicroexpansionGrad ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BetaMicroexpansionGrad"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(StretchPolarMicroplaneDamage.BETA_MICROEXPANSION_GRAD, Double.parseDouble(text));
+          }
+          // Read "<k0StrainMic ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "k0StrainMic"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN, Double.parseDouble(text));
+          }
+          // Read "<k0Curvature ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "k0Curvature"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(StretchPolarMicroplaneDamage.KO_CURVATURE, Double.parseDouble(text));
+          }
+          // Read "<k0MicroexpansionGrad ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "k0MicroexpansionGrad"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_GRAD, Double.parseDouble(text));
+          }
+          // Read "<AlfaStrain ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "AlfaStrain"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(PolarMicroplaneDamage.ALFA_STRAIN, Double.parseDouble(text));
+          }
+          // Read "<AlfaCurvature ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "AlfaCurvature"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(PolarMicroplaneDamage.ALFA_CURVATURE, Double.parseDouble(text));
+          }
+          // Read "<BetaStrain ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BetaStrain"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(PolarMicroplaneDamage.BETA_STRAIN, Double.parseDouble(text));
+          }
+          // Read "<BetaCurvature ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BetaCurvature"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(PolarMicroplaneDamage.BETA_CURVATURE, Double.parseDouble(text));
+          }
+          // Read "<k0Strain ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "k0Strain"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(PolarMicroplaneDamage.KO_STRAIN, Double.parseDouble(text));
+          }
+          // Read "<k0Curvature ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "k0Curvature"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(PolarMicroplaneDamage.KO_CURVATURE, Double.parseDouble(text));
+          }
+          // Read "<LC ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LC"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(FractureMechanicsBasedMaterials.H, Double.parseDouble(text));
+          }
+          // Read "<Bth ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Bth"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(FractureMechanicsBasedMaterials.BTH, Double.parseDouble(text));
+          }
+          // Read "<KAPPA_0 ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(ExponentialDamage.KAPPA_0, Double.parseDouble(text));
+          }
+          // Read "<KAPPA_F ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_F"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(ExponentialSoftening.KAPPA_F, Double.parseDouble(text));
+          }
+          // Read "<KAPPA_0_T ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0_T"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(ExponentialDamage.KAPPA_0_T, Double.parseDouble(text));
+          }
+          // Read "<KAPPA_0_C ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0_C"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(ExponentialDamage.KAPPA_0_C, Double.parseDouble(text));
+          }
+          // Read "<KAPPA_0_D ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0_D"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(ExponentialDamage.KAPPA_0_D, Double.parseDouble(text));
+          }
+          // Read "<Kr ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Kr"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(DeVreeMaterial.K_R, Double.parseDouble(text));
+          }
+          // Read "<E2 ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "E2"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(FractureMechanicsBasedMaterials.E2, Double.parseDouble(text));
+          }
+          // Read "<Kc ...>" used in materials FMBMCarreira
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KC"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(FractureMechanicsBasedMaterials.KC, Double.parseDouble(text));
+          }
+          // Read "<Kt ...>" used in materials FMBMCarreira
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KT"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(FractureMechanicsBasedMaterials.KT, Double.parseDouble(text));
+          }
+          // Read "<D_0_II ...>" used in materials FMBMShearMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "D_0_II"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(FractureMechanicsBasedMaterials.D_0_II, Double.parseDouble(text));
+          }
+          // Read "<tu ...>" used in materials FMBMShearMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "tu"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(FractureMechanicsBasedMaterials.T_U, Double.parseDouble(text));
+          }
+          // Read "<Gf_s ...>" used in materials FMBMShearMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Gf_s"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(FractureMechanicsBasedMaterials.GF_S, Double.parseDouble(text));
+          }
+          // Read "<Betha ...>" used in materials DamageMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Betha"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(ExponentialDamage.BETHA, Double.parseDouble(text));
+          }
+          // Read "<Betha_T ...>" used in materials DamageMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Betha_T"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(ExponentialDamage.BETHA_T, Double.parseDouble(text));
+          }
+          // Read "<Betha_C ...>" used in materials DamageMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Betha_C"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(ExponentialDamage.BETHA_C, Double.parseDouble(text));
+          }
+          // Read "<Betha_D ...>" used in materials DamageMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Betha_D"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(ExponentialDamage.BETHA_D, Double.parseDouble(text));
+          }
+          // Read "<Aph ...>" used in materials DamageMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Aph"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(ExponentialDamage.ALPHA, Double.parseDouble(text));
+          }
+          // Read "<Aph_T ...>" used in materials DamageMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Aph_T"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(ExponentialDamage.ALPHA_T, Double.parseDouble(text));
+          }
+          // Read "<Aph_C ...>" used in materials DamageMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Aph_C"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(ExponentialDamage.ALPHA_C, Double.parseDouble(text));
+          }
+          // Read "<Aph_D ...>" used in materials DamageMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Aph_D"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(ExponentialDamage.ALPHA_D, Double.parseDouble(text));
+          }
+          // Read "<KAPPA_0 ...>" used in materials DamageMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(ExponentialDamage.KAPPA_0, Double.parseDouble(text));
+          }
+          // Read "<KAPPA_F ...>" used in materials DamageMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_F"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(ExponentialSoftening.KAPPA_F, Double.parseDouble(text));
+          }
+          // Read "<at ...>" used in materials DamageMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "at"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(BidissipativeMaterial.A_T, Double.parseDouble(text));
+          }
+          // Read "<bt ...>" used in materials DamageMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "bt"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(BidissipativeMaterial.B_T, Double.parseDouble(text));
+          }
+          // Read "<kat ...>" used in materials DamageMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "kat"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(BidissipativeMaterial.KA_T, Double.parseDouble(text));
+          }
+          // Read "<ac ...>" used in materials DamageMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ac"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(BidissipativeMaterial.A_C, Double.parseDouble(text));
+          }
+          // Read "<bc ...>" used in materials DamageMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "bc"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(BidissipativeMaterial.B_C, Double.parseDouble(text));
+          }
+          // Read "<kac ...>" used in materials DamageMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "kac"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(BidissipativeMaterial.KA_C, Double.parseDouble(text));
+          }
+          // Read "<ft0 ...>" used in materials DamageMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ft0"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(BidissipativeMaterial.F_T_0, Double.parseDouble(text));
+          }
+          // Read "<fc0 ...>" used in materials DamageMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "fc0"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(BidissipativeMaterial.F_C_0, Double.parseDouble(text));
+          }
+          // Read "<fte ...>" used in materials DamageMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "fte"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(BidissipativeMaterial.F_T_E, Double.parseDouble(text));
+          }
+          // Read "<fce ...>" used in materials DamageMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "fce"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(BidissipativeMaterial.F_C_E, Double.parseDouble(text));
+          }
+          // Read "<Dt0 ...>" used in materials DamageMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Dt0"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(BidissipativeMaterial.D_T_0, Double.parseDouble(text));
+          }
+          // Read "<Dc0 ...>" used in materials DamageMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Dc0"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(BidissipativeMaterial.D_C_0, Double.parseDouble(text));
+          }
+          // Read "<ct ...>" used in materials DamageMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ct"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(BidissipativeMaterial.C_T, Double.parseDouble(text));
+          }
+          // Read "<cc ...>" used in materials DamageMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "cc"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(BidissipativeMaterial.C_C, Double.parseDouble(text));
+          }
+          // Read "<btht ...>" used in materials DamageMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "btht"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(BidissipativeMaterial.BTH_T, Double.parseDouble(text));
+          }
+          // Read "<bthc ...>" used in materials DamageMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "bthc"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(BidissipativeMaterial.BTH_C, Double.parseDouble(text));
+          }
+          // Read "<R>" used in LemaitreMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "CONSTANT_R"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(LemaitreMaterial.CONSTANT_R, Double.parseDouble(text));
+          }
+          // Read "<S>" used in LemaitreMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "CONSTANT_S"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(LemaitreMaterial.CONSTANT_S, Double.parseDouble(text));
+          }
+          // Read "<BETA_VOLUMETRIC_DAMAGE_FACTOR>" used in
+          // GeneralIsotropicDeviatoricVolumetricDamageableMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETA_VOLUMETRIC_DAMAGE_FACTOR"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_VOLUMETRIC_DAMAGE_FACTOR, Double.parseDouble(text));
+          }
+          // Read "<BETA_DEVIATORIC_DAMAGE_FACTOR>" used in
+          // GeneralIsotropicDeviatoricVolumetricDamageableMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETA_DEVIATORIC_DAMAGE_FACTOR"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_DEVIATORIC_DAMAGE_FACTOR, Double.parseDouble(text));
+          }
+          // Read "<BETA_SHEAR_COSSERAT_DAMAGE_FACTOR>" used in
+          // GeneralIsotropicDeviatoricVolumetricDamageableMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETA_SHEAR_COSSERAT_DAMAGE_FACTOR"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_SHEAR_COSSERAT_DAMAGE_FACTOR, Double.parseDouble(text));
+          }
+
+          // Read "<HardeningLaw ...>" used in elastoplastic materials
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningLaw"));
+          if (!(xmlElement == null)) {
+            InelasticLaw inelasticLaw = this.getInelasticLaw(ns, xmlElement);
+            fillInelasticLaw(ns, xmlElement, mat, inelasticLaw);
+            ((Hardenable) mat).setInelasticLaw(inelasticLaw);
+          }
+
+          // Read "<DamageLaw ...>" used in materials DamageLaw
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "DamageLaw"));
+          if (!(xmlElement == null)) {
+            InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+            fillInelasticLaw(ns, xmlElement, mat, dl);
+            ((DamageableMaterial) mat).setDamageLaw(dl);
+          }
+
+          // Read "<TensionDamageLaw ...>" used in materials DamageLaw
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "TensionDamageLaw"));
+          if (!(xmlElement == null)) {
+            InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+            fillInelasticLaw(ns, xmlElement, mat, dl);
+            ((MazarsModifiedDamage) mat).setTensionDamageLaw(dl);
+          }
+
+          // Read "<CompessionDamageLaw ...>" used in materials DamageLaw
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "CompressionDamageLaw"));
+          if (!(xmlElement == null)) {
+            InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+            fillInelasticLaw(ns, xmlElement, mat, dl);
+            ((MazarsModifiedDamage) mat).setCompressionDamageLaw(dl);
+          }
+
+          // Read "<LeukartDamageLaw ...>" used in materials DamageLaw
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LeukartDamageLaw"));
+          if (!(xmlElement == null)) {
+            InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+            fillInelasticLaw(ns, xmlElement, mat, dl);
+            ((LeukartRammMaterial) mat).setDamageLaw(dl);
+          }
+          // Read "<ThermoForceDamageLaw ...>" used in materials DamageLaw
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ThermoForceDamageLaw"));
+          if (!(xmlElement == null)) {
+            InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+            fillInelasticLaw(ns, xmlElement, mat, dl);
+            ((ThermoForceMaterial) mat).setDamageLaw(dl);
+          }
+          // Read "<IFIDamageLaw ...>" used in materials DamageLaw
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "IFIDamageLaw"));
+          if (!(xmlElement == null)) {
+            InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+            fillInelasticLaw(ns, xmlElement, mat, dl);
+            ((IfiMaterial) mat).setDamageLaw(dl);
+          }
+          // Read "<SimoJuDamageLaw ...>" used in materials DamageLaw
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "SimoJuDamageLaw"));
+          if (!(xmlElement == null)) {
+            InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+            fillInelasticLaw(ns, xmlElement, mat, dl);
+            ((SimoJuMaterial) mat).setDamageLaw(dl);
+          }
+          // Read "<SimoJuMicropolarDamageLaw ...>" used in materials
+          // DamageLaw
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "SimoJuMicropolarDamageLaw"));
+          if (!(xmlElement == null)) {
+            InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+            fillInelasticLaw(ns, xmlElement, mat, dl);
+            ((SimoJuMicropolarMaterial) mat).setDamageLaw(dl);
+          }
+          // Read "<JuDamageLaw ...>" used in materials DamageLaw
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "JuDamageLaw"));
+          if (!(xmlElement == null)) {
+            InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+            fillInelasticLaw(ns, xmlElement, mat, dl);
+            ((JuMaterial) mat).setDamageLaw(dl);
+          }
+          // Read "<JuMicropolarDamageLaw ...>" used in materials DamageLaw
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "JuMicropolarDamageLaw"));
+          if (!(xmlElement == null)) {
+            InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+            fillInelasticLaw(ns, xmlElement, mat, dl);
+            ((JuMicropolarMaterial) mat).setDamageLaw(dl);
+          }
+          // Read "<MazarsDamageLaw ...>" used in materials DamageLaw
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "MazarsDamageLaw"));
+          if (!(xmlElement == null)) {
+            InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+            fillInelasticLaw(ns, xmlElement, mat, dl);
+            ((MazarsMaterial) mat).setDamageLaw(dl);
+          }
+          // Read "<MazarsMicropolarDamageLaw ...>" used in materials DamageLaw
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "MazarsMicropolarDamageLaw"));
+          if (!(xmlElement == null)) {
+            InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+            fillInelasticLaw(ns, xmlElement, mat, dl);
+            ((MazarsMicropolarMaterial) mat).setDamageLaw(dl);
+          }
+          // Read "<MazarsLemaitreDamageLaw ...>" used in materials DamageLaw
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "MazarsLemaitreDamageLaw"));
+          if (!(xmlElement == null)) {
+            InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+            fillInelasticLaw(ns, xmlElement, mat, dl);
+            ((MazarsLemaitreMaterial) mat).setDamageLaw(dl);
+          }
+          // Read "<MazarsLemaitreMicropolarDamageLaw ...>" used in
+          // micro-polar materials DamageLaw
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "MazarsLemaitreMicropolarDamageLaw"));
+          if (!(xmlElement == null)) {
+            InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+            fillInelasticLaw(ns, xmlElement, mat, dl);
+            ((MazarsLemaitreMicropolarMaterial) mat).setDamageLaw(dl);
+          }
+          // Read "<DeVreeDamageLaw ...>" used in materials DamageLaw
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "DeVreeDamageLaw"));
+          if (!(xmlElement == null)) {
+            InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+            fillInelasticLaw(ns, xmlElement, mat, dl);
+            ((DeVreeMaterial) mat).setDamageLaw(dl);
+          }
+          // Read "<DeVreeMicropolarDamageLaw ...>" used in materials
+          // DamageLaw
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "DeVreeMicropolarDamageLaw"));
+          if (!(xmlElement == null)) {
+            InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+            fillInelasticLaw(ns, xmlElement, mat, dl);
+            ((DeVreeMicropolarMaterial) mat).setDamageLaw(dl);
+          }
+          // Read "<LemaitreChabocheDamageLaw ...>" used in materials
+          // DamageLaw
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LemaitreChabocheDamageLaw"));
+          if (!(xmlElement == null)) {
+            InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+            fillInelasticLaw(ns, xmlElement, mat, dl);
+            ((LemaitreChabocheMaterial) mat).setDamageLaw(dl);
+          }
+          // Read "<LemaitreChabocheMicropolarDamageLaw ...>" used in
+          // materials DamageLaw
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LemaitreChabocheMicropolarDamageLaw"));
+          if (!(xmlElement == null)) {
+            InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+            fillInelasticLaw(ns, xmlElement, mat, dl);
+            ((LemaitreChabocheMicropolarMaterial) mat).setDamageLaw(dl);
+          }
+          // Read
+          // "<GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsDamageLaw
+          // ...>" used in materials
+          // GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsDamageLaw"));
+          if (!(xmlElement == null)) {
+            InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+            fillInelasticLaw(ns, xmlElement, mat, dl);
+            ((GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial) mat).setDamageLaw(dl);
+          }
+          // Read "<VolumetricTensionEvolution ...>" used in materials
+          // DamageLaw
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "VolumetricTensionEvolution"));
+          if (!(xmlElement == null)) {
+            InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+            fillInelasticLaw(ns, xmlElement, mat, dl);
+            ((VolumetricMaterial) mat).setVolumetricTensionLaw(dl);
+          }
+          // Read "<VolumetricCompressionEvolution ...>" used in materials
+          // DamageLaw
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "VolumetricCompressionEvolution"));
+          if (!(xmlElement == null)) {
+            InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+            fillInelasticLaw(ns, xmlElement, mat, dl);
+            ((VolumetricMaterial) mat).setVolumetricCompressionLaw(dl);
+          }
+          // Read "<DeviatoricEvolution ...>" used in materials DamageLaw
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "DeviatoricEvolution"));
+          if (!(xmlElement == null)) {
+            InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+            fillInelasticLaw(ns, xmlElement, mat, dl);
+            ((VolumetricDeviatoricMaterial) mat).setDeviatoricLaw(dl);
+          }
+          // Read "<BondLaw ...>" used in materials
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BondLawX"));
+          if (!(xmlElement == null)) {
+            BondLaw bl = this.getBondLaw(ns, xmlElement);
+            fillBondLaw(ns, xmlElement, mat, bl);
+            ((BondMaterial) mat).setLawX(bl);
+          }
+          // Read "<BondLaw ...>" used in materials
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BondLawY"));
+          if (!(xmlElement == null)) {
+            BondLaw bl = this.getBondLaw(ns, xmlElement);
+            fillBondLaw(ns, xmlElement, mat, bl);
+            ((BondMaterial) mat).setLawY(bl);
+          }
+          // Read "<BondLaw ...>" used in materials
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BondLawZ"));
+          if (!(xmlElement == null)) {
+            BondLaw bl = this.getBondLaw(ns, xmlElement);
+            fillBondLaw(ns, xmlElement, mat, bl);
+            ((BondMaterial) mat).setLawZ(bl);
+          }
+
+          // Read "<FractureEnergy ...>" used in materials
+          // ConcreteCohesiveCrack
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "FractureEnergy"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY, Double.parseDouble(text));
+          }
+          // Read "<TensileStrength ...>" used in materials
+          // ConcreteCohesiveCrack
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "TensileStrength"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH, Double.parseDouble(text));
+          }
+          // Read "<InitialCrackShearStiffness ...>" used in materials
+          // ConcreteCohesiveCrack
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "InitialCrackShearStiffness"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS, Double.parseDouble(text));
+          }
+          // Read "<Conductivity ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Conductivity"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(ThermalIsotropicMaterial.CONDUCTIVITY, Double.parseDouble(text));
+          }
+          // Read "<SpecificHeat ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "SpecificHeat"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(ThermalIsotropicMaterial.SPECIFC_HEAT, Double.parseDouble(text));
+          }
+          // Read "<Emissivity ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Emissivity"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            mat.setMaterialValues(ThermalIsotropicMaterial.EMISSIVITY, Double.parseDouble(text));
+          }
+
+          // Read "<MomentCurvatureList ...>"
+          xmlElement = materialNode.getFirstChildWithName(new QName(ns, "MomentCurvatureList"));
+          if (!(xmlElement == null)) {
+            Iterator<Node> mcListIter = xmlElement.getChildElements();
+            while (mcListIter.hasNext()) {
+              OMElement isNode = (OMElement) mcListIter.next();
+              if (!(isNode == null) && (isNode.getLocalName().trim().equals("MomentCurvatureLaw"))) {
+                MomentCurvatureLaw mc = this.getMomentCurvatureLaw(ns, isNode);
+
+                fillMomentCurvatureLaw(ns, isNode, mat, mc);
+
+                if (isNode.getAttributeValue(new QName(null, "direction")).trim().equals("EA")) {
+                  ((MomentCurvatureMaterial) mat).setLawEa(mc);
+                }
+                if (isNode.getAttributeValue(new QName(null, "direction")).trim().equals("EIz")) {
+                  ((MomentCurvatureMaterial) mat).setLawEIz(mc);
+                }
+                if (isNode.getAttributeValue(new QName(null, "direction")).trim().equals("EIy")) {
+                  ((MomentCurvatureMaterial) mat).setLawEIy(mc);
+                }
+                if (isNode.getAttributeValue(new QName(null, "direction")).trim().equals("GJ")) {
+                  ((MomentCurvatureMaterial) mat).setLawGj(mc);
+                }
+                if (isNode.getAttributeValue(new QName(null, "direction")).trim().equals("GAy")) {
+                  ((MomentCurvatureMaterial) mat).setLawGAy(mc);
+                }
+                if (isNode.getAttributeValue(new QName(null, "direction")).trim().equals("GAz")) {
+                  ((MomentCurvatureMaterial) mat).setLawGAz(mc);
+                }
+              }
+            }
+          }
+
+          this.dataModel.getPhysicalModel().addMaterial(mat);
+        } // end of read each Material
+      } // end of while (materialListIter.hasNext())
+    } else {
+      System.out.println("Erro fill material");
+    } //end of MaterialListElement
+  }
+
+  /**
+   * This method fill the damage law of the material.
+   * @param xmlElement omeElement.
+   * @param ns The name of the Damage Law for one material.
+   * @return The damage law.
+   */
+  private InelasticLaw getInelasticLaw(String ns, OMElement xmlElement) {
+    InelasticLaw inelasticLaw = null;
+    if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawExponential")) {
+      inelasticLaw = new DamageLawExponential();
+    } else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawExponentialGeers")) {
+      inelasticLaw = new DamageLawExponentialGeers();
+    } else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawContinuumPolynomial")) {
+      inelasticLaw = new DamageLawContinuumPolynomial();
+    } else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawPolynomial")) {
+      inelasticLaw = new DamageLawPolynomial();
+    } else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawLinearGeneral")) {
+      inelasticLaw = new DamageLawLinearGeneral();
+    } else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawLinear")) {
+      inelasticLaw = new DamageLawLinear();
+    } else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawBiLinear")) {
+      inelasticLaw = new DamageLawBiLinear();
+    } else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawPotential")) {
+      inelasticLaw = new DamageLawPotential();
+    } else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("HardeningLawLinear")) {
+      inelasticLaw = new HardeningLawLinear();
+    } else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("HardeningLawExponential")) {
+      inelasticLaw = new HardeningLawExponential();
+    } else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("HardeningLawSouza")) {
+      inelasticLaw = new HardeningLawSouza();
+    } else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("HardeningLawExponentialGeneral")) {
+      inelasticLaw = new HardeningLawPotential();
+    } else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawPotentialSimplified")) {
+      inelasticLaw = new DamageLawPotentialSimplified();
+    } else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawExponentialJirasek")) {
+      inelasticLaw = new DamageLawExponentialJirasek();
+    } else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawLinearJirasek")) {
+      inelasticLaw = new DamageLawLinearJirasek();
+    }
+
+    return inelasticLaw;
+  }
+
+  /**
+   * This method fill the variables of damage law.
+   * @param ns The name of the Damage Law for one material.
+   * @param xmlElement omeElemet
+   * @param mat The material.
+   * @param inl The damage law.
+   */
+  private void fillInelasticLaw(String ns, OMElement xmlElement, Material mat, InelasticLaw inl) {
+    // Exponential variables to fill
+    OMElement inlXmlElement;
+    if (xmlElement.getFirstChildWithName(new QName(ns, "DamageLawVariables")) != null) {
+      inlXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "DamageLawVariables"));
+    } else if (xmlElement.getFirstChildWithName(new QName(ns, "HardeningVariables")) != null) {
+      inlXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "HardeningVariables"));
+      OMElement internalXmlElement;
+      String text;
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "HardeningModulus"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        mat.setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "KinematicModulus"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        mat.setMaterialValues(ElastoPlasticMaterial.KINEMATIC_HARDENING_MODULUS, Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "Yielding"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        mat.setMaterialValues(ElastoPlasticMaterial.YIELDING, Double.parseDouble(text));
+        double k0 = mat.getMaterialValues(ElastoPlasticMaterial.YIELDING) / mat.getMaterialValues(Material.ELASTICITY);
+        inl.setKappa0(k0);
+      }
+    } else {
+      inlXmlElement = null;
+    }
+
+    OMElement internalXmlElement;
+    String text;
+    if (inl instanceof DamageLawExponential) {
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "ALPHA"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DamageLawExponential) inl).setAlpha(Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "BETHA"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DamageLawExponential) inl).setBetha(Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "KAPPA"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        double kappa0 = Double.parseDouble(text);
+        ((DamageLawExponential) inl).setKappa(kappa0);
+        inl.setKappa0(kappa0);
+      }
+    }
+    if (inl instanceof DamageLawExponentialGeers) {
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "n"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DamageLawExponentialGeers) inl).setN(Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "n1"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DamageLawExponentialGeers) inl).setN1(Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "n2"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DamageLawExponentialGeers) inl).setN2(Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "cg"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DamageLawExponentialGeers) inl).setCg(Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "k0"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        double kappa0 = Double.parseDouble(text);
+        ((DamageLawExponentialGeers) inl).setK0(kappa0);
+        inl.setKappa0(kappa0);
+      }
+    } else if (inl instanceof DamageLawContinuumPolynomial) {
+      // Polynomial variables to fill
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "TLim"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DamageLawContinuumPolynomial) inl).setTLim(Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "DLim"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        double dlim = Double.parseDouble(text);
+        ((DamageLawContinuumPolynomial) inl).setDLim(dlim);
+        inl.setKappa0(dlim);
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "Eeq"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DamageLawContinuumPolynomial) inl).setEeq(Double.parseDouble(text));
+      }
+    } else if (inl instanceof DamageLawPolynomial) {
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "ALPHA"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DamageLawPolynomial) inl).setAlpha(Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "BETHA"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DamageLawPolynomial) inl).setBetha(Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "KAPPA"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        double kappa0 = Double.parseDouble(text);
+        ((DamageLawPolynomial) inl).setKappa(kappa0);
+        inl.setKappa0(kappa0);
+      }
+    } else if (inl instanceof DamageLawLinearGeneral) {
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "Kdl0"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        double dlim = Double.parseDouble(text);
+        ((DamageLawLinearGeneral) inl).setK0(dlim);
+        inl.setKappa0(dlim);
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "H"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        double dlim = Double.parseDouble(text);
+        ((DamageLawLinearGeneral) inl).setInelasticModulus(dlim);
+      }
+      ((DamageLawLinearGeneral) inl).setElasticModulus(mat.getMaterialValues(Material.ELASTICITY));
+    } else if (inl instanceof DamageLawLinear) {
+      // Linear variables to fill
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "KdlF"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DamageLawLinear) inl).setKf(Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "Kdl0"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        double dlim = Double.parseDouble(text);
+        ((DamageLawLinear) inl).setK0(dlim);
+        inl.setKappa0(dlim);
+      }
+    } else if (inl instanceof DamageLawBiLinear) {
+      // Linear variables to fill
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "Kdbl0"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        double dlim = Double.parseDouble(text);
+        ((DamageLawBiLinear) inl).setK0(dlim);
+        inl.setKappa0(dlim);
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "KdblCR"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DamageLawBiLinear) inl).setKcr(Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "KdblU"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DamageLawBiLinear) inl).setKu(Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "Fdbl0"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        double f0 = Double.parseDouble(text);
+        ((DamageLawBiLinear) inl).setF0(f0);
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "FdblCR"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        double fcr = Double.parseDouble(text);
+        ((DamageLawBiLinear) inl).setFcr(fcr);
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "FdblU"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        double fu = Double.parseDouble(text);
+        ((DamageLawBiLinear) inl).setFu(fu);
+      }
+    } else if (inl instanceof DamageLawPotential) {
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "k0"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        double dlim = Double.parseDouble(text);
+        ((DamageLawPotential) inl).setK0(dlim);
+        inl.setKappa0(dlim);
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "kf"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DamageLawPotential) inl).setKf(Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "a"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DamageLawPotential) inl).setA(Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "b"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DamageLawPotential) inl).setB(Double.parseDouble(text));
+      }
+    } else if (inl instanceof DamageLawPotentialSimplified) {
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "k0"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        double dlim = Double.parseDouble(text);
+        ((DamageLawPotentialSimplified) inl).setK0(dlim);
+        inl.setKappa0(dlim);
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "kf"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DamageLawPotentialSimplified) inl).setKf(Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "a"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DamageLawPotentialSimplified) inl).setA(Double.parseDouble(text));
+      }
+    } else if (inl instanceof DamageLawExponentialJirasek || inl instanceof DamageLawLinearJirasek) {
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "KAPPA_0"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        double kappa0 = Double.parseDouble(text);
+        ((DamageLawExponentialJirasek) inl).setKappa(kappa0);
+        inl.setKappa0(kappa0);
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "KAPPA_F"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        double kappaF = Double.parseDouble(text);
+        ((DamageLawExponentialJirasek) inl).setKappaF(kappaF);
+      }
+    } else if (inl instanceof HardeningLawLinear) {
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "HardeningModulus"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((HardeningLawLinear) inl).setInelaticModulus(Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "Yielding"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        double yielding = (Double.parseDouble(text));
+        double elasticity = mat.getMaterialValues(Material.ELASTICITY);
+        mat.setMaterialValues(ElastoPlasticMaterial.YIELDING, yielding);
+        double k0 = yielding / elasticity;
+        ((HardeningLawLinear) inl).setKappa0(k0);
+      }
+    }
+    if (inl instanceof HardeningLawExponential) {
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "ALPHA"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((HardeningLawExponential) inl).setAlpha(Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "BETHA"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((HardeningLawExponential) inl).setBetha(Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "KAPPA"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        double kappa0 = Double.parseDouble(text);
+        ((HardeningLawExponential) inl).setKappa(kappa0);
+      }
+    }
+    if (inl instanceof HardeningLawPotential) {
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "a"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((HardeningLawPotential) inl).setA(Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "b"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((HardeningLawPotential) inl).setB(Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "n"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((HardeningLawPotential) inl).setN(Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "k0"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((HardeningLawPotential) inl).setK0(Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "Yielding"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        double fy = Double.parseDouble(text);
+        ((HardeningLawPotential) inl).setFy(fy);
+      }
+    }
+    if (inl instanceof HardeningLawSouza) {
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "a"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((HardeningLawSouza) inl).setA(Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "b"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((HardeningLawSouza) inl).setB(Double.parseDouble(text));
+      }
+      internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "Yielding"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        double fy = Double.parseDouble(text);
+        ((HardeningLawSouza) inl).setFy(fy);
+      }
+    }
+
+    internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "DamageThreshold"));
+    if (!(internalXmlElement == null)) {
+      text = internalXmlElement.getText().trim();
+      inl.setDamageThreshold(Double.parseDouble(text));
+    }
+  }
+
+  /**
+   * @param ns name space.
+   * @param xmlElement omeElement.
+   * @return damage law.
+   */
+  private BondLaw getBondLaw(String ns, OMElement xmlElement) {
+    BondLaw bl = null;
+    if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("EligehausenBondLaw")) {
+      bl = new EligehausenBondLaw();
+    }
+    if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("HawkinsBondLaw")) {
+      bl = new HawkinsBondLaw();
+    }
+    if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("LinearBondLaw")) {
+      bl = new LinearBondLaw();
+    }
+    if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DoerrBondLaw")) {
+      bl = new DoerrBondLaw();
+    }
+    if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("CohesiveLawHillerborgES")) {
+      bl = new CohesiveLawHillerborgEs();
+    }
+    if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("CohesiveLawHillerborgLS")) {
+      bl = new CohesiveLawHillerborgLs();
+    }
+    if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("CohesiveLawXu")) {
+      bl = new CohesiveLawXu();
+    }
+    return bl;
+  }
+
+  /**
+   * @param ns name space.
+   * @param xmlElement omeElemet
+   * @param mat material.
+   * @param bl damage law.
+   */
+  private void fillBondLaw(String ns, OMElement xmlElement, Material mat, BondLaw bl) {
+    // Exponential variables to fill
+    OMElement dmlXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "BondLawVariables"));
+
+    OMElement internalXmlElement;
+    String text;
+    if (bl instanceof EligehausenBondLaw) {
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "s1"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((EligehausenBondLaw) bl).setS1(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "s2"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((EligehausenBondLaw) bl).setS2(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "s3"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((EligehausenBondLaw) bl).setS3(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "TauMax"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((EligehausenBondLaw) bl).setTmax(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "TauF"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((EligehausenBondLaw) bl).setTf(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "BOND_ALPHA"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((EligehausenBondLaw) bl).setAlpha(Double.parseDouble(text));
+      }
+    }
+    if (bl instanceof HawkinsBondLaw) {
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "s1"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((HawkinsBondLaw) bl).setS1(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "s2"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((HawkinsBondLaw) bl).setS2(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "s3"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((HawkinsBondLaw) bl).setS3(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "TauMax"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((HawkinsBondLaw) bl).setTmax(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "TauF"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((HawkinsBondLaw) bl).setTf(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "Tau1"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((HawkinsBondLaw) bl).setT1(Double.parseDouble(text));
+      }
+    }
+    if (bl instanceof LinearBondLaw) {
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "E"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((LinearBondLaw) bl).setE(Double.parseDouble(text));
+      }
+    }
+    if (bl instanceof DoerrBondLaw) {
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "BOND_ALPHA1"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DoerrBondLaw) bl).setAlpha1(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "BOND_ALPHA2"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DoerrBondLaw) bl).setAlpha2(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "BOND_ALPHA3"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DoerrBondLaw) bl).setAlpha3(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "BOND_ALPHA4"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DoerrBondLaw) bl).setAlpha4(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "fct"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DoerrBondLaw) bl).setFct(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "sf"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((DoerrBondLaw) bl).setSf(Double.parseDouble(text));
+      }
+    }
+
+    if (bl instanceof CohesiveLawXu) {
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "d"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((CohesiveLawXu) bl).setD(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "ft"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((CohesiveLawXu) bl).setFt(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "gf"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((CohesiveLawXu) bl).setGf(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "fck"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((CohesiveLawXu) bl).setFck(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "we"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((CohesiveLawXu) bl).setWe(Double.parseDouble(text));
+      }
+    }
+
+    if (bl instanceof CohesiveLawHillerborgLs) {
+
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "ft"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((CohesiveLawHillerborgLs) bl).setFt(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "we"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((CohesiveLawHillerborgLs) bl).setWe(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "wc"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((CohesiveLawHillerborgLs) bl).setWc(Double.parseDouble(text));
+      }
+    }
+
+    if (bl instanceof CohesiveLawHillerborgEs) {
+
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "ft"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((CohesiveLawHillerborgEs) bl).setFt(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "we"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((CohesiveLawHillerborgEs) bl).setWe(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "wc"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((CohesiveLawHillerborgEs) bl).setWc(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "gf"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((CohesiveLawHillerborgEs) bl).setGf(Double.parseDouble(text));
+      }
+
+    }
+  }
+
+  /**
+   * This method fill the damage law of the material.
+   * @param xmlElement omeElement.
+   * @param ns The name of the Damage Law for one material.
+   * @return The damage law.
+   */
+  private MomentCurvatureLaw getMomentCurvatureLaw(String ns, OMElement xmlElement) {
+    MomentCurvatureLaw momentCurvatureLaw = null;
+
+    if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("EA")) {
+      if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureAxialLaw")) {
+        momentCurvatureLaw = new MomentCurvatureBransonLaw();
+      }
+      if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureTable")) {
+        momentCurvatureLaw = new MomentCurvatureTable();
+      }
+    }
+    if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("EIz")) {
+      if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureBransonLaw")) {
+        momentCurvatureLaw = new MomentCurvatureBransonLaw();
+      }
+      if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureGhaliFavreLaw")) {
+        momentCurvatureLaw = new MomentCurvatureGhaliFavreLaw();
+      }
+      if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureTable")) {
+        momentCurvatureLaw = new MomentCurvatureTable();
+      }
+    }
+    if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("EIy")) {
+      if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureBransonLaw")) {
+        momentCurvatureLaw = new MomentCurvatureBransonLaw();
+      }
+      if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureGhaliFavreLaw")) {
+        momentCurvatureLaw = new MomentCurvatureGhaliFavreLaw();
+      }
+      if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureTable")) {
+        momentCurvatureLaw = new MomentCurvatureTable();
+      }
+    }
+
+    if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("GJ")) {
+      if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureTorcionalLaw")) {
+        momentCurvatureLaw = new MomentCurvatureTorcionalLaw();
+      }
+      if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureTable")) {
+        momentCurvatureLaw = new MomentCurvatureTable();
+      }
+    }
+
+    if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("GAy")) {
+      if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureShearLaw")) {
+        momentCurvatureLaw = new MomentCurvatureBransonLaw();
+      }
+      if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureTable")) {
+        momentCurvatureLaw = new MomentCurvatureTable();
+      }
+    }
+    if (xmlElement.getAttributeValue(new QName(null, "direction")).trim().equals("GAz")) {
+      if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureShearLaw")) {
+        //TODO
+      }
+      if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MomentCurvatureTable")) {
+        momentCurvatureLaw = new MomentCurvatureTable();
+      }
+    }
+
+    return momentCurvatureLaw;
+  }
+
+  /**
+   * @param ns name space.
+   * @param xmlElement omeElemet
+   * @param mat material.
+   * @param mc MomentCurvature law.
+   */
+  private void fillMomentCurvatureLaw(String ns, OMElement xmlElement, Material mat, MomentCurvatureLaw mc) {
+    // Exponential variables to fill
+    OMElement dmlXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "MomentCurvatureVariables"));
+
+    OMElement internalXmlElement;
+    String text;
+    if (mc instanceof MomentCurvatureBransonLaw) {
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "mr"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((MomentCurvatureBransonLaw) mc).setMr(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "my"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((MomentCurvatureBransonLaw) mc).setMy(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "mu"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((MomentCurvatureBransonLaw) mc).setMu(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "cr"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((MomentCurvatureBransonLaw) mc).setCr(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "cy"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((MomentCurvatureBransonLaw) mc).setCy(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "cu"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((MomentCurvatureBransonLaw) mc).setCu(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "mrn"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((MomentCurvatureBransonLaw) mc).setMrn(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "myn"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((MomentCurvatureBransonLaw) mc).setMyn(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "mun"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((MomentCurvatureBransonLaw) mc).setMun(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "crn"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((MomentCurvatureBransonLaw) mc).setCrn(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "cyn"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((MomentCurvatureBransonLaw) mc).setCyn(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "cun"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((MomentCurvatureBransonLaw) mc).setCun(Double.parseDouble(text));
+      }
+
+    }
+
+    if (mc instanceof MomentCurvatureTorcionalLaw) {
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "mtr"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((MomentCurvatureTorcionalLaw) mc).setMtr(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "mtcr"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((MomentCurvatureTorcionalLaw) mc).setMtcr(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "rtr"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((MomentCurvatureTorcionalLaw) mc).setRtr(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "rtcr"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((MomentCurvatureTorcionalLaw) mc).setRtcr(Double.parseDouble(text));
+      }
+    }
+
+    if (mc instanceof MomentCurvatureGhaliFavreLaw) {
+
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "mr"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((MomentCurvatureGhaliFavreLaw) mc).setMr(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "my"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((MomentCurvatureGhaliFavreLaw) mc).setMy(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "mu"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((MomentCurvatureGhaliFavreLaw) mc).setMu(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "cr"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((MomentCurvatureGhaliFavreLaw) mc).setCr(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "cy"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((MomentCurvatureGhaliFavreLaw) mc).setCy(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "cu"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((MomentCurvatureGhaliFavreLaw) mc).setCu(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "i2r"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((MomentCurvatureGhaliFavreLaw) mc).setI2r(Double.parseDouble(text));
+      }
+      internalXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "bb"));
+      if (!(internalXmlElement == null)) {
+        text = internalXmlElement.getText().trim();
+        ((MomentCurvatureGhaliFavreLaw) mc).setBb(Double.parseDouble(text));
+      }
+
+    }
+
+    if (mc instanceof MomentCurvatureAxialLaw) {
+      //TODO
+    }
+
+    if (mc instanceof MomentCurvatureTable) {
+      OMElement pMcPointsListXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "PositiveMCPointsList"));
+      if (!(pMcPointsListXmlElement == null)) {
+        @SuppressWarnings("unchecked")
+        Iterator<Node> pointsListIter = pMcPointsListXmlElement.getChildElements();
+        while (pointsListIter.hasNext()) {
+          OMElement mcPointXmlElement = (OMElement) pointsListIter.next();
+          if (!(mcPointXmlElement == null) && (mcPointXmlElement.getLocalName().trim().equals("MCPoint"))) {
+            text = mcPointXmlElement.getText().trim();
+            IPoint3d mcPoint = new IPoint3d();
+            StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+            mcPoint.setX(Double.parseDouble(stk.nextToken()));
+            mcPoint.setY(Double.parseDouble(stk.nextToken()));
+            if (stk.hasMoreTokens()) {
+              mcPoint.setZ(Double.parseDouble(stk.nextToken()));
+            }
+            ((MomentCurvatureTable) mc).getMcPositivePointsList().add(mcPoint);
+          }
+        }
+      }
+
+      OMElement nMcPointsListXmlElement = dmlXmlElement.getFirstChildWithName(new QName(ns, "NegativeMCPointsList"));
+      if (!(nMcPointsListXmlElement == null)) {
+        @SuppressWarnings("unchecked")
+        Iterator<Node> pointsListIter = nMcPointsListXmlElement.getChildElements();
+        while (pointsListIter.hasNext()) {
+          OMElement mcPointXmlElement = (OMElement) pointsListIter.next();
+          if (!(mcPointXmlElement == null) && (mcPointXmlElement.getLocalName().trim().equals("MCPoint"))) {
+            text = mcPointXmlElement.getText().trim();
+            IPoint3d mcPoint = new IPoint3d();
+            StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+            mcPoint.setX(Double.parseDouble(stk.nextToken()));
+            mcPoint.setY(Double.parseDouble(stk.nextToken()));
+            if (stk.hasMoreTokens()) {
+              mcPoint.setZ(Double.parseDouble(stk.nextToken()));
+            }
+            ((MomentCurvatureTable) mc).getMcNegativePointsList().add(mcPoint);
+          }
+        }
+      }
+    }
+  }
+
+  /**
+   * Fill the degenerations list.
+   * @param omElement
+   * @param ns
+   * @throws Exception 
+   */
+  @SuppressWarnings("unchecked")
+  public void fillDegenerationsFromFile(OMElement omElement, String ns) throws Exception {
+
+    Degeneration dg;
+
+    OMElement xmlElement;
+    
+    String text;
+
+    // ***TAGS FOR DEGENERATION DATA INPUT***
+    // Read "<DegenerationList ...>"
+    OMElement degenerationListElement = omElement.getFirstChildWithName(new QName(ns, "DegenerationList"));
+    if (!(degenerationListElement == null)) {
+      Iterator<OMElement> degenerationListIter = degenerationListElement.getChildElements();
+      while (degenerationListIter.hasNext()) {
+        OMElement degenerationNode = degenerationListIter.next();
+        // read each Degeneration
+        if (!(degenerationNode == null) && (degenerationNode.getLocalName().trim().equals("Degeneration"))) {
+          if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("PrescribedDegeneration")) {
+            PrescribedDegeneration pdg = new PrescribedDegeneration();
+            dg = pdg;
+          } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("NonLinearPrescribedDegeneration")) {
+            NonLinearPrescribedDegeneration pdg = new NonLinearPrescribedDegeneration();
+            dg = pdg;
+          } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("UnifiedMicroplaneDegeneration")) {
+            UnifiedMicroplaneDegeneration unifMicDg = new UnifiedMicroplaneDegeneration();
+            dg = unifMicDg;
+          } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationOzbolt")) {
+            MicroplaneDegenerationOzbolt mdg = new MicroplaneDegenerationOzbolt();
+            dg = mdg;
+          } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationLeukartVree")) {
+            MicroplaneDegenerationLeukart mdg = new MicroplaneDegenerationLeukartVree();
+            dg = mdg;
+          } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationLeukartSimo")) {
+            MicroplaneDegenerationLeukart mdg = new MicroplaneDegenerationLeukartSimo();
+            dg = mdg;
+          } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationMicrostretchVree")) {
+            MicroplaneDegenerationMicrostretch mdg = new MicroplaneDegenerationMicrostretchVree();
+            dg = mdg;
+          } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationMicrostretchSimo")) {
+            MicroplaneDegenerationMicrostretch mdg = new MicroplaneDegenerationMicrostretchSimo();
+            dg = mdg;
+          } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationMicropolarVree")) {
+            MicroplaneDegenerationMicropolar mdg = new MicroplaneDegenerationMicropolarVree();
+            dg = mdg;
+          } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationMicropolarSimo")) {
+            MicroplaneDegenerationMicropolar mdg = new MicroplaneDegenerationMicropolarSimo();
+            dg = mdg;
+          } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("CrossSection")) {
+            CrossSection csdg = new CrossSection();
+            dg = csdg;
+          } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("Thickness")) {
+            Thickness csdg = new Thickness();
+            dg = csdg;
+          } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("PlaneShellThickness")) {
+            PlaneShellThickness csdg = new PlaneShellThickness();
+            dg = csdg;
+          } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMPrescribedDegeneration")) {
+            PrescribedDegeneration xFemPdg = new XfemPrescribedDegeneration();
+            dg = xFemPdg;
+          } else {
+            throw new Exception("Invalid Degeneration Class");
+          }
+          dg.setOriginalLabel(degenerationNode.getAttributeValue(new QName(null, "label")).trim());
+          dg.setLabel(degenerationNode.getAttributeValue(new QName(null, "label")).trim());
+
+          // Read "<Area ...>"
+          xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Area"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            if (dg instanceof PrescribedDegeneration) {
+              ((PrescribedDegeneration) dg).setArea(Double.parseDouble(text));
+            } else if (dg instanceof XfemPrescribedDegeneration) {
+              ((XfemPrescribedDegeneration) dg).setArea(Double.parseDouble(text));
+            }
+          } // end of Read "<Area ...>"
+
+          // Read "<Ix ...>"
+          xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Ix"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            if (dg instanceof PrescribedDegeneration) {
+              ((PrescribedDegeneration) dg).setIx(Double.parseDouble(text));
+            } else if (dg instanceof XfemPrescribedDegeneration) {
+              ((XfemPrescribedDegeneration) dg).setIx(Double.parseDouble(text));
+            }
+          } // end of Read "<Ix ...>"
+
+          // Read "<Iy ...>"
+          xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Iy"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            if (dg instanceof PrescribedDegeneration) {
+              ((PrescribedDegeneration) dg).setIy(Double.parseDouble(text));
+            } else if (dg instanceof XfemPrescribedDegeneration) {
+              ((XfemPrescribedDegeneration) dg).setIy(Double.parseDouble(text));
+            }
+          } // end of Read "<Iy ...>"
+
+          // Read "<Iz ...>"
+          xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Iz"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            if (dg instanceof PrescribedDegeneration) {
+              ((PrescribedDegeneration) dg).setIz(Double.parseDouble(text));
+            } else if (dg instanceof XfemPrescribedDegeneration) {
+              ((XfemPrescribedDegeneration) dg).setIz(Double.parseDouble(text));
+            }
+          } // end of Read "<Iz ...>"
+
+          // Read "<Height ...>"
+          xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Height"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            if (dg instanceof PrescribedDegeneration) {
+              ((PrescribedDegeneration) dg).setHeight(Double.parseDouble(text));
+            } else if (dg instanceof XfemPrescribedDegeneration) {
+              ((XfemPrescribedDegeneration) dg).setHeight(Double.parseDouble(text));
+            }
+          } // end of Read "<Height ...>"
+
+          // Read "<Thickness ...>"
+          xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Thickness"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            if (dg instanceof PrescribedDegeneration) {
+              ((PrescribedDegeneration) dg).setThickness(Double.parseDouble(text));
+            } else if (dg instanceof XfemPrescribedDegeneration) {
+              ((XfemPrescribedDegeneration) dg).setThickness(Double.parseDouble(text));
+            }
+          } // end of Read "<Thickness ...>"
+
+          // Read "<CSMaterial ...>"
+          xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "CSMaterial"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            if (dg instanceof PrescribedDegeneration) {
+              ((PrescribedDegeneration) dg).setMaterial(this.dataModel.getPhysicalModel().getMaterial(text));
+            } else if (dg instanceof NonLinearPrescribedDegeneration) {
+              ((NonLinearPrescribedDegeneration) dg).setMaterial(this.dataModel.getPhysicalModel().getMaterial(text));
+            } else if (dg instanceof XfemPrescribedDegeneration) {
+              ((XfemPrescribedDegeneration) dg).setMaterial(this.dataModel.getPhysicalModel().getMaterial(text));
+            }
+          } // end of Read "<CSMaterial ...>"
+
+          // Read "<FormFactorY ...>"
+          xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "FormFactorY"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            if (dg instanceof PrescribedDegeneration) {
+              ((PrescribedDegeneration) dg).setFormFactorY(Double.parseDouble(text));
+            } else if (dg instanceof XfemPrescribedDegeneration) {
+              ((XfemPrescribedDegeneration) dg).setFormFactorY(Double.parseDouble(text));
+            }
+          } // end of Read "<FormFactorY ...>"
+
+          // Read "<FormFactorZ ...>"
+          xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "FormFactorZ"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            if (dg instanceof PrescribedDegeneration) {
+              ((PrescribedDegeneration) dg).setFormFactorZ(Double.parseDouble(text));
+            } else if (dg instanceof XfemPrescribedDegeneration) {
+              ((XfemPrescribedDegeneration) dg).setFormFactorZ(Double.parseDouble(text));
+            }
+          } // end of Read "<FormFactorZ ...>"
+
+          // Read "<Position ...>"
+          xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Position"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            if (dg instanceof XfemPrescribedDegeneration) {
+              ((XfemPrescribedDegeneration) dg).setPosition(Integer.parseInt(text));
+            }
+          } // end of Read "<Position ...>"
+
+          // Read "<numMaxMicroplanes ...>"
+          xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "numMaxMicroplanes"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            if (dg instanceof MicroplaneDegenerationOzbolt) {
+              ((MicroplaneDegenerationOzbolt) dg).setNumMaxMicroplanes(Integer.parseInt(text));
+            }
+            if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
+              ((MicroplaneDegenerationLeukart) dg).setNumMaxMicroplanes(Integer.parseInt(text));
+            }
+            if (dg instanceof MicroplaneDegenerationMicrostretchVree || dg instanceof MicroplaneDegenerationMicrostretchSimo) {
+              ((MicroplaneDegenerationMicrostretch) dg).setNumMaxMicroplanes(Integer.parseInt(text));
+            }
+            if (dg instanceof MicroplaneDegenerationMicropolarVree || dg instanceof MicroplaneDegenerationMicropolarSimo) {
+              ((MicroplaneDegenerationMicropolar) dg).setNumMaxMicroplanes(Integer.parseInt(text));
+            }
+          } // end of Read "<numMaxMicroplanes ...>"
+
+          // Read "<symmetric ...>"
+          xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "symmetric"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            if (Boolean.parseBoolean(text)) {
+              if (dg instanceof MicroplaneDegenerationOzbolt) {
+                ((MicroplaneDegenerationOzbolt) dg).setSymmetric(true);
+              }
+              if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
+                ((MicroplaneDegenerationLeukart) dg).setSymmetric(true);
+              }
+              if (dg instanceof MicroplaneDegenerationMicrostretchVree || dg instanceof MicroplaneDegenerationMicrostretchSimo) {
+                ((MicroplaneDegenerationMicrostretch) dg).setSymmetric(true);
+              }
+              if (dg instanceof MicroplaneDegenerationMicropolarVree || dg instanceof MicroplaneDegenerationMicropolarSimo) {
+                ((MicroplaneDegenerationMicropolar) dg).setSymmetric(true);
+              }
+            }
+          } // end of Read "<symmetric ...>"
+
+          // Read "<radius ...>"
+          xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "radius"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            if (dg instanceof MicroplaneDegenerationOzbolt) {
+              ((MicroplaneDegenerationOzbolt) dg).setRadius(Double.parseDouble(text));
+            }
+            if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
+              ((MicroplaneDegenerationLeukart) dg).setRadius(Double.parseDouble(text));
+            }
+            if (dg instanceof MicroplaneDegenerationMicrostretchVree || dg instanceof MicroplaneDegenerationMicrostretchSimo) {
+              ((MicroplaneDegenerationMicrostretch) dg).setRadius(Double.parseDouble(text));
+            }
+            if (dg instanceof MicroplaneDegenerationMicropolarVree || dg instanceof MicroplaneDegenerationMicropolarSimo) {
+              ((MicroplaneDegenerationMicropolar) dg).setRadius(Double.parseDouble(text));
+            }
+          } // end of Read "<radius ...>"
+
+          // Read "<thickness ...>"
+          xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Thickness"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            if (dg instanceof MicroplaneDegenerationOzbolt) {
+              ((MicroplaneDegenerationOzbolt) dg).setThickness(Double.parseDouble(text));
+            }
+            if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
+              ((MicroplaneDegenerationLeukart) dg).setThickness(Double.parseDouble(text));
+            }
+            if (dg instanceof MicroplaneDegenerationMicrostretchVree || dg instanceof MicroplaneDegenerationMicrostretchSimo) {
+              ((MicroplaneDegenerationMicrostretch) dg).setThickness(Double.parseDouble(text));
+            }
+            if (dg instanceof MicroplaneDegenerationMicropolarVree || dg instanceof MicroplaneDegenerationMicropolarSimo) {
+              ((MicroplaneDegenerationMicropolar) dg).setThickness(Double.parseDouble(text));
+            }
+          } // end of Read "<thickness ...>"
+
+          this.dataModel.getPhysicalModel().addDegeneration(dg);
+        } // end of each Degeneration
+      } // end of while (DegenerationListIter.hasNext())
+    } else {
+      System.out.println("Error fill Degenerations List");
+    }
   }
 
   /**
@@ -1100,38 +3417,6 @@ public class DataModelPersistenceAsXml extends Persistence {
    */
   public void setDataManager(MeshfreeDataManager dataManager) {
     this.dataManager = dataManager;
-  }
-
-  /**
-   * Return the loadings list.
-   * @return the loadings list
-   */
-  public ArrayList<ValuesSet> getLoadingsList() {
-    return loadingsList;
-  }
-
-  /**
-   * Set the loadings list.
-   * @param loadingsList the loadings list to set
-   */
-  public void setLoadingsList(ArrayList<ValuesSet> loadingsList) {
-    this.loadingsList = loadingsList;
-  }
-
-  /**
-   * Return the restraints list.
-   * @return the restraints list
-   */
-  public ArrayList<ValuesSet> getRestraintsList() {
-    return restraintsList;
-  }
-
-  /**
-   * Set the restraints list.
-   * @param restraintsList the restraints list to set
-   */
-  public void setRestraintsList(ArrayList<ValuesSet> restraintsList) {
-    this.restraintsList = restraintsList;
   }
 
 }

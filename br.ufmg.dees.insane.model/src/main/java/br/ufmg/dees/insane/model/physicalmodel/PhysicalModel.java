@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.physicalmodel;
 
 import java.util.ArrayList;
+import java.util.ListIterator;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
@@ -209,6 +210,22 @@ public class PhysicalModel {
    */
   public ArrayList<Material> getMaterials() {
     return materials;
+  }
+  
+  /**
+   * Returns the material that correspond to the informed label.
+   * @param label a label
+   * @return the material corresponding to the informed label
+   */
+  public Material getMaterial(String label) {
+    ListIterator<Material> mats = this.getMaterials().listIterator();
+    while (mats.hasNext()) {
+      Material mat = mats.next();
+      if (mat.getLabel().equals(label)) {
+        return mat;
+      }
+    }
+    return null;
   }
   
   /**
