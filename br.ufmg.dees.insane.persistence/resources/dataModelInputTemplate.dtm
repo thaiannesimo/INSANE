@@ -18,15 +18,25 @@
     <ShapeFunctionsList>
     	<ShapeFunction type="PIM" label="sh1">
     		<BasisFunctions>polynomial</BasisFunctions>
-    		<SupportNodesSelectionScheme>T3</SupportNodesSelectionScheme>
     	</ShapeFunction>
     </ShapeFunctionsList>
+    
+    <SupportNodesSelection type="T3">
+    	<InfluenceDomainsList>
+    	<InfluenceDomainsList>
+    <SupportNodesSelection>
   	
   	<RestraintsTreatment impositionMethod=lagrange>
-  		<IntegrationOrder restraint="LR1" intOrd="5">
-  		<IntegrationOrder restraint="LR2" intOrd="5">
-  		<IntegrationOrder restraint="LR3" intOrd="5">
+  		<IntegrationOrder object="LR1" intOrd="5 0 0">
+  		<IntegrationOrder object="LR2" intOrd="5 0 0">
+  		<IntegrationOrder object="LR3" intOrd="5 0 0">
   	</RestraintsTreatment>
+  	
+  	<LoadingsTreatment>
+  		<IntegrationOrder object="LL1" intOrd="5 0 0">
+  		<IntegrationOrder object="LL2" intOrd="5 0 0">
+  		<IntegrationOrder object="LL3" intOrd="5 0 0">
+  	</LoadingsTreatment>
   	
   	<PropertiesAssociation>
   		<Face label="1">

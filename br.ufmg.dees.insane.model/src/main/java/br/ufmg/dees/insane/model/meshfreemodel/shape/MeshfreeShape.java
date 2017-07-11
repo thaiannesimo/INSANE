@@ -43,6 +43,11 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 public abstract class MeshfreeShape {
   
   /**
+   * The label of this shape function.
+   */
+  private String label;
+  
+  /**
    * The basis function associated to this meshfree shape function.
    */
   private BasisFunctions basisFunction;
@@ -75,6 +80,22 @@ public abstract class MeshfreeShape {
   public abstract IMatrix getShapeFunctionAndDerivative(IPoint3d point, ArrayList<MeshfreeNode> supportNodes);
   
   /**
+   * Return the label of this hape function.
+   * @return the label
+   */
+  public String getLabel() {
+    return label;
+  }
+
+  /**
+   * Set the label of this shape function.
+   * @param label the label to set
+   */
+  public void setLabel(String label) {
+    this.label = label;
+  }
+
+  /**
    * Returns the basis function associated to this shape function.
    * @return the basis function associated to this shape function
    */
@@ -96,10 +117,12 @@ public abstract class MeshfreeShape {
    * @return the subclass associated to the informed label
    */
   public static MeshfreeShape createInstance(String st) {
+    
     if (st.equals(PimShape.class.getSimpleName())) {
       return new PimShape();
     }
     return null;
+    
   }
 
 }

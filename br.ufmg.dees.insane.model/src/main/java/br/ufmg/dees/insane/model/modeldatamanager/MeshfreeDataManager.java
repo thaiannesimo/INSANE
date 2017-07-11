@@ -75,6 +75,7 @@ public class MeshfreeDataManager extends ModelDataManager {
   public static final String SUPPORT_NODES_SCHEME = "SupportNodesScheme";
   public static final String RESTRAINTS_IMPOSITION_METHOD = "RestraintsImpositionMethod";
   public static final String RESTRAINTS_INTEGRATION_ORDER = "RestraintsIntegrationOrder";
+  public static final String LOADINGS_INTEGRATION_ORDER = "LoadingsIntegrationOrder";
   
   /**
    * Default empty constructor.

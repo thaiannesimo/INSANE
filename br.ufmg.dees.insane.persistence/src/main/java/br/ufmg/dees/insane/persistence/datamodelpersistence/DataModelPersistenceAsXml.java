@@ -136,9 +136,13 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureLa
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTorcionalLaw;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteDomainValue;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.Pim2dStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
+import br.ufmg.dees.insane.model.meshfreemodel.shape.PimShape;
+import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistributionStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.RandomDistribution;
 import br.ufmg.dees.insane.model.modeldatamanager.MeshfreeDataManager;
@@ -207,12 +211,12 @@ public class DataModelPersistenceAsXml extends Persistence {
 
       //Fill the physical model
       this.fillPhysicalModelFromFile(root, ns);
-//      this.dataModel.setPhysicalModel(this.fillPhysicalModelFromFile(root, ns));
+      //      this.dataModel.setPhysicalModel(this.fillPhysicalModelFromFile(root, ns));
 
       //Fill the data manager
       this.dataManager = new MeshfreeDataManager();
       this.fillDataManager(root, ns);
-//      this.dataManager = this.fillDataManager(root, ns);
+      //      this.dataManager = this.fillDataManager(root, ns);
 
     } catch (Exception e) {
       // TODO: handle exception
@@ -228,6 +232,7 @@ public class DataModelPersistenceAsXml extends Persistence {
    * @return the data manager
    * @throws Exception 
    */
+  @SuppressWarnings("unchecked")
   public void fillDataManager(OMElement omElement, String ns) throws Exception {
 
     //The nodal distribution strategy
@@ -249,7 +254,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 
       //Method and domain
       String method = discreteModelParametersElement.getAttributeValue(new QName(null, "method")).trim();
-      String domain = discreteModelParametersElement.getAttributeValue(new QName(null, "domain"));
+      String domain = discreteModelParametersElement.getAttributeValue(new QName(null, "domain")).trim();
       this.dataManager.addDiscreteModelParameters(MeshfreeDataManager.METHOD, method);
       this.dataManager.addDiscreteModelParameters(MeshfreeDataManager.DOMAIN, domain);
 
@@ -281,22 +286,97 @@ public class DataModelPersistenceAsXml extends Persistence {
         } else {
           throw new Exception("Invalid IntegrationDomainsStrategy Class");
         }
-        this.dataManager.setIntegrationDomainsStrategy(intDomStrategy);
+        this.dataManager.setIntegrationDomainsStrategy(intDomStrategy);        
       } //End of <DiscretizationStrategy>
 
-      //Read the <MeshfreeShapeFunctions> 
-      OMElement shapesListElement = discreteModelParametersElement.getFirstChildWithName(new QName(ns, MeshfreeDataManager.SHAPE_FUNCTIONS_LIST));
+      //Reading <ShapeFunctionsList>
+      MeshfreeShape shape;
+      OMElement shapesListElement = discreteModelParametersElement.getFirstChildWithName(new QName(ns, "ShapeFunctionsList"));
 
       if (!(shapesListElement == null)) {
-        
+
+        //List of meshfree shape functions
+        ArrayList<MeshfreeShape> meshfreeShapesList = new ArrayList<>();
+
         //Iteration over the shape functions
-        Iterator<OMElement> shapesIterator = shapesListElement.getChildElements();
-        
-        
-        
+        Iterator<OMElement> shapesListIterator = shapesListElement.getChildElements();
+        while (shapesListIterator.hasNext()) {
+
+          //Reading each shape function
+          OMElement shapeElement = shapesListIterator.next();
+          shape = MeshfreeShape.createInstance(shapeElement.getAttributeValue(new QName(null, "type")).trim());
+          shape.setLabel(shapeElement.getAttributeValue(new QName(null, "label")).trim());
+          shape.setBasisFunction(BasisFunctions.createInstance(shapeElement.getFirstChildWithName(new QName(ns, "BasisFunctions")).getLocalName().trim()));
+          meshfreeShapesList.add(shape);
+        }
+
+        this.dataManager.addDiscreteModelParameters(MeshfreeDataManager.SHAPE_FUNCTIONS_LIST, meshfreeShapesList);
+
       } else {
-        throw new Exception("Invalid Shape Functions List Class");
+        throw new Exception("Invalid Shape Function");
+      } //End of <ShapeFunctionsList>
+
+      //Reading <SupportNodesScheme>
+      OMElement supportNodesSchemeElement = discreteModelParametersElement
+          .getFirstChildWithName(new QName(ns, "SupportNodesSelectionScheme"));
+      if (!(supportNodesSchemeElement == null)) {
+        this.dataManager.addDiscreteModelParameters(MeshfreeDataManager.SUPPORT_NODES_SCHEME, SupportNodesStrategy
+            .createInstance(supportNodesSchemeElement.getAttributeValue(new QName(null, "type")).trim()));
+      } else {
+        throw new Exception("Invalid Support Nodes Selecion Scheme");
       }
+
+      //Reading <RestraintsTreatment>
+      OMElement restraintsTreatmentElement = discreteModelParametersElement.getFirstChildWithName(new QName(ns, "RestraintsTreatment"));
+      if (!(restraintsTreatmentElement == null)) {
+        
+        //Imposition method
+        if (!(restraintsTreatmentElement.getAttributeValue(new QName(null, "impositionMethod")) == null)) {
+          this.dataManager.addDiscreteModelParameters(MeshfreeDataManager.RESTRAINTS_IMPOSITION_METHOD, 
+              restraintsTreatmentElement.getAttributeValue(new QName(null, "impositionMethod")).trim());
+        }
+        
+        //Iteration over the integrations orders of the restraints
+        HashMap<String, int[]> integrationOrders = new HashMap<>();
+        Iterator<OMElement> intOrderIterator = restraintsTreatmentElement.getChildElements();
+        while (intOrderIterator.hasNext()) {
+          OMElement intOrderElement = intOrderIterator.next();
+          //The restraint
+          text = intOrderElement.getAttributeValue(new QName(null, "object")).trim();
+          //The integration order
+          int[] intOrd = {0, 0, 0};
+          StringTokenizer stk = new StringTokenizer(intOrderElement.getAttributeValue(new QName(null, "intOrd")).trim(), " ");
+          for (int i = 0; i < stk.countTokens(); i++) {
+            intOrd[i] = Integer.parseInt(stk.nextToken());
+          }
+          integrationOrders.put(text, intOrd);  
+        }
+        this.dataManager.addDiscreteModelParameters(MeshfreeDataManager.RESTRAINTS_INTEGRATION_ORDER, integrationOrders);
+      }
+      
+      //Reading <LoadingsTreatment>
+      OMElement loadingsTreatmentElement = discreteModelParametersElement.getFirstChildWithName(new QName(ns, "LoadingsTreatment"));
+      if (!(loadingsTreatmentElement == null)) {
+        
+        //Iteration over the integrations orders of the loadings
+        HashMap<String, int[]> integrationOrders = new HashMap<>();
+        Iterator<OMElement> intOrderIterator = loadingsTreatmentElement.getChildElements();
+        while (intOrderIterator.hasNext()) {
+          OMElement intOrderElement = intOrderIterator.next();
+          //The restraint
+          text = intOrderElement.getAttributeValue(new QName(null, "object")).trim();
+          //The integration order
+          int[] intOrd = {0, 0, 0};
+          StringTokenizer stk = new StringTokenizer(intOrderElement.getAttributeValue(new QName(null, "intOrd")).trim(), " ");
+          for (int i = 0; i < stk.countTokens(); i++) {
+            intOrd[i] = Integer.parseInt(stk.nextToken());
+          }
+          integrationOrders.put(text, intOrd);     
+        }
+        this.dataManager.addDiscreteModelParameters(MeshfreeDataManager.LOADINGS_INTEGRATION_ORDER, integrationOrders);   
+      }
+
+      //Reading <PropertiesAssociation>
 
     } else {
       throw new Exception("Error filling the data manager");
@@ -328,19 +408,19 @@ public class DataModelPersistenceAsXml extends Persistence {
 
     //Fill the loadings
     this.fillLoadingsFromFile(attributesElement, ns);
-//    ArrayList<ValuesSet> loadings = this.fillLoadingsFromFile(attributesElement, ns);
-//    ListIterator<ValuesSet> loadValues = loadings.listIterator();
-//    while (loadValues.hasNext()) {
-//      phmod.addLoading(loadValues.next());
-//    }
+    //    ArrayList<ValuesSet> loadings = this.fillLoadingsFromFile(attributesElement, ns);
+    //    ListIterator<ValuesSet> loadValues = loadings.listIterator();
+    //    while (loadValues.hasNext()) {
+    //      phmod.addLoading(loadValues.next());
+    //    }
 
     //Fill the restraints
     this.fillRestraintsFromFile(attributesElement, ns);
-//    ArrayList<ValuesSet> restraints = this.fillRestraintsFromFile(attributesElement, ns);
-//    ListIterator<ValuesSet> rValues = restraints.listIterator();
-//    while (rValues.hasNext()) {
-//      phmod.addRestraints(rValues.next());
-//    }
+    //    ArrayList<ValuesSet> restraints = this.fillRestraintsFromFile(attributesElement, ns);
+    //    ListIterator<ValuesSet> rValues = restraints.listIterator();
+    //    while (rValues.hasNext()) {
+    //      phmod.addRestraints(rValues.next());
+    //    }
 
     //Fill the scalar functions
     ArrayList<ScalarFunction> scalarFunctionsList = this.fillScalarFunctionsFromFile(attributesElement, ns);
@@ -363,7 +443,7 @@ public class DataModelPersistenceAsXml extends Persistence {
     //    while (materials.hasNext()) {
     //      this.dataModel.getPhysicalModel().addMaterial(materials.next());
     //    }
-    
+
     //Fill the degenerations list
     this.fillDegenerationsFromFile(attributesElement, ns);
 
@@ -654,7 +734,7 @@ public class DataModelPersistenceAsXml extends Persistence {
     ValuesSet values;
 
     //Initialization of the loadings list
-//    ArrayList<ValuesSet> loadingsList;
+    //    ArrayList<ValuesSet> loadingsList;
 
     //Set an auxiliary OMElement attribute for the identification of a loading (Values object)
     OMElement loading;
@@ -674,7 +754,7 @@ public class DataModelPersistenceAsXml extends Persistence {
     if (!(loadingsListElement == null)) {
 
       //Initialization of the loading list
-//      loadingsList = new ArrayList<>();
+      //      loadingsList = new ArrayList<>();
 
       //Iteration over the sets of loadings
       Iterator<OMElement> loadingsIterator = loadingsListElement.getChildElements();
@@ -870,7 +950,7 @@ public class DataModelPersistenceAsXml extends Persistence {
             }
           } //End of the iterations over the loads of a loadingElement
           this.dataModel.getPhysicalModel().addLoading(values);
-//          loadingsList.add(values);
+          //          loadingsList.add(values);
         }
       } //End of the iterations over the loadings
     }
@@ -3135,7 +3215,7 @@ public class DataModelPersistenceAsXml extends Persistence {
     Degeneration dg;
 
     OMElement xmlElement;
-    
+
     String text;
 
     // ***TAGS FOR DEGENERATION DATA INPUT***

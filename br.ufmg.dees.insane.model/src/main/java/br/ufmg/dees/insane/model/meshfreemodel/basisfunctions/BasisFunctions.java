@@ -77,5 +77,28 @@ public abstract class BasisFunctions {
   public void setnBasisFunctions(int nBasisFunctions) {
     this.nBasisFunctions = nBasisFunctions;
   }
+  
+  public static BasisFunctions createInstance(String st) {
+    
+    if (st.equals(Polynomial1D.class.getSimpleName())) {
+      return new Polynomial1D();
+    }
+    if (st.equals(Polynomial2D.class.getSimpleName())) {
+      return new Polynomial2D();
+    }
+    if (st.equals(Polynomial3D.class.getSimpleName())) {
+      return new Polynomial3D();
+    }
+    if (st.equals(RadialBasisFunctions1D.class.getSimpleName())) {
+      return new RadialBasisFunctions1D();
+    }
+    if (st.equals(RadialBasisFunctions2D.class.getSimpleName())) {
+      return new RadialBasisFunctions2D();
+    }
+    if (st.equals(RadialBasisFunctions3D.class.getSimpleName())) {
+      return new RadialBasisFunctions3D();
+    }
+    return null;
+  }
 
 }

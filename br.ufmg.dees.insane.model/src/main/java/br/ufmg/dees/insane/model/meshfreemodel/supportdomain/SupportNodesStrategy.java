@@ -51,6 +51,11 @@ public abstract class SupportNodesStrategy {
    * @return the subclass associated to the informed label
    */
   public static SupportNodesStrategy createInstance(String st) {
+    
+    if (st.equals(T3Scheme.class.getSimpleName())) {
+      return new T3Scheme();
+    }
+    
     return null;
   }
 
