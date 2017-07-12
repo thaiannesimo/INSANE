@@ -1077,6 +1077,14 @@ public class DataModelPersistenceAsXml extends Persistence {
               //Read a <PointRestraint>
               if (restraint.getLocalName().trim().equals(Persistence.POINT_RESTRAINT)) {
                 pointValue = new PointValue();
+                //Reading the <Vertex>
+                OMElement vertexElement = restraint.getFirstChildWithName(new QName(ns, "Vertex"));
+                if (!(vertexElement == null)) {
+                  text = vertexElement.getText().trim();
+                  Vertex vertex = this.dataModel.getPhysicalModel().getDomainTopology().getVertex(text);
+                  pointValue.setCoord(new IPoint3d(vertex.getCoords()));
+                }
+                
                 //Reading the <Point>
                 OMElement coords = restraint.getFirstChildWithName(new QName(ns, Persistence.POINT));
                 if (!(coords == null)) {
