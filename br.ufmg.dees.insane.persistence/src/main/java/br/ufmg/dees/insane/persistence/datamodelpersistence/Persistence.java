@@ -185,7 +185,7 @@ public abstract class Persistence extends Observable implements Observer {
    * @param ns the namespace
    * @throws Exception exception
    */
-  public Solution fillSolutionFromFile(OMElement omElement, String ns) throws Exception {
+  public void fillSolutionFromFile(OMElement omElement, String ns) throws Exception {
 
     //Read the <Solution>
     OMElement solutionElement = omElement.getFirstChildWithName(new QName(ns, Persistence.SOLUTION));
@@ -200,7 +200,6 @@ public abstract class Persistence extends Observable implements Observer {
       throw new Exception("Invalid Solution Class");
     }
     this.solution = solution;
-    return solution;
   }
 
   /**

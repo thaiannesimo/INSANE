@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteDomainValue;
 import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteValues;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistributionStrategy;
 import br.ufmg.dees.insane.model.modeldatamanager.MeshfreeDataManager;
@@ -114,11 +115,6 @@ public class MeshfreeModel extends Model {
 //  private ArrayList<IntegrationDomain> naturalBoundaryIntegrationDomains = new ArrayList<IntegrationDomain>();
   
   /**
-   * Indicates the scheme adopted for the support nodes selection strategy.
-   */
-  private String supportNodesSelectionScheme;
-  
-  /**
    * Indicates the strategy adopted for the protected boundaries treatment.
    */
   private String protectedBoundaryTreatment;
@@ -126,7 +122,12 @@ public class MeshfreeModel extends Model {
   /**
    * The selection strategy for the support nodes selection.
    */
-  private SupportNodesStrategy supportNodesSelectionStrategy;
+  private SupportNodesStrategy supportNodesStrategy;
+  
+  /**
+   * The meshfree shape function type associated to this model.
+   */
+  private MeshfreeShape shape;
   
   /**
    * The list of loadings of this meshfree model, as provided 
@@ -416,16 +417,32 @@ public class MeshfreeModel extends Model {
    * Returns the scheme adopted for the support nodes selection.
    * @return the scheme for the support node selection
    */
-  public String getSupportNodesSelectionScheme() {
-    return supportNodesSelectionScheme;
+  public SupportNodesStrategy getSupportNodesStrategy() {
+    return supportNodesStrategy;
   }
 
   /**
    * Set the scheme adopted for the support nodes selection.
    * @param supportNodesSelectionScheme the scheme for the support nodes selection to set
    */
-  public void setSupportNodesSelectionScheme(String supportNodesSelectionScheme) {
-    this.supportNodesSelectionScheme = supportNodesSelectionScheme;
+  public void setSupportNodesStrategy(SupportNodesStrategy supportNodesSelectionScheme) {
+    this.supportNodesStrategy = supportNodesSelectionScheme;
+  }
+
+  /**
+   * Return the shape function associated to this model.
+   * @return the shape function associated to this model
+   */
+  public MeshfreeShape getShape() {
+    return shape;
+  }
+
+  /**
+   * Set the shape function associated to this model.
+   * @param shape the shape to set
+   */
+  public void setShape(MeshfreeShape shape) {
+    this.shape = shape;
   }
 
   /**
@@ -449,7 +466,7 @@ public class MeshfreeModel extends Model {
    * @return the object representing the selection strategy for the support nodes
    */
   public SupportNodesStrategy getSuppNodesSelectionStrategy() {
-    return supportNodesSelectionStrategy;
+    return supportNodesStrategy;
   }
 
   /**
@@ -457,7 +474,7 @@ public class MeshfreeModel extends Model {
    * @param suppNodesSelectionStrategy the object representing the selection strategy to set
    */
   public void setSuppNodesSelectionStrategy(SupportNodesStrategy suppNodesSelectionStrategy) {
-    this.supportNodesSelectionStrategy = suppNodesSelectionStrategy;
+    this.supportNodesStrategy = suppNodesSelectionStrategy;
   }
 
   /**
@@ -587,7 +604,7 @@ public class MeshfreeModel extends Model {
      * the domain, as well as the integration domain creation, depending on the 
      * peculiar model.
      */
-    this.dataManager.init();
+//    this.dataManager.generateDiscreteModel();
     
     this.initIntegrationDomains();
     
@@ -650,7 +667,7 @@ public class MeshfreeModel extends Model {
         //Loop over the integration points of each integration cell
         ListIterator<Degeneration> dgs = intCell.getDegenerations().listIterator();
         while (dgs.hasNext()) {
-          this.supportNodesSelectionStrategy.findSupportDomain(dgs.next(), this.domainTopology);
+          this.supportNodesStrategy.findSupportDomain(dgs.next(), this.domainTopology);
         }
       }
     }
@@ -664,7 +681,7 @@ public class MeshfreeModel extends Model {
         //Loop over the integration points
         ListIterator<Degeneration> dgs = values.next().getIntegrationPoints().listIterator();
         while (dgs.hasNext()) {
-          this.supportNodesSelectionStrategy.findSupportDomain(dgs.next(), this.domainTopology);
+          this.supportNodesStrategy.findSupportDomain(dgs.next(), this.domainTopology);
         }
       }
     }

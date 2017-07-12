@@ -138,6 +138,8 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureGh
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureLaw;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTorcionalLaw;
+import br.ufmg.dees.insane.model.datamodel.DataModel;
+import br.ufmg.dees.insane.model.datamodel.physicalmodel.PhysicalModel;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
@@ -150,7 +152,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrateg
 import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistributionStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.RandomDistribution;
 import br.ufmg.dees.insane.model.modeldatamanager.MeshfreeDataManager;
-import br.ufmg.dees.insane.model.physicalmodel.PhysicalModel;
+import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -211,7 +213,8 @@ public class DataModelPersistenceAsXml extends Persistence {
       this.dataModel = new DataModel();
 
       //Fill the solution
-      this.dataModel.setSolution(this.fillSolutionFromFile(root, ns));
+      this.fillSolutionFromFile(root, ns);
+      this.dataModel.addDiscreteModelParameters(DataModel.SOLUTION, this.getSolution());
 
       //Fill the physical model
       this.fillPhysicalModelFromFile(root, ns);
@@ -233,7 +236,6 @@ public class DataModelPersistenceAsXml extends Persistence {
    * input file.
    * @param omElement the xml input file
    * @param ns the namespace
-   * @return the data manager
    * @throws Exception 
    */
   @SuppressWarnings("unchecked")
@@ -259,14 +261,14 @@ public class DataModelPersistenceAsXml extends Persistence {
       //Method and domain
       String method = discreteModelParametersElement.getAttributeValue(new QName(null, "method")).trim();
       String domain = discreteModelParametersElement.getAttributeValue(new QName(null, "domain")).trim();
-      this.dataManager.addDiscreteModelParameters(MeshfreeDataManager.METHOD, method);
-      this.dataManager.addDiscreteModelParameters(MeshfreeDataManager.DOMAIN, domain);
+      this.dataModel.addDiscreteModelParameters(DataModel.METHOD, method);
+      this.dataModel.addDiscreteModelParameters(DataModel.DOMAIN, domain);
       
       //Reading <ProblemDriver>
       if (!(discreteModelParametersElement.getFirstChildWithName(new QName(ns, "ProblemDriver")) == null)) {
         String pdLabel = discreteModelParametersElement.getFirstChildWithName(new QName(ns, "ProblemDriver")).getText().trim();
         ProblemDriver pd = ProblemDriver.createInstance(pdLabel);
-        this.dataManager.addDiscreteModelParameters(MeshfreeDataManager.PROBLEM_DRIVER, pd);
+        this.dataModel.addDiscreteModelParameters(DataModel.PROBLEM_DRIVER, pd);
       } else {
         throw new Exception("Invalid Problem Driver");
       }
@@ -275,13 +277,11 @@ public class DataModelPersistenceAsXml extends Persistence {
       if (!(discreteModelParametersElement.getFirstChildWithName(new QName(ns, "GlobalAnalysisModel")) == null)) {
         String gamLabel = discreteModelParametersElement.getFirstChildWithName(new QName(ns, "GlobalAnalysisModel")).getText().trim();
         AnalysisModel gam = AnalysisModel.createInstance(gamLabel);
-        this.dataManager.addDiscreteModelParameters(MeshfreeDataManager.GLOBAL_ANALYSIS_MODEL, gam);
+        this.dataModel.addDiscreteModelParameters(DataModel.GLOBAL_ANALYSIS_MODEL, gam);
       } else {
         throw new Exception("Invalid Global Analysis Model");
       }
       
-      
-
       //Read the <DiscretizationStrategy>
       OMElement discretizationStrategyElement = discreteModelParametersElement.getFirstChildWithName(new QName(ns, Persistence.DISCRETIZATION_STRATEGY));
 
@@ -295,7 +295,7 @@ public class DataModelPersistenceAsXml extends Persistence {
         } else {
           throw new Exception("Invalid NodalDistributionStrategy Class");
         }
-        this.dataManager.setNodalDistribution(nodesStrategy);
+        this.dataModel.setNodalDistribution(nodesStrategy);
 
         //Reading the integration domains strategy
         OMElement intDomStrategyElement = discretizationStrategyElement.getFirstChildWithName(new QName(ns, Persistence.INTEGRATION_DOMAINS_STRATEGY));
@@ -310,7 +310,7 @@ public class DataModelPersistenceAsXml extends Persistence {
         } else {
           throw new Exception("Invalid IntegrationDomainsStrategy Class");
         }
-        this.dataManager.setIntegrationDomainsStrategy(intDomStrategy);        
+        this.dataModel.setIntegrationDomainsStrategy(intDomStrategy);        
       } //End of <DiscretizationStrategy>
 
       //Reading <ShapeFunctionsList> 
@@ -335,7 +335,7 @@ public class DataModelPersistenceAsXml extends Persistence {
           meshfreeShapesList.add(shape);
         }
 
-        this.dataManager.addDiscreteModelParameters(MeshfreeDataManager.SHAPE_FUNCTIONS_LIST, meshfreeShapesList);
+        this.dataModel.addDiscreteModelParameters(DataModel.SHAPE_FUNCTIONS_LIST, meshfreeShapesList);
 
       } else {
         throw new Exception("Invalid Shape Function");
@@ -345,7 +345,7 @@ public class DataModelPersistenceAsXml extends Persistence {
       OMElement supportNodesSchemeElement = discreteModelParametersElement
           .getFirstChildWithName(new QName(ns, "SupportNodesSelectionScheme"));
       if (!(supportNodesSchemeElement == null)) {
-        this.dataManager.addDiscreteModelParameters(MeshfreeDataManager.SUPPORT_NODES_SCHEME, SupportNodesStrategy
+        this.dataModel.addDiscreteModelParameters(DataModel.SUPPORT_NODES_SCHEME, SupportNodesStrategy
             .createInstance(supportNodesSchemeElement.getAttributeValue(new QName(null, "type")).trim()));
       } else {
         throw new Exception("Invalid Support Nodes Selecion Scheme");
@@ -357,7 +357,7 @@ public class DataModelPersistenceAsXml extends Persistence {
         
         //Imposition method
         if (!(restraintsTreatmentElement.getAttributeValue(new QName(null, "impositionMethod")) == null)) {
-          this.dataManager.addDiscreteModelParameters(MeshfreeDataManager.RESTRAINTS_IMPOSITION_METHOD, 
+          this.dataModel.addDiscreteModelParameters(DataModel.RESTRAINTS_IMPOSITION_METHOD, 
               restraintsTreatmentElement.getAttributeValue(new QName(null, "impositionMethod")).trim());
         }
         
@@ -376,7 +376,7 @@ public class DataModelPersistenceAsXml extends Persistence {
           }
           integrationOrders.put(text, intOrd);  
         }
-        this.dataManager.addDiscreteModelParameters(MeshfreeDataManager.RESTRAINTS_INTEGRATION_ORDER, integrationOrders);
+        this.dataModel.addDiscreteModelParameters(DataModel.RESTRAINTS_INTEGRATION_ORDER, integrationOrders);
       }
       
       //Reading <LoadingsTreatment>
@@ -398,7 +398,7 @@ public class DataModelPersistenceAsXml extends Persistence {
           }
           integrationOrders.put(text, intOrd);     
         }
-        this.dataManager.addDiscreteModelParameters(MeshfreeDataManager.LOADINGS_INTEGRATION_ORDER, integrationOrders);   
+        this.dataModel.addDiscreteModelParameters(DataModel.LOADINGS_INTEGRATION_ORDER, integrationOrders);   
       }
 
       //Reading the attributes on the geometry
@@ -422,21 +422,21 @@ public class DataModelPersistenceAsXml extends Persistence {
           Degeneration dg = this.dataModel.getPhysicalModel().getDegeneration(dgLabel);
           //The shape function
           String shapeLabel = faceAttributes.getFirstChildWithName(new QName(ns, "ShapeFunction")).getText().trim();
-          ArrayList<MeshfreeShape> shapes = (ArrayList<MeshfreeShape>) this.dataManager.getFacesAttributes().get(MeshfreeDataManager.SHAPE_FUNCTIONS_LIST);
+          ArrayList<MeshfreeShape> shapes = (ArrayList<MeshfreeShape>) this.dataModel.getFacesAttributes().get(DataModel.SHAPE_FUNCTIONS_LIST);
           ListIterator<MeshfreeShape> shapesList = shapes.listIterator();
           while (shapesList.hasNext()) {
             MeshfreeShape shape = shapesList.next();
             if (shapeLabel.equals(shape.getLabel())) {
-              faceAttributesMap.put(MeshfreeDataManager.SHAPE_FUNCTION, shape);
+              faceAttributesMap.put(DataModel.SHAPE_FUNCTION, shape);
             }
           }
           
-          faceAttributesMap.put(MeshfreeDataManager.ANALYSIS_MODEL, am);
-          faceAttributesMap.put(MeshfreeDataManager.CONSTITUTIVE_MODEL, cm);
-          faceAttributesMap.put(MeshfreeDataManager.DEGENERATION, dg);
+          faceAttributesMap.put(DataModel.ANALYSIS_MODEL, am);
+          faceAttributesMap.put(DataModel.CONSTITUTIVE_MODEL, cm);
+          faceAttributesMap.put(DataModel.DEGENERATION, dg);
           
           //Adding the attributes of this face to the faces attributes map in the data manager
-          this.dataManager.addFaceAttribute(faceLabel, faceAttributesMap);
+          this.dataModel.addFaceAttribute(faceLabel, faceAttributesMap);
         }
       }
       

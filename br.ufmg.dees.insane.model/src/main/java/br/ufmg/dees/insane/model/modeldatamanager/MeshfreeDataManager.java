@@ -26,16 +26,15 @@
 
 package br.ufmg.dees.insane.model.modeldatamanager;
 
-import java.util.HashMap;
 import java.util.ListIterator;
-
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
-import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
-import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistributionStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 
 /**
  * A class representing a data manager for meshfree models.
@@ -43,159 +42,56 @@ import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistributionStrateg
  * @since march 2017
  *
  */
-public class MeshfreeDataManager extends ModelDataManager {
+public class MeshfreeDataManager {
   
   /**
-   * The strategy for nodes distribution.
+   * The data model.
    */
-  private NodalDistributionStrategy nodalDistribution;
+  private DataModel dataModel;
   
   /**
-   * The strategy for the integration domains creation.
+   * The discrete model.
    */
-  private IntegrationDomainStrategy integrationDomainsStrategy;
+  private MeshfreeModel discreteModel;
   
   /**
-   * A map representing a set of parameters for the model construction.
+   * Generate a discrete model.
+   * @throws Exception 
    */
-  private HashMap<String, Object> discreteModelParameters;
-  
-  /**
-   * A map defining the correspondence between the geometric elements 
-   * of the physical model (edges, faces, etc) and is attributes, like as 
-   * materials, consitutive models, degenerations, etc.
-   */
-  private HashMap<String, Object> facesAttributes;
-  
-  public static final String METHOD = "Method";
-  public static final String DOMAIN = "Domain";
-  public static final String SHAPE_FUNCTIONS_LIST = "ShapeFunctionsList";
-  public static final String SHAPE_FUNCTION = "ShapeFunction";
-  public static final String BASIS_FUNCTIONS = "BasisFunctions";
-  public static final String SUPPORT_NODES_SCHEME = "SupportNodesScheme";
-  public static final String RESTRAINTS_IMPOSITION_METHOD = "RestraintsImpositionMethod";
-  public static final String RESTRAINTS_INTEGRATION_ORDER = "RestraintsIntegrationOrder";
-  public static final String LOADINGS_INTEGRATION_ORDER = "LoadingsIntegrationOrder";
-  public static final String ANALYSIS_MODEL = "AnalysisModel";
-  public static final String CONSTITUTIVE_MODEL = "ConstituiveModel";
-  public static final String DEGENERATION = "Degeneration";
-  public static final String PROBLEM_DRIVER = "ProblemDriver";
-  public static final String GLOBAL_ANALYSIS_MODEL = "GlobalAnalysisModel";
-  
-  /**
-   * Default empty constructor.
-   */
-  public MeshfreeDataManager() {
-    super();
-    this.discreteModelParameters = new HashMap<>();
-  }
-
-  /**
-   * Returns the strategy for nodes distribution.
-   * @return the strategy for nodes distribution
-   */
-  public NodalDistributionStrategy getNodalDistribution() {
-    return nodalDistribution;
-  }
-
-  /**
-   * Set the strategy for nodes distribution.
-   * @param nodalDistribution the strategy for nodes distribution to set
-   */
-  public void setNodalDistribution(NodalDistributionStrategy nodalDistribution) {
-    this.nodalDistribution = nodalDistribution;
-  }
-
-  /**
-   * Returns the strategy for integration domains generation.
-   * @return the strategy for integration domains generation
-   */
-  public IntegrationDomainStrategy getIntegrationDomainsStrategy() {
-    return integrationDomainsStrategy;
-  }
-
-  /**
-   * Set the strategy for integration domains generation.
-   * @param integrationDomainsStrategy the strategy to set
-   */
-  public void setIntegrationDomainsStrategy(IntegrationDomainStrategy integrationDomainsStrategy) {
-    this.integrationDomainsStrategy = integrationDomainsStrategy;
-  }
-  
-  /**
-   * Return the map of meshfree parameters.
-   * @return the map of meshfree parameters
-   */
-  public HashMap<String, Object> getDiscreteModelParameters() {
-    return discreteModelParameters;
-  }
-
-  /**
-   * Set the map of meshfree parameters.
-   * @param parameters the map of meshfree parameters to set
-   */
-  public void setDiscreteModelParameters(HashMap<String, Object> parameters) {
-    this.discreteModelParameters = parameters;
-  }
-  
-  /**
-   * Add a meshfree parameter to the map.
-   * @param key the key
-   * @param parameter the parameter
-   */
-  public void addDiscreteModelParameters(String key, Object parameter) {
-    this.discreteModelParameters.put(key, parameter);
-  }
-    
-  /**
-   * Returns the map of the properties association.
-   * @return the map of the properties association
-   */
-  public HashMap<String, Object> getFacesAttributes() {
-    return facesAttributes;
-  }
-
-  /**
-   * Set the map of the properties association.
-   * @param facesAttributes the map of the properties association to set
-   */
-  public void setFacesAttributes(HashMap<String, Object> facesAttributes) {
-    this.facesAttributes = facesAttributes;
-  }
-  
-  /**
-   * Add a properties association. 
-   * @param key the key for the geometric element
-   * @param obj the properties associated
-   */
-  public void addFaceAttribute(String key, Object obj) {
-    this.facesAttributes.put(key, obj);
-  }
-
-  @Override
-  public MeshfreeModel getModel() {
-    return (MeshfreeModel) super.getModel();
-  }
-  
-  @Override
-  public void init() {
+  public void generateDiscreteModel() throws Exception {
     
     System.out.println("----------------------------------------------------");
     System.out.println("Generation of the discrete model by the meshfree data manager");
-    System.out.println("Method: " + this.discreteModelParameters.get(MeshfreeDataManager.METHOD));
-    System.out.println("Domain: " + this.discreteModelParameters.get(MeshfreeDataManager.DOMAIN));
+    System.out.println("Method: " + this.dataModel.getDiscreteModelParameters().get(DataModel.METHOD));
+    System.out.println("Domain: " + this.dataModel.getDiscreteModelParameters().get(DataModel.DOMAIN));
+    System.out.println("Global analysis model: " + this.dataModel.getDiscreteModelParameters().get(DataModel.GLOBAL_ANALYSIS_MODEL));
     System.out.println("----------------------------------------------------");
     long startTimeTot = System.currentTimeMillis();
     
-    /*
-     * Generation of the nodes of the domain and of the background 
-     * half-edge data structure.
-     */
-    this.generateNodes();
+    //The discrete model
+    String method = (String) this.dataModel.getDiscreteModelParameters().get(DataModel.METHOD);
+    if (method.equals("PIM")) {
+      this.discreteModel = new MeshfreeModel();
+    } else {
+      throw new Exception("Invalid Meshfree Model");
+    }
+    
+    //Setting the global analysis model into the discrete model
+    this.discreteModel.setGlobalAnalysisModel((AnalysisModel) this.dataModel.getDiscreteModelParameters().get(DataModel.GLOBAL_ANALYSIS_MODEL));
+    
+    //Setting the support nodes strategy
+    this.discreteModel.setSuppNodesSelectionStrategy((SupportNodesStrategy) this.dataModel.getDiscreteModelParameters().get(DataModel.SUPPORT_NODES_SCHEME));
     
     /*
-     * Generation of the integration domains.
+     * Generation of the vertices in the physical domain and of 
+     * the background half-edge data structure.
      */
+    this.generateVertices();
+    
+    //Generation of the nodes.
+    this.generateNodes();
+    
+    //Generation of the integration domains.
     this.generateIntegrationDomain();
   
     
@@ -211,33 +107,29 @@ public class MeshfreeDataManager extends ModelDataManager {
    * Fills the initial domain with nodes, depending on the strategy 
    * prescribed by the class NodalDistribution.
    */
-  private void generateNodes() {
+  private void generateVertices() {
     
     System.out.println("Generation of the vertices and the background half-edge data structure");
-    System.out.println("Nodes distribution strategy: " + this.nodalDistribution.getClass().getSimpleName());
+    System.out.println("Vertices distribution strategy: " + this.dataModel.getNodalDistribution().getClass().getSimpleName());
     long startTime = System.currentTimeMillis();
     
     //The new half-edge data structure of the domain
-    HalfEdgeDataStructure heds = this.nodalDistribution.generateVertices(this.getModel().getInputDomainTopology());
+    HalfEdgeDataStructure heds = this.dataModel.getNodalDistribution().generateVertices(this.dataModel.getPhysicalModel().getDomainTopology());
     
     //Adding the new domain topology to the model
-    this.getModel().setDomainTopology(heds);
+    this.discreteModel.setDomainTopology(heds);
     
     long endTime = System.currentTimeMillis();
-    System.out.println("Time" + (endTime - startTime) + " ms");
-    
-    //Adding the nodes to the model using the vertices of the new topology
-    this.setNodesList(heds);
-    
-    
-    
+    System.out.println("Time: " + (endTime - startTime) + " ms");  
   }
   
   /**
    * Generates the nodes list of the model, using the vertices of the 
    * half-edge data structure generated by the NodalDistribution class.
    */
-  private void setNodesList(HalfEdgeDataStructure heds) {
+  private void generateNodes() {
+    
+    HalfEdgeDataStructure heds = this.discreteModel.getDomainTopology();
     
     System.out.println("Generation of the nodes list");
     long startTime = System.currentTimeMillis();
@@ -263,12 +155,12 @@ public class MeshfreeDataManager extends ModelDataManager {
        * when creating the support domains, support nodes should be created 
        * as in the case of the FEM with the ElementNode class?
        */
-      node.setNodeValues(Node.DOF_LABELS, this.getModel().getGlobalAnalysisModel().getDofLabels());
+      node.setNodeValues(Node.DOF_LABELS, this.discreteModel.getGlobalAnalysisModel().getDofLabels());
       
       //TODO restraints?
       
       //Adding the node to the model
-      this.getModel().add(node);
+      this.discreteModel.add(node);
       
       /*
        * Adding this node to the values list of the correspondent vertex. 
@@ -279,11 +171,11 @@ public class MeshfreeDataManager extends ModelDataManager {
     }
     
     long endTime = System.currentTimeMillis();
-    System.out.println(endTime - startTime + " ms");
+    System.out.println("Time: " + (endTime - startTime) + " ms");
   }
   
   /**
-   * Generates the integation domains of the problem, depending 
+   * Generates the integration domains of the problem, depending 
    * on the strategy prescribed by the class IntegrationDomainStrategy.
    */
   private void generateIntegrationDomain() {
@@ -291,12 +183,44 @@ public class MeshfreeDataManager extends ModelDataManager {
     System.out.println("Generation of the integration domains");
     long startTime = System.currentTimeMillis();
     
-    this.getIntegrationDomainsStrategy().setDomainDataStructure(this.getModel().getDomainTopology());
-    this.getIntegrationDomainsStrategy().setModel(this.getModel());
-    this.getIntegrationDomainsStrategy().generateIntegrationDomains();
+    this.dataModel.getIntegrationDomainsStrategy().setDomainDataStructure(this.discreteModel.getDomainTopology());
+    this.dataModel.getIntegrationDomainsStrategy().setModel(this.discreteModel);
+    this.dataModel.getIntegrationDomainsStrategy().generateIntegrationDomains();
     
     long endTime = System.currentTimeMillis();
-    System.out.println(endTime - startTime + " ms");
+    System.out.println("Time: " + (endTime - startTime) + " ms");
+  }
+
+  /**
+   * Return the data model.
+   * @return the data model
+   */
+  public DataModel getDataModel() {
+    return dataModel;
+  }
+
+  /**
+   * Set the data model.
+   * @param dataModel the data model to set
+   */
+  public void setDataModel(DataModel dataModel) {
+    this.dataModel = dataModel;
+  }
+
+  /**
+   * Return the discrete model.
+   * @return the discrete model
+   */
+  public MeshfreeModel getDiscreteModel() {
+    return discreteModel;
+  }
+
+  /**
+   * Set the discrete model.
+   * @param discreteModel the discrete model to set
+   */
+  public void setDiscreteModel(MeshfreeModel discreteModel) {
+    this.discreteModel = discreteModel;
   }
 
 
