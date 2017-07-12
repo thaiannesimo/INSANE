@@ -1,0 +1,107 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.model.datamodel;
+
+import java.util.HashMap;
+import java.util.ListIterator;
+
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
+import br.ufmg.dees.insane.util.values.DomainPointValue;
+import br.ufmg.dees.insane.util.values.PointValue;
+import br.ufmg.dees.insane.util.values.ValuesSet;
+
+/**
+ * A class performing the generation of a PIM discrete model from 
+ * a data model.
+ * @author Lapo Gori
+ * @since july 2017
+ *
+ */
+public class PimModelGenerator extends MeshfreeModelGenerator {
+
+  /**
+   * A map representing the association between a constrained vertex and its constrain.
+   */
+  private HashMap<String, PointValues> restraintsMap;
+  
+  /**
+   * Default empty constructor.
+   */
+  public PimModelGenerator() {
+    this.restraintsMap = new HashMap<>();
+  }
+
+  @Override
+  protected void generateVertices() {
+    
+    System.out.println("Generation of the vertices and the background half-edge data structure");
+    System.out.println("Vertices distribution strategy: " + this.getDataModel().getNodalDistribution().getClass().getSimpleName());
+    long startTime = System.currentTimeMillis();
+    
+    //The original half-edge data structure
+    HalfEdgeDataStructure originalHeds = this.getDataModel().getPhysicalModel().getDomainTopology();
+    
+    //Generation of the vertices associated to the restraints
+    ListIterator<ValuesSet> restraintsList = this.getDataModel().getPhysicalModel().getLoadings().listIterator();
+    IPoint3d point;
+    PointValue pointValue;
+    String label;
+    Vertex vertex;
+    while (restraintsList.hasNext()) {
+      ValuesSet values = restraintsList.next();
+      //Iteration over the point restraints
+      ListIterator<DomainPointValue> domainPointValues = values.getPointValues().listIterator();
+      while (domainPointValues.hasNext()) {
+        DomainPointValue domainPointValue = domainPointValues.next();
+        pointValue = domainPointValue.getList().get(0);
+        point = pointValue.getCoord();
+        label = "" + Integer.parseInt(originalHeds.getVerticesList().getLast().getId()) + 1;
+        vertex = new Vertex(label, point);
+        originalHeds.addVertex(vertex);
+      }
+    }
+    
+    
+    //The new half-edge data structure of the domain
+    HalfEdgeDataStructure heds = this.dataModel.getNodalDistribution().generateVertices(this.dataModel.getPhysicalModel().getDomainTopology());
+    
+    //Adding the new domain topology to the model
+    this.discreteModel.setDomainTopology(heds);
+    
+    long endTime = System.currentTimeMillis();
+    System.out.println("Time: " + (endTime - startTime) + " ms");  
+    
+    // TODO Auto-generated method stub
+    super.generateVertices();
+  }
+  
+  
+
+}

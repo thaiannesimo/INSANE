@@ -139,7 +139,7 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureLa
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTorcionalLaw;
 import br.ufmg.dees.insane.model.datamodel.DataModel;
-import br.ufmg.dees.insane.model.datamodel.MeshfreeDataManager;
+import br.ufmg.dees.insane.model.datamodel.MeshfreeModelGenerator;
 import br.ufmg.dees.insane.model.datamodel.physicalmodel.PhysicalModel;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
@@ -189,7 +189,7 @@ public class DataModelPersistenceAsXml extends Persistence {
   /**
    * A data manager.
    */
-  private MeshfreeDataManager dataManager;
+  private MeshfreeModelGenerator dataManager;
 
   /**
    * Default empty constructor.
@@ -223,7 +223,7 @@ public class DataModelPersistenceAsXml extends Persistence {
       this.fillPhysicalModelFromFile(root, ns);
 
       //Fill the data manager
-      this.dataManager = new MeshfreeDataManager();
+      this.dataManager = new MeshfreeModelGenerator();
       this.fillDataManager(root, ns);
       
       long endTimeTot = System.currentTimeMillis();
@@ -264,7 +264,7 @@ public class DataModelPersistenceAsXml extends Persistence {
     if (!(discreteModelParametersElement == null)) {
 
       //Initialization of the data manager
-      this.dataManager = new MeshfreeDataManager();
+      this.dataManager = new MeshfreeModelGenerator();
 
       //Method and domain
       String method = discreteModelParametersElement.getAttributeValue(new QName(null, "method")).trim();
@@ -3556,7 +3556,7 @@ public class DataModelPersistenceAsXml extends Persistence {
    * Returns the model data manager.
    * @return the model data manager
    */
-  public MeshfreeDataManager getDataManager() {
+  public MeshfreeModelGenerator getDataManager() {
     return dataManager;
   }
 
@@ -3564,7 +3564,7 @@ public class DataModelPersistenceAsXml extends Persistence {
    * Set the model data manager.
    * @param dataManager the model data manager to set
    */
-  public void setDataManager(MeshfreeDataManager dataManager) {
+  public void setDataManager(MeshfreeModelGenerator dataManager) {
     this.dataManager = dataManager;
   }
 
