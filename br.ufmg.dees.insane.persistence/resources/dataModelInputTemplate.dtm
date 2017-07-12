@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <InsaneDataModel xmlns="http://www.dees.ufmg.br" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.dees.ufmg.br insane.xsd">
   
-  <Solution>
-    
-  </Solution>
+  <Solution class="SteadyState"></Solution>
   
   <DiscreteModelParameters method="PIM" domain="2D">
   
@@ -26,7 +24,7 @@
     	<InfluenceDomainsList>
     <SupportNodesSelection>
   	
-  	<RestraintsTreatment impositionMethod=lagrange>
+  	<RestraintsTreatment>
   		<IntegrationOrder object="LR1" intOrd="5 0 0">
   		<IntegrationOrder object="LR2" intOrd="5 0 0">
   		<IntegrationOrder object="LR3" intOrd="5 0 0">

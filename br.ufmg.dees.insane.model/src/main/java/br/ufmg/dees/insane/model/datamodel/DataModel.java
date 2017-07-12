@@ -90,9 +90,11 @@ public class DataModel {
   public static final String SOLUTION = "Solution";
   
   /**
-   * Default empty constructor.
+   * Construct a data model and initialize its maps.
    */
   public DataModel() {
+    this.discreteModelParameters = new HashMap<>();
+    this.facesAttributes = new HashMap<>();
   }
 
   /**

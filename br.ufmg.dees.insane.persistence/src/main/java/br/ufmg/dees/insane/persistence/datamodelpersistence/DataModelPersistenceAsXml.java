@@ -147,12 +147,10 @@ import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteDomainValue;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.Pim2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
-import br.ufmg.dees.insane.model.meshfreemodel.shape.PimShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistributionStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.RandomDistribution;
 import br.ufmg.dees.insane.model.modeldatamanager.MeshfreeDataManager;
-import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -205,6 +203,11 @@ public class DataModelPersistenceAsXml extends Persistence {
    */
   public void fillDataModelFromFile(String path) {
 
+    System.out.println("----------------------------------------------------");
+    System.out.println("Filling the data model from the input file");
+    System.out.println("----------------------------------------------------");
+    long startTimeTot = System.currentTimeMillis();
+    
     try {
 
       OMElement root = readXmlFile(path);
@@ -218,15 +221,20 @@ public class DataModelPersistenceAsXml extends Persistence {
 
       //Fill the physical model
       this.fillPhysicalModelFromFile(root, ns);
-      //      this.dataModel.setPhysicalModel(this.fillPhysicalModelFromFile(root, ns));
 
       //Fill the data manager
       this.dataManager = new MeshfreeDataManager();
       this.fillDataManager(root, ns);
-      //      this.dataManager = this.fillDataManager(root, ns);
+      
+      long endTimeTot = System.currentTimeMillis();
+      System.out.println("SUCCESS");
+      System.out.println("Total time:");
+      System.out.println(endTimeTot - startTimeTot + " ms");
+      System.out.println("----------------------------------------------------");
 
     } catch (Exception e) {
-      // TODO: handle exception
+      System.out.println("OPERATION FAILED");
+      e.printStackTrace();
     }
 
   }
