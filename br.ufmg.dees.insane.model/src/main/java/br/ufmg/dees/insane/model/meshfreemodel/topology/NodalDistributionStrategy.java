@@ -50,6 +50,6 @@ public abstract class NodalDistributionStrategy {
    * @param heds the informed half-edge data structure
    * @return the new half-edge data structure
    */
-  public abstract HalfEdgeDataStructure generateNodes(HalfEdgeDataStructure heds);
+  public abstract HalfEdgeDataStructure generateVertices(HalfEdgeDataStructure heds);
 
 }

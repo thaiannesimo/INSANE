@@ -79,7 +79,7 @@ public class RandomDistribution extends NodalDistributionStrategy {
 
   //TODO //To be reviewed when the triangulation by faces will be available
   @Override
-  public HalfEdgeDataStructure generateNodes(HalfEdgeDataStructure heds) {
+  public HalfEdgeDataStructure generateVertices(HalfEdgeDataStructure heds) {
 
     /*
      * Initialization of an instance of the class Boundary with 

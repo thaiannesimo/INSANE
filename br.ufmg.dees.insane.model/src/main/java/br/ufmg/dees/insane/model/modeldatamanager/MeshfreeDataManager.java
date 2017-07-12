@@ -181,7 +181,9 @@ public class MeshfreeDataManager extends ModelDataManager {
   public void init() {
     
     System.out.println("----------------------------------------------------");
-    System.out.println("Initialization of the meshfree data manager");
+    System.out.println("Generation of the discrete model by the meshfree data manager");
+    System.out.println("Method: " + this.discreteModelParameters.get(MeshfreeDataManager.METHOD));
+    System.out.println("Domain: " + this.discreteModelParameters.get(MeshfreeDataManager.DOMAIN));
     System.out.println("----------------------------------------------------");
     long startTimeTot = System.currentTimeMillis();
     
@@ -212,17 +214,17 @@ public class MeshfreeDataManager extends ModelDataManager {
   private void generateNodes() {
     
     System.out.println("Generation of the vertices and the background half-edge data structure");
+    System.out.println("Nodes distribution strategy: " + this.nodalDistribution.getClass().getSimpleName());
     long startTime = System.currentTimeMillis();
     
     //The new half-edge data structure of the domain
-    HalfEdgeDataStructure heds = this.nodalDistribution
-        .generateNodes(this.getModel().getInputDomainTopology());
+    HalfEdgeDataStructure heds = this.nodalDistribution.generateVertices(this.getModel().getInputDomainTopology());
     
     //Adding the new domain topology to the model
     this.getModel().setDomainTopology(heds);
     
     long endTime = System.currentTimeMillis();
-    System.out.println(endTime - startTime + " ms");
+    System.out.println("Time" + (endTime - startTime) + " ms");
     
     //Adding the nodes to the model using the vertices of the new topology
     this.setNodesList(heds);
@@ -289,8 +291,7 @@ public class MeshfreeDataManager extends ModelDataManager {
     System.out.println("Generation of the integration domains");
     long startTime = System.currentTimeMillis();
     
-    this.getIntegrationDomainsStrategy().setDomainDataStructure(this.getModel()
-        .getDomainTopology());
+    this.getIntegrationDomainsStrategy().setDomainDataStructure(this.getModel().getDomainTopology());
     this.getIntegrationDomainsStrategy().setModel(this.getModel());
     this.getIntegrationDomainsStrategy().generateIntegrationDomains();
     

@@ -124,7 +124,7 @@ public class TestRandDistributionAndAttributesTransference {
     
 //    this.rmDist.setOriginalHalfEdgeDataStructure(originalHeds);
     this.rmDist.setSubdivisionSize(5.0);
-    HalfEdgeDataStructure newHeds = this.rmDist.generateNodes(originalHeds);
+    HalfEdgeDataStructure newHeds = this.rmDist.generateVertices(originalHeds);
     
     ListIterator<Face> faces = newHeds.getFacesList().listIterator();
     Face face;
