@@ -66,6 +66,10 @@ public class ValuesSet {
    * Default empty constructor.
    */
   public ValuesSet() {
+    this.pointValues = new ArrayList<>();
+    this.lineValues = new ArrayList<>();
+    this.areaValues = new ArrayList<>();
+    this.volumeValues = new ArrayList<>();
   }
 
   /**

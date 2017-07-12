@@ -171,7 +171,7 @@ public abstract class Persistence extends Observable implements Observer {
   public static final String DISCRETE_MODEL_PARAMETERS = "DiscreteModelParameters";
   public static final String DISCRETIZATION_STRATEGY = "DiscretizationStrategy";
   public static final String NODAL_DISTRIBUTION_STRATEGY = "NodalDistributionStrategy";
-  public static final String INTEGRATION_DOMAINS_STRATEGY = "IntegationDomainsStrategy";
+  public static final String INTEGRATION_DOMAINS_STRATEGY = "IntegrationDomainsStrategy";
 
   /**
    * Default empty constructor.

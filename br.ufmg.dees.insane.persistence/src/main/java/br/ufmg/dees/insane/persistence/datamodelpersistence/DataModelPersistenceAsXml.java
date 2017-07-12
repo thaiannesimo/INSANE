@@ -227,7 +227,7 @@ public class DataModelPersistenceAsXml extends Persistence {
       this.fillDataManager(root, ns);
       
       long endTimeTot = System.currentTimeMillis();
-      System.out.println("SUCCESS");
+      System.out.println("OPERATION SUCCEEDED");
       System.out.println("Total time:");
       System.out.println(endTimeTot - startTimeTot + " ms");
       System.out.println("----------------------------------------------------");
@@ -351,7 +351,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 
       //Reading <SupportNodesScheme>
       OMElement supportNodesSchemeElement = discreteModelParametersElement
-          .getFirstChildWithName(new QName(ns, "SupportNodesSelectionScheme"));
+          .getFirstChildWithName(new QName(ns, "SupportNodesSelection"));
       if (!(supportNodesSchemeElement == null)) {
         this.dataModel.addDiscreteModelParameters(DataModel.SUPPORT_NODES_SCHEME, SupportNodesStrategy
             .createInstance(supportNodesSchemeElement.getAttributeValue(new QName(null, "type")).trim()));
@@ -430,7 +430,7 @@ public class DataModelPersistenceAsXml extends Persistence {
           Degeneration dg = this.dataModel.getPhysicalModel().getDegeneration(dgLabel);
           //The shape function
           String shapeLabel = faceAttributes.getFirstChildWithName(new QName(ns, "ShapeFunction")).getText().trim();
-          ArrayList<MeshfreeShape> shapes = (ArrayList<MeshfreeShape>) this.dataModel.getFacesAttributes().get(DataModel.SHAPE_FUNCTIONS_LIST);
+          ArrayList<MeshfreeShape> shapes = (ArrayList<MeshfreeShape>) this.dataModel.getDiscreteModelParameters().get(DataModel.SHAPE_FUNCTIONS_LIST);
           ListIterator<MeshfreeShape> shapesList = shapes.listIterator();
           while (shapesList.hasNext()) {
             MeshfreeShape shape = shapesList.next();
@@ -888,10 +888,10 @@ public class DataModelPersistenceAsXml extends Persistence {
                 while (pointValuesIterator.hasNext()) {
                   //Read the <PointLoad>
                   OMElement aux = pointValuesIterator.next();
-                  if (!(aux == null) && aux.getLocalName().trim().equals(Persistence.POINT_LOAD)) {
+                  if (aux.getLocalName().trim().equals(Persistence.POINT_LOAD)) {
                     pointValue = new PointValue();
                     //Read the coordinates
-                    OMElement coords = loading.getFirstChildWithName(new QName(ns, Persistence.POINT));
+                    OMElement coords = aux.getFirstChildWithName(new QName(ns, Persistence.POINT));
                     if (!(coords == null)) {
                       text = coords.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -901,7 +901,7 @@ public class DataModelPersistenceAsXml extends Persistence {
                       pointValue.setCoord(new IPoint3d(x, y, z));
                     }
                     //Read the point load
-                    OMElement loadValue = loading.getFirstChildWithName(new QName(ns, Persistence.VALUE));
+                    OMElement loadValue = aux.getFirstChildWithName(new QName(ns, Persistence.VALUE));
                     if (!(loadValue == null)) {
                       text = loadValue.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -939,7 +939,7 @@ public class DataModelPersistenceAsXml extends Persistence {
                   if (!(aux == null) && aux.getLocalName().trim().equals(Persistence.POINT_LOAD)) {
                     pointValue = new PointValue();
                     //Read the coordinates
-                    OMElement coords = loading.getFirstChildWithName(new QName(ns, Persistence.POINT));
+                    OMElement coords = aux.getFirstChildWithName(new QName(ns, Persistence.POINT));
                     if (!(coords == null)) {
                       text = coords.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -949,7 +949,7 @@ public class DataModelPersistenceAsXml extends Persistence {
                       pointValue.setCoord(new IPoint3d(x, y, z));
                     }
                     //Read the point load
-                    OMElement loadValue = loading.getFirstChildWithName(new QName(ns, Persistence.VALUE));
+                    OMElement loadValue = aux.getFirstChildWithName(new QName(ns, Persistence.VALUE));
                     if (!(loadValue == null)) {
                       text = loadValue.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -988,7 +988,7 @@ public class DataModelPersistenceAsXml extends Persistence {
                   if (!(aux == null) && aux.getLocalName().trim().equals(Persistence.POINT_LOAD)) {
                     pointValue = new PointValue();
                     //Read the coordinates
-                    OMElement coords = loading.getFirstChildWithName(new QName(ns, Persistence.POINT));
+                    OMElement coords = aux.getFirstChildWithName(new QName(ns, Persistence.POINT));
                     if (!(coords == null)) {
                       text = coords.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -998,7 +998,7 @@ public class DataModelPersistenceAsXml extends Persistence {
                       pointValue.setCoord(new IPoint3d(x, y, z));
                     }
                     //Read the point load
-                    OMElement loadValue = loading.getFirstChildWithName(new QName(ns, Persistence.VALUE));
+                    OMElement loadValue = aux.getFirstChildWithName(new QName(ns, Persistence.VALUE));
                     if (!(loadValue == null)) {
                       text = loadValue.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -1020,7 +1020,6 @@ public class DataModelPersistenceAsXml extends Persistence {
             }
           } //End of the iterations over the loads of a loadingElement
           this.dataModel.getPhysicalModel().addLoading(values);
-          //          loadingsList.add(values);
         }
       } //End of the iterations over the loadings
     }
@@ -1134,7 +1133,7 @@ public class DataModelPersistenceAsXml extends Persistence {
                   if (!(aux == null) && aux.getLocalName().trim().equals(Persistence.POINT_RESTRAINT)) {
                     pointValue = new PointValue();
                     //Read the <Point>
-                    OMElement coords = restraint.getFirstChildWithName(new QName(ns, Persistence.POINT));
+                    OMElement coords = aux.getFirstChildWithName(new QName(ns, Persistence.POINT));
                     if (!(coords == null)) {
                       text = coords.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -1144,7 +1143,7 @@ public class DataModelPersistenceAsXml extends Persistence {
                       pointValue.setCoord(new IPoint3d(x, y, z));
                     }
                     //Reading the <Value>
-                    OMElement restValue = restraint.getFirstChildWithName(new QName(ns, Persistence.VALUE));
+                    OMElement restValue = aux.getFirstChildWithName(new QName(ns, Persistence.VALUE));
                     if (!(restValue == null)) {
                       text = restValue.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -1155,7 +1154,7 @@ public class DataModelPersistenceAsXml extends Persistence {
                       pointValue.setValue(dpv);
                     }
                     //Reading the <Nature> of this restraint
-                    OMElement restNature = restraint.getFirstChildWithName(new QName(ns, Persistence.NATURE));
+                    OMElement restNature = aux.getFirstChildWithName(new QName(ns, Persistence.NATURE));
                     if (!(restNature == null)) {
                       text = restNature.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -1194,7 +1193,7 @@ public class DataModelPersistenceAsXml extends Persistence {
                   if (!(aux == null) && aux.getLocalName().trim().equals(Persistence.POINT_RESTRAINT)) {
                     pointValue = new PointValue();
                     //Read the <Point>
-                    OMElement coords = restraint.getFirstChildWithName(new QName(ns, Persistence.POINT));
+                    OMElement coords = aux.getFirstChildWithName(new QName(ns, Persistence.POINT));
                     if (!(coords == null)) {
                       text = coords.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -1204,7 +1203,7 @@ public class DataModelPersistenceAsXml extends Persistence {
                       pointValue.setCoord(new IPoint3d(x, y, z));
                     }
                     //Reading the <Value>
-                    OMElement restValue = restraint.getFirstChildWithName(new QName(ns, Persistence.VALUE));
+                    OMElement restValue = aux.getFirstChildWithName(new QName(ns, Persistence.VALUE));
                     if (!(restValue == null)) {
                       text = restValue.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -1215,7 +1214,7 @@ public class DataModelPersistenceAsXml extends Persistence {
                       pointValue.setValue(dpv);
                     }
                     //Reading the <Nature> of this restraint
-                    OMElement restNature = restraint.getFirstChildWithName(new QName(ns, Persistence.NATURE));
+                    OMElement restNature = aux.getFirstChildWithName(new QName(ns, Persistence.NATURE));
                     if (!(restNature == null)) {
                       text = restNature.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -1255,7 +1254,7 @@ public class DataModelPersistenceAsXml extends Persistence {
                   if (!(aux == null) && aux.getLocalName().trim().equals(Persistence.POINT_RESTRAINT)) {
                     pointValue = new PointValue();
                     //Read the <Point>
-                    OMElement coords = restraint.getFirstChildWithName(new QName(ns, Persistence.POINT));
+                    OMElement coords = aux.getFirstChildWithName(new QName(ns, Persistence.POINT));
                     if (!(coords == null)) {
                       text = coords.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -1265,7 +1264,7 @@ public class DataModelPersistenceAsXml extends Persistence {
                       pointValue.setCoord(new IPoint3d(x, y, z));
                     }
                     //Reading the <Value>
-                    OMElement restValue = restraint.getFirstChildWithName(new QName(ns, Persistence.VALUE));
+                    OMElement restValue = aux.getFirstChildWithName(new QName(ns, Persistence.VALUE));
                     if (!(restValue == null)) {
                       text = restValue.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -1276,7 +1275,7 @@ public class DataModelPersistenceAsXml extends Persistence {
                       pointValue.setValue(dpv);
                     }
                     //Reading the <Nature> of this restraint
-                    OMElement restNature = restraint.getFirstChildWithName(new QName(ns, Persistence.NATURE));
+                    OMElement restNature = aux.getFirstChildWithName(new QName(ns, Persistence.NATURE));
                     if (!(restNature == null)) {
                       text = restNature.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
