@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.datamodel;
 
+import java.util.ArrayList;
 import java.util.ListIterator;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
@@ -33,6 +34,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
+import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 
 /**
@@ -57,6 +59,7 @@ public class MeshfreeDataManager {
    * Generate a discrete model.
    * @throws Exception 
    */
+  @SuppressWarnings("unchecked")
   public void generateDiscreteModel() throws Exception {
     
     System.out.println("----------------------------------------------------");
@@ -80,6 +83,10 @@ public class MeshfreeDataManager {
     
     //Setting the support nodes strategy
     this.discreteModel.setSuppNodesSelectionStrategy((SupportNodesStrategy) this.dataModel.getDiscreteModelParameters().get(DataModel.SUPPORT_NODES_SCHEME));
+    
+    //Setting the shape function
+    // TODO see how to treat different shape functions
+    this.discreteModel.setShape(((ArrayList<MeshfreeShape>) this.dataModel.getDiscreteModelParameters().get(DataModel.SHAPE_FUNCTIONS_LIST)).get(0));
     
     /*
      * Generation of the vertices in the physical domain and of 

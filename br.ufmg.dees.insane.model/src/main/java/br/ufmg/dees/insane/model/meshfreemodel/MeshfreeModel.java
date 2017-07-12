@@ -48,32 +48,6 @@ import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistributionStrateg
  *
  */
 public class MeshfreeModel extends Model {
-
-  /**
-   * The data manager of this meshfree model. This object drives 
-   * the nodes generation inside the domain and the integration 
-   * cells construction. 
-   */
-  private MeshfreeDataManager dataManager;
-  
-  /**
-   * This object represents the strategy for the nodal distribution.
-   */
-  private NodalDistributionStrategy nodalDistributionStrategy;
-  
-  /**
-   * This object represents the data structure of the internal domain as 
-   * provided by the input file. This should contain the regions of the 
-   * domain with their attributes. This object must be filled by the class 
-   * PersistenceAsXml. It is used by a data manager to fill the meshfree model.
-   */
-  private HalfEdgeDataStructure inputDomainTopology;
-  
-//  /**
-//   * This object represents the data structure of the boundary of the 
-//   * domain as provided by the input file.
-//   */
-//  private Boundary inputBoundaryTopology;
   
   /**
    * This object represents the data structure of the domain, as 
@@ -182,54 +156,6 @@ public class MeshfreeModel extends Model {
    * of a vertex of the half-edge data structure.
    */
   public static final String NODE = "NODE";
-  
-  /**
-   * Returns the data manager of this model.
-   * @return the data manager of this model
-   */
-  public MeshfreeDataManager getDataManager() {
-    return dataManager;
-  }
-
-  /**
-   * Set the data manager of this model.
-   * @param dataManager the data manager to set
-   */
-  public void setDataManager(MeshfreeDataManager dataManager) {
-    this.dataManager = dataManager;
-  }
-
-  /**
-   * Returns the strategy for the nodal distribution.
-   * @return the strategy for the nodal distribution
-   */
-  public NodalDistributionStrategy getNodalDistributionStrategy() {
-    return nodalDistributionStrategy;
-  }
-
-  /**
-   * Set the strategy for the nodal distribution.
-   * @param nodalDistribution the nodal distribution strategy to set
-   */
-  public void setNodalDistributionStrategy(NodalDistributionStrategy nodalDistribution) {
-    this.nodalDistributionStrategy = nodalDistribution;
-  }
-
-  /**
-   * Returns the input topology of the domain. 
-   * @return the input topology of the domain
-   */
-  public HalfEdgeDataStructure getInputDomainTopology() {
-    return inputDomainTopology;
-  }
-
-  /**
-   * Set the input topology of the domain.
-   * @param inputDomainTopology the input topology to set
-   */
-  public void setInputDomainTopology(HalfEdgeDataStructure inputDomainTopology) {
-    this.inputDomainTopology = inputDomainTopology;
-  }
 
 //  /**
 //   * Returns the input topology of the domain boundary.
