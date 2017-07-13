@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.util.values;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
  * A class representing a set of values.
@@ -48,9 +49,21 @@ public class ValuesSet {
   private ArrayList<DomainPointValue> pointValues;
   
   /**
+   * A set of point values defined on geometrical vertices. Each entry 
+   * is represented by the label of a vertex and by the object 
+   * DomainPointValue associated to this vertex.
+   */
+  private HashMap<String, DomainPointValue> vertexValues;
+  
+  /**
    * A set of line values.
    */
   private ArrayList<DomainLineValue> lineValues;
+  
+  /**
+   * A line value defined on an edge of the geometrical structure.
+   */
+  private HashMap<String, DomainLineValue> edgeValues;
   
   /**
    * A set of area values.
@@ -70,6 +83,7 @@ public class ValuesSet {
     this.lineValues = new ArrayList<>();
     this.areaValues = new ArrayList<>();
     this.volumeValues = new ArrayList<>();
+    this.vertexValues = new HashMap<>();
   }
 
   /**
@@ -110,6 +124,31 @@ public class ValuesSet {
    */
   public void addPointValue(DomainPointValue pv) {
     this.pointValues.add(pv);
+  }
+
+  /**
+   * Return the point values associated to vertices.
+   * @return the vertex values
+   */
+  public HashMap<String, DomainPointValue> getVertexValues() {
+    return vertexValues;
+  }
+
+  /**
+   * Set the point values associated to vertices.
+   * @param vertexValues the vertex values to set
+   */
+  public void setVertexValues(HashMap<String, DomainPointValue> vertexValues) {
+    this.vertexValues = vertexValues;
+  }
+  
+  /**
+   * Add a vertex value to the list.
+   * @param key the label of the vertex
+   * @param vertexValue the value associated to the vertex
+   */
+  public void addVertexValue(String key, DomainPointValue vertexValue) {
+    this.vertexValues.put(key, vertexValue);
   }
 
   /**

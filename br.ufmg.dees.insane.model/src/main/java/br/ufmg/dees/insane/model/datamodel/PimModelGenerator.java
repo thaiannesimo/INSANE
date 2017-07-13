@@ -27,12 +27,15 @@
 package br.ufmg.dees.insane.model.datamodel;
 
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.ListIterator;
+import java.util.Map.Entry;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
+import br.ufmg.dees.insane.util.values.DomainLineValue;
 import br.ufmg.dees.insane.util.values.DomainPointValue;
 import br.ufmg.dees.insane.util.values.PointValue;
 import br.ufmg.dees.insane.util.values.ValuesSet;
@@ -49,8 +52,8 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
   /**
    * A map representing the association between a constrained vertex and its constrain.
    */
-  private HashMap<String, PointValues> restraintsMap;
-  
+  private HashMap<String, PointValue> restraintsMap;
+
   /**
    * Default empty constructor.
    */
@@ -60,14 +63,14 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
 
   @Override
   protected void generateVertices() {
-    
+
     System.out.println("Generation of the vertices and the background half-edge data structure");
     System.out.println("Vertices distribution strategy: " + this.getDataModel().getNodalDistribution().getClass().getSimpleName());
     long startTime = System.currentTimeMillis();
-    
+
     //The original half-edge data structure
     HalfEdgeDataStructure originalHeds = this.getDataModel().getPhysicalModel().getDomainTopology();
-    
+
     //Generation of the vertices associated to the restraints
     ListIterator<ValuesSet> restraintsList = this.getDataModel().getPhysicalModel().getLoadings().listIterator();
     IPoint3d point;
@@ -76,32 +79,71 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
     Vertex vertex;
     while (restraintsList.hasNext()) {
       ValuesSet values = restraintsList.next();
+
       //Iteration over the point restraints
       ListIterator<DomainPointValue> domainPointValues = values.getPointValues().listIterator();
       while (domainPointValues.hasNext()) {
         DomainPointValue domainPointValue = domainPointValues.next();
         pointValue = domainPointValue.getList().get(0);
+        //The coordinates of this point value
         point = pointValue.getCoord();
+        //Setting the label of the new vertex associated to this point value
         label = "" + Integer.parseInt(originalHeds.getVerticesList().getLast().getId()) + 1;
         vertex = new Vertex(label, point);
+        //Adding a new vertex to the half-edge data structure
         originalHeds.addVertex(vertex);
+        //Setting the restraints map
+        this.restraintsMap.put(label, pointValue);
       }
+
+      //Iteration over the vertex restraints
+      Iterator<Entry<String, DomainPointValue>> vertexRestraintsIt = values.getVertexValues().entrySet().iterator();
+      while (vertexRestraintsIt.hasNext()) {
+        Entry<String, DomainPointValue> pair = vertexRestraintsIt.next();
+        label = pair.getKey();
+        pointValue = pair.getValue().getList().get(0);
+        this.restraintsMap.put(label, pointValue);
+      }
+
+      //Iteration over the line restraints
+      ListIterator<DomainLineValue> domainLineValues = values.getLineValues().listIterator();
+      while (domainLineValues.hasNext()) {
+        DomainLineValue domainLineValue = domainLineValues.next();
+        //Iteration over the point values of this line value
+        ListIterator<PointValue> pointValues = domainLineValue.getList().listIterator();
+        while (pointValues.hasNext()) {
+          pointValue = pointValues.next();
+          //The coordinates of this point value
+          point = pointValue.getCoord();
+          //Setting the label of the new vertex associated to this point value
+          label = "" + Integer.parseInt(originalHeds.getVerticesList().getLast().getId()) + 1;
+          vertex = new Vertex(label, point);
+          //Adding a new vertex to the half-edge data structure
+          originalHeds.addVertex(vertex);
+          //Setting the restraints map
+          this.restraintsMap.put(label, pointValue);
+        }
+      }
+
+      //Iteration over the edge restraints
+      
+
     }
-    
-    
+
+
     //The new half-edge data structure of the domain
     HalfEdgeDataStructure heds = this.dataModel.getNodalDistribution().generateVertices(this.dataModel.getPhysicalModel().getDomainTopology());
-    
+
     //Adding the new domain topology to the model
     this.discreteModel.setDomainTopology(heds);
-    
+
     long endTime = System.currentTimeMillis();
     System.out.println("Time: " + (endTime - startTime) + " ms");  
-    
+
     // TODO Auto-generated method stub
     super.generateVertices();
   }
-  
-  
+
+
 
 }

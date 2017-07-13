@@ -207,7 +207,7 @@ public class DataModelPersistenceAsXml extends Persistence {
     System.out.println("Filling the data model from the input file");
     System.out.println("----------------------------------------------------");
     long startTimeTot = System.currentTimeMillis();
-    
+
     try {
 
       OMElement root = readXmlFile(path);
@@ -225,7 +225,7 @@ public class DataModelPersistenceAsXml extends Persistence {
       //Fill the data manager
       this.dataManager = new MeshfreeModelGenerator();
       this.fillDataManager(root, ns);
-      
+
       long endTimeTot = System.currentTimeMillis();
       System.out.println("OPERATION SUCCEEDED");
       System.out.println("Total time:");
@@ -271,7 +271,7 @@ public class DataModelPersistenceAsXml extends Persistence {
       String domain = discreteModelParametersElement.getAttributeValue(new QName(null, "domain")).trim();
       this.dataModel.addDiscreteModelParameters(DataModel.METHOD, method);
       this.dataModel.addDiscreteModelParameters(DataModel.DOMAIN, domain);
-      
+
       //Reading <ProblemDriver>
       if (!(discreteModelParametersElement.getFirstChildWithName(new QName(ns, "ProblemDriver")) == null)) {
         String pdLabel = discreteModelParametersElement.getFirstChildWithName(new QName(ns, "ProblemDriver")).getText().trim();
@@ -280,7 +280,7 @@ public class DataModelPersistenceAsXml extends Persistence {
       } else {
         throw new Exception("Invalid Problem Driver");
       }
-      
+
       //Reading <GlobalAnalysisModel>
       if (!(discreteModelParametersElement.getFirstChildWithName(new QName(ns, "GlobalAnalysisModel")) == null)) {
         String gamLabel = discreteModelParametersElement.getFirstChildWithName(new QName(ns, "GlobalAnalysisModel")).getText().trim();
@@ -289,7 +289,7 @@ public class DataModelPersistenceAsXml extends Persistence {
       } else {
         throw new Exception("Invalid Global Analysis Model");
       }
-      
+
       //Read the <DiscretizationStrategy>
       OMElement discretizationStrategyElement = discreteModelParametersElement.getFirstChildWithName(new QName(ns, Persistence.DISCRETIZATION_STRATEGY));
 
@@ -325,7 +325,7 @@ public class DataModelPersistenceAsXml extends Persistence {
       OMElement shapesListElement = discreteModelParametersElement.getFirstChildWithName(new QName(ns, "ShapeFunctionsList"));
 
       if (!(shapesListElement == null)) {
-        
+
         MeshfreeShape shape;
 
         //List of meshfree shape functions
@@ -362,13 +362,13 @@ public class DataModelPersistenceAsXml extends Persistence {
       //Reading <RestraintsTreatment>
       OMElement restraintsTreatmentElement = discreteModelParametersElement.getFirstChildWithName(new QName(ns, "RestraintsTreatment"));
       if (!(restraintsTreatmentElement == null)) {
-        
+
         //Imposition method
         if (!(restraintsTreatmentElement.getAttributeValue(new QName(null, "impositionMethod")) == null)) {
           this.dataModel.addDiscreteModelParameters(DataModel.RESTRAINTS_IMPOSITION_METHOD, 
               restraintsTreatmentElement.getAttributeValue(new QName(null, "impositionMethod")).trim());
         }
-        
+
         //Iteration over the integrations orders of the restraints
         HashMap<String, int[]> integrationOrders = new HashMap<>();
         Iterator<OMElement> intOrderIterator = restraintsTreatmentElement.getChildElements();
@@ -386,11 +386,11 @@ public class DataModelPersistenceAsXml extends Persistence {
         }
         this.dataModel.addDiscreteModelParameters(DataModel.RESTRAINTS_INTEGRATION_ORDER, integrationOrders);
       }
-      
+
       //Reading <LoadingsTreatment>
       OMElement loadingsTreatmentElement = discreteModelParametersElement.getFirstChildWithName(new QName(ns, "LoadingsTreatment"));
       if (!(loadingsTreatmentElement == null)) {
-        
+
         //Iteration over the integrations orders of the loadings
         HashMap<String, int[]> integrationOrders = new HashMap<>();
         Iterator<OMElement> intOrderIterator = loadingsTreatmentElement.getChildElements();
@@ -411,7 +411,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 
       //Reading the attributes on the geometry
       if (domain.equals("2D")) {
-                
+
         OMElement facesAttributesElement = discreteModelParametersElement.getFirstChildWithName(new QName(ns, "FacesAttributes"));
         Iterator<OMElement> facesAttributesiterator = facesAttributesElement.getChildElements();
         while (facesAttributesiterator.hasNext()) {
@@ -438,16 +438,16 @@ public class DataModelPersistenceAsXml extends Persistence {
               faceAttributesMap.put(DataModel.SHAPE_FUNCTION, shape);
             }
           }
-          
+
           faceAttributesMap.put(DataModel.ANALYSIS_MODEL, am);
           faceAttributesMap.put(DataModel.CONSTITUTIVE_MODEL, cm);
           faceAttributesMap.put(DataModel.DEGENERATION, dg);
-          
+
           //Adding the attributes of this face to the faces attributes map in the data manager
           this.dataModel.addFaceAttribute(faceLabel, faceAttributesMap);
         }
       }
-      
+
     } else {
       throw new Exception("Error filling the data manager");
     }
@@ -1076,15 +1076,8 @@ public class DataModelPersistenceAsXml extends Persistence {
 
               //Read a <PointRestraint>
               if (restraint.getLocalName().trim().equals(Persistence.POINT_RESTRAINT)) {
-                pointValue = new PointValue();
-                //Reading the <Vertex>
-                OMElement vertexElement = restraint.getFirstChildWithName(new QName(ns, "Vertex"));
-                if (!(vertexElement == null)) {
-                  text = vertexElement.getText().trim();
-                  Vertex vertex = this.dataModel.getPhysicalModel().getDomainTopology().getVertex(text);
-                  pointValue.setCoord(new IPoint3d(vertex.getCoords()));
-                }
-                
+                pointValue = new PointValue();  
+
                 //Reading the <Point>
                 OMElement coords = restraint.getFirstChildWithName(new QName(ns, Persistence.POINT));
                 if (!(coords == null)) {
@@ -1124,13 +1117,49 @@ public class DataModelPersistenceAsXml extends Persistence {
                 values.addPointValue((DomainPointValue) value);
               } //End reading <PointRestraint>
 
+              //Read a <VertexRestraint>
+              if (restraint.getLocalName().trim().equals("VertexRestraint")) {
+                
+                //Initialization of a point value
+                pointValue = new PointValue();
+
+                //The vertex label
+                String label = restraint.getAttributeValue(new QName(null, "vertex")).trim();
+                //The vertex
+                Vertex vertex = this.dataModel.getPhysicalModel().getDomainTopology().getVertex(label);
+                //Setting the point value coordinates as the ones of the vertex
+                pointValue.setCoord(new IPoint3d(vertex.getCoords()));
+                
+                //Reading the <Value>
+                OMElement restValue = restraint.getFirstChildWithName(new QName(ns, Persistence.VALUE));
+                if (!(restValue == null)) {
+                  text = restValue.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  DoublePointValues dpv = new DoublePointValues();
+                  while (stk.hasMoreTokens()) {
+                    dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+                  }
+                  pointValue.setValue(dpv);
+                }
+                //Reading the <Nature> of this restraint
+                OMElement restNature = restraint.getFirstChildWithName(new QName(ns, Persistence.NATURE));
+                if (!(restNature == null)) {
+                  text = restNature.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  BooleanPointValues bpv = new BooleanPointValues();
+                  while (stk.hasMoreTokens()) {
+                    bpv.addPointValue(Boolean.parseBoolean(stk.nextToken()));
+                  }
+                  pointValue.setNature(bpv);
+                }
+                //Add this restraint to the Values object
+                value = new DomainPointValue(pointValue);
+                value.setNature(DiscreteDomainValue.POINT_RESTRAINT);
+                values.addVertexValue(label, (DomainPointValue) value);
+              } //End reading <VertexRestraint>
+
               //Read a <LineRestraint>
               if (restraint.getLocalName().trim().equals(Persistence.LINE_RESTRAINT)) {
-                //Read the integration order
-                //                int[] intOrder = {0, 0, 0};
-                //                if (!(restraint.getAttributeValue(new QName(null, "intOrd")) == null)) {
-                //                  intOrder[0] = Integer.parseInt(restraint.getAttributeValue(new QName(null, "intOrd")));
-                //                }
                 //Setting the ArrayList for the point loads
                 ArrayList<PointValue> pointValues = new ArrayList<>();
                 //Read the point loads of this line
@@ -1181,16 +1210,13 @@ public class DataModelPersistenceAsXml extends Persistence {
                 values.addLineValue((DomainLineValue) value);
               } //End reading <LineRestraint>
 
+              //Read an <EdgeRestraint>
+              if (restraint.getLocalName().trim().equals("EdgeRestraint")) {
+                
+              }
+              
               //Read an <AreaRestraint>
               if (restraint.getLocalName().trim().equals(Persistence.AREA_RESTRAINT)) {
-                //Read the integration order
-                //                int[] intOrder = {0, 0, 0};
-                //                if (!(restraint.getAttributeValue(new QName(null, "intOrd")) == null)) {
-                //                  text = restraint.getAttributeValue(new QName(null, "intOrd")).trim();
-                //                  StringTokenizer stk = new StringTokenizer(text, " ");
-                //                  intOrder[0] = Integer.parseInt(stk.nextToken());
-                //                  intOrder[1] = Integer.parseInt(stk.nextToken());
-                //                }
                 //Setting the ArrayList for the point loads
                 ArrayList<PointValue> pointValues = new ArrayList<>();
                 //Read the point loads of this line
@@ -3579,7 +3605,7 @@ public class DataModelPersistenceAsXml extends Persistence {
   @Override
   public void update(Observable o, Object arg) {
     // TODO Auto-generated method stub
-    
+
   }
 
 }

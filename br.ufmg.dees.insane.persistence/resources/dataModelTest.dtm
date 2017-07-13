@@ -25,6 +25,7 @@
     </SupportNodesSelection>
     
     <RestraintsTreatment>
+      <IntegrationOrder object="ER1" intOrd="5 0 0"></IntegrationOrder>
       <IntegrationOrder object="LR1" intOrd="5 0 0"></IntegrationOrder>
     </RestraintsTreatment>
     
@@ -105,21 +106,39 @@
       
       <RestraintList>
 	<Restraint label="R1">
+	  
+	  <EdgeRestraint edge="1" label="ER1">
+	    <VertexRestraint vertex="1">
+	      <Value>0.0 0.0</Value>
+	      <Nature>false true</Nature>
+	    </VertexRestraint>
+	    <VertexRestraint vertex="2">
+	      <Value>0.0 0.0</Value>
+	      <Nature>false true</Nature>
+	    </VertexRestraint>
+	  </EdgeRestraint>
+	  
+	  <VertexRestraint vertex="1">
+	    <Value>0.0 0.0</Value>
+	    <Nature>true false</Nature>
+	  </VertexRestraint>
+	  
 	  <LineRestraint label="LR1">
 	    <PointRestraint>
-	      <Point>0.0 0.0 0</Point>
+	      <Point>0.25 1</Point>
 	      <Value>0.0 0.0</Value>
-	      <Nature>false true</Nature>
+	      <Nature>true false</Nature>
 	    </PointRestraint>
 	    <PointRestraint>
-	      <Point>1.0 0.0 0</Point>
+	      <Point>0.75 0.5</Point>
 	      <Value>0.0 0.0</Value>
-	      <Nature>false true</Nature>
+	      <Nature>true false</Nature>
 	    </PointRestraint>
 	  </LineRestraint>
+	  
 	  <PointRestraint>
-	    <Point>0.0 0.0 0</Point>
-	    <Value>0.0 0.0 0.0</Value>
+	    <Point>0.0 1.0</Point>
+	    <Value>0.0 0.0</Value>
 	    <Nature>true false</Nature>
 	  </PointRestraint>
 	</Restraint>
