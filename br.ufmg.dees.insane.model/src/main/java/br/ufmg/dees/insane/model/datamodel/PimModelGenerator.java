@@ -33,7 +33,9 @@ import java.util.Map.Entry;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.LinearCurve;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.values.DomainLineValue;
 import br.ufmg.dees.insane.util.values.DomainPointValue;
@@ -109,7 +111,25 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
       ListIterator<DomainLineValue> domainLineValues = values.getLineValues().listIterator();
       while (domainLineValues.hasNext()) {
         DomainLineValue domainLineValue = domainLineValues.next();
-        //Iteration over the point values of this line value
+        //Creation of a curve using the point values of this line value
+        Curve curve;
+        int numValues = domainLineValue.getList().size();
+        switch (numValues) {
+        case 2:
+          //Creation of a linear curve
+          PointValue firstPv = domainLineValue.getList().get(0);
+          PointValue secondPv = domainLineValue.getList().get(1);
+          curve = new LinearCurve(firstPv.getCoord(), secondPv.getCoord());
+          //Length of the linear curve
+          break;
+
+        default:
+          break;
+        }
+        
+        
+        
+        
         ListIterator<PointValue> pointValues = domainLineValue.getList().listIterator();
         while (pointValues.hasNext()) {
           pointValue = pointValues.next();
