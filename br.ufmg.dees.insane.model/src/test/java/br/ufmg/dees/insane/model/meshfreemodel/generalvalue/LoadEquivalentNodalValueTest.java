@@ -38,6 +38,9 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstMod
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
+import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
+import br.ufmg.dees.insane.model.discretevalues.DiscreteLineValue;
+import br.ufmg.dees.insane.model.discretevalues.meshfreeequivalentvalues.FieldLoadEquivalentNodalValue;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;

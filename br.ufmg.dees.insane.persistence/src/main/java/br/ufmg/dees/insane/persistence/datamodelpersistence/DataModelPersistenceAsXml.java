@@ -141,10 +141,10 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTo
 import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.datamodel.MeshfreeModelGenerator;
 import br.ufmg.dees.insane.model.datamodel.physicalmodel.PhysicalModel;
+import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteDomainValue;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.Pim2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;

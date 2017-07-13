@@ -43,12 +43,12 @@ import org.apache.axiom.om.OMFactory;
 import org.apache.axiom.om.OMNamespace;
 import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteAreaValue;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteLineValue;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscretePointValue;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteDomainValue;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteVolumeValue;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteValues;
+import br.ufmg.dees.insane.model.discretevalues.DiscreteAreaValue;
+import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
+import br.ufmg.dees.insane.model.discretevalues.DiscreteLineValue;
+import br.ufmg.dees.insane.model.discretevalues.DiscretePointValue;
+import br.ufmg.dees.insane.model.discretevalues.DiscreteValues;
+import br.ufmg.dees.insane.model.discretevalues.DiscreteVolumeValue;
 import br.ufmg.dees.insane.persistence.ValidateSaxStream;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.SteadyState;

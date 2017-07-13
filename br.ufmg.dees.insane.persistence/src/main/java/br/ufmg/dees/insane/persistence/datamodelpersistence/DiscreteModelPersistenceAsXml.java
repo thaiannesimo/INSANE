@@ -35,12 +35,12 @@ import javax.xml.namespace.QName;
 
 import org.apache.axiom.om.OMElement;
 
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteAreaValue;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteDomainValue;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteLineValue;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscretePointValue;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteValues;
-import br.ufmg.dees.insane.model.meshfreemodel.generalvalue.DiscreteVolumeValue;
+import br.ufmg.dees.insane.model.discretevalues.DiscreteAreaValue;
+import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
+import br.ufmg.dees.insane.model.discretevalues.DiscreteLineValue;
+import br.ufmg.dees.insane.model.discretevalues.DiscretePointValue;
+import br.ufmg.dees.insane.model.discretevalues.DiscreteValues;
+import br.ufmg.dees.insane.model.discretevalues.DiscreteVolumeValue;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
