@@ -35,6 +35,8 @@ package br.ufmg.dees.insane.util.complexvariables;
 public class IComplex {
   
   private double[] complex = new double[2];
+  private double[] square = new double [2];
+  private double[] division = new double [2];
   
   public IComplex() {
     complex[0] = 0.0;
@@ -59,7 +61,32 @@ public class IComplex {
   }
   
   public void setImaginaryPart(double im) {
-    complex[0] = im;
+    complex[1] = im;
   }
-
+  
+  public void squareComplex() {
+    square[0] = (complex[0] * complex[0]) - (complex[1] * complex[1]);
+    square[1] = 2.0 * complex[0] * complex[1];
+  }
+  
+  public double getRealPartSquareComplex() {
+    return square[0];
+  }
+  
+  public double getImaginaryPartSquareComplex() {
+    return square[1];
+  }
+  
+  public void divisionByComplex() {
+    division[0] = complex[0] / (complex[0] * complex[0] + complex[1] * complex[1]);
+    division[1] = -complex[1] / (complex[0] * complex[0] + complex[1] * complex[1]);  
+  }
+  
+  public double getRealPartDivisionByComplex() {
+    return division[0];
+  }
+  
+  public double getImaginaryPartDivisionByComplex() {
+    return division[1];
+  }
 }

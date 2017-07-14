@@ -85,7 +85,22 @@ public abstract class Orthotropic2D extends FundamentalSolution {
         
   }
   
-  public void getMatrixP(HashMap<String, Double> matValues) {
-  
+  public void getMatrixP(HashMap<String, Double> matValues) {  
+    
+    double beta11 = 1.0 / matValues.get("ELASTICITY");
+    double beta12 = -1.0 * matValues.get("POISSON12") / matValues.get("ELASTICITY");
+    double beta22 = 1.0 / matValues.get("ELASTICITY22");
+    
+    realP.getMatrix()[0][0] = beta11 * dMu1.getRealPartSquareComplex() + beta12;
+    realP.getMatrix()[1][0] = beta12 * dMu1.getRealPart() + beta22 * dMu1.getRealPartDivisionByComplex();
+    
+    realP.getMatrix()[0][1] = beta11 * dMu2.getRealPartSquareComplex() + beta12;
+    realP.getMatrix()[1][1] = beta12 * dMu2.getRealPart() + beta22 * dMu2.getRealPartDivisionByComplex();
+    
+    imagP.getMatrix()[0][0] = beta11 * dMu1.getImaginaryPartSquareComplex();
+    imagP.getMatrix()[1][0] = beta12 * dMu1.getImaginaryPart() + beta22 * dMu1.getImaginaryPartDivisionByComplex();
+    
+    imagP.getMatrix()[0][1] = beta11 * dMu2.getImaginaryPartSquareComplex();
+    imagP.getMatrix()[1][1] = beta12 * dMu2.getImaginaryPart() + beta22 * dMu2.getImaginaryPartDivisionByComplex();
   }
 }
