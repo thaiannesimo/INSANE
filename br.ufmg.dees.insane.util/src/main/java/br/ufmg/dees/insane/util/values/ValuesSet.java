@@ -61,9 +61,11 @@ public class ValuesSet {
   private ArrayList<DomainLineValue> lineValues;
   
   /**
-   * A line value defined on an edge of the geometrical structure.
+   * A line value defined on an edge of the geometrical structure. Each entry 
+   * is represented by the label of the restraint and by a map containing the 
+   * value of this restraint.
    */
-  private HashMap<String, DomainLineValue> edgeValues;
+  private HashMap<String, HashMap<String, Object>> edgeValues;
   
   /**
    * A set of area values.
@@ -175,6 +177,57 @@ public class ValuesSet {
     this.lineValues.add(dlv);
   }
   
+  /**
+   * Return the map of edge values.
+   * @return the map of edge values
+   */
+  public HashMap<String, HashMap<String, Object>> getEdgeValues() {
+    return edgeValues;
+  }
+  
+  /**
+   * Return the edge value corresponding to the informed key.
+   * @param key a key
+   * @return the edge value corresponding to the key
+   */
+  public HashMap<String, Object> getEdgeValue(String key) {
+    return this.edgeValues.get(key);
+  }
+
+  /**
+   * Set the edge values map.
+   * @param edgeValues the edge values map to set
+   */
+  public void setEdgeValues(HashMap<String, HashMap<String, Object>> edgeValues) {
+    this.edgeValues = edgeValues;
+  }
+  
+  /**
+   * Add an edge value to the map.
+   * @param valueLabel the label of the value 
+   * @param edgeValue the edge value
+   */
+  public void addEdgeValue(String valueLabel, HashMap<String, Object> edgeValue) {
+    this.edgeValues.put(valueLabel, edgeValue);
+  }
+  
+  /**
+   * Add an edge value to the map with the informed parameters.
+   * @param valueLb the value label
+   * @param edgeLb the edge label
+   * @param verticesLabels the label of the vertices in a single string as "v1 v2 v3 ..."
+   * @param value the domain line value
+   */
+  public void addEdgeValue(String valueLb, String edgeLb, String verticesLabels, DomainLineValue value) {
+    //Auxiliary map containing the parameters of the edge value
+    HashMap<String, Object> aux = new HashMap<>();
+    aux.put("EdgeLabel", edgeLb);
+    aux.put("VerticesLabels", verticesLabels);
+    aux.put("DomainLineValue", value);
+    
+    this.edgeValues.put(valueLb, aux);
+  }
+
   /**
    * Return the list of area values.
    * @return the list of area values

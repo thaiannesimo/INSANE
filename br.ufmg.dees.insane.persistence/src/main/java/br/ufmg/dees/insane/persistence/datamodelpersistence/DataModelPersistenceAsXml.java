@@ -1119,7 +1119,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 
               //Read a <VertexRestraint>
               if (restraint.getLocalName().trim().equals("VertexRestraint")) {
-                
+
                 //Initialization of a point value
                 pointValue = new PointValue();
 
@@ -1129,7 +1129,7 @@ public class DataModelPersistenceAsXml extends Persistence {
                 Vertex vertex = this.dataModel.getPhysicalModel().getDomainTopology().getVertex(label);
                 //Setting the point value coordinates as the ones of the vertex
                 pointValue.setCoord(new IPoint3d(vertex.getCoords()));
-                
+
                 //Reading the <Value>
                 OMElement restValue = restraint.getFirstChildWithName(new QName(ns, Persistence.VALUE));
                 if (!(restValue == null)) {
@@ -1201,6 +1201,7 @@ public class DataModelPersistenceAsXml extends Persistence {
                       }
                       pointValue.setNature(bpv);
                     }
+                    pointValues.add(pointValue);
                   }
                 }
                 //Adding this line restraint to the list
@@ -1212,9 +1213,70 @@ public class DataModelPersistenceAsXml extends Persistence {
 
               //Read an <EdgeRestraint>
               if (restraint.getLocalName().trim().equals("EdgeRestraint")) {
+                //The edge label
+                String edgeLabel = restraint.getAttributeValue(new QName(null, "edge"));
+                //The restraint label
+                String restLabel = restraint.getAttributeValue(new QName(null, "label"));
+                //Initialization of the vertices labels string
+                String verticesLabels = "";
+
+                //Initialization of the auxiliary map for the edge restraint
+                HashMap<String, Object> edgeValuesMap = new HashMap<>();
+
+                //Setting the ArrayList for the point loads
+                ArrayList<PointValue> pointValues = new ArrayList<>();
+                //Read the point loads of this line
+                Iterator<OMElement> pointValuesIterator = restraint.getChildElements();
+                while (pointValuesIterator.hasNext()) {
+
+                  //Read the <PointLoad>
+                  OMElement aux = pointValuesIterator.next();
+                  if (!(aux == null) && aux.getLocalName().trim().equals("VertexRestraint")) {
+                    pointValue = new PointValue();
+                    //Read the vertex
+                    String vertexLabel = aux.getAttributeValue(new QName(null, "vertex"));
+                    Vertex vertex = this.dataModel.getPhysicalModel().getDomainTopology().getVertex(vertexLabel);
+                    pointValue.setCoord(vertex.getCoords());
+                    verticesLabels = verticesLabels + vertexLabel + " ";
+
+                    //Reading the <Value>
+                    OMElement restValue = restraint.getFirstChildWithName(new QName(ns, Persistence.VALUE));
+                    if (!(restValue == null)) {
+                      text = restValue.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      DoublePointValues dpv = new DoublePointValues();
+                      while (stk.hasMoreTokens()) {
+                        dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+                      }
+                      pointValue.setValue(dpv);
+                    } //End of <Value>
+
+                    //Reading the <Nature> of this restraint
+                    OMElement restNature = restraint.getFirstChildWithName(new QName(ns, Persistence.NATURE));
+                    if (!(restNature == null)) {
+                      text = restNature.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " ");
+                      BooleanPointValues bpv = new BooleanPointValues();
+                      while (stk.hasMoreTokens()) {
+                        bpv.addPointValue(Boolean.parseBoolean(stk.nextToken()));
+                      }
+                      pointValue.setNature(bpv);
+                    } //End of <Nature>
+                    //Adding the point value to the list
+                    pointValues.add(pointValue);
+                  } //End of <PointLoad>
+                } //End of loop over the vertices
                 
-              }
-              
+                //Adding this edge restraint to the list
+                value = new DomainLineValue(pointValues);
+                value.setNature(DiscreteDomainValue.LINE_RESTRAINT);
+                value.setId(restraint.getAttributeValue(new QName(null, "label")));
+                edgeValuesMap.put("EdgeLabel", edgeLabel);
+                edgeValuesMap.put("VerticesLabels", verticesLabels);
+                edgeValuesMap.put("DomainLineValue", value);
+                values.addEdgeValue(restLabel, edgeValuesMap);
+              } //End of <EdgeRestraint>
+
               //Read an <AreaRestraint>
               if (restraint.getLocalName().trim().equals(Persistence.AREA_RESTRAINT)) {
                 //Setting the ArrayList for the point loads
