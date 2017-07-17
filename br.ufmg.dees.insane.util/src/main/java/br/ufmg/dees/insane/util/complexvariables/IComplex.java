@@ -34,59 +34,168 @@ package br.ufmg.dees.insane.util.complexvariables;
  */
 public class IComplex {
   
+  /**
+   * The complex number.
+   */
   private double[] complex = new double[2];
-  private double[] square = new double [2];
-  private double[] division = new double [2];
   
+  /**
+   * A constructor.
+   */
   public IComplex() {
     complex[0] = 0.0;
     complex[1] = 0.0;
   }
   
+  /**
+   * A constructor.
+   * @param re The real part.
+   * @param im The imaginary part.
+   */
   public IComplex(double re, double im) {
     complex[0] = re;
     complex[1] = im;
   }
   
+  /**
+   * Sets this complex number by a given complex number.
+   * @param cn The given complex number.
+   */
+  public void setIComplex(IComplex cn) {
+    complex[0] = cn.getRealPart();
+    complex[1] = cn.getImaginaryPart();
+  }
+  
+  /**
+   * Returns the real part of this complex number.
+   * @return the real part.
+   */
   public double getRealPart() {
     return complex[0];
   }
   
+  /**
+   * Returns the imaginary part of this complex number.
+   * @return the imaginary part.
+   */
   public double getImaginaryPart() {
     return complex[1];
   }
   
+  /**
+   * Sets the real part of this complex number
+   * @param re The real part.
+   */
   public void setRealPart(double re) {
     complex[0] = re;
   }
   
+  /**
+   * Sets the imaginary part of this complex number.
+   * @param im The imaginary part.
+   */
   public void setImaginaryPart(double im) {
     complex[1] = im;
   }
-  
-  public void squareComplex() {
-    square[0] = (complex[0] * complex[0]) - (complex[1] * complex[1]);
-    square[1] = 2.0 * complex[0] * complex[1];
+ 
+  /**
+   * Returns the addition of this complex number with a given complex number.
+   * @param cn The given complex number.
+   * @return ncn the new complex number
+   */
+  public IComplex add(IComplex cn) {
+    
+    IComplex ncn = new IComplex();
+    
+    ncn.setRealPart(complex[0] + cn.getRealPart());
+    ncn.setImaginaryPart(complex[1] + cn.getImaginaryPart());
+
+    return ncn;
+    
   }
   
-  public double getRealPartSquareComplex() {
-    return square[0];
+  /**
+   * Adds this complex number by another given complex number.
+   * @param cn The given complex number.
+   */
+  public void add2(IComplex cn) {
+    
+    complex[0] = complex[0] + cn.getRealPart();
+    complex[1] = complex[1] + cn.getImaginaryPart();
+    
   }
   
-  public double getImaginaryPartSquareComplex() {
-    return square[1];
+  /**
+   * Returns a new complex number which is the square of this complex number.
+   * @return cn A IComplex.
+   */
+  public IComplex squareComplex() {
+    
+    IComplex cn = new IComplex();
+    
+    cn.setRealPart(complex[0] * complex[0] - complex[1] * complex[1]);
+    cn.setImaginaryPart(2.0 * complex[0] * complex[1]);
+    
+    return cn;
   }
   
-  public void divisionByComplex() {
-    division[0] = complex[0] / (complex[0] * complex[0] + complex[1] * complex[1]);
-    division[1] = -complex[1] / (complex[0] * complex[0] + complex[1] * complex[1]);  
+  /**
+   * Squares this complex number.
+   */
+  public void squareComplex2() {
+    
+    this.complex[0] = complex[0] * complex[0] - complex[1] * complex[1];
+    this.complex[1] = 2.0 * complex[0] * complex[1];
+    
+  }
+
+  /**
+   * Returns the division of this complex number by another given complex number. 
+   * @param denominator The given complex number.
+   * @return cn A IComplex.
+   */
+  public IComplex divByComplex(IComplex denominator) {
+    
+    double a = complex[0];
+    double b = complex[1];
+    double c = denominator.getRealPart();
+    double d = denominator.getImaginaryPart();
+    
+    IComplex cn = new IComplex();
+    
+    cn.setRealPart((a * c + b * d) / (c * c + d * d));
+    cn.setImaginaryPart((c * b - a * d) / (c * c + d * d));
+    
+    return cn;
+    
   }
   
-  public double getRealPartDivisionByComplex() {
-    return division[0];
+  /**
+   * Returns a new complex number with the multiplication of this complex number by a real number.
+   * @param alpha The real number.
+   * @return cn The scaled complex number.
+   */
+  public IComplex multByReal(double alpha) {
+    
+    IComplex cn = new IComplex();
+    
+    cn.setRealPart(alpha * complex[0]);
+    cn.setImaginaryPart(alpha * complex[1]);
+    
+    return cn;
+    
   }
   
-  public double getImaginaryPartDivisionByComplex() {
-    return division[1];
+  /**
+   * Scale this complex number by a real number.
+   * @param alpha The real number.
+   */
+  public void multByReal2(double alpha) {
+    
+    complex[0] = complex[0] * alpha;
+    complex[1] = complex[1] * alpha;
+    
   }
+  
+
 }

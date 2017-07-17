@@ -39,16 +39,17 @@ import java.util.HashMap;
  */
 public abstract class Orthotropic2D extends FundamentalSolution {
 
-  private IComplex dMu1 = new IComplex();
-  private IComplex dMu2 = new IComplex();
-  private IMatrix realP = new IMatrix(2, 2);
-  private IMatrix imagP = new IMatrix(2, 2);
+  private IComplex[] dMu = new IComplex[2];
+ 
+  private IComplex[][] dP = new IComplex[2][2];
+  
+  private IComplex[][] dA = new IComplex[2][2];
   
   /**
    * Evaluates the roots of the characteristic equation.
    * @param matValues A map containing the material properties values.  
    */
-  public void getCharateristicEquationRoots(HashMap<String, Double> matValues) {
+  private void getCharateristicEquationRoots(HashMap<String, Double> matValues) {
     
     double beta11 = 1.0 / matValues.get("ELASTICITY");
     double beta12 = -1.0 * matValues.get("POISSON12") / matValues.get("ELASTICITY");
@@ -61,46 +62,55 @@ public abstract class Orthotropic2D extends FundamentalSolution {
       double z1 = (-b + Math.sqrt(b * b - 4.0 * c)) / 2.0;
       double z2 = (-b - Math.sqrt(b * b - 4.0 * c)) / 2.0;
       if (z1 >= 0.0) {
-        dMu1.setRealPart(Math.sqrt(z1));
-        dMu1.setImaginaryPart(0.0);              
+        dMu[0].setRealPart(Math.sqrt(z1));
+        dMu[0].setImaginaryPart(0.0);              
       } else { 
-        dMu1.setRealPart(0.0);
-        dMu1.setImaginaryPart(Math.sqrt(-1.0 * z1));
+        dMu[0].setRealPart(0.0);
+        dMu[0].setImaginaryPart(Math.sqrt(-1.0 * z1));
       }
       if (z2 >= 0.0) {
-        dMu2.setRealPart(Math.sqrt(z2)); 
-        dMu2.setImaginaryPart(0.0);
+        dMu[1].setRealPart(Math.sqrt(z2)); 
+        dMu[1].setImaginaryPart(0.0);
       } else {
-        dMu2.setRealPart(0.0);
-        dMu2.setImaginaryPart(Math.sqrt(-1.0 * z2)); 
+        dMu[1].setRealPart(0.0);
+        dMu[1].setImaginaryPart(Math.sqrt(-1.0 * z2)); 
       }
     } else {
       double alpha = ((-1.0 * b) / 2.0);
       double beta = (Math.sqrt(4.0 * c - b * b) / 2.0);
-      dMu1.setRealPart(Math.sqrt((alpha + Math.sqrt(alpha * alpha + beta * beta)) / 2.0));  
-      dMu1.setImaginaryPart(Math.sqrt((-1.0 * alpha + Math.sqrt(alpha * alpha + beta * beta)) / 2.0)); 
-      dMu2.setRealPart(-1.0 * Math.sqrt((alpha + Math.sqrt(alpha * alpha + beta * beta)) / 2.0));  
-      dMu2.setImaginaryPart(Math.sqrt((-1.0 * alpha + Math.sqrt(alpha * alpha + beta * beta)) / 2.0)); 
+      dMu[0].setRealPart(Math.sqrt((alpha + Math.sqrt(alpha * alpha + beta * beta)) / 2.0));  
+      dMu[0].setImaginaryPart(Math.sqrt((-1.0 * alpha + Math.sqrt(alpha * alpha + beta * beta)) / 2.0)); 
+      dMu[1].setRealPart(-1.0 * Math.sqrt((alpha + Math.sqrt(alpha * alpha + beta * beta)) / 2.0));  
+      dMu[1].setImaginaryPart(Math.sqrt((-1.0 * alpha + Math.sqrt(alpha * alpha + beta * beta)) / 2.0)); 
     }
         
   }
   
-  public void getMatrixP(HashMap<String, Double> matValues) {  
+  /**
+   * Evaluates matrix P of complex numbers.
+   * @param matValues A map containing the material properties values.
+   */
+  private void getMatrixP(HashMap<String, Double> matValues) {
     
     double beta11 = 1.0 / matValues.get("ELASTICITY");
-    double beta12 = -1.0 * matValues.get("POISSON12") / matValues.get("ELASTICITY");
-    double beta22 = 1.0 / matValues.get("ELASTICITY22");
+    IComplex beta12 = new IComplex(-1.0 * matValues.get("POISSON12") / matValues.get("ELASTICITY"), 0.0);
+    IComplex beta22 = new IComplex(1.0 / matValues.get("ELASTICITY22"), 0.0);    
     
-    realP.getMatrix()[0][0] = beta11 * dMu1.getRealPartSquareComplex() + beta12;
-    realP.getMatrix()[1][0] = beta12 * dMu1.getRealPart() + beta22 * dMu1.getRealPartDivisionByComplex();
+    for (int k = 0; k < 2; k++) {
+      
+      IComplex dMui2 = dMu[k].squareComplex();
+      dMui2.multByReal2(beta11);
+      dP[1][k].setIComplex(dMui2.add(beta12));
+      
+      IComplex dMudiv = beta22.divByComplex(dMu[k]);
+      IComplex dMumult = dMu[k].multByReal(beta12.getRealPart());
+      dP[2][k].setIComplex(dMumult.add(dMudiv));
+ 
+    }
     
-    realP.getMatrix()[0][1] = beta11 * dMu2.getRealPartSquareComplex() + beta12;
-    realP.getMatrix()[1][1] = beta12 * dMu2.getRealPart() + beta22 * dMu2.getRealPartDivisionByComplex();
     
-    imagP.getMatrix()[0][0] = beta11 * dMu1.getImaginaryPartSquareComplex();
-    imagP.getMatrix()[1][0] = beta12 * dMu1.getImaginaryPart() + beta22 * dMu1.getImaginaryPartDivisionByComplex();
     
-    imagP.getMatrix()[0][1] = beta11 * dMu2.getImaginaryPartSquareComplex();
-    imagP.getMatrix()[1][1] = beta12 * dMu2.getImaginaryPart() + beta22 * dMu2.getImaginaryPartDivisionByComplex();
   }
+  
+
 }
