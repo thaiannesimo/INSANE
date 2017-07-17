@@ -363,16 +363,40 @@ public class BemModel extends Model implements java.io.Serializable {
   
   /**
    * A method to initiate the pseudoBoundary list:
-   * A list with eligible nodes to be verified for cells generations criteria.
+   * A list with eligible nodes to be verified for cells generation criteria.
    */
-  public void initPseudoBoundary() {
+  private void initPseudoBoundary() {
+    
+    ArrayList<BemNode> boundaryNodes = new ArrayList<BemNode>();
     
     for (Iterator<Node> nl = getNodesList().iterator(); nl.hasNext();) {
       BemNode bn = (BemNode) nl.next();
       if (bn.isActive() && !bn.isInternal()) {
-        pseudoBoundary.add(bn);
+        boundaryNodes.add(bn);
       }
     }
+    
+    setPseudoBoundary(boundaryNodes);
+    
+  }
+  
+  /**
+   * Returns the information if the pseudoBoundary list contains the given node.
+   * @param node The given node.
+   * @param tol A tolerance to verify the distance from given node to pseudoBoundary's nodes.
+   * @return A boolean.
+   */
+  public boolean pseudoBoundaryContainsNode(BemNode node, double tol) {
+    
+    for (BemNode n : getPseudoBoundary()) {
+      BemNode bn = (BemNode) n;
+      double distance = bn.getPoint().distance(node.getPoint());
+      if (distance < tol) {
+        return true;
+      }
+    }
+    
+    return false;
     
   }
 
