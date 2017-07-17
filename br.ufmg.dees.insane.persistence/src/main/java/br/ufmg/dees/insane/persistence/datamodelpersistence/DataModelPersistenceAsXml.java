@@ -276,6 +276,9 @@ public class DataModelPersistenceAsXml extends Persistence {
       } else {
         throw new Exception("Invalid ProblemGenerator");
       }
+      
+      //Setting the data model into the data manager
+      this.dataManager.setDataModel(this.dataModel);
 
       //Reading <ProblemDriver>
       if (!(discreteModelParametersElement.getFirstChildWithName(new QName(ns, "ProblemDriver")) == null)) {
@@ -571,6 +574,7 @@ public class DataModelPersistenceAsXml extends Persistence {
               coord.setZ(Double.parseDouble(stk.nextToken()));
             }
             vertex.setCoords(coord);
+            heds.addVertex(vertex);
             vertices.add(vertex);
             verticesMap.put(vertex.getId(), vertex);
           } // end of Read "<Coord>"

@@ -67,9 +67,6 @@ public class MeshfreeSolverClass implements Runnable {
     
     try {
       
-      //Generation of the discrete model
-      p.getDataManager().generateDiscreteModel();
-      
       //Initialization of the assembler
       MeshfreeAssembler a = new MeshfreeAssembler();
       

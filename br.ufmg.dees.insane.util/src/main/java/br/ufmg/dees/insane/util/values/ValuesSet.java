@@ -86,6 +86,7 @@ public class ValuesSet {
     this.areaValues = new ArrayList<>();
     this.volumeValues = new ArrayList<>();
     this.vertexValues = new HashMap<>();
+    this.edgeValues = new HashMap<>();
   }
 
   /**

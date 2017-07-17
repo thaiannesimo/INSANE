@@ -151,7 +151,7 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
             pointValue.setValue(firstPv.getValues());
             pointValue.setNature(firstPv.getNatures());
             //Setting the label of the new vertex associated to this point value
-            label = "" + Integer.parseInt(originalHeds.getVerticesList().getLast().getId()) + 1;
+            label = "" + (Integer.parseInt(originalHeds.getVerticesList().getLast().getId()) + 1);
             vertex = new Vertex(label, points[i]);
             //Adding a new vertex to the half-edge data structure
             originalHeds.addVertex(vertex);

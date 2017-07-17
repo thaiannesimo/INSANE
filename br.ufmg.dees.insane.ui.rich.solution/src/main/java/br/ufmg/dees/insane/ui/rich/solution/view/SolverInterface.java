@@ -86,7 +86,7 @@ public class SolverInterface extends JFrame {
   private String savePath;
   private String saveName;
   private PersistenceAsXml persistence = new PersistenceAsXml();
-  private DataModelPersistenceAsXml dataModelPersistence = new DataModelPersistenceAsXml();
+  private DataModelPersistenceAsXml dataModelPersistence;
   private boolean isPathSet = false;
   private Thread t2 = new Thread();
   private final SolverInterface solverInterface;
@@ -150,7 +150,7 @@ public class SolverInterface extends JFrame {
     loadFileButton.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent event) {
         persistence = new PersistenceAsXml();
-        dataModelPersistence = new DataModelPersistenceAsXml();
+//        dataModelPersistence = new DataModelPersistenceAsXml();
         fileChooser = new JFileChooser();
         fileChooser.setFileFilter(filter);
         fileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
@@ -363,6 +363,12 @@ public class SolverInterface extends JFrame {
       };
       n.start();
     } else if (path.endsWith(".dtm")) {
+      
+      try {
+        dataModelPersistence.getDataManager().generateDiscreteModel();
+      } catch (Exception e1) {
+        e1.printStackTrace();
+      }
       
       String aux = saveName.replace(".xml", "");
       dataModelPersistence.setPath(savePath);
