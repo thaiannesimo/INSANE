@@ -33,9 +33,12 @@ import java.util.Map.Entry;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.model.meshfreemodel.topology.RandomDistribution;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.LinearCurve;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.values.DomainLineValue;
 import br.ufmg.dees.insane.util.values.DomainPointValue;
@@ -108,11 +111,13 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
       }
 
       //Iteration over the line restraints
+      //TODO Allow for different restraints at the vertices of a line
       ListIterator<DomainLineValue> domainLineValues = values.getLineValues().listIterator();
       while (domainLineValues.hasNext()) {
         DomainLineValue domainLineValue = domainLineValues.next();
         //Creation of a curve using the point values of this line value
         Curve curve;
+        IPoint3d[] points;
         int numValues = domainLineValue.getList().size();
         switch (numValues) {
         case 2:
@@ -120,50 +125,64 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
           PointValue firstPv = domainLineValue.getList().get(0);
           PointValue secondPv = domainLineValue.getList().get(1);
           curve = new LinearCurve(firstPv.getCoord(), secondPv.getCoord());
+          //Check on the values at the end vertices
+          DoublePointValues firstDpv = firstPv.getValues();
+          BooleanPointValues firstBpv = firstPv.getNatures();
+          DoublePointValues secondDpv = secondPv.getValues();
+          BooleanPointValues secondBpv = secondPv.getNatures();
+          for (int i = 0; i < firstDpv.getSize(); i++) {
+            if (firstDpv.getDoublePointValue(i) != secondDpv.getDoublePointValue(i) || firstBpv.getBooleanPointValue(i) != secondBpv.getBooleanPointValue(i)) {
+              throw new Exception("Unsupported Different End-Points Values For Domain Line Value");
+            }
+          }
           //Length of the linear curve
+          double length = firstPv.getCoord().distance(secondPv.getCoord());
+          //Number of subdivisions of the line
+          RandomDistribution verticesDist = (RandomDistribution) this.getDataModel().getNodalDistribution();
+          int divisions = (int) Math.ceil(length / verticesDist.getSubdivisionSize());
+          //Discretization of the line
+          curve.setNParts(divisions);
+          curve.getDiscrete();
+          points = curve.getDiscrete();
+          //Reading the new vertices
+          for (int i = 0; i < points.length; i++) {
+            pointValue = new PointValue();
+            pointValue.setCoord(points[i]);
+            pointValue.setValue(firstPv.getValues());
+            pointValue.setNature(firstPv.getNatures());
+            //Setting the label of the new vertex associated to this point value
+            label = "" + Integer.parseInt(originalHeds.getVerticesList().getLast().getId()) + 1;
+            vertex = new Vertex(label, points[i]);
+            //Adding a new vertex to the half-edge data structure
+            originalHeds.addVertex(vertex);
+            //Setting the restraints map
+            this.restraintsMap.put(label, pointValue);
+          }
           break;
-
         default:
+          throw new Exception("Unsupported Domain Line Value");
           break;
         }
-        
-        
-        
-        
-        ListIterator<PointValue> pointValues = domainLineValue.getList().listIterator();
-        while (pointValues.hasNext()) {
-          pointValue = pointValues.next();
-          //The coordinates of this point value
-          point = pointValue.getCoord();
-          //Setting the label of the new vertex associated to this point value
-          label = "" + Integer.parseInt(originalHeds.getVerticesList().getLast().getId()) + 1;
-          vertex = new Vertex(label, point);
-          //Adding a new vertex to the half-edge data structure
-          originalHeds.addVertex(vertex);
-          //Setting the restraints map
-          this.restraintsMap.put(label, pointValue);
-        }
+
+        //Iteration over the edge restraints
+        List
+
       }
 
-      //Iteration over the edge restraints
-      
 
+      //The new half-edge data structure of the domain
+      HalfEdgeDataStructure heds = this.dataModel.getNodalDistribution().generateVertices(this.dataModel.getPhysicalModel().getDomainTopology());
+
+      //Adding the new domain topology to the model
+      this.discreteModel.setDomainTopology(heds);
+
+      long endTime = System.currentTimeMillis();
+      System.out.println("Time: " + (endTime - startTime) + " ms");  
+
+      // TODO Auto-generated method stub
+      super.generateVertices();
     }
 
 
-    //The new half-edge data structure of the domain
-    HalfEdgeDataStructure heds = this.dataModel.getNodalDistribution().generateVertices(this.dataModel.getPhysicalModel().getDomainTopology());
 
-    //Adding the new domain topology to the model
-    this.discreteModel.setDomainTopology(heds);
-
-    long endTime = System.currentTimeMillis();
-    System.out.println("Time: " + (endTime - startTime) + " ms");  
-
-    // TODO Auto-generated method stub
-    super.generateVertices();
   }
-
-
-
-}
