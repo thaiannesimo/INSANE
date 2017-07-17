@@ -140,6 +140,7 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTa
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTorcionalLaw;
 import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.datamodel.MeshfreeModelGenerator;
+import br.ufmg.dees.insane.model.datamodel.PimModelGenerator;
 import br.ufmg.dees.insane.model.datamodel.physicalmodel.PhysicalModel;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -157,6 +158,7 @@ import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.L3Curve;
 import br.ufmg.dees.insane.util.geometry.L4Curve;
+import br.ufmg.dees.insane.util.geometry.LinearCurve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
@@ -223,7 +225,6 @@ public class DataModelPersistenceAsXml extends Persistence {
       this.fillPhysicalModelFromFile(root, ns);
 
       //Fill the data manager
-      this.dataManager = new MeshfreeModelGenerator();
       this.fillDataManager(root, ns);
 
       long endTimeTot = System.currentTimeMillis();
@@ -263,14 +264,18 @@ public class DataModelPersistenceAsXml extends Persistence {
 
     if (!(discreteModelParametersElement == null)) {
 
-      //Initialization of the data manager
-      this.dataManager = new MeshfreeModelGenerator();
-
       //Method and domain
       String method = discreteModelParametersElement.getAttributeValue(new QName(null, "method")).trim();
       String domain = discreteModelParametersElement.getAttributeValue(new QName(null, "domain")).trim();
       this.dataModel.addDiscreteModelParameters(DataModel.METHOD, method);
       this.dataModel.addDiscreteModelParameters(DataModel.DOMAIN, domain);
+      
+      //Initialization of the model generator
+      if (method.equals("PIM")) {
+        this.dataManager = new PimModelGenerator();
+      } else {
+        throw new Exception("Invalid ProblemGenerator");
+      }
 
       //Reading <ProblemDriver>
       if (!(discreteModelParametersElement.getFirstChildWithName(new QName(ns, "ProblemDriver")) == null)) {
@@ -602,7 +607,10 @@ public class DataModelPersistenceAsXml extends Persistence {
               Vertex start = verticesMap.get(stk.nextToken());
               Vertex end = verticesMap.get(stk.nextToken());
 
-              opMe.addEdge(start, end, label);
+              LinearCurve linearCurve = new LinearCurve(start.getCoords(), end.getCoords());
+              
+              opMe.addEdge(start, end, linearCurve, label);
+//              opMe.addEdge(start, end, label);
               edgesMap.put(label, opMe.getEdge());
 
             } else if (shape.equals(Persistence.CIRCLE)) {

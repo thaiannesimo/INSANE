@@ -27,7 +27,6 @@
 package br.ufmg.dees.insane.model.datamodel;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.ListIterator;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
@@ -37,7 +36,6 @@ import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
-import br.ufmg.dees.insane.util.pointvalues.PointValues;
 
 /**
  * A class representing a data manager for meshfree models.
@@ -45,7 +43,7 @@ import br.ufmg.dees.insane.util.pointvalues.PointValues;
  * @since march 2017
  *
  */
-public class MeshfreeModelGenerator {
+public abstract class MeshfreeModelGenerator {
   
   /**
    * The data model.
@@ -114,22 +112,9 @@ public class MeshfreeModelGenerator {
   /**
    * Fills the initial domain with vertices, depending on the strategy 
    * prescribed by the class NodalDistribution.
+   * @throws Exception 
    */
-  protected void generateVertices() {
-    
-    System.out.println("Generation of the vertices and the background half-edge data structure");
-    System.out.println("Vertices distribution strategy: " + this.dataModel.getNodalDistribution().getClass().getSimpleName());
-    long startTime = System.currentTimeMillis();
-    
-    //The new half-edge data structure of the domain
-    HalfEdgeDataStructure heds = this.dataModel.getNodalDistribution().generateVertices(this.dataModel.getPhysicalModel().getDomainTopology());
-    
-    //Adding the new domain topology to the model
-    this.discreteModel.setDomainTopology(heds);
-    
-    long endTime = System.currentTimeMillis();
-    System.out.println("Time: " + (endTime - startTime) + " ms");  
-  }
+  protected abstract void generateVertices() throws Exception;
   
   /**
    * Generates the nodes list of the model, using the vertices of the 
