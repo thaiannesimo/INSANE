@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.GFemReissnerMindlinPlate;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.Hexahedral;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
 import br.ufmg.dees.insane.model.femmodel.element.Tetrahedral;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
@@ -1889,8 +1890,8 @@ public abstract class EquivalentNodalGeneralValue {
 	public IMatrix getStiffnessMatrixPM() {
 
 		IMatrix finalStiffnessMatrixPM;
-		if (((GFemElement) this.element).isStep3()) {
-			finalStiffnessMatrixPM = new IMatrix(((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT")).getNumberOfDegreesOfFreedom(), ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT")).getNumberOfDegreesOfFreedom());
+		if (((ParametricElement) this.element).isStep3()) {
+			finalStiffnessMatrixPM = new IMatrix(((ParametricElement) this.element.getElementValues("GLOBAL_ELEMENT")).getNumberOfDegreesOfFreedom(), ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT")).getNumberOfDegreesOfFreedom());
 		} else {
 			finalStiffnessMatrixPM = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
 		}
@@ -2046,8 +2047,8 @@ public abstract class EquivalentNodalGeneralValue {
 			// this.element.getNumberOfDegreesOfFreedom());
 
 			IMatrix stiffnessMatrixPM;
-			if (((GFemElement) this.element).isStep3()) {
-				stiffnessMatrixPM = new IMatrix(((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT")).getNumberOfDegreesOfFreedom(), ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT")).getNumberOfDegreesOfFreedom());
+			if (((ParametricElement) this.element).isStep3()) {
+				stiffnessMatrixPM = new IMatrix(((ParametricElement) this.element.getElementValues("GLOBAL_ELEMENT")).getNumberOfDegreesOfFreedom(), ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT")).getNumberOfDegreesOfFreedom());
 			} else {
 				stiffnessMatrixPM = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
 			}

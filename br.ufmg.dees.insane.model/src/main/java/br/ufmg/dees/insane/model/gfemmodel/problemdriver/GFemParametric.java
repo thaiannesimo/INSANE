@@ -394,8 +394,8 @@ public class GFemParametric extends SolidMech {
 			// add Line Equivalent Node Values for Global Local solution
 			if (e.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) && !(((GFemElement) e).isStep3())) {
 				// ArrayList<Integer> boundaryInformation = (ArrayList<Integer>) e.getElementValues("BOUNDARY_INFORMATION");
-				EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, null);
-				e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
+				EquivalentNodalGeneralValue equivalentNodalValues = new LineEquivalentNodalGeneralValue(e, null);
+				e1.add(equivalentNodalValues.getGFemEquivalentNodalValuesFromElement());
 			}
 
 			// add Area Equivalent Node Values

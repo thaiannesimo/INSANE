@@ -1382,7 +1382,7 @@ public class GFemElement extends ParametricElement {
   }
 
   /**
-   * Geting penalty factor part from E (related with restraint, so Rpm) Matrix.
+   * Getting penalty factor part from E (related with restraint, so Rpm) Matrix.
    * 
    * @return penalty factor part from e matrix
    */
