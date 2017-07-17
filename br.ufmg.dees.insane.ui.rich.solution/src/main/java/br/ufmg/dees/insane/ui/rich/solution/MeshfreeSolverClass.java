@@ -68,6 +68,7 @@ public class MeshfreeSolverClass implements Runnable {
     try {
       
       //Generation of the discrete model
+      p.getDataManager().generateDiscreteModel();
       
       //Initialization of the assembler
       MeshfreeAssembler a = new MeshfreeAssembler();
@@ -79,6 +80,22 @@ public class MeshfreeSolverClass implements Runnable {
           bundle.getString("gmError"), JOptionPane.ERROR_MESSAGE);
     }
 
+  }
+  
+  /**
+   * .
+   * @return true or false
+   */
+  public boolean isSynchSolver() {
+    return isSynchSolver;
+  }
+
+  /**
+   * .
+   * @param isSynchSolver true or false
+   */
+  public void setSynchSolver(boolean isSynchSolver) {
+    this.isSynchSolver = isSynchSolver;
   }
 
 }

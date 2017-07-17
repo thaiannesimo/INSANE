@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.commons.command.SetPathLoadingSolverFilesCommand;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DataModelPersistenceAsXml;
+import br.ufmg.dees.insane.ui.rich.solution.MeshfreeSolverClass;
 import br.ufmg.dees.insane.ui.rich.solution.SolverClass;
 
 import java.awt.Color;
@@ -85,6 +86,7 @@ public class SolverInterface extends JFrame {
   private String savePath;
   private String saveName;
   private PersistenceAsXml persistence = new PersistenceAsXml();
+  private DataModelPersistenceAsXml dataModelPersistence = new DataModelPersistenceAsXml();
   private boolean isPathSet = false;
   private Thread t2 = new Thread();
   private final SolverInterface solverInterface;
@@ -148,6 +150,7 @@ public class SolverInterface extends JFrame {
     loadFileButton.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent event) {
         persistence = new PersistenceAsXml();
+        dataModelPersistence = new DataModelPersistenceAsXml();
         fileChooser = new JFileChooser();
         fileChooser.setFileFilter(filter);
         fileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
@@ -199,7 +202,7 @@ public class SolverInterface extends JFrame {
           loadPathTextField.setText(path);
           
           try {
-            DataModelPersistenceAsXml dataModelPersistence = new DataModelPersistenceAsXml();
+            dataModelPersistence = new DataModelPersistenceAsXml();
             dataModelPersistence.fillDataModelFromFile(path);
           } catch (Exception e) {
             e.printStackTrace();
@@ -360,7 +363,42 @@ public class SolverInterface extends JFrame {
       };
       n.start();
     } else if (path.endsWith(".dtm")) {
-      System.out.println("PROVA");
+      
+      String aux = saveName.replace(".xml", "");
+      dataModelPersistence.setPath(savePath);
+      dataModelPersistence.setSubPath(aux);
+      dataModelPersistence.setFileName(aux);
+      final ShowMeshfreeConsoleWriter console = new ShowMeshfreeConsoleWriter(parent, dataModelPersistence);
+      MeshfreeSolverClass solver = new MeshfreeSolverClass(this.parent, dataModelPersistence);
+      Thread t1 = new Thread(console);
+      t2 = new Thread(solver);
+      console.setCurrentThread(t2);
+      t1.start();
+      t2.start();
+      Thread n = new Thread() {
+        @Override
+        public void run() {
+          long startTime = System.currentTimeMillis();
+          String str = bundle.getString("siStartSolve");
+          console.getConsole().getTextArea().append(str + "\n\n");
+          while (t2.isAlive()) {
+            try {
+              sleep(100);
+            } catch (InterruptedException e) {
+              e.printStackTrace();
+            }
+          }
+          long endTime = System.currentTimeMillis();
+          double dif = (endTime - startTime) / 1000.0;
+          console.getConsole().getTextArea()
+              .append("\n" + bundle.getString("siSolvedIn") + " " + dif + " " + bundle.getString("siSeconds"));
+          console.getConsole().getTextArea().append("\n" + bundle.getString("siEndSolve"));
+          console.getConsole().getTextAreaScrollPane().getVerticalScrollBar()
+              .setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
+        }
+      };
+      n.start();
+      
     } else {
       JLabel message = new JLabel();
       message.setFont(new Font("Arial", 0, 12));

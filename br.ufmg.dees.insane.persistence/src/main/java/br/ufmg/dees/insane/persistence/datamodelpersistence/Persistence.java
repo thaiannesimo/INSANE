@@ -90,12 +90,17 @@ public abstract class Persistence extends Observable implements Observer {
   /**
    * The file path.
    */
-  private String path;
+  private String path = "";
 
   /**
    * The file name.
    */
-  private String name;
+  private String fileName = "model";
+  
+  /**
+   * The sub-path.
+   */
+  private String subPath = null;
 
   /**
    * The file extension.
@@ -464,5 +469,69 @@ public abstract class Persistence extends Observable implements Observer {
       throw new Exception(e.getLocalizedMessage());
     }
   } // end of readXmlFile
+
+  /**
+   * Return the path.
+   * @return the path
+   */
+  public String getPath() {
+    return path;
+  }
+
+  /**
+   * Set the path.
+   * @param path the path to set
+   */
+  public void setPath(String path) {
+    this.path = path;
+  }
+
+  /**
+   * Return the file name.
+   * @return the fileName
+   */
+  public String getFileName() {
+    return fileName;
+  }
+
+  /**
+   * Set the file name.
+   * @param fileName the fileName to set
+   */
+  public void setFileName(String fileName) {
+    this.fileName = fileName;
+  }
+
+  /**
+   * Return the sub-path.
+   * @return the subPath
+   */
+  public String getSubPath() {
+    return subPath;
+  }
+
+  /**
+   * Set the sub-path.
+   * @param subPath the subPath to set
+   */
+  public void setSubPath(String subPath) {
+    this.subPath = subPath;
+  }
+
+  /**
+   * Return the extension.
+   * @return the extension
+   */
+  public String getExtension() {
+    return extension;
+  }
+
+  /**
+   * Set the extension.
+   * @param extension the extension to set
+   */
+  public void setExtension(String extension) {
+    this.extension = extension;
+  }
 
 }
