@@ -31,6 +31,8 @@ import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.Map.Entry;
 
+import org.hamcrest.core.IsInstanceOf;
+
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.RandomDistribution;
@@ -82,6 +84,7 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
     PointValue pointValue;
     String label;
     Vertex vertex;
+    Curve curve;
     while (restraintsList.hasNext()) {
       ValuesSet values = restraintsList.next();
 
@@ -116,7 +119,6 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
       while (domainLineValues.hasNext()) {
         DomainLineValue domainLineValue = domainLineValues.next();
         //Creation of a curve using the point values of this line value
-        Curve curve;
         IPoint3d[] points;
         int numValues = domainLineValue.getList().size();
         switch (numValues) {
@@ -165,7 +167,19 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
         }
 
         //Iteration over the edge restraints
-        List
+        Iterator<Entry<String, HashMap<String, Object>>> edgeRestIterator = values.getEdgeValues().entrySet().iterator();
+        while (edgeRestIterator.hasNext()) {
+          Entry<String, HashMap<String, Object>> pair = edgeRestIterator.next();
+          //The edge label
+          label = (String) pair.getValue().get("EdgeLabel");
+          //Curve of this edge
+          curve = this.getDataModel().getPhysicalModel().getDomainTopology().getEdge(label).getShapeCurve();
+          if (curve instanceof LinearCurve) {
+            
+          } else {
+            throw new Exception("Unsupported Edge Value");
+          }
+        }
 
       }
 
