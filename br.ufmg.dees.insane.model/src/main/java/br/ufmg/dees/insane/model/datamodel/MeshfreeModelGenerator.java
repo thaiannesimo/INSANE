@@ -47,6 +47,8 @@ import br.ufmg.dees.insane.model.meshfreemodel.PimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
 /**
  * A class representing a data manager for meshfree models.
@@ -98,6 +100,18 @@ public abstract class MeshfreeModelGenerator {
     //Setting the shape function
     // TODO see how to treat different shape functions
     this.discreteModel.setShape(((ArrayList<MeshfreeShape>) this.dataModel.getDiscreteModelParameters().get(DataModel.SHAPE_FUNCTIONS_LIST)).get(0));
+    
+    //Setting the scalar functions list
+    ListIterator<ScalarFunction> scalarFunctions = this.dataModel.getPhysicalModel().getScalarFunctions().listIterator();
+    while (scalarFunctions.hasNext()) {
+      this.discreteModel.add(scalarFunctions.next());
+    }
+    
+    //Setting the loading combinations list
+    ListIterator<LoadCombination> loadCombinations = this.dataModel.getPhysicalModel().getLoadCombinations().listIterator();
+    while (loadCombinations.hasNext()) {
+      this.discreteModel.add(loadCombinations.next());
+    }
     
     /*
      * Generation of the vertices in the physical domain and of 
