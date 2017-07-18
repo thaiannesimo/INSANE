@@ -27,11 +27,15 @@
 package br.ufmg.dees.insane.ui.rich.solution;
 
 import java.awt.Toolkit;
+import java.util.Iterator;
 import java.util.ResourceBundle;
 import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssembler;
 import br.ufmg.dees.insane.commons.view.Interface;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DiscreteModelPersistenceAsXml;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.values.ValueCombination;
 
 /**
  * Solver class for meshfree problems.
@@ -71,6 +75,18 @@ public class MeshfreeSolverClass implements Runnable {
       }
       dmP.getSolution().setAssembler(a);
 
+      Iterator<LoadCombination> it = dmP.getDiscreteModel().getLoadCombinationsList().iterator();
+
+      while (it.hasNext()) {
+        LoadCombination loadCombination = it.next();
+        dmP.getSolution().setLoadCombination(loadCombination);
+
+        try {
+          dmP.getSolution().execute();
+        } catch (Exception e) {
+          e.printStackTrace();
+        }
+      }
 
     } catch (Exception e) {
       Toolkit.getDefaultToolkit().beep();

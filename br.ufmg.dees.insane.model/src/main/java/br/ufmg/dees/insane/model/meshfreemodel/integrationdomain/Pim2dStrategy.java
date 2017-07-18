@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.PimMeshfreeModel;
@@ -114,7 +115,8 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
       double area = 0.0; //The area of the domain
       
       //Loop over the faces connected by this vertex
-      ListIterator<Face> faces = this.getDomainDataStructure().getFaces(vertex).listIterator();
+//      ListIterator<Face> faces = this.getDomainDataStructure().getFaces(vertex).listIterator();
+      ListIterator<Face> faces = this.getDomainDataStructure().getFacesWithTheVertex(vertex.getId()).listIterator();
       while (faces.hasNext()) {
         face = faces.next();
         
@@ -154,24 +156,24 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
         area += area1 + area2;
         
         //Add the face id to the mashfree values map of the degeneration of this face
-        ((Degeneration) face.getValue(MeshfreeModel.DEGENERATION)).getMeshFreeValues().put(Degeneration.FACE_ID, face.getId());
+        ((Degeneration) face.getValue(DataModel.DEGENERATION)).getMeshFreeValues().put(Degeneration.FACE_ID, face.getId());
         
         //Generation of the two one-dimensional integration cells of this face
         UnidimensionalIntCell cell1 = new UnidimensionalIntCell();
-        cell1.setAnalysisModel((AnalysisModel) face.getValue(MeshfreeModel.ANALYSIS_MODEL));
-        cell1.setConstitutiveModel((ConstitutiveModel) face.getValue(MeshfreeModel.CONSTITUTIVE_MODEL));
+        cell1.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
+        cell1.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
 //        cell1.setMaterial((Material) face.getValue(MeshfreeModel.MATERIAL));
-        cell1.getDegenerations().add((Degeneration) face.getValue(MeshfreeModel.DEGENERATION));
+        cell1.getDegenerations().add((Degeneration) face.getValue(DataModel.DEGENERATION));
         cell1.addVertex(midP1);
         cell1.addVertex(centroid);
         cell1.setShape(new L2());
         cell1.setIntegrationDomain(domain);
         
         UnidimensionalIntCell cell2 = new UnidimensionalIntCell();
-        cell2.setAnalysisModel((AnalysisModel) face.getValue(MeshfreeModel.ANALYSIS_MODEL));
-        cell2.setConstitutiveModel((ConstitutiveModel) face.getValue(MeshfreeModel.CONSTITUTIVE_MODEL));
+        cell2.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
+        cell2.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
 //        cell2.setMaterial((Material) face.getValue(MeshfreeModel.MATERIAL));
-        cell2.getDegenerations().add((Degeneration) face.getValue(MeshfreeModel.DEGENERATION));
+        cell2.getDegenerations().add((Degeneration) face.getValue(DataModel.DEGENERATION));
         cell2.addVertex(centroid);
         cell2.addVertex(midP2);
         cell2.setShape(new L2());
@@ -271,8 +273,8 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
       TriangularIntCell intCell = new TriangularIntCell();
       
       //Setting the parameters of the cell
-      intCell.setAnalysisModel((AnalysisModel) triFace.getValues().get(MeshfreeModel.ANALYSIS_MODEL));
-      intCell.setConstitutiveModel((ConstitutiveModel) triFace.getValues().get(MeshfreeModel.CONSTITUTIVE_MODEL));
+      intCell.setAnalysisModel((AnalysisModel) triFace.getValues().get(DataModel.ANALYSIS_MODEL));
+      intCell.setConstitutiveModel((ConstitutiveModel) triFace.getValues().get(DataModel.CONSTITUTIVE_MODEL));
 //      intCell.setMaterial((Material) triFace.getValues().get(MeshfreeModel.MATERIAL));
       
       //Adding the vertices
