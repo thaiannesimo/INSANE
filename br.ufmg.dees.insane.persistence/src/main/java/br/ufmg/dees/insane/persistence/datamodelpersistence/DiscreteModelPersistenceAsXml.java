@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.model.discretevalues.DiscreteLineValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscretePointValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteValues;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteVolumeValue;
+import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
@@ -54,6 +55,11 @@ import br.ufmg.dees.insane.util.values.PointValue;
  *
  */
 public class DiscreteModelPersistenceAsXml extends Persistence {
+  
+  /**
+   * The discrete model.
+   */
+  private MeshfreeModel discreteModel;
   
   /**
    * A list of loadings.
@@ -595,6 +601,22 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     }
     this.restraintsList = restraintsList;
     return restraintsList;
+  }
+
+  /**
+   * Return the discrete model.
+   * @return the discrete model
+   */
+  public MeshfreeModel getDiscreteModel() {
+    return discreteModel;
+  }
+
+  /**
+   * Set the discrete model.
+   * @param discreteModel the discrete model to set
+   */
+  public void setDiscreteModel(MeshfreeModel discreteModel) {
+    this.discreteModel = discreteModel;
   }
 
   /**

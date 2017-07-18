@@ -318,12 +318,23 @@ public class MeshfreeSolverInterface extends JFrame {
    * Solves.
    */
   private void solve() {
-    if (path != null && (path.endsWith("xml"))) {
-      String aux = saveName.replace(".xml", "");
+    
+    if (path != null && path.endsWith(".dtm")) {   
+      
+      try {
+        dataModelPersistence.getDataManager().generateDiscreteModel();
+        discreteModelPersistence = new DiscreteModelPersistenceAsXml();
+        discreteModelPersistence.setDiscreteModel(dataModelPersistence.getDataManager().getDiscreteModel());
+        discreteModelPersistence.setSolution(dataModelPersistence.getSolution());
+      } catch (Exception e1) {
+        e1.printStackTrace();
+      }
+      
+      String aux = saveName.replace(".dtm", "");
       discreteModelPersistence.setPath(savePath);
       discreteModelPersistence.setSubPath(aux);
       discreteModelPersistence.setFileName(aux);
-      final ShowConsoleWriter console = new ShowConsoleWriter(parent, discreteModelPersistence);
+      final ShowMeshfreeConsoleWriter console = new ShowMeshfreeConsoleWriter(parent, discreteModelPersistence);
       MeshfreeSolverClass solver = new MeshfreeSolverClass(this.parent, discreteModelPersistence);
       Thread t1 = new Thread(console);
       t2 = new Thread(solver);
@@ -353,20 +364,14 @@ public class MeshfreeSolverInterface extends JFrame {
         }
       };
       n.start();
-    } else if (path.endsWith(".dtm")) {
       
-      try {
-        dataModelPersistence.getDataManager().generateDiscreteModel();
-      } catch (Exception e1) {
-        e1.printStackTrace();
-      }
-      
+    } else if (path != null && (path.endsWith("xml"))) {
       String aux = saveName.replace(".xml", "");
-      dataModelPersistence.setPath(savePath);
-      dataModelPersistence.setSubPath(aux);
-      dataModelPersistence.setFileName(aux);
-      final ShowMeshfreeConsoleWriter console = new ShowMeshfreeConsoleWriter(parent, dataModelPersistence);
-      MeshfreeSolverClass solver = new MeshfreeSolverClass(this.parent, dataModelPersistence);
+      discreteModelPersistence.setPath(savePath);
+      discreteModelPersistence.setSubPath(aux);
+      discreteModelPersistence.setFileName(aux);
+      final ShowMeshfreeConsoleWriter console = new ShowMeshfreeConsoleWriter(parent, discreteModelPersistence);
+      MeshfreeSolverClass solver = new MeshfreeSolverClass(this.parent, discreteModelPersistence);
       Thread t1 = new Thread(console);
       t2 = new Thread(solver);
       console.setCurrentThread(t2);
@@ -395,7 +400,6 @@ public class MeshfreeSolverInterface extends JFrame {
         }
       };
       n.start();
-      
     } else {
       JLabel message = new JLabel();
       message.setFont(new Font("Arial", 0, 12));
@@ -462,22 +466,6 @@ public class MeshfreeSolverInterface extends JFrame {
    */
   public void setSaveName(String saveName) {
     this.saveName = saveName;
-  }
-
-  /**
-   * .
-   * @return the persistence
-   */
-  public PersistenceAsXml getPersistence() {
-    return persistence;
-  }
-
-  /**
-   * .
-   * @param persistence the persistence to set
-   */
-  public void setPersistence(PersistenceAsXml persistence) {
-    this.persistence = persistence;
   }
 
   /**

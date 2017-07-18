@@ -362,49 +362,6 @@ public class SolverInterface extends JFrame {
         }
       };
       n.start();
-    } else if (path.endsWith(".dtm")) {
-      
-      try {
-        dataModelPersistence.getDataManager().generateDiscreteModel();
-      } catch (Exception e1) {
-        e1.printStackTrace();
-      }
-      
-      String aux = saveName.replace(".xml", "");
-      dataModelPersistence.setPath(savePath);
-      dataModelPersistence.setSubPath(aux);
-      dataModelPersistence.setFileName(aux);
-      final ShowMeshfreeConsoleWriter console = new ShowMeshfreeConsoleWriter(parent, dataModelPersistence);
-      MeshfreeSolverClass solver = new MeshfreeSolverClass(this.parent, dataModelPersistence);
-      Thread t1 = new Thread(console);
-      t2 = new Thread(solver);
-      console.setCurrentThread(t2);
-      t1.start();
-      t2.start();
-      Thread n = new Thread() {
-        @Override
-        public void run() {
-          long startTime = System.currentTimeMillis();
-          String str = bundle.getString("siStartSolve");
-          console.getConsole().getTextArea().append(str + "\n\n");
-          while (t2.isAlive()) {
-            try {
-              sleep(100);
-            } catch (InterruptedException e) {
-              e.printStackTrace();
-            }
-          }
-          long endTime = System.currentTimeMillis();
-          double dif = (endTime - startTime) / 1000.0;
-          console.getConsole().getTextArea()
-              .append("\n" + bundle.getString("siSolvedIn") + " " + dif + " " + bundle.getString("siSeconds"));
-          console.getConsole().getTextArea().append("\n" + bundle.getString("siEndSolve"));
-          console.getConsole().getTextAreaScrollPane().getVerticalScrollBar()
-              .setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
-        }
-      };
-      n.start();
-      
     } else {
       JLabel message = new JLabel();
       message.setFont(new Font("Arial", 0, 12));

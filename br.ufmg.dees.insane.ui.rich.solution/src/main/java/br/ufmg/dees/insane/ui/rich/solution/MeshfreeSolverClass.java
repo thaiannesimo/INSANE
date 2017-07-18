@@ -28,13 +28,9 @@ package br.ufmg.dees.insane.ui.rich.solution;
 
 import java.awt.Toolkit;
 import java.util.ResourceBundle;
-
 import javax.swing.JOptionPane;
-
-import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssembler;
 import br.ufmg.dees.insane.commons.view.Interface;
-import br.ufmg.dees.insane.persistence.datamodelpersistence.DataModelPersistenceAsXml;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DiscreteModelPersistenceAsXml;
 
 /**
@@ -45,30 +41,15 @@ import br.ufmg.dees.insane.persistence.datamodelpersistence.DiscreteModelPersist
  */
 public class MeshfreeSolverClass implements Runnable {
   
-  private final DataModelPersistenceAsXml p;
   private final Interface parent;
   private boolean isSynchSolver;
   private SynchronizedSolverManager syncSolverManager;
   private final DiscreteModelPersistenceAsXml dmP;
-
-  /**
-   * @param p
-   * @param parent
-   */
-  public MeshfreeSolverClass(Interface parent, DataModelPersistenceAsXml p) {
-    super();
-    this.p = p;
-    this.parent = parent;
-    this.syncSolverManager = new SynchronizedSolverManager();
-    this.dmP = new DiscreteModelPersistenceAsXml();
-  }
   
   public MeshfreeSolverClass(Interface parent, DiscreteModelPersistenceAsXml dmP) {
-    super();
-    this.p = new DataModelPersistenceAsXml();
     this.parent = parent;
     this.syncSolverManager = new SynchronizedSolverManager();
-    this.dmP = new DiscreteModelPersistenceAsXml();  
+    this.dmP = dmP;  
     }
 
   @Override
@@ -81,14 +62,14 @@ public class MeshfreeSolverClass implements Runnable {
       //Initialization of the assembler
       MeshfreeAssembler a = new MeshfreeAssembler();
       
-      p.setId("Main");
-      p.init();
-      a.setModel(p.getModel());
-      p.getModel().addObserver(p);
+      dmP.setId("Main");
+      dmP.init();
+      a.setModel(dmP.getDiscreteModel());
+      dmP.getDiscreteModel().addObserver(dmP);
       if (isSynchSolver) {
-        p.addObserver(syncSolverManager);
+        dmP.addObserver(syncSolverManager);
       }
-      p.getSolution().setAssembler(a);
+      dmP.getSolution().setAssembler(a);
       
       
     } catch (Exception e) {

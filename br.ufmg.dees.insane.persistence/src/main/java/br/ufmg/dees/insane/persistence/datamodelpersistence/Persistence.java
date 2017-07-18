@@ -55,7 +55,7 @@ import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
  * @since july 2017
  *
  */
-public abstract class Persistence extends Observable implements Observer {
+public class Persistence extends Observable implements Observer {
 
   /**
    * The label of this persistence.
@@ -580,6 +580,12 @@ public abstract class Persistence extends Observable implements Observer {
    */
   public void setExtension(String extension) {
     this.extension = extension;
+  }
+
+  @Override
+  public void update(Observable o, Object arg) {
+    // TODO Auto-generated method stub
+    
   }
 
 }

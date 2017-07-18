@@ -30,6 +30,8 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DataModelPersistenceAsXml;
+import br.ufmg.dees.insane.persistence.datamodelpersistence.DiscreteModelPersistenceAsXml;
+import br.ufmg.dees.insane.persistence.datamodelpersistence.Persistence;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.ModalVibration;
 
@@ -40,7 +42,7 @@ import br.ufmg.dees.insane.solution.ModalVibration;
  */
 public class ShowMeshfreeConsoleWriter implements Runnable {
 
-  private final DataModelPersistenceAsXml p;
+  private final DiscreteModelPersistenceAsXml p;
   private final Interface parent;
   private InsaneStepConsoleWriter console;
   private Thread currentThread;
@@ -49,7 +51,7 @@ public class ShowMeshfreeConsoleWriter implements Runnable {
    * @param p
    * @param parent
    */
-  public ShowMeshfreeConsoleWriter(Interface parent, DataModelPersistenceAsXml p) {
+  public ShowMeshfreeConsoleWriter(Interface parent, DiscreteModelPersistenceAsXml p) {
     this.p = p;
     this.parent = parent;
     this.console = new InsaneStepConsoleWriter(parent);
@@ -66,7 +68,7 @@ public class ShowMeshfreeConsoleWriter implements Runnable {
       if ((this.p.getSolution() instanceof EquilibriumPath) || (this.p.getSolution() instanceof ModalVibration)) {
         this.p.getSolution().addObserver(console);
       } else {
-        this.p.getDataManager().getDiscreteModel().addObserver(console);
+        this.p.getDiscreteModel().addObserver(console);
       }
       console.setCurrentThread(currentThread);
       console.toFront();
