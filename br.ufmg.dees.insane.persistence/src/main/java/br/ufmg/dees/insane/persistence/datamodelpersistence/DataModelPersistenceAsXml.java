@@ -1252,7 +1252,7 @@ public class DataModelPersistenceAsXml extends Persistence {
                     verticesLabels = verticesLabels + vertexLabel + " ";
 
                     //Reading the <Value>
-                    OMElement restValue = restraint.getFirstChildWithName(new QName(ns, Persistence.VALUE));
+                    OMElement restValue = aux.getFirstChildWithName(new QName(ns, Persistence.VALUE));
                     if (!(restValue == null)) {
                       text = restValue.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");
@@ -1264,7 +1264,7 @@ public class DataModelPersistenceAsXml extends Persistence {
                     } //End of <Value>
 
                     //Reading the <Nature> of this restraint
-                    OMElement restNature = restraint.getFirstChildWithName(new QName(ns, Persistence.NATURE));
+                    OMElement restNature = aux.getFirstChildWithName(new QName(ns, Persistence.NATURE));
                     if (!(restNature == null)) {
                       text = restNature.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " ");

@@ -1206,9 +1206,9 @@ public class MeshfreeAssembler implements Assembler, Serializable {
     ArrayList<Node> listNodes = this.getModel().getNodesList();
     // Loop over the nodes of the model
     for (int k = 0; k < listNodes.size(); k++) {
-//      System.out.println("Node " + k );
+      System.out.println("Node " + k );
       node = listNodes.get(k);
-//      System.out.println("N DOFs " + node.getNumberOfDegreesOfFreedom());
+      System.out.println("N DOFs " + node.getNumberOfDegreesOfFreedom());
       // Loop over the dofs of each node
       for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
         // Unconstrained dof

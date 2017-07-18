@@ -316,7 +316,10 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
    * @param pv the point value object associated to that vertex
    */
   private void addRestraint(String vertex, PointValue pv) {
+    
+    //Check if the restraints map already contains the informed vertex
     if (this.restraintsMap.containsKey(vertex)) {
+      //The existing point value
       PointValue previousPv = restraintsMap.get(vertex);
       PointValue newPv = new PointValue();
       BooleanPointValues bpv = new BooleanPointValues();
@@ -339,6 +342,14 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
         }
         
       }
+      //Set the new point value
+      newPv.addValue(dpv);
+      newPv.setNature(bpv);
+      //Adding the new value to the map
+      this.restraintsMap.put(vertex, newPv);
+      
+    } else {
+      this.restraintsMap.put(vertex, pv);
     }
   }
   
