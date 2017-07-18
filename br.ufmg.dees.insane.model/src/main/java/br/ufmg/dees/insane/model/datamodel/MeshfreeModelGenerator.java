@@ -117,6 +117,7 @@ public abstract class MeshfreeModelGenerator {
     
     long endTimeTot = System.currentTimeMillis();
     System.out.println("----------------------------------------------------");
+    System.out.println("Discrete model generated");
     System.out.println("Total time:");
     System.out.println(endTimeTot - startTimeTot + " ms");
     System.out.println("----------------------------------------------------");
