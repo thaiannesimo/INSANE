@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssembler;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DataModelPersistenceAsXml;
+import br.ufmg.dees.insane.persistence.datamodelpersistence.DiscreteModelPersistenceAsXml;
 
 /**
  * Solver class for meshfree problems.
@@ -48,6 +49,7 @@ public class MeshfreeSolverClass implements Runnable {
   private final Interface parent;
   private boolean isSynchSolver;
   private SynchronizedSolverManager syncSolverManager;
+  private final DiscreteModelPersistenceAsXml dmP;
 
   /**
    * @param p
@@ -58,7 +60,16 @@ public class MeshfreeSolverClass implements Runnable {
     this.p = p;
     this.parent = parent;
     this.syncSolverManager = new SynchronizedSolverManager();
+    this.dmP = new DiscreteModelPersistenceAsXml();
   }
+  
+  public MeshfreeSolverClass(Interface parent, DiscreteModelPersistenceAsXml dmP) {
+    super();
+    this.p = new DataModelPersistenceAsXml();
+    this.parent = parent;
+    this.syncSolverManager = new SynchronizedSolverManager();
+    this.dmP = new DiscreteModelPersistenceAsXml();  
+    }
 
   @Override
   public void run() {
@@ -69,6 +80,15 @@ public class MeshfreeSolverClass implements Runnable {
       
       //Initialization of the assembler
       MeshfreeAssembler a = new MeshfreeAssembler();
+      
+      p.setId("Main");
+      p.init();
+      a.setModel(p.getModel());
+      p.getModel().addObserver(p);
+      if (isSynchSolver) {
+        p.addObserver(syncSolverManager);
+      }
+      p.getSolution().setAssembler(a);
       
       
     } catch (Exception e) {

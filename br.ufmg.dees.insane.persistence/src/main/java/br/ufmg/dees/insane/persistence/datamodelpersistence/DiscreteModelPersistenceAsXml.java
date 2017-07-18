@@ -33,6 +33,7 @@ import java.util.StringTokenizer;
 
 import javax.xml.namespace.QName;
 
+import org.apache.axiom.om.OMAbstractFactory;
 import org.apache.axiom.om.OMElement;
 
 import br.ufmg.dees.insane.model.discretevalues.DiscreteAreaValue;
@@ -632,6 +633,21 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   public void update(Observable o, Object arg) {
     // TODO Auto-generated method stub
     
+  }
+  
+  /**
+   * Initialize this persistence.
+   */
+  public void init() {
+    // creating the axiom factory
+    Persistence.setFac(OMAbstractFactory.getOMFactory());
+    // creating a namespace
+    Persistence.setOmNs(Persistence.getFac().createOMNamespace("http://www.dees.ufmg.br", ""));
+    // Creating root element "Insane"
+    Persistence.setRoot(Persistence.getFac().createOMElement("Insane", "http://www.dees.ufmg.br", null));
+    Persistence.getRoot().declareNamespace(Persistence.getOmNs());
+    Persistence.getRoot().declareNamespace("http://www.w3.org/2001/XMLSchema-instance", "xsi");
+    Persistence.getRoot().addAttribute("xsi:schemaLocation", "http://www.dees.ufmg.br insane.xsd", null);
   }
   
   

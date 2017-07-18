@@ -32,37 +32,22 @@ import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.Observable;
 import java.util.Observer;
-import java.util.StringTokenizer;
-
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLStreamReader;
-
 import org.apache.axiom.om.OMElement;
 import org.apache.axiom.om.OMFactory;
 import org.apache.axiom.om.OMNamespace;
 import org.apache.axiom.om.impl.builder.StAXOMBuilder;
-
-import br.ufmg.dees.insane.model.discretevalues.DiscreteAreaValue;
-import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
-import br.ufmg.dees.insane.model.discretevalues.DiscreteLineValue;
-import br.ufmg.dees.insane.model.discretevalues.DiscretePointValue;
-import br.ufmg.dees.insane.model.discretevalues.DiscreteValues;
-import br.ufmg.dees.insane.model.discretevalues.DiscreteVolumeValue;
-import br.ufmg.dees.insane.persistence.ValidateSaxStream;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.SteadyState;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
-import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
-import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarfunction.HarmonicFunction;
 import br.ufmg.dees.insane.util.scalarfunction.RampFunction;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
-import br.ufmg.dees.insane.util.values.PointValue;
 
 /**
  * A class for the persistence to or from XML files.
@@ -72,6 +57,11 @@ import br.ufmg.dees.insane.util.values.PointValue;
  */
 public abstract class Persistence extends Observable implements Observer {
 
+  /**
+   * The label of this persistence.
+   */
+  private String id;
+  
   /** 
    * Creating the axiom factory. 
    */
@@ -182,6 +172,64 @@ public abstract class Persistence extends Observable implements Observer {
    * Default empty constructor.
    */
   public Persistence() {
+  }
+
+  /**
+   * Return the id.
+   * @return the id
+   */
+  public String getId() {
+    return id;
+  }
+
+  /**
+   * Set the id.
+   * @param id the id to set
+   */
+  public void setId(String id) {
+    this.id = id;
+  }
+  
+  /**
+   * @return the fac
+   */
+  public static OMFactory getFac() {
+    return fac;
+  }
+
+  /**
+   * @param fac the fac to set
+   */
+  public static void setFac(OMFactory fac) {
+    Persistence.fac = fac;
+  }
+
+  /**
+   * @return the omNs
+   */
+  public static OMNamespace getOmNs() {
+    return omNs;
+  }
+
+  /**
+   * @param omNs the omNs to set
+   */
+  public static void setOmNs(OMNamespace omNs) {
+    Persistence.omNs = omNs;
+  }
+
+  /**
+   * @return the root
+   */
+  public static OMElement getRoot() {
+    return root;
+  }
+
+  /**
+   * @param root the root to set
+   */
+  public static void setRoot(OMElement root) {
+    Persistence.root = root;
   }
 
   /**
