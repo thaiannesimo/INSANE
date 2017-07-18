@@ -129,7 +129,7 @@ public abstract class MeshfreeModelGenerator {
    */
   protected void generateIntegrationDomain() {
     
-    System.out.println("Generation of the integration domains");
+    System.out.println("3 - Generation of the integration domains");
     long startTime = System.currentTimeMillis();
     
     this.dataModel.getIntegrationDomainsStrategy().setDomainDataStructure(this.discreteModel.getDomainTopology());
@@ -137,7 +137,9 @@ public abstract class MeshfreeModelGenerator {
     this.dataModel.getIntegrationDomainsStrategy().generateIntegrationDomains();
     
     long endTime = System.currentTimeMillis();
+    System.out.println("OPERATION SUCCEEDED");
     System.out.println("Time: " + (endTime - startTime) + " ms");
+    System.out.println("----------------------------------------------------");
   }
 
   /**

@@ -69,7 +69,7 @@ public class DataModel {
   /**
    * A map defining the correspondence between the geometric elements 
    * of the physical model (edges, faces, etc) and is attributes, like as 
-   * materials, consitutive models, degenerations, etc.
+   * materials, constitutive models, degenerations, etc.
    */
   private HashMap<String, Object> facesAttributes;
   
