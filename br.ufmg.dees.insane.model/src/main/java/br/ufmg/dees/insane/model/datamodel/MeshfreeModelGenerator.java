@@ -27,10 +27,20 @@
 package br.ufmg.dees.insane.model.datamodel;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.ListIterator;
+
+import javax.xml.crypto.Data;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.PimMeshfreeModel;
@@ -95,6 +105,9 @@ public abstract class MeshfreeModelGenerator {
      */
     this.generateVertices();
     
+    //Transfer the attributes to the new half-edge data structure
+    this.attributesTransfer();
+    
     //Generation of the nodes.
     this.generateNodes();
     
@@ -110,6 +123,81 @@ public abstract class MeshfreeModelGenerator {
 
   }
   
+  /**
+   * Transfer the attributes defined in a map of the data model to the 
+   * new half-edge data structure.
+   */
+  @SuppressWarnings("unchecked")
+  private void attributesTransfer() {
+    /*
+     * Transferring the attributes of the original data structure to the new one. 
+     * For each face, the mid points of its edges are evaluated. If at least one 
+     * of the mid points fall in one of the faces of the original data structure, 
+     * the values of that face are transferred to the considered face.
+     */
+    
+    ListIterator<Face> faces = this.getDiscreteModel().getDomainTopology().getFacesList().listIterator();
+    ListIterator<Loop> loops;
+    ListIterator<HalfEdge> halfEdges;
+    Loop loop;
+    HalfEdge halfEdge;
+    Edge edge;
+    Face face;
+    ListIterator<Face> originalFaces;
+    Face originalFace;
+    Boolean isInside = false;
+    AnalysisModel am;
+    ConstitutiveModel cm;
+    Degeneration dg;
+    
+    while (faces.hasNext()) { //Cycle over the faces
+      //A face of the new data structure
+      face = faces.next();
+      //List iterator for the faces of the original data structure
+      originalFaces = this.getDataModel().getPhysicalModel().getDomainTopology().getFacesList().listIterator();
+
+      while (originalFaces.hasNext() & !isInside) { //Cycle over the original faces
+        //A face of the original data structure
+        originalFace = originalFaces.next();
+        //List iterator for the loops of the face of the new data structure
+        loops = face.getLoopList().listIterator();
+
+        while (loops.hasNext() ) { //Cycle over the loops
+          //A loop of the face of the new data structure
+          loop = loops.next();
+          //List iterator for the half-edges that compose the selected loop
+          halfEdges = loop.getHalfEdgeList().listIterator();
+
+          while (halfEdges.hasNext()) { //Cycle over the half-edges
+            //A half-edge of the selected loop
+            halfEdge = halfEdges.next();
+            //The edge associated to the selected half-edge
+            edge = halfEdge.getEdge();
+            //Checking if the mid point of the edge is inside the originalFace
+            isInside = edge.getMidPoint().isInsideWn(originalFace); 
+
+            if (isInside) {
+              HashMap<String, Object> newValues = new HashMap<>();
+              HashMap<String, Object> previousValues = (HashMap<String, Object>) this.dataModel.getFacesAttributes().get(originalFace.getId());
+              am = (AnalysisModel) previousValues.get(DataModel.ANALYSIS_MODEL);
+              cm = (ConstitutiveModel) previousValues.get(DataModel.CONSTITUTIVE_MODEL);
+              dg = (Degeneration) previousValues.get(DataModel.DEGENERATION);
+              newValues.put(DataModel.ANALYSIS_MODEL, am);
+              newValues.put(DataModel.CONSTITUTIVE_MODEL, cm);
+              newValues.put(DataModel.DEGENERATION, dg);
+              face.setValues(newValues);
+            }
+
+          } //Cycle over the half-edges
+        } //Cycle over the loops
+      } //Cycle over the original faces
+      
+      //Restoring the false values to the field isInside
+      isInside = false;
+      
+    } //Cycle over the faces
+  }
+
   /**
    * Fills the initial domain with vertices, depending on the strategy 
    * prescribed by the class NodalDistribution.

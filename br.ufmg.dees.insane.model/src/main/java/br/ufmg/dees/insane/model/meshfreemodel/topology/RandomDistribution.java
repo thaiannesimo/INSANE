@@ -119,7 +119,7 @@ public class RandomDistribution extends NodalDistributionStrategy {
     /*
      * Transferring the values of the original data structure to the new one.
      */
-    this.transferFacesValues(newHeds, heds);
+//    this.transferFacesValues(newHeds, heds);
 
     return newHeds;
 
