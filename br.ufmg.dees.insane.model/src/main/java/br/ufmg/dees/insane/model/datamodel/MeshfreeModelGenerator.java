@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.PimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
@@ -66,14 +67,14 @@ public abstract class MeshfreeModelGenerator {
     System.out.println("Generation of the discrete model by the meshfree data manager");
     System.out.println("Method: " + this.dataModel.getDiscreteModelParameters().get(DataModel.METHOD));
     System.out.println("Domain: " + this.dataModel.getDiscreteModelParameters().get(DataModel.DOMAIN));
-    System.out.println("Global analysis model: " + this.dataModel.getDiscreteModelParameters().get(DataModel.GLOBAL_ANALYSIS_MODEL));
+    System.out.println("Global analysis model: " + ((AnalysisModel) this.dataModel.getDiscreteModelParameters().get(DataModel.GLOBAL_ANALYSIS_MODEL)).getClass().getSimpleName());
     System.out.println("----------------------------------------------------");
     long startTimeTot = System.currentTimeMillis();
     
     //The discrete model
     String method = (String) this.dataModel.getDiscreteModelParameters().get(DataModel.METHOD);
     if (method.equals("PIM")) {
-      this.discreteModel = new MeshfreeModel();
+      this.discreteModel = new PimMeshfreeModel();
     } else {
       throw new Exception("Invalid Meshfree Model");
     }
