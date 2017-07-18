@@ -79,7 +79,7 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
     HalfEdgeDataStructure originalHeds = this.getDataModel().getPhysicalModel().getDomainTopology();
 
     //Generation of the vertices associated to the restraints
-    ListIterator<ValuesSet> restraintsList = this.getDataModel().getPhysicalModel().getLoadings().listIterator();
+    ListIterator<ValuesSet> restraintsList = this.getDataModel().getPhysicalModel().getRestraints().listIterator();
     IPoint3d point;
     PointValue pointValue;
     String label;
@@ -103,7 +103,8 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
         //Adding a new vertex to the half-edge data structure
         originalHeds.addVertex(vertex);
         //Setting the restraints map
-        this.restraintsMap.put(label, pointValue);
+        this.addRestraint(label, pointValue);
+//        this.restraintsMap.put(label, pointValue);
       }
 
       //Iteration over the vertex restraints
@@ -159,7 +160,8 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
             //Adding a new vertex to the half-edge data structure
             originalHeds.addVertex(vertex);
             //Setting the restraints map
-            this.restraintsMap.put(label, pointValue);
+            this.addRestraint(label, pointValue);
+//            this.restraintsMap.put(label, pointValue);
           }
           break;
         default:
@@ -203,9 +205,11 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
             points = curve.getDiscrete();
 
             //Setting the point value of the first vertex
-            this.restraintsMap.put(v1.getId(), firstPv);
+            this.addRestraint(v1.getId(), firstPv);
+//            this.restraintsMap.put(v1.getId(), firstPv);
             //Setting the point value of the second vertex
-            this.restraintsMap.put(v2.getId(), secondPv);
+            this.addRestraint(v2.getId(), secondPv);
+//            this.restraintsMap.put(v2.getId(), secondPv);
 
             //Setting the point values of the new vertices
             for (int i = 1; i < points.length - 1; i++) {
@@ -214,12 +218,13 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
               pointValue.setValue(firstPv.getValues());
               pointValue.setNature(firstPv.getNatures());
               //Setting the label of the new vertex associated to this point value
-              label = "" + Integer.parseInt(originalHeds.getVerticesList().getLast().getId()) + 1;
+              label = "" + (Integer.parseInt(originalHeds.getVerticesList().getLast().getId()) + 1);
               vertex = new Vertex(label, points[i]);
               //Adding a new vertex to the half-edge data structure
               originalHeds.addVertex(vertex);
               //Setting the restraints map
-              this.restraintsMap.put(label, pointValue);
+              this.addRestraint(label, pointValue);
+//              this.restraintsMap.put(label, pointValue);
             }
 
           } else {
@@ -297,5 +302,46 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
     System.out.println("Time: " + (endTime - startTime) + " ms");
     System.out.println("----------------------------------------------------");
   }
+
+  @Override
+  protected void generateLoadings() {
+    // TODO Auto-generated method stub
+  }
+  
+  /**
+   * Add a restraint to the restraints map. Before adding the restraints associated 
+   * to a certain vertex it checks if that vertex is already restrained, in order to 
+   * avoid deleting already defined restrains.
+   * @param vertex a vertex
+   * @param pv the point value object associated to that vertex
+   */
+  private void addRestraint(String vertex, PointValue pv) {
+    if (this.restraintsMap.containsKey(vertex)) {
+      PointValue previousPv = restraintsMap.get(vertex);
+      PointValue newPv = new PointValue();
+      BooleanPointValues bpv = new BooleanPointValues();
+      DoublePointValues dpv = new DoublePointValues();
+      
+      for (int i = 0; i < pv.getNatures().getSize(); i++) {
+        
+        if (pv.getNature(i) != previousPv.getNature(i)) {
+          bpv.addPointValue(true);
+        } else {
+          bpv.addPointValue(false);
+        }
+        
+        if (pv.getValue(i) != 0.0) {
+          dpv.addDoublePointValue(i, pv.getValue(i));
+        } else if (previousPv.getValue(i) != 0.0) {
+          dpv.addDoublePointValue(i, previousPv.getValue(i));
+        } else {
+          dpv.addDoublePointValue(i, 0.0);
+        }
+        
+      }
+    }
+  }
+  
+  
 
 }

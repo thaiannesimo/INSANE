@@ -113,6 +113,9 @@ public abstract class MeshfreeModelGenerator {
     
     //Generation of the integration domains.
     this.generateIntegrationDomain();
+    
+    //Generation of the loadings
+    this.generateLoadings();
   
     
     long endTimeTot = System.currentTimeMillis();
@@ -229,6 +232,12 @@ public abstract class MeshfreeModelGenerator {
     System.out.println("OPERATION SUCCEEDED");
     System.out.println("Time: " + (endTime - startTime) + " ms");
   }
+  
+  /**
+   * Generates the loadings of the discrete model using the 
+   * informations contained in the data model.
+   */
+  protected abstract void generateLoadings();
 
   /**
    * Return the data model.
