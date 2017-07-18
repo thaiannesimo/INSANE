@@ -150,8 +150,8 @@ public class MeshfreeSolverInterface extends JFrame {
 
     loadFileButton.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent event) {
-        dataModelPersistence = new DataModelPersistenceAsXml();
-        discreteModelPersistence = new DiscreteModelPersistenceAsXml();
+//        dataModelPersistence = new DataModelPersistenceAsXml();
+//        discreteModelPersistence = new DiscreteModelPersistenceAsXml();
         fileChooser = new JFileChooser();
         fileChooser.setFileFilter(filter);
         fileChooser.setFont(new Font("Arial", Font.PLAIN, 12));

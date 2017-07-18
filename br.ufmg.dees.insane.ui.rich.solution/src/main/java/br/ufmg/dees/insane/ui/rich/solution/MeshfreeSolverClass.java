@@ -40,28 +40,28 @@ import br.ufmg.dees.insane.persistence.datamodelpersistence.DiscreteModelPersist
  *
  */
 public class MeshfreeSolverClass implements Runnable {
-  
+
   private final Interface parent;
   private boolean isSynchSolver;
   private SynchronizedSolverManager syncSolverManager;
   private final DiscreteModelPersistenceAsXml dmP;
-  
+
   public MeshfreeSolverClass(Interface parent, DiscreteModelPersistenceAsXml dmP) {
     this.parent = parent;
     this.syncSolverManager = new SynchronizedSolverManager();
     this.dmP = dmP;  
-    }
+  }
 
   @Override
   public void run() {
-    
+
     ResourceBundle bundle = ResourceBundle.getBundle("UiRichSolution", parent.getCurrentLocale());
-    
+
     try {
-      
+
       //Initialization of the assembler
       MeshfreeAssembler a = new MeshfreeAssembler();
-      
+
       dmP.setId("Main");
       dmP.init();
       a.setModel(dmP.getDiscreteModel());
@@ -70,8 +70,8 @@ public class MeshfreeSolverClass implements Runnable {
         dmP.addObserver(syncSolverManager);
       }
       dmP.getSolution().setAssembler(a);
-      
-      
+
+
     } catch (Exception e) {
       Toolkit.getDefaultToolkit().beep();
       JOptionPane.showMessageDialog(null, bundle.getString("gmException") + "\n" + e.getClass(),
@@ -79,7 +79,7 @@ public class MeshfreeSolverClass implements Runnable {
     }
 
   }
-  
+
   /**
    * .
    * @return true or false
