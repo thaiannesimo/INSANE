@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.model.meshfreemodel.supportdomain;
 
 import static org.junit.Assert.*;
 
-import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
