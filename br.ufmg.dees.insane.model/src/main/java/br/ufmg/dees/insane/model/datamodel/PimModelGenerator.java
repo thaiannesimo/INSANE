@@ -33,6 +33,9 @@ import java.util.Map.Entry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.RandomDistribution;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -68,7 +71,7 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
   @Override
   protected void generateVertices() throws Exception {
 
-    System.out.println("Generation of the vertices and the background half-edge data structure");
+    System.out.println("1 - Generation of the vertices and the background half-edge data structure");
     System.out.println("Vertices distribution strategy: " + this.getDataModel().getNodalDistribution().getClass().getSimpleName());
     long startTime = System.currentTimeMillis();
 
@@ -234,8 +237,65 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
 
       long endTime = System.currentTimeMillis();
       System.out.println("OPERATION SUCCEEDED");
-      System.out.println("Time: " + (endTime - startTime) + " ms");  
+      System.out.println("Time: " + (endTime - startTime) + " ms"); 
+      System.out.println("----------------------------------------------------");
     }
+  }
+
+  @Override
+  protected void generateNodes() {
+
+    HalfEdgeDataStructure heds = this.getDiscreteModel().getDomainTopology();
+
+    System.out.println("2 - Generation of the nodes list");
+    long startTime = System.currentTimeMillis();
+
+    //The list of vertices of the data structure
+    ListIterator<Vertex> vertices = heds.getVerticesList().listIterator();
+    Vertex vertex;
+    MeshfreeNode node;
+    PointValue pointValue;
+
+    while (vertices.hasNext()) {
+      //A vertex
+      vertex = vertices.next();
+
+      //The instance of Node to be filled
+      node = new MeshfreeNode(vertex.getCoords());
+
+      //The label of the node, copied by the label of the vertex
+      node.setLabel(vertex.getId());
+
+      /*
+       * The DOFs labels of this node according to the global analysis model.
+       * Here the labels assigned are the ones of the global analysis model; 
+       * when creating the support domains, support nodes should be created 
+       * as in the case of the FEM with the ElementNode class?
+       */
+      node.setNodeValues(Node.DOF_LABELS, this.getDiscreteModel().getGlobalAnalysisModel().getDofLabels());
+
+      //Setting the restraints
+      //TODO Set prescribed state variable
+      pointValue = this.restraintsMap.get(vertex.getId());
+      if (pointValue != null) {
+        node.setNodeValues(Node.RESTRAINTS, pointValue.getNatures());
+      }
+      
+      //Adding the node to the model
+      this.getDiscreteModel().add(node);
+
+      /*
+       * Adding this node to the values list of the correspondent vertex. 
+       * This is done to ease the support nodes search.
+       */
+      vertex.getValues().put(MeshfreeModel.NODE, node);
+
+    }
+
+    long endTime = System.currentTimeMillis();
+    System.out.println("OPERATION SUCCEEDED");
+    System.out.println("Time: " + (endTime - startTime) + " ms");
+    System.out.println("----------------------------------------------------");
   }
 
 }
