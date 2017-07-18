@@ -160,7 +160,7 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
         UnidimensionalIntCell cell1 = new UnidimensionalIntCell();
         cell1.setAnalysisModel((AnalysisModel) face.getValue(MeshfreeModel.ANALYSIS_MODEL));
         cell1.setConstitutiveModel((ConstitutiveModel) face.getValue(MeshfreeModel.CONSTITUTIVE_MODEL));
-        cell1.setMaterial((Material) face.getValue(MeshfreeModel.MATERIAL));
+//        cell1.setMaterial((Material) face.getValue(MeshfreeModel.MATERIAL));
         cell1.getDegenerations().add((Degeneration) face.getValue(MeshfreeModel.DEGENERATION));
         cell1.addVertex(midP1);
         cell1.addVertex(centroid);
@@ -170,7 +170,7 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
         UnidimensionalIntCell cell2 = new UnidimensionalIntCell();
         cell2.setAnalysisModel((AnalysisModel) face.getValue(MeshfreeModel.ANALYSIS_MODEL));
         cell2.setConstitutiveModel((ConstitutiveModel) face.getValue(MeshfreeModel.CONSTITUTIVE_MODEL));
-        cell2.setMaterial((Material) face.getValue(MeshfreeModel.MATERIAL));
+//        cell2.setMaterial((Material) face.getValue(MeshfreeModel.MATERIAL));
         cell2.getDegenerations().add((Degeneration) face.getValue(MeshfreeModel.DEGENERATION));
         cell2.addVertex(centroid);
         cell2.addVertex(midP2);
@@ -273,7 +273,7 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
       //Setting the parameters of the cell
       intCell.setAnalysisModel((AnalysisModel) triFace.getValues().get(MeshfreeModel.ANALYSIS_MODEL));
       intCell.setConstitutiveModel((ConstitutiveModel) triFace.getValues().get(MeshfreeModel.CONSTITUTIVE_MODEL));
-      intCell.setMaterial((Material) triFace.getValues().get(MeshfreeModel.MATERIAL));
+//      intCell.setMaterial((Material) triFace.getValues().get(MeshfreeModel.MATERIAL));
       
       //Adding the vertices
       Loop loop = triFace.getLoopList().getFirst();
