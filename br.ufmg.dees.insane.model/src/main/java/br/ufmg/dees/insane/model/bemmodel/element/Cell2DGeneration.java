@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.BL2;
 import br.ufmg.dees.insane.model.femmodel.shape.BL3;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ4;
@@ -52,13 +53,35 @@ public class Cell2DGeneration extends CellGenerationCriteria {
   /**
    * A double for scale new cells.
    */
-  double beta = 1.0;  
-   
+  double beta = 1.0; 
+  
+  /**
+   * A double with the tolerable distance to generate a new node.
+   */
+  double tolerance = 1.0e-6;
+  
+  /**
+   * A constructor.
+   */
   public Cell2DGeneration() {
   }
   
+  /**
+   * A constructor with given beta parameter.
+   * @param b A double: the beta value.
+   */
   public Cell2DGeneration(double b) {
     beta = b;
+  }
+  
+  /**
+   * A constructor with given beta and tolerance parameters.
+   * @param b A double: the beta value.
+   * @param tol A double: the tolerance value.
+   */
+  public Cell2DGeneration(double b, double tol) {
+    beta = b;
+    tolerance = tol;
   }
   
   /**
@@ -159,37 +182,39 @@ public class Cell2DGeneration extends CellGenerationCriteria {
    * @param node
    * @return
    */
-  private ArrayList<BemElement> createIntenalElementsFromInternalNodes(BemModel model, BemNode node) {
-    
-    ArrayList<BemElement> newInternalElements = new ArrayList<BemElement>();
-    
+  private ArrayList<BemElement> createIntenalElementsFromBoundaryNodes(BemModel model, BemNode node) {
+       
     ArrayList<BemElement> nodeBoundaryElements = model.getNodeBoundaryElements(node);
+    
+    ArrayList<BemNode> temporaryNodes = new ArrayList<BemNode>();
     
     for (BemElement be : nodeBoundaryElements) {
       
-      ArrayList<BemNode> nodesFoNewInternalElement = new ArrayList<BemNode>();
+      ArrayList<BemNode> nodesForNewInternalElement = new ArrayList<BemNode>();
       
       for (int i = 0; i < be.getIncidence().size(); i++) {
         
-        nodesFoNewInternalElement.add((BemNode) be.getIncidence().get(i).getNode());
+        nodesForNewInternalElement.add((BemNode) be.getIncidence().get(i).getNode());
+        temporaryNodes.add((BemNode) be.getIncidence().get(i).getNode());
         
         BemNode internalNode = this.createInternalNodeFromGivenNode(node, nodeBoundaryElements);
         
-        //if (model.pseudoBoundaryContainsNode(internalNode, tol))
+        this.changeNode(internalNode, model.getPseudoBoundary(), tolerance);
+        this.changeNode(internalNode, temporaryNodes, tolerance);
         
-
+        nodesForNewInternalElement.add(getNewNodePosition(i,be), internalNode);
         
       }
       
     }
     
     
-    
+    ArrayList<BemElement> newInternalElements = new ArrayList<BemElement>();
     
     return newInternalElements;
   }
 
-  private ArrayList<BemElement> createIntenalElementsFromBoundaryNodes(BemModel model, BemNode node) {
+  private ArrayList<BemElement> createIntenalElementsFromInternalNodes(BemModel model, BemNode node) {
     // TODO Auto-generated method stub
     return null;
   }
@@ -221,7 +246,47 @@ public class Cell2DGeneration extends CellGenerationCriteria {
     
   }
   
+  /**
+   * Changes a given node by another from a given list if the node already exists in the list.
+   * @param node The given node.
+   * @param nodesList The given list.
+   * @param tol A tolerance to check the nodes distance.
+   */
+  private void changeNode(BemNode node, ArrayList<BemNode> nodesList, double tol) {
+    
+    for (Node n : nodesList) {
+      BemNode bn = (BemNode) n;
+      if (bn.getPoint().distance(node.getPoint()) < tol) {
+        node = bn;
+      }
+    }
+    
+  }
   
+
+  /**
+   * Returns the position of a new node, created from a boundary element.
+   * @param i The position of the original node in the boundary element.
+   * @param be The boundary element.
+   * @return The position of the new node in the new cell.
+   */
+  private int getNewNodePosition(int i, BemElement be) {
+
+    if (be.getShape() instanceof BL2 || be.getShape() instanceof BL3) {
+      if (i == 0) {
+        return 3;
+      }
+      if (i == 1) {
+        return 2;
+      }
+      if (i == 4) {
+        return 6;
+      }
+    }
+    
+    return -1;
+  
+  }
   
   
   //---------------------

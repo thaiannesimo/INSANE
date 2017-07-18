@@ -379,26 +379,6 @@ public class BemModel extends Model implements java.io.Serializable {
     setPseudoBoundary(boundaryNodes);
     
   }
-  
-  /**
-   * Returns the information if the pseudoBoundary list contains the given node.
-   * @param node The given node.
-   * @param tol A tolerance to verify the distance from given node to pseudoBoundary's nodes.
-   * @return A boolean.
-   */
-  public boolean pseudoBoundaryContainsNode(BemNode node, double tol) {
-    
-    for (BemNode n : getPseudoBoundary()) {
-      BemNode bn = (BemNode) n;
-      double distance = bn.getPoint().distance(node.getPoint());
-      if (distance < tol) {
-        return true;
-      }
-    }
-    
-    return false;
-    
-  }
 
   /**
    * Returns the BemNode with the specified coords.
