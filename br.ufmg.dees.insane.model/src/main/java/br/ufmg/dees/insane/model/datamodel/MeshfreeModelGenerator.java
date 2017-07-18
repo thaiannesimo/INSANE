@@ -228,7 +228,6 @@ public abstract class MeshfreeModelGenerator {
     long endTime = System.currentTimeMillis();
     System.out.println("OPERATION SUCCEEDED");
     System.out.println("Time: " + (endTime - startTime) + " ms");
-    System.out.println("----------------------------------------------------");
   }
 
   /**

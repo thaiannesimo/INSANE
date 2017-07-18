@@ -125,19 +125,19 @@
 	  
 	  <LineRestraint label="LR1">
 	    <PointRestraint>
-	      <Point>0.25 1</Point>
+	      <Point>0.25 1 0.0</Point>
 	      <Value>0.0 0.0</Value>
 	      <Nature>true false</Nature>
 	    </PointRestraint>
 	    <PointRestraint>
-	      <Point>0.75 0.5</Point>
+	      <Point>0.75 0.5 0.0</Point>
 	      <Value>0.0 0.0</Value>
 	      <Nature>true false</Nature>
 	    </PointRestraint>
 	  </LineRestraint>
 	  
 	  <PointRestraint>
-	    <Point>0.0 1.0</Point>
+	    <Point>0.0 1.0 0.0</Point>
 	    <Value>0.0 0.0</Value>
 	    <Nature>true false</Nature>
 	  </PointRestraint>
