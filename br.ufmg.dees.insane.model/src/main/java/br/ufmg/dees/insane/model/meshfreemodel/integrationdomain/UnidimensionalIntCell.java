@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.numericalintegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 
@@ -57,6 +58,8 @@ public class UnidimensionalIntCell extends IntegrationCell {
       nc.setCsi1(ip.getCoord(integrationOrder[0] - 1, i));
       //Assign the natural coordinates to the representation
       representation.setNaturalcoords(nc);
+      //Set the cartesian coordinates of this representations
+      representation.setCartesianCoords(new IPoint3d(this.getCartesianPointCoords(nc.toDouble()).getVector()));
       //Set the weight of the integration point
       representation.setWeight(ip.getWeight(integrationOrder[0] - 1, i));
       //Set the analysis model and the constitutive model of the representation 

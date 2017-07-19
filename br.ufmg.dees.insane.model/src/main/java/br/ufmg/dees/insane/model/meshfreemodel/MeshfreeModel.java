@@ -580,6 +580,11 @@ public class MeshfreeModel extends Model {
    */
   public void findSupportDomains() {
     
+    System.out.println("----------------------------------------------------");
+    System.out.println("Support nodes selection");
+    System.out.println("Selection strategy: " + this.supportNodesStrategy.getClass().getSimpleName());
+    long startTime = System.currentTimeMillis();
+    
     //Loop over the integration domains
     ListIterator<IntegrationDomain> intDoms = this.integrationDomains.listIterator();
     while (intDoms.hasNext()) {
@@ -609,6 +614,11 @@ public class MeshfreeModel extends Model {
         }
       }
     }
+    
+    long endTime = System.currentTimeMillis();
+    System.out.println("OPERATION SUCCEEDED");
+    System.out.println("Time: " + (endTime - startTime) + " ms"); 
+    System.out.println("----------------------------------------------------");
     
   }
   
