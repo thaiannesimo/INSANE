@@ -55,7 +55,7 @@ public class UnidimensionalIntCell extends IntegrationCell {
       INaturalCoords nc = new INaturalCoords();
       //Set the natural coordinate
       nc.setCsi1(ip.getCoord(integrationOrder[0] - 1, i));
-      //Assing the natural coordinates to the representation
+      //Assign the natural coordinates to the representation
       representation.setNaturalcoords(nc);
       //Set the weight of the integration point
       representation.setWeight(ip.getWeight(integrationOrder[0] - 1, i));

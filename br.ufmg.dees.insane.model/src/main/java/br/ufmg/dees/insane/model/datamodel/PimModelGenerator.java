@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteLineValue;
@@ -328,6 +329,7 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
 
     Degeneration dg;
     AnalysisModel am;
+    ConstitutiveModel cm;
     Face face;
     HashMap<String, Object> attributesMap;
     
@@ -370,16 +372,28 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
       while (lineValuesList.hasNext()) {
         domainLineValue = lineValuesList.next();
         
-        //Initialization of a new discrete line value
-        discreteLineValue = new DiscreteLineValue();
-        
         //The integration order of this line value
         HashMap<String, int[]> intOrdMap = (HashMap<String, int[]>) this.getDataModel().getDiscreteModelParameters().get(DataModel.LOADINGS_INTEGRATION_ORDER);
         int[] intOrd = intOrdMap.get(domainLineValue.getId());
         
-        //Setting the point values and the integration order
-        discreteLineValue.setValue(domainLineValue.getList());
-        discreteLineValue.setIntegrationOrder(intOrd);
+        //Initialization of a new discrete line value
+        discreteLineValue = new DiscreteLineValue(domainLineValue.getList(), intOrd);
+        
+        //Setting the nature
+        discreteLineValue.setNature(DiscreteDomainValue.FIELD_DUAL_VARIABLE);
+        //Setting the degeneration and base analysis model
+        /*
+         * TODO It is assumed that the line lies on a uniform region (i.e., with the same 
+         * analysis model and degeneration along the line)
+         */
+        face = this.getDataModel().getPhysicalModel().getDomainTopology().getFace(new Vertex("", domainLineValue.getList().get(0).getCoord()));
+        attributesMap = (HashMap<String, Object>) this.getDataModel().getFacesAttributes().get(face.getId());
+        dg = (Degeneration) attributesMap.get(DataModel.DEGENERATION);
+        am = (AnalysisModel) attributesMap.get(DataModel.ANALYSIS_MODEL);
+        cm = (ConstitutiveModel) attributesMap.get(DataModel.CONSTITUTIVE_MODEL);
+        discreteLineValue.getIntCell().addDegeneration(dg);
+        discreteLineValue.getIntCell().setConstitutiveModel(cm);
+        discreteLineValue.setBaseAnalysisModel(am);
         
         //Adding the line value to the discrete values set
         discreteValuesSet.addLineValue(discreteLineValue);

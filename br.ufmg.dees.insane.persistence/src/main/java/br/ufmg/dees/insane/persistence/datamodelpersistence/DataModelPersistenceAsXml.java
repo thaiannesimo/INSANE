@@ -929,6 +929,7 @@ public class DataModelPersistenceAsXml extends Persistence {
                 }
                 //Setting the DomainLineValue
                 value = new DomainLineValue(pointValues);
+                value.setId(loading.getAttributeValue(new QName(null, "label")).trim());
                 value.setNature(DiscreteDomainValue.FIELD_DUAL_VARIABLE);
                 values.addLineValue((DomainLineValue) value);
               }
