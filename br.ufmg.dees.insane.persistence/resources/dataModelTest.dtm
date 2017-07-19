@@ -137,7 +137,7 @@
 	  </LineRestraint>
 	  
 	  <PointRestraint>
-	    <Point>0.0 1.0 0.0</Point>
+	    <Point>0.15 1.0 0.0</Point>
 	    <Value>0.0 0.0</Value>
 	    <Nature>true false</Nature>
 	  </PointRestraint>

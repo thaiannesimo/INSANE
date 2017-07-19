@@ -28,10 +28,14 @@ package br.ufmg.dees.insane.ui.rich.full.view;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.SetPathLoadingSolverFilesCommand;
+import br.ufmg.dees.insane.commons.dialogs.DrawBuiltUpFrameDialog;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.Interface;
+import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DataModelPersistenceAsXml;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DiscreteModelPersistenceAsXml;
+import br.ufmg.dees.insane.ui.rich.attributes.MeshfreeInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.solution.MeshfreeSolverClass;
 import br.ufmg.dees.insane.ui.rich.solution.SolverClass;
 import br.ufmg.dees.insane.ui.rich.solution.view.ShowMeshfreeConsoleWriter;
@@ -319,7 +323,7 @@ public class DataModelInterface extends JFrame {
    * Solves.
    */
   private void solve() {
-    
+
     if (path != null && path.endsWith(".dtm")) {   
       
       try {
@@ -331,7 +335,26 @@ public class DataModelInterface extends JFrame {
         e1.printStackTrace();
       }
       
-      String aux = saveName.replace(".dtm", "");
+      //Domain visualization
+      MeshfreeInternalInterfaceAttributes intFrame = new MeshfreeInternalInterfaceAttributes();
+      intFrame.setPath(fileChooser.getSelectedFile().getPath());
+      intFrame.setModelName(fileChooser.getSelectedFile().getName());
+      intFrame.validate();
+
+      PlaneStaticAnalysis combinable = new PlaneStaticAnalysis();
+      combinable.setAnalysisModel("PlaneStress");
+      intFrame.setCombinable(combinable);
+
+      intFrame.setModel(this.discreteModelPersistence.getDiscreteModel().getDomainTopology());
+      intFrame.setInitialInterface();
+      intFrame.setTitle(intFrame.getLabel() + "-" + "AAA");
+      this.parent.addInternalFrame(intFrame);
+      ((InsaneInterface) this.parent).getItemSave().setVisible(true);
+      ((InsaneInterface) this.parent).getItemSaveAs().setVisible(true);
+      intFrame.toFront();
+      //------------------------------------------------------------------------
+      
+      String aux = saveName.replace(".dtm", "");  
       discreteModelPersistence.setPath(savePath);
       discreteModelPersistence.setSubPath(aux);
       discreteModelPersistence.setFileName(aux);
