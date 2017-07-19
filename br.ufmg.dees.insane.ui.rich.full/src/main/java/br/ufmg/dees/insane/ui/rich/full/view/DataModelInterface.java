@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.ui.rich.solution.view;
+package br.ufmg.dees.insane.ui.rich.full.view;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.SetPathLoadingSolverFilesCommand;
@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.persistence.datamodelpersistence.DataModelPersistence
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DiscreteModelPersistenceAsXml;
 import br.ufmg.dees.insane.ui.rich.solution.MeshfreeSolverClass;
 import br.ufmg.dees.insane.ui.rich.solution.SolverClass;
+import br.ufmg.dees.insane.ui.rich.solution.view.ShowMeshfreeConsoleWriter;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -65,7 +66,7 @@ import javax.swing.border.TitledBorder;
  * @author Samuel Penna, Flavio Fonseca, Roque Pitangueira
  * @since 2005, last modified May 2008
  */
-public class MeshfreeSolverInterface extends JFrame {
+public class DataModelInterface extends JFrame {
 
   private static final long serialVersionUID = 1L;
 
@@ -90,7 +91,7 @@ public class MeshfreeSolverInterface extends JFrame {
   private DiscreteModelPersistenceAsXml discreteModelPersistence;
   private boolean isPathSet = false;
   private Thread t2 = new Thread();
-  private final MeshfreeSolverInterface solverInterface;
+  private final DataModelInterface solverInterface;
   private final ResourceBundle bundle;
   private SetPathLoadingSolverFilesCommand setPath;
 
@@ -99,7 +100,7 @@ public class MeshfreeSolverInterface extends JFrame {
    * 
    * @param parent the parent interface
    */
-  public MeshfreeSolverInterface(Interface parent) {
+  public DataModelInterface(Interface parent) {
     this.parent = parent;
     this.solverInterface = this;
     bundle = ResourceBundle.getBundle("UiRichSolution", parent.getCurrentLocale());
@@ -481,7 +482,7 @@ public class MeshfreeSolverInterface extends JFrame {
    * @param consoleTextArea the consoleTextArea to set
    */
   public static void setConsoleTextArea(JTextArea consoleTextArea) {
-    MeshfreeSolverInterface.consoleTextArea = consoleTextArea;
+    DataModelInterface.consoleTextArea = consoleTextArea;
   }
 
 }

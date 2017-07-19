@@ -31,8 +31,8 @@ import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.OpenBuiltUpCommand;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.command.OpenCrossSectionCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.LoadDataModelCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXmlCommand;
-import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadMeshfreeSolverCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
 import br.ufmg.dees.insane.xyzplot.view.command.LoadXyzPlotCommand;
 
@@ -67,7 +67,7 @@ public class NewStartMenuDialog extends JFrame {
 
   // INSANE tools
   private final CmdButton toolSolverFromFile = new CmdButton();
-  private final CmdButton toolMeshfreeSolverFromFile = new CmdButton();
+  private final CmdButton toolLoadDatamodelFromFile = new CmdButton();
   private final CmdButton toolPosFromFile = new CmdButton();
   private final CmdButton toolXyzPlot = new CmdButton();
   private final CmdButton logoAbout = new CmdButton();
@@ -211,20 +211,20 @@ public class NewStartMenuDialog extends JFrame {
     this.panel.add(lb4);
     
     // Meshfree Solver from File
-    this.toolMeshfreeSolverFromFile.setIcon(img53);
-    this.toolMeshfreeSolverFromFile.setToolTipText("Meshfree solver by file");
-    this.toolMeshfreeSolverFromFile.setBounds(490, 170, 70, 70);
-    this.toolMeshfreeSolverFromFile.setBackground(background);
-    this.toolMeshfreeSolverFromFile.setBorderPainted(true);
+    this.toolLoadDatamodelFromFile.setIcon(img53);
+    this.toolLoadDatamodelFromFile.setToolTipText("Load data model");
+    this.toolLoadDatamodelFromFile.setBounds(490, 170, 70, 70);
+    this.toolLoadDatamodelFromFile.setBackground(background);
+    this.toolLoadDatamodelFromFile.setBorderPainted(true);
     // this.toolSolverFromFile.setFocusable(false);
-    this.toolMeshfreeSolverFromFile.setFont(toolFont);
-    this.toolMeshfreeSolverFromFile.removeListeners();
-    this.toolMeshfreeSolverFromFile.addActionListener(frame);
-    this.toolMeshfreeSolverFromFile.setEnabled(true);
-    this.toolMeshfreeSolverFromFile.setCommand(new LoadMeshfreeSolverCommand(frame));
-    this.panel.add(this.toolMeshfreeSolverFromFile);
+    this.toolLoadDatamodelFromFile.setFont(toolFont);
+    this.toolLoadDatamodelFromFile.removeListeners();
+    this.toolLoadDatamodelFromFile.addActionListener(frame);
+    this.toolLoadDatamodelFromFile.setEnabled(true);
+    this.toolLoadDatamodelFromFile.setCommand(new LoadDataModelCommand(frame));
+    this.panel.add(this.toolLoadDatamodelFromFile);
 
-    JLabel lb8 = new JLabel("Meshfree solver by file");
+    JLabel lb8 = new JLabel("Load data model");
     lb8.setBounds(490, 215, 150, 70);
     this.panel.add(lb8);
 

@@ -24,29 +24,30 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.ui.rich.solution.view.command;
+package br.ufmg.dees.insane.ui.rich.full.view.command;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.solution.view.MeshfreeSolverInterface;
+import br.ufmg.dees.insane.ui.rich.full.view.DataModelInterface;
+import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
 
 /**
  * @author Lapo Gori
  * @since july 2017
  *
  */
-public class LoadMeshfreeSolverCommand extends LoadSolverCommand {
+public class LoadDataModelCommand extends LoadSolverCommand {
 
   /**
    * Default constructor.
    * @param frame
    */
-  public LoadMeshfreeSolverCommand(InsaneInterface frame) {
+  public LoadDataModelCommand(InsaneInterface frame) {
     super(frame);
   }
 
   @Override
   public void execute() {
-    MeshfreeSolverInterface dlg = new MeshfreeSolverInterface(this.getParent());
+    DataModelInterface dlg = new DataModelInterface(this.getParent());
     dlg.setVisible(true);
     dlg.setLocationRelativeTo(this.getParent());
   }
