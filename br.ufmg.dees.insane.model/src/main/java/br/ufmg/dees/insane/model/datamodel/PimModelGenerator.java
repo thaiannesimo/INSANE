@@ -30,9 +30,17 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.Map.Entry;
+
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
+import br.ufmg.dees.insane.model.discretevalues.DiscreteLineValue;
+import br.ufmg.dees.insane.model.discretevalues.DiscretePointValue;
+import br.ufmg.dees.insane.model.discretevalues.DiscreteValues;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
@@ -80,6 +88,7 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
 
     //Generation of the vertices associated to the restraints
     ListIterator<ValuesSet> restraintsList = this.getDataModel().getPhysicalModel().getRestraints().listIterator();
+    ValuesSet values;
     IPoint3d point;
     PointValue pointValue;
     String label;
@@ -88,7 +97,7 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
     Edge edge;
     IPoint3d[] points;
     while (restraintsList.hasNext()) {
-      ValuesSet values = restraintsList.next();
+      values = restraintsList.next();
 
       //Iteration over the point restraints
       ListIterator<DomainPointValue> domainPointValues = values.getPointValues().listIterator();
@@ -104,7 +113,7 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
         originalHeds.addVertex(vertex);
         //Setting the restraints map
         this.addRestraint(label, pointValue);
-//        this.restraintsMap.put(label, pointValue);
+        //        this.restraintsMap.put(label, pointValue);
       }
 
       //Iteration over the vertex restraints
@@ -161,7 +170,7 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
             originalHeds.addVertex(vertex);
             //Setting the restraints map
             this.addRestraint(label, pointValue);
-//            this.restraintsMap.put(label, pointValue);
+            //            this.restraintsMap.put(label, pointValue);
           }
           break;
         default:
@@ -206,10 +215,10 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
 
             //Setting the point value of the first vertex
             this.addRestraint(v1.getId(), firstPv);
-//            this.restraintsMap.put(v1.getId(), firstPv);
+            //            this.restraintsMap.put(v1.getId(), firstPv);
             //Setting the point value of the second vertex
             this.addRestraint(v2.getId(), secondPv);
-//            this.restraintsMap.put(v2.getId(), secondPv);
+            //            this.restraintsMap.put(v2.getId(), secondPv);
 
             //Setting the point values of the new vertices
             for (int i = 1; i < points.length - 1; i++) {
@@ -224,7 +233,7 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
               originalHeds.addVertex(vertex);
               //Setting the restraints map
               this.addRestraint(label, pointValue);
-//              this.restraintsMap.put(label, pointValue);
+              //              this.restraintsMap.put(label, pointValue);
             }
 
           } else {
@@ -285,7 +294,7 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
       if (pointValue != null) {
         node.setNodeValues(Node.RESTRAINTS, pointValue.getNatures());
       }
-      
+
       //Adding the node to the model
       this.getDiscreteModel().add(node);
 
@@ -303,11 +312,89 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
     System.out.println("----------------------------------------------------");
   }
 
+  @SuppressWarnings("unchecked")
   @Override
   protected void generateLoadings() {
-    // TODO Auto-generated method stub
+
+    ListIterator<ValuesSet> loadingsList = this.getDataModel().getPhysicalModel().getLoadings().listIterator();
+
+    ValuesSet loadingsSet;
+    DomainPointValue domainPointValue;
+    DomainLineValue domainLineValue;
+    PointValue pointValue;
+
+    DiscretePointValue discretePointValue;
+    DiscreteLineValue discreteLineValue;
+
+    Degeneration dg;
+    AnalysisModel am;
+    Face face;
+    HashMap<String, Object> attributesMap;
+    
+    DiscreteValues discreteValuesSet;
+
+
+    //Loop overt the list of values sets
+    while (loadingsList.hasNext()) {
+      loadingsSet = loadingsList.next();
+      
+      //Initialization of a new discrete values set
+      discreteValuesSet = new DiscreteValues();
+      discreteValuesSet.setLabel(loadingsSet.getLabel());
+
+      //Iteration over the point loads
+      ListIterator<DomainPointValue> pointValuesList = loadingsSet.getPointValues().listIterator();
+      while (pointValuesList.hasNext()) {
+        domainPointValue = pointValuesList.next();
+        pointValue = domainPointValue.getList().get(0);
+        //Initialization of a new discrete point value
+        discretePointValue = new DiscretePointValue(pointValue);
+        //Setting the nature of this point value
+        discretePointValue.setNature(DiscreteDomainValue.POINT_DUAL_VARIABLE);
+        //Setting the degeneration and base analysis model
+        face = this.getDataModel().getPhysicalModel().getDomainTopology().getFace(new Vertex("", pointValue.getCoord()));
+        attributesMap = (HashMap<String, Object>) this.getDataModel().getFacesAttributes().get(face.getId());
+        dg = (Degeneration) attributesMap.get(DataModel.DEGENERATION);
+        am = (AnalysisModel) attributesMap.get(DataModel.ANALYSIS_MODEL);
+        discretePointValue.setDg(dg);
+        discretePointValue.setBaseAnalysisModel(am);
+        //Adding the point value to the discrete values set
+        discreteValuesSet.addPointValue(discretePointValue);
+
+      } //End of iterations over the point loads
+      
+      //Iteration over the vertex loads TODO
+      
+      //Iteration over the line loads
+      ListIterator<DomainLineValue> lineValuesList = loadingsSet.getLineValues().listIterator();
+      while (lineValuesList.hasNext()) {
+        domainLineValue = lineValuesList.next();
+        
+        //Initialization of a new discrete line value
+        discreteLineValue = new DiscreteLineValue();
+        
+        //The integration order of this line value
+        HashMap<String, int[]> intOrdMap = (HashMap<String, int[]>) this.getDataModel().getDiscreteModelParameters().get(DataModel.LOADINGS_INTEGRATION_ORDER);
+        int[] intOrd = intOrdMap.get(domainLineValue.getId());
+        
+        //Setting the point values and the integration order
+        discreteLineValue.setValue(domainLineValue.getList());
+        discreteLineValue.setIntegrationOrder(intOrd);
+        
+        //Adding the line value to the discrete values set
+        discreteValuesSet.addLineValue(discreteLineValue);
+        
+      }
+      
+      //Iteration over the edge loads TODO
+      
+      //Adding this discrete values set to the discrete model
+      this.getDiscreteModel().addMeshfreeLoading(discreteValuesSet);
+
+    } //End of iterations over the values set
+
   }
-  
+
   /**
    * Add a restraint to the restraints map. Before adding the restraints associated 
    * to a certain vertex it checks if that vertex is already restrained, in order to 
@@ -316,7 +403,7 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
    * @param pv the point value object associated to that vertex
    */
   private void addRestraint(String vertex, PointValue pv) {
-    
+
     //Check if the restraints map already contains the informed vertex
     if (this.restraintsMap.containsKey(vertex)) {
       //The existing point value
@@ -324,15 +411,15 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
       PointValue newPv = new PointValue();
       BooleanPointValues bpv = new BooleanPointValues();
       DoublePointValues dpv = new DoublePointValues();
-      
+
       for (int i = 0; i < pv.getNatures().getSize(); i++) {
-        
+
         if (pv.getNature(i) != previousPv.getNature(i)) {
           bpv.addPointValue(true);
         } else {
           bpv.addPointValue(false);
         }
-        
+
         if (pv.getValue(i) != 0.0) {
           dpv.addDoublePointValue(i, pv.getValue(i));
         } else if (previousPv.getValue(i) != 0.0) {
@@ -340,19 +427,19 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
         } else {
           dpv.addDoublePointValue(i, 0.0);
         }
-        
+
       }
       //Set the new point value
       newPv.addValue(dpv);
       newPv.setNature(bpv);
       //Adding the new value to the map
       this.restraintsMap.put(vertex, newPv);
-      
+
     } else {
       this.restraintsMap.put(vertex, pv);
     }
   }
-  
-  
+
+
 
 }
