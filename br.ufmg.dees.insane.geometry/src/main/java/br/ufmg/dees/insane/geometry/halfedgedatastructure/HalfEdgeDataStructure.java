@@ -262,6 +262,23 @@ public class HalfEdgeDataStructure implements Serializable {
     }
     return aux;
   }
+  
+  /**
+   * Return the face which the informed vertex belongs to.
+   * @param vertex a vertex
+   * @return a face
+   */
+  public Face getFace(Vertex vertex) {
+    Face face = null;
+    boolean isinside = false;
+    ListIterator<Face> faces = this.facesList.listIterator();
+    while (faces.hasNext() && !isinside) {
+      face = faces.next();
+      isinside = vertex.isInsideWn(face);
+    }
+    
+    return face;
+  }
 
   /**
    * Set a face in a solid.
