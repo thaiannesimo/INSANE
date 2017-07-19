@@ -57,7 +57,7 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_PERFORATED_STRIP_4;
+  private static ModelSelector problem = ModelSelector.BEM_PERFORATED_STRIP_2_DOMAIN_TYPE_II;
   private static MethodSelector method = MethodSelector.AUTO;
 
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
@@ -115,15 +115,15 @@ public class Solver {
   // For it to work properly, in some cases it is needed to set the
   // same approximation.
 
-  private static String shapeType1D = ShapeTypeSelector.QUADRATIC;
-  private static String shapeType2D = ShapeTypeSelector.QUADRATIC;
+  private static String shapeType1D = ShapeTypeSelector.LINEAR;
+  private static String shapeType2D = ShapeTypeSelector.LINEAR;
   private static String shapeType3D = ShapeTypeSelector.NONE;
 
   private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
 
   private static ElementsGeometry3DSelector elementsGeometry3D = ElementsGeometry3DSelector.NONE;
 
-  private static boolean domainDiscretization = true;
+  private static boolean domainDiscretization = false;
 
   private static boolean progressiveCellActivation = true;
 
@@ -312,10 +312,10 @@ public class Solver {
 
     if (getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH) && getMethod().equals(MethodSelector.BEM)) {
 
-      if (!getDomainDiscretization()) {
-        System.out.print("\nYou should allow domain discretization for non-linear analysis. \n\n");
-        throw new UnsupportedOperationException();
-      }
+      //if (!getDomainDiscretization()) {
+      //System.out.print("\nYou should allow domain discretization for non-linear analysis. \n\n");
+      //throw new UnsupportedOperationException();
+      //}
 
       if (getBemAssembler().equals(AssemblerSelector.EXPLICIT)) {
         System.out.print("\nThe explicit assembler may not be ready " + "for this non-linear analysis. \n\n");

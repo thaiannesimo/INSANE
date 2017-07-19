@@ -387,7 +387,7 @@ public class BemModel extends Model implements java.io.Serializable {
    */
   public boolean boundaryElementIsInPseudoBoundary(BemElement be) {
     for (int i = 0; i < be.getIncidence().size(); i++) {
-      if (pseudoBoundary.contains(be.getIncidence().get(i))) {
+      if (pseudoBoundary.contains(be.getIncidence().get(i).getNode())) {
         return true;
       }
     }

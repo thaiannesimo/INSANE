@@ -97,7 +97,6 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
     model.setGlobalAnalysisModel(new BemPlaneStress());
     model.setCellGenCrit(new CellActivatorCriteria());
 
-
     model.setLabel(this.getClass().getSimpleName());
 
   }

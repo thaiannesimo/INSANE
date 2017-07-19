@@ -32,6 +32,8 @@ import br.ufmg.dees.insane.materialmedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawLinear;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.bemmodel.element.Cell2DGeneration;
+import br.ufmg.dees.insane.model.bemmodel.element.CellActivatorCriteria;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCircle;
@@ -87,6 +89,7 @@ public abstract class BemPerfuratedStrip2 extends BemModelInstance {
     BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
     pd.setFundamentalSolution(new Kelvin2DPlaneStress());
     model.setGlobalAnalysisModel(new BemPlaneStress());
+    model.setCellGenCrit(new Cell2DGeneration(1.0));
 
     model.setLabel(this.getClass().getSimpleName());
 
