@@ -839,7 +839,7 @@ public class GFemElement extends ParametricElement {
    * @return The cartesian nodal displacements matrix.
    */
   public IMatrix getCartesianNodalDisplacementsMatrix() {
-    return this.getCartesianNodalDisplacementsMatrix();
+    return this.elm.getCartesianNodalDisplacementsMatrix();
   }
 
   /**
@@ -898,6 +898,8 @@ public class GFemElement extends ParametricElement {
   public IVector getPointAlmansiInternalVariables(Degeneration dg) {
     return this.elm.getPointAlmansiInternalVariables(dg);
   }
+  
+  //modificado geometricamente nao linear
 
   /**
    * Return the Green Internal Variables in a provided point.
@@ -907,7 +909,17 @@ public class GFemElement extends ParametricElement {
    *         point
    */
   public IVector getPointGreenInternalVariables(Degeneration dg) {
-    return this.elm.getPointGreenInternalVariables(dg);
+    
+    GFemAnalysisModel analysisModel = (GFemAnalysisModel) this.getAnalysisModel();
+    EnrichedShape shape = (EnrichedShape) this.getShape();
+    
+    double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
+    IMatrix u = this.getCartesianNodalDisplacementsMatrix();
+    IMatrix d = shape.getDerivedShapeFunction(a, this);
+    IMatrix d2 = shape.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix());
+    IMatrix n = shape.getShapeFunction(a, this);
+    IMatrix c = this.getCartesianNodalCoordsMatrix();
+    return analysisModel.getGreenInternalVariables(d, d2, n, c, u);
   }
 
   /**

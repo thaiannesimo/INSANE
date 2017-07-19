@@ -111,4 +111,11 @@ public class GFemSolid extends Solid implements GFemAnalysisModel {
     
     return null;
   }
+  
+//pra não linearidade geométrica matriz nao linear
+  @Override
+  public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IMatrix n, IMatrix c, IMatrix u) {
+    
+    return null;
+  }
 }

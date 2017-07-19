@@ -96,6 +96,13 @@ public class GFemTimoSpaceFrame extends TimoshenkoSpaceFrame implements GFemAnal
    
     return null;
   }
+  
+//pra não linearidade geométrica matriz nao linear
+  @Override
+  public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IMatrix n, IMatrix c, IMatrix u) {
+    
+    return null;
+  }
 
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {

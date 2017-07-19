@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.fundamentalsolution.FundamentalSolution;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemGeometricallyNonLinearTl;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametric;
@@ -479,6 +480,12 @@ public abstract class ProblemDriver implements Serializable {
     }
     if (s.equals("GeometricallyNonLinearUL")) {
       return new GeometricallyNonLinearUl();
+    }
+    if (s.equals("GFemGeometricallyNonLinearTL")) {
+      return new GFemGeometricallyNonLinearTl();
+    }
+    if (s.equals("GFemGeometricallyNonLinearUL")) {
+      return new GFemGeometricallyNonLinearTl();
     }
     if (s.equals("KirchhoffThinPlate")) {
       return new KirchhoffThinPlate();

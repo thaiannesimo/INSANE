@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.analysismodel;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing GfemPlaneStress.
@@ -108,6 +109,51 @@ public class GFemPlaneStrain extends PlaneStrain implements GFemAnalysisModel {
       b.setElement(3, 2 * i + 1, dG.getElement(1, i));
     }
     return b;
+  }
+  
+  //pra não linearidade geométrica matriz nao linear
+  @Override
+  public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
+    IMatrix mat = new IMatrix(4, 4);
+    mat.setElement(0, 0, a.getElement(0));
+    mat.setElement(0, 1, a.getElement(2));
+    mat.setElement(1, 1, a.getElement(1));
+    mat.setElement(1, 0, a.getElement(2));
+    mat.setElement(2, 2, a.getElement(0));
+    mat.setElement(2, 3, a.getElement(2));
+    mat.setElement(3, 3, a.getElement(1));
+    mat.setElement(3, 2, a.getElement(2));
+    return mat;
+  }
+  
+  
+  //pra não linearidade geométrica matriz nao linear
+  @Override
+  public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IMatrix n, IMatrix c, IMatrix u) {
+    IVector displ = new IVector(u.getNumRow() * u.getNumCol());
+    int k = 0;
+    for (int i = 0; i < u.getNumRow(); i++) {
+      for (int j = 0; j < u.getNumCol(); j++) {
+        displ.setElement(k, u.getElement(i, j));
+        k++;
+      }
+    }
+    IMatrix t = this.getTransformationMatrix(d, c);
+    IMatrix matrixB = this.getInternalVariablesOperator(d, d2, n, c);
+    this.modifyInternalVariablesOperator(matrixB, null);
+    IMatrix matrixB1 = this.getInternalVariablesOperator(d, d2, n, c, u);
+    this.modifyInternalVariablesOperator(matrixB1, null);
+
+    IVector displ2 = t.mul(displ);
+    IVector linearIntVar = new IVector(matrixB.getNumRow());
+    linearIntVar = matrixB.mul(displ2);
+    IVector nonLinearIntVar = new IVector(matrixB.getNumRow());
+    nonLinearIntVar = matrixB1.mul(displ2);
+    nonLinearIntVar.scale(0.5);
+    linearIntVar.add(nonLinearIntVar);
+
+    return linearIntVar;
+
   }
 
   // @Override
