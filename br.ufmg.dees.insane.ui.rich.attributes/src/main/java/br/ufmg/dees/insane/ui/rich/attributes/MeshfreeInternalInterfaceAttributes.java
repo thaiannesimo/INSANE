@@ -782,8 +782,55 @@ public class MeshfreeInternalInterfaceAttributes extends InternalInterfaceAttrib
     setDefault();
   }
   
-  public void setModel(MeshfreeModel model) {
+  public void setModel(MeshfreeModel discreteModel) {
     
+    HalfEdgeDataStructure model = discreteModel.getDomainTopology();
+    
+    this.halfEdgeModelList = new ArrayList<HalfEdgeDataStructure>();
+    this.halfEdgeModelList.add(model);
+
+    ((AttributesController) ((AttributesView) this.view).getController()).setModel(model);
+    ((AttributesController) ((AttributesView) this.view).getController()).setVertices(model.getVerticesList());
+    ((AttributesController) ((AttributesView) this.view).getController()).setIntFrame(this);
+    ((AttributesController) ((AttributesView) this.view).getController()).setView(((AttributesView) this.view));
+    ((AttributesController) ((AttributesView) this.view).getController()).init();
+
+    ((AttributesView) this.view).getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
+    ((AttributesView) this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
+    ((AttributesView) this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
+
+    ((AttributesView) this.view).getDrawingArea().setSnapOn(false);
+    ((AttributesView) this.view).getDrawingArea()
+        .setGridColor(((AttributesView) this.view).getViewState().getGridColor());
+    ((AttributesView) this.view).getDrawingArea().setGridOn(false);
+
+    ((AttributesView) this.view).getDrawingArea()
+        .setBackground(((AttributesView) this.view).getViewState().getBgcolor());
+    ((AttributesView) this.view).getController().compose();
+
+    ((IView) this.view).getController().init();
+
+    Rectangle2D.Double limits = ((IView) this.view).getController().findMinMax();
+    double w = Math.abs(limits.width - limits.x);
+    double h = Math.abs(limits.height - limits.y);
+    double d = 0.0;
+    if (w >= h) {
+      d = w;
+    } else {
+      d = h;
+    }
+    ((IView) this.view).getViewState().getGeneralVisualizable().setDrawUnit(d / 100.0);
+    ((IView) this.view).getViewState().setLimits(1.0 * w, 1.0 * h, 10 * d);
+    ((IView) this.view).getDrawingArea().setLimits(1.0 * w, 1.0 * h, 10 * d);
+
+    ((IView) intFrame.getView()).getController().computeBarycenter();
+    ((IView) intFrame.getView()).getViewState()
+        .setBasePoint(((IView) intFrame.getView()).getController().getBarycenter());
+    ((AttributesView) this.view).getController().fit();
+    ((AttributesView) this.view).getController().compose();
+    ((AttributesView) this.view).getDrawingArea().display();
+
+    setDefault();
   }
 
   /**

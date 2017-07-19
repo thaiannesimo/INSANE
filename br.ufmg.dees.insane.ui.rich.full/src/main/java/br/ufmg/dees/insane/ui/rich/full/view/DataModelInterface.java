@@ -122,7 +122,8 @@ public class DataModelInterface extends JFrame {
     this.setPreferredSize(new Dimension(755, 190));
     this.setLocation(230, 200);
     this.setResizable(false);
-    this.setTitle(bundle.getString("siSolverTitle"));
+    this.setTitle("DATA MODEL LOADING");
+//    this.setTitle(bundle.getString("siSolverTitle"));
     this.toFront();
 
     Image ico = Toolkit.getDefaultToolkit()
@@ -273,10 +274,11 @@ public class DataModelInterface extends JFrame {
     savePanel.setBounds(5, 60, 735, 60);
 
     // Buttons Solve and Close
-    solveButton.setText(bundle.getString("siSolve"));
+    solveButton.setText("Generate discrete model");
+//    solveButton.setText(bundle.getString("siSolve"));
     solveButton.setFont(new Font("Arial", Font.PLAIN, 12));
     getContentPane().add(solveButton);
-    solveButton.setBounds(272, 130, 100, 23);
+    solveButton.setBounds(272, 130, 200, 23);
     solveButton.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent event) {
         if (!isPathSet) {
@@ -292,7 +294,7 @@ public class DataModelInterface extends JFrame {
     closeButton.setText(bundle.getString("siClose"));
     closeButton.setFont(new Font("Arial", Font.PLAIN, 12));
     getContentPane().add(closeButton);
-    closeButton.setBounds(373, 130, 73, 23);
+    closeButton.setBounds(473, 130, 73, 23);
     closeButton.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent event) {
         close(event);
@@ -345,7 +347,8 @@ public class DataModelInterface extends JFrame {
       combinable.setAnalysisModel("PlaneStress");
       intFrame.setCombinable(combinable);
 
-      intFrame.setModel(this.discreteModelPersistence.getDiscreteModel().getDomainTopology());
+//      intFrame.setModel(this.discreteModelPersistence.getDiscreteModel().getDomainTopology());
+      intFrame.setModel(discreteModelPersistence.getDiscreteModel());
       intFrame.setInitialInterface();
       intFrame.setTitle(intFrame.getLabel() + "-" + "AAA");
       this.parent.addInternalFrame(intFrame);
