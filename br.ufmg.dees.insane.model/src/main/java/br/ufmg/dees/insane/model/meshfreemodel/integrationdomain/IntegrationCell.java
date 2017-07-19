@@ -35,9 +35,12 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing an integration cell for a meshfree model.
@@ -337,6 +340,37 @@ public abstract class IntegrationCell {
       position++;
     }
     return cN;
+  }
+  
+  /**
+   * Returns the cartesian coordinates of the informed natural coordinates.
+   * @param point the natural coordinates of a point
+   * @return the vector containing the cartesian coordinates of the point
+   */
+  public IVector getCartesianPointCoords(double[] point) {
+    IMatrix matrixN = this.getAnalysisModel().getGeometricOperator(this.getShape().getShapeFunction(point, this.getGlobalCartesianVerticesCoordsMatrix()));
+    IVector pointCoords = new IVector(matrixN.getNumRow());
+
+    pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector());
+    return pointCoords;
+  }
+  
+  /**
+   * Returns a vector containing the cartesian coordinates of the vertices of this integration cell.
+   * @return the cartesian coordinates of the vertices of this integration cell
+   */
+  public IVector getCartesianNodalCoordsVector() {
+    IVector vCoords = new IVector(3 * this.getIncidence().size());
+    ListIterator<IPoint3d> vertices = incidence.listIterator();
+    int j = 0;
+    while (vertices.hasNext()) {
+      IPoint3d vertex = vertices.next();
+      for (int i = 0; i < 3; i++) {
+        vCoords.setElement(i + j, vertex.getCoords()[i]);
+      }
+      j = j + 3;
+    }
+    return (vCoords);
   }
 
   /**
