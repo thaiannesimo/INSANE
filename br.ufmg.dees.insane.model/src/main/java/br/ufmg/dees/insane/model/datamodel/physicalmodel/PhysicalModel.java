@@ -219,6 +219,14 @@ public class PhysicalModel {
   public void addDegeneration(Degeneration dg) {
     this.degenerations.add(dg);
   }
+  
+  /**
+   * Add a list of degenerations to this physical model.
+   * @param dgs a list of degenerations
+   */
+  public void addDegenerations(ArrayList<Degeneration> dgs) {
+    this.degenerations.addAll(dgs);
+  }
 
   /**
    * Return the list of materials.
@@ -245,13 +253,21 @@ public class PhysicalModel {
   }
   
   /**
-   * Add a material to the list;
+   * Add a material to the list.
    * @param mat a material
    */
   public void addMaterial(Material mat) {
     this.materials.add(mat);
   }
 
+  /**
+   * Add a list of materials to this physical model.
+   * @param materials a list of materials
+   */
+  public void addMaterials(ArrayList<Material> materials) {
+    this.materials.addAll(materials);
+  }
+  
   /**
    * Return the list of constitutive models.
    * @return the list of constitutive models
