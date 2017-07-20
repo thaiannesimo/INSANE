@@ -26,19 +26,6 @@
 
 package br.ufmg.dees.insane.persistence.datamodelpersistence;
 
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.Observable;
-import java.util.StringTokenizer;
-
-import javax.xml.namespace.QName;
-
-import org.apache.axiom.om.OMAbstractFactory;
-import org.apache.axiom.om.OMElement;
-import org.apache.axiom.om.OMFactory;
-
 import br.ufmg.dees.insane.model.discretevalues.DiscreteAreaValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteLineValue;
@@ -50,12 +37,18 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.values.PointValue;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.Observable;
+import java.util.StringTokenizer;
+import javax.xml.namespace.QName;
+import org.apache.axiom.om.OMAbstractFactory;
+import org.apache.axiom.om.OMElement;
 
 /**
  * A class for the persistence of a discrete model.
  * @author Lapo Gori
  * @since july 2017
- *
  */
 public class DiscreteModelPersistenceAsXml extends Persistence {
   
