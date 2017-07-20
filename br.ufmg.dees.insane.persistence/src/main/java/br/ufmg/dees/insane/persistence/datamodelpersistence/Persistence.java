@@ -27,6 +27,10 @@
 package br.ufmg.dees.insane.persistence.datamodelpersistence;
 
 import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
@@ -34,7 +38,12 @@ import java.util.Observable;
 import java.util.Observer;
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
+import javax.xml.stream.XMLOutputFactory;
 import javax.xml.stream.XMLStreamReader;
+import javax.xml.stream.XMLStreamWriter;
+
+import org.apache.axiom.om.OMAbstractFactory;
+import org.apache.axiom.om.OMDocument;
 import org.apache.axiom.om.OMElement;
 import org.apache.axiom.om.OMFactory;
 import org.apache.axiom.om.OMNamespace;
@@ -48,6 +57,7 @@ import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarfunction.HarmonicFunction;
 import br.ufmg.dees.insane.util.scalarfunction.RampFunction;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
+import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
  * A class for the persistence to or from XML files.
@@ -76,6 +86,11 @@ public class Persistence extends Observable implements Observer {
    * Creating the root element "InsanePhysicalModel".
    */
   private static OMElement root;
+  
+  /** 
+   * The OMElement (root xml element=insane) which will be serialized. 
+   */
+  private static OMElement docOutput;
 
   /**
    * The file path.
@@ -255,6 +270,37 @@ public class Persistence extends Observable implements Observer {
     this.solution = solution;
   }
 
+  /**
+   * Fill the XML discrete model file from the solution data.
+   */
+  public void fillFileFromSolution() {
+    
+    try {
+      
+      // Setting the data format
+      DecimalFormat fmt = new DecimalFormat();
+      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+      fsym.setDecimalSeparator('.');
+      fmt.setDecimalFormatSymbols(fsym);
+
+      //Creating the element <Solution>
+      OMElement elmSolution = fac.createOMElement("Solution", "http://www.dees.ufmg.br", null);
+      elmSolution.addAttribute("class", this.solution.getClass().getSimpleName(), null);
+      root.addChild(elmSolution);
+      
+      //Creating the solver type TODO
+      
+      //Setting the different solutions classes TODO
+      
+      //Setting the output
+      docOutput = root;
+      
+    } catch (Exception e) {
+      System.out.println("Error fill file from solution!");
+    }
+    
+  }
+  
   /**
    * Return an ArrayList of ScalarFunction objects.
    * @param omElement the child of the XML input file containing the scalar functions
@@ -517,6 +563,48 @@ public class Persistence extends Observable implements Observer {
       throw new Exception(e.getLocalizedMessage());
     }
   } // end of readXmlFile
+  
+  /**
+   * Serializes the root OMElement into a XML file.
+   * @param resultFile The name of the output file.
+   */
+  public void serializeTreeIntoXmlDocument(String resultFile) {
+    try {
+      // setting output properties (indentation and so on...)
+      XMLOutputFactory factory = new StaxUtilsXMLOutputFactory(XMLOutputFactory.newInstance());
+      factory.setProperty(StaxUtilsXMLOutputFactory.INDENTING, Boolean.TRUE);
+
+      // creating a factory
+      OMFactory fac = OMAbstractFactory.getOMFactory();
+
+      // creating a new documentelement
+      OMDocument doc = fac.createOMDocument();
+
+      // filling the document (xml header)
+      doc.setXMLVersion("1.0");
+      // doc.setCharsetEncoding("UTF-8");
+      doc.setOMDocumentElement(docOutput);
+
+      // preparing to write the file
+      OutputStream os = new FileOutputStream(resultFile);
+      XMLStreamWriter writer = factory.createXMLStreamWriter(os);
+
+      // write the xml headers
+      doc.serialize(os);
+      os.write("\n".getBytes());
+
+      // write the root element
+      doc.getOMDocumentElement().serializeAndConsume(writer);
+
+      // close the file
+      os.flush();
+      os.close();
+    } catch (Exception e) {
+      System.out.println("Problem serializing The Insane OMElement ");
+      System.out.println(e.getLocalizedMessage());
+      System.exit(1);
+    }
+  } // end of serializeTreeIntoXMLDocument
 
   /**
    * Return the path.

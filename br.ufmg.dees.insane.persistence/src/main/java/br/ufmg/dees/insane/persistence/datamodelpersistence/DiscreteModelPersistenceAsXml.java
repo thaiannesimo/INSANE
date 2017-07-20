@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.persistence.datamodelpersistence;
 
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.Observable;
@@ -35,6 +37,7 @@ import javax.xml.namespace.QName;
 
 import org.apache.axiom.om.OMAbstractFactory;
 import org.apache.axiom.om.OMElement;
+import org.apache.axiom.om.OMFactory;
 
 import br.ufmg.dees.insane.model.discretevalues.DiscreteAreaValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
@@ -603,6 +606,29 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     return restraintsList;
   }
 
+  /**
+   * Generates an XLM file containing the data of the discrete model. 
+   */
+  public void fillFileFromModelInputData() {
+    
+    System.out.println("----------------------------------------------------");
+    System.out.println("Fill the XML file of the discrete model");
+    System.out.println("----------------------------------------------------");
+    final long startTimeTot = System.currentTimeMillis();
+    
+    //Fill the <Solution>
+    this.fillFileFromSolution();
+    
+    final long endTimeTot = System.currentTimeMillis();
+    System.out.println("OPERATION SUCCEEDED");
+    System.out.println("Total time:");
+    System.out.println(endTimeTot - startTimeTot + " ms");
+    System.out.println("----------------------------------------------------");
+    
+  }
+  
+  
+  
   /**
    * Return the discrete model.
    * @return the discrete model

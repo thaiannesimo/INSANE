@@ -337,6 +337,9 @@ public class DataModelInterface extends JFrame {
         e1.printStackTrace();
       }
       
+      String aux = saveName.replace(".dtm", "");  
+      
+      //------------------------------------------------------------------------
       //Domain visualization
       MeshfreeInternalInterfaceAttributes intFrame = new MeshfreeInternalInterfaceAttributes();
       intFrame.setPath(fileChooser.getSelectedFile().getPath());
@@ -357,7 +360,20 @@ public class DataModelInterface extends JFrame {
       intFrame.toFront();
       //------------------------------------------------------------------------
       
-      String aux = saveName.replace(".dtm", "");  
+      //------------------------------------------------------------------------
+      //Writing the XML discrete model
+      discreteModelPersistence.init();
+      File newdirPath = new File(fileChooser.getSelectedFile().getPath().replaceAll(".dtm", "") + "-DiscreteModel"); 
+      newdirPath.mkdir();
+      String path = newdirPath.getAbsolutePath();
+      String modelName = aux + "-DiscreteModel";
+      discreteModelPersistence.setPath(path);
+      path += File.separator + modelName + ".xml";
+      discreteModelPersistence.fillFileFromModelInputData();
+      discreteModelPersistence.serializeTreeIntoXmlDocument(path);
+      //------------------------------------------------------------------------
+      
+      
       discreteModelPersistence.setPath(savePath);
       discreteModelPersistence.setSubPath(aux);
       discreteModelPersistence.setFileName(aux);
