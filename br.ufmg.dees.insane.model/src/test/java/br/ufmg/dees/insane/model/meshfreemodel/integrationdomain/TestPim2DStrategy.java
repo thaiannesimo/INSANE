@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.PimMeshfreeModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -99,9 +100,9 @@ public class TestPim2DStrategy {
     Face face = new Face("face1", loop);
     
     //Setting the attributes
-    face.setValue(MeshfreeModel.ANALYSIS_MODEL, new PlaneStress());
-    face.setValue(MeshfreeModel.CONSTITUTIVE_MODEL, new LinearElasticConstModel());
-    face.setValue(MeshfreeModel.DEGENERATION, new PrescribedDegeneration());
+    face.setValue(DataModel.ANALYSIS_MODEL, new PlaneStress());
+    face.setValue(DataModel.CONSTITUTIVE_MODEL, new LinearElasticConstModel());
+    face.setValue(DataModel.DEGENERATION, new PrescribedDegeneration());
     
     //Adding the element to the half-edge data structure
     heds = new HalfEdgeDataStructure();

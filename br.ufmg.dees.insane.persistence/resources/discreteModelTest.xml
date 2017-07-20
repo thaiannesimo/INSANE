@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<InsaneDataModel xmlns="http://www.dees.ufmg.br" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.dees.ufmg.br insane.xsd">
+  
+  <Solution class="SteadyState"></Solution>
+  
+  <DiscreteModelParameters method="PIM" domain="2D">
+    
+    <ProblemDriver>SmoothedPlanePim</ProblemDriver>
+    <GlobalAnalysisModel>PlaneStressMeshfree</GlobalAnalysisModel>
+    
+    <DiscretizationStrategy>
+      <NodalDistributionStrategy type="random" size="0.1"></NodalDistributionStrategy>
+      <IntegrationDomainsStrategy type="Pim2D" intOrd="1"></IntegrationDomainsStrategy>
+    </DiscretizationStrategy>
+    
+    <ShapeFunctionsList>
+      <ShapeFunction type="PimShape" label="sh1">
+	<BasisFunctions>polynomial</BasisFunctions>
+      </ShapeFunction>
+    </ShapeFunctionsList>
+    
+    <SupportNodesSelection type="T3Scheme">
+      <InfluenceDomainsList>
+      </InfluenceDomainsList>
+    </SupportNodesSelection>
+    
+    <RestraintsTreatment>
+      <IntegrationOrder object="ER1" intOrd="5 0 0"></IntegrationOrder>
+      <IntegrationOrder object="LR1" intOrd="5 0 0"></IntegrationOrder>
+    </RestraintsTreatment>
+    
+    <LoadingsTreatment>
+      <IntegrationOrder object="LL1" intOrd="5 0 0"></IntegrationOrder>
+    </LoadingsTreatment>
+    
+    <FacesAttributes>
+      <Face label="1">
+	<AnalysisModel>PlaneStressMeshfree</AnalysisModel>
+	<ConstitutiveModel>LinearElasticConstModel</ConstitutiveModel>
+	<Degeneration>Section1</Degeneration>
+	<ShapeFunction>sh1</ShapeFunction>
+      </Face>
+    </FacesAttributes>
+    
+  </DiscreteModelParameters>
+  
+  
+  
+  <PhysicalModel>
+    
+    <GeometricModel>
+      <VertexList>
+	<Vertex label="1">
+	  <Coord>0.000E00 0.000E00 0.000E00</Coord>
+	</Vertex>
+	<Vertex label="2">
+	  <Coord>1.000E00 0.000E00 0.000E00</Coord>
+	</Vertex>
+	<Vertex label="3">
+	  <Coord>1.000E00 2.000E00 0.000E00</Coord>
+	</Vertex>
+	<Vertex label="4">
+	  <Coord>0.000E00 2.000E00 0.000E00</Coord>
+	</Vertex>
+      </VertexList>
+      <EdgeList>
+	<Edge label="1">
+	  <VertexIncidence>1 2</VertexIncidence>
+	  <Shape>Edge</Shape>
+	</Edge>
+	<Edge label="2">
+	  <VertexIncidence>2 3</VertexIncidence>
+	  <Shape>Edge</Shape>
+	</Edge>
+	<Edge label="3">
+	  <VertexIncidence>3 4</VertexIncidence>
+	  <Shape>Edge</Shape>
+	</Edge>
+	<Edge label="4">
+	  <VertexIncidence>4 1</VertexIncidence>
+	  <Shape>Edge</Shape>
+	</Edge>
+      </EdgeList>
+      <FaceList>
+	<Face label="1">
+	  <EdgeIncidence>1 2 3 4</EdgeIncidence>
+	</Face>
+      </FaceList>
+    </GeometricModel>
+    
+    <Attributes>
+      
+      <MaterialList>
+	<Material class="LinearElasticIsotropic" label="Material1">
+	  <Elasticity>2.0E8</Elasticity>
+	  <Poisson>0.3</Poisson>
+	  <ThermalCoeff>1.2E-5</ThermalCoeff>
+	</Material>
+      </MaterialList>
+      <DegenerationList>
+	<Degeneration class="PrescribedDegeneration" label="Section1">
+	  <CSMaterial>Material1</CSMaterial>
+	  <Thickness>1.0000000</Thickness>
+	</Degeneration>
+      </DegenerationList>
+      
+      <RestraintList>
+	<Restraint label="R1">
+	  
+	  <EdgeRestraint edge="1" label="ER1">
+	    <VertexRestraint vertex="1">
+	      <Value>0.0 0.0</Value>
+	      <Nature>false true</Nature>
+	    </VertexRestraint>
+	    <VertexRestraint vertex="2">
+	      <Value>0.0 0.0</Value>
+	      <Nature>false true</Nature>
+	    </VertexRestraint>
+	  </EdgeRestraint>
+	  
+	  <VertexRestraint vertex="1">
+	    <Value>0.0 0.0</Value>
+	    <Nature>true false</Nature>
+	  </VertexRestraint>
+	  
+	  <LineRestraint label="LR1">
+	    <PointRestraint>
+	      <Point>0.25 1 0.0</Point>
+	      <Value>0.0 0.0</Value>
+	      <Nature>true false</Nature>
+	    </PointRestraint>
+	    <PointRestraint>
+	      <Point>0.75 0.5 0.0</Point>
+	      <Value>0.0 0.0</Value>
+	      <Nature>true false</Nature>
+	    </PointRestraint>
+	  </LineRestraint>
+	  
+	  <PointRestraint>
+	    <Point>0.15 1.0 0.0</Point>
+	    <Value>0.0 0.0</Value>
+	    <Nature>true false</Nature>
+	  </PointRestraint>
+	</Restraint>
+      </RestraintList>
+      
+      <LoadingList>
+	<Loading label="L1">
+	  <LineLoad label="LL1">
+	    <PointLoad>
+	      <Point>0.0 2.0 0.0</Point>
+	      <Value>0.0 1.0</Value>
+	    </PointLoad>  
+	    <PointLoad>
+	      <Point>1.0 2.0 0.0</Point>
+	      <Value>0.0 1.0</Value>
+	    </PointLoad> 
+	  </LineLoad>
+	</Loading>
+      </LoadingList>
+      
+      <ScalarFunctions>
+	<ScalarFunction type="ConstantFunction" label="Function-1.0">
+	  <Amplitude>1.000E00</Amplitude>
+	</ScalarFunction>
+      </ScalarFunctions>
+      
+      <LoadCombinations>
+	<LoadCombination label="LoadCombination1">
+	  <LoadCase loading="L1" inc="false" scalarFunction="Function-1.0"></LoadCase>
+	</LoadCombination>
+      </LoadCombinations>
+      
+      
+    </Attributes>
+    
+  </PhysicalModel>
+  
+</InsaneDataModel>
