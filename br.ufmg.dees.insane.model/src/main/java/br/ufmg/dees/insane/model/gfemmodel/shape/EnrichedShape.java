@@ -54,7 +54,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a general enriched shape.
- * 
  * @author Felicio Barros, Phillipe Alves, Roque Pitangueira, Mohammad Malekan
  * @since October 2010, last modified April 2017
  */
@@ -66,8 +65,7 @@ public class EnrichedShape extends Shape implements Serializable {
 
 	/**
 	 * Returns the GFEM shape function (classic GFEM and GFEMgl).
-	 * 
-	 * @param g natural coordinate --> gauss point where will be calculated discrete values
+	 * @param g natural coordinate --> Gauss point where will be calculated discrete values
 	 * @param e element
 	 * @return GFEM shape function
 	 **/
@@ -314,7 +312,7 @@ public class EnrichedShape extends Shape implements Serializable {
 
 	/**
 	 * Returns the IMatrix containing the values of shape function derived and
-	 * evalueted in provided points (considering enrichment).
+	 * evaluated in provided points (considering enrichment).
 	 * @param e Element.
 	 * @param g The array containing the natural coordinates in which the shape
 	 *        function will be evaluated. 
@@ -767,8 +765,7 @@ public class EnrichedShape extends Shape implements Serializable {
 
 	/**
 	 * Returns the IMatrix containing the values of shape function derived and
-	 * evalueted in provided points.
-	 * 
+	 * evaluated in provided points.
 	 * @param g The array containing the natural coordinates in which the shape
 	 *        function will be evaluated.
 	 * @param cN The matrix containing nodal coordinates in cartesian system.
@@ -784,9 +781,7 @@ public class EnrichedShape extends Shape implements Serializable {
 //  }
 
 	/**
-	 * Return the IMatrix containing nodal coordinates of this shape in natural
-	 * system.
-	 * 
+	 * Return the IMatrix containing nodal coordinates of this shape in natural system.
 	 * @return The IMatrix with nodal coordinates of this shape in natural
 	 *         system.
 	 */
@@ -796,7 +791,6 @@ public class EnrichedShape extends Shape implements Serializable {
 
 	/**
 	 * Returns the type of this PU shape function.
-	 * 
 	 * @return The type of this PU shape function.
 	 */
 	public String getType() {
@@ -805,9 +799,7 @@ public class EnrichedShape extends Shape implements Serializable {
 
 	/**
 	 * Returns the number of points in one direction to exact integration of PU
-	 * shape function times itself (element with same iO in all coodinates is
-	 * necessary).
-	 * 
+	 * shape function times itself (element with same iO in all coordinates is necessary).
 	 * @param element The current element.
 	 * @return The number of points to exact integration
 	 */
@@ -819,7 +811,6 @@ public class EnrichedShape extends Shape implements Serializable {
 	/**
 	 * Returns the number of points in one direction to exact integration of PU
 	 * shape function times itself.
-	 * 
 	 * @return The number of points to exact integration
 	 */
 	public int getIntegrationOrder() {
@@ -829,7 +820,6 @@ public class EnrichedShape extends Shape implements Serializable {
 	/**
 	 * Returns the integration order to exact integration of the derived of PU
 	 * shape function times itself.
-	 * 
 	 * @return An array of 3 positions with the integration orders.
 	 */
 	public int[] getDerivedIntegrationOrder() {
@@ -838,7 +828,6 @@ public class EnrichedShape extends Shape implements Serializable {
 
 	/**
 	 * Returns the number of nodes of PU shape.
-	 * 
 	 * @return The number of nodes of PU shape.
 	 */
 	public int getNumberOfNodes() {
@@ -847,7 +836,6 @@ public class EnrichedShape extends Shape implements Serializable {
 
 	/**
 	 * Sets the PU shape (for GFem model).
-	 * 
 	 * @param originalShape The PU shape to be set.
 	 */
 	public void setOriginalShape(Shape originalShape) {
@@ -866,7 +854,6 @@ public class EnrichedShape extends Shape implements Serializable {
 
   /**
    * Returns the original shape (PU shape from original FEM shape).
-   * 
    * @return The OriginalShape (PU shape from original FEM shape).
    */
   public Shape getOriginalShape() {

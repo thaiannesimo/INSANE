@@ -236,11 +236,6 @@ public class SteadyState extends Solution implements Observer, Serializable {
       assembler.setXp();
       assembler.update();
 
-      // IVector desl = assembler.getX();
-      // IVector forc = assembler.getE();
-      // double strainEnergy = (desl.dot(forc)) / 2;
-      // System.out.println("Strain Energy = " + strainEnergy);
-
       if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
         IVector desl = null;
         IVector desl1 = null;
@@ -263,10 +258,6 @@ public class SteadyState extends Solution implements Observer, Serializable {
         // System.out.println(" Strain Energy = " + strainEnergy);
         // System.out.println("Degrees of freedom = " + nGL);
       }
-//      IVector desl = assembler.getX();
-//      IVector forc = assembler.getE();
-//      double strainEnergy = (desl.dot(forc)) / 2;
-//      System.out.println("Strain Energy = " + strainEnergy);
 
     } else {
 
@@ -287,7 +278,6 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
   /**
    * Returns the Cup*Xp of this Assembler FemModel.
-   * 
    * <p>The data is stored in the same order of equations.<br>
    * Ex.: CupXp[0] is related to equation -1.
    * @return The Cup*Xp of this Assembler FemModel.
@@ -304,7 +294,6 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
   /**
    * Returns the Cpp*Xp of this Assembler FemModel.
-   * 
    * <p>The data is stored in the same order of equations.<br>
    * Ex.: CppXp[0] is related to equation -1.
    * @return The Cpp*Xp of this Assembler FemModel.
