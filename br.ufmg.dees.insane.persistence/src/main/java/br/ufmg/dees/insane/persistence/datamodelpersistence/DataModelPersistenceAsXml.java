@@ -347,7 +347,7 @@ public class DataModelPersistenceAsXml extends Persistence {
           OMElement shapeElement = shapesListIterator.next();
           shape = MeshfreeShape.createInstance(shapeElement.getAttributeValue(new QName(null, "type")).trim());
           shape.setLabel(shapeElement.getAttributeValue(new QName(null, "label")).trim());
-          shape.setBasisFunction(BasisFunctions.createInstance(shapeElement.getFirstChildWithName(new QName(ns, "BasisFunctions")).getLocalName().trim()));
+          shape.setBasisFunction(BasisFunctions.createInstance(shapeElement.getFirstChildWithName(new QName(ns, "BasisFunctions")).getText().trim()));
           meshfreeShapesList.add(shape);
         }
 

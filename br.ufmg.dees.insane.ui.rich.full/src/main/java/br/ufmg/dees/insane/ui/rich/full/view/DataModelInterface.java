@@ -369,7 +369,7 @@ public class DataModelInterface extends JFrame {
       String modelName = aux + "-DiscreteModel";
       discreteModelPersistence.setPath(path);
       path += File.separator + modelName + ".xml";
-      discreteModelPersistence.fillFileFromModelInputData();
+      discreteModelPersistence.fillFileFromInputData();
       discreteModelPersistence.serializeTreeIntoXmlDocument(path);
       //------------------------------------------------------------------------
       

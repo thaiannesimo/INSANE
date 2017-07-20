@@ -95,7 +95,7 @@ public abstract class MeshfreeModelGenerator {
     this.discreteModel.setGlobalAnalysisModel((AnalysisModel) this.dataModel.getDiscreteModelParameters().get(DataModel.GLOBAL_ANALYSIS_MODEL));
     
     //Setting the support nodes strategy
-    this.discreteModel.setSuppNodesSelectionStrategy((SupportNodesStrategy) this.dataModel.getDiscreteModelParameters().get(DataModel.SUPPORT_NODES_SCHEME));
+    this.discreteModel.setSupportNodesStrategy((SupportNodesStrategy) this.dataModel.getDiscreteModelParameters().get(DataModel.SUPPORT_NODES_SCHEME));
     
     //Setting the shape function
     // TODO see how to treat different shape functions

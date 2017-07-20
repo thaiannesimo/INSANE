@@ -32,18 +32,27 @@ import br.ufmg.dees.insane.model.discretevalues.DiscreteLineValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscretePointValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteValues;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteVolumeValue;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.values.PointValue;
+
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.ListIterator;
 import java.util.Observable;
 import java.util.StringTokenizer;
 import javax.xml.namespace.QName;
 import org.apache.axiom.om.OMAbstractFactory;
 import org.apache.axiom.om.OMElement;
+import org.apache.axiom.om.OMFactory;
 
 /**
  * A class for the persistence of a discrete model.
@@ -66,6 +75,11 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
    * A list of restraints.
    */
   private ArrayList<DiscreteValues> restraintsList = new ArrayList<>();
+  
+  /**
+   * The child for discrete model.
+   */
+  private OMElement elmDiscreteModel;
 
   /**
    * Default empty constructor.
@@ -602,7 +616,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   /**
    * Generates an XLM file containing the data of the discrete model. 
    */
-  public void fillFileFromModelInputData() {
+  public void fillFileFromInputData() {
     
     System.out.println("----------------------------------------------------");
     System.out.println("Fill the XML file of the discrete model");
@@ -612,6 +626,13 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     //Fill the <Solution>
     this.fillFileFromSolution();
     
+    //Fill the <GeometricModel>
+    this.setHeds(this.discreteModel.getDomainTopology());
+//    this.fillFileFromGeometricModel();
+    
+    //Fill the <DiscreteModel>
+    this.fillFileFromDiscreteModelInputData();
+    
     final long endTimeTot = System.currentTimeMillis();
     System.out.println("OPERATION SUCCEEDED");
     System.out.println("Total time:");
@@ -620,7 +641,252 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     
   }
   
+  /**
+   * Fill the XML file using the data from the discrete model.
+   */
+  public void fillFileFromDiscreteModelInputData() {
+    
+    // Setting the data format
+    DecimalFormat fmt = new DecimalFormat();
+    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+    fsym.setDecimalSeparator('.');
+    fmt.setDecimalFormatSymbols(fsym);
+    
+    //Initialization of the child for the discrete model
+    this.elmDiscreteModel = Persistence.getFac().createOMElement("DiscreteModel", "http://www.dees.ufmg.br", null);
+    Persistence.getRoot().addChild(elmDiscreteModel);
+    
+    //Fill the <DiscreteModelParameters>
+    this.fillFileFromDiscreteModelParameters();
+    
+    //Fill the <NodesList>
+    this.fillFileFromNodesInputData();
+    
+    //Setting the output
+    Persistence.setDocOutput(Persistence.getRoot());
+    
+  }
   
+  /**
+   * Fill the XML file using the data of the discrete model parameters.
+   */
+  public void fillFileFromDiscreteModelParameters() {
+    
+    //Setting the data format
+    DecimalFormat fmt = new DecimalFormat();
+    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+    fsym.setDecimalSeparator('.');
+    fmt.setDecimalFormatSymbols(fsym);
+    
+    OMElement elmDiscreteModelParameters = Persistence.getFac().createOMElement("DiscreteModelParameters", "http://www.dees.ufmg.br", null);
+    
+    //Fill the <ShapeFunction>
+    OMElement elmShape = Persistence.getFac().createOMElement("ShapeFunction", "http://www.dees.ufmg.br", null);
+    elmShape.addAttribute("type", this.getDiscreteModel().getShape().getClass().getSimpleName(), null);
+    OMElement elmBasisFunc = Persistence.getFac().createOMElement("BasisFunctions", "http://www.dees.ufmg.br", null);
+    elmBasisFunc.setText(this.getDiscreteModel().getShape().getBasisFunction().getClass().getSimpleName());
+    elmShape.addChild(elmBasisFunc);
+    elmDiscreteModelParameters.addChild(elmShape);
+    
+    //Fill the <SupportNodesSelection>
+    OMElement elmSuppNodes = Persistence.getFac().createOMElement("SupportNodesSelection", "http://www.dees.ufmg.br", null);
+    elmSuppNodes.addAttribute("type", this.discreteModel.getSupportNodesStrategy().getClass().getSimpleName(), null);
+    elmDiscreteModelParameters.addChild(elmSuppNodes);
+    
+    this.elmDiscreteModel.addChild(elmDiscreteModelParameters);
+    
+  }
+  
+  /**
+   * Fill the XML file using the data from the nodes list.
+   */
+  public void fillFileFromNodesInputData() {
+    
+    try {
+      // Creating formator
+      DecimalFormat fmt = new DecimalFormat();
+      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+      fsym.setDecimalSeparator('.');
+      fmt.setDecimalFormatSymbols(fsym);
+      
+      // All the objects which will be serializes are referenced here
+      Node node;
+      OMFactory fac = Persistence.getFac();
+
+      // ***NODES TREE***
+
+      // Creating element "NodeList"
+      OMElement elmNodeList = Persistence.getFac().createOMElement("NodeList", "http://www.dees.ufmg.br", null);
+      this.elmDiscreteModel.addChild(elmNodeList);
+
+      // Creating elements "Node"
+      ListIterator<Node> nodes = this.discreteModel.getNodesList().listIterator();
+      while (nodes.hasNext()) {
+        node = nodes.next();
+
+        int numberOfDegreesOfFreedom = node.getNumberOfDegreesOfFreedom();
+
+        ArrayList<Integer> positionsOfInterest = new ArrayList<Integer>();
+        for (int i = 0; i < numberOfDegreesOfFreedom; i++) {
+          positionsOfInterest.add(i);
+        }
+
+        OMElement elmNode = fac.createOMElement("Node", "http://www.dees.ufmg.br", null);
+        elmNode.addAttribute("label", "" + node.getLabel(), null);
+        elmNodeList.addChild(elmNode);
+
+        // Creating elements "Coord"
+        OMElement elmCoord = fac.createOMElement("Coord", "http://www.dees.ufmg.br", null);
+        fmt.applyPattern("###0.000000"); // rps
+        elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(node.getPoint().getX()))));
+        elmCoord.addChild(fac.createOMText(" "));
+        elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(node.getPoint().getY()))));
+        elmCoord.addChild(fac.createOMText(" "));
+        elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(node.getPoint().getZ()))));
+        elmNode.addChild(elmCoord);
+
+        // Creating element "NodeValues"
+        OMElement elmNodeValues = fac.createOMElement("NodeValues", "http://www.dees.ufmg.br", null);
+        elmNode.addChild(elmNodeValues);
+
+        // Creating elements "Labels"
+        if (node.nodeValuesContainsKey(Node.DOF_LABELS)) {
+          OMElement elmLabels = fac.createOMElement("DOFLabels", "http://www.dees.ufmg.br", null);
+          StringPointValues spvDofLabels = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
+          positionsOfInterest.clear();
+          for (int i = 0; i < spvDofLabels.getSize(); i++) {
+            if (!spvDofLabels.getPointValue(i).contains("DiscontinuityByGFEM") || !spvDofLabels.getPointValue(i).contains("crackGrowthByGFEM")) {
+              positionsOfInterest.add(i);
+            }
+          }
+          numberOfDegreesOfFreedom = positionsOfInterest.size();
+          for (int i = 0; i < numberOfDegreesOfFreedom; i++) {
+            elmLabels.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.DOF_LABELS).getStringPointValue(positionsOfInterest.get(i)))));
+            if (i != numberOfDegreesOfFreedom - 1) {
+              elmLabels.addChild(fac.createOMText(" "));
+            }
+          }
+          elmNodeValues.addChild(elmLabels);
+        }
+
+        // Creating elements "Restraints"
+        if (node.nodeValuesContainsKey(Node.RESTRAINTS)) {
+          OMElement elmRestraints = fac.createOMElement("Restraints", "http://www.dees.ufmg.br", null);
+          for (int i = 0; i < numberOfDegreesOfFreedom; i++) {
+            elmRestraints.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(positionsOfInterest.get(i)))));
+            if (i != numberOfDegreesOfFreedom - 1) {
+              elmRestraints.addChild(fac.createOMText(" "));
+            }
+          }
+          elmNodeValues.addChild(elmRestraints);
+        }
+
+        // Creating element "Stiffness"
+        if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+          OMElement elmMySpring = fac.createOMElement(this.discreteModel.getProblemDriver().getCoefficientCLabel(), "http://www.dees.ufmg.br", null);
+          fmt.applyPattern("0.00000E00");
+          for (int i = 0; i < numberOfDegreesOfFreedom; i++) {
+            elmMySpring.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(positionsOfInterest.get(i))))));
+            if (i != numberOfDegreesOfFreedom - 1) {
+              elmMySpring.addChild(fac.createOMText(" "));
+            }
+          }
+          elmNodeValues.addChild(elmMySpring);
+        }
+
+        // Creating element "Mass"
+        if (node.nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
+          OMElement elmMyMass = fac.createOMElement(this.discreteModel.getProblemDriver().getCoefficientALabel(), "http://www.dees.ufmg.br", null);
+          fmt.applyPattern("0.00000E00");
+          for (int i = 0; i < numberOfDegreesOfFreedom; i++) {
+            elmMyMass.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.COEFFICIENTS_A).getDoublePointValue(positionsOfInterest.get(i))))));
+            if (i != numberOfDegreesOfFreedom - 1) {
+              elmMyMass.addChild(fac.createOMText(" "));
+            }
+          }
+          elmNodeValues.addChild(elmMyMass);
+        }
+
+        // Creating element "Damping"
+        if (node.nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
+          OMElement elmMyDamping = fac.createOMElement(this.discreteModel.getProblemDriver().getCoefficientBLabel(), "http://www.dees.ufmg.br", null);
+          fmt.applyPattern("0.00000E00");
+          for (int i = 0; i < numberOfDegreesOfFreedom; i++) {
+            elmMyDamping.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.COEFFICIENTS_B).getDoublePointValue(positionsOfInterest.get(i))))));
+            if (i != numberOfDegreesOfFreedom - 1) {
+              elmMyDamping.addChild(fac.createOMText(" "));
+            }
+          }
+          elmNodeValues.addChild(elmMyDamping);
+        }
+
+        // Creating elements "PreDisplacement"
+        if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+          OMElement elmPreDisplacements = fac.createOMElement("Pre" + this.discreteModel.getProblemDriver().getStateVariableLabel(), "http://www.dees.ufmg.br", null);
+          fmt.applyPattern("0.00000E00");
+          for (int i = 0; i < numberOfDegreesOfFreedom; i++) {
+            elmPreDisplacements.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(positionsOfInterest.get(i))))));
+            if (i != numberOfDegreesOfFreedom - 1) {
+              elmPreDisplacements.addChild(fac.createOMText(" "));
+            }
+          }
+          elmNodeValues.addChild(elmPreDisplacements);
+        }
+
+        // Creating elements "PreVelocities"
+        if (node.nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
+          OMElement elmPreVelocities = fac.createOMElement("Pre" + this.discreteModel.getProblemDriver().getDerivedStateVariableLabel(), "http://www.dees.ufmg.br", null);
+          fmt.applyPattern("0.00000E00");
+          for (int i = 0; i < numberOfDegreesOfFreedom; i++) {
+            elmPreVelocities.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.PRE_DERIVED_STATE_VARIABLE).getDoublePointValue(positionsOfInterest.get(i))))));
+            if (i != numberOfDegreesOfFreedom - 1) {
+              elmPreVelocities.addChild(fac.createOMText(" "));
+            }
+          }
+          elmNodeValues.addChild(elmPreVelocities);
+        }
+
+        // Creating elements "EnrichmentType"
+        if (node.nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+          OMElement elmEnrichmentType = fac.createOMElement("EnrichmentType", "http://www.dees.ufmg.br", null);
+          ArrayList<EnrichmentType> enrich = node.getArrayNodeValues(Node.ENRICHMENT_TYPE);
+          ArrayList<EnrichmentType> auxEnrich = new ArrayList<EnrichmentType>();
+          for (int i = 0; i < enrich.size(); i++) {
+            if (!(enrich.get(i) instanceof DiscontinuousEnrichment)) {
+              auxEnrich.add(enrich.get(i));
+            }
+          }
+          for (int i = 0; i < auxEnrich.size(); i++) {
+            elmEnrichmentType.addChild(fac.createOMText(String.valueOf(auxEnrich.get(i).getLabel())));
+            if (i != auxEnrich.size() - 1) {
+              elmEnrichmentType.addChild(fac.createOMText(" "));
+            }
+          }
+          elmNodeValues.addChild(elmEnrichmentType);
+        }
+
+        // Creating elements "ScalingFactor"
+        if (node.nodeValuesContainsKey(Node.SCALING_FACTOR)) {
+          OMElement elmScalingFactor = fac.createOMElement("ScalingFactor", "http://www.dees.ufmg.br", null);
+          fmt.applyPattern("0.0000000000000000E00");
+          DoublePointValues scalingFactor = (DoublePointValues) node.getNodeValues(Node.SCALING_FACTOR);
+          for (int i = 0; i < scalingFactor.getSize(); i++) {
+            elmScalingFactor.addChild(fac.createOMText(String.valueOf(fmt.format(scalingFactor.getDoublePointValue(i)))));
+            if (i != scalingFactor.getSize() - 1) {
+              elmScalingFactor.addChild(fac.createOMText(" "));
+            }
+          }
+          elmNodeValues.addChild(elmScalingFactor);
+        }
+
+      } // End of creating element "Node"
+
+//      docOutput = root;
+
+    } catch (Exception e) {
+      System.out.println("Error fill file from nodes input data!");
+    }
+  }
   
   /**
    * Return the discrete model.

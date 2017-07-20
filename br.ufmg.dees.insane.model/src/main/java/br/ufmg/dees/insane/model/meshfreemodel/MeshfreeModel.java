@@ -386,22 +386,6 @@ public class MeshfreeModel extends Model {
   }
 
   /**
-   * Returns the object representing the selection strategy for the support nodes.
-   * @return the object representing the selection strategy for the support nodes
-   */
-  public SupportNodesStrategy getSuppNodesSelectionStrategy() {
-    return supportNodesStrategy;
-  }
-
-  /**
-   * Set the object representing the selection strategy for the support nodes.
-   * @param suppNodesSelectionStrategy the object representing the selection strategy to set
-   */
-  public void setSuppNodesSelectionStrategy(SupportNodesStrategy suppNodesSelectionStrategy) {
-    this.supportNodesStrategy = suppNodesSelectionStrategy;
-  }
-
-  /**
    * Returns the list of loadings.
    * @return the list of loadings
    */
