@@ -171,6 +171,14 @@ public class PhysicalModel {
   public void addLoadCombination(LoadCombination lc) {
     this.loadCombinations.add(lc);
   }
+  
+  /**
+   * Add a list of load combinations.
+   * @param lcs a list of load combinations
+   */
+  public void addLoadCombinations(ArrayList<LoadCombination> lcs) {
+    this.loadCombinations.addAll(lcs);
+  }
 
   /**
    * Returns the list of scalar functions.
@@ -186,6 +194,14 @@ public class PhysicalModel {
    */
   public void addScalarFunction(ScalarFunction sf) {
     this.scalarFunctions.add(sf);
+  }
+  
+  /**
+   * Add a list of scalar functions.
+   * @param sfs a list of scalar functions
+   */
+  public void addScalarFunctions(ArrayList<ScalarFunction> sfs) {
+    this.scalarFunctions.addAll(sfs);
   }
 
   /**
