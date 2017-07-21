@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.L3Curve;
 import br.ufmg.dees.insane.util.geometry.L4Curve;
+import br.ufmg.dees.insane.util.geometry.LinearCurve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 import java.awt.geom.GeneralPath;
@@ -1939,6 +1940,87 @@ public class HalfEdgeDataStructure implements Serializable {
     this.facesList = faces;
   }
 
+  /**
+   * Divides an edge in "n" edges and returns the labels of the "n-1" new 
+   * vertices.
+   * @param edge the edge to be divided
+   * @param n the number of subdivisions
+   * @return the new "n-1" vertices labels
+   * @throws Exception exception
+   */
+  public String[] divideEdge(Edge edge, int n) throws Exception {
+    
+    //Initialization of an array containing the labels of the new vertices
+    String[] labels = new String[n - 1];
+    
+    //The original vertices of the edge
+    Vertex originalV1 = edge.getVStart();
+    Vertex originalV2 = edge.getVEnd();
+    
+    /*
+     * Read the shape of this edge. If the shape is not defined, then 
+     * create a "linear curve". If a shape does exist and is different 
+     * from a linear curve, return an "Operation non supported" message.
+     */
+    Curve curve = edge.getShapeCurve();
+    if (curve == null) {
+      curve = new LinearCurve(originalV1.getCoords(), originalV2.getCoords());
+    } else if (curve != null && !(curve instanceof LinearCurve)) {
+      throw new Exception("Division of a non-linear edge non supported");
+    }
+    
+    //Dividing the curve
+    curve.setNParts(n);
+    ((LinearCurve) curve).discrete();
+    
+    //Creation of the new "n-1" vertices
+    IPoint3d[] points = curve.getDiscrete(); //This contains both the previous and the new vertices coordinates
+    Vertex[] vertices = new Vertex[n + 1]; //This contains just the new "n-1" vertices
+    String label;
+    Vertex vertex;
+    vertices[0] = originalV1;
+    for (int i = 1; i < n; i++) {
+      label = "" + (Integer.parseInt(this.getVerticesList().getLast().getId()) + 1);
+      vertex = new Vertex(label, points[i]);
+      labels[i] = label;
+      vertices[i] = vertex;
+      this.addVertex(vertex);
+    }
+    vertices[n] = originalV2;
+    
+    /*
+     * Reducing the original edge. The end vertex of the original edge is 
+     * changed to the first one of the newly created vertices. Before 
+     * operating the change, the original end vertex is stored in the 
+     * variable "originalV2", since it must be used to created the last 
+     * edge of the subdivision.
+     */
+    edge.setVEnd(vertices[1]);
+    
+    /*
+     * Creation of the new edges. A number of "n-1" new edge is created. Once 
+     * an edge is created, its half-edges must be added to the loops of the 
+     * faces containing the original edge.
+     */
+    //The loops to with the half-edges of this edge belong to
+    Loop rightLoop = edge.getRightHalfEdge().getLoop();
+    Loop leftLoop = edge.getLeftHalfEdge().getLoop();
+    //The index inside the loop of the edge right half-edge
+    int rightPos = rightLoop.getHalfEdgeList().indexOf(edge.getRightHalfEdge());
+    //The index inside the loop of the edge left half-edge
+    int leftPos = leftLoop.getHalfEdgeList().indexOf(edge.getLeftHalfEdge());
+    Edge newEdge;
+    for (int i = 1; i < n - 1; i++) {
+      //Creation of the new edge
+      newEdge = new Edge(vertices[i], vertices[i + 1]);
+      this.addEdge(newEdge);
+      //Putting the new half-edges in the proper loops
+      rightLoop.getHalfEdgeList().add(rightPos + i, newEdge.getRightHalfEdge());
+      leftLoop.getHalfEdgeList().add(leftPos + i, newEdge.getLeftHalfEdge());
+    }
+    return labels;
+  }
+  
   /**
    * A method to clone the data structure.
    * 
