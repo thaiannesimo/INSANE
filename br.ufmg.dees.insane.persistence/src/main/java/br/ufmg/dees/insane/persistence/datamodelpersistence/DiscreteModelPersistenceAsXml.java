@@ -684,7 +684,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     OMElement elmShape = Persistence.getFac().createOMElement("ShapeFunction", "http://www.dees.ufmg.br", null);
     elmShape.addAttribute("type", this.getDiscreteModel().getShape().getClass().getSimpleName(), null);
     OMElement elmBasisFunc = Persistence.getFac().createOMElement("BasisFunctions", "http://www.dees.ufmg.br", null);
-    elmBasisFunc.setText(this.getDiscreteModel().getShape().getBasisFunction().getClass().getSimpleName());
+    elmBasisFunc.addChild(Persistence.getFac().createOMText(this.getDiscreteModel().getShape().getBasisFunction().getClass().getSimpleName()));
     elmShape.addChild(elmBasisFunc);
     elmDiscreteModelParameters.addChild(elmShape);
     

@@ -289,11 +289,21 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
        */
       node.setNodeValues(Node.DOF_LABELS, this.getDiscreteModel().getGlobalAnalysisModel().getDofLabels());
 
-      //Setting the restraints
+      /*
+       * Setting the restraints. If the restraints are defined in the restraints map, 
+       * add that restraints to the node, otherwise add all false boolean values 
+       * to the node.
+       */
       //TODO Set prescribed state variable
       pointValue = this.restraintsMap.get(vertex.getId());
       if (pointValue != null) {
         node.setNodeValues(Node.RESTRAINTS, pointValue.getNatures());
+      } else {
+        BooleanPointValues bpv = new BooleanPointValues();
+        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+          bpv.addPointValue(false);
+        }
+        node.setNodeValues(Node.RESTRAINTS, bpv);
       }
 
       //Adding the node to the model
