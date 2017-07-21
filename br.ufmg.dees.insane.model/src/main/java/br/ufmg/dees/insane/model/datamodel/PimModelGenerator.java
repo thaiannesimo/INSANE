@@ -108,7 +108,7 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
         //The coordinates of this point value
         point = pointValue.getCoord();
         //Setting the label of the new vertex associated to this point value
-        label = "" + Integer.parseInt(originalHeds.getVerticesList().getLast().getId()) + 1;
+        label = "" + (Integer.parseInt(originalHeds.getVerticesList().getLast().getId()) + 1);
         vertex = new Vertex(label, point);
         //Adding a new vertex to the half-edge data structure
         originalHeds.addVertex(vertex);
@@ -342,14 +342,14 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
     ConstitutiveModel cm;
     Face face;
     HashMap<String, Object> attributesMap;
-    
+
     DiscreteValues discreteValuesSet;
 
 
     //Loop overt the list of values sets
     while (loadingsList.hasNext()) {
       loadingsSet = loadingsList.next();
-      
+
       //Initialization of a new discrete values set
       discreteValuesSet = new DiscreteValues();
       discreteValuesSet.setLabel(loadingsSet.getLabel());
@@ -374,21 +374,21 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
         discreteValuesSet.addPointValue(discretePointValue);
 
       } //End of iterations over the point loads
-      
+
       //Iteration over the vertex loads TODO
-      
+
       //Iteration over the line loads
       ListIterator<DomainLineValue> lineValuesList = loadingsSet.getLineValues().listIterator();
       while (lineValuesList.hasNext()) {
         domainLineValue = lineValuesList.next();
-        
+
         //The integration order of this line value
         HashMap<String, int[]> intOrdMap = (HashMap<String, int[]>) this.getDataModel().getDiscreteModelParameters().get(DataModel.LOADINGS_INTEGRATION_ORDER);
         int[] intOrd = intOrdMap.get(domainLineValue.getId());
-        
+
         //Initialization of a new discrete line value
         discreteLineValue = new DiscreteLineValue(domainLineValue.getList(), intOrd);
-        
+
         //Setting the nature
         discreteLineValue.setNature(DiscreteDomainValue.FIELD_DUAL_VARIABLE);
         //Setting the degeneration and base analysis model
@@ -404,14 +404,14 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
         discreteLineValue.getIntCell().addDegeneration(dg);
         discreteLineValue.getIntCell().setConstitutiveModel(cm);
         discreteLineValue.setBaseAnalysisModel(am);
-        
+
         //Adding the line value to the discrete values set
         discreteValuesSet.addLineValue(discreteLineValue);
-        
+
       }
-      
+
       //Iteration over the edge loads TODO
-      
+
       //Adding this discrete values set to the discrete model
       this.getDiscreteModel().addMeshfreeLoading(discreteValuesSet);
 
