@@ -90,6 +90,7 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateCrossSectionCom
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateDiscontinuityCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateEnrichmentCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateMaterialCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateSteelReinforcingBarsCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsAreaLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsConcentradedLoadsCommand;
@@ -100,6 +101,7 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.command.NodalLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.NodeAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.OpenAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.PopUpCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.PropertiesSteelReinforcingBarsCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.SaveFileAsAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.SaveFileAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.SetDistributionFunctionCommand;
@@ -216,6 +218,9 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 
   private Command cmdEnrichmentList = new CreateEnrichmentCommand(this);
   private Command cmdDiscontinuityList = new CreateDiscontinuityCommand(this);
+  private Command cmdReinforcingBars = new CreateSteelReinforcingBarsCommand(this);
+  private Command cmdPropertiesReinforcingBars = new PropertiesSteelReinforcingBarsCommand(this);
+  
   // Adicionando o comando
   private Command cmdFunctions = new SetDistributionFunctionCommand(this);
   // Element Attribute Commands
@@ -408,6 +413,10 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FormElement.gif")));
   private static CmdMenu itemDiscontinuityList = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FaceDSelection.gif")));
+  private static CmdMenu itemReinforcingBars = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Elemento16.gif")));
+  private static CmdMenu itemPropertiesReinforcingBars = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MaterialList.gif")));
 
   // Menu Node
   private static JMenu menuNode = new JMenu();
@@ -606,6 +615,10 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FormElement.gif")));
   private static CmdButton btnDiscontinuityList = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FaceDSelection.gif")));
+  private static CmdButton btnReinforcingBars = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Elemento16.gif")));  
+  private static CmdButton btnPropertiesReinforcingBars = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MaterialList.gif")));
 
   // ToolBar OnOff
   private static JToolBar onOffToolBar = new JToolBar();
@@ -741,9 +754,9 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     this.halfEdgeModelList = new ArrayList<HalfEdgeDataStructure>();
     this.halfEdgeModelList.add(model);
 
+    ((AttributesController) ((AttributesView) this.view).getController()).setIntFrame(this);
     ((AttributesController) ((AttributesView) this.view).getController()).setModel(model);
     ((AttributesController) ((AttributesView) this.view).getController()).setVertices(model.getVerticesList());
-    ((AttributesController) ((AttributesView) this.view).getController()).setIntFrame(this);
     ((AttributesController) ((AttributesView) this.view).getController()).setView(((AttributesView) this.view));
     ((AttributesController) ((AttributesView) this.view).getController()).init();
 
@@ -992,12 +1005,16 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     itemSetConstitutiveModel.setText("Define constitutive model");
     itemModelEnrList.setText(bundle.getString("uiFem_EnrichmentList"));
     itemDiscontinuityList.setText("Create discontinuities");
+    itemReinforcingBars.setText("Create steel reinforcing bars");
+    itemPropertiesReinforcingBars.setText("Set steel reinforcing bars properties");
 
     btnCheckData.setToolTipText(bundle.getString("uiModel_CheckDate"));
     btnExportXMLFem.setToolTipText(bundle.getString("uiModel_ExportFEM"));
     btnSetConstitutiveModel.setToolTipText("Define constitutive model");
     btnEnrichmentList.setToolTipText(bundle.getString("uiFem_EnrichmentList"));
     btnDiscontinuityList.setToolTipText("Create discontinuities");
+    btnReinforcingBars.setToolTipText("Create steel reinforcing bars");
+    btnPropertiesReinforcingBars.setToolTipText("Set steel reinforcing bars properties");
 
     // Menu Element
     menuElement.setText(bundle.getString("uiFem_Element"));
@@ -1565,6 +1582,18 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
       itemDiscontinuityList.setCommand(cmdDiscontinuityList);
       itemDiscontinuityList.addActionListener(this);
       itemDiscontinuityList.setEnabled(true);
+      
+      menuModel.add(itemReinforcingBars);
+      itemReinforcingBars.removeListeners();
+      itemReinforcingBars.setCommand(cmdReinforcingBars);
+      itemReinforcingBars.addActionListener(this);
+      itemReinforcingBars.setEnabled(true);
+      
+      menuModel.add(itemPropertiesReinforcingBars);
+      itemPropertiesReinforcingBars.removeListeners();
+      itemPropertiesReinforcingBars.setCommand(cmdPropertiesReinforcingBars);
+      itemPropertiesReinforcingBars.addActionListener(this);
+      itemPropertiesReinforcingBars.setEnabled(true);
     }
 
     menuModel.addSeparator();
@@ -1937,6 +1966,18 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
       btnDiscontinuityList.removeListeners();
       btnDiscontinuityList.setCommand(cmdDiscontinuityList);
       btnDiscontinuityList.addActionListener(this);
+      
+      secmatToolBar.add(btnReinforcingBars);
+      setDimensionButtons(btnReinforcingBars);
+      btnReinforcingBars.removeListeners();
+      btnReinforcingBars.setCommand(cmdReinforcingBars);
+      btnReinforcingBars.addActionListener(this);
+      
+      secmatToolBar.add(btnPropertiesReinforcingBars);
+      setDimensionButtons(btnPropertiesReinforcingBars);
+      btnPropertiesReinforcingBars.removeListeners();
+      btnPropertiesReinforcingBars.setCommand(cmdPropertiesReinforcingBars);
+      btnPropertiesReinforcingBars.addActionListener(this);
 
       // Adicionando o botão F
       secmatToolBar.add(btnfunctions);

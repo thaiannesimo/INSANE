@@ -1368,16 +1368,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     
     // Steel Reinforcing Bars
     
-//    barsDataStructure = dataStructure.clone();   
-    
     LinkedList<Edge> bars = barsDataStructure.getEdgesList();
-    
-//    for (int i = 0; i < bars.size(); i++) {
-//      
-//      bars.get(i).setValue(Material.ELASTICITY, 2.0e8);
-//      bars.get(i).setValue(Degeneration.AREA, 8e-2);
-//      
-//    }
     
     if (!bars.isEmpty()) {
       
@@ -1623,6 +1614,9 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     int h = 0;
     int l = 0;
     int m = 0;
+    int n = 0;
+    int o = 0;
+    int p = 0;
 
     for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
       Face face = dataStructure.getFacesList().get(i);
@@ -1706,6 +1700,26 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     if (aux && (this.getAnalysisModel() instanceof Axisymmetric)) {
       m++;
     }
+     
+    if (!this.barsDataStructure.getEdgesList().isEmpty()) {
+      if (aux) {
+        n++;
+      }
+    
+      for (int i = 0;i < this.barsDataStructure.getEdgesList().size();i++) {
+      
+        if (this.barsDataStructure.getEdgesList().get(i).getValues().containsKey("Area")) {
+          if ((double)this.barsDataStructure.getEdgesList().get(i).getValues().get("Area") == 0) {
+            o++;
+          }
+        }
+        if (this.barsDataStructure.getEdgesList().get(i).getValues().containsKey("Elasticity")) {
+          if ((double)this.barsDataStructure.getEdgesList().get(i).getValues().get("Elasticity") == 0) {
+            p++;
+          }
+        } 
+      }
+    }
 
     String msg = "";
 
@@ -1760,7 +1774,23 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     if (m != 0) {
       msg += "The solid axisymmetric analysis by GFEM is in development!\n";
     }
-
+    
+    if (n != 0) {
+      msg += "The analysis by GFEM with steel reinforcing bars is in development!\n";
+    }
+    
+    if (o == 1) {
+      msg += "There is a steel reinforcing bar without an area.\n";
+    } else if (o > 1) {
+      msg += "There are steel reinforcing bars without area.\n";
+    }
+    
+    if (p == 1) {
+      msg += "There is a steel reinforcing bar without elasticity.\n";
+    } else if (p > 1) {
+      msg += "There are steel reinforcing bars without elasticity.\n";
+    }
+    
     return msg;
   }
 
@@ -2142,6 +2172,20 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
   public HashMap<String, Double> getFunctionsMap() {
     return null;
+  }
+
+  /**
+   * @return the barsDataStructure
+   */
+  public HalfEdgeDataStructure getBarsDataStructure() {
+    return barsDataStructure;
+  }
+
+  /**
+   * @param barsDataStructure the barsDataStructure to set
+   */
+  public void setBarsDataStructure(HalfEdgeDataStructure barsDataStructure) {
+    this.barsDataStructure = barsDataStructure;
   }
 
   // public void setLoadings(ArrayList<Loading> loadings) {
