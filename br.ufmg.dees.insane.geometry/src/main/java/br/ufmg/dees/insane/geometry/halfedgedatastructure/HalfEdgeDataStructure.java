@@ -1982,7 +1982,7 @@ public class HalfEdgeDataStructure implements Serializable {
     for (int i = 1; i < n; i++) {
       label = "" + (Integer.parseInt(this.getVerticesList().getLast().getId()) + 1);
       vertex = new Vertex(label, points[i]);
-      labels[i] = label;
+      labels[i - 1] = label;
       vertices[i] = vertex;
       this.addVertex(vertex);
     }
