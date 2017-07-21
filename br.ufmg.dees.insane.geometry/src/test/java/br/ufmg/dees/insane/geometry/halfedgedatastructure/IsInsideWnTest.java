@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package java.br.ufmg.dees.insane.geometry.halfedgedatastructure;
+package br.ufmg.dees.insane.geometry.halfedgedatastructure;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
