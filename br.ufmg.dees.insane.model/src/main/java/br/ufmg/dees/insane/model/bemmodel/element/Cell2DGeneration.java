@@ -178,20 +178,37 @@ public class Cell2DGeneration extends CellGenerationCriteria {
   }
   
   /**
-   * Creates Internal Elements from boundary nodes.
+   * Creates internal elements from boundary nodes.
    * @param model The BemModel.
    * @param node The boundary node from which the cells will be created.
    * @return newInternalElements A list with the new cells.
    */
   private ArrayList<BemElement> createIntenalElementsFromBoundaryNodes(BemModel model, BemNode node) {
-    
-    ArrayList<BemElement> newInternalElements = new ArrayList<BemElement>();
        
     ArrayList<BemElement> nodeBoundaryElements = model.getNodeBoundaryElements(node);
     
+    return createBoundaryElementsFromBoundaryElements(model, nodeBoundaryElements);
+    
+  }
+
+  private ArrayList<BemElement> createIntenalElementsFromInternalNodes(BemModel model, BemNode node) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+  
+  /**
+   * Creates internal elements from boundary elements.
+   * @param model The BemModel.
+   * @param boundaryElements The boundary elements.
+   * @return newInternalElements A list with the new cells.
+   */
+  private ArrayList<BemElement> createBoundaryElementsFromBoundaryElements(BemModel model, ArrayList<BemElement> boundaryElements) {
+    
+    ArrayList<BemElement> newInternalElements = new ArrayList<BemElement>();
+    
     ArrayList<BemNode> temporaryNodes = new ArrayList<BemNode>(model.getPseudoBoundary());
     
-    for (BemElement be : nodeBoundaryElements) {
+    for (BemElement be : boundaryElements) {
       
       if (model.boundaryElementIsInPseudoBoundary(be)) {
       
@@ -229,11 +246,6 @@ public class Cell2DGeneration extends CellGenerationCriteria {
     
     return newInternalElements;
     
-  }
-
-  private ArrayList<BemElement> createIntenalElementsFromInternalNodes(BemModel model, BemNode node) {
-    // TODO Auto-generated method stub
-    return null;
   }
 
   /**
