@@ -24,22 +24,26 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.geometry.halfedgedatastructure;
+package java.br.ufmg.dees.insane.geometry.halfedgedatastructure;
+
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import static org.junit.Assert.*;
-
 import java.util.LinkedList;
-import java.util.List;
-
 import org.junit.Test;
 
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A class for testing the following methods for the class Vertex:
  * 
  * <p>isInsideWn 
- * <p>isLeft
+ * 
+ * <p>isLeft.
  * @author Lapo Gori
  * @since march 2017
  *
