@@ -210,31 +210,30 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
             double length = v1.getCoords().distance(v2.getCoords());
             RandomDistribution verticesDist = (RandomDistribution) this.getDataModel().getNodalDistribution();
             int divisions = (int) Math.ceil(length / verticesDist.getSubdivisionSize());
-            curve.setNParts(divisions);
-            ((LinearCurve) curve).discrete();
-            points = curve.getDiscrete();
+            //The labels of the new vertices
+            String[] newLabels = originalHeds.divideEdge(edge, divisions + 2);
+            //TODO 
+            //The number 2 added to the number of divisions lead to a more refined 
+            //discretization of the edge where the restraint is applied on. Otherwise, 
+            //the subsequent phase of randomic vertices placements could add further 
+            //vertices on the edge, which would be unrestrained. A better solution 
+            //for this issue should be found
 
             //Setting the point value of the first vertex
             this.addRestraint(v1.getId(), firstPv);
-            //            this.restraintsMap.put(v1.getId(), firstPv);
             //Setting the point value of the second vertex
             this.addRestraint(v2.getId(), secondPv);
-            //            this.restraintsMap.put(v2.getId(), secondPv);
 
             //Setting the point values of the new vertices
-            for (int i = 1; i < points.length - 1; i++) {
+            Vertex aux;
+            for (int i = 0; i < newLabels.length; i++) {
+              aux = originalHeds.getVertex(newLabels[i]);
               pointValue = new PointValue();
-              pointValue.setCoord(points[i]);
+              pointValue.setCoord(aux.getCoords());
               pointValue.setValue(firstPv.getValues());
               pointValue.setNature(firstPv.getNatures());
-              //Setting the label of the new vertex associated to this point value
-              label = "" + (Integer.parseInt(originalHeds.getVerticesList().getLast().getId()) + 1);
-              vertex = new Vertex(label, points[i]);
-              //Adding a new vertex to the half-edge data structure
-              originalHeds.addVertex(vertex);
               //Setting the restraints map
-              this.addRestraint(label, pointValue);
-              //              this.restraintsMap.put(label, pointValue);
+              this.addRestraint(newLabels[i], pointValue);
             }
 
           } else {
