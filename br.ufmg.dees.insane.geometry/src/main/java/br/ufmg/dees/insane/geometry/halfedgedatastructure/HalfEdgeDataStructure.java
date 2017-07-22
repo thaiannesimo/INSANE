@@ -263,7 +263,7 @@ public class HalfEdgeDataStructure implements Serializable {
     }
     return aux;
   }
-  
+
   /**
    * Return the face which the informed vertex belongs to.
    * @param vertex a vertex
@@ -277,7 +277,7 @@ public class HalfEdgeDataStructure implements Serializable {
       face = faces.next();
       isinside = vertex.isInsideWn(face);
     }
-    
+
     return face;
   }
 
@@ -540,7 +540,7 @@ public class HalfEdgeDataStructure implements Serializable {
     }
     return vList;
   }
-  
+
   /**
    * Returns a linkedList of faces that contains an specified vertex.
    * 
@@ -915,9 +915,9 @@ public class HalfEdgeDataStructure implements Serializable {
       vI = ed.getVStart();
       vF = ed.getVEnd();
       summary += "\n Edge " + ed.getId() + "  [ v" + vI.getId() + " ( " + numberFormat.format(vI.getCoords().getX())
-          + " , " + numberFormat.format(vI.getCoords().getY()) + " , " + numberFormat.format(vI.getCoords().getZ())
-          + " )" + "  v" + vF.getId() + " ( " + numberFormat.format(vF.getCoords().getX()) + " , "
-          + numberFormat.format(vF.getCoords().getY()) + " , " + numberFormat.format(vF.getCoords().getZ()) + " ) ] ";
+      + " , " + numberFormat.format(vI.getCoords().getY()) + " , " + numberFormat.format(vI.getCoords().getZ())
+      + " )" + "  v" + vF.getId() + " ( " + numberFormat.format(vF.getCoords().getX()) + " , "
+      + numberFormat.format(vF.getCoords().getY()) + " , " + numberFormat.format(vF.getCoords().getZ()) + " ) ] ";
     }
 
     // Summarize Faces
@@ -1336,7 +1336,7 @@ public class HalfEdgeDataStructure implements Serializable {
   public LinkedList<Vertex> getVerticesList() {
     return verticesList;
   }
-  
+
   /**
    * This method checks if the vertex already exist on the current data
    * structure with tolerance.
@@ -1541,11 +1541,11 @@ public class HalfEdgeDataStructure implements Serializable {
       if (((Math.abs((v1.getX() - p1.getX())) <= tol && Math.abs((v1.getY() - p1.getY())) <= tol
           && Math.abs((v1.getZ() - p1.getZ())) <= tol)
           && (Math.abs((v2.getX() - p2.getX())) <= tol && Math.abs((v2.getY() - p2.getY())) <= tol
-              && Math.abs((v2.getZ() - p2.getZ())) <= tol))
+          && Math.abs((v2.getZ() - p2.getZ())) <= tol))
           || ((Math.abs((v1.getX() - p2.getX())) <= tol && Math.abs((v1.getY() - p2.getY())) <= tol
-              && Math.abs((v1.getZ() - p2.getZ())) <= tol)
+          && Math.abs((v1.getZ() - p2.getZ())) <= tol)
               && (Math.abs((v2.getX() - p1.getX())) <= tol && Math.abs((v2.getY() - p1.getY())) <= tol
-                  && Math.abs((v2.getZ() - p1.getZ())) <= tol))) {
+              && Math.abs((v2.getZ() - p1.getZ())) <= tol))) {
         control = false;
         break;
       }
@@ -1949,14 +1949,14 @@ public class HalfEdgeDataStructure implements Serializable {
    * @throws Exception exception
    */
   public String[] divideEdge(Edge edge, int n) throws Exception {
-    
+
     //Initialization of an array containing the labels of the new vertices
     String[] labels = new String[n - 1];
-    
+
     //The original vertices of the edge
     Vertex originalV1 = edge.getVStart();
     Vertex originalV2 = edge.getVEnd();
-    
+
     /*
      * Read the shape of this edge. If the shape is not defined, then 
      * create a "linear curve". If a shape does exist and is different 
@@ -1968,11 +1968,11 @@ public class HalfEdgeDataStructure implements Serializable {
     } else if (curve != null && !(curve instanceof LinearCurve)) {
       throw new Exception("Division of a non-linear edge non supported");
     }
-    
+
     //Dividing the curve
     curve.setNParts(n);
     ((LinearCurve) curve).discrete();
-    
+
     //Creation of the new "n-1" vertices
     IPoint3d[] points = curve.getDiscrete(); //This contains both the previous and the new vertices coordinates
     Vertex[] vertices = new Vertex[n + 1]; //This contains just the new "n-1" vertices
@@ -1987,7 +1987,7 @@ public class HalfEdgeDataStructure implements Serializable {
       this.addVertex(vertex);
     }
     vertices[n] = originalV2;
-    
+
     /*
      * Reducing the original edge. The end vertex of the original edge is 
      * changed to the first one of the newly created vertices. Before 
@@ -1996,7 +1996,7 @@ public class HalfEdgeDataStructure implements Serializable {
      * edge of the subdivision.
      */
     edge.setVEnd(vertices[1]);
-    
+
     /*
      * Creation of the new edges. A number of "n-1" new edge is created. Once 
      * an edge is created, its half-edges must be added to the loops of the 
@@ -2005,22 +2005,26 @@ public class HalfEdgeDataStructure implements Serializable {
     //The loops to with the half-edges of this edge belong to
     Loop rightLoop = edge.getRightHalfEdge().getLoop();
     Loop leftLoop = edge.getLeftHalfEdge().getLoop();
-    //The index inside the loop of the edge right half-edge
-    int rightPos = rightLoop.getHalfEdgeList().indexOf(edge.getRightHalfEdge());
-    //The index inside the loop of the edge left half-edge
-    int leftPos = leftLoop.getHalfEdgeList().indexOf(edge.getLeftHalfEdge());
     Edge newEdge;
-    for (int i = 1; i < n - 1; i++) {
+    String newEdgeLabel;
+    for (int i = 1; i < n; i++) {
       //Creation of the new edge
-      newEdge = new Edge(vertices[i], vertices[i + 1]);
+      newEdgeLabel = "" + (Integer.parseInt(this.getEdgesList().getLast().getId()) + 1);
+      newEdge = new Edge(newEdgeLabel, vertices[i], vertices[i + 1]);
       this.addEdge(newEdge);
-      //Putting the new half-edges in the proper loops
-      rightLoop.getHalfEdgeList().add(rightPos + i, newEdge.getRightHalfEdge());
-      leftLoop.getHalfEdgeList().add(leftPos + i, newEdge.getLeftHalfEdge());
+      //Putting the new half-edges in the proper loops at the proper position
+      if (rightLoop != null) {
+        rightLoop.getHalfEdgeList().add((rightLoop.getHalfEdgeList().indexOf(edge.getRightHalfEdge())) + i, 
+            newEdge.getRightHalfEdge());
+      }
+      if (leftLoop != null) {
+        leftLoop.getHalfEdgeList().add((leftLoop.getHalfEdgeList().indexOf(edge.getLeftHalfEdge())) + i, 
+            newEdge.getLeftHalfEdge());
+      }
     }
     return labels;
   }
-  
+
   /**
    * A method to clone the data structure.
    * 
@@ -2275,7 +2279,7 @@ public class HalfEdgeDataStructure implements Serializable {
         if (isCircle) {
           newDataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);
           newDataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0)
-              .setVertex(e.getVStart());
+          .setVertex(e.getVStart());
           newDataStructure.getFacesList().getLast().getLoopList().get(i).setHalfEdgeList(heList);
         }
         face = this.getFacesList().getLast();
@@ -2288,7 +2292,7 @@ public class HalfEdgeDataStructure implements Serializable {
         if (isCircle) {
           newDataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);
           newDataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0)
-              .setVertex(e.getVStart());
+          .setVertex(e.getVStart());
           newDataStructure.getFacesList().getLast().getLoopList().get(i).setHalfEdgeList(heList);
         }
       }

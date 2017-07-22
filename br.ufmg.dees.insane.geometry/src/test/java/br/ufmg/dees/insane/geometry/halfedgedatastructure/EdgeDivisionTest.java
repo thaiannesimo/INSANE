@@ -98,6 +98,11 @@ public class EdgeDivisionTest {
     
     this.heds.addFace(face);
     
+    //Setting the loop into each half-edge
+    e1.getRightHalfEdge().setLoop(loop);
+    e2.getRightHalfEdge().setLoop(loop);
+    e3.getRightHalfEdge().setLoop(loop);
+    e4.getRightHalfEdge().setLoop(loop);
   }
 
   /**
@@ -126,6 +131,30 @@ public class EdgeDivisionTest {
       //Checking if the label of the new vertex is correct
       boolean isVLabel = labels[0].equals("5");
       assertTrue(isVLabel);
+      
+      //Checking the coordinates of the new vertex
+      IPoint3d point = this.heds.getVertex(labels[0]).getCoords();
+      assertEquals(point.getX(), 0.5, 0.0);
+      assertEquals(point.getY(), 0.0, 0.0);
+      assertEquals(point.getZ(), 0.0, 0.0);  
+      
+      //Checking the new edges
+      Edge newE1 = this.heds.getEdge("1");
+      assertEquals(newE1.getVStart().getCoords().getX(), 0.0, 0.0);
+      assertEquals(newE1.getVStart().getCoords().getY(), 0.0, 0.0);
+      assertEquals(newE1.getVStart().getCoords().getZ(), 0.0, 0.0);
+      assertEquals(newE1.getVEnd().getCoords().getX(), 0.5, 0.0);
+      assertEquals(newE1.getVEnd().getCoords().getY(), 0.0, 0.0);
+      assertEquals(newE1.getVEnd().getCoords().getZ(), 0.0, 0.0);
+      
+      Edge newE5 = this.heds.getEdge("5");
+      assertEquals(newE5.getVStart().getCoords().getX(), 0.5, 0.0);
+      assertEquals(newE5.getVStart().getCoords().getY(), 0.0, 0.0);
+      assertEquals(newE5.getVStart().getCoords().getZ(), 0.0, 0.0);
+      assertEquals(newE5.getVEnd().getCoords().getX(), 1.0, 0.0);
+      assertEquals(newE5.getVEnd().getCoords().getY(), 0.0, 0.0);
+      assertEquals(newE5.getVEnd().getCoords().getZ(), 0.0, 0.0);
+      
       
     } catch (Exception e) {
       System.out.println("Edge division failed");
