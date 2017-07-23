@@ -28,11 +28,6 @@ package br.ufmg.dees.insane.model.meshfreemodel.meshfreeshape;
 
 import static org.junit.Assert.*;
 
-import java.util.ArrayList;
-
-import org.junit.Before;
-import org.junit.Test;
-
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions2D;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
@@ -43,6 +38,13 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.radialfunction.MultiquadricRf;
 import br.ufmg.dees.insane.util.radialfunction.RadialFunction;
+
+import java.util.ArrayList;
+
+import org.junit.Before;
+import org.junit.Test;
+
+
 
 /**
  * A JUnit test case for the class PimShape, considering a two-dimensional domain 
@@ -63,7 +65,8 @@ public class RpimShapeTest2D {
   ArrayList<MeshfreeNode> supportNodes = new ArrayList<>();
 
   /**
-   * @throws java.lang.Exception
+   * Set up.
+   * @throws java.lang.Exception exception
    */
   @Before
   public void setUp() throws Exception {
@@ -88,7 +91,7 @@ public class RpimShapeTest2D {
   @Test
   public void testGetShapeFunction() {
 
-    IVector functions = this.shape.getShapeFunction(this.point, this.supportNodes);
+    IMatrix functions = this.shape.getShapeFunction(this.point, this.supportNodes);
 
     System.out.println("----------------------------------------");
     System.out.println("Testing the method getShapeFunction of the class PimShape");
@@ -97,9 +100,9 @@ public class RpimShapeTest2D {
 
     System.out.println("----------------------------------------");
 
-    assertEquals(0.22994954, functions.getElement(0), 0.000001);
-    assertEquals(0.22994954, functions.getElement(1), 0.000001);
-    assertEquals(0.11316711, functions.getElement(2), 0.000001);
+    assertEquals(0.22994954, functions.getElement(0, 0), 0.000001);
+    assertEquals(0.22994954, functions.getElement(0, 1), 0.000001);
+    assertEquals(0.11316711, functions.getElement(0, 2), 0.000001);
 
   }
 

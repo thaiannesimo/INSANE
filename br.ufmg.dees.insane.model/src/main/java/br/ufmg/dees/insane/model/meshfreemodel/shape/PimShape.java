@@ -50,13 +50,16 @@ public class PimShape extends MeshfreeShape {
   }
 
   @Override
-  public IVector getShapeFunction(IPoint3d point, ArrayList<MeshfreeNode> supportNodes) {
+  public IMatrix getShapeFunction(IPoint3d point, ArrayList<MeshfreeNode> supportNodes) {
 
+    //Initialization of the 1-row matrix of shape functions
+    IMatrix sf = new IMatrix(1, supportNodes.size()); 
+    
     //Setting the number of basis functions and the order of the polynomial basis
     this.getBasisFunction().setnBasisFunctions(supportNodes.size());
 
     //Initialization of the vector of shape functions
-    IVector sf = new IVector(supportNodes.size());
+    IVector aux = new IVector(supportNodes.size());
 
     //Computing the moment matrix and its inverse
     IMatrix pqInv = this.computeMomentMatrix(supportNodes).inverse();
@@ -65,8 +68,11 @@ public class PimShape extends MeshfreeShape {
     IVector p = this.getBasisFunction().getBasisFunctions(point);
 
     //Evaluation of the shape functions vector
-    sf.mul(p, pqInv);
-
+    aux.mul(p, pqInv);
+    
+    //Setting the vector aux into the first row of the matrix sf
+    sf.setRow(0, aux);
+    
     return sf;
   }
 

@@ -59,14 +59,14 @@ public abstract class MeshfreeShape {
   }
 
   /**
-   * Returns a vector containing the values of the shape functions 
+   * Returns a 1-row matrix containing the values of the shape functions 
    * at the informed point for the informed support nodes. The shape 
    * functions are ordered as the support nodes.
    * @param point the point at which the shape functions are evaluated
    * @param supportNodes the support nodes for which the shape functions are constructed
-   * @return the vector containing the shape functions
+   * @return the 1-row matrix containing the shape functions
    */
-  public abstract IVector getShapeFunction(IPoint3d point, ArrayList<MeshfreeNode> supportNodes);
+  public abstract IMatrix getShapeFunction(IPoint3d point, ArrayList<MeshfreeNode> supportNodes);
   
   /**
    * Returns a matrix containing both the shape functions and their derivatives, 

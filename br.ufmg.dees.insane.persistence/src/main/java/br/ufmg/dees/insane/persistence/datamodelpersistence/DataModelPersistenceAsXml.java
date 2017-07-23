@@ -582,7 +582,7 @@ public class DataModelPersistenceAsXml extends Persistence {
                   while (stk.hasMoreTokens()) {
                     dpv.addPointValue(Double.parseDouble(stk.nextToken()));
                   }
-                  pointValue.addValue(dpv);
+                  pointValue.setValue(dpv);
                 }
                 //Add a DomainPointValue to the object Values
                 value = new DomainPointValue(pointValue);
@@ -625,7 +625,7 @@ public class DataModelPersistenceAsXml extends Persistence {
                       while (stk.hasMoreTokens()) {
                         dpv.addPointValue(Double.parseDouble(stk.nextToken()));
                       }
-                      pointValue.addValue(dpv);
+                      pointValue.setValue(dpv);
                     }
                     //Add the point value to the list
                     pointValues.add(pointValue);
