@@ -28,20 +28,26 @@ package br.ufmg.dees.insane.model.meshfreemodel.supportdomain;
 
 import static org.junit.Assert.*;
 
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
+import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
 import java.util.LinkedList;
 import java.util.ListIterator;
 
 import org.junit.Before;
 import org.junit.Test;
 
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
-import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
-import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.*;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
 
 /**
  * A JUnit test for the method findSupportDomain of the class T3Scheme.
@@ -62,19 +68,26 @@ public class T3SchemeTest {
   private HalfEdgeDataStructure heds;
 
   /**
-   * The degenerations
+   * The degenerations.
    */
   private PrescribedDegeneration dg1;
   private PrescribedDegeneration dg2;
 
   /**
-   * @throws java.lang.Exception
+   * The support domains.
+   */
+  private SupportDomain sd1;
+  private SupportDomain sd2;
+
+  /**
+   * Set up.
+   * @throws java.lang.Exception exception
    */
   @Before
   public void setUp() throws Exception {
 
     this.t3Scheme = new T3Scheme();
-    
+
     /*
      * Setting the half-edge data structure
      */
@@ -146,6 +159,15 @@ public class T3SchemeTest {
     dg2 = new PrescribedDegeneration();
     dg2.setRepresentation(rep2);
 
+    /*
+     * Setting the support domains
+     */
+    this.sd1 = new SupportDomain();
+    sd1.setDegeneration(dg1);
+
+    this.sd2 = new SupportDomain();
+    this.sd2.setDegeneration(dg2);
+
 
   }
 
@@ -153,34 +175,34 @@ public class T3SchemeTest {
   public void testFindSupportDomain() {
 
     //Testing the support domain of the first degeneration
-    this.t3Scheme.findSupportDomain(this.dg1, this.heds);
-    this.t3Scheme.findSupportDomain(this.dg2, this.heds);
+    this.t3Scheme.findSupportDomain(sd1, this.heds);
+    this.t3Scheme.findSupportDomain(sd2, this.heds);
 
     String id;
 
     //Test 1
-    SupportDomain sd1 = (SupportDomain) this.dg1.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
     ListIterator<MeshfreeNode> nodes1 = sd1.getNodesList().listIterator();
     boolean test1 = false;
     while (nodes1.hasNext()) {
       id = nodes1.next().getLabel();
       if (id.equals("n1") || id.equals("n2") || id.equals("n3")) {
         test1 = true;
-      } else 
+      } else {
         test1 = false;
+      }
     }
     assertTrue(test1);
 
     //Test 2
-    SupportDomain sd2 = (SupportDomain) this.dg2.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
     ListIterator<MeshfreeNode> nodes2 = sd2.getNodesList().listIterator();
     boolean test2 = false;
     while (nodes2.hasNext()) {
       id = nodes2.next().getLabel();
       if (id.equals("n2") || id.equals("n3") || id.equals("n4")) {
         test2 = true;
-      } else 
+      } else {
         test2 = false;
+      }
     }
     assertTrue(test2);
 

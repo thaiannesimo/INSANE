@@ -563,7 +563,7 @@ public class MeshfreeModel extends Model {
   public void findSupportNodes() {
     
     System.out.println("----------------------------------------------------");
-    System.out.println("Support nodes selection");
+    System.out.println("Support domains creation and support nodes selection");
     System.out.println("Selection strategy: " + this.supportNodesStrategy.getClass().getSimpleName());
     final long startTime = System.currentTimeMillis();
     
