@@ -505,21 +505,18 @@ public class MeshfreeModel extends Model {
 
   @Override
   public void init() {
-    // TODO Auto-generated method stub
     
-    /*
-     * Initialization of the data manager. This provides the nodes generation in 
-     * the domain, as well as the integration domain creation, depending on the 
-     * peculiar model.
-     */
-//    this.dataManager.generateDiscreteModel();
-    
+    //Initialization of the integration domains. Creates and initializes the degenerations of 
+    //the various integration cells
     this.initIntegrationDomains();
     
+    //Creates and initializes the degenerations of the integration cells defining the loadings
     this.initMeshfreeLoadings();
     
+    //Mount the support domains of each integration point.
     this.findSupportDomains();
     
+    //Evaluates the shape functions at each integration points.
     this.computeShapeFunctions();
 
   }

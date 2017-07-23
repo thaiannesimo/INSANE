@@ -26,8 +26,16 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel;
 
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
+import br.ufmg.dees.insane.model.discretevalues.DiscreteValues;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
 import java.util.ArrayList;
+import java.util.ListIterator;
 
 /**
  * A class representing a PIM meshfree model.
@@ -67,5 +75,49 @@ public class PimMeshfreeModel extends MeshfreeModel {
   public void setBackgroundIntegrationDomains(ArrayList<IntegrationDomain> backgroundIntegrationDomains) {
     this.backgroundIntegrationDomains = backgroundIntegrationDomains;
   }
+
+  @SuppressWarnings("unchecked")
+  @Override
+  public void computeShapeFunctions() {
+    
+    //Loop over the integration points in the smoothing domains
+    ListIterator<IntegrationDomain> integrationDomains = this.getIntegrationDomains().listIterator();
+    Degeneration dg;
+    while (integrationDomains.hasNext()) {
+      ListIterator<IntegrationCell> intCells = integrationDomains.next().getIntegrationCells().listIterator();
+      while (intCells.hasNext()) {
+        ListIterator<Degeneration> dgs = intCells.next().getDegenerations().listIterator();
+        while (dgs.hasNext()) {
+          dg = dgs.next();
+          //Evaluates the shape functions at this integration point
+          IVector shapes = this.getShape().getShapeFunction(dg.getRepresentation().getCartesianCoords(), 
+              (ArrayList<MeshfreeNode>) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN));
+          //Storing the shape functions values into the integration point
+          dg.setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS, shapes);
+        }
+      }
+    } //End of loop over the integration points in the smoothing domains
+    
+    //Loop over the integration points in the integration domains defining the loadings
+    ListIterator<DiscreteValues> loadings = this.getMeshfreeLoadings().listIterator();
+    while (loadings.hasNext()) {
+      //Loop over the domain values
+      ListIterator<DiscreteDomainValue> values = loadings.next().getDomainValues();
+      while (values.hasNext()) {
+        ListIterator<Degeneration> dgs = values.next().getIntegrationPoints().listIterator();
+        while (dgs.hasPrevious()) {
+          dg = dgs.next();
+          //Evaluates the shape functions at this integration point
+          IVector shapes = this.getShape().getShapeFunction(dg.getRepresentation().getCartesianCoords(), 
+              (ArrayList<MeshfreeNode>) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN));
+          //Storing the shape functions values into the integration point
+          dg.setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS, shapes);
+        }
+      }
+    }
+    
+  }
+  
+  
 
 }
