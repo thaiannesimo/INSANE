@@ -37,7 +37,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
  * for smoothed point interpolation methods in a plane 
  * problem.
  * 
- * At the moment it works only for plane problems. //TODO
+ * <p>At the moment it works only for plane problems. 
+ * //TODO
  * 
  * @author Lapo Gori
  * @since june 2017
