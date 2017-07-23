@@ -71,8 +71,9 @@ public class SmoothedPlanePim extends MeshfreeSolidMech {
      * should be obtained calling the proper method in the analysis model of the integration 
      * cell. 
      */
-    IMatrix matrixT = intCell.getAnalysisModel().getTransformationMatrix(shapeFunctions, 
-        intCell.getGlobalCartesianVerticesCoordsMatrix());
+    //TODO See how to treat this matrix if necessary
+//    IMatrix matrixT = intCell.getAnalysisModel().getTransformationMatrix(shapeFunctions, 
+//        intCell.getGlobalCartesianVerticesCoordsMatrix());
 
     //The internal variables operator
     IMatrix matrixB = sd.getAnalysisModel().getSmoothedInternalVariablesOperator(shapeFunctions, 
@@ -82,7 +83,7 @@ public class SmoothedPlanePim extends MeshfreeSolidMech {
     matrixB = sd.getDegeneration().internalVariableOperatorModifier(matrixB);
 
     //Matrix transformation
-    matrixB.mul(matrixT);
+//    matrixB.mul(matrixT);
 
     //The constitutive matrix
     IMatrix matrixC = sd.getDegeneration().mountC();
