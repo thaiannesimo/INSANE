@@ -515,7 +515,7 @@ public class MeshfreeModel extends Model {
     this.initMeshfreeLoadings();
     
     //Initializes the support domains of the model at each integration point, and find their support nodes
-    this.findSupportNodes();
+    this.initSupportDomains();
     
     //Evaluates the shape functions at each integration points.
     this.computeShapeFunctions();
@@ -560,7 +560,7 @@ public class MeshfreeModel extends Model {
   /**
    * Set the support domains of this model.
    */
-  public void findSupportNodes() {
+  public void initSupportDomains() {
     
     System.out.println("----------------------------------------------------");
     System.out.println("Support domains creation and support nodes selection");

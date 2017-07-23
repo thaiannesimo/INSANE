@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.PimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
@@ -70,7 +71,7 @@ public abstract class MeshfreeModelGenerator {
   
   /**
    * Generate a discrete model.
-   * @throws Exception 
+   * @throws Exception exception
    */
   @SuppressWarnings("unchecked")
   public void generateDiscreteModel() throws Exception {
@@ -81,7 +82,7 @@ public abstract class MeshfreeModelGenerator {
     System.out.println("Domain: " + this.dataModel.getDiscreteModelParameters().get(DataModel.DOMAIN));
     System.out.println("Global analysis model: " + ((AnalysisModel) this.dataModel.getDiscreteModelParameters().get(DataModel.GLOBAL_ANALYSIS_MODEL)).getClass().getSimpleName());
     System.out.println("----------------------------------------------------");
-    long startTimeTot = System.currentTimeMillis();
+    final long startTimeTot = System.currentTimeMillis();
     
     //The discrete model
     String method = (String) this.dataModel.getDiscreteModelParameters().get(DataModel.METHOD);
@@ -93,6 +94,9 @@ public abstract class MeshfreeModelGenerator {
     
     //Setting the global analysis model into the discrete model
     this.discreteModel.setGlobalAnalysisModel((AnalysisModel) this.dataModel.getDiscreteModelParameters().get(DataModel.GLOBAL_ANALYSIS_MODEL));
+    
+    //Setting the problem driver into the discrete model
+    this.discreteModel.setProblemDriver((ProblemDriver) this.dataModel.getDiscreteModelParameters().get(DataModel.PROBLEM_DRIVER));
     
     //Setting the support nodes strategy
     this.discreteModel.setSupportNodesStrategy((SupportNodesStrategy) this.dataModel.getDiscreteModelParameters().get(DataModel.SUPPORT_NODES_SCHEME));
