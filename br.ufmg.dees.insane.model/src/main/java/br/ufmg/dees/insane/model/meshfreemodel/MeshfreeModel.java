@@ -595,6 +595,8 @@ public class MeshfreeModel extends Model {
           dg.addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, sd);
           //Find the support nodes
           this.supportNodesStrategy.findSupportDomain(sd, this.domainTopology);
+          //Initialization of the support domain
+          sd.init();
         }
       }
     }
@@ -625,6 +627,8 @@ public class MeshfreeModel extends Model {
           dg.addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, sd);
           //Find the support nodess
           this.supportNodesStrategy.findSupportDomain(sd, this.domainTopology);
+          //Initialization of the support domain
+          sd.init();
         }
       }
     }
