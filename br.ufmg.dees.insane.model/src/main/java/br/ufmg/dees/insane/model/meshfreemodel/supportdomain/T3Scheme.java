@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 public class T3Scheme extends SupportNodesStrategy {
 
   @Override
-  public void findSupportDomain(Degeneration dg, HalfEdgeDataStructure domainTopology) {
+  public void findSupportDomain(SupportDomain sd, HalfEdgeDataStructure domainTopology) {
     /*
      * The method first verifies if there is a face of the topological 
      * structure associated to this integration point. If the point 
@@ -56,8 +56,8 @@ public class T3Scheme extends SupportNodesStrategy {
      * structure the face where the point lies on.
      */
 
-    //Initialization of the support domain
-    SupportDomain sd = new SupportDomain();
+    //The degeneration of this support domain
+    Degeneration dg = sd.getDegeneration();
     
     //Initialization of the face
     Face face = null;
@@ -87,9 +87,5 @@ public class T3Scheme extends SupportNodesStrategy {
         sd.addNode((MeshfreeNode) halfEdges.next().getVertex().getValue(MeshfreeModel.NODE));
       }
     }
-    
-    dg.setMeshFreeValues(Degeneration.SUPPORT_DOMAIN, sd);
-
   }
-
 }

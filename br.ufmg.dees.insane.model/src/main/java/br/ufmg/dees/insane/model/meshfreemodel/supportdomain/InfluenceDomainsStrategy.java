@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 public class InfluenceDomainsStrategy extends SupportNodesStrategy {
 
   @Override
-  public void findSupportDomain(Degeneration dg, HalfEdgeDataStructure domainTopology) {
+  public void findSupportDomain(SupportDomain sd, HalfEdgeDataStructure domainTopology) {
     // TODO Auto-generated method stub
     
   }

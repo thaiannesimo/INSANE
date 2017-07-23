@@ -40,10 +40,10 @@ public abstract class SupportNodesStrategy {
   /**
    * Find the support domain of the informed degeneration using the 
    * informed half-edge data structure.
-   * @param dg a degeneration
+   * @param sd a support domain
    * @param domainTopology the half-edge data structure
    */
-  public abstract void findSupportDomain(Degeneration dg, HalfEdgeDataStructure domainTopology);
+  public abstract void findSupportDomain(SupportDomain sd, HalfEdgeDataStructure domainTopology);
 
   /**
    * Creates an instance of this class according to the informed string.

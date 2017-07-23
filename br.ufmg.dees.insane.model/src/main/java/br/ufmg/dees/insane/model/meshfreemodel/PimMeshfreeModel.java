@@ -94,7 +94,7 @@ public class PimMeshfreeModel extends MeshfreeModel {
           IVector shapes = this.getShape().getShapeFunction(dg.getRepresentation().getCartesianCoords(), 
               ((SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList());
           //Storing the shape functions values into the integration point
-          dg.setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS, shapes);
+          dg.addMeshFreeValue(Degeneration.MESHFREE_SHAPE_FUNCTIONS, shapes);
         }
       }
     } //End of loop over the integration points in the smoothing domains
@@ -112,7 +112,7 @@ public class PimMeshfreeModel extends MeshfreeModel {
           IVector shapes = this.getShape().getShapeFunction(dg.getRepresentation().getCartesianCoords(), 
               ((SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList());
           //Storing the shape functions values into the integration point
-          dg.setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS, shapes);
+          dg.addMeshFreeValue(Degeneration.MESHFREE_SHAPE_FUNCTIONS, shapes);
         }
       }
     }

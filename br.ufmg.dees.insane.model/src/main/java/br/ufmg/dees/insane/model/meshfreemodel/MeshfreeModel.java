@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.model.discretevalues.DiscreteValues;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
+import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 
 /**
@@ -513,8 +514,8 @@ public class MeshfreeModel extends Model {
     //Creates and initializes the degenerations of the integration cells defining the loadings
     this.initMeshfreeLoadings();
     
-    //Mount the support domains of each integration point.
-    this.findSupportDomains();
+    //Initializes the support domains of the model at each integration point, and find their support nodes
+    this.findSupportNodes();
     
     //Evaluates the shape functions at each integration points.
     this.computeShapeFunctions();
@@ -559,15 +560,17 @@ public class MeshfreeModel extends Model {
   /**
    * Set the support domains of this model.
    */
-  public void findSupportDomains() {
+  public void findSupportNodes() {
     
     System.out.println("----------------------------------------------------");
     System.out.println("Support nodes selection");
     System.out.println("Selection strategy: " + this.supportNodesStrategy.getClass().getSimpleName());
-    long startTime = System.currentTimeMillis();
+    final long startTime = System.currentTimeMillis();
     
     //Loop over the integration domains
     ListIterator<IntegrationDomain> intDoms = this.integrationDomains.listIterator();
+    SupportDomain sd;
+    Degeneration dg;
     while (intDoms.hasNext()) {
       IntegrationDomain intDom = intDoms.next();
       //Loop over the integration cells of each integration domain
@@ -577,21 +580,51 @@ public class MeshfreeModel extends Model {
         //Loop over the integration points of each integration cell
         ListIterator<Degeneration> dgs = intCell.getDegenerations().listIterator();
         while (dgs.hasNext()) {
-          this.supportNodesStrategy.findSupportDomain(dgs.next(), this.domainTopology);
+          //This degeneration
+          dg = dgs.next();
+          //Initialization of a new support domain
+          sd = new SupportDomain();
+          //Set the analysis model, problem driver and constitutive model
+          sd.setAnalysisModel(intCell.getAnalysisModel());
+          sd.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
+          sd.setProblemDriver(this.getProblemDriver());
+          sd.setConstitutiveModel(intCell.getConstitutiveModel());
+          //Set the degeneration
+          sd.setDegeneration(dg);
+          //Set the support node inside the degeneration
+          dg.addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, sd);
+          //Find the support nodes
+          this.supportNodesStrategy.findSupportDomain(sd, this.domainTopology);
         }
       }
     }
     
     //Loop over the loadings
     ListIterator<DiscreteValues> loadings = this.meshfreeLoadings.listIterator();
+    DiscreteDomainValue value;
     while (loadings.hasNext()) {
       //Loop over the domain values
       ListIterator<DiscreteDomainValue> values = loadings.next().getDomainValues();
       while (values.hasNext()) {
+        //This value
+        value = values.next();
         //Loop over the integration points
-        ListIterator<Degeneration> dgs = values.next().getIntegrationPoints().listIterator();
+        ListIterator<Degeneration> dgs = value.getIntegrationPoints().listIterator();
         while (dgs.hasNext()) {
-          this.supportNodesStrategy.findSupportDomain(dgs.next(), this.domainTopology);
+          //The current degeneration
+          dg = dgs.next();
+          //Initialization of a new support domain
+          sd = new SupportDomain();
+          //Set the analysis model, problem driver and constitutive model
+          sd.setAnalysisModel(value.getBaseAnalysisModel());
+          sd.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
+          sd.setProblemDriver(this.getProblemDriver());
+          //Set the degeneration
+          sd.setDegeneration(dg);
+          //Set the support node inside the degeneration
+          dg.addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, sd);
+          //Find the support nodess
+          this.supportNodesStrategy.findSupportDomain(sd, this.domainTopology);
         }
       }
     }

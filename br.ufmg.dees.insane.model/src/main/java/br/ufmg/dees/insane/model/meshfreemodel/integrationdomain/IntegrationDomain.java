@@ -241,7 +241,7 @@ public class IntegrationDomain implements Serializable {
   /**
    * Assigns the initial state of this integration domain. (Still used????)
    */
-  public void assignInitialState(){
+  public void assignInitialState() {
     
     this.initDegenerations();
     ListIterator<IntegrationCell> intCells = this.getIntegrationCells().listIterator();

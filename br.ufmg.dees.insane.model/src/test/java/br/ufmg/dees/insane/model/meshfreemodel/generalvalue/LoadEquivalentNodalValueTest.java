@@ -129,7 +129,7 @@ public class LoadEquivalentNodalValueTest {
     double[] shapeVector = {0.25, 0.25, 0.25, 0.25};
     shape.setRow(0, shapeVector);
 
-    sd.getDegeneration().setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS, shape);
+    sd.getDegeneration().addMeshFreeValue(Degeneration.MESHFREE_SHAPE_FUNCTIONS, shape);
 
     /*
      * Setting the load equivalent nodal values class

@@ -55,61 +55,61 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
  *
  */
 public class SupportDomain implements Serializable {
-  
+
   private static final long serialVersionUID = 1L;
 
   /**
    * The label of this support domain.
    */
   private String label;
-  
+
   /**
    * The degeneration which this support domain 
    * is associated to.
    */
   private Degeneration degeneration;
-  
+
   /**
    * The nodes contained in this support domain. 
    */
   private ArrayList<MeshfreeNode> nodesList = new ArrayList<MeshfreeNode>();
-  
+
   /**
    * The analysis model of this support domain.
    */
   private AnalysisModel analysisModel;
-  
+
   /**
    * The global analysis model of this support domain.
    */
   private AnalysisModel globalAnalysisModel;
-  
+
   /**
    * The problem driver of this support domain.
    */
   private ProblemDriver problemDriver;
-  
+
   /**
    * The constitutive model of this support domain.
    */
   private ConstitutiveModel constitutiveModel;
-  
+
   /**
    * The shape function of this support domain.
    */
   private MfreeShape shape;
 
-//  /**
-//   * The integration cell which this support domain is 
-//   * associated to.
-//   */
-//  private IntegrationCell integrationCell;
-//  
-//  /**
-//   * The domain value which this support domain is associated 
-//   * to. This is used only when the support domain is associated to 
-//   */
-//  private DomainValue domainValue;
+  //  /**
+  //   * The integration cell which this support domain is 
+  //   * associated to.
+  //   */
+  //  private IntegrationCell integrationCell;
+  //  
+  //  /**
+  //   * The domain value which this support domain is associated 
+  //   * to. This is used only when the support domain is associated to 
+  //   */
+  //  private DomainValue domainValue;
 
   /**
    * Returns the label of this support domain.
@@ -158,7 +158,7 @@ public class SupportDomain implements Serializable {
   public void setNodesList(ArrayList<MeshfreeNode> nodesList) {
     this.nodesList = nodesList;
   }
-  
+
   /**
    * Add a node to the nodes list of this support domain.
    * @param node the node to be added
@@ -247,31 +247,31 @@ public class SupportDomain implements Serializable {
     this.shape = shape;
   }
 
-//  /**
-//   * Returns the integration cell which this support domain 
-//   * is associated to.
-//   * @return the integration cell to which this support domain is associated to
-//   */
-//  public IntegrationCell getIntegrationCell() {
-//    return integrationCell;
-//  }
-//
-//  /**
-//   * Set the integration cell which this support domain is associated to.
-//   * @param intCell the integration cell to set
-//   */
-//  public void setIntegrationCell(IntegrationCell intCell) {
-//    this.integrationCell = intCell;
-//  }
+  //  /**
+  //   * Returns the integration cell which this support domain 
+  //   * is associated to.
+  //   * @return the integration cell to which this support domain is associated to
+  //   */
+  //  public IntegrationCell getIntegrationCell() {
+  //    return integrationCell;
+  //  }
+  //
+  //  /**
+  //   * Set the integration cell which this support domain is associated to.
+  //   * @param intCell the integration cell to set
+  //   */
+  //  public void setIntegrationCell(IntegrationCell intCell) {
+  //    this.integrationCell = intCell;
+  //  }
 
   /**
    * Returns the number of degrees of freedom of this support domain.
    * @return the number of degrees of freedom
    */
   public int getNumberOfDegreesOfFreedom() {
-    
+
     int nDofs = this.getAnalysisModel().getNumberOfDof(this.getNodesList().size());
-    
+
     return nDofs;
   }
 
@@ -285,7 +285,7 @@ public class SupportDomain implements Serializable {
     return this.getProblemDriver().getC(this, (IntegrationCell) this.getDegeneration()
         .getMeshFreeValues().get(Degeneration.INTEGRATION_CELL));
   }
-  
+
   /**
    * Returns the vector of equivalent nodal forces of this 
    * support domain in the global coordinates system for the 
@@ -297,43 +297,43 @@ public class SupportDomain implements Serializable {
   public IVector getE(DiscreteDomainValue domainValue, int ipCounter) {
     return this.getProblemDriver().getE(this, domainValue, ipCounter);
   }
-  
+
   /**
    * Init this support domain.
    */
   public void init() {
-    
+
     this.setDofLabels();
-//    this.setElementGlobalIndexes();
-//    this.setProblemDriver();
-    
+    //    this.setElementGlobalIndexes();
+    //    this.setProblemDriver();
+
   }
 
   /**
    * Set the DOFs labels for the node of this support domain.
    */
   private void setDofLabels() {
-    ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDofLabels(this.getNodesList().size());
+    ArrayList<StringPointValues> nodalDoflabels = this.getAnalysisModel().getDofLabels(this.getNodesList().size());
     //Loop over the nodes
     ListIterator<MeshfreeNode> nodes = this.getNodesList().listIterator();
     int i = 0;
-    StringPointValues oldDOFs = new StringPointValues();
-    StringPointValues newDOFs = new StringPointValues();
+    StringPointValues oldDofs = new StringPointValues();
+    StringPointValues newDofs = new StringPointValues();
     while (nodes.hasNext()) {
       MeshfreeNode node = nodes.next();
-      newDOFs = nodalDOFlabels.get(i);
-      node.setDofLabels(newDOFs);
+      newDofs = nodalDoflabels.get(i);
+      node.setDofLabels(newDofs);
       if (node.getNodeValues(Node.DOF_LABELS) == null) {
-        this.getNode(i).init(newDOFs);
+        this.getNode(i).init(newDofs);
       } else {
-        oldDOFs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
-        if (newDOFs.getSize() > oldDOFs.getSize()) {
-          this.getNode(i).init(newDOFs);
+        oldDofs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
+        if (newDofs.getSize() > oldDofs.getSize()) {
+          this.getNode(i).init(newDofs);
         }
       }
       i++;
     }
-    }
+  }
 
   /**
    * Returns the node in the specified position of the nodes list.
@@ -371,5 +371,5 @@ public class SupportDomain implements Serializable {
     }
     return (cN);
   }
-    
+
 }
