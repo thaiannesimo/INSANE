@@ -372,6 +372,16 @@ public abstract class IntegrationCell {
     }
     return (vCoords);
   }
+  
+  /**
+   * Return the transformation matrix of this integration cell. 
+   * @param dl a matrix containing the shape functions derivatives
+   * @param cn a matrix containing the coordinates of the vertices
+   * @return the transfromation matrix
+   */
+  public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn) {
+    return this.getAnalysisModel().getTransformationMatrix(dl, cn);
+  }
 
   /**
    * Inits the degenerations of this integration cell.

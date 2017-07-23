@@ -26,10 +26,13 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
+import br.ufmg.dees.insane.analysismodel.Line2D;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
+import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.numericalintegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 
@@ -40,6 +43,11 @@ import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
  *
  */
 public class UnidimensionalIntCell extends IntegrationCell {
+  
+  /**
+   * An analysis model used for geometrical operations.
+   */
+  private Line2D geometricAnMod = new Line2D();
 
   @Override
   public void initDegenerations(int[] integrationOrder) {
@@ -74,5 +82,33 @@ public class UnidimensionalIntCell extends IntegrationCell {
       counter++;
     }
   }
+
+  @Override
+  public double getJacobianTransformation(Degeneration dg) {
+    
+    if (this.getShape() instanceof L2) {
+      //Length of the integration cell
+      double length = this.getIncidence().get(0).distance(this.getIncidence().get(1));
+      return 0.5 * length;
+    } else {
+      throw new UnsupportedOperationException("Operation non supported for unidimensional cells defined by more than two vertices");
+    }
+  }
+
+  @Override
+  public IMatrix getLocalCartesianVerticesCoordsMatrix() {
+    // TODO Auto-generated method stub
+    return super.getLocalCartesianVerticesCoordsMatrix();
+  }
+
+  @Override
+  public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn) {
+    // TODO Auto-generated method stub
+    return super.getTransformationMatrix(dl, cn);
+  }
+  
+  
+  
+  
 
 }
