@@ -268,9 +268,16 @@ public abstract class AnalysisModel implements Serializable {
     IVector phi = new IVector(shape.getNumCol());
     shape.getRow(0, phi);
 
+    //The matrix containing the shapes derivatives
+    IMatrix dphi;
+    
     //Shape functions derivatives
-    IMatrix dphi = new IMatrix(shape.getNumRow() - 1, shape.getNumCol());
-    shape.copySubMatrix(1, 0, shape.getNumRow() - 1, shape.getNumCol(), 0, 0, dphi);
+    if (shape.getNumRow() > 1) {
+      dphi = new IMatrix(shape.getNumRow() - 1, shape.getNumCol());
+      shape.copySubMatrix(1, 0, shape.getNumRow() - 1, shape.getNumCol(), 0, 0, dphi);
+    } else {
+      dphi = null;
+    }
 
     return this.getStateVariablesOperator(dphi, phi, coords);
   }
@@ -369,7 +376,7 @@ public abstract class AnalysisModel implements Serializable {
    */
   public double getMeshfreeIntegrationFactor(IMatrix shape, IMatrix cartesianNodalCoordsMatrix,
       GeometricProperties geometricProperties) {
-    
+
     //Shape functions
     IVector phi = new IVector(shape.getNumCol());
     shape.getRow(0, phi);
