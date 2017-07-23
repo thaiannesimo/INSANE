@@ -107,7 +107,7 @@ public class PimMeshfreeModel extends MeshfreeModel {
       ListIterator<DiscreteDomainValue> values = loadings.next().getDomainValues();
       while (values.hasNext()) {
         ListIterator<Degeneration> dgs = values.next().getIntegrationPoints().listIterator();
-        while (dgs.hasPrevious()) {
+        while (dgs.hasNext()) {
           dg = dgs.next();
           //Evaluates the shape functions at this integration point
           IMatrix shapes = this.getShape().getShapeFunction(dg.getRepresentation().getCartesianCoords(), 
