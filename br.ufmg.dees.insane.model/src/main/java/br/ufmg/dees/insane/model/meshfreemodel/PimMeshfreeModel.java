@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.model.discretevalues.DiscreteValues;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
+import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
@@ -91,7 +92,7 @@ public class PimMeshfreeModel extends MeshfreeModel {
           dg = dgs.next();
           //Evaluates the shape functions at this integration point
           IVector shapes = this.getShape().getShapeFunction(dg.getRepresentation().getCartesianCoords(), 
-              (ArrayList<MeshfreeNode>) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN));
+              ((SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList());
           //Storing the shape functions values into the integration point
           dg.setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS, shapes);
         }
@@ -109,7 +110,7 @@ public class PimMeshfreeModel extends MeshfreeModel {
           dg = dgs.next();
           //Evaluates the shape functions at this integration point
           IVector shapes = this.getShape().getShapeFunction(dg.getRepresentation().getCartesianCoords(), 
-              (ArrayList<MeshfreeNode>) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN));
+              ((SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList());
           //Storing the shape functions values into the integration point
           dg.setMeshFreeValues(Degeneration.MESHFREE_SHAPE_FUNCTIONS, shapes);
         }
