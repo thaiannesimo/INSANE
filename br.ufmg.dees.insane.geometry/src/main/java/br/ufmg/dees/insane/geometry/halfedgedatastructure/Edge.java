@@ -28,9 +28,12 @@ package br.ufmg.dees.insane.geometry.halfedgedatastructure;
 
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.LinearCurve;
 
 import java.io.Serializable;
 import java.util.HashMap;
+
+import javax.naming.OperationNotSupportedException;
 
 /**
  * This class represents an edge of a half-edge data structure.
@@ -306,11 +309,23 @@ public class Edge implements Serializable, Comparable<Edge> {
    */
   public Vertex getMidPoint() {
     
-    IPoint3d point = new IPoint3d((this.vStart.getCoords().getX() + this.vEnd.getCoords().getX()) / 2.0, 
-        (this.vStart.getCoords().getY() + this.vEnd.getCoords().getY()) / 2.0, 
-        (this.vStart.getCoords().getZ() + this.vEnd.getCoords().getZ()) / 2.0);
+    Vertex vertex = null;
     
-    return new Vertex("", point);
+    if (this.shapeCurve instanceof LinearCurve || this.shapeCurve == null) {
+      IPoint3d point = new IPoint3d((this.vStart.getCoords().getX() + this.vEnd.getCoords().getX()) / 2.0, 
+          (this.vStart.getCoords().getY() + this.vEnd.getCoords().getY()) / 2.0, 
+          (this.vStart.getCoords().getZ() + this.vEnd.getCoords().getZ()) / 2.0);
+      vertex = new Vertex("", point);
+    } else {
+      try {
+        throw new OperationNotSupportedException("Operation not supported for non-linear edges");
+      } catch (OperationNotSupportedException e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+      }
+    }
+    
+    return vertex;
   }
 
   /**
