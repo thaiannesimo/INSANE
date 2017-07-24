@@ -130,8 +130,44 @@ public class T3Scheme extends SupportNodesStrategy {
           }
         }
       } else {
-        System.out.println("Load Degeneration On Vertex Not Supported");
-        throw new UnsupportedOperationException("Load Degeneration On Vertex Not Supported"); //TODO
+        
+        boolean isOnVertex = false;
+        //Loop over the vertices of the topological structure
+        ListIterator<Vertex> vertices = domainTopology.getVerticesList().listIterator();
+        Vertex vertex = null;
+        while (vertices.hasNext() && !isOnVertex) {
+          vertex = vertices.next();
+          //Check if the degeneration and this vertex coincide
+          isOnVertex = dg.getRepresentation().getCartesianCoords().isTheSame(vertex.getCoords());
+        }
+        
+        /*
+         * If a vertex is found use that vertex and the vertices belonging to the faces 
+         * that share the vertex to form the support domain.
+         */
+        if (isOnVertex) {
+          //Adding this vertex to the support domain
+          sd.addNode((MeshfreeNode) vertex.getValue(MeshfreeModel.NODE));
+          //Read the edges that contain this vertex
+          ListIterator<Edge> vertexEdges = domainTopology.getEdges(vertex).listIterator();
+          Edge vertexEdge;
+          while (vertexEdges.hasNext()) {
+            vertexEdge = vertexEdges.next();
+            //Reading the vertices of this edge
+            Vertex v1 = vertexEdge.getVStart();
+            Vertex v2 = vertexEdge.getVEnd();
+            //Adding the proper edge to the support domain
+            if (v1.isTheSame(vertex)) {
+              sd.addNode((MeshfreeNode) v2.getValue(MeshfreeModel.NODE));
+            } else {
+              sd.addNode((MeshfreeNode) v1.getValue(MeshfreeModel.NODE));
+            }
+          } 
+        } else {
+          System.out.println("The degeneration doesn't belong to the geometrical model");
+          throw new UnsupportedOperationException("The degeneration doesn't belong to the geometrical model");
+        }
+        
       }
 
     } //End if condition on boolean isInsideFace
