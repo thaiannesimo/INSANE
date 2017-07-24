@@ -79,6 +79,7 @@ public class ElementLoadsComposer implements Composable {
   private LinkedList<Face> faces;
   private ElementLoadVisualizable elementLoadVisualizable;
   private Combinable combinable;
+  public static final String ELEMENTS_COMPOSER = "ELEMENTLOADS_COMPOSER";
 
   /**
    * The Constructor method for this class.
@@ -1018,8 +1019,7 @@ public class ElementLoadsComposer implements Composable {
    * @return label
    */
   public String getLabel() {
-    // TODO Auto-generated method stub
-    return null;
+    return ELEMENTS_COMPOSER;
   }
 
   /**

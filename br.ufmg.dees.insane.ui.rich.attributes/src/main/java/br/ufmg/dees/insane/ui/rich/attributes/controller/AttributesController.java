@@ -148,10 +148,12 @@ public class AttributesController extends Controller {
     discontinuitiesComposer.getVisualizable().setIsOn(true);
     this.addComposer(discontinuitiesComposer);
     
-    steelReinforcingBarsComposer = new SteelReinforcingBarsComposer(this.view, ((PlaneStaticAnalysis) intFrame.getCombinable()).getBarsDataStructure());
-    steelReinforcingBarsComposer.getVisualizable().setIsOn(true);
-    this.addComposer(steelReinforcingBarsComposer);
-
+    if (intFrame.getCombinable() instanceof PlaneStaticAnalysis) {
+      steelReinforcingBarsComposer = new SteelReinforcingBarsComposer(this.view, ((PlaneStaticAnalysis) intFrame.getCombinable()).getBarsDataStructure());
+      steelReinforcingBarsComposer.getVisualizable().setIsOn(true);
+      this.addComposer(steelReinforcingBarsComposer);      
+    }
+    
   }
 
   /** Composes the lists of draws. */

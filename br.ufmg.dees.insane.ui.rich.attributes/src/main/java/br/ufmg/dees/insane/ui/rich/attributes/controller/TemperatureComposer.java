@@ -69,6 +69,7 @@ public class TemperatureComposer implements Composable {
   private LinkedList<Edge> edges;
   private TemperatureVisualizable temperatureVisualizable;
   private Combinable combinable;
+  public static final String ELEMENTS_COMPOSER = "TEMPERATURE_COMPOSER";
 
   /**
    * The Constructor method for this class.
@@ -293,8 +294,7 @@ public class TemperatureComposer implements Composable {
    * @return label
    */
   public String getLabel() {
-    // TODO Auto-generated method stub
-    return null;
+    return ELEMENTS_COMPOSER;
   }
 
   /**

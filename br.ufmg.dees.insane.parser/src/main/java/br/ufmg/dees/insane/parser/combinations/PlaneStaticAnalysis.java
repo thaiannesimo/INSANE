@@ -49,7 +49,6 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.VolumetricDeviatoricMaterial;
 import br.ufmg.dees.insane.materialmedia.material.VolumetricMaterial;
@@ -422,7 +421,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     ArrayList<String> m = new ArrayList<String>();
     for (int i = 0; i < degenerationList.size(); i++) {
       if (degenerationList.get(i) instanceof PrescribedDegeneration) {
-        m.add("PrescribedDegeneration");
+        m.add(degenerationList.get(i).getClass().getName().substring(47));
       }
     }
     return m;
@@ -468,12 +467,12 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   @SuppressWarnings("unchecked")
   @Override
   public void addDegeneration(String label, String instance, Object values) {
-    if (instance.equals("PrescribedDegeneration")) {
-      PrescribedDegeneration deg = new PrescribedDegeneration();
-      deg.setOriginalLabel(label);
-      deg.setDegenerationValues2((HashMap<String, Double>) values);
-      this.getDegenerationsMap().put(label, deg);
+    Degeneration deg = Degeneration.createInstance(instance);
+    deg.setOriginalLabel(label);
+    if (deg instanceof PrescribedDegeneration) {
+      ((PrescribedDegeneration) deg).setDegenerationValues2((HashMap<String, Double>) values);     
     }
+    this.getDegenerationsMap().put(label, deg);
   }
 
   /**
@@ -527,7 +526,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
    */
   @Override
   public void setMaterialAtDegeneration(String label, String instance, String mat) {
-    if (instance.equals("PrescribedDegeneration")) {
+    if (this.getDegenerationsMap().get(label) instanceof PrescribedDegeneration) {
       ((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setMaterial(this.getMaterialsMap().get(mat));
     }
   }
@@ -1374,14 +1373,6 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       
       Edge bar;
       
-      ArrayList<Material> barsMaterials = new ArrayList<Material>();
-      Material barMaterial;
-      double elasticity;
-      
-      ArrayList<PrescribedDegeneration> barsDegenerations = new ArrayList<PrescribedDegeneration>();
-      PrescribedDegeneration barDegeneration;
-      double area;
-      
       ArrayList<Vertex> barIncidence = new ArrayList<Vertex>();
      
       // Defining bars constitutive model
@@ -1412,81 +1403,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       
       Shape barsShape = new L2();
       
-      // Creating bars materials
-      
-      boolean existingBarMaterial;
-      for (int i = 0; i < bars.size(); i++) {
-        
-        bar = bars.get(i);
-        elasticity = (Double) bar.getValues().get(Material.ELASTICITY);
-        
-        existingBarMaterial = false;
-        for (int j = 0; j < barsMaterials.size(); j++) {
-          
-          if (elasticity == barsMaterials.get(j).getMaterialValues(Material.ELASTICITY)) {
-            existingBarMaterial = true;
-            break;
-          }
-                
-        }
-        
-        if (!existingBarMaterial) {
-          barMaterial = new LinearElasticIsotropic();
-          barMaterial.setLabel("BarMaterial-" + (barsMaterials.size() + 1));
-          barMaterial.setMaterialValues(Material.ELASTICITY, elasticity);  
-          barsMaterials.add(barMaterial);
-          // super.getMaterialsMap().put(barMaterial.getLabel(), barMaterial);
-        }
- 
-      } 
-      
-      // Creating bars degenerations and assigning them to the corresponding bars
-      
-      boolean existingBarDegeneration;
-      for (int i = 0; i < bars.size(); i++) {
-        
-        bar = bars.get(i);
-        elasticity = (Double) bar.getValues().get(Material.ELASTICITY);
-        area = (Double) bar.getValues().get(Degeneration.AREA);
-        
-        existingBarDegeneration = false;
-        for (int j = 0; j < barsDegenerations.size(); j++) {
-          
-          if (area == barsDegenerations.get(j).getArea()
-              && elasticity == barsDegenerations.get(j).getMaterial().getMaterialValues(Material.ELASTICITY)) {
-            existingBarDegeneration = true;
-            bar.setValue("DEGENERATION", barsDegenerations.get(j).getLabel());
-            break;
-          }
-          
-        }        
-        
-        if (!existingBarDegeneration) {
-          barDegeneration = new PrescribedDegeneration();
-          barDegeneration.setLabel("BarSection-" + (barsDegenerations.size() + 1));
-          barDegeneration.setOriginalLabel(barDegeneration.getLabel());
-          barDegeneration.setDegenerationValues(new HashMap<String, Double>());
-          barDegeneration.setArea(area);
-          barDegeneration.setHeight(0);
-          barDegeneration.setThickness(0);
-          
-          for (int j = 0; j < barsMaterials.size(); j++) {
-            
-            if (elasticity == barsMaterials.get(j).getMaterialValues(Material.ELASTICITY)) {              
-              barDegeneration.setMaterial(barsMaterials.get(j));
-              break;             
-            }
-            
-          }
-          
-          barsDegenerations.add(barDegeneration);
-          // super.getDegenerationsMap().put(barDegeneration.getLabel(), barDegeneration);
-          bar.setValue("DEGENERATION", barDegeneration.getLabel());
-        }
-        
-      }
-      
-      // Creating the unidimensional elements
+      // Creating bar elements
       
       ParametricElement barElement;
       for (int i = 0; i < bars.size(); i++) {
@@ -1500,36 +1417,18 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         model.add(barElement.getShape());
         barElement.setConstitutiveModel(barsConstitutiveModel);
         
-//        barElement.addDegeneration((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION")));
-//
-//        /*****************************************/
-//        if (!model.getDegenerationsList().contains((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION")))) {
-//          model.add((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION")));
-//        }
-//
-//        if (!model.getMaterialsList().contains(((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial())) {
-//          model.add(((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial());
-//        }
-//        
-//        /*****************************************/
-            
-        for (int j = 0; j < barsDegenerations.size(); j++) {
-          
-          if (((String) bar.getValue("DEGENERATION")).equals(barsDegenerations.get(j).getLabel())) {
-            barElement.addDegeneration(barsDegenerations.get(j));
-            
-            if (!model.getDegenerationsList().contains(barsDegenerations.get(j))) {
-              model.add(barsDegenerations.get(j));
-            }
-            
-            if (!model.getMaterialsList().contains(barsDegenerations.get(j).getMaterial())) {
-              model.add((barsDegenerations.get(j)).getMaterial());
-            }
-                        
-            break;
-          }
-          
+        barElement.addDegeneration((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION")));
+
+        /*****************************************/
+        if (!model.getDegenerationsList().contains((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION")))) {
+          model.add((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION")));
         }
+
+        if (!model.getMaterialsList().contains(((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial())) {
+          model.add(((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial());
+        }
+        
+        /*****************************************/
         
         barIncidence.clear();
         barIncidence.add(bar.getVStart());
@@ -1617,6 +1516,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     int n = 0;
     int o = 0;
     int p = 0;
+    int q = 0;
 
     for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
       Face face = dataStructure.getFacesList().get(i);
@@ -1626,16 +1526,14 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       } else {
         if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial() == null) {
           b++;
-        } else if ((Material.requiresDamageLaw(
-            ((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial()))
-            && (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial()
-                .getDamageLaw() == null)) {
+        } else if ((Material.requiresDamageLaw(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial()))
+            && (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial().getDamageLaw() == null)) {
           h++;
         }
-        if ((Degeneration) super.getDegenerationsMap()
-            .get(face.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-          if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getDegenerationValues()
-              .get(Degeneration.THICKNESS) == 0.0) {
+        if ((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
+          if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.THICKNESS) == null) {
+            c++;
+          } else if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.THICKNESS) == 0.0) {
             c++;
           }
         }
@@ -1705,19 +1603,25 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       if (aux) {
         n++;
       }
-    
-      for (int i = 0;i < this.barsDataStructure.getEdgesList().size();i++) {
       
-        if (this.barsDataStructure.getEdgesList().get(i).getValues().containsKey("Area")) {
-          if ((double)this.barsDataStructure.getEdgesList().get(i).getValues().get("Area") == 0) {
-            o++;
-          }
-        }
-        if (this.barsDataStructure.getEdgesList().get(i).getValues().containsKey("Elasticity")) {
-          if ((double)this.barsDataStructure.getEdgesList().get(i).getValues().get("Elasticity") == 0) {
+      for (int i = 0; i < this.barsDataStructure.getEdgesList().size(); i++) {
+        Edge bar = this.barsDataStructure.getEdgesList().get(i);
+        
+        if (((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))) == null) {
+          o++;
+        } else {
+          if (((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial() == null) {
             p++;
           }
-        } 
+          
+          if ((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
+            if (((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.AREA) == null) {
+              q++;
+            } else if (((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.AREA) == 0.0) {
+              q++;
+            }
+          } 
+        }    
       }
     }
 
@@ -1780,15 +1684,21 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     }
     
     if (o == 1) {
-      msg += "There is a steel reinforcing bar without an area.\n";
+      msg += "There is a steel reinforcing bar without a cross section.\n";
     } else if (o > 1) {
-      msg += "There are steel reinforcing bars without area.\n";
+      msg += "There are steel reinforcing bars without cross section.\n";
     }
     
     if (p == 1) {
-      msg += "There is a steel reinforcing bar without elasticity.\n";
+      msg += "There is a cross section of steel reinforcing bar(s) without a material.\n";
     } else if (p > 1) {
-      msg += "There are steel reinforcing bars without elasticity.\n";
+      msg += "There are cross sections of steel reinforcing bars without material.\n";
+    }
+    
+    if (q == 1) {
+      msg += "There is a cross section of steel reinforcing bar(s) with a null area.\n";
+    } else if (q > 1) {
+      msg += "There are cross sections of steel reinforcing bars with null area.\n";
     }
     
     return msg;
