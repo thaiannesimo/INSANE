@@ -88,7 +88,7 @@ public class GFemPlaneStress extends PlaneStress implements GFemAnalysisModel {
     return b;
   }
   
-  //pra não linearidade geométrica
+  //pra não linearidade geométrica BL1
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c, IMatrix u) {
     int nNos = dG.getNumCol();
@@ -96,21 +96,20 @@ public class GFemPlaneStress extends PlaneStress implements GFemAnalysisModel {
 
     IMatrix l = new IMatrix(dG.getNumRow(), u.getNumCol());
     l.mul(dG, u);
-    l.transpose();
 
     for (int i = 0; i < nNos; i++) {
       b.setElement(0, 2 * i, dG.getElement(0, i) * l.getElement(0, 0));
-      b.setElement(0, 2 * i + 1, dG.getElement(0, i) * l.getElement(1, 1));
-      b.setElement(1, 2 * i, dG.getElement(1, i) * l.getElement(2, 0));
-      b.setElement(1, 2 * i + 1, dG.getElement(1, i) * l.getElement(3, 1));
-      b.setElement(2, 2 * i, dG.getElement(0, i) * l.getElement(2, 0) + dG.getElement(1, i) * l.getElement(0, 0));
-      b.setElement(2, 2 * i + 1, dG.getElement(0, i) * l.getElement(3, 1) + dG.getElement(1, i) * l.getElement(1, 1));
+      b.setElement(0, 2 * i + 1, dG.getElement(1, i) * l.getElement(1, 1));
+      b.setElement(1, 2 * i, dG.getElement(2, i) * l.getElement(2, 0));
+      b.setElement(1, 2 * i + 1, dG.getElement(3, i) * l.getElement(3, 1));
+      b.setElement(2, 2 * i, dG.getElement(0, i) * l.getElement(2, 0) + dG.getElement(2, i) * l.getElement(0, 0));
+      b.setElement(2, 2 * i + 1, dG.getElement(1, i) * l.getElement(3, 1) + dG.getElement(3, i) * l.getElement(1, 1));
     }
     return b;
   }
   
   
-  //pra não linearidade geométrica matriz nao linear
+  //pra não linearidade geométrica matriz nao linear BNL
   @Override
   public IMatrix getNonLinearInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
     int nNos = dG.getNumCol();
@@ -118,9 +117,9 @@ public class GFemPlaneStress extends PlaneStress implements GFemAnalysisModel {
     
     for (int i = 0; i < nNos; i++) {
       b.setElement(0, 2 * i, dG.getElement(0, i));
-      b.setElement(1, 2 * i, dG.getElement(1, i));
-      b.setElement(2, 2 * i + 1, dG.getElement(0, i));
-      b.setElement(3, 2 * i + 1, dG.getElement(1, i));
+      b.setElement(1, 2 * i, dG.getElement(2, i));
+      b.setElement(2, 2 * i + 1, dG.getElement(1, i));
+      b.setElement(3, 2 * i + 1, dG.getElement(3, i));
     }
     return b;
   }
