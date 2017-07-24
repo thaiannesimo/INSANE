@@ -147,4 +147,29 @@ public class LinearCurve extends Curve implements Serializable, Cloneable {
     pEnd = (IPoint3d) aux;
   }
 
+  @Override
+  public boolean isPointOnCurve(IPoint3d point) {
+    
+    double x = point.getX();
+    double y = point.getY();
+    double z = point.getZ();
+    
+    double x1 = this.pIni.getX();
+    double y1 = this.pIni.getY();
+    double z1 = this.pIni.getZ();
+    
+    double x2 = this.pEnd.getX();
+    double y2 = this.pEnd.getY();
+    double z2 = this.pEnd.getZ();
+    
+    if ((x1 < x2 && x1 < x && x < x2) || (x1 > x2 && x1 > x && x > x2)) {
+      if ((y == 0 && y1 == 0 && y2 == 0) || (y1 < y2 && y1 < y && y < y2) || (y1 > y2 && y1 > y && y > y2)) {
+        if ((z == 0.0 && z1 == 0.0 && z2 == 0.0) || (z1 < z2 && z1 < z && z < z2) || (z1 > z2 && z1 > z && z > z2)) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+  
 }

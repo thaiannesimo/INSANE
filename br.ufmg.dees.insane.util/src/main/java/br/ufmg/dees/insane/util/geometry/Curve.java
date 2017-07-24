@@ -28,6 +28,8 @@ package br.ufmg.dees.insane.util.geometry;
 
 import java.io.Serializable;
 
+import javax.naming.OperationNotSupportedException;
+
 /**
  * A class representing a curve.
  *
@@ -185,6 +187,15 @@ public class Curve implements Serializable, Cloneable {
    */
   public boolean isSimilar(Curve curve) {
     return true;
+  }
+  
+  /**
+   * Verifies if the informed point lies on this curve.
+   * @param point the point
+   * @return true if the point lies on the curve, false otherwise
+   */
+  public boolean isPointOnCurve(IPoint3d point) {
+    throw new UnsupportedOperationException("Operation not supported");
   }
 
   @Override

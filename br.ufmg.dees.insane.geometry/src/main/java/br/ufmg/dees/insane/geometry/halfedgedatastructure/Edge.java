@@ -35,6 +35,8 @@ import java.util.HashMap;
 
 import javax.naming.OperationNotSupportedException;
 
+import org.netlib.util.booleanW;
+
 /**
  * This class represents an edge of a half-edge data structure.
  * 
@@ -317,15 +319,26 @@ public class Edge implements Serializable, Comparable<Edge> {
           (this.vStart.getCoords().getZ() + this.vEnd.getCoords().getZ()) / 2.0);
       vertex = new Vertex("", point);
     } else {
-      try {
-        throw new OperationNotSupportedException("Operation not supported for non-linear edges");
-      } catch (OperationNotSupportedException e) {
-        // TODO Auto-generated catch block
-        e.printStackTrace();
-      }
+      throw new UnsupportedOperationException("Operation not supported for non-linear edges");
     }
     
     return vertex;
+  }
+  
+  /**
+   * Check if the informed point lies on this edge.
+   * @param point the point
+   * @return true if the point lies on the edge, false otherwise
+   */
+  public boolean isPointOnEdge(IPoint3d point) {
+    
+    if (this.shapeCurve != null) {
+      return this.shapeCurve.isPointOnCurve(point);
+    } else {
+      this.shapeCurve = new LinearCurve(this.vStart.getCoords(), this.vEnd.getCoords());
+      return this.shapeCurve.isPointOnCurve(point);
+    }
+    
   }
 
   /**
