@@ -69,13 +69,19 @@ public class T3Scheme extends SupportNodesStrategy {
       Vertex aux = new Vertex();
       aux.setCoords(dg.getRepresentation().getCartesianCoords());
       //Boolean for the condition of point inside the face
-      boolean isInside = false;
+      boolean isInsideFace = false;
       //Loop over the faces of the topological structure
       ListIterator<Face> faces = domainTopology.getFacesList().listIterator();
-      while (faces.hasNext() && !isInside) {
+      while (faces.hasNext() && !isInsideFace) {
         face = faces.next();
-        isInside = aux.isInsideWn(face);
+        isInsideFace = aux.isInsideWn(face);
       }
+      
+      //If a face is not found (isInside = false), check if the degeneration lies on an edge
+      if (!isInsideFace) {
+        
+      }
+      
     }
 
     //Cycle over the loops
