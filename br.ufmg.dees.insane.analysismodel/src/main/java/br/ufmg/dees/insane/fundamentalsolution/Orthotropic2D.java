@@ -107,9 +107,62 @@ public abstract class Orthotropic2D extends FundamentalSolution {
       dP[2][k].setIComplex(dMumult.add(dMudiv));
  
     }
+  }
     
+  private void getMatrixA(HashMap<String, Double> matValues) {
     
+    double beta11 = 1.0 / matValues.get("ELASTICITY");
+    double beta12 = -1.0 * matValues.get("POISSON12") / matValues.get("ELASTICITY");
+    double beta22 = 1.0 / matValues.get("ELASTICITY22");
+    double a = dMu[0].getRealPart() * dMu[0].getRealPart() + dMu[0].getImaginaryPart() * dMu[0].getImaginaryPart();
+    double b = dMu[1].getRealPart() * dMu[1].getRealPart() + dMu[1].getImaginaryPart() * dMu[1].getImaginaryPart();
     
+    IMatrix matB = new IMatrix(4,4);
+    
+    matB.setElement(0, 0, 2.0 * beta11 * dMu[0].getRealPart() * dMu[0].getImaginaryPart());
+    matB.setElement(0, 1, beta11 * (dMu[0].getRealPart() * dMu[0].getRealPart() - dMu[0].getImaginaryPart() * dMu[0].getImaginaryPart()) + beta12);
+    matB.setElement(0, 2, 2.0 * beta11 * dMu[1].getRealPart() * dMu[1].getImaginaryPart());
+    matB.setElement(0, 3, beta11 * (dMu[1].getRealPart() * dMu[1].getRealPart() - dMu[1].getImaginaryPart() * dMu[1].getImaginaryPart()) + beta12);
+    
+    matB.setElement(1, 0, beta12 * dMu[0].getImaginaryPart() - beta22 * dMu[0].getImaginaryPart() / a);
+    matB.setElement(1, 1, beta12 * dMu[0].getRealPart() + beta22 * dMu[0].getRealPart() / a);
+    matB.setElement(1, 2, beta12 * dMu[1].getImaginaryPart() - beta22 * dMu[1].getImaginaryPart() / b);
+    matB.setElement(1, 3, beta12 * dMu[1].getRealPart() + beta22 * dMu[1].getRealPart() / b);
+    
+    matB.setElement(2, 0, 0.0);
+    matB.setElement(2, 1, 1.0);
+    matB.setElement(2, 2, 0.0);
+    matB.setElement(2, 3, 1.0);
+    
+    matB.setElement(3, 0, dMu[0].getImaginaryPart());
+    matB.setElement(3, 1, dMu[0].getRealPart());
+    matB.setElement(3, 2, dMu[1].getImaginaryPart());
+    matB.setElement(3, 3, dMu[1].getRealPart());
+    
+    IMatrix invB = matB.inverse();
+    
+    IMatrix matCoef1 = new IMatrix(4,1);
+    
+    matCoef1.setElement(0, 0, 0.0);
+    matCoef1.setElement(1, 0, 0.0);
+    matCoef1.setElement(2, 0, 0.0);
+    matCoef1.setElement(3, 0, 1.0 / (4 * Math.PI));
+    
+    IMatrix matC1 = invB.mul2(matCoef1);
+    
+    IMatrix matCoef2 = new IMatrix(4,1);
+    
+    matCoef2.setElement(0, 0, 0.0);
+    matCoef2.setElement(1, 0, 0.0);
+    matCoef2.setElement(2, 0, -1.0 / (4 * Math.PI));
+    matCoef2.setElement(3, 0, 0.0);
+    
+    IMatrix matC2 = invB.mul2(matCoef2);
+   
+
+   
+    
+  
   }
   
 
