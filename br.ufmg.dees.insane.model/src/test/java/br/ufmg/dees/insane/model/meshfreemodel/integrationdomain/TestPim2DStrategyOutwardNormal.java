@@ -69,9 +69,9 @@ public class TestPim2DStrategyOutwardNormal {
     
 
     //Setting the vertices
-    Vertex v1 = new Vertex("v1", new IPoint3d(0.0, 0.0));
-    Vertex v2 = new Vertex("v2", new IPoint3d(5.0, 0.0));
-    Vertex v3 = new Vertex("v3", new IPoint3d(0.0, 3.0));
+    Vertex v1 = new Vertex("1", new IPoint3d(0.0, 0.0));
+    Vertex v2 = new Vertex("2", new IPoint3d(5.0, 0.0));
+    Vertex v3 = new Vertex("3", new IPoint3d(0.0, 3.0));
     
     //Setting the edges
     Edge e1 = new Edge("e1", v1, v2);
@@ -141,9 +141,9 @@ public class TestPim2DStrategyOutwardNormal {
     
     this.intDomStrategy.generateIntegrationDomains();
     
-    Vertex v1 = this.intDomStrategy.getDomainDataStructure().getVertex("v1");
-    Vertex v2 = this.intDomStrategy.getDomainDataStructure().getVertex("v2");
-    Vertex v3 = this.intDomStrategy.getDomainDataStructure().getVertex("v3");
+    Vertex v1 = this.intDomStrategy.getDomainDataStructure().getVertex("1");
+    Vertex v2 = this.intDomStrategy.getDomainDataStructure().getVertex("2");
+    Vertex v3 = this.intDomStrategy.getDomainDataStructure().getVertex("3");
     
     IPoint3d centroid = new IPoint3d(
         (v1.getCoords().getX() + v2.getCoords().getX() + v3.getCoords().getX()) / 3.0, 

@@ -77,8 +77,7 @@ public class UnidimensionalIntCell extends IntegrationCell {
       this.getDegenerations().get(counter - 1).setRepresentation(representation);
       this.getDegenerations().get(counter - 1).setLabel("IP-" + counter); 
       //Assign this integration cell to this degeneration
-      this.getDegenerations().get(counter - 1).getMeshFreeValues()
-            .put(Degeneration.INTEGRATION_CELL, this);
+      this.getDegenerations().get(counter - 1).addMeshFreeValue(Degeneration.INTEGRATION_CELL, this);
       counter++;
     }
   }

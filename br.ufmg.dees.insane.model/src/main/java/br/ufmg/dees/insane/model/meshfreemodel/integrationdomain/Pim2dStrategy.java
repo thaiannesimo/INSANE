@@ -104,7 +104,8 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
       vertex = vertices.next();
       
       //Construction of the integration domain
-      IntegrationDomain domain = new IntegrationDomain("SD-" + Integer.toString(labelIndex));
+      IntegrationDomain domain = new IntegrationDomain("SD-" + vertex.getId());
+//      IntegrationDomain domain = new IntegrationDomain("SD-" + Integer.toString(labelIndex));
       
       //Setting some variables
       Face face;
@@ -156,14 +157,16 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
         area += area1 + area2;
         
         //Add the face id to the mashfree values map of the degeneration of this face
-        ((Degeneration) face.getValue(DataModel.DEGENERATION)).getMeshFreeValues().put(Degeneration.FACE_ID, face.getId());
+//        ((Degeneration) face.getValue(DataModel.DEGENERATION)).getMeshFreeValues().put(Degeneration.FACE_ID, face.getId());
         
         //Generation of the two one-dimensional integration cells of this face
         UnidimensionalIntCell cell1 = new UnidimensionalIntCell();
         cell1.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
         cell1.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
 //        cell1.setMaterial((Material) face.getValue(MeshfreeModel.MATERIAL));
-        cell1.getDegenerations().add((Degeneration) face.getValue(DataModel.DEGENERATION));
+        //cell1.getDegenerations().add((Degeneration) face.getValue(DataModel.DEGENERATION));
+        cell1.addDegeneration((Degeneration) face.getValue(DataModel.DEGENERATION));
+        cell1.getDegenerations().get(0).addMeshFreeValue(Degeneration.FACE_ID, face.getId());
         cell1.addVertex(midP1);
         cell1.addVertex(centroid);
         cell1.setShape(new L2());
@@ -173,7 +176,9 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
         cell2.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
         cell2.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
 //        cell2.setMaterial((Material) face.getValue(MeshfreeModel.MATERIAL));
-        cell2.getDegenerations().add((Degeneration) face.getValue(DataModel.DEGENERATION));
+        //cell2.getDegenerations().add((Degeneration) face.getValue(DataModel.DEGENERATION));
+        cell2.addDegeneration((Degeneration) face.getValue(DataModel.DEGENERATION));
+        cell2.getDegenerations().get(0).addMeshFreeValue(Degeneration.FACE_ID, face.getId());
         cell2.addVertex(centroid);
         cell2.addVertex(midP2);
         cell2.setShape(new L2());

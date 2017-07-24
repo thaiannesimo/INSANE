@@ -78,7 +78,6 @@ public class PimMeshfreeModel extends MeshfreeModel {
     this.backgroundIntegrationDomains = backgroundIntegrationDomains;
   }
 
-  @SuppressWarnings("unchecked")
   @Override
   public void computeShapeFunctions() {
     
