@@ -26,8 +26,7 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.supportdomain;
 
-import java.util.ListIterator;
-
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
@@ -36,6 +35,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
+import java.util.ListIterator;
 
 /**
  * A class representing a T3-scheme for support node selection. This 
@@ -58,7 +58,7 @@ public class T3Scheme extends SupportNodesStrategy {
 
     //The degeneration of this support domain
     Degeneration dg = sd.getDegeneration();
-    
+
     //Initialization of the face
     Face face = null;
 
@@ -76,22 +76,63 @@ public class T3Scheme extends SupportNodesStrategy {
         face = faces.next();
         isInsideFace = aux.isInsideWn(face);
       }
-      
-      //If a face is not found (isInside = false), check if the degeneration lies on an edge
-      if (!isInsideFace) {
-        
-      }
-      
-    }
 
-    //Cycle over the loops
-    ListIterator<Loop> loops = face.getLoopList().listIterator();
-    while (loops.hasNext()) {
-      //Cycle over the half-edges of each loop
-      ListIterator<HalfEdge> halfEdges = loops.next().getHalfEdgeList().listIterator();
-      while (halfEdges.hasNext()) {
-        sd.addNode((MeshfreeNode) halfEdges.next().getVertex().getValue(MeshfreeModel.NODE));
-      }
-    }
-  }
+      /*
+       * If a face is found use its vertices as support nodes of the degeneration, otherwise 
+       * check if the degeneration lies on an edge.
+       */
+      if (isInsideFace) {
+
+        //Cycle over the loops
+        ListIterator<Loop> loops = face.getLoopList().listIterator();
+        while (loops.hasNext()) {
+          //Cycle over the half-edges of each loop
+          ListIterator<HalfEdge> halfEdges = loops.next().getHalfEdgeList().listIterator();
+          while (halfEdges.hasNext()) {
+            sd.addNode((MeshfreeNode) halfEdges.next().getVertex().getValue(MeshfreeModel.NODE));
+          }
+        }
+
+      } else {
+
+        boolean isInsideEdge = false;
+        //Loop over the edges of the topological structure
+        ListIterator<Edge> edges = domainTopology.getEdgesList().listIterator();
+        Edge edge = null;
+        while (edges.hasNext() && !isInsideEdge) {
+          edge = edges.next();
+          //Check if the degeneration lies on the edge
+          isInsideEdge = edge.isPointOnEdge(dg.getRepresentation().getCartesianCoords());
+        }
+
+        /*
+         * If an edge is found use the vertices belonging to the faces that contain such 
+         * edge to form the support domain, otherwise check if the degeneration lies on a 
+         * vertex.
+         */
+        if (isInsideEdge) {
+          //Iteration over the list of faces containing this edge
+          ListIterator<Face> edgeFaces = domainTopology.getFacesWithTheEdge(edge).listIterator();
+          Face edgeFace;
+          while (edgeFaces.hasNext()) {
+            edgeFace = edgeFaces.next();
+            //Cycle over the loops of this face
+            ListIterator<Loop> loops = edgeFace.getLoopList().listIterator();
+            while (loops.hasNext()) {
+              //Cycle over the half-edges of each loop
+              ListIterator<HalfEdge> halfEdges = loops.next().getHalfEdgeList().listIterator();
+              while (halfEdges.hasNext()) {
+                sd.addNode((MeshfreeNode) halfEdges.next().getVertex().getValue(MeshfreeModel.NODE));
+              }
+            }
+          }
+        } else {
+          throw new UnsupportedOperationException("Load Degeneration On Vertex Not Supported"); //TODO
+        }
+
+      } //End if condition on boolean isInsideFace
+    } //End if condition on face ID
+  } //End of method findSupportDomain
+
+
 }
