@@ -62,76 +62,80 @@ public class T3Scheme extends SupportNodesStrategy {
     //Initialization of the face
     Face face = null;
 
+    //Boolean for the condition of point inside the face
+    boolean isInsideFace = false;
+
     //Search for the face associated to this integration point
     if (dg.getMeshFreeValues().containsKey(Degeneration.FACE_ID)) {
       face = domainTopology.getFace((String) dg.getMeshFreeValues().get(Degeneration.FACE_ID));
+      isInsideFace = true;
     } else {
       Vertex aux = new Vertex();
       aux.setCoords(dg.getRepresentation().getCartesianCoords());
-      //Boolean for the condition of point inside the face
-      boolean isInsideFace = false;
+
       //Loop over the faces of the topological structure
       ListIterator<Face> faces = domainTopology.getFacesList().listIterator();
       while (faces.hasNext() && !isInsideFace) {
         face = faces.next();
         isInsideFace = aux.isInsideWn(face);
       }
+    }
+    /*
+     * If a face is found use its vertices as support nodes of the degeneration, otherwise 
+     * check if the degeneration lies on an edge.
+     */
+    if (isInsideFace) {
+
+      //Cycle over the loops
+      ListIterator<Loop> loops = face.getLoopList().listIterator();
+      while (loops.hasNext()) {
+        //Cycle over the half-edges of each loop
+        ListIterator<HalfEdge> halfEdges = loops.next().getHalfEdgeList().listIterator();
+        while (halfEdges.hasNext()) {
+          sd.addNode((MeshfreeNode) halfEdges.next().getVertex().getValue(MeshfreeModel.NODE));
+        }
+      }
+
+    } else {
+
+      boolean isInsideEdge = false;
+      //Loop over the edges of the topological structure
+      ListIterator<Edge> edges = domainTopology.getEdgesList().listIterator();
+      Edge edge = null;
+      while (edges.hasNext() && !isInsideEdge) {
+        edge = edges.next();
+        //Check if the degeneration lies on the edge
+        isInsideEdge = edge.isPointOnEdge(dg.getRepresentation().getCartesianCoords());
+      } //End if condition on face ID
 
       /*
-       * If a face is found use its vertices as support nodes of the degeneration, otherwise 
-       * check if the degeneration lies on an edge.
+       * If an edge is found use the vertices belonging to the faces that contain such 
+       * edge to form the support domain, otherwise check if the degeneration lies on a 
+       * vertex.
        */
-      if (isInsideFace) {
-
-        //Cycle over the loops
-        ListIterator<Loop> loops = face.getLoopList().listIterator();
-        while (loops.hasNext()) {
-          //Cycle over the half-edges of each loop
-          ListIterator<HalfEdge> halfEdges = loops.next().getHalfEdgeList().listIterator();
-          while (halfEdges.hasNext()) {
-            sd.addNode((MeshfreeNode) halfEdges.next().getVertex().getValue(MeshfreeModel.NODE));
-          }
-        }
-
-      } else {
-
-        boolean isInsideEdge = false;
-        //Loop over the edges of the topological structure
-        ListIterator<Edge> edges = domainTopology.getEdgesList().listIterator();
-        Edge edge = null;
-        while (edges.hasNext() && !isInsideEdge) {
-          edge = edges.next();
-          //Check if the degeneration lies on the edge
-          isInsideEdge = edge.isPointOnEdge(dg.getRepresentation().getCartesianCoords());
-        }
-
-        /*
-         * If an edge is found use the vertices belonging to the faces that contain such 
-         * edge to form the support domain, otherwise check if the degeneration lies on a 
-         * vertex.
-         */
-        if (isInsideEdge) {
-          //Iteration over the list of faces containing this edge
-          ListIterator<Face> edgeFaces = domainTopology.getFacesWithTheEdge(edge).listIterator();
-          Face edgeFace;
-          while (edgeFaces.hasNext()) {
-            edgeFace = edgeFaces.next();
-            //Cycle over the loops of this face
-            ListIterator<Loop> loops = edgeFace.getLoopList().listIterator();
-            while (loops.hasNext()) {
-              //Cycle over the half-edges of each loop
-              ListIterator<HalfEdge> halfEdges = loops.next().getHalfEdgeList().listIterator();
-              while (halfEdges.hasNext()) {
-                sd.addNode((MeshfreeNode) halfEdges.next().getVertex().getValue(MeshfreeModel.NODE));
-              }
+      if (isInsideEdge) {
+        //Iteration over the list of faces containing this edge
+        ListIterator<Face> edgeFaces = domainTopology.getFacesWithTheEdge(edge).listIterator();
+        Face edgeFace;
+        while (edgeFaces.hasNext()) {
+          edgeFace = edgeFaces.next();
+          //Cycle over the loops of this face
+          ListIterator<Loop> loops = edgeFace.getLoopList().listIterator();
+          while (loops.hasNext()) {
+            //Cycle over the half-edges of each loop
+            ListIterator<HalfEdge> halfEdges = loops.next().getHalfEdgeList().listIterator();
+            while (halfEdges.hasNext()) {
+              sd.addNode((MeshfreeNode) halfEdges.next().getVertex().getValue(MeshfreeModel.NODE));
             }
           }
-        } else {
-          throw new UnsupportedOperationException("Load Degeneration On Vertex Not Supported"); //TODO
         }
+      } else {
+        System.out.println("Load Degeneration On Vertex Not Supported");
+        throw new UnsupportedOperationException("Load Degeneration On Vertex Not Supported"); //TODO
+      }
 
-      } //End if condition on boolean isInsideFace
-    } //End if condition on face ID
+    } //End if condition on boolean isInsideFace
+
   } //End of method findSupportDomain
 
 

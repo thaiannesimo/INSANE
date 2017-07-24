@@ -83,7 +83,7 @@ public class MeshfreeNode extends Node {
   }
 
   /**
-   * Set the dofs labels of this meshfree node
+   * Set the dofs labels of this meshfree node.
    * @param dofLabels the dofs labels to set
    */
   public void setDofLabels(StringPointValues dofLabels) {

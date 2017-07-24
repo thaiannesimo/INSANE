@@ -162,14 +162,28 @@ public class LinearCurve extends Curve implements Serializable, Cloneable {
     double y2 = this.pEnd.getY();
     double z2 = this.pEnd.getZ();
     
-    if ((x1 < x2 && x1 < x && x < x2) || (x1 > x2 && x1 > x && x > x2)) {
-      if ((y == 0 && y1 == 0 && y2 == 0) || (y1 < y2 && y1 < y && y < y2) || (y1 > y2 && y1 > y && y > y2)) {
-        if ((z == 0.0 && z1 == 0.0 && z2 == 0.0) || (z1 < z2 && z1 < z && z < z2) || (z1 > z2 && z1 > z && z > z2)) {
-          return true;
+    double length = this.pIni.distance(pEnd);
+//    double length2 = this.pIni.distance(point);
+    
+    double toll = 0.0000001 * length;
+    
+    boolean isInside = false;
+    
+    if (z != 0 || z1 != 0 || z2 != 0) {
+      throw new UnsupportedOperationException("The method isPointOnCurve is available only in the plane (x,y)");
+    } else {
+      double cross = (y - y1) * (x2 - x1) - (x - x1) * (y2 - y1);
+      if (cross < toll && cross > -toll) {
+        if (x >= Math.min(x1, x2) && x <= Math.max(x1, x2)) {
+          if (y >= Math.min(y1, y2) && y <= Math.max(y1, y2)) {
+            isInside = true;
+          }
         }
       }
     }
-    return false;
+    
+    return isInside;
+    
   }
   
 }
