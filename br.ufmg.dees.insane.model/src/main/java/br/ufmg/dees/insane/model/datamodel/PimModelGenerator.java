@@ -305,6 +305,9 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
         node.setNodeValues(Node.RESTRAINTS, bpv);
       }
 
+      //Initialization of the node
+      node.init(this.getDiscreteModel().getGlobalAnalysisModel().getDofLabels());
+      
       //Adding the node to the model
       this.getDiscreteModel().add(node);
 
