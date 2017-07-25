@@ -46,6 +46,53 @@ public class Orthotropic2D extends FundamentalSolution {
   
   private IComplex[][] dA = new IComplex[2][2];
   
+  @Override
+  public IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues) {
+   
+    this.getCharateristicEquationRoots(matValues);
+    this.getMatrixP(matValues);
+    this.getMatrixA(matValues);
+    
+    IComplex[] z0 = new IComplex[2];
+    IComplex[] z = new IComplex[2];
+    
+    for (int i = 0; i < 2; i++) {
+      z0[i] = dMu[i].multByReal(nodeP.getY());
+      z0[i].add2(new IComplex(nodeP.getX(), 0.0));
+      z[i] = dMu[i].multByReal(nodeQ.getY());
+      z[i].add2(new IComplex(nodeQ.getX(), 0.0));
+    }
+    
+    double n1 = vNormal.getVector()[0];
+    double n2 = vNormal.getVector()[1];
+    
+
+    switch (key) {
+
+      case FundamentalSolution.U:
+
+        IMatrix statUij = new IMatrix(2, 2);
+
+        // Preencher matriz U
+        
+        // sera necessario criar um metodo para calculo do logaritmo de numeros complexos na classe IComplex
+
+        return statUij;
+
+      case FundamentalSolution.T:
+
+        IMatrix statTij = new IMatrix(2, 2);
+
+        // Preencher matriz T
+
+        return statTij;
+
+      default:
+        throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
+    }
+
+  }
+  
   /**
    * Evaluates the roots of the characteristic equation.
    * @param matValues A map containing the material properties values.  
@@ -168,12 +215,6 @@ public class Orthotropic2D extends FundamentalSolution {
       }
     } 
   
-  }
-
-  @Override
-  public IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vnormal, HashMap<String, Double> matValues) {
-    // TODO Auto-generated method stub
-    return null;
   }
 
   @Override
