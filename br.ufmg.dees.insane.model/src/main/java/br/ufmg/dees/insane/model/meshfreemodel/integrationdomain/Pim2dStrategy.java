@@ -93,19 +93,19 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
    */
   private void generateSmoothingDomains() {
     
-    //Counter for the domain label
-    int labelIndex = 1;
-    
     //Loop over the vertices of the data structure
     ListIterator<Vertex> vertices = this.getDomainDataStructure().getVerticesList().listIterator();
     Vertex vertex;  
     while (vertices.hasNext()) {
+      
       //The selected vertex
       vertex = vertices.next();
       
+      //Counter for the integration cells label
+      int labelIndex = 1; 
+      
       //Construction of the integration domain
       IntegrationDomain domain = new IntegrationDomain("SD-" + vertex.getId());
-//      IntegrationDomain domain = new IntegrationDomain("SD-" + Integer.toString(labelIndex));
       
       //Setting some variables
       Face face;
@@ -116,7 +116,6 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
       double area = 0.0; //The area of the domain
       
       //Loop over the faces connected by this vertex
-//      ListIterator<Face> faces = this.getDomainDataStructure().getFaces(vertex).listIterator();
       ListIterator<Face> faces = this.getDomainDataStructure().getFacesWithTheVertex(vertex.getId()).listIterator();
       while (faces.hasNext()) {
         face = faces.next();
@@ -148,23 +147,20 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
             (vertex.getCoords().getY() + triangleVertices[1].getY()) / 2.0);
         
         //The area of the integration domain
-        double area1= Math.abs(vertex.getCoords().getX() * (midP1.getY() - centroid.getY()) 
+        double area1 = Math.abs(vertex.getCoords().getX() * (midP1.getY() - centroid.getY()) 
             + midP1.getX() * (centroid.getY() - vertex.getCoords().getY()) 
             + centroid.getX() * (vertex.getCoords().getY() - midP1.getY())) / 2.0 ;
         double area2 = Math.abs(vertex.getCoords().getX() * (centroid.getY() - midP2.getY()) 
             + centroid.getX() * (midP2.getY() - vertex.getCoords().getY()) 
             + midP2.getX() * (vertex.getCoords().getY() - centroid.getY())) / 2.0 ;
         area += area1 + area2;
-        
-        //Add the face id to the mashfree values map of the degeneration of this face
-//        ((Degeneration) face.getValue(DataModel.DEGENERATION)).getMeshFreeValues().put(Degeneration.FACE_ID, face.getId());
-        
+                
         //Generation of the two one-dimensional integration cells of this face
         UnidimensionalIntCell cell1 = new UnidimensionalIntCell();
+        cell1.setLabel("IC-" + String.valueOf(labelIndex));
+        labelIndex++;
         cell1.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
         cell1.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
-//        cell1.setMaterial((Material) face.getValue(MeshfreeModel.MATERIAL));
-        //cell1.getDegenerations().add((Degeneration) face.getValue(DataModel.DEGENERATION));
         cell1.addDegeneration((Degeneration) face.getValue(DataModel.DEGENERATION));
         cell1.getDegenerations().get(0).addMeshFreeValue(Degeneration.FACE_ID, face.getId());
         cell1.addVertex(midP1);
@@ -173,10 +169,10 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
         cell1.setIntegrationDomain(domain);
         
         UnidimensionalIntCell cell2 = new UnidimensionalIntCell();
+        cell2.setLabel("IC-" + String.valueOf(labelIndex));
+        labelIndex++;
         cell2.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
         cell2.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
-//        cell2.setMaterial((Material) face.getValue(MeshfreeModel.MATERIAL));
-        //cell2.getDegenerations().add((Degeneration) face.getValue(DataModel.DEGENERATION));
         cell2.addDegeneration((Degeneration) face.getValue(DataModel.DEGENERATION));
         cell2.getDegenerations().get(0).addMeshFreeValue(Degeneration.FACE_ID, face.getId());
         cell2.addVertex(centroid);

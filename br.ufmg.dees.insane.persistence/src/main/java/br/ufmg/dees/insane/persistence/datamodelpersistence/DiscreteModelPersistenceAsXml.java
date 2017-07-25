@@ -2888,6 +2888,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           intCell = intCellsList.next();
           //Create each <IntegrationCell>
           OMElement elmIntCell = fac.createOMElement("IntegrationCell", "http://www.dees.ufmg.br", null);
+          elmIntCell.addAttribute("label", intCell.getLabel(), null);
           elmIntCellsList.addChild(elmIntCell);
 
           //Set the <AnalysisModel>
