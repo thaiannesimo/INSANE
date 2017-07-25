@@ -98,6 +98,12 @@ public abstract class MeshfreeModelGenerator {
     //Setting the problem driver into the discrete model
     this.discreteModel.setProblemDriver((ProblemDriver) this.dataModel.getDiscreteModelParameters().get(DataModel.PROBLEM_DRIVER));
     
+    //Setting the materials list
+    this.discreteModel.addMaterials(this.dataModel.getPhysicalModel().getMaterials());
+    
+    //Setting the degenerations list
+    this.discreteModel.addDegenerations(this.dataModel.getPhysicalModel().getDegenerations());
+    
     //Setting the support nodes strategy
     this.discreteModel.setSupportNodesStrategy((SupportNodesStrategy) this.dataModel.getDiscreteModelParameters().get(DataModel.SUPPORT_NODES_SCHEME));
     

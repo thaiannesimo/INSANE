@@ -26,6 +26,79 @@
 
 package br.ufmg.dees.insane.persistence.datamodelpersistence;
 
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.materialmedia.degeneration.CrossSection;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukart;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukartSimo;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukartVree;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicropolar;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicropolarSimo;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicropolarVree;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicrostretch;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicrostretchSimo;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicrostretchVree;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationOzbolt;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegeneration;
+import br.ufmg.dees.insane.materialmedia.material.BidissipativeMaterial;
+import br.ufmg.dees.insane.materialmedia.material.BondLaw;
+import br.ufmg.dees.insane.materialmedia.material.BondMaterial;
+import br.ufmg.dees.insane.materialmedia.material.CohesiveLawHillerborgEs;
+import br.ufmg.dees.insane.materialmedia.material.CohesiveLawHillerborgLs;
+import br.ufmg.dees.insane.materialmedia.material.CohesiveLawXu;
+import br.ufmg.dees.insane.materialmedia.material.Concrete;
+import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
+import br.ufmg.dees.insane.materialmedia.material.DeBorstMaterial;
+import br.ufmg.dees.insane.materialmedia.material.DeVreeMaterial;
+import br.ufmg.dees.insane.materialmedia.material.DoerrBondLaw;
+import br.ufmg.dees.insane.materialmedia.material.DruckerPrager;
+import br.ufmg.dees.insane.materialmedia.material.ElastoPlasticMaterial;
+import br.ufmg.dees.insane.materialmedia.material.EligehausenBondLaw;
+import br.ufmg.dees.insane.materialmedia.material.ExponentialDamage;
+import br.ufmg.dees.insane.materialmedia.material.ExponentialSoftening;
+import br.ufmg.dees.insane.materialmedia.material.FractureMechanicsBasedMaterials;
+import br.ufmg.dees.insane.materialmedia.material.HawkinsBondLaw;
+import br.ufmg.dees.insane.materialmedia.material.IfiMaterial;
+import br.ufmg.dees.insane.materialmedia.material.JuMaterial;
+import br.ufmg.dees.insane.materialmedia.material.LemaitreChabocheMaterial;
+import br.ufmg.dees.insane.materialmedia.material.LemaitreMaterial;
+import br.ufmg.dees.insane.materialmedia.material.LeukartRammMaterial;
+import br.ufmg.dees.insane.materialmedia.material.LinearBondLaw;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.MazarsLemaitreMaterial;
+import br.ufmg.dees.insane.materialmedia.material.MazarsMaterial;
+import br.ufmg.dees.insane.materialmedia.material.MicromorphicMaterial;
+import br.ufmg.dees.insane.materialmedia.material.MicroplaneMaterial;
+import br.ufmg.dees.insane.materialmedia.material.Ottosen;
+import br.ufmg.dees.insane.materialmedia.material.PolarMicroplaneDamage;
+import br.ufmg.dees.insane.materialmedia.material.PolarVonMises;
+import br.ufmg.dees.insane.materialmedia.material.PseudoRankineDamage;
+import br.ufmg.dees.insane.materialmedia.material.SimoJuMaterial;
+import br.ufmg.dees.insane.materialmedia.material.Steel;
+import br.ufmg.dees.insane.materialmedia.material.StretchPolarMicroplaneDamage;
+import br.ufmg.dees.insane.materialmedia.material.ThermoForceMaterial;
+import br.ufmg.dees.insane.materialmedia.material.VolumetricDeviatoricMaterial;
+import br.ufmg.dees.insane.materialmedia.material.VolumetricMaterial;
+import br.ufmg.dees.insane.materialmedia.material.VonMises;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawBiLinear;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawContinuumPolynomial;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponential;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialGeers;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawLinear;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawLinearGeneral;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawPolynomial;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawPotential;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawPotentialSimplified;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawExponential;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawLinear;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawPotential;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawSouza;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
+import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
+import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteAreaValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteLineValue;
@@ -38,6 +111,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
+import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
@@ -62,12 +136,12 @@ import org.apache.axiom.om.OMFactory;
  * @since july 2017
  */
 public class DiscreteModelPersistenceAsXml extends Persistence {
-  
+
   /**
    * The discrete model.
    */
   private MeshfreeModel discreteModel;
-  
+
   /**
    * A list of loadings.
    */
@@ -77,7 +151,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
    * A list of restraints.
    */
   private ArrayList<DiscreteValues> restraintsList = new ArrayList<>();
-  
+
   /**
    * The child for discrete model.
    */
@@ -88,7 +162,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
    */
   public DiscreteModelPersistenceAsXml() {
   }
-  
+
   /**
    * Return an ArrayList of Values objects representing a set of loadings, as defined in the 
    * input file.
@@ -332,7 +406,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     this.loadingsList = loadingsList;
     return loadingsList;
   }
-  
+
   /**
    * Return an ArrayList of Values objects representing a set of restraints, as defined in the 
    * input file.
@@ -619,72 +693,84 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
    * Generates an XLM file containing the data of the discrete model. 
    */
   public void fillFileFromInputData() {
-    
+
     System.out.println("----------------------------------------------------");
     System.out.println("Fill the XML file of the discrete model");
     System.out.println("----------------------------------------------------");
     final long startTimeTot = System.currentTimeMillis();
-    
+
     //Fill the <Solution>
     this.fillFileFromSolution();
-    
+
     //Fill the <GeometricModel>
     this.setHeds(this.discreteModel.getDomainTopology());
     this.fillFileFromGeometricModel();
-    
+
     //Fill the <DiscreteModel>
     this.fillFileFromDiscreteModelInputData();
-    
+
     final long endTimeTot = System.currentTimeMillis();
     System.out.println("OPERATION SUCCEEDED");
     System.out.println("Total time:");
     System.out.println(endTimeTot - startTimeTot + " ms");
     System.out.println("----------------------------------------------------");
-    
+
   }
-  
+
   /**
    * Fill the XML file using the data from the discrete model.
    */
   public void fillFileFromDiscreteModelInputData() {
-    
+
     // Setting the data format
     DecimalFormat fmt = new DecimalFormat();
     DecimalFormatSymbols fsym = new DecimalFormatSymbols();
     fsym.setDecimalSeparator('.');
     fmt.setDecimalFormatSymbols(fsym);
-    
+
     //Initialization of the child for the discrete model
     this.elmDiscreteModel = Persistence.getFac().createOMElement("DiscreteModel", "http://www.dees.ufmg.br", null);
     Persistence.getRoot().addChild(elmDiscreteModel);
-    
+
     //Fill the <DiscreteModelParameters>
     this.fillFileFromDiscreteModelParameters();
-    
+
+    //Fill the <ProblemDriver>
+    this.fillFileFromProblemDriver();
+
+    //Fill the <GlobalAnalysisModel>
+    this.fillFileFromGlobalAnalysisModel();
+
+    //Fill the <MaterialList>
+    this.fillFileFromMaterial();
+
+    //Fill the <DegenerationList>
+    this.fillFileFromDegenerations();
+
     //Fill the <NodesList>
     this.fillFileFromNodesInputData();
-    
+
     //Fill the <IntegrationDomainsList>
     this.fillFileFromIntegrationDomainsInputData();
-    
+
     //Setting the output
     Persistence.setDocOutput(Persistence.getRoot());
-    
+
   }
-  
+
   /**
    * Fill the XML file using the data of the discrete model parameters.
    */
   public void fillFileFromDiscreteModelParameters() {
-    
+
     //Setting the data format
     DecimalFormat fmt = new DecimalFormat();
     DecimalFormatSymbols fsym = new DecimalFormatSymbols();
     fsym.setDecimalSeparator('.');
     fmt.setDecimalFormatSymbols(fsym);
-    
+
     OMElement elmDiscreteModelParameters = Persistence.getFac().createOMElement("DiscreteModelParameters", "http://www.dees.ufmg.br", null);
-    
+
     //Fill the <ShapeFunction>
     OMElement elmShape = Persistence.getFac().createOMElement("ShapeFunction", "http://www.dees.ufmg.br", null);
     elmShape.addAttribute("type", this.getDiscreteModel().getShape().getClass().getSimpleName(), null);
@@ -692,21 +778,55 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     elmBasisFunc.addChild(Persistence.getFac().createOMText(this.getDiscreteModel().getShape().getBasisFunction().getClass().getSimpleName()));
     elmShape.addChild(elmBasisFunc);
     elmDiscreteModelParameters.addChild(elmShape);
-    
+
     //Fill the <SupportNodesSelection>
     OMElement elmSuppNodes = Persistence.getFac().createOMElement("SupportNodesSelection", "http://www.dees.ufmg.br", null);
     elmSuppNodes.addAttribute("type", this.discreteModel.getSupportNodesStrategy().getClass().getSimpleName(), null);
     elmDiscreteModelParameters.addChild(elmSuppNodes);
-    
+
     this.elmDiscreteModel.addChild(elmDiscreteModelParameters);
-    
+
   }
-  
+
   /**
-   * Fill the XML file using the data from the nodes list.
+   * Fill the XML file using the data from the problem driver.
    */
-  public void fillFileFromNodesInputData() {
-    
+  public void fillFileFromProblemDriver() {
+    try {
+      //The axiom factory
+      OMFactory fac = Persistence.getFac();
+
+      // Creating element <ProblemDriver>
+      OMElement elmProblemDriver = fac.createOMElement("ProblemDriver", "http://www.dees.ufmg.br", null);
+      elmProblemDriver.addChild(fac.createOMText(String.valueOf(this.discreteModel.getProblemDriver().getClass().getSimpleName())));
+      this.elmDiscreteModel.addChild(elmProblemDriver);
+    } catch (Exception e) {
+      System.out.println("Error fill file from problem driver");
+    }
+  }
+
+
+  /**
+   * Fill the XML file using the data from the global analysis model.
+   */
+  public void fillFileFromGlobalAnalysisModel() {
+    try {
+      //The axiom factory
+      OMFactory fac = Persistence.getFac();
+      
+      // Creating element <GlobalAnalysisModel>
+      OMElement elmGlobalAnalysisModel = fac.createOMElement("GlobalAnalysisModel", "http://www.dees.ufmg.br", null);
+      elmGlobalAnalysisModel.addChild(fac.createOMText(String.valueOf(this.discreteModel.getGlobalAnalysisModel().getClass().getSimpleName())));
+      this.elmDiscreteModel.addChild(elmGlobalAnalysisModel);
+    } catch (Exception e) {
+      System.out.println("Error fill file from global analysis model");
+    }
+  }
+
+  /**
+   * Fill the XML file using the data from the materials list.
+   */
+  public void fillFileFromMaterial() {
     try {
       // Creating formator
       DecimalFormat fmt = new DecimalFormat();
@@ -714,6 +834,1818 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       fsym.setDecimalSeparator('.');
       fmt.setDecimalFormatSymbols(fsym);
       
+      //The axiom factory
+      OMFactory fac = Persistence.getFac();
+
+      // All the objects which will be serializes are referenced here
+      Material material;
+
+      // OMElement elmModel = fac.createOMElement("Model", null);
+
+      // ***MATERIALS TREE***
+
+      // Creating element "MaterialList"
+      OMElement elmMaterialList = fac.createOMElement("MaterialList", "http://www.dees.ufmg.br", null);
+      this.elmDiscreteModel.addChild(elmMaterialList);
+
+      // Creating elements "Material"
+      ListIterator<Material> materials = this.discreteModel.getMaterialsList().listIterator();
+      while (materials.hasNext()) {
+        material = materials.next();
+        // Creating element "Material"
+        OMElement elmMaterial = fac.createOMElement("Material", "http://www.dees.ufmg.br", null);
+        elmMaterial.addAttribute("class", "" + material.getClass().getSimpleName(), null);
+        elmMaterial.addAttribute("label", "" + material.getLabel(), null);
+        elmMaterialList.addChild(elmMaterial);
+
+        if (material.getMaterialValues().containsKey(Material.ELASTICITY)) {
+          // Creating element "Elasticity"
+          OMElement elmElasticity = fac.createOMElement("Elasticity", "http://www.dees.ufmg.br", null);
+          elmElasticity.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.ELASTICITY))));
+          elmMaterial.addChild(elmElasticity);
+        }
+
+        if (material.getMaterialValues().containsKey(Material.ELASTICITY22)) {
+          // Creating element "Elasticity22"
+          OMElement elmElasticity22 = fac.createOMElement("Elasticity22", "http://www.dees.ufmg.br", null);
+          elmElasticity22.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.ELASTICITY22))));
+          elmMaterial.addChild(elmElasticity22);
+        }
+
+        if (material.getMaterialValues().containsKey(Material.ELASTICITY33)) {
+          // Creating element "Elasticity33"
+          OMElement elmElasticity33 = fac.createOMElement("Elasticity33", "http://www.dees.ufmg.br", null);
+          elmElasticity33.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.ELASTICITY33))));
+          elmMaterial.addChild(elmElasticity33);
+        }
+
+        if (material.getMaterialValues().containsKey(Material.POISSON)) {
+          // Creating element "Poisson"
+          OMElement elmPoisson = fac.createOMElement("Poisson", "http://www.dees.ufmg.br", null);
+          elmPoisson.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.POISSON))));
+          elmMaterial.addChild(elmPoisson);
+        }
+
+        if (material.getMaterialValues().containsKey(Material.POISSON12)) {
+          // Creating element "Poisson12"
+          OMElement elmPoisson12 = fac.createOMElement("Poisson12", "http://www.dees.ufmg.br", null);
+          elmPoisson12.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.POISSON12))));
+          elmMaterial.addChild(elmPoisson12);
+        }
+
+        if (material.getMaterialValues().containsKey(Material.POISSON13)) {
+          // Creating element "Poisson13"
+          OMElement elmPoisson13 = fac.createOMElement("Poisson13", "http://www.dees.ufmg.br", null);
+          elmPoisson13.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.POISSON13))));
+          elmMaterial.addChild(elmPoisson13);
+        }
+
+        if (material.getMaterialValues().containsKey(Material.POISSON21)) {
+          // Creating element "Poisson21"
+          OMElement elmPoisson21 = fac.createOMElement("Poisson21", "http://www.dees.ufmg.br", null);
+          elmPoisson21.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.POISSON21))));
+          elmMaterial.addChild(elmPoisson21);
+        }
+
+        if (material.getMaterialValues().containsKey(Material.POISSON23)) {
+          // Creating element "Poisson23"
+          OMElement elmPoisson23 = fac.createOMElement("Poisson23", "http://www.dees.ufmg.br", null);
+          elmPoisson23.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.POISSON23))));
+          elmMaterial.addChild(elmPoisson23);
+        }
+
+        if (material.getMaterialValues().containsKey(Material.POISSON31)) {
+          // Creating element "Poisson31"
+          OMElement elmPoisson31 = fac.createOMElement("Poisson31", "http://www.dees.ufmg.br", null);
+          elmPoisson31.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.POISSON31))));
+          elmMaterial.addChild(elmPoisson31);
+        }
+
+        if (material.getMaterialValues().containsKey(Material.POISSON32)) {
+          // Creating element "Poisson32"
+          OMElement elmPoisson32 = fac.createOMElement("Poisson32", "http://www.dees.ufmg.br", null);
+          elmPoisson32.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.POISSON32))));
+          elmMaterial.addChild(elmPoisson32);
+        }
+
+        if (material.getMaterialValues().containsKey(Material.SHEAR_MODULUS)) {
+          // Creating element "ShearModulus"
+          OMElement elmShearModulus = fac.createOMElement("ShearModulus", "http://www.dees.ufmg.br", null);
+          elmShearModulus.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.SHEAR_MODULUS))));
+          elmMaterial.addChild(elmShearModulus);
+        }
+
+        if (material.getMaterialValues().containsKey(Material.SHEAR_MODULUS13)) {
+          // Creating element "ShearModulus13"
+          OMElement elmShearModulus13 = fac.createOMElement("ShearModulus13", "http://www.dees.ufmg.br", null);
+          elmShearModulus13.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.SHEAR_MODULUS13))));
+          elmMaterial.addChild(elmShearModulus13);
+        }
+
+        if (material.getMaterialValues().containsKey(Material.SHEAR_MODULUS23)) {
+          // Creating element "ShearModulus23"
+          OMElement elmShearModulus23 = fac.createOMElement("ShearModulus23", "http://www.dees.ufmg.br", null);
+          elmShearModulus23.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.SHEAR_MODULUS23))));
+          elmMaterial.addChild(elmShearModulus23);
+        }
+
+        if (material.getMaterialValues().containsKey(Material.SHEAR_FACTOR)) {
+          // Creating element "ShearFactor"
+          OMElement elmShearFactor = fac.createOMElement("ShearFactor", "http://www.dees.ufmg.br", null);
+          elmShearFactor.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.SHEAR_FACTOR))));
+          elmMaterial.addChild(elmShearFactor);
+        }
+
+        if (material.getMaterialValues().containsKey(Material.THERMAL_COEFF)) {
+          // Creating element "ThermalCoeff"
+          OMElement elmThermalCoeff = fac.createOMElement("ThermalCoeff", "http://www.dees.ufmg.br", null);
+          elmThermalCoeff.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.THERMAL_COEFF))));
+          elmMaterial.addChild(elmThermalCoeff);
+        }
+
+        if (material.getMaterialValues().containsKey(Material.DENSITY)) {
+          // Creating element "Density"
+          OMElement elmDensity = fac.createOMElement("Density", "http://www.dees.ufmg.br", null);
+          elmDensity.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.DENSITY))));
+          elmMaterial.addChild(elmDensity);
+        }
+
+        if (material.getMaterialValues().containsKey(Material.DAMPING_FACTOR)) {
+          // Creating element "DampingFactor"
+          OMElement elmDamping = fac.createOMElement("DampingFactor", "http://www.dees.ufmg.br", null);
+          elmDamping.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Material.DAMPING_FACTOR))));
+          elmMaterial.addChild(elmDamping);
+        }
+
+        if (material.getMaterialValues().containsKey(ElastoPlasticMaterial.YIELDING)) {
+          // Creating element "Yielding"
+          OMElement elmYielding = fac.createOMElement("Yielding", "http://www.dees.ufmg.br", null);
+          elmYielding.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Steel.YIELDING))));
+          elmMaterial.addChild(elmYielding);
+        }
+
+        if (material.getMaterialValues().containsKey(ElastoPlasticMaterial.HARDENING_MODULUS)) {
+          // Creating element "HardeningModulus"
+          OMElement elmHardeningModulus = fac.createOMElement("HardeningModulus", "http://www.dees.ufmg.br", null);
+          elmHardeningModulus.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS))));
+          elmMaterial.addChild(elmHardeningModulus);
+        }
+
+        if (material.getMaterialValues().containsKey(ElastoPlasticMaterial.KINEMATIC_HARDENING_MODULUS)) {
+          // Creating element "HardeningModulus"
+          OMElement elmKinematicHardeningModulus = fac.createOMElement("KinematicModulus", "http://www.dees.ufmg.br", null);
+          elmKinematicHardeningModulus.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ElastoPlasticMaterial.KINEMATIC_HARDENING_MODULUS))));
+          elmMaterial.addChild(elmKinematicHardeningModulus);
+        }
+
+        if (material.getMaterialValues().containsKey(DruckerPrager.FRICTIONAL_ANGLE)) {
+          // Creating element "HardeningModulus"
+          OMElement elmFrictional = fac.createOMElement("Frictional", "http://www.dees.ufmg.br", null);
+          elmFrictional.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(DruckerPrager.FRICTIONAL_ANGLE))));
+          elmMaterial.addChild(elmFrictional);
+        }
+
+        if (material.getMaterialValues().containsKey(DruckerPrager.DILATANCY_ANGLE)) {
+          // Creating element "HardeningModulus"
+          OMElement elmDilatancy = fac.createOMElement("Dilatancy", "http://www.dees.ufmg.br", null);
+          elmDilatancy.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(DruckerPrager.DILATANCY_ANGLE))));
+          elmMaterial.addChild(elmDilatancy);
+        }
+
+        if (material.getMaterialValues().containsKey(DruckerPrager.MOHR_COULOMB_APROX)) {
+          // Creating element "HardeningModulus"
+          OMElement elmAproach = fac.createOMElement("MC_Aproach", "http://www.dees.ufmg.br", null);
+          elmAproach.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(DruckerPrager.MOHR_COULOMB_APROX))));
+          elmMaterial.addChild(elmAproach);
+        }
+
+        if (material.getMaterialValues().containsKey(Ottosen.F_CM)) {
+          // Creating element "HardeningModulus"
+          OMElement elmfcm = fac.createOMElement("Fcm", "http://www.dees.ufmg.br", null);
+          elmfcm.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Ottosen.F_CM))));
+          elmMaterial.addChild(elmfcm);
+        }
+
+        if (material.getMaterialValues().containsKey(Ottosen.F_CTM)) {
+          // Creating element "HardeningModulus"
+          OMElement elmfctm = fac.createOMElement("Fctm", "http://www.dees.ufmg.br", null);
+          elmfctm.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Ottosen.F_CTM))));
+          elmMaterial.addChild(elmfctm);
+        }
+
+        if (material.getMaterialValues().containsKey(Ottosen.CALIBRATION)) {
+          // Creating element "HardeningModulus"
+          OMElement elmcalibra = fac.createOMElement("Calibration", "http://www.dees.ufmg.br", null);
+          elmcalibra.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Ottosen.CALIBRATION))));
+          elmMaterial.addChild(elmcalibra);
+        }
+
+        if (material.getMaterialValues().containsKey(Concrete.F_CK)) {
+          // Creating element "Fck"
+          OMElement elmFck = fac.createOMElement("Fck", "http://www.dees.ufmg.br", null);
+          elmFck.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.F_CK))));
+          elmMaterial.addChild(elmFck);
+        }
+
+        if (material.getMaterialValues().containsKey(Concrete.F_C)) {
+          // Creating element "Fc"
+          OMElement elmFc = fac.createOMElement("Fc", "http://www.dees.ufmg.br", null);
+          elmFc.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.F_C))));
+          elmMaterial.addChild(elmFc);
+        }
+
+        if (material.getMaterialValues().containsKey(Concrete.F_T)) {
+          // Creating element "Ft"
+          OMElement elmFt = fac.createOMElement("Ft", "http://www.dees.ufmg.br", null);
+          elmFt.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.F_T))));
+          elmMaterial.addChild(elmFt);
+        }
+
+        if (material.getMaterialValues().containsKey(Concrete.E_C)) {
+          // Creating element "ec"
+          OMElement elmec = fac.createOMElement("ec", "http://www.dees.ufmg.br", null);
+          elmec.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.E_C))));
+          elmMaterial.addChild(elmec);
+        }
+
+        if (material.getMaterialValues().containsKey(Concrete.E_T)) {
+          // Creating element "et"
+          OMElement elmet = fac.createOMElement("et", "http://www.dees.ufmg.br", null);
+          elmet.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.E_T))));
+          elmMaterial.addChild(elmet);
+        }
+
+        if (material.getMaterialValues().containsKey(Concrete.E0)) {
+          // Creating element "E0"
+          OMElement elmE0 = fac.createOMElement("E0", "http://www.dees.ufmg.br", null);
+          elmE0.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.E0))));
+          elmMaterial.addChild(elmE0);
+        }
+
+        if (material.getMaterialValues().containsKey(Concrete.E_S)) {
+          // Creating element "Es"
+          OMElement elmEs = fac.createOMElement("Es", "http://www.dees.ufmg.br", null);
+          elmEs.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.E_S))));
+          elmMaterial.addChild(elmEs);
+        }
+
+        if (material.getMaterialValues().containsKey(PseudoRankineDamage.SURFACE_SHAPE)) {
+          // Creating element "SurfaceShape"
+          OMElement elmgf = fac.createOMElement("SurfaceShape", "http://www.dees.ufmg.br", null);
+          elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(PseudoRankineDamage.SURFACE_SHAPE))));
+          elmMaterial.addChild(elmgf);
+        }
+
+        if (material.getMaterialValues().containsKey(Concrete.GF)) {
+          // Creating element "gf"
+          OMElement elmgf = fac.createOMElement("gf", "http://www.dees.ufmg.br", null);
+          elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.GF))));
+          elmMaterial.addChild(elmgf);
+        }
+
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.H)) {
+          // Creating element "LC" comprimento caracteristico
+          OMElement elmgf = fac.createOMElement("LC", "http://www.dees.ufmg.br", null);
+          elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.H))));
+          elmMaterial.addChild(elmgf);
+        }
+
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.BTH)) {
+          // Creating element "Bth" fator de retencao ao cisalhamento
+          OMElement elmgf = fac.createOMElement("Bth", "http://www.dees.ufmg.br", null);
+          elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.BTH))));
+          elmMaterial.addChild(elmgf);
+        }
+
+        if (material.getMaterialValues().containsKey(MazarsMaterial.ALPHA_T)) {
+          OMElement elmgf = fac.createOMElement("Aph_T", "http://www.dees.ufmg.br", null);
+          elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsMaterial.ALPHA_T))));
+          elmMaterial.addChild(elmgf);
+        }
+
+        if (material.getMaterialValues().containsKey(MazarsMaterial.ALPHA_C)) {
+          OMElement elmgf = fac.createOMElement("Aph_C", "http://www.dees.ufmg.br", null);
+          elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsMaterial.ALPHA_C))));
+          elmMaterial.addChild(elmgf);
+        }
+
+        if (material.getMaterialValues().containsKey(MazarsMaterial.BETHA_T)) {
+          OMElement elmgf = fac.createOMElement("Betha_T", "http://www.dees.ufmg.br", null);
+          elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsMaterial.BETHA_T))));
+          elmMaterial.addChild(elmgf);
+        }
+
+        if (material.getMaterialValues().containsKey(MazarsMaterial.BETHA_C)) {
+          OMElement elmgf = fac.createOMElement("Betha_C", "http://www.dees.ufmg.br", null);
+          elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsMaterial.BETHA_C))));
+          elmMaterial.addChild(elmgf);
+        }
+
+        if (material.getMaterialValues().containsKey(ExponentialDamage.KAPPA_0)) {
+          OMElement elmgf = fac.createOMElement("KAPPA_0", "http://www.dees.ufmg.br", null);
+          elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ExponentialDamage.KAPPA_0))));
+          elmMaterial.addChild(elmgf);
+        }
+
+        if (material.getMaterialValues().containsKey(ExponentialDamage.ALPHA)) {
+          OMElement elmgf = fac.createOMElement("Aph", "http://www.dees.ufmg.br", null);
+          elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ExponentialDamage.ALPHA))));
+          elmMaterial.addChild(elmgf);
+        }
+
+        if (material.getMaterialValues().containsKey(ExponentialDamage.BETHA)) {
+          OMElement elmgf = fac.createOMElement("Betha", "http://www.dees.ufmg.br", null);
+          elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ExponentialDamage.BETHA))));
+          elmMaterial.addChild(elmgf);
+        }
+
+        if (material.getMaterialValues().containsKey(ExponentialSoftening.KAPPA_F)) {
+          OMElement elmgf = fac.createOMElement("KAPPA_F", "http://www.dees.ufmg.br", null);
+          elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ExponentialSoftening.KAPPA_F))));
+          elmMaterial.addChild(elmgf);
+        }
+
+        if (material.getMaterialValues().containsKey(Concrete.BETA)) {
+          // Creating element "Beta"
+          OMElement elmBeta = fac.createOMElement("BETA", "http://www.dees.ufmg.br", null);
+          elmBeta.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.BETA))));
+          elmMaterial.addChild(elmBeta);
+        }
+
+        if (material.getMaterialValues().containsKey(Concrete.E_C0)) {
+          // Creating element "Ec0"
+          OMElement elmEc0 = fac.createOMElement("Ec0", "http://www.dees.ufmg.br", null);
+          elmEc0.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.E_C0))));
+          elmMaterial.addChild(elmEc0);
+        }
+        if (material.getMaterialValues().containsKey(Concrete.E_CM)) {
+          // Creating element "Ecm"
+          OMElement elmEcm = fac.createOMElement("Ecm", "http://www.dees.ufmg.br", null);
+          elmEcm.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.E_CM))));
+          elmMaterial.addChild(elmEcm);
+        }
+
+        if (material.getMaterialValues().containsKey(Concrete.F_CM)) {
+          // Creating element "Fcm"
+          OMElement elmFcm = fac.createOMElement("Fcm", "http://www.dees.ufmg.br", null);
+          elmFcm.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.F_CM))));
+          elmMaterial.addChild(elmFcm);
+        }
+
+        if (material.getMaterialValues().containsKey(Concrete.D_C1)) {
+          // Creating element "Dc1"
+          OMElement elmDc1 = fac.createOMElement("Dc1", "http://www.dees.ufmg.br", null);
+          elmDc1.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.D_C1))));
+          elmMaterial.addChild(elmDc1);
+        }
+
+        if (material.getMaterialValues().containsKey(Concrete.D_CU)) {
+          // Creating element "Dcu"
+          OMElement elmDcu = fac.createOMElement("Dcu", "http://www.dees.ufmg.br", null);
+          elmDcu.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.D_CU))));
+          elmMaterial.addChild(elmDcu);
+        }
+
+        if (material.getMaterialValues().containsKey(MicromorphicMaterial.LENGTH_BENDING)) {
+          // Creating element "LengthBending"
+          OMElement elmLengthBending = fac.createOMElement("LengthBending", "http://www.dees.ufmg.br", null);
+          elmLengthBending.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING))));
+          elmMaterial.addChild(elmLengthBending);
+        }
+
+        if (material.getMaterialValues().containsKey(MicromorphicMaterial.LENGTH_TORSION)) {
+          // Creating element "LengthTorsion"
+          OMElement elmLengthTorsion = fac.createOMElement("LengthTorsion", "http://www.dees.ufmg.br", null);
+          elmLengthTorsion.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicromorphicMaterial.LENGTH_TORSION))));
+          elmMaterial.addChild(elmLengthTorsion);
+        }
+
+        if (material.getMaterialValues().containsKey(MicromorphicMaterial.ALPHA)) {
+          // Creating element "Alpha"
+          OMElement elmAlpha = fac.createOMElement("Alpha", "http://www.dees.ufmg.br", null);
+          elmAlpha.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicromorphicMaterial.ALPHA))));
+          elmMaterial.addChild(elmAlpha);
+        }
+
+        if (material.getMaterialValues().containsKey(MicromorphicMaterial.ETA)) {
+          // Creating element "Eta"
+          OMElement elmEta = fac.createOMElement("Eta", "http://www.dees.ufmg.br", null);
+          elmEta.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicromorphicMaterial.ETA))));
+          elmMaterial.addChild(elmEta);
+        }
+
+        if (material.getMaterialValues().containsKey(MicroplaneMaterial.A1)) {
+          // Creating element "a1"
+          OMElement elmA1 = fac.createOMElement("a1", "http://www.dees.ufmg.br", null);
+          elmA1.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.A1))));
+          elmMaterial.addChild(elmA1);
+        }
+
+        if (material.getMaterialValues().containsKey(MicroplaneMaterial.P1)) {
+          // Creating element "p1"
+          OMElement elmP1 = fac.createOMElement("p1", "http://www.dees.ufmg.br", null);
+          elmP1.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.P1))));
+          elmMaterial.addChild(elmP1);
+        }
+
+        if (material.getMaterialValues().containsKey(MicroplaneMaterial.A)) {
+          // Creating element "a"
+          OMElement elmA = fac.createOMElement("a", "http://www.dees.ufmg.br", null);
+          elmA.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.A))));
+          elmMaterial.addChild(elmA);
+        }
+
+        if (material.getMaterialValues().containsKey(MicroplaneMaterial.B)) {
+          // Creating element "b"
+          OMElement elmB = fac.createOMElement("b", "http://www.dees.ufmg.br", null);
+          elmB.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.B))));
+          elmMaterial.addChild(elmB);
+        }
+
+        if (material.getMaterialValues().containsKey(MicroplaneMaterial.P)) {
+          // Creating element "p"
+          OMElement elmP = fac.createOMElement("p", "http://www.dees.ufmg.br", null);
+          elmP.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.P))));
+          elmMaterial.addChild(elmP);
+        }
+
+        if (material.getMaterialValues().containsKey(MicroplaneMaterial.Q)) {
+          // Creating element "q"
+          OMElement elmQ = fac.createOMElement("q", "http://www.dees.ufmg.br", null);
+          elmQ.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.Q))));
+          elmMaterial.addChild(elmQ);
+        }
+
+        if (material.getMaterialValues().containsKey(MicroplaneMaterial.A2)) {
+          // Creating element "a2"
+          OMElement elmA2 = fac.createOMElement("a2", "http://www.dees.ufmg.br", null);
+          elmA2.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.A2))));
+          elmMaterial.addChild(elmA2);
+        }
+
+        if (material.getMaterialValues().containsKey(MicroplaneMaterial.P2)) {
+          // Creating element "p2"
+          OMElement elmP2 = fac.createOMElement("p2", "http://www.dees.ufmg.br", null);
+          elmP2.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.P2))));
+          elmMaterial.addChild(elmP2);
+        }
+
+        if (material.getMaterialValues().containsKey(MicroplaneMaterial.A3)) {
+          // Creating element "a3"
+          OMElement elmA3 = fac.createOMElement("a3", "http://www.dees.ufmg.br", null);
+          elmA3.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.A3))));
+          elmMaterial.addChild(elmA3);
+        }
+
+        if (material.getMaterialValues().containsKey(MicroplaneMaterial.P3)) {
+          // Creating element "p3"
+          OMElement elmP3 = fac.createOMElement("p3", "http://www.dees.ufmg.br", null);
+          elmP3.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.P3))));
+          elmMaterial.addChild(elmP3);
+        }
+
+        if (material.getMaterialValues().containsKey(MicroplaneMaterial.ETAO)) {
+          // Creating element "etaO"
+          OMElement elmEtaO = fac.createOMElement("etaO", "http://www.dees.ufmg.br", null);
+          elmEtaO.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.ETAO))));
+          elmMaterial.addChild(elmEtaO);
+        }
+
+        if (material.getMaterialValues().containsKey(MicroplaneMaterial.KA)) {
+          // Creating element "ka"
+          OMElement elmka = fac.createOMElement("ka", "http://www.dees.ufmg.br", null);
+          elmka.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.KA))));
+          elmMaterial.addChild(elmka);
+        }
+
+        if (material.getMaterialValues().containsKey(MicroplaneMaterial.A30)) {
+          // Creating element "a3O"
+          OMElement elma3O = fac.createOMElement("a30", "http://www.dees.ufmg.br", null);
+          elma3O.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.A30))));
+          elmMaterial.addChild(elma3O);
+        }
+
+        if (material.getMaterialValues().containsKey(MicroplaneMaterial.ALFA)) {
+          // Creating element "alfa"
+          OMElement elmalfa = fac.createOMElement("Alfa", "http://www.dees.ufmg.br", null);
+          elmalfa.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.ALFA))));
+          elmMaterial.addChild(elmalfa);
+        }
+
+        if (material.getMaterialValues().containsKey(MicroplaneMaterial.BETA)) {
+          // Creating element "beta"
+          OMElement elmbeta = fac.createOMElement("Beta", "http://www.dees.ufmg.br", null);
+          elmbeta.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.BETA))));
+          elmMaterial.addChild(elmbeta);
+        }
+
+        if (material.getMaterialValues().containsKey(MicroplaneMaterial.KO)) {
+          // Creating element "k0"
+          OMElement elmk0 = fac.createOMElement("K0", "http://www.dees.ufmg.br", null);
+          elmk0.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.KO))));
+          elmMaterial.addChild(elmk0);
+        }
+
+        if (material.getMaterialValues().containsKey(MicroplaneMaterial.RATIO)) {
+          // Creating element "ratio"
+          OMElement elmratio = fac.createOMElement("Ratio", "http://www.dees.ufmg.br", null);
+          elmratio.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.RATIO))));
+          elmMaterial.addChild(elmratio);
+        }
+
+        if (material.getMaterialValues().containsKey(MicromorphicMaterial.C)) {
+          // Creating element "C"
+          OMElement elmC = fac.createOMElement("C", "http://www.dees.ufmg.br", null);
+          elmC.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicromorphicMaterial.C))));
+          elmMaterial.addChild(elmC);
+        }
+
+        if (material.getMaterialValues().containsKey(MicromorphicMaterial.H)) {
+          // Creating element "H"
+          OMElement elmH = fac.createOMElement("H", "http://www.dees.ufmg.br", null);
+          elmH.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicromorphicMaterial.H))));
+          elmMaterial.addChild(elmH);
+        }
+
+        if (material.getMaterialValues().containsKey(MicromorphicMaterial.LENGTH_TENSION)) {
+          // Creating element "LengthTension"
+          OMElement elmLengthTension = fac.createOMElement("LengthTension", "http://www.dees.ufmg.br", null);
+          elmLengthTension.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicromorphicMaterial.LENGTH_TENSION))));
+          elmMaterial.addChild(elmLengthTension);
+        }
+        if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.ALFA_STRAIN)) {
+          // Creating element "AlfaStrainMic"
+          OMElement elmAlfaStrainMic = fac.createOMElement("AlfaStrainMic", "http://www.dees.ufmg.br", null);
+          elmAlfaStrainMic.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_STRAIN))));
+          elmMaterial.addChild(elmAlfaStrainMic);
+        }
+        if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.ALFA_CURVATURE)) {
+          // Creating element "AlfaCurvature"
+          OMElement elmAlfaCurvature = fac.createOMElement("AlfaCurvature", "http://www.dees.ufmg.br", null);
+          elmAlfaCurvature.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_CURVATURE))));
+          elmMaterial.addChild(elmAlfaCurvature);
+        }
+        if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION_GRAD)) {
+          // Creating element "AlfaMicroexpansionGrad"
+          OMElement elmAlfaMicroexpansionGrad = fac.createOMElement("AlfaMicroexpansionGrad", "http://www.dees.ufmg.br", null);
+          elmAlfaMicroexpansionGrad.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION_GRAD))));
+          elmMaterial.addChild(elmAlfaMicroexpansionGrad);
+        }
+        if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.BETA_STRAIN)) {
+          // Creating element "BetaStrainMic"
+          OMElement elmBetaStrainMic = fac.createOMElement("BetaStrainMic", "http://www.dees.ufmg.br", null);
+          elmBetaStrainMic.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.BETA_STRAIN))));
+          elmMaterial.addChild(elmBetaStrainMic);
+        }
+        if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.BETA_CURVATURE)) {
+          // Creating element "BetaCurvature"
+          OMElement elmBetaCurvature = fac.createOMElement("BetaCurvature", "http://www.dees.ufmg.br", null);
+          elmBetaCurvature.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.BETA_CURVATURE))));
+          elmMaterial.addChild(elmBetaCurvature);
+        }
+        if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.BETA_MICROEXPANSION_GRAD)) {
+          // Creating element "BetaMicroexpansionGrad"
+          OMElement elmBetaMicroexpansionGrad = fac.createOMElement("BetaMicroexpansionGrad", "http://www.dees.ufmg.br", null);
+          elmBetaMicroexpansionGrad.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.BETA_MICROEXPANSION_GRAD))));
+          elmMaterial.addChild(elmBetaMicroexpansionGrad);
+        }
+        if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.KO_STRAIN)) {
+          // Creating element "k0StrainMic"
+          OMElement elmk0StrainMic = fac.createOMElement("k0StrainMic", "http://www.dees.ufmg.br", null);
+          elmk0StrainMic.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.KO_STRAIN))));
+          elmMaterial.addChild(elmk0StrainMic);
+        }
+        if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.KO_CURVATURE)) {
+          // Creating element "k0Curvature"
+          OMElement elmk0Curvature = fac.createOMElement("k0Curvature", "http://www.dees.ufmg.br", null);
+          elmk0Curvature.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.KO_CURVATURE))));
+          elmMaterial.addChild(elmk0Curvature);
+        }
+        if (material.getMaterialValues().containsKey(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_GRAD)) {
+          // Creating element "k0MicroexpansionGrad"
+          OMElement elmk0MicroexpansionGrad = fac.createOMElement("k0MicroexpansionGrad", "http://www.dees.ufmg.br", null);
+          elmk0MicroexpansionGrad.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(StretchPolarMicroplaneDamage.KO_MICROEXPANSION_GRAD))));
+          elmMaterial.addChild(elmk0MicroexpansionGrad);
+        }
+        if (material.getMaterialValues().containsKey(PolarMicroplaneDamage.ALFA_STRAIN)) {
+          // Creating element "AlfaStrain"
+          OMElement elmAlfaStrain = fac.createOMElement("AlfaStrain", "http://www.dees.ufmg.br", null);
+          elmAlfaStrain.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(PolarMicroplaneDamage.ALFA_STRAIN))));
+          elmMaterial.addChild(elmAlfaStrain);
+        }
+        if (material.getMaterialValues().containsKey(PolarMicroplaneDamage.ALFA_CURVATURE)) {
+          // Creating element "AlfaCurvature"
+          OMElement elmAlfaCurvature = fac.createOMElement("AlfaCurvature", "http://www.dees.ufmg.br", null);
+          elmAlfaCurvature.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(PolarMicroplaneDamage.ALFA_CURVATURE))));
+          elmMaterial.addChild(elmAlfaCurvature);
+        }
+        if (material.getMaterialValues().containsKey(PolarMicroplaneDamage.BETA_STRAIN)) {
+          // Creating element "BetaStrain"
+          OMElement elmBetaStrain = fac.createOMElement("BetaStrain", "http://www.dees.ufmg.br", null);
+          elmBetaStrain.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(PolarMicroplaneDamage.BETA_STRAIN))));
+          elmMaterial.addChild(elmBetaStrain);
+        }
+        if (material.getMaterialValues().containsKey(PolarMicroplaneDamage.BETA_CURVATURE)) {
+          // Creating element "BetaCurvature"
+          OMElement elmBetaCurvature = fac.createOMElement("BetaCurvature", "http://www.dees.ufmg.br", null);
+          elmBetaCurvature.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(PolarMicroplaneDamage.BETA_CURVATURE))));
+          elmMaterial.addChild(elmBetaCurvature);
+        }
+        if (material.getMaterialValues().containsKey(PolarMicroplaneDamage.KO_STRAIN)) {
+          // Creating element "k0Strain"
+          OMElement elmk0Strain = fac.createOMElement("k0Strain", "http://www.dees.ufmg.br", null);
+          elmk0Strain.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(PolarMicroplaneDamage.KO_STRAIN))));
+          elmMaterial.addChild(elmk0Strain);
+        }
+        if (material.getMaterialValues().containsKey(PolarMicroplaneDamage.KO_CURVATURE)) {
+          // Creating element "k0Curvature"
+          OMElement elmk0Curvature = fac.createOMElement("k0Curvature", "http://www.dees.ufmg.br", null);
+          elmk0Curvature.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE))));
+          elmMaterial.addChild(elmk0Curvature);
+        }
+
+        if (material.getMaterialValues().containsKey(BidissipativeMaterial.A_T)) {
+          OMElement elmMatPar = fac.createOMElement("at", "http://www.dees.ufmg.br", null);
+          elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.A_T))));
+          elmMaterial.addChild(elmMatPar);
+        }
+        if (material.getMaterialValues().containsKey(BidissipativeMaterial.B_T)) {
+          OMElement elmMatPar = fac.createOMElement("bt", "http://www.dees.ufmg.br", null);
+          elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.B_T))));
+          elmMaterial.addChild(elmMatPar);
+        }
+        if (material.getMaterialValues().containsKey(BidissipativeMaterial.KA_T)) {
+          OMElement elmMatPar = fac.createOMElement("kat", "http://www.dees.ufmg.br", null);
+          elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.KA_T))));
+          elmMaterial.addChild(elmMatPar);
+        }
+        if (material.getMaterialValues().containsKey(BidissipativeMaterial.A_C)) {
+          OMElement elmMatPar = fac.createOMElement("ac", "http://www.dees.ufmg.br", null);
+          elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.A_C))));
+          elmMaterial.addChild(elmMatPar);
+        }
+        if (material.getMaterialValues().containsKey(BidissipativeMaterial.B_C)) {
+          OMElement elmMatPar = fac.createOMElement("bc", "http://www.dees.ufmg.br", null);
+          elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.B_C))));
+          elmMaterial.addChild(elmMatPar);
+        }
+        if (material.getMaterialValues().containsKey(BidissipativeMaterial.KA_C)) {
+          OMElement elmMatPar = fac.createOMElement("kac", "http://www.dees.ufmg.br", null);
+          elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.KA_C))));
+          elmMaterial.addChild(elmMatPar);
+        }
+        if (material.getMaterialValues().containsKey(BidissipativeMaterial.F_T_0)) {
+          OMElement elmMatPar = fac.createOMElement("ft0", "http://www.dees.ufmg.br", null);
+          elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.F_T_0))));
+          elmMaterial.addChild(elmMatPar);
+        }
+        if (material.getMaterialValues().containsKey(BidissipativeMaterial.F_C_0)) {
+          OMElement elmMatPar = fac.createOMElement("fc0", "http://www.dees.ufmg.br", null);
+          elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.F_C_0))));
+          elmMaterial.addChild(elmMatPar);
+        }
+        if (material.getMaterialValues().containsKey(BidissipativeMaterial.F_T_E)) {
+          OMElement elmMatPar = fac.createOMElement("fte", "http://www.dees.ufmg.br", null);
+          elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.F_T_E))));
+          elmMaterial.addChild(elmMatPar);
+        }
+        if (material.getMaterialValues().containsKey(BidissipativeMaterial.F_C_E)) {
+          OMElement elmMatPar = fac.createOMElement("fce", "http://www.dees.ufmg.br", null);
+          elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.F_C_E))));
+          elmMaterial.addChild(elmMatPar);
+        }
+        if (material.getMaterialValues().containsKey(BidissipativeMaterial.D_T_0)) {
+          OMElement elmMatPar = fac.createOMElement("Dt0", "http://www.dees.ufmg.br", null);
+          elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.D_T_0))));
+          elmMaterial.addChild(elmMatPar);
+        }
+        if (material.getMaterialValues().containsKey(BidissipativeMaterial.D_C_0)) {
+          OMElement elmMatPar = fac.createOMElement("Dc0", "http://www.dees.ufmg.br", null);
+          elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.D_C_0))));
+          elmMaterial.addChild(elmMatPar);
+        }
+        if (material.getMaterialValues().containsKey(BidissipativeMaterial.C_T)) {
+          OMElement elmMatPar = fac.createOMElement("ct", "http://www.dees.ufmg.br", null);
+          elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.C_T))));
+          elmMaterial.addChild(elmMatPar);
+        }
+        if (material.getMaterialValues().containsKey(BidissipativeMaterial.C_C)) {
+          OMElement elmMatPar = fac.createOMElement("cc", "http://www.dees.ufmg.br", null);
+          elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.C_C))));
+          elmMaterial.addChild(elmMatPar);
+        }
+        if (material.getMaterialValues().containsKey(BidissipativeMaterial.BTH_T)) {
+          OMElement elmMatPar = fac.createOMElement("btht", "http://www.dees.ufmg.br", null);
+          elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.BTH_T))));
+          elmMaterial.addChild(elmMatPar);
+        }
+        if (material.getMaterialValues().containsKey(BidissipativeMaterial.BTH_C)) {
+          OMElement elmMatPar = fac.createOMElement("bthc", "http://www.dees.ufmg.br", null);
+          elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.BTH_C))));
+          elmMaterial.addChild(elmMatPar);
+        }
+        if (material.getMaterialValues().containsKey(LemaitreMaterial.CONSTANT_R)) {
+          OMElement elmMatPar = fac.createOMElement("CONSTANT_R", "http://www.dees.ufmg.br", null);
+          elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(LemaitreMaterial.CONSTANT_R))));
+          elmMaterial.addChild(elmMatPar);
+        }
+        if (material.getMaterialValues().containsKey(LemaitreMaterial.CONSTANT_S)) {
+          OMElement elmMatPar = fac.createOMElement("CONSTANT_S", "http://www.dees.ufmg.br", null);
+          elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(LemaitreMaterial.CONSTANT_S))));
+          elmMaterial.addChild(elmMatPar);
+        }
+
+        if (material.getMaterialValues().containsKey(DeVreeMaterial.K_R)) {
+          OMElement elmMatPar = fac.createOMElement("Kr", "http://www.dees.ufmg.br", null);
+          elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(DeVreeMaterial.K_R))));
+          elmMaterial.addChild(elmMatPar);
+        }
+
+        if (material instanceof LeukartRammMaterial) {
+          OMElement elmTagDamLaw = fac.createOMElement("LeukartDamageLaw", "http://www.dees.ufmg.br", null);
+          elmTagDamLaw.addAttribute("class", "" + ((LeukartRammMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
+          elmMaterial.addChild(elmTagDamLaw);
+
+          InelasticLaw damLaw = ((LeukartRammMaterial) material).getDamageLaw();
+          fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
+        }
+
+        if (material instanceof LemaitreMaterial) {
+          OMElement elmHardLaw = fac.createOMElement("HardeningLaw", "http://www.dees.ufmg.br", null);
+          elmHardLaw.addAttribute("class", "" + ((LemaitreMaterial) material).getInelasticLaw().getClass().getSimpleName(), null);
+          elmMaterial.addChild(elmHardLaw);
+
+          InelasticLaw inelasticLaw = ((LemaitreMaterial) material).getInelasticLaw();
+          fillFileFromInelasticDamageLaw(elmHardLaw, material, inelasticLaw);
+        }
+
+        if (material instanceof VonMises) {
+          OMElement elmHardLaw = fac.createOMElement("HardeningLaw", "http://www.dees.ufmg.br", null);
+          elmHardLaw.addAttribute("class", "" + ((VonMises) material).getInelasticLaw().getClass().getSimpleName(), null);
+          elmMaterial.addChild(elmHardLaw);
+
+          InelasticLaw inelasticLaw = ((VonMises) material).getInelasticLaw();
+          fillFileFromInelasticDamageLaw(elmHardLaw, material, inelasticLaw);
+        }
+
+        if (material instanceof DruckerPrager) {
+          OMElement elmHardLaw = fac.createOMElement("HardeningLaw", "http://www.dees.ufmg.br", null);
+          elmHardLaw.addAttribute("class", "" + ((DruckerPrager) material).getInelasticLaw().getClass().getSimpleName(), null);
+          elmMaterial.addChild(elmHardLaw);
+
+          InelasticLaw inelasticLaw = ((DruckerPrager) material).getInelasticLaw();
+          fillFileFromInelasticDamageLaw(elmHardLaw, material, inelasticLaw);
+        }
+
+        if (material instanceof Ottosen) {
+          OMElement elmHardLaw = fac.createOMElement("HardeningLaw", "http://www.dees.ufmg.br", null);
+          elmHardLaw.addAttribute("class", "" + ((Ottosen) material).getInelasticLaw().getClass().getSimpleName(), null);
+          elmMaterial.addChild(elmHardLaw);
+
+          InelasticLaw inelasticLaw = ((Ottosen) material).getInelasticLaw();
+          fillFileFromInelasticDamageLaw(elmHardLaw, material, inelasticLaw);
+        }
+
+        if (material instanceof PolarVonMises) {
+          OMElement elmHardLaw = fac.createOMElement("HardeningLaw", "http://www.dees.ufmg.br", null);
+          elmHardLaw.addAttribute("class", "" + ((PolarVonMises) material).getInelasticLaw().getClass().getSimpleName(), null);
+          elmMaterial.addChild(elmHardLaw);
+
+          InelasticLaw inelasticLaw = ((PolarVonMises) material).getInelasticLaw();
+          fillFileFromInelasticDamageLaw(elmHardLaw, material, inelasticLaw);
+        }
+
+        if (material instanceof DeBorstMaterial) {
+          OMElement elmTagDamLaw = fac.createOMElement("DamageLaw", "http://www.dees.ufmg.br", null);
+          elmTagDamLaw.addAttribute("class", "" + ((DeBorstMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
+          elmMaterial.addChild(elmTagDamLaw);
+
+          InelasticLaw damLaw = ((DeBorstMaterial) material).getDamageLaw();
+          fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
+        }
+
+        if (material instanceof ThermoForceMaterial) {
+          OMElement elmTagDamLaw = fac.createOMElement("ThermoForceDamageLaw", "http://www.dees.ufmg.br", null);
+          elmTagDamLaw.addAttribute("class", "" + ((ThermoForceMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
+          elmMaterial.addChild(elmTagDamLaw);
+
+          InelasticLaw damLaw = ((ThermoForceMaterial) material).getDamageLaw();
+          fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
+        }
+
+        if (material instanceof IfiMaterial) {
+          OMElement elmTagDamLaw = fac.createOMElement("IFIDamageLaw", "http://www.dees.ufmg.br", null);
+          elmTagDamLaw.addAttribute("class", "" + ((IfiMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
+          elmMaterial.addChild(elmTagDamLaw);
+
+          InelasticLaw damLaw = ((IfiMaterial) material).getDamageLaw();
+          fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
+        }
+
+        if (material instanceof SimoJuMaterial) {
+          OMElement elmTagDamLaw = fac.createOMElement("SimoJuDamageLaw", "http://www.dees.ufmg.br", null);
+          elmTagDamLaw.addAttribute("class", "" + ((SimoJuMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
+          elmMaterial.addChild(elmTagDamLaw);
+
+          InelasticLaw damLaw = ((SimoJuMaterial) material).getDamageLaw();
+          fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
+        }
+
+        if (material instanceof JuMaterial) {
+          OMElement elmTagDamLaw = fac.createOMElement("JuDamageLaw", "http://www.dees.ufmg.br", null);
+          elmTagDamLaw.addAttribute("class", "" + ((JuMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
+          elmMaterial.addChild(elmTagDamLaw);
+
+          InelasticLaw damLaw = ((JuMaterial) material).getDamageLaw();
+          fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
+        }
+
+        if (material instanceof MazarsMaterial) {
+          OMElement elmTagDamLaw = fac.createOMElement("MazarsDamageLaw", "http://www.dees.ufmg.br", null);
+          elmTagDamLaw.addAttribute("class", "" + ((MazarsMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
+          elmMaterial.addChild(elmTagDamLaw);
+
+          InelasticLaw damLaw = ((MazarsMaterial) material).getDamageLaw();
+          fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
+        }
+
+        if (material instanceof MazarsLemaitreMaterial) {
+          OMElement elmTagDamLaw = fac.createOMElement("MazarsLemaitreDamageLaw", "http://www.dees.ufmg.br", null);
+          elmTagDamLaw.addAttribute("class", "" + ((MazarsLemaitreMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
+          elmMaterial.addChild(elmTagDamLaw);
+
+          InelasticLaw damLaw = ((MazarsLemaitreMaterial) material).getDamageLaw();
+          fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
+        }
+
+        if (material instanceof DeVreeMaterial) {
+          OMElement elmTagDamLaw = fac.createOMElement("DeVreeDamageLaw", "http://www.dees.ufmg.br", null);
+          elmTagDamLaw.addAttribute("class", "" + ((DeVreeMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
+          elmMaterial.addChild(elmTagDamLaw);
+
+          InelasticLaw damLaw = ((DeVreeMaterial) material).getDamageLaw();
+          fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
+        }
+
+        if (material instanceof LemaitreChabocheMaterial) {
+          OMElement elmTagDamLaw = fac.createOMElement("LemaitreChabocheDamageLaw", "http://www.dees.ufmg.br", null);
+          elmTagDamLaw.addAttribute("class", "" + ((LemaitreChabocheMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
+          elmMaterial.addChild(elmTagDamLaw);
+
+          InelasticLaw damLaw = ((LemaitreChabocheMaterial) material).getDamageLaw();
+          fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
+        }
+
+        if (material instanceof VolumetricMaterial || material instanceof VolumetricDeviatoricMaterial) {
+          // Tension
+          OMElement elmTensionDamLaw = fac.createOMElement("VolumetricTensionEvolution", "http://www.dees.ufmg.br", null);
+          elmTensionDamLaw.addAttribute("class", "" + ((VolumetricMaterial) material).getVolumetricTensionLaw().getClass().getSimpleName(), null);
+          elmMaterial.addChild(elmTensionDamLaw);
+          InelasticLaw tensionDamLaw = ((VolumetricMaterial) material).getVolumetricTensionLaw();
+          fillFileFromInelasticDamageLaw(elmTensionDamLaw, material, tensionDamLaw);
+
+          // Compression
+          OMElement elmCompressionDamLaw = fac.createOMElement("VolumetricCompressionEvolution", "http://www.dees.ufmg.br", null);
+          elmCompressionDamLaw.addAttribute("class", "" + ((VolumetricMaterial) material).getVolumetricCompressionLaw().getClass().getSimpleName(), null);
+          elmMaterial.addChild(elmCompressionDamLaw);
+          InelasticLaw compressionDamLaw = ((VolumetricMaterial) material).getVolumetricCompressionLaw();
+          fillFileFromInelasticDamageLaw(elmCompressionDamLaw, material, compressionDamLaw);
+
+          // Deviatoric
+          if (material instanceof VolumetricDeviatoricMaterial) {
+            OMElement elmDeviatoricDamLaw = fac.createOMElement("DeviatoricEvolution", "http://www.dees.ufmg.br", null);
+            elmDeviatoricDamLaw.addAttribute("class", "" + ((VolumetricDeviatoricMaterial) material).getDeviatoricLaw().getClass().getSimpleName(), null);
+            elmMaterial.addChild(elmDeviatoricDamLaw);
+            InelasticLaw deviatoricDamLaw = ((VolumetricDeviatoricMaterial) material).getDeviatoricLaw();
+            fillFileFromInelasticDamageLaw(elmDeviatoricDamLaw, material, deviatoricDamLaw);
+          }
+        }
+
+        if (material instanceof BondMaterial) {
+          OMElement elmTagBondLawX = fac.createOMElement("BondLawX", "http://www.dees.ufmg.br", null);
+          elmTagBondLawX.addAttribute("class", "" + ((BondMaterial) material).getLawX().getClass().getSimpleName(), null);
+          elmMaterial.addChild(elmTagBondLawX);
+          BondLaw bondLawX = ((BondMaterial) material).getLawX();
+          fillFileFromBondLaw(elmTagBondLawX, bondLawX);
+
+          OMElement elmTagBondLawY = fac.createOMElement("BondLawY", "http://www.dees.ufmg.br", null);
+          elmTagBondLawY.addAttribute("class", "" + ((BondMaterial) material).getLawY().getClass().getSimpleName(), null);
+          elmMaterial.addChild(elmTagBondLawY);
+          BondLaw bondLawY = ((BondMaterial) material).getLawY();
+          fillFileFromBondLaw(elmTagBondLawY, bondLawY);
+
+          OMElement elmTagBondLawZ = fac.createOMElement("BondLawZ", "http://www.dees.ufmg.br", null);
+          elmTagBondLawZ.addAttribute("class", "" + ((BondMaterial) material).getLawZ().getClass().getSimpleName(), null);
+          elmMaterial.addChild(elmTagBondLawZ);
+
+          BondLaw bondLawZ = ((BondMaterial) material).getLawZ();
+          fillFileFromBondLaw(elmTagBondLawZ, bondLawZ);
+
+        }
+
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.E2)) {
+          // Creating element "E2"
+          OMElement elmE2 = fac.createOMElement("E2", "http://www.dees.ufmg.br", null);
+          elmE2.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.E2))));
+          elmMaterial.addChild(elmE2);
+        }
+
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.D_0_II)) {
+          // Creating element "D_0_II"
+          OMElement elmD0Ii = fac.createOMElement("D_0_II", "http://www.dees.ufmg.br", null);
+          elmD0Ii.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.D_0_II))));
+          elmMaterial.addChild(elmD0Ii);
+        }
+
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.T_U)) {
+          // Creating element "tu"
+          OMElement elmTu = fac.createOMElement("tu", "http://www.dees.ufmg.br", null);
+          elmTu.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.T_U))));
+          elmMaterial.addChild(elmTu);
+        }
+
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.GF_S)) {
+          // Creating element "Gf_s"
+          OMElement elmGfs = fac.createOMElement("Gf_s", "http://www.dees.ufmg.br", null);
+          elmGfs.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.GF_S))));
+          elmMaterial.addChild(elmGfs);
+        }
+
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.ALPHA)) {
+          // Creating element "alpha"
+          OMElement elmAlpha = fac.createOMElement("alpha", "http://www.dees.ufmg.br", null);
+          elmAlpha.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.ALPHA))));
+          elmMaterial.addChild(elmAlpha);
+        }
+
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.SP1)) {
+          // Creating element "sp1"
+          OMElement elmSP1 = fac.createOMElement("sp1", "http://www.dees.ufmg.br", null);
+          elmSP1.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.SP1))));
+          elmMaterial.addChild(elmSP1);
+        }
+
+        if (material.getMaterialValues().containsKey(Concrete.F_T_R1)) {
+          // Creating element "Ftr1"
+          OMElement elmFtr1 = fac.createOMElement("Ftr1", "http://www.dees.ufmg.br", null);
+          elmFtr1.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.F_T_R1))));
+          elmMaterial.addChild(elmFtr1);
+        }
+
+        if (material.getMaterialValues().containsKey(Concrete.F_T_R3)) {
+          // Creating element "Ftr3"
+          OMElement elmFtr3 = fac.createOMElement("Ftr3", "http://www.dees.ufmg.br", null);
+          elmFtr3.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.F_T_R3))));
+          elmMaterial.addChild(elmFtr3);
+        }
+
+        if (material.getMaterialValues().containsKey(Concrete.L_C_S)) {
+          // Creating element "lcs"
+          OMElement elmLCs = fac.createOMElement("lcs", "http://www.dees.ufmg.br", null);
+          elmLCs.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.L_C_S))));
+          elmMaterial.addChild(elmLCs);
+        }
+
+        if (material.getMaterialValues().containsKey(ConcreteCohesiveCrack.FRACTURE_ENERGY)) {
+          // Creating element "FractureEnergy"
+          OMElement elmFractureEnergy = fac.createOMElement("FractureEnergy", "http://www.dees.ufmg.br", null);
+          elmFractureEnergy.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY))));
+          elmMaterial.addChild(elmFractureEnergy);
+        }
+
+        if (material.getMaterialValues().containsKey(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS)) {
+          // Creating element "InitialCrackShearStiffness"
+          OMElement elmInitialCrackShearStiffness = fac.createOMElement("InitialCrackShearStiffness", "http://www.dees.ufmg.br", null);
+          elmInitialCrackShearStiffness.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS))));
+          elmMaterial.addChild(elmInitialCrackShearStiffness);
+        }
+      }
+    } catch (Exception e) {
+      System.out.println("Error fill file from Material!");
+    }
+  }
+  
+  /**
+   * @param elmTagILaw Tags for inelastic law.
+   * @param material material
+   * @param inelasticLaw inelastic law.
+   */
+  public void fillFileFromInelasticDamageLaw(OMElement elmTagILaw, Material material, InelasticLaw inelasticLaw) {
+    
+    //The axiom factory
+    OMFactory fac = Persistence.getFac();
+
+    OMElement elmIlv = fac.createOMElement("DamageLawVariables", "http://www.dees.ufmg.br", null);
+    if (inelasticLaw instanceof DamageLawExponential) {
+      OMElement elmMatPar = fac.createOMElement("ALPHA", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponential) inelasticLaw).getAlpha())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("BETHA", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponential) inelasticLaw).getBetha())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("KAPPA", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponential) inelasticLaw).getKappa())));
+      elmIlv.addChild(elmMatPar);
+    }
+    if (inelasticLaw instanceof DamageLawExponentialGeers) {
+      OMElement elmMatPar = fac.createOMElement("n", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponentialGeers) inelasticLaw).getN())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("n1", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponentialGeers) inelasticLaw).getN1())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("n2", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponentialGeers) inelasticLaw).getN2())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("k0", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponentialGeers) inelasticLaw).getK0())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("cg", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponentialGeers) inelasticLaw).getCg())));
+      elmIlv.addChild(elmMatPar);
+    }
+    if (inelasticLaw instanceof DamageLawContinuumPolynomial) {
+      OMElement elmMatPar = fac.createOMElement("TLim", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawContinuumPolynomial) inelasticLaw).getTLim())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("DLim", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawContinuumPolynomial) inelasticLaw).getDLim())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("Eeq", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawContinuumPolynomial) inelasticLaw).getEeq())));
+      elmIlv.addChild(elmMatPar);
+    }
+    if (inelasticLaw instanceof DamageLawPolynomial) {
+      OMElement elmMatPar = fac.createOMElement("ALPHA", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPolynomial) inelasticLaw).getAlpha())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("BETHA", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPolynomial) inelasticLaw).getBetha())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("KAPPA", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPolynomial) inelasticLaw).getKappa())));
+      elmIlv.addChild(elmMatPar);
+    }
+    if (inelasticLaw instanceof DamageLawLinearGeneral) {
+      OMElement elmMatPar = fac.createOMElement("Kdl0", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawLinearGeneral) inelasticLaw).getK0())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("KdlF", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawLinearGeneral) inelasticLaw).getKf())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("FL", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawLinearGeneral) inelasticLaw).getFl())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("H", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawLinearGeneral) inelasticLaw).getInelasticModulus())));
+      elmIlv.addChild(elmMatPar);
+    }
+    if (inelasticLaw instanceof DamageLawLinear) {
+      OMElement elmMatPar = fac.createOMElement("Kdl0", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawLinear) inelasticLaw).getK0())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("KdlF", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawLinear) inelasticLaw).getKf())));
+      elmIlv.addChild(elmMatPar);
+    }
+    if (inelasticLaw instanceof DamageLawBiLinear) {
+      OMElement elmMatPar = fac.createOMElement("Kdbl0", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawBiLinear) inelasticLaw).getK0())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("KdblCR", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawBiLinear) inelasticLaw).getKcr())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("KdblU", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawBiLinear) inelasticLaw).getKu())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("Fdbl0", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawBiLinear) inelasticLaw).getF0())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("FdblCR", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawBiLinear) inelasticLaw).getFcr())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("FdblU", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawBiLinear) inelasticLaw).getFu())));
+      elmIlv.addChild(elmMatPar);
+    }
+    if (inelasticLaw instanceof DamageLawPotential) {
+      OMElement elmMatPar = fac.createOMElement("a", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPotential) inelasticLaw).getA())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("b", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPotential) inelasticLaw).getB())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("k0", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPotential) inelasticLaw).getK0())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("kf", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPotential) inelasticLaw).getKf())));
+      elmIlv.addChild(elmMatPar);
+    }
+    if (inelasticLaw instanceof DamageLawPotentialSimplified) {
+      OMElement elmMatPar = fac.createOMElement("a", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPotentialSimplified) inelasticLaw).getA())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("k0", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPotentialSimplified) inelasticLaw).getK0())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("kf", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPotentialSimplified) inelasticLaw).getKf())));
+      elmIlv.addChild(elmMatPar);
+    }
+    if (inelasticLaw instanceof HardeningLawLinear) {
+      elmIlv = fac.createOMElement("HardeningVariables", "http://www.dees.ufmg.br", null);
+      OMElement elmMatPar = fac.createOMElement("Yielding", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ElastoPlasticMaterial.YIELDING))));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("HardeningModulus", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawLinear) inelasticLaw).getInelaticModulus())));
+      elmIlv.addChild(elmMatPar);
+    }
+
+    if (inelasticLaw instanceof HardeningLawExponential) {
+      elmIlv = fac.createOMElement("HardeningVariables", "http://www.dees.ufmg.br", null);
+      OMElement elmMatPar = fac.createOMElement("Yielding", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ElastoPlasticMaterial.YIELDING))));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("ALPHA", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawExponential) inelasticLaw).getAlpha())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("BETHA", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawExponential) inelasticLaw).getBetha())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("KAPPA", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawExponential) inelasticLaw).getKappa())));
+      elmIlv.addChild(elmMatPar);
+    }
+    if (inelasticLaw instanceof HardeningLawSouza) {
+      elmIlv = fac.createOMElement("HardeningVariables", "http://www.dees.ufmg.br", null);
+      OMElement elmMatPar = fac.createOMElement("Yielding", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawSouza) inelasticLaw).getFy())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("a", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawSouza) inelasticLaw).getA())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("b", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawSouza) inelasticLaw).getB())));
+      elmIlv.addChild(elmMatPar);
+    }
+    if (inelasticLaw instanceof HardeningLawPotential) {
+      elmIlv = fac.createOMElement("HardeningVariables", "http://www.dees.ufmg.br", null);
+      OMElement elmMatPar = fac.createOMElement("Yielding", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawPotential) inelasticLaw).getFy())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("a", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawPotential) inelasticLaw).getA())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("b", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawPotential) inelasticLaw).getB())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("k0", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawPotential) inelasticLaw).getK0())));
+      elmIlv.addChild(elmMatPar);
+
+      elmMatPar = fac.createOMElement("n", "http://www.dees.ufmg.br", null);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawPotential) inelasticLaw).getN())));
+      elmIlv.addChild(elmMatPar);
+    }
+
+    OMElement elmMatPar = fac.createOMElement("DamageThreshold", "http://www.dees.ufmg.br", null);
+    elmMatPar.addChild(fac.createOMText(String.valueOf(inelasticLaw.getDamageThreshold())));
+    elmIlv.addChild(elmMatPar);
+
+    elmTagILaw.addChild(elmIlv);
+  }
+
+  /**
+   * @param elmTagBondLaw omelement.
+   * @param bondLaw damage law
+   */
+  public void fillFileFromBondLaw(OMElement elmTagBondLaw, BondLaw bondLaw) {
+    
+    //The axiom factory
+    OMFactory fac = Persistence.getFac();
+    
+    OMElement elmBlv = fac.createOMElement("BondLawVariables", "http://www.dees.ufmg.br", null);
+    if (bondLaw instanceof EligehausenBondLaw) {
+      OMElement elmBondPar = fac.createOMElement("s1", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((EligehausenBondLaw) bondLaw).getS1())));
+      elmBlv.addChild(elmBondPar);
+
+      elmBondPar = fac.createOMElement("s2", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((EligehausenBondLaw) bondLaw).getS2())));
+      elmBlv.addChild(elmBondPar);
+
+      elmBondPar = fac.createOMElement("s3", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((EligehausenBondLaw) bondLaw).getS3())));
+      elmBlv.addChild(elmBondPar);
+
+      elmBondPar = fac.createOMElement("TauMax", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((EligehausenBondLaw) bondLaw).getTmax())));
+      elmBlv.addChild(elmBondPar);
+
+      elmBondPar = fac.createOMElement("TauF", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((EligehausenBondLaw) bondLaw).getTf())));
+      elmBlv.addChild(elmBondPar);
+
+      elmBondPar = fac.createOMElement("BOND_ALPHA", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((EligehausenBondLaw) bondLaw).getAlpha())));
+      elmBlv.addChild(elmBondPar);
+
+    }
+    if (bondLaw instanceof HawkinsBondLaw) {
+      OMElement elmBondPar = fac.createOMElement("s1", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((HawkinsBondLaw) bondLaw).getS1())));
+      elmBlv.addChild(elmBondPar);
+
+      elmBondPar = fac.createOMElement("s2", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((HawkinsBondLaw) bondLaw).getS2())));
+      elmBlv.addChild(elmBondPar);
+
+      elmBondPar = fac.createOMElement("s3", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((HawkinsBondLaw) bondLaw).getS3())));
+      elmBlv.addChild(elmBondPar);
+
+      elmBondPar = fac.createOMElement("TauMax", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((HawkinsBondLaw) bondLaw).getTmax())));
+      elmBlv.addChild(elmBondPar);
+
+      elmBondPar = fac.createOMElement("TauF", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((HawkinsBondLaw) bondLaw).getTf())));
+      elmBlv.addChild(elmBondPar);
+
+      elmBondPar = fac.createOMElement("BOND_ALPHA", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((HawkinsBondLaw) bondLaw).getT1())));
+      elmBlv.addChild(elmBondPar);
+
+    }
+    if (bondLaw instanceof LinearBondLaw) {
+      OMElement elmBondPar = fac.createOMElement("E", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((LinearBondLaw) bondLaw).getE())));
+      elmBlv.addChild(elmBondPar);
+    }
+    if (bondLaw instanceof DoerrBondLaw) {
+      OMElement elmBondPar = fac.createOMElement("BOND_ALPHA1", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((DoerrBondLaw) bondLaw).getAlpha1())));
+      elmBlv.addChild(elmBondPar);
+
+      elmBondPar = fac.createOMElement("BOND_ALPHA2", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((DoerrBondLaw) bondLaw).getAlpha2())));
+      elmBlv.addChild(elmBondPar);
+
+      elmBondPar = fac.createOMElement("BOND_ALPHA3", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((DoerrBondLaw) bondLaw).getAlpha3())));
+      elmBlv.addChild(elmBondPar);
+
+      elmBondPar = fac.createOMElement("BOND_ALPHA4", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((DoerrBondLaw) bondLaw).getAlpha4())));
+      elmBlv.addChild(elmBondPar);
+
+      elmBondPar = fac.createOMElement("fct", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((DoerrBondLaw) bondLaw).getFct())));
+      elmBlv.addChild(elmBondPar);
+
+      elmBondPar = fac.createOMElement("sf", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((DoerrBondLaw) bondLaw).getSf())));
+      elmBlv.addChild(elmBondPar);
+
+    }
+
+    if (bondLaw instanceof CohesiveLawXu) {
+
+      OMElement elmBondPar = fac.createOMElement("d", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawXu) bondLaw).getD())));
+      elmBlv.addChild(elmBondPar);
+
+      elmBondPar = fac.createOMElement("ft", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawXu) bondLaw).getFt())));
+      elmBlv.addChild(elmBondPar);
+
+      elmBondPar = fac.createOMElement("fck", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawXu) bondLaw).getFck())));
+      elmBlv.addChild(elmBondPar);
+
+      elmBondPar = fac.createOMElement("we", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawXu) bondLaw).getWe())));
+      elmBlv.addChild(elmBondPar);
+
+      elmBondPar = fac.createOMElement("wc", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawXu) bondLaw).getWc())));
+      elmBlv.addChild(elmBondPar);
+
+      elmBondPar = fac.createOMElement("gf", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawXu) bondLaw).getGf())));
+      elmBlv.addChild(elmBondPar);
+
+    }
+
+    if (bondLaw instanceof CohesiveLawHillerborgLs) {
+
+      OMElement elmBondPar = fac.createOMElement("ft", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgLs) bondLaw).getFt())));
+      elmBlv.addChild(elmBondPar);
+
+      elmBondPar = fac.createOMElement("we", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgLs) bondLaw).getWe())));
+      elmBlv.addChild(elmBondPar);
+
+      elmBondPar = fac.createOMElement("wc", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgLs) bondLaw).getWc())));
+      elmBlv.addChild(elmBondPar);
+    }
+
+    if (bondLaw instanceof CohesiveLawHillerborgEs) {
+
+      OMElement elmBondPar = fac.createOMElement("ft", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgEs) bondLaw).getFt())));
+      elmBlv.addChild(elmBondPar);
+
+      elmBondPar = fac.createOMElement("gf", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgEs) bondLaw).getGf())));
+      elmBlv.addChild(elmBondPar);
+
+      elmBondPar = fac.createOMElement("we", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgEs) bondLaw).getWe())));
+      elmBlv.addChild(elmBondPar);
+
+      elmBondPar = fac.createOMElement("wc", "http://www.dees.ufmg.br", null);
+      elmBondPar.addChild(fac.createOMText(String.valueOf(((CohesiveLawHillerborgEs) bondLaw).getWc())));
+      elmBlv.addChild(elmBondPar);
+    }
+
+    elmTagBondLaw.addChild(elmBlv);
+  }
+
+  /**
+   * Fill the XML file using the data from the degenerations list.
+   */
+  public void fillFileFromDegenerations() {
+    
+    try {
+      // Creating format
+      DecimalFormat fmt = new DecimalFormat();
+      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+      fsym.setDecimalSeparator('.');
+      fmt.setDecimalFormatSymbols(fsym);
+      
+      //Axiom factory
+      OMFactory fac = Persistence.getFac();
+
+      // All the objects which will be serializes are referenced here
+      MaterialPoint degenerationPoint;
+      Degeneration dg;
+
+      // ***DEGENERATIONS TREE***
+
+      // Creating element <DegenerationList>
+      OMElement elmDegenerationList = fac.createOMElement("DegenerationList", "http://www.dees.ufmg.br", null);
+      this.elmDiscreteModel.addChild(elmDegenerationList);
+
+      // Creating DOM elements "Degeneration"
+      ListIterator<Degeneration> dgns = this.discreteModel.getDegenerationsList().listIterator();
+      while (dgns.hasNext()) {
+        dg = dgns.next();
+        // Creating element "Degeneration"
+        OMElement elmDegeneration = fac.createOMElement("Degeneration", "http://www.dees.ufmg.br", null);
+        elmDegeneration.addAttribute("class", "" + dg.getClass().getSimpleName(), null);
+        elmDegeneration.addAttribute("label", "" + dg.getOriginalLabel(), null);
+        elmDegenerationList.addChild(elmDegeneration);
+
+        // Creating elements "DegenerationPoint"
+        ListIterator<MaterialPoint> pnts = dg.getMaterialPoints().listIterator();
+        int k = 1;
+        while (pnts.hasNext()) {
+          degenerationPoint = pnts.next();
+
+          if (dg instanceof UnifiedMicroplaneDegeneration) {
+            OMElement elmMpDegenerationPoint = fac.createOMElement("MicroplaneDegenerationPoint", "http://www.dees.ufmg.br", null);
+            // elmMPDegenerationPoint.addAttribute("numMicroplanes", "" + k,
+            // null);
+            // elmMPDegenerationPoint.addAttribute("symmetric", "" + k, null);
+            elmMpDegenerationPoint.addAttribute("label", "" + k, null);
+            elmDegeneration.addChild(elmMpDegenerationPoint);
+            // Creating element "MicroplaneMaterial"
+            OMElement elmMicroplaneMaterial = fac.createOMElement("MicroplaneMaterial", "http://www.dees.ufmg.br", null);
+            elmMicroplaneMaterial.addChild(fac.createOMText(degenerationPoint.getMaterial().getLabel()));
+            elmMpDegenerationPoint.addChild(elmMicroplaneMaterial);
+            // Creating element "MicroplaneContinuousPointModel"
+            OMElement elmMicroplaneContinuousPm = fac.createOMElement("MicroplaneContinuousPointModel", "http://www.dees.ufmg.br", null);
+            elmMicroplaneContinuousPm.addChild(fac.createOMText(degenerationPoint.getContinuousPointModel().getLabel()));
+            elmMpDegenerationPoint.addChild(elmMicroplaneContinuousPm);
+            // Creating element "MicroplaneConstitutiveModel"
+            OMElement elmMicroplaneContitutiveModel = fac.createOMElement("MicroplaneConstitutiveModel", "http://www.dees.ufmg.br", null);
+            elmMicroplaneContitutiveModel.addChild(fac.createOMText(degenerationPoint.getCm().getLabel()));
+            elmMpDegenerationPoint.addChild(elmMicroplaneContitutiveModel);
+            k++;
+          } else if (dg instanceof MicroplaneDegeneration) {
+            OMElement elmDegenerationPoint = fac.createOMElement("DegenerationPoint", "http://www.dees.ufmg.br", null);
+            elmDegenerationPoint.addAttribute("label", "" + k, null);
+            elmDegeneration.addChild(elmDegenerationPoint);
+            // Creating element "PointMaterial"
+            OMElement elmPointMaterial = fac.createOMElement("PointMaterial", "http://www.dees.ufmg.br", null);
+            elmPointMaterial.addChild(fac.createOMText(degenerationPoint.getMaterial().getLabel()));
+            elmDegenerationPoint.addChild(elmPointMaterial);
+            // Creating element "PointAnalysisModel"
+            OMElement elmPointAnalysisModel = fac.createOMElement("PointAnalysisModel", "http://www.dees.ufmg.br", null);
+            elmPointAnalysisModel.addChild(fac.createOMText(degenerationPoint.getContinuousPointModel().getLabel()));
+            elmDegenerationPoint.addChild(elmPointAnalysisModel);
+            // Creating element "PointConstitutiveModel"
+            OMElement elmPointConstitutiveModel = fac.createOMElement("PointConstitutiveModel", "http://www.dees.ufmg.br", null);
+            elmPointConstitutiveModel.addChild(fac.createOMText(degenerationPoint.getCm().getLabel()));
+            elmDegenerationPoint.addChild(elmPointConstitutiveModel);
+            k++;
+          } else if (dg instanceof CrossSection) {
+            OMElement elmDegenerationPoint = fac.createOMElement("DegenerationPoint", "http://www.dees.ufmg.br", null);
+            elmDegenerationPoint.addAttribute("SectionCoord",
+                "" + (String.valueOf(fmt.format(degenerationPoint.getPoint().getY()))) + " " + (String.valueOf(fmt.format(degenerationPoint.getPoint().getZ()))), null);
+            elmDegenerationPoint.addAttribute("label", "" + k, null);
+            elmDegeneration.addChild(elmDegenerationPoint);
+            // Creating element "PointMaterial"
+            OMElement elmPointMaterial = fac.createOMElement("PointMaterial", "http://www.dees.ufmg.br", null);
+            elmPointMaterial.addChild(fac.createOMText(degenerationPoint.getMaterial().getLabel()));
+            elmDegenerationPoint.addChild(elmPointMaterial);
+            // Creating element "PointAnalysisModel"
+            OMElement elmPointAnalysisModel = fac.createOMElement("PointAnalysisModel", "http://www.dees.ufmg.br", null);
+            elmPointAnalysisModel.addChild(fac.createOMText(degenerationPoint.getContinuousPointModel().getLabel()));
+            elmDegenerationPoint.addChild(elmPointAnalysisModel);
+            // Creating element "PointConstitutiveModel"
+            OMElement elmPointConstitutiveModel = fac.createOMElement("PointConstitutiveModel", "http://www.dees.ufmg.br", null);
+            elmPointConstitutiveModel.addChild(fac.createOMText(degenerationPoint.getCm().getLabel()));
+            elmDegenerationPoint.addChild(elmPointConstitutiveModel);
+            // Creating elements "Area"
+            OMElement elmPointArea = fac.createOMElement("Area", "http://www.dees.ufmg.br", null);
+            elmPointArea.addChild(fac.createOMText(String.valueOf(fmt.format(degenerationPoint.getVolume().getDy())) + " " + String.valueOf(fmt.format(degenerationPoint.getVolume().getDz()))));
+            elmDegenerationPoint.addChild(elmPointArea);
+            k++;
+          }
+        }
+//        if (dg instanceof CrossSection) {
+//
+//          HalfEdgeDataStructure dataStructure;
+//          if (crossSectionData != null) {
+//            dataStructure = crossSectionData.get(dg.getLabel());
+//          } else {
+//            dataStructure = null;
+//          }
+//
+//          // checks if the cross section was created with the editor
+//          if (dataStructure != null) {
+//
+//            OMElement elmDegenerationGeometry = fac.createOMElement("DegenerationGeometry", "http://www.dees.ufmg.br", null);
+//            elmDegeneration.addChild(elmDegenerationGeometry);
+//            elmDegenerationGeometry.addAttribute("label", "" + dg.getLabel(), null);
+//            // elmdegenerationsGeometryList.addChild(elmDegenerationGeometry);
+//
+//            // The point and its label
+//            IPoint3d p;
+//            String l;
+//
+//            OMElement elmVerticesList = fac.createOMElement("DGVerticesList", "http://www.dees.ufmg.br", null);
+//
+//            elmDegenerationGeometry.addChild(elmVerticesList);
+//
+//            // Creating DOM elements "IPoint3d"
+//            ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
+//            ArrayList<String> labelList = new ArrayList<String>();
+//
+//            for (int j = 0; j < dataStructure.getVerticesList().size(); j++) {
+//              pointList.add(dataStructure.getVerticesList().get(j).getCoords());
+//              labelList.add(dataStructure.getVerticesList().get(j).getId());
+//            }
+//
+//            // The vertices list
+//            ListIterator<IPoint3d> points = pointList.listIterator();
+//            ListIterator<String> labels = labelList.listIterator();
+//
+//            while (points.hasNext()) {
+//              p = points.next();
+//              l = labels.next();
+//              // Creating element "Degeneration"
+//              OMElement elmVertex = fac.createOMElement("DGVertex", "http://www.dees.ufmg.br", null);
+//              elmVertex.addAttribute("label", "" + l, null);
+//
+//              OMElement elmCoord = fac.createOMElement("Coord", "http://www.dees.ufmg.br", null);
+//              fmt.applyPattern("###0.000000000000");
+//              elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getX()))));
+//              elmCoord.addChild(fac.createOMText(" "));
+//              elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getY()))));
+//              elmCoord.addChild(fac.createOMText(" "));
+//              elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getZ()))));
+//              elmVertex.addChild(elmCoord);
+//
+//              elmVerticesList.addChild(elmVertex);
+//            }
+//
+//            // the face
+//            Face f;
+//            // The material points list
+//            ListIterator<Face> faces = dataStructure.getFacesList().listIterator();
+//            while (faces.hasNext()) {
+//              f = faces.next();
+//              // IPoint3d mp = (IPoint3d)f.getValue("point");
+//              OMElement elmMaterialPointGeometry = fac.createOMElement("MaterialPointGeometry", "http://www.dees.ufmg.br", null);
+//              elmMaterialPointGeometry.addAttribute("label", "" + f.getId(), null);
+//
+//              ArrayList<String> vLabel = new ArrayList<String>();
+//              // Composing the incidence list
+//              for (int j = 0; j < f.getLoopList().get(0).getHalfEdgeList().size(); j++) {
+//                String idS = f.getLoopList().get(0).getHalfEdgeList().get(j).getEdge().getVStart().getId();
+//                String idE = f.getLoopList().get(0).getHalfEdgeList().get(j).getEdge().getVEnd().getId();
+//                if (!vLabel.contains(idS)) {
+//                  vLabel.add(idS);
+//                }
+//                if (!vLabel.contains(idE)) {
+//                  vLabel.add(idE);
+//                }
+//              }
+//
+//              OMElement elmIncidence = fac.createOMElement("Incidence", "http://www.dees.ufmg.br", null);
+//              elmIncidence.addChild(fac.createOMText(vLabel.get(0)));
+//              elmIncidence.addChild(fac.createOMText(" "));
+//              elmIncidence.addChild(fac.createOMText(vLabel.get(1)));
+//              elmIncidence.addChild(fac.createOMText(" "));
+//              elmIncidence.addChild(fac.createOMText(vLabel.get(2)));
+//              elmIncidence.addChild(fac.createOMText(" "));
+//              elmIncidence.addChild(fac.createOMText(vLabel.get(3)));
+//
+//              elmMaterialPointGeometry.addChild(elmIncidence);
+//              elmDegenerationGeometry.addChild(elmMaterialPointGeometry);
+//            }
+//          }
+//        }
+
+        if (dg instanceof PrescribedDegeneration) {
+          // Creating elements "Area"
+          if (((PrescribedDegeneration) dg).getArea() != 0) {
+            OMElement elmArea = fac.createOMElement("Area", "http://www.dees.ufmg.br", null);
+            fmt.applyPattern("##0.0000000000");
+            elmArea.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getArea()))));
+            elmDegeneration.addChild(elmArea);
+          }
+          // Creating elements "Ix"
+          if (((PrescribedDegeneration) dg).getIx() != 0) {
+            OMElement elmIx = fac.createOMElement("Ix", "http://www.dees.ufmg.br", null);
+            fmt.applyPattern("0.00000E00");
+            elmIx.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getIx()))));
+            elmDegeneration.addChild(elmIx);
+          }
+          // Creating elements "Iy"
+          if (((PrescribedDegeneration) dg).getIy() != 0) {
+            OMElement elmIy = fac.createOMElement("Iy", "http://www.dees.ufmg.br", null);
+            fmt.applyPattern("0.00000E00");
+            elmIy.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getIy()))));
+            elmDegeneration.addChild(elmIy);
+          }
+          // Creating elements "Iz"
+          if (((PrescribedDegeneration) dg).getIz() != 0) {
+            OMElement elmIz = fac.createOMElement("Iz", "http://www.dees.ufmg.br", null);
+            fmt.applyPattern("0.00000E00");
+            elmIz.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getIz()))));
+            elmDegeneration.addChild(elmIz);
+          }
+          // Creating elements "Height"
+          if (((PrescribedDegeneration) dg).getHeight() != 0) {
+            OMElement elmHeight = fac.createOMElement("Height", "http://www.dees.ufmg.br", null);
+            fmt.applyPattern("##0.0000000");
+            elmHeight.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getHeight()))));
+            elmDegeneration.addChild(elmHeight);
+          }
+          // Creating elements "CSMaterial"
+          OMElement elmCsMaterial = fac.createOMElement("CSMaterial", "http://www.dees.ufmg.br", null);
+          elmCsMaterial.addChild(fac.createOMText(((PrescribedDegeneration) dg).getMaterial().getLabel()));
+          elmDegeneration.addChild(elmCsMaterial);
+          // Creating elements "Thickness"
+          if (((PrescribedDegeneration) dg).getHeight() != 0) {
+            OMElement elmThickness = fac.createOMElement("Thickness", "http://www.dees.ufmg.br", null);
+            fmt.applyPattern("##0.0000000");
+            elmThickness.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getThickness()))));
+            elmDegeneration.addChild(elmThickness);
+          }
+          // Creating elements "FormFactorY"
+          if (((PrescribedDegeneration) dg).getFormFactorY() != 0) {
+            OMElement elmFy = fac.createOMElement("FormFactorY", "http://www.dees.ufmg.br", null);
+            fmt.applyPattern("##0.000");
+            elmFy.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getFormFactorY()))));
+            elmDegeneration.addChild(elmFy);
+          }
+          // Creating elements "FormFactorZ"
+          if (((PrescribedDegeneration) dg).getFormFactorZ() != 0) {
+            OMElement elmFz = fac.createOMElement("FormFactorZ", "http://www.dees.ufmg.br", null);
+            fmt.applyPattern("##0.000");
+            elmFz.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getFormFactorZ()))));
+            elmDegeneration.addChild(elmFz);
+          }
+
+        } else if (dg instanceof MicroplaneDegenerationOzbolt) {
+
+          // Creating elements "numMaxMicroplanes"
+          if (((MicroplaneDegenerationOzbolt) dg).getNumMaxMicroplanes() != 0) {
+            OMElement elmNumMaxMicroplanes = fac.createOMElement("numMaxMicroplanes", "http://www.dees.ufmg.br", null);
+            elmNumMaxMicroplanes.addChild(fac.createOMText(String.valueOf(((MicroplaneDegenerationOzbolt) dg).getNumMaxMicroplanes())));
+            elmDegeneration.addChild(elmNumMaxMicroplanes);
+          }
+          // Creating elements "symmetric"
+          if (((MicroplaneDegenerationOzbolt) dg).getSymmetric()) {
+            OMElement elmSymmetric = fac.createOMElement("symmetric", "http://www.dees.ufmg.br", null);
+            elmSymmetric.addChild(fac.createOMText(String.valueOf(((MicroplaneDegenerationOzbolt) dg).getSymmetric())));
+            elmDegeneration.addChild(elmSymmetric);
+          }
+          // Creating elements "radius"
+          if (((MicroplaneDegenerationOzbolt) dg).getRadius() != 0) {
+            OMElement elmRadius = fac.createOMElement("radius", "http://www.dees.ufmg.br", null);
+            fmt.applyPattern("##0.000");
+            elmRadius.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegenerationOzbolt) dg).getRadius()))));
+            elmDegeneration.addChild(elmRadius);
+          }
+          // Creating elements "thickness"
+          if (((MicroplaneDegenerationOzbolt) dg).getThickness() != 0) {
+            OMElement elmThickness = fac.createOMElement("Thickness", "http://www.dees.ufmg.br", null);
+            fmt.applyPattern("##0.000");
+            elmThickness.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegenerationOzbolt) dg).getThickness()))));
+            elmDegeneration.addChild(elmThickness);
+          }
+          // Creating elements "MPmaterial"
+          OMElement elmMPmaterial = fac.createOMElement("MPmaterial", "http://www.dees.ufmg.br", null);
+          elmMPmaterial.addChild(fac.createOMText(((MicroplaneDegenerationOzbolt) dg).getMaterial().getLabel()));
+          elmDegeneration.addChild(elmMPmaterial);
+
+        } else if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
+
+          // Creating elements "numMaxMicroplanes"
+          if (((MicroplaneDegenerationLeukart) dg).getNumMaxMicroplanes() != 0) {
+            OMElement elmNumMaxMicroplanes = fac.createOMElement("numMaxMicroplanes", "http://www.dees.ufmg.br", null);
+            elmNumMaxMicroplanes.addChild(fac.createOMText(String.valueOf(((MicroplaneDegenerationLeukart) dg).getNumMaxMicroplanes())));
+            elmDegeneration.addChild(elmNumMaxMicroplanes);
+          }
+          // Creating elements "radius"
+          if (((MicroplaneDegenerationLeukart) dg).getRadius() != 0) {
+            OMElement elmRadius = fac.createOMElement("radius", "http://www.dees.ufmg.br", null);
+            fmt.applyPattern("##0.000");
+            elmRadius.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegenerationLeukart) dg).getRadius()))));
+            elmDegeneration.addChild(elmRadius);
+          }
+          // Creating elements "thickness"
+          if (((MicroplaneDegenerationLeukart) dg).getThickness() != 0) {
+            OMElement elmThickness = fac.createOMElement("Thickness", "http://www.dees.ufmg.br", null);
+            fmt.applyPattern("##0.000");
+            elmThickness.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegenerationLeukart) dg).getThickness()))));
+            elmDegeneration.addChild(elmThickness);
+          }
+          // Creating elements "MPmaterial"
+          OMElement elmMPmaterial = fac.createOMElement("MPmaterial", "http://www.dees.ufmg.br", null);
+          elmMPmaterial.addChild(fac.createOMText(((MicroplaneDegenerationLeukart) dg).getMaterial().getLabel()));
+          elmDegeneration.addChild(elmMPmaterial);
+
+        } else if (dg instanceof MicroplaneDegenerationMicrostretchVree || dg instanceof MicroplaneDegenerationMicrostretchSimo) {
+
+          // Creating elements "numMaxMicroplanes"
+          if (((MicroplaneDegenerationMicrostretch) dg).getNumMaxMicroplanes() != 0) {
+            OMElement elmNumMaxMicroplanes = fac.createOMElement("numMaxMicroplanes", "http://www.dees.ufmg.br", null);
+            elmNumMaxMicroplanes.addChild(fac.createOMText(String.valueOf(((MicroplaneDegenerationMicrostretch) dg).getNumMaxMicroplanes())));
+            elmDegeneration.addChild(elmNumMaxMicroplanes);
+          }
+          // Creating elements "radius"
+          if (((MicroplaneDegenerationMicrostretch) dg).getRadius() != 0) {
+            OMElement elmRadius = fac.createOMElement("radius", "http://www.dees.ufmg.br", null);
+            fmt.applyPattern("##0.000");
+            elmRadius.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegenerationMicrostretch) dg).getRadius()))));
+            elmDegeneration.addChild(elmRadius);
+          }
+          // Creating elements "thickness"
+          if (((MicroplaneDegenerationMicrostretch) dg).getThickness() != 0) {
+            OMElement elmThickness = fac.createOMElement("Thickness", "http://www.dees.ufmg.br", null);
+            fmt.applyPattern("##0.000");
+            elmThickness.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegenerationMicrostretch) dg).getThickness()))));
+            elmDegeneration.addChild(elmThickness);
+          }
+          // Creating elements "MPmaterial"
+          OMElement elmMPmaterial = fac.createOMElement("MPmaterial", "http://www.dees.ufmg.br", null);
+          elmMPmaterial.addChild(fac.createOMText(((MicroplaneDegenerationMicrostretch) dg).getMaterial().getLabel()));
+          elmDegeneration.addChild(elmMPmaterial);
+
+        } else if (dg instanceof MicroplaneDegenerationMicropolarVree || dg instanceof MicroplaneDegenerationMicropolarSimo) {
+
+          // Creating elements "numMaxMicroplanes"
+          if (((MicroplaneDegenerationMicropolar) dg).getNumMaxMicroplanes() != 0) {
+            OMElement elmNumMaxMicroplanes = fac.createOMElement("numMaxMicroplanes", "http://www.dees.ufmg.br", null);
+            elmNumMaxMicroplanes.addChild(fac.createOMText(String.valueOf(((MicroplaneDegenerationMicropolar) dg).getNumMaxMicroplanes())));
+            elmDegeneration.addChild(elmNumMaxMicroplanes);
+          }
+          // Creating elements "radius"
+          if (((MicroplaneDegenerationMicropolar) dg).getRadius() != 0) {
+            OMElement elmRadius = fac.createOMElement("radius", "http://www.dees.ufmg.br", null);
+            fmt.applyPattern("##0.000");
+            elmRadius.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegenerationMicropolar) dg).getRadius()))));
+            elmDegeneration.addChild(elmRadius);
+          }
+          // Creating elements "thickness"
+          if (((MicroplaneDegenerationMicropolar) dg).getThickness() != 0) {
+            OMElement elmThickness = fac.createOMElement("Thickness", "http://www.dees.ufmg.br", null);
+            fmt.applyPattern("##0.000");
+            elmThickness.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegenerationMicropolar) dg).getThickness()))));
+            elmDegeneration.addChild(elmThickness);
+          }
+          // Creating elements "MPmaterial"
+          OMElement elmMPmaterial = fac.createOMElement("MPmaterial", "http://www.dees.ufmg.br", null);
+          elmMPmaterial.addChild(fac.createOMText(((MicroplaneDegenerationMicropolar) dg).getMaterial().getLabel()));
+          elmDegeneration.addChild(elmMPmaterial);
+
+        } else {
+
+          // Creating elements "GeometricProperties"
+          OMElement elmSectionProps = fac.createOMElement("GeometricProperties", "http://www.dees.ufmg.br", null);
+          elmDegeneration.addChild(elmSectionProps);
+
+          GeometricProperties props = dg.getGeometricProperties();
+
+          // Creating elements "SectionArea"
+          if (props.getArea() != 0) {
+            OMElement elmSectionArea = fac.createOMElement("SectionArea", "http://www.dees.ufmg.br", null);
+            fmt.applyPattern("0.000E00");
+            elmSectionArea.addChild(fac.createOMText(String.valueOf(fmt.format(props.getArea()))));
+            elmSectionProps.addChild(elmSectionArea);
+          }
+          // Creating elements "InertiaX"
+          if (props.getInertiaX() != 0) {
+            OMElement elmSectionInertiaX = fac.createOMElement("InertiaX", "http://www.dees.ufmg.br", null);
+            fmt.applyPattern("0.000E00");
+            elmSectionInertiaX.addChild(fac.createOMText(String.valueOf(fmt.format(props.getInertiaX()))));
+            elmSectionProps.addChild(elmSectionInertiaX);
+          }
+          // Creating elements "InertiaY"
+          if (props.getInertiaY() != 0) {
+            OMElement elmSectionInertiaY = fac.createOMElement("InertiaY", "http://www.dees.ufmg.br", null);
+            fmt.applyPattern("0.000E00");
+            elmSectionInertiaY.addChild(fac.createOMText(String.valueOf(fmt.format(props.getInertiaY()))));
+            elmSectionProps.addChild(elmSectionInertiaY);
+          }
+          // Creating elements "InertiaZ"
+          if (props.getInertiaZ() != 0) {
+            OMElement elmSectionInertiaZ = fac.createOMElement("InertiaZ", "http://www.dees.ufmg.br", null);
+            fmt.applyPattern("0.000E00");
+            elmSectionInertiaZ.addChild(fac.createOMText(String.valueOf(fmt.format(props.getInertiaZ()))));
+            elmSectionProps.addChild(elmSectionInertiaZ);
+          }
+          // Creating elements "SectionThickness"
+          if (props.getThickness() != 0) {
+            OMElement elmThickness = fac.createOMElement("SectionThickness", "http://www.dees.ufmg.br", null);
+            fmt.applyPattern("0.000E00");
+            elmThickness.addChild(fac.createOMText(String.valueOf(fmt.format(props.getThickness()))));
+            elmSectionProps.addChild(elmThickness);
+          }
+        }
+      } // End of creating elements <Degeneration>
+
+    } catch (Exception e) {
+      System.out.println("Error fill file from Degeneration");
+    }
+  }
+
+  /**
+   * Fill the XML file using the data from the nodes list.
+   */
+  public void fillFileFromNodesInputData() {
+
+    try {
+      // Creating formator
+      DecimalFormat fmt = new DecimalFormat();
+      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+      fsym.setDecimalSeparator('.');
+      fmt.setDecimalFormatSymbols(fsym);
+
       // All the objects which will be serializes are referenced here
       Node node;
       OMFactory fac = Persistence.getFac();
@@ -886,13 +2818,13 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
       } // End of creating element "Node"
 
-//      docOutput = root;
+      //      docOutput = root;
 
     } catch (Exception e) {
       System.out.println("Error fill file from nodes input data!");
     }
   }
-  
+
   /**
    * Fill the list of integration domains.
    */
@@ -903,26 +2835,26 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       DecimalFormatSymbols fsym = new DecimalFormatSymbols();
       fsym.setDecimalSeparator('.');
       fmt.setDecimalFormatSymbols(fsym);
-      
+
       // All the objects which will be serializes are referenced here
       Node node;
       OMFactory fac = Persistence.getFac();
-      
+
       //Creating the child <IntegrationDomainsList>
       OMElement elmIntegrationDomList = fac.createOMElement("IntegrationDomainsList", "http://www.dees.ufmg.br", null);
       this.elmDiscreteModel.addChild(elmIntegrationDomList);
-      
+
       //Create each <IntegrationDomain>
       ListIterator<IntegrationDomain> intDoms = this.discreteModel.getIntegrationDomains().listIterator();
       IntegrationDomain intDom;
       while (intDoms.hasNext()) {
         intDom = intDoms.next();
-        
+
         //Create the <IntegrationDomain>
         OMElement elmIntDom = fac.createOMElement("IntegrationDomain", "http://www.dees.ufmg.br", null);
         elmIntDom.addAttribute("label", intDom.getLabel(), null);
         elmIntegrationDomList.addChild(elmIntDom);
-        
+
         //Set the integration order
         OMElement elmIntOrd = fac.createOMElement("IntegrationOrder", "http://www.dees.ufmg.br", null);
         for (int i = 0; i < intDom.getIntegrationOrder().length; i++) {
@@ -930,11 +2862,11 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           elmIntOrd.addChild(fac.createOMText(" "));
         }
         elmIntDom.addChild(elmIntOrd);
-        
+
         //Set the values
         if (!intDom.getValues().isEmpty()) {
           OMElement elmValues = fac.createOMElement("Values", "http://www.dees.ufmg.br", null);
-          
+
           //If it exists, set the smoothing area
           if (intDom.getValues().containsKey(IntegrationDomain.SMOOTHING_AREA)) {
             OMElement elmSmoothingArea = fac.createOMElement("SmoothingArea", "http://www.dees.ufmg.br", null);
@@ -942,10 +2874,10 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             elmSmoothingArea.addChild(fac.createOMText(String.valueOf(fmt.format(intDom.getValues().get(IntegrationDomain.SMOOTHING_AREA)))));
             elmValues.addChild(elmSmoothingArea);
           }
-          
+
           elmIntDom.addChild(elmValues);
         }
-        
+
         //Set the <IntegrationCellsList>
         OMElement elmIntCellsList = fac.createOMElement("IntegrationCellsList", "http://www.dees.ufmg.br", null);
         elmIntDom.addChild(elmIntCellsList);
@@ -957,22 +2889,22 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           //Create each <IntegrationCell>
           OMElement elmIntCell = fac.createOMElement("IntegrationCell", "http://www.dees.ufmg.br", null);
           elmIntCellsList.addChild(elmIntCell);
-          
+
           //Set the <AnalysisModel>
           OMElement elmAnMod = fac.createOMElement("AnalysisModel", "http://www.dees.ufmg.br", null);
           elmAnMod.addChild(fac.createOMText(intCell.getAnalysisModel().getClass().getSimpleName()));
           elmIntCell.addChild(elmAnMod);
-          
+
           //Set the <ConstitutiveModel>
           OMElement elmConstMod = fac.createOMElement("ConstitutiveModel", "http://www.dees.ufmg.br", null);
           elmConstMod.addChild(fac.createOMText(intCell.getConstitutiveModel().getClass().getSimpleName()));
           elmIntCell.addChild(elmConstMod);
-          
+
           //Set the <Degeneration>
           OMElement elmDeg = fac.createOMElement("Degeneration", "http://www.dees.ufmg.br", null);
           elmDeg.addChild(fac.createOMText(intCell.getDegenerations().get(0).getOriginalLabel()));
           elmIntCell.addChild(elmDeg);
-          
+
           //Set the <Incidence>
           OMElement elmIncidence = fac.createOMElement("Incidence", "http://www.dees.ufmg.br", null);
           elmIntCell.addChild(elmIncidence);
@@ -997,7 +2929,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       System.out.println("Error fill file from integration domains input data!");
     }
   }
-  
+
   /**
    * Return the discrete model.
    * @return the discrete model
@@ -1049,9 +2981,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   @Override
   public void update(Observable o, Object arg) {
     // TODO Auto-generated method stub
-    
+
   }
-  
+
   /**
    * Initialize this persistence.
    */
@@ -1066,9 +2998,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     Persistence.getRoot().declareNamespace("http://www.w3.org/2001/XMLSchema-instance", "xsi");
     Persistence.getRoot().addAttribute("xsi:schemaLocation", "http://www.dees.ufmg.br insane.xsd", null);
   }
-  
-  
-  
-  
+
+
+
+
 
 }
