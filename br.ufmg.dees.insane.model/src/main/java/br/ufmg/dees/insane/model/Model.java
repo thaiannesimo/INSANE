@@ -790,6 +790,14 @@ public abstract class Model extends Observable {
     }
     return null;
   }
+  
+  /**
+   * Add the informed degenerations to the list.
+   * @param dgs a list of degenerations
+   */
+  public void addDegenerations(ArrayList<Degeneration> dgs) {
+    this.degenerations.addAll(dgs);
+  }
 
   /**
    * Returns the material list of this Model.
@@ -813,6 +821,13 @@ public abstract class Model extends Observable {
       }
     }
     return null;
+  }
+  
+  /**
+   * The the informed materials to the list.
+   */
+  public void addMaterials(ArrayList<Material> materials) {
+    this.materials.addAll(materials);
   }
 
   /**
