@@ -36,6 +36,8 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
@@ -628,7 +630,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     
     //Fill the <GeometricModel>
     this.setHeds(this.discreteModel.getDomainTopology());
-//    this.fillFileFromGeometricModel();
+    this.fillFileFromGeometricModel();
     
     //Fill the <DiscreteModel>
     this.fillFileFromDiscreteModelInputData();
@@ -661,6 +663,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     
     //Fill the <NodesList>
     this.fillFileFromNodesInputData();
+    
+    //Fill the <IntegrationDomainsList>
+    this.fillFileFromIntegrationDomainsInputData();
     
     //Setting the output
     Persistence.setDocOutput(Persistence.getRoot());
@@ -885,6 +890,111 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
     } catch (Exception e) {
       System.out.println("Error fill file from nodes input data!");
+    }
+  }
+  
+  /**
+   * Fill the list of integration domains.
+   */
+  public void fillFileFromIntegrationDomainsInputData() {
+    try {
+      // Creating formator
+      DecimalFormat fmt = new DecimalFormat();
+      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+      fsym.setDecimalSeparator('.');
+      fmt.setDecimalFormatSymbols(fsym);
+      
+      // All the objects which will be serializes are referenced here
+      Node node;
+      OMFactory fac = Persistence.getFac();
+      
+      //Creating the child <IntegrationDomainsList>
+      OMElement elmIntegrationDomList = fac.createOMElement("IntegrationDomainsList", "http://www.dees.ufmg.br", null);
+      this.elmDiscreteModel.addChild(elmIntegrationDomList);
+      
+      //Create each <IntegrationDomain>
+      ListIterator<IntegrationDomain> intDoms = this.discreteModel.getIntegrationDomains().listIterator();
+      IntegrationDomain intDom;
+      while (intDoms.hasNext()) {
+        intDom = intDoms.next();
+        
+        //Create the <IntegrationDomain>
+        OMElement elmIntDom = fac.createOMElement("IntegrationDomain", "http://www.dees.ufmg.br", null);
+        elmIntDom.addAttribute("label", intDom.getLabel(), null);
+        elmIntegrationDomList.addChild(elmIntDom);
+        
+        //Set the integration order
+        OMElement elmIntOrd = fac.createOMElement("IntegrationOrder", "http://www.dees.ufmg.br", null);
+        for (int i = 0; i < intDom.getIntegrationOrder().length; i++) {
+          elmIntOrd.addChild(fac.createOMText(String.valueOf(intDom.getIntegrationOrder()[i])));
+          elmIntOrd.addChild(fac.createOMText(" "));
+        }
+        elmIntDom.addChild(elmIntOrd);
+        
+        //Set the values
+        if (!intDom.getValues().isEmpty()) {
+          OMElement elmValues = fac.createOMElement("Values", "http://www.dees.ufmg.br", null);
+          
+          //If it exists, set the smoothing area
+          if (intDom.getValues().containsKey(IntegrationDomain.SMOOTHING_AREA)) {
+            OMElement elmSmoothingArea = fac.createOMElement("SmoothingArea", "http://www.dees.ufmg.br", null);
+            fmt.applyPattern("###0.000000");
+            elmSmoothingArea.addChild(fac.createOMText(String.valueOf(fmt.format(intDom.getValues().get(IntegrationDomain.SMOOTHING_AREA)))));
+            elmValues.addChild(elmSmoothingArea);
+          }
+          
+          elmIntDom.addChild(elmValues);
+        }
+        
+        //Set the <IntegrationCellsList>
+        OMElement elmIntCellsList = fac.createOMElement("IntegrationCellsList", "http://www.dees.ufmg.br", null);
+        elmIntDom.addChild(elmIntCellsList);
+        //Loop over the integration cells of this integration domain
+        ListIterator<IntegrationCell> intCellsList = intDom.getIntegrationCells().listIterator();
+        IntegrationCell intCell;
+        while (intCellsList.hasNext()) {
+          intCell = intCellsList.next();
+          //Create each <IntegrationCell>
+          OMElement elmIntCell = fac.createOMElement("IntegrationCell", "http://www.dees.ufmg.br", null);
+          elmIntCellsList.addChild(elmIntCell);
+          
+          //Set the <AnalysisModel>
+          OMElement elmAnMod = fac.createOMElement("AnalysisModel", "http://www.dees.ufmg.br", null);
+          elmAnMod.addChild(fac.createOMText(intCell.getAnalysisModel().getClass().getSimpleName()));
+          elmIntCell.addChild(elmAnMod);
+          
+          //Set the <ConstitutiveModel>
+          OMElement elmConstMod = fac.createOMElement("ConstitutiveModel", "http://www.dees.ufmg.br", null);
+          elmConstMod.addChild(fac.createOMText(intCell.getConstitutiveModel().getClass().getSimpleName()));
+          elmIntCell.addChild(elmConstMod);
+          
+          //Set the <Degeneration>
+          OMElement elmDeg = fac.createOMElement("Degeneration", "http://www.dees.ufmg.br", null);
+          elmDeg.addChild(fac.createOMText(intCell.getDegenerations().get(0).getOriginalLabel()));
+          elmIntCell.addChild(elmDeg);
+          
+          //Set the <Incidence>
+          OMElement elmIncidence = fac.createOMElement("Incidence", "http://www.dees.ufmg.br", null);
+          elmIntCell.addChild(elmIncidence);
+          //Loop over the points defining the incidence
+          ListIterator<IPoint3d> incidencePoints = intCell.getIncidence().listIterator();
+          IPoint3d point;
+          while (incidencePoints.hasNext()) {
+            point = incidencePoints.next();
+            //Create each <Point>
+            OMElement elmPoint = fac.createOMElement("Point", "http://www.dees.ufmg.br", null);
+            elmIncidence.addChild(elmPoint);
+            fmt.applyPattern("###0.000000");
+            elmPoint.addChild(fac.createOMText(String.valueOf(fmt.format(point.getX()))));
+            elmPoint.addChild(fac.createOMText(" "));
+            elmPoint.addChild(fac.createOMText(String.valueOf(fmt.format(point.getY()))));
+            elmPoint.addChild(fac.createOMText(" "));
+            elmPoint.addChild(fac.createOMText(String.valueOf(fmt.format(point.getZ()))));    
+          }
+        } //End loop over integration cells
+      } //End loop over integration domains   
+    } catch (Exception e) {
+      System.out.println("Error fill file from integration domains input data!");
     }
   }
   
