@@ -27,17 +27,18 @@
 package br.ufmg.dees.insane.fundamentalsolution;
 
 import br.ufmg.dees.insane.util.complexvariables.IComplex;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.HashMap;
 
 /**
- * A abstract class containing the Orthotropic2D set of fundamental solutions which are shared for PlaneStrain and
- * PlaneStress analysis.
+ * A class containing the Orthotropic set of fundamental solutions for PlaneStress analysis.
  * @author Lucas Adolfo, Rodrigo Peixoto.
  * @since May 2011.
  */
-public abstract class Orthotropic2D extends FundamentalSolution {
+public class Orthotropic2D extends FundamentalSolution {
 
   private IComplex[] dMu = new IComplex[2];
  
@@ -108,14 +109,18 @@ public abstract class Orthotropic2D extends FundamentalSolution {
  
     }
   }
-    
+  
+  /**
+   * Evaluates matrix A of complex numbers.
+   * @param matValues A map containing the material properties values.
+   */
   private void getMatrixA(HashMap<String, Double> matValues) {
     
     double beta11 = 1.0 / matValues.get("ELASTICITY");
     double beta12 = -1.0 * matValues.get("POISSON12") / matValues.get("ELASTICITY");
     double beta22 = 1.0 / matValues.get("ELASTICITY22");
-    double a = dMu[0].getRealPart() * dMu[0].getRealPart() + dMu[0].getImaginaryPart() * dMu[0].getImaginaryPart();
-    double b = dMu[1].getRealPart() * dMu[1].getRealPart() + dMu[1].getImaginaryPart() * dMu[1].getImaginaryPart();
+    double a = dMu[0].getSquareAbsoluteValue();
+    double b = dMu[1].getSquareAbsoluteValue();
     
     IMatrix matB = new IMatrix(4,4);
     
@@ -139,30 +144,48 @@ public abstract class Orthotropic2D extends FundamentalSolution {
     matB.setElement(3, 2, dMu[1].getImaginaryPart());
     matB.setElement(3, 3, dMu[1].getRealPart());
     
+    IVector coef = new IVector(4);
+    
+    coef.setElement(0, 0.0);
+    coef.setElement(1, 0.0);
+    coef.setElement(2, 0.0);
+    coef.setElement(3, 1.0 / (4.0 * Math.PI));
+    
     IMatrix invB = matB.inverse();
     
-    IMatrix matCoef1 = new IMatrix(4,1);
-    
-    matCoef1.setElement(0, 0, 0.0);
-    matCoef1.setElement(1, 0, 0.0);
-    matCoef1.setElement(2, 0, 0.0);
-    matCoef1.setElement(3, 0, 1.0 / (4 * Math.PI));
-    
-    IMatrix matC1 = invB.mul2(matCoef1);
-    
-    IMatrix matCoef2 = new IMatrix(4,1);
-    
-    matCoef2.setElement(0, 0, 0.0);
-    matCoef2.setElement(1, 0, 0.0);
-    matCoef2.setElement(2, 0, -1.0 / (4 * Math.PI));
-    matCoef2.setElement(3, 0, 0.0);
-    
-    IMatrix matC2 = invB.mul2(matCoef2);
-   
+    IVector[] res = new IVector[2]; 
+       
+    res[0] = invB.mul(coef);
 
-   
+    coef.setElement(2, -1.0 / (4.0 * Math.PI));
+    coef.setElement(3, 0.0);
     
+    res[1] = invB.mul(coef);
+    
+    for (int i = 0; i < 2; i++) {
+      for (int j = 0; j < 2; j++) {
+        dA[i][j].setIComplex(new IComplex(res[i].getElement(2 * j), res[i].getElement(2 * j + 1)));
+      }
+    } 
   
+  }
+
+  @Override
+  public IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vnormal, HashMap<String, Double> matValues) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public IMatrix getKernelSize(int key) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public int getKernelSingularityOrder(int key) {
+    // TODO Auto-generated method stub
+    return 0;
   }
   
 

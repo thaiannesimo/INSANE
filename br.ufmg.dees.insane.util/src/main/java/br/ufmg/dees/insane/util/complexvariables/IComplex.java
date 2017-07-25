@@ -97,6 +97,23 @@ public class IComplex {
   public void setImaginaryPart(double im) {
     complex[1] = im;
   }
+  
+  /**
+   * Returns the absolute value of this complex number.
+   * @return A double.
+   */
+  public double getAbsoluteValue() {
+    return Math.sqrt(complex[0] * complex[0] + complex[1] * complex[1]);
+  }
+  
+  /**
+   * Returns the square of the absolute value of this complex number.
+   * @return A double.
+   */
+  public double getSquareAbsoluteValue() {
+    return complex[0] * complex[0] + complex[1] * complex[1];
+  }
+  
  
   /**
    * Returns the addition of this complex number with a given complex number.
