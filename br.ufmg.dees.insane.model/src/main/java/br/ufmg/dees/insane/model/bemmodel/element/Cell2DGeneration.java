@@ -187,7 +187,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
        
     ArrayList<BemElement> nodeBoundaryElements = model.getNodeBoundaryElements(node);
     
-    return createBoundaryElementsFromBoundaryElements(model, nodeBoundaryElements);
+    return createInternalElementsFromBoundaryElements(model, nodeBoundaryElements);
     
   }
 
@@ -202,7 +202,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
    * @param boundaryElements The boundary elements.
    * @return newInternalElements A list with the new cells.
    */
-  private ArrayList<BemElement> createBoundaryElementsFromBoundaryElements(BemModel model, ArrayList<BemElement> boundaryElements) {
+  private ArrayList<BemElement> createInternalElementsFromBoundaryElements(BemModel model, ArrayList<BemElement> boundaryElements) {
     
     ArrayList<BemElement> newInternalElements = new ArrayList<BemElement>();
     
