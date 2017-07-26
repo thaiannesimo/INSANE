@@ -319,6 +319,7 @@ import br.ufmg.dees.insane.util.geometry.IVolume;
 import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.PointLoad;
@@ -13493,7 +13494,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         if (((StaticEquilibriumPath) solution).getStep().getLabel() == cont) {
           fmt = new DecimalFormat();
           fmt.applyPattern("000");
-          this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
+//          this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
           cont += printSteps;
           
           //Writing the CSV file
@@ -13553,7 +13554,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           header += spv[i] + ",";
         }
         header += "D,";
-        header += "H";
+        header += "1/H";
       
         fileWriter.append(header);
         fileWriter.append(NEW_LINE_SEPARATOR);
@@ -13594,7 +13595,38 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           fileWriter.append(String.valueOf(coordsVec.getElement(1)));
           fileWriter.append(COMMA_DELIMITER);
           fileWriter.append(String.valueOf(coordsVec.getElement(2)));
+          fileWriter.append(COMMA_DELIMITER);
+          
+          //Writing the deformation components
+          
+          //Reading the deformation tensor
+          Tensor defTensor;
+          if (dg.getRepresentation().getConstitutiveVariables().containsKey("STRAIN_TENSOR")) {
+            defTensor = (Tensor) dg.getRepresentation().getConstitutiveVariables().get("STRAIN_TENSOR");
+          } else if (dg.getRepresentation().getConstitutiveVariables().containsKey("GENERALIZED_STRAIN_TENSOR")) {
+            defTensor = (Tensor) dg.getRepresentation().getConstitutiveVariables().get("GENERALIZED_STRAIN_TENSOR");
+          } else {
+            defTensor = null;
+            fileWriter.close();
+            throw new UnsupportedOperationException("Can't find a deformation tensor");
+          }
+          IVector defVector = dg.getRepresentation().getAnalysisModel().getActiveInternalVariablesVector(defTensor.getTensor());
+          
+          //Writing the components
+          for (int i = 0; i < defVector.getSize(); i++) {
+            fileWriter.append(String.valueOf(defVector.getElement(i)));
+            fileWriter.append(COMMA_DELIMITER);
+          }
+          
+          //Writing the damage variable and the hardening modulus
+          double damage = (double) dg.getRepresentation().getConstitutiveVariables().get("SDAMAGE");
+          double h = (double) dg.getRepresentation().getConstitutiveVariables().get("HARDENING_SOFTENING_POTENTIAL");
+          
+          fileWriter.append(String.valueOf(damage));
+          fileWriter.append(COMMA_DELIMITER);
+          fileWriter.append(String.valueOf(h));
           fileWriter.append(NEW_LINE_SEPARATOR);
+          
           
           fileWriter.flush(); 
         }       
