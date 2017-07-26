@@ -839,7 +839,26 @@ public class GFemElement extends ParametricElement {
    * @return The cartesian nodal displacements matrix.
    */
   public IMatrix getCartesianNodalDisplacementsMatrix() {
-    return this.elm.getCartesianNodalDisplacementsMatrix();
+    int col = this.getAnalysisModel().getDOFLabels().getSize();
+    int row = this.getNumberOfDegreesOfFreedom()/col;
+    IMatrix cN = new IMatrix(row, col);
+    ListIterator<ElementNode> nds = this.getIncidence().listIterator();
+    int position = 0;
+    while (nds.hasNext()) {
+      Node node = nds.next();
+      PointValues dofLabels = node.getNodeValues(Node.DOF_LABELS);
+      int nDOF = dofLabels.getSize();
+      int i = 0;
+      while (i < nDOF) {
+        for (int j = 0; j < cN.getNumCol(); j++) {       
+          cN.setElement((position), j, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+          i++;
+        }
+        position++;
+      }
+      
+    }
+    return (cN);
   }
 
   /**
