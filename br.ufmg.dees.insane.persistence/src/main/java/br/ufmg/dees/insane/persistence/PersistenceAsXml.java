@@ -356,6 +356,8 @@ import br.ufmg.dees.insane.util.xfem.Segment;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.io.OutputStream;
 import java.io.Serializable;
 import java.text.DecimalFormat;
@@ -446,6 +448,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    * Variable used to determine whether the data to be written in the XML document relate to the input data.
    */
   private boolean inputData = false;
+
+  /**
+   * The CSV file writer.
+   */
+  private FileWriter csvFileWriter;
+  
+  /**
+   * A csv file.
+   */
+  private File csvFile;
 
   /** Define the DiscontinuityType. */
   String DiscontinuityType = "";
@@ -13391,7 +13403,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       // preparing to write the file
       OutputStream os = new FileOutputStream(resultFile);
       XMLStreamWriter writer = factory.createXMLStreamWriter(os);
-      
+
       // write the xml headers
       doc.serialize(os);
       os.write("\n".getBytes());
@@ -13483,6 +13495,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           fmt.applyPattern("000");
           this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
           cont += printSteps;
+          
+          //Writing the CSV file
+          this.writeCsvFile(newdir0.getAbsolutePath() + File.separator + fileName);
+          
         }
       } else if (solution instanceof DynamicEquilibriumPath) {
         fmt = new DecimalFormat();
@@ -13499,10 +13515,103 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
         fileName += "-GlobalEnriched";
       }
+
+      
+
       this.setChanged();
       this.notifyObservers();
     } // end of else
+
+
+
   } // end of update
+
+  /**
+   * Write a csv file.
+   */
+  private void writeCsvFile(String path) {
+
+    final String NEW_LINE_SEPARATOR = "\n";
+    final String COMMA_DELIMITER = ",";
+    
+    FileWriter fileWriter;
+    
+    if (this.csvFile == null) {
+      //If it doesn't exist, create the file
+      this.csvFile = new File(path + File.separator + "data.csv");
+      
+      try {
+        //Initialize the file writer
+        fileWriter = new FileWriter(this.csvFile);
+      
+        //Write the header
+        String header = "";
+        header += "step,";
+        header += "x,y,z,";
+        String[] spv = this.model.getGlobalAnalysisModel().getInternalVariablesLabels();
+        for (int i = 0; i < spv.length; i++) {
+          header += spv[i] + ",";
+        }
+        header += "D,";
+        header += "H";
+      
+        fileWriter.append(header);
+        fileWriter.append(NEW_LINE_SEPARATOR);
+      
+        fileWriter.flush();
+        fileWriter.close();
+      
+      } catch (Exception e) {
+        // TODO: handle exception
+      }
+    }
+    
+    //Writing the model output data
+    
+    try {
+      
+      fileWriter = new FileWriter(this.csvFile, true);
+      
+      //Loop over the integration points
+      ListIterator<Element> elements = this.model.getElementsList().listIterator();
+      Element elm;
+      while (elements.hasNext()) {
+        elm = elements.next();
+        ListIterator<Degeneration> dgs = elm.getDegenerations().listIterator();
+        Degeneration dg;
+        while (dgs.hasNext()) {
+          dg = dgs.next();
+          
+          //Writing the step
+          fileWriter.append(String.valueOf(((StaticEquilibriumPath) this.solution).getStep().getLabel()));
+          fileWriter.append(COMMA_DELIMITER);
+          
+          //Writing the coordinates
+          IVector coordsVec = elm.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
+          
+          fileWriter.append(String.valueOf(coordsVec.getElement(0)));
+          fileWriter.append(COMMA_DELIMITER);
+          fileWriter.append(String.valueOf(coordsVec.getElement(1)));
+          fileWriter.append(COMMA_DELIMITER);
+          fileWriter.append(String.valueOf(coordsVec.getElement(2)));
+          fileWriter.append(NEW_LINE_SEPARATOR);
+          
+          fileWriter.flush(); 
+        }       
+      }
+      
+      fileWriter.close();
+      
+      
+      //The 
+    } catch (IOException e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
+
+
+
+  }
 
   /**
    * Reads the root element from a xml file.
@@ -13672,5 +13781,5 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   public void setId(String id) {
     this.id = id;
   }
-  
+
 }
