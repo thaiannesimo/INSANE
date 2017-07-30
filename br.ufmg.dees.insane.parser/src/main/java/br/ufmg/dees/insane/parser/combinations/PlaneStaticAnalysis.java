@@ -72,6 +72,8 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.Parametric;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
+import br.ufmg.dees.insane.model.femmodel.shape.L3;
+import br.ufmg.dees.insane.model.femmodel.shape.L4;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
@@ -1401,7 +1403,9 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       
       // Defining bars shape
       
-      Shape barsShape = new L2();
+      Shape barsShapeL2 = new L2();
+      Shape barsShapeL3 = new L3();
+      Shape barsShapeL4 = new L4();
       
       // Creating bar elements
       
@@ -1413,7 +1417,13 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         barElement.setLabel("Bar" + bar.getId());
         barElement.setAnalysisModel(barsAnalysisModel);
         barElement.setProblemDriver(super.getProblemDriver());
-        barElement.setShape(barsShape);
+        if (bar.getRightHalfEdge().getInternalVertices().size() == 0) {
+          barElement.setShape(barsShapeL2);          
+        } else if (bar.getRightHalfEdge().getInternalVertices().size() == 1) {
+          barElement.setShape(barsShapeL3);          
+        } else if (bar.getRightHalfEdge().getInternalVertices().size() == 2) {
+          barElement.setShape(barsShapeL4);         
+        }
         model.add(barElement.getShape());
         barElement.setConstitutiveModel(barsConstitutiveModel);
         
@@ -1432,6 +1442,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         
         barIncidence.clear();
         barIncidence.add(bar.getVStart());
+        barIncidence.addAll(bar.getRightHalfEdge().getInternalVertices());
         barIncidence.add(bar.getVEnd());
 
         ArrayList<ElementNode> list = new ArrayList<ElementNode>();

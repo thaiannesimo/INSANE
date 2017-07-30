@@ -31,7 +31,6 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Plane;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 
 /**
  * A class representing LinearElasticIsotropicBondSlip.
@@ -46,6 +45,30 @@ public class LinearElasticIsotropicBondSlip extends LinearElasticIsotropic {
   private BondLaw bondLawX;
   private BondLaw bondLawY;
   private BondLaw bondLawZ;
+  
+  /** The influence area of spring 1. */
+  public static final String SP1_INFLUENCE_AREA = "SP1_INFLUENCE_AREA";
+  
+  /** The angle of spring 1. */
+  public static final String SP1_ANGLE = "SP1_ANGLE"; 
+  
+  /** The influence area of spring 2. */
+  public static final String SP2_INFLUENCE_AREA = "SP2_INFLUENCE_AREA";
+  
+  /** The angle of spring 2. */
+  public static final String SP2_ANGLE = "SP2_ANGLE"; 
+  
+  /** The influence area of spring 3. */
+  public static final String SP3_INFLUENCE_AREA = "SP3_INFLUENCE_AREA";
+  
+  /** The angle of spring 3. */
+  public static final String SP3_ANGLE = "SP3_ANGLE"; 
+  
+  /** The influence area of spring 4. */
+  public static final String SP4_INFLUENCE_AREA = "SP4_INFLUENCE_AREA";
+  
+  /** The angle of spring 4. */
+  public static final String SP4_ANGLE = "SP4_ANGLE"; 
 
   /**
    * Constructs a Linear Elastic Isotropic Material with bond-slip and sets its label to
@@ -53,7 +76,7 @@ public class LinearElasticIsotropicBondSlip extends LinearElasticIsotropic {
    */
   public LinearElasticIsotropicBondSlip() {
     this.setLabel("LinearElasticIsotropicBondSlip");
-    this.setMaterialValues(new HashMap<String, Double>(1));
+    this.setMaterialValues(new HashMap<String, Double>(9));
   }
 
   /**
@@ -62,10 +85,18 @@ public class LinearElasticIsotropicBondSlip extends LinearElasticIsotropic {
    * 
    * @param elast elast
    */
-  public LinearElasticIsotropicBondSlip(double elast) {
+  public LinearElasticIsotropicBondSlip(double elast, double sp1Area, double sp1Angle, double sp2Area, double sp2Angle, double sp3Area, double sp3Angle, double sp4Area, double sp4Angle) {
     this.setLabel("LinearElasticIsotropicBondSlip");
-    this.setMaterialValues(new HashMap<String, Double>(1));
+    this.setMaterialValues(new HashMap<String, Double>(9));
     this.setMaterialValues(Material.ELASTICITY, elast);
+    this.setMaterialValues(LinearElasticIsotropicBondSlip.SP1_INFLUENCE_AREA, sp1Area);
+    this.setMaterialValues(LinearElasticIsotropicBondSlip.SP1_ANGLE, sp1Angle);
+    this.setMaterialValues(LinearElasticIsotropicBondSlip.SP2_INFLUENCE_AREA, sp2Area);
+    this.setMaterialValues(LinearElasticIsotropicBondSlip.SP2_ANGLE, sp2Angle);
+    this.setMaterialValues(LinearElasticIsotropicBondSlip.SP3_INFLUENCE_AREA, sp3Area);
+    this.setMaterialValues(LinearElasticIsotropicBondSlip.SP3_ANGLE, sp3Angle);
+    this.setMaterialValues(LinearElasticIsotropicBondSlip.SP4_INFLUENCE_AREA, sp4Area);
+    this.setMaterialValues(LinearElasticIsotropicBondSlip.SP4_ANGLE, sp4Angle);
   }
 
   @Override
