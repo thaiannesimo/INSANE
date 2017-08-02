@@ -214,5 +214,94 @@ public class IComplex {
     
   }
   
+  /**
+   * Returns a new complex number with the natural logarithm of this complex number
+   * @return ncn The natural logarithm of this complex number.
+   */
+  public IComplex log() {
+   
+    IComplex ncn = new IComplex();
+    
+    ncn.setRealPart(Math.log(Math.sqrt(complex[0] * complex[0] + complex[1] * complex[1])));
+    ncn.setImaginaryPart(Math.atan(complex[1] / complex[0]));
+    
+    return ncn;
+  
+  }
+  
+  /**
+   * Returns the natural logarithm of this complex number.
+   */
+  public void log2() {
+    
+    complex[0] = Math.log(Math.sqrt(complex[0] * complex[0] + complex[1] * complex[1]));
+    complex[1] = Math.atan(complex[1] / complex[0]);
+    
+  }
+  
+  /**
+   * Returns a new complex number with the subtraction of this complex number with a given complex number.
+   * @param cn The given complex number.
+   * @return ncn the new complex number
+   */
+  public IComplex sub(IComplex cn) {
+    
+    IComplex ncn = new IComplex();
+    
+    ncn.setRealPart(complex[0] - cn.getRealPart());
+    ncn.setImaginaryPart(complex[1] - cn.getImaginaryPart());
+
+    return ncn;
+    
+  }
+  
+  /**
+   * Subtract this complex number by another given complex number.
+   * @param cn The given complex number.
+   */
+  public void sub2(IComplex cn) {
+    
+    complex[0] = complex[0] - cn.getRealPart();
+    complex[1] = complex[1] - cn.getImaginaryPart();
+    
+  }
+  
+  /**
+   * Returns a new complex number with the multiplication of this complex number by another given complex number. 
+   * @param mul The given complex number.
+   * @return cn A IComplex.
+   */
+  public IComplex multByComplex(IComplex mul) {
+    
+    double a = complex[0];
+    double b = complex[1];
+    double c = mul.getRealPart();
+    double d = mul.getImaginaryPart();
+    
+    IComplex cn = new IComplex();
+    
+    cn.setRealPart(a * c - b * d);
+    cn.setImaginaryPart(a * d + c * b);
+    
+    return cn;
+    
+  }
+  
+  /**
+   * Multiplies this complex number by another given complex number. 
+   * @param mul The given complex number.
+   */
+  public void multByComplex2(IComplex mul) {
+    
+    double a = complex[0];
+    double b = complex[1];
+    double c = mul.getRealPart();
+    double d = mul.getImaginaryPart();
+    
+    complex[0] = a * c - b * d;
+    complex[1] = a * d + c * b;
+      
+  }
+  
 
 }

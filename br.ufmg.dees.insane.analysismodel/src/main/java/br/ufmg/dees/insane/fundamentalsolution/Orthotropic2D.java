@@ -72,6 +72,14 @@ public class Orthotropic2D extends FundamentalSolution {
       case FundamentalSolution.U:
 
         IMatrix statUij = new IMatrix(2, 2);
+        
+        IComplex[] a = new IComplex[2];
+        
+        for (int i = 0; i < 2; i++) {
+          a[i] = z[i].sub(z0[i]);
+          a[i].log2();
+        }
+       
 
         // Preencher matriz U
         
