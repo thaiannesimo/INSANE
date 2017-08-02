@@ -70,8 +70,6 @@ public class Orthotropic2D extends FundamentalSolution {
     switch (key) {
 
       case FundamentalSolution.U:
-
-        IMatrix statUij = new IMatrix(2, 2);
         
         IComplex[] a = new IComplex[2];
         
@@ -79,12 +77,59 @@ public class Orthotropic2D extends FundamentalSolution {
           a[i] = z[i].sub(z0[i]);
           a[i].log2();
         }
-       
-
-        // Preencher matriz U
         
-        // sera necessario criar um metodo para calculo do logaritmo de numeros complexos na classe IComplex
-
+        IComplex aux1 = new IComplex();
+        aux1.setIComplex(dP[0][0].multByComplex(dA[0][0]));
+        aux1.multByComplex2(a[0]);
+        
+        IComplex aux2 = new IComplex();
+        aux2.setIComplex(dP[0][1].multByComplex(dA[0][1]));
+        aux2.multByComplex2(a[1]);
+        
+        IComplex aux3 = new IComplex();
+        aux3.setIComplex(dP[0][0].multByComplex(dA[1][0]));
+        aux3.multByComplex2(a[0]);
+        
+        IComplex aux4 = new IComplex();
+        aux4.setIComplex(dP[0][1].multByComplex(dA[1][1]));
+        aux4.multByComplex2(a[1]);
+        
+        IComplex aux5 = new IComplex();
+        aux5.setIComplex(dP[1][0].multByComplex(dA[0][0]));
+        aux5.multByComplex2(a[0]);
+       
+        IComplex aux6 = new IComplex();
+        aux6.setIComplex(dP[1][1].multByComplex(dA[0][1]));
+        aux6.multByComplex2(a[1]);
+        
+        IComplex aux7 = new IComplex();
+        aux7.setIComplex(dP[1][0].multByComplex(dA[1][0]));
+        aux7.multByComplex2(a[0]);
+        
+        IComplex aux8 = new IComplex();
+        aux8.setIComplex(dP[1][1].multByComplex(dA[1][1]));
+        aux8.multByComplex2(a[1]);
+        
+        IComplex u00 = new IComplex();
+        u00.setIComplex(aux1.add(aux2));
+        
+        IComplex u10 = new IComplex();
+        u10.setIComplex(aux2.add(aux4));
+        
+        IComplex u01 = new IComplex();
+        u01.setIComplex(aux5.add(aux6));
+        
+        IComplex u11 = new IComplex();
+        u11.setIComplex(aux7.add(aux8));
+        
+        IMatrix statUij = new IMatrix(2, 2);
+        
+        statUij.getMatrix()[0][0] = 2 * u00.getRealPart();
+        statUij.getMatrix()[1][0] = 2 * u10.getRealPart();
+        
+        statUij.getMatrix()[0][1] = 2 * u01.getRealPart();
+        statUij.getMatrix()[1][1] = 2 * u11.getRealPart();
+             
         return statUij;
 
       case FundamentalSolution.T:

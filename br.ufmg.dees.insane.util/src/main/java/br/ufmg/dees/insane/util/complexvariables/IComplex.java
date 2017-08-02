@@ -116,7 +116,7 @@ public class IComplex {
   
  
   /**
-   * Returns the addition of this complex number with a given complex number.
+   * Returns a new complex with the addition of this complex number with a given complex number.
    * @param cn The given complex number.
    * @return ncn the new complex number
    */
@@ -167,7 +167,7 @@ public class IComplex {
   }
 
   /**
-   * Returns the division of this complex number by another given complex number. 
+   * Returns a new complex with the division of this complex number by another given complex number. 
    * @param denominator The given complex number.
    * @return cn A IComplex.
    */
