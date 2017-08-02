@@ -188,6 +188,22 @@ public class IComplex {
   }
   
   /**
+   * Returns the division of this complex number by another given complex number. 
+   * @param denominator The given complex number.
+   */
+  public void divByComplex2(IComplex denominator) {
+    
+    double a = complex[0];
+    double b = complex[1];
+    double c = denominator.getRealPart();
+    double d = denominator.getImaginaryPart();
+           
+    complex[0] = (a * c + b * d) / (c * c + d * d);
+    complex[1] = (c * b - a * d) / (c * c + d * d);
+    
+  }
+  
+  /**
    * Returns a new complex number with the multiplication of this complex number by a real number.
    * @param alpha The real number.
    * @return cn The scaled complex number.

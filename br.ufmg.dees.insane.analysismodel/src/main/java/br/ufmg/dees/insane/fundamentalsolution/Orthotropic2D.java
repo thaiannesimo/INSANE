@@ -133,10 +133,86 @@ public class Orthotropic2D extends FundamentalSolution {
         return statUij;
 
       case FundamentalSolution.T:
-
+        
+        IComplex[] norm = new IComplex[2];
+        norm[0].setRealPart(n1);
+        norm[0].setImaginaryPart(0);
+        
+        norm[1].setRealPart(n2);
+        norm[1].setImaginaryPart(0);
+        
+        IComplex[] b = new IComplex[2];
+        
+        for (int i = 0; i < 2; i++) {
+          b[i] = dMu[i].multByComplex(norm[0]);
+          b[i].sub2(norm[1]);
+        }
+        
+        IComplex[] c = new IComplex[2];
+        
+        for (int i = 0; i < 2; i++) {
+          c[i] = z[i].sub(z0[i]);
+        }
+        
+        IComplex aux9 = new IComplex();
+        aux9.setIComplex(dMu[0].multByComplex(dA[0][0]));
+        aux9.divByComplex2(c[0]);
+        aux9.multByComplex2(b[0]);
+        
+        IComplex aux10 = new IComplex();
+        aux10.setIComplex(dMu[1].multByComplex(dA[0][1]));
+        aux10.divByComplex2(c[1]);
+        aux10.multByComplex2(b[1]);
+        
+        IComplex aux11 = new IComplex();
+        aux11.setIComplex(dA[1][0].multByReal(-1.0));
+        aux11.divByComplex2(c[0]);
+        aux11.multByComplex2(b[0]);
+        
+        IComplex aux12 = new IComplex();
+        aux12.setIComplex(dA[1][1].multByReal(-1.0));
+        aux12.divByComplex2(c[1]);
+        aux12.multByComplex2(b[1]);
+        
+        IComplex aux13 = new IComplex();
+        aux13.setIComplex(dA[0][0].multByReal(-1.0));
+        aux13.divByComplex2(c[0]);
+        aux13.multByComplex2(b[0]);
+        
+        IComplex aux14 = new IComplex();
+        aux14.setIComplex(dA[0][1].multByReal(-1.0));
+        aux14.divByComplex2(c[1]);
+        aux14.multByComplex2(b[1]);
+        
+        IComplex aux15 = new IComplex();
+        aux15.setIComplex(dMu[0].multByComplex(dA[1][0]));
+        aux15.divByComplex2(c[0]);
+        aux15.multByComplex2(b[0]);
+        
+        IComplex aux16 = new IComplex();
+        aux16.setIComplex(dMu[1].multByComplex(dA[1][1]));
+        aux16.divByComplex2(c[1]);
+        aux16.multByComplex2(b[1]);
+        
+        IComplex t00 = new IComplex();
+        t00.setIComplex(aux9.add(aux10));
+        
+        IComplex t10 = new IComplex();
+        t10.setIComplex(aux15.add(aux16));
+        
+        IComplex t01 = new IComplex();
+        t01.setIComplex(aux13.add(aux14));
+        
+        IComplex t11 = new IComplex();
+        t11.setIComplex(aux11.add(aux12));
+        
         IMatrix statTij = new IMatrix(2, 2);
-
-        // Preencher matriz T
+        
+        statTij.getMatrix()[0][0] = 2 * t00.getRealPart();
+        statTij.getMatrix()[1][0] = 2 * t10.getRealPart();
+        
+        statTij.getMatrix()[0][1] = 2 * t01.getRealPart();
+        statTij.getMatrix()[1][1] = 2 * t11.getRealPart();
 
         return statTij;
 
