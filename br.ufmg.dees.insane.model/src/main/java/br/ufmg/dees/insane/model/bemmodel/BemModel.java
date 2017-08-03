@@ -393,6 +393,18 @@ public class BemModel extends Model implements java.io.Serializable {
     }
     return false;
   }
+  
+  /**
+   * Verifies if a node is in the model's pseudoBoundary list.
+   * @param node A node.
+   * @return A boolean.
+   */
+  public boolean nodeIsInPseudoBoundary(BemNode node) {
+    if (pseudoBoundary.contains(node)){
+      return true;
+    }
+    return false;
+  }
 
   /**
    * Returns the BemNode with the specified coords.
