@@ -114,7 +114,7 @@ public class Orthotropic2D extends FundamentalSolution {
         u00.setIComplex(aux1.add(aux2));
         
         IComplex u10 = new IComplex();
-        u10.setIComplex(aux2.add(aux4));
+        u10.setIComplex(aux3.add(aux4));
         
         IComplex u01 = new IComplex();
         u01.setIComplex(aux5.add(aux6));
