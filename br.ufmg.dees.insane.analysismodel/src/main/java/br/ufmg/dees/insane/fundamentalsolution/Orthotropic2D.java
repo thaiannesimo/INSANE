@@ -215,6 +215,10 @@ public class Orthotropic2D extends FundamentalSolution {
         statTij.getMatrix()[1][1] = 2 * t11.getRealPart();
 
         return statTij;
+        
+      case FundamentalSolution.DE:
+        
+      case FundamentalSolution.SE:
 
       default:
         throw new UnsupportedOperationException("Undefined fundamental solution kernel.");

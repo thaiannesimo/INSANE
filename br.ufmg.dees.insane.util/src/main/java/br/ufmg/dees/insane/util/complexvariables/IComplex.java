@@ -58,6 +58,15 @@ public class IComplex {
   }
   
   /**
+   * A constructor.
+   * @param cn The complex number.
+   */
+  public IComplex(IComplex cn) {
+    complex[0] = cn.getRealPart();
+    complex[1] = cn.getImaginaryPart();
+  }
+  
+  /**
    * Sets this complex number by a given complex number.
    * @param cn The given complex number.
    */
@@ -250,8 +259,9 @@ public class IComplex {
    */
   public void log2() {
     
+    double re = complex[0];
     complex[0] = Math.log(Math.sqrt(complex[0] * complex[0] + complex[1] * complex[1]));
-    complex[1] = Math.atan(complex[1] / complex[0]);
+    complex[1] = Math.atan(complex[1] / re);
     
   }
   
