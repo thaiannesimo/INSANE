@@ -13554,7 +13554,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           header += spv[i] + ",";
         }
         header += "D,";
-        header += "1/H";
+        header += "1/H,";
+        header += "eq_strain";
       
         fileWriter.append(header);
         fileWriter.append(NEW_LINE_SEPARATOR);
@@ -13621,10 +13622,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           //Writing the damage variable and the hardening modulus
           double damage = (double) dg.getRepresentation().getConstitutiveVariables().get("SDAMAGE");
           double h = (double) dg.getRepresentation().getConstitutiveVariables().get("HARDENING_SOFTENING_POTENTIAL");
+          double eqStrain = (double) dg.getRepresentation().getConstitutiveVariables().get("EQUIVALENT_STRAIN");
           
           fileWriter.append(String.valueOf(damage));
           fileWriter.append(COMMA_DELIMITER);
           fileWriter.append(String.valueOf(h));
+          fileWriter.append(COMMA_DELIMITER);
+          fileWriter.append(String.valueOf(eqStrain));
           fileWriter.append(NEW_LINE_SEPARATOR);
           
           
