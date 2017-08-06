@@ -170,8 +170,9 @@ public class IComplex {
    */
   public void squareComplex2() {
     
-    this.complex[0] = complex[0] * complex[0] - complex[1] * complex[1];
-    this.complex[1] = 2.0 * complex[0] * complex[1];
+    double a = complex[0];
+    complex[0] = complex[0] * complex[0] - complex[1] * complex[1];
+    complex[1] = 2.0 * a * complex[1];
     
   }
 
