@@ -311,7 +311,7 @@ public abstract class EquivalentNodalGeneralValue {
    * @return A vector with the Equivalent Nodal value
    */
   @SuppressWarnings("unchecked")
-  public IVector getGFemEquivalentNodalValuesFromElementNew() {
+  public IVector getGFemEquivalentNodalValuesFromElement() {
 
     IVector feq = new IVector(this.element.getNumberOfDegreesOfFreedom());
     feq.zero();
@@ -433,9 +433,7 @@ public abstract class EquivalentNodalGeneralValue {
 
     IMatrix integrationPointsNaturalCoords = ipMatrix;
     IVector integrationPointsWeights = weight;
-
-    // if quadrilateral (boundaryInfo with 4 values)
-    if (boundaryInfo.size() == 4) {
+   
       for(int i=0;i<boundaryInfo.size();i++){
         int count = 0;
       if (boundaryInfo.get(i) == 3) {
@@ -507,7 +505,7 @@ public abstract class EquivalentNodalGeneralValue {
 
           n.transpose();
           IVector feqi = n.mul(displacementOnPoint);
-          feqi.scale(integrationPointsWeights.getElement(i) * (j));
+          feqi.scale(integrationPointsWeights.getElement(i1) * (j));
           feq.add(feqi); // adds the contribution of each Gauss point for this edge
           //feq1.add(feqi);
         }
@@ -516,7 +514,7 @@ public abstract class EquivalentNodalGeneralValue {
       count++;
       }
       
-      }
+      
 
 
 
@@ -533,7 +531,7 @@ public abstract class EquivalentNodalGeneralValue {
 	 * @return A vector with the Equivalent Nodal value
 	 */
 	@SuppressWarnings("unchecked")
-	public IVector getGFemEquivalentNodalValuesFromElement() {
+	public IVector getGFemEquivalentNodalValuesFromElementOld() {
 
 		IVector feq = new IVector(this.element.getNumberOfDegreesOfFreedom());
 		feq.zero();
