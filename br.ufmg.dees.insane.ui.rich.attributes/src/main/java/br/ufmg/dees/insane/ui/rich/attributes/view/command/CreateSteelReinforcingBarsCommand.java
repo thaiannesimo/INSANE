@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
+import java.util.LinkedList;
+
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.CancelCommand;
@@ -35,6 +37,8 @@ import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
@@ -87,6 +91,10 @@ public class CreateSteelReinforcingBarsCommand implements Command {
       
     } else {
       
+      if (controller.getSelectedEdgesList().isEmpty() && controller.getSelectedVerticesList().size() != 2) {
+        JOptionPane.showMessageDialog(intFrame, "Please select two vertex or select one edge.", "", 0);
+      }
+      
       if (controller.getSelectedVerticesList().size() == 2) {
      
         dataStructure = ((PlaneStaticAnalysis) intFrame.getCombinable()).getBarsDataStructure();
@@ -101,10 +109,40 @@ public class CreateSteelReinforcingBarsCommand implements Command {
         
         controller.deSelectAll();
         
-      } else {
-        JOptionPane.showMessageDialog(intFrame, "Please select two vertex.", "", 0);
-      }    
+      } 
       
+      if (!controller.getSelectedEdgesList().isEmpty()) {
+        
+        dataStructure = ((PlaneStaticAnalysis) intFrame.getCombinable()).getBarsDataStructure();
+        
+        int aux = controller.getSelectedEdgesList().size();
+        
+        for (int i = 0; i < aux; i++) {
+          Edge e = controller.getSelectedEdgesList().get(i);
+          Vertex v1 = e.getVStart();
+          Vertex v2 = e.getVEnd();
+          
+          ConstructEdge opME = new ConstructEdge(dataStructure);
+          opME.addEdge(v1, v2);
+          Edge bar = opME.getEdge();
+          
+          LinkedList<Vertex> internalRightEdge = e.getRightHalfEdge().getInternalVertices();
+          LinkedList<Vertex> internalLeftEdge = e.getLeftHalfEdge().getInternalVertices();
+          
+          bar.getRightHalfEdge().getInternalVertices().addAll(internalRightEdge);
+          bar.getLeftHalfEdge().getInternalVertices().addAll(internalLeftEdge);
+          da.recompose();
+          da.display(); 
+          
+        }
+
+        da.recompose();
+        da.display();
+          
+        controller.deSelectAll();
+
+      }
+         
     }
 
     ((IView) intFrame.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));

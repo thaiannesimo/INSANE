@@ -141,6 +141,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   private boolean onlyOneCrack;
   
   private HalfEdgeDataStructure barsDataStructure = new HalfEdgeDataStructure();
+  
+  private boolean withBondSlip;
 
   /* The keys of the applicable constitutive models */
 
@@ -263,7 +265,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
   @Override
   public ArrayList<String> getValidIterativeStrategyTypes() {
-    if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
+    if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation && !withBondSlip) {
       ArrayList<String> m = new ArrayList<String>();
       m.add("Not Supported");
       return m;
@@ -274,7 +276,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
   @Override
   public String[] getIterativeStrategyKeys(String key) {
-    if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
+    if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation && !withBondSlip) {
       String[] isKeys = new String[1];
       isKeys[0] = "Not Supported";
       return isKeys;
@@ -287,7 +289,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
    * @return the valid iterative strategy list.
    */
   protected ArrayList<IterativeStrategy> getValidIterativeStrategyFromINSANE() {
-    if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
+    if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation && !withBondSlip) {
       return null;
     } else {
       ArrayList<IterativeStrategy> iteStratList = new ArrayList<IterativeStrategy>();
@@ -307,7 +309,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
    * @return the valid steps list.
    */
   public String[] getValidStepsFromINSANE() {
-    if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
+    if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation && !withBondSlip) {
       String[] keys = new String[1];
       keys[0] = "Not Supported";
       return keys;
@@ -340,7 +342,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
    * @return the solution values.
    */
   public String[] getSolutionValues() {
-    if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
+    if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation && !withBondSlip) {
       SteadyState sol = new SteadyState();
       return sol.getKeys();
     } else {
@@ -353,7 +355,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
    * @return the analysis type list.
    */
   public Solution getSolution() {
-    if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
+    if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation && !withBondSlip) {
       SteadyState sep = new SteadyState();
       if (isGFEM) {
         sep.setSolverType(1);
@@ -402,7 +404,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
    * @return the analysis type list.
    */
   public String getSolutionName() {
-    if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
+    if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation && !withBondSlip) {
       return "SteadyState";
     } else {
       return "StaticEquilibriumPath";
@@ -797,7 +799,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       model.setLabel(dataStructure.getId());
 
       // setting problemDriver
-      if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
+      if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation && !withBondSlip) {
         super.setProblemDriver(new GFemParametric());
       } else {
         super.setProblemDriver(new GFemPhysicallyNonLinear());
@@ -1337,7 +1339,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         LoadCase newLoadCase = new LoadCase();
 
         newLoadCase.setLabel(loadCase.getLoading().getId());
-        if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
+        if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation && !withBondSlip) {
           newLoadCase.setIsIncremental(false);
         } else {
           newLoadCase.setIsIncremental(loadCase.isIncremental());
@@ -2107,6 +2109,20 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
    */
   public void setBarsDataStructure(HalfEdgeDataStructure barsDataStructure) {
     this.barsDataStructure = barsDataStructure;
+  }
+
+  /**
+   * @return the withBondSlip
+   */
+  public boolean isWithBondSlip() {
+    return withBondSlip;
+  }
+
+  /**
+   * @param withBondSlip the withBondSlip to set
+   */
+  public void setWithBondSlip(boolean withBondSlip) {
+    this.withBondSlip = withBondSlip;
   }
 
   // public void setLoadings(ArrayList<Loading> loadings) {
