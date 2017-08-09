@@ -262,6 +262,14 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
         w = ((SparseMatrix) cuu).sparseSolver(q.getVector(), w);
       }
       dxq = new IVector(w);
+    } else if (assembler instanceof GFemAssembler) { // Babuska Method with Crout
+    //   dxp = new IVector(this.cuu.getNumRow());
+    //   dxq = new IVector(this.cuu.getNumRow());
+    //   dxp = this.getLES().babuskaSolverWithCrout(cuu, p);
+    //   dxq = this.getLES().babuskaSolverWithCrout(cuu, q);
+      dxp = this.solverAdapter.getXP(this.cuu, this.p);
+      dxq = this.solverAdapter.getXQ(this.cuu, this.q);
+
     } else { // LU with pivoting : the LU decomposition overwrites cuu
       IVector permutation = new IVector(this.cuu.getNumRow());
       this.cuu.ludOwr(permutation);
@@ -533,7 +541,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   public Assembler getAssembler() {
     return this.assembler;
   }
-
+  
   @Override
   public LinearEquationSystems getLES() {
     return new LinearEquationSystems();

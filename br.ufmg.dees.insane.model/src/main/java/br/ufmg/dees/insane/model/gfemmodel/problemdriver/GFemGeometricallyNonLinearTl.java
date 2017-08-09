@@ -69,7 +69,7 @@ public class GFemGeometricallyNonLinearTl extends GFemParametric {
 
   @Override
   public String getLabel() {
-    return "GFemGeometricallyNonLinearTL";
+    return "GFemGeometricallyNonLinearTl";
   }
   
   @Override

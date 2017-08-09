@@ -481,7 +481,7 @@ public abstract class ProblemDriver implements Serializable {
     if (s.equals("GeometricallyNonLinearUL")) {
       return new GeometricallyNonLinearUl();
     }
-    if (s.equals("GFemGeometricallyNonLinearTL")) {
+    if (s.equals("GFemGeometricallyNonLinearTl")) {
       return new GFemGeometricallyNonLinearTl();
     }
     if (s.equals("GFemGeometricallyNonLinearUL")) {

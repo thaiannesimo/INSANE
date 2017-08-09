@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.solution.step;
 
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.solveradapter.SolverAdapter;
@@ -124,11 +125,21 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
    * @throws Exception e
    */
   private void setXPXQ() throws Exception {
-    IMatrix lu = new IMatrix(this.cuu.getNumRow(), this.cuu.getNumCol());
-    IVector permutation = new IVector(this.cuu.getNumRow());
-    this.cuu.lud(lu, permutation);
-    dxp = sel.croutSolver(this.cuu, p, lu, permutation);
-    dxq = sel.croutSolver(this.cuu, q, lu, permutation);
+    if (assembler instanceof GFemAssembler) { // Babuska Method with Crout
+      //   dxp = new IVector(this.cuu.getNumRow());
+      //   dxq = new IVector(this.cuu.getNumRow());
+      //   dxp = this.getLES().babuskaSolverWithCrout(cuu, p);
+      //   dxq = this.getLES().babuskaSolverWithCrout(cuu, q);
+        dxp = this.solverAdapter.getXP(this.cuu, this.p);
+        dxq = this.solverAdapter.getXQ(this.cuu, this.q);
+
+    } else {
+       IMatrix lu = new IMatrix(this.cuu.getNumRow(), this.cuu.getNumCol());
+       IVector permutation = new IVector(this.cuu.getNumRow());
+       this.cuu.lud(lu, permutation);
+       dxp = sel.croutSolver(this.cuu, p, lu, permutation);
+       dxq = sel.croutSolver(this.cuu, q, lu, permutation);
+     }
   }
 
   @Override
