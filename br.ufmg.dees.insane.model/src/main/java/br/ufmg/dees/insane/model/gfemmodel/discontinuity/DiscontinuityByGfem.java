@@ -47,6 +47,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.LinearDiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableDiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableLinearDiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
@@ -88,7 +89,7 @@ public class DiscontinuityByGfem {
   protected DiscontinuousEnrichment enrichment = new DiscontinuousEnrichment();
   protected StableDiscontinuousEnrichment enrichment2 = new StableDiscontinuousEnrichment();
   protected StableLinearDiscontinuousEnrichment enrichment3 = new StableLinearDiscontinuousEnrichment();
-
+  protected LinearDiscontinuousEnrichment enrichment4 = new LinearDiscontinuousEnrichment();
 
   /** The Model. */
   protected Model model;
@@ -156,6 +157,24 @@ public class DiscontinuityByGfem {
     this.elements = model.getElementsList();
     this.enrichment = (DiscontinuousEnrichment) enrich;
     this.enrichment.setDiscontinuity(this);
+
+    this.buildNotch();
+  }
+  
+  /**
+   * Provisory constructor to allow the choose of nodes to be enriched under the approach of LinearDiscontinuousEnrichment
+   * 
+   */
+  
+  public DiscontinuityByGfem(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model,
+      LinearDiscontinuousEnrichment enrich) {
+    this.firstPoint = firstPoint;
+    this.lastPoint = lastPoint;
+    this.label = label;
+    this.model = model;
+    this.elements = model.getElementsList();
+    this.enrichment4 = (LinearDiscontinuousEnrichment) enrich;
+    this.enrichment4.setDiscontinuity(this);
 
     this.buildNotch();
   }
