@@ -26,13 +26,14 @@
 
 package br.ufmg.dees.insane.model.gfemmodel.enrichmenttype;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityBySGfem;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -40,14 +41,16 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 
-import java.util.ArrayList;
-
 /**
  * A class representing an enrichment function of the discontinuity type under
  * the approach of Stable Generalized Finite Element Method (SGFEM).
  * 
  * @author Thaianne Oliveira, Felício Barros
  * @since May 2017
+ * @see GUPTA; V.; DUARTE, C. A.; BABUSKA, I.; BANERJEE, U. A stable and
+ *      optimally convergent generalized FEM (SGFEM) for linear elastic fracture
+ *      mechanics. Computer Methods in Applied Mechanics and Engineering 266, p.
+ *      23-39, 2013.
  */
 public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
 
@@ -63,9 +66,10 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
    * Original FEM Shape used to built the interpolant in SGFEM
    */
   private Shape originalShape;
-  
+
   /**
-   * String that identifies the discontinuity that belongs to StableDiscontinuousEnrichment 
+   * String that identifies the discontinuity that belongs to
+   * StableDiscontinuousEnrichment
    */
   private String discontinuityLabel;
 
@@ -73,21 +77,22 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint,
       ElementNode currentNode, Element element) {
     ArrayList<Double> multipliers = new ArrayList<Double>();
-    
+
     double xI = currentNode.getX();
     double yI = currentNode.getY();
-   
+
     PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
     double h = scf.getDoublePointValue(0);
-
 
     IPoint3d firstPoint = null;
     IPoint3d secondPoint = null;
     IPoint3d analysisPoint = null;
     if (this.discontinuityType.equals("DiscontinuityBySGfem")) {
       if (this.discontinuity.getElemDiscontinuity().contains(element)) {
-        firstPoint = (IPoint3d) element.getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT);
-        secondPoint = (IPoint3d) element.getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT);
+        firstPoint = (IPoint3d) element
+            .getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT);
+        secondPoint = (IPoint3d) element
+            .getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT);
         analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
       } else {
         for (int i = 0; i < this.discontinuity.getElemDiscontinuity().size(); i++) {
@@ -112,8 +117,8 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
 
     if (abxac <= 0) { // On the right of the vector ab.
       multipliers.add(1.0);
-      multipliers.add((analysisPoint.getX()-xI)/h);
-      multipliers.add((analysisPoint.getY()-yI)/h);
+      multipliers.add((analysisPoint.getX() - xI) / h);
+      multipliers.add((analysisPoint.getY() - yI) / h);
     } else { // On the left or on the vector ab.
       multipliers.add(0.0);
       multipliers.add(0.0);
@@ -131,41 +136,40 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
     for (int i = 0; i < multipliers.size(); i++) {
       shapeAux.add(0.0);
     }
-    
+
     int numberOfNodes = incidence.size();
     for (int contNode = 0; contNode < numberOfNodes; contNode++) { // loop over
-                                                                   // nodes of
-                                                                   // the local
-                                                                   // element
-      
+      // nodes of
+      // the local
+      // element
+
       double aNew = element.getNode(contNode).getX();
       double bNew = element.getNode(contNode).getY();
       double cNew = element.getNode(contNode).getZ();
 
       ArrayList<Double> multipliersNew = new ArrayList<Double>(); // for each
-                                                                  // nodal Dof
-                                                                  // (in this
-                                                                  // case all
-                                                                  // the nodal
-                                                                  // dofs have
-                                                                  // the same
-                                                                  // multiplier)
+      // nodal Dof
+      // (in this
+      // case all
+      // the nodal
+      // dofs have
+      // the same
+      // multiplier)
 
-        IPoint3d ad = new IPoint3d(aNew - firstPoint.getX(), bNew - firstPoint.getY(),
-            cNew - firstPoint.getZ());
+      IPoint3d ad = new IPoint3d(aNew - firstPoint.getX(), bNew - firstPoint.getY(), cNew - firstPoint.getZ());
 
-        double abxad = ab.getX() * ad.getY() - ab.getY() * ad.getX();
+      double abxad = ab.getX() * ad.getY() - ab.getY() * ad.getX();
 
-        if (abxad <= 0) { // On the right of the vector ab.
-          multipliersNew.add(1.0);
-          multipliersNew.add((aNew-xI)/h);
-          multipliersNew.add((bNew-yI)/h);
-        } else { // On the left or on the vector ab.
-          multipliersNew.add(0.0);
-          multipliersNew.add(0.0);
-          multipliersNew.add(0.0);
-        }
-      
+      if (abxad <= 0) { // On the right of the vector ab.
+        multipliersNew.add(1.0);
+        multipliersNew.add((aNew - xI) / h);
+        multipliersNew.add((bNew - yI) / h);
+      } else { // On the left or on the vector ab.
+        multipliersNew.add(0.0);
+        multipliersNew.add(0.0);
+        multipliersNew.add(0.0);
+      }
+
       ArrayList<Double> value = new ArrayList<Double>(multipliers.size());
       for (int i = 0; i < multipliers.size(); i++) {
         value.add(originalShapeFunction.getElement(contNode) * multipliersNew.get(i));
@@ -183,12 +187,12 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
       ArrayList<Double> stableMultiplyFunc = new ArrayList<Double>();
 
       for (int j = 0; j < multipliers.size(); j++) {
-        if (Math.abs(multipliers.get(j) - shapeAux.get(j)) <= 1.0E-15){
+        if (Math.abs(multipliers.get(j) - shapeAux.get(j)) <= 1.0E-15) {
           stableMultiplyFunc.add(0.0);
         } else {
-            stableMultiplyFunc.add(multipliers.get(j) - shapeAux.get(j));
-        
-      }
+          stableMultiplyFunc.add(multipliers.get(j) - shapeAux.get(j));
+
+        }
       }
       generalMul.add(stableMultiplyFunc);
     }
@@ -200,12 +204,53 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
   public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
       double[] integPoint, ElementNode currentNode, Element localElement) {
     ArrayList<Double> xDerivedMult = new ArrayList<Double>();
-    
+
     double xI = currentNode.getX();
     double yI = currentNode.getY();
 
     PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
     double h = scf.getDoublePointValue(0);
+    
+    IPoint3d firstPoint = null;
+    IPoint3d secondPoint = null;
+    IPoint3d analysisPoint = null;
+    if (this.discontinuityType.equals("DiscontinuityBySGfem")) {
+      if (this.discontinuity.getElemDiscontinuity().contains(localElement)) {
+        firstPoint = (IPoint3d) localElement
+            .getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT);
+        secondPoint = (IPoint3d) localElement
+            .getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT);
+        analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+      } else {
+        for (int i = 0; i < this.discontinuity.getElemDiscontinuity().size(); i++) {
+          if (this.discontinuity.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
+            firstPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
+                .getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT);
+            secondPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
+                .getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT);
+            break;
+          }
+        }
+        analysisPoint = currentNode.getPoint();
+      }
+    }
+
+    IPoint3d ab = new IPoint3d(secondPoint.getX() - firstPoint.getX(), secondPoint.getY() - firstPoint.getY(),
+        secondPoint.getZ() - firstPoint.getZ());
+    IPoint3d ac = new IPoint3d(analysisPoint.getX() - firstPoint.getX(), analysisPoint.getY() - firstPoint.getY(),
+        analysisPoint.getZ() - firstPoint.getZ());
+
+    double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
+
+    if (abxac <= 0) { // On the right of the vector ab.
+      xDerivedMult.add(0.0);
+      xDerivedMult.add(1 / h);
+      xDerivedMult.add(0.0);
+    } else { // On the left or on the vector ab.
+      xDerivedMult.add(0.0);
+      xDerivedMult.add(0.0);
+      xDerivedMult.add(0.0);
+    }
 
     // **************************************************************************************
     IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
@@ -267,86 +312,45 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
     // calculating PUGlobalDerived
     IMatrix puGlobalDerivedShapeFunction = new IMatrix(problemDimension, puLocalDerivedShapeFunction.getNumCol());
     puGlobalDerivedShapeFunction.mul(j1, puLocalDerivedShapeFunction);
-    
-    //Calculating the enrichment function at the nodes
-    
-    IPoint3d firstPoint = null;
-    IPoint3d secondPoint = null;
-    IPoint3d analysisPoint = null;
-    if (this.discontinuityType.equals("DiscontinuityBySGfem")) {
-      if (this.discontinuity.getElemDiscontinuity().contains(localElement)) {
-        firstPoint = (IPoint3d) localElement.getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT);
-        secondPoint = (IPoint3d) localElement.getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT);
-        analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
-      } else {
-        for (int i = 0; i < this.discontinuity.getElemDiscontinuity().size(); i++) {
-          if (this.discontinuity.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
-            firstPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
-                .getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT);
-            secondPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
-                .getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT);
-            break;
-          }
-        }
-        analysisPoint = currentNode.getPoint();
-      }
-    }
 
-    IPoint3d ab = new IPoint3d(secondPoint.getX() - firstPoint.getX(), secondPoint.getY() - firstPoint.getY(),
-        secondPoint.getZ() - firstPoint.getZ());
-    IPoint3d ac = new IPoint3d(analysisPoint.getX() - firstPoint.getX(), analysisPoint.getY() - firstPoint.getY(),
-        analysisPoint.getZ() - firstPoint.getZ());
-
-    double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
-
-    if (abxac <= 0) { // On the right of the vector ab.
-      xDerivedMult.add(0.0);
-      xDerivedMult.add(1/h);
-      xDerivedMult.add(0.0);
-    } else { // On the left or on the vector ab.
-      xDerivedMult.add(0.0);
-      xDerivedMult.add(0.0);
-      xDerivedMult.add(0.0);
-    }
-    
- // creating new ArrayLists (final DerivedShapeFunction)
+    // Calculating the enrichment function at the nodes
+    // creating new ArrayLists (final DerivedShapeFunction)
     // Gradient of the piecewise linear/bi-linear FE interpolant
     ArrayList<Double> newXDerivedShapeFunction = new ArrayList<Double>();
-    for (int i = 0; i <  xDerivedMult.size(); i++) {
+    for (int i = 0; i < xDerivedMult.size(); i++) {
       newXDerivedShapeFunction.add(0.0);
     }
-    
+
     int numberOfNodes = incidence.size();
     for (int contNode = 0; contNode < numberOfNodes; contNode++) { // loop over
-                                                                   // nodes of
-                                                                   // the local
-                                                                   // element
+      // nodes of
+      // the local
+      // element
       double aNew = localElement.getNode(contNode).getX();
       double bNew = localElement.getNode(contNode).getY();
       double cNew = localElement.getNode(contNode).getZ();
 
       ArrayList<Double> multipliersNew = new ArrayList<Double>(); // for each
-                                                                  // nodal Dof
-                                                                  // (in this
-                                                                  // case all
-                                                                  // the nodal
-                                                                  // dofs have
-                                                                  // the same
-                                                                  // multiplier)
-        IPoint3d ad = new IPoint3d(aNew - firstPoint.getX(), bNew - firstPoint.getY(),
-            cNew - firstPoint.getZ());
+      // nodal Dof
+      // (in this
+      // case all
+      // the nodal
+      // dofs have
+      // the same
+      // multiplier)
+      IPoint3d ad = new IPoint3d(aNew - firstPoint.getX(), bNew - firstPoint.getY(), cNew - firstPoint.getZ());
 
-        double abxad = ab.getX() * ad.getY() - ab.getY() * ad.getX();
+      double abxad = ab.getX() * ad.getY() - ab.getY() * ad.getX();
 
-        if (abxad <= 0) { // On the right of the vector ab.
-          multipliersNew.add(1.0);
-          multipliersNew.add((aNew-xI)/h);
-          multipliersNew.add((bNew-yI)/h);
-        } else { // On the left or on the vector ab.
-          multipliersNew.add(0.0);
-          multipliersNew.add(0.0);
-          multipliersNew.add(0.0);
-        
+      if (abxad <= 0) { // On the right of the vector ab.
+        multipliersNew.add(1.0);
+        multipliersNew.add((aNew - xI) / h);
+        multipliersNew.add((bNew - yI) / h);
+      } else { // On the left or on the vector ab.
+        multipliersNew.add(0.0);
+        multipliersNew.add(0.0);
+        multipliersNew.add(0.0);
+
       }
       ArrayList<Double> newValue = new ArrayList<Double>();
       for (int i = 0; i < xDerivedMult.size(); i++) {
@@ -365,24 +369,66 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
       ArrayList<Double> stableMultiplyFunc = new ArrayList<Double>();
 
       for (int j = 0; j < xDerivedMult.size(); j++) {
-           stableMultiplyFunc.add(xDerivedMult.get(j) - newXDerivedShapeFunction.get(j));
-        }
-      generalXDerivedMult.add(stableMultiplyFunc);
+        stableMultiplyFunc.add(xDerivedMult.get(j) - newXDerivedShapeFunction.get(j));
       }
-     
-     return generalXDerivedMult;
+      generalXDerivedMult.add(stableMultiplyFunc);
+    }
+
+    return generalXDerivedMult;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double [] integPoint,
-      ElementNode currentNode, Element localElement) {
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      double[] integPoint, ElementNode currentNode, Element localElement) {
     ArrayList<Double> yDerivedMult = new ArrayList<Double>();
-    
+
     double xI = currentNode.getX();
     double yI = currentNode.getY();
 
     PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
     double h = scf.getDoublePointValue(0);
+    
+
+    IPoint3d firstPoint = null;
+    IPoint3d secondPoint = null;
+    IPoint3d analysisPoint = null;
+    if (this.discontinuityType.equals("DiscontinuityBySGfem")) {
+      if (this.discontinuity.getElemDiscontinuity().contains(localElement)) {
+        firstPoint = (IPoint3d) localElement
+            .getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT);
+        secondPoint = (IPoint3d) localElement
+            .getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT);
+        analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+      } else {
+        for (int i = 0; i < this.discontinuity.getElemDiscontinuity().size(); i++) {
+          if (this.discontinuity.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
+            firstPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
+                .getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT);
+            secondPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
+                .getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT);
+            break;
+          }
+        }
+        analysisPoint = currentNode.getPoint();
+      }
+    }
+
+    IPoint3d ab = new IPoint3d(secondPoint.getX() - firstPoint.getX(), secondPoint.getY() - firstPoint.getY(),
+        secondPoint.getZ() - firstPoint.getZ());
+    IPoint3d ac = new IPoint3d(analysisPoint.getX() - firstPoint.getX(), analysisPoint.getY() - firstPoint.getY(),
+        analysisPoint.getZ() - firstPoint.getZ());
+
+    double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
+
+    if (abxac <= 0) { // On the right of the vector ab.
+      yDerivedMult.add(0.0);
+      yDerivedMult.add(0.0);
+      yDerivedMult.add(1 / h);
+    } else { // On the left or on the vector ab.
+      yDerivedMult.add(0.0);
+      yDerivedMult.add(0.0);
+      yDerivedMult.add(0.0);
+    }
 
     // **************************************************************************************
     IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
@@ -444,89 +490,48 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
     // calculating PUGlobalDerived
     IMatrix puGlobalDerivedShapeFunction = new IMatrix(problemDimension, puLocalDerivedShapeFunction.getNumCol());
     puGlobalDerivedShapeFunction.mul(j1, puLocalDerivedShapeFunction);
-    
-    //Calculating the enrichment function at the nodes
-    
-    IPoint3d firstPoint = null;
-    IPoint3d secondPoint = null;
-    IPoint3d analysisPoint = null;
-    if (this.discontinuityType.equals("DiscontinuityBySGfem")) {
-      if (this.discontinuity.getElemDiscontinuity().contains(localElement)) {
-        firstPoint = (IPoint3d) localElement.getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT);
-        secondPoint = (IPoint3d) localElement.getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT);
-        analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
-      } else {
-        for (int i = 0; i < this.discontinuity.getElemDiscontinuity().size(); i++) {
-          if (this.discontinuity.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
-            firstPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
-                .getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT);
-            secondPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
-                .getElementValues(discontinuityLabel + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT);
-            break;
-          }
-        }
-        analysisPoint = currentNode.getPoint();
-      }
-    }
 
-    IPoint3d ab = new IPoint3d(secondPoint.getX() - firstPoint.getX(), secondPoint.getY() - firstPoint.getY(),
-        secondPoint.getZ() - firstPoint.getZ());
-    IPoint3d ac = new IPoint3d(analysisPoint.getX() - firstPoint.getX(), analysisPoint.getY() - firstPoint.getY(),
-        analysisPoint.getZ() - firstPoint.getZ());
+    // Calculating the enrichment function at the nodes
 
-    double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
-
-    if (abxac <= 0) { // On the right of the vector ab.
-      yDerivedMult.add(0.0);
-      yDerivedMult.add(0.0);
-      yDerivedMult.add(1/h);
-    } else { // On the left or on the vector ab.
-      yDerivedMult.add(0.0);
-      yDerivedMult.add(0.0);
-      yDerivedMult.add(0.0);
-    }
-    
- // creating new ArrayLists (final DerivedShapeFunction)
+    // creating new ArrayLists (final DerivedShapeFunction)
     // Gradient of the piecewise linear/bi-linear FE interpolant
     ArrayList<Double> newYDerivedShapeFunction = new ArrayList<Double>();
-    for (int i = 0; i <  yDerivedMult.size(); i++) {
+    for (int i = 0; i < yDerivedMult.size(); i++) {
       newYDerivedShapeFunction.add(0.0);
     }
-    
+
     int numberOfNodes = incidence.size();
     for (int contNode = 0; contNode < numberOfNodes; contNode++) { // loop over
-                                                                   // nodes of
-                                                                   // the local
-                                                                   // element
+      // nodes of
+      // the local
+      // element
       double aNew = localElement.getNode(contNode).getX();
       double bNew = localElement.getNode(contNode).getY();
       double cNew = localElement.getNode(contNode).getZ();
 
       ArrayList<Double> multipliersNew = new ArrayList<Double>(); // for each
-                                                                  // nodal Dof
-                                                                  // (in this
-                                                                  // case all
-                                                                  // the nodal
-                                                                  // dofs have
-                                                                  // the same
-                                                                  // multiplier)
+      // nodal Dof
+      // (in this
+      // case all
+      // the nodal
+      // dofs have
+      // the same
+      // multiplier)
 
-   
-        IPoint3d ad = new IPoint3d(aNew - firstPoint.getX(), bNew - firstPoint.getY(),
-            cNew - firstPoint.getZ());
+      IPoint3d ad = new IPoint3d(aNew - firstPoint.getX(), bNew - firstPoint.getY(), cNew - firstPoint.getZ());
 
-        double abxad = ab.getX() * ad.getY() - ab.getY() * ad.getX();
+      double abxad = ab.getX() * ad.getY() - ab.getY() * ad.getX();
 
-        if (abxad <= 0) { // On the right of the vector ab.
-          multipliersNew.add(1.0);
-          multipliersNew.add((aNew-xI)/h);
-          multipliersNew.add((bNew-yI)/h);
-        } else { // On the left or on the vector ab.
-          multipliersNew.add(0.0);
-          multipliersNew.add(0.0);
-          multipliersNew.add(0.0);
-        }
-      
+      if (abxad <= 0) { // On the right of the vector ab.
+        multipliersNew.add(1.0);
+        multipliersNew.add((aNew - xI) / h);
+        multipliersNew.add((bNew - yI) / h);
+      } else { // On the left or on the vector ab.
+        multipliersNew.add(0.0);
+        multipliersNew.add(0.0);
+        multipliersNew.add(0.0);
+      }
+
       ArrayList<Double> newValue = new ArrayList<Double>();
       for (int i = 0; i < yDerivedMult.size(); i++) {
         newValue.add(puGlobalDerivedShapeFunction.getElement(1, contNode) * multipliersNew.get(i));
@@ -544,19 +549,17 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
       ArrayList<Double> stableMultiplyFunc = new ArrayList<Double>();
 
       for (int j = 0; j < yDerivedMult.size(); j++) {
-           stableMultiplyFunc.add(yDerivedMult.get(j) - newYDerivedShapeFunction.get(j));
-        }
-      generalYDerivedMult.add(stableMultiplyFunc);
+        stableMultiplyFunc.add(yDerivedMult.get(j) - newYDerivedShapeFunction.get(j));
       }
-     
-     return generalYDerivedMult;
+      generalYDerivedMult.add(stableMultiplyFunc);
+    }
+
+    return generalYDerivedMult;
   }
 
-  
-
   @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double [] integPoint,
-      ElementNode currentNode, Element localElement) {
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      double[] integPoint, ElementNode currentNode, Element localElement) {
     ArrayList<Double> zDerivedMult = new ArrayList<Double>();
 
     zDerivedMult.add(0.0);
@@ -683,7 +686,7 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
     return null;
   }
 
-    @Override
+  @Override
   public Shape getOriginalShape() {
     // TODO Auto-generated method stub
     return null;
@@ -743,8 +746,6 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
     this.discontinuity = discontinuity;
     this.discontinuityType = "DiscontinuityBySGfem";
   }
-  
-  
 
   @Override
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
@@ -752,7 +753,7 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
     // TODO Auto-generated method stub
     return null;
   }
-  
+
   /**
    * 
    * @return discontinuityLabel
@@ -761,9 +762,10 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
   public String getDiscontinuityLabel() {
     return discontinuityLabel;
   }
-  
+
   /**
-   * @param discontinuityLabel Label of discontinuity used
+   * @param discontinuityLabel
+   *          Label of discontinuity used
    */
 
   public void setDiscontinuityLabel(String discontinuityLabel) {
