@@ -252,7 +252,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
         int s = numbers.get(0);
         int h = numbers.get(1);
         
-        //Acho que é opcional a sequência. Não precisa.
+        //Acho que é opcional a sequência. Não precisa. 
         //Settando 
         if (h - s == 1) {
           principalNodes.add((BemNode) be.getIncidence().get(h).getNode());
