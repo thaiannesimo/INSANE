@@ -253,7 +253,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
         int h = numbers.get(1);
         
         //Acho que é opcional a sequência. Não precisa. 
-        //Settando 
+        //Settando os nós principais 
         if (h - s == 1) {
           principalNodes.add((BemNode) be.getIncidence().get(h).getNode());
           principalNodes.add((BemNode) be.getIncidence().get(s).getNode());
@@ -325,7 +325,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
             
           }
           
-          //Setting new node on cell.
+          //Creating and setting new node on cell.
           BemNode newNode = createInternalNodeFromGivenNode(n, temporaryElements);
           int incidenceNumber = principalTemporaryBoundaryElement.coincidesWithWhichBoundaryPoint(n);
           nodesForNewInternalElement.set(getNewNodePosition(incidenceNumber, principalTemporaryBoundaryElement), newNode);
