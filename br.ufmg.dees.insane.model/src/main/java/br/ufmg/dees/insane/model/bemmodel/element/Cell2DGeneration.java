@@ -40,7 +40,6 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 
 /**
  * A class representing a criterion to generate internal boundary elements for non-linear analysis.
@@ -152,8 +151,6 @@ public class Cell2DGeneration extends CellGenerationCriteria {
 
   }
   
-  //---------------------
-  
   /**
    * Returns a list with new internal elements which are adjacent to an eligible node.
    * @param model bemmodel.
@@ -186,10 +183,10 @@ public class Cell2DGeneration extends CellGenerationCriteria {
    */
   private ArrayList<BemElement> createIntenalElementsFromBoundaryNodes(BemModel model, BemNode node) {
        
-    ArrayList<BemElement> nodeBoundaryElements = model.getNodeBoundaryElements(node);
-    
+    ArrayList<BemElement> nodeBoundaryElements = model.getNodeBoundaryElements(node);    
 
-    return createInternalElementsFromBoundaryElements(model, nodeBoundaryElements);   
+    return createInternalElementsFromBoundaryElements(model, nodeBoundaryElements); 
+    
   }
 
 
@@ -201,7 +198,13 @@ public class Cell2DGeneration extends CellGenerationCriteria {
    */
   private ArrayList<BemElement> createInternalElementsFromInternalNodes(BemModel model, BemNode node) {
     
-    ArrayList<BemElement> nodeInternalElements = model.getNodeInternalElements(node);        
+    ArrayList<BemElement> nodeInternalElements = model.getNodeInternalElements(node);
+      
+    if (nodeInternalElements.size() == 2) {
+      
+    } else {
+      
+    }
     
     return createInternalElementsFromInternalElements(model, nodeInternalElements, node); 
   }
@@ -522,8 +525,6 @@ public class Cell2DGeneration extends CellGenerationCriteria {
    */
   private BemNode createInternalNodeFromGivenNode(BemNode node, ArrayList<BemElement> nodeBoundaryElements) {
     
-    
-
       IVector internalNormal = new IVector(2);
       double l = 0.0;
            
@@ -788,7 +789,6 @@ public class Cell2DGeneration extends CellGenerationCriteria {
         nodesForNewInternalElement.add(null);
       }
     }
-    
     //Add this to create temporary boundary elements 
     
     if (be.getShape() instanceof BQ4) {
@@ -857,4 +857,5 @@ public class Cell2DGeneration extends CellGenerationCriteria {
     
     return numbers;
   }
+
 }
