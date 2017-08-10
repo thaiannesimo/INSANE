@@ -209,15 +209,13 @@ public class Cell2DGeneration extends CellGenerationCriteria {
   /**
    * Creates Internal elements from a list of Bem Elements and a node.
    * @param model BemModel.
-   * @param nodeInternalElements List of BemElements.
-   * @param node BemNode.
+   * @param nodeInternalElements List of BemElements which share the plastic node.
+   * @param node plastic node.
    * @return New internal elements created.
    */
   private ArrayList<BemElement> createInternalElementsFromInternalElements(BemModel model, ArrayList<BemElement> nodeInternalElements, BemNode node) {
     
-    // 3 cases: 1º - 1 internal cell shares the plastic node
-    //          2º - 2 internal cells share the plastic node
-    //          3º - 3 internal cells share the plastic node
+    ArrayList<BemNode> pseudoboundary = new ArrayList<BemNode>(model.getPseudoBoundary());
     
     // Case 1:
     if (nodeInternalElements.size() == 1) {
@@ -225,25 +223,140 @@ public class Cell2DGeneration extends CellGenerationCriteria {
     }
     // Case 2:
     if (nodeInternalElements.size() == 2) {
-      ArrayList<Integer> positions = new ArrayList<Integer>();
+      
       int a = 0;
       int b = 0;
+      
       for (BemElement be : nodeInternalElements) {
-        a = getNodePositionInElement(be, node, tolerance);
+        
+        ArrayList<BemNode> nodesForNewInternalElement = new ArrayList<BemNode>();
+        initNodesForNewInternalElementList(be, nodesForNewInternalElement);
+        
+        BemElement principalTemporaryBoundaryElement = new BemElement();
+        ArrayList<BemNode> nodesForTemporaryElement = new ArrayList<BemNode>();
+        initNodesForNewInternalElementList(be, nodesForTemporaryElement);
+        
+        ArrayList<BemNode> principalNodes = new ArrayList<BemNode>();        
+        
+        a = be.coincidesWithWhichIncidence(node);
         ArrayList<BemNode> adjacentCornerNodes = getAdjacentCornerNodes(be, node);
         for (int i = 0; i < adjacentCornerNodes.size(); i++){
           BemNode nodeTest = adjacentCornerNodes.get(i);
-          if(model.nodeIsInPseudoBoundary(nodeTest)) {
-            b = getNodePositionInElement(be, nodeTest, tolerance);
+          if (model.nodeIsInPseudoBoundary(nodeTest)) {
+            b = be.coincidesWithWhichBoundaryPoint(nodeTest);            
           }
         }
-        //Needs to generalize
-        if (a == 2 && b == 3) {
+        
+        
+        ArrayList<Integer> numbers = putNumbersInCrescentOrder(a, b);
+        int s = numbers.get(0);
+        int h = numbers.get(1);
+        
+        //Acho que é opcional a sequência. Não precisa.
+        //Settando 
+        if (h - s == 1) {
+          principalNodes.add((BemNode) be.getIncidence().get(h).getNode());
+          principalNodes.add((BemNode) be.getIncidence().get(s).getNode());
+        } else {
+          principalNodes.add((BemNode) be.getIncidence().get(s).getNode());
+          principalNodes.add((BemNode) be.getIncidence().get(h).getNode());
+        }        
+        
+        principalTemporaryBoundaryElement = createTemporaryElement(be, principalNodes.get(0), principalNodes.get(1));
+        //Temporary Element is created.
+        //-----------------------------
+        
+        //Setting temporary element's nodes on Cell.
+        for (int i = 0; i < principalTemporaryBoundaryElement.getIncidence().size(); i++) {
+          BemNode provisoryNode = (BemNode) principalTemporaryBoundaryElement.getIncidence().get(i).getNode();
+          int nodePosition = principalTemporaryBoundaryElement.coincidesWithWhichBoundaryPoint(provisoryNode);
+          nodesForNewInternalElement.set(getExistingNodePosition(nodePosition, principalTemporaryBoundaryElement), provisoryNode);
+        }
+        
+        //---------------------------------------------------------------------
+        
+        for (BemNode n : principalNodes) {
+          
+          ArrayList<BemElement> temporaryElements = new ArrayList<BemElement>();
+          
+          ArrayList<BemElement> adjacentInternalElements = model.getNodeBoundaryElements(node);
+          
+          //SubCase 1
+          if (adjacentInternalElements.size() == 1) {
+           
+            BemElement beInt = adjacentInternalElements.get(0);
+            
+            BemElement tempElement = createTemporaryElement(beInt, n, node);
+            
+            temporaryElements.add(tempElement);
+            
+          }
+          
+        //SubCase 2
+          if (adjacentInternalElements.size() == 2) {
+            
+            for (int i = 0; i < 2; i++) {
+              
+              BemElement beInt = adjacentInternalElements.get(i);
+              
+              ArrayList<BemNode> nodesForTempElement = new ArrayList<BemNode>();
+              nodesForTempElement.add(n);              
+             
+              ArrayList<BemNode> adjacentCornerNodes2 = getAdjacentCornerNodes(beInt, n);
+              for (int j = 0; j < adjacentCornerNodes2.size(); j++){
+                BemNode nodeTest = adjacentCornerNodes2.get(j);
+                if (model.nodeIsInPseudoBoundary(nodeTest)) {
+                  BemNode thisNode = nodeTest;
+                  nodesForTempElement.add(thisNode);
+                }                
+              }
+              
+              BemElement tempElement = createTemporaryElement(beInt, nodesForTempElement.get(0), nodesForTempElement.get(1));
+              
+              temporaryElements.add(tempElement);
+            }            
+          }
+          
+          //AQUI ESTÁ O PROBLEMA.
+          //SubCase 3.
+          if (adjacentInternalElements.size() == 3) {
+            
+            
+            
+          }
+          
+          //Setting new node on cell.
+          BemNode newNode = createInternalNodeFromGivenNode(n, temporaryElements);
+          int incidenceNumber = principalTemporaryBoundaryElement.coincidesWithWhichBoundaryPoint(n);
+          nodesForNewInternalElement.set(getNewNodePosition(incidenceNumber, principalTemporaryBoundaryElement), newNode);
           
         }
-      }
-      
+        
+        if (principalTemporaryBoundaryElement.getShape() instanceof BL3) {
+          
+          ArrayList<BemElement> array = new ArrayList<BemElement>();         
+          array.add(principalTemporaryBoundaryElement);
+          
+          BemNode middleNode = (BemNode) principalTemporaryBoundaryElement.getIncidence().get(2).getNode();
+          
+          BemNode newMiddleNode = createInternalNodeFromGivenNode(middleNode, array);
+          nodesForNewInternalElement.set(getNewNodePosition(2, principalTemporaryBoundaryElement), newMiddleNode);
+          
+          this.addComplementaryNodes(principalTemporaryBoundaryElement, nodesForNewInternalElement, pseudoboundary);
+          
+        }
+        
+        this.setUpNewNodesParametersAndAddToModel(model, nodesForNewInternalElement);
+        
+        BemElement newCell = this.create2DCell(nodesForNewInternalElement);
+        this.setUpNewCellsParametersAndAddToModel(model, newCell);
+        
+        //Não sei se precisa dessa linha.
+//      newInternalElements.add(newCell);        
+
+      }      
     }
+    
     // Case 3:
     if (nodeInternalElements.size() == 3) {
    
@@ -253,27 +366,41 @@ public class Cell2DGeneration extends CellGenerationCriteria {
   }
   
   /**
-   * Returns the node position in the element.
-   * @param be Element;
-   * @param node Node
-   * @param tol Tolerance
-   * @return the position of a node in the element.
+   * Creates a temporary unidimensional element.
+   * @param be Internal element.
+   * @param node1 Node from internal element.
+   * @param node2 Node from internal element.
+   * @return The temporary unidimensional element created.
    */
-  private int getNodePositionInElement(BemElement be, BemNode node, double tol) {
+  private BemElement createTemporaryElement(BemElement be, BemNode node1, BemNode node2){
     
-    int a = 0;
+    BemElement temporaryElement = new BemElement();
     
-    int numberIncidences = be.getIncidence().size();
+    ArrayList<BemNode> nodesForTemporaryElement = new ArrayList<BemNode>();
+    initNodesForNewInternalElementList(be, nodesForTemporaryElement);
     
-    for (int i = 0 ; i < numberIncidences ; i++) {
-      Node nodeTest = be.getIncidence().get(i).getNode();
-      
-      if (nodeTest.getPoint().distance(node) < tol) {
-        a = i;
-      }
-    }    
+    int a = be.coincidesWithWhichBoundaryPoint(node1);
+    int b = be.coincidesWithWhichBoundaryPoint(node2);
     
-    return a;
+    ArrayList<Integer> numbers = putNumbersInCrescentOrder(a, b);
+    int s = numbers.get(0);
+    int h = numbers.get(1);
+    
+    if (h - s == 1) {
+      nodesForTemporaryElement.add((BemNode) be.getIncidence().get(h).getNode());
+      nodesForTemporaryElement.add((BemNode) be.getIncidence().get(s).getNode());
+    } else{
+      nodesForTemporaryElement.add((BemNode) be.getIncidence().get(s).getNode());
+      nodesForTemporaryElement.add((BemNode) be.getIncidence().get(h).getNode());
+    }
+    
+    if (be.getShape() instanceof BQ8) {
+      nodesForTemporaryElement.set(2, getNodeBetweenNodes(be, node1, node2));
+    }
+    
+    temporaryElement = this.create2DCell(nodesForTemporaryElement);
+    
+    return temporaryElement;
     
   }
   
@@ -289,44 +416,44 @@ public class Cell2DGeneration extends CellGenerationCriteria {
     double tol = 0.00001;
     
     if (be.getShape() instanceof BQ4) {
-      if (getNodePositionInElement(be, node, tol) == 0) {
+      if (be.coincidesWithWhichBoundaryPoint(node) == 0) {
         adjacentCornerNodes.add((BemNode) be.getIncidence().get(3).getNode());
         adjacentCornerNodes.add((BemNode) be.getIncidence().get(1).getNode());
       }
-      
-      if (getNodePositionInElement(be, node, tol) == 1) {
+     
+      if (be.coincidesWithWhichBoundaryPoint(node) == 1) {
         adjacentCornerNodes.add((BemNode) be.getIncidence().get(0).getNode());
         adjacentCornerNodes.add((BemNode) be.getIncidence().get(2).getNode());
       }
       
-      if (getNodePositionInElement(be, node, tol) == 2) {
+      if (be.coincidesWithWhichBoundaryPoint(node) == 2) {
         adjacentCornerNodes.add((BemNode) be.getIncidence().get(1).getNode());
         adjacentCornerNodes.add((BemNode) be.getIncidence().get(3).getNode());
       }
       
-      if (getNodePositionInElement(be, node, tol) == 3) {
+      if (be.coincidesWithWhichBoundaryPoint(node) == 3) {
         adjacentCornerNodes.add((BemNode) be.getIncidence().get(2).getNode());
         adjacentCornerNodes.add((BemNode) be.getIncidence().get(0).getNode());
       }
     }
     
     if (be.getShape() instanceof BQ8) {
-      if (getNodePositionInElement(be, node, tol) == 0) {
+      if (be.coincidesWithWhichBoundaryPoint(node) == 0) {
         adjacentCornerNodes.add((BemNode) be.getIncidence().get(3).getNode());
         adjacentCornerNodes.add((BemNode) be.getIncidence().get(1).getNode());
       }
       
-      if (getNodePositionInElement(be, node, tol) == 1) {
+      if (be.coincidesWithWhichBoundaryPoint(node) == 1) {
         adjacentCornerNodes.add((BemNode) be.getIncidence().get(0).getNode());
         adjacentCornerNodes.add((BemNode) be.getIncidence().get(2).getNode());
       }
       
-      if (getNodePositionInElement(be, node, tol) == 2) {
+      if (be.coincidesWithWhichBoundaryPoint(node) == 2) {
         adjacentCornerNodes.add((BemNode) be.getIncidence().get(1).getNode());
         adjacentCornerNodes.add((BemNode) be.getIncidence().get(3).getNode());
       }
       
-      if (getNodePositionInElement(be, node, tol) == 3) {
+      if (be.coincidesWithWhichBoundaryPoint(node) == 3) {
         adjacentCornerNodes.add((BemNode) be.getIncidence().get(2).getNode());
         adjacentCornerNodes.add((BemNode) be.getIncidence().get(0).getNode());
       }
@@ -367,7 +494,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
           if (!temporaryNodes.contains(internalNode)) {
             temporaryNodes.add(internalNode);
           }
-                                     
+        
         }
         
         this.addComplementaryNodes(be, nodesForNewInternalElement, temporaryNodes);
@@ -395,15 +522,17 @@ public class Cell2DGeneration extends CellGenerationCriteria {
    */
   private BemNode createInternalNodeFromGivenNode(BemNode node, ArrayList<BemElement> nodeBoundaryElements) {
     
-    IVector internalNormal = new IVector(2);
-    double l = 0.0;
-         
-    for (int i = 0; i < nodeBoundaryElements.size(); i++) {
-      BemElement elem = nodeBoundaryElements.get(i);
-      internalNormal.add(elem.getNodeNormal(node));
-//???
-      l = l + elem.getElementLength().getElement(0) / nodeBoundaryElements.size();
-    }
+    
+
+      IVector internalNormal = new IVector(2);
+      double l = 0.0;
+           
+      for (int i = 0; i < nodeBoundaryElements.size(); i++) {
+        BemElement elem = nodeBoundaryElements.get(i);
+        internalNormal.add(elem.getNodeNormal(node));
+  
+        l = l + elem.getElementLength().getElement(0) / nodeBoundaryElements.size();
+      }
     
     internalNormal.scale(-1.0 * l * beta / internalNormal.norm());
     
@@ -446,8 +575,14 @@ public class Cell2DGeneration extends CellGenerationCriteria {
     }
     if (newCell.getIncidence().size() == 8) {
       newCell.setShape(new BQ8());
-    }    
+    }
     
+    if (newCell.getIncidence().size() == 2) {
+      newCell.setShape(new BL2());
+    }
+    if (newCell.getIncidence().size() == 3) {
+      newCell.setShape(new BL3());
+    }    
   }
 
   /**
@@ -654,277 +789,72 @@ public class Cell2DGeneration extends CellGenerationCriteria {
       }
     }
     
+    //Add this to create temporary boundary elements 
+    
+    if (be.getShape() instanceof BQ4) {
+      for (int i = 0; i < 2; i++) {
+        nodesForNewInternalElement.add(null);
+      }
+    }
+    
+    if (be.getShape() instanceof BQ8) {
+      for (int i = 0; i < 3; i++) {
+        nodesForNewInternalElement.add(null);
+      }
+    }
+    
   }
   
-  //---------------------
+  /**
+   * Returns the node between 2 nodes.
+   * @param be BemElement.
+   * @param node1 Node 1.
+   * @param node2 Node 2
+   * @return the node between 2 nodes.
+   */
+  private BemNode getNodeBetweenNodes(BemElement be, BemNode node1, BemNode node2){
+    
+    BemNode node = new BemNode();
+    
+    if (be.getShape() instanceof BQ8){
+      int a = be.coincidesWithWhichIncidence(node1);
+      int b = be.coincidesWithWhichIncidence(node2);
+      ArrayList<Integer> numbers = putNumbersInCrescentOrder(a, b);
+      int s = numbers.get(0);
+      int h = numbers.get(1);
+      
+      int nodePosition = 0;
+      
+      if ((h - s == 1)){
+        nodePosition = s + 4;
+      } else{
+        nodePosition = 7;
+      }
+      
+      node = (BemNode) be.getIncidence().get(nodePosition).getNode();
+    }
+    
+    return node;
+  }
   
-//  /**
-//   * Returns a list with new internal elements which are adjacent to an eligible node.
-//   * @param model bemmodel.
-//   * @param node The eligible node.
-//   * @return newInternalElements A list of elements which can be activated by the node.
-//   */
-//  private ArrayList<BemElement> createAdjacentInternalElements(BemModel model, BemNode node) {
-//
-//    ArrayList<BemElement> newInternalElements = new ArrayList<BemElement>();
-//    
-//    if (!node.isInternal()) {
-//      newInternalElements = createIntenalElementsFromBoundaryNodes(model, node);
-//    } else {
-//      newInternalElements = createIntenalElementsFromInternalNodes(model, node);
-//    }
-//    
-//    return newInternalElements;
-//  }
-//  
-//  /**
-//   * Creates Internal Elements from boundary nodes.
-//   * @param model bemModel.
-//   * @param node The eligible node.
-//   * @return The new internal elements created.
-//   */
-//  private ArrayList<BemElement> createIntenalElementsFromBoundaryNodes(BemModel model, BemNode node) {
-//    
-//    ArrayList<BemElement> newInternalElements = new ArrayList<BemElement>();     
-//    
-//    ArrayList<BemElement> nodeBoundaryElements = model.getNodeBoundaryElements(node);
-//    
-//    for (BemElement be : nodeBoundaryElements) {
-//      
-//      int a = 0;
-//      
-//      ArrayList<BemNode> nodesForCellGeneration = new ArrayList<BemNode>();
-//      
-//      //----------------Creating cell from a boundary element-------------------
-//      for (int i = 0; i < be.getIncidence().size(); i++) {    
-//       
-//        BemNode n = (BemNode) be.getIncidence().get(i).getNode();
-//            
-//        nodesForCellGeneration.add(i, n);
-//          
-//        ArrayList<BemElement> adjacentInternalElements = model.getNodeInternalElements(n);
-//                    
-//        if (adjacentInternalElements.size() == 0) {            
-//          BemNode nodei = createInternalNodeFromBoundaryNode(model, n);
-//          nodesForCellGeneration.add((i + 2), nodei);
-//          a++;
-//        } else {
-//          BemNode nodei = getInternalNodeCreatedFromBoundaryNode(n);
-//          nodesForCellGeneration.add((i + 2), nodei);
-//        }
-//          
-//      }
-//      
-//      if (a != 0) {
-//        BemElement newBemElement = generateInternalElementFromNodesList(model, nodesForCellGeneration);
-//        newInternalElements.add(newBemElement);
-//      }
-//      //---------------Cell from a boundary element created--------------------
-//    }     
-//    
-//    return newInternalElements;
-//  }
-//  
-//  /**
-//   * Creates an internal Node from a boundary node.
-//   * @param m Modelo.
-//   * @param n Node.
-//   * @return The internal node created.
-//   */
-//  private BemNode createInternalNodeFromBoundaryNode(BemModel model, BemNode n) {
-//    
-//    ArrayList<BemElement> adjElems = model.getNodeBoundaryElements(n);
-//    
-//    IVector[] normals = new IVector[2];    
-//    
-//    for (int i = 0; i < adjElems.size(); i++) {
-//      
-//      BemElement elem = adjElems.get(i);
-//      
-//      for (int j = 0; j < elem.getIncidence().size(); j++) {
-//        
-//        BemNode nodeTest = (BemNode) elem.getIncidence().get(j).getNode();
-//        
-//        if (nodeTest.coincides(n)) {          
-//          IVector normal = elem.getNodeNormal(n);
-//          normals[i] = normal.scale2(-1.0);          
-//        }
-//        
-//      }
-//      
-//    }
-//    
-//    //Calculating the average between 2 normal vectors.
-//    IVector mediaNormal = normals[0].add2(normals[1]);
-//    double norm = mediaNormal.norm();
-//    IVector normalNormalized = mediaNormal.scale2(1.0 / norm);
-//    
-//    double xn = n.getX();
-//    double yn = n.getY();
-//    
-//    double x = xn + normalNormalized.getElement(0) * beta;
-//    double y = yn + normalNormalized.getElement(1) * beta;
-//    
-//    IPoint3d p = new IPoint3d(x, y);
-//    
-//    BemNode newNode = new BemNode(p);
-//    
-//    newNode.setInternal(true);
-//    newNode.setActive(true);
-//    newNode.setLabel("GN" + (model.getNodesList().size() + 1));
-//    model.getNodesList().add(newNode);
-//
-//    newNode.init(model.getGlobalAnalysisModel(), model.getMaterialsList().get(0), model.getConstitutiveModelsList().get(0));
-//    
-//    return newNode;
-//  }
-//  
-//  /**
-//   * Returns the internal node created from a boundary node.
-//   * @param n Boundary node
-//   * @return Internal node created from Node n.
-//   */
-//  private BemNode getInternalNodeCreatedFromBoundaryNode(BemNode n) {
-//    
-//    BemNode internalNode = new BemNode();
-//    
-//    return internalNode;
-//  }
-//  
-//  /**
-//   * Generates an internal BemElement from a nodes list.
-//   * @return The internal BemElement created.
-//   */
-//  private BemElement generateInternalElementFromNodesList(BemModel model, ArrayList<BemNode> nodesForCellGeneration) {
-//    
-//    BemElement newElem = new BemElement();
-//    
-//    for (BemNode node : nodesForCellGeneration) {      
-//      newElem.addNode(node);      
-//    }
-//    
-//    newElem.setInternal(true);
-//    newElem.setAnalysisModel(model.getGlobalAnalysisModel());
-//    newElem.setConstitutiveModel(model.getConstitutiveModelsList().get(0));
-//    newElem.setProblemDriver(model.getProblemDriver());
-//    
-//    BemNode bn = nodesForCellGeneration.get(0);
-//    if (model.getNodeBoundaryElements(bn).get(0).getShape() instanceof BL2) {
-//      newElem.setShape(new BQ4());
-//    }
-//    if (model.getNodeBoundaryElements(bn).get(0).getShape() instanceof BL3) {
-//      newElem.setShape(new BQ8());
-//    }
-//        
-//    newElem.setLabel("E" + (model.getElementsList().size() + 1));
-//    newElem.initDefaultLambdaValues();
-//    newElem.setActive(true);
-//    model.add(newElem);
-//    
-//    Material mat = Material.createInstance(model.getMaterialsList().get(0).getLabel());
-//    mat.setMaterialValues(model.getMaterialsList().get(0).getMaterialValues());
-//    model.add(mat);
-//    
-//    newElem.init(model.getGlobalAnalysisModel(), mat, model.getConstitutiveModelsList().get(0));
-//    //((BemNode) newElem.getIncidence().get(0).getNode()).init(model.getGlobalAnalysisModel(), mat, model.getConstitutiveModelsList().get(0));
-//    newElem.addDegeneration(((BemNode) newElem.getIncidence().get(0).getNode()).getDgn());
-//    model.add(newElem.getIncidence().get(0).getNode());
-//    
-//    return newElem;
-//    
-//  }
-//  
-//   
-//  private ArrayList<BemElement> createIntenalElementsFromInternalNodes(BemModel model, BemNode node) {
-//    // TODO Auto-generated method stub
-//    return null;
-//  } 
-
-
-
-//  /**
-//   * Returns a list of Inactive internal elements which are adjacent to an eligible node.
-//   * @param model A bemmodel.
-//   * @param node The eligible node.
-//   * @return a list of elements which can be activated by the node.
-//   */
-//  public static ArrayList<BemElement> getAdjacentInactiveInternalElements(BemModel model, BemNode node) {
-//
-//    ArrayList<BemElement> aiiElems = new ArrayList<BemElement>();
-//
-//    ArrayList<BemElement> inactiveCells = model.getInactiveInternalElementsList();
-//
-//    ArrayList<BemElement> ne = model.getNodeElements(node);
-//
-//    if (node.isActive() && !(node.getDgn() instanceof BemDegenerationForCsda)) {
-//
-//      for (BemElement be : ne) {
-//
-//        if (be.isInternal() && !be.isActive() && !aiiElems.contains(be)) {
-//
-//          aiiElems.add(be);
-//
-//        } else {
-//
-//          for (BemElement iie : inactiveCells) {
-//
-//            IPoint3d[] bpoints = iie.getElementsBoundaryPointsList();
-//
-//            for (int i = 0; i < bpoints.length; i++) {
-//
-//              BemNode bn = new BemNode(bpoints[i]);
-//
-//              if (be.coincidesWithAnElementBoundaryPoint(bn) && !(be instanceof BemConstantElement) && !aiiElems.contains(iie)) {
-//                if (be.coincidesWithWhichBoundaryPoint(bn) == be.coincidesWithWhichBoundaryPoint(node)) {
-//                  aiiElems.add(iie);
-//                }
-//              }
-//
-//              if (be.coincidesWithAnElementBoundaryPoint(bn) && be instanceof BemConstantElement && !aiiElems.contains(iie)) {
-//                aiiElems.add(iie);
-//              }
-//
-//            }
-//
-//          }
-//
-//        }
-//
-//      }
-//
-//    }
-//
-//    if (node.isActive() && node.getDgn() instanceof BemDegenerationForCsda) {
-//
-//      for (BemElement be : ne) {
-//
-//        ArrayList<ElementNode> beFinalEdge = ((BemElementWithEmbeddedDiscont) be).getGeomIncOfDiscontFinalEdge();
-//        BemNode n1 = (BemNode) beFinalEdge.get(0).getNode();
-//        BemNode n2 = (BemNode) beFinalEdge.get(1).getNode();
-//
-//        for (BemElement iie : inactiveCells) {
-//
-//          if (iie.coincidesWithAnElementBoundaryPoint(n1) && iie.coincidesWithAnElementBoundaryPoint(n2)) {
-//
-//            ArrayList<ElementNode> iieInitialEdge = new ArrayList<ElementNode>();
-//            iieInitialEdge.add(((BemConstantElement) iie).getGeometricIncidences().get(iie.coincidesWithWhichBoundaryPoint(n2)));
-//            iieInitialEdge.add(((BemConstantElement) iie).getGeometricIncidences().get(iie.coincidesWithWhichBoundaryPoint(n1)));
-//            ((BemElementWithEmbeddedDiscont) iie).setGeomIncOfDiscontInitialEdge(iieInitialEdge);
-//            ((BemElementWithEmbeddedDiscont) iie).setInitDiscontPos(1.0 - ((BemElementWithEmbeddedDiscont) be).getFinalDiscontPos());
-//            aiiElems.add(iie);
-//
-//          }
-//
-//        }
-//
-//      }
-//
-//    }
-//
-//    return aiiElems;
-//
-//  }
-  
- 
-
+  /**
+   * Put 2 integer numbers in crescent order in an array.
+   * @param a Number 1.
+   * @param b Number 2.
+   * @return An array with the numbers in crescent order.
+   */
+  private ArrayList<Integer> putNumbersInCrescentOrder(int a, int b) {
+    
+  ArrayList<Integer> numbers = new ArrayList<Integer>();
+      
+    if (a < b) {
+      numbers.add(a);
+      numbers.add(b);
+    } else {
+      numbers.add(b);
+      numbers.add(a);
+    }
+    
+    return numbers;
+  }
 }
