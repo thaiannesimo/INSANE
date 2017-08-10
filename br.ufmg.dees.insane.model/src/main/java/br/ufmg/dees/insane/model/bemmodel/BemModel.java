@@ -73,24 +73,44 @@ public class BemModel extends Model implements java.io.Serializable {
   /**
    * A list of eligible nodes for verification by Cell Generation Criteria.
    */
-  private ArrayList<BemNode> pseudoBoundary;
+  private ArrayList<BemNode> pseudoBoundaryNodes;
+  
+  /**
+   * A list of elements defining the current elastic boundary.
+   */
+  private ArrayList<BemElement> pseudoBoundaryElements;
   
   /**
    * Returns a list with eligible nodes for verification.
-   * @return pseudoBoundary.
+   * @return pseudoBoundaryNodes.
    */
-  public ArrayList<BemNode> getPseudoBoundary() {
-    return pseudoBoundary;
+  public ArrayList<BemNode> getPseudoBoundaryNodes() {
+    return pseudoBoundaryNodes;
   }
 
   /**
    * Modify the list of eligible nodes.
-   * @param pseudoBoundary.
+   * @param pseudoBoundaryNodes.
    */
-  public void setPseudoBoundary(ArrayList<BemNode> pseudoBoundary) {
-    this.pseudoBoundary = pseudoBoundary;
+  public void setPseudoBoundaryNodes(ArrayList<BemNode> pseudoBoundaryNodes) {
+    this.pseudoBoundaryNodes = pseudoBoundaryNodes;
+  }
+  
+  /**
+   * Returns a list with elements defining the current elastic boundary.
+   * @return pseudoBoundaryElements.
+   */
+  public ArrayList<BemElement> getPseudoBoundaryElements() {
+    return pseudoBoundaryElements;
   }
 
+  /**
+   * Modify the list of elements defining the current elastic boundary.
+   * @param pseudoBoundaryElements.
+   */
+  public void setPseudoBoundaryElements(ArrayList<BemElement> pseudoBoundaryElements) {
+    this.pseudoBoundaryElements = pseudoBoundaryElements;
+  }
 
   /**
    * A method to return the cell generation criteria.
@@ -362,8 +382,9 @@ public class BemModel extends Model implements java.io.Serializable {
   }
   
   /**
-   * A method to initiate the pseudoBoundary list:
+   * A method to initiate the pseudoBoundary lists:
    * A list with eligible nodes to be verified for cells generation criteria.
+   * A list with the current elastic boundary elements.
    */
   private void initPseudoBoundary() {
     
@@ -376,7 +397,18 @@ public class BemModel extends Model implements java.io.Serializable {
       }
     }
     
-    setPseudoBoundary(boundaryNodes);
+    setPseudoBoundaryNodes(boundaryNodes);
+    
+    ArrayList<BemElement> boundaryElements = new ArrayList<BemElement>();
+    
+    for (Iterator<Element> el = getElementsList().iterator(); el.hasNext();) {
+      BemElement be = (BemElement) el.next();
+      if (be.isActive() && !be.isInternal()) {
+        boundaryElements.add(be);
+      }
+    }
+    
+    setPseudoBoundaryElements(boundaryElements);
     
   }
   
@@ -387,7 +419,7 @@ public class BemModel extends Model implements java.io.Serializable {
    */
   public boolean boundaryElementIsInPseudoBoundary(BemElement be) {
     for (int i = 0; i < be.getIncidence().size(); i++) {
-      if (pseudoBoundary.contains(be.getIncidence().get(i).getNode())) {
+      if (pseudoBoundaryNodes.contains(be.getIncidence().get(i).getNode())) {
         return true;
       }
     }
@@ -400,7 +432,7 @@ public class BemModel extends Model implements java.io.Serializable {
    * @return A boolean.
    */
   public boolean nodeIsInPseudoBoundary(BemNode node) {
-    if (pseudoBoundary.contains(node)){
+    if (pseudoBoundaryNodes.contains(node)) {
       return true;
     }
     return false;
