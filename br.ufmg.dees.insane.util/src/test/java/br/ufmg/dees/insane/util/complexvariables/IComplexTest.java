@@ -62,8 +62,8 @@ public class IComplexTest extends TestCase {
    * Test getSquareAbsoluteValue().
    */
   public void testGetSquareAbsoluteValue() {
-    IComplex z = new IComplex(4.0, 5.0);
-    double absqz = z.getSquareAbsoluteValue();
+    IComplex z1 = new IComplex(4.0, 5.0);
+    double absqz = z1.getSquareAbsoluteValue();
     double res = 41.0;
     assertEquals("error", res, absqz, 1e-4);
     
@@ -98,8 +98,8 @@ public class IComplexTest extends TestCase {
    * Test squareComplex().
    */
   public void testSquareComplex() {
-    IComplex z = new IComplex(3.0, -2.0);
-    IComplex resp = z.squareComplex();
+    IComplex z1 = new IComplex(3.0, -2.0);
+    IComplex resp = z1.squareComplex();
     assertEquals("error", 5.0, resp.getRealPart(), 1e-4);
     assertEquals("error", -12.0, resp.getImaginaryPart(), 1e-4);
     
@@ -113,10 +113,10 @@ public class IComplexTest extends TestCase {
    * Test squareComplex2().
    */
   public void testSquareComplex2() {
-    IComplex z = new IComplex(3.0, -2.0);
-    z.squareComplex2();
-    assertEquals("error", 5.0, z.getRealPart(), 1e-4);
-    assertEquals("error", -12.0, z.getImaginaryPart(), 1e-4);
+    IComplex z1 = new IComplex(3.0, -2.0);
+    z1.squareComplex2();
+    assertEquals("error", 5.0, z1.getRealPart(), 1e-4);
+    assertEquals("error", -12.0, z1.getImaginaryPart(), 1e-4);
     
     IComplex z2 = new IComplex(3.0, 4.0);
     z2.squareComplex2();
@@ -128,15 +128,15 @@ public class IComplexTest extends TestCase {
    * Test divByComplex(IComplex denominator).
    */
   public void testDivByComplex() {
-    IComplex d = new IComplex(8.0, -2.0);
-    IComplex z = new IComplex(4.0, -2.0);
-    IComplex resp = d.divByComplex(z);
+    IComplex d1 = new IComplex(8.0, -2.0);
+    IComplex z1 = new IComplex(4.0, -2.0);
+    IComplex resp = d1.divByComplex(z1);
     assertEquals("error", 1.8, resp.getRealPart(), 1e-4);
     assertEquals("error", 0.4, resp.getImaginaryPart(), 1e-4);
     
-    IComplex e = new IComplex(3.0, 1.0);
+    IComplex d2 = new IComplex(3.0, 1.0);
     IComplex z2 = new IComplex(4.0, 2.0);
-    IComplex resp2 = e.divByComplex(z2);
+    IComplex resp2 = d2.divByComplex(z2);
     assertEquals("error", 0.7, resp2.getRealPart(), 1e-4);
     assertEquals("error", -0.1, resp2.getImaginaryPart(), 1e-4);
   }
@@ -145,25 +145,25 @@ public class IComplexTest extends TestCase {
    * Test divByComplex2(IComplex denominator).
    */
   public void testDivByComplex2() {
-    IComplex d = new IComplex(8.0, -2.0);
-    IComplex z = new IComplex(4.0, -2.0);
-    d.divByComplex2(z);
-    assertEquals("error", 1.8, d.getRealPart(), 1e-4);
-    assertEquals("error", 0.4, d.getImaginaryPart(), 1e-4);
+    IComplex d1 = new IComplex(8.0, -2.0);
+    IComplex z1 = new IComplex(4.0, -2.0);
+    d1.divByComplex2(z1);
+    assertEquals("error", 1.8, d1.getRealPart(), 1e-4);
+    assertEquals("error", 0.4, d1.getImaginaryPart(), 1e-4);
     
-    IComplex e = new IComplex(3.0, 1.0);
+    IComplex d2 = new IComplex(3.0, 1.0);
     IComplex z2 = new IComplex(4.0, 2.0);
-    e.divByComplex2(z2);
-    assertEquals("error", 0.7, e.getRealPart(), 1e-4);
-    assertEquals("error", -0.1, e.getImaginaryPart(), 1e-4);
+    d2.divByComplex2(z2);
+    assertEquals("error", 0.7, d2.getRealPart(), 1e-4);
+    assertEquals("error", -0.1, d2.getImaginaryPart(), 1e-4);
   }
   
   /**
    * Test multByReal(double alpha).
    */
   public void testMultByReal() {
-    IComplex z = new IComplex(4.0, 5.0);
-    IComplex resp = z.multByReal(5);
+    IComplex z1 = new IComplex(4.0, 5.0);
+    IComplex resp = z1.multByReal(5);
     assertEquals("error", 20.0, resp.getRealPart(), 1e-4);
     assertEquals("error", 25.0, resp.getImaginaryPart(), 1e-4);
     
@@ -177,10 +177,10 @@ public class IComplexTest extends TestCase {
    * Test multByReal2(double alpha).
    */
   public void testMultByReal2() {
-    IComplex z = new IComplex(4.0, 5.0);
-    z.multByReal2(5);
-    assertEquals("error", 20.0, z.getRealPart(), 1e-4);
-    assertEquals("error", 25.0, z.getImaginaryPart(), 1e-4);
+    IComplex z1 = new IComplex(4.0, 5.0);
+    z1.multByReal2(5);
+    assertEquals("error", 20.0, z1.getRealPart(), 1e-4);
+    assertEquals("error", 25.0, z1.getImaginaryPart(), 1e-4);
     
     IComplex z2 = new IComplex(0.0, 5.0);
     z2.multByReal2(5);
@@ -192,15 +192,15 @@ public class IComplexTest extends TestCase {
    * Test multByComplex(IComplex mul)).
    */
   public void testmultByComplex() {
-    IComplex d = new IComplex(3.0, 1.0);
-    IComplex z = new IComplex(4.0, 4.0);
-    IComplex resp = z.multByComplex(d);
+    IComplex d1 = new IComplex(3.0, 1.0);
+    IComplex z1 = new IComplex(4.0, 4.0);
+    IComplex resp = z1.multByComplex(d1);
     assertEquals("error", 8.0, resp.getRealPart(), 1e-4);
     assertEquals("error", 16.0, resp.getImaginaryPart(), 1e-4);
     
-    IComplex e = new IComplex(2.0, 5.0);
+    IComplex d2 = new IComplex(2.0, 5.0);
     IComplex z2 = new IComplex(1.0, -2.0);
-    IComplex resp2 = z2.multByComplex(e);
+    IComplex resp2 = z2.multByComplex(d2);
     assertEquals("error", 12.0, resp2.getRealPart(), 1e-4);
     assertEquals("error", 1.0, resp2.getImaginaryPart(), 1e-4);
   }
@@ -209,15 +209,15 @@ public class IComplexTest extends TestCase {
    * Test multByComplex2(IComplex mul)).
    */
   public void testmultByComplex2() {
-    IComplex d = new IComplex(3.0, 1.0);
-    IComplex z = new IComplex(4.0, 4.0);
-    z.multByComplex2(d);
-    assertEquals("error", 8.0, z.getRealPart(), 1e-4);
-    assertEquals("error", 16.0, z.getImaginaryPart(), 1e-4);
+    IComplex d1 = new IComplex(3.0, 1.0);
+    IComplex z1 = new IComplex(4.0, 4.0);
+    z1.multByComplex2(d1);
+    assertEquals("error", 8.0, z1.getRealPart(), 1e-4);
+    assertEquals("error", 16.0, z1.getImaginaryPart(), 1e-4);
     
-    IComplex e = new IComplex(2.0, 5.0);
+    IComplex d2 = new IComplex(2.0, 5.0);
     IComplex z2 = new IComplex(1.0, -2.0);
-    z2.multByComplex2(e);
+    z2.multByComplex2(d2);
     assertEquals("error", 12.0, z2.getRealPart(), 1e-4);
     assertEquals("error", 1.0, z2.getImaginaryPart(), 1e-4);
   }
@@ -226,15 +226,15 @@ public class IComplexTest extends TestCase {
    * Test sub(IComplex cn).
    */
   public void testSub() {
-    IComplex d = new IComplex(0.0, 9.0);
-    IComplex z = new IComplex(-2.0, 0.0);
-    IComplex resp = d.sub(z);
+    IComplex d1 = new IComplex(0.0, 9.0);
+    IComplex z1 = new IComplex(-2.0, 0.0);
+    IComplex resp = d1.sub(z1);
     assertEquals("error", 2.0, resp.getRealPart(), 1e-4);
     assertEquals("error", 9.0, resp.getImaginaryPart(), 1e-4);
     
-    IComplex e = new IComplex(1.0, 1.0);
+    IComplex d2 = new IComplex(1.0, 1.0);
     IComplex z2 = new IComplex(3.0, 2.0);
-    IComplex resp2 = e.sub(z2);
+    IComplex resp2 = d2.sub(z2);
     assertEquals("error", -2.0, resp2.getRealPart(), 1e-4);
     assertEquals("error", -1.0, resp2.getImaginaryPart(), 1e-4);
   }
@@ -243,17 +243,17 @@ public class IComplexTest extends TestCase {
    * Test sub2(IComplex cn).
    */
   public void testSub2() {
-    IComplex d = new IComplex(0.0, 9.0);
-    IComplex z = new IComplex(-2.0, 0.0);
-    d.sub2(z);
-    assertEquals("error", 2.0, d.getRealPart(), 1e-4);
-    assertEquals("error", 9.0, d.getImaginaryPart(), 1e-4);
+    IComplex d1 = new IComplex(0.0, 9.0);
+    IComplex z1 = new IComplex(-2.0, 0.0);
+    d1.sub2(z1);
+    assertEquals("error", 2.0, d1.getRealPart(), 1e-4);
+    assertEquals("error", 9.0, d1.getImaginaryPart(), 1e-4);
     
-    IComplex e = new IComplex(1.0, 1.0);
+    IComplex d2 = new IComplex(1.0, 1.0);
     IComplex z2 = new IComplex(3.0, 2.0);
-    e.sub2(z2);
-    assertEquals("error", -2.0, e.getRealPart(), 1e-4);
-    assertEquals("error", -1.0, e.getImaginaryPart(), 1e-4);
+    d2.sub2(z2);
+    assertEquals("error", -2.0, d2.getRealPart(), 1e-4);
+    assertEquals("error", -1.0, d2.getImaginaryPart(), 1e-4);
   }
 
 }
