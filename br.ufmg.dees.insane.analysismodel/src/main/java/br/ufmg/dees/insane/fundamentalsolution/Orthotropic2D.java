@@ -218,7 +218,274 @@ public class Orthotropic2D extends FundamentalSolution {
         
       case FundamentalSolution.DE:
         
+        IComplex[] d = new IComplex[2];
+        
+        for (int i = 0; i < 2; i++) {
+          d[i] = z[i].sub(z0[i]);
+        }
+        
+        IComplex aux17 = new IComplex();
+        aux17.setIComplex(dP[0][0].multByComplex(dA[0][0]));
+        aux17.multByReal2(1.0);
+        aux17.divByComplex2(d[0]);
+        
+        IComplex aux18 = new IComplex();
+        aux18.setIComplex(dP[0][1].multByReal(1.0));
+        aux18.divByComplex2(d[1]);
+        
+        IComplex aux19 = new IComplex();
+        aux19.setIComplex(dP[1][0].multByComplex(dA[0][0]));
+        aux19.multByReal2(1.0);
+        aux19.divByComplex2(d[0]);
+        
+        IComplex aux20 = new IComplex();
+        aux20.setIComplex(dP[1][1].multByReal(1.0));
+        aux20.divByComplex2(d[1]);
+        
+        IComplex aux21 = new IComplex();
+        aux21.setIComplex(dP[1][0].multByComplex(dA[0][0]));
+        aux21.multByComplex2(dMu[0]);;
+        aux21.divByComplex2(d[0]);
+        
+        IComplex aux22 = new IComplex();
+        aux22.setIComplex(dP[1][1].multByComplex(dMu[1]));
+        aux22.divByComplex2(d[1]);
+        
+        IComplex aux23 = new IComplex();
+        aux23.setIComplex(dP[0][0].multByComplex(dA[1][0]));
+        aux23.multByComplex2(dMu[0]);;
+        aux23.divByComplex2(d[0]);
+        
+        IComplex aux24 = new IComplex();
+        aux24.setIComplex(dP[0][1].multByComplex(dMu[1]));
+        aux24.divByComplex2(d[1]);
+        
+        IComplex aux25 = new IComplex();
+        aux25.setIComplex(dP[1][0].multByComplex(dA[1][0]));
+        aux25.multByComplex2(dMu[0]);
+        aux25.divByComplex2(d[0]);
+        
+        IComplex aux26 = new IComplex();
+        aux26.setIComplex(dP[1][1].multByComplex(dMu[1]));
+        aux26.divByComplex2(d[1]);
+        
+        IComplex aux27 = new IComplex();
+        aux27.setIComplex(dP[0][0].multByComplex(dA[0][0]));
+        aux27.multByComplex2(dMu[0]);
+        aux27.divByComplex2(d[0]);
+        
+        IComplex aux28 = new IComplex();
+        aux28.setIComplex(dP[0][1].multByComplex(dMu[1]));
+        aux28.divByComplex2(d[1]);
+        
+        IComplex aux29 = new IComplex();
+        aux29.setIComplex(dP[0][0].multByComplex(dA[1][0]));
+        aux29.multByReal2(1.0);
+        aux29.divByComplex2(d[0]);
+        
+        IComplex aux30 = new IComplex();
+        aux30.setIComplex(dP[0][1].multByReal(1.0));
+        aux30.divByComplex2(d[1]);
+        
+        IComplex aux31 = new IComplex();
+        aux31.setIComplex(dP[1][0].multByComplex(dA[1][0]));
+        aux31.multByReal2(1.0);
+        aux31.divByComplex2(d[0]);
+        
+        IComplex aux32 = new IComplex();
+        aux32.setIComplex(dP[1][1].multByReal(1.0));
+        aux32.divByComplex2(d[1]);
+        
+        IComplex u111 = new IComplex();
+        u111.setIComplex(aux17.add(aux18));
+        
+        IComplex u121 = new IComplex();
+        u121.setIComplex(aux19.add(aux20));
+        
+        IComplex u122 = new IComplex();
+        u122.setIComplex(aux21.add(aux22));
+        
+        IComplex u212 = new IComplex();
+        u212.setIComplex(aux23.add(aux24));
+        
+        IComplex u222 = new IComplex();
+        u222.setIComplex(aux25.add(aux26));
+        
+        IComplex u112 = new IComplex();
+        u112.setIComplex(aux27.add(aux28));
+        
+        IComplex u211 = new IComplex();
+        u211.setIComplex(aux29.add(aux30));
+        
+        IComplex u221 = new IComplex();
+        u221.setIComplex(aux31.add(aux32));
+        
+        IMatrix statDeijk = new IMatrix(3, 2);
+        
+        statDeijk.getMatrix()[0][0] = 2.0 * u111.getRealPart();
+        statDeijk.getMatrix()[1][0] = 2.0 * u212.getRealPart();
+        statDeijk.getMatrix()[2][0] = (2.0 * u112.getRealPart() + 2.0 * u211.getRealPart()) / 2.0;
+        
+        statDeijk.getMatrix()[0][1] = 2.0 * u121.getRealPart();
+        statDeijk.getMatrix()[1][1] = 2.0 * u222.getRealPart();
+        statDeijk.getMatrix()[2][1] = (2.0 * u122.getRealPart() + 2.0 * u221.getRealPart()) / 2.0;
+        
+        return statDeijk;
+        
       case FundamentalSolution.SE:
+        
+        IComplex[] e = new IComplex[2];
+        
+        for (int i = 0; i < 2; i++) {
+          e[i] = z[i].sub(z0[i]);
+          e[i].squareComplex2();
+        }
+        
+        IComplex[] nor = new IComplex[2];
+        nor[0].setRealPart(n1);
+        nor[0].setImaginaryPart(0);
+        
+        nor[1].setRealPart(n2);
+        nor[1].setImaginaryPart(0);
+        
+        IComplex[] f = new IComplex[2];
+        
+        for (int i = 0; i < 2; i++) {
+          f[i] = dMu[i].multByComplex(nor[0]);
+          f[i].sub2(nor[1]);
+        }
+        
+        IComplex aux33 = new IComplex();
+        aux33.setIComplex(f[0].multByComplex(dA[0][0]));
+        aux33.multByComplex2(dMu[0]);
+        aux33.multByReal2(1.0);
+        aux33.divByComplex2(e[0]);
+        
+        IComplex aux34 = new IComplex();
+        aux34.setIComplex(f[1].multByComplex(dA[0][1]));
+        aux34.multByComplex2(dMu[1]);
+        aux34.multByReal2(1.0);
+        aux34.divByComplex2(e[1]);
+        
+        IComplex aux35 = new IComplex();
+        aux35.setIComplex(f[0].multByComplex(dA[0][0]));
+        aux35.multByReal2(-1.0);
+        aux35.multByReal2(1.0);
+        aux35.divByComplex2(e[0]);
+        
+        IComplex aux36 = new IComplex();
+        aux36.setIComplex(f[1].multByComplex(dA[0][1]));
+        aux36.multByReal2(-1.0);
+        aux36.multByReal2(1.0);
+        aux36.divByComplex2(e[1]);
+        
+        IComplex aux37 = new IComplex();
+        aux37.setIComplex(f[0].multByComplex(dA[1][0]));
+        aux37.multByComplex2(dMu[0]);
+        aux37.multByComplex2(dMu[0]);
+        aux37.divByComplex2(e[0]);
+        
+        IComplex aux38 = new IComplex();
+        aux38.setIComplex(f[1].multByComplex(dA[1][1]));
+        aux38.multByComplex2(dMu[1]);
+        aux38.multByComplex2(dMu[1]);
+        aux38.divByComplex2(e[1]);
+        
+        IComplex aux39 = new IComplex();
+        aux39.setIComplex(f[0].multByComplex(dA[1][0]));
+        aux39.multByReal2(-1.0);
+        aux39.multByComplex2(dMu[0]);
+        aux39.divByComplex2(e[0]);
+        
+        IComplex aux40 = new IComplex();
+        aux40.setIComplex(f[1].multByComplex(dA[1][1]));
+        aux40.multByReal2(-1.0);
+        aux40.multByComplex2(dMu[1]);
+        aux40.divByComplex2(e[1]);
+        
+        IComplex aux41 = new IComplex();
+        aux41.setIComplex(f[0].multByComplex(dA[0][0]));
+        aux41.multByComplex2(dMu[0]);
+        aux41.multByComplex2(dMu[0]);
+        aux41.divByComplex2(e[0]);
+        
+        IComplex aux42 = new IComplex();
+        aux42.setIComplex(f[1].multByComplex(dA[0][1]));
+        aux42.multByComplex2(dMu[1]);
+        aux42.multByComplex2(dMu[1]);
+        aux42.divByComplex2(e[1]);
+        
+        IComplex aux43 = new IComplex();
+        aux43.setIComplex(f[0].multByComplex(dA[1][0]));
+        aux43.multByComplex2(dMu[0]);
+        aux43.multByReal2(1.0);
+        aux43.divByComplex2(e[0]);
+        
+        IComplex aux44 = new IComplex();
+        aux44.setIComplex(f[1].multByComplex(dA[1][1]));
+        aux44.multByComplex2(dMu[1]);
+        aux44.multByReal2(1.0);
+        aux44.divByComplex2(e[1]);
+        
+        IComplex aux45 = new IComplex();
+        aux45.setIComplex(f[0].multByComplex(dA[0][0]));
+        aux45.multByReal2(-1.0);
+        aux45.multByComplex2(dMu[0]);
+        aux45.divByComplex2(e[0]);
+        
+        IComplex aux46 = new IComplex();
+        aux46.setIComplex(f[1].multByComplex(dA[1][1]));
+        aux46.multByReal2(-1.0);
+        aux46.multByComplex2(dMu[1]);
+        aux46.divByComplex2(e[1]);
+        
+        IComplex aux47 = new IComplex();
+        aux47.setIComplex(f[0].multByComplex(dA[1][0]));
+        aux47.multByReal2(-1.0);
+        aux47.multByReal2(1.0);
+        aux47.divByComplex2(e[0]);
+        
+        IComplex aux48 = new IComplex();
+        aux48.setIComplex(f[1].multByComplex(dA[1][1]));
+        aux48.multByReal2(-1.0);
+        aux48.multByReal2(1.0);
+        aux48.divByComplex2(e[1]);
+        
+        IComplex t111 = new IComplex();
+        t111.setIComplex(aux33.add(aux34));
+        
+        IComplex t121 = new IComplex();
+        t121.setIComplex(aux35.add(aux36));
+        
+        IComplex t212 = new IComplex();
+        t212.setIComplex(aux37.add(aux38));
+        
+        IComplex t222 = new IComplex();
+        t222.setIComplex(aux39.add(aux40));
+        
+        IComplex t112 = new IComplex();
+        t112.setIComplex(aux41.add(aux42));
+        
+        IComplex t211 = new IComplex();
+        t211.setIComplex(aux43.add(aux44));
+        
+        IComplex t122 = new IComplex();
+        t122.setIComplex(aux45.add(aux46));
+        
+        IComplex t221 = new IComplex();
+        t221.setIComplex(aux47.add(aux48));
+        
+        IMatrix statSeijk = new IMatrix(3, 2);
+        
+        statSeijk.getMatrix()[0][0] = - 2.0 * t111.getRealPart();
+        statSeijk.getMatrix()[1][0] = - 2.0 * t221.getRealPart();
+        statSeijk.getMatrix()[2][0] = (- 2.0 * t112.getRealPart() - 2.0 * t211.getRealPart()) / 2.0;
+        
+        statSeijk.getMatrix()[0][1] = - 2.0 * t121.getRealPart();
+        statSeijk.getMatrix()[1][1] = - 2.0 * t222.getRealPart();
+        statSeijk.getMatrix()[2][1] = (- 2.0 * t122.getRealPart() - 2.0 * t221.getRealPart()) / 2.0;
+        
+        return statSeijk;
 
       default:
         throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
