@@ -44,7 +44,9 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchEnrichment3D;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.SignEnrichment3D;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -91,12 +93,27 @@ public class GxFemPhysicallyNonLinear extends GFemParametric {
       // Applies standard XFEM partitioning to derivedShapeFunction matrix
       ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
       int nEnrichCols = 0;
+      Vector<Boolean> enrClns = new Vector<Boolean>();
       ListIterator<ElementNode> incidence = aux.getIncidence().listIterator();
       while (incidence.hasNext()) {
         Node currentNode = incidence.next().getNode();
+        enrClns.add(false);
         ArrayList<EnrichmentType> enrichmentArray = currentNode.getArrayNodeValues("ENRICHMENT_TYPE");
         if (!enrichmentArray.isEmpty()) {
-          nEnrichCols = nEnrichCols + enrichmentArray.size();
+          ListIterator<EnrichmentType> enrichs = enrichmentArray.listIterator();
+          while (enrichs.hasNext()) {
+            EnrichmentType enrich = enrichs.next();
+            if (enrich instanceof SignEnrichment3D) {
+              nEnrichCols = nEnrichCols + 1;
+              enrClns.add(true);
+            } else if (enrich instanceof BranchEnrichment3D) {
+              nEnrichCols = nEnrichCols + 4;
+              enrClns.add(true);
+              enrClns.add(true);
+              enrClns.add(true);
+              enrClns.add(true);
+            }
+          }
         }
       }
       ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -108,10 +125,10 @@ public class GxFemPhysicallyNonLinear extends GFemParametric {
         
         // Applies standard XFEM partitioning to derivedShapeFunction matrix
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-        int nNodes = aux.getIncidence().size();
+        //int nNodes = aux.getIncidence().size();
         int nStdCols = derivedShapeFunction.getNumCol() - nEnrichCols;
         IMatrix tempDerivedShapeFunction = new IMatrix(derivedShapeFunction.getNumRow(), derivedShapeFunction.getNumCol());
-        int s = 0;
+        /*int s = 0;
         for (int i = 0; i < nStdCols; i++) {
           tempDerivedShapeFunction.setColumn(i, derivedShapeFunction.getColumn(s));
           s = s + 1 + (int) (nEnrichCols / nNodes);
@@ -120,11 +137,26 @@ public class GxFemPhysicallyNonLinear extends GFemParametric {
         for (int i = nEnrichCols; i < derivedShapeFunction.getNumCol(); i++) {
           tempDerivedShapeFunction.setColumn(i, derivedShapeFunction.getColumn(s));
           s = s + 1 + (int) (nEnrichCols / nNodes);
+        }*/
+        ListIterator<Boolean> enrCls = enrClns.listIterator();
+        int stCol = 0;
+        int enCol = 0;
+        while (enrCls.hasNext()) {
+          boolean positionOfColIsEnriched = enrCls.next(); 
+          int i = enrCls.previousIndex();
+          if (!positionOfColIsEnriched) {
+            tempDerivedShapeFunction.setColumn(stCol, derivedShapeFunction.getColumn(i));
+            stCol++;
+          } else {
+            tempDerivedShapeFunction.setColumn((nStdCols + enCol), derivedShapeFunction.getColumn(i));
+            enCol++;
+          }
         }
+        
         
         IMatrix tempDerivedShapeFunction2 = new IMatrix(derivedShapeFunction.getNumRow(), derivedShapeFunction.getNumCol());
         int r = 0;
-        s = 0;
+        int s = 0;
         for (int i = 0; i < 3; i++) {
           s = i;
           for (int j = 0; j < 3; j++) {
@@ -337,11 +369,7 @@ public class GxFemPhysicallyNonLinear extends GFemParametric {
         IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, tGlobal.getNumCol());
         k1.mulTransposeLeft(nCrack, tGlobal);
         stiffnessMatrix.mul(k1, nCrack);
-        double weight = degeneration.getRepresentation().getWeight(); // Computes
-                                                                      // the
-                                                                      // Jacobian
-                                                                      // transformation
-                                                                      // (detJ).
+        double weight = degeneration.getRepresentation().getWeight();
         double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
             degeneration.getGeometricProperties());
         stiffnessMatrix.setScale(weight * integrationFactor);

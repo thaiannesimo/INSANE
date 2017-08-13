@@ -63,7 +63,7 @@ public class EnrichedShape extends Shape implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  private Shape originalShape;
+  protected Shape originalShape;
 
   /**
    * Returns the GFEM shape function (classic GFEM and GFEMgl).
@@ -163,8 +163,8 @@ public class EnrichedShape extends Shape implements Serializable {
         } else if (enrichmentArray.get(contEnrich) instanceof NearTipEnrichment) {
           nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
         } else if (enrichmentArray.get(contEnrich) instanceof SignEnrichment3D) {
-          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
-              incidence.get(contNode), elementSon);
+          nodalParcialMultipliers = ((SignEnrichment3D)enrichmentArray.get(contEnrich)).getEnrichmentMultipliers(nCgC,
+              incidence.get(contNode), elementSon, contNode);
         } else if (enrichmentArray.get(contEnrich) instanceof BranchEnrichment3D) {
           nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
               incidence.get(contNode), elementSon);
@@ -497,23 +497,16 @@ public class EnrichedShape extends Shape implements Serializable {
           yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
           zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
         } else if (enrichmentArray.get(contEnrich) instanceof SignEnrichment3D) {
-          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode),
-              elementSon);
-          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
-          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
-          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
+          multipliers = ((SignEnrichment3D)enrichmentArray.get(contEnrich)).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon, contNode);
+          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
+          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
+          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
         } else if (enrichmentArray.get(contEnrich) instanceof BranchEnrichment3D) {
-          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode),
-              elementSon);
-          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
-          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
-          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
+          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+          BranchEnrichment3D enr = (BranchEnrichment3D)enrichmentArray.get(contEnrich);
+          xDevMultipliers = enr.getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon, contNode, g);
+          yDevMultipliers = enr.getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon, contNode, g);
+          zDevMultipliers = enr.getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon, contNode, g);
         } else {
           // multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode),
           // elementSon);

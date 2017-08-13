@@ -73,6 +73,7 @@ public class UiRichFull extends ListResourceBundle {
       { "itmOpenModalAnalysisResults", "Modal analysis" },
       { "itemAnsysToInsaneFiles", "Import ANSYS files" },
       { "itemAbaqusToInsaneFiles", "Import ABAQUS files" },
+      { "itemVtkToInsaneFiles", "Import VTK files" },
       { "itemMeshlessnodes", "Import NASTRAN to meshless" },
       { "itmImportSettings", "Import settings" },
       { "itmPostpModelList", "Postp models" },

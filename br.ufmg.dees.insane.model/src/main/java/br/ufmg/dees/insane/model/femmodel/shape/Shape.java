@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.ElementVolume;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
+import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape3D;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -310,6 +311,7 @@ public abstract class Shape {
     is.add(new Tetra10());
     is.add(new Tetra4());
     is.add(new EnrichedShape());
+    is.add(new EnrichedShape3D());
 
     return is;
   }

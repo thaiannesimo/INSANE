@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.parser.transcriptor.modeldata;
 /**
  * A class that represents the node model in ANSYS.
  * @author Igor Silva & Samuel Penna
- * @since 14/12/2011
+ * @since 14/12/2011, modified July 2017
  */
 
 public class NodeTranscription {
@@ -40,6 +40,7 @@ public class NodeTranscription {
   private String id;
   private boolean[] restraint;
   private boolean[] restraintDof;
+  private double[] preDisplacements;
   private EnrichedTranscription enr;
   private ElementTranscription[] elem;
   private double scalarFactor;
@@ -212,6 +213,23 @@ public class NodeTranscription {
     s += "" + this.getX() + " " + this.getY() + " " + this.getZ() + "";
 
     return s;
+  }
+  
+  /**
+   * printPreDisplacements method.
+   * @return string
+   */
+  public String printPreDisplacements() {
+    StringBuffer s = new StringBuffer();
+    
+    for (int i = 0; i < this.getPreDisplacements().length; i++) {
+      double preDisp = this.getPreDisplacements()[i];
+      s.append(preDisp).append(" ");
+    }
+    
+    s.setLength(s.length() - 1);
+
+    return s.toString();
   }
 
   /**
@@ -513,6 +531,22 @@ public class NodeTranscription {
    */
   public void setLoadZ(double loadZ) {
     this.loadZ = loadZ;
+  }
+
+  /**
+   * Returns the preDisplacements.
+   * @return the preDisplacements
+   */
+  public double[] getPreDisplacements() {
+    return preDisplacements;
+  }
+
+  /**
+   * Sets the preDisplacements.
+   * @param preDisplacements the preDisplacements to set
+   */
+  public void setPredisplacements(double[] preDisplacements) {
+    this.preDisplacements = preDisplacements;
   }
 
 }

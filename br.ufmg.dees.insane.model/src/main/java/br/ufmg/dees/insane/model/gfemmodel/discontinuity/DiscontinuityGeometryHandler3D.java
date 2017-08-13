@@ -2247,6 +2247,22 @@ public class DiscontinuityGeometryHandler3D {
     }
   }
 
+  /**
+   * @return the m_cutBoundary
+   */
+  public Vector<Segment_3> getM_cutBoundary() {
+    return m_cutBoundary;
+  }
+
+  /**
+   * @return the m_cutBoundaryTransformationMatrices
+   */
+  public Vector<IMatrix> getM_cutBoundaryTransformationMatrices() {
+    return m_cutBoundaryTransformationMatrices;
+  }
+  
+  
+
 }
 
 

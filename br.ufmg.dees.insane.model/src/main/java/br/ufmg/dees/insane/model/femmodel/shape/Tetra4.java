@@ -50,9 +50,14 @@ public class Tetra4 extends NcsTetrahedral implements Serializable {
 
     IVector n = new IVector(4);
 
-    double n0 = (1 - a - b - c);
+    /*double n0 = (1 - a - b - c);
     double n1 = (a);
     double n2 = (b);
+    double n3 = (c);*/
+    
+    double n0 = (a);
+    double n1 = (b);
+    double n2 = (1 - a - b - c);
     double n3 = (c);
 
     n.setElement(0, n0);
@@ -68,19 +73,31 @@ public class Tetra4 extends NcsTetrahedral implements Serializable {
     IMatrix dl = new IMatrix(3, 4);
 
     // derivadas em relacao a xi (a = xi e b = eta e c = zeta)
-    double dl0 = (-1);
+    /*double dl0 = (-1);
     double dl1 = (1);
     double dl2 = (0);
+    double dl3 = (0);*/
+    double dl0 = (1);
+    double dl1 = (0);
+    double dl2 = (-1);
     double dl3 = (0);
     // derivadas em relacao a eta (a = xi e b = eta e c = zeta)
-    double dl4 = (-1);
+    /*double dl4 = (-1);
     double dl5 = (0);
     double dl6 = (1);
+    double dl7 = (0);*/
+    double dl4 = (0);
+    double dl5 = (1);
+    double dl6 = (-1);
     double dl7 = (0);
     // derivadas em relacao a zeta (a = xi e b = eta e c = zeta)
-    double dl8 = (-1);
+    /*double dl8 = (-1);
     double dl9 = (0);
     double dl10 = (0);
+    double dl11 = (1);*/
+    double dl8 = (0);
+    double dl9 = (0);
+    double dl10 = (-1);
     double dl11 = (1);
 
     // derivadas em relacao a xi na linha 0 da IMatrix

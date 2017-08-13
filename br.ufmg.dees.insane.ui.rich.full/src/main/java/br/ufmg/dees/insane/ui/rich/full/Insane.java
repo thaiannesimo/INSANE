@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportAbaqusFilesComm
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportAnsysFilesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportGfemXmlCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportMeshlessNodesCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportVtkFilesCommand;
 import br.ufmg.dees.insane.ui.rich.full.view.command.MeshModelCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.OpenGeoCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.OpenMeshCommand;
@@ -107,6 +108,7 @@ public class Insane {
     frame.getItemOpenAttributes().setCommand(new ImportGfemXmlCommand(frame));
     frame.getItemAnsysToInsaneFiles().setCommand(new ImportAnsysFilesCommand(frame));
     frame.getItemAbaqusToInsaneFiles().setCommand(new ImportAbaqusFilesCommand(frame));
+    frame.getItemVtkToInsaneFiles().setCommand(new ImportVtkFilesCommand(frame));
     frame.getItemMeshlessnodes().setCommand(new ImportMeshlessNodesCommand(frame));
     frame.getItemLoadPostpXmlFile().setCommand(new LoadPostpXmlCommand(frame));
     frame.getItemOpenLinearAnalysisResults().setCommand(new ImportPostpXmlCommand(frame));

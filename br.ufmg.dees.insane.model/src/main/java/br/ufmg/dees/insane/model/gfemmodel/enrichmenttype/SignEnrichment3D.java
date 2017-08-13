@@ -110,10 +110,16 @@ public class SignEnrichment3D extends EnrichmentType {
   /* (non-Javadoc)
    * @see br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType#getEnrichmentMultipliers(br.ufmg.dees.insane.util.linearalgebra.IVector, br.ufmg.dees.insane.model.femmodel.node.ElementNode, br.ufmg.dees.insane.model.femmodel.element.Element)
    */
-  @SuppressWarnings("unchecked")
   @Override
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element element) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+  
+  @SuppressWarnings("unchecked")
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element element, int elmLocalNumber) {
     // TODO Auto-generated method stub
     ArrayList<Double> multipliers = new ArrayList<Double>();
     
@@ -127,20 +133,11 @@ public class SignEnrichment3D extends EnrichmentType {
     ListIterator<Integer> iter = ((Vector<Integer>) element.getElementValues("mSignEnrichedVertexIds")).listIterator();
     while (iter.hasNext()) {
       int currentNodeId = iter.next();
-      if (currentNodeId == Integer.parseInt(currentNode.getNode().getLabel()) - 1) {
+      if (currentNodeId == elmLocalNumber) {
         currentFctValue = (double) (pointIsAbove - ((Vector<Integer>)element.getElementValues("mPointIsAbove")).get(currentNodeId));
         break;
       }
     }
-    
-    /*ListIterator<Integer> iter = ((Vector<Integer>) element.getElementValues("mSignEnrichedVertexIds")).listIterator();
-    while (iter.hasNext()) {
-      int currentNodeId = iter.next();
-      if (currentNodeId == Integer.parseInt(currentNode.getNode().getLabel()) - 1) {
-        currentFctValue = (double) ((Vector<Integer>)element.getElementValues("mPointIsAbove")).get(currentNodeId);
-        break;
-      }
-    }*/
 
     multipliers.add(currentFctValue);
 
