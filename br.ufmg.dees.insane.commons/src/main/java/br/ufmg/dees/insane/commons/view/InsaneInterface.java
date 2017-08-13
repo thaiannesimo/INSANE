@@ -512,7 +512,7 @@ public class InsaneInterface extends Interface {
     itemSaveAs.setText(bundle.getString("itmSaveAs"));
     itemAnsysToInsaneFiles.setText(bundle.getString("itemAnsysToInsaneFiles"));
     // itemAbaqusToInsaneFiles.setText(bundle.getString("itemAbaqusToInsaneFiles"));
-    itemVtkToInsaneFiles.setText(bundle.getString("itemVtkToInsaneFiles"));
+    //itemVtkToInsaneFiles.setText(bundle.getString("itemVtkToInsaneFiles"));
     itemMeshlessnodes.setText(bundle.getString("itemMeshlessnodes"));
     itemLoadPostpXMLFile.setText(bundle.getString("itmLoadPostpXMLFiles"));
     itemOpenLinearAnalysisResults.setText(bundle.getString("itmOpenLinearAnalysisResults"));
