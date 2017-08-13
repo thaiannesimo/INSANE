@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ClosestPointProjection;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ReturnMappingAlgorithm;
 //import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -63,7 +64,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
 
   /** Constructs this Constitutive Model. */
   public ElastoPlasticConstitutiveModelFilter() {
-
+    this.returnMappingAlgorithm = new ClosestPointProjection();
   }
 
   /**

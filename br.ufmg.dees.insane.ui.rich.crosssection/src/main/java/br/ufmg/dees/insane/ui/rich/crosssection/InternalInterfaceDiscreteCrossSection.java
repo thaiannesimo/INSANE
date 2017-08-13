@@ -757,7 +757,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
   @Override
   public void setAllLabels(Locale currentLoc) {
     this.currentLocale = currentLoc;
-    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection",
+    bundle = ResourceBundle.getBundle("UiRichCrosssection",
         currentLocale);
 
     this.setTitle(bundle.getString("INSANEDiscreteCrossSectionTitle") + InsaneProperties.getVersion());

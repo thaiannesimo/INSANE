@@ -63,7 +63,8 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
    * Constructor.
    */
   public ConcreteCohesiveCrack() {
-    this.setLabel("ConcreteCohesiveCrack");
+    String label = ConcreteCohesiveCrack.class.getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6));
     this.kapaList = new ArrayList<Double>();
     this.maxKapa = 0.0;

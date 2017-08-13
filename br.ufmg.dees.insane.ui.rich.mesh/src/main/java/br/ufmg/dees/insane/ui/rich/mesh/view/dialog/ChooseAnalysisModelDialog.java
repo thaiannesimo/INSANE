@@ -84,7 +84,7 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
     this.intFrame = parent;
     this.frame = (InsaneInterface) intFrame.getOwner();
     this.combinable = intFrame.getCombinable();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
+    this.bundle = ResourceBundle.getBundle("UiRichPrep",
         intFrame.getOwner().getLocale());
     this.w = 450;
     this.init();
@@ -105,7 +105,7 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
     this.intFrame = (InternalInterfaceMesh) intFrame;
     this.frame = (InsaneInterface) intFrame.getOwner();
     this.combinable = combinable;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
+    this.bundle = ResourceBundle.getBundle("UiRichPrep",
         intFrame.getOwner().getLocale());
     this.w = 450;
     this.init();

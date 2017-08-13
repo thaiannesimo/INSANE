@@ -78,7 +78,8 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
    * Constructor.
    */
   public MomentCurvatureMaterial() {
-    this.setLabel("MomentCurvatureMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>());
   }
 

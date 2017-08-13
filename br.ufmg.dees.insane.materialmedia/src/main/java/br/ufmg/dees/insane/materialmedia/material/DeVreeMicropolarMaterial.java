@@ -54,7 +54,8 @@ public class DeVreeMicropolarMaterial extends DeVreeMaterial implements Micromor
    * Constructs a Concrete bilinear Material.
    */
   public DeVreeMicropolarMaterial() {
-    this.setLabel("DeVreeMicropolarMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(7, 1));
   }
 
@@ -70,7 +71,8 @@ public class DeVreeMicropolarMaterial extends DeVreeMaterial implements Micromor
    * @param kr proportionality factor between compression and traction behavior
    */
   public DeVreeMicropolarMaterial(double elasticity, double poisson, double bendingLength, double torsionLength, double alpha, double eta, double kr) {
-    this.setLabel("DeVreeMicropolarMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4));
     this.setMaterialValues(Material.ELASTICITY, elasticity);
     this.setMaterialValues(Material.POISSON, poisson);

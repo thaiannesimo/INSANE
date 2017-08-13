@@ -95,7 +95,8 @@ public class ExponentialSoftening extends Material implements Damageable, Serial
    * Constructs a Concrete bilinear Material.
    */
   public ExponentialSoftening() {
-    this.setLabel("ExponentialSoftening");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
     variables = new HashMap<String, Object>();
   }
@@ -107,7 +108,8 @@ public class ExponentialSoftening extends Material implements Damageable, Serial
    * @param ko ko
    */
   public ExponentialSoftening(double e0, double ni, double ko) {
-    this.setLabel("ExponentialSoftening");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(8, 1));
     this.setMaterialValues(ExponentialSoftening.E0, e0);
     this.setMaterialValues(ExponentialSoftening.KAPPA_0, ko);

@@ -50,7 +50,8 @@ public class PolarVonMises extends ElastoPlasticMaterial implements Micromorphic
    */
   public PolarVonMises() {
     super();
-    this.setLabel("PolarVonMises");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(11));
   }
 
@@ -67,7 +68,8 @@ public class PolarVonMises extends ElastoPlasticMaterial implements Micromorphic
    */
   public PolarVonMises(double elast, double hardening, double ni, double fy, double alpha, double eta, double lf, double lt) {
     super();
-    this.setLabel("PolarVonMises");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(11));
     this.setMaterialValues(Material.ELASTICITY, elast);
     this.setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, hardening);

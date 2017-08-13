@@ -57,7 +57,8 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
    * to 1.
    */
   public LinearElasticIsotropic() {
-    this.setLabel("LinearElasticIsotropic");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6));
   }
 
@@ -72,7 +73,8 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
    * @param density density
    */
   public LinearElasticIsotropic(double elast, double shearmod, double ni, double shearfactor, double thermalcoeff, double density) {
-    this.setLabel("LinearElasticIsotropic");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6));
     this.setMaterialValues(Material.ELASTICITY, elast);
     this.setMaterialValues(Material.SHEAR_MODULUS, shearmod);

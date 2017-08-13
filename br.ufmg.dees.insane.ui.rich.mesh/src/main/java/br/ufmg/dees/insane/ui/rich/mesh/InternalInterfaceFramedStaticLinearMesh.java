@@ -724,7 +724,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
   @Override
   public void setAllLabels(Locale currentLoc) {
     this.currentLocale = currentLoc;
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", currentLocale);
+    ResourceBundle bundle = ResourceBundle.getBundle("UiRichPrep", currentLocale);
 
     this.setTitle(bundle.getString("mesh") + ": " + this.getModelName());
 
@@ -732,7 +732,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
     menuFile.setText(bundle.getString("uiMnuFile"));
     itemOpen.setText(bundle.getString("uiOpen"));
     itemSave.setText(bundle.getString("uiSave"));
-    itemSaveAs.setText(bundle.getString("uiSave As"));
+    itemSaveAs.setText(bundle.getString("uiSaveAs"));
     itemClose.setText(bundle.getString("uiClose"));
     itemPrint.setText(bundle.getString("uiPrint"));
     itemExit.setText(bundle.getString("uiExit"));

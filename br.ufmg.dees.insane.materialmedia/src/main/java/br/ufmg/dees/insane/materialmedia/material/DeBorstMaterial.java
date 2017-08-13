@@ -54,7 +54,8 @@ public class DeBorstMaterial extends DamageableMaterial implements Damageable, S
    * Constructs a Concrete bilinear Material.
    */
   public DeBorstMaterial() {
-    this.setLabel("DeBorstMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4, 1));
   }
 
@@ -65,7 +66,8 @@ public class DeBorstMaterial extends DamageableMaterial implements Damageable, S
    * @param bth shear retention factor.
    */
   public DeBorstMaterial(double e0, double ni, double bth) {
-    this.setLabel("DeBorstMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(3));
     this.setMaterialValues(Material.E0, e0);
     this.setMaterialValues(Material.POISSON, ni);

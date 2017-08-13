@@ -47,7 +47,8 @@ public class Ozbolt extends MicroplaneMaterial {
    * Constructs a material used in the microplane constitutive model and sets its type to "Ozbolt".
    */
   public Ozbolt() {
-    this.setLabel("Ozbolt");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(13));
   }
 
@@ -71,7 +72,8 @@ public class Ozbolt extends MicroplaneMaterial {
    * @param a30 Parameter of the tangential law.
    */
   public Ozbolt(double elast, double nu, double a1, double p1, double a, double b, double p, double q, double a2, double p2, double a3, double p3, double etaO, double ka, double a30) {
-    this.setLabel("Ozbolt");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(13));
     this.setMaterialValues(Material.ELASTICITY, elast);
     this.setMaterialValues(Material.POISSON, nu);

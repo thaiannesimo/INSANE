@@ -49,7 +49,8 @@ public class LinearElasticOrthotropic extends LinearMaterial implements Serializ
    * factor to 1.
    */
   public LinearElasticOrthotropic() {
-    this.setLabel("LinearElasticOrthotropic");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4));
     this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
   }
@@ -69,7 +70,8 @@ public class LinearElasticOrthotropic extends LinearMaterial implements Serializ
    * @param g23 g23
    */
   public LinearElasticOrthotropic(double e1, double e2, double e3, double nu12, double nu13, double nu23, double g12, double g13, double g23) {
-    this.setLabel("LinearElasticOrthotropic");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(9));
     this.setMaterialValues(Material.ELASTICITY, e1);
     this.setMaterialValues(Material.ELASTICITY22, e2);

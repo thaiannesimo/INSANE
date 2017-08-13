@@ -53,7 +53,8 @@ public class MazarsModifiedDamage extends MazarsDamage implements Damageable, Se
    * Constructs a Concrete bilinear Material.
    */
   public MazarsModifiedDamage() {
-    this.setLabel("MazarsModifiedDamage");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
   }
 
@@ -68,7 +69,8 @@ public class MazarsModifiedDamage extends MazarsDamage implements Damageable, Se
    * @param ko ko
    */
   public MazarsModifiedDamage(double e0, double ni, double aT, double aC, double bT, double bC, double ko) {
-    this.setLabel("MazarsModifiedDamage");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(7));
     this.setMaterialValues(MazarsModifiedDamage.E0, e0);
     this.setMaterialValues(Material.POISSON, ni);

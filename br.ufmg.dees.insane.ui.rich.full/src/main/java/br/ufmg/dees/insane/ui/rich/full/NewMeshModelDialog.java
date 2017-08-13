@@ -82,7 +82,7 @@ public class NewMeshModelDialog extends JDialog implements ActionListener {
     this.nVertex = nV;
     this.nEdges = nEd;
     this.nFaces = nFc;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
+    this.bundle = ResourceBundle.getBundle("UiRichPrep", frame.getLocale());
     this.w = 270;
     init();
     this.setTitle(bundle.getString("cmdParserGM_msg0"));

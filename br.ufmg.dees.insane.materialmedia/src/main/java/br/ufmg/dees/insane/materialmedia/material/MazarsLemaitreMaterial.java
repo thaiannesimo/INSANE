@@ -53,7 +53,8 @@ public class MazarsLemaitreMaterial extends Material implements Damageable, Seri
    * Constructs a Concrete bilinear Material.
    */
   public MazarsLemaitreMaterial() {
-    this.setLabel("MazarsLemaitreMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4, 1));
   }
 
@@ -63,7 +64,8 @@ public class MazarsLemaitreMaterial extends Material implements Damageable, Seri
    * @param ni ni
    */
   public MazarsLemaitreMaterial(double e0, double ni) {
-    this.setLabel("MazarsLemaitreMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(3));
     this.setMaterialValues(Material.ELASTICITY, e0);
     this.setMaterialValues(Material.POISSON, ni);

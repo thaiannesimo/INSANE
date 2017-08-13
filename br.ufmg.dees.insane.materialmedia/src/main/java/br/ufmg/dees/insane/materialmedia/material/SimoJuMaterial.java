@@ -54,7 +54,8 @@ public class SimoJuMaterial extends Material implements Damageable, Serializable
    * Constructs a Concrete bilinear Material.
    */
   public SimoJuMaterial() {
-    this.setLabel("SimoJuMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4, 1));
   }
 
@@ -64,7 +65,8 @@ public class SimoJuMaterial extends Material implements Damageable, Serializable
    * @param ni ni
    */
   public SimoJuMaterial(double e0, double ni) {
-    this.setLabel("SimoJuMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(3));
     this.setMaterialValues(Material.ELASTICITY, e0);
     this.setMaterialValues(Material.POISSON, ni);

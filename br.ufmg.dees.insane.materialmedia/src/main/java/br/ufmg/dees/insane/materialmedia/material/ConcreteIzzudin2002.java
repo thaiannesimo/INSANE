@@ -47,7 +47,8 @@ public class ConcreteIzzudin2002 extends Concrete implements Serializable {
    * Constructs a ConcreteIzzudin2002 Material and sets its poisson to 0.2 and its shear factor to 1.
    */
   public ConcreteIzzudin2002() {
-    this.setLabel("ConcreteIzzudin2002");
+    String label = ConcreteIzzudin2002.class.getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4));
     this.setMaterialValues(Concrete.F_C, 0.0);
     this.setMaterialValues(Concrete.E_C0, 0.0);

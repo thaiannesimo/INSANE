@@ -936,7 +936,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
   @Override
   public void setAllLabels(Locale currentLoc) {
     this.currentLocale = currentLoc;
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", currentLocale);
+    ResourceBundle bundle = ResourceBundle.getBundle("UiRichPrep", currentLocale);
 
     this.setTitle(bundle.getString("attributes") + ": " + this.getModelName());
 
@@ -944,7 +944,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     menuFile.setText(bundle.getString("uiMnuFile"));
     itemOpen.setText(bundle.getString("uiOpen"));
     itemSave.setText(bundle.getString("uiSave"));
-    itemSaveAs.setText(bundle.getString("uiSave As"));
+    itemSaveAs.setText(bundle.getString("uiSaveAs"));
     itemClose.setText(bundle.getString("uiClose"));
     itemPrint.setText(bundle.getString("uiPrint"));
     itemExit.setText(bundle.getString("uiExit"));

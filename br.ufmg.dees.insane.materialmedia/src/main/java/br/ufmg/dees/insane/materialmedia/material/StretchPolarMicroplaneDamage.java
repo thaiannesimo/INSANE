@@ -100,7 +100,8 @@ public class StretchPolarMicroplaneDamage extends Material implements Micromorph
    * Constructs a material with the microstretch continuum used in the microplane damage constitutive model.
    */
   public StretchPolarMicroplaneDamage() {
-    this.setLabel("StretchPolarMicroplaneDamage");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(30));
   }
 
@@ -148,7 +149,8 @@ public class StretchPolarMicroplaneDamage extends Material implements Micromorph
   public StretchPolarMicroplaneDamage(double elast, double nu, double alpha, double alfaStrain, double alfaStrainDev, double alfaStrainTan, double alfaCurvature, double alfaMicroexpansionGrad,
       double eta, double lf, double lt, double h, double c, double la, double betaStrain, double betaStrainDev, double betaStrainTan, double betaCurvature, double betaMicroexpansionGrad,
       double koStrain, double koStrainDev, double koStrainTan, double koCurvature, double koMicroexpansionGrad) {
-    this.setLabel("StretchPolarMicroplaneDamage");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(30));
     this.setMaterialValues(Material.ELASTICITY, elast);
     this.setMaterialValues(Material.POISSON, nu);

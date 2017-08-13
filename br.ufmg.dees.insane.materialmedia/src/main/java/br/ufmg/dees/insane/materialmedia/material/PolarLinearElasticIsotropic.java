@@ -49,7 +49,8 @@ public class PolarLinearElasticIsotropic extends Material implements Micromorphi
    */
   public PolarLinearElasticIsotropic() {
     super();
-    this.setLabel("PolarLinearElasticIsotropic");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(11));
   }
 
@@ -64,7 +65,8 @@ public class PolarLinearElasticIsotropic extends Material implements Micromorphi
    */
   public PolarLinearElasticIsotropic(double elast, double ni, double alpha, double eta, double lf, double lt) {
     super();
-    this.setLabel("PolarLinearElasticIsotropic");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(11));
     this.setMaterialValues(Material.ELASTICITY, elast);
     this.setMaterialValues(Material.POISSON, ni);

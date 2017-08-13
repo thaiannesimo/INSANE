@@ -490,7 +490,7 @@ public class InsaneInterface extends Interface {
       ic.setAllLabels(this.getCurrentLocale());
     }
 
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.full.langpack.UiRichFull",
+    ResourceBundle bundle = ResourceBundle.getBundle("UiRichFull",
         this.getCurrentLocale());
 
     // Menu itens

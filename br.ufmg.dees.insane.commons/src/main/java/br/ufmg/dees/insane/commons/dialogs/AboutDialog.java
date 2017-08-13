@@ -70,7 +70,7 @@ public class AboutDialog extends EnhancedDialog {
   public AboutDialog(InsaneInterface parent) {
     super(parent, "", true);
 
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.full.langpack.UiRichFull",
+    ResourceBundle bundle = ResourceBundle.getBundle("UiRichFull",
         parent.getLocale());
 
     this.setTitle(bundle.getString("aboutTitle"));
@@ -184,7 +184,7 @@ public class AboutDialog extends EnhancedDialog {
 
       FontMetrics fm = g.getFontMetrics();
 
-      ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons",
+      ResourceBundle bundle = ResourceBundle.getBundle("Commons",
           parent.getCurrentLocale());
       String version = bundle.getString("gVersion") + " " + InsaneProperties.getVersion();
       g.setFont(new Font("Dialog", Font.PLAIN, 15));

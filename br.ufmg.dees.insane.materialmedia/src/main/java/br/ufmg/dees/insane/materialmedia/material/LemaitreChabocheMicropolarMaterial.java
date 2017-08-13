@@ -54,8 +54,8 @@ public class LemaitreChabocheMicropolarMaterial extends Material implements Micr
    * <tt>LemaitreChabocheMicropolarMaterial</tt> and initializes an empty map of material values.
    */
   public LemaitreChabocheMicropolarMaterial() {
-
-    this.setLabel("LemaitreChabocheMicropolarMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6));
 
   }
@@ -71,8 +71,8 @@ public class LemaitreChabocheMicropolarMaterial extends Material implements Micr
    * @param eta the proportionality coefficient among strain and couple-stress antisymmetric tensors
    */
   public LemaitreChabocheMicropolarMaterial(double elasticity, double poisson, double bendingLength, double torsionLength, double alpha, double eta) {
-
-    this.setLabel("LemaitreChabocheMicropolarMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6));
     this.setMaterialValues(Material.ELASTICITY, elasticity);
     this.setMaterialValues(Material.POISSON, poisson);

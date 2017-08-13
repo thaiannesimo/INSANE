@@ -113,8 +113,7 @@ public class VerticesSettingsDialog extends JDialog {
    */
   public VerticesSettingsDialog(Frame parent, boolean modal) {
     super(parent, modal);
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp",
-        intFrame.getOwner().getLocale());
+    this.bundle = ResourceBundle.getBundle("UiRichPostp", intFrame.getOwner().getLocale());
     initComponents();
   }
 
@@ -128,8 +127,7 @@ public class VerticesSettingsDialog extends JDialog {
     super(parent.getOwner(), modal);
     this.intFrame = parent;
     this.state = (PostpViewState) ((IView) this.intFrame.getView()).getViewState();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp",
-        intFrame.getOwner().getLocale());
+    this.bundle = ResourceBundle.getBundle("UiRichPostp", intFrame.getOwner().getLocale());
     initComponents();
   }
 

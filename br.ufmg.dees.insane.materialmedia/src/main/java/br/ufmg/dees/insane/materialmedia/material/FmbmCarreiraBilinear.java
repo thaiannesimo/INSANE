@@ -42,7 +42,8 @@ public class FmbmCarreiraBilinear extends FractureMechanicsBasedMaterials implem
    * Constructs a Concrete bilinear Material in tension and Carreira in compression.
    */
   public FmbmCarreiraBilinear() {
-    this.setLabel("FMBMCarreiraBilinear");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
   }
 
@@ -59,7 +60,8 @@ public class FmbmCarreiraBilinear extends FractureMechanicsBasedMaterials implem
    * @param bth bth
    */
   public FmbmCarreiraBilinear(double e0, double e2, double fc, double ec, double ft, double ni, double lc, double gf, double bth) {
-    this.setLabel("FMBMCarreiraBilinear");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(9));
     this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
     this.setMaterialValues(FractureMechanicsBasedMaterials.E2, e2);

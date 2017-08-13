@@ -72,7 +72,7 @@ public class CrossSectionNameDialog extends JDialog implements ActionListener {
   public CrossSectionNameDialog(InsaneInterface frame, JDialog dlg, ArrayList<String> listNames) {
     super(dlg, null, true);
     this.listNames = listNames;
-    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
+    bundle = ResourceBundle.getBundle("UiRichPrep", frame.getLocale());
     this.setTitle(bundle.getString("dlgCrossSec_msg7"));
     initialize();
     this.setDimensionComponent(this, new Dimension(240, 100));
