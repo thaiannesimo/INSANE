@@ -572,6 +572,7 @@ public class FillHedsFromElementsData {
               }
               createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T3")
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Triangular.TriangularInterfaceElement.T3")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T3")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Triangular.TriangularCell.T3")) {
               solid.setValue("Shape", "T3");
