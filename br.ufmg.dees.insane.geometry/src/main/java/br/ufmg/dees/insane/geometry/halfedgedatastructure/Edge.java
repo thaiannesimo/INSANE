@@ -33,9 +33,6 @@ import br.ufmg.dees.insane.util.geometry.LinearCurve;
 import java.io.Serializable;
 import java.util.HashMap;
 
-import javax.naming.OperationNotSupportedException;
-
-import org.netlib.util.booleanW;
 
 /**
  * This class represents an edge of a half-edge data structure.

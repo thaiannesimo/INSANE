@@ -26,8 +26,10 @@
 
 package br.ufmg.dees.insane.persistence.datamodelpersistence;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegeneration;
@@ -99,6 +101,7 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawSouza
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteAreaValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteLineValue;
@@ -156,6 +159,11 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
    * The child for discrete model.
    */
   private OMElement elmDiscreteModel;
+  
+  /**
+   * The child for the discrete model parameters.
+   */
+  private OMElement elmDiscreteModelParameters;
 
   /**
    * Default empty constructor.
@@ -746,6 +754,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
     //Fill the <DegenerationList>
     this.fillFileFromDegenerations();
+    
+    //Fill the <FacesAttributes>
+    this.fillFileFromFacesAttributes();
 
     //Fill the <NodesList>
     this.fillFileFromNodesInputData();
@@ -769,7 +780,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     fsym.setDecimalSeparator('.');
     fmt.setDecimalFormatSymbols(fsym);
 
-    OMElement elmDiscreteModelParameters = Persistence.getFac().createOMElement("DiscreteModelParameters", "http://www.dees.ufmg.br", null);
+    this.elmDiscreteModelParameters = Persistence.getFac().createOMElement("DiscreteModelParameters", "http://www.dees.ufmg.br", null);
 
     //Fill the <ShapeFunction>
     OMElement elmShape = Persistence.getFac().createOMElement("ShapeFunction", "http://www.dees.ufmg.br", null);
@@ -777,14 +788,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     OMElement elmBasisFunc = Persistence.getFac().createOMElement("BasisFunctions", "http://www.dees.ufmg.br", null);
     elmBasisFunc.addChild(Persistence.getFac().createOMText(this.getDiscreteModel().getShape().getBasisFunction().getClass().getSimpleName()));
     elmShape.addChild(elmBasisFunc);
-    elmDiscreteModelParameters.addChild(elmShape);
+    this.elmDiscreteModelParameters.addChild(elmShape);
 
     //Fill the <SupportNodesSelection>
     OMElement elmSuppNodes = Persistence.getFac().createOMElement("SupportNodesSelection", "http://www.dees.ufmg.br", null);
     elmSuppNodes.addAttribute("type", this.discreteModel.getSupportNodesStrategy().getClass().getSimpleName(), null);
-    elmDiscreteModelParameters.addChild(elmSuppNodes);
+    this.elmDiscreteModelParameters.addChild(elmSuppNodes);
 
-    this.elmDiscreteModel.addChild(elmDiscreteModelParameters);
+    this.elmDiscreteModel.addChild(this.elmDiscreteModelParameters);
 
   }
 
@@ -799,7 +810,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       // Creating element <ProblemDriver>
       OMElement elmProblemDriver = fac.createOMElement("ProblemDriver", "http://www.dees.ufmg.br", null);
       elmProblemDriver.addChild(fac.createOMText(String.valueOf(this.discreteModel.getProblemDriver().getClass().getSimpleName())));
-      this.elmDiscreteModel.addChild(elmProblemDriver);
+      this.elmDiscreteModelParameters.addChild(elmProblemDriver);
     } catch (Exception e) {
       System.out.println("Error fill file from problem driver");
     }
@@ -817,7 +828,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       // Creating element <GlobalAnalysisModel>
       OMElement elmGlobalAnalysisModel = fac.createOMElement("GlobalAnalysisModel", "http://www.dees.ufmg.br", null);
       elmGlobalAnalysisModel.addChild(fac.createOMText(String.valueOf(this.discreteModel.getGlobalAnalysisModel().getClass().getSimpleName())));
-      this.elmDiscreteModel.addChild(elmGlobalAnalysisModel);
+      this.elmDiscreteModelParameters.addChild(elmGlobalAnalysisModel);
     } catch (Exception e) {
       System.out.println("Error fill file from global analysis model");
     }
@@ -846,7 +857,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
       // Creating element "MaterialList"
       OMElement elmMaterialList = fac.createOMElement("MaterialList", "http://www.dees.ufmg.br", null);
-      this.elmDiscreteModel.addChild(elmMaterialList);
+      this.elmDiscreteModelParameters.addChild(elmMaterialList);
 
       // Creating elements "Material"
       ListIterator<Material> materials = this.discreteModel.getMaterialsList().listIterator();
@@ -2232,7 +2243,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
       // Creating element <DegenerationList>
       OMElement elmDegenerationList = fac.createOMElement("DegenerationList", "http://www.dees.ufmg.br", null);
-      this.elmDiscreteModel.addChild(elmDegenerationList);
+      this.elmDiscreteModelParameters.addChild(elmDegenerationList);
 
       // Creating DOM elements "Degeneration"
       ListIterator<Degeneration> dgns = this.discreteModel.getDegenerationsList().listIterator();
@@ -2634,6 +2645,44 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     }
   }
 
+  /**
+   * Fill the XML file using the attributes of the faces of the topological structure.
+   */
+  public void fillFileFromFacesAttributes() {
+	  // All the objects which will be serializes are referenced here
+      OMFactory fac = Persistence.getFac();
+      Face face;
+      
+      // Creating element "FacesAttributes"
+      OMElement elmFacesAttributes = Persistence.getFac().createOMElement("FacesAttributes", "http://www.dees.ufmg.br", null);
+      this.elmDiscreteModelParameters.addChild(elmFacesAttributes);
+      
+      //Creating elements "Face"
+      ListIterator<Face> faces = this.discreteModel.getDomainTopology().getFacesList().listIterator();
+      while (faces.hasNext()) {
+    	  face = faces.next();
+    	  
+    	  OMElement elmFace = fac.createOMElement("Face", "http://www.dees.ufmg.br", null);
+    	  elmFace.addAttribute("label", face.getId(), null);
+    	  elmFacesAttributes.addChild(elmFace);
+    	  
+    	  //Analysis Model
+    	  OMElement elmAnMod = fac.createOMElement("AnalysisModel", "http://www.dees.ufmg.br", null);
+    	  elmAnMod.addChild(fac.createOMText(((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL)).getClass().getSimpleName()));
+    	  elmFace.addChild(elmAnMod);
+    	  
+    	  //Constitutive model
+    	  OMElement elmConstMod = fac.createOMElement("ConstitutiveModel", "http://www.dees.ufmg.br", null);
+    	  elmConstMod.addChild(fac.createOMText(((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL)).getClass().getSimpleName()));
+    	  elmFace.addChild(elmConstMod);
+    	  
+    	  //Degeneration
+    	  OMElement elmDegeneration = fac.createOMElement("Degeneration", "http://www.dees.ufmg.br", null);
+    	  elmDegeneration.addChild(fac.createOMText(((Degeneration) face.getValue(DataModel.DEGENERATION)).getClass().getSimpleName()));
+    	  elmFace.addChild(elmDegeneration);  
+      } //End loop on faces
+  }
+  
   /**
    * Fill the XML file using the data from the nodes list.
    */
