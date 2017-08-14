@@ -33,6 +33,7 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
+import br.ufmg.dees.insane.util.values.PointValue;
 
 /**
  * A class representing a set of values for a meshfree model. A map 
@@ -58,7 +59,7 @@ public class DiscreteValues implements Serializable {
   /**
    * A set of point values assigned to the nodes.
    */
-  private HashMap<Node, PointValues> nodalValues;
+  private HashMap<Node, PointValue> nodalValues;
 
   /**
    * A set of point values.
@@ -84,7 +85,7 @@ public class DiscreteValues implements Serializable {
    * Constructs the set of values.
    */
   public DiscreteValues() {
-    this.nodalValues = new HashMap<Node, PointValues>();
+    this.nodalValues = new HashMap<Node, PointValue>();
     
     this.pointValues = new ArrayList<DiscretePointValue>();
     this.lineValues = new ArrayList<DiscreteLineValue>();
@@ -112,7 +113,7 @@ public class DiscreteValues implements Serializable {
    * Returns the map of nodal values.
    * @return the map of nodal values
    */
-  public HashMap<Node, PointValues> getNodalValues() {
+  public HashMap<Node, PointValue> getNodalValues() {
     return nodalValues;
   }
   
@@ -121,7 +122,7 @@ public class DiscreteValues implements Serializable {
    * @param key the node
    * @return the point values associated to the node
    */
-  public PointValues getNodalValues(Node key) {
+  public PointValue getNodalValues(Node key) {
     return this.nodalValues.get(key);
   }
 
@@ -129,7 +130,7 @@ public class DiscreteValues implements Serializable {
    * Set the map of nodal values.
    * @param nodalValues the map of nodal values to set
    */
-  public void setNodalValues(HashMap<Node, PointValues> nodalValues) {
+  public void setNodalValues(HashMap<Node, PointValue> nodalValues) {
     this.nodalValues = nodalValues;
   }
   
@@ -138,7 +139,7 @@ public class DiscreteValues implements Serializable {
    * @param key the node
    * @param pv the point values to set
    */
-  public void setNodalValues(Node key, PointValues pv) {
+  public void setNodalValues(Node key, PointValue pv) {
     this.nodalValues.put(key, pv);
   }
   

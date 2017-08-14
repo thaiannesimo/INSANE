@@ -118,6 +118,7 @@ import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.values.PointValue;
 
@@ -126,6 +127,8 @@ import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
+import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Observable;
 import java.util.StringTokenizer;
 import javax.xml.namespace.QName;
@@ -763,6 +766,18 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
     //Fill the <IntegrationDomainsList>
     this.fillFileFromIntegrationDomainsInputData();
+    
+    //Fill the <RestraintList>
+    this.fillFileFromRestraints();
+    
+    //Fill the <LoadingList>
+    this.fillFileFromLoadings();
+    
+    //Fill the <ScalarFunctions>
+    this.fillFileFromScalarFunctions();
+    
+    //Fill the <LoadCombinations>
+    this.fillFileFromLoadCombinations();
 
     //Setting the output
     Persistence.setDocOutput(Persistence.getRoot());
@@ -2649,6 +2664,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
    * Fill the XML file using the attributes of the faces of the topological structure.
    */
   public void fillFileFromFacesAttributes() {
+	  
+	  try {
+	  
 	  // All the objects which will be serializes are referenced here
       OMFactory fac = Persistence.getFac();
       Face face;
@@ -2681,6 +2699,10 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     	  elmDegeneration.addChild(fac.createOMText(((Degeneration) face.getValue(DataModel.DEGENERATION)).getClass().getSimpleName()));
     	  elmFace.addChild(elmDegeneration);  
       } //End loop on faces
+      
+	  } catch (Exception e) {
+		// TODO: handle exception
+	}
   }
   
   /**
@@ -2980,6 +3002,76 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     }
   }
 
+  /**
+   * Fill the XML file using the loading data from the discrete model.
+   */
+  @SuppressWarnings("unused")
+public void fillFileFromLoadings() {
+	  
+	  try {
+		  // Creating formator
+	      DecimalFormat fmt = new DecimalFormat();
+	      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+	      fsym.setDecimalSeparator('.');
+	      fmt.setDecimalFormatSymbols(fsym);
+
+	      // All the objects which will be serializes are referenced here
+	      OMFactory fac = Persistence.getFac();
+
+	      // ***NODES TREE***
+
+	      // Creating element <LoadingList>
+	      OMElement elmLoadingsList = Persistence.getFac().createOMElement("LoadingList", "http://www.dees.ufmg.br", null);
+	      this.elmDiscreteModel.addChild(elmLoadingsList);
+
+	      // Creating elements <Loading>
+	      ListIterator<DiscreteValues> loadings = this.discreteModel.getMeshfreeLoadings().listIterator();
+	      while (loadings.hasNext()) {
+	    	  
+	    	  //This set of loadings
+	    	  DiscreteValues loading = loadings.next();
+	    	  
+	    	  OMElement elmLoading = fac.createOMElement("loading", "http://www.dees.ufmg.br", null);
+	    	  elmLoading.addAttribute("label", loading.getLabel(), null);
+	    	  elmLoadingsList.addChild(elmLoading);
+	    	  
+	    	  //Loop over the nodal values in this set
+	    	  Iterator nodalValues = loading.getNodalValues().entrySet().iterator();
+	    	  Node node;
+	    	  PointValues pv;
+	    	  while (nodalValues.hasNext()) {
+	    		  Entry<Node, PointValues> pair = (Entry<Node, PointValues>) nodalValues.next();
+	    		  
+	    		  //Creating the <NodeLoad> element
+	    		  OMElement elmNodalValue = fac.createOMElement("NodeLoad", "http://www.dees.ufmg.br", null);
+	    		  elmNodalValue.addAttribute("node", pair.getKey().getLabel(), null);
+	    		  elmLoading.addChild(elmNodalValue);
+	    		  
+	    		  //Adding the value
+	    		  OMElement elmValue = fac.createOMElement("Value", "http://www.dees.ufmg.br", null);
+	    	      fmt.applyPattern("###0.000000");
+	    	      for (int i = 0; i < pair.getValue().getDoublePointValue().size(); i++) {
+	    	    	  elmValue.addChild(fac.createOMText(String.valueOf(pair.getValue().getDoublePointValue().get(i))));
+	    	    	  elmValue.addChild(fac.createOMText(" "));
+	    	      }
+	    	  }
+	    	  
+	      }
+	      
+	      
+	  } catch (Exception e) {
+		// TODO: handle exception
+	}
+	  
+  }
+  
+  /**
+   * Fill the XML file using the restraints data from the discrete model.
+   */
+  public void fillFileFromRestraints() {
+	  
+  }
+  
   /**
    * Return the discrete model.
    * @return the discrete model
