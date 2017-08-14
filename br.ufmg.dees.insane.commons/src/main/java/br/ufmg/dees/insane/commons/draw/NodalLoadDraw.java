@@ -1268,7 +1268,7 @@ public abstract class NodalLoadDraw extends Draw {
   }
 
   /**
-   * Returns Intensity = 0.
+   * Returns intensity.
    * @return 0
    */
   protected float getIntensity() {
@@ -1277,7 +1277,7 @@ public abstract class NodalLoadDraw extends Draw {
   }
 
   /**
-   * Returns blend = false.
+   * Returns if is blend.
    * @return false
    */
   private static boolean isBlend() {
@@ -1301,18 +1301,24 @@ public abstract class NodalLoadDraw extends Draw {
     this.vo = vo;
   }
 
+  @Override
   public Rectangle getBounds() {
     return null;
   }
 
+  @Override
   public Point getLocation() {
+
     return null;
   }
 
+  @Override
   public Shape getRotatedBounds() {
+
     return null;
   }
 
+  @Override
   public void setLocation(Point loc) {
 
   }

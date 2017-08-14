@@ -28,13 +28,12 @@ package br.ufmg.dees.insane.model.femmodel.node;
 
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 
-import junit.framework.TestCase;
-
 import java.util.ArrayList;
+
+import junit.framework.TestCase;
 
 /**
  * A class representing NodeTest.
- * 
  * @author Marcos Fonseca
  * @since 17/08/2005
  */

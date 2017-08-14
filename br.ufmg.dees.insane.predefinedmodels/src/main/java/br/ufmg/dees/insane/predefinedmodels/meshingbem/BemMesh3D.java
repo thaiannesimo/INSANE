@@ -37,7 +37,9 @@ import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * BemMesh3D class.
+ **/
 public class BemMesh3D extends BemMesh {
 
   /**
@@ -47,8 +49,7 @@ public class BemMesh3D extends BemMesh {
    * @param edgesGeometry A ArrayList with GeometryElements.
    * @param surfaceGeometry A ArrayList with GeometryElements.
    */
-  public BemMesh3D(BemModel model, int overallDiscretizationFactor, ArrayList<GeometryCorner> cornersGeometry,
-      ArrayList<GeometryEdge> edgesGeometry, ArrayList<GeometrySurface> surfaceGeometry) {
+  public BemMesh3D(BemModel model, int overallDiscretizationFactor, ArrayList<GeometryCorner> cornersGeometry, ArrayList<GeometryEdge> edgesGeometry, ArrayList<GeometrySurface> surfaceGeometry) {
     setModel(model);
     setOverallFactor(overallDiscretizationFactor);
     setCornersGeometry(cornersGeometry);
@@ -63,7 +64,6 @@ public class BemMesh3D extends BemMesh {
     BemModel model = getModel();
     ArrayList<GeometryCorner> cornersGeometry = getCornersGeometry();
     ArrayList<GeometryEdge> edgesGeometry = getEdgesGeometry();
-    ArrayList<GeometrySurface> surfaceGeometry = getSurfaceGeometry();
     Integer overallDiscretizationFactor = getOverallFactor();
 
     LineMeshing.createCornersNodes(model, cornersGeometry, edgesGeometry, Geometry.BOUNDARY);
@@ -77,8 +77,9 @@ public class BemMesh3D extends BemMesh {
     boolean elementsinternal = false;
     boolean elementsactive = true;
 
-    AreaMeshingType3.createSurfaceMesh(model, surfaceGeometry, nodesinternal, nodesactive, elementsinternal,
-        elementsactive);
+    ArrayList<GeometrySurface> surfaceGeometry = getSurfaceGeometry();
+    
+    AreaMeshingType3.createSurfaceMesh(model, surfaceGeometry, nodesinternal, nodesactive, elementsinternal, elementsactive);
 
   }
 

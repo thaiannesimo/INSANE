@@ -56,13 +56,13 @@ import com.itextpdf.text.pdf.PdfReader;
 import com.itextpdf.text.pdf.PdfStamper;
 import com.itextpdf.text.pdf.PdfWriter;
 
-import org.apache.axiom.om.OMElement;
-
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.GregorianCalendar;
 
 import javax.xml.namespace.QName;
+
+import org.apache.axiom.om.OMElement;
 
 /**
  * A class to create a pdf report file from a INSANE xml file.
@@ -127,6 +127,7 @@ public class PdfReport {
   }
 
   /**
+   * Sets PrintAll.
    * @param printAll the printAll to set
    */
   public void setPrintAll(boolean printAll) {
@@ -134,6 +135,7 @@ public class PdfReport {
   }
 
   /**
+   * Sets PrintMaterials.
    * @param printMaterials the printMaterials to set
    */
   public void setPrintMaterials(boolean printMaterials) {
@@ -141,6 +143,7 @@ public class PdfReport {
   }
 
   /**
+   * Sets PrintSections.
    * @param printSections the printSections to set
    */
   public void setPrintSections(boolean printSections) {
@@ -148,6 +151,7 @@ public class PdfReport {
   }
 
   /**
+   * Sets PrintNodes.
    * @param printNodes the printNodes to set
    */
   public void setPrintNodes(boolean printNodes) {
@@ -155,6 +159,7 @@ public class PdfReport {
   }
 
   /**
+   * Sets PrintElements.
    * @param printElements the printElements to set
    */
   public void setPrintElements(boolean printElements) {
@@ -162,6 +167,7 @@ public class PdfReport {
   }
 
   /**
+   * Sets PrintRestraints.
    * @param printRestraints the printRestraints to set
    */
   public void setPrintRestraints(boolean printRestraints) {
@@ -169,6 +175,7 @@ public class PdfReport {
   }
 
   /**
+   * Sets PrintDisplacements.
    * @param printDisplacements the printDisplacements to set
    */
   public void setPrintDisplacements(boolean printDisplacements) {
@@ -176,6 +183,7 @@ public class PdfReport {
   }
 
   /**
+   * Sets PrintReactions.
    * @param printReactions the printReactions to set
    */
   public void setPrintReactions(boolean printReactions) {
@@ -183,6 +191,7 @@ public class PdfReport {
   }
 
   /**
+   * Sets PrintForces.
    * @param printForces the printForces to set
    */
   public void setPrintForces(boolean printForces) {
@@ -190,6 +199,7 @@ public class PdfReport {
   }
 
   /**
+   * Returns the title.
    * @return the title
    */
   private String getTitle() {
@@ -197,6 +207,7 @@ public class PdfReport {
   }
 
   /**
+   * Sets the title.
    * @param title the title to set
    */
   private void setTitle(String title) {
@@ -204,6 +215,7 @@ public class PdfReport {
   }
 
   /**
+   * Returns the root element.
    * @return the root
    */
   protected OMElement getRoot() {
@@ -211,6 +223,7 @@ public class PdfReport {
   }
 
   /**
+   * Returns the ns.
    * @return the ns
    */
   protected String getNs() {
@@ -218,6 +231,7 @@ public class PdfReport {
   }
 
   /**
+   * Returns the document.
    * @return the document
    */
   protected Document getDocument() {
@@ -225,6 +239,7 @@ public class PdfReport {
   }
 
   /**
+   * Sets the document.
    * @param document the document to set
    */
   private void setDocument(Document document) {
@@ -232,6 +247,7 @@ public class PdfReport {
   }
 
   /**
+   * Returns the xmlFile.
    * @return the xmlFile
    */
   public String getXmlFile() {
@@ -239,6 +255,7 @@ public class PdfReport {
   }
 
   /**
+   * Sets the xmlFile.
    * @param xmlFile the xmlFile to set
    */
   public void setXmlFile(String xmlFile) {
@@ -246,6 +263,7 @@ public class PdfReport {
   }
 
   /**
+   * Returns the pdfFile.
    * @return the pdfFile
    */
   public String getPdfFile() {
@@ -253,6 +271,7 @@ public class PdfReport {
   }
 
   /**
+   * Sets the pdfFile.
    * @param pdfFile the pdfFile to set
    */
   public void setPdfFile(String pdfFile) {
@@ -494,8 +513,6 @@ public class PdfReport {
    */
   private void printHeader() {
     try {
-      String tempPath = this.getPdfFile().split(".pdf")[0] + "-temp.pdf";
-      PdfWriter writer = PdfWriter.getInstance(document, new FileOutputStream(tempPath));
       document.setPageSize(PageSize.A4);
       document.setMargins(72, 72, 78, 72);
       document.open();
@@ -514,6 +531,8 @@ public class PdfReport {
       titleP.setSpacingBefore(-10);
       document.add(titleP);
       // the top line
+      String tempPath = this.getPdfFile().split(".pdf")[0] + "-temp.pdf";
+      PdfWriter writer = PdfWriter.getInstance(document, new FileOutputStream(tempPath));
       PdfContentByte line1 = writer.getDirectContent();
       line1.setColorStroke(BaseColor.BLACK);
       line1.setLineCap(PdfContentByte.LINE_CAP_ROUND);

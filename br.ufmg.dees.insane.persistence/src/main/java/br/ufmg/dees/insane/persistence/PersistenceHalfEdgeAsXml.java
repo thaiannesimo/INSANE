@@ -29,13 +29,6 @@ package br.ufmg.dees.insane.persistence;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 
-import org.apache.axiom.om.OMAbstractFactory;
-import org.apache.axiom.om.OMDocument;
-import org.apache.axiom.om.OMElement;
-import org.apache.axiom.om.OMFactory;
-import org.apache.axiom.om.OMNamespace;
-import org.apache.axiom.om.impl.builder.StAXOMBuilder;
-
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
@@ -44,15 +37,23 @@ import java.util.HashMap;
 import java.util.Observable;
 import java.util.Observer;
 
+import javanet.staxutils.StaxUtilsXMLOutputFactory;
+
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLOutputFactory;
 import javax.xml.stream.XMLStreamReader;
 import javax.xml.stream.XMLStreamWriter;
 
-import javanet.staxutils.StaxUtilsXMLOutputFactory;
+import org.apache.axiom.om.OMAbstractFactory;
+import org.apache.axiom.om.OMDocument;
+import org.apache.axiom.om.OMElement;
+import org.apache.axiom.om.OMFactory;
+import org.apache.axiom.om.OMNamespace;
+import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 
 /**
+ * PersistenceHalfEdgeAsXml class.
  * @author Samuel Silva Penna
  * @since 07/06/2010
  * @version 14/11/2012, last modified December 2012
@@ -99,13 +100,10 @@ public class PersistenceHalfEdgeAsXml implements Persistence, Observer, Serializ
   }
 
   /**
-   * Generates an Insane Model Object from a XML file. The AXIOM (Axis2 api) is
-   * used to handle the reading of the xml
-   * 
+   * Generates an Insane Model Object from a XML file. The AXIOM (Axis2 api) is used to handle the reading of the xml
    * @param fileName The output file name
    * @throws Exception An Exception can be thrown
    */
-  // @SuppressWarnings({ "unchecked" })
   public void fillInsaneFromFile(String fileName) throws Exception {
     // getting the root element: "Insane"
     OMElement root = readXmlFile(fileName);
@@ -115,9 +113,9 @@ public class PersistenceHalfEdgeAsXml implements Persistence, Observer, Serializ
     String ns = root.getNamespace().getNamespaceURI();
 
     // Read "<Model ...>"
-    OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
     this.heModel = new HalfEdgeDataStructure();
     FillHedsFromModelData.fillModelFromFile(this.heModel, root, ns);
+    OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
 
     // Read "<Solution ...>"
     FillHedsFromSolutionData.fillSolutionFromFile(this.heModel, root, ns);
@@ -161,8 +159,7 @@ public class PersistenceHalfEdgeAsXml implements Persistence, Observer, Serializ
   // ***********************************************************************************************************
 
   /**
-   * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is
-   * used to handle the creation of the xml.
+   * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is used to handle the creation of the xml.
    */
   public void fillFileFromModelOutputData() {
 
@@ -170,19 +167,15 @@ public class PersistenceHalfEdgeAsXml implements Persistence, Observer, Serializ
 
   /**
    * Serializes the root OMElement into a XML file.
-   * 
    * @param resultFile The name of the output file.
    */
-  public void serializeTreeIntoXMLDocument(String resultFile) {
+  public void serializeTreeIntoXmlDocument(String resultFile) {
     try {
-      // preparing to write the file
-      OutputStream os = new FileOutputStream(resultFile);
-
+      
       // setting output properties (indentation and so on...)
       XMLOutputFactory factory = new StaxUtilsXMLOutputFactory(XMLOutputFactory.newInstance());
       factory.setProperty(StaxUtilsXMLOutputFactory.INDENTING, Boolean.TRUE);
-      XMLStreamWriter writer = factory.createXMLStreamWriter(os);
-
+      
       // creating a factory
       OMFactory fac = OMAbstractFactory.getOMFactory();
 
@@ -194,6 +187,10 @@ public class PersistenceHalfEdgeAsXml implements Persistence, Observer, Serializ
       doc.setCharsetEncoding("UTF-8");
       doc.setOMDocumentElement(docOutput);
 
+      // preparing to write the file
+      OutputStream os = new FileOutputStream(resultFile);
+      XMLStreamWriter writer = factory.createXMLStreamWriter(os);
+      
       // write the xml headers
       doc.serialize(os);
       os.write("\n".getBytes());
@@ -211,9 +208,8 @@ public class PersistenceHalfEdgeAsXml implements Persistence, Observer, Serializ
   } // end of serializeTreeIntoXMLDocument
 
   /**
-   * This method is actioned by Observable class when any insane parameters
-   * changes. The "newdir" indicates the full path to the result file.
-   * 
+   * This method is actioned by Observable class when any insane parameters changes. The "newdir" indicates the full
+   * path to the result file.
    * @param o observable
    * @param arg object
    */
@@ -223,7 +219,6 @@ public class PersistenceHalfEdgeAsXml implements Persistence, Observer, Serializ
 
   /**
    * Reads the root element from a xml file.
-   * 
    * @param filename The File Name that will be read
    * @return The xml file root element - an Axiom OMElement object
    * @throws Exception An Exception can be thrown
@@ -256,6 +251,7 @@ public class PersistenceHalfEdgeAsXml implements Persistence, Observer, Serializ
   } // end of readXmlFile
 
   /**
+   * Returns the path.
    * @return the path
    */
   public static String getPath() {
@@ -263,6 +259,7 @@ public class PersistenceHalfEdgeAsXml implements Persistence, Observer, Serializ
   }
 
   /**
+   * Sets the path.
    * @param path the path to set
    */
   public static void setPath(String path) {
@@ -270,6 +267,7 @@ public class PersistenceHalfEdgeAsXml implements Persistence, Observer, Serializ
   }
 
   /**
+   * Returns the fileName.
    * @return the fileName
    */
   public static String getFileName() {
@@ -277,6 +275,7 @@ public class PersistenceHalfEdgeAsXml implements Persistence, Observer, Serializ
   }
 
   /**
+   * Sets the fileName.
    * @param fileName the fileName to set
    */
   public static void setFileName(String fileName) {
@@ -285,7 +284,6 @@ public class PersistenceHalfEdgeAsXml implements Persistence, Observer, Serializ
 
   /**
    * The method return the getPrintSteps.
-   * 
    * @return the printSteps
    */
   public static int getPrintSteps() {
@@ -294,7 +292,6 @@ public class PersistenceHalfEdgeAsXml implements Persistence, Observer, Serializ
 
   /**
    * The method sets the int.
-   * 
    * @param printSteps the printSteps to set
    */
   public static void setPrintSteps(int printSteps) {
@@ -303,7 +300,6 @@ public class PersistenceHalfEdgeAsXml implements Persistence, Observer, Serializ
 
   /**
    * Return the HalfEdgeDataStructure.
-   * 
    * @return the heModel the HalfEdgeDataStructure.
    */
   public HalfEdgeDataStructure getHeModel() {
@@ -312,7 +308,6 @@ public class PersistenceHalfEdgeAsXml implements Persistence, Observer, Serializ
 
   /**
    * Set the HalfEdgeDataStructure to heModel.
-   * 
    * @param heModel the heModel to set
    */
   public void setHeModel(HalfEdgeDataStructure heModel) {

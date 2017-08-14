@@ -141,7 +141,7 @@ public class ImportAbaqusFilesCommand implements Command {
     XmlWritterAbaqusToFemModel writter = new XmlWritterAbaqusToFemModel(fileName);
     writter.setModel(transcriptor.getModel());
     try {
-      writter.fillXMLFromModelData();
+      writter.fillXmlFromModelData();
     } catch (IOException e1) {
       e1.printStackTrace();
     }

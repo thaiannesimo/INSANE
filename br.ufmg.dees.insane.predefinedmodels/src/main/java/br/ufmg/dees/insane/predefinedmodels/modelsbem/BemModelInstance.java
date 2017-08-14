@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.predefinedmodels.modelsbem;
 
-
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
@@ -51,8 +50,8 @@ import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/** 
- * A BEM model instance. 
+/**
+ * A BEM model instance.
  */
 public abstract class BemModelInstance {
 
@@ -61,10 +60,12 @@ public abstract class BemModelInstance {
   private static String loadCode = "";
   private static ArrayList<BemMesh> bemMesh;
 
-  /**@param model A BemModel.
+  /**
+   * @param model A BemModel.
    * @param solution A Solution.
    * @param discretizationFactor An integer defining the overall discretization factor.
-   * @param sfactor An integer defining an overall size factor. */
+   * @param sfactor An integer defining an overall size factor.
+   */
   public void create(BemModel model, Solution solution, int discretizationFactor, Integer sfactor) {
 
     sizeFactor = sfactor;
@@ -78,20 +79,19 @@ public abstract class BemModelInstance {
     MaterialSelector.set(model, solution);
     ConstitutiveModelSelector.set(model, solution);
 
-    if (Solver.getFolderWithModelParameters()) { 
+    if (Solver.getFolderWithModelParameters()) {
       setModelIdentification(model);
     }
 
     if (!setUpMaterialParameters(model)) {
-      throw new UnsupportedOperationException(
-          "\n\nUnable to set material parameters. \nUndefined material for chosen model. \n\n");
+      throw new UnsupportedOperationException("\n\nUnable to set material parameters. \nUndefined material for chosen model. \n\n");
     }
 
     // ---------------------------------------------------------------
 
     setUpGeometryAndDiscretizationParameters(model, bemMesh, discretizationFactor);
-    
-    for (int i = 0; i < bemMesh.size(); i++) { 
+
+    for (int i = 0; i < bemMesh.size(); i++) {
       bemMesh.get(i).createBoundaryNodesAndElements();
     }
 
@@ -101,7 +101,7 @@ public abstract class BemModelInstance {
 
     if (Solver.getDomainDiscretization()) {
       setUpDomainGeometryAndDiscretizationParameters(bemMesh);
-      for (int i = 0; i < bemMesh.size(); i++) { 
+      for (int i = 0; i < bemMesh.size(); i++) {
         bemMesh.get(i).createDomainNodesAndElements();
       }
     }
@@ -117,28 +117,33 @@ public abstract class BemModelInstance {
 
     // ---------------------------------------------------------------
 
-    if (Solver.getAllowStrayNodes()) { 
-      setUpInternalControlNodesForTests(model); 
+    if (Solver.getAllowStrayNodes()) {
+      setUpInternalControlNodesForTests(model);
     }
+    
+    if (Solver.getInternalPoints()) { 
+      setUpInternalPoints(model); 
+    }
+
 
     setDifferentMaterialOnNodesDgn(model);
 
     // ---------------------------------------------------------------
 
     if (Solver.getBoundaryElementsContinuity().equals(BoundaryContinuity.AS_DEFINED_BY_MODEL)) {
-      setModelParticularBoundaryDiscontinuity(bemMesh);      
-    } else { 
-      for (int i = 0; i < bemMesh.size(); i++) { 
-        bemMesh.get(i).setImposedElementDiscontinuities(); 
+      setModelParticularBoundaryDiscontinuity(bemMesh);
+    } else {
+      for (int i = 0; i < bemMesh.size(); i++) {
+        bemMesh.get(i).setImposedElementDiscontinuities();
       }
     }
 
     if (Solver.getDomainElementsContinuity().equals(DomainContinuity.AS_DEFINED_BY_MODEL)) {
       setModelParticularDomainDiscontinuity(bemMesh);
-    } else { 
-      for (int i = 0; i < bemMesh.size(); i++) { 
-        bemMesh.get(i).setImposedElementDiscontinuities(); 
-      } 
+    } else {
+      for (int i = 0; i < bemMesh.size(); i++) {
+        bemMesh.get(i).setImposedElementDiscontinuities();
+      }
     }
 
     if (!Solver.getIterativeStrategy().equals(IterativeStrategySelector.NONE)) {
@@ -160,7 +165,7 @@ public abstract class BemModelInstance {
   // --------------------------------------------------------------------------------------------
 
   /**
-   * @param model A BemModel. 
+   * @param model A BemModel.
    */
   public abstract void setModelIdentification(BemModel model);
 
@@ -180,8 +185,7 @@ public abstract class BemModelInstance {
    * @param bemMesh An ArrayList.
    * @param discretizationFactor An integer defining an overall discretization factor.
    */
-  public abstract void setUpGeometryAndDiscretizationParameters(BemModel model, 
-      ArrayList<BemMesh> bemMesh, Integer discretizationFactor);
+  public abstract void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor);
 
   /**
    * @param bemMesh An ArrayList.
@@ -208,6 +212,12 @@ public abstract class BemModelInstance {
    * @param model A BemModel.
    */
   public void setUpInternalControlNodesForTests(BemModel model) {
+  }
+  
+  /**
+   * @param model A BemModel.
+   */
+  public void setUpInternalPoints(BemModel model) {   
   }
 
   /**
@@ -297,9 +307,7 @@ public abstract class BemModelInstance {
         return;
 
       } else {
-        System.out.print("\nUnable to set iterative strategy. \n"
-            + "Chosen model does not define chosen strategy. "
-            + "Choose another type of iterative strategy. \n\n");
+        System.out.print("\nUnable to set iterative strategy. \n" + "Chosen model does not define chosen strategy. " + "Choose another type of iterative strategy. \n\n");
         throw new UnsupportedOperationException();
 
       }
@@ -318,18 +326,15 @@ public abstract class BemModelInstance {
         return;
 
       } else {
-        System.out.print("\nUnable to set elastic jump start. \n"
-            + "Chosen model does not define elastic jump start for chosen iterative strategy. \n"
-            + "Set JUMP_START_LOAD option to false or "
+        System.out.print("\nUnable to set elastic jump start. \n" + "Chosen model does not define elastic jump start for chosen iterative strategy. \n" + "Set JUMP_START_LOAD option to false or "
             + "choose another type of iterative strategy. \n\n");
         throw new UnsupportedOperationException();
 
       }
     }
 
-    System.out.print("\nUnable to set elastic jump start. \n"
-        + "Chosen solution is incompatible with an elastic jump start. \n"
-        + "Set JUMP_START_LOAD to false, or choose another type of solution. \n\n");
+    System.out
+        .print("\nUnable to set elastic jump start. \n" + "Chosen solution is incompatible with an elastic jump start. \n" + "Set JUMP_START_LOAD to false, or choose another type of solution. \n\n");
     throw new UnsupportedOperationException();
 
   }
@@ -382,38 +387,31 @@ public abstract class BemModelInstance {
 
     if (Solver.getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_CONTINUITY)) {
       str += "_BImCon";
-    } else if (Solver.getBoundaryElementsContinuity()
-        .equals(BoundaryContinuity.IMPOSE_DISCONTINUITY)) {
+    } else if (Solver.getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_DISCONTINUITY)) {
       str += "_BImDis" + Solver.getBoundaryLambda();
-    } else if (Solver.getBoundaryElementsContinuity()
-        .equals(BoundaryContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_CORNERS)) {
+    } else if (Solver.getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_CORNERS)) {
       DecimalFormat exp = new DecimalFormat("0.00");
-      str += "_BImDisOaC" + Solver.getBoundaryLambda() + "w" 
-          + exp.format(Solver.getBoundaryDeltaTheta());
+      str += "_BImDisOaC" + Solver.getBoundaryLambda() + "w" + exp.format(Solver.getBoundaryDeltaTheta());
     }
 
     if (Solver.getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_CONTINUITY)) {
       str += "_DImCon";
     } else if (Solver.getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_DISCONTINUITY)) {
       str += "_DImDis" + Solver.getDomainLambda();
-    } else if (Solver.getDomainElementsContinuity()
-        .equals(DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_BOUNDARIES)) {
+    } else if (Solver.getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_BOUNDARIES)) {
       str += "_DImDisOaB" + Solver.getDomainLambda();
-    } else if (Solver.getDomainElementsContinuity()
-        .equals(DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_IN_DOMAIN)) {
+    } else if (Solver.getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_IN_DOMAIN)) {
       str += "_DImDisOaD" + Solver.getDomainLambda();
     }
 
     str += "_" + Solver.getBemAssembler();
 
     if (!Solver.getFirstBie().equals(BemProblemDriver.NONE)) {
-      str += "_[" + Solver.getFirstBie() + "-" + Solver.getFirstBieBoundaryFormulation() 
-        + "-" + Solver.getFirstBieDomainFormulation() + "]";
+      str += "_[" + Solver.getFirstBie() + "-" + Solver.getFirstBieBoundaryFormulation() + "-" + Solver.getFirstBieDomainFormulation() + "]";
     }
 
     if (!Solver.getSecondBie().equals(BemProblemDriver.NONE)) {
-      str += "_[" + Solver.getSecondBie() + "-" + Solver.getSecondBieBoundaryFormulation() 
-        + "-" + Solver.getSecondBieDomainFormulation() + "]";
+      str += "_[" + Solver.getSecondBie() + "-" + Solver.getSecondBieBoundaryFormulation() + "-" + Solver.getSecondBieDomainFormulation() + "]";
     }
 
     if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
@@ -491,7 +489,6 @@ public abstract class BemModelInstance {
     }
 
   }
-
 
   /**
    * @param model A BemModel.

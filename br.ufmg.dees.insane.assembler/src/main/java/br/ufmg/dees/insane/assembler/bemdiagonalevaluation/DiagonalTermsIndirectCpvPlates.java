@@ -39,17 +39,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * A auxiliary class to assemble the diagonal terms of the first BIE using the
- * indirect formulation.
- * 
+ * A auxiliary class to assemble the diagonal terms of the first BIE using the indirect formulation.
  * @author Adimar Maia.
  * @since August 2012.
  */
 public class DiagonalTermsIndirectCpvPlates extends DiagonalTermsIndirectCpv {
 
   @Override
-  public String contributionForBoundaryDiagonalTermsDueToProblem(BemNode ccp, BemElement bemElement,
-      HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
+  public String contributionForBoundaryDiagonalTermsDueToProblem(BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
 
     boolean singular = bemElement.containNodeAsIncidence(ccp);
 
@@ -62,14 +59,12 @@ public class DiagonalTermsIndirectCpvPlates extends DiagonalTermsIndirectCpv {
       HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 
       integrations.put("TD", new int[] { ReissnerMindlinPlate.T_D, BemRegularIntegrator.SHAPE_KERNEL });
-      integrations.put(BemElement.FIRST_BIE + BemElement.SECOND_KERNEL,
-          new int[] { pd.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL });
+      integrations.put(BemElement.FIRST_BIE + BemElement.SECOND_KERNEL, new int[] { pd.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL });
 
       BemRegularIntegrator.integrate(coefficients, integrations, bemElement, ccp, io0, fs);
 
       cancelStronglySingularContribution(bemElement, ccp, coefficients, "TD");
-      cancelStronglySingularContribution(bemElement, ccp, coefficients,
-          BemElement.FIRST_BIE + BemElement.SECOND_KERNEL);
+      cancelStronglySingularContribution(bemElement, ccp, coefficients, BemElement.FIRST_BIE + BemElement.SECOND_KERNEL);
 
       IMatrix mTDij = coefficients.get("TD");
 
@@ -99,16 +94,14 @@ public class DiagonalTermsIndirectCpvPlates extends DiagonalTermsIndirectCpv {
 
   /**
    * Transforms each sub matrix considering the collocation point normal.
-   * 
    * @param mTij A IMatrix.
    * @param ccp A BemNode.
    * @param bemElement A BemElement.
    * @param nbnElements A ArrayList with BemElement.
    */
-  private void diagPlateTransformation(IMatrix mTij, BemNode ccp, BemElement bemElement,
-      ArrayList<BemElement> nbnElements) {
+  private void diagPlateTransformation(IMatrix mTij, BemNode ccp, BemElement bemElement, ArrayList<BemElement> nbnElements) {
 
-    int iDoF = bemElement.getAnalysisModel().getDOFLabels().getSize();
+    int iDoF = bemElement.getAnalysisModel().getDofLabels().getSize();
     BemProblemDriver pd = (BemProblemDriver) bemElement.getProblemDriver();
     FundamentalSolution fs = pd.getFundamentalSolution();
 
@@ -130,9 +123,7 @@ public class DiagonalTermsIndirectCpvPlates extends DiagonalTermsIndirectCpv {
   }
 
   /**
-   * Sets a matrix inside other matrix starting by the given position. (Change
-   * this method to IMatrix class!).
-   * 
+   * Sets a matrix inside other matrix starting by the given position. (Change this method to IMatrix class!).
    * @param n A IMatrix.
    * @param m A IMatrix.
    * @param row A int.

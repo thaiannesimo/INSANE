@@ -41,7 +41,7 @@ import java.util.Set;
  * @author Pitangueira, Roque Luiz
  * @since 21.05.2011
  */
-public class INSANEDocumentation {
+public class InsaneDocumentation {
   public static final String INSANE = "A open source software for structural analysis.";
 
   private static HashMap<String, String> insaneDescription = null;
@@ -54,8 +54,8 @@ public class INSANEDocumentation {
    */
   public static String getInsaneDescription(String key) {
     initInsaneKeys();
-    if (INSANEDocumentation.insaneDescription.containsKey(key)) {
-      return INSANEDocumentation.insaneDescription.get(key);
+    if (InsaneDocumentation.insaneDescription.containsKey(key)) {
+      return InsaneDocumentation.insaneDescription.get(key);
     } else {
       return "Description not found!";
     }
@@ -65,8 +65,8 @@ public class INSANEDocumentation {
    * Initializes the keys of INSANE system.
    */
   private static void initInsaneKeys() {
-    INSANEDocumentation.insaneDescription = new HashMap<String, String>();
-    INSANEDocumentation.insaneDescription.put(INSANEDocumentation.INSANE, INSANE);
+    InsaneDocumentation.insaneDescription = new HashMap<String, String>();
+    InsaneDocumentation.insaneDescription.put(InsaneDocumentation.INSANE, INSANE);
 
     // Material keys
     ArrayList<Material> materials = Material.getDocumentables();
@@ -78,7 +78,7 @@ public class INSANEDocumentation {
       Iterator<String> it = matKeys.iterator();
       while (it.hasNext()) {
         String s = (String) it.next();
-        INSANEDocumentation.insaneDescription.put(s, materialMap.get(s));
+        InsaneDocumentation.insaneDescription.put(s, materialMap.get(s));
       }
     }
   }

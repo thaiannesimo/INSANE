@@ -119,7 +119,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     this.vertexList = vertexList;
     this.combinable = intFrame.getCombinable();
     this.dataStructure = ((IView) intFrame.getView()).getController().getModel();
-    this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
+    this.leftList = combinable.getAnalysisModelDofLabels().getPointValue();
 
     this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
         intFrame.getOwner().getLocale());
@@ -593,9 +593,9 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
         for (int i = 0; i < vertexList.size(); i++) {
 
-          for (int j = 0; j < this.combinable.getAnalysisModelDOFLabels().getSize(); j++) {
+          for (int j = 0; j < this.combinable.getAnalysisModelDofLabels().getSize(); j++) {
 
-            String direction = this.combinable.getAnalysisModelDOFLabels().getPointValue(j);
+            String direction = this.combinable.getAnalysisModelDofLabels().getPointValue(j);
 
             Boolean valueR = (Boolean) tableRestraints.getComponentValue(j);
             this.vertexList.get(i).setValue("RESTRAINTS-" + direction, valueR);

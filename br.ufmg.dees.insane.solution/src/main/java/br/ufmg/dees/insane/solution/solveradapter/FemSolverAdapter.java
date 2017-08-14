@@ -32,7 +32,6 @@ import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 
 /**
  * A class defining a solution form for Newton Raphson Scheme.
- * 
  * @author Samuel Silva Penna
  * @since August 2012
  */

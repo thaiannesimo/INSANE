@@ -47,36 +47,29 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * BemReissnerPseudoMushroomPlate4 class.
+ **/
 public class BemReissnerPseudoMushroomPlate4 extends BemModelInstance {
 
   private static double a = 1.0;
 
-  // ----------------------------------------------
-
   private static double dE = 2500.0 * a;
   private static double dNu = 0.1667;
-
-  // ----------------------------------------------
 
   private static Double length = 300 * a;
   private static Double height = 300 * a;
   private static Double radius = 0.01 * length;
   private static double thickness = length / 30.0;
 
-  // ----------------------------------------------
-
   private static int numberElementsFourthCircle = 1;
   private static int nunFactorlessElementsHeight = 2;
   private static int nunFactorlessElementsLength = 2;
 
-  // ----------------------------------------------
-
   @Override
   public void setModelIdentification(BemModel model) {
 
-    model
-        .setLabel(model.getLabel() + "_" + "b" + length.intValue() + "h" + height.intValue() + "r" + radius.intValue());
+    model.setLabel(model.getLabel() + "_" + "b" + length.intValue() + "h" + height.intValue() + "r" + radius.intValue());
 
     setFactorLessCode("" + numberElementsFourthCircle + nunFactorlessElementsLength + nunFactorlessElementsHeight);
 
@@ -108,8 +101,7 @@ public class BemReissnerPseudoMushroomPlate4 extends BemModelInstance {
   }
 
   @Override
-  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh,
-      Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
     // ------------------------------------
 
@@ -143,20 +135,16 @@ public class BemReissnerPseudoMushroomPlate4 extends BemModelInstance {
     Integer sizeFactor = getSizeFactor();
 
     IPoint3d center1 = new IPoint3d(length / 3.0, height / 3.0);
-    BemMesh2D.createSquareBoundary(model, bemMesh, center1, radius / Math.pow(10, sizeFactor.doubleValue()),
-        numberElementsFourthCircle, Mesh.BPV_TTT, 2);
+    BemMesh2D.createSquareBoundary(model, bemMesh, center1, radius / Math.pow(10, sizeFactor.doubleValue()), numberElementsFourthCircle, Mesh.BPV_TTT, 2);
 
     IPoint3d center2 = new IPoint3d(2.0 * length / 3.0, height / 3.0);
-    BemMesh2D.createSquareBoundary(model, bemMesh, center2, radius / Math.pow(10, sizeFactor.doubleValue()),
-        numberElementsFourthCircle, Mesh.BPV_TTT, 2);
+    BemMesh2D.createSquareBoundary(model, bemMesh, center2, radius / Math.pow(10, sizeFactor.doubleValue()), numberElementsFourthCircle, Mesh.BPV_TTT, 2);
 
     IPoint3d center3 = new IPoint3d(2.0 * length / 3.0, 2.0 * height / 3.0);
-    BemMesh2D.createSquareBoundary(model, bemMesh, center3, radius / Math.pow(10, sizeFactor.doubleValue()),
-        numberElementsFourthCircle, Mesh.BPV_TTT, 2);
+    BemMesh2D.createSquareBoundary(model, bemMesh, center3, radius / Math.pow(10, sizeFactor.doubleValue()), numberElementsFourthCircle, Mesh.BPV_TTT, 2);
 
     IPoint3d center4 = new IPoint3d(length / 3.0, 2.0 * height / 3.0);
-    BemMesh2D.createSquareBoundary(model, bemMesh, center4, radius / Math.pow(10, sizeFactor.doubleValue()),
-        numberElementsFourthCircle, Mesh.BPV_TTT, 2);
+    BemMesh2D.createSquareBoundary(model, bemMesh, center4, radius / Math.pow(10, sizeFactor.doubleValue()), numberElementsFourthCircle, Mesh.BPV_TTT, 2);
 
     // ------------------------------------
 

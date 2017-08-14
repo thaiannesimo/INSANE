@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.materialmedia.equivalentstrain;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.PlaneStress;
+import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
@@ -34,13 +37,12 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * This class represents the Lemaitre's Equivalent Strain.
- * 
+ * This class represents the Simo's and Ju's Equivalent Strain.
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
- * @since 18/08/2012
+ * @since 26/07/2012
  * @version 15/09/2013, last modified September 2013.
  */
-public class LemaitreVDEquivStrain extends VDSplitEqvStrain implements Serializable {
+public class SimoJuVdEquivStrain extends VdSplitEqvStrain implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -48,34 +50,54 @@ public class LemaitreVDEquivStrain extends VDSplitEqvStrain implements Serializa
   private final double zero = 1.0e-10;
 
   /**
-   * Constructs one null LemaitreEquivalentStrain for Constitutive Model based
-   * in Equivalent Strains.
+   * Constructs one null SimoJuEquivalentStrain for Constitutive Model based in Equivalent Strains.
    */
-  public LemaitreVDEquivStrain() {
+  public SimoJuVdEquivStrain() {
   }
 
   @Override
   public double getEquivalentStrain(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
+    AnalysisModel analysisModel = ((AnalysisModel) cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL));
+    double e = mat.getMaterialValues(Material.ELASTICITY);
+    double v = mat.getMaterialValues(Material.POISSON);
+    double kMic = 0.0;
+    double kMac = analysisModel.getLamesFirstParameter(e, v);
+    if (analysisModel instanceof PlaneStress) {
+      kMic = (kMac * (1 + 2 * v)) / v;
+    } else {
+      kMic = (kMac * (1 + v)) / v;
+    }
     double eV = splitStrain.getElement(0);
-    double aux0 = (27.0 * eV * eV);
+    double aux0 = 3.0 * kMic * eV * eV;
     Tensor eD = new Tensor(1);
     eD.setValue(1, splitStrain.getElement(1));
     eD.setValue(2, splitStrain.getElement(2));
     eD.setValue(3, splitStrain.getElement(3));
     double tEd = (eD.idoti(eD)).getValue();
-    double aux1 = (6.0 * tEd);
+    double gMic = analysisModel.getLamesSecondParameter(e, v);
+    double aux1 = 6.0 * gMic * tEd;
     double aux2 = Math.sqrt(aux0 + aux1);
     return aux2;
   }
 
   @Override
   public double getDerEqvStrainEv(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
+    AnalysisModel analysisModel = ((AnalysisModel) cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL));
+    double e = mat.getMaterialValues(Material.ELASTICITY);
+    double v = mat.getMaterialValues(Material.POISSON);
+    double kMic = 0.0;
+    double kMac = analysisModel.getLamesFirstParameter(e, v);
+    if (analysisModel instanceof PlaneStress) {
+      kMic = (kMac * (1 + 2 * v)) / v;
+    } else {
+      kMic = (kMac * (1 + v)) / v;
+    }
     double eV = splitStrain.getElement(0);
     double aux2 = 0.0;
     if (Math.abs(eV) < this.zero) {
       aux2 = 0.0;
     } else {
-      double aux0 = (27.0 * eV);
+      double aux0 = 3.0 * kMic * eV;
       double aux1 = this.getEquivalentStrain(splitStrain, mat, cv);
       aux2 = aux0 / aux1;
     }
@@ -84,6 +106,11 @@ public class LemaitreVDEquivStrain extends VDSplitEqvStrain implements Serializa
 
   @Override
   public Tensor getDerEqvStrainEd(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
+    AnalysisModel analysisModel = ((AnalysisModel) cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL));
+    double e = mat.getMaterialValues(Material.ELASTICITY);
+    double v = mat.getMaterialValues(Material.POISSON);
+    double gMic = analysisModel.getLamesSecondParameter(e, v);
+
     Tensor eD = new Tensor(1);
     eD.setValue(1, splitStrain.getElement(1));
     eD.setValue(2, splitStrain.getElement(2));
@@ -93,10 +120,11 @@ public class LemaitreVDEquivStrain extends VDSplitEqvStrain implements Serializa
     if (Math.abs(tEd) < this.zero) {
       aux2.setZero();
     } else {
-      Tensor aux0 = eD.scale(6.0);
+      Tensor aux0 = eD.scale(6.0 * gMic);
       double aux1 = this.getEquivalentStrain(splitStrain, mat, cv);
       aux2 = aux0.scale(1.0 / aux1);
     }
     return aux2;
   }
+
 }

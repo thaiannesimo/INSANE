@@ -599,7 +599,7 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
       ParametricElement parametric, AnalysisModel analysisModel) {
     IMatrix aux = this.getShapeFunction(xq, nodes, elem, parametric, analysisModel);
     // atualmente este m�todo funciona para problemas bidimensionais
-    int dOF = analysisModel.getNumberOfDOF(1);
+    int dOF = analysisModel.getNumberOfDof(1);
     IMatrix phi = new IMatrix(dOF, aux.getNumCol());
     aux.copySubMatrix(0, 0, dOF, aux.getNumCol(), 0, 0, phi);
     return phi;

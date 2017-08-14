@@ -30,7 +30,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class defining an Update Orthogonal Arc Length Control.
- *
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since July 2005
  */
@@ -45,6 +44,7 @@ public class UpdateOrthogonalArcLengthControl extends ArcLengthControl {
   }
 
   /**
+   * Constructor.
    * @param loadFactor load factor
    */
   public UpdateOrthogonalArcLengthControl(double loadFactor) {
@@ -52,7 +52,6 @@ public class UpdateOrthogonalArcLengthControl extends ArcLengthControl {
   }
 
   @Override
-
   public double getCorrector() throws Exception {
     IVector xq = this.getStep().getDxq();
     IVector xp = this.getStep().getDxp();

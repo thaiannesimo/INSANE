@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuouspointmodel.MicroplanePointLeukart;
 import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegeneration;
-import br.ufmg.dees.insane.materialmedia.equivalentstrain.VDSplitEqvStrain;
+import br.ufmg.dees.insane.materialmedia.equivalentstrain.VdSplitEqvStrain;
 import br.ufmg.dees.insane.materialmedia.material.LeukartRammMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
@@ -95,7 +95,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
   public void updateConstitutivesVariables(IVector splitStrain, ContinuousPointModel cpm, Material mat,
       HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     // Computing the Equivalent Strain.
-    VDSplitEqvStrain eqvStrain = (VDSplitEqvStrain) this.getEquivalentStrain();
+    VdSplitEqvStrain eqvStrain = (VdSplitEqvStrain) this.getEquivalentStrain();
     double equivalentStrain = eqvStrain.getEquivalentStrain(splitStrain, mat, cv);
     cv.put(SLFMMLeukartRamm.EQUIVALENT_STRAIN, equivalentStrain);
 

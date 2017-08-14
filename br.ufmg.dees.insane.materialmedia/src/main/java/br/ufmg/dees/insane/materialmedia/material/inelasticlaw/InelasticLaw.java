@@ -32,7 +32,6 @@ import java.util.HashMap;
 
 /**
  * A class representing the Inelastic Law of the Material.
- * 
  * @author Samuel Silva Penna
  * @since March 2011
  */
@@ -102,27 +101,22 @@ public abstract class InelasticLaw implements Serializable {
   }
 
   /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.inelasticlaw.Damageable#getSecantDamage(double)
-   * @param eps Equivalent Strain.
-   * @return The secant damage.
+   * Returns the secant damage.
+   * @param eps Equivalent Strai.
+   * @return The secant damage
    */
   public abstract double getDamage(double eps);
 
   /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.inelasticlaw.Damageable#getTangentDamage(double)
-   * @param eps Equivalent Strain.
-   * @return The tangent damage.
+   * Returns the tangent damage.
+   * @param eps Equivalent Strain
+   * @return The tangent damage
    */
   public abstract double getInelasticModulus(double eps);
 
   /**
    * Return the String.
-   * 
-   * @return the label the String.
+   * @return the label the String
    */
   public String getLabel() {
     return label;
@@ -130,7 +124,6 @@ public abstract class InelasticLaw implements Serializable {
 
   /**
    * Set the String to label.
-   * 
    * @param label the label to set
    */
   public void setLabel(String label) {
@@ -139,7 +132,6 @@ public abstract class InelasticLaw implements Serializable {
 
   /**
    * Return the double.
-   * 
    * @return the kappa0 the double.
    */
   public double getKappa0() {
@@ -148,7 +140,6 @@ public abstract class InelasticLaw implements Serializable {
 
   /**
    * Set the double to kappa0.
-   * 
    * @param kappa0 the kappa0 to set
    */
   public void setKappa0(double kappa0) {
@@ -157,7 +148,6 @@ public abstract class InelasticLaw implements Serializable {
 
   /**
    * Return the double.
-   * 
    * @return the damageThreshold the double.
    */
   public double getDamageThreshold() {
@@ -166,7 +156,6 @@ public abstract class InelasticLaw implements Serializable {
 
   /**
    * Set the double to damageThreshold.
-   * 
    * @param damageThreshold the damageThreshold to set
    */
   public void setDamageThreshold(double damageThreshold) {
@@ -175,7 +164,6 @@ public abstract class InelasticLaw implements Serializable {
 
   /**
    * Return the double.
-   * 
    * @return the rateThreshold the double.
    */
   public double getRateThreshold() {
@@ -184,7 +172,6 @@ public abstract class InelasticLaw implements Serializable {
 
   /**
    * Set the double to rateThreshold.
-   * 
    * @param rateThreshold the rateThreshold to set
    */
   public void setRateThreshold(double rateThreshold) {
@@ -193,10 +180,7 @@ public abstract class InelasticLaw implements Serializable {
 
   /**
    * Return the description of the instance of Inelastic Law.
-   * 
-   * @param instance The instance of the Inelastic Law whose the descripton is
-   *          required
-   * 
+   * @param instance The instance of the Inelastic Law whose the descripton is required
    * @return The description of the instance of Inelastic Law
    */
   public static String getDescription(InelasticLaw instance) {
@@ -245,7 +229,6 @@ public abstract class InelasticLaw implements Serializable {
 
   /**
    * Returns a list with description of all instanciable Inelastic Law.
-   * 
    * @return A list with description of all instanciable Inelastic Law.
    */
   public static ArrayList<String> getInstanciables() {
@@ -267,19 +250,13 @@ public abstract class InelasticLaw implements Serializable {
   }
 
   /**
-   * Return the parameters of the instance of InelasticLaw according with its
-   * description.
-   * 
-   * @param description The string description of the inelasticLaw whose the
-   *          parameters are required
-   * 
-   * @return A HashMap with the parameters of the instance of Inelastic Law
-   *         according with its description
+   * Return the parameters of the instance of InelasticLaw according with its description.
+   * @param description The string description of the inelasticLaw whose the parameters are required
+   * @return A HashMap with the parameters of the instance of Inelastic Law according with its description
    */
   public static HashMap<String, Double> getParameters(String description) {
     HashMap<String, Double> parametersDefault = new HashMap<String, Double>();
     HashMap<String, Double> parameters = new HashMap<String, Double>();
-    ArrayList<String> keys = new ArrayList<String>();
 
     if (DamageLawBiLinear.DESCRIPTION.equals(description)) {
       parametersDefault = DamageLawBiLinear.getParametersDefault();
@@ -321,6 +298,7 @@ public abstract class InelasticLaw implements Serializable {
       parametersDefault = HardeningLawSouza.getParametersDefault();
     }
 
+    ArrayList<String> keys = new ArrayList<String>();
     keys.addAll(parametersDefault.keySet());
 
     for (int i = 0; i < keys.size(); i++) {
@@ -332,11 +310,8 @@ public abstract class InelasticLaw implements Serializable {
 
   /**
    * Creates a instance of Inelastic Law according with its description.
-   * 
-   * @param description The string description of the Inelastic Law to be
-   *          created
+   * @param description The string description of the Inelastic Law to be created
    * @param parameters The parameters of the Inelastic Law to be created
-   * 
    * @return A instance of Inelastic Law according with its description
    */
   public static InelasticLaw createInstance(String description, HashMap<String, Double> parameters) {
@@ -384,6 +359,7 @@ public abstract class InelasticLaw implements Serializable {
   }
 
   /**
+   * Sets Inelastic Law Values.
    * @param inelasticLawValues the materialValues to set
    */
   public void setInelasticLawValues(HashMap<String, Double> inelasticLawValues) {
@@ -392,7 +368,6 @@ public abstract class InelasticLaw implements Serializable {
 
   /**
    * Returns the inelastic law values.
-   * 
    * @return The inelastic law values.
    */
   public HashMap<String, Double> getInelasticLawValues() {

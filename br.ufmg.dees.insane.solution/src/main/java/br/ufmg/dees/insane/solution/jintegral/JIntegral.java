@@ -39,15 +39,19 @@ public class JIntegral {
 
   FemParser femParser;
 
-  public double J_integralCalculator() {
-    double J_integral = 10;
+  /**
+   * jIntegralCalculator method.
+   * @return jIntegral
+   */
+  public double jintegralCalculator() {
+    double jIntegral = 10;
 
     // for (int i = 0; i < JpathPoints.getNodesOnOuterPoly().size(); i++) {
     // double[] point = {JpathPoints.getNodesOnOuterPoly().get(i).get(1),
     // JpathPoints.getNodesOnOuterPoly().get(i).get(2)};
     //// J_integral += ;
     // }
-    return J_integral;
+    return jIntegral;
   }
 
   public FemParser getFemParser() {
@@ -57,4 +61,5 @@ public class JIntegral {
   public void setFemParser(FemParser femParser) {
     this.femParser = femParser;
   }
+  
 }

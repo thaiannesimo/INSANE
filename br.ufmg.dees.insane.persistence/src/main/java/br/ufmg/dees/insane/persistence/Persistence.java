@@ -27,20 +27,14 @@
 package br.ufmg.dees.insane.persistence;
 
 /**
- * An interface containing the Model and the main class of the PersistFromXMLOLD
- * application.
- * 
- * @author Roque, CENOURA!!!
+ * An interface containing the Model and the main class of the PersistFromXMLOLD application.
+ * @author Roque, Marcos Fonseca
  * @since Aug 2, 2005
- * 
- *        Added throws Exception at the fillInsaneFromFile and fillFileFromModel
- *        by Luciana - 26/05/07
  */
 public interface Persistence {
 
   /**
    * Builds the Solution and Model from the data in a file.
-   * 
    * @param file The name of the input file.
    * @throws Exception An Exception can be thrown
    */
@@ -48,7 +42,6 @@ public interface Persistence {
 
   /**
    * Builds the File from the Model.
-   * 
    * @throws Exception An Exception can be thrown
    */
   public abstract void fillFileFromModelOutputData() throws Exception;

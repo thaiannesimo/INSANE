@@ -41,8 +41,6 @@ import br.ufmg.dees.insane.util.scalarfunction.HarmonicFunction;
 import br.ufmg.dees.insane.util.scalarfunction.RampFunction;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
-import org.apache.axiom.om.OMElement;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -50,9 +48,11 @@ import java.util.StringTokenizer;
 
 import javax.xml.namespace.QName;
 
+import org.apache.axiom.om.OMElement;
+
 /**
+ * FillHedsFromLoadingsData class.
  * @author Samuel Silva Penna
- *
  */
 public class FillHedsFromLoadingsData {
 
@@ -134,7 +134,7 @@ public class FillHedsFromLoadingsData {
               // Read each "<PointLoad ...>"
               if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("PointLoad"))) {
                 text = xmlElement.getText().trim();
-                String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
+                final String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
                 ptLoad = new PointLoad();
                 OMElement coords = xmlElement.getFirstChildWithName(new QName(ns, "Point"));
                 if (!(coords == null)) {
@@ -167,7 +167,7 @@ public class FillHedsFromLoadingsData {
               if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("LineLoad"))) {
                 ArrayList<PointLoad> pointsLoad = new ArrayList<PointLoad>();
                 text = xmlElement.getText().trim();
-                String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
+                final String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
                 Iterator<OMElement> elmLoadIter = xmlElement.getChildElements();
                 while (elmLoadIter.hasNext()) {
                   OMElement xmlElement2 = (OMElement) elmLoadIter.next();
@@ -207,7 +207,7 @@ public class FillHedsFromLoadingsData {
               if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("AreaLoad"))) {
                 ArrayList<PointLoad> pointsLoad = new ArrayList<PointLoad>();
                 text = xmlElement.getText().trim();
-                String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
+                final String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
                 Iterator<OMElement> elmLoadIter = xmlElement.getChildElements();
                 while (elmLoadIter.hasNext()) {
                   OMElement xmlElement2 = (OMElement) elmLoadIter.next();
@@ -247,7 +247,7 @@ public class FillHedsFromLoadingsData {
               if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("VolumeLoad"))) {
                 ArrayList<PointLoad> pointsLoad = new ArrayList<PointLoad>();
                 text = xmlElement.getText().trim();
-                String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
+                final String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
                 Iterator<OMElement> elmLoadIter = xmlElement.getChildElements();
                 while (elmLoadIter.hasNext()) {
                   OMElement xmlElement2 = (OMElement) elmLoadIter.next();
@@ -284,11 +284,10 @@ public class FillHedsFromLoadingsData {
               } // end of Read each "<VolumeLoad ...>"
 
               // Read each "<LineInitialInternalVariableLoad ...>"
-              if (!(xmlElement == null)
-                  && (xmlElement.getLocalName().trim().equals("LineInitialInternalVariableLoad"))) {
+              if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("LineInitialInternalVariableLoad"))) {
                 ArrayList<PointLoad> pointsLoad = new ArrayList<PointLoad>();
                 text = xmlElement.getText().trim();
-                String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
+                final String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
                 Iterator<OMElement> elmLoadIter = xmlElement.getChildElements();
                 while (elmLoadIter.hasNext()) {
                   OMElement xmlElement2 = (OMElement) elmLoadIter.next();
@@ -325,11 +324,10 @@ public class FillHedsFromLoadingsData {
               } // end of Read each "<LineInitialInternalVariableLoad ...>"
 
               // Read each "<AreaInitialInternalVariableLoad ...>"
-              if (!(xmlElement == null)
-                  && (xmlElement.getLocalName().trim().equals("AreaInitialInternalVariableLoad"))) {
+              if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("AreaInitialInternalVariableLoad"))) {
                 ArrayList<PointLoad> pointsLoad = new ArrayList<PointLoad>();
                 text = xmlElement.getText().trim();
-                String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
+                final String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
                 Iterator<OMElement> elmLoadIter = xmlElement.getChildElements();
                 while (elmLoadIter.hasNext()) {
                   OMElement xmlElement2 = (OMElement) elmLoadIter.next();
@@ -366,11 +364,10 @@ public class FillHedsFromLoadingsData {
               } // end of Read each "<AreaInitialInternalVariableLoad ...>"
 
               // Read each "<VolumeInitialInternalVariableLoad ...>"
-              if (!(xmlElement == null)
-                  && (xmlElement.getLocalName().trim().equals("VolumeInitialInternalVariableLoad"))) {
+              if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("VolumeInitialInternalVariableLoad"))) {
                 ArrayList<PointLoad> pointsLoad = new ArrayList<PointLoad>();
                 text = xmlElement.getText().trim();
-                String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
+                final String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
                 Iterator<OMElement> elmLoadIter = xmlElement.getChildElements();
                 while (elmLoadIter.hasNext()) {
                   OMElement xmlElement2 = (OMElement) elmLoadIter.next();
@@ -410,7 +407,7 @@ public class FillHedsFromLoadingsData {
               if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("LineTemperatureVariationLoad"))) {
                 ArrayList<PointLoad> pointsLoad = new ArrayList<PointLoad>();
                 text = xmlElement.getText().trim();
-                String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
+                final String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
                 Iterator<OMElement> elmLoadIter = xmlElement.getChildElements();
                 while (elmLoadIter.hasNext()) {
                   OMElement xmlElement2 = (OMElement) elmLoadIter.next();
@@ -450,7 +447,7 @@ public class FillHedsFromLoadingsData {
               if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("AreaTemperatureVariationLoad"))) {
                 ArrayList<PointLoad> pointsLoad = new ArrayList<PointLoad>();
                 text = xmlElement.getText().trim();
-                String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
+                final String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
                 Iterator<OMElement> elmLoadIter = xmlElement.getChildElements();
                 while (elmLoadIter.hasNext()) {
                   OMElement xmlElement2 = (OMElement) elmLoadIter.next();
@@ -487,11 +484,10 @@ public class FillHedsFromLoadingsData {
               } // end of Read each "<AreaTemperatureVariationLoad ...>"
 
               // Read each "<VolumeTemperatureVariationLoad ...>"
-              if (!(xmlElement == null)
-                  && (xmlElement.getLocalName().trim().equals("VolumeTemperatureVariationLoad"))) {
+              if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("VolumeTemperatureVariationLoad"))) {
                 ArrayList<PointLoad> pointsLoad = new ArrayList<PointLoad>();
                 text = xmlElement.getText().trim();
-                String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
+                final String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
                 Iterator<OMElement> elmLoadIter = xmlElement.getChildElements();
                 while (elmLoadIter.hasNext()) {
                   OMElement xmlElement2 = (OMElement) elmLoadIter.next();
@@ -647,10 +643,8 @@ public class FillHedsFromLoadingsData {
                 text = xmlElement.getText().trim();
                 loadCase = new LoadCase();
                 loadCase.setLabel(xmlElement.getAttributeValue(new QName(null, "loading")).trim());
-                loadCase.setIsIncremental(
-                    Boolean.parseBoolean(xmlElement.getAttributeValue(new QName(null, "inc")).trim()));
-                loadCase.setScalarFunction(getScalarFunction(scalarFunctions,
-                    xmlElement.getAttributeValue(new QName(null, "scalarFunction")).trim()));
+                loadCase.setIsIncremental(Boolean.parseBoolean(xmlElement.getAttributeValue(new QName(null, "inc")).trim()));
+                loadCase.setScalarFunction(getScalarFunction(scalarFunctions, xmlElement.getAttributeValue(new QName(null, "scalarFunction")).trim()));
                 loadComb.add(loadCase);
               } // end of Read each "<LoadCase ...>"
             } // end of while (LoadCaseIter.hasNext()) {
@@ -670,7 +664,6 @@ public class FillHedsFromLoadingsData {
 
   /**
    * Return the specified ScalarFunction.
-   * 
    * @param scalarFunctions the of scalar functions
    * @param label the label of the specific scalar function.
    * @return ScalarFunction

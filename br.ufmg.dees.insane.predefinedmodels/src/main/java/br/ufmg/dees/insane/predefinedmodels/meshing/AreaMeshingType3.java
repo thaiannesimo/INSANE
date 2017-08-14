@@ -37,14 +37,18 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * AreaMeshingType3 class.
+ **/
 public class AreaMeshingType3 extends AreaMeshing {
 
   private AreaMeshingLayer rightLayer;
   private AreaMeshingLayer finalLayer;
   private AreaMeshingLayer leftLayer;
 
-  /**  */
+  /**
+   * Constructor.
+   **/
   public AreaMeshingType3() {
   }
 
@@ -54,8 +58,7 @@ public class AreaMeshingType3 extends AreaMeshing {
    * @param finalLayer A AreaMeshLayer.
    * @param leftLayer A AreaMeshLayer.
    */
-  public AreaMeshingType3(AreaMeshingLayer initialLayer, AreaMeshingLayer rightLayer, AreaMeshingLayer finalLayer,
-      AreaMeshingLayer leftLayer) {
+  public AreaMeshingType3(AreaMeshingLayer initialLayer, AreaMeshingLayer rightLayer, AreaMeshingLayer finalLayer, AreaMeshingLayer leftLayer) {
 
     setLayersForElements(new ArrayList<AreaMeshingLayer>());
     getLayersForElements().add(initialLayer);
@@ -66,11 +69,9 @@ public class AreaMeshingType3 extends AreaMeshing {
 
   }
 
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-
-  /** @param surfaceGeometry An ArrayList<GeometrySurface>. */
+  /**
+   * @param surfaceGeometry An ArrayList of GeometrySurface.
+   **/
   private void init(GeometrySurface surfaceGeometry) {
 
     if (getLayersForElements() == null) {
@@ -104,8 +105,7 @@ public class AreaMeshingType3 extends AreaMeshing {
   }
 
   @Override
-  public void createSurfaceMesh(Model model, GeometrySurface surfaceGeometry, boolean nodesinternal,
-      boolean nodesactive, boolean elementsinternal, boolean elementsactive) {
+  public void createSurfaceMesh(Model model, GeometrySurface surfaceGeometry, boolean nodesinternal, boolean nodesactive, boolean elementsinternal, boolean elementsactive) {
 
     init(surfaceGeometry);
 
@@ -122,8 +122,7 @@ public class AreaMeshingType3 extends AreaMeshing {
       }
       getLayersForElements().add(row);
 
-      createNodesForGivenRow(model, surfaceGeometry, getLayersForElements(), rightLayer, finalLayer, leftLayer,
-          nodesinternal, nodesactive, previousRow, row);
+      createNodesForGivenRow(model, surfaceGeometry, getLayersForElements(), rightLayer, finalLayer, leftLayer, nodesinternal, nodesactive, previousRow, row);
       createElementsForGivenRow(model, surfaceGeometry, elementsinternal, elementsactive, previousRow, row);
 
       r++;
@@ -134,8 +133,8 @@ public class AreaMeshingType3 extends AreaMeshing {
 
   /**
    * @param model A BemModel.
-   * @param surfaceGeometry An ArrayList<GeometrySurface>.
-   * @param layersForCells An ArrayList<AreaMeshLayer>.
+   * @param surfaceGeometry An ArrayList of GeometrySurface.
+   * @param layersForCells An ArrayList of AreaMeshLayer.
    * @param rightLayer A AreaMeshLayer.
    * @param finalLayer A AreaMeshLayer.
    * @param leftLayer A AreaMeshLayer.
@@ -144,10 +143,8 @@ public class AreaMeshingType3 extends AreaMeshing {
    * @param previousRow A CellMeshingLayer.
    * @param row A CellMeshingLayer.
    */
-  private static void createNodesForGivenRow(Model model, GeometrySurface surfaceGeometry,
-      ArrayList<AreaMeshingLayer> layersForCells, AreaMeshingLayer rightLayer, AreaMeshingLayer finalLayer,
-      AreaMeshingLayer leftLayer, boolean internal, boolean active, AreaMeshingLayer previousRow,
-      AreaMeshingLayer row) {
+  private static void createNodesForGivenRow(Model model, GeometrySurface surfaceGeometry, ArrayList<AreaMeshingLayer> layersForCells, AreaMeshingLayer rightLayer, AreaMeshingLayer finalLayer,
+      AreaMeshingLayer leftLayer, boolean internal, boolean active, AreaMeshingLayer previousRow, AreaMeshingLayer row) {
 
     AreaMeshingLayer initialRow = layersForCells.get(0);
     int nodesCount = model.getNodesList().size();
@@ -164,8 +161,7 @@ public class AreaMeshingType3 extends AreaMeshing {
 
       if (nodeIndex == 0) { // (* First node of a row. *)
 
-        if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT)
-            || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
+        if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT) || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
           index = numberOfRows - rowIndex;
         }
         if (elementType.equals(Shapes.QUADRATIC)) {
@@ -174,8 +170,7 @@ public class AreaMeshingType3 extends AreaMeshing {
         row.add(leftLayer.getNodesList().get(index));
 
       } else if (nodeIndex == numberOfNodes - 1) { // (* Last node of a row. *)
-        if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT)
-            || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
+        if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT) || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
           index = rowIndex;
         }
         if (elementType.equals(Shapes.QUADRATIC)) {
@@ -185,8 +180,7 @@ public class AreaMeshingType3 extends AreaMeshing {
 
       } else { // (* Middle nodes node of a row. *)
         if (rowIndex < numberOfRows) {
-          double[] coords = AreaMeshing.getCoordsByline(layersForCells.get(0), finalLayer, nodeIndex,
-              layersForCells.indexOf(row), numberOfRows, 0.0);
+          double[] coords = AreaMeshing.getCoordsByline(layersForCells.get(0), finalLayer, nodeIndex, layersForCells.indexOf(row), numberOfRows, 0.0);
           nodesCount++;
 
           Node n = null;
@@ -229,13 +223,11 @@ public class AreaMeshingType3 extends AreaMeshing {
           if (nodeIndex == 0) { // (* First node of a row. *)
             row.add(leftLayer.getNodesList().get((numberOfRows - rowIndex) * 2 + 1));
 
-          } else if (nodeIndex == numberOfNodes - 1) { // (* Last node of a row.
-                                                       // *)
+          } else if (nodeIndex == numberOfNodes - 1) { // Last node of a row.
             row.add(rightLayer.getNodesList().get((rowIndex) * 2 - 1));
 
-          } else { // (* Middle nodes node of a row. *)
-            double[] coords = AreaMeshing.getCoordsByline(layersForCells.get(0), finalLayer, nodeIndex,
-                layersForCells.indexOf(row), numberOfRows, -0.5);
+          } else { // Middle nodes node of a row.
+            double[] coords = AreaMeshing.getCoordsByline(layersForCells.get(0), finalLayer, nodeIndex, layersForCells.indexOf(row), numberOfRows, -0.5);
             nodesCount++;
 
             Node n = null;
@@ -267,14 +259,13 @@ public class AreaMeshingType3 extends AreaMeshing {
   }
 
   /**
-   * @param layersForCells An ArrayList<AreaMeshLayer>.
+   * @param layersForCells An ArrayList of AreaMeshLayer.
    * @param rightLayer A AreaMeshLayer.
    * @param finalLayer A AreaMeshLayer.
    * @param leftLayer A AreaMeshLayer.
    * @return A boolean.
    */
-  public static boolean consistencyChecks(ArrayList<AreaMeshingLayer> layersForCells, AreaMeshingLayer rightLayer,
-      AreaMeshingLayer finalLayer, AreaMeshingLayer leftLayer) {
+  public static boolean consistencyChecks(ArrayList<AreaMeshingLayer> layersForCells, AreaMeshingLayer rightLayer, AreaMeshingLayer finalLayer, AreaMeshingLayer leftLayer) {
 
     if (layersForCells.get(0).getNodesList().size() != finalLayer.getNodesList().size()) {
       System.out.print("\nWrong paramenters for domain discretization. \n\n");
@@ -286,12 +277,9 @@ public class AreaMeshingType3 extends AreaMeshing {
       throw new UnsupportedOperationException();
     }
 
-    if ((layersForCells.get(0).getElementsList().get(0).getShape().getClass() != finalLayer.getElementsList().get(0)
-        .getShape().getClass())
-        || (rightLayer.getElementsList().get(0).getShape().getClass() != leftLayer.getElementsList().get(0).getShape()
-            .getClass())
-        || (rightLayer.getElementsList().get(0).getShape().getClass() != finalLayer.getElementsList().get(0).getShape()
-            .getClass())) {
+    if ((layersForCells.get(0).getElementsList().get(0).getShape().getClass() != finalLayer.getElementsList().get(0).getShape().getClass())
+        || (rightLayer.getElementsList().get(0).getShape().getClass() != leftLayer.getElementsList().get(0).getShape().getClass())
+        || (rightLayer.getElementsList().get(0).getShape().getClass() != finalLayer.getElementsList().get(0).getShape().getClass())) {
       System.out.print("\nWrong paramenters for domain discretization. \n\n");
       throw new UnsupportedOperationException();
     }

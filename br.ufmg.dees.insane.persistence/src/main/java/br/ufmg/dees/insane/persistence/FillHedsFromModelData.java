@@ -32,15 +32,15 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 
-import org.apache.axiom.om.OMElement;
-
 import java.util.LinkedList;
 
 import javax.xml.namespace.QName;
 
+import org.apache.axiom.om.OMElement;
+
 /**
+ * FillHedsFromModelData class.
  * @author Samuel Silva Penna
- *
  */
 public class FillHedsFromModelData {
 

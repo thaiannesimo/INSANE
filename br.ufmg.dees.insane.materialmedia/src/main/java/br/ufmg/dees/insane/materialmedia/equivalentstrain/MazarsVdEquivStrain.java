@@ -26,8 +26,6 @@
 
 package br.ufmg.dees.insane.materialmedia.equivalentstrain;
 
-import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
@@ -36,67 +34,78 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * This class represents the Thermodynamic Equivalent Strain.
- * 
+ * This class represents the Mazars's Equivalent Strain.
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 18/08/2012
  * @version 15/09/2013, last modified September 2013.
  */
-public class ThermodynamicVDEquivStrain extends VDSplitEqvStrain implements Serializable {
+public class MazarsVdEquivStrain extends VdSplitEqvStrain implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
+  /** The value of used zero to verify the loading. */
+  private final double zero = 1.0e-10;
+
   /**
-   * Constructs one null ThermodynamicEquivalentStrain for Constitutive Model
-   * based in Equivalent Strains.
+   * Constructs one null MazarsEquivalentStrain for Constitutive Model based in Equivalent Strains.
    */
-  public ThermodynamicVDEquivStrain() {
+  public MazarsVdEquivStrain() {
   }
 
   @Override
   public double getEquivalentStrain(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
-    double e = mat.getMaterialValues(Material.ELASTICITY);
-    double v = mat.getMaterialValues(Material.POISSON);
-    AnalysisModel analysisModel = ((AnalysisModel) cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL));
-    double kMIC = analysisModel.getLamesFirstParameter(e, v);
-    double gMIC = analysisModel.getLamesSecondParameter(e, v);
-
     double eV = splitStrain.getElement(0);
-    double aux0 = (1.5 * kMIC * eV * eV);
+    double aux0 = 0.0;
+    double aux1 = 0.0;
+    if (eV > this.zero) {
+      aux0 = (27.0 * eV * eV);
+    } else {
+      aux0 = 0.0;
+    }
     Tensor eD = new Tensor(1);
     eD.setValue(1, splitStrain.getElement(1));
     eD.setValue(2, splitStrain.getElement(2));
     eD.setValue(3, splitStrain.getElement(3));
     double tEd = (eD.idoti(eD)).getValue();
-    double aux1 = (3.0 * gMIC * tEd);
-    double aux2 = (aux0 + aux1);
+    if (tEd > this.zero) {
+      aux1 = (6.0 * tEd);
+    } else {
+      aux1 = 0.0;
+    }
+    double aux2 = Math.sqrt(aux0 + aux1);
     return aux2;
   }
 
   @Override
   public double getDerEqvStrainEv(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
-    double e = mat.getMaterialValues(Material.ELASTICITY);
-    double v = mat.getMaterialValues(Material.POISSON);
-    AnalysisModel analysisModel = ((AnalysisModel) cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL));
-    double kMIC = analysisModel.getLamesFirstParameter(e, v);
-
     double eV = splitStrain.getElement(0);
-    double aux0 = (3.0 * kMIC * eV);
-    return aux0;
+    double aux2 = 0.0;
+    if (eV > this.zero) {
+      double aux0 = (27.0 * eV);
+      double aux1 = this.getEquivalentStrain(splitStrain, mat, cv);
+      aux2 = aux0 / aux1;
+    } else {
+      aux2 = 0.0;
+    }
+    return aux2;
   }
 
   @Override
   public Tensor getDerEqvStrainEd(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
-    double e = mat.getMaterialValues(Material.ELASTICITY);
-    double v = mat.getMaterialValues(Material.POISSON);
-    AnalysisModel analysisModel = ((AnalysisModel) cv.get(UnifiedMicroplaneDegeneration.ANALYSIS_MODEL));
-    double gMIC = analysisModel.getLamesSecondParameter(e, v);
-
     Tensor eD = new Tensor(1);
     eD.setValue(1, splitStrain.getElement(1));
     eD.setValue(2, splitStrain.getElement(2));
     eD.setValue(3, splitStrain.getElement(3));
-    Tensor aux0 = eD.scale(6.0 * gMIC);
-    return aux0;
+    double tEd = (eD.idoti(eD)).getValue();
+    Tensor aux2 = new Tensor(1);
+    if (tEd > this.zero) {
+      Tensor aux0 = eD.scale(6.0);
+      double aux1 = this.getEquivalentStrain(splitStrain, mat, cv);
+      aux2 = aux0.scale(1.0 / aux1);
+    } else {
+      aux2.setZero();
+    }
+    return aux2;
   }
+
 }

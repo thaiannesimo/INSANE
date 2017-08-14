@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.materialmedia.material.inelasticlaw;
 
 /**
  * A class representing moment curvature law.
- * 
  * @author Leandro Mota Peres, Roque Pitangueira, Samuel Penna
  * @since September 2013
  */
@@ -36,21 +35,18 @@ public interface MomentCurvatureLaw {
 
   /**
    * Returns the label of the law.
-   * 
    * @return label
    */
   public abstract String getLabel();
 
   /**
    * Set the String to label.
-   * 
    * @param label the label to set
    */
   public abstract void setLabel(String label);
 
   /**
    * Returns the value of tangent modulus for a given curvature.
-   * 
    * @param c curvature
    * @return Tangent modulus
    */
@@ -58,7 +54,6 @@ public interface MomentCurvatureLaw {
 
   /**
    * Returns the value of secant modulus for a given curvature.
-   * 
    * @param c curvature
    * @return Secant modulus
    */
@@ -66,14 +61,12 @@ public interface MomentCurvatureLaw {
 
   /**
    * Return the double.
-   * 
    * @return the kappa0 the double.
    */
   public abstract double getKappa0();
 
   /**
    * Set the double to kappa0.
-   * 
    * @param kappa0 the kappa0 to set
    */
   public abstract void setKappa0(double kappa0);

@@ -34,13 +34,12 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * This class represents the Mazars's Equivalent Strain.
- * 
+ * This class represents the Lemaitre's Equivalent Strain.
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 18/08/2012
  * @version 15/09/2013, last modified September 2013.
  */
-public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializable {
+public class LemaitreVdEquivStrain extends VdSplitEqvStrain implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -48,32 +47,21 @@ public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializabl
   private final double zero = 1.0e-10;
 
   /**
-   * Constructs one null MazarsEquivalentStrain for Constitutive Model based in
-   * Equivalent Strains.
+   * Constructs one null LemaitreEquivalentStrain for Constitutive Model based in Equivalent Strains.
    */
-  public MazarsVDEquivStrain() {
+  public LemaitreVdEquivStrain() {
   }
 
   @Override
   public double getEquivalentStrain(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
     double eV = splitStrain.getElement(0);
-    double aux0 = 0.0;
-    double aux1 = 0.0;
-    if (eV > this.zero) {
-      aux0 = (27.0 * eV * eV);
-    } else {
-      aux0 = 0.0;
-    }
+    double aux0 = (27.0 * eV * eV);
     Tensor eD = new Tensor(1);
     eD.setValue(1, splitStrain.getElement(1));
     eD.setValue(2, splitStrain.getElement(2));
     eD.setValue(3, splitStrain.getElement(3));
     double tEd = (eD.idoti(eD)).getValue();
-    if (tEd > this.zero) {
-      aux1 = (6.0 * tEd);
-    } else {
-      aux1 = 0.0;
-    }
+    double aux1 = (6.0 * tEd);
     double aux2 = Math.sqrt(aux0 + aux1);
     return aux2;
   }
@@ -82,12 +70,12 @@ public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializabl
   public double getDerEqvStrainEv(IVector splitStrain, Material mat, HashMap<Object, Object> cv) {
     double eV = splitStrain.getElement(0);
     double aux2 = 0.0;
-    if (eV > this.zero) {
+    if (Math.abs(eV) < this.zero) {
+      aux2 = 0.0;
+    } else {
       double aux0 = (27.0 * eV);
       double aux1 = this.getEquivalentStrain(splitStrain, mat, cv);
       aux2 = aux0 / aux1;
-    } else {
-      aux2 = 0.0;
     }
     return aux2;
   }
@@ -100,13 +88,14 @@ public class MazarsVDEquivStrain extends VDSplitEqvStrain implements Serializabl
     eD.setValue(3, splitStrain.getElement(3));
     double tEd = (eD.idoti(eD)).getValue();
     Tensor aux2 = new Tensor(1);
-    if (tEd > this.zero) {
+    if (Math.abs(tEd) < this.zero) {
+      aux2.setZero();
+    } else {
       Tensor aux0 = eD.scale(6.0);
       double aux1 = this.getEquivalentStrain(splitStrain, mat, cv);
       aux2 = aux0.scale(1.0 / aux1);
-    } else {
-      aux2.setZero();
     }
     return aux2;
   }
+
 }

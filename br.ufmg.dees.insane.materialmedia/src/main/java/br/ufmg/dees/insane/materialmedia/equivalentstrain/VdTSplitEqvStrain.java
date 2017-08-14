@@ -29,20 +29,19 @@ package br.ufmg.dees.insane.materialmedia.equivalentstrain;
 import java.io.Serializable;
 
 /**
- * This abstract class represents the Equivalent Strain with a N-T Split.
- * 
+ * This abstract class represents the Equivalent Strain with a V-D-T Split.
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 11/09/2013
  * @version 11/09/2013, last modified September 2013
  */
-public abstract class NTSplitEqvStrain extends EquivalentStrain implements Serializable {
+public abstract class VdTSplitEqvStrain extends EquivalentStrain implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
   /**
-   * Constructs one null NTSplitEqvStrain.
+   * Constructs one null VDTSplitEqvStrain.
    */
-  public NTSplitEqvStrain() {
+  public VdTSplitEqvStrain() {
   }
 
 }

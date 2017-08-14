@@ -32,7 +32,6 @@ import junit.framework.TestCase;
 
 /**
  * A class representing ConcreteNB1Test.
- * 
  * @author Marcos Fonseca
  * @since 20/06/2005
  */
@@ -133,7 +132,6 @@ public class ConcreteNB1Test extends TestCase {
 
   /**
    * Class under test for IMatrix getPs().
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testGetPs0() throws Exception {
@@ -161,7 +159,6 @@ public class ConcreteNB1Test extends TestCase {
 
   /**
    * Class under test for IMatrix getPt().
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testGetPt0() throws Exception {

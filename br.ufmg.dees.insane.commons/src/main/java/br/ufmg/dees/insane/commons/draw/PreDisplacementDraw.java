@@ -49,16 +49,15 @@ public abstract class PreDisplacementDraw extends Draw {
   /**
    * Inner class DXP.
    */
-  public static class Dxp extends PreDisplacementDraw {
+  public static class DxP extends PreDisplacementDraw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param represents represents
      */
-    public Dxp(IPoint3d vo, IView view, Object represents) {
+    public DxP(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -76,14 +75,13 @@ public abstract class PreDisplacementDraw extends Draw {
       gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
       gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
       gl.glPolygonOffset(0.5f, 0.5f);
-      
-      // computing the points of this draw
+
+      // line 1
       double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
       IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
       IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0, this.getVo().getZ());
       IPoint3d p2 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - 2 * delta / 3.0, this.getVo().getZ());
 
-      // line 1
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
@@ -91,24 +89,25 @@ public abstract class PreDisplacementDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // line 2
       IPoint3d p3 = new IPoint3d(this.getVo().getX() + delta, this.getVo().getY() - delta / 15.0, this.getVo().getZ());
       IPoint3d p4 = new IPoint3d(this.getVo().getX() + delta, this.getVo().getY() - delta / 3.0, this.getVo().getZ());
       IPoint3d p5 = new IPoint3d(this.getVo().getX() + delta, this.getVo().getY() - 2 * delta / 3.0, this.getVo().getZ());
 
-      // line 2
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+      // gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
       gl.glVertex3d(p5.getX(), p5.getY(), p5.getZ());
       gl.glEnd();
       gl.glFlush();
 
+      // square
       IPoint3d p6 = new IPoint3d(this.getVo().getX() + delta - delta / 15.0, this.getVo().getY() - delta / 15.0, this.getVo().getZ());
       IPoint3d p7 = new IPoint3d(this.getVo().getX() + delta - delta / 15.0, this.getVo().getY() + delta / 15.0, this.getVo().getZ());
       IPoint3d p8 = new IPoint3d(this.getVo().getX() + delta + delta / 15.0, this.getVo().getY() + delta / 15.0, this.getVo().getZ());
       IPoint3d p9 = new IPoint3d(this.getVo().getX() + delta + delta / 15.0, this.getVo().getY() - delta / 15.0, this.getVo().getZ());
 
-      // square
       gl.glBegin(GL2.GL_LINE_LOOP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p6.getX(), p6.getY(), p6.getZ());
@@ -146,16 +145,15 @@ public abstract class PreDisplacementDraw extends Draw {
   /**
    * Inner class DX.
    */
-  public static class Dxn extends PreDisplacementDraw {
+  public static class DxN extends PreDisplacementDraw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param represents represents
      */
-    public Dxn(IPoint3d vo, IView view, Object represents) {
+    public DxN(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -173,39 +171,40 @@ public abstract class PreDisplacementDraw extends Draw {
       gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
       gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
       gl.glPolygonOffset(0.5f, 0.5f);
-      
-      // computing the points of this draw
+
+      // line 1
       double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
       IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
       IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0, this.getVo().getZ());
       IPoint3d p2 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - 2 * delta / 3.0, this.getVo().getZ());
 
-      // line 1
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
+      // gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
       gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
       gl.glEnd();
       gl.glFlush();
 
+      // line 2
       IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta, this.getVo().getY() - delta / 15.0, this.getVo().getZ());
       IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta, this.getVo().getY() - delta / 3.0, this.getVo().getZ());
       IPoint3d p5 = new IPoint3d(this.getVo().getX() - delta, this.getVo().getY() - 2 * delta / 3.0, this.getVo().getZ());
 
-      // line 2
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
+      // gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
       gl.glVertex3d(p5.getX(), p5.getY(), p5.getZ());
       gl.glEnd();
       gl.glFlush();
 
+      // square
       IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta - delta / 15.0, this.getVo().getY() - delta / 15.0, this.getVo().getZ());
       IPoint3d p7 = new IPoint3d(this.getVo().getX() - delta - delta / 15.0, this.getVo().getY() + delta / 15.0, this.getVo().getZ());
       IPoint3d p8 = new IPoint3d(this.getVo().getX() - delta + delta / 15.0, this.getVo().getY() + delta / 15.0, this.getVo().getZ());
       IPoint3d p9 = new IPoint3d(this.getVo().getX() - delta + delta / 15.0, this.getVo().getY() - delta / 15.0, this.getVo().getZ());
 
-      // square
       gl.glBegin(GL2.GL_LINE_LOOP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p6.getX(), p6.getY(), p6.getZ());
@@ -243,16 +242,15 @@ public abstract class PreDisplacementDraw extends Draw {
   /**
    * Inner class DY.
    */
-  public static class Dyp extends PreDisplacementDraw {
+  public static class DyP extends PreDisplacementDraw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param represents represents
      */
-    public Dyp(IPoint3d vo, IView view, Object represents) {
+    public DyP(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -260,7 +258,7 @@ public abstract class PreDisplacementDraw extends Draw {
 
     @Override
     public void draw(GL2 gl) {
-      
+
       Color color1 = new Color(1.0f, 0.25f, 0.25f);
       float[] colors1 = new float[3];
       color1.getRGBColorComponents(colors1);
@@ -271,13 +269,12 @@ public abstract class PreDisplacementDraw extends Draw {
       gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
       gl.glPolygonOffset(0.5f, 0.5f);
 
-      // computing the points of this draw
+      // line 1
       double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
       IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
       IPoint3d p1 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY(), this.getVo().getZ());
       IPoint3d p2 = new IPoint3d(this.getVo().getX() - 2 * delta / 3.0, this.getVo().getY(), this.getVo().getZ());
 
-      // line 1
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
@@ -285,11 +282,11 @@ public abstract class PreDisplacementDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // line 2
       IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 15.0, this.getVo().getY() + delta, this.getVo().getZ());
       IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() + delta, this.getVo().getZ());
       IPoint3d p5 = new IPoint3d(this.getVo().getX() - 2 * delta / 3.0, this.getVo().getY() + delta, this.getVo().getZ());
 
-      // line 2
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
@@ -297,12 +294,12 @@ public abstract class PreDisplacementDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // square
       IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 15.0, this.getVo().getY() + delta - delta / 15.0, this.getVo().getZ());
       IPoint3d p7 = new IPoint3d(this.getVo().getX() + delta / 15.0, this.getVo().getY() + delta - delta / 15.0, this.getVo().getZ());
       IPoint3d p8 = new IPoint3d(this.getVo().getX() + delta / 15.0, this.getVo().getY() + delta + delta / 15.0, this.getVo().getZ());
       IPoint3d p9 = new IPoint3d(this.getVo().getX() - delta / 15.0, this.getVo().getY() + delta + delta / 15.0, this.getVo().getZ());
 
-      // square
       gl.glBegin(GL2.GL_LINE_LOOP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p6.getX(), p6.getY(), p6.getZ());
@@ -340,16 +337,15 @@ public abstract class PreDisplacementDraw extends Draw {
   /**
    * Inner class DY.
    */
-  public static class Dyn extends PreDisplacementDraw {
+  public static class DyN extends PreDisplacementDraw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param represents represents
      */
-    public Dyn(IPoint3d vo, IView view, Object represents) {
+    public DyN(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -367,14 +363,13 @@ public abstract class PreDisplacementDraw extends Draw {
       gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
       gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
       gl.glPolygonOffset(0.5f, 0.5f);
-      
-      // computing the points of this draw
+
+      // line 1
       double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
       IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
       IPoint3d p1 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY(), this.getVo().getZ());
       IPoint3d p2 = new IPoint3d(this.getVo().getX() - 2 * delta / 3.0, this.getVo().getY(), this.getVo().getZ());
 
-      // line 1
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
@@ -382,11 +377,11 @@ public abstract class PreDisplacementDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // line 2
       IPoint3d p3 = new IPoint3d(this.getVo().getX() - delta / 15.0, this.getVo().getY() - delta, this.getVo().getZ());
       IPoint3d p4 = new IPoint3d(this.getVo().getX() - delta / 3.0, this.getVo().getY() - delta, this.getVo().getZ());
       IPoint3d p5 = new IPoint3d(this.getVo().getX() - 2 * delta / 3.0, this.getVo().getY() - delta, this.getVo().getZ());
 
-      // line 2
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
@@ -394,12 +389,12 @@ public abstract class PreDisplacementDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // square
       IPoint3d p6 = new IPoint3d(this.getVo().getX() - delta / 15.0, this.getVo().getY() - delta + delta / 15.0, this.getVo().getZ());
       IPoint3d p7 = new IPoint3d(this.getVo().getX() + delta / 15.0, this.getVo().getY() - delta + delta / 15.0, this.getVo().getZ());
       IPoint3d p8 = new IPoint3d(this.getVo().getX() + delta / 15.0, this.getVo().getY() - delta - delta / 15.0, this.getVo().getZ());
       IPoint3d p9 = new IPoint3d(this.getVo().getX() - delta / 15.0, this.getVo().getY() - delta - delta / 15.0, this.getVo().getZ());
 
-      // square
       gl.glBegin(GL2.GL_LINE_LOOP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p6.getX(), p6.getY(), p6.getZ());
@@ -437,16 +432,15 @@ public abstract class PreDisplacementDraw extends Draw {
   /**
    * Inner class DZ.
    */
-  public static class Dzp extends PreDisplacementDraw {
+  public static class DzP extends PreDisplacementDraw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param represents represents
      */
-    public Dzp(IPoint3d vo, IView view, Object represents) {
+    public DzP(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -464,14 +458,13 @@ public abstract class PreDisplacementDraw extends Draw {
       gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
       gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
       gl.glPolygonOffset(0.5f, 0.5f);
-      
-      // computing the points of this draw
+
+      // line 1
       double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
       IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
       IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0, this.getVo().getZ());
       IPoint3d p2 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - 2 * delta / 3.0, this.getVo().getZ());
 
-      // line 1
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
@@ -479,11 +472,11 @@ public abstract class PreDisplacementDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // line 2
       IPoint3d p3 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 15.0, this.getVo().getZ() + delta);
       IPoint3d p4 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0, this.getVo().getZ() + delta);
       IPoint3d p5 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - 2 * delta / 3.0, this.getVo().getZ() + delta);
 
-      // line 2
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
@@ -491,12 +484,12 @@ public abstract class PreDisplacementDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // square
       IPoint3d p6 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 15.0, this.getVo().getZ() + delta + delta / 15.0);
       IPoint3d p7 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + delta / 15.0, this.getVo().getZ() + delta + delta / 15.0);
       IPoint3d p8 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + delta / 15.0, this.getVo().getZ() + delta - delta / 15.0);
       IPoint3d p9 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 15.0, this.getVo().getZ() + delta - delta / 15.0);
 
-      // square
       gl.glBegin(GL2.GL_LINE_LOOP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p6.getX(), p6.getY(), p6.getZ());
@@ -534,16 +527,15 @@ public abstract class PreDisplacementDraw extends Draw {
   /**
    * Inner class DZ.
    */
-  public static class Dzn extends PreDisplacementDraw {
+  public static class DzN extends PreDisplacementDraw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param represents represents
      */
-    public Dzn(IPoint3d vo, IView view, Object represents) {
+    public DzN(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -561,14 +553,13 @@ public abstract class PreDisplacementDraw extends Draw {
       gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
       gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
       gl.glPolygonOffset(0.5f, 0.5f);
-      
-      // computing the points of this draw
+
+      // line 1
       double delta = (3 * (((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit()));
       IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
       IPoint3d p1 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0, this.getVo().getZ());
       IPoint3d p2 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - 2 * delta / 3.0, this.getVo().getZ());
 
-      // line 1
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p0.getX(), p0.getY(), p0.getZ());
@@ -576,11 +567,11 @@ public abstract class PreDisplacementDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // line 2
       IPoint3d p3 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 15.0, this.getVo().getZ() - delta);
       IPoint3d p4 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 3.0, this.getVo().getZ() - delta);
       IPoint3d p5 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - 2 * delta / 3.0, this.getVo().getZ() - delta);
 
-      // line 2
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
@@ -588,12 +579,12 @@ public abstract class PreDisplacementDraw extends Draw {
       gl.glEnd();
       gl.glFlush();
 
+      // square
       IPoint3d p6 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 15.0, this.getVo().getZ() - delta - delta / 15.0);
       IPoint3d p7 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + delta / 15.0, this.getVo().getZ() - delta - delta / 15.0);
       IPoint3d p8 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + delta / 15.0, this.getVo().getZ() - delta + delta / 15.0);
       IPoint3d p9 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / 15.0, this.getVo().getZ() - delta + delta / 15.0);
 
-      // square
       gl.glBegin(GL2.GL_LINE_LOOP);
       gl.glColor4f(colors1[0], colors1[1], colors1[2], 0.6f);
       gl.glVertex3d(p6.getX(), p6.getY(), p6.getZ());
@@ -631,16 +622,15 @@ public abstract class PreDisplacementDraw extends Draw {
   /**
    * Inner class RX.
    */
-  public static class Rxp extends PreDisplacementDraw {
+  public static class RxP extends PreDisplacementDraw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param represents represents
      */
-    public Rxp(IPoint3d vo, IView view, Object represents) {
+    public RxP(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -710,16 +700,15 @@ public abstract class PreDisplacementDraw extends Draw {
   /**
    * Inner class RX.
    */
-  public static class Rxn extends PreDisplacementDraw {
+  public static class RxN extends PreDisplacementDraw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param represents represents
      */
-    public Rxn(IPoint3d vo, IView view, Object represents) {
+    public RxN(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -792,7 +781,6 @@ public abstract class PreDisplacementDraw extends Draw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param represents represents
@@ -870,7 +858,6 @@ public abstract class PreDisplacementDraw extends Draw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param represents represents
@@ -945,16 +932,15 @@ public abstract class PreDisplacementDraw extends Draw {
   /**
    * Inner class RY.
    */
-  public static class Ryp extends PreDisplacementDraw {
+  public static class RyP extends PreDisplacementDraw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param represents represents
      */
-    public Ryp(IPoint3d vo, IView view, Object represents) {
+    public RyP(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -1007,7 +993,7 @@ public abstract class PreDisplacementDraw extends Draw {
       IPoint3d p3 = plist.get(plist.size() - 1);
       IPoint3d p4 = new IPoint3d(p3.getX() + delta / 10.0, p3.getY(), p3.getZ() + delta / 5.0);
       IPoint3d p5 = new IPoint3d(p3.getX() + delta / 5.0, p3.getY(), p3.getZ() + delta / 10.0);
-      
+
       gl.glBegin(GL2.GL_LINE_STRIP);
       gl.glColor4f(colors[0], colors[1], colors[2], 0.6f);
       gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
@@ -1024,16 +1010,15 @@ public abstract class PreDisplacementDraw extends Draw {
   /**
    * Inner class RY.
    */
-  public static class Ryn extends PreDisplacementDraw {
+  public static class RyN extends PreDisplacementDraw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param represents represents
      */
-    public Ryn(IPoint3d vo, IView view, Object represents) {
+    public RyN(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -1106,7 +1091,6 @@ public abstract class PreDisplacementDraw extends Draw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param represents represents
@@ -1185,7 +1169,6 @@ public abstract class PreDisplacementDraw extends Draw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param represents represents
@@ -1259,16 +1242,15 @@ public abstract class PreDisplacementDraw extends Draw {
   /**
    * Inner class RZ.
    */
-  public static class Rzp extends PreDisplacementDraw {
+  public static class RzP extends PreDisplacementDraw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param represents represents
      */
-    public Rzp(IPoint3d vo, IView view, Object represents) {
+    public RzP(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -1338,16 +1320,15 @@ public abstract class PreDisplacementDraw extends Draw {
   /**
    * Inner class RZ.
    */
-  public static class Rzn extends PreDisplacementDraw {
+  public static class RzN extends PreDisplacementDraw {
 
     /**
      * Constructor.
-     * 
      * @param vo vo
      * @param view view
      * @param represents represents
      */
-    public Rzn(IPoint3d vo, IView view, Object represents) {
+    public RzN(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -1456,13 +1437,11 @@ public abstract class PreDisplacementDraw extends Draw {
   @Override
   public void setLocation(Point loc) {
     // TODO Auto-generated method stub
-
   }
 
   @Override
   public void setOrientation(int orient) {
     // TODO Auto-generated method stub
-
   }
 
 }

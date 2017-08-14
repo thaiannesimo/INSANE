@@ -30,19 +30,18 @@ import br.ufmg.dees.insane.util.geometricproperties.PrescribedGeometricPropertie
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
-import junit.framework.TestCase;
-
 import java.util.ArrayList;
+
+import junit.framework.TestCase;
 
 /**
  * A test of class ReissnerMindlinPlate.
- * 
  * @author Samir
  * @since 18/07/2006
  */
 public class ReissnerMindlinPlateTest extends TestCase {
 
-  private ReissnerMindlinPlate rMP;
+  private ReissnerMindlinPlate rMp;
   private IMatrix e;
   private IMatrix d;
   private IVector n;
@@ -54,7 +53,7 @@ public class ReissnerMindlinPlateTest extends TestCase {
 
   @Override
   protected void setUp() throws Exception {
-    rMP = new ReissnerMindlinPlate();
+    rMp = new ReissnerMindlinPlate();
 
     e = new IMatrix(6, 6);
     e.setZero();
@@ -122,7 +121,7 @@ public class ReissnerMindlinPlateTest extends TestCase {
   }
 
   /**
-   * 
+   * testGetInternalVariableOperator.
    */
   public void testGetInternalVariableOperator() {
     IMatrix b = new IMatrix(5, 12);
@@ -161,11 +160,11 @@ public class ReissnerMindlinPlateTest extends TestCase {
     b.setElement(4, 8, 0.25);
     b.setElement(4, 11, 0.25);
 
-    assertEquals(b, rMP.getInternalVariablesOperator(d, null, n, c));
+    assertEquals(b, rMp.getInternalVariablesOperator(d, null, n, c));
   }
 
   /**
-   * 
+   * testGetStateVariableOperator.
    */
   public void testGetStateVariableOperator() {
     IMatrix n1 = new IMatrix(3, 12);
@@ -184,11 +183,11 @@ public class ReissnerMindlinPlateTest extends TestCase {
     n1.setElement(2, 8, 0.25);
     n1.setElement(2, 11, 0.25);
 
-    assertEquals(n1, rMP.getStateVariablesOperator(d, n, c));
+    assertEquals(n1, rMp.getStateVariablesOperator(d, n, c));
   }
 
   /**
-   * 
+   * testGetGeometricOperator.
    */
   public void testGetGeometricOperator() {
     IMatrix n1 = new IMatrix(3, 12);
@@ -207,11 +206,11 @@ public class ReissnerMindlinPlateTest extends TestCase {
     n1.setElement(2, 8, 0.25);
     n1.setElement(2, 11, 0.25);
 
-    assertEquals(n1, rMP.getGeometricOperator(n));
+    assertEquals(n1, rMp.getGeometricOperator(n));
   }
 
   /**
-   * 
+   * testGetDualInternalVariableOperator.
    */
   public void testGetDualInternalVariableOperator() {
     IMatrix d1 = new IMatrix(5, 5);
@@ -230,32 +229,32 @@ public class ReissnerMindlinPlateTest extends TestCase {
     d1.setElement(3, 3, (5 * g / 6));
     d1.setElement(4, 4, (5 * g / 6));
 
-    assertEquals(d1, rMP.getDualInternalVariablesOperator(e));
+    assertEquals(d1, rMp.getDualInternalVariablesOperator(e));
   }
 
   /**
-   * 
+   * testModifyDualInternalVariableOperator.
    */
   public void testModifyDualInternalVariableOperator() {
     IMatrix dM = new IMatrix(5, 5);
     dM.setZero();
 
-    double elast = 1.0;
-    double v = 0.25;
-    double g = 0.4;
-    double cte = 1 / (1 - v * v);
     Double t = 1.0;
-    double cf = t * t * t / 12;
-    double cc = t;
-
+    
     ArrayList<Double> a2 = new ArrayList<Double>(5);
     a2.add(0, 0.0);
     a2.add(1, 0.0);
     a2.add(2, 0.0);
     a2.add(3, 0.0);
     a2.add(4, t);
-    PrescribedGeometricProperties gps = new PrescribedGeometricProperties(a2);
 
+    double elast = 1.0;
+    double v = 0.25;
+    double g = 0.4;
+    double cte = 1 / (1 - v * v);
+    double cf = t * t * t / 12;
+    double cc = t;
+    
     dM.setElement(0, 0, (cf * elast * cte));
     dM.setElement(0, 1, (cf * elast * v * cte));
     dM.setElement(1, 0, (cf * elast * v * cte));
@@ -264,24 +263,25 @@ public class ReissnerMindlinPlateTest extends TestCase {
     dM.setElement(3, 3, (cc * 5 * g / 6));
     dM.setElement(4, 4, (cc * 5 * g / 6));
 
-    IMatrix auxDM = new IMatrix(5, 5);
-    auxDM.setZero();
-    auxDM = rMP.modifyDualInternalVariablesOperator(rMP.getDualInternalVariablesOperator(e), gps);
+    PrescribedGeometricProperties gps = new PrescribedGeometricProperties(a2);
+    IMatrix auxDm = new IMatrix(5, 5);
+    auxDm.setZero();
+    auxDm = rMp.modifyDualInternalVariablesOperator(rMp.getDualInternalVariablesOperator(e), gps);
 
-    assertEquals(dM, auxDM);
+    assertEquals(dM, auxDm);
   }
 
   /**
-   * 
+   * testGetJacobianTransformation.
    */
   public void testGetJacobianTransformation() {
     double detJ = 0.25;
 
-    assertEquals(detJ, rMP.getJacobianTransformation(d, c));
+    assertEquals(detJ, rMp.getJacobianTransformation(d, c));
   }
 
   /**
-   * 
+   * testGetTransformationMatrix.
    */
   public void testGetTransformationMatrix() {
     IMatrix t = new IMatrix(12, 12);
@@ -299,7 +299,7 @@ public class ReissnerMindlinPlateTest extends TestCase {
   }
 
   /**
-   * 
+   * testExpandVector.
    */
   public void testExpandVector() {
     IVector v = new IVector(6);
@@ -310,11 +310,11 @@ public class ReissnerMindlinPlateTest extends TestCase {
     v.setElement(3, 4);
     v.setElement(4, 5);
 
-    assertEquals(v, rMP.expandVector(iV));
+    assertEquals(v, rMp.expandVector(iV));
   }
 
   /**
-   * 
+   * testGetActiveInternalVariablesTensor.
    */
   public void testGetActiveInternalVariablesTensor() {
     IMatrix m = new IMatrix(3, 3);
@@ -329,11 +329,11 @@ public class ReissnerMindlinPlateTest extends TestCase {
     m.setElement(2, 0, 4.0);
     m.setElement(2, 1, 5.0);
 
-    assertEquals(m, rMP.getActiveInternalVariablesTensor(iV));
+    assertEquals(m, rMp.getActiveInternalVariablesTensor(iV));
   }
 
   /**
-   * 
+   * testReduceVector.
    */
   public void testReduceVector() {
     IVector v = new IVector(5);
@@ -344,11 +344,11 @@ public class ReissnerMindlinPlateTest extends TestCase {
     v.setElement(3, 4);
     v.setElement(4, 5);
 
-    assertEquals(v, rMP.reducedVector(a));
+    assertEquals(v, rMp.reducedVector(a));
   }
 
   /**
-   * 
+   * testGetInternalVariablesVector.
    */
   public void testGetInternalVariablesVector() {
     IVector v = new IVector(6);
@@ -359,6 +359,7 @@ public class ReissnerMindlinPlateTest extends TestCase {
     v.setElement(3, 4.0);
     v.setElement(4, 5.0);
 
-    assertEquals(v, rMP.getInternalVariablesVector(a1, null));
+    assertEquals(v, rMp.getInternalVariablesVector(a1, null));
   }
+  
 }

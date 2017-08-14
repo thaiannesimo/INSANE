@@ -30,12 +30,9 @@ import com.jogamp.opengl.GL2;
 import com.jogamp.opengl.glu.GLUtessellatorCallback;
 
 /**
- * Tessellator callback implemenation with all the callback routines. 
- * You could use GLUtesselatorCallBackAdapter instead.
- * 
+ * Tessellator callback implemenation with all the callback routines. You could use GLUtesselatorCallBackAdapter instead.
  * @author Carlos Belem, Samuel Silva Penna
  * @since 10/04/2009.
- * 
  */
 public class TessellatorCallBackFunction implements GLUtessellatorCallback {
 
@@ -43,7 +40,7 @@ public class TessellatorCallBackFunction implements GLUtessellatorCallback {
 
   /**
    * Constructor.
-   * @param gl the graphic library
+   * @param gl the graphic library.
    */
   public TessellatorCallBackFunction(GL2 gl) {
     this.gl = gl;
@@ -59,10 +56,7 @@ public class TessellatorCallBackFunction implements GLUtessellatorCallback {
     gl.glEnd();
   }
 
-  /**
-   * Vertex method.
-   * @param vertexData vertexData
-   */
+  @Override
   public void vertex(Object vertexData) {
     double[] pointer;
     if (vertexData instanceof double[]) {
@@ -75,21 +69,14 @@ public class TessellatorCallBackFunction implements GLUtessellatorCallback {
     }
   }
 
-  /**
-   * vertexData method.
-   * @param vertexData vertexData
-   * @param polygonData polygonData
-   */
+  @Override
   public void vertexData(Object vertexData, Object polygonData) {
 
   }
 
   /**
-   * CombineCallback is used to create a new vertex when edges intersect.
-   * coordinate location is trivial to calculate, but weight[4] may be used to
-   * average color, normal, or texture coordinate data. In this program, color
-   * is weighted.
-   * 
+   * CombineCallback is used to create a new vertex when edges intersect. coordinate location is trivial to calculate,
+   * but weight[4] may be used to average color, normal, or texture coordinate data. In this program, color is weighted.
    * @param coords coords
    * @param data Object[] data
    * @param weight weight
@@ -103,8 +90,7 @@ public class TessellatorCallBackFunction implements GLUtessellatorCallback {
     vertex[2] = coords[2];
 
     for (int i = 3; i < 6; i++) {
-      vertex[i] = weight[0] * ((double[]) data[0])[i] + weight[1] * ((double[]) data[1])[i]
-          + weight[2] * ((double[]) data[2])[i] + weight[3] * ((double[]) data[3])[i];
+      vertex[i] = weight[0] * ((double[]) data[0])[i] + weight[1] * ((double[]) data[1])[i] + weight[2] * ((double[]) data[2])[i] + weight[3] * ((double[]) data[3])[i];
     }
     outData[0] = vertex;
 

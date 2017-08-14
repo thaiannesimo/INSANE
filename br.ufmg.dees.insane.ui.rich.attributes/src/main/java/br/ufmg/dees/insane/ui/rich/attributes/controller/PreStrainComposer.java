@@ -149,14 +149,14 @@ public class PreStrainComposer implements Composable {
       }
 
       if (rdxi > 0.0) {
-        PreStrainDraw draw = new PreStrainDraw.Dxp(edge, this.view, edge);
+        PreStrainDraw draw = new PreStrainDraw.DxP(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         preStrainDraw.add(draw);
       }
 
       if (rdxi < 0.0) {
-        PreStrainDraw draw = new PreStrainDraw.Dxp(edge, this.view, edge);
+        PreStrainDraw draw = new PreStrainDraw.DxP(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         preStrainDraw.add(draw);
@@ -164,14 +164,14 @@ public class PreStrainComposer implements Composable {
 
       // PREDISPLACEMENT DY
       if (rdyi > 0.0) {
-        PreStrainDraw draw = new PreStrainDraw.Dyp(edge, this.view, edge);
+        PreStrainDraw draw = new PreStrainDraw.DyP(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         preStrainDraw.add(draw);
       }
 
       if (rdyi < 0.0) {
-        PreStrainDraw draw = new PreStrainDraw.Dyn(edge, this.view, edge);
+        PreStrainDraw draw = new PreStrainDraw.DyN(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         preStrainDraw.add(draw);
@@ -179,14 +179,14 @@ public class PreStrainComposer implements Composable {
 
       // PREDISPLACEMENT DZ
       if (rdzi > 0.0) {
-        PreStrainDraw draw = new PreStrainDraw.Dzp(edge, this.view, edge);
+        PreStrainDraw draw = new PreStrainDraw.DzP(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         preStrainDraw.add(draw);
       }
 
       if (rdzi < 0.0) {
-        PreStrainDraw draw = new PreStrainDraw.Dzn(edge, this.view, edge);
+        PreStrainDraw draw = new PreStrainDraw.DzN(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         preStrainDraw.add(draw);
@@ -194,14 +194,14 @@ public class PreStrainComposer implements Composable {
 
       // PREDISPLACEMENT RX
       if (rrxi > 0.0) {
-        PreStrainDraw draw = new PreStrainDraw.Rxp(edge, this.view, edge);
+        PreStrainDraw draw = new PreStrainDraw.RxP(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         preStrainDraw.add(draw);
       }
 
       if (rrxi < 0.0) {
-        PreStrainDraw draw = new PreStrainDraw.Rxn(edge, this.view, edge);
+        PreStrainDraw draw = new PreStrainDraw.RxN(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         preStrainDraw.add(draw);
@@ -209,14 +209,14 @@ public class PreStrainComposer implements Composable {
 
       // PREDISPLACEMENT RY
       if (rryi > 0.0) {
-        PreStrainDraw draw = new PreStrainDraw.Ryp(edge, this.view, edge);
+        PreStrainDraw draw = new PreStrainDraw.RyP(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         preStrainDraw.add(draw);
       }
 
       if (rryi < 0.0) {
-        PreStrainDraw draw = new PreStrainDraw.Ryn(edge, this.view, edge);
+        PreStrainDraw draw = new PreStrainDraw.RyN(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         preStrainDraw.add(draw);
@@ -224,14 +224,14 @@ public class PreStrainComposer implements Composable {
 
       // PREDISPLACEMENT RZ
       if (rrzi > 0.0) {
-        PreStrainDraw draw = new PreStrainDraw.Rzp(edge, this.view, edge);
+        PreStrainDraw draw = new PreStrainDraw.RzP(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         preStrainDraw.add(draw);
       }
 
       if (rrzi < 0.0) {
-        PreStrainDraw draw = new PreStrainDraw.Rzn(edge, this.view, edge);
+        PreStrainDraw draw = new PreStrainDraw.RzN(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         preStrainDraw.add(draw);
@@ -259,14 +259,14 @@ public class PreStrainComposer implements Composable {
       }
 
       if (rdxf > 0.0) {
-        PreStrainDraw draw = new PreStrainDraw.Dxpf(edge, this.view, edge);
+        PreStrainDraw draw = new PreStrainDraw.DxPf(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         preStrainDraw.add(draw);
       }
 
       if (rdxf < 0.0) {
-        PreStrainDraw draw = new PreStrainDraw.Dxnf(edge, this.view, edge);
+        PreStrainDraw draw = new PreStrainDraw.DxNf(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         preStrainDraw.add(draw);
@@ -274,14 +274,14 @@ public class PreStrainComposer implements Composable {
 
       // PREDISPLACEMENT DY
       if (rdyf > 0.0) {
-        PreStrainDraw draw = new PreStrainDraw.Dypf(edge, this.view, edge);
+        PreStrainDraw draw = new PreStrainDraw.DyPf(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         preStrainDraw.add(draw);
       }
 
       if (rdyf < 0.0) {
-        PreStrainDraw draw = new PreStrainDraw.Dynf(edge, this.view, edge);
+        PreStrainDraw draw = new PreStrainDraw.DyNf(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         preStrainDraw.add(draw);
@@ -289,14 +289,14 @@ public class PreStrainComposer implements Composable {
 
       // PREDISPLACEMENT DZ
       if (rdzf > 0.0) {
-        PreStrainDraw draw = new PreStrainDraw.Dzpf(edge, this.view, edge);
+        PreStrainDraw draw = new PreStrainDraw.DzPf(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         preStrainDraw.add(draw);
       }
 
       if (rdzf < 0.0) {
-        PreStrainDraw draw = new PreStrainDraw.Dznf(edge, this.view, edge);
+        PreStrainDraw draw = new PreStrainDraw.DzNf(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         preStrainDraw.add(draw);
@@ -304,14 +304,14 @@ public class PreStrainComposer implements Composable {
 
       // PREDISPLACEMENT RX
       if (rrxf > 0.0) {
-        PreStrainDraw draw = new PreStrainDraw.Rxpf(edge, this.view, edge);
+        PreStrainDraw draw = new PreStrainDraw.RxPf(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         preStrainDraw.add(draw);
       }
 
       if (rrxf < 0.0) {
-        PreStrainDraw draw = new PreStrainDraw.Rxnf(edge, this.view, edge);
+        PreStrainDraw draw = new PreStrainDraw.RxNf(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         preStrainDraw.add(draw);
@@ -319,14 +319,14 @@ public class PreStrainComposer implements Composable {
 
       // PREDISPLACEMENT RY
       if (rryf > 0.0) {
-        PreStrainDraw draw = new PreStrainDraw.Rypf(edge, this.view, edge);
+        PreStrainDraw draw = new PreStrainDraw.RyPf(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         preStrainDraw.add(draw);
       }
 
       if (rryf < 0.0) {
-        PreStrainDraw draw = new PreStrainDraw.Rynf(edge, this.view, edge);
+        PreStrainDraw draw = new PreStrainDraw.RyNf(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         preStrainDraw.add(draw);
@@ -334,14 +334,14 @@ public class PreStrainComposer implements Composable {
 
       // PREDISPLACEMENT RZ
       if (rrzf > 0.0) {
-        PreStrainDraw draw = new PreStrainDraw.Rzpf(edge, this.view, edge);
+        PreStrainDraw draw = new PreStrainDraw.RzPf(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         preStrainDraw.add(draw);
       }
 
       if (rrzf < 0.0) {
-        PreStrainDraw draw = new PreStrainDraw.Rznf(edge, this.view, edge);
+        PreStrainDraw draw = new PreStrainDraw.RzNf(edge, this.view, edge);
         draw.setRepresents(edge);
         draw.setM(combinable.getRotationMatrix(matrix));
         preStrainDraw.add(draw);
