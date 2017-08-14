@@ -3009,7 +3009,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 public void fillFileFromLoadings() {
 	  
 	  try {
-		  // Creating formator
+		  // Creating format
 	      DecimalFormat fmt = new DecimalFormat();
 	      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
 	      fsym.setDecimalSeparator('.');
@@ -3017,10 +3017,6 @@ public void fillFileFromLoadings() {
 
 	      // All the objects which will be serializes are referenced here
 	      OMFactory fac = Persistence.getFac();
-//	      OMElement elmPoint;
-//	      OMElement elmValue;
-//	      IPoint3d point;
-//	      PointValue value;
 
 	      // ***NODES TREE***
 
@@ -3035,16 +3031,16 @@ public void fillFileFromLoadings() {
 	    	  //This set of loadings
 	    	  DiscreteValues loading = loadings.next();
 	    	  
-	    	  OMElement elmLoading = fac.createOMElement("loading", "http://www.dees.ufmg.br", null);
+	    	  OMElement elmLoading = fac.createOMElement("Loading", "http://www.dees.ufmg.br", null);
 	    	  elmLoading.addAttribute("label", loading.getLabel(), null);
 	    	  elmLoadingsList.addChild(elmLoading);
 	    	  
 	    	  //Loop over the nodal values in this set
-	    	  Iterator nodalValues = loading.getNodalValues().entrySet().iterator();
+	    	  Iterator<Entry<Node, PointValue>> nodalValues = loading.getNodalValues().entrySet().iterator();
 	    	  Node node;
 	    	  PointValues pv;
 	    	  while (nodalValues.hasNext()) {
-	    		  Entry<Node, PointValues> pair = (Entry<Node, PointValues>) nodalValues.next();
+	    		  Entry<Node, PointValue> pair = (Entry<Node, PointValue>) nodalValues.next();
 	    		  
 	    		  //Creating the <NodeLoad> element
 	    		  OMElement elmNodalValue = fac.createOMElement("NodeLoad", "http://www.dees.ufmg.br", null);
@@ -3054,8 +3050,8 @@ public void fillFileFromLoadings() {
 	    		  //Adding the value
 	    		  OMElement elmValue = fac.createOMElement("Value", "http://www.dees.ufmg.br", null);
 	    	      fmt.applyPattern("###0.000000");
-	    	      for (int i = 0; i < pair.getValue().getDoublePointValue().size(); i++) {
-	    	    	  elmValue.addChild(fac.createOMText(String.valueOf(pair.getValue().getDoublePointValue().get(i))));
+	    	      for (int i = 0; i < pair.getValue().getValues().getSize(); i++) {
+	    	    	  elmValue.addChild(fac.createOMText(String.valueOf(pair.getValue().getValue(i))));
 	    	    	  elmValue.addChild(fac.createOMText(" "));
 	    	      }
 	    	      elmNodalValue.addChild(elmValue);

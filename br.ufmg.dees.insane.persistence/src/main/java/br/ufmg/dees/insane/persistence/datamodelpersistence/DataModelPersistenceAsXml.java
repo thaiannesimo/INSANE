@@ -589,6 +589,11 @@ public class DataModelPersistenceAsXml extends Persistence {
                 value.setNature(DiscreteDomainValue.POINT_DUAL_VARIABLE);
                 values.addPointValue((DomainPointValue) value);
               } //End reading <PointLoad>
+              
+              //Reading a <VertexLoad>
+              if (loading.getLocalName().trim().equals("VertexLoad")) {
+            	  //TODO
+              } //End reading <VertexLoad>
 
               //Reading a <LineLoad>
               if (loading.getLocalName().trim().equals(Persistence.LINE_LOAD)) {
