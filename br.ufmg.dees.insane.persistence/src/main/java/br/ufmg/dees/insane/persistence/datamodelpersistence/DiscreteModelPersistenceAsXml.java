@@ -3067,8 +3067,11 @@ public void fillFileFromLoadings() {
 	    			  OMElement elmPointValue = fac.createOMElement("PointLoad", "http://www.dees.ufmg.br", null);
 	    			  elmLoading.addChild(elmPointValue);
 	    			  
+	    			  //The point value
+	    			  PointValue value = ((DiscretePointValue) domainValue).getPointvalue();
+	    			  
 	    			  //Creating the point
-	    			  IPoint3d point = ((DiscretePointValue) domainValue).getDg().getRepresentation().getCartesianCoords();
+	    			  IPoint3d point = value.getCoord();
 	    			  OMElement elmPoint = fac.createOMElement("Point", "http://www.dees.ufmg.br", null);
 	    			  elmPointValue.addChild(elmPoint);
 	    			  fmt.applyPattern("###0.000000");
@@ -3079,7 +3082,6 @@ public void fillFileFromLoadings() {
 	    			  elmPoint.addChild(fac.createOMText(String.valueOf(point.getZ())));
 	    			  
 	    			  //Creating the value
-	    			  PointValue value = ((DiscretePointValue) domainValue).getPointvalue();
 	    			  OMElement elmValue = fac.createOMElement("Value", "http://www.dees.ufmg.br", null);
 	    			  elmPointValue.addChild(elmValue);
 	    			  fmt.applyPattern("###0.000000");
