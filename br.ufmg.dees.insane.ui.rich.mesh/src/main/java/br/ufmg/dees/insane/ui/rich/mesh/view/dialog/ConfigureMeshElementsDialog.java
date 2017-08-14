@@ -134,7 +134,7 @@ public class ConfigureMeshElementsDialog extends JDialog implements ActionListen
     this.vertexVisualizable = (VertexVisualizable) controller.getComposer("VERTEX_COMPOSER").getVisualizable();
     this.edgeVisualizable = (EdgeVisualizable) controller.getComposer("EDGES_COMPOSER").getVisualizable();
 
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     getInitialStatus();
     initComponents();

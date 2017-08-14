@@ -33,7 +33,6 @@ import java.util.HashMap;
 
 /**
  * A class representing ConcreteEC2.
- * 
  * @author Marcos Fonseca, Flavio Fonseca, Jamile Fuina
  * @since 21/04/2006, last modified June 2008
  */
@@ -48,7 +47,8 @@ public class ConcreteEC2 extends Concrete implements Serializable {
    * Constructs a Concrete NB1 Material and sets its poisson to 0.2.
    */
   public ConcreteEC2() {
-    this.setLabel("ConcreteEC2");
+    String label = ConcreteEC2.class.getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
     this.setMaterialValues(Material.POISSON, 0.2);
     this.setMaterialValues(Concrete.E_CM, 0.0);
@@ -60,7 +60,6 @@ public class ConcreteEC2 extends Concrete implements Serializable {
 
   /**
    * Constructs a Concrete NB1 Material and sets its keys.
-   * 
    * @param ecm ecm
    * @param fcm fcm
    * @param dc1 dc1
@@ -91,12 +90,9 @@ public class ConcreteEC2 extends Concrete implements Serializable {
     pt.setElement(2, 0, this.getMaterialValues(Material.POISSON).doubleValue());
     pt.setElement(2, 1, this.getMaterialValues(Material.POISSON).doubleValue());
     pt.setElement(2, 2, this.getMaterialValues(Concrete.E_CM).doubleValue());
-    pt.setElement(3, 3, this.getMaterialValues(Concrete.E_CM).doubleValue()
-        / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
-    pt.setElement(4, 4, this.getMaterialValues(Concrete.E_CM).doubleValue()
-        / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
-    pt.setElement(5, 5, this.getMaterialValues(Concrete.E_CM).doubleValue()
-        / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    pt.setElement(3, 3, this.getMaterialValues(Concrete.E_CM).doubleValue() / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    pt.setElement(4, 4, this.getMaterialValues(Concrete.E_CM).doubleValue() / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    pt.setElement(5, 5, this.getMaterialValues(Concrete.E_CM).doubleValue() / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
     return pt;
   }
 
@@ -119,7 +115,7 @@ public class ConcreteEC2 extends Concrete implements Serializable {
   }
 
   /**
-   * 
+   * getPt11.
    * @param e11 e11
    * @return pt11
    */
@@ -151,7 +147,7 @@ public class ConcreteEC2 extends Concrete implements Serializable {
   }
 
   /**
-   * 
+   * getPt12.
    * @param e12 e12
    * @return pt12
    */
@@ -160,7 +156,7 @@ public class ConcreteEC2 extends Concrete implements Serializable {
   }
 
   /**
-   * 
+   * getPt13.
    * @param e13 e13
    * @return pt13
    */
@@ -169,7 +165,7 @@ public class ConcreteEC2 extends Concrete implements Serializable {
   }
 
   /**
-   * 
+   * getPt21.
    * @param e21 e21
    * @return pt21
    */
@@ -178,7 +174,7 @@ public class ConcreteEC2 extends Concrete implements Serializable {
   }
 
   /**
-   * 
+   * getPt22.
    * @param e22 e22
    * @return pt22
    */
@@ -210,7 +206,7 @@ public class ConcreteEC2 extends Concrete implements Serializable {
   }
 
   /**
-   * 
+   * getPt23.
    * @param e23 e23
    * @return pt23
    */
@@ -219,7 +215,7 @@ public class ConcreteEC2 extends Concrete implements Serializable {
   }
 
   /**
-   * 
+   * getPt31.
    * @param e31 e31
    * @return pt31
    */
@@ -228,7 +224,7 @@ public class ConcreteEC2 extends Concrete implements Serializable {
   }
 
   /**
-   * 
+   * getPt32.
    * @param e32 e32
    * @return pt32
    */
@@ -237,7 +233,7 @@ public class ConcreteEC2 extends Concrete implements Serializable {
   }
 
   /**
-   * 
+   * getPt33.
    * @param e33 e33
    * @return pt33
    */
@@ -269,33 +265,30 @@ public class ConcreteEC2 extends Concrete implements Serializable {
   }
 
   /**
-   * 
+   * getPt44.
    * @param e44 e44
    * @return pt44
    */
   private double getPt44(double e44) {
-    return this.getMaterialValues(Concrete.E_CM).doubleValue()
-        / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue()));
+    return this.getMaterialValues(Concrete.E_CM).doubleValue() / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue()));
   }
 
   /**
-   * 
+   * getPt55.
    * @param e55 e55
    * @return pt55
    */
   private double getPt55(double e55) {
-    return this.getMaterialValues(Concrete.E_CM).doubleValue()
-        / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue()));
+    return this.getMaterialValues(Concrete.E_CM).doubleValue() / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue()));
   }
 
   /**
-   * 
+   * getPt66.
    * @param e66 e66
    * @return pt66
    */
   private double getPt66(double e66) {
-    return this.getMaterialValues(Concrete.E_CM).doubleValue()
-        / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue()));
+    return this.getMaterialValues(Concrete.E_CM).doubleValue() / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue()));
   }
 
   @Override
@@ -317,7 +310,7 @@ public class ConcreteEC2 extends Concrete implements Serializable {
   }
 
   /**
-   * 
+   * getPs11.
    * @param e11 e11
    * @return ps11
    */
@@ -349,7 +342,7 @@ public class ConcreteEC2 extends Concrete implements Serializable {
   }
 
   /**
-   * 
+   * getPs12.
    * @param e12 e12
    * @return ps12
    */
@@ -358,7 +351,7 @@ public class ConcreteEC2 extends Concrete implements Serializable {
   }
 
   /**
-   * 
+   * getPs13.
    * @param e13 e13
    * @return ps13
    */
@@ -367,7 +360,7 @@ public class ConcreteEC2 extends Concrete implements Serializable {
   }
 
   /**
-   * 
+   * getPs21.
    * @param e21 e21
    * @return ps21
    */
@@ -376,7 +369,7 @@ public class ConcreteEC2 extends Concrete implements Serializable {
   }
 
   /**
-   * 
+   * getPs22.
    * @param e22 e22
    * @return ps22
    */
@@ -408,7 +401,7 @@ public class ConcreteEC2 extends Concrete implements Serializable {
   }
 
   /**
-   * 
+   * getPs23.
    * @param e23 e23
    * @return ps23
    */
@@ -417,7 +410,7 @@ public class ConcreteEC2 extends Concrete implements Serializable {
   }
 
   /**
-   * 
+   * getPs31.
    * @param e31 e31
    * @return ps31
    */
@@ -426,7 +419,7 @@ public class ConcreteEC2 extends Concrete implements Serializable {
   }
 
   /**
-   * 
+   * getPs32.
    * @param e32 e32
    * @return ps32
    */
@@ -435,7 +428,7 @@ public class ConcreteEC2 extends Concrete implements Serializable {
   }
 
   /**
-   * 
+   * getPs33.
    * @param e33 e33
    * @return ps33
    */
@@ -467,13 +460,12 @@ public class ConcreteEC2 extends Concrete implements Serializable {
   }
 
   /**
-   * 
+   * getPs44.
    * @param e44 e44
    * @return ps44
    */
   private double getPs44(double e44) {
-    return this.getMaterialValues(Concrete.E_CM).doubleValue()
-        / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue()));
+    return this.getMaterialValues(Concrete.E_CM).doubleValue() / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue()));
   }
 
 }

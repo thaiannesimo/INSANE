@@ -27,8 +27,8 @@
 package br.ufmg.dees.insane.model.xfemmodel.crackgrowthincrementlaw;
 
 /**
+ * FixedIncrement.
  * @author Kelson Wolff
- *
  */
 public class FixedIncrement extends CrackGrowthIncrementLaw {
 
@@ -40,7 +40,7 @@ public class FixedIncrement extends CrackGrowthIncrementLaw {
   private double delta;
 
   /**
-   * 
+   * Constructor.
    */
   public FixedIncrement() {
     this.delta = 0.0;

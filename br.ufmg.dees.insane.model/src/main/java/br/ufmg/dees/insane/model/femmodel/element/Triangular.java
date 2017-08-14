@@ -58,7 +58,6 @@ import java.util.List;
 
 /**
  * A class representing a triangular parametric element.
- * 
  * @author Marcelo Lucas, Roque Pitangueira, Anderson Renato Vobornik Wolenski
  * @since June 2004
  * @version 18/09/2012, last modified September 2012
@@ -216,8 +215,7 @@ public class Triangular extends ParametricElement {
 
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof Plane || am instanceof PolarPlane || am instanceof KirchhoffPlate
-        || am instanceof ReissnerMindlinPlate) {
+    if (am instanceof Plane || am instanceof PolarPlane || am instanceof KirchhoffPlate || am instanceof ReissnerMindlinPlate) {
       return true;
     }
     return false;
@@ -226,7 +224,6 @@ public class Triangular extends ParametricElement {
   @Override
   public void setListOfSegments(List<Segment> listOfSegments) {
     // TODO Auto-generated method stub
-
   }
 
 }

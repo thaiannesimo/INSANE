@@ -33,7 +33,6 @@ import java.util.HashMap;
 
 /**
  * A class representing ConcreteNB1.
- * 
  * @author Marcos Fonseca, Flavio Fonseca, Jamile Fuina
  * @since 04/05/2005, last modified June 2008
  */
@@ -45,11 +44,11 @@ public class ConcreteNB1 extends Concrete implements Serializable {
   private static final double ZERO = 0.0001;
 
   /**
-   * Constructs a Concrete NB1 Material and sets its poisson to 0.2 and its
-   * shear factor to 1.
+   * Constructs a Concrete NB1 Material and sets its poisson to 0.2 and its shear factor to 1.
    */
   public ConcreteNB1() {
-    this.setLabel("ConcreteNB1");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4, 1));
     this.setMaterialValues(Concrete.F_CK, 0.0);
     this.setMaterialValues(Material.POISSON, 0.2);
@@ -58,7 +57,6 @@ public class ConcreteNB1 extends Concrete implements Serializable {
 
   /**
    * Constructs a Concrete NB1 Material and sets its keys.
-   * 
    * @param fck fck
    * @param ni ni
    * @param shearfactor shearfactor
@@ -120,7 +118,7 @@ public class ConcreteNB1 extends Concrete implements Serializable {
   }
 
   /**
-   * 
+   * getPt.
    * @param e11 e11
    * @return pt
    */
@@ -129,24 +127,13 @@ public class ConcreteNB1 extends Concrete implements Serializable {
     if (e11 > 0.0015) {
       x = ZERO;
     }
-    if (e11 > (0.9 * 0.7 * 0.3
-        * Math.pow(
-            this.getMaterialValues(Concrete.F_CK).doubleValue() * this.getMaterialValues(Concrete.F_CK).doubleValue(),
-            1.0 / 3.0)
+    if (e11 > (0.9 * 0.7 * 0.3 * Math.pow(this.getMaterialValues(Concrete.F_CK).doubleValue() * this.getMaterialValues(Concrete.F_CK).doubleValue(), 1.0 / 3.0)
         / (5600.0 * Math.sqrt(this.getMaterialValues(Concrete.F_CK).doubleValue()))) & e11 <= 0.0015) {
-      x = 0.1 * 0.7 * 0.3
-          * Math.pow(
-              this.getMaterialValues(Concrete.F_CK).doubleValue() * this.getMaterialValues(Concrete.F_CK).doubleValue(),
-              1.0 / 3.0)
-          / (0.0015 - (0.9 * 0.7 * 0.3
-              * Math.pow(this.getMaterialValues(Concrete.F_CK).doubleValue()
-                  * this.getMaterialValues(Concrete.F_CK).doubleValue(), 1.0 / 3.0)
+      x = 0.1 * 0.7 * 0.3 * Math.pow(this.getMaterialValues(Concrete.F_CK).doubleValue() * this.getMaterialValues(Concrete.F_CK).doubleValue(), 1.0 / 3.0)
+          / (0.0015 - (0.9 * 0.7 * 0.3 * Math.pow(this.getMaterialValues(Concrete.F_CK).doubleValue() * this.getMaterialValues(Concrete.F_CK).doubleValue(), 1.0 / 3.0)
               / (5600.0 * Math.sqrt(this.getMaterialValues(Concrete.F_CK).doubleValue()))));
     }
-    if (e11 <= 0.9 * 0.7 * 0.3
-        * Math.pow(
-            this.getMaterialValues(Concrete.F_CK).doubleValue() * this.getMaterialValues(Concrete.F_CK).doubleValue(),
-            1.0 / 3.0)
+    if (e11 <= 0.9 * 0.7 * 0.3 * Math.pow(this.getMaterialValues(Concrete.F_CK).doubleValue() * this.getMaterialValues(Concrete.F_CK).doubleValue(), 1.0 / 3.0)
         / (5600.0 * Math.sqrt(this.getMaterialValues(Concrete.F_CK).doubleValue())) & e11 >= 0) {
       x = 5600.0 * Math.sqrt(this.getMaterialValues(Concrete.F_CK).doubleValue());
     }
@@ -187,7 +174,7 @@ public class ConcreteNB1 extends Concrete implements Serializable {
   }
 
   /**
-   * 
+   * getPs.
    * @param e11 e11
    * @return ps
    */
@@ -196,36 +183,21 @@ public class ConcreteNB1 extends Concrete implements Serializable {
     if (e11 > 0.0015) {
       x = ZERO;
     }
-    if (e11 > 0.9 * 0.7 * 0.3
-        * Math.pow(
-            this.getMaterialValues(Concrete.F_CK).doubleValue() * this.getMaterialValues(Concrete.F_CK).doubleValue(),
-            1.0 / 3.0)
+    if (e11 > 0.9 * 0.7 * 0.3 * Math.pow(this.getMaterialValues(Concrete.F_CK).doubleValue() * this.getMaterialValues(Concrete.F_CK).doubleValue(), 1.0 / 3.0)
         / (5600.0 * Math.sqrt(this.getMaterialValues(Concrete.F_CK).doubleValue())) & e11 <= 0.0015) {
-      x = ((0.7 * 0.3
-          * Math.pow(
-              this.getMaterialValues(Concrete.F_CK).doubleValue() * this.getMaterialValues(Concrete.F_CK).doubleValue(),
-              1.0 / 3.0))
-          / (0.0015 - (0.9 * 0.7 * 0.3
-              * Math.pow(this.getMaterialValues(Concrete.F_CK).doubleValue()
-                  * this.getMaterialValues(Concrete.F_CK).doubleValue(), 1.0 / 3.0)
+      x = ((0.7 * 0.3 * Math.pow(this.getMaterialValues(Concrete.F_CK).doubleValue() * this.getMaterialValues(Concrete.F_CK).doubleValue(), 1.0 / 3.0))
+          / (0.0015 - (0.9 * 0.7 * 0.3 * Math.pow(this.getMaterialValues(Concrete.F_CK).doubleValue() * this.getMaterialValues(Concrete.F_CK).doubleValue(), 1.0 / 3.0)
               / (5600.0 * Math.sqrt(this.getMaterialValues(Concrete.F_CK).doubleValue())))))
-          * (0.1 * e11 + 0.00135
-              - (0.9 * 0.7 * 0.3
-                  * Math.pow(this.getMaterialValues(Concrete.F_CK).doubleValue()
-                      * this.getMaterialValues(Concrete.F_CK).doubleValue(), 1.0 / 3.0)
-                  / (5600.0 * Math.sqrt(this.getMaterialValues(Concrete.F_CK).doubleValue()))))
+          * (0.1 * e11 + 0.00135 - (0.9 * 0.7 * 0.3 * Math.pow(this.getMaterialValues(Concrete.F_CK).doubleValue() * this.getMaterialValues(Concrete.F_CK).doubleValue(), 1.0 / 3.0)
+              / (5600.0 * Math.sqrt(this.getMaterialValues(Concrete.F_CK).doubleValue()))))
           / e11;
     }
-    if (e11 <= 0.9 * 0.7 * 0.3
-        * Math.pow(
-            this.getMaterialValues(Concrete.F_CK).doubleValue() * this.getMaterialValues(Concrete.F_CK).doubleValue(),
-            1.0 / 3.0)
+    if (e11 <= 0.9 * 0.7 * 0.3 * Math.pow(this.getMaterialValues(Concrete.F_CK).doubleValue() * this.getMaterialValues(Concrete.F_CK).doubleValue(), 1.0 / 3.0)
         / (5600.0 * Math.sqrt(this.getMaterialValues(Concrete.F_CK).doubleValue())) & e11 >= 0) {
       x = 5600.0 * Math.sqrt(this.getMaterialValues(Concrete.F_CK).doubleValue());
     }
     if (e11 < 0 & e11 >= -0.002) {
-      x = (0.85 * (this.getMaterialValues(Concrete.F_CK).doubleValue() / 1.4)
-          * (1.0 - ((1.0 - (-e11 / 0.002)) * (1.0 - (-e11 / 0.002))))) / -e11;
+      x = (0.85 * (this.getMaterialValues(Concrete.F_CK).doubleValue() / 1.4) * (1.0 - ((1.0 - (-e11 / 0.002)) * (1.0 - (-e11 / 0.002))))) / -e11;
     }
     if (e11 < -0.002 & e11 >= -0.0035) {
       x = (0.85 * (this.getMaterialValues(Concrete.F_CK).doubleValue() / 1.4)) / -e11;

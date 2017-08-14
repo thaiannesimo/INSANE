@@ -122,7 +122,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     this.combinable = intFrame.getCombinable();
     this.materialsList = combinable.getMaterialsKeys();
     this.sectionsList = combinable.getDegenerationsKeys();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
+    this.bundle = ResourceBundle.getBundle("UiRichPrep",
         intFrame.getOwner().getLocale());
     this.w = 500;
     columnName = new String[2];

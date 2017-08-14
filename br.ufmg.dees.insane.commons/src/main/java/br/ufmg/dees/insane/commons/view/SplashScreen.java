@@ -98,7 +98,7 @@ public final class SplashScreen extends Window {
    * Method initSplash.
    */
   private void initSplash() {
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons", currentLocale);
+    ResourceBundle bundle = ResourceBundle.getBundle("Commons", currentLocale);
     versionMessage = bundle.getString("gVersion") + " " + InsaneProperties.getVersion();
     message = bundle.getString("gLoading") + " INSANE";
 

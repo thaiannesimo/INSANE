@@ -310,7 +310,7 @@ public class Bem2DPotentialTest extends TestCase {
     }
 
     BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();
-    problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
+    problemDriver.setFirstBie(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
     IVector eSrBoundarySolution = BemTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
     model.setBoundarySolutionOnNodes(eSrBoundarySolution);
     eAssembler.evaluateInternalDisplacements();

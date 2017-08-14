@@ -306,7 +306,7 @@ public class MfreeAssembler extends FemAssembler {
         int nDof = node.getNumberOfDegreesOfFreedom();
         for (int j = 0; j < nDof; j++) {
           if (nDof == this.getModel().getGlobalAnalysisModel().getNumberOfDof(1)) {
-            equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(node.getGlobalDOFIndexes().getIntPointValue(j));
+            equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(node.getGlobalDofIndexes().getIntPointValue(j));
 
           } else {
             equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
@@ -343,7 +343,7 @@ public class MfreeAssembler extends FemAssembler {
         int dof = boundaryMfreeNode.getNumberOfDegreesOfFreedom();
         for (int j = 0; j < dof; j++) {
           if (dof == this.getModel().getGlobalAnalysisModel().getNumberOfDof(1)) {
-            equations[j + i] = boundaryMfreeNode.getNodeValues(Node.EQUATIONS).getIntPointValue(boundaryMfreeNode.getGlobalDOFIndexes().getIntPointValue(j));
+            equations[j + i] = boundaryMfreeNode.getNodeValues(Node.EQUATIONS).getIntPointValue(boundaryMfreeNode.getGlobalDofIndexes().getIntPointValue(j));
           } else {
             equations[j + i] = boundaryMfreeNode.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
           }
@@ -859,7 +859,7 @@ public class MfreeAssembler extends FemAssembler {
     while (nodes.hasNext()) {
       node = nodes.next();
       if (node.getNumberOfDegreesOfFreedom() == 0) {
-        System.out.println(" *** Node: " + node.getLabel() + " " + node.getDofLables().getStringPointValue(0) + ", " + node.getDofLables().getStringPointValue(1) + " [nDOF = "
+        System.out.println(" *** Node: " + node.getLabel() + " " + node.getDofLabels().getStringPointValue(0) + ", " + node.getDofLabels().getStringPointValue(1) + " [nDOF = "
             + node.getNumberOfDegreesOfFreedom() + "]");
       }
       Element couplingElement = node.getConnectedElement();

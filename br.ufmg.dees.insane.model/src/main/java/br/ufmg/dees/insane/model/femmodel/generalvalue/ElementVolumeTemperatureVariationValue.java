@@ -34,7 +34,6 @@ import br.ufmg.dees.insane.model.femmodel.shape.Tetra4;
 
 /**
  * A class representing a distributed value.<br>
- * 
  * @author Guilherme Botelho, Roque Pitangueira
  * @since July 2015
  */
@@ -51,7 +50,6 @@ public class ElementVolumeTemperatureVariationValue extends ElementValue impleme
 
   /**
    * Constructs a new ElementValue as a copy of the given one.
-   * 
    * @param el the ElementValue to be copied
    */
   public ElementVolumeTemperatureVariationValue(ElementValue el) {
@@ -61,7 +59,6 @@ public class ElementVolumeTemperatureVariationValue extends ElementValue impleme
 
   /**
    * Constructs a new ElementValue from an ElementLoad.
-   * 
    * @param el the ElementLoad to be copied.
    */
   public ElementVolumeTemperatureVariationValue(ElementLoad el) {
@@ -74,20 +71,20 @@ public class ElementVolumeTemperatureVariationValue extends ElementValue impleme
    */
   public void initShape() {
     switch (this.getNumberOfValues()) {
-    case 4:
-      this.setShape(new Tetra4());
-      break;
-    case 8:
-      this.setShape(new H8());
-      break;
-    case 10:
-      this.setShape(new Tetra10());
-      break;
-    case 20:
-      this.setShape(new H20());
-      break;
-    default:
-      break;
+      case 4:
+        this.setShape(new Tetra4());
+        break;
+      case 8:
+        this.setShape(new H8());
+        break;
+      case 10:
+        this.setShape(new Tetra10());
+        break;
+      case 20:
+        this.setShape(new H20());
+        break;
+      default:
+        break;
     }
   }
 
@@ -115,4 +112,5 @@ public class ElementVolumeTemperatureVariationValue extends ElementValue impleme
 
     return elementRestAnalysisModelLabel;
   }
+
 }

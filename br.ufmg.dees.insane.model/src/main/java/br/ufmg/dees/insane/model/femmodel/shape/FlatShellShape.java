@@ -28,18 +28,19 @@ package br.ufmg.dees.insane.model.femmodel.shape;
 
 /**
  * A class interface representing a FlatShellShape.
- * 
  * @author Samuel Silva Penna
  * @since 24/08/2012
  */
 public interface FlatShellShape {
 
   /**
+   * Returns the bending shape.
    * @return the bending shape.
    */
   public Shape getBendingShapeFunction();
 
   /**
+   * Returns the membrane shape.
    * @return the membrane shape.
    */
   public Shape getMembraneShapeFunction();

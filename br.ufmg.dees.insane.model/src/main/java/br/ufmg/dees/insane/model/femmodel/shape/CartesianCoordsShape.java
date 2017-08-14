@@ -32,7 +32,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing a shape in cartesian coordinates.
- *
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2003, last modified August 2007
  */
@@ -40,79 +39,57 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 public abstract class CartesianCoordsShape extends Shape {
 
   /**
-   * Returns the IVector containing the values of shape function evalueted in
-   * provided points.
-   * 
-   * @param pt An IPoint3d containing the cartesian coordinates in which the
-   *          shape function will be evaluated.
+   * Returns the IVector containing the values of shape function evalueted in provided points.
+   * @param pt An IPoint3d containing the cartesian coordinates in which the shape function will be evaluated.
    * @param cN The matrix containing nodal coordinates in cartesian system.
-   * @return The IVector containing the values of shape function evaluated in
-   *         provided points.
+   * @return The IVector containing the values of shape function evaluated in provided points.
    */
   public abstract IVector getShapeFunction(IPoint3d pt, IMatrix cN);
 
   /**
-   * Returns the IMatrix containing the values of shape function derived and
-   * evalueted in provided points.
-   * 
-   * @param pt An IPoint3d containing the cartesian coordinates in which the
-   *          shape function will be evaluated.
+   * Returns the IMatrix containing the values of shape function derived and evalueted in provided points.
+   * @param pt An IPoint3d containing the cartesian coordinates in which the shape function will be evaluated.
    * @param cN The matrix containing nodal coordinates in cartesian system.
-   * @return The IMatrix containing the values of shape function derived in and
-   *         evaluated in provided points.
+   * @return The IMatrix containing the values of shape function derived in and evaluated in provided points.
    */
   public abstract IMatrix getDerivedShapeFunction(IPoint3d pt, IMatrix cN);
 
   /**
-   * Returns the IMatrix containing the values of shape function derived twice
-   * and evalueted in provided points.
-   * 
-   * @param pt An IPoint3d containing the cartesian coordinates in which the
-   *          shape function will be evaluated.
+   * Returns the IMatrix containing the values of shape function derived twice and evalueted in provided points.
+   * @param pt An IPoint3d containing the cartesian coordinates in which the shape function will be evaluated.
    * @param cN The matrix containing nodal coordinates in cartesian system.
-   * @return The IMatrix containing the values of shape function derived twice
-   *         in and evaluated in provided points.
+   * @return The IMatrix containing the values of shape function derived twice in and evaluated in provided points.
    */
   public abstract IMatrix getSecondDerivedShapeFunction(IPoint3d pt, IMatrix cN);
 
   /**
-   * Returns the IMatrix containing the values of shape function derived three
-   * times and evalueted in provided points.
-   * 
-   * @param pt An IPoint3d containing the cartesian coordinates in which the
-   *          shape function will be evaluated.
+   * Returns the IMatrix containing the values of shape function derived three times and evalueted in provided points.
+   * @param pt An IPoint3d containing the cartesian coordinates in which the shape function will be evaluated.
    * @param cN The matrix containing nodal coordinates in cartesian system.
-   * @return The IMatrix containing the values of shape function derived three
-   *         times in and evalueted in provided points.
+   * @return The IMatrix containing the values of shape function derived three times in and evalueted in provided
+   *         points.
    */
   public abstract IMatrix getThirdDerivedShapeFunction(IPoint3d pt, IMatrix cN);
 
   /**
-   * Returns the integrated shape function for this type of Shape, evaluated for
-   * the specified length and limits of integration.
-   * 
-   * @return The integrated shape function for this type of Shape, evaluated for
-   *         the specified length and limits of integration.
-   * @param a An IPoint3d containing the cartesian coordinates of the initial
-   *          limit of integration.
-   * @param b An IPoint3d containing the cartesian coordinates of the final
-   *          limit of integration.
+   * Returns the integrated shape function for this type of Shape, evaluated for the specified length and limits of
+   * integration.
+   * @param a An IPoint3d containing the cartesian coordinates of the initial limit of integration.
+   * @param b An IPoint3d containing the cartesian coordinates of the final limit of integration.
    * @param cN The matrix containing nodal coordinates in cartesian system.
+   * @return The integrated shape function for this type of Shape, evaluated for the specified length and limits of
+   *         integration.
    */
   public abstract IVector getIntegratedShapeFunction(IPoint3d a, IPoint3d b, IMatrix cN);
 
   /**
-   * Returns the integrated shape function multiplied by x for this type of
-   * Shape, evaluated for the specified length and limits of integration.
-   * 
-   * @return The integrated shape function multiplied by x for this type of
-   *         Shape, evaluated for the specified length and limits of
-   *         integration.
-   * @param a An IPoint3d containing the cartesian coordinates of the initial
-   *          limit of integration.
-   * @param b An IPoint3d containing the cartesian coordinates of the final
-   *          limit of integration.
+   * Returns the integrated shape function multiplied by x for this type of Shape, evaluated for the specified length
+   * and limits of integration.
+   * @param a An IPoint3d containing the cartesian coordinates of the initial limit of integration.
+   * @param b An IPoint3d containing the cartesian coordinates of the final limit of integration.
    * @param cN The matrix containing nodal coordinates in cartesian system.
+   * @return The integrated shape function multiplied by x for this type of Shape, evaluated for the specified length
+   *         and limits of integration.
    */
   public abstract IVector getIntegratedShapeFunctionTimesX(IPoint3d a, IPoint3d b, IMatrix cN);
 

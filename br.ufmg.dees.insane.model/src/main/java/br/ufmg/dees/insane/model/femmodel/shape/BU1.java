@@ -39,7 +39,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a shape function for one node elements.
- * 
  * @since October 2012
  */
 public class BU1 extends NaturalCoordsShape implements SubElementable, Serializable {

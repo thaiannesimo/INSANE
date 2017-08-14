@@ -82,7 +82,7 @@ public class NewStartMenuDialog extends JFrame {
   public NewStartMenuDialog(InsaneInterface frame) {
     this.frame = frame;
     this.setResizable(true);
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
+    this.bundle = ResourceBundle.getBundle("UiRichPrep", frame.getLocale());
     initComponents();
   }
 

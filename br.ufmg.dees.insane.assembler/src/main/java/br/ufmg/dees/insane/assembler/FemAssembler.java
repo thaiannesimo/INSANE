@@ -950,7 +950,7 @@ public class FemAssembler implements Assembler, Serializable {
       int nDof = node.getDofLables().getSize();
       for (int j = 0; j < nDof; j++) {
         if (nDof == this.getModel().getGlobalAnalysisModel().getNumberOfDof(1)) {
-          equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(node.getGlobalDOFIndexes().getIntPointValue(j));
+          equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(node.getGlobalDofIndexes().getIntPointValue(j));
         } else {
           equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
         }

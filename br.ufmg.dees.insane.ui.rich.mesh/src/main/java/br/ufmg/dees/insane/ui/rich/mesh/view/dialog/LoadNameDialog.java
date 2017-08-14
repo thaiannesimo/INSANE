@@ -73,8 +73,8 @@ public class LoadNameDialog extends JDialog implements ActionListener {
   public LoadNameDialog(InsaneInterface frame, JDialog dlg, String[] loadNames) {
     super(dlg, null, true);
     this.loadsNames = loadNames;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
-    this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
+    this.bundle = ResourceBundle.getBundle("UiRichPrep", frame.getLocale());
+    this.bundle2 = ResourceBundle.getBundle("UiRichMeshJogl",
         frame.getOwner().getLocale());
     this.setTitle(bundle.getString("dlgMaterial_msg8"));
     initialize();

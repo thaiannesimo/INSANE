@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMMicropolarLemaitreChaboche;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarLemaitreChaboche;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -40,13 +40,10 @@ import java.util.HashMap;
 
 /**
  * A class representing a Lemaitre-Chaboche model for a micro-polar material.
- * 
  * @author Lapo Gori
  * @since septermber 2015
- *
  */
-public class LemaitreChabocheMicropolarMaterial extends Material
-    implements MicromorphicMaterial, Damageable, Serializable {
+public class LemaitreChabocheMicropolarMaterial extends Material implements MicromorphicMaterial, Damageable, Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -54,34 +51,28 @@ public class LemaitreChabocheMicropolarMaterial extends Material
 
   /**
    * Constructs a micro-polar Lemaitre-Chaboche material, defines its label to
-   * <tt>LemaitreChabocheMicropolarMaterial</tt> and initializes an empty map of
-   * material values.
+   * <tt>LemaitreChabocheMicropolarMaterial</tt> and initializes an empty map of material values.
    */
   public LemaitreChabocheMicropolarMaterial() {
-
-    this.setLabel("LemaitreChabocheMicropolarMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6));
 
   }
 
   /**
    * Constructs a micro-polar Lemaitre-Chaboche material, defines its label to
-   * <tt>LemaitreChabocheMicropolarMaterial</tt> and initializes the map of
-   * material values with the informed values.
-   * 
+   * <tt>LemaitreChabocheMicropolarMaterial</tt> and initializes the map of material values with the informed values.
    * @param elasticity the elasticity coefficient
    * @param poisson the Poisson's modulus
    * @param bendingLength the bending length
    * @param torsionLength the torsion length
-   * @param alpha the proportionality coefficient among strain and stress
-   *          antisymmetric tensors
-   * @param eta the proportionality coefficient among strain and couple-stress
-   *          antisymmetric tensors
+   * @param alpha the proportionality coefficient among strain and stress antisymmetric tensors
+   * @param eta the proportionality coefficient among strain and couple-stress antisymmetric tensors
    */
-  public LemaitreChabocheMicropolarMaterial(double elasticity, double poisson, double bendingLength,
-      double torsionLength, double alpha, double eta) {
-
-    this.setLabel("LemaitreChabocheMicropolarMaterial");
+  public LemaitreChabocheMicropolarMaterial(double elasticity, double poisson, double bendingLength, double torsionLength, double alpha, double eta) {
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6));
     this.setMaterialValues(Material.ELASTICITY, elasticity);
     this.setMaterialValues(Material.POISSON, poisson);
@@ -94,14 +85,11 @@ public class LemaitreChabocheMicropolarMaterial extends Material
 
   /**
    * Constructs a micro-polar Lemaitre-Chaboche material, defines its label to
-   * <tt>LemaitreChabocheMicropolarMaterial</tt> and initializes the map of
-   * material values with the informed values.
-   * 
+   * <tt>LemaitreChabocheMicropolarMaterial</tt> and initializes the map of material values with the informed values.
    * @param elasticity the elasticity coefficient
    * @param poisson the Poisson's modulus
    * @param bendingLength the bending length
-   * @param alpha the proportionality coefficient among strain and stress
-   *          antisymmetric tensors
+   * @param alpha the proportionality coefficient among strain and stress antisymmetric tensors
    */
   public LemaitreChabocheMicropolarMaterial(double elasticity, double poisson, double bendingLength, double alpha) {
 
@@ -118,14 +106,8 @@ public class LemaitreChabocheMicropolarMaterial extends Material
   public IMatrix getPs() {
 
     /*
-     * Returns the 6 x 6 matrix of material values
-     * 
-     * | E v v Lt eta eta | 
-     * | v E v eta Lt eta | 
-     * | v v E eta eta Lf | 
-     * | Lf alpha alpha G 0 0 | 
-     * | alpha Lf alpha 0 G 0 | 
-     * | alpha alpha Lf 0 0 G |
+     * Returns the 6 x 6 matrix of material values | E v v Lt eta eta | | v E v eta Lt eta | | v v E eta eta Lf | | Lf
+     * alpha alpha G 0 0 | | alpha Lf alpha 0 G 0 | | alpha alpha Lf 0 0 G |
      */
 
     double elasticity = 0.0;
@@ -208,6 +190,16 @@ public class LemaitreChabocheMicropolarMaterial extends Material
   }
 
   @Override
+  public IMatrix getPs(IMatrix e) {
+    return this.getPs();
+  }
+
+  protected double getPs(double e11) {
+    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    return e0;
+  }
+
+  @Override
   public IMatrix getPt() {
     return this.getPs();
   }
@@ -217,23 +209,12 @@ public class LemaitreChabocheMicropolarMaterial extends Material
     return this.getPt();
   }
 
-  @Override
-  public IMatrix getPs(IMatrix e) {
-    return this.getPs();
-  }
-
   protected double getPt(double e11) {
     return 0.0;
   }
 
-  protected double getPs(double e11) {
-    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-    return e0;
-  }
-
   /**
    * Return the Secant Damage.
-   * 
    * @param eps strain.
    * @return damage
    */
@@ -243,7 +224,6 @@ public class LemaitreChabocheMicropolarMaterial extends Material
 
   /**
    * Return the Tangent Damage.
-   * 
    * @param eps strain.
    * @return damage
    */
@@ -253,7 +233,6 @@ public class LemaitreChabocheMicropolarMaterial extends Material
 
   /**
    * Return the DamageLaw.
-   * 
    * @return the damageLaw the DamageLaw.
    */
   public InelasticLaw getDamageLaw() {
@@ -262,37 +241,22 @@ public class LemaitreChabocheMicropolarMaterial extends Material
 
   /**
    * Set the DamageLaw to damageLaw.
-   * 
    * @param damageLaw the damageLaw to set
    */
   public void setDamageLaw(InelasticLaw damageLaw) {
     this.damageLaw = damageLaw;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.Material#getConstitutiveModels()
-   * @return list.
-   */
+  @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.Material#isCombinable(br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel,
-   *      br.ufmg.dees.insane.analysismodel.AnalysisModel)
-   * @param constModel const model
-   * @param am am.
-   * @return true or false
-   */
   @Override
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-    if (constModel instanceof UCMSingleLoadingFunction) {
-      if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFICMMicropolarLemaitreChaboche) {
+    if (constModel instanceof UcmSingleLoadingFunction) {
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmMicropolarLemaitreChaboche) {
         return true;
       }
     }

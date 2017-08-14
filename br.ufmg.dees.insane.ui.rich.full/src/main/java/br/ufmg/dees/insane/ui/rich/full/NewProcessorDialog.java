@@ -124,7 +124,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
     this.stepsId = combinable.getValidStepsFromInsane();
 
     this.leftList = new ArrayList<String>(10);
-    this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
+    this.bundle2 = ResourceBundle.getBundle("UiRichMeshJogl",
         intFrame.getOwner().getLocale());
     this.w = 355;
     init();

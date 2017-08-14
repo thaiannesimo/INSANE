@@ -40,7 +40,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a stable polynomial enrichment.
- *
  * @author Mohammad Malekan, Felicio Barros, Phillipe Alves
  * @since October 2014
  */
@@ -54,6 +53,7 @@ public class StablePolynomialEnrichment extends EnrichmentType {
 
   public String label;
 
+  @Override
   public void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ) {
     this.enrichmentParametersX = parX;
     this.enrichmentParametersY = parY;
@@ -80,37 +80,27 @@ public class StablePolynomialEnrichment extends EnrichmentType {
     this.label = label;
   }
 
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint,
-      ElementNode currentNode, Element localElement) {
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint, ElementNode currentNode, Element localElement) {
 
     double a = naturalCoordsInGlobalCoords.getElement(0);
     double b = naturalCoordsInGlobalCoords.getElement(1);
     double c = naturalCoordsInGlobalCoords.getElement(2);
 
     // Original Enrichment Function
-    ArrayList<Double> multipliers = new ArrayList<Double>(); // for each nodal
-                                                             // Dof (in this
-                                                             // case all the
-                                                             // nodal dofs have
-                                                             // the same
-                                                             // multiplier)
+    ArrayList<Double> multipliers = new ArrayList<Double>(); // for each nodal Dof (in this case all the nodal dofs have the same multiplier)
 
-    double x_i = currentNode.getX();
-    double y_i = currentNode.getY();
-    double z_i = currentNode.getZ();
+    double xi = currentNode.getX();
+    double yi = currentNode.getY();
+    double zi = currentNode.getZ();
 
     PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
     double h = scf.getDoublePointValue(0);
 
-    for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {// runs
-                                                                                                // through
-                                                                                                // the
-                                                                                                // enrichment
-                                                                                                // column
+    for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) { // runs through the enrichment column
 
-      double mult = Math.pow(((a - x_i) / h), enrichmentParametersX.get(contParameter))
-          * Math.pow(((b - y_i) / h), enrichmentParametersY.get(contParameter))
-          * Math.pow(((c - z_i) / h), enrichmentParametersZ.get(contParameter));
+      double mult = Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))
+          * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
       multipliers.add(mult);
     }
 
@@ -120,40 +110,26 @@ public class StablePolynomialEnrichment extends EnrichmentType {
 
     ArrayList<ElementNode> incidence = localElement.getIncidence();
 
+    ArrayList<Double> shapeIx = new ArrayList<Double>();
+    
     // Piecewise linear/bi-linear FE interpolant
-    ArrayList<Double> shapeIX = new ArrayList<Double>();
     for (int i = 0; i < enrichmentParametersX.size(); i++) {
-      shapeIX.add(0.0);
+      shapeIx.add(0.0);
     }
 
     int numberOfNodes = incidence.size();
-    for (int contNode = 0; contNode < numberOfNodes; contNode++) { // loop over
-                                                                   // nodes of
-                                                                   // the local
-                                                                   // element
+    for (int contNode = 0; contNode < numberOfNodes; contNode++) { // loop over nodes of the local element
 
       double aNew = localElement.getNode(contNode).getX();
       double bNew = localElement.getNode(contNode).getY();
       double cNew = localElement.getNode(contNode).getZ();
 
-      ArrayList<Double> multipliersNew = new ArrayList<Double>(); // for each
-                                                                  // nodal Dof
-                                                                  // (in this
-                                                                  // case all
-                                                                  // the nodal
-                                                                  // dofs have
-                                                                  // the same
-                                                                  // multiplier)
+      ArrayList<Double> multipliersNew = new ArrayList<Double>(); // for each nodal Dof (in this case all the nodal dofs have the same multiplier)
 
-      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {// runs
-                                                                                                  // through
-                                                                                                  // the
-                                                                                                  // enrichment
-                                                                                                  // column
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) { // runs through the enrichment column
 
-        double multNew = Math.pow(((aNew - x_i) / h), enrichmentParametersX.get(contParameter))
-            * Math.pow(((bNew - y_i) / h), enrichmentParametersY.get(contParameter))
-            * Math.pow(((cNew - z_i) / h), enrichmentParametersZ.get(contParameter));
+        double multNew = Math.pow(((aNew - xi) / h), enrichmentParametersX.get(contParameter)) * Math.pow(((bNew - yi) / h), enrichmentParametersY.get(contParameter))
+            * Math.pow(((cNew - zi) / h), enrichmentParametersZ.get(contParameter));
 
         multipliersNew.add(multNew);
       }
@@ -161,7 +137,7 @@ public class StablePolynomialEnrichment extends EnrichmentType {
       ArrayList<Double> value = new ArrayList<Double>(enrichmentParametersX.size());
       for (int i = 0; i < enrichmentParametersX.size(); i++) {
         value.add(originalShapeFunction.getElement(contNode) * multipliersNew.get(i));
-        shapeIX.set(i, value.get(i) + shapeIX.get(i));
+        shapeIx.set(i, value.get(i) + shapeIx.get(i));
       }
     }
 
@@ -169,7 +145,7 @@ public class StablePolynomialEnrichment extends EnrichmentType {
     // modified SGFEM enrichment functions
     ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
 
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
     for (int i = 0; i < originalDofs; i++) {
       ArrayList<Double> stableMultiplyFunc = new ArrayList<Double>();
 
@@ -177,7 +153,7 @@ public class StablePolynomialEnrichment extends EnrichmentType {
         if (Math.abs(multipliers.get(j)) <= 1.0E-15) {
           stableMultiplyFunc.add(0.0);
         } else {
-          stableMultiplyFunc.add(multipliers.get(j) - shapeIX.get(j));
+          stableMultiplyFunc.add(multipliers.get(j) - shapeIx.get(j));
         }
 
       }
@@ -187,49 +163,89 @@ public class StablePolynomialEnrichment extends EnrichmentType {
     return generalMul;
   }
 
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      double[] integPoint, ElementNode currentNode, Element localElement) {
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element element) {
+    double a = naturalCoordsInGlobalCoords.getElement(0);
+    double b = naturalCoordsInGlobalCoords.getElement(1);
+    double c = naturalCoordsInGlobalCoords.getElement(2);
+
+    ArrayList<Double> yDerivedMult = new ArrayList<Double>();
+
+    double xi = currentNode.getX();
+    double yi = currentNode.getY();
+    double zi = currentNode.getZ();
+
+    PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
+    double h = scf.getDoublePointValue(0);
+
+    for (int contParameter = 0; contParameter < enrichmentParametersY.size(); contParameter++) { // percorre a coluna de enriquecimento
+      double yDev;
+      if (b == yi && enrichmentParametersY.get(contParameter) == 0) { // condition added in case of Q8 with a odd number of gp
+        yDev = 0;
+      } else {
+        yDev = Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * enrichmentParametersY.get(contParameter) * (Math.pow((1 / h), enrichmentParametersY.get(contParameter)))
+            * Math.pow(((b - yi)), (enrichmentParametersY.get(contParameter) - 1)) * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
+      }
+      yDerivedMult.add(yDev);
+    }
+
+    // all nodal dofs have the same multiplier, then:
+
+    ArrayList<ArrayList<Double>> generalXDerivedMult = new ArrayList<ArrayList<Double>>();
+
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
+
+    for (int i = 0; i < originalDofs; i++) {
+      generalXDerivedMult.add(yDerivedMult);
+    }
+
+    return generalXDerivedMult;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode currentMfreeNode, Element element, ParametricElement parametricElement, AnalysisModel analysisModel) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint, ElementNode currentNode, Element localElement) {
 
     double a = naturalCoordsInGlobalCoords.getElement(0);
     double b = naturalCoordsInGlobalCoords.getElement(1);
     double c = naturalCoordsInGlobalCoords.getElement(2);
 
     // Original Gradient of the Enrichment Function in X direction
-    ArrayList<Double> XDerivedMult = new ArrayList<Double>();
+    ArrayList<Double> xDerivedMult = new ArrayList<Double>();
 
-    double x_i = currentNode.getX();
-    double y_i = currentNode.getY();
-    double z_i = currentNode.getZ();
+    double xi = currentNode.getX();
+    double yi = currentNode.getY();
+    double zi = currentNode.getZ();
 
     PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
     double h = scf.getDoublePointValue(0);
 
-    for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {// runs
-                                                                                                // through
-                                                                                                // the
-                                                                                                // enrichment
-                                                                                                // column
-      double XDev;
-      if (a == x_i && enrichmentParametersX.get(contParameter) == 0) { // condition
-                                                                       // added
-                                                                       // in
-                                                                       // case
-                                                                       // of Q8
-                                                                       // with a
-                                                                       // odd
-                                                                       // number
-                                                                       // of
-                                                                       // gauss
-                                                                       // points
-        XDev = 0;
+    for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) { // runs through the enrichment column
+      double xDev;
+      if (a == xi && enrichmentParametersX.get(contParameter) == 0) { // condition added in case of Q8 with a odd number of gauss points
+        xDev = 0;
       } else {
-        XDev = ((enrichmentParametersX.get(contParameter))
-            * (Math.pow((1 / h), enrichmentParametersX.get(contParameter)))
-            * (Math.pow(((a - x_i)), (enrichmentParametersX.get(contParameter) - 1))))
-            * (Math.pow(((b - y_i) / h), enrichmentParametersY.get(contParameter)))
-            * (Math.pow(((c - z_i) / h), enrichmentParametersZ.get(contParameter)));
+        xDev = ((enrichmentParametersX.get(contParameter)) * (Math.pow((1 / h), enrichmentParametersX.get(contParameter))) * (Math.pow(((a - xi)), (enrichmentParametersX.get(contParameter) - 1))))
+            * (Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))) * (Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter)));
       }
-      XDerivedMult.add(XDev);
+      xDerivedMult.add(xDev);
     }
 
     // **************************************************************************************
@@ -237,8 +253,6 @@ public class StablePolynomialEnrichment extends EnrichmentType {
     IMatrix puLocalDerivedShapeFunction = originalShape.getDerivedShapeFunction(integPoint, cN);
 
     int problemDimension = cN.getNumCol();
-
-    ArrayList<ElementNode> incidence = localElement.getIncidence();
 
     // calculating jacobian
     int jacobianNumRows = puLocalDerivedShapeFunction.getNumRow();
@@ -260,32 +274,22 @@ public class StablePolynomialEnrichment extends EnrichmentType {
         j1.transpose();
         j1.setScale(1.0 / jacobian.determinantLu());
       } else if (problemDimension == 3) {
-        j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
-        j1.setElement(0, 1, (-1) * (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(0, 2, (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 1)))
-            - ((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(1, 0, (-1) * (((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 1)))));
-        j1.setElement(1, 1, (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(1, 2, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 1)))
-            - ((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(2, 0, (((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 1)))));
-        j1.setElement(2, 1, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 0)))));
-        j1.setElement(2, 2, (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 1)))
-            - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
+        j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
+        j1.setElement(0, 1, (-1) * (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(0, 2, (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 1))) - ((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(1, 0, (-1) * (((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 1)))));
+        j1.setElement(1, 1, (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(1, 2, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 1))) - ((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(2, 0, (((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 1)))));
+        j1.setElement(2, 1, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 0)))));
+        j1.setElement(2, 2, (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 1))) - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
 
         j1.transpose();
         j1.setScale((1.0 / (jacobian.determinantLu())));
       }
     } else {
       j1 = new IMatrix(1, 1);
-      j1.setElement(0, 0, 1 / (Math.sqrt(Math.pow(jacobian.getElement(0, 0), 2.0)
-          + Math.pow(jacobian.getElement(0, 1), 2.0) + Math.pow(jacobian.getElement(0, 2), 2.0))));
+      j1.setElement(0, 0, 1 / (Math.sqrt(Math.pow(jacobian.getElement(0, 0), 2.0) + Math.pow(jacobian.getElement(0, 1), 2.0) + Math.pow(jacobian.getElement(0, 2), 2.0))));
       problemDimension = 1;
     }
 
@@ -300,33 +304,20 @@ public class StablePolynomialEnrichment extends EnrichmentType {
       newXDerivedShapeFunction0.add(0.0);
     }
 
+    ArrayList<ElementNode> incidence = localElement.getIncidence();
+
     int numberOfNodes = incidence.size();
-    for (int contNode = 0; contNode < numberOfNodes; contNode++) { // loop over
-                                                                   // nodes of
-                                                                   // the local
-                                                                   // element
+    for (int contNode = 0; contNode < numberOfNodes; contNode++) { // loop over nodes of the local element
 
       double aNew = localElement.getNode(contNode).getX();
       double bNew = localElement.getNode(contNode).getY();
       double cNew = localElement.getNode(contNode).getZ();
 
-      ArrayList<Double> multipliersNew = new ArrayList<Double>(); // for each
-                                                                  // nodal Dof
-                                                                  // (in this
-                                                                  // case all
-                                                                  // the nodal
-                                                                  // dofs have
-                                                                  // the same
-                                                                  // multiplier)
+      ArrayList<Double> multipliersNew = new ArrayList<Double>(); // for each nodal Dof (in this case all the nodal dofs have the same multiplier)
 
-      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) {// runs
-                                                                                                  // through
-                                                                                                  // the
-                                                                                                  // enrichment
-                                                                                                  // column
-        double multNew = Math.pow(((aNew - x_i) / h), enrichmentParametersX.get(contParameter))
-            * Math.pow(((bNew - y_i) / h), enrichmentParametersY.get(contParameter))
-            * Math.pow(((cNew - z_i) / h), enrichmentParametersZ.get(contParameter));
+      for (int contParameter = 0; contParameter < enrichmentParametersX.size(); contParameter++) { // runs through the enrichment column
+        double multNew = Math.pow(((aNew - xi) / h), enrichmentParametersX.get(contParameter)) * Math.pow(((bNew - yi) / h), enrichmentParametersY.get(contParameter))
+            * Math.pow(((cNew - zi) / h), enrichmentParametersZ.get(contParameter));
         multipliersNew.add(multNew);
       }
 
@@ -341,16 +332,16 @@ public class StablePolynomialEnrichment extends EnrichmentType {
     // modified SGFEM X-derived enrichment functions
     ArrayList<ArrayList<Double>> generalXDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
     for (int i = 0; i < originalDofs; i++) {
 
       ArrayList<Double> stableMultiplyFunc = new ArrayList<Double>();
 
       for (int j = 0; j < enrichmentParametersX.size(); j++) {
-        if (Math.abs(XDerivedMult.get(j)) <= 1.0E-15) {
+        if (Math.abs(xDerivedMult.get(j)) <= 1.0E-15) {
           stableMultiplyFunc.add(0.0);
         } else {
-          stableMultiplyFunc.add(XDerivedMult.get(j) - newXDerivedShapeFunction0.get(j));
+          stableMultiplyFunc.add(xDerivedMult.get(j) - newXDerivedShapeFunction0.get(j));
         }
 
       }
@@ -360,46 +351,62 @@ public class StablePolynomialEnrichment extends EnrichmentType {
     return generalXDerivedMult;
   }
 
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      double[] integPoint, ElementNode currentNode, Element localElement) {
+  @Override
+  public ArrayList<Double> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint, ElementNode currentNode, Element localElement) {
 
     double a = naturalCoordsInGlobalCoords.getElement(0);
     double b = naturalCoordsInGlobalCoords.getElement(1);
     double c = naturalCoordsInGlobalCoords.getElement(2);
 
     // Original Gradient of the Enrichment Function in Y direction
-    ArrayList<Double> YDerivedMult = new ArrayList<Double>();
+    ArrayList<Double> yDerivedMult = new ArrayList<Double>();
 
-    double x_i = currentNode.getX();
-    double y_i = currentNode.getY();
-    double z_i = currentNode.getZ();
+    double xi = currentNode.getX();
+    double yi = currentNode.getY();
+    double zi = currentNode.getZ();
 
     PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
     double h = scf.getDoublePointValue(0);
 
-    for (int contParameter = 0; contParameter < enrichmentParametersY.size(); contParameter++) {// runs
-                                                                                                // through
-                                                                                                // the
-                                                                                                // enrichment
-                                                                                                // column
-      double YDev;
-      if (b == y_i && enrichmentParametersY.get(contParameter) == 0) { // condition
-                                                                       // added
-                                                                       // in
-                                                                       // case
-                                                                       // of Q8
-                                                                       // with a
-                                                                       // odd
-                                                                       // number
-                                                                       // of gp
-        YDev = 0;
+    for (int contParameter = 0; contParameter < enrichmentParametersY.size(); contParameter++) { // runs through the enrichment column
+      double yDev;
+      if (b == yi && enrichmentParametersY.get(contParameter) == 0) { // condition added in case of Q8 with a odd number of gp
+        yDev = 0;
       } else {
-        YDev = Math.pow(((a - x_i) / h), enrichmentParametersX.get(contParameter))
-            * enrichmentParametersY.get(contParameter) * (Math.pow((1 / h), enrichmentParametersY.get(contParameter)))
-            * Math.pow(((b - y_i)), (enrichmentParametersY.get(contParameter) - 1))
-            * Math.pow(((c - z_i) / h), enrichmentParametersZ.get(contParameter));
+        yDev = Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * enrichmentParametersY.get(contParameter) * (Math.pow((1 / h), enrichmentParametersY.get(contParameter)))
+            * Math.pow(((b - yi)), (enrichmentParametersY.get(contParameter) - 1)) * Math.pow(((c - zi) / h), enrichmentParametersZ.get(contParameter));
       }
-      YDerivedMult.add(YDev);
+      yDerivedMult.add(yDev);
     }
 
     // **************************************************************************************
@@ -407,8 +414,6 @@ public class StablePolynomialEnrichment extends EnrichmentType {
     IMatrix puLocalDerivedShapeFunction = originalShape.getDerivedShapeFunction(integPoint, cN);
 
     int problemDimension = cN.getNumCol();
-
-    ArrayList<ElementNode> incidence = localElement.getIncidence();
 
     // calculating jacobian
     int jacobianNumRows = puLocalDerivedShapeFunction.getNumRow();
@@ -430,32 +435,22 @@ public class StablePolynomialEnrichment extends EnrichmentType {
         j1.transpose();
         j1.setScale(1.0 / jacobian.determinantLu());
       } else if (problemDimension == 3) {
-        j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
-        j1.setElement(0, 1, (-1) * (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(0, 2, (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 1)))
-            - ((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(1, 0, (-1) * (((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 1)))));
-        j1.setElement(1, 1, (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(1, 2, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 1)))
-            - ((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(2, 0, (((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 1)))));
-        j1.setElement(2, 1, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 0)))));
-        j1.setElement(2, 2, (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 1)))
-            - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
+        j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
+        j1.setElement(0, 1, (-1) * (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(0, 2, (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 1))) - ((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(1, 0, (-1) * (((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 1)))));
+        j1.setElement(1, 1, (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(1, 2, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 1))) - ((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(2, 0, (((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 1)))));
+        j1.setElement(2, 1, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 0)))));
+        j1.setElement(2, 2, (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 1))) - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
 
         j1.transpose();
         j1.setScale((1.0 / (jacobian.determinantLu())));
       }
     } else {
       j1 = new IMatrix(1, 1);
-      j1.setElement(0, 0, 1 / (Math.sqrt(Math.pow(jacobian.getElement(0, 0), 2.0)
-          + Math.pow(jacobian.getElement(0, 1), 2.0) + Math.pow(jacobian.getElement(0, 2), 2.0))));
+      j1.setElement(0, 0, 1 / (Math.sqrt(Math.pow(jacobian.getElement(0, 0), 2.0) + Math.pow(jacobian.getElement(0, 1), 2.0) + Math.pow(jacobian.getElement(0, 2), 2.0))));
       problemDimension = 1;
     }
 
@@ -470,33 +465,20 @@ public class StablePolynomialEnrichment extends EnrichmentType {
       newYDerivedShapeFunction0.add(0.0);
     }
 
+    ArrayList<ElementNode> incidence = localElement.getIncidence();
+
     int numberOfNodes = incidence.size();
-    for (int contNode = 0; contNode < numberOfNodes; contNode++) { // loop over
-                                                                   // nodes of
-                                                                   // the local
-                                                                   // element
+    for (int contNode = 0; contNode < numberOfNodes; contNode++) { // loop over nodes of the local element
 
       double aNew = localElement.getNode(contNode).getX();
       double bNew = localElement.getNode(contNode).getY();
       double cNew = localElement.getNode(contNode).getZ();
 
-      ArrayList<Double> multipliersNew = new ArrayList<Double>(); // for each
-                                                                  // nodal Dof
-                                                                  // (in this
-                                                                  // case all
-                                                                  // the nodal
-                                                                  // dofs have
-                                                                  // the same
-                                                                  // multiplier)
+      ArrayList<Double> multipliersNew = new ArrayList<Double>(); // for each nodal Dof (in this case all the nodal dofs have the same multiplier)
 
-      for (int contParameter = 0; contParameter < enrichmentParametersY.size(); contParameter++) {// runs
-                                                                                                  // through
-                                                                                                  // the
-                                                                                                  // enrichment
-                                                                                                  // column
-        double multNew = Math.pow(((aNew - x_i) / h), enrichmentParametersX.get(contParameter))
-            * Math.pow(((bNew - y_i) / h), enrichmentParametersY.get(contParameter))
-            * Math.pow(((cNew - z_i) / h), enrichmentParametersZ.get(contParameter));
+      for (int contParameter = 0; contParameter < enrichmentParametersY.size(); contParameter++) { // runs through the enrichment column
+        double multNew = Math.pow(((aNew - xi) / h), enrichmentParametersX.get(contParameter)) * Math.pow(((bNew - yi) / h), enrichmentParametersY.get(contParameter))
+            * Math.pow(((cNew - zi) / h), enrichmentParametersZ.get(contParameter));
         multipliersNew.add(multNew);
       }
 
@@ -527,16 +509,16 @@ public class StablePolynomialEnrichment extends EnrichmentType {
     // modified SGFEM Y-derived enrichment functions
     ArrayList<ArrayList<Double>> generalYDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
     for (int i = 0; i < originalDofs; i++) {
 
       ArrayList<Double> stableMultiplyFunc = new ArrayList<Double>();
 
       for (int j = 0; j < enrichmentParametersY.size(); j++) {
-        if (Math.abs(YDerivedMult.get(j)) <= 1.0E-15) {
+        if (Math.abs(yDerivedMult.get(j)) <= 1.0E-15) {
           stableMultiplyFunc.add(0.0);
         } else {
-          stableMultiplyFunc.add(YDerivedMult.get(j) - newYDerivedShapeFunction0.get(j));
+          stableMultiplyFunc.add(yDerivedMult.get(j) - newYDerivedShapeFunction0.get(j));
         }
 
       }
@@ -546,39 +528,62 @@ public class StablePolynomialEnrichment extends EnrichmentType {
     return generalYDerivedMult;
   }
 
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      double[] integPoint, ElementNode currentNode, Element localElement) {
+  @Override
+  public ArrayList<Double> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint, ElementNode currentNode, Element localElement) {
 
     double a = naturalCoordsInGlobalCoords.getElement(0);
     double b = naturalCoordsInGlobalCoords.getElement(1);
     double c = naturalCoordsInGlobalCoords.getElement(2);
 
     // Original Gradient of the Enrichment Function in Z direction
-    ArrayList<Double> ZDerivedMult = new ArrayList<Double>();
+    ArrayList<Double> zDerivedMult = new ArrayList<Double>();
 
-    double x_i = currentNode.getX();
-    double y_i = currentNode.getY();
-    double z_i = currentNode.getZ();
+    double xi = currentNode.getX();
+    double yi = currentNode.getY();
+    double zi = currentNode.getZ();
 
     PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
     double h = scf.getDoublePointValue(0);
 
-    for (int contParameter = 0; contParameter < enrichmentParametersZ.size(); contParameter++) {// runs
-                                                                                                // through
-                                                                                                // the
-                                                                                                // enrichment
-                                                                                                // column
-      double ZDev;
-      if (c == z_i && enrichmentParametersZ.get(contParameter) == 0) {
-        ZDev = 0;
+    for (int contParameter = 0; contParameter < enrichmentParametersZ.size(); contParameter++) { // runs through the enrichment column
+      double zDev;
+      if (c == zi && enrichmentParametersZ.get(contParameter) == 0) {
+        zDev = 0;
       } else {
-        ZDev = Math.pow(((a - x_i) / h), enrichmentParametersX.get(contParameter))
-            * Math.pow(((b - y_i) / h), enrichmentParametersY.get(contParameter))
-            * ((enrichmentParametersZ.get(contParameter))
-                * (Math.pow((1 / h), enrichmentParametersZ.get(contParameter)))
-                * (Math.pow(((c - z_i)), (enrichmentParametersZ.get(contParameter) - 1))));
+        zDev = Math.pow(((a - xi) / h), enrichmentParametersX.get(contParameter)) * Math.pow(((b - yi) / h), enrichmentParametersY.get(contParameter))
+            * ((enrichmentParametersZ.get(contParameter)) * (Math.pow((1 / h), enrichmentParametersZ.get(contParameter))) * (Math.pow(((c - zi)), (enrichmentParametersZ.get(contParameter) - 1))));
       }
-      ZDerivedMult.add(ZDev);
+      zDerivedMult.add(zDev);
     }
 
     // **************************************************************************************
@@ -586,7 +591,6 @@ public class StablePolynomialEnrichment extends EnrichmentType {
     IMatrix puLocalDerivedShapeFunction = originalShape.getDerivedShapeFunction(integPoint, cN);
 
     int problemDimension = cN.getNumCol();
-    ArrayList<ElementNode> incidence = localElement.getIncidence();
 
     // calculating jacobian
     int jacobianNumRows = puLocalDerivedShapeFunction.getNumRow();
@@ -608,32 +612,22 @@ public class StablePolynomialEnrichment extends EnrichmentType {
         j1.transpose();
         j1.setScale(1.0 / jacobian.determinantLu());
       } else if (problemDimension == 3) {
-        j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
-        j1.setElement(0, 1, (-1) * (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(0, 2, (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 1)))
-            - ((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(1, 0, (-1) * (((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 1)))));
-        j1.setElement(1, 1, (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(1, 2, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 1)))
-            - ((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(2, 0, (((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 1)))));
-        j1.setElement(2, 1, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 0)))));
-        j1.setElement(2, 2, (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 1)))
-            - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
+        j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
+        j1.setElement(0, 1, (-1) * (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(0, 2, (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 1))) - ((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(1, 0, (-1) * (((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 1)))));
+        j1.setElement(1, 1, (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(1, 2, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 1))) - ((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(2, 0, (((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 1)))));
+        j1.setElement(2, 1, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 0)))));
+        j1.setElement(2, 2, (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 1))) - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
 
         j1.transpose();
         j1.setScale((1.0 / (jacobian.determinantLu())));
       }
     } else {
       j1 = new IMatrix(1, 1);
-      j1.setElement(0, 0, 1 / (Math.sqrt(Math.pow(jacobian.getElement(0, 0), 2.0)
-          + Math.pow(jacobian.getElement(0, 1), 2.0) + Math.pow(jacobian.getElement(0, 2), 2.0))));
+      j1.setElement(0, 0, 1 / (Math.sqrt(Math.pow(jacobian.getElement(0, 0), 2.0) + Math.pow(jacobian.getElement(0, 1), 2.0) + Math.pow(jacobian.getElement(0, 2), 2.0))));
       problemDimension = 1;
     }
 
@@ -648,33 +642,20 @@ public class StablePolynomialEnrichment extends EnrichmentType {
       newZDerivedShapeFunction0.add(0.0);
     }
 
+    ArrayList<ElementNode> incidence = localElement.getIncidence();
+
     int numberOfNodes = incidence.size();
-    for (int contNode = 0; contNode < numberOfNodes; contNode++) { // loop over
-                                                                   // nodes of
-                                                                   // the local
-                                                                   // element
+    for (int contNode = 0; contNode < numberOfNodes; contNode++) { // loop over nodes of the local element
 
       double aNew = localElement.getNode(contNode).getX();
       double bNew = localElement.getNode(contNode).getY();
       double cNew = localElement.getNode(contNode).getZ();
 
-      ArrayList<Double> multipliersNew = new ArrayList<Double>(); // for each
-                                                                  // nodal Dof
-                                                                  // (in this
-                                                                  // case all
-                                                                  // the nodal
-                                                                  // dofs have
-                                                                  // the same
-                                                                  // multiplier)
+      ArrayList<Double> multipliersNew = new ArrayList<Double>(); // for each nodal Dof (in this case all the nodal dofs have the same multiplier)
 
-      for (int contParameter = 0; contParameter < enrichmentParametersZ.size(); contParameter++) {// runs
-                                                                                                  // through
-                                                                                                  // the
-                                                                                                  // enrichment
-                                                                                                  // column
-        double multNew = Math.pow(((aNew - x_i) / h), enrichmentParametersX.get(contParameter))
-            * Math.pow(((bNew - y_i) / h), enrichmentParametersY.get(contParameter))
-            * Math.pow(((cNew - z_i) / h), enrichmentParametersZ.get(contParameter));
+      for (int contParameter = 0; contParameter < enrichmentParametersZ.size(); contParameter++) { // runs through the enrichment column
+        double multNew = Math.pow(((aNew - xi) / h), enrichmentParametersX.get(contParameter)) * Math.pow(((bNew - yi) / h), enrichmentParametersY.get(contParameter))
+            * Math.pow(((cNew - zi) / h), enrichmentParametersZ.get(contParameter));
         multipliersNew.add(multNew);
       }
 
@@ -705,16 +686,16 @@ public class StablePolynomialEnrichment extends EnrichmentType {
     // modified SGFEM Z-derived enrichment functions
     ArrayList<ArrayList<Double>> generalZDerivedMult = new ArrayList<ArrayList<Double>>();
 
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
     for (int i = 0; i < originalDofs; i++) {
 
       ArrayList<Double> stableMultiplyFunc = new ArrayList<Double>();
 
       for (int j = 0; j < enrichmentParametersY.size(); j++) {
-        if (Math.abs(ZDerivedMult.get(j)) <= 1.0E-15) {
+        if (Math.abs(zDerivedMult.get(j)) <= 1.0E-15) {
           stableMultiplyFunc.add(0.0);
         } else {
-          stableMultiplyFunc.add(ZDerivedMult.get(j) - newZDerivedShapeFunction0.get(j));
+          stableMultiplyFunc.add(zDerivedMult.get(j) - newZDerivedShapeFunction0.get(j));
         }
 
       }
@@ -724,57 +705,34 @@ public class StablePolynomialEnrichment extends EnrichmentType {
     return generalZDerivedMult;
   }
 
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element element) {
-    double a = naturalCoordsInGlobalCoords.getElement(0);
-    double b = naturalCoordsInGlobalCoords.getElement(1);
-    double c = naturalCoordsInGlobalCoords.getElement(2);
+  @Override
+  public ArrayList<Double> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-    ArrayList<Double> YDerivedMult = new ArrayList<Double>();
+  @Override
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-    double x_i = currentNode.getX();
-    double y_i = currentNode.getY();
-    double z_i = currentNode.getZ();
+  @Override
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-    PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
-    double h = scf.getDoublePointValue(0);
+  @Override
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-    for (int contParameter = 0; contParameter < enrichmentParametersY.size(); contParameter++) {// percorre
-                                                                                                // a
-                                                                                                // coluna
-                                                                                                // de
-                                                                                                // enriquecimento
-      double YDev;
-      if (b == y_i && enrichmentParametersY.get(contParameter) == 0) { // condition
-                                                                       // added
-                                                                       // in
-                                                                       // case
-                                                                       // of Q8
-                                                                       // with a
-                                                                       // odd
-                                                                       // number
-                                                                       // of gp
-        YDev = 0;
-      } else {
-        YDev = Math.pow(((a - x_i) / h), enrichmentParametersX.get(contParameter))
-            * enrichmentParametersY.get(contParameter) * (Math.pow((1 / h), enrichmentParametersY.get(contParameter)))
-            * Math.pow(((b - y_i)), (enrichmentParametersY.get(contParameter) - 1))
-            * Math.pow(((c - z_i) / h), enrichmentParametersZ.get(contParameter));
-      }
-      YDerivedMult.add(YDev);
-    }
-
-    // all nodal dofs have the same multiplier, then:
-
-    ArrayList<ArrayList<Double>> generalXDerivedMult = new ArrayList<ArrayList<Double>>();
-
-    int originalDofs = currentNode.getNumberOfOnlyFemDOFs();
-
-    for (int i = 0; i < originalDofs; i++) {
-      generalXDerivedMult.add(YDerivedMult);
-    }
-
-    return generalXDerivedMult;
+  @Override
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode, Element element, ParametricElement parametricElement) {
+    // TODO Auto-generated method stub
+    return null;
   }
 
   public int getNumberOfParameters() {
@@ -794,6 +752,7 @@ public class StablePolynomialEnrichment extends EnrichmentType {
   }
 
   /**
+   * Returns the original shape.
    * @return the original shape
    */
   public Shape getOriginalShape() {
@@ -802,129 +761,10 @@ public class StablePolynomialEnrichment extends EnrichmentType {
 
   /**
    * Set the original shape.
-   * 
    * @param originalShape original shape.
    */
   public void setOriginalShape(Shape originalShape) {
     this.originalShape = originalShape;
   }
 
-  @Override
-  public ArrayList<Double> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<Double> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<Double> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode currentMfreeNode,
-      Element element, ParametricElement parametricElement, AnalysisModel analysisModel) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
-      Element element, ParametricElement parametricElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
-      Element element, ParametricElement parametricElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
-      Element element, ParametricElement parametricElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
 }

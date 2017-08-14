@@ -40,7 +40,6 @@ import java.util.ListIterator;
 
 /**
  * A class representing an emdedded layer.
- * 
  * @author Saulo Silvestre de castro
  * @since Mar�o 2013
  */
@@ -73,6 +72,7 @@ public abstract class Layer implements java.io.Serializable {
   private final ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
 
   /**
+   * Returns the dominion.
    * @return the dominion
    */
   public int getDominion() {
@@ -80,6 +80,7 @@ public abstract class Layer implements java.io.Serializable {
   }
 
   /**
+   * Sets the dominion.
    * @param dominion the dominion to set
    */
   public void setDominion(int dominion) {
@@ -87,6 +88,7 @@ public abstract class Layer implements java.io.Serializable {
   }
 
   /**
+   * Returns the label.
    * @return the label
    */
   public String getLabel() {
@@ -94,6 +96,7 @@ public abstract class Layer implements java.io.Serializable {
   }
 
   /**
+   * Sets the label.
    * @param label the label to set
    */
   public void setLabel(String label) {
@@ -101,6 +104,7 @@ public abstract class Layer implements java.io.Serializable {
   }
 
   /**
+   * Returns the incidence.
    * @return the incidence
    */
   public ArrayList<ElementNode> getIncidence() {
@@ -108,6 +112,7 @@ public abstract class Layer implements java.io.Serializable {
   }
 
   /**
+   * Sets the incidence.
    * @param incidence the incidence to set
    */
   public void setIncidence(ArrayList<ElementNode> incidence) {
@@ -115,6 +120,7 @@ public abstract class Layer implements java.io.Serializable {
   }
 
   /**
+   * Returns the constitutiveModel.
    * @return the constitutiveModel
    */
   public ConstitutiveModel getConstitutiveModel() {
@@ -122,6 +128,7 @@ public abstract class Layer implements java.io.Serializable {
   }
 
   /**
+   * Sets the constitutiveModel.
    * @param constitutiveModel the constitutiveModel to set
    */
   public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
@@ -129,6 +136,7 @@ public abstract class Layer implements java.io.Serializable {
   }
 
   /**
+   * Returns the shape.
    * @return the shape
    */
   public Shape getShape() {
@@ -136,6 +144,7 @@ public abstract class Layer implements java.io.Serializable {
   }
 
   /**
+   * Sets the shape.
    * @param shape the shape to set
    */
   public void setShape(Shape shape) {
@@ -143,6 +152,7 @@ public abstract class Layer implements java.io.Serializable {
   }
 
   /**
+   * Returns the analysisModel.
    * @return the analysisModel
    */
   public AnalysisModel getAnalysisModel() {
@@ -150,6 +160,7 @@ public abstract class Layer implements java.io.Serializable {
   }
 
   /**
+   * Sets the analysisModel.
    * @param analysisModel the analysisModel to set
    */
   public void setAnalysisModel(AnalysisModel analysisModel) {
@@ -157,6 +168,7 @@ public abstract class Layer implements java.io.Serializable {
   }
 
   /**
+   * Returns the degenerations.
    * @return the degenerations
    */
   public ArrayList<Degeneration> getDegenerations() {
@@ -165,7 +177,6 @@ public abstract class Layer implements java.io.Serializable {
 
   /**
    * Adds the specified Node to the incidence.
-   * 
    * @param a The Node to be added to the incidence.
    */
   public void addNode(Node a) {
@@ -174,7 +185,6 @@ public abstract class Layer implements java.io.Serializable {
 
   /**
    * Add a degeneration to this Layer(cloned from model).
-   * 
    * @param dg The Degeneration to clone.
    */
   public abstract void addDegeneration(Degeneration dg);
@@ -184,7 +194,6 @@ public abstract class Layer implements java.io.Serializable {
 
   /**
    * Returns the cartesian nodal coordinates matrix of the layer.
-   * 
    * @return The cartesian nodal coordinates matrix.
    */
   public IMatrix getCartesianNodalCoordsMatrix() {
@@ -205,9 +214,7 @@ public abstract class Layer implements java.io.Serializable {
   }
 
   /**
-   * Method responsible for returning a vector with the nodal coordinates of the
-   * reinforced layer.
-   * 
+   * Method responsible for returning a vector with the nodal coordinates of the reinforced layer.
    * @return layerCoorVector .
    */
   public IVector getCartesianNodalCoordsVector() {
@@ -237,7 +244,6 @@ public abstract class Layer implements java.io.Serializable {
 
   /**
    * Creates a instance of Layer according with its label.
-   * 
    * @param s The string label of the Layer to be created
    * @return A instance of layer according with its label
    */
@@ -257,16 +263,13 @@ public abstract class Layer implements java.io.Serializable {
 
   /**
    * Returns the embedded layer transformation.
-   * 
    * @param g g
    * @return j jacobian transformation.
    */
   public abstract double getCoordTransformation(double[] g);
 
   /**
-   * Method responsible for returning a vector with the directors cosines of any
-   * point of the embedded layer.
-   * 
+   * Method responsible for returning a vector with the directors cosines of any point of the embedded layer.
    * @param g g
    * @return cosines
    */
@@ -277,13 +280,13 @@ public abstract class Layer implements java.io.Serializable {
 
   /**
    * Return the nodal state variable of this layer.
-   * 
-   * @param gNOfDOF gNOfDOF o numero de graus de liberdade globlal do elemento
+   * @param gNOfDof gNOfDOF o numero de graus de liberdade globlal do elemento
    * @return state variables array
    */
-  public abstract double[] getStateVariables(int gNOfDOF);
+  public abstract double[] getStateVariables(int gNOfDof);
 
   /**
+   * Returns info of this element.
    * @return info of this element
    */
   public String getInfo() {
@@ -291,9 +294,11 @@ public abstract class Layer implements java.io.Serializable {
   }
 
   /**
+   * Sets info of this element.
    * @param info return info of this element
    */
   public void setInfo(String info) {
     this.info = info;
   }
+
 }

@@ -33,7 +33,6 @@ import java.util.HashMap;
 
 /**
  * A class representing ConcreteCarreira.
- * 
  * @author Marcos Fonseca, Flavio Fonseca, Jamile Fuina
  * @since 26/03/2006, last modified June 2008
  */
@@ -45,11 +44,11 @@ public class ConcreteCarreira extends Concrete implements Serializable {
   private static final double ZERO = 0.0001;
 
   /**
-   * Constructs a Concrete Carreira Material and sets its poisson to 0.2 and its
-   * shear factor to 1.
+   * Constructs a Concrete Carreira Material and sets its poisson to 0.2 and its shear factor to 1.
    */
   public ConcreteCarreira() {
-    this.setLabel("ConcreteCarreira");
+    String label = ConcreteCarreira.class.getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(7, 1));
     this.setMaterialValues(Concrete.E0, 0.0);
     this.setMaterialValues(Concrete.F_C, 0.0);
@@ -62,7 +61,6 @@ public class ConcreteCarreira extends Concrete implements Serializable {
 
   /**
    * Constructs a Concrete Carreira Material and sets its keys.
-   * 
    * @param e0 e0
    * @param fc fc
    * @param ec ec
@@ -95,12 +93,9 @@ public class ConcreteCarreira extends Concrete implements Serializable {
     pt.setElement(2, 0, this.getMaterialValues(Material.POISSON).doubleValue());
     pt.setElement(2, 1, this.getMaterialValues(Material.POISSON).doubleValue());
     pt.setElement(2, 2, this.getMaterialValues(Concrete.E0).doubleValue());
-    pt.setElement(3, 3, this.getMaterialValues(Concrete.E0).doubleValue()
-        / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
-    pt.setElement(4, 4, this.getMaterialValues(Concrete.E0).doubleValue()
-        / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
-    pt.setElement(5, 5, this.getMaterialValues(Concrete.E0).doubleValue()
-        / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    pt.setElement(3, 3, this.getMaterialValues(Concrete.E0).doubleValue() / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    pt.setElement(4, 4, this.getMaterialValues(Concrete.E0).doubleValue() / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    pt.setElement(5, 5, this.getMaterialValues(Concrete.E0).doubleValue() / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
     pt.setElement(3, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
     pt.setElement(3, 5, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
     pt.setElement(4, 3, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
@@ -122,12 +117,9 @@ public class ConcreteCarreira extends Concrete implements Serializable {
     pt.setElement(2, 0, this.getMaterialValues(Material.POISSON).doubleValue());
     pt.setElement(2, 1, this.getMaterialValues(Material.POISSON).doubleValue());
     pt.setElement(2, 2, getPt(e.getElement(2, 2)));
-    pt.setElement(3, 3, this.getMaterialValues(Concrete.E0).doubleValue()
-        / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
-    pt.setElement(4, 4, this.getMaterialValues(Concrete.E0).doubleValue()
-        / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
-    pt.setElement(5, 5, this.getMaterialValues(Concrete.E0).doubleValue()
-        / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    pt.setElement(3, 3, this.getMaterialValues(Concrete.E0).doubleValue() / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    pt.setElement(4, 4, this.getMaterialValues(Concrete.E0).doubleValue() / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    pt.setElement(5, 5, this.getMaterialValues(Concrete.E0).doubleValue() / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
     pt.setElement(3, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
     pt.setElement(3, 5, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
     pt.setElement(4, 3, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
@@ -138,7 +130,7 @@ public class ConcreteCarreira extends Concrete implements Serializable {
   }
 
   /**
-   * 
+   * getPt.
    * @param e11 e11
    * @return pt
    */
@@ -153,15 +145,13 @@ public class ConcreteCarreira extends Concrete implements Serializable {
 
     double x = 0;
     if (e11 > 0) {
-      x = (ft * kt / et) * (((-kt * Math.pow((e11 / et), kt)) / Math.pow((kt - 1.0 + Math.pow((e11 / et), kt)), 2.0))
-          + 1.0 / (kt - 1.0 + Math.pow((e11 / et), kt)));
+      x = (ft * kt / et) * (((-kt * Math.pow((e11 / et), kt)) / Math.pow((kt - 1.0 + Math.pow((e11 / et), kt)), 2.0)) + 1.0 / (kt - 1.0 + Math.pow((e11 / et), kt)));
       if (x == 0) {
         x = ZERO;
       }
     }
     if (e11 <= 0) {
-      x = (fc * kc / ec) * (((-kc * Math.pow((-e11 / ec), kc)) / Math.pow((kc - 1.0 + Math.pow((-e11 / ec), kc)), 2.0))
-          + 1.0 / (kc - 1.0 + Math.pow((-e11 / ec), kc)));
+      x = (fc * kc / ec) * (((-kc * Math.pow((-e11 / ec), kc)) / Math.pow((kc - 1.0 + Math.pow((-e11 / ec), kc)), 2.0)) + 1.0 / (kc - 1.0 + Math.pow((-e11 / ec), kc)));
       if (x == 0) {
         x = ZERO;
       }
@@ -181,12 +171,9 @@ public class ConcreteCarreira extends Concrete implements Serializable {
     ps.setElement(2, 0, this.getMaterialValues(Material.POISSON).doubleValue());
     ps.setElement(2, 1, this.getMaterialValues(Material.POISSON).doubleValue());
     ps.setElement(2, 2, getPs(e.getElement(2, 2)));
-    ps.setElement(3, 3, this.getMaterialValues(Concrete.E0).doubleValue()
-        / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
-    ps.setElement(4, 4, this.getMaterialValues(Concrete.E0).doubleValue()
-        / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
-    ps.setElement(5, 5, this.getMaterialValues(Concrete.E0).doubleValue()
-        / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    ps.setElement(3, 3, this.getMaterialValues(Concrete.E0).doubleValue() / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    ps.setElement(4, 4, this.getMaterialValues(Concrete.E0).doubleValue() / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    ps.setElement(5, 5, this.getMaterialValues(Concrete.E0).doubleValue() / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
     ps.setElement(3, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
     ps.setElement(3, 5, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
     ps.setElement(4, 3, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
@@ -197,7 +184,7 @@ public class ConcreteCarreira extends Concrete implements Serializable {
   }
 
   /**
-   * 
+   * getPs.
    * @param e11 e11
    * @return ps
    */
@@ -240,15 +227,13 @@ public class ConcreteCarreira extends Concrete implements Serializable {
     double kt = 1.0 / (1.0 - (ft / (e0 * et)));
 
     double x = 0.0;
-    // Tracao
+    // Tension
     if (e11 > 0.0) {
-      x = (ft * (kt * kt) * Math.pow(e11 / et, kt - 1.0))
-          / (e0 * (et * et) * Math.pow(kt - 1.0 + Math.pow(e11 / et, kt), 2));
+      x = (ft * (kt * kt) * Math.pow(e11 / et, kt - 1.0)) / (e0 * (et * et) * Math.pow(kt - 1.0 + Math.pow(e11 / et, kt), 2));
     }
-    // Compress�o
+    // Compression
     if (e11 < 0) {
-      x = (fc * (kc * kc) * Math.pow(-e11 / ec, kc - 1.0))
-          / (e0 * (ec * ec) * Math.pow(kc - 1.0 + Math.pow(-e11 / ec, kc), 2));
+      x = (fc * (kc * kc) * Math.pow(-e11 / ec, kc - 1.0)) / (e0 * (ec * ec) * Math.pow(kc - 1.0 + Math.pow(-e11 / ec, kc), 2));
     }
 
     if (Math.abs(e11) < ZERO) {
@@ -275,7 +260,7 @@ public class ConcreteCarreira extends Concrete implements Serializable {
 
     double x = 0;
 
-    // Tra��o
+    // Tension
     if (e11 > 0) {
       x = 1.0 - (1.0 / (e0 * (e11))) * ((ft * kt * (e11 / et)) / (kt - 1.0 + Math.pow(e11 / et, kt)));
     }
@@ -284,7 +269,7 @@ public class ConcreteCarreira extends Concrete implements Serializable {
       x = 0.0;
     }
 
-    // Compress�o
+    // Compression
     if (e11 < 0.0) {
       x = 1.0 - (1.0 / (e0 * (-e11))) * ((fc * kc * ((-e11) / ec)) / (kc - 1.0 + Math.pow(-e11 / ec, kc)));
     }

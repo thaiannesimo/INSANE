@@ -1209,7 +1209,7 @@ public class BemImplicit extends BemAssembler {
     ArrayList<BemElement> ccpElements = model.getNodeBoundaryElements(ccp);
 
     assembleFirstBieFreeTerms(matrices, ccp, ccpElements);
-    assembleSecondBieFreeTerms(matrices, ccp, ccpElements, pd.getSecondBIEFormulationKey(ccp));
+    assembleSecondBieFreeTerms(matrices, ccp, ccpElements, pd.getSecondBieFormulationKey(ccp));
 
     for (Iterator<Element> el = model.getElementsList().iterator(); el.hasNext();) {
       BemElement element = (BemElement) el.next();
@@ -1219,7 +1219,7 @@ public class BemImplicit extends BemAssembler {
         element.getC(ccp, coefficients, BemElement.FIRST_BIE + BemElement.SECOND_BIE);
 
         assembleFirstBie(matrices, ccp, element, ccpElements, coefficients);
-        assembleSecondBie(matrices, ccp, element, ccpElements, coefficients, pd.getSecondBIEFormulationKey(ccp));
+        assembleSecondBie(matrices, ccp, element, ccpElements, coefficients, pd.getSecondBieFormulationKey(ccp));
 
       }
     }
@@ -1507,7 +1507,7 @@ public class BemImplicit extends BemAssembler {
     // (* 'nbnElements' = a list with all the boundary elements which share nbn. *)
     ArrayList<BemElement> nbnElements = ((BemModel) getModel()).getNodeBoundaryElements(nbn);
 
-    IMatrix matRecoveryT = ((BemProblemDriver) getModel().getProblemDriver()).getDisplacementGradientSecondBIETMatrix(nbn, am);
+    IMatrix matRecoveryT = ((BemProblemDriver) getModel().getProblemDriver()).getDisplacementGradientSecondBieTMatrix(nbn, am);
 
     for (int nbes = 0; nbes < nbnElements.size(); nbes++) {
 
@@ -1706,7 +1706,7 @@ public class BemImplicit extends BemAssembler {
         ElementNode cen = cppInternalElements.get(j).getIncidence().get(cppInternalElements.get(j).coincidesWithWhichIncidence(ccp));
 
         FundamentalSolution fs = ((BemProblemDriver) getModel().getProblemDriver()).getFundamentalSolution();
-        IMatrix matFreeTerm = fs.getSecondBieFreeTerm(be.getSecondBIEInternalElementFreeTerm(), ccp.getDgn().getMaterial().getMaterialValues());
+        IMatrix matFreeTerm = fs.getSecondBieFreeTerm(be.getSecondBieInternalElementFreeTerm(), ccp.getDgn().getMaterial().getMaterialValues());
 
         // ------------------------------------------
 
@@ -1866,7 +1866,7 @@ public class BemImplicit extends BemAssembler {
     BemProblemDriver pd = ((BemProblemDriver) getModel().getProblemDriver());
 
     if (pd.getSecondBieKey() != BemProblemDriver.NONE 
-        && pd.getSecondBIEBoundaryFormulationKey() == BemProblemDriver.NONE) {
+        && pd.getSecondBieBoundaryFormulationKey() == BemProblemDriver.NONE) {
       model.extrapolateToBoundaryNodesSecondAndThirdBie();
     }
 
@@ -2014,11 +2014,11 @@ public class BemImplicit extends BemAssembler {
 
         ArrayList<BemElement> ccpElements = model.getNodeBoundaryElements(ccp);
 
-        if (pd.getSecondBIEFormulationKey(ccp).equals(BemProblemDriver.BOUNDARY_RECOVERY)) {
+        if (pd.getSecondBieFormulationKey(ccp).equals(BemProblemDriver.BOUNDARY_RECOVERY)) {
           assembleSecondBieDomainRecoveryTermsForNewNodes(matrices.get(mBs), matrices.get(mQs), ccp, ccpElements, newbes);
         }
 
-        if (pd.getSecondBIEFormulationKey(ccp).equals(BemProblemDriver.CLASSICAL) || pd.getSecondBIEFormulationKey(ccp).equals(BemProblemDriver.SELFREGULAR)) {
+        if (pd.getSecondBieFormulationKey(ccp).equals(BemProblemDriver.CLASSICAL) || pd.getSecondBieFormulationKey(ccp).equals(BemProblemDriver.SELFREGULAR)) {
           assembleSecondBieClassicalFreeTermsForNewNodes(matrices.get(mBs), matrices.get(mQs), ccp, newbes);
         }
 
@@ -2056,7 +2056,7 @@ public class BemImplicit extends BemAssembler {
         element.getC(ccp, coefficients, BemElement.FIRST_BIE + BemElement.SECOND_BIE);
 
         assembleFirstBie(matrices, ccp, element, ccpElements, coefficients);
-        assembleSecondBie(matrices, ccp, element, ccpElements, coefficients, pd.getSecondBIEFormulationKey(ccp));
+        assembleSecondBie(matrices, ccp, element, ccpElements, coefficients, pd.getSecondBieFormulationKey(ccp));
 
       }
     }
@@ -2084,7 +2084,7 @@ public class BemImplicit extends BemAssembler {
         element.getC(ccp, coefficients, BemElement.FIRST_BIE + BemElement.SECOND_BIE);
 
         assembleFirstBie(matrices, ccp, element, ccpElements, coefficients);
-        assembleSecondBie(matrices, ccp, element, ccpElements, coefficients, pd.getSecondBIEFormulationKey(ccp));
+        assembleSecondBie(matrices, ccp, element, ccpElements, coefficients, pd.getSecondBieFormulationKey(ccp));
 
       }
     }
@@ -2649,7 +2649,7 @@ public class BemImplicit extends BemAssembler {
         ElementNode cen = ccpDomainActiveElements.get(j).getIncidence().get(ccpDomainActiveElements.get(j).coincidesWithWhichIncidence(ccp));
 
         FundamentalSolution fs = ((BemProblemDriver) getModel().getProblemDriver()).getFundamentalSolution();
-        IMatrix matFreeTerm = fs.getSecondBieFreeTerm(be.getSecondBIEInternalElementFreeTerm(), ccp.getDgn().getMaterial().getMaterialValues());
+        IMatrix matFreeTerm = fs.getSecondBieFreeTerm(be.getSecondBieInternalElementFreeTerm(), ccp.getDgn().getMaterial().getMaterialValues());
 
         // ------------------------------------------
 

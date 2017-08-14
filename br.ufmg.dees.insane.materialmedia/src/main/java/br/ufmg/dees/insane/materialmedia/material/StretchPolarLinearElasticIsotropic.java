@@ -35,7 +35,6 @@ import java.util.HashMap;
 
 /**
  * A class representing StretchPolarLinearElasticIsotropic.
- * 
  * @author Jamile Fuina
  * @since 09/06/2008
  */
@@ -44,37 +43,33 @@ public class StretchPolarLinearElasticIsotropic extends PolarLinearElasticIsotro
   private static final long serialVersionUID = 1L;
 
   /**
-   * Constructs a Stretch Polar Linear Elastic Isotropic Material and sets its
-   * label to "StretchPolarLinearElasticIsotropic".
+   * Constructs a Stretch Polar Linear Elastic Isotropic Material and sets its label to
+   * "StretchPolarLinearElasticIsotropic".
    */
   public StretchPolarLinearElasticIsotropic() {
     super();
-    this.setLabel("StretchPolarLinearElasticIsotropic");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(11));
   }
 
   /**
-   * Constructs a Stretch Polar Linear Elastic Isotropic Material and sets its
-   * label to "StretchPolarLinearElasticIsotropic".
-   * 
+   * Constructs a Stretch Polar Linear Elastic Isotropic Material and sets its label to
+   * "StretchPolarLinearElasticIsotropic".
    * @param elast The modulus of elasticity.
    * @param ni The Poisson's ratio.
-   * @param alpha The proportionality coefficient among strain and stress
-   *          antisymmetric tensors.
-   * @param eta The proportionality coefficient among strain and couple-stress
-   *          antisymmetric tensors.
+   * @param alpha The proportionality coefficient among strain and stress antisymmetric tensors.
+   * @param eta The proportionality coefficient among strain and couple-stress antisymmetric tensors.
    * @param lf The characteristic length of the Material to the bending.
    * @param lt The characteristic length of the Material to the torsion.
-   * @param h The proportionality coefficient among the microstress and the
-   *          increment of microstretch.
-   * @param c The parameter that relates the normal strains with the
-   *          microstretch.
+   * @param h The proportionality coefficient among the microstress and the increment of microstretch.
+   * @param c The parameter that relates the normal strains with the microstretch.
    * @param la The characteristic length of the Material to the tension.
    */
-  public StretchPolarLinearElasticIsotropic(double elast, double ni, double alpha, double eta, double lf, double lt,
-      double h, double c, double la) {
+  public StretchPolarLinearElasticIsotropic(double elast, double ni, double alpha, double eta, double lf, double lt, double h, double c, double la) {
     super(elast, ni, alpha, eta, lf, lt);
-    this.setLabel("StretchPolarLinearElasticIsotropic");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(11));
     this.setMaterialValues(MicromorphicMaterial.H, h);
     this.setMaterialValues(MicromorphicMaterial.C, c);
@@ -82,26 +77,20 @@ public class StretchPolarLinearElasticIsotropic extends PolarLinearElasticIsotro
   }
 
   /**
-   * Constructs a Stretch Polar Linear Elastic Isotropic Material and sets its
-   * label to "StretchPolarLinearElasticIsotropic".
-   * 
+   * Constructs a Stretch Polar Linear Elastic Isotropic Material and sets its label to
+   * "StretchPolarLinearElasticIsotropic".
    * @param elast The modulus of elasticity.
    * @param shearmod The shear modulus.
    * @param ni The Poisson's ratio.
-   * @param alpha The proportionality coefficient among strain and stress
-   *          antisymmetric tensors.
-   * @param eta The proportionality coefficient among strain and couple-stress
-   *          antisymmetric tensors.
+   * @param alpha The proportionality coefficient among strain and stress antisymmetric tensors.
+   * @param eta The proportionality coefficient among strain and couple-stress antisymmetric tensors.
    * @param lf The characteristic length of the Material to the bending.
    * @param lt The characteristic length of the Material to the torsion.
-   * @param h The proportionality coefficient among the microstress and the
-   *          increment of microstretch.
-   * @param c The parameter that relates the normal strains with the
-   *          microstretch.
+   * @param h The proportionality coefficient among the microstress and the increment of microstretch.
+   * @param c The parameter that relates the normal strains with the microstretch.
    * @param la The characteristic length of the Material to the tension.
    */
-  public StretchPolarLinearElasticIsotropic(double elast, double shearmod, double ni, double alpha, double eta,
-      double lf, double lt, double h, double c, double la) {
+  public StretchPolarLinearElasticIsotropic(double elast, double shearmod, double ni, double alpha, double eta, double lf, double lt, double h, double c, double la) {
     super(elast, shearmod, ni, alpha, eta, lf, lt);
     this.setLabel("StretchPolarLinearElasticIsotropic");
     this.setMaterialValues(new HashMap<String, Double>(11));
@@ -111,27 +100,21 @@ public class StretchPolarLinearElasticIsotropic extends PolarLinearElasticIsotro
   }
 
   /**
-   * Constructs a Stretch Polar Linear Elastic Isotropic Material and sets its
-   * label to "StretchPolarLinearElasticIsotropic".
-   * 
+   * Constructs a Stretch Polar Linear Elastic Isotropic Material and sets its label to
+   * "StretchPolarLinearElasticIsotropic".
    * @param elast The modulus of elasticity.
    * @param shearmod The shear modulus.
    * @param ni The Poisson's ratio.
    * @param thermalcoeff The coefficient of thermal expansion.
-   * @param alpha The proportionality coefficient among strain and stress
-   *          antisymmetric tensors.
-   * @param eta The proportionality coefficient among strain and couple-stress
-   *          antisymmetric tensors.
+   * @param alpha The proportionality coefficient among strain and stress antisymmetric tensors.
+   * @param eta The proportionality coefficient among strain and couple-stress antisymmetric tensors.
    * @param lf The characteristic length of the Material to the bending.
    * @param lt The characteristic length of the Material to the torsion.
-   * @param h The proportionality coefficient among the microstress and the
-   *          increment of microstretch.
-   * @param c The parameter that relates the normal strains with the
-   *          microstretch.
+   * @param h The proportionality coefficient among the microstress and the increment of microstretch.
+   * @param c The parameter that relates the normal strains with the microstretch.
    * @param la The characteristic length of the Material to the tension.
    */
-  public StretchPolarLinearElasticIsotropic(double elast, double shearmod, double ni, double thermalcoeff, double alpha,
-      double eta, double lf, double lt, double h, double c, double la) {
+  public StretchPolarLinearElasticIsotropic(double elast, double shearmod, double ni, double thermalcoeff, double alpha, double eta, double lf, double lt, double h, double c, double la) {
     super(elast, shearmod, ni, thermalcoeff, alpha, eta, lf, lt);
     this.setLabel("StretchPolarLinearElasticIsotropic");
     this.setMaterialValues(new HashMap<String, Double>(11));
