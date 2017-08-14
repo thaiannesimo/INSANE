@@ -449,12 +449,9 @@ public abstract class EquivalentNodalGeneralValue {
 
           IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
 
-          // A-transforma coordenadas locais do elemento local em
-          // coordenadas globais
+          // A-transforma coordenadas locais do elemento local em  coordenadas globais
 
-          // 1-pega o shape original(vai ser util para o calculo da
-          // transferencia de informacoes entre coordenadas globais e
-          // locais)
+          // 1-pega o shape original(vai ser util para o calculo da transferencia de informacoes entre coordenadas globais e locais)
           Shape localShape = this.element.getShape().getOriginalShape();
 
           // 2-paga coordenadas nodais
@@ -507,8 +504,7 @@ public abstract class EquivalentNodalGeneralValue {
           IVector feqi = n.mul(displacementOnPoint);
           feqi.scale(integrationPointsWeights.getElement(i1) * (j));
           feq.add(feqi); // adds the contribution of each Gauss point for this edge
-          //feq1.add(feqi);
-        }
+       }
 
       }
       count++;
