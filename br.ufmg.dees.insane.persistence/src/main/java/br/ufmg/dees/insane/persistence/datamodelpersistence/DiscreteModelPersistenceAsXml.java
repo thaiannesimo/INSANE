@@ -3017,6 +3017,10 @@ public void fillFileFromLoadings() {
 
 	      // All the objects which will be serializes are referenced here
 	      OMFactory fac = Persistence.getFac();
+//	      OMElement elmPoint;
+//	      OMElement elmValue;
+//	      IPoint3d point;
+//	      PointValue value;
 
 	      // ***NODES TREE***
 
@@ -3054,9 +3058,99 @@ public void fillFileFromLoadings() {
 	    	    	  elmValue.addChild(fac.createOMText(String.valueOf(pair.getValue().getDoublePointValue().get(i))));
 	    	    	  elmValue.addChild(fac.createOMText(" "));
 	    	      }
-	    	  }
+	    	      elmNodalValue.addChild(elmValue);
+	    	  } //End loop over the nodes
 	    	  
-	      }
+	    	  //Loop over DiscreteDomainValue
+	    	  ListIterator<DiscreteDomainValue> domainValues = loading.getDomainValues();
+	    	  while (domainValues.hasNext()) {
+	    		  DiscreteDomainValue domainValue = domainValues.next();
+	    		  
+	    		  //Creating the <PointLoad> element
+	    		  if (domainValue instanceof DiscretePointValue) {
+	    			  OMElement elmPointValue = fac.createOMElement("PointLoad", "http://www.dees.ufmg.br", null);
+	    			  elmLoading.addChild(elmPointValue);
+	    			  
+	    			  //Creating the point
+	    			  IPoint3d point = ((DiscretePointValue) domainValue).getDg().getRepresentation().getCartesianCoords();
+	    			  OMElement elmPoint = fac.createOMElement("Point", "http://www.dees.ufmg.br", null);
+	    			  elmPointValue.addChild(elmPoint);
+	    			  fmt.applyPattern("###0.000000");
+	    			  elmPoint.addChild(fac.createOMText(String.valueOf(point.getX())));
+	    			  elmPoint.addChild(fac.createOMText(" "));
+	    			  elmPoint.addChild(fac.createOMText(String.valueOf(point.getY())));
+	    			  elmPoint.addChild(fac.createOMText(" "));
+	    			  elmPoint.addChild(fac.createOMText(String.valueOf(point.getZ())));
+	    			  
+	    			  //Creating the value
+	    			  PointValue value = ((DiscretePointValue) domainValue).getPointvalue();
+	    			  OMElement elmValue = fac.createOMElement("Value", "http://www.dees.ufmg.br", null);
+	    			  elmPointValue.addChild(elmValue);
+	    			  fmt.applyPattern("###0.000000");
+	    			  for (int i = 0; i < value.getSize(); i++) {
+	    				  elmValue.addChild(fac.createOMText(String.valueOf(value.getValue(i))));
+	    				  elmValue.addChild(fac.createOMText(" "));
+	    			  }  
+	    		  } //End of <PointLoad>
+	    		  
+	    		  //Creating the <LineLoad> element
+	    		  if (domainValue instanceof DiscreteLineValue) {
+	    			  OMElement elmLineLoad = fac.createOMElement("LineLoad", "http://www.dees.ufmg.br", null);
+	    			  elmLoading.addChild(elmLineLoad);
+	    			  
+	    			  //The integration order
+	    			  int[] intOrder = ((DiscreteLineValue) domainValue).getIntegrationOrder();
+	    			  String intOrderString = "";
+	    			  for (int i = 0; i < intOrder.length; i++) {
+	    				  intOrderString = intOrderString + intOrder[i];
+	    				  intOrderString = intOrderString + " ";
+	    			  }
+	    			  elmLineLoad.addAttribute("intOrd", intOrderString, null);
+	    			  
+	    			  //Setting the <PointValue>
+	    			  ListIterator<PointValue> pointValues = ((DiscreteLineValue) domainValue).getValue().listIterator();
+	    			  while (pointValues.hasNext()) {
+	    				  PointValue pointValue = pointValues.next();
+	    				  
+	    				  //The <PointLoad>
+	    				  OMElement elmPointLoad = fac.createOMElement("PointLoad", "http://www.dees.ufmg.br", null);
+	    				  elmLineLoad.addChild(elmPointLoad);
+	    				  
+	    				  //The <Point>
+	    				  IPoint3d point = pointValue.getCoord();
+	    				  OMElement elmPoint = fac.createOMElement("Point", "http://www.dees.ufmg.br", null);
+	    				  elmPointLoad.addChild(elmPoint);
+	    				  fmt.applyPattern("###0.000000");
+		    			  elmPoint.addChild(fac.createOMText(String.valueOf(point.getX())));
+		    			  elmPoint.addChild(fac.createOMText(" "));
+		    			  elmPoint.addChild(fac.createOMText(String.valueOf(point.getY())));
+		    			  elmPoint.addChild(fac.createOMText(" "));
+		    			  elmPoint.addChild(fac.createOMText(String.valueOf(point.getZ())));
+		    			  
+		    			  //The <Value>
+		    			  OMElement elmValue = fac.createOMElement("Value", "http://www.dees.ufmg.br", null);
+		    			  elmPointLoad.addChild(elmValue);
+		    			  fmt.applyPattern("###0.000000");
+		    			  for (int i = 0; i < pointValue.getSize(); i++) {
+		    				  elmValue.addChild(fac.createOMText(String.valueOf(pointValue.getValue(i))));
+		    				  elmValue.addChild(fac.createOMText(" "));
+		    			  }  
+	    				  
+	    			  } //End of <PointValue>    			  
+	    		  } //End of <LineLoad>
+	    		  
+	    		  //Creating the <AreaLoad> element
+	    		  if (domainValue instanceof DiscreteAreaValue) {
+	    			  throw new UnsupportedOperationException("Discrete Area Values Unsupported");
+	    		  }
+	    		  
+	    		  //Creating the <VolumeLoad> element
+	    		  if (domainValue instanceof DiscreteVolumeValue) {
+	    			  throw new UnsupportedOperationException("Discrete Volume Values Unsupported");
+	    		  }
+	    		  
+	    	  } //End of the loop over the DiscreteDomainValues of a set
+	      } //End of the loop over the loadings
 	      
 	      
 	  } catch (Exception e) {
@@ -3069,7 +3163,21 @@ public void fillFileFromLoadings() {
    * Fill the XML file using the restraints data from the discrete model.
    */
   public void fillFileFromRestraints() {
-	  
+	  //TODO
+  }
+  
+  /**
+   * Fill the XML file using the scalar functions from the discrete model.
+   */
+  public void fillFileFromScalarFunctions() {
+	  //TODO
+  }
+  
+  /**
+   * Fill the XML file using the load combinations from the discrete model.
+   */
+  public void fillFileFromLoadCombinations() {
+	  //TODO
   }
   
   /**
