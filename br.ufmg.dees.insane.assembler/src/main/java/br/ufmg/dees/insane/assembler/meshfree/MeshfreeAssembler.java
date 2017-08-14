@@ -51,6 +51,7 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
+import br.ufmg.dees.insane.util.values.PointValue;
 
 /**
  * A class representing an assembler for a meshfree model equation Ax" + Bx' + Cx = R - F
@@ -1353,12 +1354,12 @@ public class MeshfreeAssembler implements Assembler, Serializable {
       DiscreteValues loading = this.model.getMeshFreeLoadings(loadCase.getLabel());
 
       //Setting the nodal loads
-      HashMap<Node, PointValues> lmap = loading.getNodalValues();
+      HashMap<Node, PointValue> lmap = loading.getNodalValues();
       Set<Node> keys = lmap.keySet();
       Iterator<Node> iter = keys.iterator();
       while (iter.hasNext()) {
         Node node = iter.next();
-        DoublePointValues dpv = new DoublePointValues((DoublePointValues) lmap.get(node));
+        DoublePointValues dpv = new DoublePointValues(((PointValue) lmap.get(node)).getValues());
         dpv.scale(loadCase.getValue(time));
         node.addNodeValues(Node.DUAL_VARIABLE, dpv);
       }
@@ -1386,12 +1387,12 @@ public class MeshfreeAssembler implements Assembler, Serializable {
     DiscreteValues loading = this.model.getMeshFreeLoadings(loadCase.getLabel());
 
     //Setting the nodal loads
-    HashMap<Node, PointValues> lmap = loading.getNodalValues();
+    HashMap<Node, PointValue> lmap = loading.getNodalValues();
     Set<Node> keys = lmap.keySet();
     Iterator<Node> iter = keys.iterator();
     while (iter.hasNext()) {
       Node node = iter.next();
-      DoublePointValues dpv = new DoublePointValues((DoublePointValues) lmap.get(node));
+      DoublePointValues dpv = new DoublePointValues(((PointValue) lmap.get(node)).getValues());
       dpv.scale(loadCase.getValue(time));
       node.addNodeValues(Node.DUAL_VARIABLE, dpv);
     }
