@@ -174,6 +174,10 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   public DiscreteModelPersistenceAsXml() {
   }
 
+  public void fillInsaneFromFile(String path) {
+    
+  }
+  
   /**
    * Return an ArrayList of Values objects representing a set of loadings, as defined in the 
    * input file.

@@ -122,7 +122,7 @@ public class MeshfreeSolverInterface extends JFrame {
     this.setPreferredSize(new Dimension(755, 190));
     this.setLocation(230, 200);
     this.setResizable(false);
-    this.setTitle("DATA MODEL LOADING");
+    this.setTitle("Meshfree Solver");
 //    this.setTitle(bundle.getString("siSolverTitle"));
     this.toFront();
 
@@ -191,7 +191,16 @@ public class MeshfreeSolverInterface extends JFrame {
           }
         }
         if (fileChooser.getSelectedFile() != null && fileChooser.getSelectedFile().getName().endsWith(".xml")) {
-
+          
+          path = fileChooser.getSelectedFile().getAbsolutePath();
+          parentPath = fileChooser.getSelectedFile().getParent();
+          name = fileChooser.getSelectedFile().getName();
+          saveToPathTextField.setText(parentPath);
+          loadPathTextField.setText(path);
+          
+          discreteModelPersistence = new DiscreteModelPersistenceAsXml();
+          discreteModelPersistence.fillInsaneFromFile(path);
+          
         } else if (fileChooser.getSelectedFile() != null && fileChooser.getSelectedFile().getName().endsWith(".dtm")) {
           path = fileChooser.getSelectedFile().getAbsolutePath();
           parentPath = fileChooser.getSelectedFile().getParent();
@@ -274,11 +283,11 @@ public class MeshfreeSolverInterface extends JFrame {
     savePanel.setBounds(5, 60, 735, 60);
 
     // Buttons Solve and Close
-    solveButton.setText("Generate discrete model");
+    solveButton.setText("Solve/Generate discrete model");
 //    solveButton.setText(bundle.getString("siSolve"));
     solveButton.setFont(new Font("Arial", Font.PLAIN, 12));
     getContentPane().add(solveButton);
-    solveButton.setBounds(272, 130, 200, 23);
+    solveButton.setBounds(262, 130, 230, 23);
     solveButton.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent event) {
         if (!isPathSet) {
@@ -294,7 +303,7 @@ public class MeshfreeSolverInterface extends JFrame {
     closeButton.setText(bundle.getString("siClose"));
     closeButton.setFont(new Font("Arial", Font.PLAIN, 12));
     getContentPane().add(closeButton);
-    closeButton.setBounds(473, 130, 73, 23);
+    closeButton.setBounds(493, 130, 73, 23);
     closeButton.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent event) {
         close(event);
@@ -329,6 +338,8 @@ public class MeshfreeSolverInterface extends JFrame {
     if (path != null && path.endsWith(".dtm")) {   
       
       try {
+        
+        //Generation of the discrete model
         dataModelPersistence.getDataManager().generateDiscreteModel();
         discreteModelPersistence = new DiscreteModelPersistenceAsXml();
         discreteModelPersistence.setDiscreteModel(dataModelPersistence.getDataManager().getDiscreteModel());
@@ -409,6 +420,8 @@ public class MeshfreeSolverInterface extends JFrame {
       n.start();
       
     } else if (path != null && (path.endsWith("xml"))) {
+      
+      //Solving the meshfree discrete model
       String aux = saveName.replace(".xml", "");
       discreteModelPersistence.setPath(savePath);
       discreteModelPersistence.setSubPath(aux);
