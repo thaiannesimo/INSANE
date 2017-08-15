@@ -293,7 +293,6 @@ public abstract class DiscreteDomainValue {
   
   /**
    * Init this domain value.
-   * @param am The base analysis model for this domain value
    */
   public abstract void init();
   

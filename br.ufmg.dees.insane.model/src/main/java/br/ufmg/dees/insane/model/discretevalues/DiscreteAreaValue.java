@@ -146,12 +146,13 @@ public class DiscreteAreaValue extends DiscreteFieldValue {
     //Init the integration cell and the degenerations
     this.getIntCell().createDegenerations(this.getIntegrationOrder());
     this.getIntCell().initDegenerations(this.getIntegrationOrder());
-    ListIterator<Degeneration> degenerations = this.getIntCell().getDegenerations().listIterator();
-    Degeneration degeneration;
-    while (degenerations.hasNext()) {
-      degeneration = degenerations.next();
-      degeneration.init();
-    }
+    //Removing the call to the init method of Degeneration? //TODO
+//    ListIterator<Degeneration> degenerations = this.getIntCell().getDegenerations().listIterator();
+//    Degeneration degeneration;
+//    while (degenerations.hasNext()) {
+//      degeneration = degenerations.next();
+//      degeneration.init();
+//    }
 
 
 

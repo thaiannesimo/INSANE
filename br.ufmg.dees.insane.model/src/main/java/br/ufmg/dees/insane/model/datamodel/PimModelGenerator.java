@@ -370,7 +370,7 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
         attributesMap = (HashMap<String, Object>) this.getDataModel().getFacesAttributes().get(face.getId());
         dg = (Degeneration) attributesMap.get(DataModel.DEGENERATION);
         am = (AnalysisModel) attributesMap.get(DataModel.ANALYSIS_MODEL);
-        discretePointValue.setDg(dg);
+        discretePointValue.addDegeneration(dg);
         discretePointValue.setBaseAnalysisModel(am);
         //Adding the point value to the discrete values set
         discreteValuesSet.addPointValue(discretePointValue);
@@ -402,9 +402,9 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
         attributesMap = (HashMap<String, Object>) this.getDataModel().getFacesAttributes().get(face.getId());
         dg = (Degeneration) attributesMap.get(DataModel.DEGENERATION);
         am = (AnalysisModel) attributesMap.get(DataModel.ANALYSIS_MODEL);
-        cm = (ConstitutiveModel) attributesMap.get(DataModel.CONSTITUTIVE_MODEL);
+        //cm = (ConstitutiveModel) attributesMap.get(DataModel.CONSTITUTIVE_MODEL);
         discreteLineValue.getIntCell().addDegeneration(dg);
-        discreteLineValue.getIntCell().setConstitutiveModel(cm);
+        //discreteLineValue.getIntCell().setConstitutiveModel(cm);
         discreteLineValue.setBaseAnalysisModel(am);
 
         //Adding the line value to the discrete values set

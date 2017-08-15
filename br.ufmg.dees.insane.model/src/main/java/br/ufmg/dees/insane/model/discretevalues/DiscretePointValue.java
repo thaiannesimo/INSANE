@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.discretevalues;
 
 import java.util.ArrayList;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.values.PointValue;
 
@@ -95,24 +96,46 @@ public class DiscretePointValue extends DiscreteDomainValue {
    * Set the degeneration associated to this domain point value.
    * @param dg the degeneration to set
    */
-  public void setDg(Degeneration dg) {
+  private void setDg(Degeneration dg) {
     this.dg = dg;
+  }
+  
+  /**
+   * Add a degeneration to the list.
+   * @param dg the degeneration to be added
+   */
+  public void addDegeneration(Degeneration dg) {
+    if (dg instanceof PrescribedDegeneration) {
+      try {
+        this.setDg((Degeneration) ((PrescribedDegeneration) dg).clone());
+      } catch (CloneNotSupportedException exception) {
+        // TODO Auto-generated catch block
+        exception.printStackTrace();
+      }
+    }
   }
 
   @Override
   public ArrayList<Degeneration> getIntegrationPoints() {
     ArrayList<Degeneration> dgs = new ArrayList<>();
     dgs.add(this.dg);
-    return dgs;
+    return dgs; 
   }
 
   @Override
   public void init() {
+
     /*
-     * Init the degeneration. The degeneration should be created and its 
-     * properties filled during the creation of this domain point value.
+     * DiscreteDomainValues and Degeneration: inside these classes the method init of the 
+     * Degeneration is called; maybe this isn't necessary, since the degeneration is used 
+     * just for its coordinates and not for its constitutive model.
+     * //TODO
      */
-    this.dg.init();
+    //The method init() of the degeneration is not called
+    //this.dg.init();
+    
+    this.dg.getRepresentation().setCartesianCoords(this.pointValue.getCoord());
+    
   }
 
   @Override

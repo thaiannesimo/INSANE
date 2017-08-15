@@ -104,12 +104,13 @@ public class DiscreteLineValue extends DiscreteFieldValue {
     //Init the integration cell and the degenerations
     this.getIntCell().createDegenerations(this.getIntegrationOrder());
     this.getIntCell().initDegenerations(this.getIntegrationOrder());
-    ListIterator<Degeneration> degenerations = this.getIntCell().getDegenerations().listIterator();
-    Degeneration degeneration;
-    while (degenerations.hasNext()) {
-      degeneration = degenerations.next();
-      degeneration.init();
-    }
+    //Removing call to init method of Degeneration? //TODO
+//    ListIterator<Degeneration> degenerations = this.getIntCell().getDegenerations().listIterator();
+//    Degeneration degeneration;
+//    while (degenerations.hasNext()) {
+//      degeneration = degenerations.next();
+//      degeneration.init();
+//    }
 
   }
 
