@@ -70,7 +70,7 @@ import javax.swing.border.TitledBorder;
  * @author Samuel Penna, Flavio Fonseca, Roque Pitangueira
  * @since 2005, last modified May 2008
  */
-public class DataModelInterface extends JFrame {
+public class MeshfreeSolverInterface extends JFrame {
 
   private static final long serialVersionUID = 1L;
 
@@ -95,7 +95,7 @@ public class DataModelInterface extends JFrame {
   private DiscreteModelPersistenceAsXml discreteModelPersistence;
   private boolean isPathSet = false;
   private Thread t2 = new Thread();
-  private final DataModelInterface solverInterface;
+  private final MeshfreeSolverInterface solverInterface;
   private final ResourceBundle bundle;
   private SetPathLoadingSolverFilesCommand setPath;
 
@@ -104,7 +104,7 @@ public class DataModelInterface extends JFrame {
    * 
    * @param parent the parent interface
    */
-  public DataModelInterface(Interface parent) {
+  public MeshfreeSolverInterface(Interface parent) {
     this.parent = parent;
     this.solverInterface = this;
     bundle = ResourceBundle.getBundle("UiRichSolution", parent.getCurrentLocale());
@@ -524,7 +524,7 @@ public class DataModelInterface extends JFrame {
    * @param consoleTextArea the consoleTextArea to set
    */
   public static void setConsoleTextArea(JTextArea consoleTextArea) {
-    DataModelInterface.consoleTextArea = consoleTextArea;
+    MeshfreeSolverInterface.consoleTextArea = consoleTextArea;
   }
 
 }

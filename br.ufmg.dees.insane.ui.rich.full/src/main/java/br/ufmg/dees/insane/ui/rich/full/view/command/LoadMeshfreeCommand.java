@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.ui.rich.full.view.command;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.full.view.DataModelInterface;
+import br.ufmg.dees.insane.ui.rich.full.view.MeshfreeSolverInterface;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
 
 /**
@@ -35,19 +35,19 @@ import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
  * @since july 2017
  *
  */
-public class LoadDataModelCommand extends LoadSolverCommand {
+public class LoadMeshfreeCommand extends LoadSolverCommand {
 
   /**
    * Default constructor.
    * @param frame
    */
-  public LoadDataModelCommand(InsaneInterface frame) {
+  public LoadMeshfreeCommand(InsaneInterface frame) {
     super(frame);
   }
 
   @Override
   public void execute() {
-    DataModelInterface dlg = new DataModelInterface(this.getParent());
+    MeshfreeSolverInterface dlg = new MeshfreeSolverInterface(this.getParent());
     dlg.setVisible(true);
     dlg.setLocationRelativeTo(this.getParent());
   }
