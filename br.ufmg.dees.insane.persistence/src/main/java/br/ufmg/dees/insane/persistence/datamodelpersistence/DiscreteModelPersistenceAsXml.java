@@ -174,7 +174,25 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   public DiscreteModelPersistenceAsXml() {
   }
 
+  /**
+   * Fills the insane meshfree model from the informed file.
+   * @param path the path to the file defining the discrete model
+   */
   public void fillInsaneFromFile(String path) {
+    
+    System.out.println("----------------------------------------------------");
+    System.out.println("Filling the discrete model from the input file");
+    System.out.println("----------------------------------------------------");
+    final long startTimeTot = System.currentTimeMillis();
+    
+    try {
+      
+      OMElement root = readXmlFile(path);
+      String ns = root.getNamespace().getNamespaceURI();
+      
+    } catch (Exception e) {
+      // TODO: handle exception
+    }
     
   }
   
@@ -743,8 +761,12 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     fsym.setDecimalSeparator('.');
     fmt.setDecimalFormatSymbols(fsym);
 
+    //Axiom factory
+    OMFactory fac = Persistence.getFac();
+    
     //Initialization of the child for the discrete model
-    this.elmDiscreteModel = Persistence.getFac().createOMElement("DiscreteModel", "http://www.dees.ufmg.br", null);
+    this.elmDiscreteModel = fac.createOMElement("DiscreteModel", "http://www.dees.ufmg.br", null);
+    elmDiscreteModel.addAttribute("model", this.discreteModel.getClass().getSimpleName(), null);
     Persistence.getRoot().addChild(elmDiscreteModel);
 
     //Fill the <DiscreteModelParameters>
