@@ -86,7 +86,7 @@ public class LoadEquivalentNodalValuePointValueTest {
     
     PrescribedDegeneration dg = new PrescribedDegeneration();
     dg.setRepresentation(rep);
-    domainValue.setDg(dg);
+    domainValue.addDegeneration(dg);
 
     //Setting the point value
     PointValue pt = new PointValue();
