@@ -100,6 +100,7 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawPoten
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawSouza;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteAreaValue;
@@ -190,8 +191,36 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       OMElement root = readXmlFile(path);
       String ns = root.getNamespace().getNamespaceURI();
       
+      //Fill the solution 
+      this.fillSolutionFromFile(root, ns);
+      
+      //Fill the geometric model. Later the geometric model must be associated to a discrete model
+      this.fillGeometricModelFromFile(root, ns);
+      
+      //Fill the discrete model
+      this.fillDiscreteModelFromFile(root, ns);
+      
     } catch (Exception e) {
       // TODO: handle exception
+    }
+  }
+  
+  /**
+   * Fill the discrete model.
+   * @param omElement a child of the xml input file
+   * @param ns the namespace
+   */
+  public void fillDiscreteModelFromFile(OMElement omElement, String ns) {
+    
+    //Read the element <DiscreteModel>
+    OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(null, "DiscreteModel"));
+    if (!(elmDiscreteModel == null)) {
+      //Read the model type
+      String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(null, "model"));
+      
+      //Instanciate the model
+      this.discreteModel = (MeshfreeModel) Model.createInstance(discreteModelType);
+      
     }
     
   }
@@ -203,6 +232,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
    * @param ns the namespace
    */
   @SuppressWarnings("unchecked")
+  
   public ArrayList<DiscreteValues> fillLoadingsFromFile(OMElement omElement, String ns) {
 
     //Initialization of a values object to fill the loadings list
@@ -736,7 +766,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     this.fillFileFromSolution();
 
     //Fill the <GeometricModel>
-    this.setHeds(this.discreteModel.getDomainTopology());
+    this.setGeometricModel(this.discreteModel.getDomainTopology());
     this.fillFileFromGeometricModel();
 
     //Fill the <DiscreteModel>

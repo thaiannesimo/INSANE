@@ -36,6 +36,8 @@ import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.NsPimMeshfreeModel;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
@@ -946,6 +948,23 @@ public abstract class Model extends Observable {
    */
   public double getPenaltyParameter() {
     return penaltyParameter;
+  }
+  
+  /**
+   * Return an instance of the class Model.
+   * @param st a string defining the model
+   * @return an instance of the class model
+   */
+  public static Model createInstance(String st) {
+    
+    if (st.equals(MeshfreeModel.class.getSimpleName())) {
+      return new MeshfreeModel();
+    } 
+    if (st.equals(NsPimMeshfreeModel.class.getSimpleName())) {
+      return new NsPimMeshfreeModel();
+    }
+    
+    return null;
   }
 
 }

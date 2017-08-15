@@ -480,7 +480,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 
     //Fill the geometric model
     this.fillGeometricModelFromFile(physicalModelElement, ns);
-    this.dataModel.getPhysicalModel().setDomainTopology(this.getHeds());
+    this.dataModel.getPhysicalModel().setDomainTopology(this.getGeometricModel());
 
     //Fill the attributes
     OMElement attributesElement = physicalModelElement.getFirstChildWithName(new QName(ns, Persistence.ATTRIBUTES));
