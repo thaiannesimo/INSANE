@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.model.discretevalues;
 import java.util.ArrayList;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.PointIntegrationCell;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.values.PointValue;
 
@@ -46,15 +47,11 @@ public class DiscretePointValue extends DiscreteDomainValue {
   private PointValue pointValue;
   
   /**
-   * The degeneration associated to this domain point value.
-   */
-  private Degeneration dg;
-  
-  /**
    * Default empty constructor.
    */
   public DiscretePointValue() {
     super();
+    this.setIntCell(new PointIntegrationCell());
   }
 
   /**
@@ -84,44 +81,6 @@ public class DiscretePointValue extends DiscreteDomainValue {
     this.pointValue = pointvalue;
   }
 
-  /**
-   * Returns the degeneration associated to this domain point value.
-   * @return the degeneration associated to this domain point value
-   */
-  public Degeneration getDg() {
-    return dg;
-  }
-
-  /**
-   * Set the degeneration associated to this domain point value.
-   * @param dg the degeneration to set
-   */
-  private void setDg(Degeneration dg) {
-    this.dg = dg;
-  }
-  
-  /**
-   * Add a degeneration to the list.
-   * @param dg the degeneration to be added
-   */
-  public void addDegeneration(Degeneration dg) {
-    if (dg instanceof PrescribedDegeneration) {
-      try {
-        this.setDg((Degeneration) ((PrescribedDegeneration) dg).clone());
-      } catch (CloneNotSupportedException exception) {
-        // TODO Auto-generated catch block
-        exception.printStackTrace();
-      }
-    }
-  }
-
-  @Override
-  public ArrayList<Degeneration> getIntegrationPoints() {
-    ArrayList<Degeneration> dgs = new ArrayList<>();
-    dgs.add(this.dg);
-    return dgs; 
-  }
-
   @Override
   public void init() {
 
@@ -134,7 +93,9 @@ public class DiscretePointValue extends DiscreteDomainValue {
     //The method init() of the degeneration is not called
     //this.dg.init();
     
-    this.dg.getRepresentation().setCartesianCoords(this.pointValue.getCoord());
+    int[] intOrd = {1, 0, 0};
+    this.getIntCell().initDegenerations(intOrd);
+    this.getIntCell().getDegenerations().get(0).getRepresentation().setCartesianCoords(this.pointValue.getCoord());
     
   }
 

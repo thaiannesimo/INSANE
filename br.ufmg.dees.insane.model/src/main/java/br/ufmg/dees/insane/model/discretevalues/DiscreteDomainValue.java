@@ -30,6 +30,7 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
@@ -50,20 +51,10 @@ public abstract class DiscreteDomainValue {
    */
   private String nature;
   
-//  /**
-//   * A list of point values defining this domain value.
-//   */
-//  private ArrayList<PointValue> value = new ArrayList<>();
-//  
-//  /**
-//   * The integration cell associated to this field domain value.
-//   */
-//  private IntegrationCell intCell;
-//  
-//  /**
-//   * The integration order used to integrate this field domain value.
-//   */
-//  private int[] integrationOrder; 
+  /**
+   * The integration cell associated to this field domain value.
+   */
+  private IntegrationCell intCell;
   
   /**
    * The base analysis model of this domain value.
@@ -212,62 +203,21 @@ public abstract class DiscreteDomainValue {
     this.nature = nature;
   }
   
-//  /**
-//   * Return the list of point values defining this domain value.
-//   * @return the list of point values
-//   */
-//  public ArrayList<PointValue> getValue() {
-//    return value;
-//  }
-//
-//  /**
-//   * Set the list of point values defining this domain value.
-//   * @param value the list of point values to set
-//   */
-//  public void setValue(ArrayList<PointValue> value) {
-//    this.value = value;
-//  }
-//  
-//  /**
-//   * Add a point value to the list of point values defining 
-//   * this domain value.
-//   * @param value the point value to be added to the list
-//   */
-//  public void addValue(PointValue value) {
-//    this.value.add(value);
-//  }
-//
-//  /**
-//   * Returns the integration cell of this domain field variable.
-//   * @return the integration cell of this domain field variable
-//   */
-//  public IntegrationCell getIntCell() {
-//    return intCell;
-//  }
-//
-//  /**
-//   * Set the integration cell of this domain field variable.
-//   * @param intCell the integration cell to set
-//   */
-//  public void setIntCell(IntegrationCell intCell) {
-//    this.intCell = intCell;
-//  }
-//
-//  /**
-//   * Returns the integration order of this field domain value.
-//   * @return the integration order 
-//   */
-//  public int[] getIntegrationOrder() {
-//    return integrationOrder;
-//  }
-//
-//  /**
-//   * Set the integration order of this field domain value.
-//   * @param integrationOrder the integration order to set
-//   */
-//  public void setIntegrationOrder(int[] integrationOrder) {
-//    this.integrationOrder = integrationOrder;
-//  }
+  /**
+   * Returns the integration cell of this domain field variable.
+   * @return the integration cell of this domain field variable
+   */
+  public IntegrationCell getIntCell() {
+    return intCell;
+  }
+
+  /**
+   * Set the integration cell of this domain field variable.
+   * @param intCell the integration cell to set
+   */
+  public void setIntCell(IntegrationCell intCell) {
+    this.intCell = intCell;
+  }
 
   /**
    * Returns the base analysis model of this domain value.
@@ -289,7 +239,9 @@ public abstract class DiscreteDomainValue {
    * Returns the integration points associated to this domain value.
    * @return the integration points associated to this domain value
    */
-  public abstract ArrayList<Degeneration> getIntegrationPoints();
+  public ArrayList<Degeneration> getIntegrationPoints() {
+    return this.getIntCell().getDegenerations();
+  }
   
   /**
    * Init this domain value.

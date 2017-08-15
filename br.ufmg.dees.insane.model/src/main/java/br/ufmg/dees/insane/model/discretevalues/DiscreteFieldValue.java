@@ -67,11 +67,6 @@ public abstract class DiscreteFieldValue extends DiscreteDomainValue {
   private ArrayList<PointValue> value = new ArrayList<>();
   
   /**
-   * The integration cell associated to this field domain value.
-   */
-  private IntegrationCell intCell;
-  
-  /**
    * The integration order used to integrate this field domain value.
    */
   private int[] integrationOrder; 
@@ -102,22 +97,6 @@ public abstract class DiscreteFieldValue extends DiscreteDomainValue {
   }
 
   /**
-   * Returns the integration cell of this domain field variable.
-   * @return the integration cell of this domain field variable
-   */
-  public IntegrationCell getIntCell() {
-    return intCell;
-  }
-
-  /**
-   * Set the integration cell of this domain field variable.
-   * @param intCell the integration cell to set
-   */
-  public void setIntCell(IntegrationCell intCell) {
-    this.intCell = intCell;
-  }
-
-  /**
    * Returns the integration order of this field domain value.
    * @return the integration order 
    */
@@ -131,11 +110,6 @@ public abstract class DiscreteFieldValue extends DiscreteDomainValue {
    */
   public void setIntegrationOrder(int[] integrationOrder) {
     this.integrationOrder = integrationOrder;
-  }
-  
-  @Override
-  public ArrayList<Degeneration> getIntegrationPoints() {
-    return this.getIntCell().getDegenerations();
   }
   
   @Override

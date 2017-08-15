@@ -86,7 +86,8 @@ public class LoadEquivalentNodalValuePointValueTest {
     
     PrescribedDegeneration dg = new PrescribedDegeneration();
     dg.setRepresentation(rep);
-    domainValue.addDegeneration(dg);
+    domainValue.getIntCell().addDegeneration(dg);
+    //domainValue.addDegeneration(dg);
 
     //Setting the point value
     PointValue pt = new PointValue();
@@ -108,7 +109,7 @@ public class LoadEquivalentNodalValuePointValueTest {
      * Setting the support domain
      */
     SupportDomain sd = new SupportDomain();
-    sd.setDegeneration(domainValue.getDg());
+    sd.setDegeneration(domainValue.getIntegrationPoints().get(0));
     sd.setAnalysisModel(domainValue.getBaseAnalysisModel());
     
     //Setting the nodes
