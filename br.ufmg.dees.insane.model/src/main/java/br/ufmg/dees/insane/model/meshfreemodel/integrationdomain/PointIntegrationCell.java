@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 
 /**
  * A class representing a point integration cell. This is to be 
- * used mainly in association with the class DomainPointValue.
+ * used mainly in association with the class DiscretePointValue.
  * @author Lapo Gori
  * @since june 2017
  *
