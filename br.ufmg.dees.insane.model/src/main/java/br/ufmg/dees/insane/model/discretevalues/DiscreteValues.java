@@ -256,7 +256,8 @@ public class DiscreteValues implements Serializable {
     
     ListIterator<DiscreteDomainValue> values = this.getDomainValues();
     while (values.hasNext()) {
-      values.next().init();
+      DiscreteDomainValue value = values.next();
+      value.init();
     }
     
   }

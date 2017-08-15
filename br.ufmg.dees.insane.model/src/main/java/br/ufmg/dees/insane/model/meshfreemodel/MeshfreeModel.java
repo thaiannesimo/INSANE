@@ -543,7 +543,8 @@ public class MeshfreeModel extends Model {
   public void initMeshfreeLoadings() {
     ListIterator<DiscreteValues> values = this.meshfreeLoadings.listIterator();
     while (values.hasNext()) {
-      values.next().init();
+      DiscreteValues value = values.next();
+      value.init();
     }
   }
   
