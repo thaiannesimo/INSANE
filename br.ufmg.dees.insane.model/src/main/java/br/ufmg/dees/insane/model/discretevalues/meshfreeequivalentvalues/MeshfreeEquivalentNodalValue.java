@@ -121,6 +121,10 @@ public abstract class MeshfreeEquivalentNodalValue {
       return new FieldLoadEquivalentNodalValue();
     }
     
+    if (st.equals(DiscreteDomainValue.POINT_DUAL_VARIABLE)) {
+      return new PointLoadEquivalentNodalValue();
+    }
+    
     return null;
     
   }
