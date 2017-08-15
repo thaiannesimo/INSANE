@@ -61,6 +61,7 @@ public class DiscretePointValue extends DiscreteDomainValue {
   public DiscretePointValue(PointValue pointValue) {
     super();
     this.pointValue = pointValue;
+    this.setIntCell(new PointIntegrationCell());
   }
 
 
