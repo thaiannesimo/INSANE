@@ -268,7 +268,7 @@ public class DataModelPersistenceAsXml extends Persistence {
       //Method and domain
       String modelType = discreteModelParametersElement.getAttributeValue(new QName(null, "model")).trim();
       String domain = discreteModelParametersElement.getAttributeValue(new QName(null, "domain")).trim();
-      this.dataModel.addDiscreteModelParameters(DataModel.METHOD, modelType);
+      this.dataModel.addDiscreteModelParameters(DataModel.MODEL, modelType);
       this.dataModel.addDiscreteModelParameters(DataModel.DOMAIN, domain);
       
       //Initialization of the model generator

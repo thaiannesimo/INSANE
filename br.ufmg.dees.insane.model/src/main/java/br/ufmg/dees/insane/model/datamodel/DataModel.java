@@ -73,7 +73,7 @@ public class DataModel {
    */
   private HashMap<String, Object> facesAttributes;
   
-  public static final String METHOD = "Method";
+  public static final String MODEL = "Model";
   public static final String DOMAIN = "Domain";
   public static final String SHAPE_FUNCTIONS_LIST = "ShapeFunctionsList";
   public static final String SHAPE_FUNCTION = "ShapeFunction";

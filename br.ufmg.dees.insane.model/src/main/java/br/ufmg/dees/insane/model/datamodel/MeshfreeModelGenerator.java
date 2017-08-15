@@ -78,15 +78,15 @@ public abstract class MeshfreeModelGenerator {
     
     System.out.println("----------------------------------------------------");
     System.out.println("Generation of the discrete model by the meshfree data manager");
-    System.out.println("Method: " + this.dataModel.getDiscreteModelParameters().get(DataModel.METHOD));
+    System.out.println("Method: " + this.dataModel.getDiscreteModelParameters().get(DataModel.MODEL));
     System.out.println("Domain: " + this.dataModel.getDiscreteModelParameters().get(DataModel.DOMAIN));
     System.out.println("Global analysis model: " + ((AnalysisModel) this.dataModel.getDiscreteModelParameters().get(DataModel.GLOBAL_ANALYSIS_MODEL)).getClass().getSimpleName());
     System.out.println("----------------------------------------------------");
     final long startTimeTot = System.currentTimeMillis();
     
     //The discrete model
-    String method = (String) this.dataModel.getDiscreteModelParameters().get(DataModel.METHOD);
-    if (method.equals("NS-PIM")) {
+    String method = (String) this.dataModel.getDiscreteModelParameters().get(DataModel.MODEL);
+    if (method.equals(NsPimMeshfreeModel.class.getSimpleName())) {
       this.discreteModel = new NsPimMeshfreeModel();
     } else {
       throw new Exception("Invalid Meshfree Model");
