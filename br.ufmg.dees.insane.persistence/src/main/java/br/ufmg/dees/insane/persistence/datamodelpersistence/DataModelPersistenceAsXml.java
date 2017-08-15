@@ -145,9 +145,10 @@ import br.ufmg.dees.insane.model.datamodel.physicalmodel.PhysicalModel;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.model.meshfreemodel.NsPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
-import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.Pim2dStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistributionStrategy;
@@ -265,13 +266,13 @@ public class DataModelPersistenceAsXml extends Persistence {
     if (!(discreteModelParametersElement == null)) {
 
       //Method and domain
-      String method = discreteModelParametersElement.getAttributeValue(new QName(null, "method")).trim();
+      String modelType = discreteModelParametersElement.getAttributeValue(new QName(null, "model")).trim();
       String domain = discreteModelParametersElement.getAttributeValue(new QName(null, "domain")).trim();
-      this.dataModel.addDiscreteModelParameters(DataModel.METHOD, method);
+      this.dataModel.addDiscreteModelParameters(DataModel.METHOD, modelType);
       this.dataModel.addDiscreteModelParameters(DataModel.DOMAIN, domain);
       
       //Initialization of the model generator
-      if (method.equals("PIM")) {
+      if (modelType.equals(NsPimMeshfreeModel.class.getSimpleName())) {
         this.dataManager = new PimModelGenerator();
       } else {
         throw new Exception("Invalid ProblemGenerator");
@@ -305,7 +306,7 @@ public class DataModelPersistenceAsXml extends Persistence {
 
         //Reading the nodal distribution strategy
         OMElement nodesStrategyElement = discretizationStrategyElement.getFirstChildWithName(new QName(ns, Persistence.NODAL_DISTRIBUTION_STRATEGY));
-        if (nodesStrategyElement.getAttributeValue(new QName(null, "type")).trim().equals("random")) {
+        if (nodesStrategyElement.getAttributeValue(new QName(null, "type")).trim().equals(RandomDistribution.class.getSimpleName())) {
           nodesStrategy = new RandomDistribution();
           ((RandomDistribution) nodesStrategy).setSubdivisionSize(Double.parseDouble(nodesStrategyElement.getAttributeValue(new QName(null, "size")).trim()));
         } else {
@@ -315,8 +316,9 @@ public class DataModelPersistenceAsXml extends Persistence {
 
         //Reading the integration domains strategy
         OMElement intDomStrategyElement = discretizationStrategyElement.getFirstChildWithName(new QName(ns, Persistence.INTEGRATION_DOMAINS_STRATEGY));
-        if (intDomStrategyElement.getAttributeValue(new QName(null, "type")).trim().equals("Pim2D")) {
-          intDomStrategy = new Pim2dStrategy();
+        String intDomStrategyType = intDomStrategyElement.getAttributeValue(new QName(null, "type")).trim();
+        if (intDomStrategyType.equals(NsPim2dStrategy.class.getSimpleName())) {
+          intDomStrategy = new NsPim2dStrategy();
           //The integration order
           int[] intOrder = {0, 0, 0};
           if (!(intDomStrategyElement.getAttributeValue(new QName(null, "intOrd")) == null)) {

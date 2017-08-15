@@ -37,20 +37,20 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
-import br.ufmg.dees.insane.model.meshfreemodel.PimMeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.NsPimMeshfreeModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ListIterator;
 
 /**
  * A class representing the strategy for integration domains 
- * generation in a two-dimensional PIM model.
+ * generation in a two-dimensional NS-PIM/NS-RPIM model.
  * 
  * @author Lapo Gori
  * @since march 2017
  *
  */
-public class Pim2dStrategy extends IntegrationDomainStrategy {
+public class NsPim2dStrategy extends IntegrationDomainStrategy {
   
   /**
    * The integration order for the triangular background integration cells.
@@ -294,7 +294,7 @@ public class Pim2dStrategy extends IntegrationDomainStrategy {
       intDom.setIntegrationOrder(this.backgroundCellsIntegrationOrder);
       
       //Adding the domain to the list in the model
-      ((PimMeshfreeModel) this.getModel()).getBackgroundIntegrationDomains().add(intDom);
+      ((NsPimMeshfreeModel) this.getModel()).getBackgroundIntegrationDomains().add(intDom);
         
     } //End of the cycle over the faces
   }

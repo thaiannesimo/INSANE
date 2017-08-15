@@ -31,22 +31,20 @@ import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteValues;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
-import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
- * A class representing a PIM meshfree model.
+ * A class representing a NS-PIM/NS-RPIM meshfree model.
  * 
  * @author Lapo Gori
  * @since march 2017
  *
  */
-public class PimMeshfreeModel extends MeshfreeModel {
+public class NsPimMeshfreeModel extends MeshfreeModel {
 
   /**
    * The list of background integration domains used in a PIM 
@@ -58,7 +56,7 @@ public class PimMeshfreeModel extends MeshfreeModel {
   /**
    * Construct a PIM meshfree model.
    */
-  public PimMeshfreeModel() {
+  public NsPimMeshfreeModel() {
     super();
   }
 

@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstMod
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
-import br.ufmg.dees.insane.model.meshfreemodel.PimMeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.NsPimMeshfreeModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -58,7 +58,7 @@ public class TestPim2DStrategy {
 
   private HalfEdgeDataStructure heds;
   
-  private PimMeshfreeModel model;
+  private NsPimMeshfreeModel model;
   
   private IntegrationDomainStrategy intDomStrategy;
   
@@ -125,10 +125,10 @@ public class TestPim2DStrategy {
     heds.setSolidsList(solidList);
     
     //Creating a model
-    this.model = new PimMeshfreeModel();
+    this.model = new NsPimMeshfreeModel();
     
     //Creating the integration domain strategy
-    this.intDomStrategy = new Pim2dStrategy();
+    this.intDomStrategy = new NsPim2dStrategy();
     intDomStrategy.setModel(this.model);
     
     //Setting the integration order
