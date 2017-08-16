@@ -2965,25 +2965,25 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 			this.elmDiscreteModelParameters.addChild(elmAttributesMap);
 			
 			//Creating element <VertexAttributes>
-			OMElement elmVertexAttributesList = fac.createOMElement("VertexAttributes", "http://www.dees.ufmg.br", null);
-			elmAttributesMap.addChild(elmVertexAttributesList);
-			//Creating elements <Vertex>
-			ListIterator<Vertex> vertices = this.discreteModel.getDomainTopology().getVerticesList().listIterator();
-			while (vertices.hasNext()) {
-				//This <Vertex>
-				vertex = vertices.next();
-				
-				OMElement elmVertex = fac.createOMElement("Vertex", "http://www.dees.ufmg.br", null);
-				elmVertex.addAttribute("label", vertex.getId(), null);
-				elmVertexAttributesList.addChild(elmVertex);
-				
-				//Adding the node associated to this vertex
-				if (vertex.getValues().containsKey(MeshfreeModel.NODE)) {
-					OMElement elmNode = fac.createOMElement("Node", "http://www.dees.ufmg.br", null);
-					elmNode.addChild(fac.createOMText(((Node) vertex.getValues().get(MeshfreeModel.NODE)).getLabel()));
-					elmVertex.addChild(elmNode);
-				}
-			} //End vertices loop
+//			OMElement elmVertexAttributesList = fac.createOMElement("VertexAttributes", "http://www.dees.ufmg.br", null);
+//			elmAttributesMap.addChild(elmVertexAttributesList);
+//			//Creating elements <Vertex>
+//			ListIterator<Vertex> vertices = this.discreteModel.getDomainTopology().getVerticesList().listIterator();
+//			while (vertices.hasNext()) {
+//				//This <Vertex>
+//				vertex = vertices.next();
+//				
+//				OMElement elmVertex = fac.createOMElement("Vertex", "http://www.dees.ufmg.br", null);
+//				elmVertex.addAttribute("label", vertex.getId(), null);
+//				elmVertexAttributesList.addChild(elmVertex);
+//				
+//				//Adding the node associated to this vertex
+//				if (vertex.getValues().containsKey(MeshfreeModel.NODE)) {
+//					OMElement elmNode = fac.createOMElement("Node", "http://www.dees.ufmg.br", null);
+//					elmNode.addChild(fac.createOMText(((Node) vertex.getValues().get(MeshfreeModel.NODE)).getLabel()));
+//					elmVertex.addChild(elmNode);
+//				}
+//			} //End vertices loop
 
 			// Creating element <FaceAttributes>
 			OMElement elmFaceAttributes = Persistence.getFac().createOMElement("FaceAttributes", "http://www.dees.ufmg.br", null);
@@ -3066,6 +3066,13 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 				elmCoord.addChild(fac.createOMText(" "));
 				elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(node.getPoint().getZ()))));
 				elmNode.addChild(elmCoord);
+				
+				//Creating the element <Vertex>
+				if (node instanceof MeshfreeNode) {
+				    OMElement elmVertex = fac.createOMElement("Vertex", "http://www.dees.ufmg.br", null);
+				    elmVertex.addChild(fac.createOMText(((MeshfreeNode) node).getVertex().getId()));
+				    elmNode.addChild(elmVertex);
+				}
 
 				// Creating element "NodeValues"
 				OMElement elmNodeValues = fac.createOMElement("NodeValues", "http://www.dees.ufmg.br", null);
