@@ -106,7 +106,7 @@ public class IntegrationDomain implements Serializable {
    * Constructs an empty integration domain.
    */
   public IntegrationDomain() {
- 
+	  this.values = new HashMap<>();
   }
   
   /**
@@ -116,6 +116,7 @@ public class IntegrationDomain implements Serializable {
    */
   public IntegrationDomain(String id) {
     this.label = id;
+    this.values = new HashMap<>();
   }
   
   /**
