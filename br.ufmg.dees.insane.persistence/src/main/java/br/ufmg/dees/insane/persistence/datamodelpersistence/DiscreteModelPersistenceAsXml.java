@@ -3595,7 +3595,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 							}
 							elmCellValues.addChild(elmOutwardNormal);
 						}
-					}
+					} //End of <CellValues>
+					
+					//Set the <Face>
+					if (intCell.getDegenerations().get(0).getMeshFreeValues().containsKey(Degeneration.FACE_ID)) {
+						OMElement elmFace = fac.createOMElement("Face", "http://www.dees.ufmg.br", null);
+						elmIntCell.addChild(elmFace);
+						elmFace.addChild(fac.createOMText((String) intCell.getDegenerations().get(0).getMeshFreeValues().get(Degeneration.FACE_ID)));
+					} //End of the <Face>
 
 				} //End loop over integration cells
 			} //End loop over integration domains   
