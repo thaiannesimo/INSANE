@@ -698,6 +698,29 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 									} //End of <ConstitutiveModel>
 									
 									//The <Degeneration>
+									xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "Degeneration"));
+									if (!(xmlElement == null)) {
+										text = xmlElement.getLocalName().trim();
+										intCell.addDegeneration(this.discreteModel.getDegeneration(text));
+									} //End of the <Degeneration>
+									
+									//The <Face>
+									xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "Face"));
+									if (!(xmlElement == null)) {
+										text = xmlElement.getLocalName().trim();
+										intCell.getDegenerations().get(0).getMeshFreeValues().put(Degeneration.FACE_ID, text);
+									} //End of the <Face>
+									
+									//The <Incidence>
+									xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "Incidence"));
+									if (!(xmlElement == null)) {
+										//Iterator over the points of the incidence
+										Iterator<OMElement> incidenceIterator = xmlElement.getChildElements();
+										while (incidenceIterator.hasNext()) {
+											//TODO
+										}
+										
+									} //End of the <Incidence>
 									
     								
     							} //End of <IntegrationCell>
