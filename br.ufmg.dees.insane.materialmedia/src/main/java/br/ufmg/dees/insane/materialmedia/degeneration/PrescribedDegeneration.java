@@ -336,7 +336,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
     pdg.iz = this.iz;
     pdg.material = this.material;
     pdg.thickness = this.thickness;
-    pdg.setMeshFreeValues(this.getMeshFreeValues());
+    pdg.setMeshFreeValues((HashMap<String, Object>) this.getMeshFreeValues().clone());
     return pdg;
   }
 
