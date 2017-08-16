@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.persistence.datamodelpersistence;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -2931,23 +2932,44 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 			// All the objects which will be serializes are referenced here
 			OMFactory fac = Persistence.getFac();
 			Face face;
+			Vertex vertex;
 
 			//Creating the <AttributesMap>
 			OMElement elmAttributesMap = fac.createOMElement("AttributesMap", "http://www.dees.ufmg.br", null);
 			this.elmDiscreteModelParameters.addChild(elmAttributesMap);
+			
+			//Creating element <VertexAttributes>
+			OMElement elmVertexAttributesList = fac.createOMElement("VertexAttributes", "http://www.dees.ufmg.br", null);
+			elmAttributesMap.addChild(elmVertexAttributesList);
+			//Creating elements <Vertex>
+			ListIterator<Vertex> vertices = this.discreteModel.getDomainTopology().getVerticesList().listIterator();
+			while (vertices.hasNext()) {
+				//This <Vertex>
+				vertex = vertices.next();
+				
+				OMElement elmVertex = fac.createOMElement("Vertex", "http://www.dees.ufmg.br", null);
+				elmVertex.addAttribute("label", vertex.getId(), null);
+				elmVertexAttributesList.addChild(elmVertex);
+				
+				//Adding the node associated to this vertex
+				if (vertex.getValues().containsKey(MeshfreeModel.NODE)) {
+					OMElement elmNode = fac.createOMElement("Node", "http://www.dees.ufmg.br", null);
+					elmNode.addChild(fac.createOMText(((Node) vertex.getValues().get(MeshfreeModel.NODE)).getLabel()));
+					elmVertex.addChild(elmNode);
+				}
+			} //End vertices loop
 
-			// Creating element <FacesAttributes>
-			OMElement elmFacesAttributes = Persistence.getFac().createOMElement("FacesAttributes", "http://www.dees.ufmg.br", null);
-			elmAttributesMap.addChild(elmFacesAttributes);
-
-			//Creating elements "Face"
+			// Creating element <FaceAttributes>
+			OMElement elmFaceAttributes = Persistence.getFac().createOMElement("FaceAttributes", "http://www.dees.ufmg.br", null);
+			elmAttributesMap.addChild(elmFaceAttributes);
+			//Creating elements <Face>
 			ListIterator<Face> faces = this.discreteModel.getDomainTopology().getFacesList().listIterator();
 			while (faces.hasNext()) {
 				face = faces.next();
 
 				OMElement elmFace = fac.createOMElement("Face", "http://www.dees.ufmg.br", null);
 				elmFace.addAttribute("label", face.getId(), null);
-				elmFacesAttributes.addChild(elmFace);
+				elmFaceAttributes.addChild(elmFace);
 
 				//Analysis Model
 				OMElement elmAnMod = fac.createOMElement("AnalysisModel", "http://www.dees.ufmg.br", null);
