@@ -356,14 +356,40 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 		String am;
 		String cm;
 		Face face;
+		Vertex vertex;
+		Node node;
 
 
 		//Read the <AttributesMap>
 		OMElement elmAttributesMap = omElement.getFirstChildWithName(new QName(ns, "AttributesMap"));
 		if (!(elmAttributesMap == null)) {
 
+			//Read the <VertexAttributes>
+			OMElement elmVertexAttributes = omElement.getFirstChildWithName(new QName(ns, "VertexAttributes"));
+			if (!(elmVertexAttributes == null)) {
+				
+				//Iteration over the <Vertex>
+				Iterator<OMElement> verticesIterator = elmVertexAttributes.getChildElements();
+				while (verticesIterator.hasNext()) {
+					
+					//This <Vertex>
+					OMElement elmVertex = verticesIterator.next();
+					if (!(elmVertex == null)) {
+						
+						//The label of the vertex
+						label = elmVertex.getAttributeValue(new QName(null, "label"));
+						vertex = this.discreteModel.getDomainTopology().getVertex(label);
+						
+						//The node associated to the vertex
+						
+					}
+					
+				}
+				
+			}
+			
 			//Read the <FacesAttributes>
-			OMElement elmFacesAttributes = omElement.getFirstChildWithName(new QName(ns, "FacesAttributes"));
+			OMElement elmFacesAttributes = omElement.getFirstChildWithName(new QName(ns, "FaceAttributes"));
 			if (!(elmFacesAttributes == null)) {
 
 				//Iterations over the <Face>
