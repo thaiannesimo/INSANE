@@ -47,6 +47,12 @@ public class MeshfreeNode extends Node {
   private StringPointValues dofLabels;
   
   /**
+   * The vertex associated to this node.
+   * Should be kept this information?
+   */
+  private Vertex vertex;
+  
+  /**
    * Construct a meshfree node.
    */
   public MeshfreeNode() {
@@ -89,12 +95,6 @@ public class MeshfreeNode extends Node {
   public void setDofLabels(StringPointValues dofLabels) {
     this.dofLabels = dofLabels;
   }
-
-  /**
-   * The vertex associated to this node.
-   * Should be kept this information?
-   */
-  private Vertex vertex;
 
   /**
    * Returns the vertex associated to this node.

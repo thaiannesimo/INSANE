@@ -275,7 +275,8 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
       vertex = vertices.next();
 
       //The instance of Node to be filled
-      node = new MeshfreeNode(vertex.getCoords());
+      node = new MeshfreeNode(vertex);
+      //node = new MeshfreeNode(vertex.getCoords());
 
       //The label of the node, copied by the label of the vertex
       node.setLabel(vertex.getId());
