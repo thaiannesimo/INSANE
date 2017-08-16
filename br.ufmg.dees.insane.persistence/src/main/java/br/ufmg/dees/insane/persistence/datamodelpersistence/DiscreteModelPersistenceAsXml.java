@@ -232,7 +232,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 		OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
 		if (!(elmDiscreteModel == null)) {
 			//Read the model type
-			String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(ns, "model"));
+			String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(ns, "model")).trim();
 
 			//Model instance
 			this.discreteModel = (MeshfreeModel) Model.createInstance(discreteModelType);
@@ -280,7 +280,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 			if (!(elmShapeFunction == null)) {
 
 				//The shape type
-				text = elmShapeFunction.getAttributeValue(new QName(null, "type"));
+				text = elmShapeFunction.getAttributeValue(new QName(null, "type")).trim();
 				//Creating a shape function 
 				MeshfreeShape mfreeShape = MeshfreeShape.createInstance(text);
 
@@ -298,7 +298,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 			//Read the <SupportNodesSelection>
 			OMElement elmSuppNodes = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "SupportNodesSelection"));
 			if (!(elmSuppNodes == null)) {
-				text = elmSuppNodes.getAttributeValue(new QName(null, "type"));
+				text = elmSuppNodes.getAttributeValue(new QName(null, "type")).trim();
 				//Instance of the selection strategy
 				SupportNodesStrategy supportNodesStrategy = SupportNodesStrategy.createInstance(text);
 
@@ -363,30 +363,6 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 		//Read the <AttributesMap>
 		OMElement elmAttributesMap = omElement.getFirstChildWithName(new QName(ns, "AttributesMap"));
 		if (!(elmAttributesMap == null)) {
-
-			//Read the <VertexAttributes>
-			OMElement elmVertexAttributes = omElement.getFirstChildWithName(new QName(ns, "VertexAttributes"));
-			if (!(elmVertexAttributes == null)) {
-				
-				//Iteration over the <Vertex>
-				Iterator<OMElement> verticesIterator = elmVertexAttributes.getChildElements();
-				while (verticesIterator.hasNext()) {
-					
-					//This <Vertex>
-					OMElement elmVertex = verticesIterator.next();
-					if (!(elmVertex == null)) {
-						
-						//The label of the vertex
-						label = elmVertex.getAttributeValue(new QName(null, "label"));
-						vertex = this.discreteModel.getDomainTopology().getVertex(label);
-						
-						//The node associated to the vertex
-						
-					}
-					
-				}
-				
-			}
 			
 			//Read the <FacesAttributes>
 			OMElement elmFacesAttributes = omElement.getFirstChildWithName(new QName(ns, "FaceAttributes"));
@@ -401,7 +377,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 					if (!(elmFace == null)) {
 
 						//The label of the face
-						label = elmFace.getAttributeValue(new QName(null, "label"));
+						label = elmFace.getAttributeValue(new QName(null, "label")).trim();
 						face = this.discreteModel.getDomainTopology().getFace(label);
 
 						//The analysis model
@@ -432,6 +408,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 		//Auxiliary variables
 		MeshfreeNode node;
 		String label;
+		OMElement xmlElement;
+		String text;
+		IPoint3d coord;
 
 		try {
 
@@ -442,12 +421,172 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 				//Iterator over the elements <Node>
 				Iterator<OMElement> nodesIterator = elmNodesList.getChildElements();
 				while (nodesIterator.hasNext()) {
+					
 					//This <Node>
 					OMElement elmNode = nodesIterator.next();
 					//Initialization of the node
 					node = new MeshfreeNode();
-				}
+					
+					//The label
+					label = elmNode.getAttributeValue(new QName(null, "label")).trim();
+					node.setLabel(label);
+					
+					//The <Coord>
+					xmlElement = elmNode.getFirstChildWithName(new QName(ns, "Coord"));
+					if (!(xmlElement == null)) {
+						text = xmlElement.getText().trim();
+			            coord = new IPoint3d();
+			            StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+			            coord.setX(Double.parseDouble(stk.nextToken()));
+			            coord.setY(Double.parseDouble(stk.nextToken()));
+			            if (stk.hasMoreTokens()) {
+			                coord.setZ(Double.parseDouble(stk.nextToken()));
+			            }
+			            node.setPoint(coord);
+					} //End of <Coord>
+					
+					//The <Vertex>
+					xmlElement = elmNode.getFirstChildWithName(new QName(ns, "Vertex"));
+					if (!(xmlElement == null)) {
+						text = xmlElement.getText().trim();
+						Vertex vertex = this.discreteModel.getDomainTopology().getVertex(text);
+						//Set the vertex into the node
+						((MeshfreeNode) node).setVertex(vertex);
+						//Set the node into the vertex
+						vertex.setValue(MeshfreeModel.NODE, node);
+					}
+					
+					//The <NodeValues>
+					OMElement nodeValuesElement = elmNode.getFirstChildWithName(new QName(ns, "NodeValues"));
+					if (!(nodeValuesElement == null)) {
+						// Read "<Angle ...>"
+		                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Angle"));
+		                if (!(xmlElement == null)) {
+		                  text = xmlElement.getText().trim();
+		                  node.setAngle(Double.parseDouble(text));
+		                } // end of Read "<Angle ...>"
 
+		                // Read "<DOFLabels ...>"
+		                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "DOFLabels"));
+		                if (!(xmlElement == null)) {
+		                  text = xmlElement.getText().trim();
+		                  StringPointValues spv = new StringPointValues();
+		                  StringTokenizer stk = new StringTokenizer(text, " ");
+		                  int cont = stk.countTokens();
+		                  for (int i = 0; i < cont; i++) {
+		                    String s = stk.nextToken();
+		                    spv.addPointValue(s);
+		                  }
+		                  node.setNodeValues(Node.DOF_LABELS, spv);
+		                } // end of Read "<DOFLabels ...>"
+
+		                // Read "<Restraints ...>"
+		                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Restraints"));
+		                if (!(xmlElement == null)) {
+		                  text = xmlElement.getText().trim();
+		                  BooleanPointValues bpv = new BooleanPointValues();
+		                  StringTokenizer stk = new StringTokenizer(text, " ");
+		                  int cont = stk.countTokens();
+		                  for (int i = 0; i < cont; i++) {
+		                    if (stk.nextToken().toLowerCase().equals("true")) {
+		                      bpv.addPointValue(true);
+		                    } else {
+		                      bpv.addPointValue(false);
+		                    }
+		                  }
+		                  node.setNodeValues(Node.RESTRAINTS, bpv);
+		                } // end of Read "<Restraints ...>"
+
+		                // Read "<MasterDOFs ...>"
+		                /*
+		                 * String for the assignment of master-slave relation between degrees of freedom. The number of input
+		                 * values is the same of the restraints. A false value means that no master-slave relation exists for
+		                 * the considered DOF. Otherwise, the name of the master node related to this one must be informed. Ex:
+		                 * <MasterDOFs>false 3</MasterDOFs> indicates that the first dof has no master-slave relation, while the
+		                 * second dof is related to the same of the node "3". Works only for linear and omogeneous relations,
+		                 * with no multiple slave relations.
+		                 */
+		                // TODO eventually generalize the approach
+		                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "MasterDOFs"));
+		                if (!(xmlElement == null)) {
+		                  text = xmlElement.getText().trim();
+		                  StringPointValues spv = new StringPointValues();
+		                  StringTokenizer stk = new StringTokenizer(text, " ");
+		                  int cont = stk.countTokens();
+		                  String tokenValue;
+		                  for (int i = 0; i < cont; i++) {
+		                    tokenValue = stk.nextToken();
+		                    spv.addPointValue(tokenValue);
+		                  }
+		                  node.setNodeValues(Node.MASTER_SLAVE_DOF, spv);
+		                } // end of Read "<MasterDOFs ...>"
+
+		                // Read "<Stiffness ...>"
+		                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, this.discreteModel.getProblemDriver().getCoefficientCLabel()));
+		                if (!(xmlElement == null)) {
+		                  text = xmlElement.getText().trim();
+		                  DoublePointValues dpv = new DoublePointValues();
+		                  StringTokenizer stk = new StringTokenizer(text, " ");
+		                  int cont = stk.countTokens();
+		                  for (int i = 0; i < cont; i++) {
+		                    dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+		                  }
+		                  node.setNodeValues(Node.COEFFICIENTS_C, dpv);
+		                } // end of Read "<Stiffness ...>"
+
+		                // Read "<Mass ...>"
+		                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, this.discreteModel.getProblemDriver().getCoefficientALabel()));
+		                if (!(xmlElement == null)) {
+		                  text = xmlElement.getText().trim();
+		                  DoublePointValues dpv = new DoublePointValues();
+		                  StringTokenizer stk = new StringTokenizer(text, " ");
+		                  int cont = stk.countTokens();
+		                  for (int i = 0; i < cont; i++) {
+		                    dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+		                  }
+		                  node.setNodeValues(Node.COEFFICIENTS_A, dpv);
+		                } // end of Read "<Mass ...>"
+
+		                // Read "<Damping ...>"
+		                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, this.discreteModel.getProblemDriver().getCoefficientBLabel()));
+		                if (!(xmlElement == null)) {
+		                  text = xmlElement.getText().trim();
+		                  DoublePointValues dpv = new DoublePointValues();
+		                  StringTokenizer stk = new StringTokenizer(text, " ");
+		                  int cont = stk.countTokens();
+		                  for (int i = 0; i < cont; i++) {
+		                    dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+		                  }
+		                  node.setNodeValues(Node.COEFFICIENTS_B, dpv);
+		                } // end of Read "<Damping ...>"
+
+		                // Read "<PreDisplacements ...>"
+		                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pre" + this.discreteModel.getProblemDriver().getStateVariableLabel()));
+		                if (!(xmlElement == null)) {
+		                  text = xmlElement.getText().trim();
+		                  DoublePointValues dpv = new DoublePointValues();
+		                  StringTokenizer stk = new StringTokenizer(text, " ");
+		                  int cont = stk.countTokens();
+		                  for (int i = 0; i < cont; i++) {
+		                    dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+		                  }
+		                  node.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
+		                } // end of Read "<PreDisplacements ...>"
+
+		                // Read "<PreVelocities ...>"
+		                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pre" + this.discreteModel.getProblemDriver().getDerivedStateVariableLabel()));
+		                if (!(xmlElement == null)) {
+		                  text = xmlElement.getText().trim();
+		                  DoublePointValues dpv = new DoublePointValues();
+		                  StringTokenizer stk = new StringTokenizer(text, " ");
+		                  int cont = stk.countTokens();
+		                  for (int i = 0; i < cont; i++) {
+		                    dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+		                  }
+		                  node.setNodeValues(Node.PRE_DERIVED_STATE_VARIABLE, dpv);
+		                } // end of Read "<PreVelocities ...>"
+					} //End of <NodeValues>					
+				} //End of loop over nodes
 			}
 
 		} catch (Exception e) {
