@@ -110,11 +110,16 @@ import br.ufmg.dees.insane.model.discretevalues.DiscretePointValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteValues;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteVolumeValue;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
+import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
+import br.ufmg.dees.insane.model.mfreemodel.basis.BasisFunction;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
@@ -136,6 +141,7 @@ import javax.xml.namespace.QName;
 import org.apache.axiom.om.OMAbstractFactory;
 import org.apache.axiom.om.OMElement;
 import org.apache.axiom.om.OMFactory;
+import org.apache.axiom.om.impl.llom.factory.OMLinkedListImplFactory;
 
 /**
  * A class for the persistence of a discrete model.
@@ -163,7 +169,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
    * The child for discrete model.
    */
   private OMElement elmDiscreteModel;
-  
+
   /**
    * The child for the discrete model parameters.
    */
@@ -180,51 +186,213 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
    * @param path the path to the file defining the discrete model
    */
   public void fillInsaneFromFile(String path) {
-    
+
     System.out.println("----------------------------------------------------");
-    System.out.println("Filling the discrete model from the input file");
+    System.out.println("Load the discrete model from the input file");
     System.out.println("----------------------------------------------------");
     final long startTimeTot = System.currentTimeMillis();
-    
+
     try {
-      
+
       OMElement root = readXmlFile(path);
       String ns = root.getNamespace().getNamespaceURI();
-      
+
       //Fill the solution 
       this.fillSolutionFromFile(root, ns);
-      
+
       //Fill the geometric model. Later the geometric model must be associated to a discrete model
       this.fillGeometricModelFromFile(root, ns);
-      
+
       //Fill the discrete model
       this.fillDiscreteModelFromFile(root, ns);
-      
+
+      long endTimeTot = System.currentTimeMillis();
+      System.out.println("----------------------------------------------------");
+      System.out.println("Discrete model loaded");
+      System.out.println("Total time:");
+      System.out.println(endTimeTot - startTimeTot + " ms");
+      System.out.println("----------------------------------------------------");
+
     } catch (Exception e) {
       // TODO: handle exception
     }
   }
-  
+
   /**
    * Fill the discrete model.
    * @param omElement a child of the xml input file
    * @param ns the namespace
+   * @throws Exception exception
    */
-  public void fillDiscreteModelFromFile(OMElement omElement, String ns) {
-    
+  public void fillDiscreteModelFromFile(OMElement omElement, String ns) throws Exception {
+
     //Read the element <DiscreteModel>
-    OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(null, "DiscreteModel"));
+    OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
     if (!(elmDiscreteModel == null)) {
       //Read the model type
-      String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(null, "model"));
-      
-      //Instanciate the model
+      String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(ns, "model"));
+
+      //Model instance
       this.discreteModel = (MeshfreeModel) Model.createInstance(discreteModelType);
-      
+
+      //Setting the geometric model into the discrete model
+      this.discreteModel.setDomainTopology(this.getGeometricModel());
+
+      //Fill the discrete model parameters
+      this.fillDiscreteModelParametersFromFile(elmDiscreteModel, ns);
+
+      //Fill the nodes list
+
+      //Fill the integration domains list
+
+      //Fill the restraints list 
+
+      //Fill the loadings list
+
+      //Fill the scalar functions
+
+      //Fill the loading combinations
+
     }
-    
+
   }
-  
+
+  /**
+   * Fill the discrete model parameters.
+   * @param omElement the child of the XML input file containing the discrete model parameters
+   * @param ns the namespace
+   * @throws Exception exception
+   */
+  public void fillDiscreteModelParametersFromFile(OMElement omElement, String ns) throws Exception {
+
+    //Auxiliary text 
+    String text;
+
+    //Read the <DiscreteModelParameters>
+    OMElement elmDiscreteModelParameters = omElement.getFirstChildWithName(new QName(ns, "DiscreteModelParameters"));
+    if (!(elmDiscreteModelParameters == null)) {
+
+      //Read the <ShapeFunction>
+      OMElement elmShapeFunction = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ShapeFunction"));
+      if (!(elmShapeFunction == null)) {
+
+        //The shape type
+        text = elmShapeFunction.getAttributeValue(new QName(null, "type"));
+        //Creating a shape function 
+        MeshfreeShape mfreeShape = MeshfreeShape.createInstance(text);
+
+        //The <BasisFunctions>
+        text = elmShapeFunction.getFirstChildWithName(new QName(ns, "BasisFunctions")).getText().trim();
+        BasisFunctions bfs = BasisFunctions.createInstance(text);
+        //Adding the basis functions to the shape function
+        mfreeShape.setBasisFunction(bfs);
+
+        //Adding the shape function to the discrete model
+        this.discreteModel.setShape(mfreeShape);
+
+      } //End of <ShapeFunction>
+
+      //Read the <SupportNodesSelection>
+      OMElement elmSuppNodes = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "SupportNodesSelection"));
+      if (!(elmSuppNodes == null)) {
+        text = elmSuppNodes.getAttributeValue(new QName(null, "type"));
+        //Instance of the selection strategy
+        SupportNodesStrategy supportNodesStrategy = SupportNodesStrategy.createInstance(text);
+
+        //Adding the selection strategy to the discrete model
+        this.discreteModel.setSupportNodesStrategy(supportNodesStrategy);
+      } //End <SupportNodesSelection>
+
+      //Read the <ProblemDriver>
+      if (!(elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ProblemDriver")) == null)) {
+        text = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ProblemDriver")).getText().trim();
+        ProblemDriver pbd = ProblemDriver.createInstance(text);
+
+        //Adding the problem driver to the discrete model
+        this.discreteModel.setProblemDriver(pbd);
+
+      } //End of <ProblemDriver>
+
+      //Read the <GlobalAnalysisModel>
+      if (!(elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "GlobalAnalysisModel")) == null)) {
+        text = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "GlobalAnalysisModel")).getText().trim();
+        AnalysisModel am = AnalysisModel.createInstance(text);
+
+        //Adding the analysis model to the discrete model
+        this.discreteModel.setGlobalAnalysisModel(am);
+
+      } //End the <GlobalAnalysisModel>
+
+      //Read the <MaterialList>
+      this.fillMaterialsFromFile(elmDiscreteModelParameters, ns);
+      //Adding the materials list to the discrete model
+      this.discreteModel.addMaterials(this.getMaterials());
+
+      //Read the <DegenerationList>
+      this.fillDegenerationsFromFile(elmDiscreteModelParameters, ns);
+      //Adding the degeneration list to the discrete model
+      this.discreteModel.addDegenerations(this.getDegenerations());
+
+      //Read the <AttributesMap>
+      this.fillAttributesFromFile(elmDiscreteModelParameters, ns);
+
+    } //End of <DiscreteModelParameters>
+
+  }
+
+  /**
+   * Fill the geometric model with attributes defined on its components.
+   * @param omElement the child of the XML input file defining the attributes on the geometry
+   * @param ns the namespace
+   */
+  @SuppressWarnings("unchecked")
+  public void fillAttributesFromFile(OMElement omElement, String ns) {
+
+    //Auxialiary variables
+    String label;
+    String am;
+    String cm;
+    Face face;
+
+
+    //Read the <AttributesMap>
+    OMElement elmAttributesMap = omElement.getFirstChildWithName(new QName(ns, "AttributesMap"));
+    if (!(elmAttributesMap == null)) {
+
+      //Read the <FacesAttributes>
+      OMElement elmFacesAttributes = omElement.getFirstChildWithName(new QName(ns, "FacesAttributes"));
+      if (!(elmFacesAttributes == null)) {
+
+        //Iterations over the <Face>
+        Iterator<OMElement> facesIterator = elmFacesAttributes.getChildElements();
+        while (facesIterator.hasNext()) {
+
+          //This <Face>
+          OMElement elmFace = facesIterator.next();
+          if (!(elmFace == null)) {
+
+            //The label of the face
+            label = elmFace.getAttributeValue(new QName(null, "label"));
+            face = this.discreteModel.getDomainTopology().getFace(label);
+
+            //The analysis model
+            am = elmFace.getFirstChildWithName(new QName(ns, "AnalysisModel")).getText().trim();
+            face.setValue(DataModel.ANALYSIS_MODEL, AnalysisModel.createInstance(am));
+
+            //The constitutive model
+            cm = elmFace.getFirstChildWithName(new QName(ns, "ConstitutiveModel")).getText().trim();
+            face.setValue(DataModel.CONSTITUTIVE_MODEL, ConstitutiveModel.createInstance(cm, am));  
+
+          } //End of <Face>
+
+
+        } //End iterator over <Face>
+
+      } //End of <FacesAttributes>
+    } //End of <AttributesMap>
+  }
+
+
   /**
    * Return an ArrayList of Values objects representing a set of loadings, as defined in the 
    * input file.
@@ -232,7 +400,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
    * @param ns the namespace
    */
   @SuppressWarnings("unchecked")
-  
+
   public ArrayList<DiscreteValues> fillLoadingsFromFile(OMElement omElement, String ns) {
 
     //Initialization of a values object to fill the loadings list
@@ -793,7 +961,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
     //Axiom factory
     OMFactory fac = Persistence.getFac();
-    
+
     //Initialization of the child for the discrete model
     this.elmDiscreteModel = fac.createOMElement("DiscreteModel", "http://www.dees.ufmg.br", null);
     elmDiscreteModel.addAttribute("model", this.discreteModel.getClass().getSimpleName(), null);
@@ -813,25 +981,25 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
     //Fill the <DegenerationList>
     this.fillFileFromDegenerations();
-    
+
     //Fill the <FacesAttributes>
-    this.fillFileFromFacesAttributes();
+    this.fillFileFromAttributesOnGeometry();
 
     //Fill the <NodesList>
     this.fillFileFromNodesInputData();
 
     //Fill the <IntegrationDomainsList>
     this.fillFileFromIntegrationDomainsInputData();
-    
+
     //Fill the <RestraintList>
     this.fillFileFromRestraints();
-    
+
     //Fill the <LoadingList>
     this.fillFileFromLoadings();
-    
+
     //Fill the <ScalarFunctions>
     this.fillFileFromScalarFunctions();
-    
+
     //Fill the <LoadCombinations>
     this.fillFileFromLoadCombinations();
 
@@ -895,7 +1063,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     try {
       //The axiom factory
       OMFactory fac = Persistence.getFac();
-      
+
       // Creating element <GlobalAnalysisModel>
       OMElement elmGlobalAnalysisModel = fac.createOMElement("GlobalAnalysisModel", "http://www.dees.ufmg.br", null);
       elmGlobalAnalysisModel.addChild(fac.createOMText(String.valueOf(this.discreteModel.getGlobalAnalysisModel().getClass().getSimpleName())));
@@ -915,7 +1083,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       DecimalFormatSymbols fsym = new DecimalFormatSymbols();
       fsym.setDecimalSeparator('.');
       fmt.setDecimalFormatSymbols(fsym);
-      
+
       //The axiom factory
       OMFactory fac = Persistence.getFac();
 
@@ -1906,14 +2074,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       System.out.println("Error fill file from Material!");
     }
   }
-  
+
   /**
    * @param elmTagILaw Tags for inelastic law.
    * @param material material
    * @param inelasticLaw inelastic law.
    */
   public void fillFileFromInelasticDamageLaw(OMElement elmTagILaw, Material material, InelasticLaw inelasticLaw) {
-    
+
     //The axiom factory
     OMFactory fac = Persistence.getFac();
 
@@ -2137,10 +2305,10 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
    * @param bondLaw damage law
    */
   public void fillFileFromBondLaw(OMElement elmTagBondLaw, BondLaw bondLaw) {
-    
+
     //The axiom factory
     OMFactory fac = Persistence.getFac();
-    
+
     OMElement elmBlv = fac.createOMElement("BondLawVariables", "http://www.dees.ufmg.br", null);
     if (bondLaw instanceof EligehausenBondLaw) {
       OMElement elmBondPar = fac.createOMElement("s1", "http://www.dees.ufmg.br", null);
@@ -2295,14 +2463,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
    * Fill the XML file using the data from the degenerations list.
    */
   public void fillFileFromDegenerations() {
-    
+
     try {
       // Creating format
       DecimalFormat fmt = new DecimalFormat();
       DecimalFormatSymbols fsym = new DecimalFormatSymbols();
       fsym.setDecimalSeparator('.');
       fmt.setDecimalFormatSymbols(fsym);
-      
+
       //Axiom factory
       OMFactory fac = Persistence.getFac();
 
@@ -2394,100 +2562,100 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             k++;
           }
         }
-//        if (dg instanceof CrossSection) {
-//
-//          HalfEdgeDataStructure dataStructure;
-//          if (crossSectionData != null) {
-//            dataStructure = crossSectionData.get(dg.getLabel());
-//          } else {
-//            dataStructure = null;
-//          }
-//
-//          // checks if the cross section was created with the editor
-//          if (dataStructure != null) {
-//
-//            OMElement elmDegenerationGeometry = fac.createOMElement("DegenerationGeometry", "http://www.dees.ufmg.br", null);
-//            elmDegeneration.addChild(elmDegenerationGeometry);
-//            elmDegenerationGeometry.addAttribute("label", "" + dg.getLabel(), null);
-//            // elmdegenerationsGeometryList.addChild(elmDegenerationGeometry);
-//
-//            // The point and its label
-//            IPoint3d p;
-//            String l;
-//
-//            OMElement elmVerticesList = fac.createOMElement("DGVerticesList", "http://www.dees.ufmg.br", null);
-//
-//            elmDegenerationGeometry.addChild(elmVerticesList);
-//
-//            // Creating DOM elements "IPoint3d"
-//            ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
-//            ArrayList<String> labelList = new ArrayList<String>();
-//
-//            for (int j = 0; j < dataStructure.getVerticesList().size(); j++) {
-//              pointList.add(dataStructure.getVerticesList().get(j).getCoords());
-//              labelList.add(dataStructure.getVerticesList().get(j).getId());
-//            }
-//
-//            // The vertices list
-//            ListIterator<IPoint3d> points = pointList.listIterator();
-//            ListIterator<String> labels = labelList.listIterator();
-//
-//            while (points.hasNext()) {
-//              p = points.next();
-//              l = labels.next();
-//              // Creating element "Degeneration"
-//              OMElement elmVertex = fac.createOMElement("DGVertex", "http://www.dees.ufmg.br", null);
-//              elmVertex.addAttribute("label", "" + l, null);
-//
-//              OMElement elmCoord = fac.createOMElement("Coord", "http://www.dees.ufmg.br", null);
-//              fmt.applyPattern("###0.000000000000");
-//              elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getX()))));
-//              elmCoord.addChild(fac.createOMText(" "));
-//              elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getY()))));
-//              elmCoord.addChild(fac.createOMText(" "));
-//              elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getZ()))));
-//              elmVertex.addChild(elmCoord);
-//
-//              elmVerticesList.addChild(elmVertex);
-//            }
-//
-//            // the face
-//            Face f;
-//            // The material points list
-//            ListIterator<Face> faces = dataStructure.getFacesList().listIterator();
-//            while (faces.hasNext()) {
-//              f = faces.next();
-//              // IPoint3d mp = (IPoint3d)f.getValue("point");
-//              OMElement elmMaterialPointGeometry = fac.createOMElement("MaterialPointGeometry", "http://www.dees.ufmg.br", null);
-//              elmMaterialPointGeometry.addAttribute("label", "" + f.getId(), null);
-//
-//              ArrayList<String> vLabel = new ArrayList<String>();
-//              // Composing the incidence list
-//              for (int j = 0; j < f.getLoopList().get(0).getHalfEdgeList().size(); j++) {
-//                String idS = f.getLoopList().get(0).getHalfEdgeList().get(j).getEdge().getVStart().getId();
-//                String idE = f.getLoopList().get(0).getHalfEdgeList().get(j).getEdge().getVEnd().getId();
-//                if (!vLabel.contains(idS)) {
-//                  vLabel.add(idS);
-//                }
-//                if (!vLabel.contains(idE)) {
-//                  vLabel.add(idE);
-//                }
-//              }
-//
-//              OMElement elmIncidence = fac.createOMElement("Incidence", "http://www.dees.ufmg.br", null);
-//              elmIncidence.addChild(fac.createOMText(vLabel.get(0)));
-//              elmIncidence.addChild(fac.createOMText(" "));
-//              elmIncidence.addChild(fac.createOMText(vLabel.get(1)));
-//              elmIncidence.addChild(fac.createOMText(" "));
-//              elmIncidence.addChild(fac.createOMText(vLabel.get(2)));
-//              elmIncidence.addChild(fac.createOMText(" "));
-//              elmIncidence.addChild(fac.createOMText(vLabel.get(3)));
-//
-//              elmMaterialPointGeometry.addChild(elmIncidence);
-//              elmDegenerationGeometry.addChild(elmMaterialPointGeometry);
-//            }
-//          }
-//        }
+        //        if (dg instanceof CrossSection) {
+        //
+        //          HalfEdgeDataStructure dataStructure;
+        //          if (crossSectionData != null) {
+        //            dataStructure = crossSectionData.get(dg.getLabel());
+        //          } else {
+        //            dataStructure = null;
+        //          }
+        //
+        //          // checks if the cross section was created with the editor
+        //          if (dataStructure != null) {
+        //
+        //            OMElement elmDegenerationGeometry = fac.createOMElement("DegenerationGeometry", "http://www.dees.ufmg.br", null);
+        //            elmDegeneration.addChild(elmDegenerationGeometry);
+        //            elmDegenerationGeometry.addAttribute("label", "" + dg.getLabel(), null);
+        //            // elmdegenerationsGeometryList.addChild(elmDegenerationGeometry);
+        //
+        //            // The point and its label
+        //            IPoint3d p;
+        //            String l;
+        //
+        //            OMElement elmVerticesList = fac.createOMElement("DGVerticesList", "http://www.dees.ufmg.br", null);
+        //
+        //            elmDegenerationGeometry.addChild(elmVerticesList);
+        //
+        //            // Creating DOM elements "IPoint3d"
+        //            ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
+        //            ArrayList<String> labelList = new ArrayList<String>();
+        //
+        //            for (int j = 0; j < dataStructure.getVerticesList().size(); j++) {
+        //              pointList.add(dataStructure.getVerticesList().get(j).getCoords());
+        //              labelList.add(dataStructure.getVerticesList().get(j).getId());
+        //            }
+        //
+        //            // The vertices list
+        //            ListIterator<IPoint3d> points = pointList.listIterator();
+        //            ListIterator<String> labels = labelList.listIterator();
+        //
+        //            while (points.hasNext()) {
+        //              p = points.next();
+        //              l = labels.next();
+        //              // Creating element "Degeneration"
+        //              OMElement elmVertex = fac.createOMElement("DGVertex", "http://www.dees.ufmg.br", null);
+        //              elmVertex.addAttribute("label", "" + l, null);
+        //
+        //              OMElement elmCoord = fac.createOMElement("Coord", "http://www.dees.ufmg.br", null);
+        //              fmt.applyPattern("###0.000000000000");
+        //              elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getX()))));
+        //              elmCoord.addChild(fac.createOMText(" "));
+        //              elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getY()))));
+        //              elmCoord.addChild(fac.createOMText(" "));
+        //              elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getZ()))));
+        //              elmVertex.addChild(elmCoord);
+        //
+        //              elmVerticesList.addChild(elmVertex);
+        //            }
+        //
+        //            // the face
+        //            Face f;
+        //            // The material points list
+        //            ListIterator<Face> faces = dataStructure.getFacesList().listIterator();
+        //            while (faces.hasNext()) {
+        //              f = faces.next();
+        //              // IPoint3d mp = (IPoint3d)f.getValue("point");
+        //              OMElement elmMaterialPointGeometry = fac.createOMElement("MaterialPointGeometry", "http://www.dees.ufmg.br", null);
+        //              elmMaterialPointGeometry.addAttribute("label", "" + f.getId(), null);
+        //
+        //              ArrayList<String> vLabel = new ArrayList<String>();
+        //              // Composing the incidence list
+        //              for (int j = 0; j < f.getLoopList().get(0).getHalfEdgeList().size(); j++) {
+        //                String idS = f.getLoopList().get(0).getHalfEdgeList().get(j).getEdge().getVStart().getId();
+        //                String idE = f.getLoopList().get(0).getHalfEdgeList().get(j).getEdge().getVEnd().getId();
+        //                if (!vLabel.contains(idS)) {
+        //                  vLabel.add(idS);
+        //                }
+        //                if (!vLabel.contains(idE)) {
+        //                  vLabel.add(idE);
+        //                }
+        //              }
+        //
+        //              OMElement elmIncidence = fac.createOMElement("Incidence", "http://www.dees.ufmg.br", null);
+        //              elmIncidence.addChild(fac.createOMText(vLabel.get(0)));
+        //              elmIncidence.addChild(fac.createOMText(" "));
+        //              elmIncidence.addChild(fac.createOMText(vLabel.get(1)));
+        //              elmIncidence.addChild(fac.createOMText(" "));
+        //              elmIncidence.addChild(fac.createOMText(vLabel.get(2)));
+        //              elmIncidence.addChild(fac.createOMText(" "));
+        //              elmIncidence.addChild(fac.createOMText(vLabel.get(3)));
+        //
+        //              elmMaterialPointGeometry.addChild(elmIncidence);
+        //              elmDegenerationGeometry.addChild(elmMaterialPointGeometry);
+        //            }
+        //          }
+        //        }
 
         if (dg instanceof PrescribedDegeneration) {
           // Creating elements "Area"
@@ -2719,48 +2887,53 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   /**
    * Fill the XML file using the attributes of the faces of the topological structure.
    */
-  public void fillFileFromFacesAttributes() {
-	  
-	  try {
-	  
-	  // All the objects which will be serializes are referenced here
+  public void fillFileFromAttributesOnGeometry() {
+
+    try {
+
+      // All the objects which will be serializes are referenced here
       OMFactory fac = Persistence.getFac();
       Face face;
-      
-      // Creating element "FacesAttributes"
+
+      //Creating the <AttributesMap>
+      OMElement elmAttributesMap = fac.createOMElement("AttributesMap", "http://www.dees.ufmg.br", null);
+      this.elmDiscreteModelParameters.addChild(elmAttributesMap);
+
+      // Creating element <FacesAttributes>
       OMElement elmFacesAttributes = Persistence.getFac().createOMElement("FacesAttributes", "http://www.dees.ufmg.br", null);
-      this.elmDiscreteModelParameters.addChild(elmFacesAttributes);
-      
+      elmAttributesMap.addChild(elmFacesAttributes);
+
       //Creating elements "Face"
       ListIterator<Face> faces = this.discreteModel.getDomainTopology().getFacesList().listIterator();
       while (faces.hasNext()) {
-    	  face = faces.next();
-    	  
-    	  OMElement elmFace = fac.createOMElement("Face", "http://www.dees.ufmg.br", null);
-    	  elmFace.addAttribute("label", face.getId(), null);
-    	  elmFacesAttributes.addChild(elmFace);
-    	  
-    	  //Analysis Model
-    	  OMElement elmAnMod = fac.createOMElement("AnalysisModel", "http://www.dees.ufmg.br", null);
-    	  elmAnMod.addChild(fac.createOMText(((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL)).getClass().getSimpleName()));
-    	  elmFace.addChild(elmAnMod);
-    	  
-    	  //Constitutive model
-    	  OMElement elmConstMod = fac.createOMElement("ConstitutiveModel", "http://www.dees.ufmg.br", null);
-    	  elmConstMod.addChild(fac.createOMText(((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL)).getClass().getSimpleName()));
-    	  elmFace.addChild(elmConstMod);
-    	  
-    	  //Degeneration
-    	  OMElement elmDegeneration = fac.createOMElement("Degeneration", "http://www.dees.ufmg.br", null);
-    	  elmDegeneration.addChild(fac.createOMText(((Degeneration) face.getValue(DataModel.DEGENERATION)).getClass().getSimpleName()));
-    	  elmFace.addChild(elmDegeneration);  
+        face = faces.next();
+
+        OMElement elmFace = fac.createOMElement("Face", "http://www.dees.ufmg.br", null);
+        elmFace.addAttribute("label", face.getId(), null);
+        elmFacesAttributes.addChild(elmFace);
+
+        //Analysis Model
+        OMElement elmAnMod = fac.createOMElement("AnalysisModel", "http://www.dees.ufmg.br", null);
+        elmAnMod.addChild(fac.createOMText(((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL)).getClass().getSimpleName()));
+        elmFace.addChild(elmAnMod);
+
+        //Constitutive model
+        OMElement elmConstMod = fac.createOMElement("ConstitutiveModel", "http://www.dees.ufmg.br", null);
+        elmConstMod.addChild(fac.createOMText(((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL)).getClass().getSimpleName()));
+        elmFace.addChild(elmConstMod);
+
+        //Degeneration
+        OMElement elmDegeneration = fac.createOMElement("Degeneration", "http://www.dees.ufmg.br", null);
+        Degeneration dg = (Degeneration) face.getValue(DataModel.DEGENERATION);
+        elmDegeneration.addChild(fac.createOMText(dg.getOriginalLabel()));
+        elmFace.addChild(elmDegeneration);  
       } //End loop on faces
-      
-	  } catch (Exception e) {
-		// TODO: handle exception
-	}
+
+    } catch (Exception e) {
+      // TODO: handle exception
+    }
   }
-  
+
   /**
    * Fill the XML file using the data from the nodes list.
    */
@@ -3062,178 +3235,178 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
    * Fill the XML file using the loading data from the discrete model.
    */
   @SuppressWarnings("unused")
-public void fillFileFromLoadings() {
-	  
-	  try {
-		  // Creating format
-	      DecimalFormat fmt = new DecimalFormat();
-	      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
-	      fsym.setDecimalSeparator('.');
-	      fmt.setDecimalFormatSymbols(fsym);
+  public void fillFileFromLoadings() {
 
-	      // All the objects which will be serializes are referenced here
-	      OMFactory fac = Persistence.getFac();
+    try {
+      // Creating format
+      DecimalFormat fmt = new DecimalFormat();
+      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+      fsym.setDecimalSeparator('.');
+      fmt.setDecimalFormatSymbols(fsym);
 
-	      // ***NODES TREE***
+      // All the objects which will be serializes are referenced here
+      OMFactory fac = Persistence.getFac();
 
-	      // Creating element <LoadingList>
-	      OMElement elmLoadingsList = Persistence.getFac().createOMElement("LoadingList", "http://www.dees.ufmg.br", null);
-	      this.elmDiscreteModel.addChild(elmLoadingsList);
+      // ***NODES TREE***
 
-	      // Creating elements <Loading>
-	      ListIterator<DiscreteValues> loadings = this.discreteModel.getMeshfreeLoadings().listIterator();
-	      while (loadings.hasNext()) {
-	    	  
-	    	  //This set of loadings
-	    	  DiscreteValues loading = loadings.next();
-	    	  
-	    	  OMElement elmLoading = fac.createOMElement("Loading", "http://www.dees.ufmg.br", null);
-	    	  elmLoading.addAttribute("label", loading.getLabel(), null);
-	    	  elmLoadingsList.addChild(elmLoading);
-	    	  
-	    	  //Loop over the nodal values in this set
-	    	  Iterator<Entry<Node, PointValue>> nodalValues = loading.getNodalValues().entrySet().iterator();
-	    	  Node node;
-	    	  PointValues pv;
-	    	  while (nodalValues.hasNext()) {
-	    		  Entry<Node, PointValue> pair = (Entry<Node, PointValue>) nodalValues.next();
-	    		  
-	    		  //Creating the <NodeLoad> element
-	    		  OMElement elmNodalValue = fac.createOMElement("NodeLoad", "http://www.dees.ufmg.br", null);
-	    		  elmNodalValue.addAttribute("node", pair.getKey().getLabel(), null);
-	    		  elmLoading.addChild(elmNodalValue);
-	    		  
-	    		  //Adding the value
-	    		  OMElement elmValue = fac.createOMElement("Value", "http://www.dees.ufmg.br", null);
-	    	      fmt.applyPattern("###0.000000");
-	    	      for (int i = 0; i < pair.getValue().getValues().getSize(); i++) {
-	    	    	  elmValue.addChild(fac.createOMText(String.valueOf(pair.getValue().getValue(i))));
-	    	    	  elmValue.addChild(fac.createOMText(" "));
-	    	      }
-	    	      elmNodalValue.addChild(elmValue);
-	    	  } //End loop over the nodes
-	    	  
-	    	  //Loop over DiscreteDomainValue
-	    	  ListIterator<DiscreteDomainValue> domainValues = loading.getDomainValues();
-	    	  while (domainValues.hasNext()) {
-	    		  DiscreteDomainValue domainValue = domainValues.next();
-	    		  
-	    		  //Creating the <PointLoad> element
-	    		  if (domainValue instanceof DiscretePointValue) {
-	    			  OMElement elmPointValue = fac.createOMElement("PointLoad", "http://www.dees.ufmg.br", null);
-	    			  elmLoading.addChild(elmPointValue);
-	    			  
-	    			  //The point value
-	    			  PointValue value = ((DiscretePointValue) domainValue).getPointvalue();
-	    			  
-	    			  //Creating the point
-	    			  IPoint3d point = value.getCoord();
-	    			  OMElement elmPoint = fac.createOMElement("Point", "http://www.dees.ufmg.br", null);
-	    			  elmPointValue.addChild(elmPoint);
-	    			  fmt.applyPattern("###0.000000");
-	    			  elmPoint.addChild(fac.createOMText(String.valueOf(point.getX())));
-	    			  elmPoint.addChild(fac.createOMText(" "));
-	    			  elmPoint.addChild(fac.createOMText(String.valueOf(point.getY())));
-	    			  elmPoint.addChild(fac.createOMText(" "));
-	    			  elmPoint.addChild(fac.createOMText(String.valueOf(point.getZ())));
-	    			  
-	    			  //Creating the value
-	    			  OMElement elmValue = fac.createOMElement("Value", "http://www.dees.ufmg.br", null);
-	    			  elmPointValue.addChild(elmValue);
-	    			  fmt.applyPattern("###0.000000");
-	    			  for (int i = 0; i < value.getSize(); i++) {
-	    				  elmValue.addChild(fac.createOMText(String.valueOf(value.getValue(i))));
-	    				  elmValue.addChild(fac.createOMText(" "));
-	    			  }  
-	    		  } //End of <PointLoad>
-	    		  
-	    		  //Creating the <LineLoad> element
-	    		  if (domainValue instanceof DiscreteLineValue) {
-	    			  OMElement elmLineLoad = fac.createOMElement("LineLoad", "http://www.dees.ufmg.br", null);
-	    			  elmLoading.addChild(elmLineLoad);
-	    			  
-	    			  //The integration order
-	    			  int[] intOrder = ((DiscreteLineValue) domainValue).getIntegrationOrder();
-	    			  String intOrderString = "";
-	    			  for (int i = 0; i < intOrder.length; i++) {
-	    				  intOrderString = intOrderString + intOrder[i];
-	    				  intOrderString = intOrderString + " ";
-	    			  }
-	    			  elmLineLoad.addAttribute("intOrd", intOrderString, null);
-	    			  
-	    			  //Setting the <PointValue>
-	    			  ListIterator<PointValue> pointValues = ((DiscreteLineValue) domainValue).getValue().listIterator();
-	    			  while (pointValues.hasNext()) {
-	    				  PointValue pointValue = pointValues.next();
-	    				  
-	    				  //The <PointLoad>
-	    				  OMElement elmPointLoad = fac.createOMElement("PointLoad", "http://www.dees.ufmg.br", null);
-	    				  elmLineLoad.addChild(elmPointLoad);
-	    				  
-	    				  //The <Point>
-	    				  IPoint3d point = pointValue.getCoord();
-	    				  OMElement elmPoint = fac.createOMElement("Point", "http://www.dees.ufmg.br", null);
-	    				  elmPointLoad.addChild(elmPoint);
-	    				  fmt.applyPattern("###0.000000");
-		    			  elmPoint.addChild(fac.createOMText(String.valueOf(point.getX())));
-		    			  elmPoint.addChild(fac.createOMText(" "));
-		    			  elmPoint.addChild(fac.createOMText(String.valueOf(point.getY())));
-		    			  elmPoint.addChild(fac.createOMText(" "));
-		    			  elmPoint.addChild(fac.createOMText(String.valueOf(point.getZ())));
-		    			  
-		    			  //The <Value>
-		    			  OMElement elmValue = fac.createOMElement("Value", "http://www.dees.ufmg.br", null);
-		    			  elmPointLoad.addChild(elmValue);
-		    			  fmt.applyPattern("###0.000000");
-		    			  for (int i = 0; i < pointValue.getSize(); i++) {
-		    				  elmValue.addChild(fac.createOMText(String.valueOf(pointValue.getValue(i))));
-		    				  elmValue.addChild(fac.createOMText(" "));
-		    			  }  
-	    				  
-	    			  } //End of <PointValue>    			  
-	    		  } //End of <LineLoad>
-	    		  
-	    		  //Creating the <AreaLoad> element
-	    		  if (domainValue instanceof DiscreteAreaValue) {
-	    			  throw new UnsupportedOperationException("Discrete Area Values Unsupported");
-	    		  }
-	    		  
-	    		  //Creating the <VolumeLoad> element
-	    		  if (domainValue instanceof DiscreteVolumeValue) {
-	    			  throw new UnsupportedOperationException("Discrete Volume Values Unsupported");
-	    		  }
-	    		  
-	    	  } //End of the loop over the DiscreteDomainValues of a set
-	      } //End of the loop over the loadings
-	      
-	      
-	  } catch (Exception e) {
-		// TODO: handle exception
-	}
-	  
+      // Creating element <LoadingList>
+      OMElement elmLoadingsList = Persistence.getFac().createOMElement("LoadingList", "http://www.dees.ufmg.br", null);
+      this.elmDiscreteModel.addChild(elmLoadingsList);
+
+      // Creating elements <Loading>
+      ListIterator<DiscreteValues> loadings = this.discreteModel.getMeshfreeLoadings().listIterator();
+      while (loadings.hasNext()) {
+
+        //This set of loadings
+        DiscreteValues loading = loadings.next();
+
+        OMElement elmLoading = fac.createOMElement("Loading", "http://www.dees.ufmg.br", null);
+        elmLoading.addAttribute("label", loading.getLabel(), null);
+        elmLoadingsList.addChild(elmLoading);
+
+        //Loop over the nodal values in this set
+        Iterator<Entry<Node, PointValue>> nodalValues = loading.getNodalValues().entrySet().iterator();
+        Node node;
+        PointValues pv;
+        while (nodalValues.hasNext()) {
+          Entry<Node, PointValue> pair = (Entry<Node, PointValue>) nodalValues.next();
+
+          //Creating the <NodeLoad> element
+          OMElement elmNodalValue = fac.createOMElement("NodeLoad", "http://www.dees.ufmg.br", null);
+          elmNodalValue.addAttribute("node", pair.getKey().getLabel(), null);
+          elmLoading.addChild(elmNodalValue);
+
+          //Adding the value
+          OMElement elmValue = fac.createOMElement("Value", "http://www.dees.ufmg.br", null);
+          fmt.applyPattern("###0.000000");
+          for (int i = 0; i < pair.getValue().getValues().getSize(); i++) {
+            elmValue.addChild(fac.createOMText(String.valueOf(pair.getValue().getValue(i))));
+            elmValue.addChild(fac.createOMText(" "));
+          }
+          elmNodalValue.addChild(elmValue);
+        } //End loop over the nodes
+
+        //Loop over DiscreteDomainValue
+        ListIterator<DiscreteDomainValue> domainValues = loading.getDomainValues();
+        while (domainValues.hasNext()) {
+          DiscreteDomainValue domainValue = domainValues.next();
+
+          //Creating the <PointLoad> element
+          if (domainValue instanceof DiscretePointValue) {
+            OMElement elmPointValue = fac.createOMElement("PointLoad", "http://www.dees.ufmg.br", null);
+            elmLoading.addChild(elmPointValue);
+
+            //The point value
+            PointValue value = ((DiscretePointValue) domainValue).getPointvalue();
+
+            //Creating the point
+            IPoint3d point = value.getCoord();
+            OMElement elmPoint = fac.createOMElement("Point", "http://www.dees.ufmg.br", null);
+            elmPointValue.addChild(elmPoint);
+            fmt.applyPattern("###0.000000");
+            elmPoint.addChild(fac.createOMText(String.valueOf(point.getX())));
+            elmPoint.addChild(fac.createOMText(" "));
+            elmPoint.addChild(fac.createOMText(String.valueOf(point.getY())));
+            elmPoint.addChild(fac.createOMText(" "));
+            elmPoint.addChild(fac.createOMText(String.valueOf(point.getZ())));
+
+            //Creating the value
+            OMElement elmValue = fac.createOMElement("Value", "http://www.dees.ufmg.br", null);
+            elmPointValue.addChild(elmValue);
+            fmt.applyPattern("###0.000000");
+            for (int i = 0; i < value.getSize(); i++) {
+              elmValue.addChild(fac.createOMText(String.valueOf(value.getValue(i))));
+              elmValue.addChild(fac.createOMText(" "));
+            }  
+          } //End of <PointLoad>
+
+          //Creating the <LineLoad> element
+          if (domainValue instanceof DiscreteLineValue) {
+            OMElement elmLineLoad = fac.createOMElement("LineLoad", "http://www.dees.ufmg.br", null);
+            elmLoading.addChild(elmLineLoad);
+
+            //The integration order
+            int[] intOrder = ((DiscreteLineValue) domainValue).getIntegrationOrder();
+            String intOrderString = "";
+            for (int i = 0; i < intOrder.length; i++) {
+              intOrderString = intOrderString + intOrder[i];
+              intOrderString = intOrderString + " ";
+            }
+            elmLineLoad.addAttribute("intOrd", intOrderString, null);
+
+            //Setting the <PointValue>
+            ListIterator<PointValue> pointValues = ((DiscreteLineValue) domainValue).getValue().listIterator();
+            while (pointValues.hasNext()) {
+              PointValue pointValue = pointValues.next();
+
+              //The <PointLoad>
+              OMElement elmPointLoad = fac.createOMElement("PointLoad", "http://www.dees.ufmg.br", null);
+              elmLineLoad.addChild(elmPointLoad);
+
+              //The <Point>
+              IPoint3d point = pointValue.getCoord();
+              OMElement elmPoint = fac.createOMElement("Point", "http://www.dees.ufmg.br", null);
+              elmPointLoad.addChild(elmPoint);
+              fmt.applyPattern("###0.000000");
+              elmPoint.addChild(fac.createOMText(String.valueOf(point.getX())));
+              elmPoint.addChild(fac.createOMText(" "));
+              elmPoint.addChild(fac.createOMText(String.valueOf(point.getY())));
+              elmPoint.addChild(fac.createOMText(" "));
+              elmPoint.addChild(fac.createOMText(String.valueOf(point.getZ())));
+
+              //The <Value>
+              OMElement elmValue = fac.createOMElement("Value", "http://www.dees.ufmg.br", null);
+              elmPointLoad.addChild(elmValue);
+              fmt.applyPattern("###0.000000");
+              for (int i = 0; i < pointValue.getSize(); i++) {
+                elmValue.addChild(fac.createOMText(String.valueOf(pointValue.getValue(i))));
+                elmValue.addChild(fac.createOMText(" "));
+              }  
+
+            } //End of <PointValue>    			  
+          } //End of <LineLoad>
+
+          //Creating the <AreaLoad> element
+          if (domainValue instanceof DiscreteAreaValue) {
+            throw new UnsupportedOperationException("Discrete Area Values Unsupported");
+          }
+
+          //Creating the <VolumeLoad> element
+          if (domainValue instanceof DiscreteVolumeValue) {
+            throw new UnsupportedOperationException("Discrete Volume Values Unsupported");
+          }
+
+        } //End of the loop over the DiscreteDomainValues of a set
+      } //End of the loop over the loadings
+
+
+    } catch (Exception e) {
+      // TODO: handle exception
+    }
+
   }
-  
+
   /**
    * Fill the XML file using the restraints data from the discrete model.
    */
   public void fillFileFromRestraints() {
-	  //TODO
+    //TODO
   }
-  
+
   /**
    * Fill the XML file using the scalar functions from the discrete model.
    */
   public void fillFileFromScalarFunctions() {
-	  //TODO
+    //TODO
   }
-  
+
   /**
    * Fill the XML file using the load combinations from the discrete model.
    */
   public void fillFileFromLoadCombinations() {
-	  //TODO
+    //TODO
   }
-  
+
   /**
    * Return the discrete model.
    * @return the discrete model
