@@ -247,6 +247,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 			this.fillNodesListFromFile(elmDiscreteModel, ns);
 
 			//Fill the integration domains list
+			this.fillIntegrationDomainsListFromFile(elmDiscreteModel, ns);
 
 			//Fill the restraints list 
 
@@ -374,6 +375,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
 					//This <Face>
 					OMElement elmFace = facesIterator.next();
+					if (!(elmFace == null) && elmFace.getLocalName().trim().equals("Face")) {
+					
 					if (!(elmFace == null)) {
 
 						//The label of the face
@@ -386,11 +389,12 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
 						//The constitutive model
 						cm = elmFace.getFirstChildWithName(new QName(ns, "ConstitutiveModel")).getText().trim();
-						face.setValue(DataModel.CONSTITUTIVE_MODEL, ConstitutiveModel.createInstance(cm, am));  
+						face.setValue(DataModel.CONSTITUTIVE_MODEL, ConstitutiveModel.createInstance(cm, 
+								this.discreteModel.getGlobalAnalysisModel().getClass().getSimpleName()));  
 
 					} //End of <Face>
 
-
+					}
 				} //End iterator over <Face>
 
 			} //End of <FacesAttributes>
@@ -424,6 +428,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 					
 					//This <Node>
 					OMElement elmNode = nodesIterator.next();
+					if (!(elmNode == null) && elmNode.getLocalName().trim().equals("Node")) {
+
 					//Initialization of the node
 					node = new MeshfreeNode();
 					
@@ -585,7 +591,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 		                  }
 		                  node.setNodeValues(Node.PRE_DERIVED_STATE_VARIABLE, dpv);
 		                } // end of Read "<PreVelocities ...>"
-					} //End of <NodeValues>					
+					} //End of <NodeValues>			
+					}
 				} //End of loop over nodes
 			}
 
@@ -595,7 +602,119 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
 	}
 
+	/**
+	 * Fills the list of integration domains from the input file.
+	 * @param omElement the child of the XML containing the integration domains list
+	 * @param ns the namespace
+	 */
+    @SuppressWarnings("unchecked")
+	public void fillIntegrationDomainsListFromFile(OMElement omElement, String ns) {
+    	
+    	//Auxiliary variables
+    	IntegrationDomain intDom;
+    	IntegrationCell intCell;
+    	OMElement xmlElement;
+    	String text;
+    	String label;
 
+    	
+    	try {
+    		
+    		//Read the <IntegrationDomainsList>
+    		OMElement elmIntDomsList = omElement.getFirstChildWithName(new QName(ns, "IntegrationDomainsList"));
+    		if (!(elmIntDomsList == null)) {
+    			
+    			//Iterator for the <IntegrationDomain>
+    			Iterator<OMElement> integrationDomainsIterator = elmIntDomsList.getChildElements();
+    			while (integrationDomainsIterator.hasNext()) {
+    				
+    				//This <IntegrationDomain>
+    				OMElement elmIntegrationDomain = integrationDomainsIterator.next();
+    				if (!(elmIntegrationDomain == null) && elmIntegrationDomain.getLocalName().trim().equals("IntegrationDomain")) {
+    					
+    					//Initialization of the integration domain
+    					intDom = new IntegrationDomain();
+    					//The label
+    					text = elmIntegrationDomain.getAttributeValue(new QName(null, "label"));
+    					intDom.setLabel(text);
+    					
+    					//The <IntegrationOrder>
+    					xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "IntegrationOrder"));
+    					if (!(xmlElement == null)) {
+    						text = xmlElement.getText().trim();
+    						StringTokenizer stk = new StringTokenizer(text, " ");
+    						int tokens = stk.countTokens();
+    						int[] intOrder = {0, 0, 0};
+    						for (int i = 0; i < tokens; i++) {
+    							intOrder[i] = Integer.parseInt(stk.nextToken());
+    						}
+    					} //End of <IntegrationOrder>
+    					
+    					//The <Values>
+    					xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "Values"));
+    					if (!(xmlElement == null)) {
+    						
+    						//The <SmoothingArea>
+    						if (!(xmlElement.getFirstChildWithName(new QName(ns, "SmoothingArea")) == null)) {
+    							text = xmlElement.getFirstChildWithName(new QName(ns, "SmoothingArea")).getText().trim();
+    							intDom.setValue(IntegrationDomain.SMOOTHING_AREA, Double.valueOf(text));
+    						} //End of <SmoothingArea>
+    						
+    					} //End of <Values>
+    					
+    					//The <IntegrationCellsList>
+    					OMElement elmIntCellsList = elmIntegrationDomain.
+    							getFirstChildWithName(new QName(ns, "IntegrationCellsList"));
+    					if (!(elmIntCellsList == null)) {
+    						
+    						//Iterator over the elements <IntegrationCell>
+    						Iterator<OMElement> integrationCellsIterator = elmIntCellsList.getChildElements();
+    						while (integrationCellsIterator.hasNext()) {
+    							
+    							//This <IntegrationCell>
+    							OMElement elmIntCell = integrationCellsIterator.next();
+    							if (!(elmIntCell == null) && elmIntCell.getLocalName().trim().equals("IntegrationCell")) {
+    								
+    								//The label
+    								label = elmIntCell.getAttributeValue(new QName(null, "label"));
+    								//The <Cell>
+    								xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "Cell"));
+    								//Initialization of the cell
+									intCell = IntegrationCell.createInstance(xmlElement.getLocalName().trim());
+									
+									//The <AnalysisModel>
+									xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "AnalysisModel"));
+									if (!(xmlElement == null)) {
+										text = xmlElement.getLocalName().trim();
+										intCell.setAnalysisModel(AnalysisModel.createInstance(text));
+									} //End of <AnalysisModel>
+									
+									//The <ConstitutiveModel>
+									xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "ConstitutiveModel"));
+									if (!(xmlElement == null)) {
+										text = xmlElement.getLocalName().trim();
+										intCell.setConstitutiveModel(ConstitutiveModel.createInstance(text, 
+												this.discreteModel.getGlobalAnalysisModel().getClass().getSimpleName()));
+									} //End of <ConstitutiveModel>
+									
+									//The <Degeneration>
+									
+    								
+    							} //End of <IntegrationCell>
+    							
+    						} //End of cells iterator	
+    					}
+    				} //End of <IntegrationCellsList>
+    			} //End of integration domains iterator	
+    		}
+    		
+    		
+    	} catch (Exception e) {
+			// TODO: handle exception
+		}
+    	
+    }
+	
 	/**
 	 * Return an ArrayList of Values objects representing a set of loadings, as defined in the 
 	 * input file.
