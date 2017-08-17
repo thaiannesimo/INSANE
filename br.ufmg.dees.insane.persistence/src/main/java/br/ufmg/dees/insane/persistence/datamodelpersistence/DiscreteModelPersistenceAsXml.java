@@ -250,8 +250,10 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 			this.fillIntegrationDomainsListFromFile(elmDiscreteModel, ns);
 
 			//Fill the restraints list 
+			this.fillRestraintsListFromFile(elmDiscreteModel, ns);
 
 			//Fill the loadings list
+			this.fillLoadingsListFromFile(elmDiscreteModel, ns);
 
 			//Fill the scalar functions
 
@@ -658,7 +660,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     						//The <SmoothingArea>
     						if (!(xmlElement.getFirstChildWithName(new QName(ns, "SmoothingArea")) == null)) {
     							text = xmlElement.getFirstChildWithName(new QName(ns, "SmoothingArea")).getText().trim();
-    							intDom.setValue(IntegrationDomain.SMOOTHING_AREA, Double.valueOf(text));
+    							intDom.setValue(IntegrationDomain.SMOOTHING_AREA, Double.parseDouble(text));
     						} //End of <SmoothingArea>
     						
     					} //End of <Values>
@@ -723,10 +725,10 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 												point = new IPoint3d();
 												text = elmPoint.getText().trim();
 												StringTokenizer stk = new StringTokenizer(text, " ");
-												point.setX(Double.valueOf(stk.nextToken()));
-												point.setY(Double.valueOf(stk.nextToken()));
+												point.setX(Double.parseDouble(stk.nextToken()));
+												point.setY(Double.parseDouble(stk.nextToken()));
 												if (stk.hasMoreTokens()) {
-													point.setZ(Double.valueOf(stk.nextToken()));
+													point.setZ(Double.parseDouble(stk.nextToken()));
 												}
 												intCell.addVertex(point);
 											}
@@ -744,29 +746,208 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 											StringTokenizer stk = new StringTokenizer(text, " ");
 											outwardNormal = new double[stk.countTokens()];
 											for (int i = 0; i < stk.countTokens(); i++) {
-												outwardNormal[i] = Double.valueOf(stk.nextToken());
+												outwardNormal[i] = Double.parseDouble(stk.nextToken());
 											}
 											intCell.addValue(IntegrationCell.OUTWARD_NORMAL, outwardNormal);
-										}
+										} //End of <OutwardNormal>
 										
-									}
-									
-    								
+									} //End of <CellValues>
     							} //End of <IntegrationCell>
-    							
     						} //End of cells iterator	
     					}
     				} //End of <IntegrationCellsList>
     			} //End of integration domains iterator	
     		}
+    	} catch (Exception e) {
+			// TODO: handle exception
+		}
+    }
+	
+    /**
+     * Fill the list of loadings.
+     * @param omElement a child of the XML input file
+     * @param ns the namespace
+     */
+    @SuppressWarnings("unchecked")
+	public void fillLoadingsListFromFile(OMElement omElement, String ns) {
+    	
+    	//Auxiliary variables
+    	OMElement xmlElement;
+    	DiscreteValues discreteValues;
+    	String text;
+    	String label;
+    	DoublePointValues dpv;
+    	PointValue pv;
+    	Node node;
+    	IPoint3d point;
+    	
+    	try {
     		
+    		//Read the <LoadingList>
+    		OMElement elmLoadingList = omElement.getFirstChildWithName(new QName(ns, "LoadingList"));
+    		if (!(elmLoadingList == null)) {
+    			
+    			//The iterator over the <Loading> elements
+    			Iterator<OMElement> loadingsIterator = elmLoadingList.getChildElements();
+    			while (loadingsIterator.hasNext()) {
+    				
+    				//This <Loading>
+    				OMElement elmLoading = loadingsIterator.next();
+    				if (!(elmLoading == null) && elmLoading.getLocalName().trim().equals("Loading")) {
+    					
+    					//Initialization of an object DiscreteValues
+    					discreteValues = new DiscreteValues();
+    					discreteValues.setLabel(elmLoading.getAttributeValue(new QName(null, "label")));
+    					
+    					//Iterator over the loads of this loads set
+    					Iterator<OMElement> loadsIterator = elmLoading.getChildElements();
+    					while (loadsIterator.hasNext()) {
+    						
+    						//This load
+    						xmlElement = loadsIterator.next();
+    						if (!(xmlElement == null)) {
+    							
+    							//The <NodeLoad>
+    							if (xmlElement.getLocalName().trim().equals("NodeLoad")) {
+    								//The node
+    								label = xmlElement.getAttributeValue(new QName(null, "node"));
+    								node = this.discreteModel.getNode(label);
+    								pv = new PointValue();
+    								//The <Value>
+    								if (!(xmlElement.getFirstChildWithName(new QName(ns, "Value")) == null)) {
+    									pv.setCoord(node.getPoint());
+    									dpv = new DoublePointValues();
+    									text = xmlElement.getFirstChildWithName(new QName(ns, "Value")).getText().trim();
+    									StringTokenizer stk = new StringTokenizer(text, " ");
+    									while (stk.hasMoreTokens()) {
+    										dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+    									}
+    									pv.addValue(dpv);
+    								}
+    								//Adding the value to the map of nodal values
+    								discreteValues.addNodalValue(node, pv);
+    							} //End of the <NodeLoad>
+    							
+    							//The <PointLoad>
+    							if (xmlElement.getLocalName().trim().equals("PointLoad")) {
+    								
+    								DiscretePointValue discretePointValue = new DiscretePointValue();
+    								discretePointValue.setNature(DiscreteDomainValue.POINT_DUAL_VARIABLE);
+    								pv = new PointValue();
+    								
+    								//The <Point>
+    								if (!(xmlElement.getFirstChildWithName(new QName(ns, "Point")) == null)) {
+    									text = xmlElement.getFirstChildWithName(new QName(ns, "Point")).getText().trim();
+    									StringTokenizer stk = new StringTokenizer(text, " ");
+    									point = new IPoint3d();
+    									point.setX(Double.parseDouble(stk.nextToken()));
+    									point.setY(Double.parseDouble(stk.nextToken()));
+    									if (stk.hasMoreTokens()) {
+    										point.setZ(Double.parseDouble(stk.nextToken()));
+    									}
+    									pv.setCoord(point);
+    								} //End of <Point>
+    								
+    								//The <Value>
+    								if (!(xmlElement.getFirstChildWithName(new QName(ns, "Value")) == null)) {
+    									text = xmlElement.getFirstChildWithName(new QName(ns, "Value")).getText().trim();
+    									StringTokenizer stk = new StringTokenizer(text, " ");
+    									dpv = new DoublePointValues();
+    									while (stk.hasMoreTokens()) {
+    										dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+    									}
+    									pv.addValue(dpv);
+    								} //End of <Value>
+    								
+    								//Adding the point value
+    								discretePointValue.setPointvalue(pv);
+    								
+    								//The <BaseAnalysisModel>
+    								if (!(xmlElement.getFirstChildWithName(new QName(ns, "BaseAnalysisModel")) == null)) {
+    									text = xmlElement.getFirstChildWithName(new QName(ns, "BaseAnalysisModel")).getText().trim();
+    									discretePointValue.setBaseAnalysisModel(AnalysisModel.createInstance(text));
+    								} //End of <BaseAnalysisModel>
+    								
+    							} //End of <PointLoad>
+    							
+    							//The <LineLoad>
+    							if (xmlElement.getLocalName().trim().equals("LineLoad")) {
+    								
+    								//Initialization of the DiscreteLineValue
+    								DiscreteLineValue discreteLineValue = new DiscreteLineValue();
+    								discreteLineValue.setNature(DiscreteDomainValue.FIELD_DUAL_VARIABLE);
+    								
+    								//The integration order
+    								text = xmlElement.getAttributeValue(new QName(null, "intOrd")).trim();
+    								StringTokenizer stk = new StringTokenizer(text, " ");
+    	    						int tokens = stk.countTokens();
+    	    						int[] intOrder = {0, 0, 0};
+    	    						for (int i = 0; i < tokens; i++) {
+    	    							intOrder[i] = Integer.parseInt(stk.nextToken());
+    	    						}
+    	    						discreteLineValue.setIntegrationOrder(intOrder);
+    	    						
+    	    						//The iterator over the <PointLoad> elements
+    	    						Iterator<OMElement> pointValueIterator = xmlElement.getChildElements();
+    	    						while (pointValueIterator.hasNext()) {
+    	    							
+    	    							//This <PointLoad>
+    	    							OMElement elmPointValue = pointValueIterator.next();
+    	    							if (!(elmPointValue == null) && elmPointValue.getLocalName().trim().equals("PointValue")) {
+    	    								pv = new PointValue();
+    	    								
+    	    								//The <Point>
+    	    								if (!(elmPointValue.getFirstChildWithName(new QName(ns, "Point")) == null)) {
+    	    									text = elmPointValue.getFirstChildWithName(new QName(ns, "Point")).getText().trim();
+    	    									stk = new StringTokenizer(text, " ");
+    	    									point = new IPoint3d();
+    	    									point.setX(Double.parseDouble(stk.nextToken()));
+    	    									point.setY(Double.parseDouble(stk.nextToken()));
+    	    									if (stk.hasMoreTokens()) {
+    	    										point.setZ(Double.parseDouble(stk.nextToken()));
+    	    									}
+    	    									pv.setCoord(point);
+    	    								} //End of <Point>
+    	    								
+    	    								//The <Value>
+    	    								if (!(elmPointValue.getFirstChildWithName(new QName(ns, "Value")) == null)) {
+    	    									text = elmPointValue.getFirstChildWithName(new QName(ns, "Value")).getText().trim();
+    	    									stk = new StringTokenizer(text, " ");
+    	    									dpv = new DoublePointValues();
+    	    									while (stk.hasMoreTokens()) {
+    	    										dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+    	    									}
+    	    									pv.addValue(dpv);
+    	    								} //End of <Value>
+    	    								
+    	    								//Adding the point value to the line value
+    	    								discreteLineValue.addValue(pv);
+    	    								
+    	    							} //End of <PointValue>
+    	    							
+    	    						} //End of iterator over the <PointValue>
+    	    						
+    	    						//The <BaseAnalysisModel>
+    								if (!(xmlElement.getFirstChildWithName(new QName(ns, "BaseAnalysisModel")) == null)) {
+    									text = xmlElement.getFirstChildWithName(new QName(ns, "BaseAnalysisModel")).getText().trim();
+    									discreteLineValue.setBaseAnalysisModel(AnalysisModel.createInstance(text));
+    								} //End of <BaseAnalysisModel>
+    								
+    							} //End of <LineLoad>
+    							
+    						}
+    					} //End loop over the loads of this set
+    				} //End of <Loading>
+    				
+    			} //End loop over the loadings sets
+    		}
     		
     	} catch (Exception e) {
 			// TODO: handle exception
 		}
     	
     }
-	
+    
 	/**
 	 * Return an ArrayList of Values objects representing a set of loadings, as defined in the 
 	 * input file.
@@ -3750,6 +3931,12 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 							elmValue.addChild(fac.createOMText(String.valueOf(value.getValue(i))));
 							elmValue.addChild(fac.createOMText(" "));
 						}  
+						
+						//Creating the <BaseAnalysisModel>
+						OMElement elmBaseAm = fac.createOMElement("BaseAnalysisModel", "http://www.dees.ufmg.br", null);
+						elmPointValue.addChild(elmBaseAm);
+						elmBaseAm.addChild(fac.createOMText(domainValue.getBaseAnalysisModel().getClass().getSimpleName()));
+						
 					} //End of <PointLoad>
 
 					//Creating the <LineLoad> element
@@ -3795,7 +3982,13 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 								elmValue.addChild(fac.createOMText(" "));
 							}  
 
-						} //End of <PointValue>    			  
+						} //End of <PointValue>    	
+						
+						//Creating the <BaseAnalysisModel>
+						OMElement elmBaseAm = fac.createOMElement("BaseAnalysisModel", "http://www.dees.ufmg.br", null);
+						elmLineLoad.addChild(elmBaseAm);
+						elmBaseAm.addChild(fac.createOMText(domainValue.getBaseAnalysisModel().getClass().getSimpleName()));
+						
 					} //End of <LineLoad>
 
 					//Creating the <AreaLoad> element

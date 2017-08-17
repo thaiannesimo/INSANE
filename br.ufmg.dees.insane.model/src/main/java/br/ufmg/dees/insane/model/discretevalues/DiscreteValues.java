@@ -122,7 +122,7 @@ public class DiscreteValues implements Serializable {
    * @param key the node
    * @return the point values associated to the node
    */
-  public PointValue getNodalValues(Node key) {
+  public PointValue getNodalValue(Node key) {
     return this.nodalValues.get(key);
   }
 
@@ -139,7 +139,7 @@ public class DiscreteValues implements Serializable {
    * @param key the node
    * @param pv the point values to set
    */
-  public void setNodalValues(Node key, PointValue pv) {
+  public void addNodalValue(Node key, PointValue pv) {
     this.nodalValues.put(key, pv);
   }
   
