@@ -363,6 +363,22 @@ public abstract class Model extends Observable {
   public void add(ConstitutiveModel cm) {
     this.constitutiveModels.add(cm);
   }
+  
+  /**
+   * Fill the scalar functions list with the informed list.
+   * @param sf a list of scalar functions
+   */
+  public void addScalarFunctions(ArrayList<ScalarFunction> sf) {
+	  this.scalarFunctions.addAll(sf);
+  }
+  
+  /**
+   * Fill the load combinations list with the informed list.
+   * @param lc a list of load combinations
+   */
+  public void addLoadCombinations(ArrayList<LoadCombination> lc) {
+	  this.loadCombinations.addAll(lc);
+  }
 
   /**
    * Removes the specified LoadCombination.
