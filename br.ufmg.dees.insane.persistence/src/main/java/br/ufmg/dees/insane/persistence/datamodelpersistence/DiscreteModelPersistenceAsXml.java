@@ -616,7 +616,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     	OMElement xmlElement;
     	String text;
     	String label;
-
+    	IPoint3d point;
+    	double[] outwardNormal;
     	
     	try {
     		
@@ -717,10 +718,38 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 										//Iterator over the points of the incidence
 										Iterator<OMElement> incidenceIterator = xmlElement.getChildElements();
 										while (incidenceIterator.hasNext()) {
-											//TODO
+											OMElement elmPoint = incidenceIterator.next();
+											if (!(elmPoint == null) && elmPoint.getLocalName().trim().equals("Point")) {
+												point = new IPoint3d();
+												text = elmPoint.getText().trim();
+												StringTokenizer stk = new StringTokenizer(text, " ");
+												point.setX(Double.valueOf(stk.nextToken()));
+												point.setY(Double.valueOf(stk.nextToken()));
+												if (stk.hasMoreTokens()) {
+													point.setZ(Double.valueOf(stk.nextToken()));
+												}
+												intCell.addVertex(point);
+											}
 										}
 										
 									} //End of the <Incidence>
+									
+									//The <CellValues>
+									xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "CellValues"));
+									if (!(xmlElement == null)) {
+										
+										//The <OutwardNormal>
+										if (!(xmlElement.getFirstChildWithName(new QName(ns, "OutwardNormal")) == null)) {
+											text = xmlElement.getFirstChildWithName(new QName(ns, "OutwardNormal")).getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											outwardNormal = new double[stk.countTokens()];
+											for (int i = 0; i < stk.countTokens(); i++) {
+												outwardNormal[i] = Double.valueOf(stk.nextToken());
+											}
+											intCell.addValue(IntegrationCell.OUTWARD_NORMAL, outwardNormal);
+										}
+										
+									}
 									
     								
     							} //End of <IntegrationCell>
