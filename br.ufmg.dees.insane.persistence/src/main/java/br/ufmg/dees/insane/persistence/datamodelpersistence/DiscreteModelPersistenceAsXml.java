@@ -958,6 +958,28 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 			// TODO: handle exception
 		}
     }
+    
+    /**
+     * Fill the list of restraints.
+     * @param omElement a child of the XML input file
+     * @param ns the namespace
+     */
+    public void fillRestraintsListFromFile(OMElement omElement, String ns) {
+    	
+    	//Auxiliary variables
+    	
+    	try {
+    		
+    		OMElement elmRestraintsList = omElement.getFirstChildWithName(new QName(ns, "RestraintList"));
+    		if (!(elmRestraintsList == null)) {
+    			//TODO
+    		}
+    		
+    	} catch (Exception e) {
+			// TODO: handle exception
+		}
+    	
+    }
 
 	/**
 	 * Return an ArrayList of Values objects representing a set of restraints, as defined in the 
