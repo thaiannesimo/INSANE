@@ -224,7 +224,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       System.out.println("Solver type: " + solverName + " took " + (endTime - startTime) + "ms");
       
       // Calculating the Condition Number
-//       System.out.println("Condition number is: " + cuu.cond2norm());
+       System.out.println("Condition number is: " + cuu.cond2norm());
 //       if (!(cuu instanceof SparseMatrix) && !(cuu instanceof SkylineMatrix))
 //       {
 //       IConsole.println("\nCondition number is: " + cuu.normInf() *
