@@ -27,7 +27,6 @@
 package br.ufmg.dees.insane.solution;
 
 import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.Observable;
 import java.util.Observer;
 
@@ -60,15 +59,12 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.ComputeInteractionIntegral;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressMethod;
+import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressIntensityFactors;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
-import br.ufmg.dees.insane.solution.jintegral.CrackData;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.FlameMatrix;
@@ -296,29 +292,31 @@ public class SteadyState extends Solution implements Observer, Serializable {
         // System.out.println("Degrees of freedom = " + nGL);
         
         // SIF by JIntegral
-        ComputeInteractionIntegral interacIntegral;
         double thetaCrack = 3.141592653589793; //0.0;
-        ArrayList<Double> crackTipPoint = new ArrayList<Double>();
-        crackTipPoint.add(3.5);
-        crackTipPoint.add(8.0);
-        double integRadius = 2.0;
-        int [] fractureModes = {1, 2};
-        ArrayList<String> elementsIntersectedByCrack = new ArrayList<String>();
-        elementsIntersectedByCrack.add("E12");
-        elementsIntersectedByCrack.add("E21");
-        elementsIntersectedByCrack.add("E18");
-        Element elementCrackTip = new GFemElement();
-        elementCrackTip = this.assembler.getModel().getElementsList().get(17);
-          br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.CrackData crackD = new br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.CrackData();
-        crackD.setCrackDirectionAngle(thetaCrack);
-        crackD.setCrackModes(fractureModes);
-        crackD.setCrackTipPoint(crackTipPoint);
-        crackD.setIntegralRadiusMultiplier(integRadius);
-        crackD.setElemIntersectedByCrack(elementsIntersectedByCrack);
-        crackD.setCrackTipElement(elementCrackTip);
-        interacIntegral = new ComputeInteractionIntegral (this.assembler.getModel(), crackD);
-        System.out.println("mode I SIF = " + interacIntegral.getInteractionIntegral().get(0));
-        System.out.println("mode II SIF = " + interacIntegral.getInteractionIntegral().get(1));
+        IPoint3d crackTipPoint = new IPoint3d();
+        crackTipPoint.setX(3.5);
+        crackTipPoint.setY(0.0);
+        crackTipPoint.setZ(0.0);
+        double integRadius = 1.0;
+        int [] fracModes = {1};
+//        ArrayList<String> elementsIntersectedByCrack = new ArrayList<String>();
+//        elementsIntersectedByCrack.add("E12");
+//        elementsIntersectedByCrack.add("E21");
+//        elementsIntersectedByCrack.add("E18");
+//        Element elementCrackTip = new GFemElement();
+//        elementCrackTip = this.assembler.getModel().getElementsList().get(17);
+//          br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.CrackData crackD = new br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.CrackData();
+//        crackD.setCrackDirectionAngle(thetaCrack);
+//        crackD.setCrackModes(fractureModes);
+//        crackD.setCrackTipPoint(crackTipPoint);
+//        crackD.setIntegralRadiusMultiplier(integRadius);
+//        crackD.setElemIntersectedByCrack(elementsIntersectedByCrack);
+//        crackD.setCrackTipElement(elementCrackTip);
+//        interacIntegral = new ComputeInteractionIntegral (this.assembler.getModel(), crackD);
+          StressIntensityFactors sif = new StressIntensityFactors(crackTipPoint, thetaCrack, integRadius, fracModes, this.assembler.getModel());
+        
+        System.out.println("mode I SIF = " + sif.getInteractionIntegral().get(0));
+        System.out.println("mode II SIF = " + sif.getInteractionIntegral().get(1));
 //        System.out.println("mode III SIF = " + interacIntegral.getInteractionIntegralPlate().get(2));
         
       }
