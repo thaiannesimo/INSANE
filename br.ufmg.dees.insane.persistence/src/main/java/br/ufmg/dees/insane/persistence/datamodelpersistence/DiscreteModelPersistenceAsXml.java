@@ -232,7 +232,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 		OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
 		if (!(elmDiscreteModel == null)) {
 			//Read the model type
-			String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(ns, "model")).trim();
+			String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(null, "model")).trim();
 
 			//Model instance
 			this.discreteModel = (MeshfreeModel) Model.createInstance(discreteModelType);
@@ -3525,20 +3525,6 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 	 * Fill the XML file using the restraints data from the discrete model.
 	 */
 	public void fillFileFromRestraints() {
-		//TODO
-	}
-
-	/**
-	 * Fill the XML file using the scalar functions from the discrete model.
-	 */
-	public void fillFileFromScalarFunctions() {
-		//TODO
-	}
-
-	/**
-	 * Fill the XML file using the load combinations from the discrete model.
-	 */
-	public void fillFileFromLoadCombinations() {
 		//TODO
 	}
 

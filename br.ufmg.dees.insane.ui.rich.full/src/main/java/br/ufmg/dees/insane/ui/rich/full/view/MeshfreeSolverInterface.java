@@ -198,8 +198,13 @@ public class MeshfreeSolverInterface extends JFrame {
           saveToPathTextField.setText(parentPath);
           loadPathTextField.setText(path);
           
-          discreteModelPersistence = new DiscreteModelPersistenceAsXml();
-          discreteModelPersistence.fillInsaneFromFile(path);
+          try {
+        	  discreteModelPersistence = new DiscreteModelPersistenceAsXml();
+              discreteModelPersistence.fillInsaneFromFile(path);
+          } catch (Exception e) {
+			// TODO: handle exception
+		}
+          
           
         } else if (fileChooser.getSelectedFile() != null && fileChooser.getSelectedFile().getName().endsWith(".dtm")) {
           path = fileChooser.getSelectedFile().getAbsolutePath();
