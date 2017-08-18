@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.materialmedia.material.FmbmCarreiraIngraffea;
 import br.ufmg.dees.insane.materialmedia.material.JuMaterial;
 import br.ufmg.dees.insane.materialmedia.material.LemaitreChabocheMaterial;
 import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
+import br.ufmg.dees.insane.materialmedia.material.LinearElasticOrthotropic;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.MazarsDamage;
 import br.ufmg.dees.insane.materialmedia.material.MazarsLemaitreMaterial;
@@ -53,6 +54,7 @@ import java.util.HashMap;
 public class MaterialSelector {
 
   public static final String M_LINEAR_ELASTIC_ISOTROPIC = "LINEAR_ELASTIC";
+  public static final String M_LINEAR_ELASTIC_ORTHOTROPIC = "LINEAR_ORTHOTROPIC";
   public static final String M_ELASTOPLASTIC_VON_MISES = "VON_MISES";
   public static final String M_MAZARS = "MAZARS";
   public static final String M_CARREIRA_CHU_BOONE_INGRAFFEA = "CARREIRA_CHU_BOONE_INGRAFFEA";
@@ -76,6 +78,12 @@ public class MaterialSelector {
         model.add(new LinearElasticIsotropic());
         return;
       }
+      
+      if (Solver.getMaterial().equals(M_LINEAR_ELASTIC_ORTHOTROPIC)) {
+        model.add(new LinearElasticOrthotropic());
+        return;
+      }
+
 
     }
 
@@ -139,6 +147,23 @@ public class MaterialSelector {
 
     model.getMaterialsList().get(pos).setMaterialValues(Material.ELASTICITY, de);
     model.getMaterialsList().get(pos).setMaterialValues(Material.POISSON, dnu);
+
+  }
+  
+  /**
+   * @param model A model.
+   * @param pos An int.
+   * @param de1 A double.
+   * @param de2 A double.
+   * @param dnu12 A double.
+   * @param dg12 A double.
+   */
+  public static void setLinearElasticOrthotropic(Model model, int pos, double de1, double de2, double dnu12, double dg12) {
+
+    model.getMaterialsList().get(pos).setMaterialValues(Material.ELASTICITY, de1);
+    model.getMaterialsList().get(pos).setMaterialValues(Material.ELASTICITY22, de2);
+    model.getMaterialsList().get(pos).setMaterialValues(Material.POISSON12, dnu12);
+    model.getMaterialsList().get(pos).setMaterialValues(Material.SHEAR_MODULUS, dg12);
 
   }
 

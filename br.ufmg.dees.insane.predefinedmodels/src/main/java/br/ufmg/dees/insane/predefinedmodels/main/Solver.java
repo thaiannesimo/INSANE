@@ -57,13 +57,13 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_ARREAINGRAFFEA1982;
+  private static ModelSelector problem = ModelSelector.BEM_ORTHOTROPIC_PLATE;
   private static MethodSelector method = MethodSelector.AUTO;
 
-  private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
+  private static AssemblerSelector assembler = AssemblerSelector.EXPLICIT;
   private static int threadsToAssembly = 8;
 
-  private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;
+  private static String material = MaterialSelector.M_LINEAR_ELASTIC_ORTHOTROPIC;
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   
   private static ConstModelType cmt = ConstModelType.LOCAL;
@@ -89,17 +89,17 @@ public class Solver {
   private static boolean jumpStartLoad = false;
 
   private static FirstBieSelector firstBie = FirstBieSelector.SBIE;
-  private static FirstBieFormulation firstBieBoundaryFormulation = FirstBieFormulation.C;
+  private static FirstBieFormulation firstBieBoundaryFormulation = FirstBieFormulation.ICPV;
   private static FirstBieFormulation firstBieDomainFormulation = FirstBieFormulation.C;
 
   private static SecondBieSelector secondBie = SecondBieSelector.IVBIE;
-  private static SecondBieFormulation secondBieBoundaryFormulation = SecondBieFormulation.NONE;
+  private static SecondBieFormulation secondBieBoundaryFormulation = SecondBieFormulation.BR;
   private static SecondBieFormulation secondBieDomainFormulation = SecondBieFormulation.C;
 
   private static String nonLinearInitialField = Degeneration.IVAR;
 
-  private static Integer discretizationFactorInitial = 1;
-  private static Integer discretizationFactorFinal = 1;
+  private static Integer discretizationFactorInitial = 2;
+  private static Integer discretizationFactorFinal = 2;
   private static Integer discretizationFactorStep = 1;
 
   private static Integer numberOfStepsInitial = 160;
@@ -116,14 +116,14 @@ public class Solver {
   // same approximation.
 
   private static String shapeType1D = ShapeTypeSelector.LINEAR;
-  private static String shapeType2D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT;
+  private static String shapeType2D = ShapeTypeSelector.NONE;
   private static String shapeType3D = ShapeTypeSelector.NONE;
 
   private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
 
   private static ElementsGeometry3DSelector elementsGeometry3D = ElementsGeometry3DSelector.NONE;
 
-  private static boolean domainDiscretization = true;
+  private static boolean domainDiscretization = false;
 
   private static boolean progressiveCellActivation = true;
 
@@ -1225,6 +1225,7 @@ public class Solver {
     BEM_3POINT_BENDING_BEAM,
     BEM_L_PANEL,
     BEM_SIMPLE_BEAM,
+    BEM_ORTHOTROPIC_PLATE,
 
     // - 2D Elasticity Infinite Domain
 

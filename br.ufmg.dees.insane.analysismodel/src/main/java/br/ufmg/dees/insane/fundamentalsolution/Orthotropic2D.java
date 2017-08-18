@@ -39,7 +39,7 @@ import java.util.HashMap;
  * @since May 2011.
  */
 public class Orthotropic2D extends FundamentalSolution {
-
+  
   private IComplex[] dMu = new IComplex[2];
  
   private IComplex[][] dP = new IComplex[2][2];
@@ -619,14 +619,140 @@ public class Orthotropic2D extends FundamentalSolution {
 
   @Override
   public IMatrix getKernelSize(int key) {
-    // TODO Auto-generated method stub
-    return null;
+
+    IMatrix kernel = new IMatrix(0, 0);
+    switch (key) {
+      case FundamentalSolution.U:
+        kernel.setSize(2, 2);
+        break;
+      case FundamentalSolution.T:
+        kernel.setSize(2, 2);
+        break;
+      case FundamentalSolution.E:
+        kernel.setSize(2, 3);
+        break;
+      case FundamentalSolution.R:
+        kernel.setSize(2, 3);
+        break;
+      case FundamentalSolution.P:
+        kernel.setSize(2, 2);
+        break;
+      case FundamentalSolution.DE:
+        kernel.setSize(3, 2);
+        break;
+      case FundamentalSolution.SE:
+        kernel.setSize(3, 2);
+        break;
+      case FundamentalSolution.WE:
+        kernel.setSize(3, 3);
+        break;
+      case FundamentalSolution.VE:
+        kernel.setSize(3, 3);
+        break;
+      case FundamentalSolution.FE:
+        kernel.setSize(3, 3);
+        break;
+      case FundamentalSolution.HE:
+        kernel.setSize(3, 3);
+        break;
+      case FundamentalSolution.QE:
+        kernel.setSize(3, 2);
+        break;
+      case FundamentalSolution.D:
+        kernel.setSize(3, 2);
+        break;
+      case FundamentalSolution.S:
+        kernel.setSize(3, 2);
+        break;
+      case FundamentalSolution.W:
+        kernel.setSize(3, 3);
+        break;
+      case FundamentalSolution.V:
+        kernel.setSize(3, 3);
+        break;
+      case FundamentalSolution.F:
+        kernel.setSize(3, 3);
+        break;
+      case FundamentalSolution.H:
+        kernel.setSize(3, 3);
+        break;
+      case FundamentalSolution.Q:
+        kernel.setSize(3, 2);
+        break;
+      default:
+        throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
+    }
+    return kernel;
+
   }
 
   @Override
   public int getKernelSingularityOrder(int key) {
-    // TODO Auto-generated method stub
-    return 0;
+
+    int kernel = 0;
+    switch (key) {
+      case FundamentalSolution.U:
+        kernel = 1;
+        break;
+      case FundamentalSolution.T:
+        kernel = 2;
+        break;
+      case FundamentalSolution.E:
+        kernel = 2;
+        break;
+      case FundamentalSolution.R:
+        kernel = 2;
+        break;
+      case FundamentalSolution.P:
+        kernel = 0;
+        break;
+      case FundamentalSolution.DE:
+        kernel = 2;
+        break;
+      case FundamentalSolution.SE:
+        kernel = 3;
+        break;
+      case FundamentalSolution.WE:
+        kernel = 3;
+        break;
+      case FundamentalSolution.VE:
+        kernel = 3;
+        break;
+      case FundamentalSolution.FE:
+        kernel = 0;
+        break;
+      case FundamentalSolution.HE:
+        kernel = 0;
+        break;
+      case FundamentalSolution.QE:
+        kernel = 0;
+        break;
+      case FundamentalSolution.D:
+        kernel = 2;
+        break;
+      case FundamentalSolution.S:
+        kernel = 3;
+        break;
+      case FundamentalSolution.W:
+        kernel = 3;
+        break;
+      case FundamentalSolution.V:
+        kernel = 3;
+        break;
+      case FundamentalSolution.F:
+        kernel = 0;
+        break;
+      case FundamentalSolution.H:
+        kernel = 0;
+        break;
+      case FundamentalSolution.Q:
+        kernel = 0;
+        break;
+      default:
+        throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
+    }
+    return kernel;
+
   }
   
 

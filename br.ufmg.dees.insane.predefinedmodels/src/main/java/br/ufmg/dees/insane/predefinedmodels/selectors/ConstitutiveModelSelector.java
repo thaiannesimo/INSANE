@@ -205,6 +205,9 @@ public class ConstitutiveModelSelector {
       if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
         Solver.setMaterialType(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC, CM_LINEAR_ELASTIC);
         return;
+      }if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ORTHOTROPIC)) {
+        Solver.setMaterialType(MaterialSelector.M_LINEAR_ELASTIC_ORTHOTROPIC, CM_LINEAR_ELASTIC);
+        return;
       }
       if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
         Solver.setMaterialType(MaterialSelector.M_ELASTOPLASTIC_VON_MISES, CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES);

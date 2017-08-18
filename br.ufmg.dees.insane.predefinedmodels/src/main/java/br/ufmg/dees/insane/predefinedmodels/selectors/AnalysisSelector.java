@@ -170,6 +170,10 @@ public abstract class AnalysisSelector {
         Solver.setAnalysisType(STEADY_STATE);
         return;
       }
+      if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ORTHOTROPIC)) {
+        Solver.setAnalysisType(STEADY_STATE);
+        return;
+      }
       if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
         Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
         return;

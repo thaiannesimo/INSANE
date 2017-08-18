@@ -141,6 +141,9 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_SIMPLE_BEAM)) {
       modI = new BemSimpleBeam();
     }
+    if (Solver.getProblem().equals(ModelSelector.BEM_ORTHOTROPIC_PLATE)) {
+      modI = new BemOrthotropicPlate();
+    }
 
     // ----------------------------------------------------------------
 
