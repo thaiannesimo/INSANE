@@ -92,7 +92,7 @@ public class CreateSteelReinforcingBarsCommand implements Command {
     } else {
       
       if (controller.getSelectedEdgesList().isEmpty() && controller.getSelectedVerticesList().size() != 2) {
-        JOptionPane.showMessageDialog(intFrame, "Please select two vertex or select one edge.", "", 0);
+        JOptionPane.showMessageDialog(intFrame, "Please select two vertex or some edges.", "", 0);
       }
       
       if (controller.getSelectedVerticesList().size() == 2) {

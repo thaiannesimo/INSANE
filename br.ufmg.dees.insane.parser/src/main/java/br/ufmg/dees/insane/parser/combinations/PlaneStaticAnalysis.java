@@ -148,7 +148,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   
   private HalfEdgeDataStructure barsDataStructure = new HalfEdgeDataStructure();
   
-  private boolean withBondSlip = false;
+  private boolean withBondSlip;
 
   /* The keys of the applicable constitutive models */
 
@@ -576,98 +576,159 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   /**
    * Builder of the finite element model.
    * 
-   * @param dataStructure the data structure
+   * @param dataStructureGraphicalEnvironment the data structure
    * @return femModel
    */
   @SuppressWarnings("unchecked")
-  public FemModel buildFemModel(HalfEdgeDataStructure dataStructure) {
+  public FemModel buildFemModel(HalfEdgeDataStructure dataStructureGraphicalEnvironment) {
     
-    ArrayList<Vertex> incidence = new ArrayList<Vertex>();
-    
-    // replicates vertices if there is bond slip (steel reinforcing bars) 
     LinkedList<Edge> bars = barsDataStructure.getEdgesList();
-    LinkedList<Edge> barsWithBondSlip = new LinkedList<Edge>();
+    LinkedList<Edge> barsWithBondSlip = null;
+    Edge bar;
     
+    withBondSlip = false;
     for (int i = 0; i < bars.size(); i++) {
-      Edge bar = bars.get(i);
-      if ((Material) (((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial())
-          instanceof LinearElasticIsotropicBondSlip) {
+      bar = bars.get(i);
+      if (((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial() instanceof LinearElasticIsotropicBondSlip) {
         withBondSlip = true;
         break;
-      }
-      
+      }     
     }
     
-     
-    for (int i = 0; i < bars.size(); i++) {
-      Edge bar = bars.get(i);
-      if ((Material) (((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial())
-          instanceof LinearElasticIsotropicBondSlip) {
-        barsWithBondSlip.add(bar);
-      }
-    }
-    
-    if (withBondSlip) {
+    HalfEdgeDataStructure dataStructure;
+    if (!withBondSlip) {
+      dataStructure = dataStructureGraphicalEnvironment;
+    } else {
+      // Clone the data structure of graphical environment
+      dataStructure = dataStructureGraphicalEnvironment.clone();
       
+      // Clone the bars using vertices of new data structure
+      LinkedList<Edge> oldBars =  bars;
+      bars = new LinkedList<Edge>();
+      Edge oldBar, newBar;
+      LinkedList<Vertex> internalVertices = new LinkedList<Vertex>();
+      for (int i = 0; i < oldBars.size(); i++) {
+        oldBar = oldBars.get(i);
+        
+        newBar = new Edge(oldBar.getId(), dataStructure.getVertex(oldBar.getVStart().getId()), dataStructure.getVertex(oldBar.getVEnd().getId()));
+        newBar.getLeftHalfEdge().setId("he" + newBar.getId() + "L");
+        newBar.getRightHalfEdge().setId("he" + newBar.getId() + "R");
+        
+        internalVertices.clear();
+        for (int j = 0; j < oldBar.getRightHalfEdge().getInternalVertices().size(); j++) {
+          internalVertices.add(dataStructure.getVertex(oldBar.getRightHalfEdge().getInternalVertices().get(j).getId()));
+        }
+        newBar.getRightHalfEdge().getInternalVertices().addAll(internalVertices);
+        Collections.reverse(internalVertices);
+        newBar.getLeftHalfEdge().getInternalVertices().addAll(internalVertices);
+        
+        newBar.getValues().putAll(oldBar.getValues());
+        
+        bars.add(newBar);       
+      }
+      
+      // Identify bars with bond slip
+      barsWithBondSlip = new LinkedList<Edge>();
+      for (int i = 0; i < bars.size(); i++) {
+        bar = bars.get(i);
+        if (((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial() instanceof LinearElasticIsotropicBondSlip) {
+          barsWithBondSlip.add(bar);
+        }
+      }
+          
+      // Replicate vertices and replace plane elements incidence
+      LinkedList<Vertex> replicatedExtremeVertices = new  LinkedList<Vertex>();
+      ArrayList<Vertex> incidence = new ArrayList<Vertex>();
       for (int i = 0; i < barsWithBondSlip.size(); i++) {
+        bar = barsWithBondSlip.get(i);
         
-        Edge bar = barsWithBondSlip.get(i);
-        
-        
-        // replicates the vertices of the reinforcing bar
-        
-        // initial vertex at the right side
-        IPoint3d coords = bar.getVStart().getCoords();
+        // Replicate vertices
         ConstructVertex opMV = new ConstructVertex(dataStructure);
-        opMV.addVertex(coords);
-        bar.setValue("vStartRight", opMV.getVertex());
         
-        // initial vertex at the left side
-        ConstructVertex opMV2 = new ConstructVertex(dataStructure);
-        opMV2.addVertex(coords);
-        bar.setValue("vStartLeft", opMV2.getVertex());
-        
-        // final vertex at the right side
-        coords = bar.getVEnd().getCoords();
-        ConstructVertex opMV3 = new ConstructVertex(dataStructure);
-        opMV3.addVertex(coords);
-        bar.setValue("vEndRight", opMV3.getVertex());
-        
-        //final vertex at the left side
-        ConstructVertex opMV4 = new ConstructVertex(dataStructure);
-        opMV4.addVertex(coords);
-        bar.setValue("vEndLeft", opMV4.getVertex());
-        
-        // internal vertices at the right side
-        LinkedList<Vertex> internalVertices = bar.getRightHalfEdge().getInternalVertices();
-        LinkedList<Vertex> internalVerticesReplicatedRight = new LinkedList<Vertex>();
-        for (int j = 0; j < internalVertices.size(); j++) {
-          coords = internalVertices.get(j).getCoords();
-          ConstructVertex opMV5 = new ConstructVertex(dataStructure);
-          opMV5.addVertex(coords);
-          internalVerticesReplicatedRight.add(opMV5.getVertex());
+        if (!replicatedExtremeVertices.contains(bar.getVStart())) {
+          replicatedExtremeVertices.add(bar.getVStart());
+          
+          // initial vertex at the right side
+          opMV.addVertex(new IPoint3d(bar.getVStart().getCoords()));
+          opMV.getVertex().getValues().putAll(bar.getVStart().getValues());
+          bar.setValue("vStartRight", opMV.getVertex());        
+          
+          // initial vertex at the left side
+          opMV.addVertex(new IPoint3d(bar.getVStart().getCoords()));
+          opMV.getVertex().getValues().putAll(bar.getVStart().getValues());
+          bar.setValue("vStartLeft", opMV.getVertex());          
+          
+        } else {
+          
+          for (int j = 0; j < i; j++) {
+            if (bar.getVStart().equals(barsWithBondSlip.get(j).getVStart()) || bar.getVStart().equals(barsWithBondSlip.get(j).getVEnd())) {
+              if (bar.getVStart().equals(barsWithBondSlip.get(j).getVEnd())) {
+                bar.setValue("vStartRight", barsWithBondSlip.get(j).getValue("vEndRight"));
+                bar.setValue("vStartLeft", barsWithBondSlip.get(j).getValue("vEndLeft"));                
+              } else {
+                bar.setValue("vStartRight", barsWithBondSlip.get(j).getValue("vStartLeft"));
+                bar.setValue("vStartLeft", barsWithBondSlip.get(j).getValue("vStartRight"));                
+              }
+              break;              
+            }  
+          }
+          
         }
         
-        bar.setValue("vInternalRight", internalVerticesReplicatedRight);
-        
-        // internal vertices at the left side
-        LinkedList<Vertex> internalVerticesReplicatedLeft = new LinkedList<Vertex>();
-        for (int j = 0; j < internalVertices.size(); j++) {
-          coords = internalVertices.get(j).getCoords();
-          ConstructVertex opMV5 = new ConstructVertex(dataStructure);
-          opMV5.addVertex(coords);
-          internalVerticesReplicatedLeft.add(opMV5.getVertex());
+        if (!replicatedExtremeVertices.contains(bar.getVEnd())) {
+          replicatedExtremeVertices.add(bar.getVEnd());
+
+          // final vertex at the right side
+          opMV.addVertex(new IPoint3d(bar.getVEnd().getCoords()));
+          opMV.getVertex().getValues().putAll(bar.getVEnd().getValues());
+          bar.setValue("vEndRight", opMV.getVertex());
+          
+          //final vertex at the left side
+          opMV.addVertex(new IPoint3d(bar.getVEnd().getCoords()));
+          opMV.getVertex().getValues().putAll(bar.getVEnd().getValues());
+          bar.setValue("vEndLeft", opMV.getVertex());
+                    
+        } else {
+          
+          for (int j = 0; j < i; j++) {
+            if (bar.getVEnd().equals(barsWithBondSlip.get(j).getVStart()) || bar.getVEnd().equals(barsWithBondSlip.get(j).getVEnd())) {
+              if (bar.getVEnd().equals(barsWithBondSlip.get(j).getVStart())) {
+                bar.setValue("vEndRight", barsWithBondSlip.get(j).getValue("vStartRight"));
+                bar.setValue("vEndLeft", barsWithBondSlip.get(j).getValue("vStartLeft"));
+              } else {
+                bar.setValue("vEndRight", barsWithBondSlip.get(j).getValue("vEndLeft"));
+                bar.setValue("vEndLeft", barsWithBondSlip.get(j).getValue("vEndRight"));                
+              }
+              break;              
+            }           
+          }
+          
         }
         
-        bar.setValue("vInternalLeft", internalVerticesReplicatedLeft);
+        // internal vertices
+        LinkedList<Vertex> internalVerticesRight = new LinkedList<Vertex>();
+        LinkedList<Vertex> internalVerticesLeft = new LinkedList<Vertex>();
+        for (int j = 0; j < bar.getRightHalfEdge().getInternalVertices().size(); j++) {
+          // at the right side
+          opMV.addVertex(new IPoint3d(bar.getRightHalfEdge().getInternalVertices().get(j).getCoords()));
+          opMV.getVertex().getValues().putAll(bar.getRightHalfEdge().getInternalVertices().get(j).getValues());
+          internalVerticesRight.add(opMV.getVertex());
+          
+          // at the left side
+          opMV.addVertex(new IPoint3d(bar.getRightHalfEdge().getInternalVertices().get(j).getCoords()));
+          opMV.getVertex().getValues().putAll(bar.getRightHalfEdge().getInternalVertices().get(j).getValues());
+          internalVerticesLeft.add(opMV.getVertex());          
+        }
+        bar.setValue("vInternalRight", internalVerticesRight);          
+        bar.setValue("vInternalLeft", internalVerticesLeft);
         
-        
-        // changes the incidence of the faces where there are bars with bond slip
-        
+        // Replace plane elements incidence (where there are bars with bond slip)
         Vertex nextVertex;
+        boolean faceIsRight;
         for (int j = 0; j < dataStructure.getFacesList().size(); j++) {
           Face face = dataStructure.getFacesList().get(j);
           HalfEdge halfEdge;
+          incidence.clear();
           for (int k = 0; k < face.getLoopList().get(0).getHalfEdgeList().size(); k++) {
             halfEdge = face.getLoopList().get(0).getHalfEdgeList().get(k);
             incidence.add(halfEdge.getVertex());
@@ -675,75 +736,57 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
           }
           incidence.addAll(face.getInternalVertices());
           
-          boolean faceIsRight;
-          
-          for (int k = 0; k < incidence.size(); k++) {
-            faceIsRight = false;
+          if (incidence.contains(bar.getVStart()) && incidence.contains(bar.getVEnd())) {
             
-            if (incidence.contains(bar.getVStart()) && incidence.contains(bar.getVEnd())) {
-                
-                
-              if (incidence.get(incidence.size() - 1) == bar.getVEnd()) {
-                nextVertex = incidence.get(0);
-              } else {
-                nextVertex = incidence.get(incidence.indexOf(bar.getVEnd()) + 1);
-              }
-                
-              if (nextVertex.equals(bar.getVStart()) || bar.getRightHalfEdge().getInternalVertices().contains(nextVertex)) {
-                faceIsRight = true;   
-              } 
-                
-              for (int m = 0; m < face.getLoopList().get(0).getHalfEdgeList().size(); m++) {
-                halfEdge = face.getLoopList().get(0).getHalfEdgeList().get(m);
-                Edge edge;
-                if (halfEdge.getEdge().getVStart().equals(bar.getVStart()) && halfEdge.getEdge().getVEnd().equals(bar.getVEnd())) {
-                  edge = halfEdge.getEdge();
-                  if (faceIsRight) {
-                    edge.setVStart((Vertex) bar.getValues().get("vStartRight"));
-                    edge.setVEnd((Vertex) bar.getValues().get("vEndRight"));
-                    
-                    edge.getRightHalfEdge().setVertex((Vertex) bar.getValues().get("vStartRight"));
-                    edge.getRightHalfEdge().getInternalVertices().clear();
-                    LinkedList<Vertex> vInternalRight = (LinkedList<Vertex>)bar.getValues().get("vInternalRight"); 
-                    edge.getRightHalfEdge().getInternalVertices().addAll(vInternalRight);
-                    
-                    edge.getLeftHalfEdge().setVertex((Vertex) bar.getValues().get("vEndRight"));
-                    Collections.reverse(vInternalRight);
-                    edge.getLeftHalfEdge().getInternalVertices().addAll(vInternalRight);
-                  } else {
-                    edge.setVStart((Vertex) bar.getValues().get("vStartLeft"));
-                    edge.setVEnd((Vertex) bar.getValues().get("vEndLeft"));
-                    
-                    edge.getRightHalfEdge().setVertex((Vertex) bar.getValues().get("vStartLeft"));
-                    LinkedList<Vertex> vInternalLeft = (LinkedList<Vertex>)bar.getValues().get("vInternalLeft");
-                    edge.getRightHalfEdge().getInternalVertices().clear();
-                    edge.getRightHalfEdge().getInternalVertices().addAll(vInternalLeft);
-                    
-                    edge.getLeftHalfEdge().setVertex((Vertex) bar.getValues().get("vEndLeft"));
-                    Collections.reverse(vInternalLeft);
-                    edge.getLeftHalfEdge().getInternalVertices().clear();
-                    edge.getLeftHalfEdge().getInternalVertices().addAll(vInternalLeft);
-                  }
-                }
-              }           
-                
+            if (incidence.get(incidence.size() - 1) == bar.getVEnd()) {
+              nextVertex = incidence.get(0);
+            } else {
+              nextVertex = incidence.get(incidence.indexOf(bar.getVEnd()) + 1);
+            }            
+
+            faceIsRight = true;            
+            if (nextVertex.equals(bar.getVStart()) || bar.getRightHalfEdge().getInternalVertices().contains(nextVertex)) {
+              faceIsRight = false;   
             }
-              
             
-            
-          }
-          
-        }
-        
-      }
-      
+            for (int k = 0; k < face.getLoopList().get(0).getHalfEdgeList().size(); k++) {
+              halfEdge = face.getLoopList().get(0).getHalfEdgeList().get(k);
+              Edge edge;
+              if (halfEdge.getEdge().getVStart().equals(bar.getVStart()) && halfEdge.getEdge().getVEnd().equals(bar.getVEnd())) {
+                edge = halfEdge.getEdge();
+                if (faceIsRight) {
+                  edge.setVStart((Vertex) bar.getValues().get("vStartRight"));
+                  edge.setVEnd((Vertex) bar.getValues().get("vEndRight"));
+                  
+                  edge.getRightHalfEdge().setVertex((Vertex) bar.getValues().get("vStartRight"));
+                  edge.getRightHalfEdge().getInternalVertices().clear();
+                  LinkedList<Vertex> vInternalRight = (LinkedList<Vertex>)bar.getValues().get("vInternalRight"); 
+                  edge.getRightHalfEdge().getInternalVertices().addAll(vInternalRight);
+                  
+                  edge.getLeftHalfEdge().setVertex((Vertex) bar.getValues().get("vEndRight"));
+                  Collections.reverse(vInternalRight);
+                  edge.getLeftHalfEdge().getInternalVertices().addAll(vInternalRight);
+                } else {
+                  edge.setVStart((Vertex) bar.getValues().get("vStartLeft"));
+                  edge.setVEnd((Vertex) bar.getValues().get("vEndLeft"));
+                  
+                  edge.getRightHalfEdge().setVertex((Vertex) bar.getValues().get("vStartLeft"));
+                  LinkedList<Vertex> vInternalLeft = (LinkedList<Vertex>)bar.getValues().get("vInternalLeft");
+                  edge.getRightHalfEdge().getInternalVertices().clear();
+                  edge.getRightHalfEdge().getInternalVertices().addAll(vInternalLeft);
+                  
+                  edge.getLeftHalfEdge().setVertex((Vertex) bar.getValues().get("vEndLeft"));
+                  Collections.reverse(vInternalLeft);
+                  edge.getLeftHalfEdge().getInternalVertices().clear();
+                  edge.getLeftHalfEdge().getInternalVertices().addAll(vInternalLeft);
+                }
+              }
+            }   
+          } 
+        }      
+      }      
     }
-    
-    
-    
-    
-    
-    
+       
     isGFEM = false;
     FemModel model;
     ArrayList<String> dOFLabels = super.getAnalysisModelDOFLabels().getPointValue();
@@ -862,7 +905,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
             springs.addPointValue((Double) vertex.getValue("SPRING-" + dOFLabels.get(j)));
           } catch (NullPointerException e) {
             springs.addPointValue(0.0);
-            }
+          }
 
           try {
             preDisplacements.addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
@@ -884,7 +927,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       }
 
       // creating the elements
-      incidence.clear();
+      ArrayList<Vertex> incidence = new ArrayList<Vertex>();
 
       for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
         Face face = dataStructure.getFacesList().get(i);
@@ -1113,7 +1156,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       }
 
       // creating the elements
-      incidence.clear();
+      ArrayList<Vertex> incidence = new ArrayList<Vertex>();
 
       for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
         Face face = dataStructure.getFacesList().get(i);
@@ -1541,10 +1584,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     
     // Steel Reinforcing Bars
     
-
     if (!bars.isEmpty()) {
-      
-      Edge bar;
       
       ArrayList<Vertex> barIncidence = new ArrayList<Vertex>();
      
@@ -1608,8 +1648,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         if (!model.getMaterialsList().contains(((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial())) {
           model.add(((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial());
         }
-        
-        
+               
         /*****************************************/
         
         barIncidence.clear();
@@ -1640,13 +1679,10 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
           /*****************************************/
 
           list.add(elementNode);
-          
         }
 
         barElement.setIncidence(list);
-        
-        
-        
+                
         if (!isGFEM) {
           
           model.add(barElement);
@@ -1675,7 +1711,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     
     // Spring elements to represent bond slip
     
-    if (!barsWithBondSlip.isEmpty() && withBondSlip) {
+    if (withBondSlip) {
       
       ArrayList<Vertex> springIncidence = new ArrayList<Vertex>();
       
@@ -1703,7 +1739,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       Bar leftSpringElement;
       
       for (int i = 0; i < barsWithBondSlip.size(); i++) {
-        Edge bar = barsWithBondSlip.get(i);
+        bar = barsWithBondSlip.get(i);
         
         LinkedList<Vertex> rightVerticesList = new LinkedList<Vertex>();
         rightVerticesList.add((Vertex) bar.getValues().get("vStartRight"));
@@ -1862,13 +1898,23 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   }
 
   /**
-   * Verifies if everything is ok with the model information. a) Element without
-   * section b) Section without material c) Section with null thickness d) No
-   * load combinations e) Load combination without load cases f) There is an
-   * element that is not triangular or quadrilateral h) There is a material
-   * without inelastic law and it is necessary l) The solution is incremental
-   * but there is no load case incremental m) Checks whether the analysis is by
-   * GFEM and the analysis model is Axisymmetric
+   * Verifies if everything is ok with the model information.
+   * 
+   * a) Element without section
+   * b) Section without material
+   * c) Section with null thickness
+   * d) No load combinations
+   * e) Load combination without load cases
+   * f) There is an element that is not triangular or quadrilateral
+   * g) The constitutive model wasn't chosen
+   * h) There is a material without inelastic law and it is necessary
+   * l) The solution is incremental but there is no load case incremental
+   * m) Checks whether the analysis is by GFEM and the analysis model is Axisymmetric
+   * n) Checks whether the analysis is by GFEM and with steel reinforcing bars
+   * o) Steel reinforcing bars without section
+   * p) Section of steel reinforcing bars without material
+   * q) Section of steel reinforcing bars with a null area
+   * r) Bars with bond slip and the same incidence
    * 
    * @param dataStructure the Half Edge Data Structure to verify
    * @return message The error message.
@@ -1888,6 +1934,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     int o = 0;
     int p = 0;
     int q = 0;
+    int r = 0;
 
     for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
       Face face = dataStructure.getFacesList().get(i);
@@ -1975,8 +2022,10 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         n++;
       }
       
+      Edge bar;
+      
       for (int i = 0; i < this.barsDataStructure.getEdgesList().size(); i++) {
-        Edge bar = this.barsDataStructure.getEdgesList().get(i);
+        bar = this.barsDataStructure.getEdgesList().get(i);
         
         if (((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))) == null) {
           o++;
@@ -1994,6 +2043,30 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
           } 
         }    
       }
+      
+      // Identify bars with bond slip
+      LinkedList<Edge> barsWithBondSlip = new LinkedList<Edge>();
+      for (int i = 0; i < this.barsDataStructure.getEdgesList().size(); i++) {
+        bar = this.barsDataStructure.getEdgesList().get(i);
+        if (((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial() instanceof LinearElasticIsotropicBondSlip) {
+          barsWithBondSlip.add(bar);
+        }
+      }
+      
+      Edge barWithBondSlip;
+      outerloop: for (int i = 0; i < barsWithBondSlip.size(); i++) {
+        barWithBondSlip = barsWithBondSlip.get(i);        
+        for (int j = 0; j < barsWithBondSlip.size(); j++) {
+          if (!barWithBondSlip.equals(barsWithBondSlip.get(j))
+              && (barWithBondSlip.getVStart().equals(barsWithBondSlip.get(j).getVStart())
+                  || barWithBondSlip.getVStart().equals(barsWithBondSlip.get(j).getVEnd()))
+              && (barWithBondSlip.getVEnd().equals(barsWithBondSlip.get(j).getVEnd())
+                  || barWithBondSlip.getVEnd().equals(barsWithBondSlip.get(j).getVStart()))) {
+            r++;
+            break outerloop;
+          }
+        }   
+      }     
     }
 
     String msg = "";
@@ -2071,6 +2144,10 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     } else if (q > 1) {
       msg += "There are cross sections of steel reinforcing bars with null area.\n";
     }
+    
+    if (r != 0) {
+      msg += "There are bars with bond slip and the same incidence!\n";
+    }    
     
     return msg;
   }

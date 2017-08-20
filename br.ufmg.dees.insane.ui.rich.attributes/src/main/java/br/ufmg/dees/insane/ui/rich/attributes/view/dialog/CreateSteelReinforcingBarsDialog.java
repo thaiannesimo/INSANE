@@ -147,7 +147,7 @@ public class CreateSteelReinforcingBarsDialog extends JDialog implements ActionL
     Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     this.setIconImage(ico);
 
-    Dimension dim = new Dimension(300, 230);
+    Dimension dim = new Dimension(300, 250);
     this.setSize(dim);
     this.setPreferredSize(dim);
     this.setMaximumSize(dim);
@@ -259,6 +259,12 @@ public class CreateSteelReinforcingBarsDialog extends JDialog implements ActionL
     existingVRadioButton.setText("Create bar based in two existing vertex:");
     existingVRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
     existingVRadioButton.setBorder(BorderFactory.createEmptyBorder());
+    existingVRadioButton.setMargin(new Insets(0, 0, 0, 0));
+    panelVertex.add(existingVRadioButton);
+    existingVRadioButton.setBounds(5, 15, 280, 20);
+    existingVRadioButton.setSelected(true);
+    fieldEdge.setEnabled(false);
+    labelEdge.setEnabled(false);
     existingVRadioButton.addActionListener(new ActionListener() {
       
       public void actionPerformed(ActionEvent e) {
@@ -276,15 +282,14 @@ public class CreateSteelReinforcingBarsDialog extends JDialog implements ActionL
       }
     });
     
-    existingVRadioButton.setMargin(new Insets(0, 0, 0, 0));
-    panelVertex.add(existingVRadioButton);
-    existingVRadioButton.setBounds(5, 15, 280, 20);
-    
     // create reinforcement bars based in one existing edge
     existingEdgeRadioButton = new JRadioButton();
     existingEdgeRadioButton.setText("Create bar based in one existing edge:");
     existingEdgeRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
     existingEdgeRadioButton.setBorder(BorderFactory.createEmptyBorder());
+    existingEdgeRadioButton.setMargin(new Insets(0, 0, 0, 0));
+    panelEdge.add(existingEdgeRadioButton);
+    existingEdgeRadioButton.setBounds(5, 15, 280, 20); 
     existingEdgeRadioButton.addActionListener(new ActionListener() {
       
       public void actionPerformed(ActionEvent e) {
@@ -301,12 +306,6 @@ public class CreateSteelReinforcingBarsDialog extends JDialog implements ActionL
         }
       }
     });
-    
-    existingEdgeRadioButton.setMargin(new Insets(0, 0, 0, 0));
-    panelEdge.add(existingEdgeRadioButton);
-    existingEdgeRadioButton.setBounds(5, 15, 280, 20);    
-  
-    
     
     // OK button
     okButton = new JButton();

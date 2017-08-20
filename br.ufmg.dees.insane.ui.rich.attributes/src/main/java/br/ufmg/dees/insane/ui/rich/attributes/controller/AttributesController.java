@@ -108,6 +108,12 @@ public class AttributesController extends Controller {
     edgesComposer.getVisualizable().setIsOn(true);
     this.addComposer(edgesComposer);
 
+    if (intFrame.getCombinable() instanceof PlaneStaticAnalysis) {
+      steelReinforcingBarsComposer = new SteelReinforcingBarsComposer(this.view, ((PlaneStaticAnalysis) intFrame.getCombinable()).getBarsDataStructure());
+      steelReinforcingBarsComposer.getVisualizable().setIsOn(true);
+      this.addComposer(steelReinforcingBarsComposer);      
+    }
+
     nodesComposer = new VerticesComposer(this.view, this.getModel());
     nodesComposer.getVisualizable().setIsOn(true);
     this.addComposer(nodesComposer);
@@ -147,12 +153,6 @@ public class AttributesController extends Controller {
     discontinuitiesComposer = new DiscontinuityComposer(this.view, this.getModel());
     discontinuitiesComposer.getVisualizable().setIsOn(true);
     this.addComposer(discontinuitiesComposer);
-    
-    if (intFrame.getCombinable() instanceof PlaneStaticAnalysis) {
-      steelReinforcingBarsComposer = new SteelReinforcingBarsComposer(this.view, ((PlaneStaticAnalysis) intFrame.getCombinable()).getBarsDataStructure());
-      steelReinforcingBarsComposer.getVisualizable().setIsOn(true);
-      this.addComposer(steelReinforcingBarsComposer);      
-    }
     
   }
 
