@@ -416,6 +416,18 @@ public abstract class IntegrationCell {
    * @return an instance of an inherited class of IntegrationCell
    */
   public static IntegrationCell createInstance(String st) {
+    if (st.equals(UnidimensionalIntCell.class.getSimpleName())) {
+    	return new UnidimensionalIntCell();
+    }
+    if (st.equals(PointIntegrationCell.class.getSimpleName())) {
+    	return new PointIntegrationCell();
+    }
+    if (st.equals(TriangularIntCell.class.getSimpleName())) {
+    	return new TriangularIntCell();
+    }
+    if (st.equals(QuadrilateralIntCell.class.getSimpleName())) {
+    	return new QuadrilateralIntCell();
+    }
     return null;
   }
 

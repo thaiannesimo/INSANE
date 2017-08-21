@@ -625,6 +625,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 		String label;
 		IPoint3d point;
 		double[] outwardNormal;
+		ConstitutiveModel cm;
+		AnalysisModel am;
 
 		try {
 
@@ -695,15 +697,19 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 									xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "AnalysisModel"));
 									if (!(xmlElement == null)) {
 										text = xmlElement.getLocalName().trim();
-										intCell.setAnalysisModel(AnalysisModel.createInstance(text));
+										am = AnalysisModel.createInstance(text);
+										intCell.setAnalysisModel(am);
+										this.discreteModel.add(am);
 									} //End of <AnalysisModel>
 
 									//The <ConstitutiveModel>
 									xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "ConstitutiveModel"));
 									if (!(xmlElement == null)) {
 										text = xmlElement.getLocalName().trim();
-										intCell.setConstitutiveModel(ConstitutiveModel.createInstance(text, 
-												this.discreteModel.getGlobalAnalysisModel().getClass().getSimpleName()));
+										cm = ConstitutiveModel.createInstance(text, 
+												this.discreteModel.getGlobalAnalysisModel().getClass().getSimpleName());
+										intCell.setConstitutiveModel(cm);
+										this.discreteModel.add(cm);
 									} //End of <ConstitutiveModel>
 
 									//The <Degeneration>
@@ -764,10 +770,10 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 									
 								} //End of <IntegrationCell>
 							} //End of cells iterator
-							
-							//Adding this integration domain to the model
-							this.discreteModel.addIntegrationDomain(intDom);
 						}
+						
+						//Adding this integration domain to the model
+						this.discreteModel.addIntegrationDomain(intDom);
 					} 			
 				} //End of integration domains iterator	
 			}
