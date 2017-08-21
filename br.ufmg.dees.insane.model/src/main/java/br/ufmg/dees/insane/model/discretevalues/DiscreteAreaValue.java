@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.model.discretevalues;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.analysismodel.AreaValue;
+import br.ufmg.dees.insane.analysismodel.AreaValueAm;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.shape.Q16;
 import br.ufmg.dees.insane.model.femmodel.shape.Q4;
@@ -139,7 +139,7 @@ public class DiscreteAreaValue extends DiscreteFieldValue {
     }
 
     //Setting the analysis model and the base analysis model
-    AreaValue am = new AreaValue();
+    AreaValueAm am = new AreaValueAm();
     am.setBaseAnalysisModel(this.getBaseAnalysisModel());
     this.getIntCell().setAnalysisModel(am);
 

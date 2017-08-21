@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.model.discretevalues;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.analysismodel.LineValue;
+import br.ufmg.dees.insane.analysismodel.LineValueAm;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.femmodel.shape.L3;
@@ -96,7 +96,7 @@ public class DiscreteLineValue extends DiscreteFieldValue {
     }
 
     //Setting the analysis model and the base analysis model
-    LineValue am = new LineValue();
+    LineValueAm am = new LineValueAm();
     am.setBaseAnalysisModel(this.getBaseAnalysisModel());
     this.getIntCell().setAnalysisModel(am);
 

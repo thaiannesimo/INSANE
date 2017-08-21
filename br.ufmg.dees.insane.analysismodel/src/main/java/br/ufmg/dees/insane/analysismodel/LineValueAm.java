@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
  * @since may 2017
  *
  */
-public class LineValue extends ValueAnalysisModel {
+public class LineValueAm extends ValueAnalysisModel {
 
   private static final long serialVersionUID = 1L;
 
