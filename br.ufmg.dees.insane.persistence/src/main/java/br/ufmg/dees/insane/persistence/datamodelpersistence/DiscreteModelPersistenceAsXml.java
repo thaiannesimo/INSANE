@@ -423,7 +423,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 		try {
 
 			//Read the <NodesList>
-			OMElement elmNodesList = omElement.getFirstChildWithName(new QName(ns, "NodesList"));
+			OMElement elmNodesList = omElement.getFirstChildWithName(new QName(ns, "NodeList"));
 			if (!(elmNodesList == null)) {
 
 				//Iterator over the elements <Node>
