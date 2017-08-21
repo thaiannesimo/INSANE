@@ -97,4 +97,10 @@ public class GFemSolid extends Solid implements GFemAnalysisModel {
     }
     return b;
   }
+
+  @Override
+  public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 }

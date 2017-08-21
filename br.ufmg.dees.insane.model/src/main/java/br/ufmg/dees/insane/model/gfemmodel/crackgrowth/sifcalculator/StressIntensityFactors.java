@@ -519,7 +519,7 @@ public class StressIntensityFactors {
         
         IMatrix shapeFunc = ((EnrichedShape) shape).getShapeFunction(naturalCoords, element);
 //        IMatrix derviedShapeFunction = ((EnrichedShape) shape).getDerivedShapeFunction(naturalCoords, element);
-        IMatrix derivedShapeFunc =  ((GFemAnalysisModel) element.getAnalysisModel()).getStateVariablesOperator2(origDerivedShapeFunction, shapeFunc);
+        IMatrix derivedShapeFunc =  ((GFemAnalysisModel) element.getAnalysisModel()).getStateVariablesOperator(origDerivedShapeFunction, shapeFunc);
         
         IVector dUdx = new IVector(6); 
         dUdx.mul(derivedShapeFunc, dispVector);

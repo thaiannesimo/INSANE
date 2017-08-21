@@ -127,6 +127,23 @@ public class GFemReissnerMindlinPlate extends ReissnerMindlinPlate implements GF
     }
     return matrixN;
   }
+  
+  public IMatrix getStateVariablesOperator(IMatrix matrixD, IMatrix n) {
+    int nNodes = matrixD.getNumCol();
+    IMatrix matrixDn = new IMatrix(6, (3 * nNodes));
+    int j = 0;
+    for (int i = 0; i < matrixD.getNumCol(); i++) {
+      matrixDn.setElement(0, j, matrixD.getElement(0, i));
+      matrixDn.setElement(1, j, matrixD.getElement(1, i));
+      matrixDn.setElement(2, (j + 1), matrixD.getElement(0, i));
+      matrixDn.setElement(3, (j + 1), matrixD.getElement(1, i));
+      matrixDn.setElement(4, (j + 2), matrixD.getElement(0, i));
+      matrixDn.setElement(5, (j + 2), matrixD.getElement(1, i));
+      j = j + 3;
+    }
+    return matrixDn;
+  }
+}
 
   // @Override
   // public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
@@ -139,4 +156,4 @@ public class GFemReissnerMindlinPlate extends ReissnerMindlinPlate implements GF
   // }
   // return matrixN;
   // }
-}
+
