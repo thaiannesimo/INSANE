@@ -1070,7 +1070,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         solution.setGlobalSolverType(Integer.parseInt(text));
-      }
+      } 
 
       // Read "<LocalSolverType ...>"
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "LocalSolverType"));
@@ -1142,78 +1142,78 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         printSteps = 1;
       }
 
-      // //Implementations for the SIF calculations
-      CrackData crackData;
-      crackData = new CrackData();
-      // Read "<crackTipPoint ...>"
-      xmlElement = solElement.getFirstChildWithName(new QName(ns, "crackTipPoint"));
-      if (!(xmlElement == null)) {
-        text = xmlElement.getText().trim();
-        ArrayList<Double> crackTipPointCoordinates = new ArrayList<Double>();
-        StringTokenizer stk = new StringTokenizer(text, " ");
-        int cont = stk.countTokens();
-        for (int i = 0; i < cont; i++) {
-          crackTipPointCoordinates.add(Double.parseDouble(stk.nextToken()));
-        }
-        ((CrackData) crackData).setCrackTipPoint(crackTipPointCoordinates);
-      }
-      //
-      // // Read "<numberOfElementLayers ...>"
-      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
-      // "numberOfElementLayers"));
-      // if (!(xmlElement == null)) {
-      // text = xmlElement.getText().trim();
-      // ((J_integralPath)
-      // J_path).setNumberOfElementLayers(Integer.parseInt(text));
-      // }
-
-      // Read "<crackDirectionAngle ...>"
-      xmlElement = solElement.getFirstChildWithName(new QName(ns, "crackDirectionAngle"));
-      if (!(xmlElement == null)) {
-        text = xmlElement.getText().trim();
-        ((CrackData) crackData).setCrackDirectionAngle(Double.parseDouble(text));
-      }
-
-      // Read "<elementsIntersectedByCrack ...>"
-      xmlElement = solElement.getFirstChildWithName(new QName(ns, "elementsIntersectedByCrack"));
-      if (!(xmlElement == null)) {
-        text = xmlElement.getText().trim();
-        ArrayList<String> elementsPassedByCrack = new ArrayList<String>();
-        StringTokenizer stk = new StringTokenizer(text, " ");
-        int cont = stk.countTokens();
-        for (int i = 0; i < cont; i++) {
-          elementsPassedByCrack.add(stk.nextToken());
-        }
-        ((CrackData) crackData).setElemIntersectedByCrack(elementsPassedByCrack);
-      }
-
-      // Read "<crackModes ...>"
-      xmlElement = solElement.getFirstChildWithName(new QName(ns, "crackModes"));
-      if (!(xmlElement == null)) {
-        text = xmlElement.getText().trim();
-        StringTokenizer stk = new StringTokenizer(text, " ");
-        int cont = stk.countTokens();
-        int[] crackModes = new int[cont];
-        for (int i = 0; i < cont; i++) {
-          crackModes[i] = Integer.parseInt(stk.nextToken());
-        }
-        ((CrackData) crackData).setCrackModes(crackModes);
-      }
-
-      // Read "<analyticKI ...>"
-      xmlElement = solElement.getFirstChildWithName(new QName(ns, "InteractIntegRadiusMultiplier"));
-      if (!(xmlElement == null)) {
-        text = xmlElement.getText().trim();
-        ((CrackData) crackData).setIntegralRadiusMultiplier(Double.parseDouble(text));
-      }
-
-      StressMethod stressMethod = new StressMethod();
-      stressMethod.setCrackData(crackData);
-      stressMethod.setModel(this.model);
-
-      interacInteg = new ComputeInteractionIntegral();
-      interacInteg.setModel(this.model);
-      interacInteg.setCrackData(crackData);
+//      // //Implementations for the SIF calculations
+//      CrackData crackData;
+//      crackData = new CrackData();
+//      // Read "<crackTipPoint ...>"
+//      xmlElement = solElement.getFirstChildWithName(new QName(ns, "crackTipPoint"));
+//      if (!(xmlElement == null)) {
+//        text = xmlElement.getText().trim();
+//        ArrayList<Double> crackTipPointCoordinates = new ArrayList<Double>();
+//        StringTokenizer stk = new StringTokenizer(text, " ");
+//        int cont = stk.countTokens();
+//        for (int i = 0; i < cont; i++) {
+//          crackTipPointCoordinates.add(Double.parseDouble(stk.nextToken()));
+//        }
+//        ((CrackData) crackData).setCrackTipPoint(crackTipPointCoordinates);
+//      }
+//      //
+//      // // Read "<numberOfElementLayers ...>"
+//      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
+//      // "numberOfElementLayers"));
+//      // if (!(xmlElement == null)) {
+//      // text = xmlElement.getText().trim();
+//      // ((J_integralPath)
+//      // J_path).setNumberOfElementLayers(Integer.parseInt(text));
+//      // }
+//
+//      // Read "<crackDirectionAngle ...>"
+//      xmlElement = solElement.getFirstChildWithName(new QName(ns, "crackDirectionAngle"));
+//      if (!(xmlElement == null)) {
+//        text = xmlElement.getText().trim();
+//        ((CrackData) crackData).setCrackDirectionAngle(Double.parseDouble(text));
+//      }
+//
+//      // Read "<elementsIntersectedByCrack ...>"
+//      xmlElement = solElement.getFirstChildWithName(new QName(ns, "elementsIntersectedByCrack"));
+//      if (!(xmlElement == null)) {
+//        text = xmlElement.getText().trim();
+//        ArrayList<String> elementsPassedByCrack = new ArrayList<String>();
+//        StringTokenizer stk = new StringTokenizer(text, " ");
+//        int cont = stk.countTokens();
+//        for (int i = 0; i < cont; i++) {
+//          elementsPassedByCrack.add(stk.nextToken());
+//        }
+//        ((CrackData) crackData).setElemIntersectedByCrack(elementsPassedByCrack);
+//      }
+//
+//      // Read "<crackModes ...>"
+//      xmlElement = solElement.getFirstChildWithName(new QName(ns, "crackModes"));
+//      if (!(xmlElement == null)) {
+//        text = xmlElement.getText().trim();
+//        StringTokenizer stk = new StringTokenizer(text, " ");
+//        int cont = stk.countTokens();
+//        int[] crackModes = new int[cont];
+//        for (int i = 0; i < cont; i++) {
+//          crackModes[i] = Integer.parseInt(stk.nextToken());
+//        }
+//        ((CrackData) crackData).setCrackModes(crackModes);
+//      }
+//
+//      // Read "<analyticKI ...>"
+//      xmlElement = solElement.getFirstChildWithName(new QName(ns, "InteractIntegRadiusMultiplier"));
+//      if (!(xmlElement == null)) {
+//        text = xmlElement.getText().trim();
+//        ((CrackData) crackData).setIntegralRadiusMultiplier(Double.parseDouble(text));
+//      }
+//
+//      StressMethod stressMethod = new StressMethod();
+//      stressMethod.setCrackData(crackData);
+//      stressMethod.setModel(this.model);
+//
+//      interacInteg = new ComputeInteractionIntegral();
+//      interacInteg.setModel(this.model);
+//      interacInteg.setCrackData(crackData);
       // // end of Implementations for the SIF calculations
 
       // Read "<Step ...>"
