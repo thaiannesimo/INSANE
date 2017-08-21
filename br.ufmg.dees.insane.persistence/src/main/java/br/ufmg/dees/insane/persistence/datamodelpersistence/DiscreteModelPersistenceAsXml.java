@@ -871,6 +871,12 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 										text = xmlElement.getFirstChildWithName(new QName(ns, "BaseAnalysisModel")).getText().trim();
 										discretePointValue.setBaseAnalysisModel(AnalysisModel.createInstance(text));
 									} //End of <BaseAnalysisModel>
+									
+									//The <Degeneration>
+									if (!(xmlElement.getFirstChildWithName(new QName(ns, "Degeneration")) == null)) {
+										text = xmlElement.getFirstChildWithName(new QName(ns, "Degeneration")).getText().trim();
+										discretePointValue.getIntCell().addDegeneration(this.discreteModel.getDegeneration(text));
+									} //End of <Degeneration>
 
 									//Add this point value to the list of point values of this set
 									discreteValues.addPointValue(discretePointValue);
@@ -939,6 +945,12 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 										text = xmlElement.getFirstChildWithName(new QName(ns, "BaseAnalysisModel")).getText().trim();
 										discreteLineValue.setBaseAnalysisModel(AnalysisModel.createInstance(text));
 									} //End of <BaseAnalysisModel>
+									
+									//The <Degeneration>
+									if (!(xmlElement.getFirstChildWithName(new QName(ns, "Degeneration")) == null)) {
+										text = xmlElement.getFirstChildWithName(new QName(ns, "Degeneration")).getText().trim();
+										discreteLineValue.getIntCell().addDegeneration(this.discreteModel.getDegeneration(text));
+									} //End of <Degeneration>
 
 									//Add this line load to the list of line loads of this set
 									discreteValues.addLineValue(discreteLineValue);
@@ -3444,6 +3456,11 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 						OMElement elmBaseAm = fac.createOMElement("BaseAnalysisModel", "http://www.dees.ufmg.br", null);
 						elmPointValue.addChild(elmBaseAm);
 						elmBaseAm.addChild(fac.createOMText(domainValue.getBaseAnalysisModel().getClass().getSimpleName()));
+						
+						//Creating the <Degeneration>
+						OMElement elmDegeneration = fac.createOMElement("Degeneration", "http://www.dees.ufmg.br", null);
+						elmPointValue.addChild(elmDegeneration);
+						elmDegeneration.addChild(fac.createOMText(domainValue.getIntegrationPoints().get(0).getOriginalLabel()));
 
 					} //End of <PointLoad>
 
@@ -3496,6 +3513,11 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 						OMElement elmBaseAm = fac.createOMElement("BaseAnalysisModel", "http://www.dees.ufmg.br", null);
 						elmLineLoad.addChild(elmBaseAm);
 						elmBaseAm.addChild(fac.createOMText(domainValue.getBaseAnalysisModel().getClass().getSimpleName()));
+						
+						//Creating the <Degeneration>
+						OMElement elmDegeneration = fac.createOMElement("Degeneration", "http://www.dees.ufmg.br", null);
+						elmLineLoad.addChild(elmDegeneration);
+						elmDegeneration.addChild(fac.createOMText(domainValue.getIntegrationPoints().get(0).getOriginalLabel()));
 
 					} //End of <LineLoad>
 

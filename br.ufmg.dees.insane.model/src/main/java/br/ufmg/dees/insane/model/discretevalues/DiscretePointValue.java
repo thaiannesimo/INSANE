@@ -103,6 +103,7 @@ public class DiscretePointValue extends DiscreteDomainValue {
 		//this.dg.init();
 
 		int[] intOrd = {1, 0, 0};
+		this.getIntCell().createDegenerations(intOrd);
 		this.getIntCell().initDegenerations(intOrd);
 		this.getIntCell().getDegenerations().get(0).getRepresentation().setCartesianCoords(this.pointValue.getCoord());
 
