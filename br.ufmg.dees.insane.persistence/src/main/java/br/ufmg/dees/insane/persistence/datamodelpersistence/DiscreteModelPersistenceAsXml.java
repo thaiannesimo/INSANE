@@ -693,6 +693,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 									//Initialization of the cell
 									intCell = IntegrationCell.createInstance(xmlElement.getText().trim());
 									intCell.setLabel(label);
+									intCell.setIntegrationDomain(intDom);
 
 									//The <AnalysisModel>
 									xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "AnalysisModel"));
