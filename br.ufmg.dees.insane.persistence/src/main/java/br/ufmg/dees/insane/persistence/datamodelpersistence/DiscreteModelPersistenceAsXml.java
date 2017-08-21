@@ -824,7 +824,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 										while (stk.hasMoreTokens()) {
 											dpv.addPointValue(Double.parseDouble(stk.nextToken()));
 										}
-										pv.addValue(dpv);
+										pv.setValue(dpv);
 									}
 
 									//Adding the value to the map of nodal values
@@ -860,7 +860,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 										while (stk.hasMoreTokens()) {
 											dpv.addPointValue(Double.parseDouble(stk.nextToken()));
 										}
-										pv.addValue(dpv);
+										pv.setValue(dpv);
 									} //End of <Value>
 
 									//Adding the point value
@@ -930,7 +930,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 												while (stk.hasMoreTokens()) {
 													dpv.addPointValue(Double.parseDouble(stk.nextToken()));
 												}
-												pv.addValue(dpv);
+												pv.setValue(dpv);
 											} //End of <Value>
 
 											//Adding the point value to the line value
