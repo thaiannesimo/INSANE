@@ -3271,20 +3271,6 @@ public class Persistence extends Observable implements Observer {
 	}
 
 	/**
-	 * Fill the XML file using the scalar functions from the discrete model.
-	 */
-	public void fillFileFromScalarFunctions() {
-		//TODO
-	}
-
-	/**
-	 * Fill the XML file using the load combinations from the discrete model.
-	 */
-	public void fillFileFromLoadCombinations() {
-		//TODO
-	}
-
-	/**
 	 * Returns the solution.
 	 * @return the solution
 	 */
