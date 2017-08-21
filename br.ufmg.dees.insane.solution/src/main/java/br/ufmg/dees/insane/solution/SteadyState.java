@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.solution;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Observable;
 import java.util.Observer;
 
@@ -59,7 +60,9 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressIntensityFactors;
+import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressMethod;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
@@ -297,7 +300,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
         crackTipPoint.setX(3.5);
         crackTipPoint.setY(0.0);
         crackTipPoint.setZ(0.0);
-        double integRadius = 1.0;
+        double integRadius = 2.0;
         int [] fracModes = {1};
         StressIntensityFactors sif = new StressIntensityFactors(crackTipPoint, thetaCrack, integRadius, fracModes, this.assembler.getModel());
         System.out.println("mode I SIF = " + sif.getInteractionIntegral().get(0));
@@ -305,6 +308,13 @@ public class SteadyState extends Solution implements Observer, Serializable {
 //        System.out.println("mode III SIF = " + interacIntegral.getInteractionIntegralPlate().get(2));
         
         //SIF by Stress Method
+        StressMethod stressMet = new StressMethod();
+        stressMet.setCrackTipPoint(crackTipPoint);
+        stressMet.setModel(this.getAssembler().getModel());
+        ArrayList<Element> crackEl = stressMet.getCrackTipElements();
+        stressMet = new StressMethod(crackTipPoint, thetaCrack, crackEl, this.assembler.getModel());
+        System.out.println("Mode I SIF = " + stressMet.getK1());
+        System.out.println("Mode II SIF = " + stressMet.getK2());
         
         
       }

@@ -54,6 +54,10 @@ public class StressMethod {
   double radius;
   double deltaTheta;
   
+  public StressMethod () {
+    
+  }
+  
   public StressMethod (IPoint3d crackTip, double theta, ArrayList<Element> listOfCrackTipElements, Model model) { 
     this.crackTipPoint = crackTip;
     this.thetaCrack = theta;
@@ -468,5 +472,23 @@ public class StressMethod {
     
     return area;
   }
+
+  public IPoint3d getCrackTipPoint() {
+    return crackTipPoint;
+  }
+
+  public void setCrackTipPoint(IPoint3d crackTipPoint) {
+    this.crackTipPoint = crackTipPoint;
+  }
+
+  public ArrayList<Element> getListOfCrackedElements() {
+    return listOfCrackedElements;
+  }
+
+  public void setListOfCrackedElements(ArrayList<Element> listOfCrackedElements) {
+    this.listOfCrackedElements = listOfCrackedElements;
+  }
+  
+  
 
 }
