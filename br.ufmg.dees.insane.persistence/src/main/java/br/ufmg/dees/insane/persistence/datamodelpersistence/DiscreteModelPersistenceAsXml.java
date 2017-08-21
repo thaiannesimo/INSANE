@@ -906,7 +906,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
 										//This <PointLoad>
 										OMElement elmPointValue = pointValueIterator.next();
-										if (!(elmPointValue == null) && elmPointValue.getLocalName().trim().equals("PointValue")) {
+										if (!(elmPointValue == null) && elmPointValue.getLocalName().trim().equals("PointLoad")) {
 											pv = new PointValue();
 
 											//The <Point>
