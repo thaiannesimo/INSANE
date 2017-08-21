@@ -691,12 +691,13 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 									//The <Cell>
 									xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "Cell"));
 									//Initialization of the cell
-									intCell = IntegrationCell.createInstance(xmlElement.getLocalName().trim());
+									intCell = IntegrationCell.createInstance(xmlElement.getText().trim());
+									intCell.setLabel(label);
 
 									//The <AnalysisModel>
 									xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "AnalysisModel"));
 									if (!(xmlElement == null)) {
-										text = xmlElement.getLocalName().trim();
+										text = xmlElement.getText().trim();
 										am = AnalysisModel.createInstance(text);
 										intCell.setAnalysisModel(am);
 										this.discreteModel.add(am);
@@ -705,7 +706,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 									//The <ConstitutiveModel>
 									xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "ConstitutiveModel"));
 									if (!(xmlElement == null)) {
-										text = xmlElement.getLocalName().trim();
+										text = xmlElement.getText().trim();
 										cm = ConstitutiveModel.createInstance(text, 
 												this.discreteModel.getGlobalAnalysisModel().getClass().getSimpleName());
 										intCell.setConstitutiveModel(cm);
@@ -715,14 +716,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 									//The <Degeneration>
 									xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "Degeneration"));
 									if (!(xmlElement == null)) {
-										text = xmlElement.getLocalName().trim();
+										text = xmlElement.getText().trim();
 										intCell.addDegeneration(this.discreteModel.getDegeneration(text));
 									} //End of the <Degeneration>
 
 									//The <Face>
 									xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "Face"));
 									if (!(xmlElement == null)) {
-										text = xmlElement.getLocalName().trim();
+										text = xmlElement.getText().trim();
 										intCell.getDegenerations().get(0).getMeshFreeValues().put(Degeneration.FACE_ID, text);
 									} //End of the <Face>
 
@@ -757,7 +758,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 											text = xmlElement.getFirstChildWithName(new QName(ns, "OutwardNormal")).getText().trim();
 											StringTokenizer stk = new StringTokenizer(text, " ");
 											outwardNormal = new double[stk.countTokens()];
-											for (int i = 0; i < stk.countTokens(); i++) {
+											for (int i = 0; i < outwardNormal.length; i++) {
 												outwardNormal[i] = Double.parseDouble(stk.nextToken());
 											}
 											intCell.addValue(IntegrationCell.OUTWARD_NORMAL, outwardNormal);
