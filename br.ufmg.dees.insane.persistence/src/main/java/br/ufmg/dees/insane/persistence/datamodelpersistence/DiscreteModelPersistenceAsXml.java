@@ -3658,7 +3658,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 					loadCase = loadCases.next();
 					OMElement elmLoadCase = fac.createOMElement("LoadCase", "http://www.dees.ufmg.br", null);
 					//Setting the attributes
-					elmLoadCase.addAttribute("loading", loadCase.getLoading().getId(), null);
+					elmLoadCase.addAttribute("loading", loadCase.getLabel(), null);
 					elmLoadCase.addAttribute("inc", "" + loadCase.isIncremental(), null);
 					elmLoadCase.addAttribute("scalarFunction", "" + loadCase.getScalarFunction().getLabel(), null);
 		            elmLoadCombination.addChild(elmLoadCase);   

@@ -3081,7 +3081,7 @@ public class Persistence extends Observable implements Observer {
 							ListIterator<ScalarFunction> scalarFunctionsList = this.scalarFunctionsList.listIterator();
 							while (scalarFunctionsList.hasNext()) {
 								ScalarFunction sf = scalarFunctionsList.next();
-								if (sf.getLabel().equals(aux.getAttributeValue(new QName(null, Persistence.SCALAR_FUNCTION)))) {
+								if (sf.getLabel().equals(aux.getAttributeValue(new QName(null, "scalarFunction")))) {
 									loadCase.setScalarFunction(sf);
 								}
 							}
