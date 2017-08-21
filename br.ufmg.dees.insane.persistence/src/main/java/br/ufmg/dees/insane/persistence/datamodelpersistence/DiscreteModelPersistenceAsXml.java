@@ -595,7 +595,10 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 								}
 								node.setNodeValues(Node.PRE_DERIVED_STATE_VARIABLE, dpv);
 							} // end of Read "<PreVelocities ...>"
-						} //End of <NodeValues>			
+						} //End of <NodeValues>		
+						
+						//Add this node to the model
+						this.discreteModel.add(node);
 					}
 				} //End of loop over nodes
 			}
@@ -755,9 +758,12 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
 									} //End of <CellValues>
 								} //End of <IntegrationCell>
-							} //End of cells iterator	
+							} //End of cells iterator
+							
+							//Adding this integration domain to the model
+							this.discreteModel.addIntegrationDomain(intDom);
 						}
-					} //End of <IntegrationCellsList>
+					} 			
 				} //End of integration domains iterator	
 			}
 		} catch (Exception e) {
