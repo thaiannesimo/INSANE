@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
+import br.ufmg.dees.insane.model.femmodel.shape.Q4;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.numericalintegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
@@ -40,41 +41,54 @@ import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
  */
 public class QuadrilateralIntCell extends IntegrationCell {
 
-  @Override
-  public void initDegenerations(int[] integrationOrder) {
-    //A counter for the number of degenerations
-    int counter = 1;
-    //Instance of the class GaussPoint
-    IntegrationPoint ip = new GaussPoint();
-    //Loops over the integration points
-    for (int i = 0; i < integrationOrder[0]; i++) {
-      for (int j = 0; j < integrationOrder[1]; j++) {
-        //A new instance of the class representation to be filled and assigned to the degeneration
-        Representation representation = new Representation();
-        //A new instance for the representation of natural coordinates
-        INaturalCoords nc = new INaturalCoords();
-        //Set the first natural coordinate
-        nc.setCsi1(ip.getCoord(integrationOrder[0] - 1, i));
-        //Set the second natural coordinate
-        nc.setCsi2(ip.getCoord(integrationOrder[1] - 1, j));
-        //Assing the natural coordinates to the representation
-        representation.setNaturalcoords(nc);
-        //Set the weight of the integration point
-        representation.setWeight(ip.getWeight(integrationOrder[0] - 1, i) 
-            * ip.getWeight(integrationOrder[1] - 1, j));
-        //Set the analysis model and the constitutive model of the representation 
-        representation.setAnalysisModel(this.getAnalysisModel());
-        representation.setCm(this.getConstitutiveModel());
-        //Assign the representation to a degeneration
-        this.getDegenerations().get(counter - 1).setRepresentation(representation);
-        this.getDegenerations().get(counter - 1).setLabel("IP-" + counter);
-        //Assign this integration cell to this degeneration
-        this.getDegenerations().get(counter - 1).getMeshFreeValues()
-              .put(Degeneration.INTEGRATION_CELL, this);
-        counter++;
-      }
-    }
+	@Override
+	public void initShape() {
+		int vertices = this.getIncidence().size();
+		
+		switch (vertices) {
+		case 4:
+			this.setShape(new Q4());
+			break;
+		default:
+			break;
+		}
+	}
 
-  }
+	@Override
+	public void initDegenerations(int[] integrationOrder) {
+		//A counter for the number of degenerations
+		int counter = 1;
+		//Instance of the class GaussPoint
+		IntegrationPoint ip = new GaussPoint();
+		//Loops over the integration points
+		for (int i = 0; i < integrationOrder[0]; i++) {
+			for (int j = 0; j < integrationOrder[1]; j++) {
+				//A new instance of the class representation to be filled and assigned to the degeneration
+				Representation representation = new Representation();
+				//A new instance for the representation of natural coordinates
+				INaturalCoords nc = new INaturalCoords();
+				//Set the first natural coordinate
+				nc.setCsi1(ip.getCoord(integrationOrder[0] - 1, i));
+				//Set the second natural coordinate
+				nc.setCsi2(ip.getCoord(integrationOrder[1] - 1, j));
+				//Assing the natural coordinates to the representation
+				representation.setNaturalcoords(nc);
+				//Set the weight of the integration point
+				representation.setWeight(ip.getWeight(integrationOrder[0] - 1, i) 
+						* ip.getWeight(integrationOrder[1] - 1, j));
+				//Set the analysis model and the constitutive model of the representation 
+				representation.setAnalysisModel(this.getAnalysisModel());
+				representation.setCm(this.getConstitutiveModel());
+				//Assign the representation to a degeneration
+				this.getDegenerations().get(counter - 1).setRepresentation(representation);
+				this.getDegenerations().get(counter - 1).setLabel("IP-" + counter);
+				//Assign this integration cell to this degeneration
+				this.getDegenerations().get(counter - 1).getMeshFreeValues()
+				.put(Degeneration.INTEGRATION_CELL, this);
+				counter++;
+			}
+		}
+
+	}
 
 }

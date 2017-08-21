@@ -766,6 +766,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
 									} //End of <CellValues>
 									
+									//Intialization of the shape of this integration cell
+									intCell.initShape();
 									//Adding this integration cell to the integration domain
 									intDom.addIntegrationCell(intCell);
 									

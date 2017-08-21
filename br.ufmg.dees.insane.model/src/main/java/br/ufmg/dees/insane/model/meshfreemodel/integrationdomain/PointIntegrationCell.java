@@ -39,26 +39,30 @@ import br.ufmg.dees.insane.util.geometry.INaturalCoords;
  */
 public class PointIntegrationCell extends IntegrationCell {
 
-  @Override
-  public void initDegenerations(int[] integrationOrder) {
-    //A new instance of the class representation to be filled and assigned to the degeneration
-    Representation representation = new Representation();
-    //A new instance for the representation of natural coordinates
-    INaturalCoords nc = new INaturalCoords();
-    //Set the natural coordinate
-    nc.setCsi1(0.0);
-    //Assign the natural coordinates to the representation
-    representation.setNaturalcoords(nc);
-    //Set the weight of the integration point
-    representation.setWeight(1.0);
-    //Set the analysis model and the constitutive model of the representation 
-    representation.setAnalysisModel(this.getAnalysisModel());
-    representation.setCm(this.getConstitutiveModel());
-    //Assign the representation to a degeneration
-    this.getDegenerations().get(0).setRepresentation(representation);
-    this.getDegenerations().get(0).setLabel("IP-1"); 
-    //Assign this integration cell to this degeneration
-    this.getDegenerations().get(0).getMeshFreeValues().put(Degeneration.INTEGRATION_CELL, this);
-  }
+	@Override
+	public void initShape() {
+	}
+
+	@Override
+	public void initDegenerations(int[] integrationOrder) {
+		//A new instance of the class representation to be filled and assigned to the degeneration
+		Representation representation = new Representation();
+		//A new instance for the representation of natural coordinates
+		INaturalCoords nc = new INaturalCoords();
+		//Set the natural coordinate
+		nc.setCsi1(0.0);
+		//Assign the natural coordinates to the representation
+		representation.setNaturalcoords(nc);
+		//Set the weight of the integration point
+		representation.setWeight(1.0);
+		//Set the analysis model and the constitutive model of the representation 
+		representation.setAnalysisModel(this.getAnalysisModel());
+		representation.setCm(this.getConstitutiveModel());
+		//Assign the representation to a degeneration
+		this.getDegenerations().get(0).setRepresentation(representation);
+		this.getDegenerations().get(0).setLabel("IP-1"); 
+		//Assign this integration cell to this degeneration
+		this.getDegenerations().get(0).getMeshFreeValues().put(Degeneration.INTEGRATION_CELL, this);
+	}
 
 }

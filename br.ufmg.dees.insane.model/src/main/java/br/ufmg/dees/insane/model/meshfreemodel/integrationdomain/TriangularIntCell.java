@@ -34,28 +34,34 @@ package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
  */
 public class TriangularIntCell extends IntegrationCell {
 
-  /**
-   * Construct a parametric triangular integration cell.
-   */
-  public TriangularIntCell() {
-    // TODO Auto-generated constructor stub
-  }
+	/**
+	 * Construct a parametric triangular integration cell.
+	 */
+	public TriangularIntCell() {
+		// TODO Auto-generated constructor stub
+	}
 
-  @Override
-  public void initDegenerations(int[] integrationOrder) {
-    // TODO Auto-generated method stub
+	@Override
+	public void initShape() {
+		// TODO Auto-generated method stub
 
-  }
+	}
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell#getCoordIntegrationFactor()
-   */
-  @Override
-  public double getCoordIntegrationFactor() {
-    // TODO Auto-generated method stub
-    return super.getCoordIntegrationFactor();
-  }
-  
-  
+	@Override
+	public void initDegenerations(int[] integrationOrder) {
+		// TODO Auto-generated method stub
+
+	}
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell#getCoordIntegrationFactor()
+	 */
+	@Override
+	public double getCoordIntegrationFactor() {
+		// TODO Auto-generated method stub
+		return super.getCoordIntegrationFactor();
+	}
+
+
 
 }

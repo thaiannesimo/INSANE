@@ -559,8 +559,10 @@ public class MeshfreeModel extends Model {
    */
   public void initIntegrationDomains() {
     ListIterator<IntegrationDomain> intDoms = this.integrationDomains.listIterator();
+    IntegrationDomain intDom;
     while (intDoms.hasNext()) {
-      intDoms.next().init();
+    	intDom = intDoms.next();
+    	intDom.init();
     } 
   }
   

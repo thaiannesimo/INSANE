@@ -430,6 +430,12 @@ public abstract class IntegrationCell {
     }
     return null;
   }
+  
+  /**
+   * Initialize the shape function depending on the type of 
+   * integration cell and on the number of vertices.
+   */
+  public abstract void initShape();
 
   /**
    * Update this integration cell.

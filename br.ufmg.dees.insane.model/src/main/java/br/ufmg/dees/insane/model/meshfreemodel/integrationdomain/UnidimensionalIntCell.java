@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.Line2D;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
+import br.ufmg.dees.insane.model.femmodel.shape.L3;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -43,71 +44,88 @@ import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
  *
  */
 public class UnidimensionalIntCell extends IntegrationCell {
-  
-  /**
-   * An analysis model used for geometrical operations.
-   */
-  private Line2D geometricAnMod = new Line2D();
 
-  @Override
-  public void initDegenerations(int[] integrationOrder) {
-    //A counter for the number of degenerations
-    int counter = 1;
-    //Instance of the class IntegrationPoint
-    //TODO see how to introduce also the Gauss-Lobatto integration, as in the parametric bar element
-    IntegrationPoint ip = new GaussPoint();
-    //Loop over the number of integration points
-    for (int i = 0; i < integrationOrder[0]; i++) {
-      //A new instance of the class representation to be filled and assigned to the degeneration
-      Representation representation = new Representation();
-      //A new instance for the representation of natural coordinates
-      INaturalCoords nc = new INaturalCoords();
-      //Set the natural coordinate
-      nc.setCsi1(ip.getCoord(integrationOrder[0] - 1, i));
-      //Assign the natural coordinates to the representation
-      representation.setNaturalcoords(nc);
-      //Set the cartesian coordinates of this representations
-      representation.setCartesianCoords(new IPoint3d(this.getCartesianPointCoords(nc.toDouble()).getVector()));
-      //Set the weight of the integration point
-      representation.setWeight(ip.getWeight(integrationOrder[0] - 1, i));
-      //Set the analysis model and the constitutive model of the representation 
-      representation.setAnalysisModel(this.getAnalysisModel());
-      representation.setCm(this.getConstitutiveModel());
-      //Assign the representation to a degeneration
-      this.getDegenerations().get(counter - 1).setRepresentation(representation);
-      this.getDegenerations().get(counter - 1).setLabel("IP-" + counter); 
-      //Assign this integration cell to this degeneration
-      this.getDegenerations().get(counter - 1).addMeshFreeValue(Degeneration.INTEGRATION_CELL, this);
-      counter++;
-    }
-  }
+	/**
+	 * An analysis model used for geometrical operations.
+	 */
+	private Line2D geometricAnMod = new Line2D();
 
-  @Override
-  public double getJacobianTransformation(Degeneration dg) {
-    
-    if (this.getShape() instanceof L2) {
-      //Length of the integration cell
-      double length = this.getIncidence().get(0).distance(this.getIncidence().get(1));
-      return 0.5 * length;
-    } else {
-      throw new UnsupportedOperationException("Operation non supported for unidimensional cells defined by more than two vertices");
-    }
-  }
 
-  @Override
-  public IMatrix getLocalCartesianVerticesCoordsMatrix() {
-    // TODO Auto-generated method stub
-    return super.getLocalCartesianVerticesCoordsMatrix();
-  }
+	@Override
+	public void initShape() {
+		int vertices = this.getIncidence().size();
+		
+		switch (vertices) {
+		case 2:
+			this.setShape(new L2());
+			break;
+		case 3:
+			this.setShape(new L3());
+			break;
+		default:
+			break;
+		}
+	}
 
-  @Override
-  public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn) {
-    // TODO Auto-generated method stub
-    return super.getTransformationMatrix(dl, cn);
-  }
-  
-  
-  
-  
+	@Override
+	public void initDegenerations(int[] integrationOrder) {
+		//A counter for the number of degenerations
+		int counter = 1;
+		//Instance of the class IntegrationPoint
+		//TODO see how to introduce also the Gauss-Lobatto integration, as in the parametric bar element
+		IntegrationPoint ip = new GaussPoint();
+		//Loop over the number of integration points
+		for (int i = 0; i < integrationOrder[0]; i++) {
+			//A new instance of the class representation to be filled and assigned to the degeneration
+			Representation representation = new Representation();
+			//A new instance for the representation of natural coordinates
+			INaturalCoords nc = new INaturalCoords();
+			//Set the natural coordinate
+			nc.setCsi1(ip.getCoord(integrationOrder[0] - 1, i));
+			//Assign the natural coordinates to the representation
+			representation.setNaturalcoords(nc);
+			//Set the cartesian coordinates of this representations
+			representation.setCartesianCoords(new IPoint3d(this.getCartesianPointCoords(nc.toDouble()).getVector()));
+			//Set the weight of the integration point
+			representation.setWeight(ip.getWeight(integrationOrder[0] - 1, i));
+			//Set the analysis model and the constitutive model of the representation 
+			representation.setAnalysisModel(this.getAnalysisModel());
+			representation.setCm(this.getConstitutiveModel());
+			//Assign the representation to a degeneration
+			this.getDegenerations().get(counter - 1).setRepresentation(representation);
+			this.getDegenerations().get(counter - 1).setLabel("IP-" + counter); 
+			//Assign this integration cell to this degeneration
+			this.getDegenerations().get(counter - 1).addMeshFreeValue(Degeneration.INTEGRATION_CELL, this);
+			counter++;
+		}
+	}
+
+	@Override
+	public double getJacobianTransformation(Degeneration dg) {
+
+		if (this.getShape() instanceof L2) {
+			//Length of the integration cell
+			double length = this.getIncidence().get(0).distance(this.getIncidence().get(1));
+			return 0.5 * length;
+		} else {
+			throw new UnsupportedOperationException("Operation non supported for unidimensional cells defined by more than two vertices");
+		}
+	}
+
+	@Override
+	public IMatrix getLocalCartesianVerticesCoordsMatrix() {
+		// TODO Auto-generated method stub
+		return super.getLocalCartesianVerticesCoordsMatrix();
+	}
+
+	@Override
+	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn) {
+		// TODO Auto-generated method stub
+		return super.getTransformationMatrix(dl, cn);
+	}
+
+
+
+
 
 }
