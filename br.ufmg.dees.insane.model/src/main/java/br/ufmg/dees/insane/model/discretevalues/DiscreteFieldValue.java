@@ -42,100 +42,100 @@ import br.ufmg.dees.insane.util.values.PointValue;
  *
  */
 public abstract class DiscreteFieldValue extends DiscreteDomainValue {
-  
-  /**
-   * Default empty constructor.
-   */
-  public DiscreteFieldValue() {
-    super();
-  }
-  
-  /**
-   * Construct a domain field value and set its value and integration order.
-   * @param value an array list containing the values of this domain field value
-   * @param integrationOrder the integration order
-   */
-  public DiscreteFieldValue(ArrayList<PointValue> value, int[] integrationOrder) {
-    super();
-    this.value = value;
-    this.integrationOrder = integrationOrder;
-  }
 
-  /**
-   * A list of point values defining this domain value.
-   */
-  private ArrayList<PointValue> value = new ArrayList<>();
-  
-  /**
-   * The integration order used to integrate this field domain value.
-   */
-  private int[] integrationOrder; 
-  
-  /**
-   * Return the list of point values defining this domain value.
-   * @return the list of point values
-   */
-  public ArrayList<PointValue> getValue() {
-    return value;
-  }
+	/**
+	 * A list of point values defining this domain value.
+	 */
+	private ArrayList<PointValue> value = new ArrayList<>();
 
-  /**
-   * Set the list of point values defining this domain value.
-   * @param value the list of point values to set
-   */
-  public void setValue(ArrayList<PointValue> value) {
-    this.value = value;
-  }
-  
-  /**
-   * Add a point value to the list of point values defining 
-   * this domain value.
-   * @param value the point value to be added to the list
-   */
-  public void addValue(PointValue value) {
-    this.value.add(value);
-  }
+	/**
+	 * The integration order used to integrate this field domain value.
+	 */
+	private int[] integrationOrder; 
 
-  /**
-   * Returns the integration order of this field domain value.
-   * @return the integration order 
-   */
-  public int[] getIntegrationOrder() {
-    return integrationOrder;
-  }
+	/**
+	 * Default empty constructor.
+	 */
+	public DiscreteFieldValue() {
+		super();
+	}
 
-  /**
-   * Set the integration order of this field domain value.
-   * @param integrationOrder the integration order to set
-   */
-  public void setIntegrationOrder(int[] integrationOrder) {
-    this.integrationOrder = integrationOrder;
-  }
-  
-  @Override
-  public IVector getValuesVector() {
+	/**
+	 * Construct a domain field value and set its value and integration order.
+	 * @param value an array list containing the values of this domain field value
+	 * @param integrationOrder the integration order
+	 */
+	public DiscreteFieldValue(ArrayList<PointValue> value, int[] integrationOrder) {
+		super();
+		this.value = value;
+		this.integrationOrder = integrationOrder;
+	}
 
-    /*
-     * The size of the values vector, as the product of the 
-     * number of vertices of the integration cell and the 
-     * number of degrees of freedom of the base analysis model.
-     */
-    int nOfVertices = this.getIntCell().getIncidence().size();
-    int nOfDofs = ((ValueAnalysisModel) this.getIntCell().getAnalysisModel()).getBaseAnalysisModel().getDofLabels().getSize();
-    int size = nOfVertices * nOfDofs;
+	/**
+	 * Return the list of point values defining this domain value.
+	 * @return the list of point values
+	 */
+	public ArrayList<PointValue> getValue() {
+		return value;
+	}
 
-    //Initialization of the values vector
-    IVector v = new IVector(size);
+	/**
+	 * Set the list of point values defining this domain value.
+	 * @param value the list of point values to set
+	 */
+	public void setValue(ArrayList<PointValue> value) {
+		this.value = value;
+	}
 
-    //Loop over the point values
-    for (int i = 0; i < nOfVertices; i++) {
-      //Loop over the values inside each point value
-      for (int j = 0; j < nOfDofs; j++) {
-        v.setElement(2 * i + j, this.value.get(i).getValue(j));  
-      }
-    }
-    return v;
+	/**
+	 * Add a point value to the list of point values defining 
+	 * this domain value.
+	 * @param value the point value to be added to the list
+	 */
+	public void addValue(PointValue value) {
+		this.value.add(value);
+	}
 
-  }
+	/**
+	 * Returns the integration order of this field domain value.
+	 * @return the integration order 
+	 */
+	public int[] getIntegrationOrder() {
+		return integrationOrder;
+	}
+
+	/**
+	 * Set the integration order of this field domain value.
+	 * @param integrationOrder the integration order to set
+	 */
+	public void setIntegrationOrder(int[] integrationOrder) {
+		this.integrationOrder = integrationOrder;
+	}
+
+	@Override
+	public IVector getValuesVector() {
+
+		/*
+		 * The size of the values vector, as the product of the 
+		 * number of vertices of the integration cell and the 
+		 * number of degrees of freedom of the base analysis model.
+		 */
+		int nOfVertices = this.getIntCell().getIncidence().size();
+		int nOfDofs = ((ValueAnalysisModel) this.getIntCell().getAnalysisModel()).getBaseAnalysisModel().getDofLabels().getSize();
+		int size = nOfVertices * nOfDofs;
+
+		//Initialization of the values vector
+		IVector v = new IVector(size);
+
+		//Loop over the point values
+		for (int i = 0; i < nOfVertices; i++) {
+			//Loop over the values inside each point value
+			for (int j = 0; j < nOfDofs; j++) {
+				v.setElement(2 * i + j, this.value.get(i).getValue(j));  
+			}
+		}
+		return v;
+
+	}
 
 }
