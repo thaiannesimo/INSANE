@@ -656,6 +656,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 							for (int i = 0; i < tokens; i++) {
 								intOrder[i] = Integer.parseInt(stk.nextToken());
 							}
+							intDom.setIntegrationOrder(intOrder);
 						} //End of <IntegrationOrder>
 
 						//The <Values>
@@ -757,6 +758,10 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 										} //End of <OutwardNormal>
 
 									} //End of <CellValues>
+									
+									//Adding this integration cell to the integration domain
+									intDom.addIntegrationCell(intCell);
+									
 								} //End of <IntegrationCell>
 							} //End of cells iterator
 							
