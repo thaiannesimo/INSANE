@@ -89,6 +89,14 @@ public class Face implements Serializable {
   public String getId() {
     return id;
   }
+  
+  /**
+   * Set the label of this face.
+   * @param id the label
+   */
+  public void setId(String id) {
+	  this.id = id;
+  }
 
   /**
    * @param id The index to set.

@@ -599,9 +599,9 @@ public class Persistence extends Observable implements Observer {
 					OMElement isFace = (OMElement) faceListIter.next();
 					// read each face
 					if (!(isFace == null) && (isFace.getLocalName().trim().equals(Persistence.FACE))) {
-						// Face face = new Face();
-						// face.setId((isFace.getAttributeValue(new QName(null,
-						// "label"))).trim());
+						
+						//The face label
+						String label = isFace.getAttributeValue(new QName(null, "label"));
 
 						// Each face has "Incidence"
 						// Read "<Incidence>"
@@ -634,6 +634,9 @@ public class Persistence extends Observable implements Observer {
 								// Adds the original face to the HEDS.
 								LinkedList<HalfEdge> hEdgesOriginalFaceList = this.geometricModel.getHalfEdgesToFace(edgesList);
 								opMf.addFace(hEdgesOriginalFaceList);
+								//Adding this line to maintain the original labelling of the faces
+								this.geometricModel.getFacesList().getLast().setId(label);
+								
 							}
 							// end of Read "<Incidence>"
 
