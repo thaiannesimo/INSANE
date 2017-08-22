@@ -40,11 +40,11 @@ import java.util.HashMap;
  */
 public class Orthotropic2D extends FundamentalSolution {
   
-  private IComplex[] dMu = new IComplex[2];
- 
-  private IComplex[][] dP = new IComplex[2][2];
+  private IComplex[] dMu = {new IComplex(), new IComplex()};
   
-  private IComplex[][] dA = new IComplex[2][2];
+  private IComplex[][] dA = {{new IComplex(), new IComplex()}, {new IComplex(), new IComplex()}};
+  
+  private IComplex[][] dP = {{new IComplex(), new IComplex()}, {new IComplex(), new IComplex()}};
   
   @Override
   public IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues) {

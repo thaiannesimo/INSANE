@@ -89,10 +89,10 @@ public class Solver {
   private static boolean jumpStartLoad = false;
 
   private static FirstBieSelector firstBie = FirstBieSelector.SBIE;
-  private static FirstBieFormulation firstBieBoundaryFormulation = FirstBieFormulation.ICPV;
+  private static FirstBieFormulation firstBieBoundaryFormulation = FirstBieFormulation.SR;
   private static FirstBieFormulation firstBieDomainFormulation = FirstBieFormulation.C;
 
-  private static SecondBieSelector secondBie = SecondBieSelector.IVBIE;
+  private static SecondBieSelector secondBie = SecondBieSelector.NONE;
   private static SecondBieFormulation secondBieBoundaryFormulation = SecondBieFormulation.BR;
   private static SecondBieFormulation secondBieDomainFormulation = SecondBieFormulation.C;
 
