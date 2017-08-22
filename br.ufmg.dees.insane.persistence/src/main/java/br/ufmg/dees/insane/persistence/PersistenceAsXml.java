@@ -44,8 +44,6 @@ import java.util.Observer;
 import java.util.Set;
 import java.util.StringTokenizer;
 
-import javanet.staxutils.StaxUtilsXMLOutputFactory;
-
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLOutputFactory;
@@ -115,6 +113,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationOzbo
 import br.ufmg.dees.insane.materialmedia.degeneration.NonLinearPrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PlaneShellThickness;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegenerationBar;
 import br.ufmg.dees.insane.materialmedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.XFEMPrescribedDegeneration;
@@ -148,6 +147,7 @@ import br.ufmg.dees.insane.materialmedia.material.LemaitreChabocheMicropolarMate
 import br.ufmg.dees.insane.materialmedia.material.LemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.LeukartRammMaterial;
 import br.ufmg.dees.insane.materialmedia.material.LinearBondLaw;
+import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropicBondSlip;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MazarsLemaitreMicropolarMaterial;
@@ -385,6 +385,7 @@ import br.ufmg.dees.insane.util.weightfunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightfunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
+import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
  * A class representing PersistenceAiosXML using XML Schema for validation and
@@ -8305,7 +8306,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         material = materials.next();
         // Creating element "Material"
         OMElement elmMaterial = fac.createOMElement("Material", "http://www.dees.ufmg.br", null);
-        elmMaterial.addAttribute("class", "" + material.getClass().getSimpleName(), null);
+        if (!(material instanceof LinearElasticIsotropicBondSlip)) {
+          elmMaterial.addAttribute("class", "" + material.getClass().getSimpleName(), null);          
+        } else {
+          elmMaterial.addAttribute("class", "" + material.getClass().getSuperclass().getSimpleName(), null);          
+        }
         elmMaterial.addAttribute("label", "" + material.getLabel(), null);
         elmMaterialList.addChild(elmMaterial);
 
@@ -9776,7 +9781,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         dg = dgns.next();
         // Creating element "Degeneration"
         OMElement elmDegeneration = fac.createOMElement("Degeneration", "http://www.dees.ufmg.br", null);
-        elmDegeneration.addAttribute("class", "" + dg.getClass().getSimpleName(), null);
+        if (!(dg instanceof PrescribedDegenerationBar)) {
+          elmDegeneration.addAttribute("class", "" + dg.getClass().getSimpleName(), null);
+        } else {
+          elmDegeneration.addAttribute("class", "" + dg.getClass().getSuperclass().getSimpleName(), null);
+        }        
         elmDegeneration.addAttribute("label", "" + dg.getOriginalLabel(), null);
         elmDegenerationList.addChild(elmDegeneration);
 
@@ -12123,6 +12132,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         OMElement elmElmDegenerations = fac.createOMElement("ElmDegenerations", "http://www.dees.ufmg.br", null);
         elmElmDegenerations.addChild(fac.createOMText(elm.getDegenerations().get(0).getOriginalLabel()));
         elmElement.addChild(elmElmDegenerations);
+        
+        // Creating element "Angle"
+        if (elm.getAnalysisModel() instanceof ContactPointPlane) {
+          double io = ((Bar) elm).getOrientation();
+          OMElement angle = fac.createOMElement("Angle", "http://www.dees.ufmg.br", null);
+          angle.addChild(fac.createOMText(String.valueOf(io)));
+          elmElement.addChild(angle);
+        }        
       }
       // End of creating elements "Element"
 

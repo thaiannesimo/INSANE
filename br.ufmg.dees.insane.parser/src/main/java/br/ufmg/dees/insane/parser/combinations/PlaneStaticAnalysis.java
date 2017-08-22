@@ -54,6 +54,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstMod
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.BondMaterial;
+import br.ufmg.dees.insane.materialmedia.material.LinearBondLaw;
 import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropicBondSlip;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.VolumetricDeviatoricMaterial;
@@ -1787,6 +1788,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       
       // Spring elements
       
+      LinkedList<Vertex> barsVerticesWithSpring = new LinkedList<Vertex>();
       Bar rightSpringElement;
       Bar leftSpringElement;
       
@@ -1810,120 +1812,129 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
                
         // Creates the spring elements 
         for (int j = 0; j < barVerticesList.size(); j++) {
-                    
-          // Degeneration
-          PrescribedDegeneration springDeg = new PrescribedDegeneration();
-          springDeg.setOriginalLabel("Section" + "Bar" + bar.getId() + "SP" + (j + 1));
-          springDeg.setLabel(springDeg.getOriginalLabel());
           
-          BondMaterial bondMaterial = new BondMaterial();
-          bondMaterial.setLabel("Material" + "Bar" + bar.getId() + "SP" + (j + 1));
-          
-          LinearElasticIsotropicBondSlip material = (LinearElasticIsotropicBondSlip) (super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial();
-          bondMaterial.setLawX(material.getBondLawX());
-          bondMaterial.setLawY(material.getBondLawY());
-                    
-          springDeg.setMaterial(bondMaterial);
-          springDeg.setArea(material.getMaterialValues("SP" + (j + 1) + "_INFLUENCE_AREA"));
- 
-          if (!model.getDegenerationsList().contains(springDeg)) {
-            model.add(springDeg);
-          }
-          
-          if (!model.getMaterialsList().contains(bondMaterial)) {
-            model.add(bondMaterial);
-          }
-                     
-          // Spring element at the right side
-          rightSpringElement = new Bar();
-          rightSpringElement.setLabel("Bar" + bar.getId() + "SP" + (j + 1) + "Right");
-          rightSpringElement.setAnalysisModel(springAnalysisModel);
-          rightSpringElement.setProblemDriver(super.getProblemDriver());
-          rightSpringElement.setShape(springShapeL2);
-          model.add(rightSpringElement.getShape());
-          rightSpringElement.setConstitutiveModel(bondSlipConstitutiveModel);
-          rightSpringElement.setOrientation(material.getMaterialValues("SP" + (j + 1) + "_ANGLE"));                   
-          rightSpringElement.addDegeneration(springDeg);
-          
-          springIncidence.clear();
-          springIncidence.add(barVerticesList.get(j));
-          springIncidence.add(rightVerticesList.get(j));
-          
-          ArrayList<ElementNode> rightList = new ArrayList<ElementNode>();
-          for (int k = 0; k < springIncidence.size(); k++) {
-            ElementNode elementNode = new ElementNode();
-            elementNode.setNode(model.getNode(springIncidence.get(k).getId()));
-
-            DoublePointValues preDisplacements = new DoublePointValues();
-            preDisplacements.setPoint(springIncidence.get(k).getCoords());
-
-            for (int l = 0; l < dOFLabels.size(); l++) {
-              try {
-                preDisplacements.addPointValue((Double) springIncidence.get(k).getValue("PREDISPLACEMENT-" + dOFLabels.get(l)));
-              } catch (NullPointerException e) {
-                preDisplacements.addPointValue(0.0);
-              }
+          if (!barsVerticesWithSpring.contains(barVerticesList.get(j))) {
+            barsVerticesWithSpring.add(barVerticesList.get(j));
+            
+            // Degeneration
+            PrescribedDegeneration springDeg = new PrescribedDegeneration();
+            springDeg.setOriginalLabel("Section" + "Bar" + bar.getId() + "SP" + (j + 1));
+            springDeg.setLabel(springDeg.getOriginalLabel());
+            
+            BondMaterial bondMaterial = new BondMaterial();
+            bondMaterial.setLabel("Material" + "Bar" + bar.getId() + "SP" + (j + 1));
+            
+            LinearElasticIsotropicBondSlip material = (LinearElasticIsotropicBondSlip) (super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial();
+            bondMaterial.setLawX(material.getBondLawX());
+            bondMaterial.setLawY(material.getBondLawY());
+            bondMaterial.setLawZ(new LinearBondLaw(1.0E21)); // Does not influence, but gives error if set as null.
+                      
+            springDeg.setMaterial(bondMaterial);
+            springDeg.setArea(material.getMaterialValues("SP" + (j + 1) + "_INFLUENCE_AREA"));
+            springDeg.setHeight(0.0);
+            springDeg.setThickness(0.0);
+  
+            if (!model.getDegenerationsList().contains(springDeg)) {
+              model.add(springDeg);
             }
             
-            elementNode.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, preDisplacements);
-          
-            /*****************************************/
-            elementNode.setAngle(0.0);
-            /*****************************************/
+            if (!model.getMaterialsList().contains(bondMaterial)) {
+              model.add(bondMaterial);
+            }
+                       
+            // Spring element at the right side
+            rightSpringElement = new Bar();
+            rightSpringElement.setLabel("Bar" + bar.getId() + "SP" + (j + 1) + "Right");
+            rightSpringElement.setAnalysisModel(springAnalysisModel);
+            rightSpringElement.setProblemDriver(super.getProblemDriver());
+            rightSpringElement.setShape(springShapeL2);
+            model.add(rightSpringElement.getShape());
+            rightSpringElement.setConstitutiveModel(bondSlipConstitutiveModel);
+            rightSpringElement.setOrientation(material.getMaterialValues("SP" + (j + 1) + "_ANGLE"));                   
+            rightSpringElement.addDegeneration(springDeg);
+            
+            springIncidence.clear();
+            springIncidence.add(barVerticesList.get(j));
+            springIncidence.add(rightVerticesList.get(j));
+            
+            ArrayList<ElementNode> rightList = new ArrayList<ElementNode>();
+            for (int k = 0; k < springIncidence.size(); k++) {
+              ElementNode elementNode = new ElementNode();
+              elementNode.setNode(model.getNode(springIncidence.get(k).getId()));
 
-            rightList.add(elementNode);          
-          }
-          
-          rightSpringElement.setIncidence(rightList);          
-          model.add(rightSpringElement);
-                    
-          // Spring element at the left side
-          leftSpringElement = new Bar();
-          leftSpringElement.setLabel("Bar" + bar.getId() + "SP" + (j + 1) + "Left");
-          leftSpringElement.setAnalysisModel(springAnalysisModel);
-          leftSpringElement.setProblemDriver(super.getProblemDriver());
-          leftSpringElement.setShape(springShapeL2);
-          model.add(leftSpringElement.getShape());
-          leftSpringElement.setConstitutiveModel(bondSlipConstitutiveModel);
-          leftSpringElement.setOrientation(material.getMaterialValues("SP" + (j + 1) + "_ANGLE"));          
-          leftSpringElement.addDegeneration(springDeg);
-          
-          springIncidence.clear();
-          springIncidence.add(barVerticesList.get(j));
-          springIncidence.add(leftVerticesList.get(j));
-          
-          ArrayList<ElementNode> leftList = new ArrayList<ElementNode>();
-          for (int k = 0; k < springIncidence.size(); k++) {
-            ElementNode elementNode = new ElementNode();
-            elementNode.setNode(model.getNode(springIncidence.get(k).getId()));
+              DoublePointValues preDisplacements = new DoublePointValues();
+              preDisplacements.setPoint(springIncidence.get(k).getCoords());
 
-            DoublePointValues preDisplacements = new DoublePointValues();
-            preDisplacements.setPoint(springIncidence.get(k).getCoords());
-
-            for (int l = 0; l < dOFLabels.size(); l++) {
-              try {
-                preDisplacements.addPointValue((Double) springIncidence.get(k).getValue("PREDISPLACEMENT-" + dOFLabels.get(l)));
-              } catch (NullPointerException e) {
-                preDisplacements.addPointValue(0.0);
+              for (int l = 0; l < dOFLabels.size(); l++) {
+                try {
+                  preDisplacements.addPointValue((Double) springIncidence.get(k).getValue("PREDISPLACEMENT-" + dOFLabels.get(l)));
+                } catch (NullPointerException e) {
+                  preDisplacements.addPointValue(0.0);
+                }
               }
+              
+              elementNode.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, preDisplacements);
+            
+              /*****************************************/
+              elementNode.setAngle(0.0);
+              /*****************************************/
+
+              rightList.add(elementNode);          
             }
             
-            elementNode.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, preDisplacements);
-          
-            /*****************************************/
-            elementNode.setAngle(0.0);
-            /*****************************************/
+            rightSpringElement.setIncidence(rightList);          
+            model.add(rightSpringElement);
+                      
+            // Spring element at the left side
+            leftSpringElement = new Bar();
+            leftSpringElement.setLabel("Bar" + bar.getId() + "SP" + (j + 1) + "Left");
+            leftSpringElement.setAnalysisModel(springAnalysisModel);
+            leftSpringElement.setProblemDriver(super.getProblemDriver());
+            leftSpringElement.setShape(springShapeL2);
+            model.add(leftSpringElement.getShape());
+            leftSpringElement.setConstitutiveModel(bondSlipConstitutiveModel);
+            leftSpringElement.setOrientation(material.getMaterialValues("SP" + (j + 1) + "_ANGLE"));          
+            leftSpringElement.addDegeneration(springDeg);
+            
+            springIncidence.clear();
+            springIncidence.add(barVerticesList.get(j));
+            springIncidence.add(leftVerticesList.get(j));
+            
+            ArrayList<ElementNode> leftList = new ArrayList<ElementNode>();
+            for (int k = 0; k < springIncidence.size(); k++) {
+              ElementNode elementNode = new ElementNode();
+              elementNode.setNode(model.getNode(springIncidence.get(k).getId()));
 
-            leftList.add(elementNode);
+              DoublePointValues preDisplacements = new DoublePointValues();
+              preDisplacements.setPoint(springIncidence.get(k).getCoords());
+
+              for (int l = 0; l < dOFLabels.size(); l++) {
+                try {
+                  preDisplacements.addPointValue((Double) springIncidence.get(k).getValue("PREDISPLACEMENT-" + dOFLabels.get(l)));
+                } catch (NullPointerException e) {
+                  preDisplacements.addPointValue(0.0);
+                }
+              }
+              
+              elementNode.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, preDisplacements);
+            
+              /*****************************************/
+              elementNode.setAngle(0.0);
+              /*****************************************/
+
+              leftList.add(elementNode);
+            
+            }
           
+            leftSpringElement.setIncidence(leftList);
+            model.add(leftSpringElement);            
+                        
           }
-        
-          leftSpringElement.setIncidence(leftList);
-          model.add(leftSpringElement);
+                    
         }
-               
+                     
       }
-       
+             
     }
        
     return model;
