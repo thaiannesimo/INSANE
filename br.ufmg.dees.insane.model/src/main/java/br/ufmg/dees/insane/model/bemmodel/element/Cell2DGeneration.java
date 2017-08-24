@@ -199,7 +199,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
     
     ArrayList<BemElement> newInternalElements = new ArrayList<BemElement>();
     ArrayList<BemElement> nodeInternalElements = model.getNodeInternalElements(node);
-    ArrayList<BemElement> boundaryElements = model.getNodeBoundaryElements(node);  
+    ArrayList<BemElement> boundaryElements = model.getNodePseudoBoundaryElements(node);
     ArrayList<BemNode> temporaryNodes = model.getPseudoBoundaryNodes();
     
     // Case 1:
@@ -224,7 +224,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
         
         ArrayList<BemElement> provisoryCells = model.getNodeInternalElements(n);
         
-      //SubCase 1
+        //SubCase 1
         if (provisoryCells.size() == 1) {
           ArrayList<BemElement> arrayBoundElements = new ArrayList<BemElement>();
           arrayBoundElements.add(be1);
@@ -235,7 +235,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
           addOneComplementaryNode(be1, nodesForNewCell1, temporaryNodes, n); 
         }
         
-      //SubCase 2
+        //SubCase 2
         if (provisoryCells.size() == 2) {
           ArrayList<BemElement> arrayBoundElements = model.getNodeBoundaryElements(n);
           BemNode newNode = createInternalNodeFromGivenNode(n, arrayBoundElements);
@@ -245,11 +245,11 @@ public class Cell2DGeneration extends CellGenerationCriteria {
           addOneComplementaryNode(be1, nodesForNewCell1, temporaryNodes, n);  
         }
             
-      //SubCase 3
+        //SubCase 3
         if (provisoryCells.size() == 3) {
           ArrayList<BemNode> nodess = getOtherNodes(model, be1, n);            
           nodesForNewCell1.set(getNewNodePosition(position, be1), nodess.get(0));
-          if(be1.getShape() instanceof BL3){
+          if (be1.getShape() instanceof BL3) {
             nodesForNewCell1.set(getIntermediaryNodePosition(position, be1), nodess.get(1));
           }
         }        
@@ -327,6 +327,8 @@ public class Cell2DGeneration extends CellGenerationCriteria {
       }      
     }
     
+    //------------------------------------------------------------------------------------------------
+    
     // Case 2:
     if (nodeInternalElements.size() == 2) {
       
@@ -390,6 +392,8 @@ public class Cell2DGeneration extends CellGenerationCriteria {
       
     }
     
+    //------------------------------------------------------------------------------------------------
+    
     // Case 3:
     if (nodeInternalElements.size() == 3) {
       
@@ -436,7 +440,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
         if (provisoryInternalElements.size() == 3) {
           ArrayList<BemNode> nodess = getOtherNodes(model, be1, n);            
           nodesForNewCell.set(getNewNodePosition(position, be1), nodess.get(0));
-          if(be1.getShape() instanceof BL3){
+          if (be1.getShape() instanceof BL3) {
             nodesForNewCell.set(getIntermediaryNodePosition(position, be1), nodess.get(1));
           }            
         }        
@@ -765,12 +769,12 @@ public class Cell2DGeneration extends CellGenerationCriteria {
           if (node.isInternal() && model.getNodeInternalElements(node).size() < 4 && !model.getPseudoBoundaryNodes().contains(node)) {
             model.getPseudoBoundaryNodes().add(node);
           }
-          if (node.isInternal() && model.getNodeInternalElements(node).size() >= 4 && model.getPseudoBoundaryNodes().contains(node)) {
-            model.getPseudoBoundaryNodes().remove(node);
-          }
-          if (!node.isInternal() && model.getNodeInternalElements(node).size() >= 2 && model.getPseudoBoundaryNodes().contains(node)) {
-            model.getPseudoBoundaryNodes().remove(node);
-          }
+//          if (node.isInternal() && model.getNodeInternalElements(node).size() >= 4 && model.getPseudoBoundaryNodes().contains(node)) {
+//            model.getPseudoBoundaryNodes().remove(node);
+//          }
+//          if (!node.isInternal() && model.getNodeInternalElements(node).size() >= 2 && model.getPseudoBoundaryNodes().contains(node)) {
+//            model.getPseudoBoundaryNodes().remove(node);
+//          }
         }        
       }
       
@@ -784,7 +788,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
           if (i < 4 && node.isInternal() && model.getNodeInternalElements(node).size() >= 4 && model.getPseudoBoundaryNodes().contains(node)) {
             model.getPseudoBoundaryNodes().remove(node);
           }
-          if(i < 4 && !node.isInternal() && model.getNodeInternalElements(node).size() >= 2 && model.getPseudoBoundaryNodes().contains(node)){
+          if (i < 4 && !node.isInternal() && model.getNodeInternalElements(node).size() >= 2 && model.getPseudoBoundaryNodes().contains(node)) {
             model.getPseudoBoundaryNodes().remove(node);
           }
           
@@ -891,19 +895,6 @@ public class Cell2DGeneration extends CellGenerationCriteria {
     
     if (be.getShape() instanceof BL3) {
       for (int i = 0; i < 8; i++) {
-        nodesForNewInternalElement.add(null);
-      }
-    }
-    //Add this to create temporary boundary elements 
-    
-    if (be.getShape() instanceof BQ4) {
-      for (int i = 0; i < 2; i++) {
-        nodesForNewInternalElement.add(null);
-      }
-    }
-    
-    if (be.getShape() instanceof BQ8) {
-      for (int i = 0; i < 3; i++) {
         nodesForNewInternalElement.add(null);
       }
     }

@@ -1935,4 +1935,23 @@ public class BemModel extends Model implements java.io.Serializable {
     return (geometricNodes);
   }
 
+  /**
+   * Returns the elements in pseudo boundary list that share the given node.
+   * @param node A BemNode
+   * @return the list with elements.
+   */
+  public ArrayList<BemElement> getNodePseudoBoundaryElements(BemNode node) {
+
+    ArrayList<BemElement> ne = new ArrayList<BemElement>();
+
+    for (Iterator<BemElement> el = pseudoBoundaryElements.iterator(); el.hasNext();) {
+      BemElement be = (BemElement) el.next();
+      if (be.containNodeAsIncidence(node)) {
+        ne.add(be);
+      }
+    }
+    return ne;
+    
+  }
+
 }
