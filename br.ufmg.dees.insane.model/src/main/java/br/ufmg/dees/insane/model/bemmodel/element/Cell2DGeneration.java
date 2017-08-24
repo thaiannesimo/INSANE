@@ -854,7 +854,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
    * @return The corresponding position in the cell.
    */
   private int getExistingNodePosition(int i, BemElement be) {
-
+ 
     if (be.getShape() instanceof BL3 && i == 2) {
       return 4;
     }
