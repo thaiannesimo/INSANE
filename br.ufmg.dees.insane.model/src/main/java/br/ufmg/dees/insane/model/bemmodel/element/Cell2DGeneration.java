@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.model.bemmodel.element;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -169,7 +170,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
     
     model.getPseudoBoundaryNodes().remove(node);
     
-    this.actualizePseudoBoundary(model, newInternalElements);
+    this.actualizeNodePseudoBoundary(model, newInternalElements);
  
     return newInternalElements;
 
@@ -198,175 +199,263 @@ public class Cell2DGeneration extends CellGenerationCriteria {
    */
   private ArrayList<BemElement> createInternalElementsFromInternalNodes(BemModel model, BemNode node) {
     
+    ArrayList<BemElement> newInternalElements = new ArrayList<BemElement>();
     ArrayList<BemElement> nodeInternalElements = model.getNodeInternalElements(node);
-      
-    if (nodeInternalElements.size() == 2) {
-      
-    } else {
-      
-    }
-    
-    return createInternalElementsFromInternalElements(model, nodeInternalElements, node); 
-  }
-  
-  /**
-   * Creates Internal elements from a list of Bem Elements and a node.
-   * @param model BemModel.
-   * @param nodeInternalElements List of BemElements which share the plastic node.
-   * @param node plastic node.
-   * @return New internal elements created.
-   */
-  private ArrayList<BemElement> createInternalElementsFromInternalElements(BemModel model, ArrayList<BemElement> nodeInternalElements, BemNode node) {
-    
-    ArrayList<BemNode> pseudoboundary = new ArrayList<BemNode>(model.getPseudoBoundaryNodes());
+    ArrayList<BemElement> boundaryElements = model.getNodeBoundaryElements(node);  
+    ArrayList<BemNode> temporaryNodes = model.getPseudoBoundaryNodes();
     
     // Case 1:
     if (nodeInternalElements.size() == 1) {
       
+      //Creating 1 first cell.
+      BemElement be1 = boundaryElements.get(0);
+      
+      ArrayList<BemNode> nodesForNewCell1 = new ArrayList<BemNode>();
+      initNodesForNewInternalElementList(be1 , nodesForNewCell1);
+      
+      //Setting boundary element's nodes on cell.
+      for (int i = 0; i < be1.getIncidence().size(); i++) {
+        BemNode provisoryNode = (BemNode) be1.getIncidence().get(i).getNode();
+        int position = be1.coincidesWithWhichIncidence(provisoryNode);
+        nodesForNewCell1.set(getExistingNodePosition(position, be1), provisoryNode);
+      }
+      
+      for (int i = 0; i < be1.getIncidence().size(); i++) {
+        BemNode n = (BemNode) be1.getIncidence().get(i).getNode();
+        int position = be1.coincidesWithWhichIncidence(n);
+        
+        ArrayList<BemElement> provisoryCells = model.getNodeInternalElements(n);
+        
+      //SubCase 1
+        if (provisoryCells.size() == 1) {
+          ArrayList<BemElement> arrayBoundElements = new ArrayList<BemElement>();
+          arrayBoundElements.add(be1);
+          BemNode newNode = createInternalNodeFromGivenNode(n, arrayBoundElements);
+          
+          nodesForNewCell1.set(getNewNodePosition(position, be1), newNode);
+          
+          addOneComplementaryNode(be1, nodesForNewCell1, temporaryNodes, n); 
+        }
+        
+      //SubCase 2
+        if (provisoryCells.size() == 2) {
+          ArrayList<BemElement> arrayBoundElements = model.getNodeBoundaryElements(n);
+          BemNode newNode = createInternalNodeFromGivenNode(n, arrayBoundElements);
+          
+          nodesForNewCell1.set(getNewNodePosition(position, be1), newNode);
+          
+          addOneComplementaryNode(be1, nodesForNewCell1, temporaryNodes, n);  
+        }
+            
+      //SubCase 3
+        if (provisoryCells.size() == 3) {
+          ArrayList<BemNode> nodess = getOtherNodes(model, be1, n);            
+          nodesForNewCell1.set(getNewNodePosition(position, be1), nodess.get(0));
+          if(be1.getShape() instanceof BL3){
+            nodesForNewCell1.set(getIntermediaryNodePosition(position, be1), nodess.get(1));
+          }
+        }        
+      }
+      
+      this.setUpNewNodesParametersAndAddToModel(model, nodesForNewCell1);
+      
+      BemElement newCell1 = this.create2DCell(nodesForNewCell1);
+      this.setUpNewCellsParametersAndAddToModel(model, newCell1);
+      
+      newInternalElements.add(newCell1);
+      
+      //First cell created.      
+      //Actualize Pseudoboundary.
+      //-------------------------
+      
+      //Creating the 2 new Cells
+      
+      ArrayList<BemElement> boundaryElements2 = model.getNodeBoundaryElements(node);
+      
+      for (BemElement be : boundaryElements2) {
+        
+        ArrayList<BemNode> nodesForNewCell = new ArrayList<BemNode>();
+        initNodesForNewInternalElementList(be , nodesForNewCell);
+        
+        //Setting boundary element's nodes on cell.
+        for (int i = 0; i < be.getIncidence().size(); i++) {
+          BemNode provisoryNode = (BemNode) be.getIncidence().get(i).getNode();
+          int position = be.coincidesWithWhichIncidence(provisoryNode);
+          nodesForNewCell.set(getExistingNodePosition(position, be), provisoryNode);
+        }
+        
+        for (int i = 0; i < be.getIncidence().size(); i++) {
+          BemNode n = (BemNode) be.getIncidence().get(i).getNode();
+          int position = be.coincidesWithWhichIncidence(n);
+          
+          ArrayList<BemElement> provisoryCells = model.getNodeInternalElements(n);
+          
+          //SubCase 1
+          if (provisoryCells.size() == 1) {
+            ArrayList<BemElement> arrayBoundElements = new ArrayList<BemElement>();
+            arrayBoundElements.add(be);
+            BemNode newNode = createInternalNodeFromGivenNode(n, arrayBoundElements);
+            
+            nodesForNewCell.set(getNewNodePosition(position, be), newNode);
+            
+            addOneComplementaryNode(be, nodesForNewCell, temporaryNodes, n); 
+          }
+          
+          //SubCase 2
+          if (provisoryCells.size() == 2) {
+            ArrayList<BemElement> arrayBoundElements = model.getNodeBoundaryElements(n);
+            BemNode newNode = createInternalNodeFromGivenNode(n, arrayBoundElements);
+            
+            nodesForNewCell.set(getNewNodePosition(position, be), newNode);
+            
+            addOneComplementaryNode(be, nodesForNewCell, temporaryNodes, n);            
+          }
+          
+          //SubCase 3
+          if (provisoryCells.size() == 3) {
+            ArrayList<BemNode> nodess = getOtherNodes(model, be, n);            
+            nodesForNewCell.set(getNewNodePosition(position, be), nodess.get(0));
+            if (be.getShape() instanceof BL3) {
+              nodesForNewCell.set(getIntermediaryNodePosition(position, be), nodess.get(1));
+            }            
+          }          
+        }        
+        this.setUpNewNodesParametersAndAddToModel(model, nodesForNewCell);
+        
+        BemElement newCell = this.create2DCell(nodesForNewCell);
+        this.setUpNewCellsParametersAndAddToModel(model, newCell);
+        
+        newInternalElements.add(newCell);
+      }      
     }
+    
     // Case 2:
     if (nodeInternalElements.size() == 2) {
       
-      int a = 0;
-      int b = 0;
-      
-      for (BemElement be : nodeInternalElements) {
+      for (BemElement be : boundaryElements) {
         
-        ArrayList<BemNode> nodesForNewInternalElement = new ArrayList<BemNode>();
-        initNodesForNewInternalElementList(be, nodesForNewInternalElement);
+        ArrayList<BemNode> nodesForNewCell = new ArrayList<BemNode>();
+        initNodesForNewInternalElementList(be , nodesForNewCell);
         
-        BemElement principalTemporaryBoundaryElement = new BemElement();
-        ArrayList<BemNode> nodesForTemporaryElement = new ArrayList<BemNode>();
-        initNodesForNewInternalElementList(be, nodesForTemporaryElement);
-        
-        ArrayList<BemNode> principalNodes = new ArrayList<BemNode>();        
-        
-        a = be.coincidesWithWhichIncidence(node);
-        ArrayList<BemNode> adjacentCornerNodes = getAdjacentCornerNodes(be, node);
-        for (int i = 0; i < adjacentCornerNodes.size(); i++){
-          BemNode nodeTest = adjacentCornerNodes.get(i);
-          if (model.nodeIsInPseudoBoundary(nodeTest)) {
-            b = be.coincidesWithWhichBoundaryPoint(nodeTest);            
-          }
+        //Setting boundary element's nodes on cell.
+        for (int i = 0; i < be.getIncidence().size(); i++) {
+          BemNode provisoryNode = (BemNode) be.getIncidence().get(i).getNode();
+          int position = be.coincidesWithWhichIncidence(provisoryNode);
+          nodesForNewCell.set(getExistingNodePosition(position, be), provisoryNode);
         }
         
-        
-        ArrayList<Integer> numbers = putNumbersInCrescentOrder(a, b);
-        int s = numbers.get(0);
-        int h = numbers.get(1);
-        
-        //Acho que é opcional a sequência. Não precisa. 
-        //Settando os nós principais 
-        if (h - s == 1) {
-          principalNodes.add((BemNode) be.getIncidence().get(h).getNode());
-          principalNodes.add((BemNode) be.getIncidence().get(s).getNode());
-        } else {
-          principalNodes.add((BemNode) be.getIncidence().get(s).getNode());
-          principalNodes.add((BemNode) be.getIncidence().get(h).getNode());
-        }        
-        
-        principalTemporaryBoundaryElement = createTemporaryElement(be, principalNodes.get(0), principalNodes.get(1));
-        //Temporary Element is created.
-        //-----------------------------
-        
-        //Setting temporary element's nodes on Cell.
-        for (int i = 0; i < principalTemporaryBoundaryElement.getIncidence().size(); i++) {
-          BemNode provisoryNode = (BemNode) principalTemporaryBoundaryElement.getIncidence().get(i).getNode();
-          int nodePosition = principalTemporaryBoundaryElement.coincidesWithWhichBoundaryPoint(provisoryNode);
-          nodesForNewInternalElement.set(getExistingNodePosition(nodePosition, principalTemporaryBoundaryElement), provisoryNode);
-        }
-        
-        //---------------------------------------------------------------------
-        
-        for (BemNode n : principalNodes) {
+        for (int i = 0; i < be.getIncidence().size(); i++) {
+          BemNode n = (BemNode) be.getIncidence().get(i).getNode();
+          int position = be.coincidesWithWhichIncidence(n);
           
-          ArrayList<BemElement> temporaryElements = new ArrayList<BemElement>();
-          
-          ArrayList<BemElement> adjacentInternalElements = model.getNodeBoundaryElements(node);
+          ArrayList<BemElement> provisoryCells = model.getNodeInternalElements(n);
           
           //SubCase 1
-          if (adjacentInternalElements.size() == 1) {
-           
-            BemElement beInt = adjacentInternalElements.get(0);
+          if (provisoryCells.size() == 1) {
+            ArrayList<BemElement> arrayBoundElements = new ArrayList<BemElement>();
+            arrayBoundElements.add(be);
+            BemNode newNode = createInternalNodeFromGivenNode(n, arrayBoundElements);
             
-            BemElement tempElement = createTemporaryElement(beInt, n, node);
+            nodesForNewCell.set(getNewNodePosition(position, be), newNode);
             
-            temporaryElements.add(tempElement);
-            
+            addOneComplementaryNode(be, nodesForNewCell, temporaryNodes, n); 
           }
           
-        //SubCase 2
-          if (adjacentInternalElements.size() == 2) {
+          //SubCase 2
+          if (provisoryCells.size() == 2) {
+            ArrayList<BemElement> arrayBoundElements = model.getNodeBoundaryElements(n);
+            BemNode newNode = createInternalNodeFromGivenNode(n, arrayBoundElements);
             
-            for (int i = 0; i < 2; i++) {
-              
-              BemElement beInt = adjacentInternalElements.get(i);
-              
-              ArrayList<BemNode> nodesForTempElement = new ArrayList<BemNode>();
-              nodesForTempElement.add(n);              
-             
-              ArrayList<BemNode> adjacentCornerNodes2 = getAdjacentCornerNodes(beInt, n);
-              for (int j = 0; j < adjacentCornerNodes2.size(); j++){
-                BemNode nodeTest = adjacentCornerNodes2.get(j);
-                if (model.nodeIsInPseudoBoundary(nodeTest)) {
-                  BemNode thisNode = nodeTest;
-                  nodesForTempElement.add(thisNode);
-                }                
-              }
-              
-              BemElement tempElement = createTemporaryElement(beInt, nodesForTempElement.get(0), nodesForTempElement.get(1));
-              
-              temporaryElements.add(tempElement);
+            nodesForNewCell.set(getNewNodePosition(position, be), newNode);
+            
+            addOneComplementaryNode(be, nodesForNewCell, temporaryNodes, n);            
+          }
+          
+          //SubCase 3
+          if (provisoryCells.size() == 3) {
+            ArrayList<BemNode> nodess = getOtherNodes(model, be, n);            
+            nodesForNewCell.set(getNewNodePosition(position, be), nodess.get(0));
+            if (be.getShape() instanceof BL3) {
+              nodesForNewCell.set(getIntermediaryNodePosition(position, be), nodess.get(1));
             }            
           }
           
-          //AQUI ESTÁ O PROBLEMA.
-          //SubCase 3.
-          if (adjacentInternalElements.size() == 3) {
-            
-            
-            
-          }
-          
-          //Creating and setting new node on cell.
-          BemNode newNode = createInternalNodeFromGivenNode(n, temporaryElements);
-          int incidenceNumber = principalTemporaryBoundaryElement.coincidesWithWhichBoundaryPoint(n);
-          nodesForNewInternalElement.set(getNewNodePosition(incidenceNumber, principalTemporaryBoundaryElement), newNode);
-          
         }
         
-        if (principalTemporaryBoundaryElement.getShape() instanceof BL3) {
-          
-          ArrayList<BemElement> array = new ArrayList<BemElement>();         
-          array.add(principalTemporaryBoundaryElement);
-          
-          BemNode middleNode = (BemNode) principalTemporaryBoundaryElement.getIncidence().get(2).getNode();
-          
-          BemNode newMiddleNode = createInternalNodeFromGivenNode(middleNode, array);
-          nodesForNewInternalElement.set(getNewNodePosition(2, principalTemporaryBoundaryElement), newMiddleNode);
-          
-          this.addComplementaryNodes(principalTemporaryBoundaryElement, nodesForNewInternalElement, pseudoboundary);
-          
-        }
+        this.setUpNewNodesParametersAndAddToModel(model, nodesForNewCell);
         
-        this.setUpNewNodesParametersAndAddToModel(model, nodesForNewInternalElement);
-        
-        BemElement newCell = this.create2DCell(nodesForNewInternalElement);
+        BemElement newCell = this.create2DCell(nodesForNewCell);
         this.setUpNewCellsParametersAndAddToModel(model, newCell);
         
-        //Não sei se precisa dessa linha.
-//      newInternalElements.add(newCell);        
-
-      }      
+        newInternalElements.add(newCell);        
+      }
+      
     }
     
     // Case 3:
     if (nodeInternalElements.size() == 3) {
-   
+      
+      BemElement be1 = boundaryElements.get(0);
+      
+      ArrayList<BemNode> nodesForNewCell = new ArrayList<BemNode>();
+      initNodesForNewInternalElementList(be1 , nodesForNewCell);
+      
+      //Setting boundary element's nodes on cell.
+      for (int i = 0; i < be1.getIncidence().size(); i++) {
+        BemNode provisoryNode = (BemNode) be1.getIncidence().get(i).getNode();
+        int position = be1.coincidesWithWhichIncidence(provisoryNode);
+        nodesForNewCell.set(getExistingNodePosition(position, be1), provisoryNode);
+      }
+      
+      //Creating and setting new nodes and existing nodes.
+      for (int i = 0; i < be1.getIncidence().size(); i++) {
+        BemNode n = (BemNode) be1.getIncidence().get(i).getNode();
+        int position = be1.coincidesWithWhichIncidence(n);        
+          
+        ArrayList<BemElement> provisoryInternalElements = model.getNodeBoundaryElements(n);
+        
+        //Subcase 1
+        if (provisoryInternalElements.size() == 1) {
+          ArrayList<BemElement> arrayBoundElements = new ArrayList<BemElement>();
+          arrayBoundElements.add(be1);
+          BemNode newNode = createInternalNodeFromGivenNode(n, arrayBoundElements);
+          
+          nodesForNewCell.set(getNewNodePosition(position, be1), newNode);
+          
+          addOneComplementaryNode(be1, nodesForNewCell, temporaryNodes, n); 
+        }
+        
+        //Subcase 2
+        if (provisoryInternalElements.size() == 2) {
+          ArrayList<BemElement> arrayBoundElements = model.getNodeBoundaryElements(n);
+          BemNode newNode = createInternalNodeFromGivenNode(n, arrayBoundElements);
+          nodesForNewCell.set(getNewNodePosition(position, be1), newNode);
+          
+          addOneComplementaryNode(be1, nodesForNewCell, temporaryNodes, n);
+        }
+        
+        //Subcase 3
+        if (provisoryInternalElements.size() == 3) {
+          ArrayList<BemNode> nodess = getOtherNodes(model, be1, n);            
+          nodesForNewCell.set(getNewNodePosition(position, be1), nodess.get(0));
+          if(be1.getShape() instanceof BL3){
+            nodesForNewCell.set(getIntermediaryNodePosition(position, be1), nodess.get(1));
+          }            
+        }        
+      }
+      
+      this.setUpNewNodesParametersAndAddToModel(model, nodesForNewCell);
+      
+      BemElement newCell = this.create2DCell(nodesForNewCell);
+      this.setUpNewCellsParametersAndAddToModel(model, newCell);
+      
+      newInternalElements.add(newCell);
+      
     }
     
-    return null;
+    return newInternalElements; 
   }
+
   
   /**
    * Creates a temporary unidimensional element.
@@ -635,6 +724,36 @@ public class Cell2DGeneration extends CellGenerationCriteria {
   }
   
   /**
+   * Adds complementary nodes for higher order cells.
+   * @param be The original boundary element.
+   * @param nodesForNewInternalElement A list with nodes to create a new cell.
+   * @param temporaryNodes A temporary list of nodes to avoid duplicate nodes generation.
+   */
+  private void addOneComplementaryNode(BemElement be, ArrayList<BemNode> nodesForNewInternalElement, ArrayList<BemNode> temporaryNodes, BemNode n){
+       
+    if (be.getShape() instanceof BL3) {
+      
+      int position = be.coincidesWithWhichIncidence(n);
+      
+      if (position == 0 || position == 1) {
+        
+        double x = 0.5 * (nodesForNewInternalElement.get(position).getX() + nodesForNewInternalElement.get(getNewNodePosition(position, be)).getX());
+        double y = 0.5 * (nodesForNewInternalElement.get(position).getY() + nodesForNewInternalElement.get(getNewNodePosition(position, be)).getY());
+        
+        IPoint3d p = new IPoint3d(x, y);
+        BemNode testNode = new BemNode(p);
+        
+        BemNode newNode = this.changeNode(testNode, temporaryNodes, tolerance);
+        
+        nodesForNewInternalElement.set(getIntermediaryNodePosition(position, be), newNode);
+        if (!temporaryNodes.contains(newNode)) {
+          temporaryNodes.add(newNode);
+        } 
+      }      
+    }   
+  }
+  
+  /**
    * Set up new node's parameters and adds it to the model's nodes list.
    * @param model The BemModel.
    * @param nodesForNewInternalElement A list of BemNodes.
@@ -678,7 +797,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
    * @param model The BemModel.
    * @param newInternalElements The list of the recently created cells.
    */
-  private void actualizePseudoBoundary(BemModel model, ArrayList<BemElement> newInternalElements) {
+  private void actualizeNodePseudoBoundary(BemModel model, ArrayList<BemElement> newInternalElements) {
     
     for (BemElement cell : newInternalElements) {
       
@@ -687,21 +806,39 @@ public class Cell2DGeneration extends CellGenerationCriteria {
           BemNode node = (BemNode) cell.getIncidence().get(i).getNode();  
           if (node.isInternal() && model.getNodeInternalElements(node).size() < 4 && !model.getPseudoBoundaryNodes().contains(node)) {
             model.getPseudoBoundaryNodes().add(node);
-          }          
+          }
+          if (node.isInternal() && model.getNodeInternalElements(node).size() >= 4 && model.getPseudoBoundaryNodes().contains(node)) {
+            model.getPseudoBoundaryNodes().remove(node);
+          }
+          if (!node.isInternal() && model.getNodeInternalElements(node).size() >= 2 && model.getPseudoBoundaryNodes().contains(node)) {
+            model.getPseudoBoundaryNodes().remove(node);
+          }
         }        
       }
       
       if (cell.getShape() instanceof BQ8) {        
         for (int i = 0; i < cell.getIncidence().size(); i++) {          
           BemNode node = (BemNode) cell.getIncidence().get(i).getNode();
+          //Corner Nodes
           if (i < 4 && node.isInternal() && model.getNodeInternalElements(node).size() < 4 && !model.getPseudoBoundaryNodes().contains(node)) {
             model.getPseudoBoundaryNodes().add(node);
           }
-          if (i > 3 && !node.isInternal() && model.getPseudoBoundaryNodes().contains(node)) {
+          if (i < 4 && node.isInternal() && model.getNodeInternalElements(node).size() >= 4 && model.getPseudoBoundaryNodes().contains(node)) {
             model.getPseudoBoundaryNodes().remove(node);
           }
+          if(i < 4 && !node.isInternal() && model.getNodeInternalElements(node).size() >= 2 && model.getPseudoBoundaryNodes().contains(node)){
+            model.getPseudoBoundaryNodes().remove(node);
+          }
+          
+          //Intermediary Nodes
           if (i > 3 && node.isInternal() && model.getNodeInternalElements(node).size() < 2 && !model.getPseudoBoundaryNodes().contains(node)) {
             model.getPseudoBoundaryNodes().add(node);
+          }
+          if (i > 3 && node.isInternal() && model.getNodeInternalElements(node).size() >= 2 && model.getPseudoBoundaryNodes().contains(node)) {
+            model.getPseudoBoundaryNodes().remove(node);
+          }
+          if (i > 3 && !node.isInternal() && model.getPseudoBoundaryNodes().contains(node)) {
+            model.getPseudoBoundaryNodes().remove(node);
           }
         }   
       }     
@@ -857,5 +994,41 @@ public class Cell2DGeneration extends CellGenerationCriteria {
     
     return numbers;
   }
-
+  
+  /**
+   * Returns the nodes of the adjacent boundary element others than the given node.
+   * @param model BemModel.
+   * @param be the boundary element given.
+   * @param n given node.
+   * @return the nodes of the adjacent boundary element others than the given node.
+   */
+  private ArrayList<BemNode> getOtherNodes(BemModel model, BemElement be, BemNode n) {
+    
+    ArrayList<BemNode> finalNodes = new ArrayList<BemNode>();
+    
+    ArrayList<BemElement> bound = model.getNodeInternalElements(n);
+    
+    BemElement beOther = new BemElement();
+    
+    for (BemElement beTest : bound) {
+      
+      for (int i = 0; i < be.getIncidence().size(); i++) {
+        BemNode nodeTest1 = (BemNode) beTest.getIncidence().get(i).getNode();
+        BemNode nodeTest2 = (BemNode) be.getIncidence().get(i).getNode();;
+        if (nodeTest1.coincides(nodeTest2)){
+          
+        } else {
+          beOther = beTest;
+        }
+      }      
+    }
+    
+    for (int i = 0; i < beOther.getIncidence().size(); i++) {
+      BemNode no = (BemNode) beOther.getIncidence().get(i).getNode();
+      if (!no.coincides(n)) {
+        finalNodes.add(no);
+      }
+    }    
+    return finalNodes;    
+  }
 }
