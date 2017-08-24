@@ -29,10 +29,8 @@ package br.ufmg.dees.insane.model.bemmodel.element;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
-import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
-import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.BL2;
 import br.ufmg.dees.insane.model.femmodel.shape.BL3;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ4;
@@ -454,48 +452,8 @@ public class Cell2DGeneration extends CellGenerationCriteria {
     }
     
     return newInternalElements; 
-  }
+  } 
 
-  
-  /**
-   * Creates a temporary unidimensional element.
-   * @param be Internal element.
-   * @param node1 Node from internal element.
-   * @param node2 Node from internal element.
-   * @return The temporary unidimensional element created.
-   */
-  private BemElement createTemporaryElement(BemElement be, BemNode node1, BemNode node2){
-    
-    BemElement temporaryElement = new BemElement();
-    
-    ArrayList<BemNode> nodesForTemporaryElement = new ArrayList<BemNode>();
-    initNodesForNewInternalElementList(be, nodesForTemporaryElement);
-    
-    int a = be.coincidesWithWhichBoundaryPoint(node1);
-    int b = be.coincidesWithWhichBoundaryPoint(node2);
-    
-    ArrayList<Integer> numbers = putNumbersInCrescentOrder(a, b);
-    int s = numbers.get(0);
-    int h = numbers.get(1);
-    
-    if (h - s == 1) {
-      nodesForTemporaryElement.add((BemNode) be.getIncidence().get(h).getNode());
-      nodesForTemporaryElement.add((BemNode) be.getIncidence().get(s).getNode());
-    } else{
-      nodesForTemporaryElement.add((BemNode) be.getIncidence().get(s).getNode());
-      nodesForTemporaryElement.add((BemNode) be.getIncidence().get(h).getNode());
-    }
-    
-    if (be.getShape() instanceof BQ8) {
-      nodesForTemporaryElement.set(2, getNodeBetweenNodes(be, node1, node2));
-    }
-    
-    temporaryElement = this.create2DCell(nodesForTemporaryElement);
-    
-    return temporaryElement;
-    
-  }
-  
   /**
    * Returns the adjacent corner nodes to a corner node in the element.
    * @param be Bem element.
@@ -793,7 +751,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
   }
   
   /**
-   * Actualizes the model's pseudoBoundary (the list of eligible nodes).
+   * Actualizes the model's NodePseudoBoundary (the list of eligible nodes).
    * @param model The BemModel.
    * @param newInternalElements The list of the recently created cells.
    */
@@ -844,6 +802,16 @@ public class Cell2DGeneration extends CellGenerationCriteria {
       }     
       
     }
+    
+  }
+  
+  /**
+   * Actualizes the model's ElementPseudoBoundar (Elements which surround the plastic nodes.
+   * @param model The BemModel.
+   * @param newInternalElements The list of the recently created cells.
+   */
+  private void actualizeElementPseudoBoundary(BemModel model, ArrayList<BemElement> newInternalElements) {
+    //Create
     
   }
   
@@ -962,7 +930,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
       
       int nodePosition = 0;
       
-      if ((h - s == 1)){
+      if ((h - s == 1)) {
         nodePosition = s + 4;
       } else{
         nodePosition = 7;
