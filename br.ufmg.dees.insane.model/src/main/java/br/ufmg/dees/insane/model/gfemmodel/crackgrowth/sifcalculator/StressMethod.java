@@ -63,7 +63,7 @@ public class StressMethod {
     this.thetaCrack = theta;
     this.model = model;
     this.listOfCrackTipElements = listOfCrackTipElements;
-  }
+   }
   
   public StressMethod (IPoint3d crackTip, double theta, ArrayList<Element> listOfCrackTipElements, Model model, double radiusMult, double deltaTheta) { 
     this.crackTipPoint = crackTip;

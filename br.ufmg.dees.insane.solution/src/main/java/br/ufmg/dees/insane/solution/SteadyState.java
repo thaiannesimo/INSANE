@@ -222,10 +222,9 @@ public class SteadyState extends Solution implements Observer, Serializable {
       endTime = System.currentTimeMillis();
       System.out.println("Solver type: " + solverName + " took " + (endTime - startTime) + "ms");
       
-      // Calculating the Condition Number
+//       Calculating the Condition Number
 //      System.out.println("Condition number is:\n" + sel.getAMatrix().cond2norm());
-//      
-//       System.out.println("Condition number is: " + cuu.cond2norm());
+      
 //       if (!(cuu instanceof SparseMatrix) && !(cuu instanceof SkylineMatrix))
 //       {
 //       IConsole.println("\nCondition number is: " + cuu.normInf() *
@@ -300,7 +299,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
         crackTipPoint.setX(3.5);
         crackTipPoint.setY(0.0);
         crackTipPoint.setZ(0.0);
-        double integRadius = 2.0;
+        double integRadius = 1.5;
         int [] fracModes = {1};
         StressIntensityFactors sif = new StressIntensityFactors(crackTipPoint, thetaCrack, integRadius, fracModes, this.assembler.getModel());
         System.out.println("mode I SIF = " + sif.getInteractionIntegral().get(0));
@@ -309,9 +308,9 @@ public class SteadyState extends Solution implements Observer, Serializable {
         
         //SIF by Stress Method
         StressMethod stressMet = new StressMethod();
-        stressMet.setCrackTipPoint(crackTipPoint);
-        stressMet.setModel(this.getAssembler().getModel());
-        ArrayList<Element> crackEl = stressMet.getCrackTipElements();
+        ArrayList<Element> crackEl = new ArrayList<Element>();
+        crackEl.add(this.assembler.getModel().getElement("E27"));
+        crackEl.add(this.assembler.getModel().getElement("E33"));
         stressMet = new StressMethod(crackTipPoint, thetaCrack, crackEl, this.assembler.getModel());
         System.out.println("Mode I SIF = " + stressMet.getK1());
         System.out.println("Mode II SIF = " + stressMet.getK2());

@@ -28,6 +28,8 @@ package br.ufmg.dees.insane.util.linearalgebra;
 
 import java.io.Serializable;
 
+import br.ufmg.dees.insane.util.eigenvaluesolver.JacobiMethod;
+
 /**
  * A class representing a linear equation system.
  * 
@@ -589,6 +591,26 @@ public class LinearEquationSystems implements Serializable {
     ke.normPrincDiag(tij, k);
     kn.set(ke);
 //    System.out.println("Condition number is: " + kn.cond2norm());
+//    JacobiMethod jM = new JacobiMethod(kn);
+//    IVector eigenvalues = jM.getEigenvalues();
+//    //Finding the largest eingenvalue
+//    double lambdaMax = eigenvalues.getElement(0);
+//     for (int i = 0; i < eigenvalues.getSize(); i++){
+//       if (lambdaMax < eigenvalues.getElement(i)){
+//       lambdaMax = eigenvalues.getElement(i);
+//       }
+//     }
+//    // Finding the smallest eingenvalue
+//     double lambdaMin = eigenvalues.getElement(0);
+//     for (int i = 0; i < eigenvalues.getSize(); i++){
+//       if (lambdaMin > eigenvalues.getElement(i) && Math.abs(eigenvalues.getElement(i))>0.0){
+//       lambdaMin = eigenvalues.getElement(i);
+//       } else if (lambdaMin == 0.0){
+//         lambdaMin = eigenvalues.getElement(i);
+//       }
+//     }
+//     double cN = Math.abs(lambdaMax/lambdaMin);
+//     System.out.println("Condition number is: " + cN);
     
     babuskaPerturb = 1e-10;
     ke.addPerturbDiag(babuskaPerturb);
