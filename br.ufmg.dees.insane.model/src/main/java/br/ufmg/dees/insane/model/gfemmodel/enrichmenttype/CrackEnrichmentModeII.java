@@ -78,6 +78,8 @@ public class CrackEnrichmentModeII extends EnrichmentType {
 					(1 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
 		} else if (localElement.getAnalysisModel() instanceof GFemPlaneStrain) {
 			k = 3 - 4 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
+		} else {
+			k = 3 - 4 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
 		}
 
 
@@ -108,10 +110,10 @@ public class CrackEnrichmentModeII extends EnrichmentType {
 			thetai = thetai + 2 * Math.PI;
 		}
 
-		double phiEps = ((Math.pow(r, lambda)) / (2 * g)) * (((k + q * (lambda + 1)) * Math.sin(lambda * theta)) - lambda * Math.sin((lambda - 2) * theta));
-		double phiIEps = ((Math.pow(ri, lambda)) / (2 * g)) * (((k + q * (lambda + 1)) * Math.sin(lambda * thetai)) - lambda * Math.sin((lambda - 2) * thetai));
-		double phiEta = ((-1)*(Math.pow(r, lambda)) / (2 * g)) * (((k - q * (lambda + 1)) * Math.cos(lambda * theta)) + lambda * Math.cos((lambda - 2) * theta));
-		double phiIEta = ((-1)*(Math.pow(ri, lambda)) / (2 * g)) * (((k - q * (lambda + 1)) * Math.cos(lambda * thetai)) + lambda * Math.cos((lambda - 2) * thetai));
+		double phiEps = ((Math.pow(r, lambda)) / (2 * g)) * (((k - q * (lambda + 1)) * Math.sin(lambda * theta)) - lambda * Math.sin((lambda - 2) * theta));
+		double phiIEps = ((Math.pow(ri, lambda)) / (2 * g)) * (((k - q * (lambda + 1)) * Math.sin(lambda * thetai)) - lambda * Math.sin((lambda - 2) * thetai));
+		double phiEta = ((-1)*(Math.pow(r, lambda)) / (2 * g)) * (((k + q * (lambda + 1)) * Math.cos(lambda * theta)) + lambda * Math.cos((lambda - 2) * theta));
+		double phiIEta = ((-1)*(Math.pow(ri, lambda)) / (2 * g)) * (((k + q * (lambda + 1)) * Math.cos(lambda * thetai)) + lambda * Math.cos((lambda - 2) * thetai));
 		
 		ArrayList<Double> multipliersX = new ArrayList<Double>();
 		ArrayList<Double> multipliersY = new ArrayList<Double>();
@@ -143,7 +145,8 @@ public class CrackEnrichmentModeII extends EnrichmentType {
 
 		// For 3D problems
 		ArrayList<Double> multipliersZ = new ArrayList<Double>();
-		double phiZeta = Math.pow(r, (1 / lambda)) * Math.cos(theta / lambda) / (2 * g);
+		//double phiZeta = Math.pow(r, (1 / lambda)) * Math.cos(theta / lambda) / (2 * g);
+		double phiZeta = Math.pow(r, (2 * lambda)) * Math.cos(theta * 2 * lambda) / (2 * g);
 		if (localElement.getLocalCartesianNodalCoordsMatrix().getNumCol() == 3) {
 			multipliersZ.add(phiZeta);
 			multipliers.add(multipliersZ);
@@ -166,6 +169,8 @@ public class CrackEnrichmentModeII extends EnrichmentType {
 		if (localElement.getAnalysisModel() instanceof GFemPlaneStress) {
 			k = (3 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON")) / (1 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
 		} else if (localElement.getAnalysisModel() instanceof GFemPlaneStrain) {
+			k = 3 - 4 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
+		} else {
 			k = 3 - 4 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
 		}
 
@@ -196,27 +201,27 @@ public class CrackEnrichmentModeII extends EnrichmentType {
 			thetaI = thetaI + 2 * Math.PI;
 		}
 		
-		double phiIEps = ((Math.pow(ri, lambda)) / (2 * g)) * (((k + q * (lambda + 1)) * Math.sin(lambda * thetaI)) - lambda * Math.sin((lambda - 2) * thetaI));
-		double phiIEta = ((-1)*(Math.pow(ri, lambda)) / (2 * g)) * (((k - q * (lambda + 1)) * Math.cos(lambda * thetaI)) + lambda * Math.cos((lambda - 2) * thetaI));
+		double phiIEps = ((Math.pow(ri, lambda)) / (2 * g)) * (((k - q * (lambda + 1)) * Math.sin(lambda * thetaI)) - lambda * Math.sin((lambda - 2) * thetaI));
+		double phiIEta = ((-1)*(Math.pow(ri, lambda)) / (2 * g)) * (((k + q * (lambda + 1)) * Math.cos(lambda * thetaI)) + lambda * Math.cos((lambda - 2) * thetaI));
 
 		double dr = ((a - x0) * cost + (b - y0) * sint) / r; // derivatives with respect to epsilon
 		double dtheta = -(-(a - x0) * sint + (b - y0) * cost) / Math.pow(r, 2);
 		
-		double dPHIepsDeps = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.sin(lambda * theta) - 
-				lambda * Math.sin((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (lambda * Math.cos(lambda * theta)) - 
+		double dPHIepsDeps = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k - q * (lambda + 1)) * Math.sin(lambda * theta) - 
+				lambda * Math.sin((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * (lambda * Math.cos(lambda * theta)) - 
 						lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
-		double dPHIetaDeps = -1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k - q * (lambda + 1)) * Math.cos(lambda * theta) + 
-				lambda * Math.cos((lambda - 2) * theta)) - Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) - 
+		double dPHIetaDeps = -1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.cos(lambda * theta) + 
+				lambda * Math.cos((lambda - 2) * theta)) - Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) - 
 						lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
 
 		dr = (-(a - x0) * sint + (b - y0) * cost) / r; // derivatives with respect to eta
 		dtheta = ((a - x0) * cost + (b - y0) * sint) / Math.pow(r, 2);
 
-		double dPHIepsDeta = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.sin(lambda * theta) - 
-				lambda * Math.sin((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (lambda * Math.cos(lambda * theta)) - 
+		double dPHIepsDeta = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k - q * (lambda + 1)) * Math.sin(lambda * theta) - 
+				lambda * Math.sin((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * (lambda * Math.cos(lambda * theta)) - 
 						lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
-		double dPHIetaDeta = -1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k - q * (lambda + 1)) * Math.cos(lambda * theta) + 
-				lambda * Math.cos((lambda - 2) * theta)) - Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) - 
+		double dPHIetaDeta = -1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.cos(lambda * theta) + 
+				lambda * Math.cos((lambda - 2) * theta)) - Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) - 
 						lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
 		
 		double phiI = 0;
@@ -270,11 +275,13 @@ public class CrackEnrichmentModeII extends EnrichmentType {
 		if (localElement.getAnalysisModel() instanceof GFemPlaneStress) {
 			k = (3 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON")) / 
 					(1 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
+		} else {
+			k = 3 - 4 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
 		}
 		// else if(localElement.getAnalysisModel() instanceof GfemPlaneStrain){
 		// double k = 3 -
 		// 4*localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
-		// }
+		// } 
 
 		double sint = Math.sin(this.theta0);
 		double cost = Math.cos(this.theta0);
@@ -303,29 +310,29 @@ public class CrackEnrichmentModeII extends EnrichmentType {
 			thetaI = thetaI + 2 * Math.PI;
 		}
 
-		double phiIEps = ((Math.pow(ri, lambda)) / (2 * g)) * (((k + q * (lambda + 1)) * Math.sin(lambda * thetaI)) - lambda * Math.sin((lambda - 2) * thetaI));
-		double phiIEta = (-1*(Math.pow(ri, lambda)) / (2 * g)) * (((k - q * (lambda + 1)) * Math.cos(lambda * thetaI)) + lambda * Math.cos((lambda - 2) * thetaI));
+		double phiIEps = ((Math.pow(ri, lambda)) / (2 * g)) * (((k - q * (lambda + 1)) * Math.sin(lambda * thetaI)) - lambda * Math.sin((lambda - 2) * thetaI));
+		double phiIEta = (-1*(Math.pow(ri, lambda)) / (2 * g)) * (((k + q * (lambda + 1)) * Math.cos(lambda * thetaI)) + lambda * Math.cos((lambda - 2) * thetaI));
 
 		double dr = ((a - x0) * cost + (b - y0) * sint) / r; // derivatives with respect to epsilon
 		double dtheta = -(-(a - x0) * sint + (b - y0) * cost) / Math.pow(r, 2);
 		
-		double dPHIepsDeps = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.sin(lambda * theta) - 
-				lambda * Math.sin((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (lambda * Math.cos(lambda * theta)) - 
+		double dPHIepsDeps = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k - q * (lambda + 1)) * Math.sin(lambda * theta) - 
+				lambda * Math.sin((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * (lambda * Math.cos(lambda * theta)) - 
 						lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
 		
-		double dPHIetaDeps = -1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k - q * (lambda + 1)) * Math.cos(lambda * theta) + 
-				lambda * Math.cos((lambda - 2) * theta)) - Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) - 
+		double dPHIetaDeps = -1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.cos(lambda * theta) + 
+				lambda * Math.cos((lambda - 2) * theta)) - Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) - 
 						lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
 
 		dr = (-(a - x0) * sint + (b - y0) * cost) / r; // derivatives with respect to eta
 		dtheta = ((a - x0) * cost + (b - y0) * sint) / Math.pow(r, 2);
 
-		double dPHIepsDeta = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.sin(lambda * theta) - 
-				lambda * Math.sin((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (lambda * Math.cos(lambda * theta)) - 
+		double dPHIepsDeta = 1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k - q * (lambda + 1)) * Math.sin(lambda * theta) - 
+				lambda * Math.sin((lambda - 2) * theta)) + Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * (lambda * Math.cos(lambda * theta)) - 
 						lambda * (lambda - 2) * Math.cos((lambda - 2) * theta)) * dtheta;
 		
-		double dPHIetaDeta = -1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k - q * (lambda + 1)) * Math.cos(lambda * theta) + 
-				lambda * Math.cos((lambda - 2) * theta)) - Math.pow(r, lambda) / (2 * g) * ((k - q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) - 
+		double dPHIetaDeta = -1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.cos(lambda * theta) + 
+				lambda * Math.cos((lambda - 2) * theta)) - Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) - 
 						lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
 
 		double phiI = 0;
