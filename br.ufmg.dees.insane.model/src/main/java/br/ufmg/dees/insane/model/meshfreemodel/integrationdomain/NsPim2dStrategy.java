@@ -110,6 +110,7 @@ public class NsPim2dStrategy extends IntegrationDomainStrategy {
       //Setting some variables
       Face face;
       IPoint3d[] triangleVertices = new IPoint3d[2]; //The other two vertices of the triangle
+      boolean[] isOuter = {false, false}; //Check if one of the edges connected to the node is outer
       IPoint3d centroid; //The centroid of the triangle
       IPoint3d midP1; //The mid point of an edge
       IPoint3d midP2; //The mid point of an edge
@@ -131,6 +132,9 @@ public class NsPim2dStrategy extends IntegrationDomainStrategy {
           IPoint3d heVertex = he.getVertex().getCoords();
           if (!heVertex.isTheSame(vertex.getCoords())) {
             triangleVertices[counter] = heVertex;
+            if (he.getEdge().isOuterEdge()) {
+              isOuter[counter] = true;
+            }
             counter++;
           }
         }
@@ -187,6 +191,43 @@ public class NsPim2dStrategy extends IntegrationDomainStrategy {
         //Adding the cells to the domain
         domain.addIntegrationCell(cell1);
         domain.addIntegrationCell(cell2);
+        
+        //Set the cell on the eventual outer edges
+        if (isOuter[0]) {
+          UnidimensionalIntCell cell3 = new UnidimensionalIntCell();
+          cell3.setLabel("IC-" + String.valueOf(labelIndex));
+          labelIndex++;
+          cell3.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
+          cell3.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
+          cell3.addDegeneration((Degeneration) face.getValue(DataModel.DEGENERATION));
+          cell3.getDegenerations().get(0).addMeshFreeValue(Degeneration.FACE_ID, face.getId());
+          cell3.addVertex(vertex.getCoords());
+          cell3.addVertex(midP1);
+          cell3.setShape(new L2());
+          cell3.setIntegrationDomain(domain);
+          cell3.addValue(IntegrationCell.OUTWARD_NORMAL, this.computeOutwardNormal(vertex.getCoords(), midP1, 
+              new Vertex("", centroid), area1, face));
+          
+          domain.addIntegrationCell(cell3);
+        }
+        
+        if (isOuter[1]) {
+          UnidimensionalIntCell cell4 = new UnidimensionalIntCell();
+          cell4.setLabel("IC-" + String.valueOf(labelIndex));
+          labelIndex++;
+          cell4.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
+          cell4.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
+          cell4.addDegeneration((Degeneration) face.getValue(DataModel.DEGENERATION));
+          cell4.getDegenerations().get(0).addMeshFreeValue(Degeneration.FACE_ID, face.getId());
+          cell4.addVertex(midP2);
+          cell4.addVertex(vertex.getCoords());
+          cell4.setShape(new L2());
+          cell4.setIntegrationDomain(domain);
+          cell4.addValue(IntegrationCell.OUTWARD_NORMAL, this.computeOutwardNormal(midP2, vertex.getCoords(), 
+              new Vertex("", centroid), area2, face));
+          
+          domain.addIntegrationCell(cell4);
+        }
         
       } //End loop over the faces connected to the vertex
       
