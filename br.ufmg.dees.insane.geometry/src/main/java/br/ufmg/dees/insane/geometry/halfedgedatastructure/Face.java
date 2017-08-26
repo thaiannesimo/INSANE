@@ -30,6 +30,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedList;
+import java.util.ListIterator;
 
 /**
  * This class represents a face of a half-edge data structure.
@@ -211,5 +212,42 @@ public class Face implements Serializable {
    */
   public LinkedList<Vertex> getInternalVertices() {
     return internalVertices;
+  }
+  
+  /**
+   * Returns the two edges of this face that are connected to the informed vertex.
+   * @param vertex a vertex
+   * @return the two edges connected to this vertex
+   */
+  public Edge[] getEdges(Vertex vertex) {
+    
+    //Initialization of the edges array
+    Edge[] edges = new Edge[2];
+    
+    //Auxiliary variables
+    Edge edge;
+    HalfEdge halfEdge;
+    int counter = 0;
+    
+    //Iteration over the loops of this face
+    ListIterator<Loop> loops = this.getLoopList().listIterator();
+    while (loops.hasNext()) {
+      //This loop
+      Loop loop = loops.next();
+      //Iteration over the half-edges of this loop
+      ListIterator<HalfEdge> halfEdges = loop.getHalfEdgeList().listIterator();
+      while (halfEdges.hasNext()) {
+        //This half-edge
+        halfEdge = halfEdges.next();
+        //The edge of this half-edge
+        edge = halfEdge.getEdge();
+        //Check if this edge contains the vertex
+        if (edge.getRightHalfEdge().getVertex().isTheSame(vertex) || edge.getLeftHalfEdge().getVertex().isTheSame(vertex)) {
+          edges[counter] = edge;
+          counter++;
+        }
+      } 
+    }
+    return edges;
   }
 }
