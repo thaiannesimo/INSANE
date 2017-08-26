@@ -379,9 +379,10 @@ public class MeshfreeSolverInterface extends JFrame {
       //------------------------------------------------------------------------
       //Writing the XML discrete model
       discreteModelPersistence.init();
-      File newdirPath = new File(fileChooser.getSelectedFile().getPath().replaceAll(".dtm", "") + "-DiscreteModel"); 
-      newdirPath.mkdir();
-      String path = newdirPath.getAbsolutePath();
+      //File newdirPath = new File(fileChooser.getSelectedFile().getPath().replaceAll(".dtm", "") + "-DiscreteModel"); 
+      //newdirPath.mkdir();
+      String path = fileChooser.getSelectedFile().getPath().replaceAll(saveName, "");
+      //String path = newdirPath.getAbsolutePath();
       String modelName = aux + "-DiscreteModel";
       discreteModelPersistence.setPath(path);
       path += File.separator + modelName + ".xml";
@@ -390,39 +391,39 @@ public class MeshfreeSolverInterface extends JFrame {
       //------------------------------------------------------------------------
       
       
-      discreteModelPersistence.setPath(savePath);
-      discreteModelPersistence.setSubPath(aux);
-      discreteModelPersistence.setFileName(aux);
-      final ShowMeshfreeConsoleWriter console = new ShowMeshfreeConsoleWriter(parent, discreteModelPersistence);
-      MeshfreeSolverClass solver = new MeshfreeSolverClass(this.parent, discreteModelPersistence);
-      Thread t1 = new Thread(console);
-      t2 = new Thread(solver);
-      console.setCurrentThread(t2);
-      t1.start();
-      t2.start();
-      Thread n = new Thread() {
-        @Override
-        public void run() {
-          long startTime = System.currentTimeMillis();
-          String str = bundle.getString("siStartSolve");
-          console.getConsole().getTextArea().append(str + "\n\n");
-          while (t2.isAlive()) {
-            try {
-              sleep(100);
-            } catch (InterruptedException e) {
-              e.printStackTrace();
-            }
-          }
-          long endTime = System.currentTimeMillis();
-          double dif = (endTime - startTime) / 1000.0;
-          console.getConsole().getTextArea()
-              .append("\n" + bundle.getString("siSolvedIn") + " " + dif + " " + bundle.getString("siSeconds"));
-          console.getConsole().getTextArea().append("\n" + bundle.getString("siEndSolve"));
-          console.getConsole().getTextAreaScrollPane().getVerticalScrollBar()
-              .setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
-        }
-      };
-      n.start();
+//      discreteModelPersistence.setPath(savePath);
+//      discreteModelPersistence.setSubPath(aux);
+//      discreteModelPersistence.setFileName(aux);
+//      final ShowMeshfreeConsoleWriter console = new ShowMeshfreeConsoleWriter(parent, discreteModelPersistence);
+//      MeshfreeSolverClass solver = new MeshfreeSolverClass(this.parent, discreteModelPersistence);
+//      Thread t1 = new Thread(console);
+//      t2 = new Thread(solver);
+//      console.setCurrentThread(t2);
+//      t1.start();
+//      t2.start();
+//      Thread n = new Thread() {
+//        @Override
+//        public void run() {
+//          long startTime = System.currentTimeMillis();
+//          String str = bundle.getString("siStartSolve");
+//          console.getConsole().getTextArea().append(str + "\n\n");
+//          while (t2.isAlive()) {
+//            try {
+//              sleep(100);
+//            } catch (InterruptedException e) {
+//              e.printStackTrace();
+//            }
+//          }
+//          long endTime = System.currentTimeMillis();
+//          double dif = (endTime - startTime) / 1000.0;
+//          console.getConsole().getTextArea()
+//              .append("\n" + bundle.getString("siSolvedIn") + " " + dif + " " + bundle.getString("siSeconds"));
+//          console.getConsole().getTextArea().append("\n" + bundle.getString("siEndSolve"));
+//          console.getConsole().getTextAreaScrollPane().getVerticalScrollBar()
+//              .setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
+//        }
+//      };
+//      n.start();
       
     } else if (path != null && (path.endsWith("xml"))) {
       
