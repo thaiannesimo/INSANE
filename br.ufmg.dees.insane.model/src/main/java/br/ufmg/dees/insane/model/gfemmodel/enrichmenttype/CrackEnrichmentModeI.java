@@ -93,6 +93,8 @@ public class CrackEnrichmentModeI extends EnrichmentType {
 					(1 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
 		} else if (localElement.getAnalysisModel() instanceof GFemPlaneStrain) {
 			k = 3 - 4 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
+		} else {
+			k = 3 - 4 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");	
 		}
 
 		double cost = Math.cos(this.theta0);
@@ -180,6 +182,8 @@ public class CrackEnrichmentModeI extends EnrichmentType {
 			k = (3 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON")) / 
 					(1 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
 		} else if (localElement.getAnalysisModel() instanceof GFemPlaneStrain) {
+			k = 3 - 4 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
+		} else {
 			k = 3 - 4 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
 		}
 
@@ -294,7 +298,9 @@ public class CrackEnrichmentModeI extends EnrichmentType {
 					(1 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
 		} else if(localElement.getAnalysisModel() instanceof GFemPlaneStrain){
 			 k = 3 - 4 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
-		 }
+		} else {
+			k = 3 - 4 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
+		}
 
 		double sent = Math.sin(this.theta0);
 		double cost = Math.cos(this.theta0);
