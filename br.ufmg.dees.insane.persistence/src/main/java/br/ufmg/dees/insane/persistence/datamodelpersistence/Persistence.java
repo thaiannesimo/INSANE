@@ -3171,6 +3171,9 @@ public class Persistence extends Observable implements Observer {
       if (edge.getShapeCurve() == null) {
         incidence = vS.getId() + " " + vE.getId();
         shape = "Edge";
+      } else if (edge.getShapeCurve() instanceof LinearCurve) {
+        incidence = vS.getId() + " " + vE.getId();
+        shape = "Edge";
       } else if (edge.getShapeCurve() instanceof Circle) {
         Vertex vC = edge.getCenter();
         incidence = vS.getId() + " " + vE.getId() + " " + vC.getId();
