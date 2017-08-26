@@ -113,8 +113,8 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
         System.loadLibrary("libquadmath-0");
         System.loadLibrary("libgfortran-3");
         System.loadLibrary("libopenblas");
-        // System.loadLibrary("libstest_win64");
-        System.loadLibrary("stest");
+        System.loadLibrary("libstest_win64");
+        //System.loadLibrary("stest");
       } else { // x32 libraries
         System.out.println("*** Loading Windows x32 sparse solver classes ***");
         System.loadLibrary("libwinpthread-1");
