@@ -42,7 +42,7 @@ import java.util.ListIterator;
  * class should be used in combination with plane PIM models. 
  * @author Lapo Gori
  * @since june 2017
- *
+ * TODO 
  */
 public class T3Scheme extends SupportNodesStrategy {
 
