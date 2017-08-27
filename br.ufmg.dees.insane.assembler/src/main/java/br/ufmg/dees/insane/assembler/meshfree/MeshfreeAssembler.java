@@ -847,10 +847,8 @@ public class MeshfreeAssembler implements Assembler, Serializable {
               efv.setElement(coeffA - 1, efv.getElement(coeffA - 1) + sdEqNodalForces.getElement(i));
             }
           } //End loop support domain degrees of freedom
+          ipCounter++;
         } //End loop over integration points of a domain value
-
-        ipCounter++;
-
       } //End loop over the domain values of a set of values
     } //End loop over the sets of values of this load combination
 
