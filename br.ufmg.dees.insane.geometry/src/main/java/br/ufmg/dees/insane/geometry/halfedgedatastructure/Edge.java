@@ -364,4 +364,33 @@ public class Edge implements Serializable, Comparable<Edge> {
 
     return isSimilar;
   }
+  
+  /**
+   * Check if this edge lies on the domain boundary.
+   * @return true if this edge lies on the domain boundary
+   */
+  public boolean isOuter() {
+    
+    //The condition
+    boolean isOuter = false;
+    
+    if (this.getRightHalfEdge() == null) {
+      return true;
+    } else if (this.getRightHalfEdge().getLoop() == null) {
+      return true;
+    } else if (this.getRightHalfEdge().getLoop().getFace() == null) {
+      return true;
+    }
+    
+    if (this.getLeftHalfEdge() == null) {
+      return true;
+    } else if (this.getLeftHalfEdge().getLoop() == null) {
+      return true;
+    } else if (this.getLeftHalfEdge().getLoop().getFace() == null) {
+      return true;
+    }
+    
+    return isOuter;
+    
+  }
 }
