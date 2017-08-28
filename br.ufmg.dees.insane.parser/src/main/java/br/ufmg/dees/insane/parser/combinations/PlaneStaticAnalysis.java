@@ -34,6 +34,7 @@ import java.util.LinkedList;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
+import br.ufmg.dees.insane.analysismodel.ContactLinePlane;
 import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
 import br.ufmg.dees.insane.analysismodel.GFemLine2D;
 import br.ufmg.dees.insane.analysismodel.GFemPlaneStrain;
@@ -78,6 +79,9 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.Parametric;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.PhysicallyNonLinear;
+import br.ufmg.dees.insane.model.femmodel.shape.ContactL2;
+import br.ufmg.dees.insane.model.femmodel.shape.ContactL3;
+import br.ufmg.dees.insane.model.femmodel.shape.ContactL4;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.femmodel.shape.L3;
 import br.ufmg.dees.insane.model.femmodel.shape.L4;
@@ -636,6 +640,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
           barsWithBondSlip.add(bar);
         }
       }
+      
           
       // Replicate vertices and replace plane elements incidence
       LinkedList<Vertex> replicatedExtremeVertices = new  LinkedList<Vertex>();
@@ -1764,9 +1769,23 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
           
     }
     
-    // Spring elements to represent bond slip
+    // Identifies which bars with bond slip have spring elements
+    
+    LinkedList<Edge> barsWithSpring = new LinkedList<Edge>();
     
     if (withBondSlip) {
+      for (int i = 0; i < barsWithBondSlip.size(); i++) {
+        bar = barsWithBondSlip.get(i);
+        if (((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial().getMaterialValues().get(LinearElasticIsotropicBondSlip.AREA) == 0) {
+          barsWithSpring.add(bar);
+        }     
+      }  
+    }
+    
+    
+    // Spring elements to represent bond slip
+    
+    if (!barsWithSpring.isEmpty()) {
       
       ArrayList<Vertex> springIncidence = new ArrayList<Vertex>();
       
@@ -1792,8 +1811,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       Bar rightSpringElement;
       Bar leftSpringElement;
       
-      for (int i = 0; i < barsWithBondSlip.size(); i++) {
-        bar = barsWithBondSlip.get(i);
+      for (int i = 0; i < barsWithSpring.size(); i++) {
+        bar = barsWithSpring.get(i);
         
         LinkedList<Vertex> rightVerticesList = new LinkedList<Vertex>();
         rightVerticesList.add((Vertex) bar.getValues().get("vStartRight"));
@@ -1936,7 +1955,201 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       }
              
     }
-       
+    
+    // Contact elements
+    
+    // Identifies which bars with bond slip have contact elements
+    
+    LinkedList<Edge> barsWithContactElements = new LinkedList<Edge>();
+    
+    if (withBondSlip) {
+      for (int i = 0; i < barsWithBondSlip.size(); i++) {
+        bar = barsWithBondSlip.get(i);
+        if (((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial().getMaterialValues().get(LinearElasticIsotropicBondSlip.AREA) != 0) {
+          barsWithContactElements.add(bar);
+        }     
+      }  
+    }
+    
+    if (!barsWithContactElements.isEmpty()) {
+      
+      ArrayList<Vertex> contactElementIncidence = new ArrayList<Vertex>();
+      
+      // Defining the contact elements constitutive model
+      
+      ConstitutiveModel contactElementConstitutiveModel = new ContactConstitutiveModelDI();
+      
+      if (!model.getConstitutiveModelsList().contains(contactElementConstitutiveModel)) {
+        model.add(contactElementConstitutiveModel);
+      }
+      
+      // Defining the contact elements analysis model
+      
+      AnalysisModel contactElementAnalysisModel = new ContactLinePlane();
+      
+      // Defining the contact elements shape
+      
+      Shape contactElementShapeL2 = new ContactL2();
+      Shape contactElementShapeL3 = new ContactL3();
+      Shape contactElementShapeL4 = new ContactL4();
+      
+      // Contact elements
+      
+      Bar rightContactElement;
+      Bar leftContactElement;
+      
+      for (int i = 1; i < barsWithContactElements.size(); i++) {
+        bar = barsWithContactElements.get(i);
+        
+        LinkedList<Vertex> rightVerticesList = new LinkedList<Vertex>();
+        rightVerticesList.add((Vertex) bar.getValues().get("vStartRight"));
+        rightVerticesList.addAll((LinkedList<Vertex>) bar.getValues().get("vInternalRight"));
+        rightVerticesList.add((Vertex) bar.getValues().get("vEndRight"));
+        
+        LinkedList<Vertex> leftVerticesList = new LinkedList<Vertex>();
+        leftVerticesList.add((Vertex) bar.getValues().get("vStartLeft"));
+        leftVerticesList.addAll((LinkedList<Vertex>) bar.getValues().get("vInternalLeft"));
+        leftVerticesList.add((Vertex) bar.getValues().get("vEndLeft"));
+        
+        LinkedList<Vertex> barVerticesList = new LinkedList<Vertex>();
+        barVerticesList.add(bar.getVStart());
+        barVerticesList.addAll(bar.getRightHalfEdge().getInternalVertices());
+        barVerticesList.add(bar.getVEnd());
+        
+        // Creates the contact elements
+        
+        // Degeneration
+        PrescribedDegeneration contactElementDeg = new PrescribedDegeneration();
+        contactElementDeg.setOriginalLabel("Section" + "Bar" + bar.getId() + "Contact");
+        contactElementDeg.setLabel(contactElementDeg.getOriginalLabel());
+        
+        BondMaterial bondMaterial = new BondMaterial();
+        bondMaterial.setLabel("Material" + "Bar" + bar.getId() + "Contact");
+        
+        LinearElasticIsotropicBondSlip material = (LinearElasticIsotropicBondSlip) (super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial();
+        bondMaterial.setLawX(material.getBondLawX());
+        bondMaterial.setLawY(material.getBondLawY());
+        bondMaterial.setLawZ(new LinearBondLaw(1.0E21)); // Does not influence, but gives error if set as null.
+        
+        contactElementDeg.setMaterial(bondMaterial);
+        contactElementDeg.setArea(material.getMaterialValues(LinearElasticIsotropicBondSlip.AREA));
+        contactElementDeg.setHeight(0.0);
+        contactElementDeg.setThickness(0.0);
+        
+        if (!model.getDegenerationsList().contains(contactElementDeg)) {
+          model.add(contactElementDeg);
+        }
+          
+        if (!model.getMaterialsList().contains(bondMaterial)) {
+          model.add(bondMaterial);
+        }
+        
+        
+        // Contact element at the right side
+        rightContactElement = new Bar();
+        rightContactElement.setLabel("Bar" + bar.getId() + "RightContact");
+        rightContactElement.setAnalysisModel(contactElementAnalysisModel);
+        rightContactElement.setProblemDriver(super.getProblemDriver());
+        
+        if (bar.getRightHalfEdge().getInternalVertices().size() == 0) {
+          rightContactElement.setShape(contactElementShapeL2);          
+        } else if (bar.getRightHalfEdge().getInternalVertices().size() == 1) {
+          rightContactElement.setShape(contactElementShapeL3);          
+        } else if (bar.getRightHalfEdge().getInternalVertices().size() == 2) {
+          rightContactElement.setShape(contactElementShapeL4);         
+        }
+        model.add(rightContactElement.getShape());
+        rightContactElement.setConstitutiveModel(contactElementConstitutiveModel);
+        rightContactElement.addDegeneration(contactElementDeg);
+        
+        contactElementIncidence.clear();
+        contactElementIncidence.addAll(rightVerticesList);
+        contactElementIncidence.addAll(barVerticesList);
+        
+        ArrayList<ElementNode> rightList = new ArrayList<ElementNode>();
+        for (int k = 0; k < contactElementIncidence.size(); k++) {
+          ElementNode elementNode = new ElementNode();
+          elementNode.setNode(model.getNode(contactElementIncidence.get(k).getId()));
+        
+          DoublePointValues preDisplacements = new DoublePointValues();
+          preDisplacements.setPoint(contactElementIncidence.get(k).getCoords());
+
+          for (int l = 0; l < dOFLabels.size(); l++) {
+            try {
+              preDisplacements.addPointValue((Double) contactElementIncidence.get(k).getValue("PREDISPLACEMENT-" + dOFLabels.get(l)));
+            } catch (NullPointerException e) {
+              preDisplacements.addPointValue(0.0);
+            }
+          }
+            
+          elementNode.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, preDisplacements);
+            
+          /*****************************************/
+          elementNode.setAngle(0.0);
+          /*****************************************/
+
+          rightList.add(elementNode);  
+        }
+        
+        rightContactElement.setIncidence(rightList);
+        model.add(rightContactElement);
+        
+        // Contact element at the left side
+        leftContactElement = new Bar();
+        leftContactElement.setLabel("Bar" + bar.getId() + "LeftContact");
+        leftContactElement.setAnalysisModel(contactElementAnalysisModel);
+        leftContactElement.setProblemDriver(super.getProblemDriver());
+        
+        if (bar.getRightHalfEdge().getInternalVertices().size() == 0) {
+          leftContactElement.setShape(contactElementShapeL2);          
+        } else if (bar.getRightHalfEdge().getInternalVertices().size() == 1) {
+          leftContactElement.setShape(contactElementShapeL3);          
+        } else if (bar.getRightHalfEdge().getInternalVertices().size() == 2) {
+          leftContactElement.setShape(contactElementShapeL4);         
+        }
+        
+        model.add(leftContactElement.getShape());
+        leftContactElement.setConstitutiveModel(contactElementConstitutiveModel);
+        leftContactElement.addDegeneration(contactElementDeg);
+        
+        contactElementIncidence.clear();
+        contactElementIncidence.addAll(leftVerticesList);
+        contactElementIncidence.addAll(barVerticesList);
+        
+        ArrayList<ElementNode> leftList = new ArrayList<ElementNode>();
+        for (int k = 0; k < contactElementIncidence.size(); k++) {
+          ElementNode elementNode = new ElementNode();
+          elementNode.setNode(model.getNode(contactElementIncidence.get(k).getId()));
+        
+          DoublePointValues preDisplacements = new DoublePointValues();
+          preDisplacements.setPoint(contactElementIncidence.get(k).getCoords());
+
+          for (int l = 0; l < dOFLabels.size(); l++) {
+            try {
+              preDisplacements.addPointValue((Double) contactElementIncidence.get(k).getValue("PREDISPLACEMENT-" + dOFLabels.get(l)));
+            } catch (NullPointerException e) {
+              preDisplacements.addPointValue(0.0);
+            }
+          }
+            
+          elementNode.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, preDisplacements);
+            
+          /*****************************************/
+          elementNode.setAngle(0.0);
+          /*****************************************/
+
+          leftList.add(elementNode);  
+        }
+        
+        leftContactElement.setIncidence(leftList);
+        model.add(leftContactElement);
+      }
+      
+      
+    
+                   
+    }
+      
     return model;
   }
 
