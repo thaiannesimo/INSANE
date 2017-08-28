@@ -27,6 +27,10 @@
 package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
+import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
@@ -320,6 +324,50 @@ public class IntegrationDomain {
     }
   }
 
+  /**
+   * Returns a map containing the values of this integration domain extrapolated to its nodes. 
+   * The nodes associated to this integration domain are the ones contained in the support 
+   * domains of its integration points. Each pair of the map is constituted by a string, 
+   * indicating the type o value extrapolated, and by a matrix containing the values at the nodes. 
+   * Each column of the matrix refers to a node and the values are placed at its lines. 
+   * @param keys an array of strings identifying the values that must be extrapolated
+   * @return the map of the extrapolated values
+   */
+  public HashMap<String, IMatrix> getExtrapolatedValues(String[] keys) {
+    
+    //Initialization of the map of values
+    HashMap<String, IMatrix> values = new HashMap<>();
+    
+    //Search for the nodes at which the values must be extrapolated to
+    ArrayList<MeshfreeNode> nodes = new ArrayList<>();
+    //Loop over the integration cells 
+    ListIterator<IntegrationCell> intCells = this.getIntegrationCells().listIterator();
+    while (intCells.hasNext()) {
+      //This integration cell
+      IntegrationCell intCell = intCells.next();
+      //Loop over the integration points
+      ListIterator<Degeneration> intPoints = intCell.getDegenerations().listIterator();
+      while (intPoints.hasNext()) {
+        //This degeneration
+        Degeneration dg = intPoints.next();
+        //The support domain of this integration point 
+        SupportDomain sd = (SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+        //Loop over the nodes of the support domain
+        ListIterator<MeshfreeNode> sdNodes = sd.getNodesList().listIterator();
+        while (sdNodes.hasNext()) {
+          //This node
+          MeshfreeNode sdNode = sdNodes.next();
+          if (!(nodes.contains(sdNode))) {
+            nodes.add(sdNode);
+          }
+        } //End loop support nodes
+      } //End loop integration points
+    } //End loop integration cells
+    
+    //TODO
+    
+    return values;
+  }
 
 
 }
