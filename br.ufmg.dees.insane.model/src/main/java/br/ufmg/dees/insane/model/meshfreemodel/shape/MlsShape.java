@@ -26,13 +26,13 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.shape;
 
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
-
 import java.util.ArrayList;
+import java.util.ListIterator;
 
 /**
  * A class representing a Moving Least Square (MLS) shape function.
@@ -82,7 +82,6 @@ public class MlsShape extends MeshfreeShape {
    * @return the moment matrix
    */
   private IMatrix computeMomentMatrix(ArrayList<MeshfreeNode> supportNodes) {
-    // TODO Auto-generated method stub
     return null;
   }
   
@@ -92,7 +91,7 @@ public class MlsShape extends MeshfreeShape {
    * @return the matrix of weighted polynomial basis
    */
   private IMatrix computeWeightedPolBasis(ArrayList<MeshfreeNode> supportNodes) {
-    
+    return null;
   }
 
 }
