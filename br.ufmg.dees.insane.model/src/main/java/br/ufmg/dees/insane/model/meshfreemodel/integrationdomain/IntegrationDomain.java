@@ -26,12 +26,11 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
-import java.io.Serializable;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 
 /**
  * A class representing an integration domain for a meshfree model. 
@@ -52,10 +51,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
  * @since february 2017
  *
  */
-public class IntegrationDomain implements Serializable {
-
-
-  private static final long serialVersionUID = 1L;
+public class IntegrationDomain {
 
   /**
    * The label of this integration domain.
