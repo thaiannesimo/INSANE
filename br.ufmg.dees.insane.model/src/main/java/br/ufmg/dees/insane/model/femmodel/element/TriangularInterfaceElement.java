@@ -110,14 +110,14 @@ public class TriangularInterfaceElement extends Triangular {
     this.setElementValues(TriangularInterfaceElement.BASE, k);
 
     IVector epsilonTilde = new IVector(3);
-    epsilonTilde.setElement(0, 0);
-    epsilonTilde.setElement(1, (u.getElement(4) - u.getElement(2)) * (1 / k));
-    epsilonTilde.setElement(2, (u.getElement(5) - u.getElement(3)) * (1 / (2 * k)));
+    epsilonTilde.setElement(0, (u.getElement(4) - u.getElement(2)) * (1 / k));
+    epsilonTilde.setElement(1, (u.getElement(5) - u.getElement(3)) * (1 / (2 * k)));
+    epsilonTilde.setElement(2, 0);
 
     IVector epsilonHat = new IVector(3);
-    epsilonHat.setElement(0, (u.getElement(1) - ((u.getElement(5) - u.getElement(3)))) * (1 / h));
-    epsilonHat.setElement(1, 0);
-    epsilonHat.setElement(2, (u.getElement(0) - ((u.getElement(4) - u.getElement(2)))) * (1 / (2 * h)));
+    epsilonHat.setElement(0, 0);
+    epsilonHat.setElement(1, (u.getElement(0) - ((u.getElement(4) - u.getElement(2)))) * (1 / (2 * h)));
+    epsilonHat.setElement(2, (u.getElement(1) - ((u.getElement(5) - u.getElement(3)))) * (1 / (h)));
 
     IVector epsilon = epsilonTilde.add2(epsilonHat);
 
