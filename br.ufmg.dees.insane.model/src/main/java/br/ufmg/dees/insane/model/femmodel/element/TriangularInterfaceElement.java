@@ -1,5 +1,7 @@
 package br.ufmg.dees.insane.model.femmodel.element;
 
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -12,149 +14,121 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @version 01/05/2017, last modified May 2017
  */
 
-public class TriangularInterfaceElement extends Triangular{
-  
-  /**
-   * 
-   */
+public class TriangularInterfaceElement extends Triangular {
+
   private static final long serialVersionUID = 1L;
   /** The HEIGHT of this Element. */
   private static final String HEIGHT = "HEIGHT";
   private static final String BASE = "BASE";
-  private Node n1, n2, n3;
 
   /**
-   * Return the Internal Variables in a provided point.
+   * Return the Internal Variables in a provided Triangular Interface Element.
    * 
-   * @param a The array containing the tree natural coordinates of the point.
-   * @return iv The IVector containing the internal variables in a provided
-   *         point
+   * @return e The IVector containing the internal variables in a provided
+   *         element.
    */
-  public IVector getPointInternalVariables(double[] a) {
-    
-    //Estratégia para ordenar os nós de acordo com as distâncias entre eles.//  
-    
-    double dist1 = this.getNode(1).distance(this.getNode(2));
-    double dist2 = this.getNode(2).distance(this.getNode(3));
-    double dist3 = this.getNode(1).distance(this.getNode(3));
-    
-    double i = 0;
-    double j = 0;
+  public IVector getPointInternalVariables(Degeneration dg) {
+
+    // Estratégia para ordenar os nós de acordo com as distâncias entre eles./
+    double dist1 = ((ElementNode) this.getNode(0)).getNode().getPoint()
+        .distance(((ElementNode) this.getNode(1)).getNode().getPoint());
+    double dist2 = ((ElementNode) this.getNode(1)).getNode().getPoint()
+        .distance(((ElementNode) this.getNode(2)).getNode().getPoint());
+    double dist3 = ((ElementNode) this.getNode(0)).getNode().getPoint()
+        .distance(((ElementNode) this.getNode(2)).getNode().getPoint());
+
+    Node n1 = new Node();
+    Node n2 = new Node();
+    Node n3 = new Node();
     double k = 0;
-    
-    n1 = new Node();
-    n2 = new Node();
-    n3 = new Node();
 
     if (dist1 < dist2) {
       if (dist2 < dist3) {
-        i = dist1;
-        j = dist2;
+        n1 = ((ElementNode) this.getNode(1)).getNode();
+        n2 = ((ElementNode) this.getNode(0)).getNode();
+        n3 = ((ElementNode) this.getNode(2)).getNode();
         k = dist3;
-        n1 = this.getNode(2);
-        n2 = this.getNode(1);
-        n3 = this.getNode(3);
       } else if (dist3 < dist1) {
-        i = dist3;
-        j = dist1;
+        n1 = ((ElementNode) this.getNode(0)).getNode();
+        n2 = ((ElementNode) this.getNode(2)).getNode();
+        n3 = ((ElementNode) this.getNode(1)).getNode();
         k = dist2;
-        n1 = this.getNode(1);
-        n2 = this.getNode(3);
-        n3 = this.getNode(2);
-      } else
-        i = dist1;
-      j = dist3;
-      k = dist2;
-      n1 = this.getNode(1);
-      n2 = this.getNode(2);
-      n3 = this.getNode(3);
+      } else if (dist3 > dist1) {
+        n1 = ((ElementNode) this.getNode(0)).getNode();
+        n2 = ((ElementNode) this.getNode(1)).getNode();
+        n3 = ((ElementNode) this.getNode(2)).getNode();
+        k = dist2;
+      }
     } else if (dist2 < dist1) {
       if (dist1 < dist3) {
-        i = dist2;
-        j = dist1;
+        n1 = ((ElementNode) this.getNode(1)).getNode();
+        n2 = ((ElementNode) this.getNode(2)).getNode();
+        n3 = ((ElementNode) this.getNode(0)).getNode();
         k = dist3;
-        n1 = this.getNode(2);
-        n2 = this.getNode(3);
-        n3 = this.getNode(1);
       } else if (dist3 < dist2) {
-        i = dist3;
-        j = dist2;
         k = dist1;
-        n1 = this.getNode(3);
-        n2 = this.getNode(1);
-        n3 = this.getNode(2);
-      } else
-        i = dist2;
-      j = dist3;
-      k = dist1;
-      n1 = this.getNode(3);
-      n2 = this.getNode(2);
-      n3 = this.getNode(1);
+        n1 = ((ElementNode) this.getNode(2)).getNode();
+        n2 = ((ElementNode) this.getNode(0)).getNode();
+        n3 = ((ElementNode) this.getNode(1)).getNode();
+      } else if (dist3 > dist2) {
+        n1 = ((ElementNode) this.getNode(2)).getNode();
+        n2 = ((ElementNode) this.getNode(1)).getNode();
+        n3 = ((ElementNode) this.getNode(0)).getNode();
+        k = dist1;
+      }
     }
-      
-      //Obtenção das variáveis de deslocamento locais da projeção do ponto 1 a partir dos valores de deslocamento locais dos outros nós do elemento de interface.//
-      
-      
-      IVector d = this.getStateVariables(n1, n2, n3);
-      IVector u = new IVector (6);
-    
-      double cosTeta = (this.getCartesianNodalCoordsVector().getElement(4)-this.getCartesianNodalCoordsVector().getElement(2))/k;
-      double senTeta = (this.getCartesianNodalCoordsVector().getElement(5) - this.getCartesianNodalCoordsVector().getElement(3))/k;
-    
-      IMatrix trans = new IMatrix (6,6);
- 
-      trans.setElement(0, 0, cosTeta);
-      trans.setElement(0, 1, senTeta);
-      trans.setElement(1, 0, -senTeta);
-      trans.setElement(1, 1, cosTeta);
-      trans.setElement(2, 2, cosTeta);
-      trans.setElement(2, 3, senTeta);
-      trans.setElement(3, 2, -senTeta);
-      trans.setElement(3, 3, cosTeta);
-      trans.setElement(4, 4, cosTeta);
-      trans.setElement(4, 5, senTeta);
-      trans.setElement(5, 4, -senTeta);
-      trans.setElement(5, 5, cosTeta);
-      
-      u = trans.mul(d);
-      
-      IMatrix t = new IMatrix (2,2);
-      t.setElement(0, 0, cosTeta);
-      t.setElement(0, 1, senTeta);
-      t.setElement(1, 0, -senTeta);
-      t.setElement(1, 1, cosTeta);
-      
-      IVector aux = new IVector (2);
-      aux.setElement(0, n1.getX()-n2.getX());
-      aux.setElement(1, n1.getY()-n2.getY());
-      aux = t.mul(aux);
-      
-      double h = aux.getElement(1);
-      double b = aux.getElement(0);
-      
-      this.setElementValues(TriangularInterfaceElement.HEIGHT, h );
-      this.setElementValues(TriangularInterfaceElement.BASE, k);
-    
-    
-      IVector e_tilde = new IVector(3);
-      IVector e_hat = new IVector(3);
-    
-      e_tilde.setElement(0, 0);
-      e_tilde.setElement(1, (u.getElement(5)-u.getElement(3))*(1/k));
-      e_tilde.setElement(2, (u.getElement(4)-u.getElement(2))*(1/(2*k)));
-    
-      e_hat.setElement(0, (u.getElement(0)-((u.getElement(4)-u.getElement(2)/k)*b))*(1/h));
-      e_hat.setElement(1, 0);
-      e_hat.setElement(2, (u.getElement(1)-((u.getElement(5)-u.getElement(3)/k)*b))*(1/(2*h)));
-    
-      IVector e = e_tilde.add2(e_hat);
-    
-    return e;
-    
+
+    // Obtenção das variáveis de deslocamento locais da projeção do ponto 1 a
+    // partir dos valores de deslocamento locais dos outros nós do elemento de
+    // interface.
+
+    double cosTeta = (n3.getX() - n2.getX()) / k;
+    double senTeta = (n3.getY() - n2.getY()) / k;
+
+    IMatrix trans = new IMatrix(6, 6);
+
+    trans.setElement(0, 0, cosTeta);
+    trans.setElement(0, 1, senTeta);
+    trans.setElement(1, 0, -senTeta);
+    trans.setElement(1, 1, cosTeta);
+    trans.setElement(2, 2, cosTeta);
+    trans.setElement(2, 3, senTeta);
+    trans.setElement(3, 2, -senTeta);
+    trans.setElement(3, 3, cosTeta);
+    trans.setElement(4, 4, cosTeta);
+    trans.setElement(4, 5, senTeta);
+    trans.setElement(5, 4, -senTeta);
+    trans.setElement(5, 5, cosTeta);
+
+    IVector d = this.getStateVariables(n1, n2, n3);
+    IVector u = new IVector(6);
+    u = trans.mul(d);
+
+    double h = this.getH(n1, n2, n3, k);
+
+    this.setElementValues(TriangularInterfaceElement.HEIGHT, h);
+    this.setElementValues(TriangularInterfaceElement.BASE, k);
+
+    IVector epsilonTilde = new IVector(3);
+    epsilonTilde.setElement(0, 0);
+    epsilonTilde.setElement(1, (u.getElement(4) - u.getElement(2)) * (1 / k));
+    epsilonTilde.setElement(2, (u.getElement(5) - u.getElement(3)) * (1 / (2 * k)));
+
+    IVector epsilonHat = new IVector(3);
+    epsilonHat.setElement(0, (u.getElement(1) - ((u.getElement(5) - u.getElement(3)))) * (1 / h));
+    epsilonHat.setElement(1, 0);
+    epsilonHat.setElement(2, (u.getElement(0) - ((u.getElement(4) - u.getElement(2)))) * (1 / (2 * h)));
+
+    IVector epsilon = epsilonTilde.add2(epsilonHat);
+
+    return epsilon;
   }
- //Retorna o vetor de deslocamentos na ordem dos nós passados de parâmetro. 
-  private IVector getStateVariables(Node n1, Node n2, Node n3){
-    IVector v = new IVector (6);
+
+  // Retorna o vetor de deslocamentos na ordem dos nós passados de parâmetro.
+
+  private IVector getStateVariables(Node n1, Node n2, Node n3) {
+
+    IVector v = new IVector(6);
     v.setElement(0, n1.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0));
     v.setElement(1, n1.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1));
     v.setElement(2, n2.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0));
@@ -162,5 +136,27 @@ public class TriangularInterfaceElement extends Triangular{
     v.setElement(4, n3.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0));
     v.setElement(5, n3.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1));
     return v;
+  }
+
+  // Cálculo da altura do triângulo.
+
+  private double getH(Node n1, Node n2, Node n3, double b) {
+
+    // Cálculo da área do triângulo
+    IMatrix coord = new IMatrix(3, 3);
+
+    coord.setElement(0, 0, n1.getX());
+    coord.setElement(0, 1, n1.getY());
+    coord.setElement(0, 2, 1);
+    coord.setElement(1, 0, n2.getX());
+    coord.setElement(1, 1, n2.getY());
+    coord.setElement(1, 2, 1);
+    coord.setElement(2, 0, n3.getX());
+    coord.setElement(2, 1, n3.getY());
+    coord.setElement(2, 2, 1);
+
+    double area = coord.determinantLu();
+    double h = (area) / b;
+    return h;
   }
 }
