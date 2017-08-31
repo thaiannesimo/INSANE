@@ -115,6 +115,10 @@ public class TriangularInterfaceElement extends Triangular {
     epsilonTilde.setElement(1, 0);
     epsilonTilde.setElement(2, (u.getElement(5) - u.getElement(3)) * (1 / (2 * k)));
 
+<<<<<<< HEAD
+=======
+    //variaveis para o calculo do triangulo
+>>>>>>> branch 'InterfaceElementWithHighAspectRatio' of https://git.insane.dees.ufmg.br/insane/insane.git
     double a = n1.getPoint().distance(n2.getPoint());
     double b2 = Math.sqrt(Math.pow(a, 2) - Math.pow(h, 2));
     
