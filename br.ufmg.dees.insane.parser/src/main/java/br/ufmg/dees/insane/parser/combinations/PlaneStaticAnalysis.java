@@ -1998,7 +1998,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       Bar rightContactElement;
       Bar leftContactElement;
       
-      for (int i = 1; i < barsWithContactElements.size(); i++) {
+      for (int i = 0; i < barsWithContactElements.size(); i++) {
         bar = barsWithContactElements.get(i);
         
         LinkedList<Vertex> rightVerticesList = new LinkedList<Vertex>();
@@ -2063,8 +2063,9 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         rightContactElement.addDegeneration(contactElementDeg);
         
         contactElementIncidence.clear();
-        contactElementIncidence.addAll(rightVerticesList);
         contactElementIncidence.addAll(barVerticesList);
+        Collections.reverse(rightVerticesList);
+        contactElementIncidence.addAll(rightVerticesList);
         
         ArrayList<ElementNode> rightList = new ArrayList<ElementNode>();
         for (int k = 0; k < contactElementIncidence.size(); k++) {
@@ -2113,8 +2114,9 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         leftContactElement.addDegeneration(contactElementDeg);
         
         contactElementIncidence.clear();
-        contactElementIncidence.addAll(leftVerticesList);
+        Collections.reverse(barVerticesList);
         contactElementIncidence.addAll(barVerticesList);
+        contactElementIncidence.addAll(leftVerticesList);
         
         ArrayList<ElementNode> leftList = new ArrayList<ElementNode>();
         for (int k = 0; k < contactElementIncidence.size(); k++) {
