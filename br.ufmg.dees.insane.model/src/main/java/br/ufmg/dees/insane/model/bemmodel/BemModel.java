@@ -413,15 +413,13 @@ public class BemModel extends Model implements java.io.Serializable {
   }
   
   /**
-   * Verifies if all nodes of a boundary element are in the model's pseudoBoundary list.
+   * Verifies if a boundary element is in the model's pseudoBoundaryElements list.
    * @param be The boundary element.
    * @return A boolean.
    */
   public boolean boundaryElementIsInPseudoBoundary(BemElement be) {
-    for (int i = 0; i < be.getIncidence().size(); i++) {
-      if (pseudoBoundaryNodes.contains(be.getIncidence().get(i).getNode())) {
-        return true;
-      }
+    if (pseudoBoundaryElements.contains(be)) {
+      return true;
     }
     return false;
   }
