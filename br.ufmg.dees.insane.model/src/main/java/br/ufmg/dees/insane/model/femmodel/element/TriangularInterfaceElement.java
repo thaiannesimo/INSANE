@@ -115,7 +115,9 @@ public class TriangularInterfaceElement extends Triangular {
     epsilonTilde.setElement(1, 0);
     epsilonTilde.setElement(2, (u.getElement(5) - u.getElement(3)) * (1 / (2 * k)));
 
-    double b2 = Math.sqrt((n1.distance(n2) * n1.distance(n2) - (h * h)));
+    double a = n1.getPoint().distance(n2.getPoint());
+    double b2 = Math.sqrt(Math.pow(a, 2) - Math.pow(h, 2));
+    
     IVector epsilonHat = new IVector(3);
     epsilonHat.setElement(0, 0);
     epsilonHat.setElement(1, (u.getElement(1) - (((u.getElement(5)) * b2 - (u.getElement(3)) * (1 - b2)))) * (1 / h));
