@@ -3959,6 +3959,24 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   public void fillFileFromIntegrationDomainsOutputData() {
     
   }
+  
+  /**
+   * 
+   */
+  public void fillCsvFilesFromInputData() {
+    
+    //Fill the nodes list
+    
+  }
+  
+  /**
+   * 
+   */
+  public void fillCsvNodesListFromInputData() {
+    
+    
+    
+  }
 
   /**
    * Return the discrete model.
