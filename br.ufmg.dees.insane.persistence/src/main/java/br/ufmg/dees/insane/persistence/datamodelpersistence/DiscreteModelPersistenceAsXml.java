@@ -193,6 +193,11 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   private int cont = 0;
 
   private static int printSteps = 1;
+  
+  /**
+   * The path pointing to the directory where the csv files will be saved to.
+   */
+  private String csvPath;
 
   /**
    * Default empty constructor.
@@ -3052,6 +3057,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   public void fillFileFromNodesInputData() {
 
     try {
+      
+      
+      
       // Creating formator
       DecimalFormat fmt = new DecimalFormat();
       DecimalFormatSymbols fsym = new DecimalFormatSymbols();
@@ -4112,6 +4120,20 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     Persistence.getRoot().declareNamespace(Persistence.getOmNs());
     Persistence.getRoot().declareNamespace("http://www.w3.org/2001/XMLSchema-instance", "xsi");
     Persistence.getRoot().addAttribute("xsi:schemaLocation", "http://www.dees.ufmg.br insane.xsd", null);
+  }
+
+  /**
+   * @return the csvPath
+   */
+  public String getCsvPath() {
+    return csvPath;
+  }
+
+  /**
+   * @param csvPath the csvPath to set
+   */
+  public void setCsvPath(String csvPath) {
+    this.csvPath = csvPath;
   }
 
 
