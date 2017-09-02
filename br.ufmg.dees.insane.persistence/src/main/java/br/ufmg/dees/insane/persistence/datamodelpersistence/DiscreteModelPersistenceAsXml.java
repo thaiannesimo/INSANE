@@ -115,6 +115,7 @@ import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.NsPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
@@ -4163,6 +4164,118 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
    * Fill a csv file containing the list of integration domains.
    */
   public void fillCsvIntegrationDomainsListFromInputData() {
+   
+    try {
+      
+      //Creates the background cells list file
+      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-integrationdomains.csv");
+      
+      //Setting the file writer 
+      FileWriter fileWriter = new FileWriter(file, false);
+      
+      //Setting the header of the file
+      String header = "";
+      header += "integrationdomain" + this.COMMA_DELIMITER;
+      header += "cellsnumber" + this.COMMA_DELIMITER;
+      header += "integrationcell" + this.COMMA_DELIMITER;
+      header += "pointsnumber" + this.COMMA_DELIMITER;
+      
+      //Set the number of cells and number of points depending on the model
+      if (this.discreteModel instanceof NsPimMeshfreeModel) {
+        if (this.discreteModel.getGlobalAnalysisModel().getDominion() == 2) {
+          //Set two points for each cell
+          header += "x1" + this.COMMA_DELIMITER;
+          header += "y1" + this.COMMA_DELIMITER;
+          header += "z1" + this.COMMA_DELIMITER;
+          header += "x2" + this.COMMA_DELIMITER;
+          header += "y2" + this.COMMA_DELIMITER;
+          header += "z2" + this.NEW_LINE_SEPARATOR;
+        }
+      }
+      
+      //Append the header
+      fileWriter.append(header);
+      
+      //Auxiliary variables
+      String intDomLabel;
+      IntegrationDomain intDom;
+      IntegrationCell intCell;
+      IPoint3d point;
+      int cellsNumber;
+      int pointsNumber;
+      
+      //Loop over the integration domains
+      ListIterator<IntegrationDomain> intDoms = this.discreteModel.getIntegrationDomains().listIterator();
+      while (intDoms.hasNext()) {
+        //This integration domain
+        intDom = intDoms.next();
+        
+        //The label of this integration domain
+        intDomLabel = intDom.getLabel();
+        
+        //The number of cells of this integration domain
+        cellsNumber = intDom.getIntegrationCells().size();
+        
+        //Loop over the integration cells
+        ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
+        while (intCells.hasNext()) {
+          //This integration cell
+          intCell = intCells.next();
+          
+          //Appending the integration domain label
+          fileWriter.append(intDomLabel);
+          fileWriter.append(this.COMMA_DELIMITER);
+          
+          //Appending the number of integration cells of this integration domain
+          fileWriter.append(String.valueOf(cellsNumber));
+          fileWriter.append(this.COMMA_DELIMITER);
+          
+          //Appending the integration cell label
+          fileWriter.append(intCell.getLabel());
+          fileWriter.append(this.COMMA_DELIMITER);
+          
+          //Appending the number of points of this cell
+          pointsNumber = intCell.getIncidence().size();
+          fileWriter.append(String.valueOf(pointsNumber));
+          fileWriter.append(this.COMMA_DELIMITER);
+          
+          //Loop over the points of this integration cell
+          ArrayList<IPoint3d> incidence = intCell.getIncidence();
+          for (int i = 0; i < pointsNumber - 1; i++) {
+            
+            //The current point
+            point = incidence.get(i);
+            
+            //Appending the coordinates of the current point
+            fileWriter.append(String.valueOf(point.getX()));
+            fileWriter.append(this.COMMA_DELIMITER);
+            fileWriter.append(String.valueOf(point.getY()));
+            fileWriter.append(this.COMMA_DELIMITER);
+            fileWriter.append(String.valueOf(point.getZ()));
+            fileWriter.append(this.COMMA_DELIMITER);
+            
+          }
+          
+          //Appending the last point of the incidence
+          point = incidence.get(pointsNumber - 1);
+          
+          //Appending the coordinates of the current point
+          fileWriter.append(String.valueOf(point.getX()));
+          fileWriter.append(this.COMMA_DELIMITER);
+          fileWriter.append(String.valueOf(point.getY()));
+          fileWriter.append(this.COMMA_DELIMITER);
+          fileWriter.append(String.valueOf(point.getZ()));
+          fileWriter.append(this.NEW_LINE_SEPARATOR);
+          
+        } //End loop over the integration cells
+      } //End loop over the integration domains
+      
+      fileWriter.flush();
+      fileWriter.close();
+      
+    } catch (Exception e) {
+      // TODO: handle exception
+    }
     
   }
 
