@@ -137,6 +137,7 @@ import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 import br.ufmg.dees.insane.util.values.PointValue;
 
 import java.io.File;
+import java.io.FileWriter;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
@@ -198,6 +199,12 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
    * The path pointing to the directory where the csv files will be saved to.
    */
   private String csvPath;
+  
+  private String csvBaseFileName;
+  
+  final String NEW_LINE_SEPARATOR = "\n";
+  
+  final String COMMA_DELIMITER = ",";
 
   /**
    * Default empty constructor.
@@ -3961,20 +3968,113 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   }
   
   /**
-   * 
+   * Fill the csv files representing the model input data.
    */
   public void fillCsvFilesFromInputData() {
     
+    System.out.println("----------------------------------------------------");
+    System.out.println("Fill the csv files of the discrete model");
+    System.out.println("----------------------------------------------------");
+    final long startTimeTot = System.currentTimeMillis();
+
     //Fill the nodes list
+    this.fillCsvNodesListFromInputData();
+    
+    //Fill the elements (background mesh) list
+    this.fillCsvElementsListFromInputData();
+    
+    //Fill the integration domains list
+    this.fillCsvIntegrationDomainsListFromInputData();
+
+    final long endTimeTot = System.currentTimeMillis();
+    System.out.println("OPERATION SUCCEEDED");
+    System.out.println("Total time:");
+    System.out.println(endTimeTot - startTimeTot + " ms");
+    System.out.println("----------------------------------------------------");
+    
     
   }
   
   /**
-   * 
+   * Fill a csv file containing the nodes of the model.
    */
   public void fillCsvNodesListFromInputData() {
     
+    try { 
+      
+      //Creates the nodes list file
+      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-nodeslist.csv");
+      
+      //Setting the file writer 
+      FileWriter fileWriter = new FileWriter(file, false);
+      
+      //Setting the header of the file
+      String header = "";
+      header += "node" + this.COMMA_DELIMITER;
+      header += "x" + this.COMMA_DELIMITER;
+      header += "y" + this.COMMA_DELIMITER;
+      header += "z" + this.COMMA_DELIMITER;
+      
+      StringPointValues spv = this.getDiscreteModel().getGlobalAnalysisModel().getDofLabels();
+      ListIterator<String> dofsLabelsList = spv.getStringPointValue().listIterator();
+      while (dofsLabelsList.hasNext()) {
+        header += dofsLabelsList.next() + this.COMMA_DELIMITER;
+      }
+      header = header.substring(0, header.length() - 1);
+      header += this.NEW_LINE_SEPARATOR;
+      
+      //Append the header
+      fileWriter.append(header);
+      
+      //Loop over the nodes
+      ListIterator<Node> nodesList = this.discreteModel.getNodesList().listIterator();
+      while (nodesList.hasNext()) {
+        //This node
+        Node node = nodesList.next();
+        
+        //The node name
+        fileWriter.append(node.getLabel());
+        fileWriter.append(this.COMMA_DELIMITER);
+        
+        //Reading the coordinates
+        fileWriter.append(String.valueOf(node.getPoint().getX()));
+        fileWriter.append(this.COMMA_DELIMITER);
+        fileWriter.append(String.valueOf(node.getPoint().getY()));
+        fileWriter.append(this.COMMA_DELIMITER);
+        fileWriter.append(String.valueOf(node.getPoint().getZ()));
+        fileWriter.append(this.COMMA_DELIMITER);
+        
+        //Reading the restraints
+        BooleanPointValues bpv = (BooleanPointValues) node.getNodeValues(Node.RESTRAINTS);
+        ArrayList<Boolean> bpvs = bpv.getBooleanPointValue();
+        for (int i = 0; i < bpvs.size() - 1; i++) {
+          fileWriter.append(String.valueOf(bpvs.get(i)));
+          fileWriter.append(this.COMMA_DELIMITER);
+        }
+        fileWriter.append(String.valueOf(bpvs.get(bpvs.size() - 1)));
+        fileWriter.append(this.NEW_LINE_SEPARATOR);
+        
+      } //End of loop over the nodes
+      
+      fileWriter.flush();
+      fileWriter.close();
+      
+    } catch (Exception e) {
+      // TODO: handle exception
+    }
+  }
+  
+  /**
+   * Fill a csv file containing the list of triangular background cells.
+   */
+  public void fillCsvElementsListFromInputData() {
     
+  }
+  
+  /**
+   * Fill a csv file containing the list of integration domains.
+   */
+  public void fillCsvIntegrationDomainsListFromInputData() {
     
   }
 
@@ -4152,6 +4252,20 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
    */
   public void setCsvPath(String csvPath) {
     this.csvPath = csvPath;
+  }
+
+  /**
+   * @return the csvBaseFileName
+   */
+  public String getCsvBaseFileName() {
+    return csvBaseFileName;
+  }
+
+  /**
+   * @param csvBaseFileName the csvBaseFileName to set
+   */
+  public void setCsvBaseFileName(String csvBaseFileName) {
+    this.csvBaseFileName = csvBaseFileName;
   }
 
 

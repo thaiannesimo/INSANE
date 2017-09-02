@@ -382,16 +382,18 @@ public class MeshfreeSolverInterface extends JFrame {
       //File newdirPath = new File(fileChooser.getSelectedFile().getPath().replaceAll(".dtm", "") + "-DiscreteModel"); 
       //newdirPath.mkdir();
       String path = fileChooser.getSelectedFile().getPath().replaceAll(saveName, "");
-      //The csv path
-      File csvDirectoryPath = new File(path + File.separator + "csv files");
-      csvDirectoryPath.mkdir();
-      discreteModelPersistence.setCsvPath(csvDirectoryPath.getAbsolutePath());
+//      //The csv path
+//      File csvDirectoryPath = new File(path + File.separator + "csv files");
+//      csvDirectoryPath.mkdir();
+//      discreteModelPersistence.setCsvPath(csvDirectoryPath.getAbsolutePath());
+//      discreteModelPersistence.setCsvBaseFileName(aux);
       //String path = newdirPath.getAbsolutePath();
-      String modelName = aux + "-DiscreteModel";
+      //String modelName = aux + "-DiscreteModel";
       discreteModelPersistence.setPath(path);
-      path += File.separator + modelName + ".xml";
+      path += File.separator + aux + ".xml";
       discreteModelPersistence.fillFileFromInputData();
       discreteModelPersistence.serializeTreeIntoXmlDocument(path);
+//      discreteModelPersistence.fillCsvFilesFromInputData();
       //------------------------------------------------------------------------
       
       
@@ -436,6 +438,14 @@ public class MeshfreeSolverInterface extends JFrame {
       discreteModelPersistence.setPath(savePath);
       discreteModelPersistence.setSubPath(aux);
       discreteModelPersistence.setFileName(aux);
+      
+      //The csv path
+      File csvDirectoryPath = new File(discreteModelPersistence.getPath() + File.separator + "csv files");
+      csvDirectoryPath.mkdir();
+      discreteModelPersistence.setCsvPath(csvDirectoryPath.getAbsolutePath());
+      discreteModelPersistence.setCsvBaseFileName(aux);
+      discreteModelPersistence.fillCsvFilesFromInputData();
+      
       final ShowMeshfreeConsoleWriter console = new ShowMeshfreeConsoleWriter(parent, discreteModelPersistence);
       MeshfreeSolverClass solver = new MeshfreeSolverClass(this.parent, discreteModelPersistence);
       Thread t1 = new Thread(console);
