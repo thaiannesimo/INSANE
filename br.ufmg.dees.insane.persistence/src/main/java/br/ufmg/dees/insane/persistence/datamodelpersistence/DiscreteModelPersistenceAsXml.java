@@ -28,6 +28,8 @@ package br.ufmg.dees.insane.persistence.datamodelpersistence;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.CrossSection;
@@ -142,6 +144,8 @@ import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.ListIterator;
 import java.util.Map.Entry;
 import java.util.Observable;
@@ -3981,7 +3985,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     this.fillCsvNodesListFromInputData();
     
     //Fill the elements (background mesh) list
-    this.fillCsvElementsListFromInputData();
+    this.fillCsvTriangulationFromInputData();
     
     //Fill the integration domains list
     this.fillCsvIntegrationDomainsListFromInputData();
@@ -4067,7 +4071,91 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   /**
    * Fill a csv file containing the list of triangular background cells.
    */
-  public void fillCsvElementsListFromInputData() {
+  public void fillCsvTriangulationFromInputData() {
+    
+    try {
+      
+      //Creates the background cells list file
+      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-triangulation.csv");
+      
+      //Setting the file writer 
+      FileWriter fileWriter = new FileWriter(file, false);
+      
+      //Setting the header of the file
+      String header = "";
+      header += "label" + this.COMMA_DELIMITER;
+      header += "x1" + this.COMMA_DELIMITER;
+      header += "y1" + this.COMMA_DELIMITER;
+      header += "z1" + this.COMMA_DELIMITER;
+      header += "x2" + this.COMMA_DELIMITER;
+      header += "y2" + this.COMMA_DELIMITER;
+      header += "z2" + this.COMMA_DELIMITER;
+      header += "x3" + this.COMMA_DELIMITER;
+      header += "y3" + this.COMMA_DELIMITER;
+      header += "z3" + this.NEW_LINE_SEPARATOR;
+      
+      //Appending the header
+      fileWriter.append(header);
+      
+      //Auxiliary variables
+      Loop loop;
+      Face face;
+      HalfEdge hed;
+      IPoint3d vertex;
+      
+      //Loop over the faces of the triangulation
+      ListIterator<Face> faces = this.discreteModel.getDomainTopology().getFacesList().listIterator();
+      while (faces.hasNext()) {
+        //This face
+        face = faces.next();
+        
+        //The label of the face
+        fileWriter.append(face.getId());
+        fileWriter.append(this.COMMA_DELIMITER);
+        
+        //The first loop of this face
+        loop = face.getLoopList().getFirst();
+        
+        //Cycle over the half-edges of this loop
+        List<HalfEdge> heds = loop.getHalfEdgeList();
+        for (int i = 0; i < heds.size() - 1; i++) {
+          hed = heds.get(i);
+          
+          //Reading the vertex of this half-edge
+          vertex = hed.getVertex().getCoords();
+          
+          //Persisting the vertex coordinates
+          fileWriter.append(String.valueOf(vertex.getX()));
+          fileWriter.append(this.COMMA_DELIMITER);
+          fileWriter.append(String.valueOf(vertex.getY()));
+          fileWriter.append(this.COMMA_DELIMITER);
+          fileWriter.append(String.valueOf(vertex.getZ()));
+          fileWriter.append(this.COMMA_DELIMITER);
+          
+        } //End loop over the half-edges/vertices
+        
+        //Reading the last vertex
+        hed = heds.get(heds.size() - 1);
+        
+        //Reading the vertex of this half-edge
+        vertex = hed.getVertex().getCoords();
+        
+        //Persisting the vertex coordinates
+        fileWriter.append(String.valueOf(vertex.getX()));
+        fileWriter.append(this.COMMA_DELIMITER);
+        fileWriter.append(String.valueOf(vertex.getY()));
+        fileWriter.append(this.COMMA_DELIMITER);
+        fileWriter.append(String.valueOf(vertex.getZ()));
+        fileWriter.append(this.NEW_LINE_SEPARATOR);
+        
+      } //End loop over the faces
+      
+      fileWriter.flush();
+      fileWriter.close();
+      
+    } catch (Exception e) {
+      // TODO: handle exception
+    }
     
   }
   
