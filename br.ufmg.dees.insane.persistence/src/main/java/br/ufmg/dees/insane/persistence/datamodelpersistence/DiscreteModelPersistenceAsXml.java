@@ -4280,6 +4280,150 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   }
 
   /**
+   * Fill the csv file with the nodes output data.
+   */
+  public void fillCsvNodesListFromOutputData() {
+    
+    try {
+      
+      //Creates the background cells list file
+      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-nodesresults.csv");
+      
+      //Setting the file writer 
+      FileWriter fileWriter = new FileWriter(file, false);
+      
+      //Setting the header of the file
+      String header = "";
+      header += "node" + this.COMMA_DELIMITER;
+      header += "x" + this.COMMA_DELIMITER;
+      header += "y" + this.COMMA_DELIMITER;
+      header += "z" + this.COMMA_DELIMITER;
+      
+      StringPointValues spv = this.getDiscreteModel().getGlobalAnalysisModel().getDofLabels();
+      ListIterator<String> dofsLabelsList = spv.getStringPointValue().listIterator();
+      while (dofsLabelsList.hasNext()) {
+        header += dofsLabelsList.next() + this.COMMA_DELIMITER;
+      }
+      header = header.substring(0, header.length() - 1);
+      header += this.NEW_LINE_SEPARATOR;
+      
+      //Append the header
+      fileWriter.append(header);
+      
+      //Auxiliary variables
+      Node node;
+      
+      //Loop over the nodes
+      ListIterator<Node> nodesList = this.discreteModel.getNodesList().listIterator();
+      while (nodesList.hasNext()) {
+        //This node
+        node = nodesList.next();
+        
+        //The node name
+        fileWriter.append(node.getLabel());
+        fileWriter.append(this.COMMA_DELIMITER);
+        
+        //Reading the coordinates
+        fileWriter.append(String.valueOf(node.getPoint().getX()));
+        fileWriter.append(this.COMMA_DELIMITER);
+        fileWriter.append(String.valueOf(node.getPoint().getY()));
+        fileWriter.append(this.COMMA_DELIMITER);
+        fileWriter.append(String.valueOf(node.getPoint().getZ()));
+        fileWriter.append(this.COMMA_DELIMITER);
+        
+        //Reading the state variables
+        ArrayList<Double> stateVariables = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();
+        for (int i = 0; i < stateVariables.size() - 1; i++) {
+          fileWriter.append(String.valueOf(stateVariables.get(i)));
+          fileWriter.append(this.COMMA_DELIMITER);
+        }
+        //Appending the last value
+        fileWriter.append(String.valueOf(stateVariables.get(stateVariables.size() - 1)));
+        fileWriter.append(this.NEW_LINE_SEPARATOR);
+        
+      } //End loop over the nodes
+      
+      fileWriter.flush();
+      fileWriter.close();
+      
+    } catch (Exception e) {
+      // TODO: handle exception
+    }
+    
+  }
+  
+  public void fillCsvIntegrationPointsListFromOutputData() {
+    
+    try {
+      
+      //Creates the background cells list file
+      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-integrationpointsresults.csv");
+      
+      //Setting the file writer 
+      FileWriter fileWriter = new FileWriter(file, false);
+      
+      //Setting the header of the file
+      String header = "";
+      header += "step" + this.COMMA_DELIMITER;
+      header += "x" + this.COMMA_DELIMITER;
+      header += "y" + this.COMMA_DELIMITER;
+      header += "z" + this.COMMA_DELIMITER;
+      
+      String[] spv;
+      spv = this.discreteModel.getGlobalAnalysisModel().getInternalVariablesLabels();
+      for (int i = 0; i < spv.length; i++) {
+        header += spv[i] + this.COMMA_DELIMITER;
+      }
+      
+      spv = this.discreteModel.getGlobalAnalysisModel().getDualInternalVariablesLabels();
+      for (int i = 0; i < spv.length; i++) {
+        header += spv[i] + this.COMMA_DELIMITER;
+      }
+      
+      header += "D," + this.COMMA_DELIMITER;
+      header += "1/H," + this.COMMA_DELIMITER;
+      header += "eq_strain"  + this.NEW_LINE_SEPARATOR;
+    
+      //Appending the header
+      fileWriter.append(header);
+      
+      //Auxiliary variables
+      IntegrationDomain intDom;
+      IntegrationCell intCell;
+      Degeneration dg;
+      
+      //Loop over the integration domains
+      ListIterator<IntegrationDomain> intDoms = this.discreteModel.getIntegrationDomains().listIterator();
+      while (intDoms.hasNext()) {
+        //This integration domain
+        intDom = intDoms.next();
+        
+        //The loop over the integration cells
+        ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
+        while (intCells.hasNext()) {
+          //This integration cell
+          intCell = intCells.next();
+          
+          //The loop over the integration points
+          ListIterator<Degeneration> dgs = intCell.getDegenerations().listIterator();
+          while (dgs.hasNext()) {
+            //This integration point
+            
+          }
+        }
+        
+      }
+      
+      fileWriter.flush();
+      fileWriter.close();
+      
+    } catch (Exception e) {
+      // TODO: handle exception
+    }
+    
+  }
+  
+  /**
    * Return the discrete model.
    * @return the discrete model
    */
@@ -4330,6 +4474,11 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   @Override
   public void update(Observable o, Object arg) {
     this.init();
+    
+    //Fill csv files from output data
+    this.fillCsvNodesListFromOutputData();
+    this.fillCsvIntegrationPointsListFromOutputData();
+    
     if (this.getPath().equals("")) {
       File newdir0 = new File("RESULTS");
       if (newdir0.mkdir()) {
@@ -4393,6 +4542,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         //TODO
       }
       this.fillFileFromOutputData();
+      
+      
       if (this.getSolution() instanceof StaticEquilibriumPath) {
         if (((StaticEquilibriumPath) this.getSolution()).getStep().getLabel() == cont) {
           fmt = new DecimalFormat();
