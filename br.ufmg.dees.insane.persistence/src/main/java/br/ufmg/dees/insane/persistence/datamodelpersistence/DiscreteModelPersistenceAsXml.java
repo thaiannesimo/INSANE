@@ -4536,6 +4536,13 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     }
 
   }
+  
+  /**
+   * Fill a csv file with the data for the localization analysis.
+   */
+  public void fillCsvForLocalizationAnalysis() {
+    //TODO
+  }
 
   /**
    * Return the discrete model.
@@ -4592,6 +4599,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     //Fill csv files from output data
     this.fillCsvNodesListFromOutputData();
     this.fillCsvIntegrationPointsListFromOutputData();
+    this.fillCsvForLocalizationAnalysis();
 
     if (this.getPath().equals("")) {
       File newdir0 = new File("RESULTS");
