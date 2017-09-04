@@ -307,13 +307,13 @@ public class SteadyState extends Solution implements Observer, Serializable {
 //        System.out.println("mode III SIF = " + interacIntegral.getInteractionIntegralPlate().get(2));
         
         //SIF by Stress Method
-        StressMethod stressMet = new StressMethod();
-        ArrayList<Element> crackEl = new ArrayList<Element>();
-        crackEl.add(this.assembler.getModel().getElement("E27"));
-        crackEl.add(this.assembler.getModel().getElement("E33"));
-        stressMet = new StressMethod(crackTipPoint, thetaCrack, crackEl, this.assembler.getModel());
-        System.out.println("Mode I SIF = " + stressMet.getK1());
-        System.out.println("Mode II SIF = " + stressMet.getK2());
+//        StressMethod stressMet = new StressMethod();
+//        ArrayList<Element> crackEl = new ArrayList<Element>();
+//        crackEl.add(this.assembler.getModel().getElement("E27"));
+//        crackEl.add(this.assembler.getModel().getElement("E33"));
+//        stressMet = new StressMethod(crackTipPoint, thetaCrack, crackEl, this.assembler.getModel());
+//        System.out.println("Mode I SIF = " + stressMet.getK1());
+//        System.out.println("Mode II SIF = " + stressMet.getK2());
         
         
       }
