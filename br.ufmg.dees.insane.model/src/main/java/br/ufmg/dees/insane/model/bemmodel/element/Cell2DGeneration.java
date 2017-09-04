@@ -489,7 +489,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
         BemNode n = (BemNode) be1.getIncidence().get(i).getNode();
         int position = be1.coincidesWithWhichIncidence(n);        
           
-        ArrayList<BemElement> provisoryInternalElements = model.getNodeBoundaryElements(n);
+        ArrayList<BemElement> provisoryInternalElements = model.getNodeInternalElements(n);
         
         //Subcase 1
         if (provisoryInternalElements.size() == 1) {
@@ -504,7 +504,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
         
         //Subcase 2
         if (provisoryInternalElements.size() == 2) {
-          ArrayList<BemElement> arrayBoundElements = model.getNodeBoundaryElements(n);
+          ArrayList<BemElement> arrayBoundElements = model.getNodePseudoBoundaryElements(n);
           BemNode newNode = createInternalNodeFromGivenNode(n, arrayBoundElements);
           nodesForNewCell.set(getNewNodePosition(position, be1), newNode);
           
