@@ -121,6 +121,9 @@ public abstract class MeshfreeShape {
     if (st.equals(PimShape.class.getSimpleName())) {
       return new PimShape();
     }
+    if (st.equals(RPimShape.class.getSimpleName())) {
+    	return new RPimShape();
+    }
     return null;
     
   }
