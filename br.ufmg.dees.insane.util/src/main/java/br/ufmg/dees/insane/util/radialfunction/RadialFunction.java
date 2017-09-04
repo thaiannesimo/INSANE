@@ -75,5 +75,20 @@ public abstract class RadialFunction {
  
     return Math.sqrt(Math.pow((x - xc), 2.0) + Math.pow((y - yc), 2.0) + Math.pow((z - zc), 2.0));
   }
+  
+  /**
+   * Returns an instance of the class RadialFunction according to the informed 
+   * string.
+   * @param st a string defining the class to be instanciated
+   * @return an instance of the class RadialFunction
+   */
+  public static RadialFunction createInstance(String st) {
+	  
+	  if (st.equals(MultiquadricRf.class.getSimpleName())) {
+		  return new MultiquadricRf();
+	  }
+	  return null;
+	  
+  }
 
 }
