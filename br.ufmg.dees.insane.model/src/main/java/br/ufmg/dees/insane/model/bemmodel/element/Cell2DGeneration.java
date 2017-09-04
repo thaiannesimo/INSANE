@@ -432,7 +432,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
           
           //SubCase 2
           if (provisoryCells.size() == 2) {
-            ArrayList<BemElement> arrayBoundElements = model.getNodeBoundaryElements(n);
+            ArrayList<BemElement> arrayBoundElements = model.getNodePseudoBoundaryElements(n);
             BemNode newNode = createInternalNodeFromGivenNode(n, arrayBoundElements);
             
             nodesForNewCell.set(getNewNodePosition(position, be), newNode);
@@ -551,7 +551,8 @@ public class Cell2DGeneration extends CellGenerationCriteria {
          
     for (int i = 0; i < nodeBoundaryElements.size(); i++) {
       BemElement elem = nodeBoundaryElements.get(i);
-      internalNormal.add(elem.getNodeNormal(node));
+      IVector normal = elem.getNodeNormal(node);
+      internalNormal.add(normal);
 
       l = l + elem.getElementLength().getElement(0) / nodeBoundaryElements.size();
     }
@@ -591,7 +592,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
    * @param nodesForNewInternalElement The list of nodes.
    * @return The new element.
    */
-  private BemElement createElementForPseudoBoundary(ArrayList<BemNode> nodesForNewInternalElement) {
+  private BemElement createElementForPseudoBoundary(BemModel model, ArrayList<BemNode> nodesForNewInternalElement) {
     
     BemElement newElement = new BemElement();
     
@@ -603,6 +604,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
     //Não tenho certeza
     newElement.setInternal(false);
     newElement.setActive(false);
+    
     
     return newElement;
     
@@ -744,6 +746,23 @@ public class Cell2DGeneration extends CellGenerationCriteria {
     newCell.addDegeneration(((BemNode) newCell.getIncidence().get(0).getNode()).getDgn());
     model.add(newCell);
     
+  }
+  
+  /**
+   * Set up new cell's parameters.
+   * @param model The BemModel.
+   * @param newCell The new cell.
+   */
+  private void setUpNewCellsParameter(BemModel model, BemElement newCell) {
+    
+    newCell.setAnalysisModel(model.getGlobalAnalysisModel());
+    newCell.setConstitutiveModel(model.getConstitutiveModelsList().get(0));
+    newCell.setProblemDriver(model.getProblemDriver());
+    newCell.setLabel("E" + (model.getElementsList().size() + 1));
+    newCell.initDefaultLambdaValues();
+    newCell.init(model.getGlobalAnalysisModel(), model.getMaterial(model.getMaterialsList().get(0).getLabel()),
+            model.getConstitutiveModelsList().get(0));
+    newCell.addDegeneration(((BemNode) newCell.getIncidence().get(0).getNode()).getDgn());    
   }
   
   /**
@@ -968,7 +987,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
     
     ArrayList<BemNode> finalNodes = new ArrayList<BemNode>();
     
-    ArrayList<BemElement> bound = model.getNodeInternalElements(n);
+    ArrayList<BemElement> bound = model.getNodePseudoBoundaryElements(n);
     
     BemElement beOther = new BemElement();
     
@@ -977,11 +996,13 @@ public class Cell2DGeneration extends CellGenerationCriteria {
       for (int i = 0; i < be.getIncidence().size(); i++) {
         BemNode nodeTest1 = (BemNode) beTest.getIncidence().get(i).getNode();
         BemNode nodeTest2 = (BemNode) be.getIncidence().get(i).getNode();;
-        if (nodeTest1.coincides(nodeTest2)){
+        if (nodeTest1.coincides(nodeTest2)) {
           
         } else {
           beOther = beTest;
-        }
+          break;
+          
+        }        
       }      
     }
     
@@ -1056,8 +1077,8 @@ public class Cell2DGeneration extends CellGenerationCriteria {
       //Creating and adding new element for pseudoBoundary.
       if (a == 0) {
         
-        nodesForPseudoBoundaryElement.set(0, node1);
-        nodesForPseudoBoundaryElement.set(1, node2);
+        nodesForPseudoBoundaryElement.set(1, node1);
+        nodesForPseudoBoundaryElement.set(0, node2);
         
         if (cell.getShape() instanceof BQ8) {        
           BemNode node3 = getNodeBetweenNodes(cell, node1, node2);
@@ -1068,10 +1089,9 @@ public class Cell2DGeneration extends CellGenerationCriteria {
 //        this.setUpNewNodesParametersAndAddToModel(model, nodesForPseudoBoundaryElement);
         
         
-        BemElement newElement = this.createElementForPseudoBoundary(nodesForPseudoBoundaryElement);
+        BemElement newElement = this.createElementForPseudoBoundary(model, nodesForPseudoBoundaryElement);
         
-        //Acho que não precisa adicionar ao modelo
-//        this.setUpNewCellsParametersAndAddToModel(model, newElement);
+        this.setUpNewCellsParameter(model, newElement);
         
         model.getPseudoBoundaryElements().add(newElement);        
       }        

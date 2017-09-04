@@ -98,16 +98,16 @@ public class Solver {
 
   private static String nonLinearInitialField = Degeneration.IVAR;
 
-  private static Integer discretizationFactorInitial = 2;
-  private static Integer discretizationFactorFinal = 2;
+  private static Integer discretizationFactorInitial = 3;
+  private static Integer discretizationFactorFinal = 3;
   private static Integer discretizationFactorStep = 1;
 
   private static Integer numberOfStepsInitial = 70;
   private static Integer numberOfStepsFinal = 70;
   private static Integer numberOfStepsStep = 40;
 
-  private static Integer sizeFactorInitial = 1;
-  private static Integer sizeFactorFinal = 1;
+  private static Integer sizeFactorInitial = 2;
+  private static Integer sizeFactorFinal = 2;
   private static Integer sizeFactorStep = 1;
 
   // OBS: Internal 2D elements generation code in need of revision
