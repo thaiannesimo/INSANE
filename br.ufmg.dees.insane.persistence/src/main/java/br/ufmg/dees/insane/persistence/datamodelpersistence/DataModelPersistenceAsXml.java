@@ -371,10 +371,10 @@ public class DataModelPersistenceAsXml extends Persistence {
 									((MultiquadricRf) rf).setSharpness(Double.parseDouble(elmRadialFunction
 											.getFirstChildWithName(new QName(ns, "Sharpness")).getText().trim()));
 								}
-								//Reading the <Exponential>
-								if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "Exponential")) == null)) {
+								//Reading the <Exponent>
+								if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "Exponent")) == null)) {
 									((MultiquadricRf) rf).setExp(Double.parseDouble(elmRadialFunction
-											.getFirstChildWithName(new QName(ns, "Exponential")).getText().trim()));
+											.getFirstChildWithName(new QName(ns, "Exponent")).getText().trim()));
 								}
 							} //End of MultiquadricRf
 							

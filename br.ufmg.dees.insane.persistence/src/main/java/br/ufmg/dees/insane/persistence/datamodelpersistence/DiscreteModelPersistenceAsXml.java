@@ -350,10 +350,10 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 								((MultiquadricRf) rf).setSharpness(Double.parseDouble(elmRadialFunction
 										.getFirstChildWithName(new QName(ns, "Sharpness")).getText().trim()));
 							}
-							//Reading the <Exponential>
-							if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "Exponential")) == null)) {
+							//Reading the <Exponent>
+							if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "Exponent")) == null)) {
 								((MultiquadricRf) rf).setExp(Double.parseDouble(elmRadialFunction
-										.getFirstChildWithName(new QName(ns, "Exponential")).getText().trim()));
+										.getFirstChildWithName(new QName(ns, "Exponent")).getText().trim()));
 							}
 						} //End of MultiquadricRf
 
@@ -1190,8 +1190,36 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 		//Fill the <ShapeFunction>
 		OMElement elmShape = Persistence.getFac().createOMElement("ShapeFunction", "http://www.dees.ufmg.br", null);
 		elmShape.addAttribute("type", this.getDiscreteModel().getShape().getClass().getSimpleName(), null);
+		
+		//Fill the <BasisFunctions>
 		OMElement elmBasisFunc = Persistence.getFac().createOMElement("BasisFunctions", "http://www.dees.ufmg.br", null);
-		elmBasisFunc.addChild(Persistence.getFac().createOMText(this.getDiscreteModel().getShape().getBasisFunction().getClass().getSimpleName()));
+		elmBasisFunc.addAttribute("type", this.getDiscreteModel().getShape().getBasisFunction().getClass().getSimpleName(), null);
+		elmShape.addChild(elmBasisFunc);
+		
+		//Fill the <RadialFunction>
+		if (this.getDiscreteModel().getShape().getBasisFunction() instanceof RadialBasisFunctions) {
+			OMElement elmRadialFunction = Persistence.getFac().createOMElement("RadialFunction", "http://www.dees.ufmg.br", null);
+			RadialFunction rf = ((RadialBasisFunctions) this.getDiscreteModel().getShape().getBasisFunction()).getRf();
+			elmRadialFunction.addAttribute("type", rf.getClass().getSimpleName(), null);
+			
+			//Fill the parameters of the MultiquadricRf
+			if (rf instanceof MultiquadricRf) {
+				
+				//Fill the <Sharpness>
+				OMElement elmSharpness = Persistence.getFac().createOMElement("Sharpness", "http://www.dees.ufmg.br", null);
+				elmSharpness.addChild(Persistence.getFac().createOMText(String.valueOf(((MultiquadricRf) rf).getSharpness())));
+				elmRadialFunction.addChild(elmSharpness);
+				
+				//Fill the <Exponential>
+				OMElement elmExponential = Persistence.getFac().createOMElement("Exponent", "http://www.dees.ufmg.br", null);
+				elmExponential.addChild(Persistence.getFac().createOMText(String.valueOf(((MultiquadricRf) rf).getExp())));
+				elmRadialFunction.addChild(elmExponential);
+			}
+			
+			//Adding the radial function to the basis functions
+			elmBasisFunc.addChild(elmRadialFunction);
+		}
+		
 		elmShape.addChild(elmBasisFunc);
 		this.elmDiscreteModelParameters.addChild(elmShape);
 
