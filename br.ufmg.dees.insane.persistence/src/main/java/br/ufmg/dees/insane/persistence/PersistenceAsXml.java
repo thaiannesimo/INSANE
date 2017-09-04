@@ -489,7 +489,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    */
   public void fillInsaneFromFile(String fileName) throws Exception {
     fillModelFromFile(fileName);
+    
+    if (model instanceof MesostructureModel) {
+      fillParticleParametersFromFile(fileName);
+    }    
+    
     fillSolutionFromFile(fileName);
+    
     if (model instanceof NonLocalFemModel) {
       fillNonLocalParametersFromFile(fileName);
     }
@@ -550,10 +556,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fillDiscontinuityByGFEMListFromFile(fileName);
       fillIsWithCrackPropagationFromFile(fileName);
     }
-    
-    if (model instanceof MesostructureModel) {
-      fillParticleParametersFromFile(fileName);
-    }
+
   }
 
   /**
@@ -1234,7 +1237,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           step.setSolverAdapter(new GfemSolverAdapter());
         } else if (this.model instanceof BemModel) {
           step.setSolverAdapter(new BemSolverAdapter());
-        } else if (this.model instanceof FemModel) {
+        } else if (this.model instanceof FemModel 
+            || ((MesostructureModel) model).getNumericalModel() instanceof FemModel) {
           step.setSolverAdapter(new FemSolverAdapter());
         }
 
