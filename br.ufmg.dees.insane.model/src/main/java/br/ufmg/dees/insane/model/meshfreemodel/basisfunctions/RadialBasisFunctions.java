@@ -60,6 +60,15 @@ public abstract class RadialBasisFunctions extends BasisFunctions {
   }
 
   /**
+   * Construct a radial basis function and set its radial function.
+   * @param rf the radial function
+   */
+  public RadialBasisFunctions(RadialFunction rf) {
+	  super();
+	  this.rf = rf;
+  }
+  
+  /**
    * Construct a radial basis function and set its radial function and centers.
    * @param rf the radial function of the basis
    * @param centers the centers of the radial functions

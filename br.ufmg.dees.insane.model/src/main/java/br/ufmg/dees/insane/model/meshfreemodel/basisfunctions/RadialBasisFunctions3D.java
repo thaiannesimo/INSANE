@@ -41,52 +41,60 @@ import br.ufmg.dees.insane.util.radialfunction.RadialFunction;
  */
 public class RadialBasisFunctions3D extends RadialBasisFunctions {
 
-  /**
-   * Constructs and empty three-dimensional radial basis function.
-   */
-  public RadialBasisFunctions3D() {
-  }
+	/**
+	 * Constructs and empty three-dimensional radial basis function.
+	 */
+	public RadialBasisFunctions3D() {
+	}
 
-  /**
-   * Construct a three-dimensional radial basis function and set its radial function and centers.
-   * @param rf the radial function of the basis
-   * @param centers the centers of the radial functions
-   */
-  public RadialBasisFunctions3D(RadialFunction rf, ArrayList<MeshfreeNode> centers) {
-    super(rf, centers);
-  }
+	/**
+	 * Construct a three-dimensional radial basis function and set its radial function.
+	 * @param rf the radial function of the basis
+	 */
+	public RadialBasisFunctions3D(RadialFunction rf) {
+		super(rf);
+	}
 
-  @Override
-  public IMatrix getDerivedBasisFunctions(IPoint3d point) {
+	/**
+	 * Construct a three-dimensional radial basis function and set its radial function and centers.
+	 * @param rf the radial function of the basis
+	 * @param centers the centers of the radial functions
+	 */
+	public RadialBasisFunctions3D(RadialFunction rf, ArrayList<MeshfreeNode> centers) {
+		super(rf, centers);
+	}
 
-    //Initialization of the matrix of derivatives
-    IMatrix df = new IMatrix(this.getCenters().size(), 3);
+	@Override
+	public IMatrix getDerivedBasisFunctions(IPoint3d point) {
 
-    //Iteration over the centers
-    ListIterator<MeshfreeNode> centers = this.getCenters().listIterator();
-    int counter = 0;
-    while (centers.hasNext()) {
-      IPoint3d center = centers.next().getPoint();
+		//Initialization of the matrix of derivatives
+		IMatrix df = new IMatrix(this.getCenters().size(), 3);
 
-      //The derivative of the radial function with respect to the radius
-      double dr = this.getRf().getDerivedRadialFunction(point, center);
+		//Iteration over the centers
+		ListIterator<MeshfreeNode> centers = this.getCenters().listIterator();
+		int counter = 0;
+		while (centers.hasNext()) {
+			IPoint3d center = centers.next().getPoint();
 
-      //The derivative of the radial function with respect to x
-      double dx = 2.0 * (point.getX() - center.getX()) * dr;
-      df.setElement(counter, 0, dx);
+			//The derivative of the radial function with respect to the radius
+			double dr = this.getRf().getDerivedRadialFunction(point, center);
 
-      //The derivative of the radial function with respect to y
-      double dy = 2.0 * (point.getY() - center.getY()) * dr;
-      df.setElement(counter, 1, dy);
-      
-      //The derivative of the radial function with respect to z
-      double dz = 2.0 * (point.getZ() - center.getZ()) * dr;
-      df.setElement(counter, 2, dz);
-      
-      counter++;
-    }
+			//The derivative of the radial function with respect to x
+			double dx = 2.0 * (point.getX() - center.getX()) * dr;
+			df.setElement(counter, 0, dx);
 
-    return df;
-  }
+			//The derivative of the radial function with respect to y
+			double dy = 2.0 * (point.getY() - center.getY()) * dr;
+			df.setElement(counter, 1, dy);
+
+			//The derivative of the radial function with respect to z
+			double dz = 2.0 * (point.getZ() - center.getZ()) * dr;
+			df.setElement(counter, 2, dz);
+
+			counter++;
+		}
+
+		return df;
+	}
 
 }
