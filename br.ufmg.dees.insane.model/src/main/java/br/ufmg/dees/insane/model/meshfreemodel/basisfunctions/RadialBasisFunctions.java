@@ -110,6 +110,7 @@ public abstract class RadialBasisFunctions extends BasisFunctions {
    */
   public void setCenters(ArrayList<MeshfreeNode> centers) {
     this.centers = centers;
+    this.setnBasisFunctions(centers.size());
   }
 
   @Override

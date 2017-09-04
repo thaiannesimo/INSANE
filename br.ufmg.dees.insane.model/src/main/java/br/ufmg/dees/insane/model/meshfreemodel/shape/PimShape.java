@@ -35,8 +35,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
- * A class representing a shape function for point interpolation methods (PIM) 
- * and radial point interpolation methods (RPIM).
+ * A class representing a shape function for point interpolation methods (PIM).
  * @author Lapo Gori
  * @since june 2017
  *
