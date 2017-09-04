@@ -113,7 +113,7 @@ public class NsPim2dStrategy extends IntegrationDomainStrategy {
       Edge[] edges;
       
       IPoint3d[] triangleVertices = new IPoint3d[3]; 
-      boolean[] isOuter = {false, false}; //Check if one of the edges connected to the node is outer
+      
       IPoint3d centroid; //The centroid of the triangle
       IPoint3d midP1; //The mid point of an edge
       IPoint3d midP2; //The mid point of an edge
@@ -123,6 +123,8 @@ public class NsPim2dStrategy extends IntegrationDomainStrategy {
       ListIterator<Face> faces = this.getDomainDataStructure().getFacesWithTheVertex(vertex.getId()).listIterator();
       while (faces.hasNext()) {
         face = faces.next();
+        
+        boolean[] isOuter = {false, false}; //Check if one of the edges connected to the node is outer
         
         //Reading the edges of the face that contains the vertex
         edges = face.getEdges(vertex);
