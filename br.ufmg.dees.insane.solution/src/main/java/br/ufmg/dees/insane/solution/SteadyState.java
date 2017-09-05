@@ -297,9 +297,9 @@ public class SteadyState extends Solution implements Observer, Serializable {
         double thetaCrack = 3.141592653589793; //0.0;
         IPoint3d crackTipPoint = new IPoint3d();
         crackTipPoint.setX(3.5);
-        crackTipPoint.setY(0.0);
+        crackTipPoint.setY(8.0);
         crackTipPoint.setZ(0.0);
-        double integRadius = 1.5;
+        double integRadius = 4.0;
         int [] fracModes = {1};
         StressIntensityFactors sif = new StressIntensityFactors(crackTipPoint, thetaCrack, integRadius, fracModes, this.assembler.getModel());
         System.out.println("mode I SIF = " + sif.getInteractionIntegral().get(0));
