@@ -418,7 +418,9 @@ public class NsPim2dStrategy extends IntegrationDomainStrategy {
    * is the one opposite to the position of the point O with respect to the line AB. A trial normal 
    * is evaluated using the coordinates of the points A and B; its direction is then defined 
    * considering its position with respect to the point O. The outward normal is the one that 
-   * doesn't belong to the triangle ABO.
+   * doesn't belong to the triangle ABO. The condition is checked with the scalar product between the 
+   * trial normal and the vector from the mid-point of the segment AB and the point O. If the 
+   * product is positive, the opposite direction to the trial one must be considered.
    * @param pointA the first point defining the line
    * @param pointB the second point defining the line
    * @param pointO the point defining the inward position
@@ -427,6 +429,54 @@ public class NsPim2dStrategy extends IntegrationDomainStrategy {
    * @return the X and Y components of the outward normal
    */
   private double[] computeOutwardNormal(IPoint3d pointA, IPoint3d pointB, Vertex pointO, double area, Face face) {
+    
+    //Initialization of the outward normal
+    double[] normal = new double[2];
+    
+    //The length of the segment AB
+    double lengthAB = Math.sqrt(Math.pow(pointA.getX() - pointB.getX(), 2) 
+        + Math.pow(pointA.getY() - pointB.getY(), 2));
+    
+    //The trial normal
+    double nx = - (pointB.getY() - pointA.getY()) / lengthAB;
+    double ny = (pointB.getX() - pointA.getX()) / lengthAB;
+    
+    //The vector from the mid-point of the cell (V) to the vertex (O)
+    double midPointX = (pointA.getX() + pointB.getX()) / 2.0;
+    double midPointY = (pointA.getY() + pointB.getY()) / 2.0;
+    
+    double vx = pointO.getCoords().getX() - midPointX;
+    double vy = pointO.getCoords().getY() - midPointY;
+    
+    //The scalar product between the trial normal and the vector VO
+    double scalar = nx * vx + ny * vy;
+    
+    //If the scalar product is positive, the trial normal is inward
+    if (scalar < 0) {
+      normal[0] = nx;
+      normal[1] = ny;
+    } else {
+      normal[0] = -nx;
+      normal[1] = -ny;
+    }
+    
+    return normal;
+  }
+  
+  /**
+   * Compute the outward normal of the line between the points A and B. The outward direction 
+   * is the one opposite to the position of the point O with respect to the line AB. A trial normal 
+   * is evaluated using the coordinates of the points A and B; its direction is then defined 
+   * considering its position with respect to the point O. The outward normal is the one that 
+   * doesn't belong to the triangle ABO.
+   * @param pointA the first point defining the line
+   * @param pointB the second point defining the line
+   * @param pointO the point defining the inward position
+   * @param area the area of the triangle ABO
+   * @param face the face where the integration cells are constructed
+   * @return the X and Y components of the outward normal
+   */
+  private double[] computeOutwardNormalOLD(IPoint3d pointA, IPoint3d pointB, Vertex pointO, double area, Face face) {
     //Initialization of the outward normal
     double[] normal = new double[2];
     //The length of the segment AB

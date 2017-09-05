@@ -4253,7 +4253,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 					header += "z1" + this.COMMA_DELIMITER;
 					header += "x2" + this.COMMA_DELIMITER;
 					header += "y2" + this.COMMA_DELIMITER;
-					header += "z2" + this.NEW_LINE_SEPARATOR;
+					header += "z2" + this.COMMA_DELIMITER;
+					header += "nx" + this.COMMA_DELIMITER;
+					header += "ny" + this.NEW_LINE_SEPARATOR;
 				}
 			}
 
@@ -4329,6 +4331,13 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 					fileWriter.append(String.valueOf(point.getY()));
 					fileWriter.append(this.COMMA_DELIMITER);
 					fileWriter.append(String.valueOf(point.getZ()));
+					fileWriter.append(this.COMMA_DELIMITER);
+					
+					//Appending the outward normal
+					double[] outwardNormal = (double[]) intCell.getValues().get(IntegrationCell.OUTWARD_NORMAL);
+					fileWriter.append(String.valueOf(outwardNormal[0]));
+					fileWriter.append(this.COMMA_DELIMITER);
+					fileWriter.append(String.valueOf(outwardNormal[1]));
 					fileWriter.append(this.NEW_LINE_SEPARATOR);
 
 				} //End loop over the integration cells
