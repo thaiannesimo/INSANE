@@ -117,7 +117,7 @@ public class PlaneStressMeshfreeTest {
   @Test
   public void testGetSmoothedInternalVariablesOperator() {
     
-    IMatrix b = this.planeStressAm.getSmoothedInternalVariablesOperator(shape, null, normal);
+    IMatrix b = this.planeStressAm.getSmoothedInternalVariablesOperator(shape, null, normal, 1.0);
     
     System.out.println("----------------------------------------");
     System.out.println("Testing the method getSmoothedInternalVariablesOperator of the class PlaneStressMeshfree");

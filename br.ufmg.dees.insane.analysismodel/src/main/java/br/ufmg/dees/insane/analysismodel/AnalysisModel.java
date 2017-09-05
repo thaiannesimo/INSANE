@@ -91,10 +91,11 @@ public abstract class AnalysisModel implements Serializable {
    * @param shape a matrix containing the shape functions and their derivatives
    * @param coords a matrix containing cartesian nodal coordinates
    * @param outwardNormal the array containing the components of the outward normal
+   * @param smoothingArea the smoothing area of the integration domain
    * @return the matrix representing the transformation between internal
    *         variable and state variable (usually indicated as B)
    */
-  public IMatrix getSmoothedInternalVariablesOperator(IMatrix shape, IMatrix coords, double[] outwardNormal) {
+  public IMatrix getSmoothedInternalVariablesOperator(IMatrix shape, IMatrix coords, double[] outwardNormal, double smoothingArea) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 

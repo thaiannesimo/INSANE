@@ -64,7 +64,8 @@ public class PointIntegrationCell extends IntegrationCell {
     //Assign the natural coordinates to the representation
     representation.setNaturalcoords(nc);
     //Set the cartesian coordinates of this representations
-    representation.setCartesianCoords(new IPoint3d(this.getCartesianPointCoords(nc.toDouble()).getVector()));
+    //The following is necessary? TODO
+    //representation.setCartesianCoords(new IPoint3d(this.getCartesianPointCoords(nc.toDouble()).getVector()));
     //Set the weight of the integration point
     representation.setWeight(1.0);
     //Set the analysis model and the constitutive model of the representation 

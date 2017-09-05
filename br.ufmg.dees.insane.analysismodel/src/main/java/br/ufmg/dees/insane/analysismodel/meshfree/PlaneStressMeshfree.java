@@ -69,7 +69,7 @@ public class PlaneStressMeshfree extends PlaneStress {
   }
 
   @Override
-  public IMatrix getSmoothedInternalVariablesOperator(IMatrix shape, IMatrix coords, double[] outwardNormal) {
+  public IMatrix getSmoothedInternalVariablesOperator(IMatrix shape, IMatrix coords, double[] outwardNormal, double smoothingArea) {
 
     //Size
     int columns = shape.getNumCol();
@@ -86,10 +86,10 @@ public class PlaneStressMeshfree extends PlaneStress {
     double ny = outwardNormal[1];
 
     for (int i = 0; i < columns; i++) {
-      b.setElement(0, (2 * i), phi.getElement(i) * nx);
-      b.setElement(1, ((2 * i) + 1), phi.getElement(i) * ny);
-      b.setElement(2, (2 * i), phi.getElement(i) * ny);
-      b.setElement(2, ((2 * i) + 1), phi.getElement(i) * nx);
+      b.setElement(0, (2 * i), phi.getElement(i) * nx / smoothingArea);
+      b.setElement(1, ((2 * i) + 1), phi.getElement(i) * ny / smoothingArea);
+      b.setElement(2, (2 * i), phi.getElement(i) * ny / smoothingArea);
+      b.setElement(2, ((2 * i) + 1), phi.getElement(i) * nx / smoothingArea);
     }
     return b;
   }

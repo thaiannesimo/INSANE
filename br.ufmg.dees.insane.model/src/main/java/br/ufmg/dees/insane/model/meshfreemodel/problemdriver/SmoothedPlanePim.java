@@ -77,7 +77,7 @@ public class SmoothedPlanePim extends MeshfreeSolidMech {
 
     //The internal variables operator
     IMatrix matrixB = sd.getAnalysisModel().getSmoothedInternalVariablesOperator(shapeFunctions, 
-        cartesianNodalCoordsMatrix, outwardNormal);
+        cartesianNodalCoordsMatrix, outwardNormal, (double) intCell.getIntegrationDomain().getValues().get(IntegrationDomain.SMOOTHING_AREA));
 
     //Modify the matrix B with proper material parameters, if necessary
     matrixB = sd.getDegeneration().internalVariableOperatorModifier(matrixB);
