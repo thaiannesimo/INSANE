@@ -157,7 +157,7 @@ public class EnrichedShape extends Shape implements Serializable {
         ArrayList<ArrayList<Double>> nodalParcialMultipliers = new ArrayList<ArrayList<Double>>();
         if (enrichmentArray.get(contEnrich) instanceof PolynomialEnrichment) {
           nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
+              incidence.get(contNode), elementSon);
         } else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentMode1) {
           nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
               incidence.get(contNode), elementSon);
@@ -497,13 +497,13 @@ public class EnrichedShape extends Shape implements Serializable {
         ArrayList<ArrayList<Double>> zDevMultipliers = new ArrayList<ArrayList<Double>>();
 
         if (enrichmentArray.get(contEnrich) instanceof PolynomialEnrichment) {
-          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode));
+          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
           xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
+              incidence.get(contNode), elementSon);
           yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
+              incidence.get(contNode), elementSon);
           zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
+              incidence.get(contNode), elementSon);
         } else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentMode1) {
           multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode),
               elementSon);
@@ -564,11 +564,11 @@ public class EnrichedShape extends Shape implements Serializable {
           multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode),
               elementSon);
           xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
+              incidence.get(contNode), elementSon);
           yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
+              incidence.get(contNode), elementSon);
           zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
+              incidence.get(contNode), elementSon);
         } else if (enrichmentArray.get(contEnrich) instanceof NearTipEnrichment) {
           multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode),
               elementSon);

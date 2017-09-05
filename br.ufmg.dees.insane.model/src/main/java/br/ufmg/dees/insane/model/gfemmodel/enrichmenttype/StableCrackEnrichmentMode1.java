@@ -768,13 +768,6 @@ public class StableCrackEnrichmentMode1 extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
-                
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
   public void setEnrichmentParameterX(ArrayList<Integer> parX) {
     // TODO Auto-generated method stub
   }
@@ -792,12 +785,6 @@ public class StableCrackEnrichmentMode1 extends EnrichmentType {
   @Override
   public void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ) {
     // TODO Auto-generated method stub
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
-                
-    return null;
   }
 
   @Override
@@ -983,20 +970,6 @@ public class StableCrackEnrichmentMode1 extends EnrichmentType {
     this.initialPoint = initialPoint;
   }
 
-  @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
-                
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
-                
-    // TODO Auto-generated method stub
-    return null;
-  }
-
   /**
    * @return lambda.
    */
@@ -1125,5 +1098,11 @@ public class StableCrackEnrichmentMode1 extends EnrichmentType {
       ParametricElement parametricElement) {
     // TODO Auto-generated method stub
     return null;
+  }
+
+  @Override
+  public boolean sameMultipliers() {
+    // TODO Auto-generated method stub
+    return false;
   }
 }

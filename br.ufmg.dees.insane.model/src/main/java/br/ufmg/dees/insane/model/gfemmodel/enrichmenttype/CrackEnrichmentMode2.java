@@ -560,26 +560,6 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     this.lambda = lambda;
   }
 
-  @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
 
   @Override
   public void setEnrichmentParameterX(ArrayList<Integer> parX) {
@@ -603,12 +583,6 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
   public void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ) {
     // TODO Auto-generated method stub
 
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    return null;
   }
 
   @Override
@@ -714,5 +688,10 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
       ElementNode currentNode, Element localElement) {
     // TODO Auto-generated method stub
     return null;
+  }
+
+  @Override
+  public boolean sameMultipliers() {
+    return false;
   }
 }

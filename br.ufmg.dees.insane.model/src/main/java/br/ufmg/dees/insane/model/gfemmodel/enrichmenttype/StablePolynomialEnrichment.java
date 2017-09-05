@@ -849,34 +849,6 @@ public class StablePolynomialEnrichment extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
     // TODO Auto-generated method stub
     return null;
@@ -926,5 +898,10 @@ public class StablePolynomialEnrichment extends EnrichmentType {
       Element element, ParametricElement parametricElement) {
     // TODO Auto-generated method stub
     return null;
+  }
+
+  @Override
+  public boolean sameMultipliers() {
+    return true;
   }
 }

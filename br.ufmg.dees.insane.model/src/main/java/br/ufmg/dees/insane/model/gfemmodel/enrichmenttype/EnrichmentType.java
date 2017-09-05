@@ -70,43 +70,11 @@ public abstract class EnrichmentType {
   /**
    * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
    * @param currentNode currentNode
-   * @return EnrichmentMultipliers
-   */
-  public abstract ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode);
-
-  /**
-   * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
-   * @param currentNode currentNode
    * @param element element
    * @return EnrichmentMultipliers
    */
   public abstract ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element element);
-
-  /**
-   * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
-   * @param currentNode currentNode
-   * @return XDerivedEnrichmentMultipliers
-   */
-  public abstract ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode);
-
-  /**
-   * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
-   * @param currentNode currentNode
-   * @return YDerivedEnrichmentMultipliers
-   */
-  public abstract ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode);
-
-  /**
-   * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
-   * @param currentNode currentNode
-   * @return ZDerivedEnrichmentMultipliers
-   */
-  public abstract ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode);
 
   /**
    * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
@@ -348,5 +316,12 @@ public abstract class EnrichmentType {
    * @param originalShape original shape.
    */
   public abstract void setOriginalShape(Shape originalShape);
+  
+  /**
+   * Return true if all the DOF's have the same multiplier
+   * @return
+   */
+  
+  public abstract boolean sameMultipliers ();
 
 }

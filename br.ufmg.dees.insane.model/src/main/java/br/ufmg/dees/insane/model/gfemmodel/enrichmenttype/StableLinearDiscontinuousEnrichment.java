@@ -688,8 +688,7 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
 
   @Override
   public Shape getOriginalShape() {
-    // TODO Auto-generated method stub
-    return null;
+    return originalShape;
   }
 
   @Override
@@ -719,13 +718,6 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
   public void setEnrichmentParameterZ(ArrayList<Integer> parZ) {
     // TODO Auto-generated method stub
 
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
   }
 
   /**
@@ -773,24 +765,8 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
+  public boolean sameMultipliers() {
+    return true;
   }
 
 }

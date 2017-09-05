@@ -135,7 +135,7 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 
   @Override
   public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
+      ElementNode currentNode, Element localElement) {
     ArrayList<Double> xDerivedMult = new ArrayList<Double>();
 
     xDerivedMult.add(0.0);
@@ -155,7 +155,7 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 
   @Override
   public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
+      ElementNode currentNode, Element localElement) {
     ArrayList<Double> yDerivedMult = new ArrayList<Double>();
 
     yDerivedMult.add(0.0);
@@ -175,7 +175,7 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 
   @Override
   public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
+      ElementNode currentNode, Element localElement) {
     ArrayList<Double> zDerivedMult = new ArrayList<Double>();
 
     zDerivedMult.add(0.0);
@@ -227,26 +227,6 @@ public class DiscontinuousEnrichment extends EnrichmentType {
     return 0;
   }
 
-  @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
 
   @Override
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
@@ -364,13 +344,7 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 
   }
 
-  @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-  
+
   /**
    * 
    * @return discontinuityLabel
@@ -403,6 +377,11 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   public void setDiscontinuity(DiscontinuityByGfem discontinuity) {
     this.discontinuity = discontinuity;
     this.discontinuityType = "DiscontinuityByGFEM";
+  }
+
+  @Override
+  public boolean sameMultipliers() {
+    return true;
   }
 
 }

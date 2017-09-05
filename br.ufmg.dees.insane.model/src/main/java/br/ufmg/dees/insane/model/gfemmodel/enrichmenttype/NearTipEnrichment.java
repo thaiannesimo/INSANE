@@ -498,27 +498,6 @@ public class NearTipEnrichment extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
   public int getNumberOfParameters() {
     // TODO Auto-generated method stub
     return 0;
@@ -546,12 +525,6 @@ public class NearTipEnrichment extends EnrichmentType {
   public void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ) {
     // TODO Auto-generated method stub
 
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    return null;
   }
 
   @Override
@@ -671,6 +644,12 @@ public class NearTipEnrichment extends EnrichmentType {
       Element element, ParametricElement parametricElement) {
     // TODO Auto-generated method stub
     return null;
+  }
+
+  @Override
+  public boolean sameMultipliers() {
+    // TODO Auto-generated method stub
+    return true;
   }
 
 }
