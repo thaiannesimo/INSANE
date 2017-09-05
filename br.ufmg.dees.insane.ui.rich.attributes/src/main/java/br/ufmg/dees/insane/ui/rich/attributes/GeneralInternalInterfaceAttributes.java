@@ -85,6 +85,7 @@ import br.ufmg.dees.insane.commons.command.SetRotationMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetRotationXCommand;
 import br.ufmg.dees.insane.commons.command.SetRotationYCommand;
 import br.ufmg.dees.insane.commons.command.SetRotationZCommand;
+import br.ufmg.dees.insane.commons.command.SetSelectBarCommand;
 import br.ufmg.dees.insane.commons.command.SetSelectEdgeCommand;
 import br.ufmg.dees.insane.commons.command.SetSelectFaceCommand;
 import br.ufmg.dees.insane.commons.command.SetSelectVertexCommand;
@@ -207,6 +208,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
   private Command cmdSelectClear = new SelectClearCommand(this);
   private Command cmdSelectOnlyVertex = new SetSelectVertexCommand(this);
   private Command cmdSelectOnlyEdges = new SetSelectEdgeCommand(this);
+  private Command cmdSelectOnlyBars = new SetSelectBarCommand(this);
   private Command cmdSelectOnlyFaces = new SetSelectFaceCommand(this);
 
   // Node Attribute Commands
@@ -535,6 +537,8 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
   private static CmdButton btnSelectEdge = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
+  private static CmdButton btnSelectBar = new CmdButton(
+	      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
   private static CmdButton btnSelectFace = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
   private static CmdButton btnSelectBoundary = new CmdButton(
@@ -1120,6 +1124,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     btnSelect.setToolTipText(bundle.getString("uiMnuSelect"));
     btnSelectVertex.setToolTipText(bundle.getString("cmdSelect_msg23"));
     btnSelectEdge.setToolTipText(bundle.getString("cmdSelect_msg24"));
+    btnSelectBar.setToolTipText("Select only bar element");
     btnSelectFace.setToolTipText(bundle.getString("cmdSelect_msg25"));
     btnSelectBoundary.setToolTipText(bundle.getString("cmdSelect_msg29"));
     btnSelectClear.setToolTipText(bundle.getString("uiUnselectAll"));
@@ -2297,7 +2302,15 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     btnSelectEdge.removeListeners();
     btnSelectEdge.setCommand(cmdSelectOnlyEdges);
     btnSelectEdge.addActionListener(this);
-
+    
+    if (this.getCombinable() instanceof PlaneStaticAnalysis) {
+        selectToolBar.add(btnSelectBar);
+        setDimensionButtons(btnSelectBar);
+        btnSelectBar.removeListeners();
+        btnSelectBar.setCommand(cmdSelectOnlyBars);
+        btnSelectBar.addActionListener(this);    	
+    }
+    
     selectToolBar.add(btnSelectFace);
     setDimensionButtons(btnSelectFace);
     btnSelectFace.removeListeners();
@@ -2475,6 +2488,13 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
     return btnSelectEdge;
   }
 
+  /**
+   * @return the btnSelectEdge
+   */
+  public static CmdButton getBtnSelectBar() {
+    return btnSelectBar;
+  }
+  
   /**
    * @return the btnSelectFace
    */
