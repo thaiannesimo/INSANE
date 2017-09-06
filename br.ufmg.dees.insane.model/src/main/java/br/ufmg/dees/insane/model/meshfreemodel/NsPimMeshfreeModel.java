@@ -83,7 +83,8 @@ public class NsPimMeshfreeModel extends MeshfreeModel {
     ListIterator<IntegrationDomain> integrationDomains = this.getIntegrationDomains().listIterator();
     Degeneration dg;
     while (integrationDomains.hasNext()) {
-      ListIterator<IntegrationCell> intCells = integrationDomains.next().getIntegrationCells().listIterator();
+      IntegrationDomain intDom = integrationDomains.next();
+      ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
       while (intCells.hasNext()) {
         ListIterator<Degeneration> dgs = intCells.next().getDegenerations().listIterator();
         while (dgs.hasNext()) {
