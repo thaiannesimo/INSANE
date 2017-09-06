@@ -791,20 +791,32 @@ public class EnrichedShape extends Shape implements Serializable {
 			}
 			if (problemDimension == 3 && nodalTotalXDevMultipliers.size() > 0 && nodalTotalYDevMultipliers.size() > 0 && nodalTotalZDevMultipliers.size() > 0) {
 				for (int countMultiplier = 0; countMultiplier < nodalTotalXDevMultipliers.get(0).size(); countMultiplier++) {
-					double nextXDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalXDevMultipliers.get(0).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(0, contNode) * nodalTotalMultipliers.get(0).get(countMultiplier));
+					
+					/*double nextXDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalXDevMultipliers.get(0).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(0, contNode) * nodalTotalMultipliers.get(0).get(countMultiplier));
 					double nextYDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalYDevMultipliers.get(0).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(1, contNode) * nodalTotalMultipliers.get(1).get(countMultiplier));
-					double nextZDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalZDevMultipliers.get(0).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(2, contNode) * nodalTotalMultipliers.get(2).get(countMultiplier));
+					double nextZDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalZDevMultipliers.get(0).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(2, contNode) * nodalTotalMultipliers.get(2).get(countMultiplier));*/
+					double nextXDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalXDevMultipliers.get(0).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(0, contNode) * nodalTotalMultipliers.get(0).get(countMultiplier));
+					double nextYDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalYDevMultipliers.get(0).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(1, contNode) * nodalTotalMultipliers.get(0).get(countMultiplier));
+					double nextZDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalZDevMultipliers.get(0).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(2, contNode) * nodalTotalMultipliers.get(0).get(countMultiplier));
 					newXDerivedShapeFunction0.add(nextXDevShapeValue);
 					newYDerivedShapeFunction0.add(nextYDevShapeValue);
 					newZDerivedShapeFunction0.add(nextZDevShapeValue);
-					nextXDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalXDevMultipliers.get(1).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(0, contNode) * nodalTotalMultipliers.get(0).get(countMultiplier));
+					
+					/*nextXDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalXDevMultipliers.get(1).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(0, contNode) * nodalTotalMultipliers.get(0).get(countMultiplier));
 					nextYDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalYDevMultipliers.get(1).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(1, contNode) * nodalTotalMultipliers.get(1).get(countMultiplier));
-					nextZDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalZDevMultipliers.get(1).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(2, contNode) * nodalTotalMultipliers.get(2).get(countMultiplier));
+					nextZDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalZDevMultipliers.get(1).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(2, contNode) * nodalTotalMultipliers.get(2).get(countMultiplier));*/
+					nextXDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalXDevMultipliers.get(1).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(0, contNode) * nodalTotalMultipliers.get(1).get(countMultiplier));
+					nextYDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalYDevMultipliers.get(1).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(1, contNode) * nodalTotalMultipliers.get(1).get(countMultiplier));
+					nextZDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalZDevMultipliers.get(1).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(2, contNode) * nodalTotalMultipliers.get(1).get(countMultiplier));
 					newXDerivedShapeFunction1.add(nextXDevShapeValue);
 					newYDerivedShapeFunction1.add(nextYDevShapeValue);
 					newZDerivedShapeFunction1.add(nextZDevShapeValue);
-					nextXDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalXDevMultipliers.get(2).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(0, contNode) * nodalTotalMultipliers.get(0).get(countMultiplier));
+					
+					/*nextXDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalXDevMultipliers.get(2).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(0, contNode) * nodalTotalMultipliers.get(0).get(countMultiplier));
 					nextYDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalYDevMultipliers.get(2).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(1, contNode) * nodalTotalMultipliers.get(1).get(countMultiplier));
+					nextZDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalZDevMultipliers.get(2).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(2, contNode) * nodalTotalMultipliers.get(2).get(countMultiplier));*/
+					nextXDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalXDevMultipliers.get(2).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(0, contNode) * nodalTotalMultipliers.get(2).get(countMultiplier));
+					nextYDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalYDevMultipliers.get(2).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(1, contNode) * nodalTotalMultipliers.get(2).get(countMultiplier));
 					nextZDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalZDevMultipliers.get(2).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(2, contNode) * nodalTotalMultipliers.get(2).get(countMultiplier));
 					newXDerivedShapeFunction2.add(nextXDevShapeValue);
 					newYDerivedShapeFunction2.add(nextYDevShapeValue);

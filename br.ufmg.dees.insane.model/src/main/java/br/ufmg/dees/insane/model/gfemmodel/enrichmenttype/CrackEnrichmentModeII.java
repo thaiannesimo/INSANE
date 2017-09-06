@@ -80,6 +80,8 @@ public class CrackEnrichmentModeII extends EnrichmentType {
 			k = 3 - 4 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
 		} else {
 			k = 3 - 4 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
+			//k = (3 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON")) / 
+				//	(1 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
 		}
 
 
@@ -146,7 +148,8 @@ public class CrackEnrichmentModeII extends EnrichmentType {
 		// For 3D problems
 		ArrayList<Double> multipliersZ = new ArrayList<Double>();
 		//double phiZeta = Math.pow(r, (1 / lambda)) * Math.cos(theta / lambda) / (2 * g);
-		double phiZeta = Math.pow(r, (2 * lambda)) * Math.cos(theta * 2 * lambda) / (2 * g);
+		//double phiZeta = Math.pow(r, (2 * lambda)) * Math.cos(theta * 2 * lambda) / (2 * g);
+		double phiZeta = Math.pow(r, (lambda)) * Math.sin(theta * 3 * lambda) / (2 * g);
 		if (localElement.getLocalCartesianNodalCoordsMatrix().getNumCol() == 3) {
 			multipliersZ.add(phiZeta);
 			multipliers.add(multipliersZ);
@@ -172,6 +175,8 @@ public class CrackEnrichmentModeII extends EnrichmentType {
 			k = 3 - 4 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
 		} else {
 			k = 3 - 4 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
+			//k = (3 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON")) / 
+			//		(1 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
 		}
 
 		double sint = Math.sin(this.theta0);
@@ -203,7 +208,8 @@ public class CrackEnrichmentModeII extends EnrichmentType {
 		
 		double phiIEps = ((Math.pow(ri, lambda)) / (2 * g)) * (((k - q * (lambda + 1)) * Math.sin(lambda * thetaI)) - lambda * Math.sin((lambda - 2) * thetaI));
 		double phiIEta = ((-1)*(Math.pow(ri, lambda)) / (2 * g)) * (((k + q * (lambda + 1)) * Math.cos(lambda * thetaI)) + lambda * Math.cos((lambda - 2) * thetaI));
-
+		//double phiIZeta = Math.pow(ri, (lambda)) * Math.sin(thetaI * 3 * lambda) / (2 * g);
+		
 		double dr = ((a - x0) * cost + (b - y0) * sint) / r; // derivatives with respect to epsilon
 		double dtheta = -(-(a - x0) * sint + (b - y0) * cost) / Math.pow(r, 2);
 		
@@ -213,7 +219,9 @@ public class CrackEnrichmentModeII extends EnrichmentType {
 		double dPHIetaDeps = -1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.cos(lambda * theta) + 
 				lambda * Math.cos((lambda - 2) * theta)) - Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) - 
 						lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
-
+		//double dPHIzetaDeps = 1/(g) * lambda * Math.pow(r, (2 * lambda - 1)) * Math.cos((2 * lambda * theta)) * dr - Math.pow(r, 2 * lambda)/(2*g)*Math.sin((lambda*theta*2))*lambda*2*dtheta;
+		double dPHIzetaDeps = 1/(2*g) * lambda * Math.pow(r, (lambda - 1)) * Math.sin((3 * lambda * theta)) * dr + Math.pow(r,  lambda)/(2*g)*Math.cos((lambda*theta*3))*lambda*3*dtheta;
+		
 		dr = (-(a - x0) * sint + (b - y0) * cost) / r; // derivatives with respect to eta
 		dtheta = ((a - x0) * cost + (b - y0) * sint) / Math.pow(r, 2);
 
@@ -223,6 +231,8 @@ public class CrackEnrichmentModeII extends EnrichmentType {
 		double dPHIetaDeta = -1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.cos(lambda * theta) + 
 				lambda * Math.cos((lambda - 2) * theta)) - Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) - 
 						lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
+		//double dPHIzetaDeta = 1/(g) * lambda * Math.pow(r, (2 * lambda - 1)) * Math.cos((2 * lambda * theta)) * dr - Math.pow(r, 2 * lambda)/(2*g)*Math.sin((lambda*theta*2))*lambda*2*dtheta;
+		double dPHIzetaDeta = 1/(2*g) * lambda * Math.pow(r, (lambda - 1)) * Math.sin((3 * lambda * theta)) * dr + Math.pow(r,  lambda)/(2*g)*Math.cos((lambda*theta*3))*lambda*3*dtheta;
 		
 		double phiI = 0;
 		double dPHIdx = 0;
@@ -248,7 +258,10 @@ public class CrackEnrichmentModeII extends EnrichmentType {
 		// em Z
 		
 		ArrayList<Double> xDerivedMult3 = new ArrayList<Double>();
-		dPHIdx = 0;
+		dPHIdx = dPHIzetaDeps * cost - dPHIzetaDeta * sint ;
+		//	if (phiIZeta != 0) {
+		//		dPHIdx = dPHIdx / phiIZeta; 
+		//	}
 		xDerivedMult3.add(dPHIdx);
 
 		// all nodal dofs have the same multiplier, then:
@@ -275,8 +288,12 @@ public class CrackEnrichmentModeII extends EnrichmentType {
 		if (localElement.getAnalysisModel() instanceof GFemPlaneStress) {
 			k = (3 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON")) / 
 					(1 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
+		} else if (localElement.getAnalysisModel() instanceof GFemPlaneStrain) {
+			k = 3 - 4 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
 		} else {
 			k = 3 - 4 * localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
+			//k = (3 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON")) / 
+				//	(1 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
 		}
 		// else if(localElement.getAnalysisModel() instanceof GfemPlaneStrain){
 		// double k = 3 -
@@ -312,7 +329,8 @@ public class CrackEnrichmentModeII extends EnrichmentType {
 
 		double phiIEps = ((Math.pow(ri, lambda)) / (2 * g)) * (((k - q * (lambda + 1)) * Math.sin(lambda * thetaI)) - lambda * Math.sin((lambda - 2) * thetaI));
 		double phiIEta = (-1*(Math.pow(ri, lambda)) / (2 * g)) * (((k + q * (lambda + 1)) * Math.cos(lambda * thetaI)) + lambda * Math.cos((lambda - 2) * thetaI));
-
+		//double phiIZeta = Math.pow(ri, (lambda)) * Math.sin(thetaI * 3 * lambda) / (2 * g);
+		
 		double dr = ((a - x0) * cost + (b - y0) * sint) / r; // derivatives with respect to epsilon
 		double dtheta = -(-(a - x0) * sint + (b - y0) * cost) / Math.pow(r, 2);
 		
@@ -323,7 +341,9 @@ public class CrackEnrichmentModeII extends EnrichmentType {
 		double dPHIetaDeps = -1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.cos(lambda * theta) + 
 				lambda * Math.cos((lambda - 2) * theta)) - Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) - 
 						lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
-
+		//double dPHIzetaDeps = 1/(g) * lambda * Math.pow(r, (2 * lambda - 1)) * Math.cos((2 * lambda * theta)) * dr - Math.pow(r, 2 * lambda)/(2*g)*Math.sin((lambda*theta*2))*lambda*2*dtheta;
+		double dPHIzetaDeps = 1/(2*g) * lambda * Math.pow(r, (lambda - 1)) * Math.sin((3 * lambda * theta)) * dr + Math.pow(r,  lambda)/(2*g)*Math.cos((lambda*theta*3))*lambda*3*dtheta;
+		
 		dr = (-(a - x0) * sint + (b - y0) * cost) / r; // derivatives with respect to eta
 		dtheta = ((a - x0) * cost + (b - y0) * sint) / Math.pow(r, 2);
 
@@ -334,7 +354,9 @@ public class CrackEnrichmentModeII extends EnrichmentType {
 		double dPHIetaDeta = -1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.cos(lambda * theta) + 
 				lambda * Math.cos((lambda - 2) * theta)) - Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) - 
 						lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
-
+		//double dPHIzetaDeta = 1/(g) * lambda * Math.pow(r, (2 * lambda - 1)) * Math.cos((2 * lambda * theta)) * dr - Math.pow(r, 2 * lambda)/(2*g)*Math.sin((lambda*theta*2))*lambda*2*dtheta;
+		double dPHIzetaDeta = 1/(2*g) * lambda * Math.pow(r, (lambda - 1)) * Math.sin((3 * lambda * theta)) * dr + Math.pow(r,  lambda)/(2*g)*Math.cos((lambda*theta*3))*lambda*3*dtheta;
+		
 		double phiI = 0;
 		double dPHIdy = 0;
 
@@ -359,7 +381,10 @@ public class CrackEnrichmentModeII extends EnrichmentType {
 		// em Z
 		
 		ArrayList<Double> yDerivedMult3 = new ArrayList<Double>();
-		dPHIdy = 0;
+		dPHIdy = dPHIzetaDeps * sint + dPHIzetaDeta * cost ;
+		//	if (phiIZeta != 0) {
+		//		dPHIdx = dPHIdx / phiIZeta; 
+		//	}
 		yDerivedMult3.add(dPHIdy);
 
 		// all nodal dofs have the same multiplier, then:
