@@ -123,6 +123,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
+import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
@@ -4256,7 +4257,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 					header += "y2" + this.COMMA_DELIMITER;
 					header += "z2" + this.COMMA_DELIMITER;
 					header += "nx" + this.COMMA_DELIMITER;
-					header += "ny" + this.NEW_LINE_SEPARATOR;
+					header += "ny" + this.COMMA_DELIMITER;
+					header += "Supp Nodes" + this.NEW_LINE_SEPARATOR;
 				}
 			}
 
@@ -4593,7 +4595,6 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 							fileWriter.append(constVarLabels);
 							fileWriter.append(this.NEW_LINE_SEPARATOR);
 						}
-
 
 					} //End loop over the integration points
 				} //End loop over the integration cells
