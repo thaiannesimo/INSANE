@@ -132,6 +132,7 @@ import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.loads.LoadCase;
@@ -4606,6 +4607,50 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 		}
 
 	}
+	
+	public void fillCsvLinearSystem() {
+	  
+	  try {
+	  //Creates the background cells list file
+    File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-matrix.csv");
+
+    //Setting the file writer 
+    FileWriter fileWriter = new FileWriter(file, false);
+    
+    IMatrix cuu = this.getSolution().getAssembler().getCuu();
+    
+    for (int row = 0; row < cuu.getNumRow(); row++) {
+      for (int col = 0; col < cuu.getNumCol(); col++) {
+        fileWriter.append(String.valueOf(cuu.getElement(row, col)));
+        fileWriter.append(this.COMMA_DELIMITER);
+      }
+      fileWriter.append(this.NEW_LINE_SEPARATOR);
+    }
+    
+    fileWriter.flush();
+    fileWriter.close();
+    
+    //Creates the background cells list file
+    File file2 = new File(this.csvPath + File.separator + this.csvBaseFileName + "-vector.csv");
+
+    //Setting the file writer 
+    FileWriter fileWriter2 = new FileWriter(file2, false);
+    
+    IVector vec = this.getSolution().getAssembler().getEp();
+    
+    for (int row = 0; row < vec.getSize(); row++) {
+      fileWriter2.append(String.valueOf(vec.getElement(row)));
+      fileWriter2.append(this.NEW_LINE_SEPARATOR);
+    }
+    
+    fileWriter2.flush();
+    fileWriter2.close();
+    
+	  } catch (Exception e) {
+      // TODO: handle exception
+    }
+	  
+	}
 
 	/**
 	 * Fill a csv file with the data for the localization analysis.
@@ -4670,6 +4715,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 		this.fillCsvNodesListFromOutputData();
 		this.fillCsvIntegrationPointsListFromOutputData();
 		this.fillCsvForLocalizationAnalysis();
+		this.fillCsvLinearSystem();
 
 		if (this.getPath().equals("")) {
 			File newdir0 = new File("RESULTS");
