@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctio
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.PimShape;
+import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -81,7 +82,7 @@ public class RpimShapeTest2D {
     this.radialFunction = new MultiquadricRf(2.0, 2.0);
     this.bf = new RadialBasisFunctions2D(radialFunction, supportNodes);
     bf.setnBasisFunctions(3);
-    this.shape = new PimShape();
+    this.shape = new RPimShape();
     shape.setBasisFunction(bf);
   }
 
