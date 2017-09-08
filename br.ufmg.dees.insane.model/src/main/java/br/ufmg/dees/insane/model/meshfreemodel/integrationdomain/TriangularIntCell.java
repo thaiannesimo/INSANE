@@ -26,6 +26,15 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
+import br.ufmg.dees.insane.model.femmodel.shape.T3;
+import br.ufmg.dees.insane.util.geometry.INaturalCoords;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.numericalintegration.AreaGaussPoint;
+import br.ufmg.dees.insane.util.numericalintegration.GaussPoint;
+import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
+
 /**
  * A class representing a triangular integration cell.
  * @author Lapo Gori
@@ -34,33 +43,64 @@ package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
  */
 public class TriangularIntCell extends IntegrationCell {
 
-	/**
-	 * Construct a parametric triangular integration cell.
-	 */
-	public TriangularIntCell() {
-		// TODO Auto-generated constructor stub
-	}
+  /**
+   * Construct a parametric triangular integration cell.
+   */
+  public TriangularIntCell() {
+  }
 
-	@Override
-	public void initShape() {
-		// TODO Auto-generated method stub
+  @Override
+  public void initShape() {
+    int vertices = this.getIncidence().size();
+    
+    switch (vertices) {
+    case 3:
+      this.setShape(new T3());
+      break;
+    default:
+      break;
+    }
+  }
 
-	}
+  @Override
+  public void initDegenerations(int[] integrationOrder) {
+    //A counter for the number of degenerations
+    int counter = 1;
+    //Instance of the class GaussPoint
+    IntegrationPoint ip = new AreaGaussPoint();
+    
+    //Loop over the integration points
+    for (int i = 0; i < integrationOrder[0]; i++) {
+      //A new instance of the class representation to be filled and assigned to the degeneration
+      Representation representation = new Representation();
+      //A new instance for the representation of natural coordinates
+      INaturalCoords nc = new INaturalCoords();
+      //Setting the natural coordinates
+      nc.setCsi1(ip.getCoord(integrationOrder[0] - 1, (3 * i)));
+      nc.setCsi2(ip.getCoord(integrationOrder[0] - 1, (3 * i + 1)));
+      representation.setNaturalcoords(nc);
+      //Setting the cartesian coordinates of the integration point
+      representation.setCartesianCoords(new IPoint3d(this.getCartesianPointCoords(nc.toDouble()).getVector()));
+      //Setting the weight
+      representation.setWeight(ip.getWeight(integrationOrder[0] - 1, i));
+      //Set the analysis model and the constitutive model of the representation 
+      representation.setAnalysisModel(this.getAnalysisModel());
+      representation.setCm(this.getConstitutiveModel());
+      //Assign the representation to a degeneration
+      this.getDegenerations().get(counter - 1).setRepresentation(representation);
+      this.getDegenerations().get(counter - 1).setLabel("IP-" + counter);
+      //Assign this integration cell to this degeneration
+      this.getDegenerations().get(counter - 1).getMeshFreeValues()
+      .put(Degeneration.INTEGRATION_CELL, this);
+      counter++;
+    }
 
-	@Override
-	public void initDegenerations(int[] integrationOrder) {
-		// TODO Auto-generated method stub
+  }
 
-	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell#getCoordIntegrationFactor()
-	 */
-	@Override
-	public double getCoordIntegrationFactor() {
-		// TODO Auto-generated method stub
-		return super.getCoordIntegrationFactor();
-	}
+  @Override
+  public double getCoordIntegrationFactor() {
+    return 0.5;
+  }
 
 
 
