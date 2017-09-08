@@ -81,6 +81,9 @@ public class TriangularCellBased2D extends IntegrationDomainStrategy {
       //Setting the integration cell of this domain
       intCell = new TriangularIntCell();
       
+      //Set the cell label
+      intCell.setLabel("IC-1");
+      
       //Set the cell vertices
       loop = face.getLoopList().get(0);
       ListIterator<HalfEdge> hes = loop.getHalfEdgeList().listIterator();
