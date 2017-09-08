@@ -88,6 +88,8 @@ public abstract class MeshfreeModelGenerator {
     String method = (String) this.dataModel.getDiscreteModelParameters().get(DataModel.MODEL);
     if (method.equals(NsPimMeshfreeModel.class.getSimpleName())) {
       this.discreteModel = new NsPimMeshfreeModel();
+    } else if (method.equals(MeshfreeModel.class.getSimpleName())) { 
+      this.discreteModel = new MeshfreeModel();
     } else {
       throw new Exception("Invalid Meshfree Model");
     }
