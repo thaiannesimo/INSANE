@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
  * A class representing a generic model for a meshfree method.
@@ -549,8 +550,47 @@ public class MeshfreeModel extends Model {
     Node.setNodeLabels(Node.COEFFICIENTS_C, this.getProblemDriver().getCoefficientCLabel());
   }
 
+  /**
+   * Compute the shape functions.
+   */
   public void computeShapeFunctions() {
-    // TODO Auto-generated method stub
+
+    //Loop over the integration points in the smoothing domains
+    ListIterator<IntegrationDomain> integrationDomains = this.getIntegrationDomains().listIterator();
+    Degeneration dg;
+    while (integrationDomains.hasNext()) {
+      IntegrationDomain intDom = integrationDomains.next();
+      ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
+      while (intCells.hasNext()) {
+        ListIterator<Degeneration> dgs = intCells.next().getDegenerations().listIterator();
+        while (dgs.hasNext()) {
+          dg = dgs.next();
+          //Evaluates the shape functions at this integration point
+          IMatrix shapes = this.getShape().getShapeFunctionAndDerivative(dg.getRepresentation().getCartesianCoords(), 
+              ((SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList());
+          //Storing the shape functions values into the integration point
+          dg.addMeshFreeValue(Degeneration.MESHFREE_SHAPE_FUNCTIONS, shapes);
+        }
+      }
+    } //End of loop over the integration points in the smoothing domains
+
+    //Loop over the integration points in the integration domains defining the loadings
+    ListIterator<DiscreteValues> loadings = this.getMeshfreeLoadings().listIterator();
+    while (loadings.hasNext()) {
+      //Loop over the domain values
+      ListIterator<DiscreteDomainValue> values = loadings.next().getDomainValues();
+      while (values.hasNext()) {
+        ListIterator<Degeneration> dgs = values.next().getIntegrationPoints().listIterator();
+        while (dgs.hasNext()) {
+          dg = dgs.next();
+          //Evaluates the shape functions at this integration point
+          IMatrix shapes = this.getShape().getShapeFunctionAndDerivative(dg.getRepresentation().getCartesianCoords(), 
+              ((SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getNodesList());
+          //Storing the shape functions values into the integration point
+          dg.addMeshFreeValue(Degeneration.MESHFREE_SHAPE_FUNCTIONS, shapes);
+        }
+      }
+    }
 
   }
 
