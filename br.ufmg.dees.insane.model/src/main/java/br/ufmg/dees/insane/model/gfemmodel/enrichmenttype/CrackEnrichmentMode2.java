@@ -690,8 +690,4 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     return null;
   }
 
-  @Override
-  public boolean sameMultipliers() {
-    return false;
-  }
 }

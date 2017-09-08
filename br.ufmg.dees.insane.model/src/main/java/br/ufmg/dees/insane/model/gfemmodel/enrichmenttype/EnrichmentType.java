@@ -317,11 +317,6 @@ public abstract class EnrichmentType {
    */
   public abstract void setOriginalShape(Shape originalShape);
   
-  /**
-   * Return true if all the DOF's have the same multiplier
-   * @return
-   */
-  
-  public abstract boolean sameMultipliers ();
+
 
 }

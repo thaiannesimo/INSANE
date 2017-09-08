@@ -379,9 +379,5 @@ public class DiscontinuousEnrichment extends EnrichmentType {
     this.discontinuityType = "DiscontinuityByGFEM";
   }
 
-  @Override
-  public boolean sameMultipliers() {
-    return true;
-  }
 
 }

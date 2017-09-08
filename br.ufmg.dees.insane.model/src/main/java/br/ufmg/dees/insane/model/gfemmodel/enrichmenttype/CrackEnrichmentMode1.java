@@ -1163,9 +1163,4 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
     this.setTheta0(theta);
   }
 
-  @Override
-  public boolean sameMultipliers() {
-    return false;
-  }
-
 }

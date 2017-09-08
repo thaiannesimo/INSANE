@@ -646,10 +646,5 @@ public class NearTipEnrichment extends EnrichmentType {
     return null;
   }
 
-  @Override
-  public boolean sameMultipliers() {
-    // TODO Auto-generated method stub
-    return true;
-  }
 
 }

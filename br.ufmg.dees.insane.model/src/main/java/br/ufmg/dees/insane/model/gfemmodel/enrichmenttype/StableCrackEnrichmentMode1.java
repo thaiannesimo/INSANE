@@ -389,15 +389,6 @@ public class StableCrackEnrichmentMode1 extends EnrichmentType {
         j1.setElement(2, 0, (((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 1)))));
         j1.setElement(2, 1, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 0)))));
         j1.setElement(2, 2, (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 1))) - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
-                                      
-                                                 
-                                      
-                                            
-                                      
-                                                 
-                                      
-                                            
-                                      
 
         j1.transpose();
         j1.setScale((1.0 / (jacobian.determinantLU())));
@@ -1100,9 +1091,4 @@ public class StableCrackEnrichmentMode1 extends EnrichmentType {
     return null;
   }
 
-  @Override
-  public boolean sameMultipliers() {
-    // TODO Auto-generated method stub
-    return false;
-  }
 }

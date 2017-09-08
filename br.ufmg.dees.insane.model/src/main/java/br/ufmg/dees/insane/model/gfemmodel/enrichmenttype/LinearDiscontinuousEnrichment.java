@@ -476,11 +476,4 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
     this.discontinuityLabel = discontinuityLabel;
   }
 
-  @Override
-  public boolean sameMultipliers() {
-    return true;
-  }
-
-
-
 }

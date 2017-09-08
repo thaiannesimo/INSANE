@@ -636,9 +636,5 @@ public class PolynomialEnrichment extends EnrichmentType {
     return null;
   }
 
-  @Override
-  public boolean sameMultipliers() {
-    return true;
-  }
 
 }

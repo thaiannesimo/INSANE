@@ -1071,10 +1071,4 @@ public class StableCrackEnrichmentMode2 extends EnrichmentType {
     return null;
   }
 
-  @Override
-  public boolean sameMultipliers() {
-    // TODO Auto-generated method stub
-    return false;
-  }
-
 }

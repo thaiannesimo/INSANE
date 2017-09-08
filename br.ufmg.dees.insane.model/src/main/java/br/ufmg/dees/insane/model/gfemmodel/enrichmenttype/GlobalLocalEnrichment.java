@@ -743,11 +743,5 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 
   }
 
-  @Override
-  public boolean sameMultipliers() {
-    // TODO Auto-generated method stub
-    return false;
-  }
-
 
 }

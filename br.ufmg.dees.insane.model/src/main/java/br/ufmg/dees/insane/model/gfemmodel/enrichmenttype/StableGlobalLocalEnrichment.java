@@ -1028,9 +1028,4 @@ public class StableGlobalLocalEnrichment extends EnrichmentType {
     return null;
   }
 
-  @Override
-  public boolean sameMultipliers() {
-    // TODO Auto-generated method stub
-    return false;
-  }
 }
