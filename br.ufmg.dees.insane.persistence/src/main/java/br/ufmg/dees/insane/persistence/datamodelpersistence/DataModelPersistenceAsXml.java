@@ -169,8 +169,8 @@ public class DataModelPersistenceAsXml extends Persistence {
       this.dataModel.addDiscreteModelParameters(DataModel.DOMAIN, domain);
       
       //Reading the <PimModelGenerator>
-      if (!(discreteModelParametersElement.getFirstChildWithName(new QName(ns, "PimModelGenerator")) == null)) {
-        text = discreteModelParametersElement.getFirstChildWithName(new QName(ns, "PimModelGenerator")).getText().trim();
+      if (!(discreteModelParametersElement.getFirstChildWithName(new QName(ns, "DiscreteModelGenerator")) == null)) {
+        text = discreteModelParametersElement.getFirstChildWithName(new QName(ns, "DiscreteModelGenerator")).getText().trim();
         this.dataManager = MeshfreeModelGenerator.createInstance(text);
       }
 
