@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametricScn
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.MeshfreeSolidMech;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.SmoothedPlanePim;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.model.xfemmodel.xfemproblemdriver.CohesiveCrackProblemDriver;
@@ -553,6 +554,9 @@ public abstract class ProblemDriver implements Serializable {
     }
     if (s.equals(SmoothedPlanePim.class.getSimpleName())) {
       return new SmoothedPlanePim();
+    }
+    if (s.equals(MeshfreeSolidMech.class.getSimpleName())) {
+      return new MeshfreeSolidMech();
     }
 
     if (s.equals("FlatShell")) {
