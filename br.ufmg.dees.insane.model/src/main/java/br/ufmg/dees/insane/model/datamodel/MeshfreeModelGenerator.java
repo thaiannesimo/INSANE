@@ -295,6 +295,17 @@ public abstract class MeshfreeModelGenerator {
     this.discreteModel = discreteModel;
   }
 
-
+  /**
+   * Instance factory.
+   * @param st label
+   * @return instance
+   */
+  public static MeshfreeModelGenerator createInstance(String st) {
+    if (st.equals(PimModelGenerator.class.getSimpleName())) {
+      return new PimModelGenerator();
+    }
+    return null;
+  }
+  
 
 }

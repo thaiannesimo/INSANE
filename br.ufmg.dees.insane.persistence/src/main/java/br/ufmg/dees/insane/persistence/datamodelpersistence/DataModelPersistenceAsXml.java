@@ -167,13 +167,19 @@ public class DataModelPersistenceAsXml extends Persistence {
       String domain = discreteModelParametersElement.getAttributeValue(new QName(null, "domain")).trim();
       this.dataModel.addDiscreteModelParameters(DataModel.MODEL, modelType);
       this.dataModel.addDiscreteModelParameters(DataModel.DOMAIN, domain);
-
-      //Initialization of the model generator
-      if (modelType.equals(NsPimMeshfreeModel.class.getSimpleName())) {
-        this.dataManager = new PimModelGenerator();
-      } else {
-        throw new Exception("Invalid ProblemGenerator");
+      
+      //Reading the <PimModelGenerator>
+      if (!(discreteModelParametersElement.getFirstChildWithName(new QName(ns, "PimModelGenerator")) == null)) {
+        text = discreteModelParametersElement.getFirstChildWithName(new QName(ns, "PimModelGenerator")).getText().trim();
+        this.dataManager = MeshfreeModelGenerator.createInstance(text);
       }
+
+//      //Initialization of the model generator
+//      if (modelType.equals(NsPimMeshfreeModel.class.getSimpleName())) {
+//        this.dataManager = new PimModelGenerator();
+//      } else {
+//        throw new Exception("Invalid ProblemGenerator");
+//      }
 
       //Setting the data model into the data manager
       this.dataManager.setDataModel(this.dataModel);
