@@ -221,13 +221,6 @@ public class IntegrationDomain {
     //Generation of the degenerations and their representations
     this.initDegenerations();
 
-    //    System.out.println("" + this.label);
-    //    String aux = "";
-    //    for (int i = 0; i < this.integrationCells.size(); i++) {
-    //      aux = aux + this.integrationCells.get(i).getDegenerations().get(0).getMeshFreeValues().get(Degeneration.FACE_ID) + " ";
-    //    }
-    //    System.out.println("" + aux);
-
     /*
      * Loop over the integrations cells of this integrations domain 
      * and over their integrations points, in order to call the method 
