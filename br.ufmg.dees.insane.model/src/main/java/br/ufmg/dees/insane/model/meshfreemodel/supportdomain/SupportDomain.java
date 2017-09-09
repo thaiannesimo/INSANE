@@ -359,7 +359,7 @@ public class SupportDomain implements Serializable {
     
     //Loop over the nodes of this support domain
     ListIterator<MeshfreeNode> nodes = this.nodesList.listIterator();
-    while (nodes.hasPrevious()) {
+    while (nodes.hasNext()) {
       //The current node
       MeshfreeNode node = nodes.next();
       
