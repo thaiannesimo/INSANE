@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
@@ -41,6 +42,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MfreeShape;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 /**
@@ -98,18 +100,6 @@ public class SupportDomain implements Serializable {
    * The shape function of this support domain.
    */
   private MfreeShape shape;
-
-  //  /**
-  //   * The integration cell which this support domain is 
-  //   * associated to.
-  //   */
-  //  private IntegrationCell integrationCell;
-  //  
-  //  /**
-  //   * The domain value which this support domain is associated 
-  //   * to. This is used only when the support domain is associated to 
-  //   */
-  //  private DomainValue domainValue;
 
   /**
    * Returns the label of this support domain.
@@ -247,23 +237,6 @@ public class SupportDomain implements Serializable {
     this.shape = shape;
   }
 
-  //  /**
-  //   * Returns the integration cell which this support domain 
-  //   * is associated to.
-  //   * @return the integration cell to which this support domain is associated to
-  //   */
-  //  public IntegrationCell getIntegrationCell() {
-  //    return integrationCell;
-  //  }
-  //
-  //  /**
-  //   * Set the integration cell which this support domain is associated to.
-  //   * @param intCell the integration cell to set
-  //   */
-  //  public void setIntegrationCell(IntegrationCell intCell) {
-  //    this.integrationCell = intCell;
-  //  }
-
   /**
    * Returns the number of degrees of freedom of this support domain.
    * @return the number of degrees of freedom
@@ -370,6 +343,43 @@ public class SupportDomain implements Serializable {
       position++;
     }
     return (cN);
+  }
+  
+  /**
+   * Returns a vector containing the state variables at the nodes of this 
+   * support domain.
+   * @return a vector of state variables.
+   */
+  public IVector getStateVariables() {
+    //Initialization of the vector of state variables
+    IVector stateVar = new IVector(this.getNumberOfDegreesOfFreedom());
+    
+    //A counter
+    int counter = 0;
+    
+    //Loop over the nodes of this support domain
+    ListIterator<MeshfreeNode> nodes = this.nodesList.listIterator();
+    while (nodes.hasPrevious()) {
+      //The current node
+      MeshfreeNode node = nodes.next();
+      
+      //The number of degrees of freedom of this node
+      int nDof = node.getNumberOfDegreesOfFreedom();
+      
+      //The state variables of this node
+      ListIterator<Double> stateVariables = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().listIterator();
+      while (stateVariables.hasNext()) {
+        //The current state variable
+        double sv = stateVariables.next();
+        //Setting this state variable into the vector of state variables
+        stateVar.setElement(counter, sv);
+        //Updating the counter
+        counter++;
+      }
+      
+    } //End loop over the nodes
+    
+    return stateVar;
   }
 
 }

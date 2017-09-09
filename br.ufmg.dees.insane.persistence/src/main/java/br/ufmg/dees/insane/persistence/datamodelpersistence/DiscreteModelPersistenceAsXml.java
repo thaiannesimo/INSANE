@@ -4550,16 +4550,18 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
             } else {
               //Appending the internal variables
-              IVector defVector = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.IVAR);
-              for (int i = 0; i < defVector.getSize(); i++) {
-                fileWriter.append(String.valueOf(defVector.getElement(i)));
+              IVector intVar = intDom.getPointInternalVariables(dg, intCell);
+//              IVector defVector = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.IVAR);
+              for (int i = 0; i < intVar.getSize(); i++) {
+                fileWriter.append(String.valueOf(intVar.getElement(i)));
                 fileWriter.append(COMMA_DELIMITER);
               }
 
               //Appending the dual internal variables
-              IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
-              for (int i = 0; i < stressVector.getSize(); i++) {
-                fileWriter.append(String.valueOf(stressVector.getElement(i)));
+              IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
+//              IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+              for (int i = 0; i < dualIntVar.getSize(); i++) {
+                fileWriter.append(String.valueOf(dualIntVar.getElement(i)));
                 fileWriter.append(COMMA_DELIMITER);
               }
 

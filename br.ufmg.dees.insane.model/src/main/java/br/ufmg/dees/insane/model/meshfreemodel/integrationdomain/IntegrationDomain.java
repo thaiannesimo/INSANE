@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -317,6 +318,40 @@ public class IntegrationDomain {
     }
   }
 
+  /**
+   * Returns the vector of internal variables at the informed degeneration.
+   * @param dg a degeneration
+   * @param intCell an integration cell
+   * @return the vector of internal variables at the informed degeneration
+   */
+  public IVector getPointInternalVariables(Degeneration dg, IntegrationCell intCell) {
+    
+    //Read the support domain of the informed degeneration
+    SupportDomain sd = (SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+    
+    //The shape functions and derivatives
+    IMatrix shape = (IMatrix) dg.getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
+    
+    //The cartesian coordinates of the nodes of this support domain
+    IMatrix coords = sd.getLocalCartesianNodalCoordsMatrix();
+    
+    //The strain-displacement matrix
+    IMatrix matrixB = sd.getAnalysisModel().getMeshfreeInternalVariablesOperator(shape, coords);
+    matrixB = dg.internalVariableOperatorModifier(matrixB);
+    
+    //The vector of the state variables of this support domain
+    IVector stateVar = sd.getStateVariables();
+    
+    //The transformation matrix
+    IMatrix matrixT = sd.getAnalysisModel().getTransformationMatrix(shape, intCell.getGlobalCartesianVerticesCoordsMatrix());
+    
+    //The vector of internal variables
+    IVector intVar = (matrixB.mul(matrixT.mul(stateVar)));
+    
+    
+    return intVar;
+  }
+  
   /**
    * Returns a map containing the values of this integration domain extrapolated to its nodes. 
    * The nodes associated to this integration domain are the ones contained in the support 
