@@ -317,10 +317,10 @@ public abstract class EquivalentNodalGeneralValue {
     feq.zero();
     int nrowns = 0;
     int ncol = 0;
-    int[] integrationOrder = ((GFemElement) this.element).getIntegrationOrder();
+    int[] integrationOrder = ((ParametricElement) this.element).getIntegrationOrder();
     int iO = integrationOrder[0];
 
-    ArrayList<Integer> boundaryInfo = ((ArrayList<Integer>) ((GFemElement) this.element).getElementValues("BOUNDARY_INFORMATION"));
+    ArrayList<Integer> boundaryInfo = ((ArrayList<Integer>) ((ParametricElement) this.element).getElementValues("BOUNDARY_INFORMATION"));
 
     if (this.element.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
       nrowns = 1;
@@ -444,9 +444,24 @@ public abstract class EquivalentNodalGeneralValue {
           double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i1).toDoubleArray();
 
           double[] rst = new double[2];
-          rst[0] = naturalCoords[0];
-          rst[1] = -1;
-
+          
+          //corrigir isto aqui, perdeu generalidade, so funciona para quadrilateros
+          if(i==0){
+            rst[0] = naturalCoords[0];
+            rst[1] = -1;
+            
+          } else if (i==1){
+            rst[0] = 1;
+            rst[1] = naturalCoords[0];
+            
+          } else if (i==2){
+            rst[0] = naturalCoords[0];
+            rst[1] = 1;
+            
+          } else if (i==3){
+            rst[0] = -1;
+            rst[1] = naturalCoords[0];
+          }
           IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
 
           // A-transforma coordenadas locais do elemento local em
@@ -473,16 +488,21 @@ public abstract class EquivalentNodalGeneralValue {
 
             glCoordFromLocalElem.setElement(2, 0);
 
-
-          // B-pega essas coordenadas globais e transforma em
+            // B-pega essas coordenadas globais e transforma em
           // coordenadas locais do elemento global
           IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));
           GFemElement masterElement = (GFemElement) this.element.getElementValues("GLOBAL_ELEMENT");
           double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
+         
+       // C-Obtenção dos deslocamentos nodais do elemento pai (global) 
+          
           masterElement.setElementValues(masterElement.STEP_GL, 2);
           Shape masterShape = masterElement.getShape();
+          //Enriched shape function
           IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
           IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
+          
+          //Shape funcion (stateVariablesOperator)
           IMatrix shapeFunc = masterElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, masterElement.getLocalCartesianNodalCoordsMatrix());
           
           // pega deslocamentos nodais do elemento mestre
@@ -490,6 +510,7 @@ public abstract class EquivalentNodalGeneralValue {
           // Function displacement on prescribed naturalCoordinate
           IVector displacementOnPoint = shapeFunc.mul(nodalDisplacementOnDoubleVec);
           
+          //D-Obtenção do vetor de valores nodais equivalentes
           IPoint3d p0;
           IPoint3d p1;
           
@@ -513,13 +534,8 @@ public abstract class EquivalentNodalGeneralValue {
       }
       count++;
       }
-      
-      
-
-
-
-    
-    return feq;
+   
+      return feq;
   }
 
 
@@ -3112,7 +3128,7 @@ public abstract class EquivalentNodalGeneralValue {
 	}
 
 	/**
-	 * MODIFICADO APRA GLOBAL LOCAL
+	 * MODIFICADO PARA GLOBAL LOCAL
 	 */
 	/**
 	 * @param naturalCoords natural coords
