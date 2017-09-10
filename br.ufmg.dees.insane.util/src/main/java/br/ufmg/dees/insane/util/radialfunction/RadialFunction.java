@@ -63,7 +63,7 @@ public abstract class RadialFunction {
    * @param center the center of this radial function
    * @return the radius
    */
-  protected double computeRadius(IPoint3d point, IPoint3d center) {
+  public double computeRadius(IPoint3d point, IPoint3d center) {
     
     double x = point.getX();
     double y = point.getY();

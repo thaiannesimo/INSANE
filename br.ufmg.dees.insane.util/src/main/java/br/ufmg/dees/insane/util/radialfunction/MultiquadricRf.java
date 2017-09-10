@@ -82,7 +82,8 @@ public class MultiquadricRf extends RadialFunction {
   @Override
   public double getDerivedRadialFunction(IPoint3d point, IPoint3d center) {
     double radius = this.computeRadius(point, center);
-    return 2.0 * this.getExp() * (Math.pow(radius, 2.0) + Math.pow(this.sharpness, 2.0));
+    return 2.0 * radius * this.getExp() * Math.pow((Math.pow(radius, 2.0) + Math.pow(this.sharpness, 2.0)), this.getExp() - 1.0);
+//    return 2.0 * this.getExp() * (Math.pow(radius, 2.0) + Math.pow(this.sharpness, 2.0));
   }
 
   /**

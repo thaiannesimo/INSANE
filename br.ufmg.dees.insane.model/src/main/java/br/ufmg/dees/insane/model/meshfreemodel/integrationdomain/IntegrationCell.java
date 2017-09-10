@@ -278,7 +278,7 @@ public abstract class IntegrationCell {
   }
 
   /**
-   * Set the integration domain which this integration cell belongs to
+   * Set the integration domain which this integration cell belongs to.
    * @param integrationDomain the integration domain to set
    */
   public void setIntegrationDomain(IntegrationDomain integrationDomain) {
