@@ -115,22 +115,33 @@ public class TriangularInterfaceElement extends Triangular {
     epsilonTilde.setElement(1, 0);
     epsilonTilde.setElement(2, (u.getElement(5) - u.getElement(3)) * (1 / (2 * k)));
 
-<<<<<<< HEAD
-=======
-    //variaveis para o calculo do triangulo
->>>>>>> branch 'InterfaceElementWithHighAspectRatio' of https://git.insane.dees.ufmg.br/insane/insane.git
     double a = n1.getPoint().distance(n2.getPoint());
     double b2 = Math.sqrt(Math.pow(a, 2) - Math.pow(h, 2));
+    double alfa = b2 / k;
     
     IVector epsilonHat = new IVector(3);
     epsilonHat.setElement(0, 0);
-    epsilonHat.setElement(1, (u.getElement(1) - (((u.getElement(5)) * b2 - (u.getElement(3)) * (1 - b2)))) * (1 / h));
+    epsilonHat.setElement(1, (u.getElement(1) - ((u.getElement(5) * alfa) + (u.getElement(3) * (1 - alfa)))) * (1 / h));
     epsilonHat.setElement(2,
-        (u.getElement(0) - (((u.getElement(4)) * b2 - (u.getElement(2)) * (1 - b2)))) * (1 / (2 * h)));
+        (u.getElement(0) - ((u.getElement(4) * alfa) + (u.getElement(2) * (1 - alfa)))) * (1 / (2 * h)));
 
-    IVector epsilon = epsilonTilde.add2(epsilonHat);
+    IVector epsilonLocal = epsilonTilde.add2(epsilonHat);
+    
+    IMatrix aux = new IMatrix(3, 3);
+    
+    aux.setElement(0, 0, Math.pow(cosTeta, 2));
+    aux.setElement(0, 1, Math.pow(senTeta, 2));
+    aux.setElement(0, 2, 2 * senTeta * cosTeta);
+    aux.setElement(1, 0, Math.pow(senTeta, 2));
+    aux.setElement(1, 1, Math.pow(cosTeta, 2));
+    aux.setElement(1, 2, -2 * senTeta * cosTeta);
+    aux.setElement(2, 0, -senTeta * cosTeta);
+    aux.setElement(2, 1, senTeta * cosTeta);
+    aux.setElement(2, 2, (Math.pow(cosTeta, 2) - Math.pow(senTeta, 2)));
+    
+    IVector epsilonGlobal = aux.mul(epsilonLocal);
 
-    return epsilon;
+    return epsilonGlobal;
   }
 
   // Retorna o vetor de deslocamentos na ordem dos nós passados de parâmetro.
