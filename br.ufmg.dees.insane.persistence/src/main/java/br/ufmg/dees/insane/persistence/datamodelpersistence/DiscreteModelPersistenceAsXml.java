@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.persistence.datamodelpersistence;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
@@ -4054,6 +4055,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
     //Fill the integration domains list
     this.fillCsvIntegrationDomainsListFromInputData();
+    
+    //Fill the geometric boundary
+    this.fillCsvBoundary();
 
     final long endTimeTot = System.currentTimeMillis();
     System.out.println("OPERATION SUCCEEDED");
@@ -4353,6 +4357,75 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
   }
 
+  /**
+   * Fill the csv file containing the boundary of the model.
+   */
+  public void fillCsvBoundary() {
+    
+    try {
+      
+      //Creates the boundary file
+      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-boundary.csv");
+
+      //Setting the file writer 
+      FileWriter fileWriter = new FileWriter(file, false);
+      
+      //Setting the header
+      String header = "";
+      header += "x1" + this.COMMA_DELIMITER;
+      header += "y1" + this.COMMA_DELIMITER;
+      header += "z1" + this.COMMA_DELIMITER;
+      header += "x2" + this.COMMA_DELIMITER;
+      header += "y2" + this.COMMA_DELIMITER;
+      header += "z2" + this.NEW_LINE_SEPARATOR;
+      
+      //Appending the header
+      fileWriter.append(header);
+      
+      //Auxiliary variables
+      Edge edge;
+      IPoint3d p1;
+      IPoint3d p2;
+      
+      //Loop over the edges
+      ListIterator<Edge> edges = this.getDiscreteModel().getDomainTopology().getEdgesList().listIterator();
+      while (edges.hasNext()) {
+        //The current edge
+        edge = edges.next();
+        
+        //Checking if the edge is on the boundary
+        if (edge.isOuter()) {
+          //Reading the vertices of the edge
+          p1 = edge.getVStart().getCoords();
+          p2 = edge.getVEnd().getCoords();
+          
+          //Appending the points coordinates
+          fileWriter.append(String.valueOf(p1.getX()));
+          fileWriter.append(this.COMMA_DELIMITER);
+          fileWriter.append(String.valueOf(p1.getY()));
+          fileWriter.append(this.COMMA_DELIMITER);
+          fileWriter.append(String.valueOf(p1.getZ()));
+          fileWriter.append(this.COMMA_DELIMITER);
+          
+          fileWriter.append(String.valueOf(p2.getX()));
+          fileWriter.append(this.COMMA_DELIMITER);
+          fileWriter.append(String.valueOf(p2.getY()));
+          fileWriter.append(this.COMMA_DELIMITER);
+          fileWriter.append(String.valueOf(p2.getZ()));
+          fileWriter.append(this.NEW_LINE_SEPARATOR);
+          
+        }
+      } //End loop on the edges
+      
+      fileWriter.flush();
+      fileWriter.close();
+      
+    } catch (Exception e) {
+      // TODO: handle exception
+    }
+    
+  }
+  
   /**
    * Fill the csv file with the nodes output data.
    */
