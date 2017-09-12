@@ -4368,6 +4368,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
       //Setting the header of the file
       String header = "";
+      header += "step" + this.COMMA_DELIMITER;
       header += "node" + this.COMMA_DELIMITER;
       header += "x" + this.COMMA_DELIMITER;
       header += "y" + this.COMMA_DELIMITER;
@@ -4386,12 +4387,24 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
       //Auxiliary variables
       Node node;
+      String step = "0";
+      
+      //Setting the step
+      if (this.getSolution() instanceof SteadyState) {
+        step = "0";
+      } else if (this.getSolution() instanceof StaticEquilibriumPath) {
+        step = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel());
+      }
 
       //Loop over the nodes
       ListIterator<Node> nodesList = this.discreteModel.getNodesList().listIterator();
       while (nodesList.hasNext()) {
         //This node
         node = nodesList.next();
+        
+        //Appending the step
+        fileWriter.append(step);
+        fileWriter.append(this.COMMA_DELIMITER);
 
         //The node name
         fileWriter.append(node.getLabel());
