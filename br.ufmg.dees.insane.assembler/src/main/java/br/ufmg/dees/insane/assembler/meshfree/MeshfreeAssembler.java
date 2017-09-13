@@ -453,7 +453,7 @@ public class MeshfreeAssembler implements Assembler, Serializable {
 
   @Override
   public IMatrix getCuu() throws Exception {
-
+    
     //Inizialization of the stiffness matrix
     IMatrix kr = new IMatrix(sizeOfXu, sizeOfXu);
 
@@ -548,7 +548,8 @@ public class MeshfreeAssembler implements Assembler, Serializable {
       node = (MeshfreeNode) nodes.next();
       for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
         if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
-          node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(i, xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+          node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(i, 
+              xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
         }
       }
     }
@@ -583,7 +584,8 @@ public class MeshfreeAssembler implements Assembler, Serializable {
       MeshfreeNode node = (MeshfreeNode) nodes.next();
       if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE) && node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-          double value = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i) + node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i);
+          double value = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i) 
+              + node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i);
           ((DoublePointValues) node.getNodeValues(Node.STATE_VARIABLE)).setPointValueAsDouble(i, value);
         }
       }
@@ -876,7 +878,6 @@ public class MeshfreeAssembler implements Assembler, Serializable {
 
     while (valuesList.hasNext()) {
       valuesSet = valuesList.next();
-
       //Loop over the lists of domain values contained in the Values object
       ListIterator<DiscreteDomainValue> domainValues = valuesSet.getDomainValues();
       DiscreteDomainValue domainValue;
@@ -891,9 +892,7 @@ public class MeshfreeAssembler implements Assembler, Serializable {
         int ipCounter = 0; //A counter for the integration points
 
         while (integrationPoints.hasNext()) {
-
           sd = (SupportDomain) integrationPoints.next().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
-
           //The vector of equivalent nodal forces associated to this support domain
           IVector sdEqNodalForces = sd.getE(domainValue, ipCounter);
           //The equations of the nodes of this support domain
@@ -909,9 +908,6 @@ public class MeshfreeAssembler implements Assembler, Serializable {
           ipCounter++;
           
         } //End loop over integration points of a domain value
-
-//        ipCounter++;
-
       } //End loop over the domain values of a set of values
     } //End loop over the sets of values of this load combination
 
@@ -927,94 +923,559 @@ public class MeshfreeAssembler implements Assembler, Serializable {
     return null;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#getIncrementalC()
-   */
   @Override
   public IMatrix getIncrementalC() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+    IMatrix k = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
+    int row = 0;
+    int col = 0;
+    IMatrix cuu = this.getIncrementalCuu();
+    for (int i = 0; i < cuu.getNumRow(); i++) {
+      col = 0;
+      for (int j = 0; j < cuu.getNumCol(); j++) {
+        k.setElement(row, col, cuu.getElement(i, j));
+        col++;
+      }
+      row++;
+    }
+    IMatrix cup = this.getIncrementalCup();
+    row = 0;
+    for (int i = 0; i < cup.getNumRow(); i++) {
+      col = cuu.getNumCol();
+      for (int j = 0; j < cup.getNumCol(); j++) {
+        k.setElement(row, col, cup.getElement(i, j));
+        col++;
+      }
+      row++;
+    }
+    IMatrix cpu = this.getIncrementalCpu();
+    row = cuu.getNumRow();
+    for (int i = 0; i < cpu.getNumRow(); i++) {
+      col = 0;
+      for (int j = 0; j < cpu.getNumCol(); j++) {
+        k.setElement(row, col, cpu.getElement(i, j));
+        col++;
+      }
+      row++;
+    }
+    IMatrix cpp = this.getIncrementalCpp();
+    row = cuu.getNumRow();
+    for (int i = 0; i < cpp.getNumRow(); i++) {
+      col = cuu.getNumCol();
+      for (int j = 0; j < cpp.getNumCol(); j++) {
+        k.setElement(row, col, cpp.getElement(i, j));
+        col++;
+      }
+      row++;
+    }
+    return (k);
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#getIncrementalCpu()
-   */
   @Override
   public IMatrix getIncrementalCpu() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+
+    //Inizialization of the stiffness matrix
+    IMatrix kr = new IMatrix(sizeOfXp, sizeOfXu);
+
+    /*
+     * Getting the contribution to the stiffness matrix of the support domains
+     */
+    //The list of quadrature domains.
+    ListIterator<IntegrationDomain> integrationDomains = this.model
+        .getIntegrationDomains().listIterator();
+    IntegrationDomain intDom;
+
+    //Loop over the quadrature domains
+    while (integrationDomains.hasNext()) {
+      intDom = integrationDomains.next();
+
+      //The list of integration cells
+      ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
+      IntegrationCell intCell;
+      while (intCells.hasNext()) {
+        intCell = intCells.next();
+
+        //The list of integration points/support domains
+        ListIterator<Degeneration> degenerations = intCell.getDegenerations().listIterator();
+        SupportDomain sd;
+        while (degenerations.hasNext()) {
+          sd = (SupportDomain) degenerations.next().getMeshFreeValues()
+              .get(Degeneration.SUPPORT_DOMAIN);
+
+          //The equations of the nodes of this support domain
+          int[] redEquations = this.getSupportDomainEquations(sd);
+          //The stiffness matrix of this support domain
+          IMatrix suppDomStiffness = sd.getIncrementalC();
+          //Adding the support domain stiffness matrix to the model stiffness matrix
+          for (int i = 0; i < sd.getNumberOfDegreesOfFreedom(); i++) {
+            int coeffA = redEquations[i];
+            for (int j = 0; j < sd.getNumberOfDegreesOfFreedom(); j++) {
+              int coeffB = redEquations[j];
+              if (coeffA < 0 && coeffB > 0) {
+                kr.setElement((-coeffA) - 1, coeffB - 1, kr.getElement((-coeffA) - 1, coeffB - 1) 
+                    + suppDomStiffness.getElement(i, j));
+              }
+            }
+          }
+        } //End degenerations loop
+      } //End integration cells loop
+    } //End quadrature domains loop
+
+    return kr;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#getIncrementalCup()
-   */
   @Override
   public IMatrix getIncrementalCup() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+
+    //Inizialization of the stiffness matrix
+    IMatrix kr = new IMatrix(sizeOfXu, sizeOfXp);
+
+    /*
+     * Getting the contribution to the stiffness matrix of the support domains
+     */
+    //The list of quadrature domains.
+    ListIterator<IntegrationDomain> integrationDomains = this.model
+        .getIntegrationDomains().listIterator();
+    IntegrationDomain intDom;
+
+    //Loop over the quadrature domains
+    while (integrationDomains.hasNext()) {
+      intDom = integrationDomains.next();
+
+      //The list of integration cells
+      ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
+      IntegrationCell intCell;
+      while (intCells.hasNext()) {
+        intCell = intCells.next();
+
+        //The list of integration points/support domains
+        ListIterator<Degeneration> degenerations = intCell.getDegenerations().listIterator();
+        SupportDomain sd;
+        while (degenerations.hasNext()) {
+          sd = (SupportDomain) degenerations.next().getMeshFreeValues()
+              .get(Degeneration.SUPPORT_DOMAIN);
+
+          //The equations of the nodes of this support domain
+          int[] redEquations = this.getSupportDomainEquations(sd);
+          //The stiffness matrix of this support domain
+          IMatrix suppDomStiffness = sd.getIncrementalC();
+          //Adding the support domain stiffness matrix to the model stiffness matrix
+          for (int i = 0; i < sd.getNumberOfDegreesOfFreedom(); i++) {
+            int coeffA = redEquations[i];
+            for (int j = 0; j < sd.getNumberOfDegreesOfFreedom(); j++) {
+              int coeffB = redEquations[j];
+              if (coeffA > 0 && coeffB < 0) {
+                kr.setElement(coeffA - 1, (-coeffB) - 1, kr.getElement(coeffA - 1, (-coeffB) - 1) 
+                    + suppDomStiffness.getElement(i, j));
+              }
+            }
+          }
+        } //End degenerations loop
+      } //End integration cells loop
+    } //End quadrature domains loop
+
+    return kr;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#getIncrementalCpp()
-   */
   @Override
   public IMatrix getIncrementalCpp() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+
+    //Inizialization of the stiffness matrix
+    IMatrix kr = new IMatrix(sizeOfXp, sizeOfXp);
+
+    /*
+     * Getting the contribution to the stiffness matrix of the support domains
+     */
+    //The list of quadrature domains.
+    ListIterator<IntegrationDomain> integrationDomains = this.model
+        .getIntegrationDomains().listIterator();
+    IntegrationDomain intDom;
+
+    //Loop over the quadrature domains
+    while (integrationDomains.hasNext()) {
+      intDom = integrationDomains.next();
+
+      //The list of integration cells
+      ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
+      IntegrationCell intCell;
+      while (intCells.hasNext()) {
+        intCell = intCells.next();
+
+        //The list of integration points/support domains
+        ListIterator<Degeneration> degenerations = intCell.getDegenerations().listIterator();
+        SupportDomain sd;
+        while (degenerations.hasNext()) {
+          sd = (SupportDomain) degenerations.next().getMeshFreeValues()
+              .get(Degeneration.SUPPORT_DOMAIN);
+
+          //The equations of the nodes of this support domain
+          int[] redEquations = this.getSupportDomainEquations(sd);
+          //The stiffness matrix of this support domain
+          IMatrix suppDomStiffness = sd.getIncrementalC();
+          //Adding the support domain stiffness matrix to the model stiffness matrix
+          for (int i = 0; i < sd.getNumberOfDegreesOfFreedom(); i++) {
+            int coeffA = redEquations[i];
+            for (int j = 0; j < sd.getNumberOfDegreesOfFreedom(); j++) {
+              int coeffB = redEquations[j];
+              if (coeffA < 0 && coeffB < 0) {
+                kr.setElement((-coeffA) - 1, (-coeffB) - 1, kr.getElement((-coeffA) - 1, (-coeffB) - 1) 
+                    + suppDomStiffness.getElement(i, j));
+              }
+            }
+          }
+        } //End degenerations loop
+      } //End integration cells loop
+    } //End quadrature domains loop
+
+    return kr;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#getIncrementalCuu()
-   */
   @Override
   public IMatrix getIncrementalCuu() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+
+    //Inizialization of the stiffness matrix
+    IMatrix kr = new IMatrix(sizeOfXu, sizeOfXu);
+
+    /*
+     * Getting the contribution to the stiffness matrix of the support domains
+     */
+    //The list of quadrature domains.
+    ListIterator<IntegrationDomain> integrationDomains = this.model
+        .getIntegrationDomains().listIterator();
+    IntegrationDomain intDom;
+
+    //Loop over the quadrature domains
+    while (integrationDomains.hasNext()) {
+      intDom = integrationDomains.next();
+
+      //The list of integration cells
+      ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
+      IntegrationCell intCell;
+      while (intCells.hasNext()) {
+        intCell = intCells.next();
+
+        //The list of integration points/support domains
+        ListIterator<Degeneration> degenerations = intCell.getDegenerations().listIterator();
+        SupportDomain sd;
+        while (degenerations.hasNext()) {
+          sd = (SupportDomain) degenerations.next().getMeshFreeValues()
+              .get(Degeneration.SUPPORT_DOMAIN);
+
+          //The equations of the nodes of this support domain
+          int[] redEquations = this.getSupportDomainEquations(sd);
+          //The stiffness matrix of this support domain
+          IMatrix suppDomStiffness = sd.getIncrementalC();
+          //Adding the support domain stiffness matrix to the model stiffness matrix
+          for (int i = 0; i < sd.getNumberOfDegreesOfFreedom(); i++) {
+            int coeffA = redEquations[i];
+            for (int j = 0; j < sd.getNumberOfDegreesOfFreedom(); j++) {
+              int coeffB = redEquations[j];
+              if (coeffA > 0 && coeffB > 0) {
+                kr.setElement(coeffA - 1, coeffB - 1, kr.getElement(coeffA - 1, coeffB - 1) 
+                    + suppDomStiffness.getElement(i, j));
+              }
+            }
+          }
+        } //End degenerations loop
+      } //End integration cells loop
+    } //End quadrature domains loop
+
+    /*
+     * Getting the contribution to the stiffness matrix of the nodal stiffness
+     */
+    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+    Node node;
+    while (nodes.hasNext()) {
+      node = nodes.next();
+      if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+          int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+          if (pos > 0) {
+            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) 
+                + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+          }
+        }
+      }
+    }
+
+    return kr;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#getTotalC()
-   */
   @Override
   public IMatrix getTotalC() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+    IMatrix k = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
+    int row = 0;
+    int col = 0;
+    IMatrix cuu = this.getTotalCuu();
+    for (int i = 0; i < cuu.getNumRow(); i++) {
+      col = 0;
+      for (int j = 0; j < cuu.getNumCol(); j++) {
+        k.setElement(row, col, cuu.getElement(i, j));
+        col++;
+      }
+      row++;
+    }
+    IMatrix cup = this.getTotalCup();
+    row = 0;
+    for (int i = 0; i < cup.getNumRow(); i++) {
+      col = cuu.getNumCol();
+      for (int j = 0; j < cup.getNumCol(); j++) {
+        k.setElement(row, col, cup.getElement(i, j));
+        col++;
+      }
+      row++;
+    }
+    IMatrix cpu = this.getTotalCpu();
+    row = cuu.getNumRow();
+    for (int i = 0; i < cpu.getNumRow(); i++) {
+      col = 0;
+      for (int j = 0; j < cpu.getNumCol(); j++) {
+        k.setElement(row, col, cpu.getElement(i, j));
+        col++;
+      }
+      row++;
+    }
+    IMatrix cpp = this.getTotalCpp();
+    row = cuu.getNumRow();
+    for (int i = 0; i < cpp.getNumRow(); i++) {
+      col = cuu.getNumCol();
+      for (int j = 0; j < cpp.getNumCol(); j++) {
+        k.setElement(row, col, cpp.getElement(i, j));
+        col++;
+      }
+      row++;
+    }
+    return (k);
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#getTotalCpu()
-   */
   @Override
   public IMatrix getTotalCpu() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+
+    //Inizialization of the stiffness matrix
+    IMatrix kr = new IMatrix(sizeOfXp, sizeOfXu);
+
+    /*
+     * Getting the contribution to the stiffness matrix of the support domains
+     */
+    //The list of quadrature domains.
+    ListIterator<IntegrationDomain> integrationDomains = this.model
+        .getIntegrationDomains().listIterator();
+    IntegrationDomain intDom;
+
+    //Loop over the quadrature domains
+    while (integrationDomains.hasNext()) {
+      intDom = integrationDomains.next();
+
+      //The list of integration cells
+      ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
+      IntegrationCell intCell;
+      while (intCells.hasNext()) {
+        intCell = intCells.next();
+
+        //The list of integration points/support domains
+        ListIterator<Degeneration> degenerations = intCell.getDegenerations().listIterator();
+        SupportDomain sd;
+        while (degenerations.hasNext()) {
+          sd = (SupportDomain) degenerations.next().getMeshFreeValues()
+              .get(Degeneration.SUPPORT_DOMAIN);
+
+          //The equations of the nodes of this support domain
+          int[] redEquations = this.getSupportDomainEquations(sd);
+          //The stiffness matrix of this support domain
+          IMatrix suppDomStiffness = sd.getTotalC();
+          //Adding the support domain stiffness matrix to the model stiffness matrix
+          for (int i = 0; i < sd.getNumberOfDegreesOfFreedom(); i++) {
+            int coeffA = redEquations[i];
+            for (int j = 0; j < sd.getNumberOfDegreesOfFreedom(); j++) {
+              int coeffB = redEquations[j];
+              if (coeffA < 0 && coeffB > 0) {
+                kr.setElement((-coeffA) - 1, coeffB - 1, kr.getElement((-coeffA) - 1, coeffB - 1) 
+                    + suppDomStiffness.getElement(i, j));
+              }
+            }
+          }
+        } //End degenerations loop
+      } //End integration cells loop
+    } //End quadrature domains loop
+
+    return kr;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#getTotalCup()
-   */
   @Override
   public IMatrix getTotalCup() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+
+    //Inizialization of the stiffness matrix
+    IMatrix kr = new IMatrix(sizeOfXu, sizeOfXp);
+
+    /*
+     * Getting the contribution to the stiffness matrix of the support domains
+     */
+    //The list of quadrature domains.
+    ListIterator<IntegrationDomain> integrationDomains = this.model
+        .getIntegrationDomains().listIterator();
+    IntegrationDomain intDom;
+
+    //Loop over the quadrature domains
+    while (integrationDomains.hasNext()) {
+      intDom = integrationDomains.next();
+
+      //The list of integration cells
+      ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
+      IntegrationCell intCell;
+      while (intCells.hasNext()) {
+        intCell = intCells.next();
+
+        //The list of integration points/support domains
+        ListIterator<Degeneration> degenerations = intCell.getDegenerations().listIterator();
+        SupportDomain sd;
+        while (degenerations.hasNext()) {
+          sd = (SupportDomain) degenerations.next().getMeshFreeValues()
+              .get(Degeneration.SUPPORT_DOMAIN);
+
+          //The equations of the nodes of this support domain
+          int[] redEquations = this.getSupportDomainEquations(sd);
+          //The stiffness matrix of this support domain
+          IMatrix suppDomStiffness = sd.getTotalC();
+          //Adding the support domain stiffness matrix to the model stiffness matrix
+          for (int i = 0; i < sd.getNumberOfDegreesOfFreedom(); i++) {
+            int coeffA = redEquations[i];
+            for (int j = 0; j < sd.getNumberOfDegreesOfFreedom(); j++) {
+              int coeffB = redEquations[j];
+              if (coeffA > 0 && coeffB < 0) {
+                kr.setElement(coeffA - 1, (-coeffB) - 1, kr.getElement(coeffA - 1, (-coeffB) - 1) 
+                    + suppDomStiffness.getElement(i, j));
+              }
+            }
+          }
+        } //End degenerations loop
+      } //End integration cells loop
+    } //End quadrature domains loop
+
+    return kr;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#getTotalCpp()
-   */
   @Override
   public IMatrix getTotalCpp() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+
+    //Inizialization of the stiffness matrix
+    IMatrix kr = new IMatrix(sizeOfXp, sizeOfXp);
+
+    /*
+     * Getting the contribution to the stiffness matrix of the support domains
+     */
+    //The list of quadrature domains.
+    ListIterator<IntegrationDomain> integrationDomains = this.model
+        .getIntegrationDomains().listIterator();
+    IntegrationDomain intDom;
+
+    //Loop over the quadrature domains
+    while (integrationDomains.hasNext()) {
+      intDom = integrationDomains.next();
+
+      //The list of integration cells
+      ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
+      IntegrationCell intCell;
+      while (intCells.hasNext()) {
+        intCell = intCells.next();
+
+        //The list of integration points/support domains
+        ListIterator<Degeneration> degenerations = intCell.getDegenerations().listIterator();
+        SupportDomain sd;
+        while (degenerations.hasNext()) {
+          sd = (SupportDomain) degenerations.next().getMeshFreeValues()
+              .get(Degeneration.SUPPORT_DOMAIN);
+
+          //The equations of the nodes of this support domain
+          int[] redEquations = this.getSupportDomainEquations(sd);
+          //The stiffness matrix of this support domain
+          IMatrix suppDomStiffness = sd.getTotalC();
+          //Adding the support domain stiffness matrix to the model stiffness matrix
+          for (int i = 0; i < sd.getNumberOfDegreesOfFreedom(); i++) {
+            int coeffA = redEquations[i];
+            for (int j = 0; j < sd.getNumberOfDegreesOfFreedom(); j++) {
+              int coeffB = redEquations[j];
+              if (coeffA < 0 && coeffB < 0) {
+                kr.setElement((-coeffA) - 1, (-coeffB) - 1, kr.getElement((-coeffA) - 1, (-coeffB) - 1) 
+                    + suppDomStiffness.getElement(i, j));
+              }
+            }
+          }
+        } //End degenerations loop
+      } //End integration cells loop
+    } //End quadrature domains loop
+
+    return kr;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#getTotalCuu()
-   */
+  
   @Override
   public IMatrix getTotalCuu() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+
+    //Inizialization of the stiffness matrix
+    IMatrix kr = new IMatrix(sizeOfXu, sizeOfXu);
+
+    /*
+     * Getting the contribution to the stiffness matrix of the support domains
+     */
+    //The list of quadrature domains.
+    ListIterator<IntegrationDomain> integrationDomains = this.model
+        .getIntegrationDomains().listIterator();
+    IntegrationDomain intDom;
+
+    //Loop over the quadrature domains
+    while (integrationDomains.hasNext()) {
+      intDom = integrationDomains.next();
+
+      //The list of integration cells
+      ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
+      IntegrationCell intCell;
+      while (intCells.hasNext()) {
+        intCell = intCells.next();
+
+        //The list of integration points/support domains
+        ListIterator<Degeneration> degenerations = intCell.getDegenerations().listIterator();
+        SupportDomain sd;
+        while (degenerations.hasNext()) {
+          sd = (SupportDomain) degenerations.next().getMeshFreeValues()
+              .get(Degeneration.SUPPORT_DOMAIN);
+
+          //The equations of the nodes of this support domain
+          int[] redEquations = this.getSupportDomainEquations(sd);
+          //The stiffness matrix of this support domain
+          IMatrix suppDomStiffness = sd.getTotalC();
+          //Adding the support domain stiffness matrix to the model stiffness matrix
+          for (int i = 0; i < sd.getNumberOfDegreesOfFreedom(); i++) {
+            int coeffA = redEquations[i];
+            for (int j = 0; j < sd.getNumberOfDegreesOfFreedom(); j++) {
+              int coeffB = redEquations[j];
+              if (coeffA > 0 && coeffB > 0) {
+                kr.setElement(coeffA - 1, coeffB - 1, kr.getElement(coeffA - 1, coeffB - 1) 
+                    + suppDomStiffness.getElement(i, j));
+              }
+            }
+          }
+        } //End degenerations loop
+      } //End integration cells loop
+    } //End quadrature domains loop
+
+    /*
+     * Getting the contribution to the stiffness matrix of the nodal stiffness
+     */
+    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+    Node node;
+    while (nodes.hasNext()) {
+      node = nodes.next();
+      if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+          int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+          if (pos > 0) {
+            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) 
+                + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+          }
+        }
+      }
+    }
+
+    return kr;
   }
 
   /* (non-Javadoc)
