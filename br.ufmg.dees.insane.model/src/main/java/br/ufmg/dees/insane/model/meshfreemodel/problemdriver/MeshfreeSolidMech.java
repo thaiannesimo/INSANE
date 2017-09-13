@@ -177,7 +177,7 @@ public class MeshfreeSolidMech extends SolidMech {
     IVector f = new IVector(sd.getNumberOfDegreesOfFreedom());
     
     //Filling the vector f with the product between the transpose of the matrix B and the stress vector
-    f.mul(matrixB, sd.getDegenerationDualInternalVariables(intCell));
+    f.mul(matrixB, sd.getDegenerationDualInternalVariables());
     
     /*
      * The integration factor, depending on the geometrical properties of the degeneration 

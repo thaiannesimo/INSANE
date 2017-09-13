@@ -258,6 +258,38 @@ public class SupportDomain implements Serializable {
     return this.getProblemDriver().getC(this, (IntegrationCell) this.getDegeneration()
         .getMeshFreeValues().get(Degeneration.INTEGRATION_CELL));
   }
+  
+  /**
+   * Returns the secant stiffness matrix of this support domain in the 
+   * global coordinates system.
+   * @return the secant stiffness matrix of this support domain in the global coordinates system
+   * @throws Exception an exception can be thrown
+   */
+  public IMatrix getTotalC() throws Exception {
+    return this.getProblemDriver().getTotalC(this, (IntegrationCell) this.getDegeneration()
+        .getMeshFreeValues().get(Degeneration.INTEGRATION_CELL));
+  }
+  
+  /**
+   * Returns the tangent stiffness matrix of this support domain in the 
+   * global coordinates system.
+   * @return the tangent stiffness matrix of this support domain in the global coordinates system
+   * @throws Exception an exception can be thrown
+   */
+  public IMatrix getIncrementalC() throws Exception {
+    return this.getProblemDriver().getIncrementalC(this, (IntegrationCell) this.getDegeneration()
+        .getMeshFreeValues().get(Degeneration.INTEGRATION_CELL));
+  }
+  
+  /**
+   * Returns the vector of internal force of this support domain.
+   * @return vector of internal forces
+   * @throws Exception
+   */
+  public IVector getF() throws Exception {
+    IVector f = this.getProblemDriver().getF(this, (IntegrationCell) this.degeneration.getMeshFreeValues().get(Degeneration.INTEGRATION_CELL));
+    return f;
+  }
 
   /**
    * Returns the vector of equivalent nodal forces of this 
@@ -388,8 +420,8 @@ public class SupportDomain implements Serializable {
    * @return a vector of dual internal variables
    * @throws Exception exception
    */
-  public IVector getDegenerationDualInternalVariables(IntegrationCell intCell) throws Exception {
-    return this.degeneration.mountDualInternalVariableVector(this.getPointInternalVariables(intCell));
+  public IVector getDegenerationDualInternalVariables() throws Exception {
+    return this.degeneration.mountDualInternalVariableVector(this.getPointInternalVariables());
   }
   
   /**
@@ -397,13 +429,16 @@ public class SupportDomain implements Serializable {
    * degeneration associated to this support domain.
    * @return a vector of internal variables
    */
-  public IVector getPointInternalVariables(IntegrationCell intCell) {
+  public IVector getPointInternalVariables() {
     
     //The shape functions matrix
     IMatrix shape = (IMatrix) this.getDegeneration().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
     
     //The matrix of nodal coordinates
     IMatrix coords = this.getLocalCartesianNodalCoordsMatrix();
+    
+    //The integration cell
+    IntegrationCell intCell = (IntegrationCell) this.degeneration.getMeshFreeValues().get(Degeneration.INTEGRATION_CELL);
     
     //The transformation matrix
     IMatrix matrixT = this.getAnalysisModel().getTransformationMatrix(shape, intCell.getGlobalCartesianVerticesCoordsMatrix());
