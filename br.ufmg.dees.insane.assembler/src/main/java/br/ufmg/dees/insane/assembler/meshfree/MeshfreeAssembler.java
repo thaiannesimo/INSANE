@@ -914,13 +914,47 @@ public class MeshfreeAssembler implements Assembler, Serializable {
     return refv;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.Assembler#getFp()
-   */
   @Override
   public IVector getFp() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+    
+    //Initialization of the vector of residual forces
+    IVector efv = new IVector(this.getSizeOfXu());
+    
+    //Auxiliary variables
+    IntegrationDomain intDom;
+    IntegrationCell intCell;
+    SupportDomain sd;
+    
+    //Loop over the integration domains
+    ListIterator<IntegrationDomain> intDoms = this.model.getIntegrationDomains().listIterator();
+    while (intDoms.hasNext()) {
+      //The current integration domain
+      intDom = intDoms.next();
+      //Loop over the integration cells composing the current integration domain
+      ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
+      while (intCells.hasNext()) {
+        //The current integration cell
+        intCell = intCells.next();
+        //Loop over the integration points/Support domains of the current integration cell
+        ListIterator<Degeneration> dgs = intCell.getDegenerations().listIterator();
+        while (dgs.hasNext()) {
+          //The current support domain
+          sd = (SupportDomain) dgs.next().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+          //The vector of residual force of this support domain
+          IVector efvSupportDomain = sd.getF();
+          //The equations of the nodes of this support domain
+          int[] redEquations = this.getSupportDomainEquations(sd);
+          //Mapping the components to the global vector
+          for (int i = 0; i < sd.getNumberOfDegreesOfFreedom(); i++) {
+            int a = redEquations[i];
+            if (a > 0) {
+              efv.setElement(a - 1, efv.getElement(a - 1) + efvSupportDomain.getElement(i));
+            }
+          } //End mapping
+        } //End loop over the support domains
+      } //End loop over the integration cells
+    } //End loop over the integration domains
+    return efv;
   }
 
   @Override
