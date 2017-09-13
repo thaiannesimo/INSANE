@@ -238,7 +238,6 @@ import br.ufmg.dees.insane.model.femmodel.shape.Q8QP1;
 import br.ufmg.dees.insane.model.femmodel.shape.Q8QP2;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.T6QP;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.ComputeInteractionIntegral;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityBySGfem;
@@ -1006,7 +1005,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     IterativeStrategy[] isVector;
     ArrayList<IterativeStrategy> isList;
     ToleranceControl toleranceControl;
-    ComputeInteractionIntegral interacInteg;
 
     try {
       OMElement root = readXmlFile(fileName);

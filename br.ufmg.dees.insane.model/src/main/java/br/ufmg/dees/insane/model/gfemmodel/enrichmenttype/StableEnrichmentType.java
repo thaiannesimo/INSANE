@@ -41,6 +41,9 @@ public class StableEnrichmentType extends EnrichmentType {
     ArrayList<Double> originalMultipliersAuxY = new ArrayList<Double>();
     ArrayList<Double> originalMultipliersAuxZ = new ArrayList<Double>();
 
+    if (problemDimension == 1) {
+      originalMultipliersAuxX = originalMultipliers.get(0);
+    }
     if (problemDimension == 2) {
       originalMultipliersAuxX = originalMultipliers.get(0);
       originalMultipliersAuxY = originalMultipliers.get(1);
@@ -83,6 +86,9 @@ public class StableEnrichmentType extends EnrichmentType {
       ArrayList<Double> multipliersNewAuxY = new ArrayList<Double>();
       ArrayList<Double> multipliersNewAuxZ = new ArrayList<Double>();
 
+      if (problemDimension == 1) {
+        multipliersNewAuxX = multipliersNew.get(0);
+      }
       if (problemDimension == 2) {
         multipliersNewAuxX = multipliersNew.get(0);
         multipliersNewAuxY = multipliersNew.get(1);
@@ -93,6 +99,12 @@ public class StableEnrichmentType extends EnrichmentType {
         multipliersNewAuxZ = multipliersNew.get(2);
       }
 
+      if (problemDimension == 1) {
+        for (int i = 0; i < originalMultipliersAuxX.size(); i++) {
+          double newValue = originalShapeFunction.getElement(contNode) * multipliersNewAuxX.get(i);
+          shapeIX.set(i, newValue + shapeIX.get(i));
+        }
+      }
       if (problemDimension == 2) {
         for (int i = 0; i < originalMultipliersAuxX.size(); i++) {
           double newValue = originalShapeFunction.getElement(contNode) * multipliersNewAuxX.get(i);
@@ -128,6 +140,12 @@ public class StableEnrichmentType extends EnrichmentType {
 
     // Calculating the modified enrichment for SGFEM
 
+    if (problemDimension == 1) {
+      for (int i = 0; i < originalMultipliersAuxX.size(); i++) {
+        stableMultiplyFuncX.add(originalMultipliersAuxX.get(i) - shapeIX.get(i));
+      }
+      multipliers.add(stableMultiplyFuncX);
+    }
     if (problemDimension == 2) {
       for (int i = 0; i < originalMultipliersAuxX.size(); i++) {
         stableMultiplyFuncX.add(originalMultipliersAuxX.get(i) - shapeIX.get(i));
@@ -173,7 +191,10 @@ public class StableEnrichmentType extends EnrichmentType {
     ArrayList<Double> originalXDerived1 = new ArrayList<Double>();
     ArrayList<Double> originalXDerived2 = new ArrayList<Double>();
     ArrayList<Double> originalXDerived3 = new ArrayList<Double>();
-
+    
+    if (problemDimension == 1) {
+      originalXDerived1 = originalXDerived.get(0);
+    }
     if (problemDimension == 2) {
       originalXDerived1 = originalXDerived.get(0);
       originalXDerived2 = originalXDerived.get(1);
@@ -276,6 +297,9 @@ public class StableEnrichmentType extends EnrichmentType {
       ArrayList<Double> multipliersNewAuxY = new ArrayList<Double>();
       ArrayList<Double> multipliersNewAuxZ = new ArrayList<Double>();
 
+      if (problemDimension == 1) {
+        multipliersNewAuxX = multipliersNew.get(0);
+      }
       if (problemDimension == 2) {
         multipliersNewAuxX = multipliersNew.get(0);
         multipliersNewAuxY = multipliersNew.get(1);
@@ -286,7 +310,12 @@ public class StableEnrichmentType extends EnrichmentType {
         multipliersNewAuxZ = multipliersNew.get(2);
       }
       // Interpolant gradient
-
+      if (problemDimension == 1) {
+        for (int i = 0; i < originalXDerived1.size(); i++) {
+          double newValue = puGlobalDerivedShapeFunction.getElement(0, contNode) * multipliersNewAuxX.get(i);
+          xDerivedShape1.set(i, newValue + xDerivedShape1.get(i));
+        }
+      }
       if (problemDimension == 2) {
         for (int i = 0; i < originalXDerived1.size(); i++) {
           double newValue = puGlobalDerivedShapeFunction.getElement(0, contNode) * multipliersNewAuxX.get(i);
@@ -321,7 +350,13 @@ public class StableEnrichmentType extends EnrichmentType {
     ArrayList<Double> stableMultiplyFuncZ = new ArrayList<Double>();
 
     // Calculating the gradient of modified enrichment for SGFEM
-
+    
+    if (problemDimension == 1) {
+      for (int i = 0; i < originalXDerived1.size(); i++) {
+        stableMultiplyFuncX.add(originalXDerived1.get(i) - xDerivedShape1.get(i));
+      }
+      xDerivedMult.add(stableMultiplyFuncX);
+    }
     if (problemDimension == 2) {
       for (int i = 0; i < originalXDerived1.size(); i++) {
         stableMultiplyFuncX.add(originalXDerived1.get(i) - xDerivedShape1.get(i));
@@ -389,9 +424,7 @@ public class StableEnrichmentType extends EnrichmentType {
 
     // inverse of jacobian
     if (jacobianNumRows == jacobianNumCol) {
-      if (problemDimension == 1) {
-        j1.setElement(0, 0, (1 / jacobian.getElement(0, 0)));
-      } else if (problemDimension == 2) {
+       if (problemDimension == 2) {
         j1.setElement(0, 0, jacobian.getElement(1, 1));
         j1.setElement(0, 1, -1.0 * jacobian.getElement(1, 0));
         j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
@@ -579,16 +612,7 @@ public class StableEnrichmentType extends EnrichmentType {
 
     // inverse of jacobian
     if (jacobianNumRows == jacobianNumCol) {
-      if (problemDimension == 1) {
-        j1.setElement(0, 0, (1 / jacobian.getElement(0, 0)));
-      } else if (problemDimension == 2) {
-        j1.setElement(0, 0, jacobian.getElement(1, 1));
-        j1.setElement(0, 1, -1.0 * jacobian.getElement(1, 0));
-        j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
-        j1.setElement(1, 1, jacobian.getElement(0, 0));
-        j1.transpose();
-        j1.setScale(1.0 / jacobian.determinantLU());
-      } else if (problemDimension == 3) {
+      if (problemDimension == 3) {
         j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2)))
             - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
         j1.setElement(0, 1, (-1) * (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 2)))
