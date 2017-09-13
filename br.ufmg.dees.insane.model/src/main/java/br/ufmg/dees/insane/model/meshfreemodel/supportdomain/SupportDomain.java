@@ -382,4 +382,43 @@ public class SupportDomain implements Serializable {
     return stateVar;
   }
 
+  /**
+   * Returns a vector containing the dual internal variables evaluated at the 
+   * degeneration associated to this support domain.
+   * @return a vector of dual internal variables
+   * @throws Exception exception
+   */
+  public IVector getDegenerationDualInternalVariables(IntegrationCell intCell) throws Exception {
+    return this.degeneration.mountDualInternalVariableVector(this.getPointInternalVariables(intCell));
+  }
+  
+  /**
+   * Returns a vector contained the internal variables evaluated at the 
+   * degeneration associated to this support domain.
+   * @return a vector of internal variables
+   */
+  public IVector getPointInternalVariables(IntegrationCell intCell) {
+    
+    //The shape functions matrix
+    IMatrix shape = (IMatrix) this.getDegeneration().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
+    
+    //The matrix of nodal coordinates
+    IMatrix coords = this.getLocalCartesianNodalCoordsMatrix();
+    
+    //The transformation matrix
+    IMatrix matrixT = this.getAnalysisModel().getTransformationMatrix(shape, intCell.getGlobalCartesianVerticesCoordsMatrix());
+    
+    //Mounting the internal variables operator
+    IMatrix matrixB = this.getAnalysisModel().getMeshfreeInternalVariablesOperator(shape, coords);
+    matrixB = this.getDegeneration().internalVariableOperatorModifier(matrixB);
+    
+    //The nodal displacements vector 
+    IVector displacements = this.getStateVariables();
+    
+    IVector res = (matrixB.mul(matrixT.mul(displacements)));
+    
+    return res;
+    
+  }
+
 }

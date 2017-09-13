@@ -175,9 +175,11 @@ public abstract class ProblemDriver implements Serializable {
    * Mounts the problem equation vector F.
    * 
    * @param sd the support domain for which the vector will be mounted
+   * @param intCell the integration cell which the support domain refers to
    * @return the vector with the F values
+   * @throws Exception 
    */
-  public IVector getF(SupportDomain sd) {
+  public IVector getF(SupportDomain sd, IntegrationCell intCell) throws Exception {
     throw new UnsupportedOperationException("Operation not supported");
   }
 

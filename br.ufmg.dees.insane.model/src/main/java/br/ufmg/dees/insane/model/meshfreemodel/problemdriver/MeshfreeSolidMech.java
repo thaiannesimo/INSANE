@@ -153,13 +153,59 @@ public class MeshfreeSolidMech extends SolidMech {
     return eqNodalValue.getEquivalentNodalValues();
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver#getF(br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain)
-   */
   @Override
-  public IVector getF(SupportDomain sd) {
-    // TODO Auto-generated method stub
-    return super.getF(sd);
+  public IVector getF(SupportDomain sd, IntegrationCell intCell) throws Exception {
+    //Initialization of the vector 
+    IVector internalForces = new IVector(sd.getNumberOfDegreesOfFreedom());
+    
+    //The shape functions matrix
+    IMatrix shape = (IMatrix) sd.getDegeneration().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
+    
+    //The matrix of nodal coordinates
+    IMatrix coords = sd.getLocalCartesianNodalCoordsMatrix();
+    
+    //The transformation matrix
+    IMatrix matrixT = sd.getAnalysisModel().getTransformationMatrix(shape, intCell.getGlobalCartesianVerticesCoordsMatrix());
+    
+    //Mounting the internal variables operator
+    IMatrix matrixB = sd.getAnalysisModel().getMeshfreeInternalVariablesOperator(shape, coords);
+    matrixB = sd.getDegeneration().internalVariableOperatorModifier(matrixB);
+    matrixB.mul(matrixT);
+    matrixB.transpose();
+    
+    //An auxiliary vector
+    IVector f = new IVector(sd.getNumberOfDegreesOfFreedom());
+    
+    //Filling the vector f with the product between the transpose of the matrix B and the stress vector
+    f.mul(matrixB, sd.getDegenerationDualInternalVariables(intCell));
+    
+    /*
+     * The integration factor, depending on the geometrical properties of the degeneration 
+     * and on the analysis model (e.g., the thickness of a plane model).
+     */
+    //TODO Only the axisymmetric models use the nodes/vertices coordinates
+    double intFactor = sd.getAnalysisModel().getMeshfreeIntegrationFactor(shape, 
+        coords, sd.getDegeneration().getGeometricProperties());
+    //    double intFactor = sd.getAnalysisModel().getIntegrationFactor(sd.getDegeneration()
+    //        .getGeometricProperties());
+
+    //The integration weight of the degeneration associated to the support domain
+    double weight = sd.getDegeneration().getRepresentation().getWeight();
+
+    //The Jacobian of transformation of the integration cell
+    double jac = intCell.getJacobianTransformation(sd.getDegeneration());
+    /*
+     * The integration factor associated to the kind of integration cell. 
+     * Is different from one only for triangular (1/2) and tetrahedral (1/6)
+     * cells (i.e., the ones that use area or volume coordinates)?
+     */
+    double coeff = intCell.getCoordIntegrationFactor();
+    
+    f.scale(intFactor * weight * jac * coeff);
+    
+    internalForces.add(f);
+    
+    return internalForces;
   }
 
   /* (non-Javadoc)
