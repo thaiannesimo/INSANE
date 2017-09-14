@@ -60,7 +60,7 @@ import java.util.ArrayList;
  **/
 public abstract class BemPerfuratedStrip2 extends BemModelInstance {
 
-  private static double a = 1000.0;
+  private static double a = 1.0;
 
   private static double dE = 70000.0;
   private static double dNu = 0.2;
@@ -68,6 +68,8 @@ public abstract class BemPerfuratedStrip2 extends BemModelInstance {
   private static Double halfbase = 10.0 * a;
   private static Double halfheight = 18.0 * a;
   private static Double radius = 5.0 * a;
+  
+  private static double[] matVonParams0 = new double[] { 243.0, +0.032 * dE };
 
   private static int numberElementsSemiCircle = 3;
   private static int numberElementsBase = 1;
@@ -105,15 +107,7 @@ public abstract class BemPerfuratedStrip2 extends BemModelInstance {
     }
 
     if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
-      model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.ELASTICITY, dE);
-      model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.POISSON, dNu);
-      model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.YIELDING, 243.0);
-      model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, 0.032 * dE);
-
-      HardeningLawLinear vlinear = new HardeningLawLinear();
-      vlinear.setInelaticModulus(0.032 * dE);
-      ((ElastoPlasticMaterial) model.getMaterialsList().get(0)).setInelasticLaw(vlinear);
-
+      MaterialSelector.setLinearVonMises(model, 0, dE, dNu, matVonParams0);
       return true;
     }
 

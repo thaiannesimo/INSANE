@@ -268,16 +268,10 @@ public class Cell2DGeneration extends CellGenerationCriteria {
       ArrayList<BemNode> nodesForNewCell1 = new ArrayList<BemNode>();
       initNodesForNewInternalElementList(be1 , nodesForNewCell1);
       
-      //Setting boundary element's nodes on cell.
-      for (int i = 0; i < be1.getIncidence().size(); i++) {
-        BemNode provisoryNode = (BemNode) be1.getIncidence().get(i).getNode();
-        int position = be1.coincidesWithWhichIncidence(provisoryNode);
-        nodesForNewCell1.set(getExistingNodePosition(position, be1), provisoryNode);
-      }
-      
       for (int i = 0; i < be1.getIncidence().size(); i++) {
         BemNode n = (BemNode) be1.getIncidence().get(i).getNode();
         int position = be1.coincidesWithWhichIncidence(n);
+        nodesForNewCell1.set(getExistingNodePosition(position, be1), n);
         
         ArrayList<BemElement> provisoryCells = model.getNodeInternalElements(n);
         
@@ -338,16 +332,10 @@ public class Cell2DGeneration extends CellGenerationCriteria {
         ArrayList<BemNode> nodesForNewCell = new ArrayList<BemNode>();
         initNodesForNewInternalElementList(be , nodesForNewCell);
         
-        //Setting boundary element's nodes on cell.
-        for (int i = 0; i < be.getIncidence().size(); i++) {
-          BemNode provisoryNode = (BemNode) be.getIncidence().get(i).getNode();
-          int position = be.coincidesWithWhichIncidence(provisoryNode);
-          nodesForNewCell.set(getExistingNodePosition(position, be), provisoryNode);
-        }
-        
         for (int i = 0; i < be.getIncidence().size(); i++) {
           BemNode n = (BemNode) be.getIncidence().get(i).getNode();
           int position = be.coincidesWithWhichIncidence(n);
+          nodesForNewCell.set(getExistingNodePosition(position, be), n);
           
           ArrayList<BemElement> provisoryCells = model.getNodeInternalElements(n);
           
@@ -406,16 +394,10 @@ public class Cell2DGeneration extends CellGenerationCriteria {
         ArrayList<BemNode> nodesForNewCell = new ArrayList<BemNode>();
         initNodesForNewInternalElementList(be , nodesForNewCell);
         
-        //Setting boundary element's nodes on cell.
-        for (int i = 0; i < be.getIncidence().size(); i++) {
-          BemNode provisoryNode = (BemNode) be.getIncidence().get(i).getNode();
-          int position = be.coincidesWithWhichIncidence(provisoryNode);
-          nodesForNewCell.set(getExistingNodePosition(position, be), provisoryNode);
-        }
-        
         for (int i = 0; i < be.getIncidence().size(); i++) {
           BemNode n = (BemNode) be.getIncidence().get(i).getNode();
           int position = be.coincidesWithWhichIncidence(n);
+          nodesForNewCell.set(getExistingNodePosition(position, be), n);
           
           ArrayList<BemElement> provisoryCells = model.getNodeInternalElements(n);
           
@@ -477,17 +459,11 @@ public class Cell2DGeneration extends CellGenerationCriteria {
       ArrayList<BemNode> nodesForNewCell = new ArrayList<BemNode>();
       initNodesForNewInternalElementList(be1 , nodesForNewCell);
       
-      //Setting boundary element's nodes on cell.
-      for (int i = 0; i < be1.getIncidence().size(); i++) {
-        BemNode provisoryNode = (BemNode) be1.getIncidence().get(i).getNode();
-        int position = be1.coincidesWithWhichIncidence(provisoryNode);
-        nodesForNewCell.set(getExistingNodePosition(position, be1), provisoryNode);
-      }
-      
       //Creating and setting new nodes and existing nodes.
       for (int i = 0; i < be1.getIncidence().size(); i++) {
         BemNode n = (BemNode) be1.getIncidence().get(i).getNode();
-        int position = be1.coincidesWithWhichIncidence(n);        
+        int position = be1.coincidesWithWhichIncidence(n);   
+        nodesForNewCell.set(getExistingNodePosition(position, be1), n);
           
         ArrayList<BemElement> provisoryInternalElements = model.getNodeInternalElements(n);
         
