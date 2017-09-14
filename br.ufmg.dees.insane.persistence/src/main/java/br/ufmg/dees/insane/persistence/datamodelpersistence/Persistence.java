@@ -38,6 +38,7 @@ import java.util.LinkedList;
 import java.util.ListIterator;
 import java.util.Observable;
 import java.util.Observer;
+import java.util.Set;
 import java.util.StringTokenizer;
 
 import javax.xml.namespace.QName;
@@ -61,6 +62,8 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.CreateHole;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ClosestPointProjection;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ReturnMappingAlgorithm;
 import br.ufmg.dees.insane.materialmedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukart;
@@ -151,9 +154,56 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureGh
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureLaw;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureTorcionalLaw;
+import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.ComputeInteractionIntegral;
+import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.CrackData;
+import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressMethod;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.solution.AccelerationSuperposition;
+import br.ufmg.dees.insane.solution.BemSteadyState;
+import br.ufmg.dees.insane.solution.CentralDifference;
+import br.ufmg.dees.insane.solution.DisplacementSuperposition;
+import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
+import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
+import br.ufmg.dees.insane.solution.EquilibriumPath;
+import br.ufmg.dees.insane.solution.GlobalLocal;
+import br.ufmg.dees.insane.solution.InfluenceLine;
+import br.ufmg.dees.insane.solution.ModalSolution;
+import br.ufmg.dees.insane.solution.ModalVibration;
+import br.ufmg.dees.insane.solution.ModeSuperposition;
+import br.ufmg.dees.insane.solution.NewmarkBeta;
+import br.ufmg.dees.insane.solution.NonLinearNewmarkBeta;
+import br.ufmg.dees.insane.solution.NonLinearWilsonTheta;
 import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
+import br.ufmg.dees.insane.solution.WilsonTheta;
+import br.ufmg.dees.insane.solution.iterativestrategy.CilindricalArcLengthControl;
+import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
+import br.ufmg.dees.insane.solution.iterativestrategy.GeneralizedDisplacementControl;
+import br.ufmg.dees.insane.solution.iterativestrategy.InitialOrthogonalArcLengthControl;
+import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
+import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
+import br.ufmg.dees.insane.solution.iterativestrategy.MfreeDisplacementControl;
+import br.ufmg.dees.insane.solution.iterativestrategy.MfreeGeneralizedDisplacementControl;
+import br.ufmg.dees.insane.solution.iterativestrategy.OrthogonalResidueControl;
+import br.ufmg.dees.insane.solution.iterativestrategy.UpdateOrthogonalArcLengthControl;
+import br.ufmg.dees.insane.solution.iterativestrategy.WorkControl;
+import br.ufmg.dees.insane.solution.solveradapter.BemSolverAdapter;
+import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
+import br.ufmg.dees.insane.solution.solveradapter.GfemSolverAdapter;
+import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
+import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
+import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonMls;
+import br.ufmg.dees.insane.solution.step.Step;
+import br.ufmg.dees.insane.solution.step.ToleranceControl;
+import br.ufmg.dees.insane.util.eigenvaluesolver.InverseIteration;
+import br.ufmg.dees.insane.util.eigenvaluesolver.SubspaceIteration;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -163,6 +213,7 @@ import br.ufmg.dees.insane.util.geometry.L4Curve;
 import br.ufmg.dees.insane.util.geometry.LinearCurve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 import br.ufmg.dees.insane.util.io.IConsole;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
@@ -228,6 +279,8 @@ public class Persistence extends Observable implements Observer {
    * A solution.
    */
   private Solution solution;
+  
+  private ReturnMappingAlgorithm returnMappingAlgorithm;
 
   /**
    * The geometric model.
@@ -404,19 +457,523 @@ public class Persistence extends Observable implements Observer {
    */
   public void fillSolutionFromFile(OMElement omElement, String ns) throws Exception {
 
-    //Read the <Solution>
-    OMElement solutionElement = omElement.getFirstChildWithName(new QName(ns, Persistence.SOLUTION));
+    Step step;
+    IterativeStrategy is;
+    IterativeStrategy[] isVector;
+    ArrayList<IterativeStrategy> isList;
+    ToleranceControl toleranceControl;
+    ComputeInteractionIntegral interacInteg;
 
-    //The solution
-    Solution solution;
+    try {
 
-    //Initialize the solution
-    if ((solutionElement.getAttributeValue(new QName(null, "class"))).trim().equals(Persistence.STEADY_STATE)) {
-      solution = new SteadyState();
-    } else {
-      throw new Exception("Invalid Solution Class");
+      // ***TAGS FOR SOLUTION DATA INPUT***
+      // Read "<Solution ...>"
+      OMElement solElement = omElement.getFirstChildWithName(new QName(ns, "Solution"));
+      if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("SteadyState")) {
+        solution = new SteadyState();
+      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("InfluenceLine")) {
+        solution = new InfluenceLine();
+      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("StaticEquilibriumPath")) {
+        solution = new StaticEquilibriumPath();
+      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("ModalVibration")) {
+        solution = new ModalVibration();
+      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("NewmarkBeta")) {
+        solution = new NewmarkBeta();
+      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("AccelerationSuperposition")) {
+        solution = new AccelerationSuperposition();
+      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("DisplacementSuperposition")) {
+        solution = new DisplacementSuperposition();
+      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("CentralDifference")) {
+        solution = new CentralDifference();
+      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("WilsonTheta")) {
+        solution = new WilsonTheta();
+      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLinearNewmarkBeta")) {
+        solution = new NonLinearNewmarkBeta();
+      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLinearWilsonTheta")) {
+        solution = new NonLinearWilsonTheta();
+      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocal")) {
+        solution = new GlobalLocal();
+        ((GlobalLocal) solution).setGlobalPath(fileName);
+      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals(BemSteadyState.class.getSimpleName())) {
+        solution = new BemSteadyState();
+      } else {
+        throw new Exception("Invalid Solution Class");
+      }
+
+      String text;
+
+      // Read "<NumMaxSteps ...>"
+      OMElement xmlElement = solElement.getFirstChildWithName(new QName(ns, "NumMaxSteps"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((EquilibriumPath) solution).setNumMaxSteps(Integer.parseInt(text));
+      }
+
+      // Read "<SolverType ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "SolverType"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        solution.setSolverType(Integer.parseInt(text));
+      }
+
+      // Information for Global-Local analysis
+      // Read "<GlobalSolverType ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalSolverType"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        solution.setGlobalSolverType(Integer.parseInt(text));
+      }
+
+      // Read "<LocalSolverType ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "LocalSolverType"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        solution.setLocalSolverType(Integer.parseInt(text));
+      }
+
+      // Read "<GlobalLocalSolverType ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalLocalSolverType"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        solution.setGlobalLocalSolverType(Integer.parseInt(text));
+      }
+
+      // Read "<GlobalLocalIterations ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalLocalIterations"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        solution.setGlobalLocalIterations(Integer.parseInt(text));
+      }
+
+      // Read "<GlobalEnrichedNodes ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalEnrichedNodes"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        StringTokenizer stk = new StringTokenizer(text, " ");
+        ArrayList<String> gen = new ArrayList<String>();
+        int cont = stk.countTokens();
+        for (int i = 0; i < cont; i++) {
+          gen.add(stk.nextToken());
+        }
+        ((GlobalLocal) solution).setGlobalEnrichedNodes(gen);
+      }
+
+      // Read "<LocalEnricher ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "LocalEnricherList"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        StringTokenizer stk = new StringTokenizer(text, " ");
+        ArrayList<String> gen = new ArrayList<String>();
+        int cont = stk.countTokens();
+        for (int i = 0; i < cont; i++) {
+          gen.add(stk.nextToken());
+        }
+        ((GlobalLocal) solution).setLocalEnricher(gen);
+      }
+
+      // Read "<LocalPath ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "LocalPath"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        StringTokenizer stk = new StringTokenizer(text, " ");
+        ArrayList<String> gen = new ArrayList<String>();
+        int cont = stk.countTokens();
+        for (int i = 0; i < cont; i++) {
+          gen.add(stk.nextToken());
+        }
+        ((GlobalLocal) solution).setLocalPath(gen);
+      }
+      //
+
+      // Read "<Step ...>"
+      OMElement stepElement = solElement.getFirstChildWithName(new QName(ns, "Step"));
+      if (!(stepElement == null)) {
+        step = null;
+        if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphson")) {
+          step = new StandardNewtonRaphson();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphson_BEM")) {
+          step = new StandardNewtonRaphsonBem();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("ModifiedNewtonRaphson")) {
+          step = new ModifiedNewtonRaphson();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("OrthogonalResidueStandardNewtonRaphson")) {
+          step = new OrthogonalResidueStandardNewtonRaphson();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfreeStandardNewtonRaphson")) {
+          step = new MfreeStandardNewtonRaphson();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonMls")) {
+          step = new StandardNewtonRaphsonMls();
+        } else {
+          throw new Exception("Invalid Step Class");
+        }
+
+        // setting the solver adapter
+        step.setSolverAdapter(new FemSolverAdapter()); //TODO
+
+        // Read "<NumMaxIterations ...>"
+        xmlElement = stepElement.getFirstChildWithName(new QName(ns, "NumMaxIterations"));
+        if (!(xmlElement == null)) {
+          text = xmlElement.getText().trim();
+          step.setNumMaxIterations(Integer.parseInt(text));
+        }
+
+        // Read "<Tolerance ...>"
+        xmlElement = stepElement.getFirstChildWithName(new QName(ns, "Tolerance"));
+        if (!(xmlElement == null)) {
+          text = xmlElement.getText().trim();
+          step.setTolerance(Double.parseDouble(text));
+        }
+
+        // Read "<ConvergenceType ...>"
+        xmlElement = stepElement.getFirstChildWithName(new QName(ns, "ConvergenceType"));
+        if (!(xmlElement == null)) {
+          text = xmlElement.getText().trim();
+          step.setConvType(Byte.parseByte(text));
+        }
+
+        // Read "<EquilibriumType ...>"
+        xmlElement = stepElement.getFirstChildWithName(new QName(ns, "EquilibriumType"));
+        if (!(xmlElement == null)) {
+          text = xmlElement.getText().trim();
+          try {
+            step.setEquilibriumType(Byte.parseByte(text));
+          } catch (NumberFormatException e) {
+            text = text.toLowerCase();
+            if (text.equals("tangent")) {
+              step.setEquilibriumType((byte) 1);
+            } else if (text.equals("secant")) {
+              step.setEquilibriumType((byte) 2);
+            } else if (text.equals("initial")) {
+              step.setEquilibriumType((byte) 3);
+            } else {
+              throw new Exception("Invalid Direction Control");
+            }
+          }
+        }
+
+        // Read "<DisplacementMax ...>"
+        xmlElement = stepElement.getFirstChildWithName(new QName(ns, "DisplacementMax"));
+        if (!(xmlElement == null)) {
+          text = xmlElement.getText().trim();
+          ((OrthogonalResidueStandardNewtonRaphson) step).setDXmax(Double.parseDouble(text));
+        }
+
+        // Read "<LoadFactorMultiplier ...>"
+        xmlElement = stepElement.getFirstChildWithName(new QName(ns, "LoadFactorMultiplier"));
+        if (!(xmlElement == null)) {
+          text = xmlElement.getText().trim();
+          step.setLoadFactorMultiplier(Double.parseDouble(text));
+        } else {
+          step.setLoadFactorMultiplier(1.0);
+        }
+
+        ((StaticEquilibriumPath) solution).setStep(step);
+      } // end of reading step
+
+      // Read "<ToleranceControl ...>"
+      OMElement toleranceControlElement = solElement.getFirstChildWithName(new QName(ns, "ToleranceControl"));
+      if (!(toleranceControlElement == null)) {
+        toleranceControl = new ToleranceControl();
+        toleranceControl.setCurrentTolerance(((StaticEquilibriumPath) solution).getStep().getTolerance());
+        toleranceControl.setControled(true);
+
+        // Read "<IncrementalFactor ...>"
+        xmlElement = toleranceControlElement.getFirstChildWithName(new QName(ns, "IncrementalFactor"));
+        if (!(xmlElement == null)) {
+          text = xmlElement.getText().trim();
+          toleranceControl.setIncFactor(Double.parseDouble(text));
+        }
+
+        // Read "<IterationControl ...>"
+        xmlElement = toleranceControlElement.getFirstChildWithName(new QName(ns, "IterationControl"));
+        if (!(xmlElement == null)) {
+          text = xmlElement.getText().trim();
+          toleranceControl.setIterationControl(Integer.parseInt(text));
+        }
+
+        // Read "<ToleranceLimit ...>"
+        xmlElement = toleranceControlElement.getFirstChildWithName(new QName(ns, "ToleranceLimit"));
+        if (!(xmlElement == null)) {
+          text = xmlElement.getText().trim();
+          toleranceControl.setToleranceLimit(Double.parseDouble(text));
+        }
+
+        ((StaticEquilibriumPath) solution).getStep().setToleranceControl(toleranceControl);
+      } // end of reading step
+
+      // Read "<IterativeStrategyList ...>"
+      OMElement iterStragListElement = solElement.getFirstChildWithName(new QName(ns, "IterativeStrategyList"));
+      if (!(iterStragListElement == null)) {
+        isList = new ArrayList<IterativeStrategy>();
+        // read each IterativeStrategy
+        Iterator<OMElement> iterStragListIter = iterStragListElement.getChildElements();
+        while (iterStragListIter.hasNext()) {
+          OMElement isNode = iterStragListIter.next();
+
+          if (!(isNode == null) && (isNode.getLocalName().trim().equals("IterativeStrategy"))) {
+            is = null;
+            String isClass = (isNode.getAttributeValue(new QName(null, "class"))).trim();
+            if (isClass.equals("CilindricalArcLengthControl")) {
+              is = new CilindricalArcLengthControl();
+            } else if (isClass.equals("InitialOrthogonalArcLengthControl")) {
+              is = new InitialOrthogonalArcLengthControl();
+            } else if (isClass.equals("UpdateOrthogonalArcLengthControl")) {
+              is = new UpdateOrthogonalArcLengthControl();
+            } else if (isClass.equals("DisplacementControl")) {
+              is = new DisplacementControl();
+            } else if (isClass.equals("MfreeDisplacementControl")) {
+              is = new MfreeDisplacementControl();
+            } else if (isClass.equals("GeneralizedDisplacementControl")) {
+              is = new GeneralizedDisplacementControl();
+            } else if (isClass.equals("MfreeGeneralizedDisplacementControl")) {
+              is = new MfreeGeneralizedDisplacementControl();
+            } else if (isClass.equals("LoadControl")) {
+              is = new LoadControl();
+            } else if (isClass.equals("OrthogonalResidueControl")) {
+              is = new OrthogonalResidueControl();
+            } else if (isClass.equals("WorkControl")) {
+              is = new WorkControl();
+            } else {
+              throw new Exception("Invalid IterativeStrategy Class");
+            }
+
+            // Read "<LoadFactor ...>"
+            xmlElement = isNode.getFirstChildWithName(new QName(ns, "LoadFactor"));
+            if (!(xmlElement == null)) {
+              //TODO
+            }
+
+            // Read "<NodeControl ...>"
+            xmlElement = isNode.getFirstChildWithName(new QName(ns, "NodeControl"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              ((DisplacementControl) is).setNodeControl(text);
+            }
+
+            // Read "<DirectionControl ...>"
+            xmlElement = isNode.getFirstChildWithName(new QName(ns, "DirectionControl"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              try {
+                ((DisplacementControl) is).setDirectionControl(Integer.parseInt(text));
+              } catch (NumberFormatException e) {
+                text = text.toLowerCase();
+                if (text.equals("x")) {
+                  ((DisplacementControl) is).setDirectionControl(DisplacementControl.DIRECTION_X);
+                } else if (text.equals("y")) {
+                  ((DisplacementControl) is).setDirectionControl(DisplacementControl.DIRECTION_Y);
+                } else if (text.equals("z")) {
+                  ((DisplacementControl) is).setDirectionControl(DisplacementControl.DIRECTION_Z);
+                } else {
+                  throw new Exception("Invalid Direction Control");
+                }
+              }
+            }
+            String isLoadFactor = (isNode.getAttributeValue(new QName(null, "LoadFactor"))).trim();
+            is.setLoadFactor(Double.parseDouble(isLoadFactor));
+            isList.add(is);
+          } // end of if
+        } // end of while (iterStragListIter.hasNext())
+
+        isVector = new IterativeStrategy[isList.size()];
+        for (int i = 0; i < isList.size(); i++) {
+          isVector[i] = isList.get(i);
+        }
+        ((StaticEquilibriumPath) solution).setIterativeStrategy(isVector);
+      } // end of if (!(iterStragListElement==null)){
+
+      // Read "<ReturnMappingAlgorithm ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "ReturnMappingAlgorithm"));
+      returnMappingAlgorithm = new ClosestPointProjection();
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        returnMappingAlgorithm = ReturnMappingAlgorithm.createInstance(text);
+        if (returnMappingAlgorithm == null) {
+          throw new Exception("Invalid ReturnMappingAlgorithm");
+        }
+      } // end of if (!(xmlElement==null))
+
+      // Read "<ModalProblem ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "ModalProblem"));
+      if (!(xmlElement == null)) {
+        if ((xmlElement.getAttributeValue(new QName(null, "type"))).trim().equals("InverseIteration")) {
+          ((ModalSolution) solution).setModalSolver(new InverseIteration());
+        } else if ((xmlElement.getAttributeValue(new QName(null, "type"))).trim().equals("SubspaceIteration")) {
+          ((ModalSolution) solution).setModalSolver(new SubspaceIteration());
+        } else {
+          throw new Exception("Invalid IterationType Class");
+        }
+        // Read "<NumberOfModes ...>"
+        OMElement xmlNumberOfModes = xmlElement.getFirstChildWithName(new QName(ns, "NumberOfModes"));
+        if (!(xmlNumberOfModes == null)) {
+          text = xmlNumberOfModes.getText().trim();
+          ((ModalSolution) solution).setNumberOfModes(Integer.parseInt(text));
+        }
+        // Read "<Precision ...>"
+        xmlNumberOfModes = xmlElement.getFirstChildWithName(new QName(ns, "Precision"));
+        if (!(xmlNumberOfModes == null)) {
+          text = xmlNumberOfModes.getText().trim();
+          ((ModalSolution) solution).setPrecision(Double.parseDouble(text));
+        }
+      }
+
+      // Read "<EndTime ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "EndTime"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((DynamicEquilibriumPath) solution).setEndTime(Double.parseDouble(text));
+      }
+
+      // Read "<TimeStepLength ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "TimeStepLength"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((DynamicEquilibriumPath) solution).setTimeStepLength(Double.parseDouble(text));
+      }
+
+      // Read "<HilberFactor ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "HilberFactor"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((NewmarkBeta) solution).setHilberFactor(Double.parseDouble(text));
+      }
+
+      // Read "<NewmarkFactor ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "NewmarkFactor"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((NewmarkBeta) solution).setNewmarkFactor(Double.parseDouble(text));
+      }
+
+      // Read "<NumericalDampingFactor ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "NumericalDampingFactor"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((NewmarkBeta) solution).setNumericalDampingFactor(Double.parseDouble(text));
+      }
+
+      // Read "<ThetaFactor ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "ThetaFactor"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((WilsonTheta) solution).setThetaFactor(Double.parseDouble(text));
+      }
+
+      // Read "<IterationMethod ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "IterationMethod"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText();
+        if (text.equals(DynamicNonLinearSolution.STANDARD_NEWTON_RAPHSON)) {
+          ((DynamicNonLinearSolution) solution).setIterationMethod(DynamicNonLinearSolution.STANDARD_NEWTON_RAPHSON);
+        } else if (text.equals(DynamicNonLinearSolution.MODIFIED_NEWTON_RAPHSON)) {
+          ((DynamicNonLinearSolution) solution).setIterationMethod(DynamicNonLinearSolution.MODIFIED_NEWTON_RAPHSON);
+        }
+      }
+
+      // Read "<NumMaxIterations ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "NumMaxIterations"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((DynamicNonLinearSolution) solution).setNumMaxIterations(Integer.parseInt(text));
+      }
+
+      // Read "<Tolerance ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "Tolerance"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((DynamicNonLinearSolution) solution).setTolerance(Double.parseDouble(text));
+      }
+
+      // Read "<ConvergenceType ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "ConvergenceType"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((DynamicNonLinearSolution) solution).setConvType(Byte.parseByte(text));
+      }
+
+      // Read "<DampingType ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "DampingType"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getAttributeValue(new QName(null, "type")).trim();
+        if (text.equals(DynamicEquilibriumPath.MATERIAL_DAMPING)) {
+          ((DynamicEquilibriumPath) solution).setDampingType(DynamicEquilibriumPath.MATERIAL_DAMPING);
+        } else if (text.equals(DynamicEquilibriumPath.PRESCRIBED_DAMPING)) {
+          ((DynamicEquilibriumPath) solution).setDampingType(DynamicEquilibriumPath.PRESCRIBED_DAMPING);
+          // Read "<ModalDampingVector ...>"
+          OMElement xmlModalDamping = xmlElement.getFirstChildWithName(new QName(ns, "ModalDampingVector"));
+          if (!(xmlModalDamping == null)) {
+            text = xmlModalDamping.getText().trim();
+            StringTokenizer stk = new StringTokenizer(text, " ");
+            int cont = stk.countTokens();
+            IVector modalDamping = new IVector(cont);
+            for (int i = 0; i < cont; i++) {
+              modalDamping.setElement(i, Double.parseDouble(stk.nextToken()));
+            }
+            ((ModeSuperposition) solution).setXi(modalDamping);
+          }
+        } else if (text.equals(DynamicEquilibriumPath.RAYLEIGH_DAMPING)) {
+          ((DynamicEquilibriumPath) solution).setDampingType(DynamicEquilibriumPath.RAYLEIGH_DAMPING);
+          // Read "<RayleighCoefficients ...>"
+          OMElement xmlRayleighCoeff = xmlElement.getFirstChildWithName(new QName(ns, "RayleighCoefficients"));
+          if (!(xmlRayleighCoeff == null)) {
+            text = xmlRayleighCoeff.getText().trim();
+            StringTokenizer stk = new StringTokenizer(text, " ");
+            ((DynamicEquilibriumPath) solution).setRayleighCoefficientA(Double.parseDouble(stk.nextToken()));
+            ((DynamicEquilibriumPath) solution).setRayleighCoefficientB(Double.parseDouble(stk.nextToken()));
+          }
+        } else {
+          throw new Exception("Invalid Damping Type");
+        }
+      }
+
+      // Read "<Increment ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "Increment"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((InfluenceLine) solution).setIncrement(Double.parseDouble(text));
+      }
+
+      // Read "<LoadingPath ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "LoadingPath"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        StringTokenizer stk = new StringTokenizer(text, " ");
+        int cont = stk.countTokens();
+        String[] loadingPath = new String[cont];
+        for (int i = 0; i < cont; i++) {
+          loadingPath[i] = stk.nextToken();
+        }
+        ((InfluenceLine) solution).setLoadingPath(loadingPath);
+      }
+
+      // Read "<ElementSectionsList ...>"
+      OMElement elmSectionsListElement = solElement.getFirstChildWithName(new QName(ns, "ElementSectionsList"));
+      if (!(elmSectionsListElement == null)) {
+        HashMap<String, double[]> sectionsMap = new HashMap<String, double[]>();
+        Iterator<OMElement> sectionsListIter = elmSectionsListElement.getChildElements();
+        while (sectionsListIter.hasNext()) {
+          // Read "<ElementSections ...>"
+          OMElement elmSectionsElement = sectionsListIter.next();
+          if (!(elmSectionsElement == null)) {
+            String label = elmSectionsElement.getAttributeValue(new QName(null, "elmLabel")).trim();
+
+            OMElement positionSectionsElement = elmSectionsElement.getFirstChildWithName(new QName(ns, "PositionSections"));
+            if (!(positionSectionsElement == null)) {
+              text = positionSectionsElement.getText().trim();
+              StringTokenizer stk = new StringTokenizer(text, " ");
+              int cont = stk.countTokens();
+              double[] positionSections = new double[cont];
+              for (int i = 0; i < cont; i++) {
+                positionSections[i] = Double.parseDouble(stk.nextToken());
+              }
+              sectionsMap.put(label, positionSections);
+            }
+          }
+        }
+        ((InfluenceLine) solution).setSectionsMap(sectionsMap);
+      }
+
+    } catch (Exception e) {
+      System.out.println("Error loading Solution from file!");
     }
-    this.solution = solution;
   }
 
   /**
@@ -3113,9 +3670,241 @@ public class Persistence extends Observable implements Observer {
       elmSolution.addAttribute("class", this.solution.getClass().getSimpleName(), null);
       root.addChild(elmSolution);
 
-      //Creating the solver type TODO
+      if (solution.getSolverType() != 0) {
+        // Creating element "SolverType"
+        OMElement elmSolverType = fac.createOMElement("SolverType", "http://www.dees.ufmg.br", null);
+        elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getSolverType())));
+        elmSolution.addChild(elmSolverType);
+      }
 
-      //Setting the different solutions classes TODO
+      // Information for Global-Local Analysis
+      if (solution.getGlobalSolverType() != 0) {
+        // Creating element "GlobalSolverType"
+        OMElement elmSolverType = fac.createOMElement("GlobalSolverType", "http://www.dees.ufmg.br", null);
+        elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getGlobalSolverType())));
+        elmSolution.addChild(elmSolverType);
+      }
+
+      if (solution.getLocalSolverType() != 0) {
+        // Creating element "LocalSolverType"
+        OMElement elmSolverType = fac.createOMElement("LocalSolverType", "http://www.dees.ufmg.br", null);
+        elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getLocalSolverType())));
+        elmSolution.addChild(elmSolverType);
+      }
+
+      if (solution.getGlobalLocalSolverType() != 0) {
+        // Creating element "GlobalLocalSolverType"
+        OMElement elmSolverType = fac.createOMElement("GlobalLocalSolverType", "http://www.dees.ufmg.br", null);
+        elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getGlobalLocalSolverType())));
+        elmSolution.addChild(elmSolverType);
+      }
+      //
+
+      // Creating element "StepNumber"
+
+      if (solution instanceof StaticEquilibriumPath) {
+        // Creating element "NumMaxSteps"
+        OMElement elmNumberMaxOfSteps = fac.createOMElement("NumMaxSteps", "http://www.dees.ufmg.br", null);
+        elmNumberMaxOfSteps.addChild(fac.createOMText(String.valueOf(((EquilibriumPath) solution).getNumMaxSteps())));
+        elmSolution.addChild(elmNumberMaxOfSteps);
+
+        // Creating element "Step"
+        OMElement elmStep = fac.createOMElement("Step", "http://www.dees.ufmg.br", null);
+        elmStep.addAttribute("class", "" + ((StaticEquilibriumPath) solution).getStep().getClass().getSimpleName(), null);
+        elmSolution.addChild(elmStep);
+
+        // Creating element "NumMaxIterations"
+        OMElement elmNumberMaxIterations = fac.createOMElement("NumMaxIterations", "http://www.dees.ufmg.br", null);
+        elmNumberMaxIterations.addChild(fac.createOMText(String.valueOf(((StaticEquilibriumPath) solution).getStep().getNumMaxIterations())));
+        elmStep.addChild(elmNumberMaxIterations);
+
+        // Creating element "Tolerance"
+        OMElement elmTolerance = fac.createOMElement("Tolerance", "http://www.dees.ufmg.br", null);
+        elmTolerance.addChild(fac.createOMText(String.valueOf(((StaticEquilibriumPath) solution).getStep().getTolerance())));
+        elmStep.addChild(elmTolerance);
+
+        // Creating element "ConvergenceType"
+        OMElement elmConvergenceType = fac.createOMElement("ConvergenceType", "http://www.dees.ufmg.br", null);
+        elmConvergenceType.addChild(fac.createOMText(String.valueOf(((StaticEquilibriumPath) solution).getStep().getConvType())));
+        elmStep.addChild(elmConvergenceType);
+
+        // Creating element "ConvergenceType"
+        OMElement elmEquilibriumType = fac.createOMElement("EquilibriumType", "http://www.dees.ufmg.br", null);
+        elmEquilibriumType.addChild(fac.createOMText(String.valueOf(((StaticEquilibriumPath) solution).getStep().getEquilibriumType())));
+        elmStep.addChild(elmEquilibriumType);
+
+        // Creating element "IterativeStrategyList"
+        OMElement elmIterativeStrategyList = fac.createOMElement("IterativeStrategyList", "http://www.dees.ufmg.br", null);
+        elmSolution.addChild(elmIterativeStrategyList);
+
+        // Creating elements "IterativeStrategy"
+        for (int i = 0; i < ((StaticEquilibriumPath) solution).getIterativeStrategy().length; i++) {
+          OMElement elmIterativeStrategy = fac.createOMElement("IterativeStrategy", "http://www.dees.ufmg.br", null);
+          elmIterativeStrategy.addAttribute("class", "" + ((StaticEquilibriumPath) solution).getIterativeStrategy()[i].getClass().getSimpleName(), null);
+          elmIterativeStrategy.addAttribute("LoadFactor", "" + ((StaticEquilibriumPath) solution).getIterativeStrategy()[i].getLoadFactor(), null);
+          elmIterativeStrategyList.addChild(elmIterativeStrategy);
+
+          if (((StaticEquilibriumPath) solution).getIterativeStrategy()[i].getClass().getSimpleName().equals("DisplacementControl")) {
+
+            // Creating element "NodeControl"
+            OMElement elmNodeControl = fac.createOMElement("NodeControl", "http://www.dees.ufmg.br", null);
+            elmNodeControl.addChild(fac.createOMText(String.valueOf(((DisplacementControl) ((StaticEquilibriumPath) solution).getIterativeStrategy()[i]).getNodeControl())));
+            elmIterativeStrategy.addChild(elmNodeControl);
+
+            // Creating element "DirectionControl"
+            OMElement elmDirectionControl = fac.createOMElement("DirectionControl", "http://www.dees.ufmg.br", null);
+            int direction = ((DisplacementControl) ((StaticEquilibriumPath) solution).getIterativeStrategy()[i]).getDirectionControl();
+            if (direction == DisplacementControl.DIRECTION_X) {
+              elmDirectionControl.addChild(fac.createOMText("x"));
+            } else if (direction == DisplacementControl.DIRECTION_Y) {
+              elmDirectionControl.addChild(fac.createOMText("y"));
+            } else if (direction == DisplacementControl.DIRECTION_Z) {
+              elmDirectionControl.addChild(fac.createOMText("z"));
+            }
+            elmIterativeStrategy.addChild(elmDirectionControl);
+          }
+        }
+
+        // Creating element "StepNumber"
+        OMElement elmStepNumber = fac.createOMElement("StepNumber", "http://www.dees.ufmg.br", null);
+        elmStepNumber.addChild(fac.createOMText(String.valueOf(((StaticEquilibriumPath) solution).getStep().getLabel())));
+        elmSolution.addChild(elmStepNumber);
+
+        // Creating element "FinalLoadFactor"
+        OMElement elmFinalLoadFactor = fac.createOMElement("FinalLoadFactor", "http://www.dees.ufmg.br", null);
+        elmFinalLoadFactor.addChild(fac.createOMText(String.valueOf((((StaticEquilibriumPath) solution).getStep().getLoadFactorTotal()))));
+        elmSolution.addChild(elmFinalLoadFactor);
+
+      } else if (solution instanceof DynamicEquilibriumPath) {
+        // Creating element "StepStartTime"
+        OMElement elmStepStartTime = fac.createOMElement("StepStartTime", "http://www.dees.ufmg.br", null);
+        elmStepStartTime.addChild(fac.createOMText((((DynamicEquilibriumPath) solution).getTimeVector()[0]) + ""));
+        elmSolution.addChild(elmStepStartTime);
+
+        // Creating element "StepEndTime"
+        OMElement elmStepEndTime = fac.createOMElement("StepEndTime", "http://www.dees.ufmg.br", null);
+        // elmStepEndTime.addChild(fac.createOMText(fmt.format(((DynamicEquilibriumPath)
+        // solution).getTimeVector()[1])));
+        elmStepEndTime.addChild(fac.createOMText((((DynamicEquilibriumPath) solution).getTimeVector()[1]) + ""));
+        elmSolution.addChild(elmStepEndTime);
+
+        // Creating element "EndTime"
+        OMElement elmEndTime = fac.createOMElement("EndTime", "http://www.dees.ufmg.br", null);
+        elmEndTime.addChild(fac.createOMText(String.valueOf(((DynamicEquilibriumPath) solution).getEndTime())));
+        elmSolution.addChild(elmEndTime);
+
+        // Creating element "TimeStepLength"
+        OMElement elmTimeStepLength = fac.createOMElement("TimeStepLength", "http://www.dees.ufmg.br", null);
+        elmTimeStepLength.addChild(fac.createOMText(String.valueOf(((DynamicEquilibriumPath) solution).getTimeStepLength())));
+        elmSolution.addChild(elmTimeStepLength);
+
+        // Creating element "DampingType"
+        OMElement elmDampingType = fac.createOMElement("DampingType", "http://www.dees.ufmg.br", null);
+        elmDampingType.addAttribute("type", "" + ((DynamicEquilibriumPath) solution).getDampingType(), null);
+        elmSolution.addChild(elmDampingType);
+
+        if (((DynamicEquilibriumPath) solution).getDampingType().equals(DynamicEquilibriumPath.PRESCRIBED_DAMPING)) {
+          // Creating element "ModalDampingVector"
+          OMElement elmModalDamping = fac.createOMElement("ModalDampingVector", "http://www.dees.ufmg.br", null);
+          fmt.applyPattern("0.000E00");
+          for (int i = 0; i < ((ModeSuperposition) solution).getXi().getSize(); i++) {
+            elmModalDamping.addChild(fac.createOMText(String.valueOf(fmt.format(((ModeSuperposition) solution).getXi().getElement(i)))));
+            if (i != ((ModeSuperposition) solution).getXi().getSize() - 1) {
+              elmModalDamping.addChild(fac.createOMText(" "));
+            }
+          }
+          elmDampingType.addChild(elmModalDamping);
+        }
+
+        if (((DynamicEquilibriumPath) solution).getDampingType().equals(DynamicEquilibriumPath.RAYLEIGH_DAMPING)) {
+          // Creating element "RayleighCoefficients"
+          OMElement elmRayleighCoefficients = fac.createOMElement("RayleighCoefficients", "http://www.dees.ufmg.br", null);
+          fmt.applyPattern("0.000E00");
+          elmRayleighCoefficients.addChild(fac.createOMText(String.valueOf(fmt.format(((DynamicEquilibriumPath) solution).getRayleighCoefficientA()))));
+          elmRayleighCoefficients.addChild(fac.createOMText(" "));
+          elmRayleighCoefficients.addChild(fac.createOMText(String.valueOf(fmt.format(((DynamicEquilibriumPath) solution).getRayleighCoefficientB()))));
+          elmDampingType.addChild(elmRayleighCoefficients);
+        }
+
+        if (solution instanceof NewmarkBeta) {
+          // Creating element "HilberFactor"
+          OMElement elmHilberFactor = fac.createOMElement("HilberFactor", "http://www.dees.ufmg.br", null);
+          elmHilberFactor.addChild(fac.createOMText(String.valueOf(((NewmarkBeta) solution).getHilberFactor())));
+          elmSolution.addChild(elmHilberFactor);
+
+          // Creating element "NewmarkFactor"
+          OMElement elmNewmarkFactor = fac.createOMElement("NewmarkFactor", "http://www.dees.ufmg.br", null);
+          elmNewmarkFactor.addChild(fac.createOMText(String.valueOf(((NewmarkBeta) solution).getNewmarkFactor())));
+          elmSolution.addChild(elmNewmarkFactor);
+
+          // Creating element "NumericalDampingFactor"
+          OMElement elmNumericalDampingFactor = fac.createOMElement("NumericalDampingFactor", "http://www.dees.ufmg.br", null);
+          elmNumericalDampingFactor.addChild(fac.createOMText(String.valueOf(((NewmarkBeta) solution).getNumericalDampingFactor())));
+          elmSolution.addChild(elmNumericalDampingFactor);
+        }
+
+        if (solution instanceof WilsonTheta) {
+          // Creating element "ThetaFactor"
+          OMElement elmThetaFactor = fac.createOMElement("ThetaFactor", "http://www.dees.ufmg.br", null);
+          elmThetaFactor.addChild(fac.createOMText(String.valueOf(((WilsonTheta) solution).getThetaFactor())));
+          elmSolution.addChild(elmThetaFactor);
+        }
+
+        if (solution instanceof DynamicNonLinearSolution) {
+          // Creating element "IterationMethod"
+          OMElement elmIterationMethod = fac.createOMElement("IterationMethod", "http://www.dees.ufmg.br", null);
+          elmIterationMethod.addChild(fac.createOMText(((DynamicNonLinearSolution) solution).getIterationMethod()));
+          elmSolution.addChild(elmIterationMethod);
+
+          // Creating element "NumMaxIterations"
+          OMElement elmNumMaxIterations = fac.createOMElement("NumMaxIterations", "http://www.dees.ufmg.br", null);
+          elmNumMaxIterations.addChild(fac.createOMText(String.valueOf(((DynamicNonLinearSolution) solution).getNumMaxIterations())));
+          elmSolution.addChild(elmNumMaxIterations);
+
+          // Creating element "ConvergenceType"
+          OMElement elmConvergenceType = fac.createOMElement("ConvergenceType", "http://www.dees.ufmg.br", null);
+          elmConvergenceType.addChild(fac.createOMText(String.valueOf(((DynamicNonLinearSolution) solution).getConvType())));
+          elmSolution.addChild(elmConvergenceType);
+
+          // Creating element "Tolerance"
+          OMElement elmTolerance = fac.createOMElement("Tolerance", "http://www.dees.ufmg.br", null);
+          elmTolerance.addChild(fac.createOMText(String.valueOf(((DynamicNonLinearSolution) solution).getTolerance())));
+          elmSolution.addChild(elmTolerance);
+        }
+
+        // Creating element "StepNumber"
+        OMElement elmStepNumber = fac.createOMElement("StepNumber", "http://www.dees.ufmg.br", null);
+        elmStepNumber.addChild(fac.createOMText(String.valueOf(((DynamicEquilibriumPath) solution).getCurrentStep())));
+        elmSolution.addChild(elmStepNumber);
+      }
+
+      if (solution instanceof ModalSolution) {
+        // Creating element "ModalProblem"
+        OMElement elmModalProblem = fac.createOMElement("ModalProblem", "http://www.dees.ufmg.br", null);
+        elmModalProblem.addAttribute("type", "" + ((ModalSolution) solution).getModalSolver().getClass().getSimpleName(), null);
+        elmSolution.addChild(elmModalProblem);
+
+        // Creating element "Precision"
+        OMElement elmPrecision = fac.createOMElement("Precision", "http://www.dees.ufmg.br", null);
+        elmPrecision.addChild(fac.createOMText(String.valueOf(((ModalSolution) solution).getPrecision())));
+        elmModalProblem.addChild(elmPrecision);
+
+        // Creating element "NumberOfModes"
+        OMElement elmNumberOfModes = fac.createOMElement("NumberOfModes", "http://www.dees.ufmg.br", null);
+        elmNumberOfModes.addChild(fac.createOMText(String.valueOf(((ModalSolution) solution).getNumberOfModes())));
+        elmModalProblem.addChild(elmNumberOfModes);
+
+        // Creating elements "NaturalFrequencies"
+        OMElement elmNaturalFrequencies = fac.createOMElement("NaturalFrequencies", "http://www.dees.ufmg.br", null);
+        fmt.applyPattern("0.000E00");
+        for (int i = 0; i < ((ModalSolution) solution).getNumberOfModes(); i++) {
+          elmNaturalFrequencies.addChild(fac.createOMText(String.valueOf(fmt.format(((ModalSolution) solution).getNaturalFrequencies().getElement(i)))));
+          if (i != ((ModalSolution) solution).getNumberOfModes() - 1) {
+            elmNaturalFrequencies.addChild(fac.createOMText(" "));
+          }
+        }
+        elmModalProblem.addChild(elmNaturalFrequencies);
+      }
 
       //Setting the output
       docOutput = root;
