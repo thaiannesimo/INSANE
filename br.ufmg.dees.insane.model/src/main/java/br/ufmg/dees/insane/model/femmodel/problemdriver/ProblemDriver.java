@@ -349,6 +349,18 @@ public abstract class ProblemDriver implements Serializable {
   public IMatrix getIncrementalC(Element e) throws Exception {
     throw new UnsupportedOperationException("Operation not supported");
   }
+  
+  /**
+   * Mounts the problem equation matrix C.
+   * 
+   * @param sd the support domain for which the matrix will be mounted
+   * @param intCell the integration cell containing the integration point associated to sd
+   * @return the matrix with the C values
+   * @throws Exception 
+   */
+  public IMatrix getIncrementalC(SupportDomain sd, IntegrationCell intCell) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's total matrix A.
@@ -377,7 +389,18 @@ public abstract class ProblemDriver implements Serializable {
   public IMatrix getTotalC(Element e) throws Exception {
     throw new UnsupportedOperationException("Operation not supported");
   }
-
+  
+  /**
+   * Mounts the problem equation matrix C.
+   * 
+   * @param sd the support domain for which the matrix will be mounted
+   * @param intCell the integration cell containing the integration point associated to sd
+   * @return the matrix with the C values
+   * @throws Exception 
+   */
+  public IMatrix getTotalC(SupportDomain sd, IntegrationCell intCell) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
   
   /**
    * A method to obtain a descritive text for the state variable.
