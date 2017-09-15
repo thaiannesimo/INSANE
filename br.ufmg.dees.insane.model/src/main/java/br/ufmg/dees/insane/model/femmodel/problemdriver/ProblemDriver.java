@@ -378,7 +378,7 @@ public abstract class ProblemDriver implements Serializable {
     ipds.add(new PhysicallyNonLinear());
     ipds.add(new MfreePhysicallyNonLinear());
     ipds.add(new ReissnerMindlinThinPlate());
-    ipds.add(new HeatTransferPd());
+    ipds.add(new HeatTransferPD());
     ipds.add(new HpCloudPhysicallyNonLinear());
     return ipds;
   }
@@ -479,7 +479,7 @@ public abstract class ProblemDriver implements Serializable {
     }
 
     if (s.equals("HeatTransferPD")) {
-      return new HeatTransferPd();
+      return new HeatTransferPD();
     }
 
     if (s.equals("GFemParametric")) {
