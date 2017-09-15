@@ -26,14 +26,6 @@
 
 package br.ufmg.dees.insane.ui.rich.solution.view;
 
-import br.ufmg.dees.insane.commons.view.Interface;
-import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
-import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
-import br.ufmg.dees.insane.solution.ModalVibration;
-import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
-
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -56,6 +48,15 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.WindowConstants;
+
+import br.ufmg.dees.insane.commons.view.Interface;
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
+import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
+import br.ufmg.dees.insane.solution.ModalVibration;
+import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
+import br.ufmg.dees.insane.solution.ThermalEquilibriumPath;
 
 /**
  * A class representing InsaneStepConsoleWriter.
@@ -305,6 +306,26 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
       this.textArea.append(s);
       cont++;
 
+    } else if (arg instanceof ThermalEquilibriumPath) {
+      String nbLc = ((ThermalEquilibriumPath) arg).getLoadCombination().getLabel();
+
+      s = "";
+      if (cont == 0) {
+        s += bundle.getString("swThermalEqPath") + " \n\n";
+      }
+
+      s += bundle.getString("swLoadComb") + " " + bundle.getString("swNo") + " " + nbLc;
+      
+      String nbStep = String.valueOf(fmt2.format(((ThermalEquilibriumPath) arg).getCurrentStep()));
+      s += "\t" + bundle.getString("swStep") + "-" + nbStep;
+      s += "\n";
+      s += bundle.getString("gmFile") + " \"" + "STEP-" + nbStep + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
+
+      this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight() + 50);
+      this.textArea.append(s);
+      cont++;
+      
+      
     } else if (arg instanceof ModalVibration) {
       s = "";
       if (cont == 0) {
