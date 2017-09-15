@@ -208,6 +208,17 @@ public class FillHedsFromNodesData {
                     vertex.setValue(prbDriver.getCoefficientBLabel() + "-" + dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
                   }
                 } // end of Read "<Damping ...>"
+                
+                // Read "<Displacements ...>"
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, prbDriver.getStateVariableLabel()));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    vertex.setValue(prbDriver.getStateVariableLabel() + "-" + dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
+                  }
+                } // end of Read "<Displacements ...>"
 
                 // Read "<PreDisplacements ...>"
                 xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pre" + prbDriver.getStateVariableLabel()));
