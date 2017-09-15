@@ -26,6 +26,37 @@
 
 package br.ufmg.dees.insane.persistence;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+import java.io.Serializable;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Observable;
+import java.util.Observer;
+import java.util.Set;
+import java.util.StringTokenizer;
+
+import javax.xml.namespace.QName;
+import javax.xml.stream.XMLInputFactory;
+import javax.xml.stream.XMLOutputFactory;
+import javax.xml.stream.XMLStreamReader;
+import javax.xml.stream.XMLStreamWriter;
+
+import org.apache.axiom.om.OMAbstractFactory;
+import org.apache.axiom.om.OMDocument;
+import org.apache.axiom.om.OMElement;
+import org.apache.axiom.om.OMFactory;
+import org.apache.axiom.om.OMNamespace;
+import org.apache.axiom.om.impl.builder.StAXOMBuilder;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.CompositeAnalysisModel;
@@ -279,6 +310,7 @@ import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.solution.InfluenceLine;
+import br.ufmg.dees.insane.solution.LinearHeatTransferNewmarkBeta;
 import br.ufmg.dees.insane.solution.ModalSolution;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.ModeSuperposition;
@@ -288,6 +320,7 @@ import br.ufmg.dees.insane.solution.NonLinearWilsonTheta;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
+import br.ufmg.dees.insane.solution.ThermalEquilibriumPath;
 import br.ufmg.dees.insane.solution.WilsonTheta;
 import br.ufmg.dees.insane.solution.iterativestrategy.CilindricalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
@@ -352,39 +385,7 @@ import br.ufmg.dees.insane.util.weightfunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightfunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
-
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.OutputStream;
-import java.io.Serializable;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.Observable;
-import java.util.Observer;
-import java.util.Set;
-import java.util.StringTokenizer;
-
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
-
-import javax.xml.namespace.QName;
-import javax.xml.stream.XMLInputFactory;
-import javax.xml.stream.XMLOutputFactory;
-import javax.xml.stream.XMLStreamReader;
-import javax.xml.stream.XMLStreamWriter;
-
-import org.apache.axiom.om.OMAbstractFactory;
-import org.apache.axiom.om.OMDocument;
-import org.apache.axiom.om.OMElement;
-import org.apache.axiom.om.OMFactory;
-import org.apache.axiom.om.OMNamespace;
-import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 
 /**
  * A class representing PersistenceAiosXML using XML Schema for validation and Axiom (Axis2) to handle xml files. The
@@ -992,6 +993,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         solution = new NonLinearNewmarkBeta();
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLinearWilsonTheta")) {
         solution = new NonLinearWilsonTheta();
+      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("LinearHeatTransferNewmarkBeta")) {
+        solution = new LinearHeatTransferNewmarkBeta();        
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocal")) {
         solution = new GlobalLocal();
         ((GlobalLocal) solution).setGlobalPath(fileName);
@@ -1409,14 +1412,38 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "EndTime"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        ((DynamicEquilibriumPath) solution).setEndTime(Double.parseDouble(text));
+        //((DynamicEquilibriumPath) solution).setEndTime(Double.parseDouble(text));
+        //TODO: Look for a better solution based on overload
+        if (solElement.getAttributeValue(new QName(null, "class")).trim().equals("CentralDifference") ||
+            solElement.getAttributeValue(new QName(null, "class")).trim().equals("WilsonTheta") ||
+            solElement.getAttributeValue(new QName(null, "class")).trim().equals("AccelerationSuperposition") ||
+            solElement.getAttributeValue(new QName(null, "class")).trim().equals("DisplacementSuperposition") ||                       
+            solElement.getAttributeValue(new QName(null, "class")).trim().equals("NewmarkBeta") ||
+            solElement.getAttributeValue(new QName(null, "class")).trim().equals("NonLinearNewmarkBeta") ||
+            solElement.getAttributeValue(new QName(null, "class")).trim().equals("NonLinearWilsonTheta")){
+          DynamicEquilibriumPath.class.cast(solution).setEndTime(Double.parseDouble(text));
+        } else if (solElement.getAttributeValue(new QName(null, "class")).trim().equals("LinearHeatTransferNewmarkBeta")) {
+          LinearHeatTransferNewmarkBeta.class.cast(solution).setEndTime(Double.parseDouble(text));;
+        }
       }
 
       // Read "<TimeStepLength ...>"
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "TimeStepLength"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        ((DynamicEquilibriumPath) solution).setTimeStepLength(Double.parseDouble(text));
+        //((DynamicEquilibriumPath) solution).setTimeStepLength(Double.parseDouble(text));
+        //TODO: Look for a better solution based on overload
+        if (solElement.getAttributeValue(new QName(null, "class")).trim().equals("CentralDifference") ||
+            solElement.getAttributeValue(new QName(null, "class")).trim().equals("WilsonTheta") ||
+            solElement.getAttributeValue(new QName(null, "class")).trim().equals("AccelerationSuperposition") ||
+            solElement.getAttributeValue(new QName(null, "class")).trim().equals("DisplacementSuperposition") ||                        
+            solElement.getAttributeValue(new QName(null, "class")).trim().equals("NewmarkBeta") ||
+            solElement.getAttributeValue(new QName(null, "class")).trim().equals("NonLinearNewmarkBeta") ||
+            solElement.getAttributeValue(new QName(null, "class")).trim().equals("NonLinearWilsonTheta")){
+          DynamicEquilibriumPath.class.cast(solution).setTimeStepLength(Double.parseDouble(text));
+        } else if (solElement.getAttributeValue(new QName(null, "class")).trim().equals("LinearHeatTransferNewmarkBeta")) {
+          LinearHeatTransferNewmarkBeta.class.cast(solution).setTimeStepLength(Double.parseDouble(text));
+        }
       }
 
       // Read "<HilberFactor ...>"
@@ -1429,8 +1456,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       // Read "<NewmarkFactor ...>"
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "NewmarkFactor"));
       if (!(xmlElement == null)) {
-        text = xmlElement.getText().trim();
-        ((NewmarkBeta) solution).setNewmarkFactor(Double.parseDouble(text));
+        text = xmlElement.getText().trim(); 
+        //((NewmarkBeta) solution).setNewmarkFactor(Double.parseDouble(text));
+        //TODO: Look for a better solution based on overload
+        if (solElement.getAttributeValue(new QName(null, "class")).trim().equals("NewmarkBeta") ||
+            solElement.getAttributeValue(new QName(null, "class")).trim().equals("NonLinearNewmarkBeta")){
+          NewmarkBeta.class.cast(solution).setNewmarkFactor(Double.parseDouble(text));
+        } else if (solElement.getAttributeValue(new QName(null, "class")).trim().equals("LinearHeatTransferNewmarkBeta")) {
+          LinearHeatTransferNewmarkBeta.class.cast(solution).setNewmarkFactor(Double.parseDouble(text));
+        }
+        
+        
       }
 
       // Read "<NumericalDampingFactor ...>"
@@ -2008,6 +2044,19 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   }
                   node.setNodeValues(Node.COEFFICIENTS_B, dpv);
                 } // end of Read "<Damping ...>"
+                
+             // Read "<Displacements ...>"
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, this.getModel().getProblemDriver().getStateVariableLabel()));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  DoublePointValues dpv = new DoublePointValues();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+                  }
+                  node.setNodeValues(Node.STATE_VARIABLE, dpv);
+                } // end of Read "<Displacements ...>"
 
                 // Read "<PreDisplacements ...>"
                 xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pre" + this.getModel().getProblemDriver().getStateVariableLabel()));
@@ -7950,6 +7999,48 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         elmStepNumber.addChild(fac.createOMText(String.valueOf(((DynamicEquilibriumPath) solution).getCurrentStep())));
         elmSolution.addChild(elmStepNumber);
       }
+      
+      
+      ///////////////////////
+      ////
+      
+      
+      else if (solution instanceof ThermalEquilibriumPath) {
+      // Creating element "StepStartTime"
+      OMElement elmStepStartTime = fac.createOMElement("StepStartTime", "http://www.dees.ufmg.br", null);
+      elmStepStartTime.addChild(fac.createOMText((((ThermalEquilibriumPath) solution).getTimeVector()[0]) + ""));
+      elmSolution.addChild(elmStepStartTime);
+
+      // Creating element "StepEndTime"
+      OMElement elmStepEndTime = fac.createOMElement("StepEndTime", "http://www.dees.ufmg.br", null);
+      // elmStepEndTime.addChild(fac.createOMText(fmt.format(((ThermalEquilibriumPath)
+      // solution).getTimeVector()[1])));
+      elmStepEndTime.addChild(fac.createOMText((((ThermalEquilibriumPath) solution).getTimeVector()[1]) + ""));
+      elmSolution.addChild(elmStepEndTime);
+
+      // Creating element "EndTime"
+      OMElement elmEndTime = fac.createOMElement("EndTime", "http://www.dees.ufmg.br", null);
+      elmEndTime.addChild(fac.createOMText(String.valueOf(((ThermalEquilibriumPath) solution).getEndTime())));
+      elmSolution.addChild(elmEndTime);
+
+      // Creating element "TimeStepLength"
+      OMElement elmTimeStepLength = fac.createOMElement("TimeStepLength", "http://www.dees.ufmg.br", null);
+      elmTimeStepLength.addChild(fac.createOMText(String.valueOf(((ThermalEquilibriumPath) solution).getTimeStepLength())));
+      elmSolution.addChild(elmTimeStepLength);
+
+      if (solution instanceof LinearHeatTransferNewmarkBeta) {
+
+        // Creating element "NewmarkFactor"
+        OMElement elmNewmarkFactor = fac.createOMElement("NewmarkFactor", "http://www.dees.ufmg.br", null);
+        elmNewmarkFactor.addChild(fac.createOMText(String.valueOf(((LinearHeatTransferNewmarkBeta) solution).getNewmarkFactor())));
+        elmSolution.addChild(elmNewmarkFactor);
+      }
+
+      // Creating element "StepNumber"
+      OMElement elmStepNumber = fac.createOMElement("StepNumber", "http://www.dees.ufmg.br", null);
+      elmStepNumber.addChild(fac.createOMText(String.valueOf(((LinearHeatTransferNewmarkBeta) solution).getCurrentStep())));
+      elmSolution.addChild(elmStepNumber);
+    } 
 
       if (solution instanceof ModalSolution) {
         // Creating element "ModalProblem"
@@ -13436,6 +13527,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
       } else if (solution instanceof DynamicEquilibriumPath) {
         this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
+      } else if (solution instanceof ThermalEquilibriumPath) {
+        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-STEP-" + fmt.format(((ThermalEquilibriumPath) solution).getCurrentStep()) + ".xml");      
       } else if (solution instanceof SteadyState) {
         this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
         q++;
@@ -13470,7 +13563,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (solution instanceof DynamicEquilibriumPath) {
         int loadCombNumber = Integer.parseInt(((DynamicEquilibriumPath) solution).getLoadCombination().getLabel());
         newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "LoadCombination" + fmt.format(loadCombNumber));
-      } else {
+      }
+      else if (solution instanceof ThermalEquilibriumPath) {
+        int loadCombNumber = Integer.parseInt(((ThermalEquilibriumPath) solution).getLoadCombination().getLabel());
+        newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "LoadCombination" + fmt.format(loadCombNumber));
+      }           
+      else {
         newdir2 = newdir1;
       }
       if (newdir2.mkdir()) {
@@ -13487,7 +13585,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       } else if (solution instanceof DynamicEquilibriumPath) {
         fmt = new DecimalFormat();
         fmt.applyPattern("000");
-        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
+        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");     
+      } else if (solution instanceof ThermalEquilibriumPath) {
+        fmt = new DecimalFormat();
+        fmt.applyPattern("000");
+        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((ThermalEquilibriumPath) solution).getCurrentStep()) + ".xml");      
       } else if (solution instanceof SteadyState || solution instanceof BemSteadyState) {
         this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
         q++;
