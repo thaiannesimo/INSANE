@@ -39,7 +39,7 @@ public class HeatTransfer3D extends HeatTransfer {
 
   @Override
   public String getLabel() {
-    return "HeatTransfer_3D";
+    return "HeatTransfer3D";
   }
 
   @Override

@@ -41,7 +41,7 @@ public class HeatTransfer1D extends HeatTransfer {
 
   @Override
   public String getLabel() {
-    return "HeatTransfer_1D";
+    return "HeatTransfer1D";
   }
 
   @Override
