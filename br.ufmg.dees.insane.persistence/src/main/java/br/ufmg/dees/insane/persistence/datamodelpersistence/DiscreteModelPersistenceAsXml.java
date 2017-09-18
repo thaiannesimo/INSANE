@@ -213,6 +213,10 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   private String csvPath;
 
   private String csvBaseFileName;
+  
+  private File csvNodesOutputFile;
+  
+  private File csvIntPointsOutputFile;
 
   final String NEW_LINE_SEPARATOR = "\n";
 
@@ -4454,11 +4458,15 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
     try {
 
+      if (this.csvNodesOutputFile == null) {
+        this.csvNodesOutputFile = new File(this.csvPath + File.separator + this.csvBaseFileName + "-nodesresults.csv");
+      } 
+      
       //Creates the background cells list file
-      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-nodesresults.csv");
+//      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-nodesresults.csv");
 
       //Setting the file writer 
-      FileWriter fileWriter = new FileWriter(file, false);
+      FileWriter fileWriter = new FileWriter(this.csvNodesOutputFile);
 
       //Setting the header of the file
       String header = "";
@@ -4537,11 +4545,16 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
     try {
 
+      
+      if (this.csvIntPointsOutputFile == null) {
+        this.csvIntPointsOutputFile = new File(this.csvPath + File.separator + this.csvBaseFileName + "-integrationpointsresults.csv");
+      }
+      
       //Creates the background cells list file
-      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-integrationpointsresults.csv");
+//      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-integrationpointsresults.csv");
 
       //Setting the file writer 
-      FileWriter fileWriter = new FileWriter(file, false);
+      FileWriter fileWriter = new FileWriter(this.csvIntPointsOutputFile);
 
       //Setting the header of the file
       String header = "";
