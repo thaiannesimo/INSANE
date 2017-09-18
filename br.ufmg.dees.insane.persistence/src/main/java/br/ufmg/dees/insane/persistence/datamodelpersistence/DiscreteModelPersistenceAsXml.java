@@ -4585,7 +4585,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           header += spv[i] + this.COMMA_DELIMITER;
         }
 
-        header += "Constitutive variables labels" + this.NEW_LINE_SEPARATOR;
+        header += "Constitutive variables labels" + this.COMMA_DELIMITER;
+        header += "Constitutive variables values" + this.NEW_LINE_SEPARATOR;
 
         //      header += "D" + this.COMMA_DELIMITER;
         //      header += "1/H" + this.COMMA_DELIMITER;
@@ -4613,6 +4614,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       Degeneration dg;
       String step = "0";
       String constVarLabels = "";
+      String constVarValues = "";
 
       //Setting the step
       if (this.getSolution() instanceof SteadyState) {
@@ -4719,6 +4721,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
               //The constitutive variables labels
               String[] cvLabels = dg.getRepresentation().getCm().getConstitutiveVariablesLabels();
               //Setting the field "Constitutive variables labels"
+              constVarLabels = "";
               for (int i = 0; i < cvLabels.length; i++) {
                 constVarLabels += cvLabels[i] + " ";
               }
@@ -4729,11 +4732,12 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
               fileWriter.append(this.COMMA_DELIMITER);
 
               //The constitutive variables
+              constVarValues = "";
               for (int i = 0; i < cvLabels.length; i++) {
                 double value = (double) dg.getRepresentation().getConstitutiveVariables().get(cvLabels[i]);
-                fileWriter.append(String.valueOf(value));
-                fileWriter.append(this.COMMA_DELIMITER);
+                constVarValues += value + " ";
               }
+              fileWriter.append(constVarValues);
               fileWriter.append(this.NEW_LINE_SEPARATOR);
               
 //              IVector cv = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.CONSTITUTIVE_VARIABLES);
@@ -4744,8 +4748,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 //              fileWriter.append(this.NEW_LINE_SEPARATOR);
 
             } else {
-              constVarLabels = "none";
-              fileWriter.append(constVarLabels);
+              fileWriter.append("none");
+              fileWriter.append(this.COMMA_DELIMITER);
+              fileWriter.append("none");
               fileWriter.append(this.NEW_LINE_SEPARATOR);
             }
 
