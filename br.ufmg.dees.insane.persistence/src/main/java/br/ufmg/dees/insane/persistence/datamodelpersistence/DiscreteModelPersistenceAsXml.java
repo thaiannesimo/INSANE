@@ -213,9 +213,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   private String csvPath;
 
   private String csvBaseFileName;
-  
+
   private File csvNodesOutputFile;
-  
+
   private File csvIntPointsOutputFile;
 
   final String NEW_LINE_SEPARATOR = "\n";
@@ -4354,7 +4354,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           fileWriter.append(String.valueOf(point.getY()));
           fileWriter.append(this.COMMA_DELIMITER);
           fileWriter.append(String.valueOf(point.getZ()));
-          
+
 
           //Appending the outward normal
           if (this.discreteModel instanceof NsPimMeshfreeModel) {
@@ -4456,36 +4456,49 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
    */
   public void fillCsvNodesListFromOutputData() {
 
+    FileWriter fileWriter;
+
+    if (this.csvNodesOutputFile == null) {
+      //If it doesn't exist, ceate a new file
+      this.csvNodesOutputFile = new File(this.csvPath + File.separator + this.csvBaseFileName + "-nodesresults.csv");
+
+      try {
+
+        //Initialization of the file writer
+        fileWriter = new FileWriter(this.csvNodesOutputFile);
+
+        //Setting the header of the file
+        String header = "";
+        header += "step" + this.COMMA_DELIMITER;
+        header += "node" + this.COMMA_DELIMITER;
+        header += "x" + this.COMMA_DELIMITER;
+        header += "y" + this.COMMA_DELIMITER;
+        header += "z" + this.COMMA_DELIMITER;
+
+        StringPointValues spv = this.getDiscreteModel().getGlobalAnalysisModel().getDofLabels();
+        ListIterator<String> dofsLabelsList = spv.getStringPointValue().listIterator();
+        while (dofsLabelsList.hasNext()) {
+          header += dofsLabelsList.next() + this.COMMA_DELIMITER;
+        }
+        header = header.substring(0, header.length() - 1);
+        header += this.NEW_LINE_SEPARATOR;
+
+        //Append the header
+        fileWriter.append(header);
+
+        fileWriter.flush();
+        fileWriter.close();
+
+      } catch (Exception e) {
+        // TODO: handle exception
+      }
+
+    } //End of existence check
+
     try {
 
-      if (this.csvNodesOutputFile == null) {
-        this.csvNodesOutputFile = new File(this.csvPath + File.separator + this.csvBaseFileName + "-nodesresults.csv");
-      } 
-      
-      //Creates the background cells list file
-//      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-nodesresults.csv");
-
       //Setting the file writer 
-      FileWriter fileWriter = new FileWriter(this.csvNodesOutputFile);
-
-      //Setting the header of the file
-      String header = "";
-      header += "step" + this.COMMA_DELIMITER;
-      header += "node" + this.COMMA_DELIMITER;
-      header += "x" + this.COMMA_DELIMITER;
-      header += "y" + this.COMMA_DELIMITER;
-      header += "z" + this.COMMA_DELIMITER;
-
-      StringPointValues spv = this.getDiscreteModel().getGlobalAnalysisModel().getDofLabels();
-      ListIterator<String> dofsLabelsList = spv.getStringPointValue().listIterator();
-      while (dofsLabelsList.hasNext()) {
-        header += dofsLabelsList.next() + this.COMMA_DELIMITER;
-      }
-      header = header.substring(0, header.length() - 1);
-      header += this.NEW_LINE_SEPARATOR;
-
-      //Append the header
-      fileWriter.append(header);
+      fileWriter = new FileWriter(this.csvNodesOutputFile, true);
 
       //Auxiliary variables
       Node node;
@@ -4543,45 +4556,56 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
   public void fillCsvIntegrationPointsListFromOutputData() {
 
+    FileWriter fileWriter;
+
+    if (this.csvIntPointsOutputFile == null) {
+      //If it doesn't exist, create a new file and set its header
+      this.csvIntPointsOutputFile = new File(this.csvPath + File.separator + this.csvBaseFileName + "-integrationpointsresults.csv");
+
+      try {
+
+        //Initialization of the file writer
+        fileWriter = new FileWriter(this.csvIntPointsOutputFile);
+
+        //Setting the header
+        String header = "";
+        header += "step" + this.COMMA_DELIMITER;
+        header += "x" + this.COMMA_DELIMITER;
+        header += "y" + this.COMMA_DELIMITER;
+        header += "z" + this.COMMA_DELIMITER;
+
+        String[] spv;
+        spv = this.discreteModel.getGlobalAnalysisModel().getInternalVariablesLabels();
+        for (int i = 0; i < spv.length; i++) {
+          header += spv[i] + this.COMMA_DELIMITER;
+        }
+
+        spv = this.discreteModel.getGlobalAnalysisModel().getDualInternalVariablesLabels();
+        for (int i = 0; i < spv.length; i++) {
+          header += spv[i] + this.COMMA_DELIMITER;
+        }
+
+        header += "Constitutive variables labels" + this.NEW_LINE_SEPARATOR;
+
+        //      header += "D" + this.COMMA_DELIMITER;
+        //      header += "1/H" + this.COMMA_DELIMITER;
+        //      header += "eq_strain"  + this.NEW_LINE_SEPARATOR;
+
+        //Appending the header
+        fileWriter.append(header);
+        
+        fileWriter.flush();
+        fileWriter.close();
+
+      } catch (Exception e) {
+        // TODO: handle exception
+      }
+    } //End of existence check
+
     try {
 
-      
-      if (this.csvIntPointsOutputFile == null) {
-        this.csvIntPointsOutputFile = new File(this.csvPath + File.separator + this.csvBaseFileName + "-integrationpointsresults.csv");
-      }
-      
-      //Creates the background cells list file
-//      File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-integrationpointsresults.csv");
-
       //Setting the file writer 
-      FileWriter fileWriter = new FileWriter(this.csvIntPointsOutputFile);
-
-      //Setting the header of the file
-      String header = "";
-      header += "step" + this.COMMA_DELIMITER;
-      header += "x" + this.COMMA_DELIMITER;
-      header += "y" + this.COMMA_DELIMITER;
-      header += "z" + this.COMMA_DELIMITER;
-
-      String[] spv;
-      spv = this.discreteModel.getGlobalAnalysisModel().getInternalVariablesLabels();
-      for (int i = 0; i < spv.length; i++) {
-        header += spv[i] + this.COMMA_DELIMITER;
-      }
-
-      spv = this.discreteModel.getGlobalAnalysisModel().getDualInternalVariablesLabels();
-      for (int i = 0; i < spv.length; i++) {
-        header += spv[i] + this.COMMA_DELIMITER;
-      }
-
-      header += "Constitutive variables labels" + this.NEW_LINE_SEPARATOR;
-
-      //      header += "D" + this.COMMA_DELIMITER;
-      //      header += "1/H" + this.COMMA_DELIMITER;
-      //      header += "eq_strain"  + this.NEW_LINE_SEPARATOR;
-
-      //Appending the header
-      fileWriter.append(header);
+      fileWriter = new FileWriter(this.csvIntPointsOutputFile, true);
 
       //Auxiliary variables
       IntegrationDomain intDom;
@@ -4631,17 +4655,18 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
             if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
               //Reading the deformation tensor
-              Tensor defTensor;
-              if (dg.getRepresentation().getConstitutiveVariables().containsKey("STRAIN_TENSOR")) {
-                defTensor = (Tensor) dg.getRepresentation().getConstitutiveVariables().get("STRAIN_TENSOR");
-              } else if (dg.getRepresentation().getConstitutiveVariables().containsKey("GENERALIZED_STRAIN_TENSOR")) {
-                defTensor = (Tensor) dg.getRepresentation().getConstitutiveVariables().get("GENERALIZED_STRAIN_TENSOR");
-              } else {
-                defTensor = null;
-                fileWriter.close();
-                throw new UnsupportedOperationException("Can't find a deformation tensor");
-              }
-              IVector defVector = dg.getRepresentation().getAnalysisModel().getActiveInternalVariablesVector(defTensor.getTensor());
+//              Tensor defTensor;
+//              if (dg.getRepresentation().getConstitutiveVariables().containsKey("STRAIN_TENSOR")) {
+//                defTensor = (Tensor) dg.getRepresentation().getConstitutiveVariables().get("STRAIN_TENSOR");
+//              } else if (dg.getRepresentation().getConstitutiveVariables().containsKey("GENERALIZED_STRAIN_TENSOR")) {
+//                defTensor = (Tensor) dg.getRepresentation().getConstitutiveVariables().get("GENERALIZED_STRAIN_TENSOR");
+//              } else {
+//                defTensor = null;
+//                fileWriter.close();
+//                throw new UnsupportedOperationException("Can't find a deformation tensor");
+//              }
+//              IVector defVector = dg.getRepresentation().getAnalysisModel().getActiveInternalVariablesVector(defTensor.getTensor());
+              IVector defVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
 
               //Appending the components
               for (int i = 0; i < defVector.getSize(); i++) {
@@ -4650,17 +4675,18 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
               }
 
               //Reading the stress tensor
-              Tensor stressTensor;
-              if (dg.getRepresentation().getConstitutiveVariables().containsKey("STRESS_TENSOR")) {
-                stressTensor = (Tensor) dg.getRepresentation().getConstitutiveVariables().get("STRESS_TENSOR");
-              } else if (dg.getRepresentation().getConstitutiveVariables().containsKey("GENERALIZED_STRESS_TENSOR")) {
-                stressTensor = (Tensor) dg.getRepresentation().getConstitutiveVariables().get("GENERALIZED_STRESS_TENSOR");
-              } else {
-                stressTensor = null;
-                fileWriter.close();
-                throw new UnsupportedOperationException("Can't find a stress tensor");
-              }
-              IVector stressVector = dg.getRepresentation().getAnalysisModel().getActiveInternalVariablesVector(defTensor.getTensor());
+//              Tensor stressTensor;
+//              if (dg.getRepresentation().getConstitutiveVariables().containsKey("STRESS_TENSOR")) {
+//                stressTensor = (Tensor) dg.getRepresentation().getConstitutiveVariables().get("STRESS_TENSOR");
+//              } else if (dg.getRepresentation().getConstitutiveVariables().containsKey("GENERALIZED_STRESS_TENSOR")) {
+//                stressTensor = (Tensor) dg.getRepresentation().getConstitutiveVariables().get("GENERALIZED_STRESS_TENSOR");
+//              } else {
+//                stressTensor = null;
+//                fileWriter.close();
+//                throw new UnsupportedOperationException("Can't find a stress tensor");
+//              }
+//              IVector stressVector = dg.getRepresentation().getAnalysisModel().getActiveInternalVariablesVector(defTensor.getTensor());
+              IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
 
               //Appending the components
               for (int i = 0; i < stressVector.getSize(); i++) {
@@ -4688,7 +4714,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             }
 
             //Appending the constitutive variables
-            if (dg.getRepresentation().constitutiveContainsKey(Degeneration.CONSTITUTIVE_VARIABLES)) {
+            if (!(dg.getRepresentation().getConstitutiveVariables() == null)) {
 
               //The constitutive variables labels
               String[] cvLabels = dg.getRepresentation().getCm().getConstitutiveVariablesLabels();
@@ -4696,19 +4722,26 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
               for (int i = 0; i < cvLabels.length; i++) {
                 constVarLabels += cvLabels[i] + " ";
               }
-              constVarLabels = constVarLabels.trim() + this.COMMA_DELIMITER;
+              constVarLabels = constVarLabels.trim();
 
               //Appending the labels
               fileWriter.append(constVarLabels);
               fileWriter.append(this.COMMA_DELIMITER);
 
               //The constitutive variables
-              IVector cv = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.CONSTITUTIVE_VARIABLES);
-              for (int i = 0; i < cvLabels.length; i++) {  
-                fileWriter.append(String.valueOf(cv.getElement(i)));
+              for (int i = 0; i < cvLabels.length; i++) {
+                double value = (double) dg.getRepresentation().getConstitutiveVariables().get(cvLabels[i]);
+                fileWriter.append(String.valueOf(value));
                 fileWriter.append(this.COMMA_DELIMITER);
               }
               fileWriter.append(this.NEW_LINE_SEPARATOR);
+              
+//              IVector cv = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.CONSTITUTIVE_VARIABLES);
+//              for (int i = 0; i < cvLabels.length; i++) {  
+//                fileWriter.append(String.valueOf(cv.getElement(i)));
+//                fileWriter.append(this.COMMA_DELIMITER);
+//              }
+//              fileWriter.append(this.NEW_LINE_SEPARATOR);
 
             } else {
               constVarLabels = "none";
