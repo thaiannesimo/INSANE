@@ -203,9 +203,9 @@ public class SlfiCmLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
    */
   public String[] getConstitutiveVariablesLabels() {
     String[] labels = new String[3];
-    labels[0] = "EquivalentStrain";
-    labels[1] = "Damage";
-    labels[2] = "HardeningSofteningPotential";
+    labels[0] = SlfiCmLemaitreChaboche.EQUIVALENT_STRAIN;
+    labels[1] = SlfiCmLemaitreChaboche.SDAMAGE;
+    labels[2] = SlfiCmLemaitreChaboche.HARDENING_SOFTENING_POTENTIAL;
     return labels;
   }
 
