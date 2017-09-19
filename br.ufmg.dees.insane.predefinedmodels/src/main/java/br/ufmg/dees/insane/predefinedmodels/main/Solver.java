@@ -51,25 +51,27 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  public static final String MAIN_FOLDER = "C:\\INSANE\\ARQUIVOS\\";
+  public static final String MAIN_FOLDER = "C:\\insane\\files\\";
 
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_NOTCHED_RECTANGULAR_STRIP_4;
+  private static ModelSelector problem = ModelSelector.BEM_L_PANEL;
   private static MethodSelector method = MethodSelector.AUTO;
 
   // -------------------------------------------------------------------------------
 
-  private static AssemblerSelector assembler = AssemblerSelector.NONLOCAL_IMPLICIT;
+  //private static AssemblerSelector assembler = AssemblerSelector.NONLOCAL_IMPLICIT;
+  private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
   private static int threadsToAssembly = 8;
 
   // -------------------------------------------------------------------------------
 
-  private static String material = MaterialSelector.M_SIMO_JU;  
+  private static String material = MaterialSelector.M_OLIVER;  
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   
-  private static ConstModelType cmt = ConstModelType.NON_LOCAL;
+  //private static ConstModelType cmt = ConstModelType.NON_LOCAL;
+  private static ConstModelType cmt = ConstModelType.LOCAL;
   private static DistributionFunction df = DistributionFunction.GAUSSIAN;
   private static double nonLocalDimL = 30.;
   private static double nonLocalConst = 0.5;
@@ -107,12 +109,12 @@ public class Solver {
   // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------
 
-  private static Integer discretizationFactorInitial = 0;
-  private static Integer discretizationFactorFinal = 0;
+  private static Integer discretizationFactorInitial = 3;
+  private static Integer discretizationFactorFinal = 4;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 200;
-  private static Integer numberOfStepsFinal = 200;
+  private static Integer numberOfStepsInitial = 100;
+  private static Integer numberOfStepsFinal = 100;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
@@ -1376,6 +1378,7 @@ public class Solver {
     BEM_3_POINT_BENDING_NOTCHED_BEAM,
     BEM_2D_BEAM1,
     BEM_2D_BEAM2,
+    BEM_L_PANEL,
 
     // - 2D Elasticity Infinite Domain
 
