@@ -4716,7 +4716,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             }
 
             //Appending the constitutive variables
-            if (!(dg.getRepresentation().getConstitutiveVariables() == null)) {
+            if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
 
               //The constitutive variables labels
               String[] cvLabels = dg.getRepresentation().getCm().getConstitutiveVariablesLabels();
