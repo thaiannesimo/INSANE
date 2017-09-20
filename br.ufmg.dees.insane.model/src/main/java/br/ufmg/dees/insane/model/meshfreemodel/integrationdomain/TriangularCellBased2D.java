@@ -27,12 +27,15 @@
 package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.datamodel.DataModel;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ListIterator;
 
@@ -48,6 +51,11 @@ import java.util.ListIterator;
 public class TriangularCellBased2D extends IntegrationDomainStrategy {
 
   /**
+   * The number of cells in each integration domain.
+   */
+  private int numberOfCells;
+
+  /**
    * Default constructor.
    */
   public TriangularCellBased2D() {
@@ -55,59 +63,247 @@ public class TriangularCellBased2D extends IntegrationDomainStrategy {
 
   @Override
   public void generateIntegrationDomains() {
-    
+
     //Auxiliary variables
     Face face;
     IntegrationDomain intDom;
-    IntegrationCell intCell;
-    Loop loop;
-    HalfEdge he;
-    
+
     //Loop over the faces of the domain topology
     ListIterator<Face> faces = this.getDomainDataStructure().getFacesList().listIterator();
     while (faces.hasNext()) {
       //The current face
       face = faces.next();
-      
+
       //Initialization of the new integration domain
       intDom = new IntegrationDomain();
-      
+
       //Setting the label of the integration domain
       intDom.setLabel("ID-" + face.getId());
-      
+
       //Setting the integration order
       intDom.setIntegrationOrder(this.getIntegrationOrder());
+
+      //Setting the integration cells
+      this.setIntegrationCells(intDom, face);
+
+      //Add the integration domain to the list of integration domains of the model
+      this.getModel().addIntegrationDomain(intDom);
+
+    } //End loop over the faces of the half-edge data structure
+
+  }
+
+  /**
+   * Set the integration cells for the informed integration domain.
+   * @param intDom an integration domain
+   * @param face the face associated to the informed integration domain
+   */
+  private void setIntegrationCells(IntegrationDomain intDom, Face face) {
+
+    if (this.numberOfCells == 1) {
+      
+      /*
+       * The integration cell coincide with the integration domain.
+       */
       
       //Setting the integration cell of this domain
-      intCell = new TriangularIntCell();
-      
+      IntegrationCell intCell = new TriangularIntCell();
+
       //Set the cell label
       intCell.setLabel("IC-1");
-      
+
       //Set the cell vertices
-      loop = face.getLoopList().get(0);
+      Loop loop = face.getLoopList().get(0);
       ListIterator<HalfEdge> hes = loop.getHalfEdgeList().listIterator();
       while (hes.hasNext()) { 
         //The current half-edge
-        he = hes.next();
+        HalfEdge he = hes.next();
         //Read the vertex of this half-edge and add it to the vertices list of the cell
         intCell.addVertex(he.getVertex().getCoords());
       }
-            
+
       //Set the cell values
       intCell.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
       intCell.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
       intCell.addDegeneration((Degeneration) face.getValue(DataModel.DEGENERATION));
       intCell.getDegenerations().get(0).addMeshFreeValue(Degeneration.FACE_ID, face.getId());
-      
+
       //Add the cell to the integration domain
       intDom.addIntegrationCell(intCell);
       
-      //Add the integration domain to the list of integration domains of the model
-      this.getModel().addIntegrationDomain(intDom);
+    } else if (this.numberOfCells == 2) {
+
+      /*
+       * The triangular integration domain is divided in two triangular cells. The two 
+       * cells are obtained dividing the original integration domain with a line from 
+       * the midpoint of the edge with maximum length to the node opposite to that edge.
+       */
       
-    } //End loop over the faces of the half-edge data structure
-    
+      //The length of an edge
+      double length = 0.0;
+      
+      //The edge with maximum length
+      Edge maxEdge = null;
+      
+      //Initialization of the two integration cells
+      IntegrationCell intCell1 = new TriangularIntCell();
+      IntegrationCell intCell2 = new TriangularIntCell();
+
+      //Setting the labels
+      intCell1.setLabel("IC-1");
+      intCell2.setLabel("IC-2");
+
+      //Search for the edge with maximum length
+      Loop loop = face.getLoopList().get(0);
+      ListIterator<HalfEdge> hes = loop.getHalfEdgeList().listIterator();
+      while (hes.hasNext()) { 
+        //The current half-edge
+        HalfEdge he = hes.next();
+        //The edge associated to this half-edge
+        Edge edge = he.getEdge();
+        if (edge.getLength() > length) {
+          length = edge.getLength();
+          maxEdge = edge;
+        }
+      } //End loop over the half-edges
+
+      //The additional vertex
+      Vertex midPoint = maxEdge.getMidPoint(); 
+      
+      //Get the two vertices that belong to the edge with maximum length and the one which doesn't belong to it
+      Vertex[] vertices12 = new Vertex[2];
+      Vertex vertex3 = null;
+      hes = loop.getHalfEdgeList().listIterator();
+      int counter = 0;
+      while (hes.hasNext()) { 
+        //The current half-edge
+        HalfEdge he = hes.next();
+        //The vertex associated to this half-edge
+        Vertex vertex = he.getVertex();
+        
+        if (vertex.isTheSame(maxEdge.getLeftHalfEdge().getVertex()) || vertex.isTheSame(maxEdge.getRightHalfEdge().getVertex())) {
+          vertices12[counter] = vertex;
+          counter++;
+        } else {
+          vertex3 = vertex;
+        }
+        
+      } //End loop over the half-edges
+      
+      //Set the cells vertices
+      intCell1.addVertex(vertices12[0].getCoords());
+      intCell1.addVertex(midPoint.getCoords());
+      intCell1.addVertex(vertex3.getCoords());
+      
+      intCell2.addVertex(vertices12[1].getCoords());
+      intCell2.addVertex(midPoint.getCoords());
+      intCell2.addVertex(vertex3.getCoords());
+      
+      //Set the attributes
+      intCell1.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
+      intCell1.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
+      intCell1.addDegeneration((Degeneration) face.getValue(DataModel.DEGENERATION));
+      intCell1.getDegenerations().get(0).addMeshFreeValue(Degeneration.FACE_ID, face.getId());
+      
+      intCell2.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
+      intCell2.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
+      intCell2.addDegeneration((Degeneration) face.getValue(DataModel.DEGENERATION));
+      intCell2.getDegenerations().get(0).addMeshFreeValue(Degeneration.FACE_ID, face.getId());
+      
+      //Adding the cells to the integration domain
+      intDom.addIntegrationCell(intCell1);
+      intDom.addIntegrationCell(intCell2);
+      
+    } else if (this.numberOfCells == 3) {
+      
+      /*
+       * The integration domain is divided in three triangular integration cells. The three triangles 
+       * are obtained using the centroid of the integration domain as an additional vertex.
+       */
+      
+      //Initialization of the three integration cells
+      IntegrationCell intCell1 = new TriangularIntCell();
+      IntegrationCell intCell2 = new TriangularIntCell();
+      IntegrationCell intCell3 = new TriangularIntCell();
+
+      //Setting the labels
+      intCell1.setLabel("IC-1");
+      intCell2.setLabel("IC-2");
+      intCell3.setLabel("IC-3");
+      
+      //Getting the vertices of the integration domain
+      IPoint3d[] triangleVertices = new IPoint3d[3];
+      int counter = 0;
+      Loop loop = face.getLoopList().getFirst();
+      ListIterator<HalfEdge> hes = loop.getHalfEdgeList().listIterator();
+      while (hes.hasNext()) {
+        //The current half-edge 
+        HalfEdge he = hes.next();
+        triangleVertices[counter] = he.getVertex().getCoords();
+        counter++;
+      }
+      
+      //Evaluating the centroid of the integration domain
+      IPoint3d centroid = new IPoint3d(
+          (triangleVertices[0].getX() + triangleVertices[1].getX() + triangleVertices[2].getX()) / 3.0, 
+          (triangleVertices[0].getY() + triangleVertices[1].getY() + triangleVertices[2].getY()) / 3.0);
+      
+      //Adding the vertices to the cells
+      intCell1.addVertex(triangleVertices[0]);
+      intCell1.addVertex(triangleVertices[1]);
+      intCell1.addVertex(centroid);
+      
+      intCell2.addVertex(triangleVertices[1]);
+      intCell2.addVertex(triangleVertices[2]);
+      intCell2.addVertex(centroid);
+      
+      intCell3.addVertex(triangleVertices[2]);
+      intCell3.addVertex(triangleVertices[0]);
+      intCell3.addVertex(centroid);
+      
+      //Set the attributes
+      intCell1.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
+      intCell1.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
+      intCell1.addDegeneration((Degeneration) face.getValue(DataModel.DEGENERATION));
+      intCell1.getDegenerations().get(0).addMeshFreeValue(Degeneration.FACE_ID, face.getId());
+      
+      intCell2.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
+      intCell2.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
+      intCell2.addDegeneration((Degeneration) face.getValue(DataModel.DEGENERATION));
+      intCell2.getDegenerations().get(0).addMeshFreeValue(Degeneration.FACE_ID, face.getId());
+      
+      intCell3.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
+      intCell3.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
+      intCell3.addDegeneration((Degeneration) face.getValue(DataModel.DEGENERATION));
+      intCell3.getDegenerations().get(0).addMeshFreeValue(Degeneration.FACE_ID, face.getId());
+      
+      //Adding the cells to the integration domain
+      intDom.addIntegrationCell(intCell1);
+      intDom.addIntegrationCell(intCell2);
+      intDom.addIntegrationCell(intCell3);
+      
+      
+    } else if (this.numberOfCells == 4) {
+      throw new UnsupportedOperationException("Unsupported number of integration cells");
+    } else {
+      throw new UnsupportedOperationException("Unsupported number of integration cells");
+    }
+  }
+
+  /**
+   * Returns the number of cells.
+   * @return the number of cells
+   */
+  public int getNumberOfCells() {
+    return numberOfCells;
+  }
+
+  /**
+   * Set the number of cells.
+   * @param numberOfCells the number of cells to set
+   */
+  public void setNumberOfCells(int numberOfCells) {
+    this.numberOfCells = numberOfCells;
   }
 
 }

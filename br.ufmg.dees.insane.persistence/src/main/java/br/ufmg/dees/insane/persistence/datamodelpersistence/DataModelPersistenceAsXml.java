@@ -247,6 +247,10 @@ public class DataModelPersistenceAsXml extends Persistence {
             intOrder[0] = Integer.parseInt(intDomStrategyElement.getAttributeValue(new QName(null, "intOrd")).trim());
           }
           intDomStrategy.setIntegrationOrder(intOrder);
+          
+          //The number of cells for each integration domain
+          int cellsNumb = Integer.parseInt(intDomStrategyElement.getAttributeValue(new QName(null, "cells")).trim());
+          ((TriangularCellBased2D) intDomStrategy).setNumberOfCells(cellsNumb);
         } else {
           throw new Exception("Invalid IntegrationDomainsStrategy Class");
         }
