@@ -51,5 +51,23 @@ public abstract class NodalDistributionStrategy {
    * @return the new half-edge data structure
    */
   public abstract HalfEdgeDataStructure generateVertices(HalfEdgeDataStructure heds);
+  
+  /**
+   * Instance factory.
+   * @param st a label
+   * @return an instance of this class
+   */
+  public static NodalDistributionStrategy createInstance(String st) {
+    
+    if (st.equals(RandomDistribution.class.getSimpleName())) {
+      return new RandomDistribution();
+    }
+    
+    if (st.equals(InformedDistribution.class.getSimpleName())) {
+      return new InformedDistribution();
+    }
+    
+    return null;
+  }
 
 }

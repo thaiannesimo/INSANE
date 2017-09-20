@@ -48,6 +48,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.NsPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.topology.InformedDistribution;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
@@ -58,24 +59,24 @@ import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
  *
  */
 public abstract class MeshfreeModelGenerator {
-  
+
   /**
    * The data model.
    */
   private DataModel dataModel;
-  
+
   /**
    * The discrete model.
    */
   private MeshfreeModel discreteModel;
-  
+
   /**
    * Generate a discrete model.
    * @throws Exception exception
    */
   @SuppressWarnings("unchecked")
   public void generateDiscreteModel() throws Exception {
-    
+
     System.out.println("----------------------------------------------------");
     System.out.println("Generation of the discrete model by the meshfree data manager");
     System.out.println("Method: " + this.dataModel.getDiscreteModelParameters().get(DataModel.MODEL));
@@ -83,7 +84,7 @@ public abstract class MeshfreeModelGenerator {
     System.out.println("Global analysis model: " + ((AnalysisModel) this.dataModel.getDiscreteModelParameters().get(DataModel.GLOBAL_ANALYSIS_MODEL)).getClass().getSimpleName());
     System.out.println("----------------------------------------------------");
     final long startTimeTot = System.currentTimeMillis();
-    
+
     //The discrete model
     String method = (String) this.dataModel.getDiscreteModelParameters().get(DataModel.MODEL);
     if (method.equals(NsPimMeshfreeModel.class.getSimpleName())) {
@@ -93,57 +94,57 @@ public abstract class MeshfreeModelGenerator {
     } else {
       throw new Exception("Invalid Meshfree Model");
     }
-    
+
     //Setting the global analysis model into the discrete model
     this.discreteModel.setGlobalAnalysisModel((AnalysisModel) this.dataModel.getDiscreteModelParameters().get(DataModel.GLOBAL_ANALYSIS_MODEL));
-    
+
     //Setting the problem driver into the discrete model
     this.discreteModel.setProblemDriver((ProblemDriver) this.dataModel.getDiscreteModelParameters().get(DataModel.PROBLEM_DRIVER));
-    
+
     //Setting the materials list
     this.discreteModel.addMaterials(this.dataModel.getPhysicalModel().getMaterials());
-    
+
     //Setting the degenerations list
     this.discreteModel.addDegenerations(this.dataModel.getPhysicalModel().getDegenerations());
-    
+
     //Setting the support nodes strategy
     this.discreteModel.setSupportNodesStrategy((SupportNodesStrategy) this.dataModel.getDiscreteModelParameters().get(DataModel.SUPPORT_NODES_SCHEME));
-    
+
     //Setting the shape function
     // TODO see how to treat different shape functions
     this.discreteModel.setShape(((ArrayList<MeshfreeShape>) this.dataModel.getDiscreteModelParameters().get(DataModel.SHAPE_FUNCTIONS_LIST)).get(0));
-    
+
     //Setting the scalar functions list
     ListIterator<ScalarFunction> scalarFunctions = this.dataModel.getPhysicalModel().getScalarFunctions().listIterator();
     while (scalarFunctions.hasNext()) {
       this.discreteModel.add(scalarFunctions.next());
     }
-    
+
     //Setting the loading combinations list
     ListIterator<LoadCombination> loadCombinations = this.dataModel.getPhysicalModel().getLoadCombinations().listIterator();
     while (loadCombinations.hasNext()) {
       this.discreteModel.add(loadCombinations.next());
     }
-    
+
     /*
      * Generation of the vertices in the physical domain and of 
      * the background half-edge data structure.
      */
     this.generateVertices();
-    
+
     //Transfer the attributes to the new half-edge data structure
     this.attributesTransfer();
-    
+
     //Generation of the nodes.
     this.generateNodes();
-    
+
     //Generation of the integration domains.
     this.generateIntegrationDomain();
-    
+
     //Generation of the loadings
     this.generateLoadings();
-  
-    
+
+
     long endTimeTot = System.currentTimeMillis();
     System.out.println("----------------------------------------------------");
     System.out.println("Discrete model generated");
@@ -152,7 +153,7 @@ public abstract class MeshfreeModelGenerator {
     System.out.println("----------------------------------------------------");
 
   }
-  
+
   /**
    * Transfer the attributes defined in a map of the data model to the 
    * new half-edge data structure.
@@ -165,7 +166,7 @@ public abstract class MeshfreeModelGenerator {
      * of the mid points fall in one of the faces of the original data structure, 
      * the values of that face are transferred to the considered face.
      */
-    
+
     ListIterator<Face> faces = this.getDiscreteModel().getDomainTopology().getFacesList().listIterator();
     ListIterator<Loop> loops;
     ListIterator<HalfEdge> halfEdges;
@@ -179,53 +180,76 @@ public abstract class MeshfreeModelGenerator {
     AnalysisModel am;
     ConstitutiveModel cm;
     Degeneration dg;
-    
-    while (faces.hasNext()) { //Cycle over the faces
-      //A face of the new data structure
-      face = faces.next();
-      //List iterator for the faces of the original data structure
-      originalFaces = this.getDataModel().getPhysicalModel().getDomainTopology().getFacesList().listIterator();
 
-      while (originalFaces.hasNext() & !isInside) { //Cycle over the original faces
-        //A face of the original data structure
-        originalFace = originalFaces.next();
-        //List iterator for the loops of the face of the new data structure
-        loops = face.getLoopList().listIterator();
+    if (!(this.getDataModel().getNodalDistribution() instanceof InformedDistribution)) {
 
-        while (loops.hasNext() ) { //Cycle over the loops
-          //A loop of the face of the new data structure
-          loop = loops.next();
-          //List iterator for the half-edges that compose the selected loop
-          halfEdges = loop.getHalfEdgeList().listIterator();
+      while (faces.hasNext()) { //Cycle over the faces
+        //A face of the new data structure
+        face = faces.next();
+        //List iterator for the faces of the original data structure
+        originalFaces = this.getDataModel().getPhysicalModel().getDomainTopology().getFacesList().listIterator();
 
-          while (halfEdges.hasNext()) { //Cycle over the half-edges
-            //A half-edge of the selected loop
-            halfEdge = halfEdges.next();
-            //The edge associated to the selected half-edge
-            edge = halfEdge.getEdge();
-            //Checking if the mid point of the edge is inside the originalFace
-            isInside = edge.getMidPoint().isInsideWn(originalFace); 
+        while (originalFaces.hasNext() & !isInside) { //Cycle over the original faces
+          //A face of the original data structure
+          originalFace = originalFaces.next();
+          //List iterator for the loops of the face of the new data structure
+          loops = face.getLoopList().listIterator();
 
-            if (isInside) {
-              HashMap<String, Object> newValues = new HashMap<>();
-              HashMap<String, Object> previousValues = (HashMap<String, Object>) this.dataModel.getFacesAttributes().get(originalFace.getId());
-              am = (AnalysisModel) previousValues.get(DataModel.ANALYSIS_MODEL);
-              cm = (ConstitutiveModel) previousValues.get(DataModel.CONSTITUTIVE_MODEL);
-              dg = (Degeneration) previousValues.get(DataModel.DEGENERATION);
-              newValues.put(DataModel.ANALYSIS_MODEL, am);
-              newValues.put(DataModel.CONSTITUTIVE_MODEL, cm);
-              newValues.put(DataModel.DEGENERATION, dg);
-              face.setValues(newValues);
-            }
+          while (loops.hasNext() ) { //Cycle over the loops
+            //A loop of the face of the new data structure
+            loop = loops.next();
+            //List iterator for the half-edges that compose the selected loop
+            halfEdges = loop.getHalfEdgeList().listIterator();
 
-          } //Cycle over the half-edges
-        } //Cycle over the loops
-      } //Cycle over the original faces
+            while (halfEdges.hasNext()) { //Cycle over the half-edges
+              //A half-edge of the selected loop
+              halfEdge = halfEdges.next();
+              //The edge associated to the selected half-edge
+              edge = halfEdge.getEdge();
+              //Checking if the mid point of the edge is inside the originalFace
+              isInside = edge.getMidPoint().isInsideWn(originalFace); 
+
+              if (isInside) {
+                HashMap<String, Object> newValues = new HashMap<>();
+                HashMap<String, Object> previousValues = (HashMap<String, Object>) this.dataModel.getFacesAttributes().get(originalFace.getId());
+                am = (AnalysisModel) previousValues.get(DataModel.ANALYSIS_MODEL);
+                cm = (ConstitutiveModel) previousValues.get(DataModel.CONSTITUTIVE_MODEL);
+                dg = (Degeneration) previousValues.get(DataModel.DEGENERATION);
+                newValues.put(DataModel.ANALYSIS_MODEL, am);
+                newValues.put(DataModel.CONSTITUTIVE_MODEL, cm);
+                newValues.put(DataModel.DEGENERATION, dg);
+                face.setValues(newValues);
+              }
+
+            } //Cycle over the half-edges
+          } //Cycle over the loops
+        } //Cycle over the original faces
+
+        //Restoring the false values to the field isInside
+        isInside = false;
+
+      } //Cycle over the faces
+
+    } else {
       
-      //Restoring the false values to the field isInside
-      isInside = false;
-      
-    } //Cycle over the faces
+      //Loop over the faces
+      while (faces.hasNext()) { 
+        //The current face
+        face = faces.next();
+        
+        HashMap<String, Object> newValues = new HashMap<>();
+        HashMap<String, Object> previousValues = (HashMap<String, Object>) this.dataModel.getFacesAttributes().get(face.getId());
+        am = (AnalysisModel) previousValues.get(DataModel.ANALYSIS_MODEL);
+        cm = (ConstitutiveModel) previousValues.get(DataModel.CONSTITUTIVE_MODEL);
+        dg = (Degeneration) previousValues.get(DataModel.DEGENERATION);
+        newValues.put(DataModel.ANALYSIS_MODEL, am);
+        newValues.put(DataModel.CONSTITUTIVE_MODEL, cm);
+        newValues.put(DataModel.DEGENERATION, dg);
+        face.setValues(newValues);
+        
+      }
+
+    }
   }
 
   /**
@@ -234,31 +258,31 @@ public abstract class MeshfreeModelGenerator {
    * @throws Exception 
    */
   protected abstract void generateVertices() throws Exception;
-  
+
   /**
    * Generates the nodes list of the model, using the vertices of the 
    * half-edge data structure generated by the NodalDistribution class.
    */
   protected abstract void generateNodes();
-  
+
   /**
    * Generates the integration domains of the problem, depending 
    * on the strategy prescribed by the class IntegrationDomainStrategy.
    */
   protected void generateIntegrationDomain() {
-    
+
     System.out.println("3 - Generation of the integration domains");
     long startTime = System.currentTimeMillis();
-    
+
     this.dataModel.getIntegrationDomainsStrategy().setDomainDataStructure(this.discreteModel.getDomainTopology());
     this.dataModel.getIntegrationDomainsStrategy().setModel(this.discreteModel);
     this.dataModel.getIntegrationDomainsStrategy().generateIntegrationDomains();
-    
+
     long endTime = System.currentTimeMillis();
     System.out.println("OPERATION SUCCEEDED");
     System.out.println("Time: " + (endTime - startTime) + " ms");
   }
-  
+
   /**
    * Generates the loadings of the discrete model using the 
    * informations contained in the data model.
@@ -308,6 +332,6 @@ public abstract class MeshfreeModelGenerator {
     }
     return null;
   }
-  
+
 
 }

@@ -93,7 +93,7 @@ public class TriangularCellBased2D extends IntegrationDomainStrategy {
         //Read the vertex of this half-edge and add it to the vertices list of the cell
         intCell.addVertex(he.getVertex().getCoords());
       }
-      
+            
       //Set the cell values
       intCell.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
       intCell.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));

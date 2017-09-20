@@ -207,15 +207,26 @@ public class DataModelPersistenceAsXml extends Persistence {
 
       if (!(discretizationStrategyElement == null)) {
 
-        //Reading the nodal distribution strategy
-        OMElement nodesStrategyElement = discretizationStrategyElement.getFirstChildWithName(new QName(ns, Persistence.NODAL_DISTRIBUTION_STRATEGY));
-        if (nodesStrategyElement.getAttributeValue(new QName(null, "type")).trim().equals(RandomDistribution.class.getSimpleName())) {
-          nodesStrategy = new RandomDistribution();
-          ((RandomDistribution) nodesStrategy).setSubdivisionSize(Double.parseDouble(nodesStrategyElement.getAttributeValue(new QName(null, "size")).trim()));
+        //Reading the <NodalDistributionStrategy>
+        if (!(discretizationStrategyElement.getFirstChildWithName(new QName(ns, Persistence.NODAL_DISTRIBUTION_STRATEGY)) == null)) {
+          OMElement nodesStrategyElement = discretizationStrategyElement.getFirstChildWithName(new QName(ns, Persistence.NODAL_DISTRIBUTION_STRATEGY));
+          //The label of the nodal distribution strategy
+          text = nodesStrategyElement.getAttributeValue(new QName(null, "type")).trim();
+          //Creating an instance of the nodal distribution strategy
+          nodesStrategy = NodalDistributionStrategy.createInstance(text);
+          
+          //Reading the <TriangularSubdivisionSize>
+          if (!(nodesStrategyElement.getFirstChildWithName(new QName(ns, "TriangularSubdivisionSize")) == null)) {
+            text = nodesStrategyElement.getFirstChildWithName(new QName(ns, "TriangularSubdivisionSize")).getText().trim();
+            ((RandomDistribution) nodesStrategy).setSubdivisionSize(Double.parseDouble(text));
+          }
+          
+          //Setting the nodal distribution stategy into the model
+          this.dataModel.setNodalDistribution(nodesStrategy);
+          
         } else {
           throw new Exception("Invalid NodalDistributionStrategy Class");
-        }
-        this.dataModel.setNodalDistribution(nodesStrategy);
+        } //End of <NodalDistributionStrategy>
 
         //Reading the integration domains strategy
         OMElement intDomStrategyElement = discretizationStrategyElement.getFirstChildWithName(new QName(ns, Persistence.INTEGRATION_DOMAINS_STRATEGY));
@@ -386,15 +397,15 @@ public class DataModelPersistenceAsXml extends Persistence {
           String dgLabel = faceAttributes.getFirstChildWithName(new QName(ns, "Degeneration")).getText().trim();
           Degeneration dg = this.dataModel.getPhysicalModel().getDegeneration(dgLabel);
           //The shape function
-          String shapeLabel = faceAttributes.getFirstChildWithName(new QName(ns, "ShapeFunction")).getText().trim();
-          ArrayList<MeshfreeShape> shapes = (ArrayList<MeshfreeShape>) this.dataModel.getDiscreteModelParameters().get(DataModel.SHAPE_FUNCTIONS_LIST);
-          ListIterator<MeshfreeShape> shapesList = shapes.listIterator();
-          while (shapesList.hasNext()) {
-            MeshfreeShape shape = shapesList.next();
-            if (shapeLabel.equals(shape.getLabel())) {
-              faceAttributesMap.put(DataModel.SHAPE_FUNCTION, shape);
-            }
-          }
+//          String shapeLabel = faceAttributes.getFirstChildWithName(new QName(ns, "ShapeFunction")).getText().trim();
+//          ArrayList<MeshfreeShape> shapes = (ArrayList<MeshfreeShape>) this.dataModel.getDiscreteModelParameters().get(DataModel.SHAPE_FUNCTIONS_LIST);
+//          ListIterator<MeshfreeShape> shapesList = shapes.listIterator();
+//          while (shapesList.hasNext()) {
+//            MeshfreeShape shape = shapesList.next();
+//            if (shapeLabel.equals(shape.getLabel())) {
+//              faceAttributesMap.put(DataModel.SHAPE_FUNCTION, shape);
+//            }
+//          }
 
           faceAttributesMap.put(DataModel.ANALYSIS_MODEL, am);
           faceAttributesMap.put(DataModel.CONSTITUTIVE_MODEL, cm);
