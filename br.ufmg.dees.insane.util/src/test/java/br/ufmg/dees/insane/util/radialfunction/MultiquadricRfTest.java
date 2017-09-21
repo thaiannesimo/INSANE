@@ -67,7 +67,7 @@ public class MultiquadricRfTest {
     System.out.println("Radial function value: \n" + f);
     System.out.println("----------------------------------------");
 
-    assertEquals(9.0, f, 0.0);
+    assertEquals(9.0, f, 0.00001);
 
   }
 
@@ -82,7 +82,7 @@ public class MultiquadricRfTest {
     System.out.println("Derived radial function value: \n" + df);
     System.out.println("----------------------------------------");
 
-    assertEquals(81.0, df, 0.0);
+    assertEquals(0.458123, df, 0.00001);
 
   }
 
