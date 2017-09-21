@@ -67,18 +67,6 @@ public abstract class RadialBasisFunctions extends BasisFunctions {
 	  super();
 	  this.rf = rf;
   }
-  
-  /**
-   * Construct a radial basis function and set its radial function and centers.
-   * @param rf the radial function of the basis
-   * @param centers the centers of the radial functions
-   */
-//  public RadialBasisFunctions(RadialFunction rf, ArrayList<MeshfreeNode> centers) {
-//    super();
-//    this.rf = rf;
-//    this.centers = centers;
-//    this.setnBasisFunctions(centers.size());
-//  }
 
   /**
    * Returns the radial function of this basis.
