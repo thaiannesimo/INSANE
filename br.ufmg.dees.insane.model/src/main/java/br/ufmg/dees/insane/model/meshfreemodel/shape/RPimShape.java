@@ -55,7 +55,7 @@ public class RPimShape extends MeshfreeShape {
     //Initialization of the 1-row matrix of shape functions
     IMatrix sf = new IMatrix(1, supportNodes.size()); 
     
-    //Setting the number of basis functions and the order of the polynomial basis
+    //Setting the number of basis functions and the order of the radial basis
     this.getBasisFunction().setnBasisFunctions(supportNodes.size());
     
     //Setting the centers of the radial basis functions
