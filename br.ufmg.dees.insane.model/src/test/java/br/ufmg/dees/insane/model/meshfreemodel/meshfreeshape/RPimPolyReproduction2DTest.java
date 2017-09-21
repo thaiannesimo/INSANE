@@ -119,17 +119,19 @@ public class RPimPolyReproduction2DTest {
     IMatrix functions = this.shape.getShapeFunction(this.point, this.supportNodes);
 
     System.out.println("----------------------------------------");
-    System.out.println("Testing the method getShapeFunction of the class PimShape");
+    System.out.println("Testing the method getShapeFunction of the class RPimPolyReproductionShape");
 
     System.out.println("Shape functions: \n" + functions.toString());
 
     System.out.println("----------------------------------------");
 
-//    assertEquals(0.22994954, functions.getElement(0, 0), 0.000001);
-//    assertEquals(0.22994954, functions.getElement(0, 1), 0.000001);
-//    assertEquals(0.11316711, functions.getElement(0, 2), 0.000001);
+    assertEquals(0.0535, functions.getElement(0, 0), 0.0001);
+    assertEquals(-0.1071, functions.getElement(0, 1), 0.0001);
+    assertEquals(0.5282, functions.getElement(0, 2), 0.0001);
+    assertEquals(0.5023, functions.getElement(0, 3), 0.0001);
+    assertEquals(-0.0891, functions.getElement(0, 4), 0.0001);
+    assertEquals(0.1122, functions.getElement(0, 5), 0.0001);
     
-    fail("Not yet implemented");
   }
 
   /**
@@ -137,7 +139,38 @@ public class RPimPolyReproduction2DTest {
    */
   @Test
   public void testGetShapeFunctionAndDerivative() {
-    fail("Not yet implemented");
+    
+    //The matrix of shape functions and derivatives
+    IMatrix functions = this.shape.getShapeFunctionAndDerivative(this.point, this.supportNodes);
+
+    System.out.println("----------------------------------------");
+    System.out.println("Testing the method getShapeFunctionAndDerivative of the class RPimPolyReproductionShape");
+
+    System.out.println("Shape functions: \n" + functions.toString());
+
+    System.out.println("----------------------------------------");
+
+    assertEquals(0.0535, functions.getElement(0, 0), 0.0001);
+    assertEquals(-0.1071, functions.getElement(0, 1), 0.0001);
+    assertEquals(0.5282, functions.getElement(0, 2), 0.0001);
+    assertEquals(0.5023, functions.getElement(0, 3), 0.0001);
+    assertEquals(-0.0891, functions.getElement(0, 4), 0.0001);
+    assertEquals(0.1122, functions.getElement(0, 5), 0.0001);
+    
+    assertEquals(-0.0595, functions.getElement(1, 0), 0.0001);
+    assertEquals(0.0557, functions.getElement(1, 1), 0.0001);
+    assertEquals(-0.2592, functions.getElement(1, 2), 0.0001);
+    assertEquals(0.2380, functions.getElement(1, 3), 0.0001);
+    assertEquals(-0.0403, functions.getElement(1, 4), 0.0001);
+    assertEquals(0.0653, functions.getElement(1, 5), 0.0001);
+    
+    assertEquals(-0.1372, functions.getElement(2, 0), 0.0001);
+    assertEquals(0.0332, functions.getElement(2, 1), 0.0001);
+    assertEquals(0.1546, functions.getElement(2, 2), 0.0001);
+    assertEquals(-0.1741, functions.getElement(2, 3), 0.0001);
+    assertEquals(-0.0126, functions.getElement(2, 4), 0.0001);
+    assertEquals(0.1361, functions.getElement(2, 5), 0.0001);
+    
   }
 
 }
