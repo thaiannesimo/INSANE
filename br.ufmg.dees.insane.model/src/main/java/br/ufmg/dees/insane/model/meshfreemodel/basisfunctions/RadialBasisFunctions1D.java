@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.basisfunctions;
 
-import java.util.ArrayList;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
@@ -47,8 +46,6 @@ public class RadialBasisFunctions1D extends RadialBasisFunctions {
 	public RadialBasisFunctions1D() {
 	}
 
-
-
 	/**
 	 * Construct a one-dimensional radial basis function and set its radial function.
 	 * @param rf the radial function of the basis
@@ -56,17 +53,6 @@ public class RadialBasisFunctions1D extends RadialBasisFunctions {
 	public RadialBasisFunctions1D(RadialFunction rf) {
 		super(rf);
 	}
-
-
-
-	/**
-	 * Construct a one-dimensional radial basis function and set its radial function and centers.
-	 * @param rf the radial function of the basis
-	 * @param centers the centers of the radial functions
-	 */
-//	public RadialBasisFunctions1D(RadialFunction rf, ArrayList<MeshfreeNode> centers) {
-//		super(rf, centers);
-//	}
 
 	@Override
 	public IMatrix getDerivedBasisFunctions(IPoint3d point) {
@@ -84,7 +70,7 @@ public class RadialBasisFunctions1D extends RadialBasisFunctions {
 			double dr = this.getRf().getDerivedRadialFunction(point, center);
 
 			//The derivative of the radial function with respect to x
-			double dx = 2.0 * (point.getX() - center.getX()) * dr;
+			double dx = (point.getX() - center.getX()) * dr / this.getRf().computeRadius(point, center);
 			df.setElement(counter, 0, dx);
 		}
 
