@@ -85,15 +85,16 @@ public class RPimPolyReproductionShape extends MeshfreeShape {
     IMatrix aux1 = new IMatrix();
     aux1.mul(pmT, rqInv);
     
-    //Computing the matrix Sb = ( Pm^T Rq^(-1) Pm ) Pm^T Rq^(-1)
+    //Computing the matrix Sb = ( Pm^T Rq^(-1) Pm )^(-1) Pm^T Rq^(-1)
     IMatrix sb = new IMatrix();
     sb.mul(aux1, pm);
+    sb = sb.pseudoInverse();
     sb.mul(aux1);
     
     //Computing the matrix Sa = Rq^(-1) - Rq^(-1) Pm Sb
     IMatrix aux2 = new IMatrix();
     aux2.mul(rqInv, pm);
-    aux2.add(sb);
+    aux2.mul(sb);
     IMatrix sa = new IMatrix();
     sa.sub(rqInv, aux2);
     
@@ -147,15 +148,16 @@ public class RPimPolyReproductionShape extends MeshfreeShape {
     IMatrix aux1 = new IMatrix();
     aux1.mul(pmT, rqInv);
     
-    //Computing the matrix Sb = ( Pm^T Rq^(-1) Pm ) Pm^T Rq^(-1)
+    //Computing the matrix Sb = ( Pm^T Rq^(-1) Pm )^(-1) Pm^T Rq^(-1)
     IMatrix sb = new IMatrix();
     sb.mul(aux1, pm);
+    sb = sb.pseudoInverse();
     sb.mul(aux1);
     
     //Computing the matrix Sa = Rq^(-1) - Rq^(-1) Pm Sb
     IMatrix aux2 = new IMatrix();
     aux2.mul(rqInv, pm);
-    aux2.add(sb);
+    aux2.mul(sb);
     IMatrix sa = new IMatrix();
     sa.sub(rqInv, aux2);
     
