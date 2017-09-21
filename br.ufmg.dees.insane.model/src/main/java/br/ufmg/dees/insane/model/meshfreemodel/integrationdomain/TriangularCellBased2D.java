@@ -101,11 +101,11 @@ public class TriangularCellBased2D extends IntegrationDomainStrategy {
   private void setIntegrationCells(IntegrationDomain intDom, Face face) {
 
     if (this.numberOfCells == 1) {
-      
+
       /*
        * The integration cell coincide with the integration domain.
        */
-      
+
       //Setting the integration cell of this domain
       IntegrationCell intCell = new TriangularIntCell();
 
@@ -130,7 +130,7 @@ public class TriangularCellBased2D extends IntegrationDomainStrategy {
 
       //Add the cell to the integration domain
       intDom.addIntegrationCell(intCell);
-      
+
     } else if (this.numberOfCells == 2) {
 
       /*
@@ -138,13 +138,16 @@ public class TriangularCellBased2D extends IntegrationDomainStrategy {
        * cells are obtained dividing the original integration domain with a line from 
        * the midpoint of the edge with maximum length to the node opposite to that edge.
        */
-      
+
+      //The position of the vertex opposite to the midpoint in the vertices array
+      int vertex3Index = 0;
+
       //The length of an edge
       double length = 0.0;
-      
+
       //The edge with maximum length
       Edge maxEdge = null;
-      
+
       //Initialization of the two integration cells
       IntegrationCell intCell1 = new TriangularIntCell();
       IntegrationCell intCell2 = new TriangularIntCell();
@@ -169,9 +172,9 @@ public class TriangularCellBased2D extends IntegrationDomainStrategy {
 
       //The additional vertex
       Vertex midPoint = maxEdge.getMidPoint(); 
-      
-      //Get the two vertices that belong to the edge with maximum length and the one which doesn't belong to it
-      Vertex[] vertices12 = new Vertex[2];
+
+      //Get the ordered vector of vertices and the vertex opposite to the midpoint
+      Vertex[] vertices = new Vertex[3];
       Vertex vertex3 = null;
       hes = loop.getHalfEdgeList().listIterator();
       int counter = 0;
@@ -180,47 +183,70 @@ public class TriangularCellBased2D extends IntegrationDomainStrategy {
         HalfEdge he = hes.next();
         //The vertex associated to this half-edge
         Vertex vertex = he.getVertex();
-        
-        if (vertex.isTheSame(maxEdge.getLeftHalfEdge().getVertex()) || vertex.isTheSame(maxEdge.getRightHalfEdge().getVertex())) {
-          vertices12[counter] = vertex;
-          counter++;
-        } else {
+
+        //Add the vertex to the array
+        vertices[counter] = vertex;
+
+        //Check for the vertex opposite to the midpoint
+        if (!(vertex.isTheSame(maxEdge.getLeftHalfEdge().getVertex())) && !(vertex.isTheSame(maxEdge.getRightHalfEdge().getVertex()))) {
           vertex3 = vertex;
-        }
-        
+          vertex3Index = counter;
+        } 
+
+        //Updating the counter
+        counter++;
+
       } //End loop over the half-edges
-      
+
+      //Reordering the vertices starting from the one opposite to the midpoint
+      Vertex[] orderedVertices = new Vertex[3];
+      switch (vertex3Index) {
+      case 0:
+        orderedVertices = vertices;
+        break;
+      case 1:
+        orderedVertices[0] = vertex3;
+        orderedVertices[1] = vertices[2];
+        orderedVertices[2] = vertices[0];
+      case 2:
+        orderedVertices[0] = vertex3;
+        orderedVertices[1] = vertices[0];
+        orderedVertices[2] = vertices[1];
+      default:
+        break;
+      }
+
       //Set the cells vertices
-      intCell1.addVertex(vertices12[0].getCoords());
+      intCell1.addVertex(orderedVertices[0].getCoords());
+      intCell1.addVertex(orderedVertices[1].getCoords());
       intCell1.addVertex(midPoint.getCoords());
-      intCell1.addVertex(vertex3.getCoords());
-      
-      intCell2.addVertex(vertices12[1].getCoords());
+
+      intCell2.addVertex(orderedVertices[0].getCoords());
       intCell2.addVertex(midPoint.getCoords());
-      intCell2.addVertex(vertex3.getCoords());
-      
+      intCell2.addVertex(orderedVertices[2].getCoords());
+
       //Set the attributes
       intCell1.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
       intCell1.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
       intCell1.addDegeneration((Degeneration) face.getValue(DataModel.DEGENERATION));
       intCell1.getDegenerations().get(0).addMeshFreeValue(Degeneration.FACE_ID, face.getId());
-      
+
       intCell2.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
       intCell2.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
       intCell2.addDegeneration((Degeneration) face.getValue(DataModel.DEGENERATION));
       intCell2.getDegenerations().get(0).addMeshFreeValue(Degeneration.FACE_ID, face.getId());
-      
+
       //Adding the cells to the integration domain
       intDom.addIntegrationCell(intCell1);
       intDom.addIntegrationCell(intCell2);
-      
+
     } else if (this.numberOfCells == 3) {
-      
+
       /*
        * The integration domain is divided in three triangular integration cells. The three triangles 
        * are obtained using the centroid of the integration domain as an additional vertex.
        */
-      
+
       //Initialization of the three integration cells
       IntegrationCell intCell1 = new TriangularIntCell();
       IntegrationCell intCell2 = new TriangularIntCell();
@@ -230,7 +256,7 @@ public class TriangularCellBased2D extends IntegrationDomainStrategy {
       intCell1.setLabel("IC-1");
       intCell2.setLabel("IC-2");
       intCell3.setLabel("IC-3");
-      
+
       //Getting the vertices of the integration domain
       IPoint3d[] triangleVertices = new IPoint3d[3];
       int counter = 0;
@@ -242,47 +268,47 @@ public class TriangularCellBased2D extends IntegrationDomainStrategy {
         triangleVertices[counter] = he.getVertex().getCoords();
         counter++;
       }
-      
+
       //Evaluating the centroid of the integration domain
       IPoint3d centroid = new IPoint3d(
           (triangleVertices[0].getX() + triangleVertices[1].getX() + triangleVertices[2].getX()) / 3.0, 
           (triangleVertices[0].getY() + triangleVertices[1].getY() + triangleVertices[2].getY()) / 3.0);
-      
+
       //Adding the vertices to the cells
       intCell1.addVertex(triangleVertices[0]);
       intCell1.addVertex(triangleVertices[1]);
       intCell1.addVertex(centroid);
-      
+
       intCell2.addVertex(triangleVertices[1]);
       intCell2.addVertex(triangleVertices[2]);
       intCell2.addVertex(centroid);
-      
+
       intCell3.addVertex(triangleVertices[2]);
       intCell3.addVertex(triangleVertices[0]);
       intCell3.addVertex(centroid);
-      
+
       //Set the attributes
       intCell1.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
       intCell1.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
       intCell1.addDegeneration((Degeneration) face.getValue(DataModel.DEGENERATION));
       intCell1.getDegenerations().get(0).addMeshFreeValue(Degeneration.FACE_ID, face.getId());
-      
+
       intCell2.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
       intCell2.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
       intCell2.addDegeneration((Degeneration) face.getValue(DataModel.DEGENERATION));
       intCell2.getDegenerations().get(0).addMeshFreeValue(Degeneration.FACE_ID, face.getId());
-      
+
       intCell3.setAnalysisModel((AnalysisModel) face.getValue(DataModel.ANALYSIS_MODEL));
       intCell3.setConstitutiveModel((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL));
       intCell3.addDegeneration((Degeneration) face.getValue(DataModel.DEGENERATION));
       intCell3.getDegenerations().get(0).addMeshFreeValue(Degeneration.FACE_ID, face.getId());
-      
+
       //Adding the cells to the integration domain
       intDom.addIntegrationCell(intCell1);
       intDom.addIntegrationCell(intCell2);
       intDom.addIntegrationCell(intCell3);
-      
-      
+
+
     } else if (this.numberOfCells == 4) {
       throw new UnsupportedOperationException("Unsupported number of integration cells");
     } else {
