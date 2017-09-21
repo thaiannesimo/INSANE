@@ -530,7 +530,7 @@ public class IVector implements Serializable, Cloneable {
    * @param m1 The matrix in the multiplication
    * @param v1 The vector that is temporarily transposed
    */
-  public final void mult(IVector v1, IMatrix m1) {
+  public final void mul(IVector v1, IMatrix m1) {
 
     if (m1.getNumRow() != v1.getSize()) {
       throw (new MismatchedSizeException());

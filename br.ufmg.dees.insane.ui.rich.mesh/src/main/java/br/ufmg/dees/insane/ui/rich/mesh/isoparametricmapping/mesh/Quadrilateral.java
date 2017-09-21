@@ -223,7 +223,7 @@ public class Quadrilateral {
       IVector formFunctions = q12.getShapeFunction(naturalCoords, boundaryKnots);
 
       IVector cartesianCoordinates = new IVector(3);
-      cartesianCoordinates.mult(formFunctions, boundaryKnots);
+      cartesianCoordinates.mul(formFunctions, boundaryKnots);
 
       int lastVertexId = this.getDataStructure().getVerticesList().size();
       Vertex vAux = new Vertex((lastVertexId + 1) + "", new IPoint3d(cartesianCoordinates.getElement(0),

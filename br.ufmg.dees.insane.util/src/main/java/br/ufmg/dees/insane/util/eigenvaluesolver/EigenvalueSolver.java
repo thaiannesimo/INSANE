@@ -123,7 +123,7 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
     IMatrix s = new IMatrix(m.getNumRow(), m.getNumCol());
     s.setIdentity();
     IVector aux = new IVector(v.getSize());
-    aux.mult(v, m);
+    aux.mul(v, m);
     m.mul(v, aux);
     m.scale(1 / v.dot(aux));
     s.sub(m);
@@ -142,7 +142,7 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
    */
   public double rayleighRatio(IVector v1, IVector v2) {
     IVector aux = new IVector(v1.getSize());
-    aux.mult(v1, b);
+    aux.mul(v1, b);
     rayleighNorm = Math.sqrt(aux.dot(v1));
 
     return v2.dot(aux) / aux.dot(v1);

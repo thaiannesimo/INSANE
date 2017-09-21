@@ -791,7 +791,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       
       // first derivatives of phi
       IVector prescribedStateVariable = new IVector(analysisModel.getDominion());
-      prescribedStateVariable.mult(shapeFunction, prescribedX);
+      prescribedStateVariable.mul(shapeFunction, prescribedX);
       IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());
       aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
       // TODO I should have implemented the 2nd derivative
@@ -911,7 +911,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
 
       // first derivatives of phi
       IVector prescribedStateVariable = new IVector(analysisModel.getDominion());
-      prescribedStateVariable.mult(shapeFunction, prescribedX);
+      prescribedStateVariable.mul(shapeFunction, prescribedX);
       IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());
       aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
       // TODO I should have implemented the 2nd derivative

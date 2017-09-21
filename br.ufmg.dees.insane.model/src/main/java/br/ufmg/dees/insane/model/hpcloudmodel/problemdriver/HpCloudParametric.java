@@ -403,7 +403,7 @@ public class HpCloudParametric extends SolidMech {
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
       IVector shapeFunction = shapeFem.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IVector prescribedStateVariable = new IVector(boundaryElementAnalysisModel.getDominion());
-      prescribedStateVariable.mult(shapeFunction, prescribedX);
+      prescribedStateVariable.mul(shapeFunction, prescribedX);
       IMatrix derivedShapeFunction = shapeFem.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix stateVariableFemOperator = globalAnalysisModel.getStateVariablesOperator(derivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
       stateVariableFemOperator.transpose();
@@ -1178,7 +1178,7 @@ public class HpCloudParametric extends SolidMech {
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
       IVector shapeFunction = shapeFem.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IVector prescribedStateVariable = new IVector(boundaryElementAnalysisModel.getDominion());
-      prescribedStateVariable.mult(shapeFunction, prescribedX);
+      prescribedStateVariable.mul(shapeFunction, prescribedX);
       IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
       // IVector phi = new IVector(aux.getNumCol());
       // IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());
@@ -1289,7 +1289,7 @@ public class HpCloudParametric extends SolidMech {
 
       IVector shapeFunction = shapeFem.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IVector prescribedForces = new IVector(boundaryElementAnalysisModel.getDominion());
-      prescribedForces.mult(shapeFunction, prescribedT);
+      prescribedForces.mul(shapeFunction, prescribedT);
       IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
       // IVector phi = new IVector(aux.getNumCol());
       IMatrix phi = new IMatrix(cartesianNodalCoordsMatrix.getNumCol(), aux.getNumCol());

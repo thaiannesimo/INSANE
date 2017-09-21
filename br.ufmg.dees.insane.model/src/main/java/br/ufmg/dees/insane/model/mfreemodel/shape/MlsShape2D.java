@@ -277,7 +277,7 @@ public class MlsShape2D extends MfreeShape {
     phnh.negate(); // -[ph.nh] (ph here stands for the fem contribution)
     p.add(phnh); // [p_aux] = [p] - [ph . nh]
     IVector gamma = new IVector(m); // [gamma] = [A]^-1 . [p]^T
-    gamma.mult(p, aux); // [gamma] = [A]^-1 . [p_aux]^T
+    gamma.mul(p, aux); // [gamma] = [A]^-1 . [p_aux]^T
     bt.transpose(b);
     IVector phi = new IVector(nodes.size());
     IMatrix dphi = new IMatrix(nodes.size(), 3);
@@ -293,7 +293,7 @@ public class MlsShape2D extends MfreeShape {
     // [dphdx])
     p.add(paux); // [p] = [dpdx] - [dAdx] . [gamma]
     IVector dGamma = new IVector(m); // [dGamma]
-    dGamma.mult(p, aux); // [dGammaDx]
+    dGamma.mul(p, aux); // [dGammaDx]
     // bt.transpose(b);
     phi.mul(bt, dGamma); // [B]^T . [dGammaDx]
     dphi.setColumn(1, phi);
@@ -310,7 +310,7 @@ public class MlsShape2D extends MfreeShape {
     paux.add(dp.getColumn(1)); // [paux] = dpdy - (dnhdy . [ph] + nh .
     // [dphdy])
     p.add(paux); // [p] = [dpdy] - [dAdy] . [gamma]
-    dGamma.mult(p, aux); // [dGammaDy]
+    dGamma.mul(p, aux); // [dGammaDy]
     bt.transpose(b);
     phi.mul(bt, dGamma); // [B]^T . [dGammaDy]
     dphi.setColumn(2, phi);
@@ -759,7 +759,7 @@ public class MlsShape2D extends MfreeShape {
     phnh.negate(); // -[ph.nh] (ph here stands for the fem contribution)
     p.add(phnh); // [p_aux] = [p] - [ph . nh]
     IVector gamma = new IVector(m); // [gamma] = [A]^-1 . [p]^T
-    gamma.mult(p, aux); // [gamma] = [A]^-1 . [p_aux]^T
+    gamma.mul(p, aux); // [gamma] = [A]^-1 . [p_aux]^T
     bt.transpose(b);
     IVector phi = new IVector(nodes.size());
     IMatrix dphi = new IMatrix(nodes.size(), 3);
@@ -774,7 +774,7 @@ public class MlsShape2D extends MfreeShape {
     paux.add(dp.getColumn(0)); // [paux] = dpdx - (dnhdx . [ph] + nh . [dphdx])
     p.add(paux); // [p] = [dpdx] - [dAdx] . [gamma]
     IVector dGamma = new IVector(m); // [dGamma]
-    dGamma.mult(p, aux); // [dGammaDx]
+    dGamma.mul(p, aux); // [dGammaDx]
     phi.mul(bt, dGamma); // [B]^T . [dGammaDx]
     dphi.setColumn(1, phi);
     bt.transpose(dBdx);
@@ -789,7 +789,7 @@ public class MlsShape2D extends MfreeShape {
     paux.negate(); // [paux] = -(dnhdy . [ph] + nh . [dphdy])
     paux.add(dp.getColumn(1)); // [paux] = dpdy - (dnhdy . [ph] + nh . [dphdy])
     p.add(paux); // [p] = [dpdy] - [dAdy] . [gamma]
-    dGamma.mult(p, aux); // [dGammaDy]
+    dGamma.mul(p, aux); // [dGammaDy]
     bt.transpose(b);
     phi.mul(bt, dGamma); // [B]^T . [dGammaDy]
     dphi.setColumn(2, phi);
@@ -883,7 +883,7 @@ public class MlsShape2D extends MfreeShape {
     // shape function
     aux = a.inverse();
     IVector gamma = new IVector(m);
-    gamma.mult(p, aux); // [gamma] = [A]^-1 . [p]^T
+    gamma.mul(p, aux); // [gamma] = [A]^-1 . [p]^T
     bt.transpose(b);
     IVector phi = new IVector(nodes.size());
     IMatrix dphi = new IMatrix(nodes.size(), 3);
@@ -895,7 +895,7 @@ public class MlsShape2D extends MfreeShape {
     p.negate();
     p.add(dp.getColumn(0)); // [dpdx] - [dAdx] . [gamma]
     IVector dGamma = new IVector(m);
-    dGamma.mult(p, aux); // [dGammaDx]
+    dGamma.mul(p, aux); // [dGammaDx]
     bt.transpose(b);
     phi.mul(bt, dGamma); // [B]^T . [dGammaDx]
     dphi.setColumn(1, phi);
@@ -908,7 +908,7 @@ public class MlsShape2D extends MfreeShape {
     p.mul(dAdy, gamma); // [dAdy] . [gamma]
     p.negate();
     p.add(dp.getColumn(1)); // [dpdy] - [dAdy] . [gamma]
-    dGamma.mult(p, aux); // [dGammaDy]
+    dGamma.mul(p, aux); // [dGammaDy]
     bt.transpose(b);
     phi.mul(bt, dGamma); // [B]^T . [dGammaDy]
     dphi.setColumn(2, phi);
