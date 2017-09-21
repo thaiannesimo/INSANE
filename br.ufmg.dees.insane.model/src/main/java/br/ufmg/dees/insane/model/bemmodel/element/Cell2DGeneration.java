@@ -277,13 +277,21 @@ public class Cell2DGeneration extends CellGenerationCriteria {
         
         //SubCase 1
         if (provisoryCells.size() == 1) {
-          ArrayList<BemElement> arrayBoundElements = new ArrayList<BemElement>();
-          arrayBoundElements.add(be1);
-          BemNode newNode = createInternalNodeFromGivenNode(n, arrayBoundElements);
-          
-          nodesForNewCell1.set(getNewNodePosition(position, be1), newNode);
-          
-          addOneComplementaryNode(be1, nodesForNewCell1, temporaryNodes, n); 
+          if (n.isInternal()) {
+            ArrayList<BemElement> arrayBoundElements = new ArrayList<BemElement>();
+            arrayBoundElements.add(be1);
+            BemNode newNode = createInternalNodeFromGivenNode(n, arrayBoundElements);
+            
+            nodesForNewCell1.set(getNewNodePosition(position, be1), newNode);
+            
+            addOneComplementaryNode(be1, nodesForNewCell1, temporaryNodes, n); 
+          } else {
+            ArrayList<BemNode> nodess = getOtherNodes(model, be1, n);
+            nodesForNewCell1.set(getNewNodePosition(position, be1), nodess.get(0));
+            if (be1.getShape() instanceof BL3) {
+              nodesForNewCell1.set(getIntermediaryNodePosition(position, be1), nodess.get(1));
+            }
+          }
         }
         
         //SubCase 2
@@ -298,7 +306,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
             
         //SubCase 3
         if (provisoryCells.size() == 3) {
-          ArrayList<BemNode> nodess = getOtherNodes(model, be1, n);            
+          ArrayList<BemNode> nodess = getOtherNodes(model, be1, n);
           nodesForNewCell1.set(getNewNodePosition(position, be1), nodess.get(0));
           if (be1.getShape() instanceof BL3) {
             nodesForNewCell1.set(getIntermediaryNodePosition(position, be1), nodess.get(1));
@@ -341,13 +349,21 @@ public class Cell2DGeneration extends CellGenerationCriteria {
           
           //SubCase 1
           if (provisoryCells.size() == 1) {
-            ArrayList<BemElement> arrayBoundElements = new ArrayList<BemElement>();
-            arrayBoundElements.add(be);
-            BemNode newNode = createInternalNodeFromGivenNode(n, arrayBoundElements);
-            
-            nodesForNewCell.set(getNewNodePosition(position, be), newNode);
-            
-            addOneComplementaryNode(be, nodesForNewCell, temporaryNodes, n); 
+            if (n.isInternal()) {
+              ArrayList<BemElement> arrayBoundElements = new ArrayList<BemElement>();
+              arrayBoundElements.add(be);
+              BemNode newNode = createInternalNodeFromGivenNode(n, arrayBoundElements);
+              
+              nodesForNewCell.set(getNewNodePosition(position, be), newNode);
+              
+              addOneComplementaryNode(be, nodesForNewCell, temporaryNodes, n); 
+            } else {
+              ArrayList<BemNode> nodess = getOtherNodes(model, be, n);
+              nodesForNewCell.set(getNewNodePosition(position, be), nodess.get(0));
+              if (be.getShape() instanceof BL3) {
+                nodesForNewCell.set(getIntermediaryNodePosition(position, be), nodess.get(1));
+              }
+            }
           }
           
           //SubCase 2
@@ -403,13 +419,21 @@ public class Cell2DGeneration extends CellGenerationCriteria {
           
           //SubCase 1
           if (provisoryCells.size() == 1) {
-            ArrayList<BemElement> arrayBoundElements = new ArrayList<BemElement>();
-            arrayBoundElements.add(be);
-            BemNode newNode = createInternalNodeFromGivenNode(n, arrayBoundElements);
-            
-            nodesForNewCell.set(getNewNodePosition(position, be), newNode);
-            
-            addOneComplementaryNode(be, nodesForNewCell, temporaryNodes, n); 
+            if (n.isInternal()) {
+              ArrayList<BemElement> arrayBoundElements = new ArrayList<BemElement>();
+              arrayBoundElements.add(be);
+              BemNode newNode = createInternalNodeFromGivenNode(n, arrayBoundElements);
+              
+              nodesForNewCell.set(getNewNodePosition(position, be), newNode);
+              
+              addOneComplementaryNode(be, nodesForNewCell, temporaryNodes, n); 
+            } else {
+              ArrayList<BemNode> nodess = getOtherNodes(model, be, n);
+              nodesForNewCell.set(getNewNodePosition(position, be), nodess.get(0));
+              if (be.getShape() instanceof BL3) {
+                nodesForNewCell.set(getIntermediaryNodePosition(position, be), nodess.get(1));
+              }
+            }
           }
           
           //SubCase 2

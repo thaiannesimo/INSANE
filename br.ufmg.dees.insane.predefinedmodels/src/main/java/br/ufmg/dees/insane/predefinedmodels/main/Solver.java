@@ -63,7 +63,7 @@ public class Solver {
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
   private static int threadsToAssembly = 8;
 
-  private static String material = MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC;
+  private static String material = MaterialSelector.M_ELASTOPLASTIC_VON_MISES;
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   
   private static ConstModelType cmt = ConstModelType.LOCAL;
@@ -98,16 +98,16 @@ public class Solver {
 
   private static String nonLinearInitialField = Degeneration.IVAR;
 
-  private static Integer discretizationFactorInitial = 4;
-  private static Integer discretizationFactorFinal = 4;
+  private static Integer discretizationFactorInitial = 1;
+  private static Integer discretizationFactorFinal = 1;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 70;
-  private static Integer numberOfStepsFinal = 70;
+  private static Integer numberOfStepsInitial = 100;
+  private static Integer numberOfStepsFinal = 100;
   private static Integer numberOfStepsStep = 40;
 
-  private static Integer sizeFactorInitial = 2;
-  private static Integer sizeFactorFinal = 2;
+  private static Integer sizeFactorInitial = 1;
+  private static Integer sizeFactorFinal = 1;
   private static Integer sizeFactorStep = 1;
 
   // OBS: Internal 2D elements generation code in need of revision
@@ -1179,7 +1179,7 @@ public class Solver {
 
     FEM_PERFORATED_STRIP_4, FEM_CIRCULAR_NOTCHED_STRIP_4, FEM_THREE_POINT_BENDING_2, FEM_THREE_POINT_BENDING_TYPE1, FEM_THREE_POINT_BENDING_TYPE2,
     FEM_THREE_POINT_BENDING_TYPE3, FEM_FOUR_POINT_BENDING_TYPE1, FEM_PRESSURIZED_CYLINDER_4, FEM_TENSION_TEST_SPECIMEN_4, FEM_RECTANGULAR_STRIP_1,
-    FEM_RECTANGULAR_STRIP_2, FEM_RECTANGULAR_STRIP_4, FEM_DAMAGED_BEAM, FEM_3_POINT_BENDING_NOTCHED_BEAM,
+    FEM_RECTANGULAR_STRIP_2, FEM_RECTANGULAR_STRIP_4, FEM_DAMAGED_BEAM, FEM_3_POINT_BENDING_NOTCHED_BEAM, 
 
     // ---------------
     // ----- BEM -----
@@ -1200,6 +1200,9 @@ public class Solver {
 
     // - 2D Elasticity
 
+    
+    BEM_CIRCULAR_NOTCHED_SPECIMEN_TYPE_1,
+    BEM_V_NOTCHED_SPECIMEN_TYPE_1,
     BEM_PERFORATED_STRIP_1,
     BEM_PERFORATED_STRIP_2_DOMAIN_TYPE_I,
     BEM_PERFORATED_STRIP_2_DOMAIN_TYPE_II,

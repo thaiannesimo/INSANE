@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.predefinedmodels.modelsbem;
 import br.ufmg.dees.insane.analysismodel.BemPlaneStress;
 import br.ufmg.dees.insane.fundamentalsolution.Kelvin2DPlaneStress;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.bemmodel.element.Cell2DGeneration;
 import br.ufmg.dees.insane.model.bemmodel.element.CellActivatorCriteria;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
@@ -112,7 +113,7 @@ public class BemThreePointBending extends BemModelInstance {
     BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
     pd.setFundamentalSolution(new Kelvin2DPlaneStress());
     model.setGlobalAnalysisModel(new BemPlaneStress());
-    model.setCellGenCrit(new CellActivatorCriteria());
+    model.setCellGenCrit(new Cell2DGeneration(1.0));
 
     model.setLabel(this.getClass().getSimpleName());
 

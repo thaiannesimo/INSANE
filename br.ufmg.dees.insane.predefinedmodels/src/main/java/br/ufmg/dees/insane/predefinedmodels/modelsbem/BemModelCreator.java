@@ -48,6 +48,16 @@ public class BemModelCreator {
   public static BemModel create(Solution solution, int discretizationFactor, int sfactor) {
 
     BemModelInstance modI = null;
+    
+    //Testando
+    if (Solver.getProblem().equals(ModelSelector.BEM_CIRCULAR_NOTCHED_SPECIMEN_TYPE_1)) {
+      modI = new BemCircularNotchedSpecimenType1();
+    }
+    
+    //Testando
+    if (Solver.getProblem().equals(ModelSelector.BEM_V_NOTCHED_SPECIMEN_TYPE_1)) {
+      modI = new BemVNotchedSpecimenType1();
+    }
 
     // ----------------------------------------------------------------
 

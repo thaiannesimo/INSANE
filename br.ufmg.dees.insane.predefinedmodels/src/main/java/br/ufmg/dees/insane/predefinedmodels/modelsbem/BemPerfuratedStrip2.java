@@ -142,7 +142,7 @@ public abstract class BemPerfuratedStrip2 extends BemModelInstance {
 
     IPoint3d center = new IPoint3d(0.0, 0.0);
 
-    edgesGeometryI.add(new GeometryLine("A", Mesh.BPV_FF, b, c, numberElementsHeightRight * sizeFactor, Shapes.QUADRATIC));
+    edgesGeometryI.add(new GeometryLine("A", Mesh.BPV_FF, b, c, numberElementsHeightRight * sizeFactor, Shapes.QUADRATIC)); 
     edgesGeometryI.add(new GeometryLine("B", Mesh.BPV_FF, c, d, numberElementsBase * sizeFactor, Shapes.LINEAR));
     edgesGeometryI.add(new GeometryLine("C", Mesh.BPV_TF, d, e, numberElementsHalfHeightLeft * sizeFactor, Shapes.LINEAR));
     edgesGeometryI.add(new GeometryCircle("D", Mesh.BPV_FF, e, f, getRadius(), center, Math.PI / 2.0, -Math.PI / 2.0, numberElementsSemiCircle, Shapes.QUADRATIC));
