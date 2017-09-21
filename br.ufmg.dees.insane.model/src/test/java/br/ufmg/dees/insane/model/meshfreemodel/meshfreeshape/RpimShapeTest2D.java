@@ -32,11 +32,9 @@ import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions2D;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
-import br.ufmg.dees.insane.model.meshfreemodel.shape.PimShape;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.radialfunction.MultiquadricRf;
 import br.ufmg.dees.insane.util.radialfunction.RadialFunction;
 
@@ -80,8 +78,7 @@ public class RpimShapeTest2D {
     this.supportNodes.add(n3);
     this.point = new IPoint3d(1.0, 0.5);
     this.radialFunction = new MultiquadricRf(2.0, 2.0);
-    this.bf = new RadialBasisFunctions2D(radialFunction, supportNodes);
-    bf.setnBasisFunctions(3);
+    this.bf = new RadialBasisFunctions2D(radialFunction);
     this.shape = new RPimShape();
     shape.setBasisFunction(bf);
   }
@@ -95,7 +92,7 @@ public class RpimShapeTest2D {
     IMatrix functions = this.shape.getShapeFunction(this.point, this.supportNodes);
 
     System.out.println("----------------------------------------");
-    System.out.println("Testing the method getShapeFunction of the class PimShape");
+    System.out.println("Testing the method getShapeFunction of the class RPimShape");
 
     System.out.println("Shape functions: \n" + functions.toString());
 
@@ -116,7 +113,7 @@ public class RpimShapeTest2D {
     IMatrix df = this.shape.getShapeFunctionAndDerivative(this.point, this.supportNodes);
 
     System.out.println("----------------------------------------");
-    System.out.println("Testing the method getShapeFunctionAndDerivative of the class PimShape");
+    System.out.println("Testing the method getShapeFunctionAndDerivative of the class RPimShape");
 
     System.out.println("Shape functions: \n" + df.toString());
 
@@ -126,13 +123,13 @@ public class RpimShapeTest2D {
     assertEquals(0.22994954, df.getElement(0, 1), 0.000001);
     assertEquals(0.11316711, df.getElement(0, 2), 0.000001);
 
-    assertEquals(-0.875, df.getElement(1, 0), 0.000001);
-    assertEquals(0.875, df.getElement(1, 1), 0.000001);
+    assertEquals(-0.4375, df.getElement(1, 0), 0.000001);
+    assertEquals(0.4375, df.getElement(1, 1), 0.000001);
     assertEquals(0.0, df.getElement(1, 2), 0.000001);
 
-    assertEquals(-0.54137815, df.getElement(2, 0), 0.000001);
-    assertEquals(-0.54137815, df.getElement(2, 1), 0.000001);
-    assertEquals(0.79395372, df.getElement(2, 2), 0.000001);
+    assertEquals(-0.270689075, df.getElement(2, 0), 0.000001);
+    assertEquals(-0.270689075, df.getElement(2, 1), 0.000001);
+    assertEquals(0.39697686, df.getElement(2, 2), 0.000001);
   }
 
 }
