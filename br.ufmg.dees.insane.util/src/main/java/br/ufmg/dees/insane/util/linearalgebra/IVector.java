@@ -503,23 +503,23 @@ public class IVector implements Serializable, Cloneable {
    * @param m1 The matrix in the multiplication
    * @param v1 The vector that is temporarily transposed
    */
-  public final void mul(IVector v1, IMatrix m1) {
-
-    if (m1.getNumRow() != v1.getSize()) {
-      throw (new MismatchedSizeException());
-    }
-    if (this.size != m1.getNumCol()) {
-      throw (new MismatchedSizeException());
-    }
-
-    for (int i = 0; i < v1.getSize(); i++) {
-      double sum = 0;
-      for (int j = 0; j < m1.getNumCol(); j++) {
-        sum = sum + v1.getElement(j) * m1.getElement(j, i);
-      }
-      this.vector[i] = sum;
-    }
-  }
+//  public final void mul(IVector v1, IMatrix m1) {
+//
+//    if (m1.getNumRow() != v1.getSize()) {
+//      throw (new MismatchedSizeException());
+//    }
+//    if (this.size != m1.getNumCol()) {
+//      throw (new MismatchedSizeException());
+//    }
+//
+//    for (int i = 0; i < v1.getSize(); i++) {
+//      double sum = 0;
+//      for (int j = 0; j < m1.getNumCol(); j++) {
+//        sum = sum + v1.getElement(j) * m1.getElement(j, i);
+//      }
+//      this.vector[i] = sum;
+//    }
+//  }
 
   /**
    * Multiplies the transpose of vector v1 (ie, v1 becomes a row vector with

@@ -654,7 +654,7 @@ public class NodalIntegrationCell extends ParametricElement {
     IMatrix pointsCartesianCoords = this.getCartesianNodalCoordsMatrix(points);
     IVector shapeFunctions = this.getShape().getShapeFunction(point, pointsCartesianCoords);
     IVector pointCoords = new IVector(shapeFunctions.getSize());
-    pointCoords.mul(shapeFunctions, pointsCartesianCoords);
+    pointCoords.mult(shapeFunctions, pointsCartesianCoords);
     return pointCoords;
   }
 

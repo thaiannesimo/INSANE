@@ -103,10 +103,10 @@ public class RPimPolyReproductionShape extends MeshfreeShape {
     
     //Evaluating the shape functions vector
     IVector auxSf1 = new IVector(supportNodes.size());
-    auxSf1.mul(rBasis, sa);
+    auxSf1.mult(rBasis, sa);
     
     IVector auxSf2 = new IVector(supportNodes.size());
-    auxSf2.mul(pBasis, sb);
+    auxSf2.mult(pBasis, sb);
     
     sfVector.add(auxSf1, auxSf2);
     
@@ -162,9 +162,9 @@ public class RPimPolyReproductionShape extends MeshfreeShape {
     
     //Evaluating the shape functions vector
     IVector auxSf1 = new IVector(supportNodes.size());
-    auxSf1.mul(rBasis, sa);
+    auxSf1.mult(rBasis, sa);
     IVector auxSf2 = new IVector(supportNodes.size());
-    auxSf2.mul(pBasis, sb); 
+    auxSf2.mult(pBasis, sb); 
     sfVector.add(auxSf1, auxSf2);
     
     //Evaluating the shape functions derivatives matrix

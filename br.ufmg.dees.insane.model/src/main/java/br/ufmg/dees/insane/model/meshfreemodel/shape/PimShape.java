@@ -68,7 +68,7 @@ public class PimShape extends MeshfreeShape {
     IVector p = this.getBasisFunction().getBasisFunctions(point);
 
     //Evaluation of the shape functions vector
-    aux.mul(p, pqInv);
+    aux.mult(p, pqInv);
     
     //Setting the vector aux into the first row of the matrix sf
     sf.setRow(0, aux);
@@ -89,7 +89,7 @@ public class PimShape extends MeshfreeShape {
     //The shape functions vector
     IVector aux = this.getBasisFunction().getBasisFunctions(point);
     IVector aux2 = new IVector(aux.getSize());
-    aux2.mul(aux, pqInv);
+    aux2.mult(aux, pqInv);
 
     //The shape derivatives matrix
     IMatrix aux3 = this.getBasisFunction().getDerivedBasisFunctions(point);

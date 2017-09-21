@@ -71,7 +71,8 @@ public class RadialBasisFunctions2DTest {
     ArrayList<MeshfreeNode> centers = new ArrayList<>();
     centers.add(n1);
     centers.add(n2);
-    this.rbf = new RadialBasisFunctions2D(mqrf, centers);
+    this.rbf = new RadialBasisFunctions2D(mqrf);
+    this.rbf.setCenters(centers);
     
   }
 
