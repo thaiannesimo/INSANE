@@ -371,6 +371,15 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           mfreeShape.setBasisFunction(bf);
 
         } //End of <BasisFunctions>
+        
+        //Reading the <PolynomialReproduction>
+        OMElement elmPolynomialRep = elmShapeFunction.getFirstChildWithName(new QName(ns, "PolynomialReproduction"));
+        if (!(elmPolynomialRep == null)) {
+          
+          //Reading the polynomial basis and setting into the shape function
+          //TODO          
+          
+        }
 
         //Adding the shape function to the discrete model
         this.discreteModel.setShape(mfreeShape);
