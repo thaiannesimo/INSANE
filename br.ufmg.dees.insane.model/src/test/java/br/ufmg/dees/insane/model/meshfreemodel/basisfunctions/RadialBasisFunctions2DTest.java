@@ -92,10 +92,10 @@ public class RadialBasisFunctions2DTest {
     
     System.out.println("----------------------------------------");
     
-    assertEquals(672.0, df.getElement(0, 0), 0.0);
-    assertEquals(1320.0, df.getElement(1, 0), 0.0);
-    assertEquals(168.0, df.getElement(0, 1), 0.0);
-    assertEquals(528.0, df.getElement(1, 1), 0.0);
+    assertEquals(336.0, df.getElement(0, 0), 0.00001);
+    assertEquals(660.0, df.getElement(1, 0), 0.00001);
+    assertEquals(84.0, df.getElement(0, 1), 0.00001);
+    assertEquals(264.0, df.getElement(1, 1), 0.00001);
     
   }
 
@@ -115,8 +115,8 @@ public class RadialBasisFunctions2DTest {
     
     System.out.println("----------------------------------------");
     
-    assertEquals(441.0, functions.getElement(0), 0.0);
-    assertEquals(1089.0, functions.getElement(1), 0.0);
+    assertEquals(441.0, functions.getElement(0), 0.00001);
+    assertEquals(1089.0, functions.getElement(1), 0.00001);
     
   }
 
