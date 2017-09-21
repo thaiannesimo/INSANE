@@ -28,8 +28,6 @@ package br.ufmg.dees.insane.model.meshfreemodel.shape;
 
 import java.util.ArrayList;
 import java.util.ListIterator;
-import java.util.Vector;
-
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
@@ -82,21 +80,17 @@ public class RPimPolyReproductionShape extends MeshfreeShape {
     IMatrix pmT = pm.transpose3();
     
     //Computing the auxiliary product Pm^T Rq^(-1)
-    IMatrix aux1 = new IMatrix();
-    aux1.mul(pmT, rqInv);
+    IMatrix aux1 = pmT.mul2(rqInv);
     
     //Computing the matrix Sb = ( Pm^T Rq^(-1) Pm )^(-1) Pm^T Rq^(-1)
-    IMatrix sb = new IMatrix();
-    sb.mul(aux1, pm);
+    IMatrix sb = aux1.mul2(pm);
     sb = sb.pseudoInverse();
     sb.mul(aux1);
     
     //Computing the matrix Sa = Rq^(-1) - Rq^(-1) Pm Sb
-    IMatrix aux2 = new IMatrix();
-    aux2.mul(rqInv, pm);
+    IMatrix aux2 = rqInv.mul2(pm);
     aux2.mul(sb);
-    IMatrix sa = new IMatrix();
-    sa.sub(rqInv, aux2);
+    IMatrix sa = rqInv.sub2(aux2);
     
     //The vector containing the radial basis functions evaluated at the informed point
     IVector rBasis = this.getBasisFunction().getBasisFunctions(point);
@@ -145,21 +139,17 @@ public class RPimPolyReproductionShape extends MeshfreeShape {
     IMatrix pmT = pm.transpose3();
     
     //Computing the auxiliary product Pm^T Rq^(-1)
-    IMatrix aux1 = new IMatrix();
-    aux1.mul(pmT, rqInv);
+    IMatrix aux1 = pmT.mul2(rqInv);
     
     //Computing the matrix Sb = ( Pm^T Rq^(-1) Pm )^(-1) Pm^T Rq^(-1)
-    IMatrix sb = new IMatrix();
-    sb.mul(aux1, pm);
+    IMatrix sb = aux1.mul2(pm);
     sb = sb.pseudoInverse();
     sb.mul(aux1);
     
     //Computing the matrix Sa = Rq^(-1) - Rq^(-1) Pm Sb
-    IMatrix aux2 = new IMatrix();
-    aux2.mul(rqInv, pm);
+    IMatrix aux2 = rqInv.mul2(pm);
     aux2.mul(sb);
-    IMatrix sa = new IMatrix();
-    sa.sub(rqInv, aux2);
+    IMatrix sa = rqInv.sub2(aux2);
     
     //The vector containing the radial basis functions evaluated at the informed point
     IVector rBasis = this.getBasisFunction().getBasisFunctions(point);
@@ -186,7 +176,7 @@ public class RPimPolyReproductionShape extends MeshfreeShape {
     auxSfDer2.transpose();
     auxSfDer2.mul(sb);
     
-    IMatrix sfDer = new IMatrix();
+    IMatrix sfDer = auxSfDer1.add2(auxSfDer2);
     sfDer.add(auxSfDer1, auxSfDer2);
     
     //Initialization of the matrix containing the shape functions and their derivatives
@@ -236,7 +226,7 @@ public class RPimPolyReproductionShape extends MeshfreeShape {
    */
   private IMatrix computePolynomialMomentMatrix(ArrayList<MeshfreeNode> supportNodes) {
     //Initialization of the matrix
-    IMatrix pm = new IMatrix(this.numPolynomialTerms, supportNodes.size());
+    IMatrix pm = new IMatrix(supportNodes.size(), this.numPolynomialTerms);
     
     //A counter for the rows of the matrix
     int counter = 0;

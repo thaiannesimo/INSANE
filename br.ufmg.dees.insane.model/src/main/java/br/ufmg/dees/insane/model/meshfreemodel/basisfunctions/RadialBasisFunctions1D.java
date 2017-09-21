@@ -64,9 +64,9 @@ public class RadialBasisFunctions1D extends RadialBasisFunctions {
 	 * @param rf the radial function of the basis
 	 * @param centers the centers of the radial functions
 	 */
-	public RadialBasisFunctions1D(RadialFunction rf, ArrayList<MeshfreeNode> centers) {
-		super(rf, centers);
-	}
+//	public RadialBasisFunctions1D(RadialFunction rf, ArrayList<MeshfreeNode> centers) {
+//		super(rf, centers);
+//	}
 
 	@Override
 	public IMatrix getDerivedBasisFunctions(IPoint3d point) {
