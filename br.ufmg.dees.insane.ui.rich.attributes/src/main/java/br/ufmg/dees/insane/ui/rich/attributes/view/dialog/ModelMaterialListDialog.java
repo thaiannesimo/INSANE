@@ -134,7 +134,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     init();
     this.setTitle(bundle.getString("dlgMaterial_msg0"));
     if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial)) {
-      this.setDimensionComponent(this, new Dimension(w, 455));
+      this.setDimensionComponent(this, new Dimension(w, 550));
     } else if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricDeviatoricMaterial)) {
       this.setDimensionComponent(this, new Dimension(w, 550));
     } else {
@@ -170,7 +170,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
   private JPanel getMaterialPanel() {
     JPanel sectionPanel = new JPanel();
     if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial)) {
-      this.setDimensionComponent(sectionPanel, new Dimension(w, 320));
+      this.setDimensionComponent(sectionPanel, new Dimension(w, 415));
     } else if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricDeviatoricMaterial)) {
       this.setDimensionComponent(sectionPanel, new Dimension(w, 415));
     } else {
@@ -193,9 +193,9 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     Dimension dimPanelList;
     Dimension dimScrollPanel;
     if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial)) {
-      dimMaterialPanel = new Dimension(200, 320);
-      dimPanelList = new Dimension(200, 260);
-      dimScrollPanel = new Dimension(180, 225);
+      dimMaterialPanel = new Dimension(200, 415);
+      dimPanelList = new Dimension(200, 355);
+      dimScrollPanel = new Dimension(180, 320);
     } else if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricDeviatoricMaterial)) {
       dimMaterialPanel = new Dimension(200, 415);
       dimPanelList = new Dimension(200, 355);
@@ -287,7 +287,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
   private JPanel getPropertiesPanel() {
     Dimension dimPanelC2;
     if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial)) {
-      dimPanelC2 = new Dimension(290, 320);
+      dimPanelC2 = new Dimension(290, 415);
     } else if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricDeviatoricMaterial)) {
       dimPanelC2 = new Dimension(290, 415);
     } else {

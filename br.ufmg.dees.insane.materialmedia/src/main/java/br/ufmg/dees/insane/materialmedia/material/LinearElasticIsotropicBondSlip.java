@@ -46,6 +46,9 @@ public class LinearElasticIsotropicBondSlip extends LinearElasticIsotropic {
   private BondLaw bondLawY;
   private BondLaw bondLawZ;
   
+  /** The area of a contact element. */
+  public static final String AREA = "AREA";
+  
   /** The influence area of spring 1. */
   public static final String SP1_INFLUENCE_AREA = "SP1_INFLUENCE_AREA";
   
@@ -76,7 +79,7 @@ public class LinearElasticIsotropicBondSlip extends LinearElasticIsotropic {
    */
   public LinearElasticIsotropicBondSlip() {
     this.setLabel("LinearElasticIsotropicBondSlip");
-    this.setMaterialValues(new HashMap<String, Double>(9));
+    this.setMaterialValues(new HashMap<String, Double>(10));
   }
 
   /**
@@ -85,10 +88,11 @@ public class LinearElasticIsotropicBondSlip extends LinearElasticIsotropic {
    * 
    * @param elast elast
    */
-  public LinearElasticIsotropicBondSlip(double elast, double sp1Area, double sp1Angle, double sp2Area, double sp2Angle, double sp3Area, double sp3Angle, double sp4Area, double sp4Angle) {
+  public LinearElasticIsotropicBondSlip(double elast, double sp1Area, double sp1Angle, double sp2Area, double sp2Angle, double sp3Area, double sp3Angle, double sp4Area, double sp4Angle, double area) {
     this.setLabel("LinearElasticIsotropicBondSlip");
-    this.setMaterialValues(new HashMap<String, Double>(9));
+    this.setMaterialValues(new HashMap<String, Double>(10));
     this.setMaterialValues(Material.ELASTICITY, elast);
+    this.setMaterialValues(LinearElasticIsotropicBondSlip.AREA, area);
     this.setMaterialValues(LinearElasticIsotropicBondSlip.SP1_INFLUENCE_AREA, sp1Area);
     this.setMaterialValues(LinearElasticIsotropicBondSlip.SP1_ANGLE, sp1Angle);
     this.setMaterialValues(LinearElasticIsotropicBondSlip.SP2_INFLUENCE_AREA, sp2Area);
