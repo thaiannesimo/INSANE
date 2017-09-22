@@ -5422,9 +5422,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   String anlModel = model.getGlobalAnalysisModel().getLabel();
                   cm = ConstitutiveModel.createInstance(text, anlModel);
                   if (cm != null) {
-                    if (((UnifiedConstitutiveModel) cm).getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
-                      ((ElastoPlasticConstitutiveModelFilter) ((UnifiedConstitutiveModel) cm).getFilter())
-                          .setReturnMappingAlgorithm(returnMappingAlgorithm);
+                    if (cm instanceof UnifiedConstitutiveModel) {
+                      if (((UnifiedConstitutiveModel) cm).getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
+                        ((ElastoPlasticConstitutiveModelFilter) ((UnifiedConstitutiveModel) cm).getFilter())
+                            .setReturnMappingAlgorithm(returnMappingAlgorithm);
+                      }                      
                     }
                     model.add(cm);
                   } else {
