@@ -26,12 +26,7 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.basisfunctions;
 
-import static org.junit.Assert.*;
-
-import java.util.ArrayList;
-
-import org.junit.Before;
-import org.junit.Test;
+import static org.junit.Assert.assertEquals;
 
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -40,8 +35,13 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.radialfunction.MultiquadricRf;
 import br.ufmg.dees.insane.util.radialfunction.RadialFunction;
 
+import java.util.ArrayList;
+
+import org.junit.Before;
+import org.junit.Test;
+
 /**
- * A JUnit test case for the class {@link RadialBasisFunctions2D#}
+ * A JUnit test case for the class {@link RadialBasisFunctions2D#}.
  * @author Lapo Gori
  * @since june 2017
  *
@@ -56,9 +56,6 @@ public class RadialBasisFunctions2DTest {
   private MeshfreeNode n1;
   private MeshfreeNode n2;
   
-  /**
-   * @throws java.lang.Exception
-   */
   @Before
   public void setUp() throws Exception {
     
@@ -76,48 +73,25 @@ public class RadialBasisFunctions2DTest {
     
   }
 
-  /**
-   * Test method for {@link br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions2D#getDerivedBasisFunctions(br.ufmg.dees.insane.util.geometry.IPoint3d)}.
-   */
   @Test
   public void testGetDerivedBasisFunctions() {
-    
     IMatrix df = this.rbf.getDerivedBasisFunctions(this.point);
-    
-    System.out.println("----------------------------------------");
-    System.out.println("Testing the method getDerivedBasisFunctions of the class RadialBasisFunctions2D");
-    
-    System.out.println("Derived basis functions: \n" + df.toString());
-    System.out.println("Number of basis functions: " + rbf.getnBasisFunctions());
-    
-    System.out.println("----------------------------------------");
-    
+
     assertEquals(336.0, df.getElement(0, 0), 0.00001);
     assertEquals(660.0, df.getElement(1, 0), 0.00001);
     assertEquals(84.0, df.getElement(0, 1), 0.00001);
-    assertEquals(264.0, df.getElement(1, 1), 0.00001);
-    
+    assertEquals(264.0, df.getElement(1, 1), 0.00001); 
   }
 
   /**
    * Test method for {@link br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions#getBasisFunctions(br.ufmg.dees.insane.util.geometry.IPoint3d)}.
    */
   @Test
-  public void testGetBasisFunctions() {
-    
+  public void testGetBasisFunctions() { 
     IVector functions = this.rbf.getBasisFunctions(this.point);
-    
-    System.out.println("----------------------------------------");
-    System.out.println("Testing the method getBasisFunctions of the class RadialBasisFunctions2D");
-    
-    System.out.println("Basis functions: \n" + functions.toString());
-    System.out.println("Number of basis functions: " + rbf.getnBasisFunctions());
-    
-    System.out.println("----------------------------------------");
     
     assertEquals(441.0, functions.getElement(0), 0.00001);
     assertEquals(1089.0, functions.getElement(1), 0.00001);
-    
   }
 
 }

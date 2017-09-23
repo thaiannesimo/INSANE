@@ -26,12 +26,10 @@
 
 package br.ufmg.dees.insane.util.radialfunction;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
 
 import org.junit.Before;
 import org.junit.Test;
-
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A JUnite test for the class MultiquadricRf (multiquadric radial function).
@@ -41,49 +39,25 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class MultiquadricRfTest {
 
-  private IPoint3d point;
-
-  private IPoint3d center;
-
+  private double radius;
   private MultiquadricRf rf;
 
   @Before
   public void setUp() throws Exception {
-
-    this.point = new IPoint3d(5.0, 2.0);
-    this.center = new IPoint3d(1.0, 1.0);
-    this.rf = new MultiquadricRf(8.0, 0.5);
+    this.radius = 2.0;
+    this.rf = new MultiquadricRf(1.0, 0.5);
   }
 
   @Test
   public void testGetRadialFunction() {
-
-
-    double f = this.rf.getRadialFunction(this.point, this.center);
-
-    System.out.println("----------------------------------------");
-    System.out.println("Testing the method getRadialFunction of the class MultiquadricRf");
-
-    System.out.println("Radial function value: \n" + f);
-    System.out.println("----------------------------------------");
-
-    assertEquals(9.0, f, 0.00001);
-
+    double f = this.rf.getRadialFunction(this.radius);
+    assertEquals(2.236068, f, 0.00001);
   }
 
   @Test
   public void testGetDerivedRadialFunction() {
-
-    double df = this.rf.getDerivedRadialFunction(this.point, this.center);
-
-    System.out.println("----------------------------------------");
-    System.out.println("Testing the method getDerivedRadialFunction of the class MultiquadricRf");
-
-    System.out.println("Derived radial function value: \n" + df);
-    System.out.println("----------------------------------------");
-
-    assertEquals(0.458123, df, 0.00001);
-
+    double df = this.rf.getDerivedRadialFunction(this.radius);
+    assertEquals(0.894427, df, 0.00001);
   }
 
 }

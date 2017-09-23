@@ -26,12 +26,12 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.basisfunctions;
 
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.radialfunction.RadialFunction;
+
+import java.util.ListIterator;
 
 /**
  * A class representing a one-dimensional radial basis function.
@@ -40,41 +40,43 @@ import br.ufmg.dees.insane.util.radialfunction.RadialFunction;
  */
 public class RadialBasisFunctions1D extends RadialBasisFunctions {
 
-	/**
-	 * Constructs and empty one-dimensional radial basis function.
-	 */
-	public RadialBasisFunctions1D() {
-	}
+  /**
+   * Constructs and empty one-dimensional radial basis function.
+   */
+  public RadialBasisFunctions1D() {
+  }
 
-	/**
-	 * Construct a one-dimensional radial basis function and set its radial function.
-	 * @param rf the radial function of the basis
-	 */
-	public RadialBasisFunctions1D(RadialFunction rf) {
-		super(rf);
-	}
+  /**
+   * Construct a one-dimensional radial basis function and set its radial function.
+   * @param rf the radial function of the basis
+   */
+  public RadialBasisFunctions1D(RadialFunction rf) {
+    super(rf);
+  }
 
-	@Override
-	public IMatrix getDerivedBasisFunctions(IPoint3d point) {
+  @Override
+  public IMatrix getDerivedBasisFunctions(IPoint3d point) {
 
-		//Initialization of the matrix of derivatives
-		IMatrix df = new IMatrix(this.getCenters().size(), 1);
+    //Initialization of the matrix of derivatives
+    IMatrix df = new IMatrix(this.getCenters().size(), 1);
 
-		//Iteration over the centers
-		ListIterator<MeshfreeNode> centers = this.getCenters().listIterator();
-		int counter = 0;
-		while (centers.hasNext()) {
-			IPoint3d center = centers.next().getPoint();
+    //Iteration over the centers
+    ListIterator<MeshfreeNode> centers = this.getCenters().listIterator();
+    int counter = 0;
+    while (centers.hasNext()) {
+      IPoint3d center = centers.next().getPoint();
 
-			//The derivative of the radial function with respect to the radius
-			double dr = this.getRf().getDerivedRadialFunction(point, center);
+      double radius = center.distance(point);
+      
+      //The derivative of the radial function with respect to the radius
+      double dr = this.getRf().getDerivedRadialFunction(radius);
 
-			//The derivative of the radial function with respect to x
-			double dx = (point.getX() - center.getX()) * dr / this.getRf().computeRadius(point, center);
-			df.setElement(counter, 0, dx);
-		}
+      //The derivative of the radial function with respect to x
+      double dx = (point.getX() - center.getX()) * dr / radius;
+      df.setElement(counter, 0, dx);
+    }
 
-		return df;
-	}
+    return df;
+  }
 
 }

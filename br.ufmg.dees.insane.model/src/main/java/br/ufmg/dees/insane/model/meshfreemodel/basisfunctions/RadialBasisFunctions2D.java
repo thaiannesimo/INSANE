@@ -26,12 +26,11 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.basisfunctions;
 
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.radialfunction.RadialFunction;
+import java.util.ListIterator;
 
 /**
  * A class representing a two-dimensional radial basis function.
@@ -65,16 +64,18 @@ public class RadialBasisFunctions2D extends RadialBasisFunctions {
     int counter = 0;
     while (centers.hasNext()) {
       IPoint3d center = centers.next().getPoint();
+      
+      double radius = center.distance(point);
 
       //The derivative of the radial function with respect to the radius
-      double dr = this.getRf().getDerivedRadialFunction(point, center);
+      double dr = this.getRf().getDerivedRadialFunction(radius);
 
       //The derivative of the radial function with respect to x
-      double dx = (point.getX() - center.getX()) * dr / this.getRf().computeRadius(point, center);
+      double dx = (point.getX() - center.getX()) * dr / radius;
       df.setElement(counter, 0, dx);
 
       //The derivative of the radial function with respect to y
-      double dy = (point.getY() - center.getY()) * dr / this.getRf().computeRadius(point, center);
+      double dy = (point.getY() - center.getY()) * dr / radius;
       df.setElement(counter, 1, dy);
 
       counter++;

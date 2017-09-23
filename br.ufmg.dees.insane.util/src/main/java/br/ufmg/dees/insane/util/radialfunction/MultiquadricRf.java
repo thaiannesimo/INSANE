@@ -26,8 +26,6 @@
 
 package br.ufmg.dees.insane.util.radialfunction;
 
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
 /**
  * A class representing a multiquadric radial function expressed by 
  * (see, Hardy, R.L., 1990, Theory and applications of the multiquadric-biharmonic 
@@ -72,14 +70,12 @@ public class MultiquadricRf extends RadialFunction {
   }
 
   @Override
-  public double getRadialFunction(IPoint3d point, IPoint3d center) { 
-    double radius = this.computeRadius(point, center);    
+  public double getRadialFunction(double radius) {   
     return Math.pow((Math.pow(radius, 2.0) + Math.pow(this.sharpness, 2.0)), this.exp);
   }
 
   @Override
-  public double getDerivedRadialFunction(IPoint3d point, IPoint3d center) {
-    double radius = this.computeRadius(point, center);
+  public double getDerivedRadialFunction(double radius) {
     return 2.0 * radius * this.getExp() * Math.pow((Math.pow(radius, 2.0) + Math.pow(this.sharpness, 2.0)), this.getExp() - 1.0);
   }
 

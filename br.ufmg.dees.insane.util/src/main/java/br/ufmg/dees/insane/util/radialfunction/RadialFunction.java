@@ -26,8 +26,6 @@
 
 package br.ufmg.dees.insane.util.radialfunction;
 
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
 /**
  * A class representing a radial function.
  * 
@@ -38,42 +36,20 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public abstract class RadialFunction {
 
   /**
-   * Returns the value of this radial function at the 
-   * informed point and center.
-   * @param point the point at which the radial function is evaluated
-   * @param center the center of this radial function
+   * Returns the value of this radial function for the informed 
+   * radius.
+   * @param radius the radius 
    * @return the value of the radial function
    */
-  public abstract double getRadialFunction(IPoint3d point, IPoint3d center);
+  public abstract double getRadialFunction(double radius);
 
   /**
    * Returns the first derivative of the radial function with respect 
-   * to the radius, at the informed point and center.
-   * 
-   * @param point the point at which the radial function is evaluated
-   * @param center the center of this radial function
+   * to the radius.
+   * @param radius the radius for which the function must be evaluated
    * @return the values of the derivatives of this radial function
    */
-  public abstract double getDerivedRadialFunction(IPoint3d point, IPoint3d center);
-
-  /**
-   * Computes the radius of this radial function.
-   * @param point the point at which the radius is evaluated
-   * @param center the center of this radial function
-   * @return the radius
-   */
-  public double computeRadius(IPoint3d point, IPoint3d center) {
-
-    double x = point.getX();
-    double y = point.getY();
-    double z = point.getZ();
-
-    double xc = center.getX();
-    double yc = center.getY();
-    double zc = center.getZ();
-
-    return Math.sqrt(Math.pow((x - xc), 2.0) + Math.pow((y - yc), 2.0) + Math.pow((z - zc), 2.0));
-  }
+  public abstract double getDerivedRadialFunction(double radius);
 
   /**
    * Returns an instance of the class RadialFunction according to the informed 

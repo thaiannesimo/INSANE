@@ -26,13 +26,13 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.basisfunctions;
 
-import java.util.ArrayList;
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.radialfunction.RadialFunction;
+
+import java.util.ArrayList;
+import java.util.ListIterator;
 
 /**
  * A class representing a generic radial basis function.
@@ -41,12 +41,12 @@ import br.ufmg.dees.insane.util.radialfunction.RadialFunction;
  *
  */
 public abstract class RadialBasisFunctions extends BasisFunctions {
-  
+
   /**
    * The radial function used to compose this base.
    */
   private RadialFunction rf;
-  
+
   /**
    * The central points of this radial basis function.
    */
@@ -64,8 +64,8 @@ public abstract class RadialBasisFunctions extends BasisFunctions {
    * @param rf the radial function
    */
   public RadialBasisFunctions(RadialFunction rf) {
-	  super();
-	  this.rf = rf;
+    super();
+    this.rf = rf;
   }
 
   /**
@@ -77,7 +77,7 @@ public abstract class RadialBasisFunctions extends BasisFunctions {
   }
 
   /**
-   * Set the radial function of this basis
+   * Set the radial function of this basis.
    * @param rf the radial function to set
    */
   public void setRf(RadialFunction rf) {
@@ -103,21 +103,21 @@ public abstract class RadialBasisFunctions extends BasisFunctions {
 
   @Override
   public IVector getBasisFunctions(IPoint3d point) {
-    
+
     //Initialization of the vector of basis functions values
     IVector f = new IVector(this.centers.size());
-    
+
     //Iteration over the centers
     ListIterator<MeshfreeNode> centralpoints = this.centers.listIterator();
     int counter = 0;
-    
+
     while (centralpoints.hasNext()) {
       IPoint3d center = centralpoints.next().getPoint();
-      f.setElement(counter, this.rf.getRadialFunction(point, center));
+      f.setElement(counter, this.rf.getRadialFunction(center.distance(point)));
       counter++;
     }
-    
+
     return f;
   }
-  
+
 }

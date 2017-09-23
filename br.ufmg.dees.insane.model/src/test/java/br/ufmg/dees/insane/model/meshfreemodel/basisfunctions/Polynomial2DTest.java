@@ -26,14 +26,14 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.basisfunctions;
 
-import static org.junit.Assert.*;
-
-import org.junit.Before;
-import org.junit.Test;
+import static org.junit.Assert.assertEquals;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import org.junit.Before;
+import org.junit.Test;
 
 /**
  * A JUnit test for the metods of the class Polynomial2D.
@@ -45,38 +45,24 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 public class Polynomial2DTest {
   
   //Setting the point
-  private IPoint3d point = new IPoint3d(2.0, 3.0);
+  private IPoint3d point;
   
   //The order
-  private int order = 3;
+  private int order;
 
-  /**
-   * @throws java.lang.Exception
-   */
   @Before
   public void setUp() throws Exception {
-   
+    this.point = new IPoint3d(2.0, 3.0);
+    this.order = 3;
   }
 
-  /**
-   * Test method for {@link br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.Polynomial2D#getBasisFunctions(br.ufmg.dees.insane.util.geometry.IPoint3d)}.
-   */
   @Test
   public void testGetBasisFunctions() {
     
     Polynomial2D basisFunctions = new Polynomial2D();
     basisFunctions.setOrder(this.order);
-    
     IVector functions = basisFunctions.getBasisFunctions(this.point);
-    
-    System.out.println("----------------------------------------");
-    System.out.println("Testing the method getBasisFunctions of the class Polynomial2D");
-    
-    System.out.println("Basis functions: \n" + functions.toString());
-    System.out.println("Number of basis functions: " + basisFunctions.getnBasisFunctions());
-    
-    System.out.println("----------------------------------------");
-    
+
     assertEquals(1.0, functions.getElement(0), 0.0);
     assertEquals(2.0, functions.getElement(1), 0.0);
     assertEquals(4.0, functions.getElement(2), 0.0);
@@ -88,29 +74,16 @@ public class Polynomial2DTest {
     assertEquals(18.0, functions.getElement(8), 0.0);
     assertEquals(27.0, functions.getElement(9), 0.0);
     
-    assertEquals(10, basisFunctions.getnBasisFunctions());
-    
-    
+    assertEquals(10, basisFunctions.getnBasisFunctions());   
   }
 
-  /**
-   * Test method for {@link br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.Polynomial2D#getDerivedBasisFunctions(br.ufmg.dees.insane.util.geometry.IPoint3d)}.
-   */
   @Test
   public void testGetDerivedBasisFunctions() {
     
     Polynomial2D basisFunctions = new Polynomial2D();
     basisFunctions.setOrder(this.order);
-    
     IMatrix functionsDer = basisFunctions.getDerivedBasisFunctions(this.point);
     
-    System.out.println("----------------------------------------");
-    System.out.println("Testing the method getDerivedBasisFunctions of the class Polynomial2D");
-    
-    System.out.println("Derived Basis functions: \n" + functionsDer.toString());
-    System.out.println("Number of basis functions: " + basisFunctions.getnBasisFunctions());
-    
-    System.out.println("----------------------------------------");
     
     //First column - df/dx
     assertEquals(0.0, functionsDer.getElement(0, 0), 0.0);
@@ -134,65 +107,34 @@ public class Polynomial2DTest {
     assertEquals(4.0, functionsDer.getElement(6, 1), 0.0);
     assertEquals(6.0, functionsDer.getElement(7, 1), 0.0);
     assertEquals(12.0, functionsDer.getElement(8, 1), 0.0);
-    assertEquals(27.0, functionsDer.getElement(9, 1), 0.0);
-    
+    assertEquals(27.0, functionsDer.getElement(9, 1), 0.0); 
   }
 
-  /**
-   * Test method for {@link br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.Polynomial2D#computeNumberOfBasisFunctions(int)}.
-   */
   @Test
   public void testComputeNumberOfBasisFunctions() {
     
     Polynomial2D basisFunctions = new Polynomial2D();
     basisFunctions.setOrder(this.order);
     
-    System.out.println("----------------------------------------");
-    System.out.println("Testing the method computeNumberOfBasisFunctions of the class Polynomial2D");
-    
-    System.out.println("Order: " + basisFunctions.getOrder());
-    System.out.println("Number of basis functions: " + basisFunctions.getnBasisFunctions());
-    
-    System.out.println("----------------------------------------");
-    
-    assertEquals(10, basisFunctions.getnBasisFunctions());
-    
+    assertEquals(10, basisFunctions.getnBasisFunctions());  
   }
 
-  /**
-   * Test method for {@link br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.Polynomial2D#computePolynomialOrder(int)}.
-   */
   @Test
   public void testComputePolynomialOrder() {
     
     Polynomial2D basisFunctions = new Polynomial2D();
     
-    System.out.println("----------------------------------------");
-    System.out.println("Testing the method computeNumberOfBasisFunctions of the class Polynomial2D");
-    
     //Testing bf = 1
     basisFunctions.setnBasisFunctions(1);
     assertEquals(0, basisFunctions.getOrder());
-    
-    System.out.println("Order: " + basisFunctions.getOrder());
-    System.out.println("Number of basis functions: " + basisFunctions.getnBasisFunctions());
     
     //Testing bf = 3
     basisFunctions.setnBasisFunctions(3);
     assertEquals(1, basisFunctions.getOrder());
     
-    System.out.println("Order: " + basisFunctions.getOrder());
-    System.out.println("Number of basis functions: " + basisFunctions.getnBasisFunctions());
-    
     //Testing bf = 6
     basisFunctions.setnBasisFunctions(6);
     assertEquals(2, basisFunctions.getOrder());
-    
-    System.out.println("Order: " + basisFunctions.getOrder());
-    System.out.println("Number of basis functions: " + basisFunctions.getnBasisFunctions());
-      
-    System.out.println("----------------------------------------");
-    
   }
 
 }
