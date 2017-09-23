@@ -32,9 +32,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * A class representing a multiquadric radial function expressed by 
  * (see, Hardy, R.L., 1990, Theory and applications of the multiquadric-biharmonic 
  * method 20 years of discovery 1968–1988)
- * 
  * R = (r² + C²)^q
- * 
  * with the shape parameters C (sharpness) and q (exponent).
  * 
  * @author Lapo Gori
@@ -56,7 +54,7 @@ public class MultiquadricRf extends RadialFunction {
   private double exp;
   
   /**
-   * Construct and empty multiquadric radial function
+   * Construct and empty multiquadric radial function.
    */
   public MultiquadricRf() {
   }
@@ -83,7 +81,6 @@ public class MultiquadricRf extends RadialFunction {
   public double getDerivedRadialFunction(IPoint3d point, IPoint3d center) {
     double radius = this.computeRadius(point, center);
     return 2.0 * radius * this.getExp() * Math.pow((Math.pow(radius, 2.0) + Math.pow(this.sharpness, 2.0)), this.getExp() - 1.0);
-//    return 2.0 * this.getExp() * (Math.pow(radius, 2.0) + Math.pow(this.sharpness, 2.0));
   }
 
   /**
