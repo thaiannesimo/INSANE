@@ -27,7 +27,6 @@
 package br.ufmg.dees.insane.util.radialfunction;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing a radial function.
@@ -46,7 +45,7 @@ public abstract class RadialFunction {
    * @return the value of the radial function
    */
   public abstract double getRadialFunction(IPoint3d point, IPoint3d center);
-  
+
   /**
    * Returns the first derivative of the radial function with respect 
    * to the radius, at the informed point and center.
@@ -56,7 +55,7 @@ public abstract class RadialFunction {
    * @return the values of the derivatives of this radial function
    */
   public abstract double getDerivedRadialFunction(IPoint3d point, IPoint3d center);
-  
+
   /**
    * Computes the radius of this radial function.
    * @param point the point at which the radius is evaluated
@@ -64,18 +63,18 @@ public abstract class RadialFunction {
    * @return the radius
    */
   public double computeRadius(IPoint3d point, IPoint3d center) {
-    
+
     double x = point.getX();
     double y = point.getY();
     double z = point.getZ();
-    
+
     double xc = center.getX();
     double yc = center.getY();
     double zc = center.getZ();
- 
+
     return Math.sqrt(Math.pow((x - xc), 2.0) + Math.pow((y - yc), 2.0) + Math.pow((z - zc), 2.0));
   }
-  
+
   /**
    * Returns an instance of the class RadialFunction according to the informed 
    * string.
@@ -83,12 +82,12 @@ public abstract class RadialFunction {
    * @return an instance of the class RadialFunction
    */
   public static RadialFunction createInstance(String st) {
-	  
-	  if (st.equals(MultiquadricRf.class.getSimpleName())) {
-		  return new MultiquadricRf();
-	  }
-	  return null;
-	  
+
+    if (st.equals(MultiquadricRf.class.getSimpleName())) {
+      return new MultiquadricRf();
+    }
+    return null;
+
   }
 
 }
