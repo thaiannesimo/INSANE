@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametricScn
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.MeshfreeSolidMech;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhysicallyNonlinearMeshfreeSolidMech;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.SmoothedPlanePim;
@@ -138,6 +139,16 @@ public abstract class ProblemDriver implements Serializable {
    * @throws Exception 
    */
   public IMatrix getC(SupportDomain sd, IntegrationCell intCell) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
+   * Mounts the problem equation matrix C for the informed smoothing domain.
+   * @param sd a smoothing domain
+   * @return the stiffness matrix
+   * @throws Exception exception
+   */
+  public IMatrix getC(SmoothingDomain sd) throws Exception {
     throw new UnsupportedOperationException("Operation not supported");
   }
 

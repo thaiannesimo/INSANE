@@ -1993,7 +1993,7 @@ public class MeshfreeAssembler implements Assembler, Serializable {
    * @param sd the support domain 
    * @return the equation numbers of this support domain
    */
-  private int[] getSupportDomainEquations(SupportDomain sd) {
+  protected int[] getSupportDomainEquations(SupportDomain sd) {
     
     //initialization of the array of equations
     int[] equations = new int[sd.getNumberOfDegreesOfFreedom()];

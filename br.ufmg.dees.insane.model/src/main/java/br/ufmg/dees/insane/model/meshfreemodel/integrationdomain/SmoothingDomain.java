@@ -27,7 +27,11 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
  * A class representing a smoothing domain for smoothed PIM/RPIM 
@@ -39,10 +43,14 @@ import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 public class SmoothingDomain extends IntegrationDomain {
 
   /**
-   * The support domain of this smoothing domain, made by the composition of 
-   * the support domains of its integration points.
+   * The degeneration associated to this smoothing domain.
    */
-  private SupportDomain sd;
+  private Degeneration dg;
+  
+  /**
+   * The node associated to this smoothing domain.
+   */
+  private MeshfreeNode node;
   
   /**
    * Default constructor.
@@ -58,5 +66,55 @@ public class SmoothingDomain extends IntegrationDomain {
   public SmoothingDomain(String id) {
     super(id);
   }
+  
+  /**
+   * Mount the stiffness matrix of this smoothing domain.
+   * @return the stiffness matrix of this smoothing domain
+   * @throws Exception exception
+   */
+  public IMatrix getC() throws Exception {
+    return ((SupportDomain) this.dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getProblemDriver().getC(this);
+  }
+
+  /**
+   * Return the degeneration.
+   * @return the degeneration
+   */
+  public Degeneration getDg() {
+    return dg;
+  }
+
+  /**
+   * Set the degeneration.
+   * @param dg the degeneration to set
+   */
+  public void setDg(Degeneration dg) {
+    if (dg instanceof PrescribedDegeneration) {
+      try {
+        this.dg = (Degeneration) ((PrescribedDegeneration) dg).clone();
+      } catch (CloneNotSupportedException exception) {
+        // TODO Auto-generated catch block
+        exception.printStackTrace();
+      }
+    }
+  }
+
+  /**
+   * Returns the node associated to this smoothing domain.
+   * @return the node associated to this smoothing domain
+   */
+  public MeshfreeNode getNode() {
+    return node;
+  }
+
+  /**
+   * Set the node associated to this smoothing domain
+   * @param node the node to set
+   */
+  public void setNode(MeshfreeNode node) {
+    this.node = node;
+  }
+  
+  
 
 }

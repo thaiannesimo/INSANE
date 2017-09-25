@@ -115,7 +115,7 @@ public class PhysicallyNonlinearMeshfreeSolidMech extends MeshfreeSolidMech {
      */
     double coeff = intCell.getCoordIntegrationFactor();
 
-    stiffnessMatrix.setScale(weight * jac * intFactor * coeff);
+    stiffnessMatrix.scale(weight * jac * intFactor * coeff);
 
     return stiffnessMatrix;
   }
@@ -182,7 +182,7 @@ public class PhysicallyNonlinearMeshfreeSolidMech extends MeshfreeSolidMech {
      */
     double coeff = intCell.getCoordIntegrationFactor();
 
-    stiffnessMatrix.setScale(weight * jac * intFactor * coeff);
+    stiffnessMatrix.scale(weight * jac * intFactor * coeff);
 
     return stiffnessMatrix;
   }

@@ -133,7 +133,7 @@ public class MeshfreeSolidMech extends SolidMech {
      */
     double coeff = intCell.getCoordIntegrationFactor();
 
-    stiffnessMatrix.setScale(weight * jac * intFactor * coeff);
+    stiffnessMatrix.scale(weight * jac * intFactor * coeff);
 
     return stiffnessMatrix;
   }
