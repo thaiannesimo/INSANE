@@ -64,6 +64,8 @@ import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.HpCloudAssembler;
+import br.ufmg.dees.insane.assembler.MfreeAssembler;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressIntensityFactors;
@@ -199,15 +201,32 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         ((GFemAssembler) globalAssembler).addRestraints(restraintCombination);
       }
       IVector v = globalAssembler.getNp();
-      System.out.println("globalocal: Np" + v);
       sel.addToBVector(v);
       IVector ep = globalAssembler.getEp();
-      System.out.println("globalocal: Ep" + ep);
       sel.addToBVector(ep);
       sel.addToBVector(this.getCupXp());
+      
+      if (this.globalAssembler.getModel() instanceof MfreeModel || this.globalAssembler.getModel() instanceof HpCloudModel) {
+        if (!this.globalAssembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase("")) {
+          IVector f = null;
+          if (this.globalAssembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+            f = ((MfreeAssembler) this.globalAssembler).getQlm();
+          } else if (this.globalAssembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
+            f = ((MfreeAssembler) this.globalAssembler).getRpm();
+          } else if (this.globalAssembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
+            f = ((MfreeAssembler) this.globalAssembler).getRNm();
+            f.add(((MfreeAssembler) this.globalAssembler).getRNmComplementary());
+          }
+          sel.addToBVector(f);
+        }
+      }
+      
       IMatrix cuu = globalAssembler.getCuu();
       sel.setAMatrix(cuu);
 
+      //System.out.println("globalocal: Np" + v);
+      //System.out.println("globalocal: Ep" + ep);
+      
       // Choice of the solver:
       long startTime = System.currentTimeMillis();
       if (this.GlobalSolverType == 1) { // Cholesky method
@@ -372,7 +391,23 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           System.out.println("globalocal: Ep" + localAssembler.getEp());
           sel.addToBVector(localAssembler.getEp());
           sel.addToBVector(this.getLocalCupXp());
-          IMatrix cuu = localAssembler.getCuu();
+        
+          if (this.localAssembler.getModel() instanceof MfreeModel || this.localAssembler.getModel() instanceof HpCloudModel) {
+            if (!this.localAssembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase("")) {
+              IVector f = null;
+              if (this.localAssembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+                f = ((MfreeAssembler) this.localAssembler).getQlm();
+              } else if (this.localAssembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
+                f = ((MfreeAssembler) this.localAssembler).getRpm();
+              } else if (this.localAssembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
+                f = ((MfreeAssembler) this.localAssembler).getRNm();
+                f.add(((MfreeAssembler) this.localAssembler).getRNmComplementary());
+              }
+              sel.addToBVector(f);
+            }
+          }
+
+           IMatrix cuu = localAssembler.getCuu();
           sel.setAMatrix(cuu);
 
           // Choice of the solver:

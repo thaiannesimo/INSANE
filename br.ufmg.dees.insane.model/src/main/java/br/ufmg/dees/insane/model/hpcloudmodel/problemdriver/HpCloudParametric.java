@@ -1424,8 +1424,7 @@ public class HpCloudParametric extends SolidMech {
     AnalysisModel globalAnalysisModel = e.getGlobalAnalysisModel();
     AnalysisModel boundaryElementAnalysisModel = e.getAnalysisModel();
     Shape shapeFEM = e.getShape();
-    int originalDOFsElement = globalAnalysisModel.getNumberOfDof(shapeFEM.getNumberOfNodes()); // acrescentado
-    int orignalDOFsNode = originalDOFsElement / shapeFEM.getNumberOfNodes(); // acrescentado
+    
     IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
     ArrayList<MfreeNode> sd = e.getSupportDomain();
 
@@ -1486,24 +1485,7 @@ public class HpCloudParametric extends SolidMech {
       aux.copySubMatrix(0, 0, cartesianNodalCoordsMatrix.getNumCol(), aux.getNumCol(), 0, 0, phi); // 12/01/2015
       aux.copySubMatrix(cartesianNodalCoordsMatrix.getNumCol(), 0,
           aux.getNumRow() - cartesianNodalCoordsMatrix.getNumCol(), aux.getNumCol(), 0, 0, dphi); // 11/01/2015
-      /////////////////////////////////////////////////////
-      /// acrescentado///
-      ////////////////////////////////////////////////////
-      // int position = 0;
-      // Iterator<MfreeNode> newDgNodes = degsd.iterator();
-      // while (newDgNodes.hasNext()) {
-      // MfreeNode node = newDgNodes.next();
-      // int numberEnrichmentParameter = (node.getNumberOfDegreesOfFreedom() -
-      ///////////////////////////////////////////////////// orignalDOFsNode) /
-      ///////////////////////////////////////////////////// orignalDOFsNode;
-      // phiPenalty.setElement(position, phi.getElement(position));
-      // for (int i = 0; i < dphi.getNumRow(); i++) {
-      // dphiPenalty.setElement(i, position, dphi.getElement(i, position));
-      // }
-      // position += 1 + numberEnrichmentParameter;
-      // }
-      ////////////////////////////////////////////////////
-      ////////////////////////////////////////////////////
+     
       IMatrix stateVariableOperator = globalAnalysisModel.getStateVariablesOperator(dphi, phi,
           cartesianNodalCoordsMatrix);
       stateVariableOperator.transpose();
