@@ -1472,14 +1472,10 @@ public class HpCloudParametric extends SolidMech {
       ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues()
           .get(Degeneration.SUPPORT_DOMAIN);
       IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
-      // IVector phi = new IVector(aux.getNumCol());
-      // IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());
+
       IVector phiPenalty = new IVector(aux.getNumCol());
       IMatrix dphiPenalty = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());
-      // aux.getRow(0, phi);
-      // aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0,
-      // dphi);
-
+   
       IMatrix phi = new IMatrix(cartesianNodalCoordsMatrix.getNumCol(), aux.getNumCol()); // 12/01/2015
       IMatrix dphi = new IMatrix(aux.getNumRow() - cartesianNodalCoordsMatrix.getNumCol(), aux.getNumCol()); // 12/01/2015
       aux.copySubMatrix(0, 0, cartesianNodalCoordsMatrix.getNumCol(), aux.getNumCol(), 0, 0, phi); // 12/01/2015
@@ -1502,10 +1498,7 @@ public class HpCloudParametric extends SolidMech {
       rPM.scale(weight * jac * coeff);
 
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      // int dgDOF = e.getGlobalAnalysisModel().getNumberOfDOF(degsd.size());
-      // Altera��o
       ArrayList<Integer> degLocalEqn = new ArrayList<Integer>();
-      // int[] degLocalEqn = new int[dgDOF];
       k = 0;
       int n = 0;
 
@@ -1515,13 +1508,12 @@ public class HpCloudParametric extends SolidMech {
         int nDOF = node.getNumberOfDegreesOfFreedom();
         for (int i = 0; i < nDOF; i++) {
           degLocalEqn.add(k, cellEq.get(n).getIntPointValue(i));
-          // degLocalEqn[k] = cellEq.get(n).getIntPointValue(i);
+
           k++;
         }
       }
-      // for (int i = 0; i < dgDOF; i++) {
+
       for (int i = 0; i < degLocalEqn.size(); i++) {
-        // cellRPM.setElement(degLocalEqn[i], rPM.getElement(i));
         cellRPM.setElement(degLocalEqn.get(i), rPM.getElement(i));
       }
 

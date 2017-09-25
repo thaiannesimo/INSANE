@@ -424,34 +424,7 @@ public class HpCloudModel extends MfreeModel {
       boundaryCell.setSupportDomain(boundaryCell.findCellSupportDomain(mfNodes, this.listOfSegments));
       boundaryCell.init();
     }
-
-    // begin debug
-    // int nx = 20;
-    // double lx = 5.0;
-    // double dx = lx / nx;
-    // IPoint3d p = new IPoint3d(0.0, 0.5, 0.0);
-    // MfreeShape mfShape = this.getMfreeShape();
-    // QuadrilateralCell elem = new QuadrilateralCell();
-    //// MfreeNode node = this.getMfreeNode("11");
-    //// System.out.println("Connected element for node 11: " +
-    // node.getConnectedElement().getLabel());
-    // for (int ix = 0; ix <= nx; ix++) {
-    // double x = dx * ix;
-    // p.setX(x);
-    //// IMatrix aux = mfShape.getShapeFunction(p, this.getMfreeNodesList(),
-    // node.getConnectedElement());
-    // IMatrix aux = mfShape.getShapeFunction(p, this.getMfreeNodesList(),
-    // elem.getElementContainingPoint(p, getElementsList()));
-    // IVector phi = new IVector(aux.getNumCol());
-    // aux.getRow(1, phi);
-    // System.out.format("[ %6.2f, %6.2f] ", x, p.getY());
-    // for (int ip = 0; ip < phi.getSize(); ip++) {
-    // System.out.format("%10e ", phi.getElement(ip));
-    // }
-    // System.out.println();
-    // }
-    // end debug
-
+   
   } // end init()
 
   @Override
