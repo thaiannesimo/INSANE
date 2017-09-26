@@ -384,6 +384,21 @@ public class IntegrationDomain {
     
     return values;
   }
+  
+  /**
+   * Instance factory.
+   * @param st a string indicating the type of integration domain
+   * @return an instance of this class
+   */
+  public static IntegrationDomain createInstance(String st) {
+    if (st.equals(IntegrationDomain.class.getSimpleName())) {
+      return new IntegrationDomain();
+    }
+    if (st.equals(SmoothingDomain.class.getSimpleName())) {
+      return new SmoothingDomain();
+    }
+    return null;
+  }
 
 
 }

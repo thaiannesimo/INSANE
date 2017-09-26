@@ -122,6 +122,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
@@ -727,10 +728,26 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           if (!(elmIntegrationDomain == null) && elmIntegrationDomain.getLocalName().trim().equals("IntegrationDomain")) {
 
             //Initialization of the integration domain
-            intDom = new IntegrationDomain();
+            text = elmIntegrationDomain.getAttributeValue(new QName(null, "type"));
+            intDom = IntegrationDomain.createInstance(text);
             //The label
             text = elmIntegrationDomain.getAttributeValue(new QName(null, "label"));
             intDom.setLabel(text);
+            
+            if (intDom instanceof SmoothingDomain) {
+                //The <Node>
+                xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "Node"));
+                if (!(xmlElement == null)) {
+                    text = xmlElement.getText().trim();
+                    ((SmoothingDomain) intDom).setNode((MeshfreeNode) this.discreteModel.getNode(text));
+                }
+                //The <Degeneration>
+                xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "Degeneration"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  ((SmoothingDomain) intDom).setDg(this.discreteModel.getDegeneration(text));
+                }
+            }
 
             //The <IntegrationOrder>
             xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "IntegrationOrder"));
@@ -752,7 +769,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
               //The <SmoothingArea>
               if (!(xmlElement.getFirstChildWithName(new QName(ns, "SmoothingArea")) == null)) {
                 text = xmlElement.getFirstChildWithName(new QName(ns, "SmoothingArea")).getText().trim();
-                intDom.setValue(IntegrationDomain.SMOOTHING_AREA, Double.parseDouble(text));
+                intDom.setValue(SmoothingDomain.SMOOTHING_AREA, Double.parseDouble(text));
               } //End of <SmoothingArea>
 
             } //End of <Values>
@@ -3368,8 +3385,21 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
         //Create the <IntegrationDomain>
         OMElement elmIntDom = fac.createOMElement("IntegrationDomain", "http://www.dees.ufmg.br", null);
+        elmIntDom.addAttribute("type", intDom.getClass().getSimpleName(), null);
         elmIntDom.addAttribute("label", intDom.getLabel(), null);
         elmIntegrationDomList.addChild(elmIntDom);
+        
+        if (intDom instanceof SmoothingDomain) {
+            //Create the <Node>
+            OMElement elmNode = fac.createOMElement("Node", "http://www.dees.ufmg.br", null);
+            elmNode.addChild(fac.createOMText(((SmoothingDomain) intDom).getNode().getLabel()));
+            elmIntDom.addChild(elmNode);
+            
+            //Create the <Degeneration>
+            OMElement elmDegeneration = fac.createOMElement("Degeneration", "http://www.dees.ufmg.br", null);
+            elmDegeneration.addChild(fac.createOMText(((SmoothingDomain) intDom).getDg().getOriginalLabel()));
+            elmIntDom.addChild(elmDegeneration);
+        }
 
         //Set the integration order
         OMElement elmIntOrd = fac.createOMElement("IntegrationOrder", "http://www.dees.ufmg.br", null);
@@ -3384,10 +3414,10 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           OMElement elmValues = fac.createOMElement("Values", "http://www.dees.ufmg.br", null);
 
           //If it exists, set the smoothing area
-          if (intDom.getValues().containsKey(IntegrationDomain.SMOOTHING_AREA)) {
+          if (intDom.getValues().containsKey(SmoothingDomain.SMOOTHING_AREA)) {
             OMElement elmSmoothingArea = fac.createOMElement("SmoothingArea", "http://www.dees.ufmg.br", null);
             fmt.applyPattern("###0.000000");
-            elmSmoothingArea.addChild(fac.createOMText(String.valueOf(fmt.format(intDom.getValues().get(IntegrationDomain.SMOOTHING_AREA)))));
+            elmSmoothingArea.addChild(fac.createOMText(String.valueOf(fmt.format(intDom.getValues().get(SmoothingDomain.SMOOTHING_AREA)))));
             elmValues.addChild(elmSmoothingArea);
           }
 

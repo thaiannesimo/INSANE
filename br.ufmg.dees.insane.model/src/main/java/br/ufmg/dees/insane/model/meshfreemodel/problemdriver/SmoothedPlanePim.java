@@ -64,7 +64,7 @@ public class SmoothedPlanePim extends MeshfreeSolidMech {
     IMatrix smoothedB = new IMatrix(generalSd.getAnalysisModel().getNumberOfInternalVariables(), dofs * generalSd.getNodesList().size());
     
     //The smoothing area
-    double smoothingArea = (double) smoothDom.getValues().get(IntegrationDomain.SMOOTHING_AREA);
+    double smoothingArea = (double) smoothDom.getValues().get(SmoothingDomain.SMOOTHING_AREA);
     
     //Loop over the cells of the smoothing domain
     ListIterator<IntegrationCell> cells = smoothDom.getIntegrationCells().listIterator();
