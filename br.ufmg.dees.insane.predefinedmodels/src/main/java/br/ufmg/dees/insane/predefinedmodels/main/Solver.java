@@ -57,7 +57,7 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_PERFORATED_STRIP_2_DOMAIN_TYPE_II;
+  private static ModelSelector problem = ModelSelector.BEM_V_NOTCHED_SPECIMEN_TYPE_1;
   private static MethodSelector method = MethodSelector.AUTO;
 
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;

@@ -93,14 +93,14 @@ public abstract class BemVNotchedSpecimen extends BemModelInstance{
 
     ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
     
-    GeometryCorner a = new GeometryCorner("a", Mesh.BPV_TF, new IPoint3d(x1*sizeFactor, 0.0));
+    GeometryCorner a = new GeometryCorner("a", Mesh.BPV_FT, new IPoint3d(x1*sizeFactor, 0.0));
     GeometryCorner b = new GeometryCorner("b", Mesh.BPV_FF, new IPoint3d(x2*sizeFactor, y1*sizeFactor));
     GeometryCorner c = new GeometryCorner("c", Mesh.BPV_FF, new IPoint3d(x2*sizeFactor, y2*sizeFactor));
     GeometryCorner d = new GeometryCorner("d", Mesh.BPV_TF, new IPoint3d(0.0, y2*sizeFactor));
     
     GeometryCorner e = new GeometryCorner("e", Mesh.BPV_TF, new IPoint3d(0.0, -y2*sizeFactor));
-    GeometryCorner f = new GeometryCorner("f", Mesh.BPV_TF, new IPoint3d(x2*sizeFactor, -y2*sizeFactor));
-    GeometryCorner g = new GeometryCorner("g", Mesh.BPV_TF, new IPoint3d(x2*sizeFactor, -y1*sizeFactor));
+    GeometryCorner f = new GeometryCorner("f", Mesh.BPV_FF, new IPoint3d(x2*sizeFactor, -y2*sizeFactor));
+    GeometryCorner g = new GeometryCorner("g", Mesh.BPV_FF, new IPoint3d(x2*sizeFactor, -y1*sizeFactor));
     
     cornersGeometryI.add(a);
     cornersGeometryI.add(b);
@@ -116,9 +116,9 @@ public abstract class BemVNotchedSpecimen extends BemModelInstance{
     
     edgesGeometryI.add(new GeometryLine("A", Mesh.BPV_FF, a, b, numberElementsNotch * sizeFactor, Shapes.LINEAR));
     edgesGeometryI.add(new GeometryLine("B", Mesh.BPV_FF, b, c, numberElementsHalfHeightRight * sizeFactor, Shapes.LINEAR));
-    edgesGeometryI.add(new GeometryLine("C", Mesh.BPV_TF, c, d, numberElementsBase * sizeFactor, Shapes.LINEAR));
-    edgesGeometryI.add(new GeometryLine("D", Mesh.BPV_FF, d, e, numberElementsHeightLeft * sizeFactor, Shapes.LINEAR));
-    edgesGeometryI.add(new GeometryLine("E", Mesh.BPV_TF, e, f, numberElementsBase * sizeFactor, Shapes.LINEAR));
+    edgesGeometryI.add(new GeometryLine("C", Mesh.BPV_FF, c, d, numberElementsBase * sizeFactor, Shapes.LINEAR));
+    edgesGeometryI.add(new GeometryLine("D", Mesh.BPV_TF, d, e, numberElementsHeightLeft * sizeFactor, Shapes.LINEAR));
+    edgesGeometryI.add(new GeometryLine("E", Mesh.BPV_FF, e, f, numberElementsBase * sizeFactor, Shapes.LINEAR));
     edgesGeometryI.add(new GeometryLine("F", Mesh.BPV_FF, f, g, numberElementsHalfHeightRight * sizeFactor, Shapes.LINEAR));
     edgesGeometryI.add(new GeometryLine("G", Mesh.BPV_FF, g, a, numberElementsNotch * sizeFactor, Shapes.LINEAR));
     
