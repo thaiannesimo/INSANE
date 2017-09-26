@@ -61,8 +61,7 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  //private static AssemblerSelector assembler = AssemblerSelector.NONLOCAL_IMPLICIT;
-  private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
+  private static AssemblerSelector assembler = AssemblerSelector.NONLOCAL_IMPLICIT;
   private static int threadsToAssembly = 8;
 
   // -------------------------------------------------------------------------------
@@ -70,11 +69,10 @@ public class Solver {
   private static String material = MaterialSelector.M_OLIVER;  
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   
-  //private static ConstModelType cmt = ConstModelType.NON_LOCAL;
-  private static ConstModelType cmt = ConstModelType.LOCAL;
+  private static ConstModelType cmt = ConstModelType.NON_LOCAL;
   private static DistributionFunction df = DistributionFunction.GAUSSIAN;
-  private static double nonLocalDimL = 30.;
-  private static double nonLocalConst = 0.5;
+  private static double nonLocalDimL = 100.;
+  private static double nonLocalConst = 1.0 / Math.sqrt(2.0);
   
   private static String analysis = AnalysisSelector.AUTO;
 
@@ -109,8 +107,8 @@ public class Solver {
   // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------
 
-  private static Integer discretizationFactorInitial = 3;
-  private static Integer discretizationFactorFinal = 4;
+  private static Integer discretizationFactorInitial = 1;
+  private static Integer discretizationFactorFinal = 5;
   private static Integer discretizationFactorStep = 1;
 
   private static Integer numberOfStepsInitial = 100;
