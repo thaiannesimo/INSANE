@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing a smoothing domain for smoothed PIM/RPIM 
@@ -118,6 +119,20 @@ public class SmoothingDomain extends IntegrationDomain {
     representation.setCm(this.getConstitutiveModel());
     this.dg.setRepresentation(representation);
     this.dg.init();
+    
+  }
+  
+  /**
+   * Returns the vector of internal variables at the smoothing domain degeneration.
+   * @return the vector of internal variables of the smoothing domain
+   */
+  public IVector getPointInternalVariables() {
+    
+    SupportDomain sd = (SupportDomain) this.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+    IMatrix smoothedIntVarMatrix = (IMatrix) this.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SMOOTHED_INTVAR_OPERATOR);
+    IVector stateVar = sd.getStateVariables();
+    IVector intVar = smoothedIntVarMatrix.mul(stateVar);
+    return intVar;
     
   }
   

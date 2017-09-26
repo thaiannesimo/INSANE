@@ -4811,8 +4811,72 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           fileWriter.append(this.COMMA_DELIMITER);
 
           //Appending the internal and dual-internal variables
-          
-        }
+          if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
+            IVector defVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
+
+            //Appending the components
+            for (int i = 0; i < defVector.getSize(); i++) {
+              fileWriter.append(String.valueOf(defVector.getElement(i)));
+              fileWriter.append(COMMA_DELIMITER);
+            }
+
+            IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
+
+            //Appending the components
+            for (int i = 0; i < stressVector.getSize(); i++) {
+              fileWriter.append(String.valueOf(stressVector.getElement(i)));
+              fileWriter.append(COMMA_DELIMITER);
+            }
+
+          } else {
+            //Appending the internal variables
+            IVector intVar = ((SmoothingDomain) intDom).getPointInternalVariables();
+            for (int i = 0; i < intVar.getSize(); i++) {
+              fileWriter.append(String.valueOf(intVar.getElement(i)));
+              fileWriter.append(COMMA_DELIMITER);
+            }
+
+            //Appending the dual internal variables
+            IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
+            for (int i = 0; i < dualIntVar.getSize(); i++) {
+              fileWriter.append(String.valueOf(dualIntVar.getElement(i)));
+              fileWriter.append(COMMA_DELIMITER);
+            }
+
+          }
+
+          //Appending the constitutive variables
+          if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
+
+            //The constitutive variables labels
+            String[] cvLabels = dg.getRepresentation().getCm().getConstitutiveVariablesLabels();
+            //Setting the field "Constitutive variables labels"
+            constVarLabels = "";
+            for (int i = 0; i < cvLabels.length; i++) {
+              constVarLabels += cvLabels[i] + " ";
+            }
+            constVarLabels = constVarLabels.trim();
+
+            //Appending the labels
+            fileWriter.append(constVarLabels);
+            fileWriter.append(this.COMMA_DELIMITER);
+
+            //The constitutive variables
+            constVarValues = "";
+            for (int i = 0; i < cvLabels.length; i++) {
+              double value = (double) dg.getRepresentation().getConstitutiveVariables().get(cvLabels[i]);
+              constVarValues += value + " ";
+            }
+            fileWriter.append(constVarValues);
+            fileWriter.append(this.NEW_LINE_SEPARATOR);
+
+          } else {
+            fileWriter.append("none");
+            fileWriter.append(this.COMMA_DELIMITER);
+            fileWriter.append("none");
+            fileWriter.append(this.NEW_LINE_SEPARATOR);
+          }
+        } //End instance check
       } //End loop over the integration domains
 
       fileWriter.flush();
