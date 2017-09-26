@@ -27,6 +27,8 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
@@ -51,6 +53,16 @@ public class SmoothingDomain extends IntegrationDomain {
    * The node associated to this smoothing domain.
    */
   private MeshfreeNode node;
+  
+  /**
+   * The analysis model associated to this smoothing domain.
+   */
+  private AnalysisModel analysisModel;
+  
+  /**
+   * The constitutive model associated to this smoothing domain.
+   */
+  private ConstitutiveModel constitutiveModel;
   
   /**
    * The string for the map values associated to the area of the 
@@ -125,6 +137,38 @@ public class SmoothingDomain extends IntegrationDomain {
    */
   public void setNode(MeshfreeNode node) {
     this.node = node;
+  }
+
+  /**
+   * Returns the analysis model.
+   * @return the analysis model
+   */
+  public AnalysisModel getAnalysisModel() {
+    return analysisModel;
+  }
+
+  /**
+   * Set the analysis model.
+   * @param analysisModel the analysis model to set
+   */
+  public void setAnalysisModel(AnalysisModel analysisModel) {
+    this.analysisModel = analysisModel;
+  }
+
+  /**
+   * Returns the constitutive model.
+   * @return the constitutive model
+   */
+  public ConstitutiveModel getConstitutiveModel() {
+    return constitutiveModel;
+  }
+
+  /**
+   * Set the constitutive model.
+   * @param constitutiveModel the constitutive model to set
+   */
+  public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
+    this.constitutiveModel = constitutiveModel;
   }
   
   
