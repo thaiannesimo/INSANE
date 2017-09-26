@@ -153,7 +153,7 @@ public class SmoothedMeshfreeAssembler extends MeshfreeAssembler {
         for (int j = 0; j < sd.getNumberOfDegreesOfFreedom(); j++) {
           int coeffB = redEquations[j];
           if (coeffA < 0 && coeffB > 0) {
-            kr.setElement(coeffA - 1, coeffB - 1, kr.getElement(coeffA - 1, coeffB - 1) + smoothingDomStiffness.getElement(i, j));
+            kr.setElement((-coeffA) - 1, coeffB - 1, kr.getElement((-coeffA) - 1, coeffB - 1) + smoothingDomStiffness.getElement(i, j));
           }
         }
       }
@@ -191,7 +191,7 @@ public class SmoothedMeshfreeAssembler extends MeshfreeAssembler {
         for (int j = 0; j < sd.getNumberOfDegreesOfFreedom(); j++) {
           int coeffB = redEquations[j];
           if (coeffA > 0 && coeffB < 0) {
-            kr.setElement(coeffA - 1, coeffB - 1, kr.getElement(coeffA - 1, coeffB - 1) + smoothingDomStiffness.getElement(i, j));
+            kr.setElement(coeffA - 1, (-coeffB) - 1, kr.getElement(coeffA - 1, (-coeffB) - 1) + smoothingDomStiffness.getElement(i, j));
           }
         }
       }
@@ -230,7 +230,7 @@ public class SmoothedMeshfreeAssembler extends MeshfreeAssembler {
         for (int j = 0; j < sd.getNumberOfDegreesOfFreedom(); j++) {
           int coeffB = redEquations[j];
           if (coeffA < 0 && coeffB < 0) {
-            kr.setElement(coeffA - 1, coeffB - 1, kr.getElement(coeffA - 1, coeffB - 1) + smoothingDomStiffness.getElement(i, j));
+            kr.setElement((-coeffA) - 1, (-coeffB) - 1, kr.getElement((-coeffA) - 1, (-coeffB) - 1) + smoothingDomStiffness.getElement(i, j));
           }
         }
       }
