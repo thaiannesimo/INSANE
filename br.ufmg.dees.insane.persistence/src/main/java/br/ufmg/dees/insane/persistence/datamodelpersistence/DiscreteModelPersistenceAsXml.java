@@ -372,14 +372,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           mfreeShape.setBasisFunction(bf);
 
         } //End of <BasisFunctions>
-        
+
         //Reading the <PolynomialReproduction>
         OMElement elmPolynomialRep = elmShapeFunction.getFirstChildWithName(new QName(ns, "PolynomialReproduction"));
         if (!(elmPolynomialRep == null)) {
-          
+
           //Reading the polynomial basis and setting into the shape function
           //TODO          
-          
+
         }
 
         //Adding the shape function to the discrete model
@@ -733,20 +733,20 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             //The label
             text = elmIntegrationDomain.getAttributeValue(new QName(null, "label"));
             intDom.setLabel(text);
-            
+
             if (intDom instanceof SmoothingDomain) {
-                //The <Node>
-                xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "Node"));
-                if (!(xmlElement == null)) {
-                    text = xmlElement.getText().trim();
-                    ((SmoothingDomain) intDom).setNode((MeshfreeNode) this.discreteModel.getNode(text));
-                }
-                //The <Degeneration>
-                xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "Degeneration"));
-                if (!(xmlElement == null)) {
-                  text = xmlElement.getText().trim();
-                  ((SmoothingDomain) intDom).setDg(this.discreteModel.getDegeneration(text));
-                }
+              //The <Node>
+              xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "Node"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ((SmoothingDomain) intDom).setNode((MeshfreeNode) this.discreteModel.getNode(text));
+              }
+              //The <Degeneration>
+              xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "Degeneration"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ((SmoothingDomain) intDom).setDg(this.discreteModel.getDegeneration(text));
+              }
             }
 
             //The <IntegrationOrder>
@@ -3388,17 +3388,17 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         elmIntDom.addAttribute("type", intDom.getClass().getSimpleName(), null);
         elmIntDom.addAttribute("label", intDom.getLabel(), null);
         elmIntegrationDomList.addChild(elmIntDom);
-        
+
         if (intDom instanceof SmoothingDomain) {
-            //Create the <Node>
-            OMElement elmNode = fac.createOMElement("Node", "http://www.dees.ufmg.br", null);
-            elmNode.addChild(fac.createOMText(((SmoothingDomain) intDom).getNode().getLabel()));
-            elmIntDom.addChild(elmNode);
-            
-            //Create the <Degeneration>
-            OMElement elmDegeneration = fac.createOMElement("Degeneration", "http://www.dees.ufmg.br", null);
-            elmDegeneration.addChild(fac.createOMText(((SmoothingDomain) intDom).getDg().getOriginalLabel()));
-            elmIntDom.addChild(elmDegeneration);
+          //Create the <Node>
+          OMElement elmNode = fac.createOMElement("Node", "http://www.dees.ufmg.br", null);
+          elmNode.addChild(fac.createOMText(((SmoothingDomain) intDom).getNode().getLabel()));
+          elmIntDom.addChild(elmNode);
+
+          //Create the <Degeneration>
+          OMElement elmDegeneration = fac.createOMElement("Degeneration", "http://www.dees.ufmg.br", null);
+          elmDegeneration.addChild(fac.createOMText(((SmoothingDomain) intDom).getDg().getOriginalLabel()));
+          elmIntDom.addChild(elmDegeneration);
         }
 
         //Set the integration order
@@ -4633,7 +4633,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
         //Appending the header
         fileWriter.append(header);
-        
+
         fileWriter.flush();
         fileWriter.close();
 
@@ -4668,133 +4668,123 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         //This integration domain
         intDom = intDoms.next();
 
-        //The loop over the integration cells
-        ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
-        while (intCells.hasNext()) {
-          //This integration cell
-          intCell = intCells.next();
+        if (!(intDom instanceof SmoothingDomain)) {
 
-          //The loop over the integration points
-          ListIterator<Degeneration> dgs = intCell.getDegenerations().listIterator();
-          while (dgs.hasNext()) {
-            //This integration point
-            dg = dgs.next();
+          //The loop over the integration cells
+          ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
+          while (intCells.hasNext()) {
+            //This integration cell
+            intCell = intCells.next();
 
-            //Appending the step
-            fileWriter.append(step);
-            fileWriter.append(COMMA_DELIMITER);
+            //The loop over the integration points
+            ListIterator<Degeneration> dgs = intCell.getDegenerations().listIterator();
+            while (dgs.hasNext()) {
+              //This integration point
+              dg = dgs.next();
 
-            //Appending the coordinates
-            fileWriter.append(String.valueOf(dg.getRepresentation().getCartesianCoords().getX()));
-            fileWriter.append(this.COMMA_DELIMITER);
-            fileWriter.append(String.valueOf(dg.getRepresentation().getCartesianCoords().getY()));
-            fileWriter.append(this.COMMA_DELIMITER);
-            fileWriter.append(String.valueOf(dg.getRepresentation().getCartesianCoords().getZ()));
-            fileWriter.append(this.COMMA_DELIMITER);
+              //Appending the step
+              fileWriter.append(step);
+              fileWriter.append(COMMA_DELIMITER);
 
-            //Appending the internal and dual-internal variables
-
-            if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
-              //Reading the deformation tensor
-//              Tensor defTensor;
-//              if (dg.getRepresentation().getConstitutiveVariables().containsKey("STRAIN_TENSOR")) {
-//                defTensor = (Tensor) dg.getRepresentation().getConstitutiveVariables().get("STRAIN_TENSOR");
-//              } else if (dg.getRepresentation().getConstitutiveVariables().containsKey("GENERALIZED_STRAIN_TENSOR")) {
-//                defTensor = (Tensor) dg.getRepresentation().getConstitutiveVariables().get("GENERALIZED_STRAIN_TENSOR");
-//              } else {
-//                defTensor = null;
-//                fileWriter.close();
-//                throw new UnsupportedOperationException("Can't find a deformation tensor");
-//              }
-//              IVector defVector = dg.getRepresentation().getAnalysisModel().getActiveInternalVariablesVector(defTensor.getTensor());
-              IVector defVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
-
-              //Appending the components
-              for (int i = 0; i < defVector.getSize(); i++) {
-                fileWriter.append(String.valueOf(defVector.getElement(i)));
-                fileWriter.append(COMMA_DELIMITER);
-              }
-
-              //Reading the stress tensor
-//              Tensor stressTensor;
-//              if (dg.getRepresentation().getConstitutiveVariables().containsKey("STRESS_TENSOR")) {
-//                stressTensor = (Tensor) dg.getRepresentation().getConstitutiveVariables().get("STRESS_TENSOR");
-//              } else if (dg.getRepresentation().getConstitutiveVariables().containsKey("GENERALIZED_STRESS_TENSOR")) {
-//                stressTensor = (Tensor) dg.getRepresentation().getConstitutiveVariables().get("GENERALIZED_STRESS_TENSOR");
-//              } else {
-//                stressTensor = null;
-//                fileWriter.close();
-//                throw new UnsupportedOperationException("Can't find a stress tensor");
-//              }
-//              IVector stressVector = dg.getRepresentation().getAnalysisModel().getActiveInternalVariablesVector(defTensor.getTensor());
-              IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
-
-              //Appending the components
-              for (int i = 0; i < stressVector.getSize(); i++) {
-                fileWriter.append(String.valueOf(stressVector.getElement(i)));
-                fileWriter.append(COMMA_DELIMITER);
-              }
-
-            } else {
-              //Appending the internal variables
-              IVector intVar = intDom.getPointInternalVariables(dg, intCell);
-              //              IVector defVector = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.IVAR);
-              for (int i = 0; i < intVar.getSize(); i++) {
-                fileWriter.append(String.valueOf(intVar.getElement(i)));
-                fileWriter.append(COMMA_DELIMITER);
-              }
-
-              //Appending the dual internal variables
-              IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
-              //              IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
-              for (int i = 0; i < dualIntVar.getSize(); i++) {
-                fileWriter.append(String.valueOf(dualIntVar.getElement(i)));
-                fileWriter.append(COMMA_DELIMITER);
-              }
-
-            }
-
-            //Appending the constitutive variables
-            if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
-
-              //The constitutive variables labels
-              String[] cvLabels = dg.getRepresentation().getCm().getConstitutiveVariablesLabels();
-              //Setting the field "Constitutive variables labels"
-              constVarLabels = "";
-              for (int i = 0; i < cvLabels.length; i++) {
-                constVarLabels += cvLabels[i] + " ";
-              }
-              constVarLabels = constVarLabels.trim();
-
-              //Appending the labels
-              fileWriter.append(constVarLabels);
+              //Appending the coordinates
+              fileWriter.append(String.valueOf(dg.getRepresentation().getCartesianCoords().getX()));
+              fileWriter.append(this.COMMA_DELIMITER);
+              fileWriter.append(String.valueOf(dg.getRepresentation().getCartesianCoords().getY()));
+              fileWriter.append(this.COMMA_DELIMITER);
+              fileWriter.append(String.valueOf(dg.getRepresentation().getCartesianCoords().getZ()));
               fileWriter.append(this.COMMA_DELIMITER);
 
-              //The constitutive variables
-              constVarValues = "";
-              for (int i = 0; i < cvLabels.length; i++) {
-                double value = (double) dg.getRepresentation().getConstitutiveVariables().get(cvLabels[i]);
-                constVarValues += value + " ";
+              //Appending the internal and dual-internal variables
+
+              if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
+                IVector defVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
+
+                //Appending the components
+                for (int i = 0; i < defVector.getSize(); i++) {
+                  fileWriter.append(String.valueOf(defVector.getElement(i)));
+                  fileWriter.append(COMMA_DELIMITER);
+                }
+
+                IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
+
+                //Appending the components
+                for (int i = 0; i < stressVector.getSize(); i++) {
+                  fileWriter.append(String.valueOf(stressVector.getElement(i)));
+                  fileWriter.append(COMMA_DELIMITER);
+                }
+
+              } else {
+                //Appending the internal variables
+                IVector intVar = intDom.getPointInternalVariables(dg, intCell);
+                //              IVector defVector = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.IVAR);
+                for (int i = 0; i < intVar.getSize(); i++) {
+                  fileWriter.append(String.valueOf(intVar.getElement(i)));
+                  fileWriter.append(COMMA_DELIMITER);
+                }
+
+                //Appending the dual internal variables
+                IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
+                //              IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+                for (int i = 0; i < dualIntVar.getSize(); i++) {
+                  fileWriter.append(String.valueOf(dualIntVar.getElement(i)));
+                  fileWriter.append(COMMA_DELIMITER);
+                }
+
               }
-              fileWriter.append(constVarValues);
-              fileWriter.append(this.NEW_LINE_SEPARATOR);
-              
-//              IVector cv = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.CONSTITUTIVE_VARIABLES);
-//              for (int i = 0; i < cvLabels.length; i++) {  
-//                fileWriter.append(String.valueOf(cv.getElement(i)));
-//                fileWriter.append(this.COMMA_DELIMITER);
-//              }
-//              fileWriter.append(this.NEW_LINE_SEPARATOR);
 
-            } else {
-              fileWriter.append("none");
-              fileWriter.append(this.COMMA_DELIMITER);
-              fileWriter.append("none");
-              fileWriter.append(this.NEW_LINE_SEPARATOR);
-            }
+              //Appending the constitutive variables
+              if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
 
-          } //End loop over the integration points
-        } //End loop over the integration cells
+                //The constitutive variables labels
+                String[] cvLabels = dg.getRepresentation().getCm().getConstitutiveVariablesLabels();
+                //Setting the field "Constitutive variables labels"
+                constVarLabels = "";
+                for (int i = 0; i < cvLabels.length; i++) {
+                  constVarLabels += cvLabels[i] + " ";
+                }
+                constVarLabels = constVarLabels.trim();
+
+                //Appending the labels
+                fileWriter.append(constVarLabels);
+                fileWriter.append(this.COMMA_DELIMITER);
+
+                //The constitutive variables
+                constVarValues = "";
+                for (int i = 0; i < cvLabels.length; i++) {
+                  double value = (double) dg.getRepresentation().getConstitutiveVariables().get(cvLabels[i]);
+                  constVarValues += value + " ";
+                }
+                fileWriter.append(constVarValues);
+                fileWriter.append(this.NEW_LINE_SEPARATOR);
+
+              } else {
+                fileWriter.append("none");
+                fileWriter.append(this.COMMA_DELIMITER);
+                fileWriter.append("none");
+                fileWriter.append(this.NEW_LINE_SEPARATOR);
+              }
+
+            } //End loop over the integration points
+          } //End loop over the integration cells
+        } else {
+          
+          dg = ((SmoothingDomain) intDom).getDg();
+          
+          //Appending the step
+          fileWriter.append(step);
+          fileWriter.append(COMMA_DELIMITER);
+
+          //Appending the coordinates
+          fileWriter.append(String.valueOf(dg.getRepresentation().getCartesianCoords().getX()));
+          fileWriter.append(this.COMMA_DELIMITER);
+          fileWriter.append(String.valueOf(dg.getRepresentation().getCartesianCoords().getY()));
+          fileWriter.append(this.COMMA_DELIMITER);
+          fileWriter.append(String.valueOf(dg.getRepresentation().getCartesianCoords().getZ()));
+          fileWriter.append(this.COMMA_DELIMITER);
+
+          //Appending the internal and dual-internal variables
+          
+        }
       } //End loop over the integration domains
 
       fileWriter.flush();
