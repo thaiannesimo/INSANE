@@ -163,18 +163,18 @@ public class TestPim2DStrategy {
     IntegrationDomain dom2 = this.model.getIntegrationDomains().get(1);
     IntegrationDomain dom3 = this.model.getIntegrationDomains().get(2);
     
-    double area1 = (double) dom1.getValues().get(IntegrationDomain.SMOOTHING_AREA);
-    double area2 = (double) dom2.getValues().get(IntegrationDomain.SMOOTHING_AREA);
-    double area3 = (double) dom3.getValues().get(IntegrationDomain.SMOOTHING_AREA);
+    double area1 = (double) dom1.getValues().get(SmoothingDomain.SMOOTHING_AREA);
+    double area2 = (double) dom2.getValues().get(SmoothingDomain.SMOOTHING_AREA);
+    double area3 = (double) dom3.getValues().get(SmoothingDomain.SMOOTHING_AREA);
     System.out.println("Testing the domains area: ");
     System.out.println("Domain 1: " + area1);
     System.out.println("Domain 2: " + area2);
     System.out.println("Domain 3: " + area3 + "\n");
     
     //Testing the area of the domains
-    assertEquals(4.5, (double) dom1.getValues().get(IntegrationDomain.SMOOTHING_AREA), 0.001);
-    assertEquals(4.5, (double) dom2.getValues().get(IntegrationDomain.SMOOTHING_AREA), 0.001);
-    assertEquals(4.5, (double) dom3.getValues().get(IntegrationDomain.SMOOTHING_AREA), 0.001);
+    assertEquals(4.5, (double) dom1.getValues().get(SmoothingDomain.SMOOTHING_AREA), 0.001);
+    assertEquals(4.5, (double) dom2.getValues().get(SmoothingDomain.SMOOTHING_AREA), 0.001);
+    assertEquals(4.5, (double) dom3.getValues().get(SmoothingDomain.SMOOTHING_AREA), 0.001);
     
     System.out.println("Testing the integration cells vertices: ");
     

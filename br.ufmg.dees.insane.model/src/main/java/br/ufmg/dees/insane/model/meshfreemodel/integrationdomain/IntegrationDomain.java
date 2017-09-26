@@ -92,18 +92,6 @@ public class IntegrationDomain {
   private int[] integrationOrder;
 
   /**
-   * The string for the map values associated to the area of the 
-   * integration cell.
-   */
-  public static final String SMOOTHING_AREA = "SMOOTHING_AREA";
-
-  /**
-   * The string for the map values associated to the volume of the 
-   * integration cell.
-   */
-  public static final String SMOOTHING_VOLUME = "SMOOTHING_VOLUME";
-
-  /**
    * Constructs an empty integration domain.
    */
   public IntegrationDomain() {
