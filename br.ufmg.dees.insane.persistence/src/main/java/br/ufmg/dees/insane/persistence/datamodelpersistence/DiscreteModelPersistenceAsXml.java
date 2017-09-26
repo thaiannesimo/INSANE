@@ -747,6 +747,21 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                 text = xmlElement.getText().trim();
                 ((SmoothingDomain) intDom).setDg(this.discreteModel.getDegeneration(text));
               }
+              
+              //The <AnalysisModel>
+              xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "AnalysisModel"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ((SmoothingDomain) intDom).setAnalysisModel(this.discreteModel.getAnalysisModel(text));
+              }
+              
+              //The <ConstitutiveModel>
+              xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "ConstitutiveModel"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ((SmoothingDomain) intDom).setConstitutiveModel(this.discreteModel.getConstitutiveModel(text));
+              }
+              
             }
 
             //The <IntegrationOrder>
@@ -3399,6 +3414,17 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           OMElement elmDegeneration = fac.createOMElement("Degeneration", "http://www.dees.ufmg.br", null);
           elmDegeneration.addChild(fac.createOMText(((SmoothingDomain) intDom).getDg().getOriginalLabel()));
           elmIntDom.addChild(elmDegeneration);
+          
+          //Create the <AnalysisModel>
+          OMElement elmAnalysisModel = fac.createOMElement("AnalysisModel", "http://www.dees.ufmg.br", null);
+          elmAnalysisModel.addChild(fac.createOMText(((SmoothingDomain) intDom).getAnalysisModel().getLabel()));
+          elmIntDom.addChild(elmAnalysisModel);
+          
+          //Create the <ConstitutiveModel>
+          OMElement elmConstitutiveModel = fac.createOMElement("ConstitutiveModel", "http://www.dees.ufmg.br", null);
+          elmConstitutiveModel.addChild(fac.createOMText(((SmoothingDomain) intDom).getConstitutiveModel().getLabel()));
+          elmIntDom.addChild(elmConstitutiveModel);
+          
         }
 
         //Set the integration order
