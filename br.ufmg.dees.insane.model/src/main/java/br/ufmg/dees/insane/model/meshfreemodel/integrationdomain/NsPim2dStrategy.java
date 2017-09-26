@@ -120,6 +120,15 @@ public class NsPim2dStrategy extends IntegrationDomainStrategy {
       Face aux = this.getDomainDataStructure().getFacesWithTheVertex(vertex.getId()).getFirst();
       domain.setDg((Degeneration) aux.getValue(DataModel.DEGENERATION));
       
+      /*
+       * Set the analysis model and constitutive model, getting them from one of the faces 
+       * connected to the vertex. Is is assumed that they are the same for all the faces 
+       * belonging to the smoothing domain.
+       */
+      domain.setAnalysisModel((AnalysisModel) aux.getValue(DataModel.ANALYSIS_MODEL));
+      domain.setConstitutiveModel((ConstitutiveModel) aux.getValue(DataModel.CONSTITUTIVE_MODEL));
+      
+      
       //Setting some variables
       Face face;
       Edge[] edges;
