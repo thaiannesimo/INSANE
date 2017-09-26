@@ -129,7 +129,7 @@ public class SmoothedMeshfreeAssembler extends MeshfreeAssembler {
   public IMatrix getCpu() throws Exception {
     
     //Inizialization of the stiffness matrix
-    IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
+    IMatrix kr = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
     
     //Loop over the smoothing domains
     ListIterator<IntegrationDomain> smoothingDomains = ((MeshfreeModel) this.getModel()).getIntegrationDomains().listIterator();
@@ -167,7 +167,7 @@ public class SmoothedMeshfreeAssembler extends MeshfreeAssembler {
   public IMatrix getCup() throws Exception {
     
     //Inizialization of the stiffness matrix
-    IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
+    IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
     
     //Loop over the smoothing domains
     ListIterator<IntegrationDomain> smoothingDomains = ((MeshfreeModel) this.getModel()).getIntegrationDomains().listIterator();
@@ -206,7 +206,7 @@ public class SmoothedMeshfreeAssembler extends MeshfreeAssembler {
   public IMatrix getCpp() throws Exception {
     
     //Inizialization of the stiffness matrix
-    IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
+    IMatrix kr = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
     
     //Loop over the smoothing domains
     ListIterator<IntegrationDomain> smoothingDomains = ((MeshfreeModel) this.getModel()).getIntegrationDomains().listIterator();
