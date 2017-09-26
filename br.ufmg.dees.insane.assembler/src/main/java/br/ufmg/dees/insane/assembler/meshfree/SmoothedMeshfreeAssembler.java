@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.assembler.meshfree;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
@@ -124,36 +125,121 @@ public class SmoothedMeshfreeAssembler extends MeshfreeAssembler {
     return super.getBuu();
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssembler#getCpu()
-   */
   @Override
   public IMatrix getCpu() throws Exception {
-    // TODO Auto-generated method stub
-    return super.getCpu();
+    
+    //Inizialization of the stiffness matrix
+    IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
+    
+    //Loop over the smoothing domains
+    ListIterator<IntegrationDomain> smoothingDomains = ((MeshfreeModel) this.getModel()).getIntegrationDomains().listIterator();
+    SmoothingDomain smoothingDomain;
+    while (smoothingDomains.hasNext()) {
+      //The current smoothing domain
+      smoothingDomain = (SmoothingDomain) smoothingDomains.next();
+      
+      //The support domain of this smoothing domain
+      SupportDomain sd = (SupportDomain) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+      
+      //Getting the stiffness matrix of the smoothing domain
+      IMatrix smoothingDomStiffness = smoothingDomain.getC();
+      
+      //The equations of the nodes of this smoothing domain
+      int[] redEquations = this.getSupportDomainEquations(sd);
+    
+      //Adding the support domain stiffness matrix to the model stiffness matrix
+      for (int i = 0; i < sd.getNumberOfDegreesOfFreedom(); i++) {
+        int coeffA = redEquations[i];
+        for (int j = 0; j < sd.getNumberOfDegreesOfFreedom(); j++) {
+          int coeffB = redEquations[j];
+          if (coeffA < 0 && coeffB > 0) {
+            kr.setElement(coeffA - 1, coeffB - 1, kr.getElement(coeffA - 1, coeffB - 1) + smoothingDomStiffness.getElement(i, j));
+          }
+        }
+      }
+      
+    } //End loop over the smoothing domains
+    
+    return kr;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssembler#getCup()
-   */
   @Override
   public IMatrix getCup() throws Exception {
-    // TODO Auto-generated method stub
-    return super.getCup();
+    
+    //Inizialization of the stiffness matrix
+    IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
+    
+    //Loop over the smoothing domains
+    ListIterator<IntegrationDomain> smoothingDomains = ((MeshfreeModel) this.getModel()).getIntegrationDomains().listIterator();
+    SmoothingDomain smoothingDomain;
+    while (smoothingDomains.hasNext()) {
+      //The current smoothing domain
+      smoothingDomain = (SmoothingDomain) smoothingDomains.next();
+      
+      //The support domain of this smoothing domain
+      SupportDomain sd = (SupportDomain) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+      
+      //Getting the stiffness matrix of the smoothing domain
+      IMatrix smoothingDomStiffness = smoothingDomain.getC();
+      
+      //The equations of the nodes of this smoothing domain
+      int[] redEquations = this.getSupportDomainEquations(sd);
+    
+      //Adding the support domain stiffness matrix to the model stiffness matrix
+      for (int i = 0; i < sd.getNumberOfDegreesOfFreedom(); i++) {
+        int coeffA = redEquations[i];
+        for (int j = 0; j < sd.getNumberOfDegreesOfFreedom(); j++) {
+          int coeffB = redEquations[j];
+          if (coeffA > 0 && coeffB < 0) {
+            kr.setElement(coeffA - 1, coeffB - 1, kr.getElement(coeffA - 1, coeffB - 1) + smoothingDomStiffness.getElement(i, j));
+          }
+        }
+      }
+      
+    } //End loop over the smoothing domains
+    
+    return kr;
+    
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssembler#getCpp()
-   */
   @Override
   public IMatrix getCpp() throws Exception {
-    // TODO Auto-generated method stub
-    return super.getCpp();
+    
+    //Inizialization of the stiffness matrix
+    IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
+    
+    //Loop over the smoothing domains
+    ListIterator<IntegrationDomain> smoothingDomains = ((MeshfreeModel) this.getModel()).getIntegrationDomains().listIterator();
+    SmoothingDomain smoothingDomain;
+    while (smoothingDomains.hasNext()) {
+      //The current smoothing domain
+      smoothingDomain = (SmoothingDomain) smoothingDomains.next();
+      
+      //The support domain of this smoothing domain
+      SupportDomain sd = (SupportDomain) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+      
+      //Getting the stiffness matrix of the smoothing domain
+      IMatrix smoothingDomStiffness = smoothingDomain.getC();
+      
+      //The equations of the nodes of this smoothing domain
+      int[] redEquations = this.getSupportDomainEquations(sd);
+    
+      //Adding the support domain stiffness matrix to the model stiffness matrix
+      for (int i = 0; i < sd.getNumberOfDegreesOfFreedom(); i++) {
+        int coeffA = redEquations[i];
+        for (int j = 0; j < sd.getNumberOfDegreesOfFreedom(); j++) {
+          int coeffB = redEquations[j];
+          if (coeffA < 0 && coeffB < 0) {
+            kr.setElement(coeffA - 1, coeffB - 1, kr.getElement(coeffA - 1, coeffB - 1) + smoothingDomStiffness.getElement(i, j));
+          }
+        }
+      }
+      
+    } //End loop over the smoothing domains
+    
+    return kr;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssembler#getCuu()
-   */
   @Override
   public IMatrix getCuu() throws Exception {
     
@@ -189,12 +275,27 @@ public class SmoothedMeshfreeAssembler extends MeshfreeAssembler {
       
     } //End loop over the smoothing domains
     
+    /*
+     * Getting the contribution to the stiffness matrix of the nodal stiffness
+     */
+    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+    Node node;
+    while (nodes.hasNext()) {
+      node = nodes.next();
+      if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+          int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+          if (pos > 0) {
+            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) 
+                + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+          }
+        }
+      }
+    }
+    
     return kr;
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssembler#getIncrementalCpu()
-   */
   @Override
   public IMatrix getIncrementalCpu() throws Exception {
     // TODO Auto-generated method stub

@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -100,6 +101,26 @@ public class SmoothingDomain extends IntegrationDomain {
     return ((SupportDomain) this.dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getProblemDriver().getC(this);
   }
 
+  @Override
+  public void init() {
+    super.init();
+    this.initDegeneration();
+  }
+  
+  /**
+   * Initializes the degeneration of this smoothing domain. 
+   */
+  private void initDegeneration() {
+    
+    Representation representation = new Representation();
+    representation.setCartesianCoords(this.node.getPoint());
+    representation.setAnalysisModel(this.getAnalysisModel());
+    representation.setCm(this.getConstitutiveModel());
+    this.dg.setRepresentation(representation);
+    this.dg.init();
+    
+  }
+  
   /**
    * Return the degeneration.
    * @return the degeneration
@@ -170,6 +191,8 @@ public class SmoothingDomain extends IntegrationDomain {
   public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
     this.constitutiveModel = constitutiveModel;
   }
+
+
   
   
 
