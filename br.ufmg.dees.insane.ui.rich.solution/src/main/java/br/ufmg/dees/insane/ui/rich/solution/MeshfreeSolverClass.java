@@ -31,11 +31,12 @@ import java.util.Iterator;
 import java.util.ResourceBundle;
 import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssembler;
+import br.ufmg.dees.insane.assembler.meshfree.SmoothedMeshfreeAssembler;
 import br.ufmg.dees.insane.commons.view.Interface;
-import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.NsPimMeshfreeModel;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DiscreteModelPersistenceAsXml;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
-import br.ufmg.dees.insane.util.values.ValueCombination;
 
 /**
  * Solver class for meshfree problems.
@@ -64,7 +65,14 @@ public class MeshfreeSolverClass implements Runnable {
     try {
 
       //Initialization of the assembler
-      MeshfreeAssembler a = new MeshfreeAssembler();
+      MeshfreeAssembler a;
+      if (this.dmP.getDiscreteModel() instanceof MeshfreeModel) {
+        a = new MeshfreeAssembler();
+      } else if (this.dmP.getDiscreteModel() instanceof NsPimMeshfreeModel) {
+        a = new SmoothedMeshfreeAssembler();
+      } else {
+        throw new UnsupportedOperationException("Invalid Assembler");
+      }
 
       dmP.setId("Main");
       dmP.init();
