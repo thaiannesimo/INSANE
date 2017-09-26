@@ -752,14 +752,16 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
               xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "AnalysisModel"));
               if (!(xmlElement == null)) {
                 text = xmlElement.getText().trim();
-                ((SmoothingDomain) intDom).setAnalysisModel(this.discreteModel.getAnalysisModel(text));
+                am = AnalysisModel.createInstance(text);
+                ((SmoothingDomain) intDom).setAnalysisModel(am);
               }
               
               //The <ConstitutiveModel>
               xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "ConstitutiveModel"));
               if (!(xmlElement == null)) {
                 text = xmlElement.getText().trim();
-                ((SmoothingDomain) intDom).setConstitutiveModel(this.discreteModel.getConstitutiveModel(text));
+                cm = ConstitutiveModel.createInstance(text, this.discreteModel.getGlobalAnalysisModel().getClass().getSimpleName());
+                ((SmoothingDomain) intDom).setConstitutiveModel(cm);
               }
               
             }
