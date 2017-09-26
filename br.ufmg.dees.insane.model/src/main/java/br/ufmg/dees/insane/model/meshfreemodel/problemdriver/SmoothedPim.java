@@ -155,7 +155,7 @@ public class SmoothedPim extends MeshfreeSolidMech {
     stiffnessMatrix.mul(k1, smoothedB);
     stiffnessMatrix.scale(smoothingArea);
     
-    return smoothedB;
+    return stiffnessMatrix;
   }
 
 //  @Override
