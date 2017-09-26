@@ -222,22 +222,6 @@ public class SupportDomain implements Serializable {
   }
 
   /**
-   * Returns the shape function of this support domain.
-   * @return the shape
-   */
-  public MfreeShape getShape() {
-    return shape;
-  }
-
-  /**
-   * Set the shape function of this support domain.
-   * @param shape the shape to set
-   */
-  public void setShape(MfreeShape shape) {
-    this.shape = shape;
-  }
-
-  /**
    * Returns the number of degrees of freedom of this support domain.
    * @return the number of degrees of freedom
    */
