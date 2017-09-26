@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDoma
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.MeshfreeSolidMech;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhysicallyNonlinearMeshfreeSolidMech;
-import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.SmoothedPlanePim;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.SmoothedPim;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.model.xfemmodel.xfemproblemdriver.CohesiveCrackProblemDriver;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -589,8 +589,8 @@ public abstract class ProblemDriver implements Serializable {
     if (s.equals("RMThinPlateSubstituteShearStrain")) {
       return new RmThinPlateSubstituteShearStrain();
     }
-    if (s.equals(SmoothedPlanePim.class.getSimpleName())) {
-      return new SmoothedPlanePim();
+    if (s.equals(SmoothedPim.class.getSimpleName())) {
+      return new SmoothedPim();
     }
     if (s.equals(MeshfreeSolidMech.class.getSimpleName())) {
       return new MeshfreeSolidMech();

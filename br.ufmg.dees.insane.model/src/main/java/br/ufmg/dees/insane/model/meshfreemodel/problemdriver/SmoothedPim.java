@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
  * @author Lapo Gori
  * @since june 2017
  */
-public class SmoothedPlanePim extends MeshfreeSolidMech {
+public class SmoothedPim extends MeshfreeSolidMech {
 
   private static final long serialVersionUID = 1L;
   
