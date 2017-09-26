@@ -65,14 +65,12 @@ public class MeshfreeSolverClass implements Runnable {
     try {
 
       //Initialization of the assembler
-      MeshfreeAssembler a;
-      if (this.dmP.getDiscreteModel() instanceof MeshfreeModel) {
-        a = new MeshfreeAssembler();
-      } else if (this.dmP.getDiscreteModel() instanceof NsPimMeshfreeModel) {
+      MeshfreeAssembler a = null;
+      if (this.dmP.getDiscreteModel() instanceof NsPimMeshfreeModel) {
         a = new SmoothedMeshfreeAssembler();
-      } else {
-        throw new UnsupportedOperationException("Invalid Assembler");
-      }
+      } else if (this.dmP.getDiscreteModel() instanceof MeshfreeModel) {
+        a = new MeshfreeAssembler();
+      } 
 
       dmP.setId("Main");
       dmP.init();
