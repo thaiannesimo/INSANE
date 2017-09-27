@@ -689,5 +689,10 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     // TODO Auto-generated method stub
     return null;
   }
+  
+  @Override
+  public int getAddedDofs() {
+    return 2;
+  }
 
 }
