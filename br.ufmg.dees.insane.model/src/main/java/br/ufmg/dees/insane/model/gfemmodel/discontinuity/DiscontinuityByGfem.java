@@ -49,6 +49,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichmen
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.LinearDiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableDiscontinuousEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableLinearDiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
@@ -90,6 +91,7 @@ public class DiscontinuityByGfem {
   protected StableDiscontinuousEnrichment enrichment2 = new StableDiscontinuousEnrichment();
   protected StableLinearDiscontinuousEnrichment enrichment3 = new StableLinearDiscontinuousEnrichment();
   protected LinearDiscontinuousEnrichment enrichment4 = new LinearDiscontinuousEnrichment();
+  protected StableEnrichmentType stableEnrich;
 
   /** The Model. */
   protected Model model;
@@ -176,6 +178,34 @@ public class DiscontinuityByGfem {
     this.enrichment4 = (LinearDiscontinuousEnrichment) enrich;
     this.enrichment4.setDiscontinuity(this);
 
+    this.buildNotch();
+  }
+  
+  /**
+   * Provisory constructor to allow the choose of nodes to be enriched under the Stable approach
+   * 
+   */
+  
+  public DiscontinuityByGfem(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model,
+      StableEnrichmentType enrich) {
+    this.firstPoint = firstPoint;
+    this.lastPoint = lastPoint;
+    this.label = label;
+    this.model = model;
+    this.elements = model.getElementsList();
+    this.stableEnrich = (StableEnrichmentType) enrich;
+    EnrichmentType enrichAux = this.stableEnrich.getEnrich();
+    if (enrichAux instanceof LinearDiscontinuousEnrichment){
+      ((LinearDiscontinuousEnrichment) enrichAux).setDiscontinuity(this);
+    } else if (enrichAux instanceof DiscontinuousEnrichment){
+      ((DiscontinuousEnrichment) enrichAux).setDiscontinuity(this);
+    }
+//    DiscontinuityBySGfem discAux = new DiscontinuityBySGfem();
+//    discAux.setFirstPoint(firstPoint);
+//    discAux.setLastPoint(lastPoint);
+//    discAux.setLabel(label);
+//    discAux.setElements(elements);
+//    discAux.buildNotch();
     this.buildNotch();
   }
   
