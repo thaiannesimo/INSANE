@@ -26,13 +26,12 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.shape;
 
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import java.util.ArrayList;
 
 /**
  * A class representing a shape function for a meshfree method.
@@ -41,12 +40,12 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  *
  */
 public abstract class MeshfreeShape {
-  
+
   /**
    * The label of this shape function.
    */
   private String label;
-  
+
   /**
    * The basis function associated to this meshfree shape function.
    */
@@ -67,7 +66,7 @@ public abstract class MeshfreeShape {
    * @return the 1-row matrix containing the shape functions
    */
   public abstract IMatrix getShapeFunction(IPoint3d point, ArrayList<MeshfreeNode> supportNodes);
-  
+
   /**
    * Returns a matrix containing both the shape functions and their derivatives, 
    * evaluated at the informed point for the informed support nodes. The first row 
@@ -78,7 +77,7 @@ public abstract class MeshfreeShape {
    * @return the matrix containing the shape functions and their derivatives
    */
   public abstract IMatrix getShapeFunctionAndDerivative(IPoint3d point, ArrayList<MeshfreeNode> supportNodes);
-  
+
   /**
    * Return the label of this hape function.
    * @return the label
@@ -110,22 +109,25 @@ public abstract class MeshfreeShape {
   public void setBasisFunction(BasisFunctions basisFunction) {
     this.basisFunction = basisFunction;
   }
-  
+
   /**
    * Creates an instance of this class according to the informed string.
    * @param st the string defining the subclass
    * @return the subclass associated to the informed label
    */
   public static MeshfreeShape createInstance(String st) {
-    
+
     if (st.equals(PimShape.class.getSimpleName())) {
       return new PimShape();
     }
     if (st.equals(RPimShape.class.getSimpleName())) {
-    	return new RPimShape();
+      return new RPimShape();
+    }
+    if (st.equals(RPimPolyReproductionShape.class.getSimpleName())) {
+      return new RPimPolyReproductionShape();
     }
     return null;
-    
+
   }
 
 }
