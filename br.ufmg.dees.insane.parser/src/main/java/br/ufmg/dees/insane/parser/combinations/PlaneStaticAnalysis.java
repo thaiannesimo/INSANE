@@ -133,6 +133,9 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   private boolean withCrackPropagation;
 
   private boolean onlyOneCrack;
+  
+  private boolean isApproachStable;
+  
 
   /* The keys of the applicable constitutive models */
 
@@ -835,7 +838,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         // Scaling factor
         DoublePointValues dpv = new DoublePointValues();
         double h = 0.0;
-        if (enrichment instanceof PolynomialEnrichment) {
+//        if (enrichment instanceof PolynomialEnrichment) {
           for (int j = 0; j < dataStructure.getFacesList().size(); j++) {
             Face face = dataStructure.getFacesList().get(j);
             if (face.contains(vertex)) {
@@ -847,9 +850,9 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
               }
             }
           }
-        } else {
-          h = 1.0;
-        }
+//        } else {
+//          h = 1.0;
+//        }
         dpv.addPointValue(h);
         node.setNodeValues(Node.SCALING_FACTOR, dpv);
 
@@ -873,29 +876,31 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         ArrayList<String> enrichmentDOFLabels = new ArrayList<String>();
         enrichmentDOFLabels.addAll(dOFLabels);
 
-        if (enrichment instanceof CrackEnrichmentMode1) {
-          // ux_crackTip e uy_crackTip
-          for (int j = 0; j < 2; j++) {
-            enrichmentDOFLabels.add("e" + (j + 1));
-          }
-        } else if (enrichment instanceof GlobalLocalEnrichment) {
-          // u_local e v_local
-          for (int j = 0; j < 2; j++) {
-            enrichmentDOFLabels.add("e" + (j + 1));
-          }
-        } else if (enrichment instanceof PolynomialEnrichment) {
-          // DOF_Originals * Monomials
-          for (int j = 0; j < dOFLabels.size()
-              * ((PolynomialEnrichment) enrichment).getEnrichmentParametersX().size(); j++) {
-            enrichmentDOFLabels.add("e" + (j + 1));
-          }
-        } else if (enrichment instanceof TrigonometricEnrichment) {
-          // DOF_Originals * Levels * 2 DOF_Additional
-          for (int j = 0; j < dOFLabels.size() * ((TrigonometricEnrichment) enrichment).getAssociateFrequency().size()
-              * 2; j++) {
+//        if (enrichment instanceof CrackEnrichmentMode1) {
+//          // ux_crackTip e uy_crackTip
+        if (!(enrichment==null)){
+          for (int j = 0; j < enrichment.getAddedDofs(); j++) {
             enrichmentDOFLabels.add("e" + (j + 1));
           }
         }
+//        } else if (enrichment instanceof GlobalLocalEnrichment) {
+//          // u_local e v_local
+//          for (int j = 0; j < 2; j++) {
+//            enrichmentDOFLabels.add("e" + (j + 1));
+//          }
+//        } else if (enrichment instanceof PolynomialEnrichment) {
+//          // DOF_Originals * Monomials
+//          for (int j = 0; j < dOFLabels.size()
+//              * ((PolynomialEnrichment) enrichment).getEnrichmentParametersX().size(); j++) {
+//            enrichmentDOFLabels.add("e" + (j + 1));
+//          }
+//        } else if (enrichment instanceof TrigonometricEnrichment) {
+//          // DOF_Originals * Levels * 2 DOF_Additional
+//          for (int j = 0; j < dOFLabels.size() * ((TrigonometricEnrichment) enrichment).getAssociateFrequency().size()
+//              * 2; j++) {
+//            enrichmentDOFLabels.add("e" + (j + 1));
+//          }
+//        }
 
         StringPointValues spvDOFLabels = new StringPointValues();
         for (int j = 0; j < enrichmentDOFLabels.size(); j++) {
@@ -1899,6 +1904,15 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
    */
   public void setOnlyOneCrack(boolean onlyOneCrack) {
     this.onlyOneCrack = onlyOneCrack;
+  }
+  
+   
+  public boolean isApproachStable() {
+    return isApproachStable;
+  }
+
+  public void setApproachStable(boolean isApproachStable) {
+    this.isApproachStable = isApproachStable;
   }
 
   public HashMap<String, Double> getFunctionsMap() {

@@ -26,18 +26,6 @@
 
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
-import br.ufmg.dees.insane.commons.view.GeneralPanelsTable;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
-import br.ufmg.dees.insane.parser.combinations.Combinable;
-
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
