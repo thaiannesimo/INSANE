@@ -742,6 +742,11 @@ public class GlobalLocalEnrichment extends EnrichmentType {
     // TODO Auto-generated method stub
 
   }
+  
+  @Override
+  public int getAddedDofs() {
+    return 2;
+  }
 
 
 }

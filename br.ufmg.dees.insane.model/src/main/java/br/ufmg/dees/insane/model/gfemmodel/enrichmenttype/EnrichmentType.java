@@ -43,7 +43,7 @@ import java.util.ArrayList;
  * @since October 2010, last modified May 2014
  */
 public abstract class EnrichmentType {
-
+  
   /**
    * @param parX parX
    * @param parY parY
@@ -125,6 +125,8 @@ public abstract class EnrichmentType {
       return new PolynomialEnrichment();
     } else if (s.equals("TrigonometricEnrichment")) {
       return new TrigonometricEnrichment();
+    } else if (s.equals("StableEnrichmentType")){
+      return new StableEnrichmentType();
     }
     return null;
   }
@@ -262,6 +264,9 @@ public abstract class EnrichmentType {
     if (enr instanceof TrigonometricEnrichment) {
       return TrigonometricEnrichment.class.getSimpleName();
     }
+    if (enr instanceof StableEnrichmentType) {
+      return StableEnrichmentType.class.getSimpleName();
+    }
     return null;
   }
 
@@ -317,6 +322,13 @@ public abstract class EnrichmentType {
    */
   public abstract void setOriginalShape(Shape originalShape);
   
+  /**
+   * @return the number of dofs added by the enrichment multipliers
+   */
+ 
+  public abstract int getAddedDofs ();
+  
 
+  
 
 }

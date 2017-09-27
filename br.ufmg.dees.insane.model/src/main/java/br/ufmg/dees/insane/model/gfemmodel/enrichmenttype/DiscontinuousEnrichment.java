@@ -68,7 +68,7 @@ public class DiscontinuousEnrichment extends EnrichmentType {
     IPoint3d firstPoint = null;
     IPoint3d secondPoint = null;
     IPoint3d analysisPoint = null;
-    if (this.discontinuityType.equals("DiscontinuityByGFEM")) {
+    if (this.discontinuityType.equals("DiscontinuityByGfem")) {
       if (this.discontinuity.getElemDiscontinuity().contains(element)) {
         firstPoint = (IPoint3d) element.getElementValues(discontinuityLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
         secondPoint = (IPoint3d) element.getElementValues(discontinuityLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
@@ -376,7 +376,12 @@ public class DiscontinuousEnrichment extends EnrichmentType {
    */
   public void setDiscontinuity(DiscontinuityByGfem discontinuity) {
     this.discontinuity = discontinuity;
-    this.discontinuityType = "DiscontinuityByGFEM";
+    this.discontinuityType = "DiscontinuityByGfem";
+  }
+  
+  @Override
+  public int getAddedDofs() {
+    return 2;
   }
 
 

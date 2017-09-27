@@ -646,5 +646,12 @@ public class NearTipEnrichment extends EnrichmentType {
     return null;
   }
 
+  @Override
+  public int getAddedDofs() {
+    return 8;
+  }
+  
+  
+
 
 }

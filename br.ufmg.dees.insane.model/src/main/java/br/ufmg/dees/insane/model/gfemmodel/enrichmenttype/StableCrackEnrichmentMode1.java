@@ -1091,4 +1091,9 @@ public class StableCrackEnrichmentMode1 extends EnrichmentType {
     return null;
   }
 
+  @Override
+  public int getAddedDofs() {
+    return 2;
+  }
+
 }

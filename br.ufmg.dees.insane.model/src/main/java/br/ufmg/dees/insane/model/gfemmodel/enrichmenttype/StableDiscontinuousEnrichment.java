@@ -700,5 +700,10 @@ public class StableDiscontinuousEnrichment extends EnrichmentType {
   public void setDiscontinuityLabel(String discontinuityLabel) {
     this.discontinuityLabel = discontinuityLabel;
   }
+  
+  @Override
+  public int getAddedDofs() {
+    return 2;
+  }
 
 }
