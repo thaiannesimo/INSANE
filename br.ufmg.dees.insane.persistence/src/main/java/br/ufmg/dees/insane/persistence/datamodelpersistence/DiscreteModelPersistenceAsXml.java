@@ -125,6 +125,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDoma
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
+import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimPolyReproductionShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
@@ -373,13 +374,13 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
         } //End of <BasisFunctions>
 
-        //Reading the <PolynomialReproduction>
-        OMElement elmPolynomialRep = elmShapeFunction.getFirstChildWithName(new QName(ns, "PolynomialReproduction"));
-        if (!(elmPolynomialRep == null)) {
-
-          //Reading the polynomial basis and setting into the shape function
-          //TODO          
-
+        if (mfreeShape instanceof RPimPolyReproductionShape) {
+          //Read the <PolynomialBasisFunction>
+          OMElement elmPolynomialRep = elmShapeFunction.getFirstChildWithName(new QName(ns, "PolynomialBasisFunction"));
+          if (!(elmPolynomialRep == null)) {
+            BasisFunctions polyRep = BasisFunctions.createInstance(elmPolynomialRep.getText().trim());
+            ((RPimPolyReproductionShape) mfreeShape).setPolynomialBasis(polyRep);
+          }
         }
 
         //Adding the shape function to the discrete model
@@ -1267,6 +1268,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       //Adding the radial function to the basis functions
       elmBasisFunc.addChild(elmRadialFunction);
     }
+    
+    //Fill the <PolynomialBasisFunction>
+    if (this.getDiscreteModel().getShape() instanceof RPimPolyReproductionShape) {
+      OMElement elmPolyRep = Persistence.getFac().createOMElement("PolynomialBasisFunction", "http://www.dees.ufmg.br", null);
+      elmPolyRep.addChild(Persistence.getFac().createOMText(this.getDiscreteModel().getShape().getClass().getSimpleName()));
+      elmShape.addChild(elmPolyRep);
+    }
+    
 
     elmShape.addChild(elmBasisFunc);
     this.elmDiscreteModelParameters.addChild(elmShape);

@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDoma
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.TriangularCellBased2D;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
+import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimPolyReproductionShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistributionStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.RandomDistribution;
@@ -310,6 +311,15 @@ public class DataModelPersistenceAsXml extends Persistence {
             shape.setBasisFunction(bf);
 
           } //End of <BasisFunctions>
+          
+          if (shape instanceof RPimPolyReproductionShape) {
+            //Read the <PolynomialBasisFunction>
+            OMElement elmPolynomialRep = elmShape.getFirstChildWithName(new QName(ns, "PolynomialBasisFunction"));
+            if (!(elmPolynomialRep == null)) {
+              BasisFunctions polyRep = BasisFunctions.createInstance(elmPolynomialRep.getText().trim());
+              ((RPimPolyReproductionShape) shape).setPolynomialBasis(polyRep);
+            }
+          }
 
           //Adding the shape function to the list
           meshfreeShapesList.add(shape);
