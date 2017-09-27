@@ -375,13 +375,22 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         } //End of <BasisFunctions>
 
         if (mfreeShape instanceof RPimPolyReproductionShape) {
-          //Read the <PolynomialBasisFunction>
-          OMElement elmPolynomialRep = elmShapeFunction.getFirstChildWithName(new QName(ns, "PolynomialBasisFunction"));
-          if (!(elmPolynomialRep == null)) {
-            BasisFunctions polyRep = BasisFunctions.createInstance(elmPolynomialRep.getText().trim());
-            ((RPimPolyReproductionShape) mfreeShape).setPolynomialBasis(polyRep);
+          //Read the <PolynomialReproduction>
+          OMElement elmPolyRep = elmShapeFunction.getFirstChildWithName(new QName(ns, "PolynomialReproduction"));
+          if (!(elmPolyRep == null)) {
+            //Read the <PolynomialBasisFunction>
+            OMElement elmPolynomialBasis = elmPolyRep.getFirstChildWithName(new QName(ns, "PolynomialBasisFunction"));
+            if (!(elmPolynomialBasis == null)) {
+              BasisFunctions polyBasis = BasisFunctions.createInstance(elmPolynomialBasis.getText().trim());
+              ((RPimPolyReproductionShape) mfreeShape).setPolynomialBasis(polyBasis);
+            }
+            //Read the <NumberPolynomialTerms>
+            OMElement elmNumberPolyTerms = elmPolyRep.getFirstChildWithName(new QName(ns, "NumberPolynomialTerms"));
+            if (!(elmNumberPolyTerms == null)) {
+              ((RPimPolyReproductionShape) mfreeShape).setNumPolynomialTerms(Integer.parseInt(elmNumberPolyTerms.getText().trim()));
+            }
           }
-        }
+        } //End <PolynomialReproduction>
 
         //Adding the shape function to the discrete model
         this.discreteModel.setShape(mfreeShape);
@@ -1269,15 +1278,23 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       elmBasisFunc.addChild(elmRadialFunction);
     }
     
-    //Fill the <PolynomialBasisFunction>
+    elmShape.addChild(elmBasisFunc);
+    
+    //Fill the <PolynomialReproduction>
     if (this.getDiscreteModel().getShape() instanceof RPimPolyReproductionShape) {
-      OMElement elmPolyRep = Persistence.getFac().createOMElement("PolynomialBasisFunction", "http://www.dees.ufmg.br", null);
-      elmPolyRep.addChild(Persistence.getFac().createOMText(this.getDiscreteModel().getShape().getClass().getSimpleName()));
-      elmShape.addChild(elmPolyRep);
+      OMElement elmPolynomialRep = Persistence.getFac().createOMElement("PolynomialReproduction", "http://www.dees.ufmg.br", null);
+      //Fill the <PolynomialBasisFunction>
+      OMElement elmPolynomialBasis = Persistence.getFac().createOMElement("PolynomialBasisFunction", "http://www.dees.ufmg.br", null);
+      elmPolynomialBasis.addChild(Persistence.getFac().createOMText(((RPimPolyReproductionShape) this.getDiscreteModel().getShape()).getPolynomialBasis().getClass().getSimpleName()));
+      elmPolynomialRep.addChild(elmPolynomialBasis);
+      //Fill the <NumberPolynomialTerms> 
+      OMElement elmNumberPolyTerms = Persistence.getFac().createOMElement("NumberPolynomialTerms", "http://www.dees.ufmg.br", null);
+      elmNumberPolyTerms.addChild(Persistence.getFac().createOMText(String.valueOf(((RPimPolyReproductionShape) this.getDiscreteModel().getShape()).getNumPolynomialTerms())));
+      elmPolynomialRep.addChild(elmNumberPolyTerms);
+      
+      elmShape.addChild(elmPolynomialRep);
     }
     
-
-    elmShape.addChild(elmBasisFunc);
     this.elmDiscreteModelParameters.addChild(elmShape);
 
     //Fill the <SupportNodesSelection>

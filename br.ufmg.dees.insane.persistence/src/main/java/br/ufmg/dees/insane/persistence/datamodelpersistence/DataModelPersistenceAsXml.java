@@ -313,13 +313,22 @@ public class DataModelPersistenceAsXml extends Persistence {
           } //End of <BasisFunctions>
           
           if (shape instanceof RPimPolyReproductionShape) {
-            //Read the <PolynomialBasisFunction>
-            OMElement elmPolynomialRep = elmShape.getFirstChildWithName(new QName(ns, "PolynomialBasisFunction"));
-            if (!(elmPolynomialRep == null)) {
-              BasisFunctions polyRep = BasisFunctions.createInstance(elmPolynomialRep.getText().trim());
-              ((RPimPolyReproductionShape) shape).setPolynomialBasis(polyRep);
+            //Read the <PolynomialReproduction>
+            OMElement elmPolyRep = elmShape.getFirstChildWithName(new QName(ns, "PolynomialReproduction"));
+            if (!(elmPolyRep == null)) {
+              //Read the <PolynomialBasisFunction>
+              OMElement elmPolynomialBasis = elmPolyRep.getFirstChildWithName(new QName(ns, "PolynomialBasisFunction"));
+              if (!(elmPolynomialBasis == null)) {
+                BasisFunctions polyBasis = BasisFunctions.createInstance(elmPolynomialBasis.getText().trim());
+                ((RPimPolyReproductionShape) shape).setPolynomialBasis(polyBasis);
+              }
+              //Read the <NumberPolynomialTerms>
+              OMElement elmNumberPolyTerms = elmPolyRep.getFirstChildWithName(new QName(ns, "NumberPolynomialTerms"));
+              if (!(elmNumberPolyTerms == null)) {
+                ((RPimPolyReproductionShape) shape).setNumPolynomialTerms(Integer.parseInt(elmNumberPolyTerms.getText().trim()));
+              }
             }
-          }
+          } //End <PolynomialReproduction>
 
           //Adding the shape function to the list
           meshfreeShapesList.add(shape);
