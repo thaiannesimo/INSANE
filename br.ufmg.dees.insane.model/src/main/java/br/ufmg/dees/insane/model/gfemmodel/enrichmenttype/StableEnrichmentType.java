@@ -6,7 +6,6 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
-import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -17,6 +16,10 @@ public class StableEnrichmentType extends EnrichmentType {
   private Shape originalShape;
   private String label;
   private EnrichmentType enrich;
+  
+  public StableEnrichmentType() {
+    
+  }
 
   public StableEnrichmentType(EnrichmentType enrich) {
     this.enrich = enrich;
@@ -58,7 +61,7 @@ public class StableEnrichmentType extends EnrichmentType {
     ArrayList<Double> shapeIX = new ArrayList<Double>();
     ArrayList<Double> shapeIY = new ArrayList<Double>();
     ArrayList<Double> shapeIZ = new ArrayList<Double>();
-    
+
     for (int i = 0; i < originalMultipliersAuxX.size(); i++) {
       shapeIX.add(0.0);
     }
@@ -74,7 +77,7 @@ public class StableEnrichmentType extends EnrichmentType {
       // nodes of
       // the local
       // element
-      
+
       ElementNode currentNodeNew = incidence.get(contNode);
       IVector nodeCoords = new IVector(currentNodeNew.getCoords());
       ArrayList<ArrayList<Double>> multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode,
@@ -191,7 +194,7 @@ public class StableEnrichmentType extends EnrichmentType {
     ArrayList<Double> originalXDerived1 = new ArrayList<Double>();
     ArrayList<Double> originalXDerived2 = new ArrayList<Double>();
     ArrayList<Double> originalXDerived3 = new ArrayList<Double>();
-    
+
     if (problemDimension == 1) {
       originalXDerived1 = originalXDerived.get(0);
     }
@@ -265,7 +268,7 @@ public class StableEnrichmentType extends EnrichmentType {
     ArrayList<Double> xDerivedShape1 = new ArrayList<Double>();
     ArrayList<Double> xDerivedShape2 = new ArrayList<Double>();
     ArrayList<Double> xDerivedShape3 = new ArrayList<Double>();
-    
+
     for (int i = 0; i < originalXDerived1.size(); i++) {
       xDerivedShape1.add(0.0);
     }
@@ -350,7 +353,7 @@ public class StableEnrichmentType extends EnrichmentType {
     ArrayList<Double> stableMultiplyFuncZ = new ArrayList<Double>();
 
     // Calculating the gradient of modified enrichment for SGFEM
-    
+
     if (problemDimension == 1) {
       for (int i = 0; i < originalXDerived1.size(); i++) {
         stableMultiplyFuncX.add(originalXDerived1.get(i) - xDerivedShape1.get(i));
@@ -386,9 +389,9 @@ public class StableEnrichmentType extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint,
-      ElementNode currentNode, Element localElement) {
-    
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      double[] integPoint, ElementNode currentNode, Element localElement) {
+
     ArrayList<ArrayList<Double>> originalYDerived = this.enrich
         .getYDerivedEnrichmentMultipliers(naturalCoordsInGlobalCoords, currentNode, localElement);
 
@@ -424,7 +427,7 @@ public class StableEnrichmentType extends EnrichmentType {
 
     // inverse of jacobian
     if (jacobianNumRows == jacobianNumCol) {
-       if (problemDimension == 2) {
+      if (problemDimension == 2) {
         j1.setElement(0, 0, jacobian.getElement(1, 1));
         j1.setElement(0, 1, -1.0 * jacobian.getElement(1, 0));
         j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
@@ -471,7 +474,7 @@ public class StableEnrichmentType extends EnrichmentType {
     ArrayList<Double> yDerivedShape1 = new ArrayList<Double>();
     ArrayList<Double> yDerivedShape2 = new ArrayList<Double>();
     ArrayList<Double> yDerivedShape3 = new ArrayList<Double>();
-    
+
     for (int i = 0; i < originalYDerived1.size(); i++) {
       yDerivedShape1.add(0.0);
     }
@@ -578,9 +581,9 @@ public class StableEnrichmentType extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint,
-      ElementNode currentNode, Element localElement) {
-    
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      double[] integPoint, ElementNode currentNode, Element localElement) {
+
     ArrayList<ArrayList<Double>> originalZDerived = this.enrich
         .getZDerivedEnrichmentMultipliers(naturalCoordsInGlobalCoords, currentNode, localElement);
 
@@ -652,7 +655,7 @@ public class StableEnrichmentType extends EnrichmentType {
     ArrayList<Double> zDerivedShape1 = new ArrayList<Double>();
     ArrayList<Double> zDerivedShape2 = new ArrayList<Double>();
     ArrayList<Double> zDerivedShape3 = new ArrayList<Double>();
-    
+
     for (int i = 0; i < originalZDerived1.size(); i++) {
       zDerivedShape1.add(0.0);
     }
@@ -677,7 +680,7 @@ public class StableEnrichmentType extends EnrichmentType {
       IVector nodeCoords = new IVector(currentNodeNew.getCoords());
       ArrayList<ArrayList<Double>> multipliersNew = this.enrich.getEnrichmentMultipliers(nodeCoords, currentNode,
           localElement);
-      
+
       // Transforming the ArrayList<ArrayList<Double>> into a ArrayList<Double>
 
       ArrayList<Double> multipliersNewAuxX = new ArrayList<Double>();
@@ -894,5 +897,34 @@ public class StableEnrichmentType extends EnrichmentType {
 
   }
 
+  @Override
+  public int getAddedDofs() {
+    return this.enrich.getAddedDofs();
+  }
+
+  /**
+   * @return the enrichment passed as a paremeter
+   */
+
+  public EnrichmentType getEnrich() {
+    return enrich;
+  }
+
+  /**
+   * @param enrich
+   *          new enrichment
+   */
+
+  public void setEnrich(EnrichmentType enrich) {
+    this.enrich = enrich;
+  }
+
+  /**
+   * @return the string that identifies the approach of enrichment strategy used
+   */
+
+  public String getApproach() {
+    return "Stable";
+  }
 
 }
