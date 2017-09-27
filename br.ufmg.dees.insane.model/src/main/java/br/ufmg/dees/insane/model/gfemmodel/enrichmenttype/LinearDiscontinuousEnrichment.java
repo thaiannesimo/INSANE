@@ -79,6 +79,8 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
 
     double xI = currentNode.getX();
     double yI = currentNode.getY();
+    double x = naturalCoordsInGlobalCoords.getVector()[0];
+    double y = naturalCoordsInGlobalCoords.getVector()[1];
 
     PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
     double h = scf.getDoublePointValue(0);
@@ -116,8 +118,8 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
 
     if (abxac <= 0) { // On the right of the vector ab.
       multipliers.add(1.0);
-      multipliers.add((analysisPoint.getX() - xI) / h);
-      multipliers.add((analysisPoint.getY() - yI) / h);
+      multipliers.add((x - xI) / h);
+      multipliers.add((y - yI) / h);
     } else { // On the left or on the vector ab.
       multipliers.add(0.0);
       multipliers.add(0.0);
@@ -145,6 +147,7 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
 
     double xI = currentNode.getX();
     double yI = currentNode.getY();
+    
 
     PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
     double h = scf.getDoublePointValue(0);
@@ -476,4 +479,10 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
     this.discontinuityLabel = discontinuityLabel;
   }
 
+  @Override
+  public int getAddedDofs() {
+    return 6;
+  }
+  
+  
 }

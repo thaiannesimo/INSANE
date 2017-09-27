@@ -80,6 +80,8 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
 
     double xI = currentNode.getX();
     double yI = currentNode.getY();
+    double x = naturalCoordsInGlobalCoords.getVector()[0];
+    double y = naturalCoordsInGlobalCoords.getVector()[1];
 
     PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
     double h = scf.getDoublePointValue(0);
@@ -117,8 +119,8 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
 
     if (abxac <= 0) { // On the right of the vector ab.
       multipliers.add(1.0);
-      multipliers.add((analysisPoint.getX() - xI) / h);
-      multipliers.add((analysisPoint.getY() - yI) / h);
+      multipliers.add((x - xI) / h);
+      multipliers.add((y - yI) / h);
     } else { // On the left or on the vector ab.
       multipliers.add(0.0);
       multipliers.add(0.0);
@@ -187,12 +189,12 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
       ArrayList<Double> stableMultiplyFunc = new ArrayList<Double>();
 
       for (int j = 0; j < multipliers.size(); j++) {
-        if (Math.abs(multipliers.get(j) - shapeAux.get(j)) <= 1.0E-15) {
-          stableMultiplyFunc.add(0.0);
-        } else {
+//        if (Math.abs(multipliers.get(j) - shapeAux.get(j)) <= 1.0E-15) {
+//          stableMultiplyFunc.add(0.0);
+//        } else {
           stableMultiplyFunc.add(multipliers.get(j) - shapeAux.get(j));
 
-        }
+//        }
       }
       generalMul.add(stableMultiplyFunc);
     }
@@ -762,6 +764,11 @@ public class StableLinearDiscontinuousEnrichment extends EnrichmentType {
 
   public void setDiscontinuityLabel(String discontinuityLabel) {
     this.discontinuityLabel = discontinuityLabel;
+  }
+  
+  @Override
+  public int getAddedDofs() {
+    return 2;
   }
 
 }
