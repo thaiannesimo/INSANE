@@ -26,14 +26,15 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.shape;
 
-import java.util.ArrayList;
-import java.util.ListIterator;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import java.util.ArrayList;
+import java.util.ListIterator;
 
 /**
  * A class representing radial point interpolation shape functions (RPIM) 
