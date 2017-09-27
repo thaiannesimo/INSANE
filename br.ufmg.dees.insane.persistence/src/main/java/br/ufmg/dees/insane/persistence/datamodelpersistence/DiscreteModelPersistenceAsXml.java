@@ -4663,6 +4663,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         //Setting the header
         String header = "";
         header += "step" + this.COMMA_DELIMITER;
+        if (this.discreteModel instanceof NsPimMeshfreeModel) {
+          header += "SmoothingDomain" + this.COMMA_DELIMITER;
+        }
         header += "x" + this.COMMA_DELIMITER;
         header += "y" + this.COMMA_DELIMITER;
         header += "z" + this.COMMA_DELIMITER;
@@ -4826,7 +4829,10 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           
           //Appending the step
           fileWriter.append(step);
-          fileWriter.append(COMMA_DELIMITER);
+          fileWriter.append(this.COMMA_DELIMITER);
+          
+          fileWriter.append(intDom.getLabel());
+          fileWriter.append(this.COMMA_DELIMITER);
 
           //Appending the coordinates
           fileWriter.append(String.valueOf(dg.getRepresentation().getCartesianCoords().getX()));
