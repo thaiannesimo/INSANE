@@ -1,11 +1,7 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel;
 
-import static org.junit.Assert.*;
-
-import org.hamcrest.core.Is;
-import org.junit.Before;
-import org.junit.Test;
+import static org.junit.Assert.assertEquals;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressMeshfree;
@@ -15,7 +11,6 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
@@ -31,7 +26,10 @@ import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
-/**
+import org.junit.Before;
+import org.junit.Test;
+
+/**.
  * @author Lapo Gori
  * @since september 2017
  */
@@ -169,7 +167,7 @@ public class NsPimMeshfreeModelTest {
     normal2 = new double[2];
     normal2[0] = 0.0;
     normal2[1] = 1.0;
-    ic2.addValue(IntegrationCell.OUTWARD_NORMAL, normal1);
+    ic2.addValue(IntegrationCell.OUTWARD_NORMAL, normal2);
     smoothingDomain.addIntegrationCell(ic2);
     
     ic3 = new UnidimensionalIntCell();
@@ -185,7 +183,7 @@ public class NsPimMeshfreeModelTest {
     normal3 = new double[2];
     normal3[0] = 1.0;
     normal3[1] = 0.0;
-    ic3.addValue(IntegrationCell.OUTWARD_NORMAL, normal1);
+    ic3.addValue(IntegrationCell.OUTWARD_NORMAL, normal3);
     smoothingDomain.addIntegrationCell(ic3);
     
     ic4 = new UnidimensionalIntCell();
@@ -201,7 +199,7 @@ public class NsPimMeshfreeModelTest {
     normal4 = new double[2];
     normal4[0] = 1.0;
     normal4[1] = 0.0;
-    ic4.addValue(IntegrationCell.OUTWARD_NORMAL, normal1);
+    ic4.addValue(IntegrationCell.OUTWARD_NORMAL, normal4);
     smoothingDomain.addIntegrationCell(ic4);
     
     ic5 = new UnidimensionalIntCell();
@@ -217,7 +215,7 @@ public class NsPimMeshfreeModelTest {
     normal5 = new double[2];
     normal5[0] = 0.0;
     normal5[1] = -1.0;
-    ic5.addValue(IntegrationCell.OUTWARD_NORMAL, normal1);
+    ic5.addValue(IntegrationCell.OUTWARD_NORMAL, normal5);
     smoothingDomain.addIntegrationCell(ic5);
     
     ic6 = new UnidimensionalIntCell();
@@ -233,7 +231,7 @@ public class NsPimMeshfreeModelTest {
     normal6 = new double[2];
     normal6[0] = 0.0;
     normal6[1] = -1.0;
-    ic6.addValue(IntegrationCell.OUTWARD_NORMAL, normal1);
+    ic6.addValue(IntegrationCell.OUTWARD_NORMAL, normal6);
     smoothingDomain.addIntegrationCell(ic6);
     
     ic7 = new UnidimensionalIntCell();
@@ -249,7 +247,7 @@ public class NsPimMeshfreeModelTest {
     normal7 = new double[2];
     normal7[0] = -1.0;
     normal7[1] = 0.0;
-    ic7.addValue(IntegrationCell.OUTWARD_NORMAL, normal1);
+    ic7.addValue(IntegrationCell.OUTWARD_NORMAL, normal7);
     smoothingDomain.addIntegrationCell(ic7);
     
     ic8 = new UnidimensionalIntCell();
@@ -265,7 +263,7 @@ public class NsPimMeshfreeModelTest {
     normal8 = new double[2];
     normal8[0] = -1.0;
     normal8[1] = 0.0;
-    ic8.addValue(IntegrationCell.OUTWARD_NORMAL, normal1);
+    ic8.addValue(IntegrationCell.OUTWARD_NORMAL, normal8);
     smoothingDomain.addIntegrationCell(ic8);
     
     
@@ -425,7 +423,39 @@ public class NsPimMeshfreeModelTest {
     assertEquals(shape8.getElement(0, 2), 0.125, 0.00001);
     
     IMatrix smoothedB = (IMatrix) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SMOOTHED_INTVAR_OPERATOR);
-    System.out.println(smoothedB);
+    assertEquals(smoothedB.getElement(0, 0), 0.0, 0.00001);
+    assertEquals(smoothedB.getElement(0, 1), 0.0, 0.00001);
+    assertEquals(smoothedB.getElement(0, 2), -0.50, 0.00001);
+    assertEquals(smoothedB.getElement(0, 3), 0.0, 0.00001);
+    assertEquals(smoothedB.getElement(0, 4), 0.50, 0.00001);
+    assertEquals(smoothedB.getElement(0, 5), 0.0, 0.00001);
+    assertEquals(smoothedB.getElement(0, 6), 0.50, 0.00001);
+    assertEquals(smoothedB.getElement(0, 7), 0.0, 0.00001);
+    assertEquals(smoothedB.getElement(0, 8), -0.50, 0.00001);
+    assertEquals(smoothedB.getElement(0, 9), 0.0, 0.00001);
+    
+    assertEquals(smoothedB.getElement(1, 0), 0.0, 0.00001);
+    assertEquals(smoothedB.getElement(1, 1), 0.0, 0.00001);
+    assertEquals(smoothedB.getElement(1, 2), 0.0, 0.00001);
+    assertEquals(smoothedB.getElement(1, 3), -0.50, 0.00001);
+    assertEquals(smoothedB.getElement(1, 4), 0.0, 0.00001);
+    assertEquals(smoothedB.getElement(1, 5), -0.50, 0.00001);
+    assertEquals(smoothedB.getElement(1, 6), 0.0, 0.00001);
+    assertEquals(smoothedB.getElement(1, 7), 0.50, 0.00001);
+    assertEquals(smoothedB.getElement(1, 8), 0.0, 0.00001);
+    assertEquals(smoothedB.getElement(1, 9), 0.50, 0.00001);
+    
+    assertEquals(smoothedB.getElement(2, 0), 0.0, 0.00001);
+    assertEquals(smoothedB.getElement(2, 1), 0.0, 0.00001);
+    assertEquals(smoothedB.getElement(2, 2), -0.50, 0.00001);
+    assertEquals(smoothedB.getElement(2, 3), -0.50, 0.00001);
+    assertEquals(smoothedB.getElement(2, 4), -0.50, 0.00001);
+    assertEquals(smoothedB.getElement(2, 5), 0.50, 0.00001);
+    assertEquals(smoothedB.getElement(2, 6), 0.50, 0.00001);
+    assertEquals(smoothedB.getElement(2, 7), 0.50, 0.00001);
+    assertEquals(smoothedB.getElement(2, 8), 0.50, 0.00001);
+    assertEquals(smoothedB.getElement(2, 9), -0.50, 0.00001);
+    
   }
 
 

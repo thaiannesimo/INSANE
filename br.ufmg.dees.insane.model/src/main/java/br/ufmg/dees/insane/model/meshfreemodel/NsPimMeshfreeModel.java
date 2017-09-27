@@ -217,9 +217,9 @@ public class NsPimMeshfreeModel extends MeshfreeModel {
             //Mapping the submatrix associated to the curent node
             matrixB.copySubMatrix(0, counter * dofs, cellSd.getAnalysisModel().getNumberOfInternalVariables(), dofs, 0, pos * dofs, aux);
             counter++;
-            //Add the auxiliary matrix to the smoothed matrix
-            smoothedB.add(aux);
           }
+          //Add the auxiliary matrix to the smoothed matrix
+          smoothedB.add(aux);
         } //End loop over the degenerations 
       } //End loop over the cells
 
