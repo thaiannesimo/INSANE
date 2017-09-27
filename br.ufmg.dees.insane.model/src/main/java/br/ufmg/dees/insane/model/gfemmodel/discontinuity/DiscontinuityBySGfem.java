@@ -25,13 +25,13 @@ public class DiscontinuityBySGfem extends DiscontinuityByGfem {
 
   public DiscontinuityBySGfem(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model,
       StableDiscontinuousEnrichment enrich) {
-    this.firstPoint = firstPoint;
-    this.lastPoint = lastPoint;
-    this.label = label;
-    this.model = model;
-    this.elements = model.getElementsList();
-    this.enrichment2 = (StableDiscontinuousEnrichment) enrich;
-    this.enrichment2.setDiscontinuity(this);
+    firstPoint = firstPoint;
+    lastPoint = lastPoint;
+    label = label;
+    model = model;
+    elements = model.getElementsList();
+    enrichment2 = (StableDiscontinuousEnrichment) enrich;
+    enrichment2.setDiscontinuity(this);
 
     this.buildNotchSGfem();
   }
@@ -42,14 +42,14 @@ public class DiscontinuityBySGfem extends DiscontinuityByGfem {
     this.lastPoint = lastPoint;
     this.label = label;
     this.model = model;
-    this.elements = model.getElementsList();
-    this.enrichment3 = (StableLinearDiscontinuousEnrichment) enrichment;
-    this.enrichment3.setDiscontinuity(this);
+    elements = model.getElementsList();
+    enrichment3 = (StableLinearDiscontinuousEnrichment) enrichment;
+    enrichment3.setDiscontinuity(this);
 
     this.buildNotchSGfem();
   }
 
-  private void buildNotchSGfem() {
+  protected void buildNotchSGfem() {
     boolean onlyOneElement = false;
     IPoint3d pIni;
     IPoint3d pFin;
@@ -167,7 +167,7 @@ public class DiscontinuityBySGfem extends DiscontinuityByGfem {
               }
             }
               if (!elemDiscontinuity.contains(elements.get(i)) && !commonSide) {
-                      elemDiscontinuity.add(elements.get(i));
+                elemDiscontinuity.add(elements.get(i));
                       break;
                     }
 
@@ -195,11 +195,11 @@ public class DiscontinuityBySGfem extends DiscontinuityByGfem {
     IPoint3d pIniAux = new IPoint3d();
     IPoint3d pFinAux = new IPoint3d();
     if (onlyOneElement) {
-      elemDiscontinuity.get(0).setElementValues(label + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT, firstPoint);
-      elemDiscontinuity.get(0).setElementValues(label + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT, lastPoint);
+      elemDiscontinuity.get(0).setElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT, firstPoint);
+      elemDiscontinuity.get(0).setElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT, lastPoint);
     } else {
       // The first element.
-      elemDiscontinuity.get(0).setElementValues(label + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT, firstPoint);
+      elemDiscontinuity.get(0).setElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT, firstPoint);
       for (int i = 0; i < elemDiscontinuity.get(0).getVertices().size(); i++) {
         pIni = elemDiscontinuity.get(0).getVertices().get(i);
         if ((i + 1) != elemDiscontinuity.get(0).getVertices().size()) {
@@ -208,7 +208,7 @@ public class DiscontinuityBySGfem extends DiscontinuityByGfem {
           pFin = elemDiscontinuity.get(0).getVertices().get(0);
         }
         if (ComputationalGeometry.intersects(firstPoint, lastPoint, pIni, pFin)) {
-          elemDiscontinuity.get(0).setElementValues(label + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT,
+          elemDiscontinuity.get(0).setElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT,
               ComputationalGeometry.intersection(firstPoint, lastPoint, pIni, pFin));
           break;
         } else if (ComputationalGeometry.isSegmentOnStraightLine(firstPoint, lastPoint, pIni, pFin)
@@ -216,10 +216,10 @@ public class DiscontinuityBySGfem extends DiscontinuityByGfem {
           pIniAux = new IPoint3d(pIni.getX(), pIni.getY(), pIni.getZ());
           pFinAux = new IPoint3d(pFin.getX(), pFin.getY(), pFin.getZ());
           if (firstPoint.distance(pIniAux) < firstPoint.distance(pFinAux)) {
-            elemDiscontinuity.get(0).setElementValues(label + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT, pFinAux);
+            elemDiscontinuity.get(0).setElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT, pFinAux);
             break;
           } else {
-            elemDiscontinuity.get(0).setElementValues(label + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT, pIniAux);
+            elemDiscontinuity.get(0).setElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT, pIniAux);
             break;
           }
         }
@@ -235,7 +235,7 @@ public class DiscontinuityBySGfem extends DiscontinuityByGfem {
           pFin = elemDiscontinuity.get(1).getVertices().get(0);
         }
         if (ComputationalGeometry.intersects(firstPoint, lastPoint, pIni, pFin)) {
-          elemDiscontinuity.get(1).setElementValues(label + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT,
+          elemDiscontinuity.get(1).setElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT,
               ComputationalGeometry.intersection(firstPoint, lastPoint, pIni, pFin));
           break;
         } else if (ComputationalGeometry.isSegmentOnStraightLine(firstPoint, lastPoint, pIni, pFin)
@@ -243,15 +243,15 @@ public class DiscontinuityBySGfem extends DiscontinuityByGfem {
           pIniAux = new IPoint3d(pIni.getX(), pIni.getY(), pIni.getZ());
           pFinAux = new IPoint3d(pFin.getX(), pFin.getY(), pFin.getZ());
           if (lastPoint.distance(pIniAux) < lastPoint.distance(pFinAux)) {
-            elemDiscontinuity.get(1).setElementValues(label + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT, pFinAux);
+            elemDiscontinuity.get(1).setElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT, pFinAux);
             break;
           } else {
-            elemDiscontinuity.get(1).setElementValues(label + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT, pIniAux);
+            elemDiscontinuity.get(1).setElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT, pIniAux);
             break;
           }
         }
       }
-      elemDiscontinuity.get(1).setElementValues(label + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT, lastPoint);
+      elemDiscontinuity.get(1).setElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT, lastPoint);
 
       // The other elements.
       ArrayList<IPoint3d> intersection = new ArrayList<IPoint3d>(2);
@@ -268,14 +268,14 @@ public class DiscontinuityBySGfem extends DiscontinuityByGfem {
             intersection.add(ComputationalGeometry.intersection(firstPoint, lastPoint, pIni, pFin));
             if (intersection.size() == 2) {
               if (firstPoint.distance(intersection.get(0)) < firstPoint.distance(intersection.get(1))) {
-                elemDiscontinuity.get(i).setElementValues(label + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT,
+                elemDiscontinuity.get(i).setElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT,
                     intersection.get(0));
-                elemDiscontinuity.get(i).setElementValues(label + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT,
+                elemDiscontinuity.get(i).setElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT,
                     intersection.get(1));
               } else {
-                elemDiscontinuity.get(i).setElementValues(label + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT,
+                elemDiscontinuity.get(i).setElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT,
                     intersection.get(1));
-                elemDiscontinuity.get(i).setElementValues(label + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT,
+                elemDiscontinuity.get(i).setElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT,
                     intersection.get(0));
               }
               break;
@@ -285,14 +285,14 @@ public class DiscontinuityBySGfem extends DiscontinuityByGfem {
             pIniAux = new IPoint3d(pIni.getX(), pIni.getY(), pIni.getZ());
             pFinAux = new IPoint3d(pFin.getX(), pFin.getY(), pFin.getZ());
             if (firstPoint.distance(pIniAux) < firstPoint.distance(pFinAux)) { 
-              elemDiscontinuity.get(i).setElementValues(label + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT,
+              elemDiscontinuity.get(i).setElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT,
                  pIniAux);
-              elemDiscontinuity.get(i).setElementValues(label + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT,
+              elemDiscontinuity.get(i).setElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT,
                   pFinAux);
             } else {
-              elemDiscontinuity.get(i).setElementValues(label + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT,
+              elemDiscontinuity.get(i).setElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT,
                   pFinAux);
-              elemDiscontinuity.get(i).setElementValues(label + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT,
+              elemDiscontinuity.get(i).setElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT,
                   pIniAux);
             }
             break;
@@ -306,8 +306,8 @@ public class DiscontinuityBySGfem extends DiscontinuityByGfem {
     // with each element.
     System.out.println("\nElements that contain the discontinuity " + label + ": \n");
     for (int i = 0; i < elemDiscontinuity.size(); i++) {
-      pIni = (IPoint3d) elemDiscontinuity.get(i).getElementValues(label + "-" + DiscontinuityBySGfem.ELM_FIRST_POINT);
-      pFin = (IPoint3d) elemDiscontinuity.get(i).getElementValues(label + "-" + DiscontinuityBySGfem.ELM_SECOND_POINT);
+      pIni = (IPoint3d) elemDiscontinuity.get(i).getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+      pFin = (IPoint3d) elemDiscontinuity.get(i).getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
       System.out.println(elemDiscontinuity.get(i).getLabel() + ": FirstPoint: " + pIni.getX() + " " + pIni.getY() + " "
           + pIni.getZ() + " SecondPoint: " + pFin.getX() + " " + pFin.getY() + " " + pFin.getZ());
     }
