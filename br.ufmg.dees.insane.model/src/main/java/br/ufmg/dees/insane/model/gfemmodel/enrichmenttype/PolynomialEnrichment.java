@@ -636,5 +636,10 @@ public class PolynomialEnrichment extends EnrichmentType {
     return null;
   }
 
+  @Override
+  public int getAddedDofs() {
+    return this.enrichmentParametersX.size()*2;
+  }
+
 
 }
