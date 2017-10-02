@@ -74,6 +74,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementLineValue;
+import br.ufmg.dees.insane.model.femmodel.generalvalue.FemValues;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressIntensityFactors;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressMethod;
@@ -393,8 +394,10 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           //
 
           //Call method to create a mfreeBoudaryElement for each boundary that has a boundary info different from 0
-          
-          this.createMfreeBoundaryElementFromBoundaryInfo();
+          if (localAssembler instanceof MfreeAssembler){
+              this.createMfreeBoundaryElementFromBoundaryInfo();
+          }
+
           
           sel.setBVector(new IVector(localAssembler.getSizeOfXu()));
           IVector v = localAssembler.getNp();
@@ -642,95 +645,136 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   private void createMfreeBoundaryElementFromBoundaryInfo(){
     
+    
     ArrayList<Element> mfreeElementsList = ((MfreeModel)localAssembler.getModel()).getMfreeElementsList();
     Iterator<Element> mfreeElementsListIterator = mfreeElementsList.listIterator();
-    
+        
     while (mfreeElementsListIterator.hasNext()){
         Element mfreeElement = mfreeElementsListIterator.next();
         ArrayList<Integer> boundaryInformation = (ArrayList<Integer>) mfreeElement.getElementValues("BOUNDARY_INFORMATION");
+        
         for (int i = 0; i <boundaryInformation.size(); i++){
+        
           if (boundaryInformation.get(i) == 3){
             String label = mfreeElement.getLabel();
             int intOrder = 2;
             
+            ElementLineValue elmRestraint = new ElementLineValue();
+            
+            for (int j=0;j<2;j++){
+              PointValue ptRestraint = new PointValue();
+              //Coords                
+              double x = 0;
+              double y = 0;
+              double z = 0;
+              ptRestraint.setCoord(new IPoint3d(x, y, z));
+            
+              //Displacement 
+              DoublePointValues dpv1 = new DoublePointValues();
+             
+              dpv1.addPointValue(0);
+              dpv1.addPointValue(0);           
+              
+              ptRestraint.setValue(dpv1);
+            
+              //Nature           
+              BooleanPointValues bpv1 = new BooleanPointValues();
+              bpv1.addPointValue(true);
+              bpv1.addPointValue(true);
+            
+              ptRestraint.setNature(bpv1);
+            
+              elmRestraint.add(ptRestraint);
+            }
+            
+            elmRestraint.initShape();     
+          
+          if (localAssembler.getModel() instanceof HpCloudModel) {
+            Element elm = ((HpCloudModel) localAssembler.getModel()).addMfreeBoundaryElement(elmRestraint, label, true, intOrder);
+            Element odlElm = elm;
+            elm.setParametricElm(odlElm);
+          } else if (localAssembler.getModel() instanceof MfreeModel) {
+            ((MfreeModel) localAssembler.getModel()).addMfreeBoundaryElement(elmRestraint, label, true, intOrder, mfreeElement);
           }
+         }
         }
-
+        
+    
     }
     
- /*   // Read each "<LineRestraint ...>"
-    if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("LineRestraint"))) {
-      String restElem = "";
-      text = xmlElement.getText().trim();
-      int io = 0;
-      elm = null;
-      cell = null;
-      if (model instanceof MfreeModel) {
-        restElem = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
-        if (!(xmlElement.getAttributeValue(new QName(null, "intOrder")) == null)) {
-          io = Integer.parseInt(xmlElement.getAttributeValue(new QName(null, "intOrder")).trim());
-          // read the cell's label attached to this retrainst line
-          if (!(xmlElement.getAttributeValue(new QName(null, "cell")) == null)) {
-            String t = xmlElement.getAttributeValue(new QName(null, "cell")).trim().toString();
-            cell = ((MfreeModel) model).getMfreeElement(t);
-          }
-        }
-      } else {
-        elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
-      }
-      elmRestraint = new ElementLineValue();
-      Iterator<OMElement> elmLoadIter = xmlElement.getChildElements();
-      while (elmLoadIter.hasNext()) {
-        OMElement xmlElement2 = elmLoadIter.next();
-        if (!(xmlElement2 == null) && (xmlElement2.getLocalName().trim().equals("PointRestraint"))) {
-          text = xmlElement2.getText().trim();
-          ptRestraint = new PointValue();
-          OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns, "PointRest"));
-          if (!(coords == null)) {
-            text = coords.getText().trim();
-            StringTokenizer stk = new StringTokenizer(text, " ");
-            double x = Double.parseDouble(stk.nextToken());
-            double y = Double.parseDouble(stk.nextToken());
-            double z = Double.parseDouble(stk.nextToken());
-            ptRestraint.setCoord(new IPoint3d(x, y, z));
-          }
-          OMElement restraintValue = xmlElement2.getFirstChildWithName(new QName(ns, "Restraint"));
-          if (!(restraintValue == null)) {
-            text = restraintValue.getText().trim();
-            StringTokenizer stk = new StringTokenizer(text, " ");
-            DoublePointValues dpv = new DoublePointValues();
-            int cont = stk.countTokens();
-            for (int i = 0; i < cont; i++) {
-              dpv.addPointValue(Double.parseDouble(stk.nextToken()));
-            }
-            ptRestraint.setValue(dpv);
-          }
-          OMElement restraintNature = xmlElement2.getFirstChildWithName(new QName(ns, "Nature"));
-          if (!(restraintNature == null)) {
-            text = restraintNature.getText().trim();
-            StringTokenizer stk = new StringTokenizer(text, " ");
-            BooleanPointValues bpv = new BooleanPointValues();
-            int cont = stk.countTokens();
-            for (int i = 0; i < cont; i++) {
-              bpv.addPointValue(Boolean.parseBoolean(stk.nextToken()));
-            }
-            ptRestraint.setNature(bpv);
-          }
-          elmRestraint.add(ptRestraint);
-        }
-      }
-      elmRestraint.initShape();
-
-      if (this.model instanceof HpCloudModel) {
-        elm = ((HpCloudModel) this.model).addMfreeBoundaryElement(elmRestraint, restElem, true, io);
-        Element odlElm = elm;
-        elm.setParametricElm(odlElm);
-      } else if (this.model instanceof MfreeModel) {
-        elm = ((MfreeModel) this.model).addMfreeBoundaryElement(elmRestraint, restElem, true, io, cell);
-      }
-      restraint.addLineValue(elm, elmRestraint);
-    } // end of Read each "<LineRestraint ...>"
-*/    
+//    // Read each "<LineRestraint ...>"
+//    if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("LineRestraint"))) {
+//      String restElem = "";
+//      text = xmlElement.getText().trim();
+//      int io = 0;
+//      elm = null;
+//      cell = null;
+//      if (model instanceof MfreeModel) {
+//        restElem = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
+//        if (!(xmlElement.getAttributeValue(new QName(null, "intOrder")) == null)) {
+//          io = Integer.parseInt(xmlElement.getAttributeValue(new QName(null, "intOrder")).trim());
+//          // read the cell's label attached to this retrainst line
+//          if (!(xmlElement.getAttributeValue(new QName(null, "cell")) == null)) {
+//            String t = xmlElement.getAttributeValue(new QName(null, "cell")).trim().toString();
+//            cell = ((MfreeModel) model).getMfreeElement(t);
+//          }
+//        }
+//      } else {
+//        elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
+//      }
+//      elmRestraint = new ElementLineValue();
+//      Iterator<OMElement> elmLoadIter = xmlElement.getChildElements();
+//      while (elmLoadIter.hasNext()) {
+//        OMElement xmlElement2 = elmLoadIter.next();
+//        if (!(xmlElement2 == null) && (xmlElement2.getLocalName().trim().equals("PointRestraint"))) {
+//          text = xmlElement2.getText().trim();
+//          ptRestraint = new PointValue();
+//          OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns, "PointRest"));
+//          if (!(coords == null)) {
+//            text = coords.getText().trim();
+//            StringTokenizer stk = new StringTokenizer(text, " ");
+//            double x = Double.parseDouble(stk.nextToken());
+//            double y = Double.parseDouble(stk.nextToken());
+//            double z = Double.parseDouble(stk.nextToken());
+//            ptRestraint.setCoord(new IPoint3d(x, y, z));
+//          }
+//          OMElement restraintValue = xmlElement2.getFirstChildWithName(new QName(ns, "Restraint"));
+//          if (!(restraintValue == null)) {
+//            text = restraintValue.getText().trim();
+//            StringTokenizer stk = new StringTokenizer(text, " ");
+//            DoublePointValues dpv = new DoublePointValues();
+//            int cont = stk.countTokens();
+//            for (int i = 0; i < cont; i++) {
+//              dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+//            }
+//            ptRestraint.setValue(dpv);
+//          }
+//          OMElement restraintNature = xmlElement2.getFirstChildWithName(new QName(ns, "Nature"));
+//          if (!(restraintNature == null)) {
+//            text = restraintNature.getText().trim();
+//            StringTokenizer stk = new StringTokenizer(text, " ");
+//            BooleanPointValues bpv = new BooleanPointValues();
+//            int cont = stk.countTokens();
+//            for (int i = 0; i < cont; i++) {
+//              bpv.addPointValue(Boolean.parseBoolean(stk.nextToken()));
+//            }
+//            ptRestraint.setNature(bpv);
+//          }
+//          elmRestraint.add(ptRestraint);
+//        }
+//      }
+//      elmRestraint.initShape();
+//
+//      if (this.model instanceof HpCloudModel) {
+//        elm = ((HpCloudModel) this.model).addMfreeBoundaryElement(elmRestraint, restElem, true, io);
+//        Element odlElm = elm;
+//        elm.setParametricElm(odlElm);
+//      } else if (this.model instanceof MfreeModel) {
+//        elm = ((MfreeModel) this.model).addMfreeBoundaryElement(elmRestraint, restElem, true, io, cell);
+//      }
+//      restraint.addLineValue(elm, elmRestraint);
+//    } // end of Read each "<LineRestraint ...>"
+ 
   }
   
   

@@ -6741,16 +6741,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
   /**
    * This method fill the restraints.
-<<<<<<< HEAD
    * 
    * @param fileName
    *          the with data.
    * @throws Exception
    *           The exception.
-=======
    * @param fileName the with data.
    * @throws Exception The exception.
->>>>>>> refs/remotes/origin/master
    */
   @SuppressWarnings("unchecked")
   public void fillRestraintsFromFile(String fileName) throws Exception {
@@ -6761,8 +6758,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     FemValues restraint;
 
     ValueCombination restraintComb;
-
-    // ScalarFunction scalarFunction;
 
     ValueCase restraintCas;
 
