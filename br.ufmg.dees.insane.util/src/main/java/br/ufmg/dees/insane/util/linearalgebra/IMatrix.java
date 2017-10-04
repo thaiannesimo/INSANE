@@ -1792,7 +1792,7 @@ public class IMatrix implements Serializable, Cloneable {
 
   @Override
   public String toString() {
-    DecimalFormat exp = new DecimalFormat("0.00E00");
+    DecimalFormat exp = new DecimalFormat("0.000000E00");
     // DecimalFormat exp = new DecimalFormat("0");
     String result = "";
     result += "\n";

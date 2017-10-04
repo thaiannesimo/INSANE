@@ -356,6 +356,7 @@ import br.ufmg.dees.insane.util.xfem.Segment;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.FileWriter;
 import java.io.OutputStream;
 import java.io.Serializable;
 import java.text.DecimalFormat;
@@ -454,6 +455,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   private double qCrack;
   private double theta0;
   private double lambda;
+
+  private File csvNodesOutputFile;
+  private File csvIntPointsOutputFile;
+  final String NEW_LINE_SEPARATOR = "\n";
+  final String COMMA_DELIMITER = ",";
 
   /**
    * Initialize this persistence.
@@ -13419,6 +13425,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    */
   public void update(Observable o, Object arg) {
     this.init();
+    
+    //Fill csv files from output data
+    this.fillCsvNodesListFromOutputData();
+    
     if (path.equals("")) {
       File newdir0 = new File("RESULTS");
       if (newdir0.mkdir()) {
@@ -13673,6 +13683,109 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    */
   public void setId(String id) {
     this.id = id;
+  }
+  
+  /**
+   * Fill the csv file with the nodes output data.
+   */
+  public void fillCsvNodesListFromOutputData() {
+
+    FileWriter fileWriter;
+
+    if (this.csvNodesOutputFile == null) {
+      //If it doesn't exist, ceate a new file
+      this.csvNodesOutputFile = new File(this.path + File.separator + this.fileName + "-nodesresults.csv");
+
+      try {
+
+        //Initialization of the file writer
+        fileWriter = new FileWriter(this.csvNodesOutputFile);
+
+        //Setting the header of the file
+        String header = "";
+        header += "step" + this.COMMA_DELIMITER;
+        header += "node" + this.COMMA_DELIMITER;
+        header += "x" + this.COMMA_DELIMITER;
+        header += "y" + this.COMMA_DELIMITER;
+        header += "z" + this.COMMA_DELIMITER;
+
+        StringPointValues spv = this.getModel().getGlobalAnalysisModel().getDofLabels();
+        ListIterator<String> dofsLabelsList = spv.getStringPointValue().listIterator();
+        while (dofsLabelsList.hasNext()) {
+          header += dofsLabelsList.next() + this.COMMA_DELIMITER;
+        }
+        header = header.substring(0, header.length() - 1);
+        header += this.NEW_LINE_SEPARATOR;
+
+        //Append the header
+        fileWriter.append(header);
+
+        fileWriter.flush();
+        fileWriter.close();
+
+      } catch (Exception e) {
+        // TODO: handle exception
+      }
+
+    } //End of existence check
+
+    try {
+
+      //Setting the file writer 
+      fileWriter = new FileWriter(this.csvNodesOutputFile, true);
+
+      //Auxiliary variables
+      Node node;
+      String step = "0";
+
+      //Setting the step
+      if (this.getSolution() instanceof SteadyState) {
+        step = "0";
+      } else if (this.getSolution() instanceof StaticEquilibriumPath) {
+        step = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel());
+      }
+
+      //Loop over the nodes
+      ListIterator<Node> nodesList = this.getModel().getNodesList().listIterator();
+      while (nodesList.hasNext()) {
+        //This node
+        node = nodesList.next();
+
+        //Appending the step
+        fileWriter.append(step);
+        fileWriter.append(this.COMMA_DELIMITER);
+
+        //The node name
+        fileWriter.append(node.getLabel());
+        fileWriter.append(this.COMMA_DELIMITER);
+
+        //Reading the coordinates
+        fileWriter.append(String.valueOf(node.getPoint().getX()));
+        fileWriter.append(this.COMMA_DELIMITER);
+        fileWriter.append(String.valueOf(node.getPoint().getY()));
+        fileWriter.append(this.COMMA_DELIMITER);
+        fileWriter.append(String.valueOf(node.getPoint().getZ()));
+        fileWriter.append(this.COMMA_DELIMITER);
+
+        //Reading the state variables
+        ArrayList<Double> stateVariables = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();
+        for (int i = 0; i < stateVariables.size() - 1; i++) {
+          fileWriter.append(String.valueOf(stateVariables.get(i)));
+          fileWriter.append(this.COMMA_DELIMITER);
+        }
+        //Appending the last value
+        fileWriter.append(String.valueOf(stateVariables.get(stateVariables.size() - 1)));
+        fileWriter.append(this.NEW_LINE_SEPARATOR);
+
+      } //End loop over the nodes
+
+      fileWriter.flush();
+      fileWriter.close();
+
+    } catch (Exception e) {
+      // TODO: handle exception
+    }
+
   }
 
 }
