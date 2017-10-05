@@ -161,6 +161,9 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_RECTANGULAR_STRIP_TEST)) {
       modI = new BemCsdaRectangularStripTest();
     }
+    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_SHI2000)) {
+      modI = new BemCsdaShi2000();
+    }
 
     // ----------------------------------------------------------------
 
