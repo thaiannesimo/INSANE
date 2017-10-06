@@ -42,7 +42,6 @@ import java.util.ListIterator;
  * class should be used in combination with plane PIM models. 
  * @author Lapo Gori
  * @since june 2017
- * TODO 
  */
 public class T3Scheme extends SupportNodesStrategy {
 
@@ -130,7 +129,7 @@ public class T3Scheme extends SupportNodesStrategy {
           }
         }
       } else {
-        
+
         boolean isOnVertex = false;
         //Loop over the vertices of the topological structure
         ListIterator<Vertex> vertices = domainTopology.getVerticesList().listIterator();
@@ -140,7 +139,7 @@ public class T3Scheme extends SupportNodesStrategy {
           //Check if the degeneration and this vertex coincide
           isOnVertex = dg.getRepresentation().getCartesianCoords().isTheSame(vertex.getCoords());
         }
-        
+
         /*
          * If a vertex is found use that vertex and the vertices belonging to the faces 
          * that share the vertex to form the support domain.
@@ -167,7 +166,7 @@ public class T3Scheme extends SupportNodesStrategy {
           System.out.println("The degeneration doesn't belong to the geometrical model");
           throw new UnsupportedOperationException("The degeneration doesn't belong to the geometrical model");
         }
-        
+
       }
 
     } //End if condition on boolean isInsideFace
