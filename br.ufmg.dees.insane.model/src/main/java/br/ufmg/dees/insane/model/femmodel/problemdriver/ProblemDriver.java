@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDoma
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.MeshfreeSolidMech;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhysicallyNonlinearMeshfreeSolidMech;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhysicallyNonlinearSmoothedPim;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.SmoothedPim;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.model.xfemmodel.xfemproblemdriver.CohesiveCrackProblemDriver;
@@ -136,7 +137,7 @@ public abstract class ProblemDriver implements Serializable {
    * @param sd the support domain for which the matrix will be mounted
    * @param intCell the integration cell containing the integration point associated to sd
    * @return the matrix with the C values
-   * @throws Exception 
+   * @throws Exception exception
    */
   public IMatrix getC(SupportDomain sd, IntegrationCell intCell) throws Exception {
     throw new UnsupportedOperationException("Operation not supported");
@@ -368,9 +369,20 @@ public abstract class ProblemDriver implements Serializable {
    * @param sd the support domain for which the matrix will be mounted
    * @param intCell the integration cell containing the integration point associated to sd
    * @return the matrix with the C values
-   * @throws Exception 
+   * @throws Exception exception
    */
   public IMatrix getIncrementalC(SupportDomain sd, IntegrationCell intCell) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
+   * Mounts the problem equation matrix C.
+   * 
+   * @param sd the smoothing domain for which the matrix will be mounted
+   * @return the matrix with the C values
+   * @throws Exception exception
+   */
+  public IMatrix getIncrementalC(SmoothingDomain sd) throws Exception {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
@@ -408,9 +420,20 @@ public abstract class ProblemDriver implements Serializable {
    * @param sd the support domain for which the matrix will be mounted
    * @param intCell the integration cell containing the integration point associated to sd
    * @return the matrix with the C values
-   * @throws Exception 
+   * @throws Exception exception
    */
   public IMatrix getTotalC(SupportDomain sd, IntegrationCell intCell) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
+   * Mounts the problem equation matrix C.
+   * 
+   * @param sd the smoothing domain for which the matrix will be mounted
+   * @return the matrix with the C values
+   * @throws Exception exception
+   */
+  public IMatrix getTotalC(SmoothingDomain sd) throws Exception {
     throw new UnsupportedOperationException("Operation not supported");
   }
   
@@ -591,6 +614,9 @@ public abstract class ProblemDriver implements Serializable {
     }
     if (s.equals(SmoothedPim.class.getSimpleName())) {
       return new SmoothedPim();
+    }
+    if (s.equals(PhysicallyNonlinearSmoothedPim.class.getSimpleName())) {
+      return new PhysicallyNonlinearSmoothedPim();
     }
     if (s.equals(MeshfreeSolidMech.class.getSimpleName())) {
       return new MeshfreeSolidMech();

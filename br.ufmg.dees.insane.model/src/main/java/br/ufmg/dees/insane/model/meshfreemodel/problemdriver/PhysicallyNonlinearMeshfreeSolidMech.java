@@ -55,11 +55,9 @@ public class PhysicallyNonlinearMeshfreeSolidMech extends MeshfreeSolidMech {
 
   @Override
   public IMatrix getIncrementalC(SupportDomain sd, IntegrationCell intCell) throws Exception {
-    
-  //The number of DOFs of the support domain, defining the size of the stiffness matrix
-    int numberOfDegreesOfFreedom = sd.getNumberOfDegreesOfFreedom();
 
-    IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+    //The number of DOFs of the support domain, defining the size of the stiffness matrix
+    int numberOfDegreesOfFreedom = sd.getNumberOfDegreesOfFreedom();
 
     //The shape functions and their derivatives
     IMatrix shapeFunctions = (IMatrix) sd.getDegeneration()
@@ -81,13 +79,15 @@ public class PhysicallyNonlinearMeshfreeSolidMech extends MeshfreeSolidMech {
     //The internal variables operator
     IMatrix matrixB = sd.getAnalysisModel().getMeshfreeInternalVariablesOperator(shapeFunctions, 
         cartesianNodalCoordsMatrix);
-    
+
     //Modify the matrix B with proper material parameters, if necessary
     matrixB = sd.getDegeneration().internalVariableOperatorModifier(matrixB);
     matrixB.mul(matrixT);
 
     //The constitutive matrix
     IMatrix matrixC = sd.getDegeneration().mountCt();
+    
+    IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 
     IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
     k1.mulTransposeLeft(matrixB, matrixC);
@@ -122,11 +122,9 @@ public class PhysicallyNonlinearMeshfreeSolidMech extends MeshfreeSolidMech {
 
   @Override
   public IMatrix getTotalC(SupportDomain sd, IntegrationCell intCell) throws Exception {
-    
-  //The number of DOFs of the support domain, defining the size of the stiffness matrix
-    int numberOfDegreesOfFreedom = sd.getNumberOfDegreesOfFreedom();
 
-    IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+    //The number of DOFs of the support domain, defining the size of the stiffness matrix
+    int numberOfDegreesOfFreedom = sd.getNumberOfDegreesOfFreedom();
 
     //The shape functions and their derivatives
     IMatrix shapeFunctions = (IMatrix) sd.getDegeneration()
@@ -148,7 +146,7 @@ public class PhysicallyNonlinearMeshfreeSolidMech extends MeshfreeSolidMech {
     //The internal variables operator
     IMatrix matrixB = sd.getAnalysisModel().getMeshfreeInternalVariablesOperator(shapeFunctions, 
         cartesianNodalCoordsMatrix);
-    
+
     //Modify the matrix B with proper material parameters, if necessary
     matrixB = sd.getDegeneration().internalVariableOperatorModifier(matrixB);
     matrixB.mul(matrixT);
@@ -156,6 +154,8 @@ public class PhysicallyNonlinearMeshfreeSolidMech extends MeshfreeSolidMech {
     //The constitutive matrix
     IMatrix matrixC = sd.getDegeneration().mountCs();
 
+    IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+    
     IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
     k1.mulTransposeLeft(matrixB, matrixC);
     stiffnessMatrix.mul(k1, matrixB);

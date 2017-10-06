@@ -50,22 +50,22 @@ public class SmoothingDomain extends IntegrationDomain {
    * The degeneration associated to this smoothing domain.
    */
   private Degeneration dg;
-  
+
   /**
    * The node associated to this smoothing domain.
    */
   private MeshfreeNode node;
-  
+
   /**
    * The analysis model associated to this smoothing domain.
    */
   private AnalysisModel analysisModel;
-  
+
   /**
    * The constitutive model associated to this smoothing domain.
    */
   private ConstitutiveModel constitutiveModel;
-  
+
   /**
    * The string for the map values associated to the area of the 
    * integration cell.
@@ -77,7 +77,7 @@ public class SmoothingDomain extends IntegrationDomain {
    * integration cell.
    */
   public static final String SMOOTHING_VOLUME = "SMOOTHING_VOLUME";
-  
+
   /**
    * Default constructor.
    */
@@ -92,7 +92,7 @@ public class SmoothingDomain extends IntegrationDomain {
   public SmoothingDomain(String id) {
     super(id);
   }
-  
+
   /**
    * Mount the stiffness matrix of this smoothing domain.
    * @return the stiffness matrix of this smoothing domain
@@ -102,40 +102,58 @@ public class SmoothingDomain extends IntegrationDomain {
     return ((SupportDomain) this.dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getProblemDriver().getC(this);
   }
 
+  /**
+   * Mount the incremental stiffness matrix of this smoothing domain.
+   * @return the stiffness matrix of this smoothing domain
+   * @throws Exception exception
+   */
+  public IMatrix getIncrementalC() throws Exception {
+    return ((SupportDomain) this.dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getProblemDriver().getIncrementalC(this);
+  }
+
+  /**
+   * Mount the secant stiffness matrix of this smoothing domain.
+   * @return the stiffness matrix of this smoothing domain
+   * @throws Exception exception
+   */
+  public IMatrix getTotalC() throws Exception {
+    return ((SupportDomain) this.dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getProblemDriver().getTotalC(this);
+  }
+
   @Override
   public void init() {
     super.init();
     this.initDegeneration();
   }
-  
+
   /**
    * Initializes the degeneration of this smoothing domain. 
    */
   private void initDegeneration() {
-    
+
     Representation representation = new Representation();
     representation.setCartesianCoords(this.node.getPoint());
     representation.setAnalysisModel(this.getAnalysisModel());
     representation.setCm(this.getConstitutiveModel());
     this.dg.setRepresentation(representation);
     this.dg.init();
-    
+
   }
-  
+
   /**
    * Returns the vector of internal variables at the smoothing domain degeneration.
    * @return the vector of internal variables of the smoothing domain
    */
   public IVector getPointInternalVariables() {
-    
+
     SupportDomain sd = (SupportDomain) this.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
     IMatrix smoothedIntVarMatrix = (IMatrix) this.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SMOOTHED_INTVAR_OPERATOR);
     IVector stateVar = sd.getStateVariables();
     IVector intVar = smoothedIntVarMatrix.mul(stateVar);
     return intVar;
-    
+
   }
-  
+
   /**
    * Return the degeneration.
    * @return the degeneration
@@ -208,7 +226,7 @@ public class SmoothingDomain extends IntegrationDomain {
   }
 
 
-  
-  
+
+
 
 }

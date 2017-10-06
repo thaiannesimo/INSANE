@@ -165,7 +165,8 @@ public class LinearCurve extends Curve implements Serializable, Cloneable {
     double length = this.pIni.distance(pEnd);
 //    double length2 = this.pIni.distance(point);
     
-    double toll = 0.0000001 * length;
+    //TODO How to set this tolerance?
+    double toll = 0.0000001;
     
     boolean isInside = false;
     
