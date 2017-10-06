@@ -11,6 +11,7 @@
         <xs:element minOccurs="1" ref="Solution" />
         <xs:element minOccurs="1" ref="Model" />
         <xs:element minOccurs="0" ref="LoadingList" />
+		<xs:element minOccurs="0" ref="TemperatureList"/>
         <xs:element minOccurs="0" ref="RestraintsList" />
         <xs:element minOccurs="0" ref="ScalarFunctions" />
         <xs:element minOccurs="0" ref="LoadCombinations" />
@@ -355,6 +356,7 @@
     <xs:complexType>
       <xs:choice minOccurs="0" maxOccurs="unbounded">
         <xs:element minOccurs="0" ref="Material" />
+		<xs:element minOccurs="0" ref="Temperature"/>
         <xs:element minOccurs="0" ref="Elasticity" />
         <xs:element minOccurs="0" ref="Elasticity2" />
         <xs:element minOccurs="0" ref="Elasticity11" />
@@ -2092,6 +2094,23 @@
     </xs:complexType>
   </xs:element>
 
+  <!-- ************************************************************************************************************************** -->
+	<!-- XML Schema for TEMPERATURE_LIST -->
+	<!-- ************************************************************************************************************************** -->
+	<xs:element name="TemperatureList">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element maxOccurs="unbounded" minOccurs="0" ref="nodalTemperature"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	
+	<xs:element name="nodalTemperature">
+		<xs:complexType mixed="true">
+			<xs:attribute name="node" type="xs:double" use="required"/>
+		</xs:complexType>
+	</xs:element>
+  
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for DOMAIN_LIMITS_COORDS -->
   <!-- ************************************************************************************************************************** -->

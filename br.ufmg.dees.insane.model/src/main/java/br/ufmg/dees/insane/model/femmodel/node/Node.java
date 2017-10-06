@@ -158,6 +158,9 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /** The nodal cloud. */
   public static final String CLOUD = "CLOUD";
+  
+  /** A scalar value such as temperature. */
+  public static final String SCALAR_VALUE = "SCALAR_VALUE";
 
   /**
    * The key for possible master-slave restraints of this Node. False indicates the there is no master-slave relation

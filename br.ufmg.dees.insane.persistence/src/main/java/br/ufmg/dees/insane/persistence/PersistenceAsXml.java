@@ -116,6 +116,7 @@ import br.ufmg.dees.insane.materialmedia.material.LemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.LeukartRammMaterial;
 import br.ufmg.dees.insane.materialmedia.material.LinearBondLaw;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.MaterialTemp;
 import br.ufmg.dees.insane.materialmedia.material.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MazarsLemaitreMicropolarMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MazarsMaterial;
@@ -169,6 +170,7 @@ import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.femmodel.FemModelTemp;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.CompositeElement;
@@ -353,6 +355,19 @@ import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightfunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
 
+import org.apache.axiom.om.OMAbstractFactory;
+import org.apache.axiom.om.OMDocument;
+import org.apache.axiom.om.OMElement;
+import org.apache.axiom.om.OMFactory;
+import org.apache.axiom.om.OMNamespace;
+import org.apache.axiom.om.impl.builder.StAXOMBuilder;
+
+import javax.xml.namespace.QName;
+import javax.xml.stream.XMLInputFactory;
+import javax.xml.stream.XMLOutputFactory;
+import javax.xml.stream.XMLStreamReader;
+import javax.xml.stream.XMLStreamWriter;
+
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -372,19 +387,6 @@ import java.util.Set;
 import java.util.StringTokenizer;
 
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
-
-import javax.xml.namespace.QName;
-import javax.xml.stream.XMLInputFactory;
-import javax.xml.stream.XMLOutputFactory;
-import javax.xml.stream.XMLStreamReader;
-import javax.xml.stream.XMLStreamWriter;
-
-import org.apache.axiom.om.OMAbstractFactory;
-import org.apache.axiom.om.OMDocument;
-import org.apache.axiom.om.OMElement;
-import org.apache.axiom.om.OMFactory;
-import org.apache.axiom.om.OMNamespace;
-import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 
 /**
  * A class representing PersistenceAiosXML using XML Schema for validation and Axiom (Axis2) to handle xml files. The
@@ -506,7 +508,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fillMfreeNodesListFromFile(fileName);
       fillPenaltyParameterFromFile(fileName);
     }
-    fillMaterialsListFromFile(fileName);
+  //fillMaterialsListFromFile(fileName);
+    fillMaterialsListFromFile2(fileName);
     fillDegenerationListFromFile(fileName);
     fillElementsListFromFile(fileName);
     if (model instanceof XFemModel) {
@@ -539,6 +542,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fillDiscontinuityByGfemListFromFile(fileName);
       fillIsWithCrackPropagationFromFile(fileName);
     }
+    
+    fillTemperaturesFromFile(fileName);
+    
   }
 
   /**
@@ -1589,7 +1595,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           model = new FemModel();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalFemModel")) {
           model = new NonLocalFemModel();
-        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfreeModel") || (modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("HpCloudModel")) {
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModelTemp")) {
+          model = new FemModelTemp();
+        }  else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfreeModel") || (modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("HpCloudModel")) {
           if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("HpCloudModel")) {
             model = new HpCloudModel();
           } else {
@@ -3673,6 +3681,219 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     }
   }
 
+  
+  
+  
+  
+  @SuppressWarnings("unchecked")
+  public void fillMaterialsListFromFile2(String fileName) throws Exception {
+    
+    //Material that stores all the temperature varying data
+    MaterialTemp matTemp;
+    
+    //Actual material to be used in the calculations. It'll be added as a value in matTemp
+    Material mat;
+
+    try {
+      OMElement root = readXmlFile(fileName); //Reads the entire XML file
+      String ns = root.getNamespace().getNamespaceURI();
+      String text; //General variable that stores strings
+      
+      //Gets root's first child, "Model". It restricts the actions to the part of the XML contained inside the tag "Model"
+      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement xmlElement; //General variable used to store the tag's names
+
+      //Gets "Model" first child, "MaterialList". It restricts the actions to the part of the XML contained inside the tag "MaterialList"
+      OMElement materialListElement = modelElement.getFirstChildWithName(new QName(ns, "MaterialList"));
+      
+      if (!(materialListElement == null)) { //If there is a Material's List
+
+        //Gets the children of "MaterialList" tag, which are "MaterialTemps"
+        Iterator<OMElement> materialListIter = materialListElement.getChildElements();
+        
+        while (materialListIter.hasNext()) { //While there is "Materials" inside the tag "MaterialList"
+          
+          matTemp = new MaterialTemp();
+          
+          OMElement materialTempElement = (OMElement) materialListIter.next();
+          
+          // Read Attribute "<Material label=...>"
+          matTemp.setLabel(materialTempElement.getAttributeValue(new QName(null, "label")).trim());
+          
+          
+          //Gets "MaterialList" first child, "Material". It restricts the actions to the part of the XML contained inside the tag "Material"
+          //OMElement materialTempElement = materialListElement.getFirstChildWithName(new QName(ns, "Material"));
+          
+          //PEDIR O ATRIBUTO CLASS -> MATERIAL TEMP
+          
+          //Gets the children of "Material" tag, which are also "Materials"
+          Iterator<OMElement> materialTempIter = materialTempElement.getChildElements();
+          
+          while (materialTempIter.hasNext()) { //While there is "Materials" inside the first tag "Material"
+            
+            //Gets the next "Material"
+            OMElement materialNode = (OMElement) materialTempIter.next();
+  
+            if (!(materialNode == null) && (materialNode.getLocalName().trim().equals("Material"))) { //If there is a material
+              
+              //Read Attribute "<Material class=...>". This is the material law's name
+              String material = materialNode.getAttributeValue(new QName(null, "class")).trim();
+              
+              //Create an instance of the material
+              mat = Material.createInstance(material);
+  
+              // Read Attribute "<Material label=...>"
+              mat.setLabel(materialNode.getAttributeValue(new QName(null, "label")).trim());
+  
+              // Read "<Temperature ...>"
+              xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Temperature"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                mat.setMaterialValues(Material.TEMPERATURE, Double.parseDouble(text));
+              }
+              
+              // Read "<Poisson ...>"
+              xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Poisson"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                mat.setMaterialValues(Material.POISSON, Double.parseDouble(text));
+              }
+              
+              // Read "<Fc ...>"
+              xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Fc"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                mat.setMaterialValues(Concrete.F_C, Double.parseDouble(text));
+              }
+              // Read "<Ft ...>"
+              xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ft"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                mat.setMaterialValues(Concrete.F_T, Double.parseDouble(text));
+              }
+              
+              // Read "<ec ...>"
+              xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ec"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                mat.setMaterialValues(Concrete.E_C, Double.parseDouble(text));
+              }
+              
+              // Read "<E0 ...>"
+              xmlElement = materialNode.getFirstChildWithName(new QName(ns, "E0"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                mat.setMaterialValues(Concrete.E0, Double.parseDouble(text));
+              }
+              
+              // Read "<gf ...>"
+              xmlElement = materialNode.getFirstChildWithName(new QName(ns, "gf"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                mat.setMaterialValues(Concrete.GF, Double.parseDouble(text));
+              }
+              
+              // Read "<LC ...>"
+              xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LC"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                mat.setMaterialValues(FractureMechanicsBasedMaterials.H, Double.parseDouble(text));
+              }
+              // Read "<Bth ...>"
+              xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Bth"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                mat.setMaterialValues(FractureMechanicsBasedMaterials.BTH, Double.parseDouble(text));
+              }
+              
+              // Read "<Elasticity ...>"
+              xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Elasticity"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                mat.setMaterialValues(Material.ELASTICITY, Double.parseDouble(text));
+              }
+              
+              // Read "<et ...>"
+              xmlElement = materialNode.getFirstChildWithName(new QName(ns, "et"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                mat.setMaterialValues(Concrete.E_T, Double.parseDouble(text));
+              }
+              
+              // Read "<MazarsDamageLaw ...>" used in materials DamageLaw
+              xmlElement = materialNode.getFirstChildWithName(new QName(ns, "MazarsDamageLaw"));
+              if (!(xmlElement == null)) {
+                InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+                fillInelasticLaw(ns, xmlElement, mat, dl);
+                ((MazarsMaterial) mat).setDamageLaw(dl);
+                ((MaterialTemp) matTemp).setInelasticLaw(dl);
+              }
+              
+              //Adds the material to matTemp
+              matTemp.setTempDependentMaterials(mat.getMaterialValues("TEMPERATURE"), mat);
+
+            }
+            
+            //Adds the matTemp to the model
+            
+            
+          } // end of read each Material
+          model.add(matTemp);
+        } // end of while (materialListIter.hasNext())
+      } // end of MaterialListElement
+    } catch (Exception e) {
+      System.out.println("Erro fill material");
+    }
+  }
+  
+  
+  /**
+   * This method fill the temperatures in the nodes.
+   * 
+   * @param fileName the with data.
+   * @throws Exception The exception.
+   */
+  @SuppressWarnings("unchecked")
+  public void fillTemperaturesFromFile(String fileName) throws Exception {
+
+    try {
+      OMElement root = readXmlFile(fileName);
+      String ns = root.getNamespace().getNamespaceURI();
+      String text;
+
+      //OMElement xmlElement;
+
+      // Read "<TemperatureList ...>"
+      OMElement temperatureListElement = root.getFirstChildWithName(new QName(ns, "TemperatureList"));
+      if (!(temperatureListElement == null)) {
+        Iterator<OMElement> temperatureListIter = temperatureListElement.getChildElements();
+        while (temperatureListIter.hasNext()) {
+          OMElement temperatureNode = temperatureListIter.next();
+          // read each nodal temperature
+          if (!(temperatureNode == null) && (temperatureNode.getLocalName().trim().equals("nodalTemperature"))) {
+            
+            text = temperatureNode.getText().trim();
+            String nodeLabel = temperatureNode.getAttributeValue(new QName(null, "node")).trim();
+            model.getNode(nodeLabel).getNodeValues().put(Node.SCALAR_VALUE, Double.parseDouble(text));
+            
+            } // end of if
+          } // end of while
+        } // end of if
+        } // end of try
+    catch (Exception e) {
+      System.out.println("Error fill temperatures.");
+    }
+  }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   /**
    * This method fill the damage law of the material.
    * @param xmlElement omeElement.

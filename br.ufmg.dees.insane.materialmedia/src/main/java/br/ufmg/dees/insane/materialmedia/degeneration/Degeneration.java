@@ -495,11 +495,18 @@ public abstract class Degeneration implements Serializable {
   }
 
   /**
+   * @param material the material.
+   */
+  public void setMaterial(Material material){
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  /**
    * @param map the map.
    */
   public void setMeshFreeValues(HashMap<String, Object> map) {
     meshFreeValues = map;
   }
+  
 
   /**
    * Get the name of instance of the degeneration.
