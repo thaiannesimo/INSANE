@@ -789,6 +789,39 @@ public class SmoothedMeshfreeAssembler extends MeshfreeAssembler {
     return super.getCupXp();
   }
 
+  @Override
+  public IVector getFp() throws Exception {
+    //Initialization of the vector of residual forces
+    IVector efv = new IVector(this.getSizeOfXu());
+    
+    SmoothingDomain smoothingDomain;
+    
+    //Loop over the smoothing domains
+    ListIterator<IntegrationDomain> smoothingDomains = ((MeshfreeModel) this.getModel()).getIntegrationDomains().listIterator();
+    while (smoothingDomains.hasNext()) {
+      
+      smoothingDomain = (SmoothingDomain) smoothingDomains.next();
+      
+      //The support domain of this smoothing domain
+      SupportDomain sd = (SupportDomain) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+      
+      //The vector of residual force of this support domain
+      IVector efvSmoothingDomain = smoothingDomain.getF();
+      //The equations of the nodes of this support domain
+      int[] redEquations = this.getSupportDomainEquations(sd);
+      //Mapping the components to the global vector
+      for (int i = 0; i < sd.getNumberOfDegreesOfFreedom(); i++) {
+        int a = redEquations[i];
+        if (a > 0) {
+          efv.setElement(a - 1, efv.getElement(a - 1) + efvSmoothingDomain.getElement(i));
+        }
+      } //End mapping
+      
+    } //End loop over the smoothing domains
+    
+    return efv;
+  }
+
 
 
 }

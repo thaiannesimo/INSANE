@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A problem drive for a physically non-linear smoothed PIM model.
@@ -100,6 +101,29 @@ public class PhysicallyNonlinearSmoothedPim extends SmoothedPim {
     stiffnessMatrix.scale(smoothingArea);
 
     return stiffnessMatrix;
+  }
+
+  @Override
+  public IVector getF(SmoothingDomain smoothDom) {
+    
+    //The general support domain of the smoothing domain
+    SupportDomain generalSd = (SupportDomain) smoothDom.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+
+    //The smoothed internal variables operator
+    IMatrix smoothedB = (IMatrix) smoothDom.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SMOOTHED_INTVAR_OPERATOR);
+
+    //The smoothing area
+    double smoothingArea = (double) smoothDom.getValues().get(SmoothingDomain.SMOOTHING_AREA);
+    
+    //Initialization of the vector 
+    IVector internalForces = new IVector(generalSd.getNumberOfDegreesOfFreedom());
+    
+    //Filling the vector f with the product between the transpose of the matrix B and the stress vector
+    internalForces.mul(smoothedB, smoothDom.getPointDualInternalVariables());
+    
+    internalForces.scale(smoothingArea);
+    
+    return internalForces;
   }
 
 

@@ -190,9 +190,19 @@ public abstract class ProblemDriver implements Serializable {
    * @param sd the support domain for which the vector will be mounted
    * @param intCell the integration cell which the support domain refers to
    * @return the vector with the F values
-   * @throws Exception 
+   * @throws Exception exception
    */
   public IVector getF(SupportDomain sd, IntegrationCell intCell) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
+   * Mounts the problem equation vector F.
+   * @param smoothingDomain the smoothing domain for which the vector will be mounted
+   * @return the vector with the F values
+   * @throws Exception exception
+   */
+  public IVector getF(SmoothingDomain smoothingDomain) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 

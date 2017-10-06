@@ -26,24 +26,21 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.supportdomain;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
-import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
-import br.ufmg.dees.insane.model.mfreemodel.shape.MfreeShape;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.ListIterator;
 
 /**
  * A class representing a support domain (SD) for a meshfree model. A 
@@ -95,11 +92,6 @@ public class SupportDomain implements Serializable {
    * The constitutive model of this support domain.
    */
   private ConstitutiveModel constitutiveModel;
-
-  /**
-   * The shape function of this support domain.
-   */
-  private MfreeShape shape;
 
   /**
    * Returns the label of this support domain.
@@ -268,7 +260,7 @@ public class SupportDomain implements Serializable {
   /**
    * Returns the vector of internal force of this support domain.
    * @return vector of internal forces
-   * @throws Exception
+   * @throws Exception exception
    */
   public IVector getF() throws Exception {
     IVector f = this.getProblemDriver().getF(this, (IntegrationCell) this.degeneration.getMeshFreeValues().get(Degeneration.INTEGRATION_CELL));
@@ -378,9 +370,6 @@ public class SupportDomain implements Serializable {
     while (nodes.hasNext()) {
       //The current node
       MeshfreeNode node = nodes.next();
-      
-      //The number of degrees of freedom of this node
-      int nDof = node.getNumberOfDegreesOfFreedom();
       
       //The state variables of this node
       ListIterator<Double> stateVariables = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().listIterator();

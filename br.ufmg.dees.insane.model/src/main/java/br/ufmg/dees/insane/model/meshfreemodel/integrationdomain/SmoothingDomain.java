@@ -120,6 +120,16 @@ public class SmoothingDomain extends IntegrationDomain {
     return ((SupportDomain) this.dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getProblemDriver().getTotalC(this);
   }
 
+  /**
+   * Returns the vector of internal force of this smoothing domain.
+   * @return vector of internal forces
+   * @throws Exception exception
+   */
+  public IVector getF() {
+    IVector f = ((SupportDomain) this.dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getProblemDriver().getF(this);
+    return f;
+  }
+  
   @Override
   public void init() {
     super.init();
@@ -152,6 +162,11 @@ public class SmoothingDomain extends IntegrationDomain {
     IVector intVar = smoothedIntVarMatrix.mul(stateVar);
     return intVar;
 
+  }
+  
+  public IVector getPointDualInternalVariables() {
+    // TODO Auto-generated method stub
+    return null;
   }
 
   /**
@@ -186,7 +201,7 @@ public class SmoothingDomain extends IntegrationDomain {
   }
 
   /**
-   * Set the node associated to this smoothing domain
+   * Set the node associated to this smoothing domain.
    * @param node the node to set
    */
   public void setNode(MeshfreeNode node) {
@@ -224,8 +239,6 @@ public class SmoothingDomain extends IntegrationDomain {
   public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
     this.constitutiveModel = constitutiveModel;
   }
-
-
 
 
 
