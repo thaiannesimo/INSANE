@@ -235,17 +235,17 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
       // System.out.println("Displacement is:\n" + sel.getXVector());
 
-      sel.setAMatrix(assembler.getCpu());
+      //sel.setAMatrix(assembler.getCpu());
       sel.setXVector(assembler.getXu());
-      sel.solverB();
-      sel.subFromBVector(assembler.getEu());
-      sel.addToBVector(this.getCppXp());
+      //sel.solverB();
+      //sel.subFromBVector(assembler.getEu());
+      //sel.addToBVector(this.getCppXp());
       // Subtracting possibles dual variables previously set.
-      sel.subFromBVector(assembler.getNu());
+      //sel.subFromBVector(assembler.getNu());
 
-      assembler.setNu(sel.getBVector());
-      assembler.setXp();
-      assembler.update();
+      //assembler.setNu(sel.getBVector());
+      //assembler.setXp();
+      //assembler.update();
 
       // IVector desl = assembler.getX();
       // IVector forc = assembler.getE();
@@ -278,6 +278,13 @@ public class SteadyState extends Solution implements Observer, Serializable {
         System.out.println("Degrees of freedom = " + nGL);
         // System.out.println(" Strain Energy = " + strainEnergy);
         // System.out.println("Degrees of freedom = " + nGL);
+       
+        System.out.println("Deslocamentos:");
+        for (int i=0;i<desl.getSize();i++)
+        {
+          System.out.println("Grau de liberdade " + (i+1) +": "+desl.getElement(i));
+        }
+        
       }
       IVector desl = assembler.getX();
       IVector forc = assembler.getE();

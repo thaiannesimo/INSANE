@@ -560,13 +560,54 @@ public class EnrichedShape extends Shape implements Serializable {
 					String localEnricher = currentNode.getNodeValues("LOCAL_ENRICHER").getStringPointValue(0);
 
 					if (localEnricher.equalsIgnoreCase("0")) {
-						(enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
-						multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
-						xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
-						yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+						
+						// Início Karla Novo
+						
+						if( problemDimension == 3){
+							
+							(enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+							multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+							xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+							yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+							zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+							
+						} else{
+							
+						// Fim Karla Novo
+							
+							(enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+							multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+							xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+							yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+						}
+						
 					} else {
 						// Getting twins from element son (if there are not
 						// twins the twin is the own element)
+						
+						// Início Karla novo
+						
+						if( problemDimension == 3){
+							
+							ArrayList<Element> twinElements = (ArrayList<Element>) elementSon.getElementValues("LOCAL_TWINS");
+							for (int i = 0; i < twinElements.size(); i++) {
+								// Looking for the element that will be the local
+								// enricher
+								if (localEnricher.equals(twinElements.get(i).getElementValues("LOCAL_NAME"))) {
+									Element elementEnricher = twinElements.get(i);
+									(enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+									multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementEnricher);
+									xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+									yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+									zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+									
+								} 
+							} 
+							
+						} else{
+						
+						// Fim Karla novo	
+							
 						ArrayList<Element> twinElements = (ArrayList<Element>) elementSon.getElementValues("LOCAL_TWINS");
 						for (int i = 0; i < twinElements.size(); i++) {
 							// Looking for the element that will be the local
@@ -577,11 +618,12 @@ public class EnrichedShape extends Shape implements Serializable {
 								multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementEnricher);
 								xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 								yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+								}
 							}
 						}
-					}
 
 				}
+			}
 
 				// 4.2 - Adding partial multipliers in total multipliers
 

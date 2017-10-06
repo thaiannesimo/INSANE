@@ -551,6 +551,45 @@ public class GFemElement extends ParametricElement {
    */
   public IVector getPointTraction(double[] a, IVector directionVector) {
 
+// Novo Karla Início
+	  
+	if(directionVector.getSize()==3){
+	
+		 IVector traction = new IVector(3);
+
+		    // dualInternalVariable
+		    IVector dualVariable = new IVector(3);
+		    try {
+		      IVector strain = this.getPointInternalVariables(a);
+		      dualVariable = this.getDegenerations().get(0).mountDualInternalVariableVector(strain);
+		    } catch (Exception e) {
+		      // TODO Auto-generated catch block
+		      e.printStackTrace();
+		    } // only for linear case
+
+		    // mounting stress tensor
+		    IMatrix stressTensor = new IMatrix(3, 3);
+		    stressTensor.setElement(0, 0, dualVariable.getElement(0)); // sigmaxx
+		    stressTensor.setElement(0, 1, dualVariable.getElement(3)); // tauxy
+		    stressTensor.setElement(0, 2, dualVariable.getElement(4)); // tauxz
+		    stressTensor.setElement(1, 0, dualVariable.getElement(3)); // tauxy
+		    stressTensor.setElement(1, 1, dualVariable.getElement(1)); // sigmayy
+		    stressTensor.setElement(1, 2, dualVariable.getElement(5)); // tauyz
+		    stressTensor.setElement(2, 0, dualVariable.getElement(4)); // tauxz
+		    stressTensor.setElement(2, 1, dualVariable.getElement(5)); // tauyz
+		    stressTensor.setElement(2, 2, dualVariable.getElement(2)); // sigmazz
+
+		    // calculing traction vector
+		    traction.mult(directionVector, stressTensor);
+
+		    return traction;
+		
+	}
+	  
+	else{  
+		
+// Fim novo Karla		
+	  
     IVector traction = new IVector(2);
 
     // dualInternalVariable
@@ -572,8 +611,10 @@ public class GFemElement extends ParametricElement {
 
     // calculing traction vector
     traction.mult(directionVector, stressTensor);
-
+	
     return traction;
+    
+	}
   }
 
   /**

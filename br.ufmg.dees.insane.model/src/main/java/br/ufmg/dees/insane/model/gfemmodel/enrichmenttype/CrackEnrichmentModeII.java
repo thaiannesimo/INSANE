@@ -148,8 +148,8 @@ public class CrackEnrichmentModeII extends EnrichmentType {
 		// For 3D problems
 		ArrayList<Double> multipliersZ = new ArrayList<Double>();
 		//double phiZeta = Math.pow(r, (1 / lambda)) * Math.cos(theta / lambda) / (2 * g);
-		//double phiZeta = Math.pow(r, (2 * lambda)) * Math.cos(theta * 2 * lambda) / (2 * g);
-		double phiZeta = Math.pow(r, (lambda)) * Math.sin(theta * 3 * lambda) / (2 * g);
+		double phiZeta = Math.pow(r, (2 * lambda)) * Math.cos(theta * 2 * lambda) / (2 * g);
+		//double phiZeta = Math.pow(r, (lambda)) * Math.sin(theta * 3 * lambda) / (2 * g);
 		if (localElement.getLocalCartesianNodalCoordsMatrix().getNumCol() == 3) {
 			multipliersZ.add(phiZeta);
 			multipliers.add(multipliersZ);
@@ -219,8 +219,8 @@ public class CrackEnrichmentModeII extends EnrichmentType {
 		double dPHIetaDeps = -1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.cos(lambda * theta) + 
 				lambda * Math.cos((lambda - 2) * theta)) - Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) - 
 						lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
-		//double dPHIzetaDeps = 1/(g) * lambda * Math.pow(r, (2 * lambda - 1)) * Math.cos((2 * lambda * theta)) * dr - Math.pow(r, 2 * lambda)/(2*g)*Math.sin((lambda*theta*2))*lambda*2*dtheta;
-		double dPHIzetaDeps = 1/(2*g) * lambda * Math.pow(r, (lambda - 1)) * Math.sin((3 * lambda * theta)) * dr + Math.pow(r,  lambda)/(2*g)*Math.cos((lambda*theta*3))*lambda*3*dtheta;
+		double dPHIzetaDeps = 1/(g) * lambda * Math.pow(r, (2 * lambda - 1)) * Math.cos((2 * lambda * theta)) * dr - Math.pow(r, 2 * lambda)/(2*g)*Math.sin((lambda*theta*2))*lambda*2*dtheta;
+		//double dPHIzetaDeps = 1/(2*g) * lambda * Math.pow(r, (lambda - 1)) * Math.sin((3 * lambda * theta)) * dr + Math.pow(r,  lambda)/(2*g)*Math.cos((lambda*theta*3))*lambda*3*dtheta;
 		
 		dr = (-(a - x0) * sint + (b - y0) * cost) / r; // derivatives with respect to eta
 		dtheta = ((a - x0) * cost + (b - y0) * sint) / Math.pow(r, 2);
@@ -231,8 +231,8 @@ public class CrackEnrichmentModeII extends EnrichmentType {
 		double dPHIetaDeta = -1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.cos(lambda * theta) + 
 				lambda * Math.cos((lambda - 2) * theta)) - Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) - 
 						lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
-		//double dPHIzetaDeta = 1/(g) * lambda * Math.pow(r, (2 * lambda - 1)) * Math.cos((2 * lambda * theta)) * dr - Math.pow(r, 2 * lambda)/(2*g)*Math.sin((lambda*theta*2))*lambda*2*dtheta;
-		double dPHIzetaDeta = 1/(2*g) * lambda * Math.pow(r, (lambda - 1)) * Math.sin((3 * lambda * theta)) * dr + Math.pow(r,  lambda)/(2*g)*Math.cos((lambda*theta*3))*lambda*3*dtheta;
+		double dPHIzetaDeta = 1/(g) * lambda * Math.pow(r, (2 * lambda - 1)) * Math.cos((2 * lambda * theta)) * dr - Math.pow(r, 2 * lambda)/(2*g)*Math.sin((lambda*theta*2))*lambda*2*dtheta;
+		//double dPHIzetaDeta = 1/(2*g) * lambda * Math.pow(r, (lambda - 1)) * Math.sin((3 * lambda * theta)) * dr + Math.pow(r,  lambda)/(2*g)*Math.cos((lambda*theta*3))*lambda*3*dtheta;
 		
 		double phiI = 0;
 		double dPHIdx = 0;
@@ -341,8 +341,8 @@ public class CrackEnrichmentModeII extends EnrichmentType {
 		double dPHIetaDeps = -1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.cos(lambda * theta) + 
 				lambda * Math.cos((lambda - 2) * theta)) - Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) - 
 						lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
-		//double dPHIzetaDeps = 1/(g) * lambda * Math.pow(r, (2 * lambda - 1)) * Math.cos((2 * lambda * theta)) * dr - Math.pow(r, 2 * lambda)/(2*g)*Math.sin((lambda*theta*2))*lambda*2*dtheta;
-		double dPHIzetaDeps = 1/(2*g) * lambda * Math.pow(r, (lambda - 1)) * Math.sin((3 * lambda * theta)) * dr + Math.pow(r,  lambda)/(2*g)*Math.cos((lambda*theta*3))*lambda*3*dtheta;
+		double dPHIzetaDeps = 1/(g) * lambda * Math.pow(r, (2 * lambda - 1)) * Math.cos((2 * lambda * theta)) * dr - Math.pow(r, 2 * lambda)/(2*g)*Math.sin((lambda*theta*2))*lambda*2*dtheta;
+		//double dPHIzetaDeps = 1/(2*g) * lambda * Math.pow(r, (lambda - 1)) * Math.sin((3 * lambda * theta)) * dr + Math.pow(r,  lambda)/(2*g)*Math.cos((lambda*theta*3))*lambda*3*dtheta;
 		
 		dr = (-(a - x0) * sint + (b - y0) * cost) / r; // derivatives with respect to eta
 		dtheta = ((a - x0) * cost + (b - y0) * sint) / Math.pow(r, 2);
@@ -354,8 +354,8 @@ public class CrackEnrichmentModeII extends EnrichmentType {
 		double dPHIetaDeta = -1 / (2 * g) * lambda * Math.pow(r, (lambda - 1)) * dr * ((k + q * (lambda + 1)) * Math.cos(lambda * theta) + 
 				lambda * Math.cos((lambda - 2) * theta)) - Math.pow(r, lambda) / (2 * g) * ((k + q * (lambda + 1)) * (-lambda * Math.sin(lambda * theta)) - 
 						lambda * (lambda - 2) * Math.sin((lambda - 2) * theta)) * dtheta;
-		//double dPHIzetaDeta = 1/(g) * lambda * Math.pow(r, (2 * lambda - 1)) * Math.cos((2 * lambda * theta)) * dr - Math.pow(r, 2 * lambda)/(2*g)*Math.sin((lambda*theta*2))*lambda*2*dtheta;
-		double dPHIzetaDeta = 1/(2*g) * lambda * Math.pow(r, (lambda - 1)) * Math.sin((3 * lambda * theta)) * dr + Math.pow(r,  lambda)/(2*g)*Math.cos((lambda*theta*3))*lambda*3*dtheta;
+		double dPHIzetaDeta = 1/(g) * lambda * Math.pow(r, (2 * lambda - 1)) * Math.cos((2 * lambda * theta)) * dr - Math.pow(r, 2 * lambda)/(2*g)*Math.sin((lambda*theta*2))*lambda*2*dtheta;
+		//double dPHIzetaDeta = 1/(2*g) * lambda * Math.pow(r, (lambda - 1)) * Math.sin((3 * lambda * theta)) * dr + Math.pow(r,  lambda)/(2*g)*Math.cos((lambda*theta*3))*lambda*3*dtheta;
 		
 		double phiI = 0;
 		double dPHIdy = 0;
