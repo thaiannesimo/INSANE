@@ -104,13 +104,14 @@ public class PhysicallyNonlinearSmoothedPim extends SmoothedPim {
   }
 
   @Override
-  public IVector getF(SmoothingDomain smoothDom) {
+  public IVector getF(SmoothingDomain smoothDom) throws Exception {
     
     //The general support domain of the smoothing domain
     SupportDomain generalSd = (SupportDomain) smoothDom.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
 
     //The smoothed internal variables operator
     IMatrix smoothedB = (IMatrix) smoothDom.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SMOOTHED_INTVAR_OPERATOR);
+    IMatrix transposedSmoothedB = smoothedB.transpose3();
 
     //The smoothing area
     double smoothingArea = (double) smoothDom.getValues().get(SmoothingDomain.SMOOTHING_AREA);
@@ -119,7 +120,7 @@ public class PhysicallyNonlinearSmoothedPim extends SmoothedPim {
     IVector internalForces = new IVector(generalSd.getNumberOfDegreesOfFreedom());
     
     //Filling the vector f with the product between the transpose of the matrix B and the stress vector
-    internalForces.mul(smoothedB, smoothDom.getPointDualInternalVariables());
+    internalForces.mul(transposedSmoothedB, smoothDom.getPointDualInternalVariables());
     
     internalForces.scale(smoothingArea);
     

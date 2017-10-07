@@ -164,6 +164,7 @@ import javax.xml.namespace.QName;
 import org.apache.axiom.om.OMAbstractFactory;
 import org.apache.axiom.om.OMElement;
 import org.apache.axiom.om.OMFactory;
+import org.apache.log4j.lf5.viewer.LogFactor5LoadingDialog;
 
 /**
  * A class for the persistence of a discrete model.
@@ -4563,6 +4564,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         //Setting the header of the file
         String header = "";
         header += "step" + this.COMMA_DELIMITER;
+        header += "load-factor" + this.COMMA_DELIMITER;
         header += "node" + this.COMMA_DELIMITER;
         header += "x" + this.COMMA_DELIMITER;
         header += "y" + this.COMMA_DELIMITER;
@@ -4596,12 +4598,15 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       //Auxiliary variables
       Node node;
       String step = "0";
+      String loadFactor = "1";
 
       //Setting the step
       if (this.getSolution() instanceof SteadyState) {
         step = "0";
+        loadFactor = "1";
       } else if (this.getSolution() instanceof StaticEquilibriumPath) {
         step = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel());
+        loadFactor = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLoadFactorTotal());
       }
 
       //Loop over the nodes
@@ -4612,6 +4617,10 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
         //Appending the step
         fileWriter.append(step);
+        fileWriter.append(this.COMMA_DELIMITER);
+        
+        //Appending the load factor
+        fileWriter.append(loadFactor);
         fileWriter.append(this.COMMA_DELIMITER);
 
         //The node name

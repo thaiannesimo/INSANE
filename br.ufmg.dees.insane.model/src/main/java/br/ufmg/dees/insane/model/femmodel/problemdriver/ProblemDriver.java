@@ -202,7 +202,7 @@ public abstract class ProblemDriver implements Serializable {
    * @return the vector with the F values
    * @throws Exception exception
    */
-  public IVector getF(SmoothingDomain smoothingDomain) {
+  public IVector getF(SmoothingDomain smoothingDomain) throws Exception {
     throw new UnsupportedOperationException("Operation not supported");
   }
 

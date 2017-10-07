@@ -125,7 +125,7 @@ public class SmoothingDomain extends IntegrationDomain {
    * @return vector of internal forces
    * @throws Exception exception
    */
-  public IVector getF() {
+  public IVector getF() throws Exception {
     IVector f = ((SupportDomain) this.dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getProblemDriver().getF(this);
     return f;
   }
@@ -164,9 +164,14 @@ public class SmoothingDomain extends IntegrationDomain {
 
   }
   
-  public IVector getPointDualInternalVariables() {
-    // TODO Auto-generated method stub
-    return null;
+  /**
+   * Returns a vector containing the dual internal variables evaluated at the 
+   * degeneration associated to this smoothing domain.
+   * @return a vector of dual internal variables
+   * @throws Exception exception
+   */
+  public IVector getPointDualInternalVariables() throws Exception {
+    return this.dg.mountDualInternalVariableVector(this.getPointInternalVariables());
   }
 
   /**
