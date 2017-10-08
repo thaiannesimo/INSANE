@@ -164,14 +164,14 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   @Override
   public void execute() throws Exception {
     
-//    double theta = 3.14159265358;
-//    StressIntensityFactors interacIntegral;
-//    StressMethod stressMeth;
-//    double KI = 0;
-//    double KII = 0;
-//    double integralRadiusMultiplier = 1.5;
-//    int[] fracModes = {1, 2};
-//    this.crackTipPoint = new IPoint3d(8.0, 0.0, 0.0);
+    double theta = 3.14159265358;
+    StressIntensityFactors interacIntegral;
+    StressMethod stressMeth;
+    double KI = 0;
+    double KII = 0;
+    double integralRadiusMultiplier = 2.0;
+    int[] fracModes = {1, 2};
+    this.crackTipPoint = new IPoint3d(4.5, 5.0, 0.0);
     
     // solving global problem
     if (globalAssembler.getSizeOfXu() != 0) {
@@ -394,24 +394,24 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           double strainEnergy = (desl.dot(forc)) / 2;
           System.out.println("Strain Energy, 2nd step = " + strainEnergy);
           
-//          interacIntegral = new StressIntensityFactors(crackTipPoint, theta, 2 * integralRadiusMultiplier, fracModes, localAssembler.getModel());
-//          KI = interacIntegral.getInteractionIntegral().get(0);
-//          KII = interacIntegral.getInteractionIntegral().get(1);
-//          System.out.println("mode-I SIF is " + KI);
-//          System.out.println("mode-II SIF is " + KII);
-//          
-//          ArrayList<Element> elem = new ArrayList<Element>();
-////          elem.add(this.getLocalAssembler().getModel().getElement("E121"));
-////          elem.add(this.getLocalAssembler().getModel().getElement("E193"));
-////          elem.add(this.getLocalAssembler().getModel().getElement("E315"));
-////          elem.add(this.getLocalAssembler().getModel().getElement("E335"));
+          interacIntegral = new StressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, localAssembler.getModel());
+          KI = interacIntegral.getInteractionIntegralPlate().get(0);
+          KII = interacIntegral.getInteractionIntegralPlate().get(1);
+          System.out.println("mode-I SIF is " + KI);
+          System.out.println("mode-II SIF is " + KII);
+          
+          ArrayList<Element> elem = new ArrayList<Element>();
+//          elem.add(this.getLocalAssembler().getModel().getElement("E121"));
+//          elem.add(this.getLocalAssembler().getModel().getElement("E193"));
+//          elem.add(this.getLocalAssembler().getModel().getElement("E315"));
+//          elem.add(this.getLocalAssembler().getModel().getElement("E335"));
 //          elem.add(this.getLocalAssembler().getModel().getElement("E1"));
-//          elem.add(this.getLocalAssembler().getModel().getElement("E3"));
-//          stressMeth = new StressMethod(crackTipPoint, theta, elem, localAssembler.getModel(), 0.65, 0.5);
-//          double KI_SM = stressMeth.getKI();
-//          double KII_SM = stressMeth.getKII();
-//          System.out.println("\nmode-I SIF is, stress method: " + KI_SM);
-//          System.out.println("mode-II SIF is, stress method: " + KII_SM);
+          elem.add(this.getLocalAssembler().getModel().getElement("E143"));
+          stressMeth = new StressMethod(crackTipPoint, theta, elem, localAssembler.getModel(), 0.25, 0.75);
+          double KI_SM = stressMeth.getKiPlate();
+          double KII_SM = stressMeth.getKiiPlate();
+          System.out.println("\nmode-I SIF is, stress method: " + KI_SM);
+          System.out.println("mode-II SIF is, stress method: " + KII_SM);
 
         } else {
           Iterator<LoadCombination> it = this.localAssembler.getModel().getLoadCombinationsList().iterator();

@@ -53,6 +53,7 @@ public class StressMethod {
   ArrayList<Element> listOfCrackedElements;
   ArrayList<Element> listOfCrackTipElements;
   Element crackTipElement;
+  //percentage of the element area
   double radius;
   double deltaTheta;
   
@@ -68,7 +69,7 @@ public class StressMethod {
     this.thetaCrack = theta;
     this.model = model;
     this.listOfCrackTipElements = listOfCrackTipElements;
-    this.radius = this.getMyArea(listOfCrackTipElements.get(0)) * radiusMult;
+    this.radius = Math.sqrt(2* this.getMyArea(listOfCrackTipElements.get(0))) * radiusMult;
     this.deltaTheta = deltaTheta;
   }
   
