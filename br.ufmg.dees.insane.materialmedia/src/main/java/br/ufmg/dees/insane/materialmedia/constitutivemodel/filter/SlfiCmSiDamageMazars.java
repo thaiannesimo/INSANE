@@ -147,6 +147,11 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
     double eqvs = this.getEquivalentStrain(strainEigenvalues);
     cv.put(SlfiCmSiDamageMazars.EQUIVALENT_STRAIN, eqvs);
 
+    // Persist the hardening softening potential
+    Tensor aux = this.getHardeningSofteningPotential(am, mat, cv);
+    double hspot = aux.getValue();
+    cv.put(SlfiCmLemaitreChaboche.HARDENING_SOFTENING_POTENTIAL, hspot);
+    
     // Computing the historical variable.
     double preMaxStrain = (Double) previous.get(SlfiCmSiDamageMazars.KAPPA);
     if (preMaxStrain <= eqvs) {
@@ -205,9 +210,10 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
     cv.put(SlfiCmSiDamageMazars.SDAMAGE, curSDamage);
     cv.put(SlfiCmSiDamageMazars.TDAMAGE, curTDamage);
 
-    double[] consVar = new double[2];
+    double[] consVar = new double[3];
     consVar[0] = curEqvStrain;
     consVar[1] = curSDamage;
+    consVar[2] = (Double) cv.get(SlfiCmLemaitreChaboche.HARDENING_SOFTENING_POTENTIAL);
     IVector aux = new IVector(consVar);
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
   }
@@ -227,9 +233,10 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
    * @return Returns the constitutive variables labels.
    */
   public String[] getConstitutiveVariablesLabels() {
-    String[] labels = new String[2];
+    String[] labels = new String[3];
     labels[0] = "EquivalentStrain";
     labels[1] = "Damage";
+    labels[2] = SlfiCmLemaitreChaboche.HARDENING_SOFTENING_POTENTIAL;
     return labels;
   }
 
