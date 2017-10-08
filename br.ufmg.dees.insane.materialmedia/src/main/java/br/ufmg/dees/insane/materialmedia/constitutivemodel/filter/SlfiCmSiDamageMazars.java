@@ -56,6 +56,8 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
   public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
 
   public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
+  
+  public static final String HARDENING_SOFTENING_POTENTIAL = "HARDENING_SOFTENING_POTENTIAL";
 
   /** Constructs this Constitutive Model. */
   public SlfiCmSiDamageMazars() {
@@ -234,9 +236,9 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
    */
   public String[] getConstitutiveVariablesLabels() {
     String[] labels = new String[3];
-    labels[0] = "EquivalentStrain";
-    labels[1] = "Damage";
-    labels[2] = SlfiCmLemaitreChaboche.HARDENING_SOFTENING_POTENTIAL;
+    labels[0] = SlfiCmSiDamageMazars.EQUIVALENT_STRAIN;
+    labels[1] = SlfiCmSiDamageMazars.SDAMAGE;
+    labels[2] = SlfiCmSiDamageMazars.HARDENING_SOFTENING_POTENTIAL;
     return labels;
   }
 
