@@ -63,6 +63,10 @@ public class SmoothedPim extends MeshfreeSolidMech {
     //The smoothing area
     double smoothingArea = (double) smoothDom.getValues().get(SmoothingDomain.SMOOTHING_AREA);
     
+    //The integration factor
+    double intFactor = generalSd.getAnalysisModel().getMeshfreeIntegrationFactor(null, 
+        null, generalSd.getDegeneration().getGeometricProperties());
+    
     //Mount the stiffnesss matrix
     
     //The constitutive matrix
@@ -72,7 +76,7 @@ public class SmoothedPim extends MeshfreeSolidMech {
     IMatrix k1 = new IMatrix(generalSd.getNumberOfDegreesOfFreedom(), matrixC.getNumCol());
     k1.mulTransposeLeft(smoothedB, matrixC);
     stiffnessMatrix.mul(k1, smoothedB);
-    stiffnessMatrix.scale(smoothingArea);
+    stiffnessMatrix.scale(smoothingArea * intFactor);
     
     return stiffnessMatrix;
   }

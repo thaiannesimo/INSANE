@@ -183,8 +183,9 @@ public class NsPimMeshfreeModel extends MeshfreeModel {
            * The integration factor, depending on the geometrical properties of the degeneration 
            * and on the analysis model (e.g., the thickness of a plane model).
            */
-          double intFactor = cellSd.getAnalysisModel().getMeshfreeIntegrationFactor(shape, coords, cellSd.getDegeneration().getGeometricProperties());
-
+//          double intFactor = cellSd.getAnalysisModel().getMeshfreeIntegrationFactor(shape, coords, cellSd.getDegeneration().getGeometricProperties());
+          double intFactor = 1.0;
+          
           //The integration weight of the degeneration associated to the support domain
           double weight = cellSd.getDegeneration().getRepresentation().getWeight();
 

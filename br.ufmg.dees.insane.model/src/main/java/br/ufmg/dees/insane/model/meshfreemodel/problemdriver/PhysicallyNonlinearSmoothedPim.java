@@ -64,6 +64,11 @@ public class PhysicallyNonlinearSmoothedPim extends SmoothedPim {
     //The smoothing area
     double smoothingArea = (double) smoothDom.getValues().get(SmoothingDomain.SMOOTHING_AREA);
 
+    //The integration factor
+    IMatrix shape = (IMatrix) smoothDom.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
+    double intFactor = generalSd.getAnalysisModel().getMeshfreeIntegrationFactor(shape, 
+        null, generalSd.getDegeneration().getGeometricProperties());
+    
     //Mount the stiffnesss matrix
 
     //The constitutive matrix
@@ -73,7 +78,7 @@ public class PhysicallyNonlinearSmoothedPim extends SmoothedPim {
     IMatrix k1 = new IMatrix(generalSd.getNumberOfDegreesOfFreedom(), matrixC.getNumCol());
     k1.mulTransposeLeft(smoothedB, matrixC);
     stiffnessMatrix.mul(k1, smoothedB);
-    stiffnessMatrix.scale(smoothingArea);
+    stiffnessMatrix.scale(smoothingArea * intFactor);
 
     return stiffnessMatrix;
   }
@@ -89,6 +94,10 @@ public class PhysicallyNonlinearSmoothedPim extends SmoothedPim {
     //The smoothing area
     double smoothingArea = (double) smoothDom.getValues().get(SmoothingDomain.SMOOTHING_AREA);
 
+    //The integration factor
+    double intFactor = generalSd.getAnalysisModel().getMeshfreeIntegrationFactor(null, 
+        null, generalSd.getDegeneration().getGeometricProperties());
+    
     //Mount the stiffnesss matrix
 
     //The constitutive matrix
@@ -98,7 +107,7 @@ public class PhysicallyNonlinearSmoothedPim extends SmoothedPim {
     IMatrix k1 = new IMatrix(generalSd.getNumberOfDegreesOfFreedom(), matrixC.getNumCol());
     k1.mulTransposeLeft(smoothedB, matrixC);
     stiffnessMatrix.mul(k1, smoothedB);
-    stiffnessMatrix.scale(smoothingArea);
+    stiffnessMatrix.scale(smoothingArea * intFactor);
 
     return stiffnessMatrix;
   }
@@ -116,13 +125,17 @@ public class PhysicallyNonlinearSmoothedPim extends SmoothedPim {
     //The smoothing area
     double smoothingArea = (double) smoothDom.getValues().get(SmoothingDomain.SMOOTHING_AREA);
     
+    //The integration factor
+    double intFactor = generalSd.getAnalysisModel().getMeshfreeIntegrationFactor(null, 
+        null, generalSd.getDegeneration().getGeometricProperties());
+    
     //Initialization of the vector 
     IVector internalForces = new IVector(generalSd.getNumberOfDegreesOfFreedom());
     
     //Filling the vector f with the product between the transpose of the matrix B and the stress vector
     internalForces.mul(transposedSmoothedB, smoothDom.getPointDualInternalVariables());
     
-    internalForces.scale(smoothingArea);
+    internalForces.scale(smoothingArea * intFactor);
     
     return internalForces;
   }

@@ -248,12 +248,15 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       String ns = root.getNamespace().getNamespaceURI();
 
       //Fill the solution 
+      System.out.println("Loading the solution");
       this.fillSolutionFromFile(root, ns);
 
       //Fill the geometric model. Later the geometric model must be associated to a discrete model
+      System.out.println("Loading the geometric model");
       this.fillGeometricModelFromFile(root, ns);
 
       //Fill the discrete model
+      System.out.println("Loading the discrete model");
       this.fillDiscreteModelFromFile(root, ns);
 
       long endTimeTot = System.currentTimeMillis();

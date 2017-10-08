@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.analysismodel.meshfree;
 
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
+import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -80,7 +81,7 @@ public class PlaneStressMeshfree extends PlaneStress {
 
     //Initialization of the internal variables operator
     IMatrix b = new IMatrix(3, (2 * columns));
-    
+
     //Outward normal
     double nx = outwardNormal[0];
     double ny = outwardNormal[1];
@@ -93,6 +94,14 @@ public class PlaneStressMeshfree extends PlaneStress {
     }
     return b;
   }
+
+  @Override
+  public double getMeshfreeIntegrationFactor(IMatrix shape, IMatrix cartesianNodalCoordsMatrix,
+      GeometricProperties gps) {
+    return (gps.getThickness());
+  }
+
+
 
 
 
