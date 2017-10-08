@@ -262,6 +262,8 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
 
     cv.put(SlfiCmSiDamageMazars.LOADING_FUNCTION, new Double(0.0));
     cv.put(SlfiCmSiDamageMazars.KAPPA, k0);
+    
+    cv.put(SlfiCmLemaitreChaboche.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
