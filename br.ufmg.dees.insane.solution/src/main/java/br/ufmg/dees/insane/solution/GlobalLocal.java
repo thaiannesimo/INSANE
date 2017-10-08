@@ -86,6 +86,7 @@ import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
+import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -394,9 +395,10 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           //
 
           //Call method to create a mfreeBoudaryElement for each boundary that has a boundary info different from 0
-          if (localAssembler instanceof MfreeAssembler){
-              this.createMfreeBoundaryElementFromBoundaryInfo();
-          }
+         if (localAssembler instanceof MfreeAssembler){
+//              this.createMfreeBoundaryElementFromBoundaryInfo();
+                this.loadGlobalResultsIntoLocalModel();
+         }
 
           
           sel.setBVector(new IVector(localAssembler.getSizeOfXu()));
@@ -643,6 +645,26 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     }
   }
 
+  private void loadGlobalResultsIntoLocalModel(){
+    
+    ArrayList<Element> bcElements = ((HpCloudModel) localAssembler.getModel()).getMfreeBoundaryElementsList("ESSENTIAL_BOUNDARIES");  
+    Iterator<Element> bcElementsIterator = bcElements.listIterator();
+    
+    while(bcElementsIterator.hasNext()){
+      Element bcElem = bcElementsIterator.next();
+        globalAssembler.getModel().getElement(bcElem.getLabel());
+        
+        for(int i=0;i<bcElem.getIncidence().size();i++){
+          Node n = globalAssembler.getModel().getNode(bcElem.getIncidence().get(i).getX(), bcElem.getIncidence().get(i).getY());
+          DoublePointValues displacement = (DoublePointValues) n.getNodeValues(Node.STATE_VARIABLE);
+          bcElem.getIncidence().get(i).addNodeValues(Node.PRE_STATE_VARIABLE,displacement);
+        }
+      
+   }
+    
+
+  }
+  
   private void createMfreeBoundaryElementFromBoundaryInfo(){
     
     
@@ -699,7 +721,15 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
          }
         }
         
+        ArrayList<MfreeNode> mfNodes = ((MfreeModel) localAssembler.getModel()).getMfreeNodesList();
+        
+        Iterator<MfreeNode> kr =  ((MfreeModel) localAssembler.getModel()).getMfreeBoundaryNodesList("ESSENTIAL_BOUNDARIES").iterator();
+        while (kr.hasNext()) {
+          MfreeNode boundaryNode = (kr.next());
+          boundaryNode.setSupportDomain(boundaryNode.findNodeSupportDomain(mfNodes, ((MfreeModel) localAssembler.getModel()).getListOfSegments()));
+        }
     
+        
     }
     
 //    // Read each "<LineRestraint ...>"
