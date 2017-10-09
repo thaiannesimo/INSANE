@@ -26,16 +26,16 @@
 
 package br.ufmg.dees.insane.model.mesostructuremodel;
 
-import java.util.ArrayList;
-import java.util.LinkedList;
-
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
-import br.ufmg.dees.insane.model.mesostructuremodel.setupper.Setupable;
+import br.ufmg.dees.insane.model.mesostructuremodel.setuper.Setupable;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import java.util.ArrayList;
+import java.util.LinkedList;
 
 /**
  * Model which encapsulates the information of some particle distribution 
@@ -51,7 +51,7 @@ public class MesostructureModel extends Model {
   private Model numericalModel;
   
   /** The class responsible to setup numericalModel with the particle information. */
-  private Setupable setupper;
+  private Setupable setuper;
   
   /** The data manager. */
   private ParticleDataManager dataManager;
@@ -69,7 +69,7 @@ public class MesostructureModel extends Model {
   }
   
   /**
-   * Triggers the class who manages the particle information.
+   * Triggers the class which manages the particle information.
    */
   public void initDataManager() {
     this.dataManager.setHalfEdgeDataStructure(this.getMyHalfEdgeDataStructure());
@@ -82,12 +82,12 @@ public class MesostructureModel extends Model {
    */
   public void setupNumericalModel() {
     this.mirror(); 
-    this.setupper.setup(numericalModel, (ParticleDataManager) dataManager);    
+    this.setuper.setUp(numericalModel, (ParticleDataManager) dataManager);    
   }
   
   
   // TODO mudar o modo de preenchimento da HEDS. avaliar se deixa aqui ou se manda
-  // pro setupper, pois o prenchimento do HEDS do BEM seria diferente. Acho que esse
+  // pro setuper, pois o prenchimento do HEDS do BEM seria diferente. Acho que esse
   // metodo funciona pra FEM, GFEM e MFREE.
   /**
    * Fill the Half Edge Data Structure of the model. The HEDS will be used to 
@@ -125,6 +125,7 @@ public class MesostructureModel extends Model {
     return heds;
   }
   
+  // problema no Observer da interface gráfica.
   /**
    * This method mirrors the MesostructureModel data - read in the input process 
    * (in Persistence) - to the numericalModel attribute, which will be used to solve
@@ -132,7 +133,7 @@ public class MesostructureModel extends Model {
    * models. Further data, specific to certain models, were added directly to numericalModel
    * in Persistence.
    */
-  public void mirror() {
+  private void mirror() {
     this.numericalModel.getAnalysisModelsList().addAll(this.getAnalysisModelsList());
     this.numericalModel.getConstitutiveModelsList().addAll(this.getConstitutiveModelsList());
     this.numericalModel.setConstraintImpositionMethod(this.getConstraintImpositionMethod());
@@ -191,21 +192,21 @@ public class MesostructureModel extends Model {
   }
 
   /**
-   * Returns the setupper of this model.
+   * Returns the setuper of this model.
    * 
-   * @return The settuper of this model.
+   * @return The setuper of this model.
    */
   public Setupable getSetupper() {
-    return setupper;
+    return setuper;
   }
   
   /**
-   * Sets the setupper of this model.
+   * Sets the setuper of this model.
    * 
-   * @param setup A settuper to this model.
+   * @param setup A setuper to this model.
    */
   public void setSetupper(Setupable setup) {
-    this.setupper = setup;
+    this.setuper = setup;
   }
 
   @Override

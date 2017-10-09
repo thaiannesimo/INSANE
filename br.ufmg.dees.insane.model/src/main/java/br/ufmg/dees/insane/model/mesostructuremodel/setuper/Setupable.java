@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.model.mesostructuremodel.setupper;
+package br.ufmg.dees.insane.model.mesostructuremodel.setuper;
 
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
@@ -49,6 +49,6 @@ public interface Setupable {
    * model (FemModel, GfemModel, MfreeModel etc.) and the MesostructureModel, 
    * represented by a distribution of particles made by the dataManager.
    */
-  public abstract void setup(Model numericalModel, ParticleDataManager dataManager);
+  public abstract void setUp(Model numericalModel, ParticleDataManager dataManager);
 
 }

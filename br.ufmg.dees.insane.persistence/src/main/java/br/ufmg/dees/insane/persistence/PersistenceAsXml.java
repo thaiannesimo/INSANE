@@ -269,7 +269,7 @@ import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametric;
 import br.ufmg.dees.insane.model.mesostructuremodel.MesostructureModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.particles.Sieves;
-import br.ufmg.dees.insane.model.mesostructuremodel.setupper.FemSetupper;
+import br.ufmg.dees.insane.model.mesostructuremodel.setuper.FemSetuper;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.model.mfreemodel.influencedomain.Brick;
 import br.ufmg.dees.insane.model.mfreemodel.influencedomain.Circle;
@@ -1785,7 +1785,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         text = xmlElement.getText().trim();
         if (text.equals(FemModel.class.getSimpleName())) {
           ((MesostructureModel) this.getModel()).setNumericalModel(new FemModel());
-          ((MesostructureModel) this.getModel()).setSetupper(new FemSetupper());
+          ((MesostructureModel) this.getModel()).setSetupper(new FemSetuper());
         }
         if (text.equals(GFemModel.class.getSimpleName())) {
           ((MesostructureModel) this.getModel()).setNumericalModel(new GFemModel());

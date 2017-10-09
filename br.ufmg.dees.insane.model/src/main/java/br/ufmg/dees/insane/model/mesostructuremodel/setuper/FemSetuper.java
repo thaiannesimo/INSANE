@@ -24,9 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.model.mesostructuremodel.setupper;
-
-import java.util.ArrayList;
+package br.ufmg.dees.insane.model.mesostructuremodel.setuper;
 
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -40,9 +38,11 @@ import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IPolygon;
 
+import java.util.ArrayList;
+
 /**
  * The FEM is used to treat the random particle distribution.
- * Three cases are possible:
+ * Four cases are possible:
  * 
  * <p>(1) CONFORM MESH: After a specific routine had generated the particles,
  * another routine re-meshes the inputed model and establish a conform triangular
@@ -57,23 +57,47 @@ import br.ufmg.dees.insane.util.geometry.IPolygon;
  * <p>(3) NON-CONFORM MESH 2 (PIXEL/VOXEL APPROACH): On the initial inputed 
  * mesh, the particles geometries are superimposed and to each element cut by
  * the particle boundary and inside of it, a routine assigns the properties of
- * the particle. // TODO PRIMEIRO
+ * the particle.
+ * 
+ * <p>(4) LATTICE FEM MODEL: //TODO
  * 
  * @author Humberto Monteiro
  * 
  */
-public class FemSetupper implements Setupable {
+public class FemSetuper implements Setupable {
   
   /** The default constructor. */
-  public FemSetupper() {
+  public FemSetuper() {
     
   }
 
   @Override
-  public void setup(Model numericalModel, ParticleDataManager dataManager) {
+  public void setUp(Model numericalModel, ParticleDataManager dataManager) {
     
-    // (3) NON-CONFORM MESH 2 (PIXEL/VOXEL APPROACH)    
+    // (3) NON-CONFORM MESH 2 (PIXEL/VOXEL APPROACH):  
 
+    setUpNonConformMeshPixelApproach(numericalModel, dataManager);
+  
+  } 
+
+  /**
+   * NON-CONFORM MESH 2 (PIXEL/VOXEL APPROACH): On the initial inputed 
+   * mesh, the particles geometries are superimposed and to each element cut by
+   * the particle boundary and inside of it, this routine assigns the properties of
+   * the particle.
+   * 
+   * <p>Checks whether the element barycentre is inside a particle or not;
+   * if it is, the method replaces the inputed degeneration by the one 
+   * related to the particle. 
+   * 
+   * @param numericalModel The numerical model used to solve the problem.
+   * @param dataManager The particle data manager with the particles info.
+   * 
+   * @author Humberto Monteiro
+   */
+  private void setUpNonConformMeshPixelApproach(Model numericalModel, 
+      ParticleDataManager dataManager) {
+    
     for (Element element : numericalModel.getElementsList()) {    
       ArrayList<ElementNode> elementNodes = element.getIncidence();
       ArrayList<IPoint3d> elementVertices = new ArrayList<IPoint3d>();
@@ -101,6 +125,7 @@ public class FemSetupper implements Setupable {
         }
         
         if (isInsideParticle) {
+          
           // Removing the inputed element degeneration
           element.getDegenerations().remove(0);     
           
@@ -121,7 +146,8 @@ public class FemSetupper implements Setupable {
            
     } //  end for each element
   
-  } // end setup()
+  } // end setUpNonConformMeshPixelApproach()
+  
   
 
 }
