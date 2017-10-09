@@ -14449,6 +14449,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 
                 counter += intVarLoc.getNumCol();
               }
+           
+            
 
 
             } else if (this.getSolution() instanceof GlobalLocal) {
@@ -14525,9 +14527,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 IVector intVarLoc = ((GFemElement) elm).getPointInternalVariables(a, locElement);
                 IVector intDualVarLoc = ((GFemElement) elm).getPointDualInternalVariables(a, locElement);
 
+
+                
                 int nCols = elm.getIncidence().size();
-                intVar = new IMatrix(intVarLoc.getSize(), nCols);
-                intDualVar = new IMatrix(intDualVarLoc.getSize(), nCols);
+                if (nodeCounter == 0) {
+                  intVar = new IMatrix(intVarLoc.getSize(), nCols);
+                  intDualVar = new IMatrix(intDualVarLoc.getSize(), nCols);
+                }
+                
+                
+
                 for (int i = 0; i < intVarLoc.getSize(); i++) {
                   intVar.setElement(i, nodeCounter, intVarLoc.getElement(i));
                 }

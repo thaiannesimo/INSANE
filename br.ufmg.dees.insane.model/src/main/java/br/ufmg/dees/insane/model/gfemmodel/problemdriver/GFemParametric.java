@@ -297,7 +297,7 @@ public class GFemParametric extends SolidMech {
 		while (le.hasNext()) {
 
 			e = le.next();
-			if(e instanceof GFemElement){
+	//		if(e instanceof GFemElement){
 			// add Point Equivalent Node Values
 			if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {
 				ArrayList<PointLoad> dualVariables = (ArrayList<PointLoad>) e.getElementValues().get(Element.POINT_DUAL_VARIABLE);
@@ -347,12 +347,12 @@ public class GFemParametric extends SolidMech {
 				}
 			}
 
-	   }else{
+	//   }else{
 	     //Débora 19/06/2017
 	     //tenho que reogarnizar um jeito correto de obter as forças nodais nos elementos locais quando for hp-cloud. 
 	     //no hp-cloud model no step 2, ele busca as infos no boundary mfree elements. como ter acesso aos boudaryfreeelements neste momento? 
-      e.getE();
-     }
+   //   e.getE();
+   //  }
 		}
 		return e1;
 	}

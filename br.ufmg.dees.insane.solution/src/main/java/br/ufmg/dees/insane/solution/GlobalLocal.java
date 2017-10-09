@@ -933,13 +933,11 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   }
 
   /**
-<<<<<<< HEAD
    * @param GlobalSolverType
    *          GlobalSolverType
-=======
+
    * Sets GlobalSolvertupe.
    * @param globalSolverType GlobalSolverType
->>>>>>> refs/remotes/origin/master
    */
   public void setGlobalSolverType(int globalSolverType) {
     this.GlobalSolverType = globalSolverType;
