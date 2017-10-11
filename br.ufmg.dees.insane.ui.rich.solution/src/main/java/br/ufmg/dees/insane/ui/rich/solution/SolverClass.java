@@ -56,7 +56,7 @@ import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.GlobalLocal;
-import br.ufmg.dees.insane.solution.GlobalLocalNonLinear;
+import br.ufmg.dees.insane.solution.GlobalLocalNonLinearCohesive;
 import br.ufmg.dees.insane.solution.GlobalLocalNonLinearGlobal;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
@@ -243,14 +243,14 @@ public class SolverClass implements Runnable {
         ((GlobalLocal) p.getSolution()).setLocalAssemblerList(al);
       
       //For GlobalLocalNonLinear analysis
-      } else if (p.getSolution() instanceof GlobalLocalNonLinear) {
+      } else if (p.getSolution() instanceof GlobalLocalNonLinearCohesive) {
 
         // directory where is located the global Model
-        String globalPath = ((GlobalLocalNonLinear) p.getSolution()).getGlobalPath();
+        String globalPath = ((GlobalLocalNonLinearCohesive) p.getSolution()).getGlobalPath();
         String s = globalPath.replace(".xml", "");
 
-        for (int i = 0; i < ((GlobalLocalNonLinear) p.getSolution()).getLocalPath().size(); i++) {
-          String currentLocalPath = s + ((GlobalLocalNonLinear) p.getSolution()).getLocalPath().get(i) + ".xml";
+        for (int i = 0; i < ((GlobalLocalNonLinearCohesive) p.getSolution()).getLocalPath().size(); i++) {
+          String currentLocalPath = s + ((GlobalLocalNonLinearCohesive) p.getSolution()).getLocalPath().get(i) + ".xml";
 
           File file = new File(currentLocalPath);
 
@@ -279,7 +279,7 @@ public class SolverClass implements Runnable {
           pl.getModel().addObserver(pl);
 
           // adding local name
-          pl.getModel().setLabel(((GlobalLocalNonLinear) p.getSolution()).getLocalPath().get(i));
+          pl.getModel().setLabel(((GlobalLocalNonLinearCohesive) p.getSolution()).getLocalPath().get(i));
 
           al.add(currentLocalAssembler);
 
@@ -288,7 +288,7 @@ public class SolverClass implements Runnable {
 
           while (itl.hasNext()) {
             LoadCombination loadCombination = itl.next();
-            ((GlobalLocalNonLinear) p.getSolution()).addLoadCombinationList(loadCombination);
+            ((GlobalLocalNonLinearCohesive) p.getSolution()).addLoadCombinationList(loadCombination);
             Iterator<ValueCombination> ite;
             ValueCombination restraintCombination;
 
@@ -300,11 +300,11 @@ public class SolverClass implements Runnable {
             } else {
               restraintCombination = null;
             }
-            ((GlobalLocalNonLinear) p.getSolution()).addRestraintCombinationList(restraintCombination);
+            ((GlobalLocalNonLinearCohesive) p.getSolution()).addRestraintCombinationList(restraintCombination);
           }
           // finish adding load and restraint
         }
-        ((GlobalLocalNonLinear) p.getSolution()).setLocalAssemblerList(al);
+        ((GlobalLocalNonLinearCohesive) p.getSolution()).setLocalAssemblerList(al);
         
       //For GlobalLocalNonLinearGlobal analysis
       } else if (p.getSolution() instanceof GlobalLocalNonLinearGlobal) {

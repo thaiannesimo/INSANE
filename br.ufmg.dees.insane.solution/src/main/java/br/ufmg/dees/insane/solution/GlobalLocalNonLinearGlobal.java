@@ -156,12 +156,12 @@ public class GlobalLocalNonLinearGlobal extends StaticEquilibriumPath implements
    * @param map map
    */
   public void setGlobalLocalNonLinear(HashMap<String, Object> map) {
-    this.step = (Step) map.get(GlobalLocalNonLinear.STEP);
-    this.setNumMaxSteps((Integer) map.get(GlobalLocalNonLinear.NUM_MAX_STEPS));
-    this.setNumMaxIterations((Integer) map.get(GlobalLocalNonLinear.NUM_MAX_ITERATIONS));
-    this.setTolerance((Double) map.get(GlobalLocalNonLinear.TOLERANCE));
-    this.step.setConvType((Byte) map.get(GlobalLocalNonLinear.CONVERGENCE_TYPE));
-    this.setIterativeStrategy((IterativeStrategy[]) map.get(GlobalLocalNonLinear.ITERATIVE_STRATEGY));
+    this.step = (Step) map.get(GlobalLocalNonLinearCohesive.STEP);
+    this.setNumMaxSteps((Integer) map.get(GlobalLocalNonLinearCohesive.NUM_MAX_STEPS));
+    this.setNumMaxIterations((Integer) map.get(GlobalLocalNonLinearCohesive.NUM_MAX_ITERATIONS));
+    this.setTolerance((Double) map.get(GlobalLocalNonLinearCohesive.TOLERANCE));
+    this.step.setConvType((Byte) map.get(GlobalLocalNonLinearCohesive.CONVERGENCE_TYPE));
+    this.setIterativeStrategy((IterativeStrategy[]) map.get(GlobalLocalNonLinearCohesive.ITERATIVE_STRATEGY));
 
   }
 
@@ -170,10 +170,10 @@ public class GlobalLocalNonLinearGlobal extends StaticEquilibriumPath implements
    */
   public String[] getKeys() {
     String[] keys = new String[8];
-    keys[0] = GlobalLocalNonLinear.NUM_MAX_STEPS;
-    keys[1] = GlobalLocalNonLinear.NUM_MAX_ITERATIONS;
-    keys[2] = GlobalLocalNonLinear.TOLERANCE;
-    keys[3] = GlobalLocalNonLinear.CONVERGENCE_TYPE;
+    keys[0] = GlobalLocalNonLinearCohesive.NUM_MAX_STEPS;
+    keys[1] = GlobalLocalNonLinearCohesive.NUM_MAX_ITERATIONS;
+    keys[2] = GlobalLocalNonLinearCohesive.TOLERANCE;
+    keys[3] = GlobalLocalNonLinearCohesive.CONVERGENCE_TYPE;
 
     return keys;
   }

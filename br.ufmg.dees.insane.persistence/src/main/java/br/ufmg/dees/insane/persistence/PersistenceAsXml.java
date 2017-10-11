@@ -307,7 +307,7 @@ import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.GlobalLocal;
-import br.ufmg.dees.insane.solution.GlobalLocalNonLinear;
+import br.ufmg.dees.insane.solution.GlobalLocalNonLinearCohesive;
 import br.ufmg.dees.insane.solution.GlobalLocalNonLinearGlobal;
 import br.ufmg.dees.insane.solution.GlobalLocalQuasiStatic;
 //import br.ufmg.dees.insane.solution.GlobalLocalThreeScale;
@@ -1039,8 +1039,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         solution = new GlobalLocalQuasiStatic();
         ((GlobalLocalQuasiStatic) solution).setGlobalPath(fileName);
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocalNonLinear")) {
-        solution = new GlobalLocalNonLinear();
-        ((GlobalLocalNonLinear) solution).setGlobalPath(fileName);
+        solution = new GlobalLocalNonLinearCohesive();
+        ((GlobalLocalNonLinearCohesive) solution).setGlobalPath(fileName);
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim()
           .equals(BemSteadyState.class.getSimpleName())) {
         solution = new BemSteadyState();
@@ -1075,8 +1075,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         text = xmlElement.getText().trim();
         if (solution instanceof GlobalLocal) {
           ((GlobalLocal) solution).setGlobalSolverType(Integer.parseInt(text));
-        } else if (solution instanceof GlobalLocalNonLinear) {
-          ((GlobalLocalNonLinear) solution).setGlobalSolverType(Integer.parseInt(text));
+        } else if (solution instanceof GlobalLocalNonLinearCohesive) {
+          ((GlobalLocalNonLinearCohesive) solution).setGlobalSolverType(Integer.parseInt(text));
         }
       }
 
@@ -1128,8 +1128,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         }
         if (solution instanceof GlobalLocal) {
           ((GlobalLocal) solution).setGlobalEnrichedNodes(gen);
-        } else if (solution instanceof GlobalLocalNonLinear) {
-          ((GlobalLocalNonLinear) solution).setGlobalEnrichedNodes(gen);
+        } else if (solution instanceof GlobalLocalNonLinearCohesive) {
+          ((GlobalLocalNonLinearCohesive) solution).setGlobalEnrichedNodes(gen);
         }
       }
 
@@ -1145,8 +1145,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         }
         if (solution instanceof GlobalLocal) {
           ((GlobalLocal) solution).setLocalEnricher(gen);
-        } else if (solution instanceof GlobalLocalNonLinear) {
-          ((GlobalLocalNonLinear) solution).setLocalEnricher(gen);
+        } else if (solution instanceof GlobalLocalNonLinearCohesive) {
+          ((GlobalLocalNonLinearCohesive) solution).setLocalEnricher(gen);
         }
       }
 
@@ -1162,8 +1162,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         }
         if (solution instanceof GlobalLocal) {
           ((GlobalLocal) solution).setLocalPath(gen);
-        } else if (solution instanceof GlobalLocalNonLinear) {
-          ((GlobalLocalNonLinear) solution).setLocalPath(gen);
+        } else if (solution instanceof GlobalLocalNonLinearCohesive) {
+          ((GlobalLocalNonLinearCohesive) solution).setLocalPath(gen);
         }
       }
 
@@ -1173,8 +1173,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         text = xmlElement.getText().trim();
         if (solution instanceof GlobalLocal) {
           ((GlobalLocal) solution).setEnrichmentType(text);
-        } else if (solution instanceof GlobalLocalNonLinear) {
-          ((GlobalLocalNonLinear) solution).setEnrichmentType(text);
+        } else if (solution instanceof GlobalLocalNonLinearCohesive) {
+          ((GlobalLocalNonLinearCohesive) solution).setEnrichmentType(text);
         }
       }
 
@@ -1323,8 +1323,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         
         if (solution instanceof StaticEquilibriumPath) {
           ((StaticEquilibriumPath) solution).setStep(step);
-        } else if (solution instanceof GlobalLocalNonLinear) {
-          ((GlobalLocalNonLinear) solution).setStep(step);
+        } else if (solution instanceof GlobalLocalNonLinearCohesive) {
+          ((GlobalLocalNonLinearCohesive) solution).setStep(step);
         }
         // }
       } // end of reading step
@@ -1335,8 +1335,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         toleranceControl = new ToleranceControl();
         if (solution instanceof StaticEquilibriumPath) {
           toleranceControl.setCurrentTolerance(((StaticEquilibriumPath) solution).getStep().getTolerance());
-        }  else if (solution instanceof GlobalLocalNonLinear) {
-          toleranceControl.setCurrentTolerance(((GlobalLocalNonLinear) solution).getStep().getTolerance());
+        }  else if (solution instanceof GlobalLocalNonLinearCohesive) {
+          toleranceControl.setCurrentTolerance(((GlobalLocalNonLinearCohesive) solution).getStep().getTolerance());
         }
         toleranceControl.setControled(true);
 
@@ -1444,8 +1444,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         
         if (solution instanceof StaticEquilibriumPath) {
           ((StaticEquilibriumPath) solution).setIterativeStrategy(isVector);
-        } else if (solution instanceof GlobalLocalNonLinear) {
-          ((GlobalLocalNonLinear) solution).setIterativeStrategy(isVector);
+        } else if (solution instanceof GlobalLocalNonLinearCohesive) {
+          ((GlobalLocalNonLinearCohesive) solution).setIterativeStrategy(isVector);
         }
         
         // }
@@ -1460,7 +1460,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "NumMaxStepsLocal"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        ((GlobalLocalNonLinear) solution).setNumMaxStepsLocal(Integer.parseInt(text));
+        ((GlobalLocalNonLinearCohesive) solution).setNumMaxStepsLocal(Integer.parseInt(text));
       }
       
       // Read "<StepLocal ...>"
@@ -1545,7 +1545,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           step.setLoadFactorMultiplier(1.0);
         }
         
-        ((GlobalLocalNonLinear) solution).setStepLocal(step);
+        ((GlobalLocalNonLinearCohesive) solution).setStepLocal(step);
         
       } // end of reading step
 
@@ -1553,7 +1553,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       toleranceControlElement = solElement.getFirstChildWithName(new QName(ns, "ToleranceControlLocal"));
       if (!(toleranceControlElement == null)) {
         toleranceControl = new ToleranceControl();
-        toleranceControl.setCurrentTolerance(((GlobalLocalNonLinear) solution).getStepLocal().getTolerance());
+        toleranceControl.setCurrentTolerance(((GlobalLocalNonLinearCohesive) solution).getStepLocal().getTolerance());
         toleranceControl.setControled(true);
 
         // Read "<IncrementalFactor ...>"
@@ -1577,7 +1577,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           toleranceControl.setToleranceLimit(Double.parseDouble(text));
         }
 
-        ((GlobalLocalNonLinear) solution).getStepLocal().setToleranceControl(toleranceControl);
+        ((GlobalLocalNonLinearCohesive) solution).getStepLocal().setToleranceControl(toleranceControl);
       } // end of reading step
 
       // Read "<IterativeStrategyList ...>"
@@ -1657,7 +1657,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         for (int i = 0; i < isList.size(); i++) {
           isVector[i] = isList.get(i);
         }
-        ((GlobalLocalNonLinear) solution).setIterativeStrategyLocal(isVector);
+        ((GlobalLocalNonLinearCohesive) solution).setIterativeStrategyLocal(isVector);
       }
       //End of "Fill step and IterativeStrategy ....
       //************************************************************************************
@@ -14456,7 +14456,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                     0.0);
               }
 
-            } else if (this.getSolution() instanceof GlobalLocalNonLinear) {
+            } else if (this.getSolution() instanceof GlobalLocalNonLinearCohesive) {
               int nRows;
               nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
               
@@ -15412,7 +15412,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       } else if (solution instanceof GlobalLocal) {
         this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + model.getLabel()
             + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
-      } else if (solution instanceof GlobalLocalNonLinear) {
+      } else if (solution instanceof GlobalLocalNonLinearCohesive) {
         this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-STEP-"
             + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + "-LOAD_COMBINATION-" +
             fmt.format((q + 1)) + ".xml");

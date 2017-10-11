@@ -94,7 +94,7 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
  * @author Mohammad Malekan, Felicio Bruzzi
  * @since November 2016, last modified January 2017
  */
-public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Observer, Serializable {
+public class GlobalLocalNonLinearPlasticity extends GlobalLocalNonLinearCohesive implements Observer, Serializable {
 
   private static final long serialVersionUID = 1L;
   
@@ -183,19 +183,19 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
    * @param map map
    */
   public void setGlobalLocalNonLinear(HashMap<String, Object> map) {
-    this.step = (Step) map.get(GlobalLocalNonLinear.STEP);
-    this.setNumMaxSteps((Integer) map.get(GlobalLocalNonLinear.NUM_MAX_STEPS));
-    this.setNumMaxIterations((Integer) map.get(GlobalLocalNonLinear.NUM_MAX_ITERATIONS));
-    this.setTolerance((Double) map.get(GlobalLocalNonLinear.TOLERANCE));
-    this.step.setConvType((Byte) map.get(GlobalLocalNonLinear.CONVERGENCE_TYPE));
-    this.setIterativeStrategy((IterativeStrategy[]) map.get(GlobalLocalNonLinear.ITERATIVE_STRATEGY));
+    this.step = (Step) map.get(GlobalLocalNonLinearPlasticity.STEP);
+    this.setNumMaxSteps((Integer) map.get(GlobalLocalNonLinearPlasticity.NUM_MAX_STEPS));
+    this.setNumMaxIterations((Integer) map.get(GlobalLocalNonLinearPlasticity.NUM_MAX_ITERATIONS));
+    this.setTolerance((Double) map.get(GlobalLocalNonLinearPlasticity.TOLERANCE));
+    this.step.setConvType((Byte) map.get(GlobalLocalNonLinearPlasticity.CONVERGENCE_TYPE));
+    this.setIterativeStrategy((IterativeStrategy[]) map.get(GlobalLocalNonLinearPlasticity.ITERATIVE_STRATEGY));
     
-    this.stepLocal = (Step) map.get(GlobalLocalNonLinear.STEP_LOCAL);
-    this.setNumMaxStepsLocal((Integer) map.get(GlobalLocalNonLinear.NUM_MAX_STEPS_LOCAL));
-    this.setNumMaxIterationsLocal((Integer) map.get(GlobalLocalNonLinear.NUM_MAX_ITERATIONS_LOCAL));
-    this.setToleranceLocal((Double) map.get(GlobalLocalNonLinear.TOLERANCE_LOCAL));
-    this.stepLocal.setConvType((Byte) map.get(GlobalLocalNonLinear.CONVERGENCE_TYPE_LOCAL));
-    this.setIterativeStrategyLocal((IterativeStrategy[]) map.get(GlobalLocalNonLinear.ITERATIVE_STRATEGY_LOCAL));
+    this.stepLocal = (Step) map.get(GlobalLocalNonLinearPlasticity.STEP_LOCAL);
+    this.setNumMaxStepsLocal((Integer) map.get(GlobalLocalNonLinearPlasticity.NUM_MAX_STEPS_LOCAL));
+    this.setNumMaxIterationsLocal((Integer) map.get(GlobalLocalNonLinearPlasticity.NUM_MAX_ITERATIONS_LOCAL));
+    this.setToleranceLocal((Double) map.get(GlobalLocalNonLinearPlasticity.TOLERANCE_LOCAL));
+    this.stepLocal.setConvType((Byte) map.get(GlobalLocalNonLinearPlasticity.CONVERGENCE_TYPE_LOCAL));
+    this.setIterativeStrategyLocal((IterativeStrategy[]) map.get(GlobalLocalNonLinearPlasticity.ITERATIVE_STRATEGY_LOCAL));
   }
 
   /**
@@ -203,14 +203,14 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
    */
   public String[] getKeys() {
     String[] keys = new String[8];
-    keys[0] = GlobalLocalNonLinear.NUM_MAX_STEPS;
-    keys[1] = GlobalLocalNonLinear.NUM_MAX_ITERATIONS;
-    keys[2] = GlobalLocalNonLinear.TOLERANCE;
-    keys[3] = GlobalLocalNonLinear.CONVERGENCE_TYPE;
-    keys[4] = GlobalLocalNonLinear.NUM_MAX_STEPS_LOCAL;
-    keys[5] = GlobalLocalNonLinear.NUM_MAX_ITERATIONS_LOCAL;
-    keys[6] = GlobalLocalNonLinear.TOLERANCE_LOCAL;
-    keys[7] = GlobalLocalNonLinear.CONVERGENCE_TYPE_LOCAL;
+    keys[0] = GlobalLocalNonLinearPlasticity.NUM_MAX_STEPS;
+    keys[1] = GlobalLocalNonLinearPlasticity.NUM_MAX_ITERATIONS;
+    keys[2] = GlobalLocalNonLinearPlasticity.TOLERANCE;
+    keys[3] = GlobalLocalNonLinearPlasticity.CONVERGENCE_TYPE;
+    keys[4] = GlobalLocalNonLinearPlasticity.NUM_MAX_STEPS_LOCAL;
+    keys[5] = GlobalLocalNonLinearPlasticity.NUM_MAX_ITERATIONS_LOCAL;
+    keys[6] = GlobalLocalNonLinearPlasticity.TOLERANCE_LOCAL;
+    keys[7] = GlobalLocalNonLinearPlasticity.CONVERGENCE_TYPE_LOCAL;
 
     return keys;
   }
@@ -245,10 +245,6 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
     this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
     this.step.setConstantLoad(this.getAssembler().setConstantLoad());
     
-
-    //scale for crack propagation multiple steps
-//    double mult = 1.0/this.getNumMaxSteps();
-    
     //   do {
       // solving global problem
       if (this.getCurrentStep() == 1) {
@@ -259,107 +255,51 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
           for (int i = 0; i < step.getAssembler().getModel().getNumberOfElements(); i++) {
             ArrayList<Element> localElements = new ArrayList<Element>();
             localElements.add(step.getAssembler().getModel().getElementsList().get(i));
-            ((GFemElement) step.getAssembler().getModel().getElementsList().get(i)).setElementValues("LOCAL_ELEMENTS",
-                localElements);
+            ((GFemElement) step.getAssembler().getModel().getElementsList().get(i)).setElementValues("LOCAL_ELEMENTS", localElements);
           }
           // end - creating ArrayList with labels
+          
+//          if (this.getCurrentStep() == 1) {
+//            this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
+//            this.step.setConstantLoad(this.getAssembler().setConstantLoad());
+//          }
     
-          sel.setBVector(new IVector(step.getAssembler().getSizeOfXu()));
-          step.getAssembler().addLoading(loadCombination);
-          if ((step.getAssembler() instanceof GFemAssembler) && (this.restraintCombination != null)) {
-            ((GFemAssembler) step.getAssembler()).addRestraints(restraintCombination);
-          }
-          IVector v = step.getAssembler().getNp();
-          sel.addToBVector(v);
-          sel.addToBVector(step.getAssembler().getEp());
-//          sel.getBVector().scale(mult);
-          sel.addToBVector(this.getCupXp());
-          IMatrix cuu = step.getAssembler().getCuu();
-          sel.setAMatrix(cuu);
-    
-          // Choice of the solver:
-          long startTime = System.currentTimeMillis();
-          if (this.GlobalSolverType == 1) { // Cholesky method
-            sel.choleskySolver(cuu, sel.getBVector());
-    
-          } else if (this.GlobalSolverType == 2) { // Crout method
-            sel.croutSolver(cuu, sel.getBVector());
-    
-          } else if (this.GlobalSolverType == 3) { // Pre-Conditioned Conjugate
-                                                   // Gradients method
-            sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
-    
-          } else if (this.GlobalSolverType == 4) { // Babuska Method
-            sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
-    
-          } else if (this.GlobalSolverType == 200) { // SuiteSparse
-            double[] w = new double[sel.getBVector().getSize()];
-            w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
-            sel.setXVector(new IVector(w));
-    
-          } else if (this.GlobalSolverType == 201) { // SuiteSparse
-            double[] w = new double[sel.getBVector().getSize()];
-            w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
-            sel.setXVector(new IVector(w));
+          int cont = 0;
+          step.addObserver(this);
+          step.setIterativeStrategy(iterativeStrategy[cont]);
+          iterativeStrategy[cont].setStep(step);
+          
+          step.setLabel(this.getCurrentStep());
+          step.execute();
+          step.getAssembler().setIterationEnd();
+          if (!(step.getConvergence())) {
+            System.out.println("\nConvergence Problem in 1st Step\n");
           } else {
-            sel.croutSolver();
+            LoadCombination lcomb = step.getAssembler().getModel().getLoadCombinationsList().get(0);
+            step.getAssembler().addLoading(lcomb);
+            step.getAssembler().update();
+//            this.setCurrentStep(this.getCurrentStep() + 1);
           }
-          long endTime = System.currentTimeMillis();
-          System.out.println("\nSolver took:  " + (endTime - startTime) + "ms");
-    
-          step.getAssembler().setXu(sel.getXVector());
-    
-          sel.setAMatrix(step.getAssembler().getCpu());
-          sel.setXVector(step.getAssembler().getXu());
-          sel.solverB();
-          sel.subFromBVector(step.getAssembler().getEu());
-          sel.addToBVector(this.getCppXp());
-          // Subtracting possibles dual variables previously set.
-          sel.subFromBVector(step.getAssembler().getNu());
-    
-          step.getAssembler().setNu(sel.getBVector());
-          step.getAssembler().setXp();
-          step.getAssembler().update();
     
           IVector desl = step.getAssembler().getXu();
           IVector forc = step.getAssembler().getFp();
           double strainEnergy = (desl.dot(forc)) / 2;
-          System.out.println("Strain Energy, 1st step = " + strainEnergy + "\n");
-    
-          // interacIntegral = new computeInteractionIntegral(crackTipPoint,
-          // thetaCrack, integRadius, fractureModes,
-          // this.step.getAssembler().getModel());
-          // System.out.println("mode I SIF = " +
-          // interacIntegral.getInteractionIntegral().get(0));
-          // System.out.println("mode II SIF = " +
-          // interacIntegral.getInteractionIntegral().get(1));
+          System.out.println("\nStrain Energy, 1st step = " + strainEnergy + "\n");
     
         } else {
           Iterator<LoadCombination> it = this.step.getAssembler().getModel().getLoadCombinationsList().iterator();
           while (it.hasNext()) {
             step.getAssembler().initLoading();
             System.out.println("Solving for Load Combination " + loadCombination.getLabel());
-            sel.setBVector(new IVector(step.getAssembler().getSizeOfXp()));
-            sel.setAMatrix(step.getAssembler().getCpu());
-            sel.setXVector(step.getAssembler().getXu());
-            sel.solverB();
-            sel.subFromBVector(step.getAssembler().getEu());
-            sel.addToBVector(this.getCppXp());
-            // Subtracting possibles dual variables previously set.
-            sel.subFromBVector(step.getAssembler().getNu());
-            step.getAssembler().setNu(sel.getBVector());
     
-            step.getAssembler().setXp();
             step.getAssembler().update();
           }
-        }
+        }   
       }
     
       //***********************************************************************
       //******************** Solving Local, then Enriching Global *************
-      //***********************************************************************
-      do{
-        
+      //***********************************************************************        
         if (this.getCurrentStepLocal() > 1 || this.getCurrentStep() > 1) {
          this.eraseGFemGlobalDofs();
         }
@@ -504,7 +444,7 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
           this.step.setConstantLoad(this.getAssembler().setConstantLoad());
         }
       
-      
+     do{
       // BACK to global solution
       if (step.getAssembler().getSizeOfXu() != 0) {
         System.out.println("\n\nSolving Global-Local, 3rd step");
