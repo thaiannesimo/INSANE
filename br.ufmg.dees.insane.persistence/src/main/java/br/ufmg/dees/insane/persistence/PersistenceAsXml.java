@@ -308,6 +308,7 @@ import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.solution.GlobalLocalNonLinear;
+import br.ufmg.dees.insane.solution.GlobalLocalNonLinearGlobal;
 import br.ufmg.dees.insane.solution.GlobalLocalQuasiStatic;
 //import br.ufmg.dees.insane.solution.GlobalLocalThreeScale;
 import br.ufmg.dees.insane.solution.InfluenceLine;
@@ -1085,8 +1086,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         text = xmlElement.getText().trim();
         if (solution instanceof GlobalLocal) {
           ((GlobalLocal) solution).setLocalSolverType(Integer.parseInt(text));
-        } else if (solution instanceof GlobalLocalNonLinear) {
-          ((GlobalLocalNonLinear) solution).setLocalSolverType(Integer.parseInt(text));
+        } else if (solution instanceof GlobalLocalNonLinearGlobal) {
+          ((GlobalLocalNonLinearGlobal) solution).setLocalSolverType(Integer.parseInt(text));
         }
       }
 
@@ -1454,6 +1455,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       //**********************************************************************************************
       //Fill step and IterativeStrategy for Local problem, as a part of GlobalLocalNonLinear analysis
       //**********************************************************************************************
+
+      // Read "<NumMaxStepsLocal ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "NumMaxStepsLocal"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((GlobalLocalNonLinear) solution).setNumMaxStepsLocal(Integer.parseInt(text));
+      }
+      
       // Read "<StepLocal ...>"
       stepElement = solElement.getFirstChildWithName(new QName(ns, "StepLocal"));
       if (!(stepElement == null)) {
