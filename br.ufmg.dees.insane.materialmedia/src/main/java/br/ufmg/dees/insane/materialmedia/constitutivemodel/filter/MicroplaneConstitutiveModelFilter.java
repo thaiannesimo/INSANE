@@ -36,7 +36,6 @@ import java.util.HashMap;
 
 /**
  * This class represents a Microplane Constitutive Model Filter.
- * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
  * @version 15/09/2013, last modified September 2013.
@@ -68,7 +67,6 @@ public abstract class MicroplaneConstitutiveModelFilter extends UnifiedConstitut
 
   /**
    * Returns the Equivalent Strain of this filter.
-   * 
    * @return The EquivalentStrain of this filter.
    */
   public EquivalentStrain getEquivalentStrain() {
@@ -77,7 +75,6 @@ public abstract class MicroplaneConstitutiveModelFilter extends UnifiedConstitut
 
   /**
    * Sets the Equivalent Strain of this filter.
-   * 
    * @param equivalentStrain The EquivalentStrain of this filter.
    */
   public void setEquivalentStrain(EquivalentStrain equivalentStrain) {
@@ -85,15 +82,13 @@ public abstract class MicroplaneConstitutiveModelFilter extends UnifiedConstitut
   }
 
   /**
-   * This method split the Strain Tensor, and throws the exception, if
-   * necessary.
-   * 
+   * This method split the Strain Tensor, and throws the exception, if necessary.
    * @param cpm The Continuous Point Model.
    * @param strainTensor The Second Order Strain Tensor.
    * @param cv Constitutive Variables.
    * @return splitStrain Returns the split of the Strain Tensor.
    * @throws Exception - An Exception can be thrown.
    */
-  public abstract IVector getSplitStrain(Tensor strainTensor, ContinuousPointModel cpm, HashMap<Object, Object> cv)
-      throws Exception;
+  public abstract IVector getSplitStrain(Tensor strainTensor, ContinuousPointModel cpm, HashMap<Object, Object> cv) throws Exception;
+
 }

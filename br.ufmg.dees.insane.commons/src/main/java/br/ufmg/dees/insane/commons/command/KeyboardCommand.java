@@ -32,8 +32,8 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import java.util.ResourceBundle;
 
 /**
- * @author Vilela, Carlos Henrique Belem, Penna, Samuel & Pitangueira, Roque &
- *         Fonseca, Flavio
+ * Keyboard Command.
+ * @author Vilela, Carlos Henrique Belem, Penna, Samuel & Pitangueira, Roque & Fonseca, Flavio
  * @since november 2008
  */
 public class KeyboardCommand implements Command {
@@ -53,7 +53,7 @@ public class KeyboardCommand implements Command {
   @Override
   public void execute() {
 
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.full.langpack.UiRichFull",
+    ResourceBundle bundle = ResourceBundle.getBundle("UiRichFull",
         parent.getLocale());
     intFrame = parent.getActiveInternalFrame();
 

@@ -78,7 +78,7 @@ public class MakeRectangularHoleMouseCommand implements Command {
     this.controller = (Controller) ((IView) intFrame.getView()).getController();
     this.da = ((IView) intFrame.getView()).getDrawingArea();
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg1"));
   }
@@ -112,8 +112,8 @@ public class MakeRectangularHoleMouseCommand implements Command {
     } else {
 
       if (dataStructure.getVerticesList().size() == 0) {
-        InitHeds opMVFS = new InitHeds(dataStructure);
-        opMVFS.addVertex(point);
+        InitHeds opMvfs = new InitHeds(dataStructure);
+        opMvfs.addVertex(point);
 
         // if Z is locked, get its value;
         if (((IView) controller.getView()).getViewState().isZLocked()) {
@@ -137,8 +137,8 @@ public class MakeRectangularHoleMouseCommand implements Command {
               .setZ(((IView) controller.getView()).getViewState().getZ());
         }
 
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        opMV.addVertex(point);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(point);
         controller.setModel(dataStructure);
         da.recompose();
         da.display();
@@ -187,8 +187,8 @@ public class MakeRectangularHoleMouseCommand implements Command {
           ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg3"));
         } else {
           clicks--;
-          RemoveVertex opKV = new RemoveVertex(dataStructure);
-          opKV.removeVertex(dataStructure.getVerticesList().getLast().getId());
+          RemoveVertex opKv = new RemoveVertex(dataStructure);
+          opKv.removeVertex(dataStructure.getVerticesList().getLast().getId());
           v1 = null;
         }
       } else {
@@ -218,8 +218,8 @@ public class MakeRectangularHoleMouseCommand implements Command {
           ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
         } else {
           clicks--;
-          RemoveVertex opKV = new RemoveVertex(dataStructure);
-          opKV.removeVertex(dataStructure.getVerticesList().getLast().getId());
+          RemoveVertex opKv = new RemoveVertex(dataStructure);
+          opKv.removeVertex(dataStructure.getVerticesList().getLast().getId());
           v2 = null;
         }
       } else {
@@ -239,28 +239,28 @@ public class MakeRectangularHoleMouseCommand implements Command {
   private void makeRectangularHole() {
     // creates the vertices of the rectangle
     LinkedList<Vertex> vList = new LinkedList<Vertex>();
-    ConstructVertex opMV = new ConstructVertex(dataStructure);
+    ConstructVertex opMv = new ConstructVertex(dataStructure);
 
     vList.add(dataStructure.getVertex(v1.getCoords()));
 
     IPoint3d p1 = new IPoint3d(v2.getCoords().getX(), v1.getCoords().getY(), v1.getCoords().getZ());
-    opMV.addVertex(p1);
+    opMv.addVertex(p1);
     vList.add(dataStructure.getVertex(p1));
 
     vList.add(dataStructure.getVertex(v2.getCoords()));
 
     IPoint3d p2 = new IPoint3d(v1.getCoords().getX(), v2.getCoords().getY(), v2.getCoords().getZ());
-    opMV.addVertex(p2);
+    opMv.addVertex(p2);
     vList.add(dataStructure.getVertex(p2));
 
     // creates the edges and the rectangular face
-    ConstructFace opMF = new ConstructFace(dataStructure);
-    opMF.addFaceByVertices(vList);
+    ConstructFace opMf = new ConstructFace(dataStructure);
+    opMf.addFaceByVertices(vList);
     faceHole = dataStructure.getFacesList().getLast();
 
     // kills the internal face and creates the hole on the original face
-    CreateHole opKFME = new CreateHole(dataStructure);
-    opKFME.makeHole(faceOriginal, faceHole);
+    CreateHole opKfme = new CreateHole(dataStructure);
+    opKfme.makeHole(faceOriginal, faceHole);
 
     controller.setModel(dataStructure);
     da.recompose();

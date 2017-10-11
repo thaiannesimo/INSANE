@@ -34,18 +34,14 @@ import br.ufmg.dees.insane.util.values.PointValue;
 import java.util.ListIterator;
 
 /**
- * A class to obtain the equivalent nodal values associated with a dual value
- * prescribed in a line of an element.
- * 
+ * A class to obtain the equivalent nodal values associated with a dual value prescribed in a line of an element.
  * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
  * @since May 2011
- *
  */
 public class LineEquivalentNodalGeneralValue extends EquivalentNodalGeneralValue {
 
   /**
    * The constructor.
-   * 
    * @param element The element that contains the prescribed dual value
    * @param load The dual value prescribed in a line of the element
    */
@@ -57,7 +53,6 @@ public class LineEquivalentNodalGeneralValue extends EquivalentNodalGeneralValue
   public double getTransformationFactor(double[] naturalCoords) {
 
     PointValue pf;
-    double delX, delY, delZ;
     IMatrix aux;
     IVector n = new IVector(this.getElmValue().getPointValuesList().size());
     IVector x = new IVector(this.getElmValue().getPointValuesList().size());
@@ -76,9 +71,9 @@ public class LineEquivalentNodalGeneralValue extends EquivalentNodalGeneralValue
       z.setElement(i, ((pf.getCoord()).getZ()));
       i++;
     }
-    delX = n.dot(x); // n x x
-    delY = n.dot(y); // n x y
-    delZ = n.dot(z); // n x z
+    double delX = n.dot(x); // n x x
+    double delY = n.dot(y); // n x y
+    double delZ = n.dot(z); // n x z
 
     return (Math.sqrt((delX * delX) + (delY * delY) + (delZ * delZ)));
   }

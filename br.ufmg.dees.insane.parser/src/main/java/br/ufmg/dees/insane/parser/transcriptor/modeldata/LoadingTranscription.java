@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.parser.transcriptor.modeldata;
 
 /**
  * A class that represents the loading for the model of ANSYS.
- * 
  * @author Igor Silva & Samuel Penna
  * @since 14/12/2011
  */
@@ -40,7 +39,6 @@ public class LoadingTranscription {
 
   /**
    * The constructor of this class.
-   * 
    * @param id id
    * @param tipo type
    */
@@ -52,7 +50,6 @@ public class LoadingTranscription {
 
   /**
    * The constructor of this class.
-   * 
    * @param id id
    */
   public LoadingTranscription(String id) {
@@ -69,7 +66,6 @@ public class LoadingTranscription {
 
   /**
    * Return the String.
-   * 
    * @return the id the String.
    */
   public String getId() {
@@ -78,7 +74,6 @@ public class LoadingTranscription {
 
   /**
    * Set the String to id.
-   * 
    * @param id the id to set
    */
   public void setId(String id) {
@@ -87,7 +82,6 @@ public class LoadingTranscription {
 
   /**
    * Return the String.
-   * 
    * @return the type the String.
    */
   public String getType() {
@@ -96,7 +90,6 @@ public class LoadingTranscription {
 
   /**
    * Set the String to type.
-   * 
    * @param type the type to set
    */
   public void setType(String type) {

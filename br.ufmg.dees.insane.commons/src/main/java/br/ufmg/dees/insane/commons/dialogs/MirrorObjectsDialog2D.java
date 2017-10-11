@@ -89,8 +89,8 @@ public class MirrorObjectsDialog2D extends JDialog implements ActionListener {
   private JButton buttonCancel;
 
   // radio buttons
-  private JRadioButton radioButtonXZ;
-  private JRadioButton radioButtonYZ;
+  private JRadioButton radioButtonXz;
+  private JRadioButton radioButtonYz;
 
   // panels
   private JPanel panelPlane;
@@ -125,7 +125,7 @@ public class MirrorObjectsDialog2D extends JDialog implements ActionListener {
     this.controller = (Controller) ((IView) intFrame.getView()).getController();
     this.da = ((IView) intFrame.getView()).getDrawingArea();
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     initComponents();
   }
@@ -156,8 +156,8 @@ public class MirrorObjectsDialog2D extends JDialog implements ActionListener {
     fieldPosition = new DecimalField();
     buttonOk = new JButton();
     buttonCancel = new JButton();
-    radioButtonXZ = new JRadioButton();
-    radioButtonYZ = new JRadioButton();
+    radioButtonXz = new JRadioButton();
+    radioButtonYz = new JRadioButton();
     panelPlane = new JPanel();
     panelDetails = new JPanel();
 
@@ -173,48 +173,48 @@ public class MirrorObjectsDialog2D extends JDialog implements ActionListener {
     getContentPane().add(panelPlane);
 
     // radio button XZ
-    radioButtonXZ.setText("XZ");
-    radioButtonXZ.setFont(new Font("Arial", Font.PLAIN, 11));
-    radioButtonXZ.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-    radioButtonXZ.addActionListener(new ActionListener() {
+    radioButtonXz.setText("XZ");
+    radioButtonXz.setFont(new Font("Arial", Font.PLAIN, 11));
+    radioButtonXz.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+    radioButtonXz.addActionListener(new ActionListener() {
 
       public void actionPerformed(ActionEvent e) {
-        if (radioButtonXZ.isSelected()) {
-          radioButtonYZ.setSelected(false);
+        if (radioButtonXz.isSelected()) {
+          radioButtonYz.setSelected(false);
           labelPosition.setText(bundle.getString("dlgMOPositionY"));
           labelPosition.repaint();
           panelDetails.repaint();
           plane = 2;
-        } else if (!radioButtonYZ.isSelected()) {
-          radioButtonXZ.setSelected(true);
+        } else if (!radioButtonYz.isSelected()) {
+          radioButtonXz.setSelected(true);
         }
       }
     });
-    radioButtonXZ.setMargin(new Insets(0, 0, 0, 0));
-    panelPlane.add(radioButtonXZ);
-    radioButtonXZ.setBounds(55, 20, 60, 20);
+    radioButtonXz.setMargin(new Insets(0, 0, 0, 0));
+    panelPlane.add(radioButtonXz);
+    radioButtonXz.setBounds(55, 20, 60, 20);
 
     // radio button YZ
-    radioButtonYZ.setText("YZ");
-    radioButtonYZ.setFont(new Font("Arial", Font.PLAIN, 11));
-    radioButtonYZ.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-    radioButtonYZ.addActionListener(new ActionListener() {
+    radioButtonYz.setText("YZ");
+    radioButtonYz.setFont(new Font("Arial", Font.PLAIN, 11));
+    radioButtonYz.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+    radioButtonYz.addActionListener(new ActionListener() {
 
       public void actionPerformed(ActionEvent e) {
-        if (radioButtonYZ.isSelected()) {
-          radioButtonXZ.setSelected(false);
+        if (radioButtonYz.isSelected()) {
+          radioButtonXz.setSelected(false);
           labelPosition.setText(bundle.getString("dlgMOPositionX"));
           labelPosition.repaint();
           panelDetails.repaint();
           plane = 3;
-        } else if (!radioButtonXZ.isSelected()) {
-          radioButtonYZ.setSelected(true);
+        } else if (!radioButtonXz.isSelected()) {
+          radioButtonYz.setSelected(true);
         }
       }
     });
-    radioButtonYZ.setMargin(new Insets(0, 0, 0, 0));
-    panelPlane.add(radioButtonYZ);
-    radioButtonYZ.setBounds(125, 20, 60, 20);
+    radioButtonYz.setMargin(new Insets(0, 0, 0, 0));
+    panelPlane.add(radioButtonYz);
+    radioButtonYz.setBounds(125, 20, 60, 20);
 
     // panel details
     panelDetails.setLayout(null);
@@ -305,10 +305,10 @@ public class MirrorObjectsDialog2D extends JDialog implements ActionListener {
     });
 
     // initial selection
-    radioButtonXZ.setSelected(false);
-    radioButtonYZ.setSelected(true);
+    radioButtonXz.setSelected(false);
+    radioButtonYz.setSelected(true);
 
-  } // end of initComponents
+  }
 
   /**
    * The method disposes this dialog.
@@ -320,7 +320,6 @@ public class MirrorObjectsDialog2D extends JDialog implements ActionListener {
   @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
   /**
@@ -341,46 +340,46 @@ public class MirrorObjectsDialog2D extends JDialog implements ActionListener {
       IPoint3d coords = new IPoint3d(x, y, z);
       switch (plane) {
 
-      case (1): // plane: XY
-        double deltaZ = position - p.getZ();
-        z += 2 * deltaZ;
-        coords = new IPoint3d(x, y, z);
-        if (deltaZ == 0) {
-          newV = v;
-        } else {
-          ConstructVertex opMV = new ConstructVertex(dataStructure);
-          opMV.addVertex(coords);
-          newV = opMV.getVertex();
-        }
-        break;
-
-      case (2): // plane XZ
-        double deltaY = position - p.getY();
-        y += 2 * deltaY;
-        coords = new IPoint3d(x, y, z);
-        if (deltaY == 0) {
-          newV = v;
-        } else {
-          ConstructVertex opMV = new ConstructVertex(dataStructure);
-          opMV.addVertex(coords);
-          newV = opMV.getVertex();
-        }
-        break;
-
-      case (3): // plane YZ
-        double deltaX = position - p.getX();
-        x += 2 * deltaX;
-        coords = new IPoint3d(x, y, z);
-        if (deltaX == 0) {
-          newV = v;
-        } else {
-          ConstructVertex opMV = new ConstructVertex(dataStructure);
-          opMV.addVertex(coords);
-          newV = opMV.getVertex();
-        }
-        break;
-      default:
-        break;
+        case (1): // plane: XY
+          double deltaZ = position - p.getZ();
+          z += 2 * deltaZ;
+          coords = new IPoint3d(x, y, z);
+          if (deltaZ == 0) {
+            newV = v;
+          } else {
+            ConstructVertex opMv = new ConstructVertex(dataStructure);
+            opMv.addVertex(coords);
+            newV = opMv.getVertex();
+          }
+          break;
+  
+        case (2): // plane XZ
+          double deltaY = position - p.getY();
+          y += 2 * deltaY;
+          coords = new IPoint3d(x, y, z);
+          if (deltaY == 0) {
+            newV = v;
+          } else {
+            ConstructVertex opMv = new ConstructVertex(dataStructure);
+            opMv.addVertex(coords);
+            newV = opMv.getVertex();
+          }
+          break;
+  
+        case (3): // plane YZ
+          double deltaX = position - p.getX();
+          x += 2 * deltaX;
+          coords = new IPoint3d(x, y, z);
+          if (deltaX == 0) {
+            newV = v;
+          } else {
+            ConstructVertex opMv = new ConstructVertex(dataStructure);
+            opMv.addVertex(coords);
+            newV = opMv.getVertex();
+          }
+          break;
+        default:
+          break;
       }
 
       if (v.isCtrlVertex()) {
@@ -417,9 +416,9 @@ public class MirrorObjectsDialog2D extends JDialog implements ActionListener {
       Vertex end = this.mirrorVertex(e.getVEnd());
       this.verticesList.remove(e.getVEnd());
       // make a new straight edge
-      ConstructEdge opME = new ConstructEdge(dataStructure);
-      opME.addEdge(start, end);
-      edge = opME.getEdge();
+      ConstructEdge opMe = new ConstructEdge(dataStructure);
+      opMe.addEdge(start, end);
+      edge = opMe.getEdge();
     } else if (curve instanceof Circle) {
       // mirror the center point
       Vertex center = this.mirrorVertex(e.getCenter());
@@ -432,9 +431,9 @@ public class MirrorObjectsDialog2D extends JDialog implements ActionListener {
       this.verticesList.remove(e.getVStart());
       // make a new circle
       Circle circle = new Circle(center.getCoords(), start.getCoords());
-      ConstructEdge opME = new ConstructEdge(dataStructure);
-      opME.addEdge(start, start, center, circle);
-      edge = opME.getEdge();
+      ConstructEdge opMe = new ConstructEdge(dataStructure);
+      opMe.addEdge(start, start, center, circle);
+      edge = opMe.getEdge();
     } else if (curve instanceof QuadraticCurve) {
       // mirror the control point
       Vertex control = this.mirrorVertex(e.getControl1());
@@ -450,9 +449,9 @@ public class MirrorObjectsDialog2D extends JDialog implements ActionListener {
       this.verticesList.remove(e.getVEnd());
       // make a new quadratic curve
       QuadraticCurve quad = new QuadraticCurve(start.getCoords(), control.getCoords(), end.getCoords());
-      ConstructEdge opME = new ConstructEdge(dataStructure);
-      opME.addEdge(start, end, control, null, quad);
-      edge = opME.getEdge();
+      ConstructEdge opMe = new ConstructEdge(dataStructure);
+      opMe.addEdge(start, end, control, null, quad);
+      edge = opMe.getEdge();
     } else if (curve instanceof CubicCurve) {
       // mirror the control point 1
       Vertex control1 = this.mirrorVertex(e.getControl1());
@@ -468,9 +467,9 @@ public class MirrorObjectsDialog2D extends JDialog implements ActionListener {
       this.verticesList.remove(e.getVEnd());
       // make a new quadratic curve
       CubicCurve cubic = new CubicCurve(start.getCoords(), control1.getCoords(), control2.getCoords(), end.getCoords());
-      ConstructEdge opME = new ConstructEdge(dataStructure);
-      opME.addEdge(start, end, control1, control2, cubic);
-      edge = opME.getEdge();
+      ConstructEdge opMe = new ConstructEdge(dataStructure);
+      opMe.addEdge(start, end, control1, control2, cubic);
+      edge = opMe.getEdge();
     }
 
     return edge;
@@ -488,10 +487,7 @@ public class MirrorObjectsDialog2D extends JDialog implements ActionListener {
       Edge e = new Edge();
       ArrayList<Edge> copiedEdgesForFaceList = new ArrayList<Edge>();
       // coping the edges (and vertices) of the face
-      if (f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge().getShapeCurve() instanceof Circle) { // if
-                                                                                                         // it's
-                                                                                                         // a
-                                                                                                         // circle
+      if (f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge().getShapeCurve() instanceof Circle) {
         isCircle = true;
         e = this.mirrorAndCopyEdge(f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge());
         this.edgesList.remove((Edge) f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge());
@@ -530,26 +526,15 @@ public class MirrorObjectsDialog2D extends JDialog implements ActionListener {
       // composing the face
       LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(copiedEdgesForFaceList);
       if (i == 0) { // if external loop, create new face
-        ConstructFace opMF = new ConstructFace(dataStructure);
-        opMF.addFace(heList);
+        ConstructFace opMf = new ConstructFace(dataStructure);
+        opMf.addFace(heList);
         if (isCircle) {
           dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);
           dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setVertex(e.getVStart());
           dataStructure.getFacesList().getLast().getLoopList().get(i).setHalfEdgeList(heList);
         }
         face = dataStructure.getFacesList().getLast();
-      } else { // if internal loop, add hole to the face
-        /*
-         * Loop loop = new Loop(); loop.setHalfEdgeList(heList);
-         * face.getLoopList().add(loop); if (isCircle) {
-         * dataStructure.getFacesList().getLast().getLoopList().get(i).
-         * getHalfEdgeList().get(0).setEdge(e);
-         * dataStructure.getFacesList().getLast().getLoopList().get(i).
-         * getHalfEdgeList().get(0).setVertex(e.getVStart());
-         * dataStructure.getFacesList().getLast().getLoopList().get(i).
-         * setHalfEdgeList(heList); }
-         */
-
+      } else {
         if (isCircle) {
           Loop loop = new Loop();
           loop.setHalfEdgeList(heList);
@@ -560,12 +545,12 @@ public class MirrorObjectsDialog2D extends JDialog implements ActionListener {
 
         } else {
 
-          ConstructFace opMF = new ConstructFace(dataStructure);
-          opMF.addFace(heList);
+          ConstructFace opMf = new ConstructFace(dataStructure);
+          opMf.addFace(heList);
           Face faceHole = dataStructure.getFacesList().getLast();
 
-          CreateHole opKFME = new CreateHole(dataStructure);
-          opKFME.makeHole(face, faceHole);
+          CreateHole opKfMe = new CreateHole(dataStructure);
+          opKfMe.makeHole(face, faceHole);
 
         }
 
@@ -573,4 +558,4 @@ public class MirrorObjectsDialog2D extends JDialog implements ActionListener {
     }
   }
 
-} // end
+}

@@ -84,8 +84,7 @@ public final class MeshStateScalesDialog extends JDialog {
    * @param vs The view state
    */
   public MeshStateScalesDialog(InsaneInterface parent, ViewState vs) {
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp",
-        parent.getLocale());
+    this.bundle = ResourceBundle.getBundle("UiRichPostp", parent.getLocale());
     this.setTitle(bundle.getString("dlgMeshStateScaleTitle"));
 
     Image ico = Toolkit.getDefaultToolkit()

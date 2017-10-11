@@ -44,7 +44,6 @@ import java.util.HashMap;
 
 /**
  * A class representing ElastoPlasticConstModel.
- * 
  * @author Jamile Fuina
  * @since 22/05/2005
  */
@@ -55,7 +54,7 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
   /** The tolerance used to verify plastification. */
   private final double epTol = 1.0e-8;
 
-  /** The number maximum of iteractions. */
+  /** The number maximum of iterations. */
   private final int epMaxIte = 30;
 
   /** The plastic multiplier used in associative plasticity. */
@@ -65,27 +64,24 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
   public static final String ALGORIT_MOD = "ALGORIT_MOD";
 
   /**
-   * The derivative of yield surface w.r.t. stress used in associative
-   * plasticity.
+   * The derivative of yield surface w.r.t. stress used in associative plasticity.
    */
   public static final String DFDSIG = "dFdSIG";
 
   /**
-   * The derivative of yield surface w.r.t. internal variables used in
-   * associative plasticity.
+   * The derivative of yield surface w.r.t. internal variables used in associative plasticity.
    */
   public static final String DFDQ = "dFdq";
 
   /**
-   * The number {dF/dSIG dF/dQ}*[A]*{dF/dSIG dF/dQ} used in associative
-   * plasticity.
+   * The number {dF/dSIG dF/dQ}*[A]*{dF/dSIG dF/dQ} used in associative plasticity.
    */
   public static final String DENOM = "DENOM";
 
   /** The plastic deformation used in associative plasticity. */
   public static final String PLASTIC_DEFORM = "PLASTIC_DEFORM";
 
-  /** The iteractive plastic deformation used in associative plasticity. */
+  /** The iterative plastic deformation used in associative plasticity. */
   public static final String ITE_PLASTIC_DEFORM = "ITE_PLASTIC_DEFORM";
 
   /** The dimension of Hessian of Lagrangian function. */
@@ -111,8 +107,7 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
     for (int i = 0; i < am.getNumberOfDualInternalVariables(); i++) {
       for (int j = 0; j < am.getNumberOfDualInternalVariables(); j++) {
         IMatrix algor2 = (IMatrix) hm.get(ElastoPlasticConstModel.ALGORIT_MOD);
-        double value = algor2.getElement(i, j)
-            - aux.getElement(i) * aux.getElement(j) / ((Double) hm.get(ElastoPlasticConstModel.DENOM)).doubleValue();
+        double value = algor2.getElement(i, j) - aux.getElement(i) * aux.getElement(j) / ((Double) hm.get(ElastoPlasticConstModel.DENOM)).doubleValue();
         ct.setElement(i, j, value);
       }
     }
@@ -126,8 +121,7 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
   }
 
   @Override
-  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp,
-      HashMap<Object, Object> previous) throws Exception {
+  public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp, HashMap<Object, Object> previous) throws Exception {
     this.check(am, mat);
     IMatrix c = am.getDualInternalVariablesOperator(mat.getPs());
     IMatrix c1 = c.inverse();
@@ -161,15 +155,6 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
   }
 
   @Override
-  public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof Axisymmetric || am instanceof Line1D
-        || am instanceof Line2D || am instanceof Line3D || am instanceof Solid) {
-      return true;
-    }
-    return false;
-  }
-
-  @Override
   public void check(Material mat) throws MaterialNotValid {
     if (!(mat instanceof VonMises)) {
       throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
@@ -177,9 +162,7 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
   }
 
   /**
-   * Checks the AnalysisModel and Material of the constitutiveModel owner, and
-   * throws the exception, if necessary.
-   * 
+   * Checks the AnalysisModel and Material of the constitutiveModel owner, and throws the exception, if necessary.
    * @param am The AnalysisModel to check.
    * @param mat The Material to check.
    * @throws Exception An Exception can be thrown
@@ -199,27 +182,36 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
     }
   }
 
+  @Override
+  public boolean isCombinable(AnalysisModel am) {
+    if (am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof Axisymmetric || am instanceof Line1D || am instanceof Line2D || am instanceof Line3D || am instanceof Solid) {
+      return true;
+    }
+    return false;
+  }
+
   /**
-   * Returns the state of stress from a given state of strain using the
-   * Closest-Point Projection Algorithm. Evaluates the plastic strains and the
-   * internal variables.
-   * 
+   * Returns the state of stress from a given state of strain using the Closest-Point Projection Algorithm. Evaluates
+   * the plastic strains and the internal variables.
    * @param et The total strain.
    * @param c The elastic constitutive matrix.
    * @param c1 The inverse of elastic constitutive matrix.
    * @param am The analysis model
    * @param mat The current material
-   * @param hm The map of contitutive variables
+   * @param hm The map of constitutive variables
    * @param previous The map of converged variables
    * @param stress The calculate stress
    * @return Returns true if the stress state to return the yield surface
    * @throws ReturnNotAchieved ReturnNotAchieved
    */
-  private boolean closestPoint(IVector et, IMatrix c, IMatrix c1, AnalysisModel am, Material mat,
-      HashMap<Object, Object> hm, HashMap<Object, Object> previous, IVector stress) throws ReturnNotAchieved {
+  private boolean closestPoint(IVector et, IMatrix c, IMatrix c1, AnalysisModel am, Material mat, HashMap<Object, Object> hm, HashMap<Object, Object> previous, IVector stress)
+      throws ReturnNotAchieved {
     boolean conv = true;
-    double f, err;
-    double ddg, dep, dalpha;
+    double f;
+    double err;
+    double ddg;
+    double dep;
+    double dalpha;
     IVector ee = new IVector(am.getNumberOfDualInternalVariables());
     IVector ep = new IVector(am.getNumberOfDualInternalVariables());
     IVector alpha = new IVector(((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
@@ -228,12 +220,9 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
     IVector aux1 = new IVector(((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
     IVector aux2 = new IVector(((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
     IVector q = new IVector(((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
-    IMatrix d = new IMatrix(((Integer) hm.get(ElastoPlasticConstModel.DIMA)),
-        ((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
-    IMatrix d1 = new IMatrix(((Integer) hm.get(ElastoPlasticConstModel.DIMA)),
-        ((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
-    IMatrix invA = new IMatrix(((Integer) hm.get(ElastoPlasticConstModel.DIMA)),
-        ((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
+    IMatrix d = new IMatrix(((Integer) hm.get(ElastoPlasticConstModel.DIMA)), ((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
+    IMatrix d1 = new IMatrix(((Integer) hm.get(ElastoPlasticConstModel.DIMA)), ((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
+    IMatrix invA = new IMatrix(((Integer) hm.get(ElastoPlasticConstModel.DIMA)), ((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
     ep = ((IVector) ((IVector) previous.get(ElastoPlasticConstModel.PLASTIC_DEFORM)).clone());
     alpha = ((IVector) this.getInternalVar(mat, previous, hm).clone());
 
@@ -250,16 +239,12 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
       this.yieldGradStress(stress, q, am, hm);
       this.yieldGradIntVar(stress, q, mat, hm);
       for (int i = 0; i < am.getNumberOfDualInternalVariables(); i++) {
-        r.setElement(i,
-            -ep.getElement(i) + ((IVector) previous.get(ElastoPlasticConstModel.PLASTIC_DEFORM)).getElement(i)
-                + ((Double) hm.get(ElastoPlasticConstModel.PLASTIC_MULTIPLIER)).doubleValue()
-                    * ((IVector) hm.get(ElastoPlasticConstModel.DFDSIG)).getElement(i));
+        r.setElement(i, -ep.getElement(i) + ((IVector) previous.get(ElastoPlasticConstModel.PLASTIC_DEFORM)).getElement(i)
+            + ((Double) hm.get(ElastoPlasticConstModel.PLASTIC_MULTIPLIER)).doubleValue() * ((IVector) hm.get(ElastoPlasticConstModel.DFDSIG)).getElement(i));
       }
       for (int i = 0; i < this.getNumInternalVar(mat); i++) {
-        r.setElement(i + am.getNumberOfDualInternalVariables(),
-            -alpha.getElement(i) + this.getInternalVar(mat, previous, hm).getElement(i)
-                + ((Double) hm.get(ElastoPlasticConstModel.PLASTIC_MULTIPLIER)).doubleValue()
-                    * ((IVector) hm.get(ElastoPlasticConstModel.DFDQ)).getElement(i));
+        r.setElement(i + am.getNumberOfDualInternalVariables(), -alpha.getElement(i) + this.getInternalVar(mat, previous, hm).getElement(i)
+            + ((Double) hm.get(ElastoPlasticConstModel.PLASTIC_MULTIPLIER)).doubleValue() * ((IVector) hm.get(ElastoPlasticConstModel.DFDQ)).getElement(i));
       }
       err = r.norm();
       if ((Math.abs(f) <= epTol) && (err <= epTol)) {
@@ -283,8 +268,7 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
       for (int i = 0; i < this.getNumInternalVar(mat); i++) {
         for (int j = 0; j < this.getNumInternalVar(mat); j++) {
           invA.setElement(i + am.getNumberOfDualInternalVariables(), j + am.getNumberOfDualInternalVariables(),
-              invA.getElement(i + am.getNumberOfDualInternalVariables(), j + am.getNumberOfDualInternalVariables())
-                  + d1.getElement(i, j));
+              invA.getElement(i + am.getNumberOfDualInternalVariables(), j + am.getNumberOfDualInternalVariables()) + d1.getElement(i, j));
         }
       }
       for (int i = 0; i < am.getNumberOfDualInternalVariables(); i++) {
@@ -310,8 +294,7 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
         v.setElement(i, r.getElement(i) + ddg * ((IVector) hm.get(ElastoPlasticConstModel.DFDSIG)).getElement(i));
       }
       for (int i = 0; i < this.getNumInternalVar(mat); i++) {
-        v.setElement(i + am.getNumberOfDualInternalVariables(), r.getElement(i + am.getNumberOfDualInternalVariables())
-            + ddg * ((IVector) hm.get(ElastoPlasticConstModel.DFDQ)).getElement(i));
+        v.setElement(i + am.getNumberOfDualInternalVariables(), r.getElement(i + am.getNumberOfDualInternalVariables()) + ddg * ((IVector) hm.get(ElastoPlasticConstModel.DFDQ)).getElement(i));
       }
       // v = sel.croutSolver(a, v);
       v = a.mul(v);
@@ -333,8 +316,7 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
         valpha.setElement(i, dalpha);
       }
       alpha.add(valpha);
-      hm.put(ElastoPlasticConstModel.PLASTIC_MULTIPLIER,
-          ((Double) hm.get(ElastoPlasticConstModel.PLASTIC_MULTIPLIER)).doubleValue() + ddg);
+      hm.put(ElastoPlasticConstModel.PLASTIC_MULTIPLIER, ((Double) hm.get(ElastoPlasticConstModel.PLASTIC_MULTIPLIER)).doubleValue() + ddg);
       k++;
     } while (true);
     if (conv && ((Double) hm.get(ElastoPlasticConstModel.PLASTIC_MULTIPLIER)).doubleValue() > 0.0) {
@@ -350,10 +332,8 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
   }
 
   /**
-   * Returns the state of stress from a given state of strain using the
-   * CuttingPlane Plane Algorithm. Evaluates the plastic strains and the
-   * internal variables.
-   * 
+   * Returns the state of stress from a given state of strain using the CuttingPlane Plane Algorithm. Evaluates the
+   * plastic strains and the internal variables.
    * @param et The total strain.
    * @param c The elastic constitutive matrix.
    * @param am am
@@ -364,12 +344,11 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
    * @return Returns the stress vector.
    * @throws ReturnNotAchieved ReturnNotAchieved
    */
-  private boolean cuttingPlane(IVector et, IMatrix c, AnalysisModel am, Material mat, HashMap<Object, Object> hm,
-      HashMap<Object, Object> previous, IVector stress) throws ReturnNotAchieved {
+  private boolean cuttingPlane(IVector et, IMatrix c, AnalysisModel am, Material mat, HashMap<Object, Object> hm, HashMap<Object, Object> previous, IVector stress) throws ReturnNotAchieved {
     boolean conv = true;
-    double f, ddg;
-    IMatrix d = new IMatrix(((Integer) hm.get(ElastoPlasticConstModel.DIMA)),
-        ((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
+    double f;
+    double ddg;
+    IMatrix d = new IMatrix(((Integer) hm.get(ElastoPlasticConstModel.DIMA)), ((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
     IVector ee = new IVector(am.getNumberOfDualInternalVariables());
     IVector dep = new IVector(am.getNumberOfDualInternalVariables());
     IVector dalpha = new IVector(((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
@@ -402,15 +381,13 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
       this.yieldGradIntVar(stress, q, mat, hm);
       v.mul(c, (IVector) hm.get(ElastoPlasticConstModel.DFDSIG));
       w.mul(d, (IVector) hm.get(ElastoPlasticConstModel.DFDQ));
-      hm.put(ElastoPlasticConstModel.DENOM, v.dot((IVector) hm.get(ElastoPlasticConstModel.DFDSIG))
-          + w.dot((IVector) hm.get(ElastoPlasticConstModel.DFDQ)));
+      hm.put(ElastoPlasticConstModel.DENOM, v.dot((IVector) hm.get(ElastoPlasticConstModel.DFDSIG)) + w.dot((IVector) hm.get(ElastoPlasticConstModel.DFDQ)));
       ddg = f / ((Double) hm.get(ElastoPlasticConstModel.DENOM)).doubleValue();
       dep.scale(ddg, (IVector) hm.get(ElastoPlasticConstModel.DFDSIG));
       ep.add(ep, dep);
       dalpha.scale(ddg, (IVector) hm.get(ElastoPlasticConstModel.DFDQ));
       alpha.add(alpha, dalpha);
-      hm.put(ElastoPlasticConstModel.PLASTIC_MULTIPLIER,
-          ((Double) hm.get(ElastoPlasticConstModel.PLASTIC_MULTIPLIER)).doubleValue() + ddg);
+      hm.put(ElastoPlasticConstModel.PLASTIC_MULTIPLIER, ((Double) hm.get(ElastoPlasticConstModel.PLASTIC_MULTIPLIER)).doubleValue() + ddg);
       k++;
     } while (true);
     if (conv) {
@@ -421,9 +398,7 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
   }
 
   /**
-   * Stores the plastic strains and the internal variables in the interactive
-   * variables.
-   * 
+   * Stores the plastic strains and the internal variables in the interactive variables.
    * @param ep ep
    * @param alpha alpha
    * @param mat mat
@@ -433,7 +408,6 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
 
   /**
    * Returns the matrix of generalized plastic moduli.
-   * 
    * @param alpha alpha
    * @param mat mat
    * @param hm hm
@@ -443,16 +417,13 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
 
   /**
    * Returns the number of internal variables this constitutive model.
-   * 
    * @param mat mat
    * @return The number of internal variables.
    */
   public abstract int getNumInternalVar(Material mat);
 
   /**
-   * Returns the yield function value from a given state of stress and internal
-   * variable.
-   * 
+   * Returns the yield function value from a given state of stress and internal variable.
    * @param s s
    * @param q q
    * @param am am
@@ -462,9 +433,7 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
   public abstract double yieldFunction(IVector s, IVector q, AnalysisModel am, Material mat);
 
   /**
-   * Returns the internal variables in stress space from a given set of
-   * variables in strain space.
-   * 
+   * Returns the internal variables in stress space from a given set of variables in strain space.
    * @param alpha alpha
    * @param mat mat
    * @param hm hm
@@ -474,7 +443,6 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
 
   /**
    * Returns the internal variables in strain space this constitutive model.
-   * 
    * @param mat mat
    * @param previous previous
    * @param hm hm
@@ -483,9 +451,7 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
   public abstract IVector getInternalVar(Material mat, HashMap<Object, Object> previous, HashMap<Object, Object> hm);
 
   /**
-   * Returns the Hessian of yield surface w.r.t. the stress components and
-   * internal variables in stress space.
-   * 
+   * Returns the Hessian of yield surface w.r.t. the stress components and internal variables in stress space.
    * @param s The stress vector.
    * @param q The internal variables in stress space.
    * @param am am
@@ -493,13 +459,10 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
    * @param mat mat
    * @return Returns the Hessian of yield surface.
    */
-  public abstract IMatrix yieldHessian(IVector s, IVector q, AnalysisModel am, HashMap<Object, Object> hm,
-      Material mat);
+  public abstract IMatrix yieldHessian(IVector s, IVector q, AnalysisModel am, HashMap<Object, Object> hm, Material mat);
 
   /**
-   * Returns the gradient of yield surface w.r.t. internal variables in stress
-   * space.
-   * 
+   * Returns the gradient of yield surface w.r.t. internal variables in stress space.
    * @param s s
    * @param q q
    * @param mat mat
@@ -509,7 +472,6 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
 
   /**
    * Returns the gradient of yield surface w.r.t. the stress components.
-   * 
    * @param s s
    * @param q q
    * @param am am
@@ -517,23 +479,22 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
    */
   public abstract void yieldGradStress(IVector s, IVector q, AnalysisModel am, HashMap<Object, Object> hm);
 
-}
-
-/**
- * 
- * @author kelson
- */
-final class ReturnNotAchieved extends Exception {
-
-  private static final long serialVersionUID = 1L;
-
   /**
-   * Constructor.
-   * 
-   * @param message message
+   * ReturnNotAchieved.
+   * @author kelson
    */
-  ReturnNotAchieved(String message) {
-    super("Return not achieved with the" + message + "algorithm");
+  final class ReturnNotAchieved extends Exception {
+
+    private static final long serialVersionUID = 1L;
+
+    /**
+     * Constructor.
+     * @param message message
+     */
+    ReturnNotAchieved(String message) {
+      super("Return not achieved with the" + message + "algorithm");
+    }
+
   }
 
 }

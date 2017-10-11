@@ -37,10 +37,9 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.LineBasedMeshDialog;
 import javax.swing.JOptionPane;
 
 /**
- * The command thar refines the mesh.
+ * The command that refines the mesh.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since March, 2016.
  */
 public class LineBasedMeshCommand implements Command {
@@ -50,7 +49,8 @@ public class LineBasedMeshCommand implements Command {
   private DrawingArea da;
 
   /**
-   * @param parent
+   * Constructor.
+   * @param parent parent InternalInterface
    */
   public LineBasedMeshCommand(InternalInterfacePlaneMesh parent) {
     this.intFrame = parent;

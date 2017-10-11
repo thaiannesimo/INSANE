@@ -33,17 +33,14 @@ import br.ufmg.dees.insane.util.loads.PointLoad;
 import java.util.ListIterator;
 
 /**
- * A class to obtain the equivalent nodal values associated with temperature
- * variation prescribed in a volume of an element.
- * 
+ * A class to obtain the equivalent nodal values associated with temperature variation prescribed in a volume of an
+ * element.
  * @author Guilherme Botelho, Roque Pitangueira
  * @since July 2015
- *
  */
 public class VolumeTemperatureVariationEquivalentNodalValue extends TemperatureVariationEquivalentNodalValue {
   /**
    * The constructor.
-   * 
    * @param element The element that contains the prescribed dual value
    * @param load The dual value prescribed in a volume of the element
    */
@@ -71,7 +68,7 @@ public class VolumeTemperatureVariationEquivalentNodalValue extends TemperatureV
     dL = (this.getElmLoad().getShape()).getDerivedShapeFunction(naturalCoords, null);
     jacob.mul(dL, cN);
 
-    return (jacob.determinantLU());
+    return (jacob.determinantLu());
   }
 
 }

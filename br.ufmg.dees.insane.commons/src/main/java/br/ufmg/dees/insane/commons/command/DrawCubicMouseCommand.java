@@ -72,7 +72,7 @@ public class DrawCubicMouseCommand implements Command {
     this.controller = (Controller) ((IView) intFrame.getView()).getController();
     this.da = ((IView) intFrame.getView()).getDrawingArea();
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     controller.deSelectAll();
     ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDCuMsg1"));
@@ -134,8 +134,8 @@ public class DrawCubicMouseCommand implements Command {
       }
 
       if (!aux) {
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        opMV.addVertex(point);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(point);
 
         if (clicks == 1) {
           start = dataStructure.getVerticesList().getLast();
@@ -153,8 +153,8 @@ public class DrawCubicMouseCommand implements Command {
     } else {
 
       if (dataStructure.getVerticesList().size() == 0) {
-        InitHeds opMVFS = new InitHeds(dataStructure);
-        opMVFS.addVertex(point);
+        InitHeds opMvfs = new InitHeds(dataStructure);
+        opMvfs.addVertex(point);
         if (clicks == 1) {
           start = dataStructure.getVerticesList().getLast();
         } else if (clicks == 2) {
@@ -177,8 +177,8 @@ public class DrawCubicMouseCommand implements Command {
           }
         }
 
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        opMV.addVertex(point);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(point);
         if (clicks == 1) {
           start = dataStructure.getVerticesList().getLast();
         } else if (clicks == 2) {
@@ -259,8 +259,8 @@ public class DrawCubicMouseCommand implements Command {
 
     CubicCurve curve = new CubicCurve(start.getCoords(), control1.getCoords(), control2.getCoords(), end.getCoords());
 
-    ConstructEdge opME = new ConstructEdge(dataStructure);
-    opME.addEdge(start, end, control1, control2, curve);
+    ConstructEdge opMe = new ConstructEdge(dataStructure);
+    opMe.addEdge(start, end, control1, control2, curve);
     controller.setModel(dataStructure);
     da.recompose();
     da.display();

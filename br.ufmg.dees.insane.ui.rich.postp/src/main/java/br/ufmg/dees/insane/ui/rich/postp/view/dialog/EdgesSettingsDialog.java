@@ -57,6 +57,7 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 /**
+ * EdgesSettings Dialog.
  * @author Samuel Silva Penna
  * @since March 2007
  */
@@ -103,9 +104,6 @@ public class EdgesSettingsDialog extends JDialog {
   private GeneralInternalInterfacePostp intFrame;
   private PostpViewState state;
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
 
   /**
@@ -117,7 +115,7 @@ public class EdgesSettingsDialog extends JDialog {
    */
   public EdgesSettingsDialog(Frame parent, boolean modal) {
     super(parent, modal);
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp",
+    this.bundle = ResourceBundle.getBundle("UiRichPostp",
         intFrame.getOwner().getLocale());
     initComponents();
   }
@@ -132,7 +130,7 @@ public class EdgesSettingsDialog extends JDialog {
     super(parent.getOwner(), modal);
     this.intFrame = parent;
     this.state = (PostpViewState) ((IView) this.intFrame.getView()).getViewState();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp",
+    this.bundle = ResourceBundle.getBundle("UiRichPostp",
         intFrame.getOwner().getLocale());
     initComponents();
   }
@@ -510,7 +508,7 @@ public class EdgesSettingsDialog extends JDialog {
   }
 
   /**
-   * 
+   * approvedPerform Method.
    */
   private void approvedPerform() {
     if (allWindowsCheckBox.isSelected()) {
@@ -518,9 +516,7 @@ public class EdgesSettingsDialog extends JDialog {
         if (this.intFrame.getOwner().getDesktop().getAllFrames()[i] instanceof GeneralInternalInterfacePostp) {
           EdgeVisualizable edgeVisualizable = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) this.intFrame
               .getOwner().getDesktop().getAllFrames()[i]).getView()).getViewState()).getEdgeVisualizable();
-          EdgeStateVisualizable edgeStateVisualizable = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) this.intFrame
-              .getOwner().getDesktop().getAllFrames()[i]).getView()).getViewState()).getEdgeStateVisualizable();
-
+          
           edgeVisualizable.setLabelFontType((String) this.fontComboBox.getSelectedItem());
           edgeVisualizable.setLabelSize(Integer.parseInt((String) this.fontSizeComboBox.getSelectedItem()));
           if (plainRadioButton.isSelected()) {
@@ -542,6 +538,9 @@ public class EdgesSettingsDialog extends JDialog {
           float aux = Float.parseFloat(edgeLineWidthTextField.getText());
           edgeVisualizable.setWidth(aux);
           aux = Float.parseFloat(stateEdgeLineWidthTextField.getText());
+          
+          EdgeStateVisualizable edgeStateVisualizable = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) this.intFrame
+              .getOwner().getDesktop().getAllFrames()[i]).getView()).getViewState()).getEdgeStateVisualizable();
           edgeStateVisualizable.setWidth(aux);
 
           float intensity = Float.parseFloat(intensityEdgeLineTextField.getText());
@@ -569,8 +568,6 @@ public class EdgesSettingsDialog extends JDialog {
     } else if (selectedWindowsCheckBox.isSelected()) {
       EdgeVisualizable edgeVisualizable = ((PostpViewState) ((IView) this.intFrame.getView()).getViewState())
           .getEdgeVisualizable();
-      EdgeStateVisualizable edgeStateVisualizable = ((PostpViewState) ((IView) this.intFrame.getView()).getViewState())
-          .getEdgeStateVisualizable();
 
       edgeVisualizable.setLabelFontType((String) this.fontComboBox.getSelectedItem());
       edgeVisualizable.setLabelSize(Integer.parseInt((String) this.fontSizeComboBox.getSelectedItem()));
@@ -593,6 +590,9 @@ public class EdgesSettingsDialog extends JDialog {
       float aux = Float.parseFloat(edgeLineWidthTextField.getText());
       edgeVisualizable.setWidth(aux);
       aux = Float.parseFloat(stateEdgeLineWidthTextField.getText());
+      
+      EdgeStateVisualizable edgeStateVisualizable = ((PostpViewState) ((IView) this.intFrame.getView()).getViewState())
+          .getEdgeStateVisualizable();
       edgeStateVisualizable.setWidth(aux);
 
       float intensity = Float.parseFloat(intensityEdgeLineTextField.getText());

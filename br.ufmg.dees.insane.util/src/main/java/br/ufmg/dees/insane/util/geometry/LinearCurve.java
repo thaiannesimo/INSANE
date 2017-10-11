@@ -85,18 +85,16 @@ public class LinearCurve extends Curve implements Serializable, Cloneable {
    * Discretizes this curve.
    */
   public void discrete() {
-    double nx, ny, t1, t2;
-    double p1x, p1y, p2x, p2y;
-    p1x = pIni.getX();
-    p1y = pIni.getY();
-    p2x = pEnd.getX();
-    p2y = pEnd.getY();
+    double p1x = pIni.getX();
+    double p1y = pIni.getY();
+    double p2x = pEnd.getX();
+    double p2y = pEnd.getY();
     IPoint3d[] mapping = new IPoint3d[this.getNParts() + 1];
     for (int count = 0; count <= this.getNParts(); count++) {
-      t1 = (double) count / this.getNParts();
-      t2 = 1.0 - t1;
-      nx = t1 * p2x + t2 * p1x;
-      ny = t1 * p2y + t2 * p1y;
+      double t1 = (double) count / this.getNParts();
+      double t2 = 1.0 - t1;
+      double nx = t1 * p2x + t2 * p1x;
+      double ny = t1 * p2y + t2 * p1y;
       mapping[count] = new IPoint3d(nx, ny, pIni.getZ());
     }
     this.setDiscrete(mapping);
@@ -110,16 +108,14 @@ public class LinearCurve extends Curve implements Serializable, Cloneable {
    * @return an array of IPoint3d with the discrete points of this curve
    */
   public IPoint3d getPoint(double t) {
-    double nx, ny, t1, t2;
-    double p1x, p1y, p2x, p2y;
-    t1 = t;
-    t2 = 1.0 - t;
-    p1x = pIni.getX();
-    p1y = pIni.getY();
-    p2x = pEnd.getX();
-    p2y = pEnd.getY();
-    nx = t1 * p2x + t2 * p1x;
-    ny = t1 * p2y + t2 * p1y;
+    double t1 = t;
+    double t2 = 1.0 - t;
+    double p1x = pIni.getX();
+    double p1y = pIni.getY();
+    double p2x = pEnd.getX();
+    double p2y = pEnd.getY();
+    double nx = t1 * p2x + t2 * p1x;
+    double ny = t1 * p2y + t2 * p1y;
     IPoint3d[] mapping = new IPoint3d[1];
     mapping[0] = new IPoint3d(nx, ny, pIni.getZ());
     this.setDiscrete(mapping);
@@ -127,16 +123,16 @@ public class LinearCurve extends Curve implements Serializable, Cloneable {
   }
 
   /**
-   * @param ini
-   *          the pIni to set
+   * Sets the PIni.
+   * @param ini the pIni to set
    */
   public void setPIni(IPoint3d ini) {
     pIni = ini;
   }
 
   /**
-   * @param end
-   *          the pEnd to set
+   * Sets the pEnd.
+   * @param end the pEnd to set
    */
   public void setPEnd(IPoint3d end) {
     pEnd = end;

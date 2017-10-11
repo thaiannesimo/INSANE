@@ -75,7 +75,7 @@ public class MakePolygonalHoleMouseCommand implements Command {
     this.controller = (Controller) ((IView) intFrame.getView()).getController();
     this.da = ((IView) intFrame.getView()).getDrawingArea();
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMPHMsg1"));
     vList = new LinkedList<Vertex>();
@@ -104,8 +104,8 @@ public class MakePolygonalHoleMouseCommand implements Command {
     } else {
 
       if (dataStructure.getVerticesList().size() == 0) {
-        InitHeds opMVFS = new InitHeds(dataStructure);
-        opMVFS.addVertex(point);
+        InitHeds opMvfs = new InitHeds(dataStructure);
+        opMvfs.addVertex(point);
 
         // if Z is locked, get its value;
         if (((IView) controller.getView()).getViewState().isZLocked()) {
@@ -129,8 +129,8 @@ public class MakePolygonalHoleMouseCommand implements Command {
               .setZ(((IView) controller.getView()).getViewState().getZ());
         }
 
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        opMV.addVertex(point);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(point);
         controller.setModel(dataStructure);
         da.recompose();
         da.display();
@@ -180,8 +180,8 @@ public class MakePolygonalHoleMouseCommand implements Command {
           da.setRigthMouseClickedCmd(new MakePolygonalHoleMouseCommand2(intFrame));
         } else {
           clicks--;
-          RemoveVertex opKV = new RemoveVertex(dataStructure);
-          opKV.removeVertex(dataStructure.getVerticesList().getLast().getId());
+          RemoveVertex opKv = new RemoveVertex(dataStructure);
+          opKv.removeVertex(dataStructure.getVerticesList().getLast().getId());
           newP = null;
         }
       } else {
@@ -216,8 +216,8 @@ public class MakePolygonalHoleMouseCommand implements Command {
           controller.getComposer("VERTEX_COMPOSER").deSelectAll();
         } else {
           clicks--;
-          RemoveVertex opKV = new RemoveVertex(dataStructure);
-          opKV.removeVertex(dataStructure.getVerticesList().getLast().getId());
+          RemoveVertex opKv = new RemoveVertex(dataStructure);
+          opKv.removeVertex(dataStructure.getVerticesList().getLast().getId());
           newP = null;
         }
       } else {

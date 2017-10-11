@@ -37,8 +37,6 @@ import com.itextpdf.text.Element;
 import com.itextpdf.text.Phrase;
 import com.itextpdf.text.pdf.PdfPTable;
 
-import org.apache.axiom.om.OMElement;
-
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
@@ -48,10 +46,10 @@ import java.util.StringTokenizer;
 
 import javax.xml.namespace.QName;
 
+import org.apache.axiom.om.OMElement;
+
 /**
- * A class to create a pdf report file from a INSANE xml file for a framed
- * model.
- * 
+ * A class to create a pdf report file from a INSANE xml file for a framed model.
  * @author Pitangueira, Roque Luiz.
  * @since 21.05.2011
  */
@@ -63,9 +61,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
   private ArrayList<OMElement> elements;
 
   /**
-   * Constructs an instance of PDFReport for a framed model and initializes the
-   * xml root and name space.
-   * 
+   * Constructs an instance of PDFReport for a framed model and initializes the xml root and name space.
    * @param xmlFile The xml file name
    * @param pdfFile The report pdf file
    */
@@ -78,9 +74,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
   }
 
   /**
-   * Constructs an instance of PDFReport for framed model and initializes the
-   * xml root and name space.
-   * 
+   * Constructs an instance of PDFReport for framed model and initializes the xml root and name space.
    * @param xmlFile The xml file name
    */
   public FramedModelPdfReport(String xmlFile) {
@@ -92,21 +86,25 @@ public abstract class FramedModelPdfReport extends PdfReport {
   }
 
   /**
+   * Returns the displacementLabels.
    * @return the displacementLabels
    */
   protected abstract String[] getDisplacementLabels();
 
   /**
-   * @return the displacementLabels
+   * Returns the forceLabels.
+   * @return the forceLabels
    */
   protected abstract String[] getForceLabels();
 
   /**
-   * @return the displacementLabels
+   * Returns the sectionLabels.
+   * @return the sectionLabels
    */
   protected abstract String[] getSectionLabels();
 
   /**
+   * Returns the materials.
    * @return the materials
    */
   protected ArrayList<OMElement> getMaterials() {
@@ -114,6 +112,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
   }
 
   /**
+   * Sets the materials.
    * @param materials the materials to set
    */
   protected void setMaterials(ArrayList<OMElement> materials) {
@@ -121,6 +120,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
   }
 
   /**
+   * Returns the sections.
    * @return the sections
    */
   protected ArrayList<OMElement> getSections() {
@@ -128,6 +128,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
   }
 
   /**
+   * Sets the sections.
    * @param sections the sections to set
    */
   protected void setSections(ArrayList<OMElement> sections) {
@@ -135,6 +136,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
   }
 
   /**
+   * Returns the nodes.
    * @return the nodes
    */
   protected ArrayList<OMElement> getNodes() {
@@ -142,6 +144,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
   }
 
   /**
+   * Sets the nodes.
    * @param nodes the nodes to set
    */
   protected void setNodes(ArrayList<OMElement> nodes) {
@@ -149,6 +152,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
   }
 
   /**
+   * Returns the elements.
    * @return the elements
    */
   protected ArrayList<OMElement> getElements() {
@@ -156,6 +160,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
   }
 
   /**
+   * Sets the elements.
    * @param elements the elements to set
    */
   protected void setElements(ArrayList<OMElement> elements) {
@@ -168,7 +173,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
   protected void readMaterials() {
     OMElement modelElement = this.getRoot().getFirstChildWithName(new QName(this.getNs(), "Model"));
     OMElement materialsElement = modelElement.getFirstChildWithName(new QName(this.getNs(), "MaterialList"));
-    ArrayList<OMElement> materials = XmlTools.getAllElasticMaterialFromXML(materialsElement);
+    ArrayList<OMElement> materials = XmlTools.getAllElasticMaterialFromXml(materialsElement);
     this.setMaterials(materials);
   }
 
@@ -178,7 +183,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
   protected void readSections() {
     OMElement modelElement = this.getRoot().getFirstChildWithName(new QName(this.getNs(), "Model"));
     OMElement sectionsElement = modelElement.getFirstChildWithName(new QName(this.getNs(), "DegenerationList"));
-    ArrayList<OMElement> sections = XmlTools.getAllPrescribedSectionFromXML(sectionsElement);
+    ArrayList<OMElement> sections = XmlTools.getAllPrescribedSectionFromXml(sectionsElement);
     this.setSections(sections);
   }
 
@@ -198,7 +203,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
   protected void readElements() {
     OMElement modelElement = this.getRoot().getFirstChildWithName(new QName(this.getNs(), "Model"));
     OMElement elementsElement = modelElement.getFirstChildWithName(new QName(this.getNs(), "ElementList"));
-    ArrayList<OMElement> elements = XmlTools.getAllBarsFromXML(elementsElement);
+    ArrayList<OMElement> elements = XmlTools.getAllBarsFromXml(elementsElement);
     this.setElements(elements);
   }
 
@@ -206,7 +211,6 @@ public abstract class FramedModelPdfReport extends PdfReport {
   @SuppressWarnings("rawtypes")
   protected void printMaterials() {
     boolean exists = false;
-    ArrayList<OMElement> materialList = this.getMaterials();
     PdfPTable tableMat = new PdfPTable(4);
     tableMat.addCell(PdfReportTools.getCell("Material", true));
     tableMat.addCell(PdfReportTools.getCell("E", true));
@@ -221,6 +225,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
     nfS.setMaximumFractionDigits(3);
     nfS.setMinimumFractionDigits(3);
 
+    ArrayList<OMElement> materialList = this.getMaterials();
     if (!(materialList == null)) {
       Iterator materialListIter = materialList.iterator();
       while (materialListIter.hasNext()) {
@@ -253,7 +258,6 @@ public abstract class FramedModelPdfReport extends PdfReport {
   @SuppressWarnings("rawtypes")
   protected void printSections() {
     boolean exists = false;
-    ArrayList<OMElement> sectionsList = this.getSections();
     String[] properties = this.getSectionLabels();
 
     PdfPTable tableMat = new PdfPTable(properties.length + 2);
@@ -271,6 +275,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
     nfS.setMaximumFractionDigits(3);
     nfS.setMinimumFractionDigits(3);
 
+    ArrayList<OMElement> sectionsList = this.getSections();
     if (!(sectionsList == null)) {
       exists = true;
       Iterator sectionListIter = sectionsList.iterator();
@@ -303,7 +308,6 @@ public abstract class FramedModelPdfReport extends PdfReport {
   @SuppressWarnings("rawtypes")
   protected void printNodes() {
     boolean exists = false;
-    ArrayList<OMElement> nodeList = this.getNodes();
     PdfPTable table = new PdfPTable(4);
     table.addCell(PdfReportTools.getCell("Node", true));
     table.addCell(PdfReportTools.getCell("X", true));
@@ -318,6 +322,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
     nf3.setMinimumFractionDigits(3);
     nf3.setMaximumFractionDigits(3);
 
+    ArrayList<OMElement> nodeList = this.getNodes();
     if (!(nodeList == null)) {
 
       Iterator nodeListIter = nodeList.iterator();
@@ -353,7 +358,6 @@ public abstract class FramedModelPdfReport extends PdfReport {
   @SuppressWarnings("rawtypes")
   protected void printElements() {
     boolean exists = false;
-    ArrayList<OMElement> elementList = this.getElements();
     PdfPTable table = new PdfPTable(4);
     table.addCell(PdfReportTools.getCell("Bar", true));
     table.addCell(PdfReportTools.getCell("Initial Node", true));
@@ -363,6 +367,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
     table.setWidthPercentage(4 * 16);
     table.setHeaderRows(1);
 
+    ArrayList<OMElement> elementList = this.getElements();
     if (!(elementList == null)) {
       Iterator elmListIter = elementList.iterator();
       while (elmListIter.hasNext()) {
@@ -399,18 +404,18 @@ public abstract class FramedModelPdfReport extends PdfReport {
   @SuppressWarnings("rawtypes")
   protected void printRestraints() {
     boolean exists = false;
-    ArrayList<OMElement> nodesList = this.getNodes();
     String[] dofLabes = this.getDisplacementLabels();
-    int nDOF = dofLabes.length;
-    PdfPTable table = new PdfPTable(nDOF + 1);
+    int nDof = dofLabes.length;
+    PdfPTable table = new PdfPTable(nDof + 1);
     table.addCell(PdfReportTools.getCell("Node", true));
     for (int i = 0; i < dofLabes.length; i++) {
       table.addCell(PdfReportTools.getCell(dofLabes[i], true));
     }
     table.setHorizontalAlignment(Element.ALIGN_LEFT);
-    table.setWidthPercentage((nDOF + 1) * 16);
+    table.setWidthPercentage((nDof + 1) * 16);
     table.setHeaderRows(1);
 
+    ArrayList<OMElement> nodesList = this.getNodes();
     if (!(nodesList == null)) {
       Iterator nodeListIter = nodesList.iterator();
       while (nodeListIter.hasNext()) {
@@ -449,7 +454,6 @@ public abstract class FramedModelPdfReport extends PdfReport {
   @SuppressWarnings("rawtypes")
   protected void printDisplacements() {
     boolean exists = false;
-    ArrayList<OMElement> nodeList = this.getNodes();
     String[] dofLabels = this.getDisplacementLabels();
     PdfPTable table = new PdfPTable(dofLabels.length + 1);
     table.addCell(PdfReportTools.getCell("Node", true));
@@ -465,6 +469,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
     nfS.setMaximumFractionDigits(3);
     nfS.setMinimumFractionDigits(3);
 
+    ArrayList<OMElement> nodeList = this.getNodes();
     if (!(nodeList == null)) {
       Iterator nodeListIter = nodeList.iterator();
       while (nodeListIter.hasNext()) {
@@ -503,7 +508,6 @@ public abstract class FramedModelPdfReport extends PdfReport {
   @SuppressWarnings("rawtypes")
   protected void printReactions() {
     boolean exists = false;
-    ArrayList<OMElement> nodeList = this.getNodes();
     String[] forcesLabels = this.getForceLabels();
     PdfPTable table = new PdfPTable(forcesLabels.length + 1);
     table.addCell(PdfReportTools.getCell("Node", true));
@@ -519,6 +523,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
     nfS.setMaximumFractionDigits(3);
     nfS.setMinimumFractionDigits(3);
 
+    ArrayList<OMElement> nodeList = this.getNodes();
     if (!(nodeList == null)) {
       Iterator nodeListIter = nodeList.iterator();
       while (nodeListIter.hasNext()) {
@@ -560,7 +565,6 @@ public abstract class FramedModelPdfReport extends PdfReport {
   @SuppressWarnings("rawtypes")
   protected void printForces() {
     boolean exists = false;
-    ArrayList<OMElement> elementList = this.getElements();
     String[] forcesLabels = this.getForceLabels();
     PdfPTable tableActionsElements = new PdfPTable(2 * forcesLabels.length + 1);
     tableActionsElements.addCell(PdfReportTools.getEmptyCell());
@@ -582,6 +586,7 @@ public abstract class FramedModelPdfReport extends PdfReport {
     nfS.setMaximumFractionDigits(3);
     nfS.setMinimumFractionDigits(3);
 
+    ArrayList<OMElement> elementList = this.getElements();
     if (!(elementList == null)) {
 
       Iterator elemListIter = elementList.iterator();
@@ -624,7 +629,6 @@ public abstract class FramedModelPdfReport extends PdfReport {
 
   /**
    * Create the bar forces title.
-   * 
    * @return The bar forces title
    */
   protected Phrase getForcesTitle() {
@@ -638,7 +642,6 @@ public abstract class FramedModelPdfReport extends PdfReport {
 
   /**
    * Create the cross sections title.
-   * 
    * @return The cross sections title
    */
   protected Phrase getCrossSectionsTitle() {
@@ -652,7 +655,6 @@ public abstract class FramedModelPdfReport extends PdfReport {
 
   /**
    * Create the materials title.
-   * 
    * @return The materials title
    */
   protected Phrase getMaterialsTitle() {
@@ -666,7 +668,6 @@ public abstract class FramedModelPdfReport extends PdfReport {
 
   /**
    * Create the nodes title.
-   * 
    * @return The nodes title
    */
   protected Phrase getNodesTitle() {
@@ -680,7 +681,6 @@ public abstract class FramedModelPdfReport extends PdfReport {
 
   /**
    * Create the elements title.
-   * 
    * @return The elements title
    */
   protected Phrase getElementsTitle() {
@@ -694,7 +694,6 @@ public abstract class FramedModelPdfReport extends PdfReport {
 
   /**
    * Create the restraints title.
-   * 
    * @return The restraints title
    */
   protected Phrase getRestraintsTitle() {
@@ -708,7 +707,6 @@ public abstract class FramedModelPdfReport extends PdfReport {
 
   /**
    * Create the reactions title.
-   * 
    * @return The reactions title
    */
   protected Phrase getReactionsTitle() {
@@ -722,7 +720,6 @@ public abstract class FramedModelPdfReport extends PdfReport {
 
   /**
    * Create the displacements title.
-   * 
    * @return The displacements title
    */
   protected Phrase getDisplacementsTitle() {

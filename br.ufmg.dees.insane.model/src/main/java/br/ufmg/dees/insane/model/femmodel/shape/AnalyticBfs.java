@@ -30,10 +30,8 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ThinPlateElementQuadrilateral;
 
 /**
- * A class representing shape referring to the rectangular plate-bending element
- * conforming of four node developed by Bogner, Fox and Schmit, called BFS.
- * Analytic version.
- * 
+ * A class representing shape referring to the rectangular plate-bending element conforming of four node developed by
+ * Bogner, Fox and Schmit, called BFS. Analytic version.
  * @author Roque Pitangueira, Samuel Silva Penna
  * @since 07/05/2008, last modified 24/08/2012
  */
@@ -45,4 +43,5 @@ public class AnalyticBfs extends Bfs {
   public Element getElement() {
     return new ThinPlateElementQuadrilateral();
   }
+
 }

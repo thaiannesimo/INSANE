@@ -41,7 +41,6 @@ import java.util.HashMap;
 
 /**
  * A class representing a PlaneTruss analysis model of a FrameElement.
- * 
  * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina
  * @since September 2003, last modified June 2008
  */
@@ -230,7 +229,6 @@ public class Grid extends FrameElmAnalysis {
 
   @Override
   public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
-    double[] angles = { 0, 0, 0 };
     // Calculating element length, cos and sin
     IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
     IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1), cN.getElement(1, 2));
@@ -250,6 +248,7 @@ public class Grid extends FrameElmAnalysis {
       vz = 0.0;
     }
 
+    double[] angles = { 0, 0, 0 };
     angles[0] = 0;
     if (vz > 0.0 && vx < 0.0) {
       angles[1] = Math.PI + Math.atan(Math.abs(vz / vx));
@@ -274,7 +273,7 @@ public class Grid extends FrameElmAnalysis {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dy");
     spv.addPointValue("Rx");
@@ -284,9 +283,9 @@ public class Grid extends FrameElmAnalysis {
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -294,7 +293,7 @@ public class Grid extends FrameElmAnalysis {
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dy")) {
       return 0;
     } else if (s.trim().equals("Rx")) {
@@ -307,7 +306,7 @@ public class Grid extends FrameElmAnalysis {
   }
 
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dy") || s.trim().equals("Rx") || s.trim().equals("Rz")) {
       b = true;
@@ -316,7 +315,7 @@ public class Grid extends FrameElmAnalysis {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 3 * n;
   }
 
@@ -483,8 +482,7 @@ public class Grid extends FrameElmAnalysis {
   }
 
   @Override
-  public IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs,
-      ArrayList<PointValueArray> lfs) {
+  public IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs, ArrayList<PointValueArray> lfs) {
     // Adding the initial node forces
     double fy = ifs.getElement(0);
     double mx = ifs.getElement(1);
@@ -538,8 +536,7 @@ public class Grid extends FrameElmAnalysis {
   }
 
   @Override
-  public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, IVector dn, PointValues da,
-      double[] ps) {
+  public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, IVector dn, PointValues da, double[] ps) {
     // forces at section A
     double mxA = fa.getDoublePointValue(1);
     double mzA = -fa.getDoublePointValue(2);

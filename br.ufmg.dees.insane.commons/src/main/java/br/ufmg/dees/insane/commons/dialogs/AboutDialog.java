@@ -53,6 +53,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.border.MatteBorder;
 
 /**
+ * About Dialog.
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @since July 2004
  */
@@ -69,7 +70,7 @@ public class AboutDialog extends EnhancedDialog {
   public AboutDialog(InsaneInterface parent) {
     super(parent, "", true);
 
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.full.langpack.UiRichFull",
+    ResourceBundle bundle = ResourceBundle.getBundle("UiRichFull",
         parent.getLocale());
 
     this.setTitle(bundle.getString("aboutTitle"));
@@ -183,7 +184,7 @@ public class AboutDialog extends EnhancedDialog {
 
       FontMetrics fm = g.getFontMetrics();
 
-      ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons",
+      ResourceBundle bundle = ResourceBundle.getBundle("Commons",
           parent.getCurrentLocale());
       String version = bundle.getString("gVersion") + " " + InsaneProperties.getVersion();
       g.setFont(new Font("Dialog", Font.PLAIN, 15));
@@ -200,7 +201,6 @@ public class AboutDialog extends EnhancedDialog {
 
       int y = firstLineOffset;
 
-      // g.setFont(new Font("Dialog", Font.PLAIN, 10));
       g.setColor(Color.BLACK);
 
       for (int i = 0; i <= lines; i++) {
@@ -262,6 +262,7 @@ public class AboutDialog extends EnhancedDialog {
           try {
             Thread.sleep(100);
           } catch (Exception e) {
+            //does nothing
           }
 
           repaint(LEFT + getWidth() / 2 - maxWidth, TOP, maxWidth * 2, getHeight() - TOP - BOTTOM);

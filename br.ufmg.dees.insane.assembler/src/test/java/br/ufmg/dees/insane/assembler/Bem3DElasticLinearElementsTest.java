@@ -58,13 +58,13 @@ import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
-import junit.framework.TestCase;
 
 import java.util.HashMap;
 
+import junit.framework.TestCase;
+
 /**
  * A test of the class BemAssembler.
- * 
  * @since April 2012
  */
 public class Bem3DElasticLinearElementsTest extends TestCase {
@@ -193,14 +193,14 @@ public class Bem3DElasticLinearElementsTest extends TestCase {
 
     BemProblemDriver problemDriver = new BemProblemDriver();
 
-    Shape shapeQ4 = new BQ4();
-
-    ConstitutiveModel cm = new LinearElasticConstModel();
-
     Material m = new LinearElasticIsotropic();
     m.setMaterialValues(Material.ELASTICITY, 20000.0);
     m.setMaterialValues(Material.POISSON, 0.32);
 
+    Shape shapeQ4 = new BQ4();
+
+    ConstitutiveModel cm = new LinearElasticConstModel();
+    
     model.add(m);
     model.add(cm);
     model.add(shapeQ4);
@@ -298,7 +298,9 @@ public class Bem3DElasticLinearElementsTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testWriteResults.
+   **/
   public void testWriteResults() {
 
     if (print) {
@@ -308,28 +310,27 @@ public class Bem3DElasticLinearElementsTest extends TestCase {
     }
 
     BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();
-    problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR,
-        BemProblemDriver.SELFREGULAR);
-    problemDriver.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE, BemProblemDriver.SELFREGULAR,
-        BemProblemDriver.SELFREGULAR);
+    problemDriver.setFirstBie(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
+    problemDriver.setSecondBie(BemProblemDriver.DUAL_INTERNAL_VARIABLE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
 
-    IVector eSRBoundarySolution = BemTestsAuxiliaryClass.evaluateSolutionVector(assembler, problemDriver, loadCase);
-    model.setBoundarySolutionOnNodes(eSRBoundarySolution);
-    BemTestsAuxiliaryClass.compareTwoVectors(getBoundarySolutionReference(), eSRBoundarySolution, 1e-6, print);
+    IVector eSrBoundarySolution = BemTestsAuxiliaryClass.evaluateSolutionVector(assembler, problemDriver, loadCase);
+    model.setBoundarySolutionOnNodes(eSrBoundarySolution);
+    BemTestsAuxiliaryClass.compareTwoVectors(getBoundarySolutionReference(), eSrBoundarySolution, 1e-6, print);
 
     assembler.evaluateInternalDisplacements();
-    IVector eSRInternalDisplacementSolution = model.getInternalDisplacementSolutionFromNodesAsVector();
-    BemTestsAuxiliaryClass.compareTwoVectors(getInternalSolutionReference(), eSRInternalDisplacementSolution, 1e-6,
-        print);
+    IVector eSrInternalDisplacementSolution = model.getInternalDisplacementSolutionFromNodesAsVector();
+    BemTestsAuxiliaryClass.compareTwoVectors(getInternalSolutionReference(), eSrInternalDisplacementSolution, 1e-6, print);
 
-    assembler.evaluateSecondBIE();
-    IVector eSRStressSolution = model
-        .getSecondVariableFromActiveInitialFieldNodes(problemDriver.getSecondBIEVariableLabel());
-    BemTestsAuxiliaryClass.compareTwoVectors(getStressSolutionReference(), eSRStressSolution, 1e-6, print);
+    assembler.evaluateSecondBie();
+    IVector eSrStressSolution = model.getSecondVariableFromActiveInitialFieldNodes(problemDriver.getSecondBieVariableLabel());
+    BemTestsAuxiliaryClass.compareTwoVectors(getStressSolutionReference(), eSrStressSolution, 1e-6, print);
 
   }
 
-  /** @return A vector. */
+  /**
+   * getBoundarySolutionReference.
+   * @return A vector
+   **/
   private IVector getBoundarySolutionReference() {
 
     IVector v = new IVector(24);
@@ -363,7 +364,10 @@ public class Bem3DElasticLinearElementsTest extends TestCase {
 
   }
 
-  /** @return A vector. */
+  /**
+   * getInternalSolutionReference.
+   * @return A vector
+   **/
   private IVector getInternalSolutionReference() {
 
     IVector v = new IVector(9);
@@ -382,7 +386,10 @@ public class Bem3DElasticLinearElementsTest extends TestCase {
 
   }
 
-  /** @return A vector. */
+  /**
+   * getStressSolutionReference.
+   * @return A vector
+   **/
   private IVector getStressSolutionReference() {
 
     IVector v = new IVector(66);

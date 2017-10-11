@@ -30,7 +30,6 @@ import java.io.Serializable;
 
 /**
  * Class representing a solid mech problem driver.
- * 
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2007
  */
@@ -74,12 +73,12 @@ public abstract class SolidMech extends ProblemDriver implements Serializable {
   }
 
   @Override
-  public String getMPInternalVariableLabel() {
+  public String getMpInternalVariableLabel() {
     return "Strain";
   }
 
   @Override
-  public String getMPInternalDualVariableLabel() {
+  public String getMpInternalDualVariableLabel() {
     return "Stress";
   }
 

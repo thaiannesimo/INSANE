@@ -87,21 +87,21 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 
   private static final long serialVersionUID = 1L;
   // labels
-  private JLabel labelV1ID;
+  private JLabel labelV1Id;
   private JLabel labelV1CoordX;
   private JLabel labelV1CoordY;
   private JLabel labelV1CoordZ;
-  private JLabel labelV2ID;
+  private JLabel labelV2Id;
   private JLabel labelV2CoordX;
   private JLabel labelV2CoordY;
   private JLabel labelV2CoordZ;
 
   // fields
-  private DecimalField fieldV1ID;
+  private DecimalField fieldV1Id;
   private DecimalField fieldV1CoordX;
   private DecimalField fieldV1CoordY;
   private DecimalField fieldV1CoordZ;
-  private DecimalField fieldV2ID;
+  private DecimalField fieldV2Id;
   private DecimalField fieldV2CoordX;
   private DecimalField fieldV2CoordY;
   private DecimalField fieldV2CoordZ;
@@ -160,10 +160,10 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
   private DrawingArea da;
   private ResourceBundle bundle;
 
-  private String v1ID;
+  private String v1Id;
   private IPoint3d v1Coords;
   private Vertex v1;
-  private String v2ID;
+  private String v2Id;
   private IPoint3d v2Coords;
   private Vertex v2;
   private int sizeV;
@@ -173,9 +173,6 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
   private double deltaY;
   private double deltaZ;
   private Face face;
-
-  // *****************************************************************************************************************************************
-  // //
 
   /**
    * The Constructor method for this class.
@@ -190,7 +187,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
     this.controller = (Controller) ((IView) intFrame.getView()).getController();
     this.da = ((IView) intFrame.getView()).getDrawingArea();
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     if (hasFaces) {
       initComponents1();
@@ -198,9 +195,6 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
       initComponents2();
     }
   }
-
-  // *****************************************************************************************************************************************
-  // //
 
   /**
    * Initializes the components of the dialog if the model has faces.
@@ -225,9 +219,6 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
     getContentPane().setLayout(null);
     clearAll();
 
-    // *****************************************************************************************************************************************
-    // //
-
     // initializing all the variables
     panelVertices = new JPanel();
     verticesSelectButton = new JButton();
@@ -237,8 +228,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
     facesSelectButton = new JButton();
     panelVertex1 = new JPanel();
     existingV1RadioButton = new JRadioButton();
-    labelV1ID = new JLabel();
-    fieldV1ID = new DecimalField();
+    labelV1Id = new JLabel();
+    fieldV1Id = new DecimalField();
     newV1RadioButton = new JRadioButton();
     labelV1CoordX = new JLabel();
     fieldV1CoordX = new DecimalField();
@@ -251,8 +242,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
     getBasePointButton = new JButton();
     panelVertex2 = new JPanel();
     existingV2RadioButton = new JRadioButton();
-    labelV2ID = new JLabel();
-    fieldV2ID = new DecimalField();
+    labelV2Id = new JLabel();
+    fieldV2Id = new DecimalField();
     newV2RadioButton = new JRadioButton();
     labelV2CoordX = new JLabel();
     fieldV2CoordX = new DecimalField();
@@ -267,9 +258,6 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
     verticesList = controller.getSelectedVerticesList();
     edgesList = controller.getSelectedEdgesList();
     facesList = controller.getSelectedFacesList();
-
-    // *****************************************************************************************************************************************
-    // //
 
     // panel vertices to copy
     panelVertices.setLayout(new GridLayout());
@@ -424,9 +412,6 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
       }
     });
 
-    // *****************************************************************************************************************************************
-    // //
-
     // panel vertex 1
     panelVertex1.setLayout(null);
     panelVertex1.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCOPanelBase"),
@@ -442,8 +427,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 
       public void actionPerformed(ActionEvent e) {
         if (existingV1RadioButton.isSelected()) {
-          labelV1ID.setEnabled(true);
-          fieldV1ID.setEnabled(true);
+          labelV1Id.setEnabled(true);
+          fieldV1Id.setEnabled(true);
           newV1RadioButton.setSelected(false);
           labelV1CoordX.setEnabled(false);
           fieldV1CoordX.setEnabled(false);
@@ -464,17 +449,17 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
     panelVertex1.add(existingV1RadioButton);
     existingV1RadioButton.setBounds(5, 15, 130, 20);
 
-    // label vertex 1 ID
-    labelV1ID.setText(bundle.getString("dlgVertexID"));
-    labelV1ID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex1.add(labelV1ID);
-    labelV1ID.setBounds(10, 38, 65, 25);
+    // label vertex 1 Id
+    labelV1Id.setText(bundle.getString("dlgVertexId"));
+    labelV1Id.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex1.add(labelV1Id);
+    labelV1Id.setBounds(10, 38, 65, 25);
 
-    // field vertex 1 ID
-    fieldV1ID.setText("0");
-    fieldV1ID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex1.add(fieldV1ID);
-    fieldV1ID.setBounds(80, 38, 50, 25);
+    // field vertex 1 Id
+    fieldV1Id.setText("0");
+    fieldV1Id.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex1.add(fieldV1Id);
+    fieldV1Id.setBounds(80, 38, 50, 25);
 
     // create new vertex 1 radio button
     newV1RadioButton.setText(bundle.getString("dlgCONonExistingVertex"));
@@ -485,8 +470,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent e) {
         if (newV1RadioButton.isSelected()) {
           existingV1RadioButton.setSelected(false);
-          labelV1ID.setEnabled(false);
-          fieldV1ID.setEnabled(false);
+          labelV1Id.setEnabled(false);
+          fieldV1Id.setEnabled(false);
           labelV1CoordX.setEnabled(true);
           fieldV1CoordX.setEnabled(true);
           labelV1CoordY.setEnabled(true);
@@ -556,8 +541,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent e) {
         if (getV1RadioButton.isSelected()) {
           existingV1RadioButton.setSelected(false);
-          labelV1ID.setEnabled(false);
-          fieldV1ID.setEnabled(false);
+          labelV1Id.setEnabled(false);
+          fieldV1Id.setEnabled(false);
           newV1RadioButton.setSelected(false);
           labelV1CoordX.setEnabled(false);
           fieldV1CoordX.setEnabled(false);
@@ -592,9 +577,6 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 
     });
 
-    // *****************************************************************************************************************************************
-    // //
-
     // panel vertex 2
     panelVertex2.setLayout(null);
     panelVertex2.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCOPanelFinal"),
@@ -610,8 +592,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 
       public void actionPerformed(ActionEvent e) {
         if (existingV2RadioButton.isSelected()) {
-          labelV2ID.setEnabled(true);
-          fieldV2ID.setEnabled(true);
+          labelV2Id.setEnabled(true);
+          fieldV2Id.setEnabled(true);
           newV2RadioButton.setSelected(false);
           labelV2CoordX.setEnabled(false);
           fieldV2CoordX.setEnabled(false);
@@ -632,17 +614,17 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
     panelVertex2.add(existingV2RadioButton);
     existingV2RadioButton.setBounds(5, 15, 130, 20);
 
-    // label vertex 2 ID
-    labelV2ID.setText(bundle.getString("dlgVertexID"));
-    labelV2ID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex2.add(labelV2ID);
-    labelV2ID.setBounds(10, 38, 65, 25);
+    // label vertex 2 Id
+    labelV2Id.setText(bundle.getString("dlgVertexId"));
+    labelV2Id.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex2.add(labelV2Id);
+    labelV2Id.setBounds(10, 38, 65, 25);
 
-    // field vertex 2 ID
-    fieldV2ID.setText("0");
-    fieldV2ID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex2.add(fieldV2ID);
-    fieldV2ID.setBounds(80, 38, 50, 25);
+    // field vertex 2 Id
+    fieldV2Id.setText("0");
+    fieldV2Id.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex2.add(fieldV2Id);
+    fieldV2Id.setBounds(80, 38, 50, 25);
 
     // create new vertex 2 radio button
     newV2RadioButton.setText(bundle.getString("dlgCONonExistingVertex"));
@@ -653,8 +635,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent e) {
         if (newV2RadioButton.isSelected()) {
           existingV2RadioButton.setSelected(false);
-          labelV2ID.setEnabled(false);
-          fieldV2ID.setEnabled(false);
+          labelV2Id.setEnabled(false);
+          fieldV2Id.setEnabled(false);
           labelV2CoordX.setEnabled(true);
           fieldV2CoordX.setEnabled(true);
           labelV2CoordY.setEnabled(true);
@@ -724,8 +706,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent e) {
         if (getV2RadioButton.isSelected()) {
           existingV2RadioButton.setSelected(false);
-          labelV2ID.setEnabled(false);
-          fieldV2ID.setEnabled(false);
+          labelV2Id.setEnabled(false);
+          fieldV2Id.setEnabled(false);
           newV2RadioButton.setSelected(false);
           labelV2CoordX.setEnabled(false);
           fieldV2CoordX.setEnabled(false);
@@ -753,15 +735,10 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
     getFinalPointButton.addActionListener(new ActionListener() {
 
       public void actionPerformed(ActionEvent event) {
-
         v2Coords = da.getWorldPoint();
-
       }
-
     });
 
-    // *****************************************************************************************************************************************
-    // //
 
     // ok button
     okButton = new JButton();
@@ -775,15 +752,15 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 
         if (existingV1RadioButton.isSelected()) {
           v1 = null;
-          v1ID = fieldV1ID.getText().trim();
-          v1 = dataStructure.getVertex(v1ID);
+          v1Id = fieldV1Id.getText().trim();
+          v1 = dataStructure.getVertex(v1Id);
           v1Coords = v1.getCoords();
         }
 
         if (existingV2RadioButton.isSelected()) {
           v2 = null;
-          v2ID = fieldV2ID.getText().trim();
-          v2 = dataStructure.getVertex(v2ID);
+          v2Id = fieldV2Id.getText().trim();
+          v2 = dataStructure.getVertex(v2Id);
           v2Coords = v2.getCoords();
         }
 
@@ -796,8 +773,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 
           if (createNewVertexBaseCheckBox.isSelected()) {
             if (dataStructure.getVerticesList().size() == 0) {
-              InitHeds opMVFS = new InitHeds(dataStructure);
-              opMVFS.addVertex(v1Coords);
+              InitHeds opMvfs = new InitHeds(dataStructure);
+              opMvfs.addVertex(v1Coords);
             } else {
               if (dataStructure.getFacesList().size() != 0) {
                 if ((dataStructure.getFacesList().getFirst().getId()) == null) {
@@ -806,8 +783,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
               }
 
               if (dataStructure.verifyVertex(v1Coords)) {
-                ConstructVertex opMV = new ConstructVertex(dataStructure);
-                opMV.addVertex(v1Coords);
+                ConstructVertex opMv = new ConstructVertex(dataStructure);
+                opMv.addVertex(v1Coords);
               } else {
                 // JOptionPane.showMessageDialog(intFrame,
                 // bundle.getString("dlgVertexExists"),
@@ -826,8 +803,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 
           if (createNewVertexFinalCheckBox.isSelected()) {
             if (dataStructure.getVerticesList().size() == 0) {
-              InitHeds opMVFS = new InitHeds(dataStructure);
-              opMVFS.addVertex(v2Coords);
+              InitHeds opMvfs = new InitHeds(dataStructure);
+              opMvfs.addVertex(v2Coords);
             } else {
               if (dataStructure.getFacesList().size() != 0) {
                 if ((dataStructure.getFacesList().getFirst().getId()) == null) {
@@ -836,8 +813,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
               }
 
               if (dataStructure.verifyVertex(v2Coords)) {
-                ConstructVertex opMV = new ConstructVertex(dataStructure);
-                opMV.addVertex(v2Coords);
+                ConstructVertex opMv = new ConstructVertex(dataStructure);
+                opMv.addVertex(v2Coords);
               } else {
                 // JOptionPane.showMessageDialog(intFrame,
                 // bundle.getString("dlgVertexExists"),
@@ -883,9 +860,6 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
       }
     });
 
-    // *****************************************************************************************************************************************
-    // //
-
     // initial selection on "existing vertices"
     newV1RadioButton.setSelected(false);
     labelV1CoordX.setEnabled(false);
@@ -897,8 +871,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
     createNewVertexBaseCheckBox.setEnabled(false);
     createNewVertexBaseCheckBox.setSelected(false);
     existingV1RadioButton.setSelected(true);
-    labelV1ID.setEnabled(true);
-    fieldV1ID.setEnabled(true);
+    labelV1Id.setEnabled(true);
+    fieldV1Id.setEnabled(true);
     getV1RadioButton.setSelected(false);
     getBasePointButton.setEnabled(false);
 
@@ -912,12 +886,12 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
     createNewVertexFinalCheckBox.setEnabled(false);
     createNewVertexFinalCheckBox.setSelected(false);
     existingV2RadioButton.setSelected(true);
-    labelV2ID.setEnabled(true);
-    fieldV2ID.setEnabled(true);
+    labelV2Id.setEnabled(true);
+    fieldV2Id.setEnabled(true);
     getV2RadioButton.setSelected(false);
     getFinalPointButton.setEnabled(false);
 
-  } // end of initComponents1
+  }
 
   /**
    * Initializes the components of the dialog if the model has not faces.
@@ -942,9 +916,6 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
     getContentPane().setLayout(null);
     clearAll();
 
-    // *****************************************************************************************************************************************
-    // //
-
     // initializing all the variables
     panelVertices = new JPanel();
     verticesSelectButton = new JButton();
@@ -952,8 +923,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
     edgesSelectButton = new JButton();
     panelVertex1 = new JPanel();
     existingV1RadioButton = new JRadioButton();
-    labelV1ID = new JLabel();
-    fieldV1ID = new DecimalField();
+    labelV1Id = new JLabel();
+    fieldV1Id = new DecimalField();
     newV1RadioButton = new JRadioButton();
     labelV1CoordX = new JLabel();
     fieldV1CoordX = new DecimalField();
@@ -963,8 +934,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
     fieldV1CoordZ = new DecimalField();
     panelVertex2 = new JPanel();
     existingV2RadioButton = new JRadioButton();
-    labelV2ID = new JLabel();
-    fieldV2ID = new DecimalField();
+    labelV2Id = new JLabel();
+    fieldV2Id = new DecimalField();
     newV2RadioButton = new JRadioButton();
     labelV2CoordX = new JLabel();
     fieldV2CoordX = new DecimalField();
@@ -975,9 +946,6 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 
     verticesList = controller.getSelectedVerticesList();
     edgesList = controller.getSelectedEdgesList();
-
-    // *****************************************************************************************************************************************
-    // //
 
     // panel vertices to copy
     panelVertices.setLayout(new GridLayout());
@@ -1081,9 +1049,6 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
       }
     });
 
-    // *****************************************************************************************************************************************
-    // //
-
     // panel vertex 1
     panelVertex1.setLayout(null);
     panelVertex1.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCOPanelBase"),
@@ -1099,8 +1064,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 
       public void actionPerformed(ActionEvent e) {
         if (existingV1RadioButton.isSelected()) {
-          labelV1ID.setEnabled(true);
-          fieldV1ID.setEnabled(true);
+          labelV1Id.setEnabled(true);
+          fieldV1Id.setEnabled(true);
           newV1RadioButton.setSelected(false);
           labelV1CoordX.setEnabled(false);
           fieldV1CoordX.setEnabled(false);
@@ -1117,17 +1082,17 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
     panelVertex1.add(existingV1RadioButton);
     existingV1RadioButton.setBounds(5, 15, 130, 20);
 
-    // label vertex 1 ID
-    labelV1ID.setText(bundle.getString("dlgVertexID"));
-    labelV1ID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex1.add(labelV1ID);
-    labelV1ID.setBounds(10, 38, 85, 25);
+    // label vertex 1 Id
+    labelV1Id.setText(bundle.getString("dlgVertexId"));
+    labelV1Id.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex1.add(labelV1Id);
+    labelV1Id.setBounds(10, 38, 85, 25);
 
-    // field vertex 1 ID
-    fieldV1ID.setText("0");
-    fieldV1ID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex1.add(fieldV1ID);
-    fieldV1ID.setBounds(100, 38, 30, 25);
+    // field vertex 1 Id
+    fieldV1Id.setText("0");
+    fieldV1Id.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex1.add(fieldV1Id);
+    fieldV1Id.setBounds(100, 38, 30, 25);
 
     // create new vertex 1 radio button
     newV1RadioButton.setText(bundle.getString("dlgCONonExistingVertex"));
@@ -1138,8 +1103,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent e) {
         if (newV1RadioButton.isSelected()) {
           existingV1RadioButton.setSelected(false);
-          labelV1ID.setEnabled(false);
-          fieldV1ID.setEnabled(false);
+          labelV1Id.setEnabled(false);
+          fieldV1Id.setEnabled(false);
           labelV1CoordX.setEnabled(true);
           fieldV1CoordX.setEnabled(true);
           labelV1CoordY.setEnabled(true);
@@ -1191,9 +1156,6 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
     panelVertex1.add(fieldV1CoordZ);
     fieldV1CoordZ.setBounds(80, 135, 50, 25);
 
-    // *****************************************************************************************************************************************
-    // //
-
     // panel vertex 2
     panelVertex2.setLayout(null);
     panelVertex2.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCOPanelFinal"),
@@ -1209,8 +1171,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 
       public void actionPerformed(ActionEvent e) {
         if (existingV2RadioButton.isSelected()) {
-          labelV2ID.setEnabled(true);
-          fieldV2ID.setEnabled(true);
+          labelV2Id.setEnabled(true);
+          fieldV2Id.setEnabled(true);
           newV2RadioButton.setSelected(false);
           labelV2CoordX.setEnabled(false);
           fieldV2CoordX.setEnabled(false);
@@ -1227,17 +1189,17 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
     panelVertex2.add(existingV2RadioButton);
     existingV2RadioButton.setBounds(5, 15, 130, 20);
 
-    // label vertex 2 ID
-    labelV2ID.setText(bundle.getString("dlgVertexID"));
-    labelV2ID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex2.add(labelV2ID);
-    labelV2ID.setBounds(10, 38, 85, 25);
+    // label vertex 2 Id
+    labelV2Id.setText(bundle.getString("dlgVertexId"));
+    labelV2Id.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex2.add(labelV2Id);
+    labelV2Id.setBounds(10, 38, 85, 25);
 
-    // field vertex 2 ID
-    fieldV2ID.setText("0");
-    fieldV2ID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex2.add(fieldV2ID);
-    fieldV2ID.setBounds(100, 38, 30, 25);
+    // field vertex 2 Id
+    fieldV2Id.setText("0");
+    fieldV2Id.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex2.add(fieldV2Id);
+    fieldV2Id.setBounds(100, 38, 30, 25);
 
     // create new vertex 2 radio button
     newV2RadioButton.setText(bundle.getString("dlgCONonExistingVertex"));
@@ -1248,8 +1210,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent e) {
         if (newV2RadioButton.isSelected()) {
           existingV2RadioButton.setSelected(false);
-          labelV2ID.setEnabled(false);
-          fieldV2ID.setEnabled(false);
+          labelV2Id.setEnabled(false);
+          fieldV2Id.setEnabled(false);
           labelV2CoordX.setEnabled(true);
           fieldV2CoordX.setEnabled(true);
           labelV2CoordY.setEnabled(true);
@@ -1301,9 +1263,6 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
     panelVertex2.add(fieldV2CoordZ);
     fieldV2CoordZ.setBounds(80, 135, 50, 25);
 
-    // *****************************************************************************************************************************************
-    // //
-
     // ok button
     okButton = new JButton();
     okButton.setText("OK");
@@ -1315,24 +1274,23 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent event) {
         boolean aux1 = false;
         boolean aux2 = false;
-        double x1, y1, z1, x2, y2, z2;
-        x1 = 0;
-        x2 = 0;
-        y1 = 0;
-        y2 = 0;
-        z1 = 0;
-        z2 = 0;
+        double x1 = 0;
+        double x2 = 0;
+        double y1 = 0;
+        double y2 = 0;
+        double z1 = 0;
+        double z2 = 0;
         try {
           if (existingV1RadioButton.isSelected()) {
-            v1ID = fieldV1ID.getText().trim();
-            v1 = dataStructure.getVertex(v1ID);
+            v1Id = fieldV1Id.getText().trim();
+            v1 = dataStructure.getVertex(v1Id);
             x1 = v1.getCoords().getX();
             y1 = v1.getCoords().getY();
             z1 = v1.getCoords().getZ();
           }
           if (existingV2RadioButton.isSelected()) {
-            v2ID = fieldV2ID.getText().trim();
-            v2 = dataStructure.getVertex(v2ID);
+            v2Id = fieldV2Id.getText().trim();
+            v2 = dataStructure.getVertex(v2Id);
             x2 = v2.getCoords().getX();
             y2 = v2.getCoords().getY();
             z2 = v2.getCoords().getZ();
@@ -1433,9 +1391,6 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
       }
     });
 
-    // *****************************************************************************************************************************************
-    // //
-
     // initial selection on "existing vertices"
     newV1RadioButton.setSelected(false);
     labelV1CoordX.setEnabled(false);
@@ -1445,8 +1400,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
     labelV1CoordZ.setEnabled(false);
     fieldV1CoordZ.setEnabled(false);
     existingV1RadioButton.setSelected(true);
-    labelV1ID.setEnabled(true);
-    fieldV1ID.setEnabled(true);
+    labelV1Id.setEnabled(true);
+    fieldV1Id.setEnabled(true);
 
     newV2RadioButton.setSelected(false);
     labelV2CoordX.setEnabled(false);
@@ -1456,10 +1411,10 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
     labelV2CoordZ.setEnabled(false);
     fieldV2CoordZ.setEnabled(false);
     existingV2RadioButton.setSelected(true);
-    labelV2ID.setEnabled(true);
-    fieldV2ID.setEnabled(true);
+    labelV2Id.setEnabled(true);
+    fieldV2Id.setEnabled(true);
 
-  } // end of initComponents2
+  }
 
   /**
    * The method disposes this dialog.
@@ -1471,7 +1426,6 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
   @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
   /**
@@ -1490,9 +1444,9 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 
     IPoint3d coords = new IPoint3d(x, y, z);
 
-    ConstructVertex opMV = new ConstructVertex(dataStructure);
-    opMV.addVertex(coords);
-    newV = opMV.getVertex();
+    ConstructVertex opMv = new ConstructVertex(dataStructure);
+    opMv.addVertex(coords);
+    newV = opMv.getVertex();
 
     if (v.isCtrlVertex()) {
       newV.setCtrlVertex(true);
@@ -1523,9 +1477,9 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
       Vertex end = this.copyVertex(e.getVEnd());
       this.verticesList.remove((Vertex) e.getVEnd());
       // make a new straight edge
-      ConstructEdge opME = new ConstructEdge(dataStructure);
-      opME.addEdge(start, end);
-      edge = opME.getEdge();
+      ConstructEdge opMe = new ConstructEdge(dataStructure);
+      opMe.addEdge(start, end);
+      edge = opMe.getEdge();
     } else if (curve instanceof Circle) {
       // copy the center point
       Vertex center = this.copyVertex(dataStructure.getVertex(((Circle) e.getShapeCurve()).getCenter()));
@@ -1538,9 +1492,9 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
       this.verticesList.remove(dataStructure.getVertex(((Circle) e.getShapeCurve()).getPStart()));
       // make a new circle
       Circle circle = new Circle(center.getCoords(), start.getCoords());
-      ConstructEdge opME = new ConstructEdge(dataStructure);
-      opME.addEdge(start, start, circle);
-      edge = opME.getEdge();
+      ConstructEdge opMe = new ConstructEdge(dataStructure);
+      opMe.addEdge(start, start, circle);
+      edge = opMe.getEdge();
     } else if (curve instanceof Arc) {
       // copy the center point
       Vertex center = this.copyVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
@@ -1557,9 +1511,9 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
       // make a new arc
       IPoint3d aux = new IPoint3d(center.getCoords().getX() + 10, center.getCoords().getY(), center.getCoords().getZ());
       Arc arc = new Arc(center.getCoords(), start.getCoords(), end.getCoords(), aux);
-      ConstructEdge opME = new ConstructEdge(dataStructure);
-      opME.addEdge(start, end, arc);
-      edge = opME.getEdge();
+      ConstructEdge opMe = new ConstructEdge(dataStructure);
+      opMe.addEdge(start, end, arc);
+      edge = opMe.getEdge();
     } else if (curve instanceof QuadraticCurve) {
       // copy the control point
       Vertex control = this.copyVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));
@@ -1575,9 +1529,9 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
       this.verticesList.remove(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPEnd()));
       // make a new quadratic curve
       QuadraticCurve quad = new QuadraticCurve(start.getCoords(), control.getCoords(), end.getCoords());
-      ConstructEdge opME = new ConstructEdge(dataStructure);
-      opME.addEdge(start, end, quad);
-      edge = opME.getEdge();
+      ConstructEdge opMe = new ConstructEdge(dataStructure);
+      opMe.addEdge(start, end, quad);
+      edge = opMe.getEdge();
     } else if (curve instanceof CubicCurve) {
       // copy the control point 1
       Vertex control1 = this.copyVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint1()));
@@ -1599,9 +1553,9 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
       this.verticesList.remove(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
       // make a new quadratic curve
       CubicCurve cubic = new CubicCurve(start.getCoords(), control1.getCoords(), control2.getCoords(), end.getCoords());
-      ConstructEdge opME = new ConstructEdge(dataStructure);
-      opME.addEdge(start, end, cubic);
-      edge = opME.getEdge();
+      ConstructEdge opMe = new ConstructEdge(dataStructure);
+      opMe.addEdge(start, end, cubic);
+      edge = opMe.getEdge();
     }
 
     return edge;
@@ -1662,8 +1616,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
         // composing the face
         LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(copiedEdgesForFaceList);
         if (i == 0) { // if external loop, create new face
-          ConstructFace opMF = new ConstructFace(dataStructure);
-          opMF.addFace(heList);
+          ConstructFace opMf = new ConstructFace(dataStructure);
+          opMf.addFace(heList);
           if (isCircle) {
             dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);
             dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0)
@@ -1693,12 +1647,12 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 
           } else {
 
-            ConstructFace opMF = new ConstructFace(dataStructure);
-            opMF.addFace(heList);
+            ConstructFace opMf = new ConstructFace(dataStructure);
+            opMf.addFace(heList);
             Face faceHole = dataStructure.getFacesList().getLast();
 
-            CreateHole opKFME = new CreateHole(dataStructure);
-            opKFME.makeHole(face, faceHole);
+            CreateHole opKfMe = new CreateHole(dataStructure);
+            opKfMe.makeHole(face, faceHole);
 
           }
         }
@@ -1713,20 +1667,20 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
     fieldV1CoordX.setText("0.0");
     fieldV1CoordY.setText("0.0");
     fieldV1CoordZ.setText("0.0");
-    fieldV1ID.setText("0");
+    fieldV1Id.setText("0");
     fieldV2CoordX.setText("0.0");
     fieldV2CoordY.setText("0.0");
     fieldV2CoordZ.setText("0.0");
-    fieldV2ID.setText("0");
+    fieldV2Id.setText("0");
 
     fieldV1CoordX.repaint();
     fieldV1CoordY.repaint();
     fieldV1CoordZ.repaint();
-    fieldV1ID.repaint();
+    fieldV1Id.repaint();
     fieldV2CoordX.repaint();
     fieldV2CoordY.repaint();
     fieldV2CoordZ.repaint();
-    fieldV2ID.repaint();
+    fieldV2Id.repaint();
   }
 
   /**
@@ -1737,4 +1691,4 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
     edgesList = new ArrayList<Edge>();
   }
 
-} // end
+}

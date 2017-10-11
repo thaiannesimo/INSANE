@@ -35,6 +35,7 @@ import java.beans.PropertyVetoException;
 import javax.swing.JInternalFrame;
 
 /**
+ * CascadeView Command.
  * @author Vilela, Carlos Henrique Belem, Penna, Samuel & Pitangueira, Roque
  * @since october 2009
  */

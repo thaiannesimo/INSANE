@@ -42,7 +42,6 @@ import java.util.HashMap;
 
 /**
  * A class representing a MicroplaneConstModel.
- * 
  * @author Jamile Fuina 28/08/2008
  */
 public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstModel {
@@ -56,8 +55,7 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
   public static final String EQUIVALENT_CURVATURE = "EQUIVALENT_CURVATURE";
 
   /**
-   * The damage multiplier related with the deriving strain of the translatory
-   * motions.
+   * The damage multiplier related with the deriving strain of the translatory motions.
    */
   public static final String KMIC_STRAIN = "KMIC_STRAIN";
 
@@ -65,8 +63,7 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
   public static final String KMIC_CURVATURE = "KMIC_CURVATURE";
 
   /**
-   * The damage multiplier increment related with the deriving strain of the
-   * translatory motions.
+   * The damage multiplier increment related with the deriving strain of the translatory motions.
    */
   public static final String D_KMIC_STRAIN = "D_KMIC_STRAIN";
 
@@ -74,8 +71,7 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
   public static final String D_KMIC_CURVATURE = "D_KMIC_CURVATURE";
 
   /**
-   * The damage variable related with the deriving strain of the translatory
-   * motions.
+   * The damage variable related with the deriving strain of the translatory motions.
    */
   public static final String DMIC_STRAIN = "DMIC_STRAIN";
 
@@ -106,8 +102,7 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
   }
 
   @Override
-  public IVector mountDualInternalVariableVector(IVector et, ContinuousPointModel am, Material mat,
-      HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+  public IVector mountDualInternalVariableVector(IVector et, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     this.check(am, mat);
     this.checkDamageLoading(mat, cv, previous);
     this.getStress(mat, cv, previous);
@@ -117,37 +112,31 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
 
   /**
    * Mounts the secant constitutive modulus for the informed internal variable.
-   * 
    * @param am The continuous point model of the constitutiveModel owner.
    * @param mat The material of the constitutiveModel owner.
-   * @param cv A HashMap with constitutive variables of the constitutiveModel
-   *          owner.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-   *           execution when runned by web Service - substitution of
-   *           system.exit)
+   * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
+   *           substitution of system.exit)
    */
   public void mountModulusSecant(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     Tensor csU = new Tensor(4);
-    Tensor csPHI = new Tensor(4);
+    Tensor csPhi = new Tensor(4);
     IVector normal = (IVector) cv.get(MicroplaneConstModelMicropolar.NORMAL);
     Tensor v = ((MicroplanePointMicropolar) am).getVolInternalVariableOperator();
     Tensor dev = ((MicroplanePointMicropolar) am).getDevInternalVariableOperator(normal);
     Tensor nn = ((MicroplanePointMicropolar) am).getNormalInternalVariableOperator(normal);
-    Tensor aux1 = (v.kroneckerProduct(v)).scale(
-        ((PolarMicroplaneDamage) mat).getEvu() * (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));
-    Tensor aux2 = (dev.ijkDOTimn(dev)).scale(
-        ((PolarMicroplaneDamage) mat).getEdu() * (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));
+    Tensor aux1 = (v.kroneckerProduct(v)).scale(((PolarMicroplaneDamage) mat).getEvu() * (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));
+    Tensor aux2 = (dev.ijkdotimn(dev)).scale(((PolarMicroplaneDamage) mat).getEdu() * (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));
     Tensor tanSym = ((MicroplanePointMicropolar) am).getTanSymInternalVariableOperator(normal);
     Tensor tanSkewSym = ((MicroplanePointMicropolar) am).getTanSkewSymInternalVariableOperator(normal);
-    Tensor aux4 = (tanSkewSym.ijkDOTimn(tanSkewSym)).scale(((PolarMicroplaneDamage) mat).getEtuSkw()
-        * (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));
+    Tensor aux4 = (tanSkewSym.ijkdotimn(tanSkewSym)).scale(((PolarMicroplaneDamage) mat).getEtuSkw() * (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));
     csU = (aux1.add2(aux2)).add2(aux4);
     cv.put(MicroplaneConstModelMicropolar.EU_SECANT, csU);
     Tensor aux6 = (nn.kroneckerProduct(nn)).scale(((PolarMicroplaneDamage) mat).getEnphi());
-    Tensor aux7 = (tanSym.ijkDOTimn(tanSym)).scale(((PolarMicroplaneDamage) mat).getEtphiSym());
-    Tensor aux8 = (tanSkewSym.ijkDOTimn(tanSkewSym)).scale(((PolarMicroplaneDamage) mat).getEtphiSkw());
-    csPHI = (aux6.add2(aux7)).add2(aux8).scale(1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE));
-    cv.put(MicroplaneConstModelMicropolar.EPHI_SECANT, csPHI);
+    Tensor aux7 = (tanSym.ijkdotimn(tanSym)).scale(((PolarMicroplaneDamage) mat).getEtphiSym());
+    Tensor aux8 = (tanSkewSym.ijkdotimn(tanSkewSym)).scale(((PolarMicroplaneDamage) mat).getEtphiSkw());
+    csPhi = (aux6.add2(aux7)).add2(aux8).scale(1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE));
+    cv.put(MicroplaneConstModelMicropolar.EPHI_SECANT, csPhi);
   }
 
   @Override
@@ -157,8 +146,7 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
   }
 
   @Override
-  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am,
-      Material mat) {
+  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am, Material mat) {
     try {
       this.check(am);
       this.check(mat);
@@ -168,10 +156,8 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
       e.printStackTrace();
     }
     previous.put(MicroplaneConstModelMicropolar.STRAINS, new IVector(14));
-    previous.put(MicroplaneConstModelMicropolar.KMIC_STRAIN,
-        new Double(mat.getMaterialValues(PolarMicroplaneDamage.KO_STRAIN)));
-    previous.put(MicroplaneConstModelMicropolar.KMIC_CURVATURE,
-        new Double(mat.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE)));
+    previous.put(MicroplaneConstModelMicropolar.KMIC_STRAIN, new Double(mat.getMaterialValues(PolarMicroplaneDamage.KO_STRAIN)));
+    previous.put(MicroplaneConstModelMicropolar.KMIC_CURVATURE, new Double(mat.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE)));
     previous.put(MicroplaneConstModelMicropolar.DMIC_STRAIN, new Double(0.0));
     previous.put(MicroplaneConstModelMicropolar.DMIC_CURVATURE, new Double(0.0));
     cv.put(MicroplaneConstModelMicropolar.STRAINS, new IVector(14));
@@ -179,10 +165,8 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
     cv.put(MicroplaneConstModelMicropolar.NORMAL, new IVector(3));
     cv.put(MicroplaneConstModelMicropolar.EQUIVALENT_STRAIN, new Double(0.0));
     cv.put(MicroplaneConstModelMicropolar.EQUIVALENT_CURVATURE, new Double(0.0));
-    cv.put(MicroplaneConstModelMicropolar.KMIC_STRAIN,
-        new Double(mat.getMaterialValues(PolarMicroplaneDamage.KO_STRAIN)));
-    cv.put(MicroplaneConstModelMicropolar.KMIC_CURVATURE,
-        new Double(mat.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE)));
+    cv.put(MicroplaneConstModelMicropolar.KMIC_STRAIN, new Double(mat.getMaterialValues(PolarMicroplaneDamage.KO_STRAIN)));
+    cv.put(MicroplaneConstModelMicropolar.KMIC_CURVATURE, new Double(mat.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE)));
     cv.put(MicroplaneConstModelMicropolar.D_KMIC_STRAIN, new Double(0.0));
     cv.put(MicroplaneConstModelMicropolar.D_KMIC_CURVATURE, new Double(0.0));
     cv.put(MicroplaneConstModelMicropolar.DMIC_STRAIN, new Double(0.0));
@@ -213,17 +197,12 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
   }
 
   /**
-   * Returns the partial derivative of the damage loading function w.r.t. their
-   * history parameters (equivalent strain).
-   * 
+   * Returns the partial derivative of the damage loading function w.r.t. their history parameters (equivalent strain).
    * @param k0 Material's parameter that represents the damage threshold.
    * @param kmic The damage multiplier.
-   * @param alfa Material's parameter that represents the maximum possible
-   *          degradation.
-   * @param beta Material's parameter that governs the shape of the softening
-   *          branch.
-   * @return the partial derivative of the damage loading function w.r.t. their
-   *         history parameters.
+   * @param alfa Material's parameter that represents the maximum possible degradation.
+   * @param beta Material's parameter that governs the shape of the softening branch.
+   * @return the partial derivative of the damage loading function w.r.t. their history parameters.
    */
   public double derivedDamageFunction(double k0, double kmic, double beta, double alfa) {
     double aux1 = ((1.0 / kmic) + beta) * alfa * Math.exp(beta * (k0 - kmic));
@@ -231,70 +210,47 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
   }
 
   /**
-   * Returns the damage variable that bounds between the value zero, which
-   * corresponds to the undamaged state and the value one, which defines the
-   * complete rupture of the material.
-   * 
+   * Returns the damage variable that bounds between the value zero, which corresponds to the undamaged state and the
+   * value one, which defines the complete rupture of the material.
    * @param mat The material.
    * @param cv The map with the constitutive variables
    * @param previous The map with the previous constitutive variables
    */
   public void checkDamageLoading(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-    cv.put(MicroplaneConstModelMicropolar.D_KMIC_STRAIN, ((Double) cv.get(MicroplaneConstModelMicropolar.KMIC_STRAIN))
-        - ((Double) previous.get(MicroplaneConstModelMicropolar.KMIC_STRAIN)));
-    if ((Double) cv.get(MicroplaneConstModelMicropolar.EQUIVALENT_STRAIN) < mat
-        .getMaterialValues(PolarMicroplaneDamage.KO_STRAIN)) {
+    cv.put(MicroplaneConstModelMicropolar.D_KMIC_STRAIN, ((Double) cv.get(MicroplaneConstModelMicropolar.KMIC_STRAIN)) - ((Double) previous.get(MicroplaneConstModelMicropolar.KMIC_STRAIN)));
+    if ((Double) cv.get(MicroplaneConstModelMicropolar.EQUIVALENT_STRAIN) < mat.getMaterialValues(PolarMicroplaneDamage.KO_STRAIN)) {
       cv.put(MicroplaneConstModelMicropolar.DMIC_STRAIN, 0.0);
     } else if ((Double) cv.get(MicroplaneConstModelMicropolar.D_KMIC_STRAIN) > 0.0) {
-      double aux1 = mat.getMaterialValues(PolarMicroplaneDamage.KO_STRAIN)
-          / (Double) cv.get(MicroplaneConstModelMicropolar.KMIC_STRAIN);
+      double aux1 = mat.getMaterialValues(PolarMicroplaneDamage.KO_STRAIN) / (Double) cv.get(MicroplaneConstModelMicropolar.KMIC_STRAIN);
       double aux2 = mat.getMaterialValues(PolarMicroplaneDamage.ALFA_STRAIN)
-          * Math.exp(mat.getMaterialValues(PolarMicroplaneDamage.BETA_STRAIN)
-              * (mat.getMaterialValues(PolarMicroplaneDamage.KO_STRAIN)
-                  - (Double) cv.get(MicroplaneConstModelMicropolar.KMIC_STRAIN)));
+          * Math.exp(mat.getMaterialValues(PolarMicroplaneDamage.BETA_STRAIN) * (mat.getMaterialValues(PolarMicroplaneDamage.KO_STRAIN) - (Double) cv.get(MicroplaneConstModelMicropolar.KMIC_STRAIN)));
       double aux3 = 1.0 - aux1 * (1.0 - mat.getMaterialValues(PolarMicroplaneDamage.ALFA_STRAIN) + aux2);
       cv.put(MicroplaneConstModelMicropolar.DMIC_STRAIN, aux3);
     } else if (Math.abs((Double) cv.get(MicroplaneConstModelMicropolar.D_KMIC_STRAIN)) <= this.zero) {
       cv.put(MicroplaneConstModelMicropolar.DMIC_STRAIN, previous.get(MicroplaneConstModelMicropolar.DMIC_STRAIN));
     }
-    cv.put(MicroplaneConstModelMicropolar.D_KMIC_CURVATURE,
-        ((Double) cv.get(MicroplaneConstModelMicropolar.KMIC_CURVATURE))
-            - ((Double) previous.get(MicroplaneConstModelMicropolar.KMIC_CURVATURE)));
-    if ((Double) cv.get(MicroplaneConstModelMicropolar.EQUIVALENT_CURVATURE) < mat
-        .getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE)) {
+    cv.put(MicroplaneConstModelMicropolar.D_KMIC_CURVATURE, ((Double) cv.get(MicroplaneConstModelMicropolar.KMIC_CURVATURE)) - ((Double) previous.get(MicroplaneConstModelMicropolar.KMIC_CURVATURE)));
+    if ((Double) cv.get(MicroplaneConstModelMicropolar.EQUIVALENT_CURVATURE) < mat.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE)) {
       cv.put(MicroplaneConstModelMicropolar.DMIC_CURVATURE, 0.0);
     } else if ((Double) cv.get(MicroplaneConstModelMicropolar.D_KMIC_CURVATURE) > 0.0) {
-      double aux4 = mat.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE)
-          / (Double) cv.get(MicroplaneConstModelMicropolar.KMIC_CURVATURE);
-      double aux5 = mat.getMaterialValues(PolarMicroplaneDamage.ALFA_CURVATURE)
-          * Math.exp(mat.getMaterialValues(PolarMicroplaneDamage.BETA_CURVATURE)
-              * (mat.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE)
-                  - (Double) cv.get(MicroplaneConstModelMicropolar.KMIC_CURVATURE)));
+      double aux4 = mat.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE) / (Double) cv.get(MicroplaneConstModelMicropolar.KMIC_CURVATURE);
+      double aux5 = mat.getMaterialValues(PolarMicroplaneDamage.ALFA_CURVATURE) * Math.exp(
+          mat.getMaterialValues(PolarMicroplaneDamage.BETA_CURVATURE) * (mat.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE) - (Double) cv.get(MicroplaneConstModelMicropolar.KMIC_CURVATURE)));
       double aux6 = 1.0 - aux4 * (1.0 - mat.getMaterialValues(PolarMicroplaneDamage.ALFA_CURVATURE) + aux5);
       cv.put(MicroplaneConstModelMicropolar.DMIC_CURVATURE, aux6);
     } else if (Math.abs((Double) cv.get(MicroplaneConstModelMicropolar.D_KMIC_CURVATURE)) <= this.zero) {
-      cv.put(MicroplaneConstModelMicropolar.DMIC_CURVATURE,
-          previous.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE));
+      cv.put(MicroplaneConstModelMicropolar.DMIC_CURVATURE, previous.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE));
     }
 
   }
 
   /**
-   * Returns the skew-symmetric tangential, symmetric tangential and normal
-   * stress in the microplanes.
-   * 
+   * Returns the skew-symmetric tangential, symmetric tangential and normal stress in the microplanes.
    * @param mat The material.
    * @param cv The map with the constitutive variables
    * @param previous The map with the previous constitutive variables
    */
   private void getStress(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-    double stressVolumetric = 0.0;
-    double stressDeviatoric1 = 0.0;
-    double stressDeviatoric2 = 0.0;
-    double stressDeviatoric3 = 0.0;
-    double stressTanSkewSym1 = 0.0;
-    double stressTanSkewSym2 = 0.0;
-    double stressTanSkewSym3 = 0.0;
     double strainVolumetric = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(0);
     double strainDeviatoric1 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(1);
     double strainDeviatoric2 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(2);
@@ -302,20 +258,13 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
     double strainTanSkewSym1 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(4);
     double strainTanSkewSym2 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(5);
     double strainTanSkewSym3 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(6);
-    stressVolumetric = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN))
-        * ((PolarMicroplaneDamage) mat).getEvu() * strainVolumetric;
-    stressDeviatoric1 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN))
-        * ((PolarMicroplaneDamage) mat).getEdu() * strainDeviatoric1;
-    stressDeviatoric2 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN))
-        * ((PolarMicroplaneDamage) mat).getEdu() * strainDeviatoric2;
-    stressDeviatoric3 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN))
-        * ((PolarMicroplaneDamage) mat).getEdu() * strainDeviatoric3;
-    stressTanSkewSym1 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN))
-        * ((PolarMicroplaneDamage) mat).getEtuSkw() * strainTanSkewSym1;
-    stressTanSkewSym2 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN))
-        * ((PolarMicroplaneDamage) mat).getEtuSkw() * strainTanSkewSym2;
-    stressTanSkewSym3 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN))
-        * ((PolarMicroplaneDamage) mat).getEtuSkw() * strainTanSkewSym3;
+    double stressVolumetric = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)) * ((PolarMicroplaneDamage) mat).getEvu() * strainVolumetric;
+    double stressDeviatoric1 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)) * ((PolarMicroplaneDamage) mat).getEdu() * strainDeviatoric1;
+    double stressDeviatoric2 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)) * ((PolarMicroplaneDamage) mat).getEdu() * strainDeviatoric2;
+    double stressDeviatoric3 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)) * ((PolarMicroplaneDamage) mat).getEdu() * strainDeviatoric3;
+    double stressTanSkewSym1 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)) * ((PolarMicroplaneDamage) mat).getEtuSkw() * strainTanSkewSym1;
+    double stressTanSkewSym2 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)) * ((PolarMicroplaneDamage) mat).getEtuSkw() * strainTanSkewSym2;
+    double stressTanSkewSym3 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)) * ((PolarMicroplaneDamage) mat).getEtuSkw() * strainTanSkewSym3;
     ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(0, stressVolumetric);
     ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(1, stressDeviatoric1);
     ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(2, stressDeviatoric2);
@@ -326,21 +275,12 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
   }
 
   /**
-   * Returns the skew-symmetric tangential, symmetric tangential and normal
-   * couple stress in the microplanes.
-   * 
+   * Returns the skew-symmetric tangential, symmetric tangential and normal couple stress in the microplanes.
    * @param mat The material.
    * @param cv The map with the constitutive variables
    * @param previous The map with the previous constitutive variables
    */
   private void getCoupleStress(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-    double coupleStressNormal = 0.0;
-    double coupleStressTanSym1 = 0.0;
-    double coupleStressTanSym2 = 0.0;
-    double coupleStressTanSym3 = 0.0;
-    double coupleStressTanSkewSym1 = 0.0;
-    double coupleStressTanSkewSym2 = 0.0;
-    double coupleStressTanSkewSym3 = 0.0;
     double curvatureNormal = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(7);
     double curvatureTanSym1 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(8);
     double curvatureTanSym2 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(9);
@@ -348,20 +288,13 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
     double curvatureTanSkewSym1 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(11);
     double curvatureTanSkewSym2 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(12);
     double curvatureTanSkewSym3 = ((IVector) cv.get(MicroplaneConstModelMicropolar.STRAINS)).getElement(13);
-    coupleStressNormal = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE))
-        * ((PolarMicroplaneDamage) mat).getEnphi() * curvatureNormal;
-    coupleStressTanSym1 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE))
-        * ((PolarMicroplaneDamage) mat).getEtphiSym() * curvatureTanSym1;
-    coupleStressTanSym2 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE))
-        * ((PolarMicroplaneDamage) mat).getEtphiSym() * curvatureTanSym2;
-    coupleStressTanSym3 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE))
-        * ((PolarMicroplaneDamage) mat).getEtphiSym() * curvatureTanSym3;
-    coupleStressTanSkewSym1 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE))
-        * ((PolarMicroplaneDamage) mat).getEtphiSkw() * curvatureTanSkewSym1;
-    coupleStressTanSkewSym2 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE))
-        * ((PolarMicroplaneDamage) mat).getEtphiSkw() * curvatureTanSkewSym2;
-    coupleStressTanSkewSym3 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE))
-        * ((PolarMicroplaneDamage) mat).getEtphiSkw() * curvatureTanSkewSym3;
+    double coupleStressNormal = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE)) * ((PolarMicroplaneDamage) mat).getEnphi() * curvatureNormal;
+    double coupleStressTanSym1 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE)) * ((PolarMicroplaneDamage) mat).getEtphiSym() * curvatureTanSym1;
+    double coupleStressTanSym2 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE)) * ((PolarMicroplaneDamage) mat).getEtphiSym() * curvatureTanSym2;
+    double coupleStressTanSym3 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE)) * ((PolarMicroplaneDamage) mat).getEtphiSym() * curvatureTanSym3;
+    double coupleStressTanSkewSym1 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE)) * ((PolarMicroplaneDamage) mat).getEtphiSkw() * curvatureTanSkewSym1;
+    double coupleStressTanSkewSym2 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE)) * ((PolarMicroplaneDamage) mat).getEtphiSkw() * curvatureTanSkewSym2;
+    double coupleStressTanSkewSym3 = (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE)) * ((PolarMicroplaneDamage) mat).getEtphiSkw() * curvatureTanSkewSym3;
     ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(7, coupleStressNormal);
     ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(8, coupleStressTanSym1);
     ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).setElement(9, coupleStressTanSym2);
@@ -383,37 +316,25 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
   public abstract String getLabel();
 
   /**
-   * Mounts the second term of the tangent constitutive modulus related with the
-   * translatory motions (stress x strain).
-   * 
+   * Mounts the second term of the tangent constitutive modulus related with the translatory motions (stress x strain).
    * @param am The continuous point model of the constitutiveModel owner.
    * @param mat The material of the constitutiveModel owner.
-   * @param cv A HashMap with constitutive variables of the constitutiveModel
-   *          owner.
-   * @return The second term of the tangent constitutive modulus related with
-   *         the translatory motions.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-   *           execution when runned by web Service - substitution of
-   *           system.exit)
+   * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+   * @return The second term of the tangent constitutive modulus related with the translatory motions.
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
+   *           substitution of system.exit)
    */
-  public abstract Tensor mount2TermEuTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv)
-      throws Exception;
+  public abstract Tensor mount2TermEuTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
 
   /**
-   * Mounts the tangent constitutive modulus related with the micropolar
-   * rotations (couplestress x microcurvature).
-   * 
+   * Mounts the tangent constitutive modulus related with the micropolar rotations (couplestress x microcurvature).
    * @param am The continuous point model of the constitutiveModel owner.
    * @param mat The material of the constitutiveModel owner.
-   * @param cv A HashMap with constitutive variables of the constitutiveModel
-   *          owner.
-   * @return The tangent constitutive modulus related with the micropolar
-   *         rotations.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-   *           execution when runned by web Service - substitution of
-   *           system.exit)
+   * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+   * @return The tangent constitutive modulus related with the micropolar rotations.
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
+   *           substitution of system.exit)
    */
-  public abstract Tensor mountEPhiTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv)
-      throws Exception;
+  public abstract Tensor mountEPhiTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
 
 }

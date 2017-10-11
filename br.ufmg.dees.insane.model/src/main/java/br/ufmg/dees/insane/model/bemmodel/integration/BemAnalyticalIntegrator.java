@@ -33,57 +33,54 @@ import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
- * A class which is responsible for 1D weakly and Strongly singular
- * integrations.
- * 
+ * A class which for 1D weakly and Strongly singular integrations.
  * @author Filipe Emanuel and Rodrigo Peixoto
  * @since April 2013
  */
 public class BemAnalyticalIntegrator extends BemIntegrator {
 
   @Override
-  public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
+  public IMatrix integrate(int key, BemElement be, BemNode cp, FundamentalSolution fs) {
 
-    double l = e.getElementLength().getElement(0);
+    double beLength = be.getElementLength().getElement(0);
 
-    double c1 = fs.getAnalyticalIntegrationMaterialConstant(cp.getDgn().getMaterial().getMaterialValues()) * l;
+    double c1 = fs.getAnalyticalIntegrationConstant(cp.getDgn().getMaterial().getMaterialValues(), beLength);
 
-    // BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
-    Shape shape = e.getShape();
-    // IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
-    int iNodesPerElem = shape.getNumberOfNodes();
+    Shape shape = be.getShape();
+    int nodesPerElem = shape.getNumberOfNodes();
 
     IMatrix coefficients = fs.getKernelSize(key);
     int numRow = coefficients.getNumRow();
     int numCol = coefficients.getNumCol();
-    coefficients.setSize(numRow, numCol * iNodesPerElem);
+    coefficients.setSize(numRow, numCol * nodesPerElem);
 
     switch (key) {
-    case 0:
 
-      for (int i = 0; i < numRow; i++) {
-        for (int j = 0; j < numCol * iNodesPerElem; j++) {
-          if (i == j) {
-            coefficients.setElement(i, j, c1);
-          } else {
+      case 0:
+
+        for (int i = 0; i < numRow; i++) {
+          for (int j = 0; j < numCol * nodesPerElem; j++) {
+            if (i == j) {
+              coefficients.setElement(i, j, c1);
+            } else {
+              coefficients.setElement(i, j, 0.0);
+            }
+          }
+        }
+        return coefficients;
+
+      case 1:
+
+        for (int i = 0; i < numRow; i++) {
+          for (int j = 0; j < numCol * nodesPerElem; j++) {
             coefficients.setElement(i, j, 0.0);
           }
         }
-      }
-      return coefficients;
+        return coefficients;
 
-    case 1:
+      default:
 
-      for (int i = 0; i < numRow; i++) {
-        for (int j = 0; j < numCol * iNodesPerElem; j++) {
-          coefficients.setElement(i, j, 0.0);
-        }
-      }
-      return coefficients;
-
-    default:
-      throw new UnsupportedOperationException(
-          "Error defining singular alytical integration: non-supported fundamental solution");
+        throw new UnsupportedOperationException("Error defining singular alytical integration: non-supported fundamental solution");
     }
 
   }

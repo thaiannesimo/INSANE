@@ -28,18 +28,18 @@ package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.SCFDSecantEquilibrium;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.SCFDTangentEquilibrium;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.SCRDSecantEquilibrium;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.SCRDTangentEquilibrium;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ScfdSecantEquilibrium;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ScfdTangentEquilibrium;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ScrdSecantEquilibrium;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ScrdTangentEquilibrium;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.SmearedCrackingConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMMultipleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMFixedSCAxisymmetricFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMFixedSCPlaneStrainFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMFixedSCPlaneStressFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMRotationalSCAxisymmetricFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMRotationalSCPlaneStrainFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMRotationalSCPlaneStressFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmMultipleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScAxisymmetricFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStrainFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStressFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScAxisymmetricFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScPlaneStrainFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScPlaneStressFilter;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
@@ -47,7 +47,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing MicroplaneMaterial.
- *
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2007
  */
@@ -123,19 +122,19 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
   private boolean isC23 = false;
 
   /** The tangent shear modulus in a cracked state. */
-  private double g12TCS = 0.0;
+  private double g12Tcs = 0.0;
 
   /** The tangent shear modulus in a cracked state. */
-  private double g13TCS = 0.0;
+  private double g13Tcs = 0.0;
 
   /** The tangent shear modulus in a cracked state. */
-  private double g23TCS = 0.0;
+  private double g23Tcs = 0.0;
 
   /** The zero value of this Material. */
   private static final double ZERO = 0.000000001;
 
   /** The parameter of shear strength of material. */
-  private FMBMShearMaterial shearProperties;
+  private FmbmShearMaterial shearProperties;
 
   @Override
   public IMatrix getPt() {
@@ -144,16 +143,14 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
     if (this.getMaterialValues(FractureMechanicsBasedMaterials.E_C) != null) {
       ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C);
     } else {
-      ec = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C)
-          / this.getMaterialValues(FractureMechanicsBasedMaterials.E0);
+      ec = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C) / this.getMaterialValues(FractureMechanicsBasedMaterials.E0);
       this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
     }
 
     if (this.getMaterialValues(FractureMechanicsBasedMaterials.E_T) != null) {
       et = this.getMaterialValues(FractureMechanicsBasedMaterials.E_T);
     } else {
-      et = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T)
-          / this.getMaterialValues(FractureMechanicsBasedMaterials.E0);
+      et = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T) / this.getMaterialValues(FractureMechanicsBasedMaterials.E0);
       this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
     }
     return getPs();
@@ -168,16 +165,14 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
     if (this.getMaterialValues(FractureMechanicsBasedMaterials.E_C) != null) {
       ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C);
     } else {
-      ec = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C)
-          / this.getMaterialValues(FractureMechanicsBasedMaterials.E0);
+      ec = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C) / this.getMaterialValues(FractureMechanicsBasedMaterials.E0);
       this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
     }
 
     if (this.getMaterialValues(FractureMechanicsBasedMaterials.E_T) != null) {
       et = this.getMaterialValues(FractureMechanicsBasedMaterials.E_T);
     } else {
-      et = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T)
-          / this.getMaterialValues(FractureMechanicsBasedMaterials.E0);
+      et = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T) / this.getMaterialValues(FractureMechanicsBasedMaterials.E0);
       this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
     }
 
@@ -206,6 +201,13 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
     return pt;
   }
 
+  /**
+   * Return an specified tangent material properties.
+   * @param e strain.
+   * @return an tangent material properties
+   */
+  protected abstract double getPt(double e);
+
   @Override
   public IMatrix getPs() {
     double et;
@@ -213,16 +215,14 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
     if (this.getMaterialValues(FractureMechanicsBasedMaterials.E_C) != null) {
       ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C);
     } else {
-      ec = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C)
-          / this.getMaterialValues(FractureMechanicsBasedMaterials.E0);
+      ec = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C) / this.getMaterialValues(FractureMechanicsBasedMaterials.E0);
       this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
     }
 
     if (this.getMaterialValues(FractureMechanicsBasedMaterials.E_T) != null) {
       et = this.getMaterialValues(FractureMechanicsBasedMaterials.E_T);
     } else {
-      et = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T)
-          / this.getMaterialValues(FractureMechanicsBasedMaterials.E0);
+      et = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T) / this.getMaterialValues(FractureMechanicsBasedMaterials.E0);
       this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
     }
 
@@ -261,16 +261,14 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
     if (this.getMaterialValues(FractureMechanicsBasedMaterials.E_C) != null) {
       ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C);
     } else {
-      ec = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C)
-          / this.getMaterialValues(FractureMechanicsBasedMaterials.E0);
+      ec = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C) / this.getMaterialValues(FractureMechanicsBasedMaterials.E0);
       this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
     }
 
     if (this.getMaterialValues(FractureMechanicsBasedMaterials.E_T) != null) {
       et = this.getMaterialValues(FractureMechanicsBasedMaterials.E_T);
     } else {
-      et = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T)
-          / this.getMaterialValues(FractureMechanicsBasedMaterials.E0);
+      et = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T) / this.getMaterialValues(FractureMechanicsBasedMaterials.E0);
       this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
     }
 
@@ -301,19 +299,10 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /**
    * Return an specified secant material properties.
-   * 
    * @param e strain.
    * @return an secante material properties
    */
   protected abstract double getPs(double e);
-
-  /**
-   * Return an specified tangent material properties.
-   * 
-   * @param e strain.
-   * @return an tangent material properties
-   */
-  protected abstract double getPt(double e);
 
   @Override
   public double getDamage(double eps) {
@@ -327,7 +316,6 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /**
    * The method return the isC12.
-   * 
    * @return the isC12
    */
   public boolean isC12() {
@@ -336,7 +324,6 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /**
    * The method sets the boolean.
-   * 
    * @param isC12 the isC12 to set
    */
   public void setC12(boolean isC12) {
@@ -345,7 +332,6 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /**
    * The method return the isC13.
-   * 
    * @return the isC13
    */
   public boolean isC13() {
@@ -354,7 +340,6 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /**
    * The method sets the boolean.
-   * 
    * @param isC13 the isC13 to set
    */
   public void setC13(boolean isC13) {
@@ -363,7 +348,6 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /**
    * The method return the isC23.
-   * 
    * @return the isC23
    */
   public boolean isC23() {
@@ -372,7 +356,6 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /**
    * The method sets the boolean.
-   * 
    * @param isC23 the isC23 to set
    */
   public void setC23(boolean isC23) {
@@ -381,64 +364,57 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /**
    * The method return the getG12TCS.
-   * 
    * @return the g12TCS
    */
-  public double getG12TCS() {
-    return g12TCS;
+  public double getG12Tcs() {
+    return g12Tcs;
   }
 
   /**
    * The method sets the double.
-   * 
    * @param g12tcs the g12TCS to set
    */
-  public void setG12TCS(double g12tcs) {
-    g12TCS = g12tcs;
+  public void setG12Tcs(double g12tcs) {
+    g12Tcs = g12tcs;
   }
 
   /**
    * The method return the getG13TCS.
-   * 
    * @return the g13TCS
    */
-  public double getG13TCS() {
-    return g13TCS;
+  public double getG13Tcs() {
+    return g13Tcs;
   }
 
   /**
    * The method sets the double.
-   * 
    * @param g13tcs the g13TCS to set
    */
-  public void setG13TCS(double g13tcs) {
-    g13TCS = g13tcs;
+  public void setG13Tcs(double g13tcs) {
+    g13Tcs = g13tcs;
   }
 
   /**
    * The method return the getG23TCS.
-   * 
    * @return the g23TCS
    */
-  public double getG23TCS() {
-    return g23TCS;
+  public double getG23Tcs() {
+    return g23Tcs;
   }
 
   /**
    * The method sets the double.
-   * 
    * @param g23tcs the g23TCS to set
    */
-  public void setG23TCS(double g23tcs) {
-    g23TCS = g23tcs;
+  public void setG23Tcs(double g23tcs) {
+    g23Tcs = g23tcs;
   }
 
   /**
    * The method return the getZERO.
-   * 
-   * @return the zERO
+   * @return the zero
    */
-  public static double getZERO() {
+  public static double getZero() {
     return ZERO;
   }
 
@@ -446,13 +422,11 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
   public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
     if (a instanceof SmearedCrackingConstitutiveModel) {
       return true;
-    } else if (a instanceof UCMMultipleLoadingFunction) {
-      if ((((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMFixedSCPlaneStressFilter)
-          || (((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMFixedSCPlaneStrainFilter)
-          || (((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMFixedSCAxisymmetricFilter)
-          || (((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMRotationalSCPlaneStressFilter)
-          || (((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMRotationalSCPlaneStrainFilter)
-          || (((UCMMultipleLoadingFunction) a).getFilter() instanceof MLFOCMRotationalSCAxisymmetricFilter)) {
+    } else if (a instanceof UcmMultipleLoadingFunction) {
+      if ((((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmFixedScPlaneStressFilter) || (((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmFixedScPlaneStrainFilter)
+          || (((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmFixedScAxisymmetricFilter) || (((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmRotationalScPlaneStressFilter)
+          || (((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmRotationalScPlaneStrainFilter)
+          || (((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmRotationalScAxisymmetricFilter)) {
         return true;
       }
     }
@@ -462,24 +436,25 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     ArrayList<ConstitutiveModel> constModels = new ArrayList<ConstitutiveModel>();
-    constModels.add(new SCFDSecantEquilibrium());
-    constModels.add(new SCRDSecantEquilibrium());
-    constModels.add(new SCFDTangentEquilibrium());
-    constModels.add(new SCRDTangentEquilibrium());
+    constModels.add(new ScfdSecantEquilibrium());
+    constModels.add(new ScrdSecantEquilibrium());
+    constModels.add(new ScfdTangentEquilibrium());
+    constModels.add(new ScrdTangentEquilibrium());
     return constModels;
   }
 
   /**
+   * Returns the shear material.
    * @return the shear material.
    */
-  public FMBMShearMaterial getShearProperties() {
+  public FmbmShearMaterial getShearProperties() {
     return shearProperties;
   }
 
   /**
    * @param shearProperties shear material.
    */
-  public void setShearProperties(FMBMShearMaterial shearProperties) {
+  public void setShearProperties(FmbmShearMaterial shearProperties) {
     this.shearProperties = shearProperties;
   }
 

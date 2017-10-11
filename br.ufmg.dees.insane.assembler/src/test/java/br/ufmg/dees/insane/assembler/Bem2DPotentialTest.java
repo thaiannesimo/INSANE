@@ -54,14 +54,14 @@ import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
-import junit.framework.TestCase;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import junit.framework.TestCase;
+
 /**
  * A test of the class BemAssembler.
- * 
  * @since August 2011
  */
 public class Bem2DPotentialTest extends TestCase {
@@ -167,12 +167,12 @@ public class Bem2DPotentialTest extends TestCase {
 
     BemProblemDriver problemDriver = new BemProblemDriver();
 
-    Shape shapeL3 = new BL3();
-
     ConstitutiveModel cm = new LinearElasticConstModel();
 
     Material m = new LinearElasticIsotropic();
     m.setMaterialValues(Material.CONDUCTIVITY, 1.0);
+
+    Shape shapeL3 = new BL3();
 
     model.add(m);
     model.add(cm);
@@ -298,7 +298,9 @@ public class Bem2DPotentialTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testAssemble.
+   **/
   public void testAssemble() {
 
     if (print) {
@@ -308,37 +310,35 @@ public class Bem2DPotentialTest extends TestCase {
     }
 
     BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();
-    problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR,
-        BemProblemDriver.SELFREGULAR);
-    IVector eSRBoundarySolution = BemTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
-    model.setBoundarySolutionOnNodes(eSRBoundarySolution);
+    problemDriver.setFirstBie(BemProblemDriver.STATE_VARIABLE_BIE, BemProblemDriver.SELFREGULAR, BemProblemDriver.SELFREGULAR);
+    IVector eSrBoundarySolution = BemTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
+    model.setBoundarySolutionOnNodes(eSrBoundarySolution);
     eAssembler.evaluateInternalDisplacements();
-    IVector eSRInternalNodesSolution = model.getInternalDisplacementSolutionFromNodesAsVector();
 
-    System.out.print(BemTestsAuxiliaryClass.printVector(eSRBoundarySolution, print));
+    System.out.print(BemTestsAuxiliaryClass.printVector(eSrBoundarySolution, print));
 
-    assertEquals("error", 1.0, -5 / eSRBoundarySolution.getElement(0), 1e-5);
-    assertEquals("error", 1.0, 25 / eSRBoundarySolution.getElement(1), 1e-5);
-    assertEquals("error", 1.0, 50 / eSRBoundarySolution.getElement(2), 1e-5);
-    assertEquals("error", 1.0, 75 / eSRBoundarySolution.getElement(3), 1e-5);
-    assertEquals("error", 1.0, 100 / eSRBoundarySolution.getElement(4), 1e-5);
-    assertEquals("error", 1.0, 100 / eSRBoundarySolution.getElement(5), 1e-5);
-    assertEquals("error", 1.0, 100 / eSRBoundarySolution.getElement(6), 1e-5);
-    assertEquals("error", 1.0, 75 / eSRBoundarySolution.getElement(7), 1e-5);
-    assertEquals("error", 1.0, 50 / eSRBoundarySolution.getElement(8), 1e-5);
-    assertEquals("error", 1.0, 25 / eSRBoundarySolution.getElement(9), 1e-5);
-    assertEquals("error", 1.0, -5 / eSRBoundarySolution.getElement(10), 1e-5);
-    assertEquals("error", 1.0, -5 / eSRBoundarySolution.getElement(11), 1e-5);
+    assertEquals("error", 1.0, -5 / eSrBoundarySolution.getElement(0), 1e-5);
+    assertEquals("error", 1.0, 25 / eSrBoundarySolution.getElement(1), 1e-5);
+    assertEquals("error", 1.0, 50 / eSrBoundarySolution.getElement(2), 1e-5);
+    assertEquals("error", 1.0, 75 / eSrBoundarySolution.getElement(3), 1e-5);
+    assertEquals("error", 1.0, 100 / eSrBoundarySolution.getElement(4), 1e-5);
+    assertEquals("error", 1.0, 100 / eSrBoundarySolution.getElement(5), 1e-5);
+    assertEquals("error", 1.0, 100 / eSrBoundarySolution.getElement(6), 1e-5);
+    assertEquals("error", 1.0, 75 / eSrBoundarySolution.getElement(7), 1e-5);
+    assertEquals("error", 1.0, 50 / eSrBoundarySolution.getElement(8), 1e-5);
+    assertEquals("error", 1.0, 25 / eSrBoundarySolution.getElement(9), 1e-5);
+    assertEquals("error", 1.0, -5 / eSrBoundarySolution.getElement(10), 1e-5);
+    assertEquals("error", 1.0, -5 / eSrBoundarySolution.getElement(11), 1e-5);
 
-    assertEquals("error", 1.0, 20.0 / eSRInternalNodesSolution.getElement(0), 1e-5);
-    assertEquals("error", 1.0, 22.5 / eSRInternalNodesSolution.getElement(1), 1e-5);
-    assertEquals("error", 1.0, 24.5 / eSRInternalNodesSolution.getElement(2), 1e-5);
-    assertEquals("error", 1.0, 24.995 / eSRInternalNodesSolution.getElement(3), 1e-5);
-    assertEquals("error", 1.0, 25.0 / eSRInternalNodesSolution.getElement(4), 1e-5);
+    IVector eSrInternalNodesSolution = model.getInternalDisplacementSolutionFromNodesAsVector();
+
+    assertEquals("error", 1.0, 20.0 / eSrInternalNodesSolution.getElement(0), 1e-5);
+    assertEquals("error", 1.0, 22.5 / eSrInternalNodesSolution.getElement(1), 1e-5);
+    assertEquals("error", 1.0, 24.5 / eSrInternalNodesSolution.getElement(2), 1e-5);
+    assertEquals("error", 1.0, 24.995 / eSrInternalNodesSolution.getElement(3), 1e-5);
+    assertEquals("error", 1.0, 25.0 / eSrInternalNodesSolution.getElement(4), 1e-5);
 
     // --------------------------------------------------------------------------------------------------
-
-    ArrayList<Object[]> sets = new ArrayList<Object[]>();
 
     ArrayList<String> solutionsToCompare = new ArrayList<String>();
 
@@ -348,7 +348,10 @@ public class Bem2DPotentialTest extends TestCase {
     setA[0] = eAssembler;
     setA[1] = BemProblemDriver.SELFREGULAR;
     setA[2] = BemProblemDriver.STATE_VARIABLE_BIE;
+
+    ArrayList<Object[]> sets = new ArrayList<Object[]>();
     sets.add(setA);
+
     Object[] setB = new Object[3];
     setB[0] = eAssembler;
     setB[1] = BemProblemDriver.CLASSICAL;

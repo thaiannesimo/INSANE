@@ -34,31 +34,20 @@ import java.util.Iterator;
 import java.util.List;
 
 /**
+ * SplitElementDetect.
  * @author Kelson Wolff
- *
  */
 public class SplitElementDetect extends PolyLineDetector {
 
-  /**
-   * Comment for <code>serialVersionUID</code>.
-   */
   private static final long serialVersionUID = 1L;
 
   /**
-   * 
+   * Constructor.
    */
   public SplitElementDetect() {
 
   }
 
-  /*
-   * (non-Javadoc)
-   * 
-   * @see
-   * br.ufmg.dees.insane.model.xfemmodel.enrichmentdetector.PolyLineDetector#
-   * setEnrichedNodes(br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.
-   * EnrichmentItem)
-   */
   @Override
   public void setEnrichedNodes(EnrichmentItem enrItem, XFemModel model) {
     // TODO Auto-generated method stub

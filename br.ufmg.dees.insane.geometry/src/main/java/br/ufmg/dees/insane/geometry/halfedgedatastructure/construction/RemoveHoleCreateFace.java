@@ -61,8 +61,8 @@ public class RemoveHoleCreateFace {
    * @return the original face without the hole
    */
   public Face removeHole(Face face, Loop loop) {
-    RemoveVertex opKV = new RemoveVertex(dataStructure);
-    RemoveEdge opKE = new RemoveEdge(dataStructure);
+    RemoveVertex opKv = new RemoveVertex(dataStructure);
+    RemoveEdge opKe = new RemoveEdge(dataStructure);
 
     LinkedList<Vertex> contourVList = dataStructure.getVertexFromLoop(face.getLoopList().get(0));
     LinkedList<Vertex> holeVList = dataStructure.getVertexFromLoop(loop);
@@ -78,9 +78,9 @@ public class RemoveHoleCreateFace {
       if (face.getLoopList().get(i).equals(loop)) {
         for (int j = 0; j < face.getLoopList().get(i).getHalfEdgeList().size(); j++) {
           Edge e = face.getLoopList().get(i).getHalfEdgeList().get(j).getEdge();
-          opKE.removeEdgeOnly(e.getId());
+          opKe.removeEdgeOnly(e.getId());
           Vertex v = face.getLoopList().get(i).getHalfEdgeList().get(j).getVertex();
-          opKV.removeVertexOnly(v.getId());
+          opKv.removeVertexOnly(v.getId());
         }
         face.getLoopList().remove(i);
       }

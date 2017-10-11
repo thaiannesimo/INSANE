@@ -39,17 +39,9 @@ import javax.swing.JFrame;
 import javax.swing.UIManager;
 
 /**
- *
+ * SetToPortuguese Command.
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @since March 2006
- */
-/**
- * @author insane
- *
- */
-/**
- * @author insane
- *
  */
 public class SetToPortugueseCommand implements Command {
 
@@ -68,9 +60,9 @@ public class SetToPortugueseCommand implements Command {
   public void execute() {
     parent.setLocale(new Locale("pt", "", ""));
     parent.setAllLabels();
-    this.updateUI();
+    this.updateUi();
     this.savePropertiesFile();
-    parent.addOutputText("Idioma alterado para o portugu\u00EAs.");
+    parent.addOutputText("Idioma alterado para o português.");
   }
 
   @Override
@@ -81,12 +73,15 @@ public class SetToPortugueseCommand implements Command {
   public void redo() {
   }
 
-  public void updateUI() {
+  /**
+   * Updates the user interface.
+   */
+  public void updateUi() {
 
-    UIManager.put("ColorChooser.sampleText", "Texto Exemplo");
+    UIManager.put("ColorChooser.sampleText", "Texto exemplo");
     UIManager.put("ColorChooser.swatchesNameText", "Escolher");
     UIManager.put("ColorChooser.resetText", "Restaurar");
-    UIManager.put("ColorChooser.previewText", "Pr\u00e9-Visualizar");
+    UIManager.put("ColorChooser.previewText", "Pré-visualizar");
     UIManager.put("ColorChooser.cancelText", "Cancelar");
     UIManager.put("ColorChooser.swatchesRecentText", "Recentes:");
     UIManager.put("ColorChooser.rgbBlueText", "Azul");
@@ -94,38 +89,38 @@ public class SetToPortugueseCommand implements Command {
     UIManager.put("ColorChooser.rgbRedText", "Vermelho");
     // OptionPane
     UIManager.put("OptionPane.cancelButtonText", "Cancelar");
-    UIManager.put("OptionPane.noButtonText", "N\u00e3o");
+    UIManager.put("OptionPane.noButtonText", "Não");
     UIManager.put("OptionPane.okButtonText", "OK");
     UIManager.put("OptionPane.yesButtonText", "Sim");
     // FileChooser
-    UIManager.put("FileChooser.acceptAllFileFilterText", "Todos os Arquivos (*.*)");
+    UIManager.put("FileChooser.acceptAllFileFilterText", "Todos os arquivos (*.*)");
     UIManager.put("FileChooser.cancelButtonText", "Cancelar");
-    UIManager.put("FileChooser.cancelButtonToolTipText", "Abortar di\u00e1logo de escolha de arquivos");
+    UIManager.put("FileChooser.cancelButtonToolTipText", "Abortar diálogo de escolha de arquivos");
     UIManager.put("FileChooser.detailsViewButtonAccessibleName", "Detalhes");
     UIManager.put("FileChooser.detailsViewButtonToolTipText", "Detalhes");
-    UIManager.put("FileChooser.directoryDescriptionText", "Diret\u00f3rio");
-    UIManager.put("FileChooser.fileDescriptionText", "Arquivo Gen\u00e9rico");
-    UIManager.put("FileChooser.fileNameLabelText", "Nome do Arquivo:");
+    UIManager.put("FileChooser.directoryDescriptionText", "Diretório");
+    UIManager.put("FileChooser.fileDescriptionText", "Arquivo genérico");
+    UIManager.put("FileChooser.fileNameLabelText", "Nome do arquivo:");
     UIManager.put("FileChooser.filesOfTypeLabelText", "Arquivos do tipo:");
     UIManager.put("FileChooser.helpButtonText", "Ajuda");
-    UIManager.put("FileChooser.helpButtonToolTipText", "Ajuda do di\u00e1logo de escolha de arquivo");
+    UIManager.put("FileChooser.helpButtonToolTipText", "Ajuda do diálogo de escolha de arquivo");
     UIManager.put("FileChooser.homeFolderAccessibleName", "Home");
     UIManager.put("FileChooser.homeFolderToolTipText", "Home");
     UIManager.put("FileChooser.listViewButtonAccessibleName", "Listar");
     UIManager.put("FileChooser.listViewButtonToolTipText", "Listar");
     UIManager.put("FileChooser.lookInLabelText", "Procurar em:");
     UIManager.put("FileChooser.saveInLabelText", "Salvar em:");
-    UIManager.put("FileChooser.newFolderAccessibleNam", "Nova Pasta");
+    UIManager.put("FileChooser.newFolderAccessibleNam", "Nova pasta");
     UIManager.put("FileChooser.newFolderErrorText", "Erro ao criar nova pasta:");
-    UIManager.put("FileChooser.newFolderToolTipText", "Criar Nova Pasta");
+    UIManager.put("FileChooser.newFolderToolTipText", "Criar nova pasta");
     UIManager.put("FileChooser.openButtonText", "Abrir");
     UIManager.put("FileChooser.openButtonToolTipText", "Abrir arquivo selecionado");
     UIManager.put("FileChooser.saveButtonText", "Salvar");
     UIManager.put("FileChooser.saveButtonToolTipText", "Salvar arquivo selecionado");
     UIManager.put("FileChooser.updateButtonText", "Atualizar");
-    UIManager.put("FileChooser.updateButtonToolTipText", "Atualizar lista de diret\u00f3rios");
+    UIManager.put("FileChooser.updateButtonToolTipText", "Atualizar lista de diretórios");
     UIManager.put("FileChooser.upFolderAccessibleName", "Acima");
-    UIManager.put("FileChooser.upFolderToolTipText", "Um n\u00edvel acima");
+    UIManager.put("FileChooser.upFolderToolTipText", "Um nível acima");
 
   }
 
@@ -144,7 +139,7 @@ public class SetToPortugueseCommand implements Command {
       File propertiesFile = new File(insanePath, "Insane.properties");
       properties.store(new FileOutputStream(propertiesFile), "#Insane properties file");
     } catch (IOException e) {
-      ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.full.langpack.UiRichFull",
+      ResourceBundle bundle = ResourceBundle.getBundle("UiRichFull",
           parent.getLocale());
       parent.addOutputText(bundle.getString("cmSavingFile"));
     }

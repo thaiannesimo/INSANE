@@ -37,7 +37,6 @@ import java.util.HashMap;
 
 /**
  * A class representing a MicroplaneConstModel.
- * 
  * @author Jamile Fuina 10/09/2008
  */
 public class MicroplaneConstModelLeukartSimo extends MicroplaneConstModelLeukart {
@@ -64,20 +63,16 @@ public class MicroplaneConstModelLeukartSimo extends MicroplaneConstModelLeukart
     } else {
       double derived = this.derivedDamageFunction(mat, cv);
       Tensor v = ((MicroplanePointLeukart) am).getVolInternalVariableOperator();
-      Tensor dev = ((MicroplanePointLeukart) am)
-          .getDevInternalVariableOperator((IVector) cv.get(MicroplaneConstModelLeukart.NORMAL));
+      Tensor dev = ((MicroplanePointLeukart) am).getDevInternalVariableOperator((IVector) cv.get(MicroplaneConstModelLeukart.NORMAL));
       Tensor devStress = new Tensor(1);
       devStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).getElement(1));
       devStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).getElement(2));
       devStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).getElement(3));
-      Tensor aux1 = dev.ijkTransposeDOTi(devStress);
-      Tensor aux2 = (v.scale(((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).getElement(0)).add2(aux1))
-          .scale(1.0 / (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)));
-      double aux3 = (3.0) / ((1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC))
-          * (Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN));
-      Tensor aux4 = devStress.iDOTijk(dev);
-      Tensor aux5 = v.scale(aux3 * ((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).getElement(0))
-          .add2(aux4.scale(aux3));
+      Tensor aux1 = dev.ijkTransposeDotI(devStress);
+      Tensor aux2 = (v.scale(((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).getElement(0)).add2(aux1)).scale(1.0 / (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)));
+      double aux3 = (3.0) / ((1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)) * (Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN));
+      Tensor aux4 = devStress.idotijk(dev);
+      Tensor aux5 = v.scale(aux3 * ((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).getElement(0)).add2(aux4.scale(aux3));
       Tensor aux6 = aux2.kroneckerProduct(aux5);
       Tensor aux7 = aux6.scale(derived);
       ct = ct.sub(cs, aux7);
@@ -85,4 +80,5 @@ public class MicroplaneConstModelLeukartSimo extends MicroplaneConstModelLeukart
     }
 
   }
+
 }

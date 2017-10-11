@@ -29,9 +29,7 @@ package br.ufmg.dees.insane.model.modeldatamanager;
 import br.ufmg.dees.insane.model.Model;
 
 /**
- * A class representing a data manager applied to nonLocalModels, mfreeModels,
- * xfemModel, gfemModels etc.
- * 
+ * A class representing a data manager applied to nonLocalModels, mfreeModels, xfemModel, gfemModels etc.
  * @author Samuel Silva Penna
  * @since October 2010 (13/10/2010)
  */
@@ -45,6 +43,7 @@ public abstract class ModelDataManager {
   public abstract void init();
 
   /**
+   * Returns the model.
    * @return the model
    */
   public Model getModel() {
@@ -52,6 +51,7 @@ public abstract class ModelDataManager {
   }
 
   /**
+   * Ses the model.
    * @param model the model to set
    */
   public void setModel(Model model) {

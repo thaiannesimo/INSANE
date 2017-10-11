@@ -41,8 +41,8 @@ import java.util.List;
 import java.util.ListIterator;
 
 /**
+ * EnrichmentItem.
  * @author Kelson Wolff
- * 
  */
 public abstract class EnrichmentItem implements java.io.Serializable {
 
@@ -63,7 +63,6 @@ public abstract class EnrichmentItem implements java.io.Serializable {
    * CONSTRUCTOR.
    */
   public EnrichmentItem() {
-    // TODO Auto-generated constructor stub
     this.myGeometry = null;
     this.myEnrichFns = new ArrayList<EnrichmentFunction>();
     this.myEnrDetector = null;
@@ -101,7 +100,6 @@ public abstract class EnrichmentItem implements java.io.Serializable {
   }
 
   /**
-   * 
    * @param e The XFEMElement to set.
    */
   public void setInteractedElements(XfemElement e) {
@@ -140,7 +138,6 @@ public abstract class EnrichmentItem implements java.io.Serializable {
 
   /**
    * Gets the myEnrichFns List member.
-   * 
    * @return Returns the myEnrichFns.
    */
   public List<EnrichmentFunction> getMyEnrichFns() {
@@ -148,9 +145,7 @@ public abstract class EnrichmentItem implements java.io.Serializable {
   }
 
   /**
-   * Sets the provided Enrichment Function List myEnrichFns to the myEnrichFns
-   * List member.
-   * 
+   * Sets the provided Enrichment Function List myEnrichFns to the myEnrichFns List member.
    * @param myEnrichFns The EnrichmentFunction List to set.
    */
   public void setMyEnrichFns(List<EnrichmentFunction> myEnrichFns) {
@@ -163,9 +158,7 @@ public abstract class EnrichmentItem implements java.io.Serializable {
   }
 
   /**
-   * Adds the provided Enrichment Function myEnrichFn to the myEnrichFns List
-   * member.
-   * 
+   * Adds the provided Enrichment Function myEnrichFn to the myEnrichFns List member.
    * @param myEnrichFn The EnrichmentFunction to set.
    */
   public void setMyEnrichFn(EnrichmentFunction myEnrichFn) {
@@ -176,6 +169,7 @@ public abstract class EnrichmentItem implements java.io.Serializable {
   }
 
   /**
+   * interactsWith.
    * @param e elenent
    * @return true or false
    */
@@ -184,10 +178,8 @@ public abstract class EnrichmentItem implements java.io.Serializable {
   }
 
   /**
-   * Gets the enrichment detector that belongs to this enrichment item and it
-   * sets enriched nodes. Then, adds the enriched nodes to enrichedNodesList
-   * member of provided XFemModel model.
-   * 
+   * Gets the enrichment detector that belongs to this enrichment item and it sets enriched nodes. Then, adds the
+   * enriched nodes to enrichedNodesList member of provided XFemModel model.
    * @param model The provided XFemModel.
    */
   public void treatEnrichment(XFemModel model) {
@@ -195,21 +187,20 @@ public abstract class EnrichmentItem implements java.io.Serializable {
   }
 
   /**
+   * resolveLinearDependency.
    * @param model model
    */
   public abstract void resolveLinearDependency(XFemModel model);
 
   /**
-   * Updates the position of the crack tip. Computes the crack advance computing
-   * the crack direction (angle) and crack increment length.
-   * 
+   * Updates the position of the crack tip. Computes the crack advance computing the crack direction (angle) and crack
+   * increment length.
    * @param dirLaw The provided direction law for crack angle computation.
    * @param incLaw The provided increment law for crack increment computation.
    */
   public abstract void updateMyGeometry(CrackGrowthDirectionLaw dirLaw, CrackGrowthIncrementLaw incLaw);
 
   /**
-   * 
    * @param model The provided XFemModel.
    */
   public abstract void updateEnrichment(XFemModel model);
@@ -243,7 +234,7 @@ public abstract class EnrichmentItem implements java.io.Serializable {
   }
 
   /**
-   * 
+   * getTotalNumberOfEnrDofsPerNode.
    * @return int
    */
   public int getTotalNumberOfEnrDofsPerNode() {
@@ -251,11 +242,9 @@ public abstract class EnrichmentItem implements java.io.Serializable {
   }
 
   /**
-   * Gets the DOFs(Degrees of Freedom) labels enriched by each
-   * EnrichmentFunction that belongs to myEnrichFns List member. The object
-   * returned is a StringPointValues that holds the enriched DOF labels of the
-   * Enrichment Functions properly concatenated with this Enrichment Item label.
-   * 
+   * Gets the DOFs(Degrees of Freedom) labels enriched by each EnrichmentFunction that belongs to myEnrichFns List
+   * member. The object returned is a StringPointValues that holds the enriched DOF labels of the Enrichment Functions
+   * properly concatenated with this Enrichment Item label.
    * @return point values
    */
   public PointValues getMyEnrichedDofLabels() {

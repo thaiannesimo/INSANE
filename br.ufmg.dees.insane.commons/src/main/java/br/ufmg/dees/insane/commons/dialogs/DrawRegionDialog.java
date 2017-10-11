@@ -74,16 +74,16 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
   private static final long serialVersionUID = 1L;
 
   // label
-  private JLabel labelEdgeID;
-  private JLabel labelVertexID;
+  private JLabel labelEdgeId;
+  private JLabel labelVertexId;
   private JLabel warning1;
   private JLabel warning2;
   private JLabel warning3;
   private JLabel warning4;
 
   // field
-  private DecimalField fieldEdgeID;
-  private DecimalField fieldVertexID;
+  private DecimalField fieldEdgeId;
+  private DecimalField fieldVertexId;
 
   // radio buttons
   private JRadioButton faceByEdgesRadioButton;
@@ -120,15 +120,15 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
   private ResourceBundle bundle;
 
   private String[] selectedEdgesLabelList;
-  private String edgeID;
+  private String edgeId;
   private Edge edge;
-  private LinkedList<String> edgesIDsList = new LinkedList<String>();
+  private LinkedList<String> edgesIdsList = new LinkedList<String>();
   private ArrayList<Edge> edgesList = new ArrayList<Edge>();
 
   private String[] selectedVerticesLabelList;
-  private String vertexID;
+  private String vertexId;
   private Vertex vertex;
-  private LinkedList<String> verticesIDsList = new LinkedList<String>();
+  private LinkedList<String> verticesIdsList = new LinkedList<String>();
   private LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
 
   private boolean closedPolygon = false;
@@ -145,12 +145,10 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
     this.controller = (Controller) ((IView) intFrame.getView()).getController();
     this.da = ((IView) intFrame.getView()).getDrawingArea();
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     initComponents();
   }
-
-  // *************************************************************************************************************************************
 
   /**
    * Initializes the components of the dialog.
@@ -189,8 +187,6 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
     panelMethodDecision.add(warning4);
     warning4.setBounds(5, 33, 240, 25);
 
-    // *************************************************************************************************************************************
-
     // panel by edges
     panelByEdges = new JPanel();
     panelByEdges.setLayout(null);
@@ -200,18 +196,18 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
     getContentPane().add(panelByEdges);
 
     // label
-    labelEdgeID = new JLabel();
-    labelEdgeID.setText(bundle.getString("dlgEdgeID"));
-    labelEdgeID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelByEdges.add(labelEdgeID);
-    labelEdgeID.setBounds(10, 15, 65, 25);
+    labelEdgeId = new JLabel();
+    labelEdgeId.setText(bundle.getString("dlgEdgeId"));
+    labelEdgeId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelByEdges.add(labelEdgeId);
+    labelEdgeId.setBounds(10, 15, 65, 25);
 
     // field
-    fieldEdgeID = new DecimalField();
-    fieldEdgeID.setText("0");
-    fieldEdgeID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelByEdges.add(fieldEdgeID);
-    fieldEdgeID.setBounds(75, 15, 50, 25);
+    fieldEdgeId = new DecimalField();
+    fieldEdgeId.setText("0");
+    fieldEdgeId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelByEdges.add(fieldEdgeId);
+    fieldEdgeId.setBounds(75, 15, 50, 25);
 
     // add edge button
     addEdgeButton = new JButton();
@@ -224,11 +220,11 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 
       public void actionPerformed(ActionEvent event) {
 
-        edgeID = fieldEdgeID.getText().trim();
-        edgesIDsList.add(edgeID);
+        edgeId = fieldEdgeId.getText().trim();
+        edgesIdsList.add(edgeId);
 
         for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
-          if ((dataStructure.getEdgesList().get(i).getId().trim()).equals(edgeID.trim())) {
+          if ((dataStructure.getEdgesList().get(i).getId().trim()).equals(edgeId.trim())) {
             edge = dataStructure.getEdgesList().get(i);
             if (edge.getId() != null) {
               edgesList.add(edge);
@@ -236,8 +232,8 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
                 controller.getSelectedEdgesList().add(edge);
               }
             }
-            fieldEdgeID.setText("0");
-            fieldEdgeID.repaint();
+            fieldEdgeId.setText("0");
+            fieldEdgeId.repaint();
           }
         }
 
@@ -327,8 +323,6 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 
     panelSelectedEdges.add(selectedEdgesScrollPane);
 
-    // *************************************************************************************************************************************
-
     // panel by vertices
     panelByVertices = new JPanel();
     panelByVertices.setLayout(null);
@@ -338,18 +332,18 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
     getContentPane().add(panelByVertices);
 
     // label
-    labelVertexID = new JLabel();
-    labelVertexID.setText(bundle.getString("dlgVertexID"));
-    labelVertexID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelByVertices.add(labelVertexID);
-    labelVertexID.setBounds(10, 15, 65, 25);
+    labelVertexId = new JLabel();
+    labelVertexId.setText(bundle.getString("dlgVertexId"));
+    labelVertexId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelByVertices.add(labelVertexId);
+    labelVertexId.setBounds(10, 15, 65, 25);
 
     // field
-    fieldVertexID = new DecimalField();
-    fieldVertexID.setText("0");
-    fieldVertexID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelByVertices.add(fieldVertexID);
-    fieldVertexID.setBounds(75, 15, 50, 25);
+    fieldVertexId = new DecimalField();
+    fieldVertexId.setText("0");
+    fieldVertexId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelByVertices.add(fieldVertexId);
+    fieldVertexId.setBounds(75, 15, 50, 25);
 
     // add vertex button
     addVertexButton = new JButton();
@@ -362,18 +356,16 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 
       public void actionPerformed(ActionEvent event) {
 
-        vertexID = fieldVertexID.getText().trim();
-        verticesIDsList.add(vertexID);
+        vertexId = fieldVertexId.getText().trim();
+        verticesIdsList.add(vertexId);
 
         for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
-          if ((dataStructure.getVerticesList().get(i).getId().trim()).equals(vertexID.trim())) {
-            // vertex =
-            // dataStructure.getPlanarSubdivision().getVertexList().get(i);
-            vertex = dataStructure.getVertex(vertexID.trim());
+          if ((dataStructure.getVerticesList().get(i).getId().trim()).equals(vertexId.trim())) {
+            vertex = dataStructure.getVertex(vertexId.trim());
             verticesList.add(vertex);
             controller.getSelectedVerticesList().add(vertex);
-            fieldVertexID.setText("0");
-            fieldVertexID.repaint();
+            fieldVertexId.setText("0");
+            fieldVertexId.repaint();
           }
         }
 
@@ -463,8 +455,6 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 
     panelSelectedVertices.add(selectedVerticesScrollPane);
 
-    // *************************************************************************************************************************************
-
     // face by edges radio button
     faceByEdgesRadioButton = new JRadioButton();
     faceByEdgesRadioButton.setText(bundle.getString("dlgDReByEdges"));
@@ -476,8 +466,8 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
         if (faceByEdgesRadioButton.isSelected()) {
           faceByVerticesRadioButton.setSelected(false);
           panelByVertices.setEnabled(false);
-          labelVertexID.setEnabled(false);
-          fieldVertexID.setEnabled(false);
+          labelVertexId.setEnabled(false);
+          fieldVertexId.setEnabled(false);
           addVertexButton.setEnabled(false);
           clearVertexButton.setEnabled(false);
           finishFaceVertexButton.setEnabled(false);
@@ -486,8 +476,8 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
           selectedVerticesScrollPane.setEnabled(false);
 
           panelByEdges.setEnabled(true);
-          labelEdgeID.setEnabled(true);
-          fieldEdgeID.setEnabled(true);
+          labelEdgeId.setEnabled(true);
+          fieldEdgeId.setEnabled(true);
           addEdgeButton.setEnabled(true);
           clearEdgeButton.setEnabled(false);
           finishFaceEdgeButton.setEnabled(false);
@@ -514,8 +504,8 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
         if (faceByVerticesRadioButton.isSelected()) {
           faceByEdgesRadioButton.setSelected(false);
           panelByEdges.setEnabled(false);
-          labelEdgeID.setEnabled(false);
-          fieldEdgeID.setEnabled(false);
+          labelEdgeId.setEnabled(false);
+          fieldEdgeId.setEnabled(false);
           addEdgeButton.setEnabled(false);
           clearEdgeButton.setEnabled(false);
           finishFaceEdgeButton.setEnabled(false);
@@ -524,8 +514,8 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
           selectedEdgesScrollPane.setEnabled(false);
 
           panelByVertices.setEnabled(true);
-          labelVertexID.setEnabled(true);
-          fieldVertexID.setEnabled(true);
+          labelVertexId.setEnabled(true);
+          fieldVertexId.setEnabled(true);
           addVertexButton.setEnabled(true);
           clearVertexButton.setEnabled(false);
           finishFaceVertexButton.setEnabled(false);
@@ -544,8 +534,8 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
     // initial selection on "by edges" method
     faceByVerticesRadioButton.setSelected(false);
     panelByVertices.setEnabled(false);
-    labelVertexID.setEnabled(false);
-    fieldVertexID.setEnabled(false);
+    labelVertexId.setEnabled(false);
+    fieldVertexId.setEnabled(false);
     addVertexButton.setEnabled(false);
     clearVertexButton.setEnabled(false);
     finishFaceVertexButton.setEnabled(false);
@@ -555,16 +545,14 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 
     faceByEdgesRadioButton.setSelected(true);
     panelByEdges.setEnabled(true);
-    labelEdgeID.setEnabled(true);
-    fieldEdgeID.setEnabled(true);
+    labelEdgeId.setEnabled(true);
+    fieldEdgeId.setEnabled(true);
     addEdgeButton.setEnabled(true);
     clearEdgeButton.setEnabled(false);
     finishFaceEdgeButton.setEnabled(false);
     panelSelectedEdges.setEnabled(true);
     selectedEdgesList.setEnabled(true);
     selectedEdgesScrollPane.setEnabled(true);
-
-    // *************************************************************************************************************************************
 
     // close button
     closeButton = new JButton();
@@ -599,20 +587,14 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
     getContentPane().add(warning3);
     warning3.setBounds(5, 405, 240, 25);
 
-    // panel.updateUI();
-
-  } // end of initComponents
-
-  // *************************************************************************************************************************************
-
+  }
+  
   /**
    * The method disposes this dialog.
    */
   private void close() {
     this.dispose();
   }
-
-  // *************************************************************************************************************************************
 
   /**
    * Defines the shape of the face.
@@ -626,15 +608,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
       if (shapeCurve instanceof Circle) {
         createCircle(edgesList.get(0));
       } else {
-        // if ((shapeCurve instanceof CubicCurve) &&
-        // (edgesList.get(0).getVEnd().equals(edgesList.get(0).getVStart()))) {
-        // this.closedPolygon = true;
-        //
-        // control = true;
-        // } else {
         JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDReMsg4"), "Ooops...", 1);
-        // }
-
       }
 
     } else {
@@ -648,8 +622,6 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 
   }
 
-  // *************************************************************************************************************************************
-
   /**
    * Creates the face using the list of vertices.
    */
@@ -657,22 +629,19 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
     if (verticesList.size() > 2) {
 
       if (dataStructure.verifyFaceV(verticesList)) {
-        ConstructFace opMF = new ConstructFace(dataStructure);
-        opMF.addFaceByVertices(verticesList);
+        ConstructFace opMf = new ConstructFace(dataStructure);
+        opMf.addFaceByVertices(verticesList);
         controller.setModel(dataStructure);
         da.recompose();
         da.display();
       } else {
-        // JOptionPane.showMessageDialog(intFrame, opMF.getMessage(),
-        // "Ooops...", 2);
+        // JOptionPane.showMessageDialog(intFrame, opMf.getMessage(), "Ooops...", 2);
       }
 
     } else {
       JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDReMsg5"), "Ooops...", 1);
     }
   }
-
-  // *************************************************************************************************************************************
 
   /**
    * Creates a circular face.
@@ -681,18 +650,15 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
    */
   private void createCircle(Edge edge) {
     if (dataStructure.verifyFaceE(edge)) {
-      ConstructFace opMF = new ConstructFace(dataStructure);
-      opMF.addCircularFace(edge);
+      ConstructFace opMf = new ConstructFace(dataStructure);
+      opMf.addCircularFace(edge);
       controller.setModel(dataStructure);
       da.recompose();
       da.display();
     } else {
-      // JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...",
-      // 2);
+      // JOptionPane.showMessageDialog(intFrame, opMf.getMessage(), "Ooops...", 2);
     }
   }
-
-  // *************************************************************************************************************************************
 
   /**
    * Creates a non-circular face.
@@ -704,22 +670,19 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
       LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
       heList = dataStructure.getHalfEdgesToFace(eList);
 
-      if (dataStructure.verifyFaceHE(heList)) {
-        ConstructFace opMF = new ConstructFace(dataStructure);
-        opMF.addFace(heList);
+      if (dataStructure.verifyFaceHe(heList)) {
+        ConstructFace opMf = new ConstructFace(dataStructure);
+        opMf.addFace(heList);
         controller.setModel(dataStructure);
         da.recompose();
         da.display();
       } else {
-        // JOptionPane.showMessageDialog(intFrame, opMF.getMessage(),
-        // "Ooops...", 2);
+        // JOptionPane.showMessageDialog(intFrame, opMf.getMessage(), "Ooops...", 2);
       }
     } else {
       JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDReMsg4"), "Ooops...", 1);
     }
   }
-
-  // *************************************************************************************************************************************
 
   /**
    * This method updates the vertices and edges lists.
@@ -761,8 +724,6 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 
   }
 
-  // *************************************************************************************************************************************
-
   /**
    * Repaints the lists, panels and scroll panes.
    */
@@ -773,21 +734,19 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
     selectedVerticesScrollPane.repaint();
   }
 
-  // *************************************************************************************************************************************
-
   /**
    * Clears, updates and repaints the lists and fields.
    */
   private void clearAll() {
     edge = null;
-    fieldEdgeID.setText("0");
-    fieldEdgeID.repaint();
+    fieldEdgeId.setText("0");
+    fieldEdgeId.repaint();
     edgesList.clear();
     controller.getSelectedEdgesList().clear();
 
     vertex = null;
-    fieldVertexID.setText("0");
-    fieldVertexID.repaint();
+    fieldVertexId.setText("0");
+    fieldVertexId.repaint();
     verticesList.clear();
     controller.getSelectedVerticesList().clear();
 
@@ -797,10 +756,8 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
     repaintAll();
   }
 
-  // *************************************************************************************************************************************
-
   @Override
   public void actionPerformed(ActionEvent e) {
   }
 
-} // end
+}

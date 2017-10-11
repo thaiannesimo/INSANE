@@ -38,7 +38,6 @@ import java.util.HashMap;
 
 /**
  * This class represents Closest point projection algorithm.
- * 
  * @author Danilo Bento Oliveira, Samuel Silva Penna
  * @since 07/04/2015
  */
@@ -56,8 +55,8 @@ public class ClosestPointProjection extends ReturnMappingAlgorithm {
   }
 
   @Override
-  public void returnMappingAlgorithm(IVector e, ElastoPlasticConstitutiveModelFilter filter, AnalysisModel am,
-      Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws ReturnNotAchieved {
+  public void returnMappingAlgorithm(IVector e, ElastoPlasticConstitutiveModelFilter filter, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous)
+      throws ReturnNotAchieved {
     // Simo and Hughes "Closest Point" Algorithm
     Tensor totalStrain = new Tensor(2);
     totalStrain.setTensor(am.getActiveInternalVariablesTensor(e));
@@ -80,7 +79,7 @@ public class ClosestPointProjection extends ReturnMappingAlgorithm {
       // computing the elastic stresses
       Tensor elasticStrain = totalStrain.sub3(plasticStrain);
       Tensor elasticTensor = filter.getElasticTensor(am, mat, cv);
-      Tensor sigma = elasticTensor.ijklDOTkl(elasticStrain);
+      Tensor sigma = elasticTensor.ijkldotkl(elasticStrain);
       cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
       //
       filter.getApex(am, mat, cv);
@@ -130,14 +129,14 @@ public class ClosestPointProjection extends ReturnMappingAlgorithm {
       IMatrix operator = filter.getOperator(d, am, mat, cv, previous);
       IVector aux6 = operator.mul(aux5);
 
-      Tensor plasticStrainsINC = filter.getPlasticStrainsIncrements(aux6, am);
-      IVector internalVariablesINC = filter.getInternalVariblesIncrements(aux6, am);
+      Tensor plasticStrainsInc = filter.getPlasticStrainsIncrements(aux6, am);
+      IVector internalVariablesInc = filter.getInternalVariblesIncrements(aux6, am);
 
       // 6. Updating the state variables and the consistency parameters
-      plasticStrain = plasticStrain.add2(plasticStrainsINC);
+      plasticStrain = plasticStrain.add2(plasticStrainsInc);
       cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
 
-      alpha = alpha.add2(internalVariablesINC);
+      alpha = alpha.add2(internalVariablesInc);
       cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
 
       dGamma += d2Gamma;

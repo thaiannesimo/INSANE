@@ -32,7 +32,6 @@ import junit.framework.TestCase;
 
 /**
  * A class representing ConcreteIzzudin2002Test.
- * 
  * @author Marcos Fonseca
  * @since 07/12/2005
  */

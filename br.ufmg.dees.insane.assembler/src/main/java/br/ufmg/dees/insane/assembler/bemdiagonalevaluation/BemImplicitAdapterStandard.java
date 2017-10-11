@@ -34,7 +34,6 @@ import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 
 /**
  * A BemImplicitAdapter.
- * 
  * @since January 2014
  */
 public class BemImplicitAdapterStandard extends BemImplicitAdapter {

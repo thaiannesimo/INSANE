@@ -82,8 +82,7 @@ public class InformationDialog extends JDialog {
   public InformationDialog(InternalInterfaceAttributes parent, ArrayList<Object> selection) {
     this.intFrame = parent;
     this.selection = selection;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp",
-        parent.getLocale());
+    this.bundle = ResourceBundle.getBundle("UiRichPostp", parent.getLocale());
     this.setTitle(bundle.getString("dlgInformationTitle"));
     init();
     this.setVisible(true);
@@ -156,7 +155,6 @@ public class InformationDialog extends JDialog {
   private void initializeComponent(Object obj) {
 
     if (obj instanceof Vertex) {
-      Vertex vertex = (Vertex) obj;
       textArea = new JTextArea();
       textArea.setBackground(Color.black);
       textArea.setForeground(Color.GREEN);
@@ -169,6 +167,7 @@ public class InformationDialog extends JDialog {
 
       panel = new JPanel();
 
+      Vertex vertex = (Vertex) obj;
       String text = "";
       text += "  " + "Node: " + vertex.getId() + "\n";
       text += "\n";
@@ -192,7 +191,6 @@ public class InformationDialog extends JDialog {
     }
 
     if (obj instanceof Face) {
-      Face face = (Face) obj;
       textArea = new JTextArea();
       textArea.setBackground(Color.black);
       textArea.setForeground(Color.GREEN);
@@ -204,7 +202,8 @@ public class InformationDialog extends JDialog {
       scrollTextArea.setAutoscrolls(true);
 
       panel = new JPanel();
-
+      
+      Face face = (Face) obj;
       String text = "";
       text += "  " + "Element: " + face.getId() + "\n";
       text += "\n";

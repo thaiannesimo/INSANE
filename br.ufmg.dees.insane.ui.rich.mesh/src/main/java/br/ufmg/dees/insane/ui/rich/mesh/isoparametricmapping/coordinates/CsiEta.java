@@ -29,8 +29,7 @@ package br.ufmg.dees.insane.ui.rich.mesh.isoparametricmapping.coordinates;
 /**
  * A class to represent a point in the local coordinate system for triangles.
  * 
- * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz
- *         da Silva Pitangueira.
+ * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz da Silva Pitangueira
  * @since March, 2014
  */
 public class CsiEta {
@@ -40,6 +39,7 @@ public class CsiEta {
   private int id = 0;
 
   /**
+   * Returns coordCsi.
    * @return coordCsi
    */
   public double getCoordCsi() {
@@ -47,13 +47,15 @@ public class CsiEta {
   }
 
   /**
-   * @param coordCsi The coordCsi to be set.
+   * Sets coordCsi.
+   * @param coordCsi The coordCsi to be set
    */
   public void setCoordCsi(double coordCsi) {
     this.coordCsi = coordCsi;
   }
 
   /**
+   * Returns coordEta.
    * @return coordEta
    */
   public double getCoordEta() {
@@ -61,13 +63,15 @@ public class CsiEta {
   }
 
   /**
-   * @param coordEta The coordEta to be set.
+   * Sets coordEta.
+   * @param coordEta The coordEta to be set
    */
   public void setCoordEta(double coordEta) {
     this.coordEta = coordEta;
   }
 
   /**
+   * Returns id.
    * @return id
    */
   public int getId() {
@@ -75,6 +79,7 @@ public class CsiEta {
   }
 
   /**
+   * Sets id.
    * @param id The id to be set.
    */
   public void setId(int id) {

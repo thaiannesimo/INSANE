@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
+ * SelectAllFaces Command.
  * @author Vilela, Carlos Henrique Belem
  * @since 19 jan 2009
  */
@@ -43,8 +44,6 @@ public class SelectAllFacesCommand implements Command {
   private static final String FACES_COMPOSER = "FACES_COMPOSER";
   private int clicks = 0;
 
-  // ****************************************************************************
-
   /**
    * Creates new SelectAllEdgesCommand.
    * 
@@ -55,8 +54,6 @@ public class SelectAllFacesCommand implements Command {
     this.controller = (Controller) ((IView) parent.getView()).getController();
     this.da = ((IView) intFrame.getView()).getDrawingArea();
   }
-
-  // ****************************************************************************
 
   /**
    * The execute method.
@@ -75,8 +72,6 @@ public class SelectAllFacesCommand implements Command {
 
   }
 
-  // ****************************************************************************
-
   /** The undo method. */
   public void undo() {
     controller.deSelectAll();
@@ -84,12 +79,9 @@ public class SelectAllFacesCommand implements Command {
     da.display();
   }
 
-  // ****************************************************************************
-
   /** The redo method. */
   public void redo() {
     this.execute();
   }
 
-  // ****************************************************************************
-} // end of this class
+}

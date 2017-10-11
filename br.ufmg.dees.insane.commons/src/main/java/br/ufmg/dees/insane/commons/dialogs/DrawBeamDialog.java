@@ -127,7 +127,7 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
     this.da = ((IView) intFrame.getView()).getDrawingArea();
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
     this.state = ((IView) this.intFrame.getView()).getViewState();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     initComponents();
   }
@@ -376,13 +376,13 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
                 dataStructure.getEdgesList().clear();
                 dataStructure.getVerticesList().clear();
               } else {
-                InitHeds opMVFS = new InitHeds(dataStructure);
-                opMVFS.addVertex(vCoords);
+                InitHeds opMvFs = new InitHeds(dataStructure);
+                opMvFs.addVertex(vCoords);
               }
 
               if (dataStructure.verifyVertex(vCoords)) {
-                ConstructVertex opMV = new ConstructVertex(dataStructure);
-                opMV.addVertex(vCoords);
+                ConstructVertex opMv = new ConstructVertex(dataStructure);
+                opMv.addVertex(vCoords);
                 v = dataStructure.getVerticesList().getLast();
               } else {
                 v = dataStructure.getVertex(vCoords);
@@ -437,13 +437,13 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
                 dataStructure.getEdgesList().clear();
                 dataStructure.getVerticesList().clear();
               } else {
-                InitHeds opMVFS = new InitHeds(dataStructure);
-                opMVFS.addVertex(vCoords);
+                InitHeds opMvFs = new InitHeds(dataStructure);
+                opMvFs.addVertex(vCoords);
               }
 
               if (dataStructure.verifyVertex(vCoords)) {
-                ConstructVertex opMV = new ConstructVertex(dataStructure);
-                opMV.addVertex(vCoords);
+                ConstructVertex opMv = new ConstructVertex(dataStructure);
+                opMv.addVertex(vCoords);
                 v = dataStructure.getVerticesList().getLast();
               } else {
                 v = dataStructure.getVertex(vCoords);
@@ -496,7 +496,7 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
     differentSpansRadioButton.setSelected(false);
     sameSpansRadioButton.setSelected(true);
 
-  } // end of initComponents
+  }
 
   /**
    * The method disposes this dialog.
@@ -508,7 +508,6 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
   @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
   /**
@@ -526,21 +525,21 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 
         idList.add(v.getId());
 
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        ConstructEdge opME = new ConstructEdge(dataStructure);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        ConstructEdge opMe = new ConstructEdge(dataStructure);
         IPoint3d p2 = new IPoint3d(v.getCoords().getX() + span, v.getCoords().getY(), v.getCoords().getZ());
-        opMV.addVertex(p2);
-        opME.addEdge(v, dataStructure.getVerticesList().getLast());
+        opMv.addVertex(p2);
+        opMe.addEdge(v, dataStructure.getVerticesList().getLast());
 
         idList.add(dataStructure.getVerticesList().getLast().getId());
 
       } else {
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        ConstructEdge opME = new ConstructEdge(dataStructure);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        ConstructEdge opMe = new ConstructEdge(dataStructure);
         Vertex v1 = dataStructure.getVertex(idList.getLast());
         IPoint3d p2 = new IPoint3d(v1.getCoords().getX() + span, v1.getCoords().getY(), v1.getCoords().getZ());
-        opMV.addVertex(p2);
-        opME.addEdge(v, dataStructure.getVerticesList().getLast());
+        opMv.addVertex(p2);
+        opMe.addEdge(v, dataStructure.getVerticesList().getLast());
 
         idList.add(dataStructure.getVerticesList().getLast().getId());
       }
@@ -574,26 +573,26 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
     for (int j = 1; j <= sub; j++) {
 
       // Creates the vertices of the rectangles
-      ConstructVertex opMV = new ConstructVertex(dataStructure);
-      ConstructEdge opME = new ConstructEdge(dataStructure);
-      IPoint3d p1, p2;
-      Vertex a1, a2;
+      ConstructVertex opMv = new ConstructVertex(dataStructure);
+      Vertex a1;
+      Vertex a2;
 
-      p1 = new IPoint3d(v.getCoords().getX() + (dx) * (j - 1), v.getCoords().getY(), v.getCoords().getZ());
-      p2 = new IPoint3d(p1.getX() + dx, y, z);
+      IPoint3d p1 = new IPoint3d(v.getCoords().getX() + (dx) * (j - 1), v.getCoords().getY(), v.getCoords().getZ());
+      IPoint3d p2 = new IPoint3d(p1.getX() + dx, y, z);
 
       a1 = dataStructure.getVertex(p1);
 
-      opMV.addVertex(p2);
+      opMv.addVertex(p2);
       a2 = dataStructure.getVerticesList().getLast();
       idList.add(a2.getId());
 
       // Create the edges of the rectangles
-      opME.addEdge(a1, a2);
+      ConstructEdge opMe = new ConstructEdge(dataStructure);
+      opMe.addEdge(a1, a2);
     }
     controller.setModel(dataStructure);
     da.recompose();
     da.display();
   }
 
-} // end of this class
+}

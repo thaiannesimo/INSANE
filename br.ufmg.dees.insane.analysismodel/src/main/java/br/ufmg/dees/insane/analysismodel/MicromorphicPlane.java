@@ -33,7 +33,6 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 /**
  * A class representing a MicromorphicPlane.
- * 
  * @author Jamile Fuina
  * @since 12/06/2008
  */
@@ -49,7 +48,6 @@ public abstract class MicromorphicPlane extends Micromorphic {
 
   /**
    * Returns the inverse of jacobian matrix.
-   * 
    * @param a The jacobian matrix.
    * @return the inverse of jacobian matrix.
    */
@@ -60,7 +58,7 @@ public abstract class MicromorphicPlane extends Micromorphic {
     b.setElement(1, 0, ((-1) * (a.getElement(0, 1))));
     b.setElement(1, 1, a.getElement(0, 0));
     b.transpose();
-    b.setScale(1.0 / a.determinantLU());
+    b.setScale(1.0 / a.determinantLu());
     return (b);
   }
 

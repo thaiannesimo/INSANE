@@ -51,7 +51,6 @@ public abstract class PrintableGridCanvas extends GLCanvas
 
   private static final long serialVersionUID = 1L;
 
-  // private Point viewPoint = new Point();
   private boolean isGridOn = false;
   private Color gridColor = Color.black;
   private boolean isSnapOn = false;
@@ -108,19 +107,19 @@ public abstract class PrintableGridCanvas extends GLCanvas
     this.addMouseWheelListener(this);
     this.addMouseMotionListener(this);
     this.setCursor(new Cursor(Cursor.CROSSHAIR_CURSOR));
-    setupJOGL();
+    setupJogl();
   }
 
   /**
    * Set up the jogl configurations.
    */
-  private void setupJOGL() {
+  private void setupJogl() {
     this.addGLEventListener(this);
   }
 
   /**
-   * This method will be executed on any trasform change, it must be implemented
-   * by inherited classes in order to adjust its drawing to the new trasform.
+   * This method will be executed on any transform change, it must be implemented
+   * by inherited classes in order to adjust its drawing to the new transform.
    */
   public abstract void recompose();
 
@@ -153,17 +152,6 @@ public abstract class PrintableGridCanvas extends GLCanvas
    * @param gl graphic library.
    */
   protected void drawGrid(GL2 gl) {
-    //
-    // FloatBuffer lineRange = FloatBuffer.allocate(2);
-    // float actualLineWidth;
-    //
-    // gl.glGetFloatv(GL.GL_LINE_WIDTH_RANGE, lineRange);
-    //
-    // float minLineWidth = lineRange.get(0);
-    // float maxLineWidth = lineRange.get(1);
-    //
-    // System.out.println(minLineWidth);
-
     if (isGridOn()) {
       gl.glLineWidth(1f);
       gl.glEnable(GL.GL_BLEND);
@@ -173,7 +161,6 @@ public abstract class PrintableGridCanvas extends GLCanvas
       float[] colors = new float[3];
       this.view.getViewState().getGridColor().getRGBColorComponents(colors);
       gl.glColor4d(colors[0], colors[1], colors[2], 0.5);
-      // gl.glColor4d(0.0, 0.0, 0.3, 0.7);
       int cont = 0;
       for (double i = 0.0; i <= xGridMax; i += gridIncX) {
         gl.glBegin(GL.GL_LINES);
@@ -198,7 +185,6 @@ public abstract class PrintableGridCanvas extends GLCanvas
         cont++;
       }
 
-      // gl.glColor4d(0.0, 0.0, 1.0, 0.3);
       gl.glBegin(GL.GL_LINES);
       gl.glVertex3d(xGridMin, yGridMin, 0.0);
       gl.glVertex3d(xGridMax, yGridMin, 0.0);
@@ -212,91 +198,6 @@ public abstract class PrintableGridCanvas extends GLCanvas
       gl.glVertex3d(xGridMin, yGridMax, 0.0);
       gl.glVertex3d(xGridMin, yGridMin, 0.0);
       gl.glEnd();
-
-      // //desenha grid do plano XZ com z=0
-      // gl.glColor4d(0.3, 0.3, 0.3, 0.7);
-      // //gl.glColor4d(0.0, 1.0, 0.0, 0.3);
-      // cont = 0;
-      // for (double i = 0.0; i <= xGridMax; i += gridIncX) {
-      // gl.glBegin(GL.GL_LINES);
-      // gl.glVertex3d(0.0 + (gridIncX * cont), 0.0, zGridMin);
-      // gl.glVertex3d(0.0 + (gridIncX * cont), 0.0, zGridMax);
-      //
-      // gl.glVertex3d(0.0 - (gridIncX * cont), 0.0, zGridMin);
-      // gl.glVertex3d(0.0 - (gridIncX * cont), 0.0, zGridMax);
-      // gl.glEnd();
-      // cont++;
-      // }
-      //
-      // cont = 0;
-      // for (double i = 0.0; i <= zGridMax; i += gridIncZ) {
-      // gl.glBegin(GL.GL_LINES);
-      // gl.glVertex3d(xGridMin , 0.0, 0.0 + (gridIncZ * cont));
-      // gl.glVertex3d(xGridMax , 0.0, 0.0 + (gridIncZ * cont));
-      //
-      // gl.glVertex3d(xGridMin , 0.0, 0.0 - (gridIncZ * cont));
-      // gl.glVertex3d(xGridMax , 0.0, 0.0 - (gridIncZ * cont));
-      // gl.glEnd();
-      // cont++;
-      // }
-      //
-      // gl.glColor4d(0.0, 1.0, 0.0, 0.3);
-      // gl.glBegin(GL.GL_LINES);
-      // gl.glVertex3d(xGridMin , 0.0, zGridMin);
-      // gl.glVertex3d(xGridMax , 0.0, zGridMin);
-      //
-      // gl.glVertex3d(xGridMax , 0.0, zGridMin);
-      // gl.glVertex3d(xGridMax , 0.0, zGridMax);
-      //
-      // gl.glVertex3d(xGridMax , 0.0, zGridMax);
-      // gl.glVertex3d(xGridMin , 0.0, zGridMax);
-      //
-      // gl.glVertex3d(xGridMin , 0.0, zGridMax);
-      // gl.glVertex3d(xGridMin , 0.0, zGridMin);
-      // gl.glEnd();
-      //
-      //
-      // //desenha grid do plano YZ com z=0
-      // gl.glColor4d(0.3, 0.3, 0.3, 0.7);
-      // //gl.glColor4d(0.0, 1.0, 0.0, 0.3);
-      // cont = 0;
-      // for (double i = 0.0; i <= yGridMax; i += gridIncY) {
-      // gl.glBegin(GL.GL_LINES);
-      // gl.glVertex3d(0.0, 0.0 + (gridIncY * cont), zGridMin);
-      // gl.glVertex3d(0.0, 0.0 + (gridIncY * cont), zGridMax);
-      //
-      // gl.glVertex3d(0.0, 0.0 - (gridIncY * cont), zGridMin);
-      // gl.glVertex3d(0.0, 0.0 - (gridIncY * cont), zGridMax);
-      // gl.glEnd();
-      // cont++;
-      // }
-      //
-      // cont = 0;
-      // for (double i = 0.0; i <= zGridMax; i += gridIncZ) {
-      // gl.glBegin(GL.GL_LINES);
-      // gl.glVertex3d(0.0, yGridMin , 0.0 + (gridIncZ * cont));
-      // gl.glVertex3d(0.0, yGridMax , 0.0 + (gridIncZ * cont));
-      //
-      // gl.glVertex3d(0.0, yGridMin , 0.0 - (gridIncZ * cont));
-      // gl.glVertex3d(0.0, yGridMax , 0.0 - (gridIncZ * cont));
-      // gl.glEnd();
-      // cont++;
-      // }
-      //
-      // gl.glColor4d(1.0, 0.0, 0.0, 0.3);
-      // gl.glBegin(GL.GL_LINES);
-      // gl.glVertex3d(0.0, yGridMin , zGridMin);
-      // gl.glVertex3d(0.0, yGridMax , zGridMin);
-      //
-      // gl.glVertex3d(0.0, yGridMax , zGridMin);
-      // gl.glVertex3d(0.0, yGridMax , zGridMax);
-      //
-      // gl.glVertex3d(0.0, yGridMax , zGridMax);
-      // gl.glVertex3d(0.0, yGridMin , zGridMax);
-      //
-      // gl.glVertex3d(0.0, yGridMin , zGridMax);
-      // gl.glVertex3d(0.0, yGridMin , zGridMin);
-      // gl.glEnd();
 
       colors = new float[3];
       Color c = new Color(100, 0, 0);
@@ -441,7 +342,6 @@ public abstract class PrintableGridCanvas extends GLCanvas
    * @param glu glu.
    */
   public void setUpLimits(GL2 gl, GLU glu) {
-    // gl.glScaled(100000, 100000,100000);
     int width = this.getBounds().width;
     int height = this.getBounds().height;
     if (this.view.getViewState().isPerspectiveOn()) {
@@ -500,7 +400,8 @@ public abstract class PrintableGridCanvas extends GLCanvas
   }
 
   /**
-   * @return the limits.
+   * Returns the limits.
+   * @return the limits
    */
   public double[] getLimits() {
     double[] limits = new double[6];
@@ -514,7 +415,8 @@ public abstract class PrintableGridCanvas extends GLCanvas
   }
 
   /**
-   * @return the limits.
+   * Returns the limits distort.
+   * @return the limits distort
    */
   public double[] getLimitsDistort() {
     double[] limits = new double[6];

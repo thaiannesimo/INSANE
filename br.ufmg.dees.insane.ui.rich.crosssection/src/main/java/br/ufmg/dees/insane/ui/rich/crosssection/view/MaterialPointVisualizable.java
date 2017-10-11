@@ -39,9 +39,6 @@ import java.io.Serializable;
  */
 public class MaterialPointVisualizable implements Visualizable, Serializable {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
 
   private Color colorPoint = new Color(0, 0, 0);
@@ -161,6 +158,7 @@ public class MaterialPointVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Returns the colorPoint.
    * @return the colorPoint
    */
   public Color getColorPoint() {
@@ -168,6 +166,7 @@ public class MaterialPointVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Sets the colorPoint.
    * @param colorPoint the colorPoint to set
    */
   public void setColorPoint(Color colorPoint) {
@@ -175,6 +174,7 @@ public class MaterialPointVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Returns if is selectable.
    * @return the selectable
    */
   public boolean isSelectable() {
@@ -182,6 +182,7 @@ public class MaterialPointVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Sets if is selectable.
    * @param selectable the selectable to set
    */
   public void setSelectable(boolean selectable) {
@@ -189,6 +190,7 @@ public class MaterialPointVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Returns if isCoords On.
    * @return the isCoordsOn
    */
   public boolean isCoordsOn() {
@@ -196,6 +198,7 @@ public class MaterialPointVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Sets if isCoords On.
    * @param isCoordsOn the isCoordsOn to set
    */
   public void setCoordsOn(boolean isCoordsOn) {

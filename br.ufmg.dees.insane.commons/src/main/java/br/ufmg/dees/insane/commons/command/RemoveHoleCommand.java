@@ -40,6 +40,7 @@ public class RemoveHoleCommand implements Command {
   private InternalInterface intFrame;
 
   /**
+   * Constructor.
    * @param parent The parent InternalInterface
    */
   public RemoveHoleCommand(InternalInterface parent) {
@@ -60,4 +61,5 @@ public class RemoveHoleCommand implements Command {
   /** Impossible to undo - Not implemented. */
   public void undo() {
   }
+  
 }

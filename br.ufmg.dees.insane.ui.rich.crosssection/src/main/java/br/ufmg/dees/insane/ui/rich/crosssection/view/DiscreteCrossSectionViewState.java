@@ -31,7 +31,8 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import java.io.Serializable;
 
 /**
- * @author deboracordeiro
+ * DiscreteCrossSectionViewState class.
+ * @author Debora Cordeiro
  *
  */
 public class DiscreteCrossSectionViewState extends ViewState implements Serializable {
@@ -40,9 +41,6 @@ public class DiscreteCrossSectionViewState extends ViewState implements Serializ
   private MaterialPointVisualizable materialPointVisualizable = new MaterialPointVisualizable();
   private CentroidVisualizable centroidVisualizable = new CentroidVisualizable();
 
-  /**
-   * Comment for <code>serialVersionUID</code>.
-   */
   private static final long serialVersionUID = 1L;
 
   /**
@@ -54,6 +52,7 @@ public class DiscreteCrossSectionViewState extends ViewState implements Serializ
   }
 
   /**
+   * Returns the discretizationVisualizable.
    * @return the discretizationVisualizable
    */
   public DiscretizationVisualizable getDiscretizationVisualizable() {
@@ -61,6 +60,7 @@ public class DiscreteCrossSectionViewState extends ViewState implements Serializ
   }
 
   /**
+   * Sets the discretizationVisualizable.
    * @param discretizationVisualizable the discretizationVisualizable to set
    */
   public void setDiscretizationVisualizable(DiscretizationVisualizable discretizationVisualizable) {
@@ -68,6 +68,7 @@ public class DiscreteCrossSectionViewState extends ViewState implements Serializ
   }
 
   /**
+   * Returns the materialPointVisualizable.
    * @return the materialPointVisualizable
    */
   public MaterialPointVisualizable getMaterialPointVisualizable() {
@@ -75,6 +76,7 @@ public class DiscreteCrossSectionViewState extends ViewState implements Serializ
   }
 
   /**
+   * Sets the materialPointVisualizable.
    * @param materialPointVisualizable the materialPointVisualizable to set
    */
   public void setMaterialPointVisualizable(MaterialPointVisualizable materialPointVisualizable) {
@@ -82,6 +84,7 @@ public class DiscreteCrossSectionViewState extends ViewState implements Serializ
   }
 
   /**
+   * Returns the centroidVisualizable.
    * @return the centroidVisualizable
    */
   public CentroidVisualizable getCentroidVisualizable() {
@@ -89,6 +92,7 @@ public class DiscreteCrossSectionViewState extends ViewState implements Serializ
   }
 
   /**
+   * Sets the centroidVisualizable.
    * @param centroidVisualizable the centroidVisualizable to set
    */
   public void setCentroidVisualizable(CentroidVisualizable centroidVisualizable) {

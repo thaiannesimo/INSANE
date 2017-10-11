@@ -53,7 +53,8 @@ public class CrossSectionNameDialog extends JDialog implements ActionListener {
   private static final long serialVersionUID = 1L;
   public static final int OK_OPTION = 0;
   public static final int CANCEL_OPTION = 1;
-  private JButton btnOk, btnCancel;
+  private JButton btnOk;
+  private JButton btnCancel;
   private boolean existName;
   private int optionButton = CANCEL_OPTION;
   private JTextField txtfName;
@@ -71,7 +72,7 @@ public class CrossSectionNameDialog extends JDialog implements ActionListener {
   public CrossSectionNameDialog(InsaneInterface frame, JDialog dlg, ArrayList<String> listNames) {
     super(dlg, null, true);
     this.listNames = listNames;
-    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
+    bundle = ResourceBundle.getBundle("UiRichPrep", frame.getLocale());
     this.setTitle(bundle.getString("dlgCrossSec_msg7"));
     initialize();
     this.setDimensionComponent(this, new Dimension(240, 100));
@@ -81,23 +82,20 @@ public class CrossSectionNameDialog extends JDialog implements ActionListener {
 
   /** Initializes the components of the dialog. */
   public void initialize() {
-    Dimension dimPanel = new Dimension(240, 35);
-    Dimension dimButtons = new Dimension(85, 25);
+
     Dimension dimTxtFields = new Dimension(150, 20);
     Dimension dimLabels = new Dimension(50, 20);
 
-    // ----------------------------------------------------------------------
     // Labels
     JLabel lblName = new JLabel(bundle.getString("dlgCrossSec_msg4"));
     this.setDimensionComponent(lblName, dimLabels);
 
-    // ----------------------------------------------------------------------
     // TextFields
     txtfName = new JTextField(bundle.getString("dlgCrossSec_msg5") + (listNames.size() + 1));
     this.setDimensionComponent(txtfName, dimTxtFields);
 
-    // ----------------------------------------------------------------------
     // Buttons
+    Dimension dimButtons = new Dimension(85, 25);
     btnOk = new JButton(bundle.getString("btnOk"));
     this.setDimensionComponent(btnOk, dimButtons);
     btnOk.addActionListener(this);
@@ -107,8 +105,9 @@ public class CrossSectionNameDialog extends JDialog implements ActionListener {
     btnCancel.addActionListener(this);
     getRootPane().setDefaultButton(btnCancel);
 
-    // ----------------------------------------------------------------------
     // Panels
+    Dimension dimPanel = new Dimension(240, 35);
+    
     JPanel panel1 = new JPanel();
     panel1.setLayout(new FlowLayout(FlowLayout.LEFT));
     this.setDimensionComponent(panel1, dimPanel);
@@ -121,7 +120,6 @@ public class CrossSectionNameDialog extends JDialog implements ActionListener {
     panelButtons.add(btnOk);
     panelButtons.add(btnCancel);
 
-    // ----------------------------------------------------------------------
     // The Container
     container = getContentPane();
     container.setLayout(new BorderLayout());
@@ -195,4 +193,4 @@ public class CrossSectionNameDialog extends JDialog implements ActionListener {
     return this.existName;
   }
 
-} // end
+}

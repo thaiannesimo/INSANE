@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.materialmedia.material;
 
 /**
  * A interface representing bond law.
- * 
  * @author Saulo Silvestre de Catro
  * @since Junho 2012
  */
@@ -36,21 +35,18 @@ public interface BondLaw {
 
   /**
    * Returns the label of the law.
-   * 
    * @return label
    */
   public abstract String getLabel();
 
   /**
    * Set the String to label.
-   * 
    * @param label the label to set
    */
   public abstract void setLabel(String label);
 
   /**
    * Returns the value of tangent modulus for a given slip.
-   * 
    * @param s slip
    * @return Tangent modulus
    */
@@ -58,7 +54,6 @@ public interface BondLaw {
 
   /**
    * Returns the value of secant modulus for a given slip.
-   * 
    * @param slip slip
    * @return Secant modulus
    */
@@ -66,7 +61,6 @@ public interface BondLaw {
 
   /**
    * Returns the value of stress for a given slip.
-   * 
    * @param slip slip
    * @return Stress
    */

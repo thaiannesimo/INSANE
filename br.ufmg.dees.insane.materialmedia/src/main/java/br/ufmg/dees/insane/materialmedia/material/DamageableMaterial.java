@@ -38,7 +38,6 @@ import java.util.HashMap;
 
 /**
  * This class represents a maerial applied to damage models.
- * 
  * @author Samuel Silva Penna
  * @since november 2015
  */
@@ -52,19 +51,20 @@ public class DamageableMaterial extends Material implements Damageable, Serializ
    * Constructs a Concrete bilinear Material.
    */
   public DamageableMaterial() {
-    this.setLabel("DamageableMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4, 1));
   }
 
   /**
    * The Constructor method for this class.
-   * 
    * @param e0 e0
    * @param ni ni
    * @param shearFactor shearFactor
    */
   public DamageableMaterial(double e0, double ni, double shearFactor) {
-    this.setLabel("DamageableMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(3));
     this.setMaterialValues(Material.ELASTICITY, e0);
     this.setMaterialValues(Material.POISSON, ni);
@@ -72,8 +72,22 @@ public class DamageableMaterial extends Material implements Damageable, Serializ
 
   @Override
   public IMatrix getPs() {
-
     return null;
+  }
+
+  @Override
+  public IMatrix getPs(IMatrix e) {
+    return this.getPs();
+  }
+
+  /**
+   * getPs.
+   * @param e11 e11
+   * @return ps
+   */
+  protected double getPs(double e11) {
+    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    return e0;
   }
 
   @Override
@@ -86,23 +100,17 @@ public class DamageableMaterial extends Material implements Damageable, Serializ
     return this.getPt();
   }
 
-  @Override
-  public IMatrix getPs(IMatrix e) {
-    return this.getPs();
-  }
-
+  /**
+   * getPt.
+   * @param e11 e11
+   * @return pt
+   */
   protected double getPt(double e11) {
     return 0.0;
   }
 
-  protected double getPs(double e11) {
-    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-    return e0;
-  }
-
   /**
    * Return the Secant Damage.
-   * 
    * @param eps strain.
    * @return damage
    */
@@ -112,7 +120,6 @@ public class DamageableMaterial extends Material implements Damageable, Serializ
 
   /**
    * Return the Tangent Damage.
-   * 
    * @param eps strain.
    * @return damage
    */
@@ -122,7 +129,6 @@ public class DamageableMaterial extends Material implements Damageable, Serializ
 
   /**
    * Return the DamageLaw.
-   * 
    * @return the damageLaw the DamageLaw.
    */
   public InelasticLaw getDamageLaw() {
@@ -131,35 +137,20 @@ public class DamageableMaterial extends Material implements Damageable, Serializ
 
   /**
    * Set the DamageLaw to damageLaw.
-   * 
    * @param damageLaw the damageLaw to set
    */
   public void setDamageLaw(InelasticLaw damageLaw) {
     this.damageLaw = damageLaw;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.Material#getConstitutiveModels()
-   * @return list.
-   */
+  @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.Material#isCombinable(br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel,
-   *      br.ufmg.dees.insane.analysismodel.AnalysisModel)
-   * @param constModel const model
-   * @param am am.
-   * @return true or false
-   */
+  @Override
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-
     return false;
   }
 

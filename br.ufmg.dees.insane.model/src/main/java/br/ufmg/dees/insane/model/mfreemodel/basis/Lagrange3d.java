@@ -32,32 +32,27 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing a polynomial basis function in 3D space.
- *
  * @author Ramon Silva, Roque Pitangueira
  * @since May 2008, last modified June 2012
- *
  */
 
 public class Lagrange3d extends Polynomial {
 
   /**
    * Constructor for a polynomial in 3D space.
-   * 
    * @param order The polynomial's order (1=linear, 2=quadratic, ...)
    */
   public Lagrange3d(int order) {
     setDegree(order);
     setNumberOfMonomials();
     setNumberOfBasisFunctions((order + 1) * (order + 1) * (order + 1));
-    System.out.println(" *** Polynomial basis: Polynomial 3D degree = " + order + " # of basis functions = "
-        + getNumberOfBasisFunctions());
+    System.out.println(" *** Polynomial basis: Polynomial 3D degree = " + order + " # of basis functions = " + getNumberOfBasisFunctions());
   }
 
   @Override
   public IVector computeBasis(IPoint3d xq) {
     int m = getNumberOfBasisFunctions();
     int nm = getNumberOfMonomials();
-    // int n = getDegree();
     double x = xq.getX();
     double y = xq.getY();
     double z = xq.getZ();
@@ -80,7 +75,6 @@ public class Lagrange3d extends Polynomial {
   public IMatrix computeBasisFirstDerivative(IPoint3d xq) {
     int m = getNumberOfBasisFunctions();
     int nm = getNumberOfMonomials();
-    // int n = getDegree();
     double x = xq.getX();
     double y = xq.getY();
     double z = xq.getZ();

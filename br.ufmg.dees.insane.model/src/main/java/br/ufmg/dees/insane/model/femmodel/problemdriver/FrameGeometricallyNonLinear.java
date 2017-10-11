@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * Problem driver for geometrically non-linear analysis of frame elements.
- * 
  * @author Flavio Fonseca, Roque Pitangueira
  * @since November 2007, last modified June 2008
  */
@@ -103,13 +102,8 @@ public class FrameGeometricallyNonLinear extends Frame {
 
     IMatrix ucn = e.getUpdatedCartesianNodalCoordsMatrix();
 
-    // Nodal angles
-    double ang1 = ((Node) e1.getIncidence().get(0)).getAngle();
-    double ang2 = ((Node) e1.getIncidence().get(1)).getAngle();
-
     IMatrix t = anl.getTransformationMatrix(null, ucn);
     IVector f = this.localCorrectedInternalForceVector(e1);
-    IMatrix r = anl.nodalRotationMatrix(ang1, ang2);
     IVector aux = new IVector(f.getSize());
 
     // Storing actions at extremities
@@ -118,36 +112,40 @@ public class FrameGeometricallyNonLinear extends Frame {
     t.transpose();
     aux.mul(t, f);
     IVector aux1 = new IVector(f.getSize());
+
+    // Nodal angles
+    double ang1 = ((Node) e1.getIncidence().get(0)).getAngle();
+    double ang2 = ((Node) e1.getIncidence().get(1)).getAngle();
+    IMatrix r = anl.nodalRotationMatrix(ang1, ang2);
+
     aux1.mul(r, aux);
 
     return (aux1);
   }
 
   /**
-   * Returns the corrected local stiffness matrix of the specified FrameElement,
-   * accordingly to this AnalysisModel type. This matrix is corrected to
-   * consider the liberations at the extremities of the FrameElement.
-   * 
-   * @param elm The FrameElement whose corrected local stiffness matrix is
-   *          desired.
-   * @return The corrected local stiffness matrix of the specified FrameElement,
-   *         accordingly to this AnalysisModel type.
+   * Returns the corrected local stiffness matrix of the specified FrameElement, accordingly to this AnalysisModel type.
+   * This matrix is corrected to consider the liberations at the extremities of the FrameElement.
+   * @param elm The FrameElement whose corrected local stiffness matrix is desired.
+   * @return The corrected local stiffness matrix of the specified FrameElement, accordingly to this AnalysisModel type.
    */
   private IMatrix localCorrectedGeoNonLinearStiffnessMatrix(FrameElement elm) {
     FrameElmAnalysis anl = (FrameElmAnalysis) elm.getAnalysisModel();
 
     IVector u = this.toLocal(elm, elm.getCartesianNodalDisplacementsVector());
 
-    IMatrix mat = anl.getLocalGeoNonLinearStiffnessMatrix(elm.getPropertiesArray(), u,
-        elm.getActionsAtExtremitiesPreviousIteration());
+    IMatrix mat = anl.getLocalGeoNonLinearStiffnessMatrix(elm.getPropertiesArray(), u, elm.getActionsAtExtremitiesPreviousIteration());
 
     if (elm.hasLiberations()) {
-      int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize() * 2;
+      int ndf = elm.getAnalysisModel().getDofLabels(1).get(0).getSize() * 2;
       IMatrix mat2 = new IMatrix(ndf, ndf);
 
       // Changing stiffness matrix because of liberations at extremity
       int l = -1;
-      double kmj, klj, kll, kml;
+      double kmj;
+      double klj;
+      double kll;
+      double kml;
       boolean[] liberations = elm.getLiberations();
       for (int i = 0; i < ndf; i++) {
         l++;
@@ -170,15 +168,11 @@ public class FrameGeometricallyNonLinear extends Frame {
   }
 
   /**
-   * Returns the corrected local internal nodal force vector of the specified
-   * FrameElement, accordingly to this AnalysisModel type. This matrix is
-   * corrected to consider the liberations at the extremities of the
-   * FrameElement.
-   * 
-   * @param elm The FrameElement whose corrected local internal nodal force
-   *          vector is desired.
-   * @return The corrected local internal nodal force vector of the specified
-   *         FrameElement, accordingly to this AnalysisModel type.
+   * Returns the corrected local internal nodal force vector of the specified FrameElement, accordingly to this
+   * AnalysisModel type. This matrix is corrected to consider the liberations at the extremities of the FrameElement.
+   * @param elm The FrameElement whose corrected local internal nodal force vector is desired.
+   * @return The corrected local internal nodal force vector of the specified FrameElement, accordingly to this
+   *         AnalysisModel type.
    */
   protected IVector localCorrectedInternalForceVector(FrameElement elm) {
     FrameElmAnalysis anl = (FrameElmAnalysis) elm.getAnalysisModel();
@@ -192,7 +186,7 @@ public class FrameGeometricallyNonLinear extends Frame {
     IVector vec = anl.getLocalInternalForceVector(prop, prevU, u, prevF, f);
 
     if (elm.hasLiberations()) {
-      int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize() * 2;
+      int ndf = elm.getAnalysisModel().getDofLabels(1).get(0).getSize() * 2;
 
       IVector vec2 = new IVector(ndf);
 
@@ -202,7 +196,12 @@ public class FrameGeometricallyNonLinear extends Frame {
       IMatrix mat2 = new IMatrix(ndf, ndf);
 
       int l = -1;
-      double kmj, klj, kll, kml, fl, fm;
+      double kmj;
+      double klj;
+      double kll;
+      double kml;
+      double fl;
+      double fm;
       boolean[] liberations = elm.getLiberations();
       for (int i = 0; i < ndf; i++) {
         l++;
@@ -231,7 +230,6 @@ public class FrameGeometricallyNonLinear extends Frame {
 
   /**
    * Rotates given vector to given element's updated local axis.
-   * 
    * @param e element defining local axis
    * @param v the vector to be rotated
    * @return rotated vector
@@ -258,7 +256,6 @@ public class FrameGeometricallyNonLinear extends Frame {
 
   /**
    * Rotates given vector to given element's previous updated local axis.
-   * 
    * @param e element defining local axis
    * @param v the vector to be rotated
    * @return rotated vector
@@ -293,9 +290,7 @@ public class FrameGeometricallyNonLinear extends Frame {
   }
 
   /**
-   * Rotates given vector in element's actual axis to given element's previous
-   * updated local axis.
-   * 
+   * Rotates given vector in element's actual axis to given element's previous updated local axis.
    * @param e element defining local axis
    * @param v the vector to be rotated
    * @return rotated vector

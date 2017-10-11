@@ -69,7 +69,7 @@ public class DrawFaceRecMouseCommand implements Command {
     this.controller = (Controller) ((IView) intFrame.getView()).getController();
     this.da = ((IView) intFrame.getView()).getDrawingArea();
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     controller.deSelectAll();
     ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDFRMsg1"));
@@ -110,8 +110,8 @@ public class DrawFaceRecMouseCommand implements Command {
     } else {
 
       if (dataStructure.getVerticesList().size() == 0) {
-        InitHeds opMVFS = new InitHeds(dataStructure);
-        opMVFS.addVertex(point);
+        InitHeds opMvfs = new InitHeds(dataStructure);
+        opMvfs.addVertex(point);
         Vertex v = dataStructure.getVertex(point);
 
         // if Z is locked, get its value;
@@ -129,8 +129,8 @@ public class DrawFaceRecMouseCommand implements Command {
           }
         }
 
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        opMV.addVertex(point);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(point);
         Vertex v = dataStructure.getVertex(point);
 
         // if Z is locked, get its value;
@@ -186,23 +186,23 @@ public class DrawFaceRecMouseCommand implements Command {
   private void makeRecFace() {
     // creates the vertices of the rectangle
     LinkedList<Vertex> vList = new LinkedList<Vertex>();
-    ConstructVertex opMV = new ConstructVertex(this.dataStructure);
+    ConstructVertex opMv = new ConstructVertex(this.dataStructure);
 
     vList.add(this.dataStructure.getVertex(v1.getCoords()));
 
     IPoint3d p1 = new IPoint3d(v2.getCoords().getX(), v1.getCoords().getY(), v1.getCoords().getZ());
-    opMV.addVertex(p1);
+    opMv.addVertex(p1);
     vList.add(this.dataStructure.getVertex(p1));
 
     vList.add(this.dataStructure.getVertex(v2.getCoords()));
 
     IPoint3d p2 = new IPoint3d(v1.getCoords().getX(), v2.getCoords().getY(), v1.getCoords().getZ());
-    opMV.addVertex(p2);
+    opMv.addVertex(p2);
     vList.add(this.dataStructure.getVertex(p2));
 
     // creates the edges and the rectangular face
-    ConstructFace opMF = new ConstructFace(this.dataStructure);
-    opMF.addFaceByVertices(vList);
+    ConstructFace opMf = new ConstructFace(this.dataStructure);
+    opMf.addFaceByVertices(vList);
     controller.setModel(this.dataStructure);
     da.recompose();
     da.display();

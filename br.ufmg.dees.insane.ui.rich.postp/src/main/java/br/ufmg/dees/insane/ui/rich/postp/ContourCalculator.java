@@ -154,11 +154,11 @@ public class ContourCalculator {
       levelA = level;
     }
 
-    int[] levelsAB = new int[2];
-    levelsAB[0] = levelA;
-    levelsAB[1] = levelB;
+    int[] levelsAb = new int[2];
+    levelsAb[0] = levelA;
+    levelsAb[1] = levelB;
 
-    return levelsAB;
+    return levelsAb;
   }
 
   /**
@@ -238,7 +238,8 @@ public class ContourCalculator {
     f.setMaximumFractionDigits(digits);
     resp = new Double(f.format(resp));
 
-    int levelA, levelB;
+    int levelA;
+    int levelB;
     if (this.numContoursColors < 1) {
       return;
     }

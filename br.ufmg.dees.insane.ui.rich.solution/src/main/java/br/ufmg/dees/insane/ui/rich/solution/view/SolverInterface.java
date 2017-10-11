@@ -98,7 +98,7 @@ public class SolverInterface extends JFrame {
   public SolverInterface(Interface parent) {
     this.parent = parent;
     this.solverInterface = this;
-    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.solution.langpack.UiRichSolution", parent.getCurrentLocale());
+    bundle = ResourceBundle.getBundle("UiRichSolution", parent.getCurrentLocale());
     setPath = new SetPathLoadingSolverFilesCommand(parent);
     initComponents();
   }

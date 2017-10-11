@@ -36,7 +36,6 @@ import java.util.HashMap;
 
 /**
  * A class representing a element node.
- * 
  * @author Luciana Camara, Roque Pitangueira, Flavio Fonseca
  * @since May 2005, last modified September 2007
  */
@@ -69,7 +68,6 @@ public class ElementNode extends Node implements java.io.Serializable {
 
   /**
    * Constructs a ElementNode and sets its Node and initalize the values map.
-   * 
    * @param n The node of this ElementNode.
    */
   public ElementNode(Node n) {
@@ -87,7 +85,6 @@ public class ElementNode extends Node implements java.io.Serializable {
 
   /**
    * Returns the node of this Node.
-   * 
    * @return The node of this Node.
    */
   public Node getNode() {
@@ -96,7 +93,6 @@ public class ElementNode extends Node implements java.io.Serializable {
 
   /**
    * Returns the MfreeNode of this Node.
-   * 
    * @return The MfreeNode of this Node.
    */
   public MfreeNode getMfreeNode() {
@@ -105,7 +101,6 @@ public class ElementNode extends Node implements java.io.Serializable {
 
   /**
    * Sets the node of this Node.
-   * 
    * @param a The node of this Node.
    */
   public void setNode(Node a) {
@@ -114,7 +109,6 @@ public class ElementNode extends Node implements java.io.Serializable {
 
   /**
    * Sets the MfreeNode of this Node.
-   * 
    * @param a The MfreeNode of this Node.
    */
   public void setMfreeNode(MfreeNode a) {
@@ -193,7 +187,6 @@ public class ElementNode extends Node implements java.io.Serializable {
 
   /**
    * The method return the elementNodeValues.
-   * 
    * @return Returns The elementNodeValues.
    */
   public HashMap<String, Object> getElementNodeValues() {
@@ -201,28 +194,7 @@ public class ElementNode extends Node implements java.io.Serializable {
   }
 
   /**
-   * The method set the field elementNodeValues from the parameter
-   * elementNodeValues.
-   * 
-   * @param elementNodeValues The elementNodeValues to set.
-   */
-  public void setElementNodeValues(HashMap<String, Object> elementNodeValues) {
-    this.elementNodeValues = elementNodeValues;
-  }
-
-  /**
-   * Returns true if it has the point values for the key.
-   * 
-   * @param key The key of the point values.
-   * @return True if it has the point values for the key.
-   */
-  public boolean elementNodeValuesContainsKey(String key) {
-    return elementNodeValues.containsKey(key);
-  }
-
-  /**
    * Returns the ElementNode point values.
-   * 
    * @param key The key of the point values.
    * @return The node point values.
    */
@@ -231,6 +203,33 @@ public class ElementNode extends Node implements java.io.Serializable {
   }
 
   /**
+   * The method set the field elementNodeValues from the parameter elementNodeValues.
+   * @param elementNodeValues The elementNodeValues to set.
+   */
+  public void setElementNodeValues(HashMap<String, Object> elementNodeValues) {
+    this.elementNodeValues = elementNodeValues;
+  }
+
+  /**
+   * Sets a point value at a key of ElementNode Values.
+   * @param key The key to set the point values.
+   * @param pv The ElementNode point values to set.
+   */
+  public void setElementNodeValues(String key, PointValues pv) {
+    this.elementNodeValues.put(key, pv);
+  }
+
+  /**
+   * Returns true if it has the point values for the key.
+   * @param key The key of the point values.
+   * @return True if it has the point values for the key.
+   */
+  public boolean elementNodeValuesContainsKey(String key) {
+    return elementNodeValues.containsKey(key);
+  }
+
+  /**
+   * Returns the dofLables.
    * @return the dofLables
    */
   public StringPointValues getDofLables() {
@@ -238,6 +237,7 @@ public class ElementNode extends Node implements java.io.Serializable {
   }
 
   /**
+   * Sets the dofLables.
    * @param dofLables the dofLables to set
    */
   public void setDofLables(StringPointValues dofLables) {
@@ -245,23 +245,27 @@ public class ElementNode extends Node implements java.io.Serializable {
   }
 
   /**
+   * Returns the globalDOFIndexes.
    * @return the globalDOFIndexes
    */
-  public IntPointValues getGlobalDOFIndexes() {
+  public IntPointValues getGlobalDofIndexes() {
     return globalDofIndexes;
   }
 
   /**
-   * @param globalDOFIndexes the globalDOFIndexes to set
+   * Sets the globalDOFIndexes.
+   * @param globalDofIndexes the globalDOFIndexes to set
    */
-  public void setGlobalDOFIndexes(IntPointValues globalDOFIndexes) {
-    this.globalDofIndexes = globalDOFIndexes;
+  public void setGlobalDofIndexes(IntPointValues globalDofIndexes) {
+    this.globalDofIndexes = globalDofIndexes;
   }
 
   /**
+   * Returns getOnlyFemDOFs.
    * @return getOnlyFemDOFs
    */
-  public int getNumberOfOnlyFemDOFs() {
+  public int getNumberOfOnlyFemDofs() {
     return this.getDofLables().getSize();
   }
+
 }

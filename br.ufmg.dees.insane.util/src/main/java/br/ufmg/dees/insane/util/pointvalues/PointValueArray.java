@@ -39,6 +39,7 @@ public class PointValueArray {
   private ArrayList<PointValues> pointValuesArray = new ArrayList<PointValues>();
 
   /**
+   * Returns the pointValuesArray.
    * @return the pointValuesArray
    */
   public ArrayList<PointValues> getPointValuesArray() {
@@ -46,8 +47,8 @@ public class PointValueArray {
   }
 
   /**
-   * @param pointValuesArray
-   *          the pointValuesArray to set
+   * Sets the pointValuesArray.
+   * @param pointValuesArray the pointValuesArray to set
    */
   public void setPointValuesArray(ArrayList<PointValues> pointValuesArray) {
     this.pointValuesArray = pointValuesArray;

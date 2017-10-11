@@ -396,10 +396,12 @@ public class FacesComposer implements Composable {
           // center[2]+=(float)((PostpViewStateJOGL)((PostpJOGLView)
           // this.view).getViewStateJOGL()).getDelta();
 
-          gl.glColor3i(255, 255, 255);
+          float[] colors = new float[3];
+          this.getVisualizable().getLabelColor().getRGBColorComponents(colors);
+          gl.glColor3f(colors[0], colors[1], colors[2]);
           gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
           gl.glEnable(GL2.GL_DEPTH_TEST);
-          glut.glutBitmapString(faceVisualizable.getFontOpenGL(), face.getId());
+          glut.glutBitmapString(faceVisualizable.getFontOpenGl(), face.getId());
           gl.glDisable(GL2.GL_DEPTH_TEST);
         }
       }
@@ -463,6 +465,11 @@ public class FacesComposer implements Composable {
     }
   }
 
+  @Override
+  public void select(Point p) {
+    // TODO Auto-generated method stub
+  }
+  
   @Override
   public void selectAll() {
     ListIterator<Face> fcs = modelFemMesh.getFacesList().listIterator();
@@ -539,11 +546,6 @@ public class FacesComposer implements Composable {
 
   @Override
   public void deSelectAll() {
-    // TODO Auto-generated method stub
-  }
-
-  @Override
-  public void select(Point p) {
     // TODO Auto-generated method stub
   }
 

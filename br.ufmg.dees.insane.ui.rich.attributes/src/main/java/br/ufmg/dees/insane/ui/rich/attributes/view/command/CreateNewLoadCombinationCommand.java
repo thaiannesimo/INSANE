@@ -46,13 +46,11 @@ public class CreateNewLoadCombinationCommand implements Command {
   private JList<String> notUsedLoadCasesList;
 
   /**
+   * Constructor.
    * @param parent The parent InternalInterfaceAttributes
-   * @param combinationsList The list of LoadCombinations of the "Set
-   *          Combinations" dialog
-   * @param usedLoadCasesList The list of used LoadCases of the "Set
-   *          Combinations" dialog
-   * @param notUsedLoadCasesList The list of not used LoadCases of the "Set
-   *          Combinations" dialog
+   * @param combinationsList The list of LoadCombinations of the "Set Combinations" dialog
+   * @param usedLoadCasesList The list of used LoadCases of the "Set Combinations" dialog
+   * @param notUsedLoadCasesList The list of not used LoadCases of the "Set Combinations" dialog
    */
   public CreateNewLoadCombinationCommand(InternalInterfaceAttributes parent, JList<String> combinationsList,
       JList<String> usedLoadCasesList, JList<String> notUsedLoadCasesList) {

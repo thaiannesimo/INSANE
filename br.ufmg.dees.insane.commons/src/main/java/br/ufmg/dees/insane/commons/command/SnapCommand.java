@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import java.util.ResourceBundle;
 
 /**
- *
+ * Snap Command.
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @since January 2004 - Modified April 2007
  */
@@ -51,7 +51,7 @@ public class SnapCommand implements Command {
 
   /** Execute method. */
   public void execute() {
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.full.langpack.UiRichFull",
+    ResourceBundle bundle = ResourceBundle.getBundle("UiRichFull",
         parent.getLocale());
     InternalInterface intFrame = parent.getActiveInternalFrame();
 

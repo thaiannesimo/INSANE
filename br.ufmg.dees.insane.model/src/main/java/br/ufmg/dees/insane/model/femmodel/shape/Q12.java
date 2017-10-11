@@ -33,7 +33,6 @@ import java.io.Serializable;
 
 /**
  * A class representing a shape function for quadrilateral element Q12.
- * 
  * @author Gabriel Neves A. Ferreira & Roque Pitangueira & Samuel Silva Penna
  * @since November, 2014
  */

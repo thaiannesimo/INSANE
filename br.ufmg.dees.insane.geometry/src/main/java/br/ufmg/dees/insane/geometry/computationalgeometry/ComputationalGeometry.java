@@ -131,7 +131,6 @@ public final class ComputationalGeometry {
    */
   public static ArrayList<Vertex> polarSort(Vertex ov, ArrayList<Vertex> vertices) {
     ArrayList<Vertex> sort = new ArrayList<Vertex>();
-    // ArrayList<Vertex> auxList = vertices;
     Iterator<Vertex> it = vertices.iterator();
     while (it.hasNext()) {
       if (vertices.size() != 1) {
@@ -356,6 +355,29 @@ public final class ComputationalGeometry {
   }
 
   /**
+   * The method return the barycenter of a set of vertices.
+   * 
+   * @param vertices The set of vertices
+   * @return vertex The vertex of barycenter .
+   */
+  public static Vertex barycentre(LinkedList<Vertex> vertices) {
+    double x = 0.0;
+    double y = 0.0;
+    double z = 0.0;
+    for (int i = 0; i < vertices.size(); i++) {
+      x += (vertices.get(i)).getCoords().getX();
+    }
+    for (int i = 0; i < vertices.size(); i++) {
+      y += (vertices.get(i)).getCoords().getY();
+    }
+    for (int i = 0; i < vertices.size(); i++) {
+      z += (vertices.get(i)).getCoords().getZ();
+    }
+    Vertex o = new Vertex("o", new IPoint3d(x / vertices.size(), y / vertices.size(), z / vertices.size()));
+    return o;
+  }
+  
+  /**
    * The method return the Barycentre of a set of vertices.
    * 
    * @param points The set of vertices
@@ -376,29 +398,6 @@ public final class ComputationalGeometry {
     }
 
     Vertex o = new Vertex("o", new IPoint3d(x / dem, y / dem, z / dem));
-    return o;
-  }
-
-  /**
-   * The method return the barycenter of a set of vertices.
-   * 
-   * @param vertices The set of vertices
-   * @return vertex The vertex of barycenter .
-   */
-  public static Vertex barycentre(LinkedList<Vertex> vertices) {
-    double x = 0.0;
-    double y = 0.0;
-    double z = 0.0;
-    for (int i = 0; i < vertices.size(); i++) {
-      x += (vertices.get(i)).getCoords().getX();
-    }
-    for (int i = 0; i < vertices.size(); i++) {
-      y += (vertices.get(i)).getCoords().getY();
-    }
-    for (int i = 0; i < vertices.size(); i++) {
-      z += (vertices.get(i)).getCoords().getZ();
-    }
-    Vertex o = new Vertex("o", new IPoint3d(x / vertices.size(), y / vertices.size(), z / vertices.size()));
     return o;
   }
 
@@ -514,7 +513,7 @@ public final class ComputationalGeometry {
     m.setElement(2, 0, p3.getCoords().getX());
     m.setElement(2, 1, p3.getCoords().getY());
     m.setElement(2, 2, 1);
-    return m.determinantLU();
+    return m.determinantLu();
   }
 
   /**
@@ -613,7 +612,7 @@ public final class ComputationalGeometry {
   }
 
   /**
-   * This method returns the cross product on the plane formed by the vectors
+   * Returns the cross product on the plane formed by the vectors
    * v1v2 and v2v3.
    * 
    * @param v1 The vertex v1.
@@ -655,7 +654,7 @@ public final class ComputationalGeometry {
     m.setElement(2, 0, p3.getX());
     m.setElement(2, 1, p3.getY());
     m.setElement(2, 2, 1);
-    return m.determinantLU();
+    return m.determinantLu();
   }
 
   /**
@@ -668,7 +667,8 @@ public final class ComputationalGeometry {
    * @return true or false
    */
   public boolean pointInPolygon(double[] xp, double[] yp, double x, double y) {
-    int i, j;
+    int i;
+    int j;
     boolean c = false;
     for (i = 0, j = xp.length - 2; i < xp.length - 1; j = i++) {
 
@@ -826,7 +826,8 @@ public final class ComputationalGeometry {
     boolean oddNodes = false;
     double x2 = vertices.get(verticesNum - 1).getX();
     double y2 = vertices.get(verticesNum - 1).getY();
-    double x1, y1;
+    double x1;
+    double y1;
     for (int i = 0; i < verticesNum; x2 = x1, y2 = y1, ++i) {
       x1 = vertices.get(i).getX();
       y1 = vertices.get(i).getY();
@@ -942,12 +943,12 @@ public final class ComputationalGeometry {
           pFinalL2.getZ() - pInitialL2.getZ());
 
       IMatrix m = new IMatrix(2, 2);
-      IVector v = new IVector(2);
-
       m.setElement(0, 0, vectorL1.getX());
       m.setElement(0, 1, -vectorL2.getX());
       m.setElement(1, 0, vectorL1.getY());
       m.setElement(1, 1, -vectorL2.getY());
+      
+      IVector v = new IVector(2);
       v.setElement(0, pInitialL2.getX() - pInitialL1.getX());
       v.setElement(1, pInitialL2.getY() - pInitialL1.getY());
 

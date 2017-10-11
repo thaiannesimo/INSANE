@@ -38,7 +38,6 @@ import java.util.StringTokenizer;
 
 /**
  * A class to fill the model from Nastran data file.
- * 
  * @author Frederico Mol
  * @since 15/05/2013
  */
@@ -54,13 +53,13 @@ public class FillingModelDataFromNastranFiles {
       String temp = "";
       int ret = 0;
       char tc;
-      boolean achou = false;
-      while ((!achou) && (ret != -1)) {
+      boolean found = false;
+      while ((!found) && (ret != -1)) {
         ret = fi.read();
         if (ret != -1) {
           tc = (char) ret;
           if (tc == '\n') {
-            achou = true;
+            found = true;
           } else {
             temp += tc;
           }
@@ -68,12 +67,13 @@ public class FillingModelDataFromNastranFiles {
       }
       return temp;
     } catch (Exception e) {
-      String msg = "ERRO DE LEITURA DE DADOS!!!\n" + e.getMessage();
+      String msg = "DATA READING ERROR!!!\n" + e.getMessage();
       throw new Exception(msg);
     }
   }
 
   /**
+   * findLineStartingWithString method.
    * @param fi file reader
    * @param s string
    * @return string
@@ -92,6 +92,7 @@ public class FillingModelDataFromNastranFiles {
   }
 
   /**
+   * readMaterial method.
    * @param fi file reader
    * @param md model
    */
@@ -103,7 +104,6 @@ public class FillingModelDataFromNastranFiles {
     double g = 0;
 
     String line = "";
-    // line = findLineStartingWithString(fi, "MAT1");
     do {
       try {
         line = readLine(fi);
@@ -135,6 +135,7 @@ public class FillingModelDataFromNastranFiles {
   }
 
   /**
+   * readSection method.
    * @param md model
    * @return array
    */
@@ -147,6 +148,7 @@ public class FillingModelDataFromNastranFiles {
   }
 
   /**
+   * readNode method.
    * @param fi file reader
    * @param md model
    * @param gL gl
@@ -155,7 +157,6 @@ public class FillingModelDataFromNastranFiles {
 
     ArrayList<NodeTranscription> no = new ArrayList<NodeTranscription>();
     String line = "";
-    // line = findLineStartingWithString(fi, "GRID");
 
     do {
       try {
@@ -219,6 +220,7 @@ public class FillingModelDataFromNastranFiles {
   }
 
   /**
+   * readRestriction method.
    * @param fi file reader
    * @param gL gl
    * @param md model
@@ -239,31 +241,31 @@ public class FillingModelDataFromNastranFiles {
             String label = st.nextToken().trim();
 
             switch (gL) {
-            case 1:
-              if (label.equalsIgnoreCase("UX")) {
-                md.getNode(id).getRestrGL()[0] = true;
-              }
-              break;
+              case 1:
+                if (label.equalsIgnoreCase("UX")) {
+                  md.getNode(id).getRestraintDof()[0] = true;
+                }
+                break;
 
-            case 2:
-              if (label.equalsIgnoreCase("UX")) {
-                md.getNode(id).getRestrGL()[0] = true;
-              } else if (label.equalsIgnoreCase("UY")) {
-                md.getNode(id).getRestrGL()[1] = true;
-              }
-              break;
+              case 2:
+                if (label.equalsIgnoreCase("UX")) {
+                  md.getNode(id).getRestraintDof()[0] = true;
+                } else if (label.equalsIgnoreCase("UY")) {
+                  md.getNode(id).getRestraintDof()[1] = true;
+                }
+                break;
 
-            case 3:
-              if (label.equalsIgnoreCase("UX")) {
-                md.getNode(id).getRestrGL()[0] = true;
-              } else if (label.equalsIgnoreCase("UY")) {
-                md.getNode(id).getRestrGL()[1] = true;
-              } else if (label.equalsIgnoreCase("UZ")) {
-                md.getNode(id).getRestrGL()[2] = true;
-              }
-              break;
-            default:
-              break;
+              case 3:
+                if (label.equalsIgnoreCase("UX")) {
+                  md.getNode(id).getRestraintDof()[0] = true;
+                } else if (label.equalsIgnoreCase("UY")) {
+                  md.getNode(id).getRestraintDof()[1] = true;
+                } else if (label.equalsIgnoreCase("UZ")) {
+                  md.getNode(id).getRestraintDof()[2] = true;
+                }
+                break;
+              default:
+                break;
             }
           }
 
@@ -278,6 +280,7 @@ public class FillingModelDataFromNastranFiles {
   }
 
   /**
+   * readElement method.
    * @param fi file reader
    * @param md model
    * @param ref ref
@@ -298,14 +301,14 @@ public class FillingModelDataFromNastranFiles {
           StringTokenizer st = new StringTokenizer(line);
 
           @SuppressWarnings("unused")
-          String i1 = st.nextToken().trim(); // CQUAD4
-          String i2 = st.nextToken().trim(); // ELEMENT NUMBER
+          final String i1 = st.nextToken().trim(); // CQUAD4
+          final String i2 = st.nextToken().trim(); // ELEMENT NUMBER
           @SuppressWarnings("unused")
-          String i3 = st.nextToken().trim(); // ELEMENT PROPERTY ID NUMBER
-          String no1 = st.nextToken().trim(); // ELEMENT INCIDENCE NODE 1
-          String no2 = st.nextToken().trim(); // ELEMENT INCIDENCE NODE 2
-          String no3 = st.nextToken().trim(); // ELEMENT INCIDENCE NODE 3
-          String no4 = st.nextToken().trim(); // ELEMENT INCIDENCE NODE 4
+          final String i3 = st.nextToken().trim(); // ELEMENT PROPERTY ID NUMBER
+          final String no1 = st.nextToken().trim(); // ELEMENT INCIDENCE NODE 1
+          final String no2 = st.nextToken().trim(); // ELEMENT INCIDENCE NODE 2
+          final String no3 = st.nextToken().trim(); // ELEMENT INCIDENCE NODE 3
+          final String no4 = st.nextToken().trim(); // ELEMENT INCIDENCE NODE 4
 
           ArrayList<String> incNosArray = new ArrayList<String>();
           incNosArray.add(no1);
@@ -328,13 +331,13 @@ public class FillingModelDataFromNastranFiles {
           StringTokenizer st = new StringTokenizer(line);
 
           @SuppressWarnings("unused")
-          String i1 = st.nextToken().trim(); // CTRIA3
-          String i2 = st.nextToken().trim(); // ELEMENT NUMBER
+          final String i1 = st.nextToken().trim(); // CTRIA3
+          final String i2 = st.nextToken().trim(); // ELEMENT NUMBER
           @SuppressWarnings("unused")
-          String i3 = st.nextToken().trim(); // ELEMENT PROPERTY ID NUMBER
-          String no1 = st.nextToken().trim(); // ELEMENT INCIDENCE NODE 1
-          String no2 = st.nextToken().trim(); // ELEMENT INCIDENCE NODE 2
-          String no3 = st.nextToken().trim(); // ELEMENT INCIDENCE NODE 3
+          final String i3 = st.nextToken().trim(); // ELEMENT PROPERTY ID NUMBER
+          final String no1 = st.nextToken().trim(); // ELEMENT INCIDENCE NODE 1
+          final String no2 = st.nextToken().trim(); // ELEMENT INCIDENCE NODE 2
+          final String no3 = st.nextToken().trim(); // ELEMENT INCIDENCE NODE 3
 
           ArrayList<String> incNosArray = new ArrayList<String>();
           incNosArray.add(no1);
@@ -367,6 +370,7 @@ public class FillingModelDataFromNastranFiles {
   }
 
   /**
+   * readElementType method.
    * @param fi file reader
    * @param md model
    * @return array.
@@ -396,15 +400,6 @@ public class FillingModelDataFromNastranFiles {
           analise = "PlaneStress";
         }
 
-        // if (gL == 3) {
-        // analise = "Solid";
-        // } else if (gL == 2 & analiseNum == 0) {
-
-        // } else if (gL == 2 & analiseNum == 1) {
-        // analise = "Axisymmetric";
-        // } else if (gL == 2 & analiseNum == 2) {
-        // analise = "PlaneStrainMfree";
-        // }
         md.setAnalysis(analise);
         line = readLine(fi);
 

@@ -39,6 +39,7 @@ import java.awt.Shape;
 import java.awt.geom.GeneralPath;
 
 /**
+ * VertexDraw class.
  * @author Samuel Silva Penna
  * @since April 2009
  * @version 12/04/2009
@@ -49,11 +50,9 @@ public class VertexDraw extends Draw {
   private IPoint3d point;
   private int size;
   private int tol = 10;
-  // private GLUT glut = new GLUT();
 
   /**
    * The constructor of this class.
-   * 
    * @param point the point.
    */
   public VertexDraw(IPoint3d point) {
@@ -62,7 +61,6 @@ public class VertexDraw extends Draw {
 
   /**
    * The constructor of this class.
-   * 
    * @param point the point.
    * @param view the view.
    * @param represents the represents.
@@ -89,26 +87,6 @@ public class VertexDraw extends Draw {
     gl.glVertex3d(x, y, z);
     gl.glEnd();
     gl.glDisable(GL2.GL_DEPTH_TEST);
-    // gl.glFlush();
-
-    // double delta = ((IViewJOGL)
-    // this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
-    // gl.glEnable(GL2.GL_LIGHT0); // Enable Default Light
-    // gl.glEnable(GL2.GL_LIGHTING); // Enable Lighting
-    // gl.glEnable(GL2.GL_COLOR_MATERIAL);
-    // gl.glPushMatrix();
-    // double x = point.getX();
-    // double y = point.getY();
-    // double z = point.getZ();
-    // gl.glTranslated(x, y, z);
-    // glut.glutSolidSphere((delta / 10.0), 10, 10);
-    // gl.glVertex3d(x, y,z);
-    // gl.glPopMatrix();
-    //
-    // gl.glDisable(GL2.GL_LIGHT0); // Enable Default Light
-    // gl.glDisable(GL2.GL_LIGHTING); // Enable Lighting
-    // gl.glDisable(GL2.GL_COLOR_MATERIAL);
-
   }
 
   @Override
@@ -122,6 +100,11 @@ public class VertexDraw extends Draw {
     return shape.contains(p);
   }
 
+  /**
+   * Returns if the given point is contained.
+   * @param p the point to be checked
+   * @return if the given point is contained
+   */
   public boolean contains(IPoint3d p) {
     IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
     Point auxView = ((IView) this.getView()).getDrawingArea().getViewUnity(aux);
@@ -175,7 +158,6 @@ public class VertexDraw extends Draw {
 
   /**
    * Return the int.
-   * 
    * @return the size the int.
    */
   public int getSize() {
@@ -184,7 +166,6 @@ public class VertexDraw extends Draw {
 
   /**
    * Set the int to size.
-   * 
    * @param size the size to set
    */
   public void setSize(int size) {
@@ -193,7 +174,6 @@ public class VertexDraw extends Draw {
 
   /**
    * Return the IPoint3d.
-   * 
    * @return the point the IPoint3d.
    */
   public IPoint3d getPoint() {
@@ -202,7 +182,6 @@ public class VertexDraw extends Draw {
 
   /**
    * Set the IPoint3d to point.
-   * 
    * @param point the point to set
    */
   public void setPoint(IPoint3d point) {

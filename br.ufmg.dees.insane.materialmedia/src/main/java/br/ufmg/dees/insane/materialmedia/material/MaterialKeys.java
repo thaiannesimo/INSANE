@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.materialmedia.material;
 
 /**
  * An Interface containing all keys used in Materials Map and persistence tags.
- * 
  * @author Samuel Silva Penna
  * @since 06/09/2012
  */
@@ -37,9 +36,7 @@ public interface MaterialKeys {
   /* The keys for the map */
   // ********************************************************
   /*
-   *
    * General Properties
-   * 
    */
   // ********************************************************
 
@@ -201,8 +198,7 @@ public interface MaterialKeys {
   public static final String GF = "gf";
 
   /**
-   * The modulus of elasticity of compression descending branch of this
-   * Material.
+   * The modulus of elasticity of compression descending branch of this Material.
    */
   public static final String E_S = "Es";
 
@@ -213,7 +209,6 @@ public interface MaterialKeys {
   public static final String E_T = "et";
 
   // ********************************************************
-
   // ConcreteCohesive Crack
 
   /**
@@ -232,13 +227,11 @@ public interface MaterialKeys {
   public static final String INITIAL_CRACK_SHEAR_STIFFNESS = "INITIAL_CRACK_SHEAR_STIFFNESS";
 
   // **************************************************************
-
   // DeVreeMaterial
 
   public static final String K_R = "Kr";
 
   // ****************************************************************
-
   // ElastoplasticMaterial
 
   /* The keys for the Map. */
@@ -246,7 +239,6 @@ public interface MaterialKeys {
   public static final String HARDENING_MODULUS = "HARDENING_MODULUS";
 
   // *****************************************************************
-
   // ExponentialDamage
 
   /** The secante damage value. */
@@ -288,14 +280,12 @@ public interface MaterialKeys {
   public static final String BETHA_D = "BETHA_D";
 
   // *****************************************************************
-
   // ExponentialSoftening
 
   /** The tension resistance limit of this Material . */
   public static final String KAPPA_F = "KAPPA_F";
 
   // *****************************************************************
-
   // FractureMechanicsBasedMaterials
 
   /**
@@ -319,14 +309,9 @@ public interface MaterialKeys {
   public static final String SP2 = "sp2";
 
   // ********************************************************************
-
   // LemaitreMaterial
 
-  public static final String CONSTANT_R = "r"; // This parameter belongs to the
-                                               // specific material.
-  public static final String CONSTANT_S = "s"; // This parameter belongs to the
-                                               // specific material.
-
-  // ************************************************************************
+  public static final String CONSTANT_R = "r"; // This parameter belongs to the specific material.
+  public static final String CONSTANT_S = "s"; // This parameter belongs to the specific material.
 
 }

@@ -31,8 +31,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import java.io.Serializable;
 
 /**
- * The class represents the parallel projections axonometrics. of a geometric
- * form in a plane
+ * The class represents the parallel projections axonometrics. of a geometric form in a plane
  * 
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1.0
@@ -55,9 +54,6 @@ public class Axonometric extends Orthographics implements Serializable {
     this.angle2 = angle2;
   }
 
-  /**
-   * @return t the matrix of a axonometric projection
-   */
   @Override
   public IMatrix getMatrix() {
     IMatrix t = new IMatrix(4, 4);
@@ -108,4 +104,4 @@ public class Axonometric extends Orthographics implements Serializable {
     this.angle2 = angle2;
   }
 
-} // end of this class
+}

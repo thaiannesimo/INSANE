@@ -40,14 +40,13 @@ public class DrawCircleCommand implements Command {
   private InternalInterface intFrame;
   private boolean hasFaces;
 
-  // *****************************************************************************
-
-  /** This constructor default. */
+  /**
+   * This constructor default.
+   **/
   public DrawCircleCommand() {
   }
 
   /**
-   * 
    * Default constructor.
    * 
    * @param parent The InternalInterfaceGeo
@@ -57,8 +56,6 @@ public class DrawCircleCommand implements Command {
     this.intFrame = parent;
     this.hasFaces = hasFaces;
   }
-
-  // ***************************************************************************
 
   /**
    * The execute method.<br>
@@ -79,18 +76,12 @@ public class DrawCircleCommand implements Command {
     ((IView) intFrame.getView()).getDrawingArea().setMovedCommand(new DoesNothingCommand());
   }
 
-  // ****************************************************************************
-
   /** Impossible to undo - not implemented. */
   public void undo() {
   }
-
-  // ****************************************************************************
 
   /** Impossible to redo - not implemented. */
   public void redo() {
   }
 
-  // ****************************************************************************
-
-} // end of this class
+}

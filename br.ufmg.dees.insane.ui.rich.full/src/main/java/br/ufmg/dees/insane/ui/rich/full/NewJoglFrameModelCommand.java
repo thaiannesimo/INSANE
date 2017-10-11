@@ -49,6 +49,7 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
 /**
+ * NewJoglFrameModelCommand class.
  * @author Samuel Silva Penna
  */
 public class NewJoglFrameModelCommand implements Command {
@@ -60,14 +61,16 @@ public class NewJoglFrameModelCommand implements Command {
   private boolean hasDialog = false;
 
   /**
+   * Constructor.
    * @param parent The InternalInterface
    */
   public NewJoglFrameModelCommand(InsaneInterface parent) {
     this.parent = parent;
-    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", parent.getLocale());
+    bundle = ResourceBundle.getBundle("UiRichPrep", parent.getLocale());
   }
 
   /**
+   * Constructor.
    * @param parent The InternalInterface
    * @param frame The frame that calls this command and will be closed
    */
@@ -75,7 +78,7 @@ public class NewJoglFrameModelCommand implements Command {
     this.parent = parent;
     this.frame = frame;
     this.hasDialog = true;
-    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
+    bundle = ResourceBundle.getBundle("UiRichPrep", frame.getLocale());
   }
 
   /**
@@ -171,6 +174,7 @@ public class NewJoglFrameModelCommand implements Command {
   }
 
   /**
+   * Sets frame.
    * @param frame the frame to set
    */
   public void setFrame(InsaneInterface frame) {

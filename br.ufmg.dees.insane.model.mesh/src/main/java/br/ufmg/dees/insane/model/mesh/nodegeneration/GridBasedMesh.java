@@ -38,8 +38,7 @@ import java.util.LinkedList;
 /**
  * The class responsible for generating the grid based mesh.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
  * @since July, 2015.
  */
 public class GridBasedMesh extends Mesh {
@@ -67,6 +66,7 @@ public class GridBasedMesh extends Mesh {
   }
 
   /**
+   * Returns originalDataStructure.
    * @return originalDataStructure
    */
   public HalfEdgeDataStructure getOriginalDataStructure() {
@@ -74,6 +74,7 @@ public class GridBasedMesh extends Mesh {
   }
 
   /**
+   * Returns newDataStructure.
    * @return newDataStructure
    */
   public HalfEdgeDataStructure getNewDataStructure() {
@@ -81,6 +82,7 @@ public class GridBasedMesh extends Mesh {
   }
 
   /**
+   * Returns outerEdges.
    * @return outerEdges
    */
   public LinkedList<Edge> getOuterEdges() {
@@ -88,7 +90,8 @@ public class GridBasedMesh extends Mesh {
   }
 
   /**
-   * @param outerEdges
+   * Sets outerEdges.
+   * @param outerEdges outerEdges
    */
   public void setOuterEdges(LinkedList<Edge> outerEdges) {
     this.outerEdges = outerEdges;
@@ -99,26 +102,12 @@ public class GridBasedMesh extends Mesh {
    */
   public void generateMesh() {
 
-    // double tStart = new Date().getTime();
-
     Boundary boundary = new Boundary(originalDataStructure);
     boundary.divideBoundary(elementSize);
 
-    // double tEnd = new Date().getTime();
-    // double executionTime = (tEnd - tStart) / 1000.0;
-    // System.out.println("boundary: " + executionTime);
-
-    // tStart = new Date().getTime();
-
     SemiGrid nodes = new SemiGrid(elementSize, boundary, hex);
     nodes.fillNodes();
-    nodes.fillHEDS();
-
-    // tEnd = new Date().getTime();
-    // executionTime = (tEnd - tStart) / 1000.0;
-    // System.out.println("cavendish: " + executionTime);
-
-    // tStart = new Date().getTime();
+    nodes.fillHeds();
 
     LinkedList<Vertex> inverted = new LinkedList<Vertex>();
 
@@ -137,30 +126,13 @@ public class GridBasedMesh extends Mesh {
       }
       i += -1;
     } while (i > 0);
-
-    // tEnd = new Date().getTime();
-    // executionTime = (tEnd - tStart) / 1000.0;
-    // System.out.println("invert: " + executionTime);
-
-    // tStart = new Date().getTime();
-
     double tol = elementSize * 0.000000001;
     ConstrainedDelaunay delaunay = new ConstrainedDelaunay(inverted);
     delaunay.setTolerance(tol);
     delaunay.compute();
 
-    // tEnd = new Date().getTime();
-    // executionTime = (tEnd - tStart) / 1000.0;
-    // System.out.println("delaunay: " + executionTime);
-
-    // tStart = new Date().getTime();
-
     delaunay.applyBoundaryRestrictions(boundary);
     newDataStructure = delaunay.fillHalfEdge();
-
-    // tEnd = new Date().getTime();
-    // executionTime = (tEnd - tStart) / 1000.0;
-    // System.out.println("remove: " + executionTime);
 
   }
 

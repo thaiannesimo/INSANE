@@ -40,9 +40,6 @@ import java.io.Serializable;
  */
 public class AttributesJoglFile implements Serializable {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
   private HalfEdgeDataStructure dataStructure;
   private AttributesViewState viewState;
@@ -62,6 +59,7 @@ public class AttributesJoglFile implements Serializable {
   }
 
   /**
+   * Returns the model.
    * @return the model
    */
   public HalfEdgeDataStructure getDataStructure() {
@@ -69,6 +67,7 @@ public class AttributesJoglFile implements Serializable {
   }
 
   /**
+   * Sets dataStructure.
    * @param dataStructure the data structure to set
    */
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
@@ -76,6 +75,7 @@ public class AttributesJoglFile implements Serializable {
   }
 
   /**
+   * Returns the viewState.
    * @return the viewState
    */
   public AttributesViewState getViewState() {
@@ -83,6 +83,7 @@ public class AttributesJoglFile implements Serializable {
   }
 
   /**
+   * Sets the viewState.
    * @param viewState the viewState to set
    */
   public void setViewState(AttributesViewState viewState) {
@@ -90,6 +91,7 @@ public class AttributesJoglFile implements Serializable {
   }
 
   /**
+   * Returns the combinable.
    * @return the combinable
    */
   public Combinable getCombinable() {
@@ -97,6 +99,7 @@ public class AttributesJoglFile implements Serializable {
   }
 
   /**
+   * Sets the combinable.
    * @param combinable the combinable to set
    */
   public void setCombinable(Combinable combinable) {

@@ -34,14 +34,11 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing Damage Material by Mazars, 1989. See article Continuum
- * Damage Theory -- Application to concrete. by J. Mazars and G. Pijaudier-Cabot
- * - ASCE vol. 115, n. 2, 1989
+ * A class representing Damage Material by Mazars, 1989. See article Continuum Damage Theory -- Application to concrete.
+ * by J. Mazars and G. Pijaudier-Cabot - ASCE vol. 115, n. 2, 1989
  * 
- * In this article the original Mazars (Mazars's phd theses, 1984) model is
- * revisited. This implementation represents the damage evolution and the
- * material propertis applied in SLFICMMazars.
- * 
+ * <p>In this article the original Mazars (Mazars's phd theses, 1984) model is revisited. This implementation represents
+ * the damage evolution and the material propertis applied in SLFICMMazars.
  * @author Samuel Silva Penna
  * @since May 2009
  */
@@ -56,13 +53,13 @@ public class MazarsModifiedDamage extends MazarsDamage implements Damageable, Se
    * Constructs a Concrete bilinear Material.
    */
   public MazarsModifiedDamage() {
-    this.setLabel("MazarsModifiedDamage");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
   }
 
   /**
    * Constructs a Concrete bilinear Material and sets its keys.
-   * 
    * @param e0 e0
    * @param ni ni
    * @param aT aT
@@ -72,7 +69,8 @@ public class MazarsModifiedDamage extends MazarsDamage implements Damageable, Se
    * @param ko ko
    */
   public MazarsModifiedDamage(double e0, double ni, double aT, double aC, double bT, double bC, double ko) {
-    this.setLabel("MazarsModifiedDamage");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(7));
     this.setMaterialValues(MazarsModifiedDamage.E0, e0);
     this.setMaterialValues(Material.POISSON, ni);
@@ -150,7 +148,6 @@ public class MazarsModifiedDamage extends MazarsDamage implements Damageable, Se
 
   /**
    * Return an specified secant material properties.
-   * 
    * @param eps equivalente strain.
    * @return an secant material properties
    */
@@ -161,7 +158,6 @@ public class MazarsModifiedDamage extends MazarsDamage implements Damageable, Se
 
   /**
    * Return the Tangent Damage.
-   * 
    * @param eps strain.
    * @return damage
    */
@@ -171,7 +167,6 @@ public class MazarsModifiedDamage extends MazarsDamage implements Damageable, Se
 
   /**
    * Return an specified secant material properties.
-   * 
    * @param eps equivalente strain.
    * @return an secant material properties
    */
@@ -182,7 +177,6 @@ public class MazarsModifiedDamage extends MazarsDamage implements Damageable, Se
 
   /**
    * Return the Tangent Damage.
-   * 
    * @param eps strain.
    * @return damage
    */

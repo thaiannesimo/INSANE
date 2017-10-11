@@ -47,20 +47,18 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * FemDamagedBeam class.
+ **/
 public class FemDamagedBeam extends FemModelInstance {
 
   private static double dE = 20000.0;
   private static double dNu = 0.2;
 
-  // ----------------------------------------------
-
   private static Double length = 2000.0;
   private static Double height = 300.0;
 
   private static Double q = 1.0;
-
-  // ----------------------------------------------
 
   private static int nunFactorlessElementsL = 4;
   private static int nunFactorlessElementsH = 1;
@@ -120,8 +118,7 @@ public class FemDamagedBeam extends FemModelInstance {
   }
 
   @Override
-  public void setUpGeometryAndDiscretizationParameters(Model model, ArrayList<FemMesh> femMesh,
-      Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(Model model, ArrayList<FemMesh> femMesh, Integer discretizationFactor) {
 
     ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
 
@@ -149,10 +146,9 @@ public class FemDamagedBeam extends FemModelInstance {
 
     ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
 
-    GeometrySurface faceABCD = new GeometrySurface("ifaceABCD", Mesh.BPV_FF, edgeA, edgeB, edgeC, edgeD, +1, +1, +1,
-        +1);
+    GeometrySurface faceAbcd = new GeometrySurface("ifaceABCD", Mesh.BPV_FF, edgeA, edgeB, edgeC, edgeD, +1, +1, +1, +1);
 
-    surfacesGeometryI.add(faceABCD);
+    surfacesGeometryI.add(faceAbcd);
 
     FemMesh boundaryI = new FemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI, surfacesGeometryI);
 

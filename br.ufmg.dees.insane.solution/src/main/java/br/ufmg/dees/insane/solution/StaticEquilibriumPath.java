@@ -57,7 +57,6 @@ import java.util.HashMap;
 
 /**
  * A class defining a Static Equilibrium Path.
- * 
  * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca
  * @since March 2005, last modified October 2007
  */
@@ -84,7 +83,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
   /**
    * Initializes the solution from a map.
-   * 
    * @param map map
    */
   public void setStaticEquilibriumPath(HashMap<String, Object> map) {
@@ -97,6 +95,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
   }
 
   /**
+   * Returns keys.
    * @return keys
    */
   public String[] getKeys() {
@@ -160,7 +159,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
   /**
    * Returns iterative strategy array.
-   * 
    * @return iterative strategy array
    */
   public IterativeStrategy[] getIterativeStrategy() {
@@ -169,7 +167,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
   /**
    * Sets iterative strategy array.
-   * 
    * @param itestr the iterative strategy array.
    */
   public void setIterativeStrategy(IterativeStrategy[] itestr) {
@@ -178,7 +175,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
   /**
    * Sets the maximum number of iterations.
-   * 
    * @param nmi the maximum number of iterations
    */
   public void setNumMaxIterations(int nmi) {
@@ -187,7 +183,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
   /**
    * Sets tolerance.
-   * 
    * @param tol the tolerance to set
    */
   public void setTolerance(double tol) {
@@ -196,7 +191,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
   /**
    * Returns the step.
-   * 
    * @return the step
    */
   public Step getStep() {
@@ -205,7 +199,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
   /**
    * Sets the step.
-   * 
    * @param sp the step to set
    */
   public void setStep(Step sp) {
@@ -235,11 +228,9 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof Axisymmetric
-        || am instanceof Beam || am instanceof Grid || am instanceof Line1D || am instanceof Line2D
-        || am instanceof Line3D || am instanceof PlaneFrame || am instanceof PlaneStrain || am instanceof PlaneStress
-        || am instanceof PlaneTruss || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss
-        || am instanceof TimoshenkoSpaceFrame || am instanceof EulerSpaceFrame) {
+    if (am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof Axisymmetric || am instanceof Beam || am instanceof Grid || am instanceof Line1D || am instanceof Line2D
+        || am instanceof Line3D || am instanceof PlaneFrame || am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PlaneTruss || am instanceof Solid || am instanceof SpaceFrame
+        || am instanceof SpaceTruss || am instanceof TimoshenkoSpaceFrame || am instanceof EulerSpaceFrame) {
       return true;
     }
     return false;
@@ -254,7 +245,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
   @Override
   public void setRestraintCombination(ValueCombination rc) {
     // TODO Auto-generated method stub
-
   }
 
 }

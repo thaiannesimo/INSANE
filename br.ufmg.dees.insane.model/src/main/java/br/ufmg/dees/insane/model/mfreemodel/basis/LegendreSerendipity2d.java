@@ -32,34 +32,26 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing a tensorial polynomial basis function in 2D space.
- *
  * @author Ramon Silva, Roque Pitangueira
  * @since May 2008, last modified December 2011
- *
  */
 
 public class LegendreSerendipity2d extends Polynomial {
 
   /**
    * Constructor for a polynomial in 2D space.
-   * 
    * @param order The polynomial's order (1=linear, 2=quadratic, ...)
    */
   public LegendreSerendipity2d(int order) {
     setDegree(order);
     setNumberOfMonomials();
-    // setNumberOfBasisFunctions(getNumberOfMonomials() *
-    // getNumberOfMonomials());
     setNumberOfBasisFunctions(getNumberOfMonomials() * (getNumberOfMonomials() + 1) / 2);
-    System.out.println(" *** Polynomial basis: Legendre Serendipity 2D degree = " + order + " # of basis functions = "
-        + getNumberOfBasisFunctions());
+    System.out.println(" *** Polynomial basis: Legendre Serendipity 2D degree = " + order + " # of basis functions = " + getNumberOfBasisFunctions());
   }
 
   @Override
   public IVector computeBasis(IPoint3d xq) {
     int m = getNumberOfBasisFunctions();
-    // int nm = getNumberOfMonomials();
-    // int n = getDegree();
     double x = xq.getX();
     double y = xq.getY();
     IVector p = new IVector(m);
@@ -79,24 +71,16 @@ public class LegendreSerendipity2d extends Polynomial {
       p.setElement(5, b);
     }
 
-    // System.out.println("Lagrange 2D order = " + getDegree());
-    // for (int i = 0; i < getNumberOfBasisFunctions(); i++) {
-    // System.out.println("[" + k + "] = x^" + j + " . y^" + i);
-    // }
-
     return p;
   }
 
   @Override
   public IMatrix computeBasisFirstDerivative(IPoint3d xq) {
     int m = getNumberOfBasisFunctions();
-    // int nm = getNumberOfMonomials();
-    // int n = getDegree();
     double x = xq.getX();
     double y = xq.getY();
     IMatrix dp = new IMatrix(m, 2);
 
-    // System.out.println("Lagrange 2D order = " + getDegree() + " (dp/dx)");
     // dp/dx
     if (getDegree() == 1) {
       dp.setElement(0, 0, 0.0);
@@ -113,7 +97,6 @@ public class LegendreSerendipity2d extends Polynomial {
       dp.setElement(5, 0, b);
     }
 
-    // System.out.println("Lagrange 2D order = " + getDegree() + " (dp/dy)");
     // dp/dy
     if (getDegree() == 1) {
       dp.setElement(0, 1, 0.0);

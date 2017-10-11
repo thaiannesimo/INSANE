@@ -29,10 +29,7 @@ package br.ufmg.dees.insane.materialmedia.material;
 import java.io.Serializable;
 
 /**
- * 
- * Class that represents the bond law proposed by Eligehausen for monotonic
- * loading.
- * 
+ * Class that represents the bond law proposed by Eligehausen for monotonic loading.
  * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
  * @since August 2012,last modified July 2012
  */
@@ -41,15 +38,15 @@ public class DoerrBondLaw implements BondLaw, Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  private double alfa1 = 0.001;
+  private double alpha1 = 0.001;
 
-  private double alfa2 = 0.003;
+  private double alpha2 = 0.003;
 
-  private double alfa3 = 0.011;
+  private double alpha3 = 0.011;
 
-  private double alfa4 = 0.4;
+  private double alpha4 = 0.4;
 
-  private double alfa;
+  private double alpha;
 
   private double fct = 13500;
 
@@ -62,95 +59,104 @@ public class DoerrBondLaw implements BondLaw, Serializable {
    */
   public DoerrBondLaw() {
     this.setLabel("DoerrBondLaw");
-    alfa = alfa1 * alfa2 * alfa3 * alfa4;
+    alpha = alpha1 * alpha2 * alpha3 * alpha4;
   }
 
   /**
    * Constructor with parameters.
-   * 
-   * @param alfa1 alfa1
-   * @param alfa2 alfa2
-   * @param alfa3 alfa3
-   * @param alfa4 alfa4
+   * @param alpha1 alpha1
+   * @param alpha2 alpha2
+   * @param alpha3 alpha3
+   * @param alpha4 alpha4
    * @param sf sf
    * @param fct fct
    */
-  public DoerrBondLaw(double alfa1, double alfa2, double alfa3, double alfa4, double sf, double fct) {
+  public DoerrBondLaw(double alpha1, double alpha2, double alpha3, double alpha4, double sf, double fct) {
     this.setLabel("DoerrBondLaw");
-    this.alfa1 = alfa1;
-    this.alfa2 = alfa2;
-    this.alfa3 = alfa3;
-    this.alfa4 = alfa4;
+    this.alpha1 = alpha1;
+    this.alpha2 = alpha2;
+    this.alpha3 = alpha3;
+    this.alpha4 = alpha4;
     this.sf = sf;
     this.fct = fct;
-    alfa = alfa1 * alfa2 * alfa3 * alfa4;
+    alpha = alpha1 * alpha2 * alpha3 * alpha4;
 
   }
 
   /**
-   * @return the alfa1
+   * Returns the alpha1.
+   * @return the alpha1
    */
-  public double getAlfa1() {
-    return alfa1;
+  public double getAlpha1() {
+    return alpha1;
   }
 
   /**
-   * @param alfa1 the alfa1 to set
+   * Sets the alpha1.
+   * @param alpha1 the alpha1 to set
    */
-  public void setAlfa1(double alfa1) {
-    this.alfa1 = alfa1;
+  public void setAlpha1(double alpha1) {
+    this.alpha1 = alpha1;
   }
 
   /**
-   * @return the alfa2
+   * Returns the alpha2.
+   * @return the alpha2
    */
-  public double getAlfa2() {
-    return alfa2;
+  public double getAlpha2() {
+    return alpha2;
   }
 
   /**
-   * @param alfa2 the alfa2 to set
+   * Sets the alpha2.
+   * @param alpha2 the alpha2 to set
    */
-  public void setAlfa2(double alfa2) {
-    this.alfa2 = alfa2;
+  public void setAlpha2(double alpha2) {
+    this.alpha2 = alpha2;
   }
 
   /**
-   * @return the alfa3
+   * Returns the alpha3.
+   * @return the alpha3
    */
-  public double getAlfa3() {
-    return alfa3;
+  public double getAlpha3() {
+    return alpha3;
   }
 
   /**
-   * @param alfa3 the alfa3 to set
+   * Sets the alpha3.
+   * @param alpha3 the alpha3 to set
    */
-  public void setAlfa3(double alfa3) {
-    this.alfa3 = alfa3;
+  public void setAlpha3(double alpha3) {
+    this.alpha3 = alpha3;
   }
 
   /**
-   * @return the alfa4
+   * Returns the alpha4.
+   * @return the alpha4
    */
-  public double getAlfa4() {
-    return alfa4;
+  public double getAlpha4() {
+    return alpha4;
   }
 
   /**
-   * @param alfa4 the alfa4 to set
+   * Sets the alpha4.
+   * @param alpha4 the alpha4 to set
    */
-  public void setAlfa4(double alfa4) {
-    this.alfa4 = alfa4;
+  public void setAlpha4(double alpha4) {
+    this.alpha4 = alpha4;
   }
 
   /**
-   * @return the alfa
+   * Returns the alpha.
+   * @return the alpha
    */
-  public double getAlfa() {
-    return alfa;
+  public double getAlpha() {
+    return alpha;
   }
 
   /**
+   * Returns the fct.
    * @return the fct
    */
   public double getFct() {
@@ -158,6 +164,7 @@ public class DoerrBondLaw implements BondLaw, Serializable {
   }
 
   /**
+   * Sets the fct.
    * @param fct the tmax to set
    */
   public void setFct(double fct) {
@@ -165,6 +172,7 @@ public class DoerrBondLaw implements BondLaw, Serializable {
   }
 
   /**
+   * Returns the sf.
    * @return the sf
    */
   public double getSf() {
@@ -172,29 +180,25 @@ public class DoerrBondLaw implements BondLaw, Serializable {
   }
 
   /**
+   * Sets the sf.
    * @param sf the sf to set
    */
   public void setSf(double sf) {
     this.sf = sf;
   }
 
-  /**
-   * @return the label
-   */
+  @Override
   public String getLabel() {
     return label;
   }
 
-  /**
-   * @param label the label to set
-   */
+  @Override
   public void setLabel(String label) {
     this.label = label;
   }
 
   /**
    * Returns the value of tangent modulus for a given slip.
-   * 
    * @param slip slip
    * @return Tangent modulus
    */
@@ -204,7 +208,7 @@ public class DoerrBondLaw implements BondLaw, Serializable {
     double s = Math.abs(slip);
 
     if (s < sf) {
-      tm = alfa * fct * (4.2 * Math.pow(s, 2) - 9 * s * sf + 5 * Math.pow(sf, 2)) / Math.pow(sf, 3);
+      tm = alpha * fct * (4.2 * Math.pow(s, 2) - 9 * s * sf + 5 * Math.pow(sf, 2)) / Math.pow(sf, 3);
 
     } else {
       tm = 0.000000000000000000000000001;
@@ -214,7 +218,6 @@ public class DoerrBondLaw implements BondLaw, Serializable {
 
   /**
    * Returns the value of secant modulus for a given slip.
-   * 
    * @param slip Slip
    * @return Secant modulus
    */
@@ -230,7 +233,6 @@ public class DoerrBondLaw implements BondLaw, Serializable {
 
   /**
    * Returns the value of stress for a given slip.
-   * 
    * @param slip slip
    * @return stress
    */
@@ -239,12 +241,13 @@ public class DoerrBondLaw implements BondLaw, Serializable {
     double s = Math.abs(slip);
     double stress = 0;
     if (s < sf) {
-      stress = fct * (alfa * (5 * (s / sf) - 4.5 * Math.pow((s / sf), 2) + 1.4 * Math.pow(s / sf, 3)));
+      stress = fct * (alpha * (5 * (s / sf) - 4.5 * Math.pow((s / sf), 2) + 1.4 * Math.pow(s / sf, 3)));
     } else {
 
-      stress = 0.9 * alfa;
+      stress = 0.9 * alpha;
     }
 
     return stress;
   }
+
 }

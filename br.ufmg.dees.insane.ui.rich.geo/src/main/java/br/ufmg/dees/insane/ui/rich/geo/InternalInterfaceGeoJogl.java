@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.parser.combinations.Combinable;
 import javax.swing.event.InternalFrameListener;
 
 /**
+ * InternalInterfaceGeoJogl class.
  * @author Samuel Silva Penna
  * @since march 2011 (02/03/2011)
  */

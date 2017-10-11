@@ -415,6 +415,7 @@ public class PostpController extends Controller {
   }
 
   /**
+   * Returns the intFrame.
    * @return the intFrame
    */
   public GeneralInternalInterfacePostp getIntFrame() {
@@ -422,6 +423,7 @@ public class PostpController extends Controller {
   }
 
   /**
+   * Sets the intFrame.
    * @param intFrame the intFrame to set
    */
   public void setIntFrame(GeneralInternalInterfacePostp intFrame) {
@@ -505,6 +507,7 @@ public class PostpController extends Controller {
   }
 
   /**
+   * Returns the visibleVerticesList.
    * @return the visibleVerticesList
    */
   public ArrayList<Vertex> getVisibleVerticesList() {
@@ -512,6 +515,7 @@ public class PostpController extends Controller {
   }
 
   /**
+   * Sets the visibleVerticesList.
    * @param visibleVerticesList the visibleVerticesList to set
    */
   public void setVisibleVerticesList(ArrayList<Vertex> visibleVerticesList) {
@@ -519,6 +523,7 @@ public class PostpController extends Controller {
   }
 
   /**
+   * Returns the visibleFacesList.
    * @return the visibleFacesList
    */
   public ArrayList<Face> getVisibleFacesList() {
@@ -526,6 +531,7 @@ public class PostpController extends Controller {
   }
 
   /**
+   * Sets the visibleFacesList.
    * @param visibleFacesList the visibleFacesList to set
    */
   public void setVisibleFacesList(ArrayList<Face> visibleFacesList) {
@@ -533,6 +539,7 @@ public class PostpController extends Controller {
   }
 
   /**
+   * Returns the visibleEdgesList.
    * @return the visibleEdgesList
    */
   public ArrayList<Edge> getVisibleEdgesList() {
@@ -540,6 +547,7 @@ public class PostpController extends Controller {
   }
 
   /**
+   * Sets the visibleEdgesList.
    * @param visibleEdgesList the visibleEdgesList to set
    */
   public void setVisibleEdgesList(ArrayList<Edge> visibleEdgesList) {
@@ -602,6 +610,7 @@ public class PostpController extends Controller {
   }
 
   /**
+   * Sets postpModel.
    * @param postpModel postpmodel
    */
   public void setPostpModel(PostpModel postpModel) {

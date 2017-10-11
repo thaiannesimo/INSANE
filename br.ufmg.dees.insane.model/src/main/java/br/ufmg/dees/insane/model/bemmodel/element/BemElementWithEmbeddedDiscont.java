@@ -41,15 +41,12 @@ import java.util.ArrayList;
 
 /**
  * A class representing a BemElement with embedded strong discontinuity.
- * 
  * @author Rodrigo Peixoto
  * @since April 2015
  */
 public class BemElementWithEmbeddedDiscont extends BemConstantElement {
 
   private static final long serialVersionUID = 1L;
-
-  // --------------------------------------------------------------------
 
   /** The geometric incidences affected by displacement jump. */
   private ArrayList<ElementNode> geomIncAffectedByDispJump = new ArrayList<ElementNode>();
@@ -60,20 +57,21 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
   /** The geometric incidences that define the edge where the discontinuity surface finishes. */
   private ArrayList<ElementNode> geomIncOfDiscontFinalEdge = new ArrayList<ElementNode>();
 
-  /** 1D-coordinate that defines the initial position of the discontinuity:
-   *  0 for the first edge node, 1 for final edge node.  */
+  /**
+   * 1D-coordinate that defines the initial position of the discontinuity: 0 for the first edge node, 1 for final edge
+   * node.
+   */
   private double initDiscontPos;
 
-  /** 1D-coordinate that defines the final position of the discontinuity:
-   *  0 for the first edge node, 1 for final edge node.  */
+  /**
+   * 1D-coordinate that defines the final position of the discontinuity: 0 for the first edge node, 1 for final edge
+   * node.
+   */
   private double finalDiscontPos;
 
-  // --------------------------------------------------------------------
-  
   /**
-   * A method to set the array of node elements affected by displacement jump,
-   * given the initial point of the discontinuity surface and its normal orientation.
-   * Until now, valid only for 2D elements.
+   * A method to set the array of node elements affected by displacement jump, given the initial point of the
+   * discontinuity surface and its normal orientation. Until now, valid only for 2D elements.
    * @param pinit An IPoint3d, the initial point
    * @param normal An IVector the normal to the discontinuity surface
    */
@@ -86,23 +84,19 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     tang.setElement(1, -1.0 * normal.getElement(0));
 
     IVector vectorInit = new IVector(this.getAnalysisModel().getDominion());
-    vectorInit.setElement(0,
-        geomIncOfDiscontInitialEdge.get(1).getNode().getPoint().getX() - pinit.getX());
-    vectorInit.setElement(1,
-        geomIncOfDiscontInitialEdge.get(1).getNode().getPoint().getY() - pinit.getY());
+    vectorInit.setElement(0, geomIncOfDiscontInitialEdge.get(1).getNode().getPoint().getX() - pinit.getX());
+    vectorInit.setElement(1, geomIncOfDiscontInitialEdge.get(1).getNode().getPoint().getY() - pinit.getY());
     vectorInit.scale(1.0 / vectorInit.norm());
 
     double thetaInit = Math.atan2(vectorInit.getElement(1), vectorInit.getElement(0));
     double thetaTang = Math.atan2(tang.getElement(1), tang.getElement(0));
 
-    if (thetaTang == thetaInit || thetaTang == (thetaInit + Math.PI) 
-        || thetaTang == (thetaInit - Math.PI)) {
+    if (thetaTang == thetaInit || thetaTang == (thetaInit + Math.PI) || thetaTang == (thetaInit - Math.PI)) {
       System.out.print("\n Discontinuity surface coincident with the initial element edge. \n\n");
       throw new UnsupportedOperationException();
     }
 
-    if ((thetaInit <= 0.0 && thetaTang > thetaInit && thetaTang < (thetaInit + Math.PI))
-        || (thetaInit > 0.0 && (thetaTang > thetaInit || thetaTang < (thetaInit - Math.PI)))) {
+    if ((thetaInit <= 0.0 && thetaTang > thetaInit && thetaTang < (thetaInit + Math.PI)) || (thetaInit > 0.0 && (thetaTang > thetaInit || thetaTang < (thetaInit - Math.PI)))) {
 
       // (* Tangent pointing inside the element. *)
 
@@ -113,10 +107,8 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
         if (!geomIncOfDiscontInitialEdge.contains(node)) {
 
           IVector vectorAux = new IVector(this.getAnalysisModel().getDominion());
-          vectorAux.setElement(0, 
-              this.getGeometricIncidences().get(i).getNode().getX() - pinit.getX());
-          vectorAux.setElement(1, 
-              this.getGeometricIncidences().get(i).getNode().getY() - pinit.getY());
+          vectorAux.setElement(0, this.getGeometricIncidences().get(i).getNode().getX() - pinit.getX());
+          vectorAux.setElement(1, this.getGeometricIncidences().get(i).getNode().getY() - pinit.getY());
           vectorAux.scale(1.0 / vectorAux.norm());
 
           double thetaAux = Math.atan2(vectorAux.getElement(1), vectorAux.getElement(0));
@@ -126,11 +118,8 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
             throw new UnsupportedOperationException();
           }
 
-          if ((thetaInit <= 0.0 && thetaAux > thetaTang) 
-              || (thetaInit > 0.0 && thetaTang > 0.0 
-                  && (thetaAux > thetaTang || thetaAux < (thetaInit - Math.PI))) 
-              || (thetaInit > 0.0 && thetaTang < 0.0 
-                  && (thetaAux > thetaTang && thetaAux < (thetaInit - Math.PI)))) {
+          if ((thetaInit <= 0.0 && thetaAux > thetaTang) || (thetaInit > 0.0 && thetaTang > 0.0 && (thetaAux > thetaTang || thetaAux < (thetaInit - Math.PI)))
+              || (thetaInit > 0.0 && thetaTang < 0.0 && (thetaAux > thetaTang && thetaAux < (thetaInit - Math.PI)))) {
             geomIncAffectedByDispJump.add(node);
           }
 
@@ -140,8 +129,7 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
 
       geomIncAffectedByDispJump.add(geomIncOfDiscontInitialEdge.get(0));
 
-    } else if ((thetaInit <= 0.0 && (thetaTang < thetaInit || thetaTang > (thetaInit + Math.PI)))
-        || (thetaInit > 0.0 && thetaTang < thetaInit && thetaTang > (thetaInit - Math.PI))) {
+    } else if ((thetaInit <= 0.0 && (thetaTang < thetaInit || thetaTang > (thetaInit + Math.PI))) || (thetaInit > 0.0 && thetaTang < thetaInit && thetaTang > (thetaInit - Math.PI))) {
 
       // (* tangent pointing outside the element. *)
 
@@ -152,10 +140,8 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
         if (!geomIncOfDiscontInitialEdge.contains(node)) {
 
           IVector vectorAux = new IVector(this.getAnalysisModel().getDominion());
-          vectorAux.setElement(0, 
-              this.getGeometricIncidences().get(i).getNode().getX() - pinit.getX());
-          vectorAux.setElement(1, 
-              this.getGeometricIncidences().get(i).getNode().getY() - pinit.getY());
+          vectorAux.setElement(0, this.getGeometricIncidences().get(i).getNode().getX() - pinit.getX());
+          vectorAux.setElement(1, this.getGeometricIncidences().get(i).getNode().getY() - pinit.getY());
           vectorAux.scale(1.0 / vectorAux.norm());
 
           double thetaAux = Math.atan2(vectorAux.getElement(1), vectorAux.getElement(0));
@@ -167,11 +153,8 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
             throw new UnsupportedOperationException();
           }
 
-          if ((thetaInit <= 0.0 && thetaAux < thetaTangNeg)
-              || (thetaInit > 0.0 && thetaTangNeg > 0.0 
-                  && thetaAux < thetaTangNeg && thetaAux > thetaInit)
-              || (thetaInit > 0.0 && thetaTangNeg < 0.0 
-                  && (thetaAux < thetaTangNeg || thetaAux > thetaInit))) {
+          if ((thetaInit <= 0.0 && thetaAux < thetaTangNeg) || (thetaInit > 0.0 && thetaTangNeg > 0.0 && thetaAux < thetaTangNeg && thetaAux > thetaInit)
+              || (thetaInit > 0.0 && thetaTangNeg < 0.0 && (thetaAux < thetaTangNeg || thetaAux > thetaInit))) {
             geomIncAffectedByDispJump.add(node);
           }
 
@@ -182,50 +165,54 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
       geomIncAffectedByDispJump.add(geomIncOfDiscontInitialEdge.get(1));
 
     } else {
-      
-      System.out.print(
-          "\n Error during determining element side affected by displacment jump. \n\n");
+
+      System.out.print("\n Error during determining element side affected by displacment jump. \n\n");
       throw new UnsupportedOperationException();
-      
+
     }
 
   }
 
-  /** Set the geometric incidences affected by the displacement jump.
-   *  @param affIncidences The ArrayList with the affected incidences. */
+  /**
+   * Set the geometric incidences affected by the displacement jump.
+   * @param affIncidences The ArrayList with the affected incidences.
+   */
   public void setGeomIncAffectedByDispJump(ArrayList<ElementNode> affIncidences) {
     for (int i = 0; i < affIncidences.size(); i++) {
       geomIncAffectedByDispJump.add(i, affIncidences.get(i));
     }
   }
 
-  /** Get the geometric incidences affected by the displacement jump.
-   *  @return geomIncAffectedByDispJump The ArrayList with the affected incidences. */
+  /**
+   * Get the geometric incidences affected by the displacement jump.
+   * @return geomIncAffectedByDispJump The ArrayList with the affected incidences.
+   */
   public ArrayList<ElementNode> getGeomIncAffectedByDispJump() {
     return geomIncAffectedByDispJump;
   }
 
-  /** Set the geometric incidences that define the initial element edge
-   *  crossed by the discontinuity surface.
-   *  @param initIncidences The ArrayList with the incidences. */
+  /**
+   * Set the geometric incidences that define the initial element edge crossed by the discontinuity surface.
+   * @param initIncidences The ArrayList with the incidences.
+   */
   public void setGeomIncOfDiscontInitialEdge(ArrayList<ElementNode> initIncidences) {
     for (int i = 0; i < initIncidences.size(); i++) {
       geomIncOfDiscontInitialEdge.add(i, initIncidences.get(i));
     }
   }
 
-  /** Get the geometric incidences that define the initial element edge
-   *  crossed by the discontinuity surface.
-   *  @return geomIncOfDiscontInitialEdge The ArrayList with the incidences. */
+  /**
+   * Get the geometric incidences that define the initial element edge crossed by the discontinuity surface.
+   * @return geomIncOfDiscontInitialEdge The ArrayList with the incidences.
+   */
   public ArrayList<ElementNode> getGeomIncOfDiscontInitialEdge() {
     return geomIncOfDiscontInitialEdge;
   }
-  
+
   /**
-   * A method to set geomIncOfDiscontFinalEdge,
-   * the array of element nodes defining the element's edge
-   * which is intercepted by the final point of the discontinuity segment, after the definition of
-   * the element nodes affected by displacement jump.
+   * A method to set geomIncOfDiscontFinalEdge, the array of element nodes defining the element's edge which is
+   * intercepted by the final point of the discontinuity segment, after the definition of the element nodes affected by
+   * displacement jump.
    */
   private void setGeomIncOfDiscontFinalEdge() {
 
@@ -236,8 +223,7 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
         jj = 0;
       }
 
-      if (!geomIncOfDiscontInitialEdge.contains(this.getGeometricIncidences().get(i))
-          || !geomIncOfDiscontInitialEdge.contains(this.getGeometricIncidences().get(jj))) {
+      if (!geomIncOfDiscontInitialEdge.contains(this.getGeometricIncidences().get(i)) || !geomIncOfDiscontInitialEdge.contains(this.getGeometricIncidences().get(jj))) {
 
         int count = 0;
         if (geomIncAffectedByDispJump.contains(this.getGeometricIncidences().get(i))) {
@@ -259,42 +245,52 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
 
   }
 
-  /** Set the geometric incidences that define the final element edge
-   * crossed by the discontinuity surface.
-   *  @param finalIncidences The ArrayList with the incidences. */
+  /**
+   * Set the geometric incidences that define the final element edge crossed by the discontinuity surface.
+   * @param finalIncidences The ArrayList with the incidences.
+   */
   public void setGeomIncOfDiscontFinalEdge(ArrayList<ElementNode> finalIncidences) {
     for (int i = 0; i < finalIncidences.size(); i++) {
       geomIncOfDiscontFinalEdge.add(i, finalIncidences.get(i));
     }
   }
 
-  /** Get the geometric incidences that define the final element edge
-   *  crossed by the discontinuity surface.
-   *  @return geomIncOfDiscontFinalEdge The ArrayList with the incidences. */
+  /**
+   * Get the geometric incidences that define the final element edge crossed by the discontinuity surface.
+   * @return geomIncOfDiscontFinalEdge The ArrayList with the incidences.
+   */
   public ArrayList<ElementNode> getGeomIncOfDiscontFinalEdge() {
     return geomIncOfDiscontFinalEdge;
   }
 
-  /** Set the 1D-coordinate for the initial discontinuity position.
-   *  @param pos A double with the coordinate. */
+  /**
+   * Set the 1D-coordinate for the initial discontinuity position.
+   * @param pos A double with the coordinate.
+   */
   public void setInitDiscontPos(double pos) {
     initDiscontPos = pos;
   }
 
-  /** Get the 1D-coordinate for the initial discontinuity position.
-   *  @return initDiscontPos The double with the coordinate. */
+  /**
+   * Get the 1D-coordinate for the initial discontinuity position.
+   * @return initDiscontPos The double with the coordinate.
+   */
   public double getInitDiscontPos() {
     return initDiscontPos;
   }
 
-  /** Set the 1D-coordinate for the final discontinuity position.
-   *  @param pos A double with the coordinate. */
+  /**
+   * Set the 1D-coordinate for the final discontinuity position.
+   * @param pos A double with the coordinate.
+   */
   public void setFinalDiscontPos(double pos) {
     finalDiscontPos = pos;
   }
 
-  /** Get the 1D-coordinate for the final discontinuity position.
-   *  @return finalDiscontPos The double with the coordinate. */
+  /**
+   * Get the 1D-coordinate for the final discontinuity position.
+   * @return finalDiscontPos The double with the coordinate.
+   */
   public double getFinalDiscontPos() {
     return finalDiscontPos;
   }
@@ -326,8 +322,7 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
   }
 
   /**
-   * A method to track the discontinuity segment inside the element,
-   * using a normal direction given by degeneration.
+   * A method to track the discontinuity segment inside the element, using a normal direction given by degeneration.
    * @param normal An IVector with the normal direction to the discontinuity surface
    */
   public void trackDiscontinuity(IVector normal) {
@@ -349,8 +344,7 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
   }
 
   /**
-   * A method to get the gradient of function Phi,
-   * which limits the jump displacements effects inside this element.
+   * A method to get the gradient of function Phi, which limits the jump displacements effects inside this element.
    * @return gradPhi the IVector with gradient components.
    */
   public IVector getGradPhiVector() {
@@ -358,17 +352,14 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     IVector gradPhi = new IVector(this.getAnalysisModel().getDominion());
 
     IMatrix matrixNodalCartCoords = this.getCartesianNodalCoordsMatrix();
-    IMatrix matrixDerivShape = this.getGeometricShape()
-        .getDerivedShapeFunction(new double[] {0.0, 0.0, 0.0}, matrixNodalCartCoords);
-    IMatrix matrixDxDeta = new IMatrix(matrixDerivShape.getNumRow(),
-        matrixNodalCartCoords.getNumCol());
+    IMatrix matrixDerivShape = this.getGeometricShape().getDerivedShapeFunction(new double[] { 0.0, 0.0, 0.0 }, matrixNodalCartCoords);
+    IMatrix matrixDxDeta = new IMatrix(matrixDerivShape.getNumRow(), matrixNodalCartCoords.getNumCol());
     matrixDxDeta.mul(matrixDerivShape, matrixNodalCartCoords);
 
     IVector vectorDphiDeta = new IVector(this.getAnalysisModel().getDominion());
     for (int i = 0; i < this.getGeometricIncidences().size(); i++) {
       for (int j = 0; j < geomIncAffectedByDispJump.size(); j++) {
-        if (((BemNode) this.getGeometricIncidences().get(i).getNode())
-            .coincides((BemNode) geomIncAffectedByDispJump.get(j).getNode())) {
+        if (((BemNode) this.getGeometricIncidences().get(i).getNode()).coincides((BemNode) geomIncAffectedByDispJump.get(j).getNode())) {
           vectorDphiDeta.add(matrixDerivShape.getColumn(i));
         }
       }
@@ -383,8 +374,8 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
   }
 
   /**
-   * A method to return a cartesian point of an element edge
-   * given the edge's incidences and the 1D-coordinate, between 0 and 1.
+   * A method to return a cartesian point of an element edge given the edge's incidences and the 1D-coordinate, between
+   * 0 and 1.
    * @param edgeNodes An array of element nodes, defining the edge.
    * @param position A double with the 1D-coordinate.
    * @return A IPoint3d.
@@ -401,36 +392,31 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
   }
 
   /**
-   * A method to return an edge element 1D-coordinate (a double between 0 and 1),
-   * corresponding to a given a cartesian point.
-   * The edge's incidences may also be given as a parameter.
+   * A method to return an edge element 1D-coordinate (a double between 0 and 1), corresponding to a given a cartesian
+   * point. The edge's incidences may also be given as a parameter.
    * @param edgeNodes An array of element nodes, defining the edge.
    * @param point The reference point.
    * @return A double with the 1D-coordinate.
    */
   private double getEdgePoint1DCoord(ArrayList<ElementNode> edgeNodes, IPoint3d point) {
 
-    double edgeLength = edgeNodes.get(0).getPoint()
-        .distance(edgeNodes.get(edgeNodes.size() - 1).getPoint());
+    double edgeLength = edgeNodes.get(0).getPoint().distance(edgeNodes.get(edgeNodes.size() - 1).getPoint());
     double d1 = point.distance(edgeNodes.get(0).getPoint());
     double d2 = point.distance(edgeNodes.get(edgeNodes.size() - 1).getPoint());
 
     if (d1 + d2 - edgeLength < 0.001 * edgeLength) {
       return (d1 / edgeLength);
     } else {
-      System.out.print("\n Error during evaluating an element edge 1D-coordinate: "
-          + "the given point is not on the edge. \n\n");
+      System.out.print("\n Error during evaluating an element edge 1D-coordinate: " + "the given point is not on the edge. \n\n");
       throw new UnsupportedOperationException();
     }
 
   }
 
   /**
-   * A method to determine the intersection between the discontinuity surface
-   * and the final element edge, i.e.,
-   * the ending point of the discontinuity segment inside the element.
-   * Note: it is necessary that the array with the geometric incidences defining the final edge,
-   * geomIncOfDiscontFinalEdge, have been filled.
+   * A method to determine the intersection between the discontinuity surface and the final element edge, i.e., the
+   * ending point of the discontinuity segment inside the element. Note: it is necessary that the array with the
+   * geometric incidences defining the final edge, geomIncOfDiscontFinalEdge, have been filled.
    * @param dip An IPoint3d with initial point of the discontinuity segment inside the element.
    * @param vNormal An IVector with the normal direction to the discontinuity surface.
    * @return An IPoint with final point of the discontinuity segment inside the element.
@@ -439,8 +425,7 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
 
     double zero = +1.e-10;
 
-    IPoint3d dp = new IPoint3d(dip.getX() + normal.getElement(1), 
-        dip.getY() - normal.getElement(0));
+    IPoint3d dp = new IPoint3d(dip.getX() + normal.getElement(1), dip.getY() - normal.getElement(0));
     IPoint3d ep1 = geomIncOfDiscontFinalEdge.get(0).getNode().getPoint();
     IPoint3d ep2 = geomIncOfDiscontFinalEdge.get(1).getNode().getPoint();
 
@@ -473,8 +458,7 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
 
     } else {
 
-      System.out.print("\n Error during evaluating interception of discontinuity line "
-          + "and the final element edge: both paralell to Y-axis. \n\n");
+      System.out.print("\n Error during evaluating interception of discontinuity line " + "and the final element edge: both paralell to Y-axis. \n\n");
       throw new UnsupportedOperationException();
 
     }
@@ -482,8 +466,7 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
   }
 
   /**
-   * A method to return the discontinuity direction based on initial 
-   * and final points of the discontinuity segment.
+   * A method to return the discontinuity direction based on initial and final points of the discontinuity segment.
    * @return An IVector.
    */
   public IVector getDiscontinuityDirection() {
@@ -497,8 +480,8 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
   }
 
   /**
-   * A method to return a point, in global coordinates, of the element's edge
-   * intercepted by the final  point of the discontinuity segment.
+   * A method to return a point, in global coordinates, of the element's edge intercepted by the final point of the
+   * discontinuity segment.
    * @param pos A double The relative position.
    * @return An IPoint3d.
    */
@@ -512,8 +495,7 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
    * @return A double.
    */
   public double getFinalDiscontinuityEdgeLength() {
-    double length = geomIncOfDiscontFinalEdge.get(0).getPoint()
-        .distance(geomIncOfDiscontFinalEdge.get(1).getPoint());
+    double length = geomIncOfDiscontFinalEdge.get(0).getPoint().distance(geomIncOfDiscontFinalEdge.get(1).getPoint());
     return length;
   }
 
@@ -526,4 +508,3 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
   }
 
 }
-

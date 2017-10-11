@@ -35,7 +35,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing an Heat Transfer analysis model of.
- * 
  * @author Guilherme Botelho, Roque Pitangueira
  * @since December 2010, last modified march 2011
  */
@@ -54,7 +53,6 @@ public abstract class HeatTransfer extends AnalysisModel {
 
   /**
    * Returns the jacobian matrix.
-   * 
    * @param dl The matrix of local derivates
    * @param cN The matrix of nodal coordinates.
    * @return dl * cN The jacobian matrix.
@@ -66,7 +64,6 @@ public abstract class HeatTransfer extends AnalysisModel {
   }
 
   /**
-   * 
    * @param dl The matrix of local derivates
    * @param cN The matrix of nodal coordinates.
    * @return dl * cN The jacobian matrix.
@@ -74,7 +71,6 @@ public abstract class HeatTransfer extends AnalysisModel {
 
   /**
    * Returns the inverse of the jacobian matrix.
-   * 
    * @param a The jacobian matrix
    * @return the inverse of the jacobian matrix
    */
@@ -91,12 +87,12 @@ public abstract class HeatTransfer extends AnalysisModel {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return n;
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("T")) {
       return 0;
 
@@ -106,16 +102,16 @@ public abstract class HeatTransfer extends AnalysisModel {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("T");
     return spv;
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -123,7 +119,7 @@ public abstract class HeatTransfer extends AnalysisModel {
   }
 
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("T")) {
       b = true;
@@ -199,7 +195,7 @@ public abstract class HeatTransfer extends AnalysisModel {
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     IMatrix jacobian = new IMatrix(dl.getNumRow(), dl.getNumRow());
     jacobian.mul(dl, cN);
-    double detJ = jacobian.determinantLU();
+    double detJ = jacobian.determinantLu();
     return detJ;
   }
 

@@ -42,8 +42,7 @@ import javax.swing.ScrollPaneConstants;
 /**
  * A class representing console dialog on desktop.<br>
  * 
- * @author Vilela, Carlos Henrique Belem & Fonseca, Flavio & Pitangueira, Roque
- *         & Penna, Samuel.
+ * @author Vilela, Carlos Henrique Belem & Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel.
  * @since october 2009
  */
 public class TextAreaDialog extends JDialog {
@@ -65,7 +64,7 @@ public class TextAreaDialog extends JDialog {
 
     parent = owner;
 
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons",
+    ResourceBundle bundle = ResourceBundle.getBundle("Commons",
         parent.getLocale());
     this.setTitle(bundle.getString("gCmdHistory"));
     output = new JTextArea(25, 100);

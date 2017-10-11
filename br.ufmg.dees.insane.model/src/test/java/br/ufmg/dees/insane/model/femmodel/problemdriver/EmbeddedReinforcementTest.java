@@ -45,7 +45,6 @@ import junit.framework.TestCase;
 
 /**
  * A test of class EmbeddedReinforcement.
- * 
  * @author Saulo Silvestre
  * @since 16/10/2006
  */
@@ -200,13 +199,9 @@ public class EmbeddedReinforcementTest extends TestCase {
 
   /**
    * Class under test method responsible for mounting the sub matrix kbb.
-   * 
-   * @throws Exception
-   * 
+   * @throws Exception exception
    */
   public void testgetIncrementalKbb() throws Exception {
-
-    IMatrix kbb = problemDrive.getIncrementalKbb(element, 0);
 
     IMatrix exp = new IMatrix(3, 3);
     exp.setElement(0, 0, 52461.1062068079188594);
@@ -219,6 +214,8 @@ public class EmbeddedReinforcementTest extends TestCase {
     exp.setElement(2, 1, -59248.27371502000866322);
     exp.setElement(2, 2, 52461.1062068079188594);
 
+    IMatrix kbb = problemDrive.getIncrementalKbb(element, 0);
+
     for (int i = 0; i < kbb.getNumRow(); i++) {
       for (int j = 0; j < kbb.getNumCol(); j++) {
         assertEquals(kbb.getElement(i, j), exp.getElement(i, j), 0.00000001);
@@ -228,13 +225,9 @@ public class EmbeddedReinforcementTest extends TestCase {
 
   /**
    * Class under test method responsible for mounting the sub matrix kss.
-   * 
-   * @throws Exception
-   * 
+   * @throws Exception exception
    */
   public void testgetIncrementalKss() throws Exception {
-
-    IMatrix kss = problemDrive.getIncrementalKss(element, 0);
 
     IMatrix exp = new IMatrix(16, 16);
     exp.setElement(0, 0, 46370.1999826642);
@@ -509,6 +502,8 @@ public class EmbeddedReinforcementTest extends TestCase {
     exp.setElement(15, 14, 15919.6604809302);
     exp.setElement(15, 15, 14327.6944328372);
 
+    IMatrix kss = problemDrive.getIncrementalKss(element, 0);
+
     for (int i = 0; i < kss.getNumRow(); i++) {
       for (int j = 0; j < kss.getNumCol(); j++) {
         assertEquals(kss.getElement(i, j), exp.getElement(i, j), 0.00001);
@@ -518,13 +513,9 @@ public class EmbeddedReinforcementTest extends TestCase {
 
   /**
    * Class under test method responsible for mounting the sub matrix kss.
-   * 
-   * @throws Exception
-   * 
+   * @throws Exception exception
    */
   public void testgetIncrementalKbs() throws Exception {
-
-    IMatrix kss = problemDrive.getIncrementalKbs(element, 0);
 
     IMatrix exp = new IMatrix(3, 16);
     exp.setElement(0, 0, 44116.0220989396);
@@ -578,6 +569,8 @@ public class EmbeddedReinforcementTest extends TestCase {
     exp.setElement(2, 14, -21049.7237569809);
     exp.setElement(2, 15, -18944.7513812828);
 
+    IMatrix kss = problemDrive.getIncrementalKbs(element, 0);
+
     for (int i = 0; i < kss.getNumRow(); i++) {
       for (int j = 0; j < kss.getNumCol(); j++) {
         assertEquals(kss.getElement(i, j), exp.getElement(i, j), 0.00001);
@@ -587,13 +580,10 @@ public class EmbeddedReinforcementTest extends TestCase {
 
   /**
    * Class under test method responsible for mounting the sub matrix k.
-   * 
-   * @throws Exception
-   * 
+   * @throws Exception exception
    */
   public void testgetIncrementalK() throws Exception {
 
-    IMatrix k = problemDrive.getIncrementalK(element);
     IMatrix exp = new IMatrix(19, 19);
 
     exp.setElement(0, 0, 46370.1999826642);
@@ -958,10 +948,12 @@ public class EmbeddedReinforcementTest extends TestCase {
     exp.setElement(18, 17, -59248.27371502);
     exp.setElement(18, 18, 52461.1062068079);
 
+    IMatrix k = problemDrive.getIncrementalK(element);
     for (int i = 0; i < k.getNumRow(); i++) {
       for (int j = 0; j < k.getNumCol(); j++) {
         assertEquals(k.getElement(i, j), exp.getElement(i, j), 0.00001);
       }
     }
   }
+
 }

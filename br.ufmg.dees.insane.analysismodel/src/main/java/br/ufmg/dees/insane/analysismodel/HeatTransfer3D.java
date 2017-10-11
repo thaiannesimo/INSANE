@@ -29,8 +29,7 @@ package br.ufmg.dees.insane.analysismodel;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
- * A class representing an three-dimentional Heat Transfer analysis model of.
- * 
+ * A class representing an three-dimensional Heat Transfer analysis model of.
  * @author Guilherme Botelho, Roque Pitangueira
  * @since December 2010, last modified march 2011
  */
@@ -105,7 +104,7 @@ public class HeatTransfer3D extends HeatTransfer {
     cof.setElement(2, 1, m21);
     cof.setElement(2, 2, m22);
     cof.transpose();
-    double det = jac.determinantLU();
+    double det = jac.determinantLu();
     cof.scale(1 / det);
     return cof;
   }

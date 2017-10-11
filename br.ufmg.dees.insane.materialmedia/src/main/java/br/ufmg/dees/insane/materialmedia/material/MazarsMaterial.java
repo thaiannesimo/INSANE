@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMSIDamageMazars;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazars;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -39,7 +39,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * 
+ * MazarsMaterial.
  * @author Samuel Silva Penna
  * @since March 2011
  */
@@ -95,19 +95,20 @@ public class MazarsMaterial extends Material implements Damageable, Serializable
    * Constructs a Concrete bilinear Material.
    */
   public MazarsMaterial() {
-    this.setLabel("MazarsMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4, 1));
   }
 
   /**
    * The Constructor method for this class.
-   * 
    * @param e0 e0
    * @param ni ni
    * @param ko ko
    */
   public MazarsMaterial(double e0, double ni, double ko) {
-    this.setLabel("MazarsMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(5));
     this.setMaterialValues(Material.ELASTICITY, e0);
     this.setMaterialValues(Material.POISSON, ni);
@@ -184,7 +185,6 @@ public class MazarsMaterial extends Material implements Damageable, Serializable
 
   /**
    * Return an specified secant material properties.
-   * 
    * @param eps equivalente strain.
    * @return an secant material properties
    */
@@ -215,8 +215,37 @@ public class MazarsMaterial extends Material implements Damageable, Serializable
   }
 
   /**
+   * getDamageS.
+   * @param eps eps
+   * @param alpha alpha
+   * @param betha betha
+   * @param ko ko
+   * @return w
+   */
+  public double getDamageS(double eps, double alpha, double betha, double ko) {
+    double w = 0;
+
+    if (eps > 0.0) {
+      if (eps <= ko) {
+        w = 0.0;
+      }
+      if (eps > ko) {
+        w = 1.0 - (1.0 - alpha) * (ko / eps) - alpha * (Math.exp(-betha * (eps - ko)));
+      }
+    }
+
+    if (eps < 0.0) {
+      w = MazarsMaterial.ZERO;
+    }
+
+    if (eps == 0.0) {
+      w = MazarsMaterial.ZERO;
+    }
+    return w;
+  }
+
+  /**
    * Return an specified tangent material properties.
-   * 
    * @param eps equivalente strain.
    * @return an tangent material properties
    */
@@ -246,28 +275,14 @@ public class MazarsMaterial extends Material implements Damageable, Serializable
     return w;
   }
 
-  public double getDamageS(double eps, double alpha, double betha, double ko) {
-    double w = 0;
-
-    if (eps > 0.0) {
-      if (eps <= ko) {
-        w = 0.0;
-      }
-      if (eps > ko) {
-        w = 1.0 - (1.0 - alpha) * (ko / eps) - alpha * (Math.exp(-betha * (eps - ko)));
-      }
-    }
-
-    if (eps < 0.0) {
-      w = MazarsMaterial.ZERO;
-    }
-
-    if (eps == 0.0) {
-      w = MazarsMaterial.ZERO;
-    }
-    return w;
-  }
-
+  /**
+   * getDamageT.
+   * @param eps eps
+   * @param alpha alpha
+   * @param betha betha
+   * @param ko ko
+   * @return w
+   */
   public double getDamageT(double eps, double alpha, double betha, double ko) {
     double w = 0;
 
@@ -293,7 +308,6 @@ public class MazarsMaterial extends Material implements Damageable, Serializable
 
   /**
    * Return the Secant Damage.
-   * 
    * @param eps strain.
    * @return damage
    */
@@ -303,7 +317,6 @@ public class MazarsMaterial extends Material implements Damageable, Serializable
 
   /**
    * Return the Tangent Damage.
-   * 
    * @param eps strain.
    * @return damage
    */
@@ -313,7 +326,6 @@ public class MazarsMaterial extends Material implements Damageable, Serializable
 
   /**
    * Return the DamageLaw.
-   * 
    * @return the damageLaw the DamageLaw.
    */
   public InelasticLaw getDamageLaw() {
@@ -322,36 +334,22 @@ public class MazarsMaterial extends Material implements Damageable, Serializable
 
   /**
    * Set the DamageLaw to damageLaw.
-   * 
    * @param damageLaw the damageLaw to set
    */
   public void setDamageLaw(InelasticLaw damageLaw) {
     this.damageLaw = damageLaw;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.Material#getConstitutiveModels()
-   * @return list.
-   */
+  @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.Material#isCombinable(br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel,
-   *      br.ufmg.dees.insane.analysismodel.AnalysisModel)
-   * @param constModel const model
-   * @param am am.
-   * @return true or false
-   */
+  @Override
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-    if (constModel instanceof UCMSingleLoadingFunction) {
-      if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFICMSIDamageMazars) {
+    if (constModel instanceof UcmSingleLoadingFunction) {
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmSiDamageMazars) {
         return true;
       }
     }

@@ -72,13 +72,13 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
   private static final long serialVersionUID = 1L;
 
   // fields
-  private DecimalField fieldSelFaceID;
+  private DecimalField fieldSelFaceId;
   private DecimalField fieldForX;
   private DecimalField fieldForY;
   private DecimalField fieldForZ;
 
   // labels
-  private JLabel labelSelFaceID;
+  private JLabel labelSelFaceId;
   private JLabel labelX;
   private JLabel labelY;
   private JLabel labelZ;
@@ -104,7 +104,7 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
   private int counter;
   private ArrayList<Edge> eList = new ArrayList<Edge>();
   private Face faceOriginal;
-  private String faceID;
+  private String faceId;
   private Face faceHole;
 
   /**
@@ -119,7 +119,7 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
     this.controller = (Controller) ((IView) intFrame.getView()).getController();
     this.da = ((IView) intFrame.getView()).getDrawingArea();
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     initComponents();
   }
@@ -154,19 +154,19 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
     panelSelectFace.setBounds(5, 5, 120, 180);
     getContentPane().add(panelSelectFace);
 
-    // label face ID
-    labelSelFaceID = new JLabel();
-    labelSelFaceID.setText(bundle.getString("dlgFaceID"));
-    labelSelFaceID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelSelectFace.add(labelSelFaceID);
-    labelSelFaceID.setBounds(10, 38, 65, 25);
+    // label face Id
+    labelSelFaceId = new JLabel();
+    labelSelFaceId.setText(bundle.getString("dlgFaceId"));
+    labelSelFaceId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelSelectFace.add(labelSelFaceId);
+    labelSelFaceId.setBounds(10, 38, 65, 25);
 
-    // field face ID
-    fieldSelFaceID = new DecimalField();
-    fieldSelFaceID.setText("0");
-    fieldSelFaceID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelSelectFace.add(fieldSelFaceID);
-    fieldSelFaceID.setBounds(60, 38, 50, 25);
+    // field face Id
+    fieldSelFaceId = new DecimalField();
+    fieldSelFaceId.setText("0");
+    fieldSelFaceId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelSelectFace.add(fieldSelFaceId);
+    fieldSelFaceId.setBounds(60, 38, 50, 25);
 
     // panel
     panel = new JPanel();
@@ -235,8 +235,8 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
         coords = new IPoint3d(x, y, z);
 
         if (dataStructure.getVerticesList().size() == 0) {
-          InitHeds opMVFS = new InitHeds(dataStructure);
-          opMVFS.addVertex(coords);
+          InitHeds opMvFs = new InitHeds(dataStructure);
+          opMvFs.addVertex(coords);
           controller.setModel(dataStructure);
         } else {
           if (dataStructure.getFacesList().size() != 0) {
@@ -245,14 +245,9 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
             }
           }
 
-          // if (dataStructure.verifyVertex(coords)) {
-          ConstructVertex opMV = new ConstructVertex(dataStructure);
-          opMV.addVertex(coords);
+          ConstructVertex opMv = new ConstructVertex(dataStructure);
+          opMv.addVertex(coords);
           controller.setModel(dataStructure);
-          // } else {
-          // JOptionPane.showMessageDialog(intFrame, opMV.getMessage(),
-          // "Ooops...", 2);
-          // }
         }
 
         fieldForX.setText("0.0");
@@ -311,8 +306,8 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
 
       public void actionPerformed(ActionEvent event) {
         faceOriginal = null;
-        faceID = fieldSelFaceID.getText().trim();
-        faceOriginal = dataStructure.getFace(faceID);
+        faceId = fieldSelFaceId.getText().trim();
+        faceOriginal = dataStructure.getFace(faceId);
 
         if (faceOriginal.getId() != null) {
           makeHole(eList);
@@ -343,7 +338,7 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
       }
     });
 
-  } // end of initComponents
+  }
 
   /**
    * The method disposes this dialog.
@@ -367,16 +362,15 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
     if ((v1 != v2) & (v1 != null) & (v2 != null)) {
 
       if (dataStructure.verifyEdge(v1, v2)) {
-        ConstructEdge opME = new ConstructEdge(dataStructure);
-        opME.addEdge(v1, v2);
+        ConstructEdge opMe = new ConstructEdge(dataStructure);
+        opMe.addEdge(v1, v2);
 
         Edge edge = dataStructure.getEdgesList().getLast();
         eList.add(edge);
 
         controller.setModel(dataStructure);
       } else {
-        // JOptionPane.showMessageDialog(intFrame, opME.getMessage(),
-        // "Ooops...", 2);
+        // JOptionPane.showMessageDialog(intFrame, opMe.getMessage(), "Ooops...", 2);
       }
     }
   }
@@ -390,16 +384,15 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
   private void closePoly(Vertex v1, Vertex v2) {
     if ((v1 != v2) & (v1 != null) & (v2 != null)) {
       if (dataStructure.verifyEdge(v1, v2)) {
-        ConstructEdge opME = new ConstructEdge(dataStructure);
-        opME.addEdge(v1, v2);
+        ConstructEdge opMe = new ConstructEdge(dataStructure);
+        opMe.addEdge(v1, v2);
 
         Edge edge = dataStructure.getEdgesList().getLast();
         eList.add(edge);
 
         controller.setModel(dataStructure);
       } else {
-        // JOptionPane.showMessageDialog(intFrame, opME.getMessage(),
-        // "Ooops...", 2);
+        // JOptionPane.showMessageDialog(intFrame, opMe.getMessage(), "Ooops...", 2);
       }
     }
   }
@@ -414,13 +407,13 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
       LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
       heList = dataStructure.getHalfEdgesToFace(eList);
 
-      ConstructFace opMF = new ConstructFace(dataStructure);
-      opMF.addFace(heList);
+      ConstructFace opMf = new ConstructFace(dataStructure);
+      opMf.addFace(heList);
       faceHole = dataStructure.getFacesList().getLast();
 
       // kills the internal face and creates the hole on the original face
-      CreateHole opKFMH = new CreateHole(dataStructure);
-      opKFMH.makeHole(faceOriginal, faceHole);
+      CreateHole opKfMh = new CreateHole(dataStructure);
+      opKfMh.makeHole(faceOriginal, faceHole);
 
       controller.setModel(dataStructure);
 
@@ -431,4 +424,4 @@ public class MakePolygonalHoleDialog extends JDialog implements ActionListener {
     }
   }
 
-} // end
+}

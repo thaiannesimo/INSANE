@@ -65,10 +65,10 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 
   private static final long serialVersionUID = 1L;
   // field
-  private DecimalField fieldFaceID;
+  private DecimalField fieldFaceId;
 
   // label
-  private JLabel labelFaceID;
+  private JLabel labelFaceId;
 
   // buttons
   private JButton getInfoButton;
@@ -108,12 +108,10 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
     super(parent.getOwner(), modal);
     this.intFrame = parent;
     this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     initComponents();
   }
-
-  // ****************************************************************************
 
   /**
    * Initializes the components of the dialog.
@@ -146,18 +144,18 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
     getContentPane().add(panel);
 
     // label
-    labelFaceID = new JLabel();
-    labelFaceID.setText("       ID");
-    labelFaceID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panel.add(labelFaceID);
-    labelFaceID.setBounds(12, 15, 55, 25);
+    labelFaceId = new JLabel();
+    labelFaceId.setText("       Id");
+    labelFaceId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel.add(labelFaceId);
+    labelFaceId.setBounds(12, 15, 55, 25);
 
     // field
-    fieldFaceID = new DecimalField();
-    fieldFaceID.setText("0");
-    fieldFaceID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panel.add(fieldFaceID);
-    fieldFaceID.setBounds(65, 15, 44, 25);
+    fieldFaceId = new DecimalField();
+    fieldFaceId.setText("0");
+    fieldFaceId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel.add(fieldFaceId);
+    fieldFaceId.setBounds(65, 15, 44, 25);
 
     // get info button
     getInfoButton = new JButton();
@@ -169,11 +167,11 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 
       public void actionPerformed(ActionEvent event) {
         face = null;
-        int faceIDNum = (int) (Double.parseDouble(fieldFaceID.getText()));
-        String faceID = (String) (faceIDNum + "");
+        int faceIdNum = (int) (Double.parseDouble(fieldFaceId.getText()));
+        String faceId = (String) (faceIdNum + "");
 
         for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
-          if ((dataStructure.getFacesList().get(i).getId().trim()).equals(faceID.trim())) {
+          if ((dataStructure.getFacesList().get(i).getId().trim()).equals(faceId.trim())) {
             face = dataStructure.getFacesList().get(i);
           }
         }
@@ -194,7 +192,7 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 
         clearButton.setEnabled(true);
         getInfoButton.setEnabled(false);
-        fieldFaceID.setEnabled(false);
+        fieldFaceId.setEnabled(false);
       }
     });
 
@@ -208,9 +206,9 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 
       public void actionPerformed(ActionEvent event) {
         face = null;
-        fieldFaceID.setEnabled(true);
-        fieldFaceID.setText("0");
-        fieldFaceID.repaint();
+        fieldFaceId.setEnabled(true);
+        fieldFaceId.setText("0");
+        fieldFaceId.repaint();
         verticesList.clear();
         edgesList.clear();
         updateLists();
@@ -260,7 +258,7 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
     panelEdges.add(edgesScrollPane);
     repaintAll();
 
-  } // end of initComponents
+  }
 
   /**
    * The method disposes this dialog.
@@ -329,4 +327,4 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
   public void actionPerformed(ActionEvent e) {
   }
 
-} // end
+}

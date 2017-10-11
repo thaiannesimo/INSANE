@@ -45,9 +45,7 @@ import java.util.List;
 import java.util.ListIterator;
 
 /**
- * A class defining a mesh free SCNI (Stabilized Conforming Nodal Integration)
- * based solid mechanic problem driver.
- * 
+ * A class defining a mesh free SCNI (Stabilized Conforming Nodal Integration) based solid mechanic problem driver.
  * @author Breno Faria, Roque Pitangueira
  * @since September 2013
  */
@@ -81,12 +79,9 @@ public class MfreeParametricScni extends MfreeParametric {
   }
 
   /**
-   * This method searches in the problem domain for the nodes which have the
-   * same coordinates of the boundary element nodes. Then this method returns a
-   * list of the nodes found and a list of the respective natural coords. This
-   * is necessary because the boundary elements nodes don't belong to the domain
-   * nodes group.
-   * 
+   * This method searches in the problem domain for the nodes which have the same coordinates of the boundary element
+   * nodes. Then this method returns a list of the nodes found and a list of the respective natural coords. This is
+   * necessary because the boundary elements nodes don't belong to the domain nodes group.
    * @param e the boundary element bar
    * @return the boundary element nodes and these natural coordinates
    */
@@ -134,22 +129,16 @@ public class MfreeParametricScni extends MfreeParametric {
   }
 
   /**
-   * This method computes the matrixes B (Internal Variable Operators) related
-   * only to plane (stress or strain) analysis model type. The matrixes B
-   * correspond to the Cell's support domain. This Cell has a single node. The
-   * list of matrixes B are availed at the node. The order of matrixes B is the
-   * same order of the node support domain.
-   * 
-   * @param nodalIntegrationCell A cell which is the representative domain of a
-   *          node.
-   * @return The list of matrixes B of the node's support domain availed at this
-   *         node.
+   * This method computes the matrixes B (Internal Variable Operators) related only to plane (stress or strain) analysis
+   * model type. The matrixes B correspond to the Cell's support domain. This Cell has a single node. The list of
+   * matrixes B are availed at the node. The order of matrixes B is the same order of the node support domain.
+   * @param nodalIntegrationCell A cell which is the representative domain of a node.
+   * @return The list of matrixes B of the node's support domain availed at this node.
    */
   public IMatrix getInternalVariablesOperator(NodalIntegrationCell nodalIntegrationCell) {
     ArrayList<MfreeNode> sd = nodalIntegrationCell.getSupportDomain();
     int nNos = sd.size();
     int ip = nodalIntegrationCell.getIntegrationOrder()[0];
-    double area = nodalIntegrationCell.getArea();
 
     IMatrix b = new IMatrix(3, (2 * nNos));
 
@@ -168,8 +157,7 @@ public class MfreeParametricScni extends MfreeParametric {
 
     while (gns.hasNext()) {
       Degeneration boundaryIntegrationPoint = gns.next();
-      IVector phi = mfShape.getShapeFunctionOnly(boundaryIntegrationPoint.getRepresentation().getCartesianCoords(), sd,
-          null);
+      IVector phi = mfShape.getShapeFunctionOnly(boundaryIntegrationPoint.getRepresentation().getCartesianCoords(), sd, null);
       if (cont > ip) {
         cont = 1;
         ++i;
@@ -179,8 +167,7 @@ public class MfreeParametricScni extends MfreeParametric {
 
       double weight = boundaryIntegrationPoint.getRepresentation().getWeight();
       double jac = boundary.getLength() / 2;
-      double integrationFactor = nodalIntegrationCell.getAnalysisModel().getIntegrationFactor(null, null,
-          boundaryIntegrationPoint.getGeometricProperties());
+      double integrationFactor = nodalIntegrationCell.getAnalysisModel().getIntegrationFactor(null, null, boundaryIntegrationPoint.getGeometricProperties());
       double coeff = integrationFactor;
 
       IVector bx = phi.scale2(weight * coeff);
@@ -205,6 +192,7 @@ public class MfreeParametricScni extends MfreeParametric {
       b.setElement(2, 2 * nNode, by2.getElement(nNode));
     }
 
+    double area = nodalIntegrationCell.getArea();
     return (b.scale2(1.0 / area));
   }
 

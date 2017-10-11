@@ -106,7 +106,7 @@ public class MoveEdgeDialog extends JDialog implements ActionListener {
     this.controller = (Controller) ((IView) parent.getView()).getController();
     this.dataStructure = controller.getModel();
     this.da = (DrawingArea) ((IView) parent.getView()).getDrawingArea();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getOwner().getLocale());
     eList = controller.getSelectedEdgesList();
     vList = dataStructure.getVerticesList(eList);
@@ -223,13 +223,6 @@ public class MoveEdgeDialog extends JDialog implements ActionListener {
                   vList.add(eList.get(i).getCenter());
                 }
 
-                /*
-                 * if (!vList.contains(dataStructure.getVertex(((Arc)
-                 * curve).getAuxiliarPoint()))) {
-                 * vList.add(dataStructure.getVertex(((Arc)
-                 * curve).getAuxiliarPoint())); }
-                 */
-
               } else if (curve instanceof QuadraticCurve) {
 
                 if (!vList.contains(eList.get(i).getControl1())) {
@@ -291,9 +284,7 @@ public class MoveEdgeDialog extends JDialog implements ActionListener {
       }
     });
 
-    // panel.updateUI();
-
-  } // end of initComponents
+  }
 
   /**
    * The method disposes this dialog.
@@ -307,4 +298,4 @@ public class MoveEdgeDialog extends JDialog implements ActionListener {
     // TODO Auto-generated method stub
   }
 
-} // end
+}

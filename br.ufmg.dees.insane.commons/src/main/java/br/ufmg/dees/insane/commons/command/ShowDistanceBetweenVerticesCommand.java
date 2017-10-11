@@ -61,7 +61,7 @@ public class ShowDistanceBetweenVerticesCommand implements Command {
     this.intFrame = parent;
     this.controller = (Controller) ((IView) parent.getView()).getController();
     this.da = ((IView) intFrame.getView()).getDrawingArea();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
         intFrame.getLocale());
   }
 
@@ -87,13 +87,12 @@ public class ShowDistanceBetweenVerticesCommand implements Command {
         double distX = Math.sqrt((p1.getX() - p2.getX()) * (p1.getX() - p2.getX()));
         double distY = Math.sqrt((p1.getY() - p2.getY()) * (p1.getY() - p2.getY()));
         double distZ = Math.sqrt((p1.getZ() - p2.getZ()) * (p1.getZ() - p2.getZ()));
-        double dist = Math.sqrt(distX * distX + distY * distY + distZ * distZ);
+        final double dist = Math.sqrt(distX * distX + distY * distY + distZ * distZ);
 
-        String dist1, dist2, dist3, dist4;
-        dist1 = "";
-        dist2 = "";
-        dist3 = "";
-        dist4 = "";
+        String dist1 = "";
+        String dist2 = "";
+        String dist3 = "";
+        String dist4 = "";
         if (distX < 0.001) {
           if (distX == 0) {
             dist1 = "0.000";

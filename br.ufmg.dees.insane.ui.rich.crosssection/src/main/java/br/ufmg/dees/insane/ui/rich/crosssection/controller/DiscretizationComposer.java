@@ -52,7 +52,7 @@ import java.util.LinkedList;
 /**
  * This is the discretization composer.
  * 
- * @author deboracordeiro
+ * @author Debora Cordeiro
  * @since 2008
  */
 public class DiscretizationComposer implements Composable {
@@ -258,6 +258,7 @@ public class DiscretizationComposer implements Composable {
   }
 
   /**
+   * Returns the faceList.
    * @return the faceList
    */
   public ArrayList<FaceDraw> getFaceList() {
@@ -265,6 +266,7 @@ public class DiscretizationComposer implements Composable {
   }
 
   /**
+   * Sets the faceList.
    * @param faceList the faceList to set
    */
   public void setFaceList(ArrayList<FaceDraw> faceList) {
@@ -272,6 +274,7 @@ public class DiscretizationComposer implements Composable {
   }
 
   /**
+   * Returns the discreteCrossSection.
    * @return the discreteCrossSection
    */
   public DiscreteCrossSectionModel getDiscreteCrossSection() {
@@ -279,6 +282,7 @@ public class DiscretizationComposer implements Composable {
   }
 
   /**
+   * Sets the discreteCrossSection.
    * @param discreteCrossSection the discreteCrossSection to set
    */
   public void setDiscreteCrossSection(DiscreteCrossSectionModel discreteCrossSection) {

@@ -64,9 +64,12 @@ public class LoadCaseIncDialog extends JDialog implements ActionListener {
   private static final long serialVersionUID = 1L;
   public static final int OK_OPTION = 0;
   public static final int CANCEL_OPTION = 1;
-  private JButton btnAdd, btnRemove, btnOk, btnCancel;
+  private JButton btnAdd;
+  private JButton btnRemove;
+  private JButton btnOk;
+  private JButton btnCancel;
   private Container container;
-  private /* General */InternalInterfaceAttributes intFrame;
+  private InternalInterfaceAttributes intFrame;
   private InsaneInterface frame;
   private String gAnModelChoosed;
   private ResourceBundle bundle;
@@ -85,9 +88,9 @@ public class LoadCaseIncDialog extends JDialog implements ActionListener {
     this.intFrame = parent;
     this.frame = (InsaneInterface) intFrame.getOwner();
     this.combinable = intFrame.getCombinable();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
+    this.bundle = ResourceBundle.getBundle("UiRichPrep",
         intFrame.getOwner().getLocale());
-    this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
+    this.bundle2 = ResourceBundle.getBundle("UiRichMeshJogl",
         intFrame.getOwner().getLocale());
     this.w = 540;
     this.init();
@@ -112,16 +115,17 @@ public class LoadCaseIncDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * Returns panelAddRemove.
    * @return panelAddRemove
    */
   private JPanel getPanelAddRemove() {
-    Dimension dimButtons = new Dimension(100, 25);
 
     JPanel panelAddRemove = new JPanel();
     this.setDimensionComponent(panelAddRemove, new Dimension(w, 35));
     panelAddRemove.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 5));
 
     btnAdd = new JButton(bundle2.getString("dlgLCAddLoading"));
+    Dimension dimButtons = new Dimension(100, 25);
     this.setDimensionComponent(btnAdd, dimButtons);
     btnAdd.setFont(new Font("Arial", Font.PLAIN, 11));
     btnAdd.addActionListener(new ActionListener() {
@@ -201,16 +205,17 @@ public class LoadCaseIncDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * Returns panelButtons.
    * @return panelButtons
    */
   private JPanel getPanelButtons() {
-    Dimension dimButtons = new Dimension(100, 25);
 
     JPanel panelButtons = new JPanel();
     this.setDimensionComponent(panelButtons, new Dimension(w, 35));
     panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 5));
 
     btnOk = new JButton(bundle.getString("btnOk"));
+    Dimension dimButtons = new Dimension(100, 25);
     this.setDimensionComponent(btnOk, dimButtons);
     btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
     btnOk.addActionListener(new ActionListener() {
@@ -221,10 +226,7 @@ public class LoadCaseIncDialog extends JDialog implements ActionListener {
           loadCases.get(i).getScalarFunction()
               .setAmplitude(Double.parseDouble("" + ((FourPanelsTableLlrr) tableLoadCases).getComponentValueCol1(i)));
           loadCases.get(i).getScalarFunction()
-              .setLabel("Function-" + loadCases.get(i).getScalarFunction().getAmplitude()); // REVISÃO:
-                                                                                            // "Function-"
-                                                                                            // +
-                                                                                            // loadCases.get(i).getScalarFunction().getAmplitude()
+              .setLabel("Function-" + loadCases.get(i).getScalarFunction().getAmplitude());
           loadCases.get(i).setIsIncremental((Boolean) ((FourPanelsTableLlrr) tableLoadCases).getComponentValueCol2(i));
         }
         dispose();
