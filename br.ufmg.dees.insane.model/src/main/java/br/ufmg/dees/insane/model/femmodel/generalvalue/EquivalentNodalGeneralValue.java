@@ -2149,7 +2149,11 @@ public abstract class EquivalentNodalGeneralValue {
 		IVector integrationPointsWeights = weight;
 
 		ArrayList<Integer> boundaryInfo = ((ArrayList<Integer>) ((GFemElement) this.element).getElementValues("BOUNDARY_INFORMATION"));
-		double kappa = 1E15;
+		
+		//Novo Karla
+		//double kappa = 1;
+		
+		//Fim Novo Karla
 
 	/*	IPoint3d p0 = this.element.getIncidence().get(0).getPoint();
 		IPoint3d p1 = this.element.getIncidence().get(1).getPoint();
@@ -2248,7 +2252,7 @@ public abstract class EquivalentNodalGeneralValue {
 				IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
 				// Function displacement on prescribed naturalCoordinate
 				IVector displacementOnPoint = shapeFunc.mul(nodalDisplacementOnDoubleVec);
-				displacementOnPoint.scale(kappa);
+				//displacementOnPoint.scale(kappa);
 
 				// C-calculing traction
 				// IVector directionVector = new IVector(2);
@@ -2357,7 +2361,7 @@ public abstract class EquivalentNodalGeneralValue {
 				IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
 				// Function displacement on prescribed naturalCoordinate
 				IVector displacementOnPoint = shapeFunc.mul(nodalDisplacementOnDoubleVec);
-				displacementOnPoint.scale(kappa);
+				//displacementOnPoint.scale(kappa);
 
 				// C-calculing traction
 				// IVector directionVector = new IVector(2);
@@ -2461,7 +2465,7 @@ public abstract class EquivalentNodalGeneralValue {
 				IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
 				// Function displacement on prescribed naturalCoordinate
 				IVector displacementOnPoint = shapeFunc.mul(nodalDisplacementOnDoubleVec);
-				displacementOnPoint.scale(kappa);
+				//displacementOnPoint.scale(kappa);
 
 				// C-calculing traction
 				// IVector directionVector = new IVector(2);
@@ -2565,7 +2569,7 @@ public abstract class EquivalentNodalGeneralValue {
 				IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
 				// Function displacement on prescribed naturalCoordinate
 				IVector displacementOnPoint = shapeFunc.mul(nodalDisplacementOnDoubleVec);
-				displacementOnPoint.scale(kappa);
+				//displacementOnPoint.scale(kappa);
 
 				// C-calculing traction
 				// IVector directionVector = new IVector(2);
@@ -2677,7 +2681,7 @@ if (boundaryInfo.size() == 6) {
 				IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
 				// Function displacement on prescribed naturalCoordinate
 				IVector displacementOnPoint = shapeFunc.mul(nodalDisplacementOnDoubleVec);
-				displacementOnPoint.scale(kappa);
+				//displacementOnPoint.scale(kappa);
 
 				// C-calculing traction
 				// IVector directionVector = new IVector(2);
@@ -2795,7 +2799,7 @@ if (boundaryInfo.size() == 6) {
 				IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
 				// Function displacement on prescribed naturalCoordinate
 				IVector displacementOnPoint = shapeFunc.mul(nodalDisplacementOnDoubleVec);
-				displacementOnPoint.scale(kappa);
+				//displacementOnPoint.scale(kappa);
 
 				// C-calculing traction
 				// IVector directionVector = new IVector(2);
@@ -2910,7 +2914,7 @@ if (boundaryInfo.size() == 6) {
 				IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
 				// Function displacement on prescribed naturalCoordinate
 				IVector displacementOnPoint = shapeFunc.mul(nodalDisplacementOnDoubleVec);
-				displacementOnPoint.scale(kappa);
+				//displacementOnPoint.scale(kappa);
 
 				// C-calculing traction
 				// IVector directionVector = new IVector(2);
@@ -3024,7 +3028,7 @@ if (boundaryInfo.size() == 6) {
 				IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
 				// Function displacement on prescribed naturalCoordinate
 				IVector displacementOnPoint = shapeFunc.mul(nodalDisplacementOnDoubleVec);
-				displacementOnPoint.scale(kappa);
+				//displacementOnPoint.scale(kappa);
 
 				// C-calculing traction
 				// IVector directionVector = new IVector(2);
@@ -3136,7 +3140,7 @@ if (boundaryInfo.size() == 6) {
 				IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
 				// Function displacement on prescribed naturalCoordinate
 				IVector displacementOnPoint = shapeFunc.mul(nodalDisplacementOnDoubleVec);
-				displacementOnPoint.scale(kappa);
+				//displacementOnPoint.scale(kappa);
 
 				// C-calculing traction
 				// IVector directionVector = new IVector(2);
@@ -3254,7 +3258,7 @@ if (boundaryInfo.size() == 6) {
 				IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
 				// Function displacement on prescribed naturalCoordinate
 				IVector displacementOnPoint = shapeFunc.mul(nodalDisplacementOnDoubleVec);
-				displacementOnPoint.scale(kappa);
+				//displacementOnPoint.scale(kappa);
 
 				// C-calculing traction
 				// IVector directionVector = new IVector(2);
