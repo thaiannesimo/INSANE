@@ -26,8 +26,6 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
-import org.hamcrest.core.IsSame;
-
 import br.ufmg.dees.insane.analysismodel.Line2D;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
