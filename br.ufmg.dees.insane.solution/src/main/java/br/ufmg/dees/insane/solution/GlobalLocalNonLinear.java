@@ -115,16 +115,18 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
   private LoadCombination loadCombinationLocal;
   
   public static final String STEP_LOCAL = "STEP_LOCAL";
-//  public static final String NUM_MAX_STEPS_LOCAL = "NUM_MAX_STEPS_LOCAL";
+  public static final String NUM_MAX_STEPS_LOCAL = "NUM_MAX_STEPS_LOCAL";
   public static final String NUM_MAX_ITERATIONS_LOCAL = "NUM_MAX_ITERATIONS_LOCAL";
   public static final String TOLERANCE_LOCAL = "TOLERANCE_LOCAL";
   public static final String CONVERGENCE_TYPE_LOCAL = "CONVERGENCE_TYPE_LOCAL";
   public static final String ITERATIVE_STRATEGY_LOCAL = "ITERATIVE_STRATEGY_LOCAL";
+  private int currentStepLocal = 1;
 
   private final LinearEquationSystems sel = new LinearEquationSystems();
 //  private Assembler step.getAssembler();
   // private Assembler localAssembler;
   private Assembler localAssembler;
+  //  private Assembler localAssembler2;
   private ArrayList<Assembler> localAssemblerList;
   // private String localPath;
   private String globalPath;
@@ -139,42 +141,41 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
   private ArrayList<String> localEnricherList;
   private String enrichmentType;
   private int GlobalSolverType;
-  private int LocalSolverType;
+  // private int LocalSolverType;
   private IPoint3d crackTipPoint;
-
-//  /** {@inheritDoc} */
-//  public Assembler getAssembler() {
-//    return this.step.getAssembler();
-//  }
   
   @Override
   public Assembler getAssembler() {
     return this.step.getAssembler();
   }
 
-  /** {@inheritDoc} */
-  public Assembler getLocalAssembler() {
-    return this.localAssembler;
-  }
-
-//  /** {@inheritDoc} */
-//  public void setAssembler(Assembler asb) {
-//    asb.init();
-//    this.step.getAssembler() = asb;
-//  }
   
   @Override
   public void setAssembler(Assembler asb) {
     this.step.setAssembler(asb);
   }
 
-  /** {@inheritDoc} */
+  
+   /** {@inheritDoc} */
+   public Assembler getLocalAssembler() {
+     return this.stepLocal.getAssembler();
+     }
+
+   /** {@inheritDoc} */
   public void setLocalAssembler(Assembler asb) {
-    this.localAssembler = asb;
-    if (this.getCurrentStep() == 1) {
-      asb.init();
-    }
-  }
+     this.stepLocal.setAssembler(asb);
+        if (this.getCurrentStep() == 1) {
+         asb.init();
+         }
+   }
+  
+  // /** {@inheritDoc} */ OU ESSE. Strain Energy, 2nd step = 0.4923672927817414, mas nao passou pra terceira etapa
+  // public void setLocalAssembler(Assembler asb) {
+  //   this.stepLocal.setAssembler(asb);
+  //   if (this.getCurrentStep() == 1) { tira
+  //    asb.init();tira
+     // } tira
+  //  }
   
   /**
    * Initializes the solution from a map.
@@ -187,15 +188,14 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
     this.setNumMaxIterations((Integer) map.get(GlobalLocalNonLinear.NUM_MAX_ITERATIONS));
     this.setTolerance((Double) map.get(GlobalLocalNonLinear.TOLERANCE));
     this.step.setConvType((Byte) map.get(GlobalLocalNonLinear.CONVERGENCE_TYPE));
-    this.setIterativeStrategy(
-        (IterativeStrategy[]) map.get(GlobalLocalNonLinear.ITERATIVE_STRATEGY));
+    this.setIterativeStrategy((IterativeStrategy[]) map.get(GlobalLocalNonLinear.ITERATIVE_STRATEGY));
     
-//    this.stepLocal = (Step) map.get(GlobalLocalNonLinear.STEP_LOCAL);
-//    this.setNumMaxStepsLocal((Integer) map.get(GlobalLocalNonLinear.NUM_MAX_STEPS_LOCAL));
-//    this.setNumMaxIterationsLocal((Integer) map.get(GlobalLocalNonLinear.NUM_MAX_ITERATIONS_LOCAL));
-//    this.setToleranceLocal((Double) map.get(GlobalLocalNonLinear.TOLERANCE_LOCAL));
-//    this.stepLocal.setConvType((Byte) map.get(GlobalLocalNonLinear.CONVERGENCE_TYPE_LOCAL));
-//    this.setIterativeStrategyLocal((IterativeStrategy[]) map.get(GlobalLocalNonLinear.ITERATIVE_STRATEGY_LOCAL));
+    this.stepLocal = (Step) map.get(GlobalLocalNonLinear.STEP_LOCAL);
+    this.setNumMaxStepsLocal((Integer) map.get(GlobalLocalNonLinear.NUM_MAX_STEPS_LOCAL));
+    this.setNumMaxIterationsLocal((Integer) map.get(GlobalLocalNonLinear.NUM_MAX_ITERATIONS_LOCAL));
+    this.setToleranceLocal((Double) map.get(GlobalLocalNonLinear.TOLERANCE_LOCAL));
+    this.stepLocal.setConvType((Byte) map.get(GlobalLocalNonLinear.CONVERGENCE_TYPE_LOCAL));
+    this.setIterativeStrategyLocal((IterativeStrategy[]) map.get(GlobalLocalNonLinear.ITERATIVE_STRATEGY_LOCAL));
   }
 
   /**
@@ -207,21 +207,21 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
     keys[1] = GlobalLocalNonLinear.NUM_MAX_ITERATIONS;
     keys[2] = GlobalLocalNonLinear.TOLERANCE;
     keys[3] = GlobalLocalNonLinear.CONVERGENCE_TYPE;
-//    keys[4] = GlobalLocalNonLinear.NUM_MAX_STEPS_LOCAL;
-//    keys[5] = GlobalLocalNonLinear.NUM_MAX_ITERATIONS_LOCAL;
-//    keys[6] = GlobalLocalNonLinear.TOLERANCE_LOCAL;
-//    keys[7] = GlobalLocalNonLinear.CONVERGENCE_TYPE_LOCAL;
+    keys[4] = GlobalLocalNonLinear.NUM_MAX_STEPS_LOCAL;
+    keys[5] = GlobalLocalNonLinear.NUM_MAX_ITERATIONS_LOCAL;
+    keys[6] = GlobalLocalNonLinear.TOLERANCE_LOCAL;
+    keys[7] = GlobalLocalNonLinear.CONVERGENCE_TYPE_LOCAL;
 
     return keys;
   }
 
- // /** {@inheritDoc} */
+  /** {@inheritDoc} */
 
-  //public void update(Observable o, Object arg) {
-  //  this.hasChanged();
-  //  this.setChanged();
-  //  this.notifyObservers(this);
-  //}
+  public void update(Observable o, Object arg) {
+    this.hasChanged();
+    this.setChanged();
+    this.notifyObservers(this);
+  }
 
   /** {@inheritDoc} */
   @Override
@@ -233,7 +233,6 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
     System.out.println("---------------------------------");
 
     // Persisting initial conditions
-  //  step.setAssembler(step.getAssembler());
     step.getAssembler().setXp();
     this.setCurrentStep(0);
     step.setLabel(this.getCurrentStep());
@@ -246,7 +245,7 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
     this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
     this.step.setConstantLoad(this.getAssembler().setConstantLoad());
     
-    do {
+    //   do {
       // solving global problem
       if (this.getCurrentStep() == 1) {
         if (step.getAssembler().getSizeOfXu() != 0) {
@@ -354,7 +353,7 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
       //***********************************************************************
       //******************** Solving Local, then Enriching Global *************
       //***********************************************************************
-      if (this.getCurrentStep() > 1) {
+      if (this.getCurrentStepLocal() > 1) {
        this.eraseGFemGlobalDofs();
       }
 
@@ -365,26 +364,26 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
         this.setLocalAssembler(localAssemblerList.get(j));
         
         // LOCAL PROBLEM
-        if (localAssembler.getSizeOfXu() != 0) {
+        if (this.stepLocal.getAssembler().getSizeOfXu() != 0) {
           // System.out.println("Solving for Load Combination " +
           // loadCombination.getLabel());
     
           // begin - init local elements in GFemElement
-          for (int i = 0; i < localAssembler.getModel().getNumberOfElements(); i++) {
+          for (int i = 0; i < this.stepLocal.getAssembler().getModel().getNumberOfElements(); i++) {
             ArrayList<Element> localElements = new ArrayList<Element>();
-            localElements.add(localAssembler.getModel().getElementsList().get(i));
-            ((GFemElement) localAssembler.getModel().getElementsList().get(i)).setElementValues("LOCAL_ELEMENTS",
+            localElements.add(this.stepLocal.getAssembler().getModel().getElementsList().get(i));
+            ((GFemElement) this.stepLocal.getAssembler().getModel().getElementsList().get(i)).setElementValues("LOCAL_ELEMENTS",
                 localElements);
           }
           // end - creating ArrayList with labels
     
-          localAssembler.addLoading(this.loadCombinationList.get(j));
-          if ((localAssembler instanceof GFemAssembler) && (this.restraintCombinationList.get(j) != null)) {
-            ((GFemAssembler) localAssembler).addRestraints(restraintCombinationList.get(j));
+          this.stepLocal.getAssembler().addLoading(this.loadCombinationList.get(j));
+          if ((this.stepLocal.getAssembler() instanceof GFemAssembler) && (this.restraintCombinationList.get(j) != null)) {
+            ((GFemAssembler) this.stepLocal.getAssembler()).addRestraints(restraintCombinationList.get(j));
           }
     
           // setting information from global elements to local elements
-          ArrayList<Element> localElements = localAssembler.getModel().getElementsList();
+          ArrayList<Element> localElements = this.stepLocal.getAssembler().getModel().getElementsList();
           for (int i = 0; i < localElements.size(); i++) {
             String s = ((String) localElements.get(i).getElementValues("GLOBAL_ELEMENT_LABEL"));
             // String s = ((String)
@@ -398,92 +397,88 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
           // }
           
           //
-          if (this.getCurrentStep() > 1) {
-            for (int i = 0; i < localAssembler.getModel().getElementsList().size(); i++) {
+          if (this.getCurrentStepLocal() > 1) {
+            for (int i = 0; i < this.stepLocal.getAssembler().getModel().getElementsList().size(); i++) {
               GFemElement fatherElem = (GFemElement)
-              localAssembler.getModel().getElementsList().get(i).getElementValues("GLOBAL_ELEMENT");
+              this.stepLocal.getAssembler().getModel().getElementsList().get(i).getElementValues("GLOBAL_ELEMENT");
               fatherElem.setElementValues(fatherElem.STEP_GL, 2);
             }
           }
           //
     
-          sel.setBVector(new IVector(localAssembler.getSizeOfXu()));
-    
-          IVector v = localAssembler.getNp();
-          sel.addToBVector(v);
-          sel.addToBVector(localAssembler.getEp());
-          
-    
-          
-          sel.addToBVector(this.getLocalCupXp());
-          IMatrix cuu = localAssembler.getCuu();
-          sel.setAMatrix(cuu);
-    
-          // Choice of the solver:
-          if (this.LocalSolverType == 1) { // Cholesky method
-            sel.choleskySolver(cuu, sel.getBVector());
-    
-          } else if (this.LocalSolverType == 2) { // Crout method
-            sel.croutSolver(cuu, sel.getBVector());
-    
-          } else if (this.LocalSolverType == 3) { // Pre-Conditioned Conjugate
-                                                  // Gradients method
-            sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
-    
-          } else if (this.LocalSolverType == 4) { // Babuska Method
-            sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
-    
-          } else if (this.LocalSolverType == 200) { // SuiteSparse
-            double[] w = new double[sel.getBVector().getSize()];
-            w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
-            sel.setXVector(new IVector(w));
-    
-          } else if (this.LocalSolverType == 201) { // SuiteSparse
-            double[] w = new double[sel.getBVector().getSize()];
-            w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
-            sel.setXVector(new IVector(w));
-          } else {
-            sel.croutSolver();
+         
+          // stepLocal.getAssembler().numberEquations(); // VER nao alterou nada
+            
+          if (this.getCurrentStepLocal() == 1) { // VER era 1 e coloquei 0, rodou
+            stepLocal.setProportionalLoad(this.getLocalAssembler().setProportionalLoad());
+            stepLocal.setConstantLoad(this.getLocalAssembler().setConstantLoad());
           }
-    
-          localAssembler.setXu(sel.getXVector());
-    
-          sel.setAMatrix(localAssembler.getCpu());
-          sel.setXVector(localAssembler.getXu());
-          sel.solverB();
-          sel.subFromBVector(localAssembler.getEu());
-          sel.addToBVector(this.getLocalCppXp());
-          // Subtracting possibles dual variables previously set.
-          sel.subFromBVector(localAssembler.getNu());
-    
-          localAssembler.setNu(sel.getBVector());
-          localAssembler.setXp();
-          localAssembler.update();
-    
-          IVector desl = localAssembler.getXu();
-          // Internal forces
-          IVector forc = localAssembler.getFp();
-          double strainEnergy = (desl.dot(forc)) / 2;
-          System.out.println("Strain Energy, 2nd step = " + strainEnergy + '\n');
-    
-        } else {
-          Iterator<LoadCombination> it = this.localAssembler.getModel().getLoadCombinationsList().iterator();
-          while (it.hasNext()) {
-            localAssembler.initLoading();
-            System.out.println("Solving for Load Combination " + loadCombination.getLabel());
-            sel.setBVector(new IVector(localAssembler.getSizeOfXp()));
-            sel.setAMatrix(localAssembler.getCpu());
-            sel.setXVector(localAssembler.getXu());
-            sel.solverB();
-            sel.subFromBVector(localAssembler.getEu());
-            sel.addToBVector(this.getCppXp());
-            // Subtracting possibles dual variables previously set.
-            sel.subFromBVector(localAssembler.getNu());
-            localAssembler.setNu(sel.getBVector());
-    
-            localAssembler.setXp();
-            localAssembler.update();
-          }
+
+
+            do{
+              if (stepLocal.getAssembler().getSizeOfXu() != 0) {
+                System.out.println("\n\nSolving Local with StaticEquilibriumPath Procedure, 2nd step");
+                
+                          if (((GFemModel) stepLocal.getAssembler().getModel()).isWithCrackPropagation()) {
+                          stepLocal.setProportionalLoad(this.getAssembler().setProportionalLoad());
+                          stepLocal.setConstantLoad(this.getAssembler().setConstantLoad());
+                     }
+             
+                               
+                int cont = 0;
+                stepLocal.addObserver(this);
+                stepLocal.setIterativeStrategy(iterativeStrategyLocal[cont]); 
+                iterativeStrategyLocal[cont].setStep(stepLocal);
+                
+                stepLocal.setLabel(this.getCurrentStepLocal());
+                stepLocal.execute();
+                stepLocal.getAssembler().setIterationEnd();
+                  if (!(stepLocal.getConvergence())) {
+                     break;
+                   } else {
+                        LoadCombination lcomb = stepLocal.getAssembler().getModel().getLoadCombinationsList().get(0);
+                        stepLocal.getAssembler().addLoading(lcomb);
+                        stepLocal.getAssembler().update();
+                        this.setCurrentStepLocal(this.getCurrentStepLocal() + 1);
+                    }
+
+                IVector desloc = stepLocal.getAssembler().getXu();
+                IVector force = stepLocal.getAssembler().getFp();
+                double strainEnergyLocal = (desloc.dot(force)) / 2;
+                System.out.println("\nStrain Energy, 2nd step = " + strainEnergyLocal + "\n");  
+                
+              } else {
+                Iterator<LoadCombination> it = this.stepLocal.getAssembler().getModel().getLoadCombinationsList().iterator();
+                while (it.hasNext()) {
+                  stepLocal.getAssembler().initLoading();
+                  System.out.println("Solving for Load Combination " + loadCombination.getLabel());
+          
+                  stepLocal.getAssembler().update();
+                }
+              }
+                
+            } while (this.getCurrentStepLocal() <= this.getNumMaxStepsLocal()); // ou this.getNumMaxSteps()
+           
+          } else { // verificar se aqui stepLocal  ou localAssembler  
+            Iterator<LoadCombination> it = this.stepLocal.getAssembler().getModel().getLoadCombinationsList().iterator();
+            while (it.hasNext()) {
+              this.stepLocal.getAssembler().initLoading();
+              System.out.println("Solving for Load Combination " + loadCombination.getLabel());
+              sel.setBVector(new IVector(this.stepLocal.getAssembler().getSizeOfXp()));
+              sel.setAMatrix(this.stepLocal.getAssembler().getCpu());
+              sel.setXVector(this.stepLocal.getAssembler().getXu());
+              sel.solverB();
+              sel.subFromBVector(this.stepLocal.getAssembler().getEu());
+              sel.addToBVector(this.getCppXp());
+              // Subtracting possibles dual variables previously set.
+              sel.subFromBVector(this.stepLocal.getAssembler().getNu());
+              this.stepLocal.getAssembler().setNu(sel.getBVector());
+      
+              this.stepLocal.getAssembler().setXp();
+              this.stepLocal.getAssembler().update();
+            }
+          
+
         }
       }
   
@@ -502,7 +497,7 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
         this.step.setConstantLoad(this.getAssembler().setConstantLoad());
       }
       
-      
+      do{
       // BACK to global solution
       if (step.getAssembler().getSizeOfXu() != 0) {
         System.out.println("\n\nSolving Global-Local, 3rd step");
@@ -579,9 +574,9 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
    *           when runned by web Service - substitution of system.exit)
    */
   private IVector getLocalCupXp() throws Exception {
-    IMatrix cup = localAssembler.getCup();
+    IMatrix cup = this.stepLocal.getAssembler().getCup();
     IVector fed = new IVector(cup.getNumRow());
-    fed.mul(cup, localAssembler.getXp());
+    fed.mul(cup, this.stepLocal.getAssembler().getXp());
     fed.negate();
     return (fed);
   }
@@ -616,9 +611,9 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
    *           when runned by web Service - substitution of system.exit)
    */
   private IVector getLocalCppXp() throws Exception {
-    IMatrix cpp = localAssembler.getCpp();
+    IMatrix cpp = this.stepLocal.getAssembler().getCpp();
     IVector fed = new IVector(cpp.getNumRow());
-    fed.mul(cpp, localAssembler.getXp());
+    fed.mul(cpp, this.stepLocal.getAssembler().getXp());
     return (fed);
   }
 
@@ -684,20 +679,20 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
     this.GlobalSolverType = GlobalSolverType;
   }
 
-  /**
-   * @return LocalSolvertupe
-   */
-  public int getLocalSolverType() {
-    return LocalSolverType;
-  }
+  // /**
+  //  * @return LocalSolvertupe
+  //  */
+  //  public int getLocalSolverType() {
+  //  return LocalSolverType;
+  //}
 
-  /**
-   * @param LocalSolverType
-   *          LocalSolverType
-   */
-  public void setLocalSolverType(int LocalSolverType) {
-    this.LocalSolverType = LocalSolverType;
-  }
+  //  /**
+  //  * @param LocalSolverType
+  //   *          LocalSolverType
+  //  */
+  // public void setLocalSolverType(int LocalSolverType) {
+  //   this.LocalSolverType = LocalSolverType;
+  // }
 
   public String getEnrichmentType() {
     return enrichmentType;
@@ -938,6 +933,22 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
   public void setNumMaxStepsLocal(int numMS) {
     numMaxStepsLocal = numMS;
   }
+  
+  /**
+   * Returns the current step.
+   * 
+   * @return The current step.
+   */
+  public int getCurrentStepLocal() {
+    return currentStepLocal;
+  }
+  
+  /**
+   * @param cStep the currentStep to set
+   */
+  public void setCurrentStepLocal(int cStep) {
+    this.currentStepLocal = cStep;
+  }
 
 
   public ArrayList<ArrayList<String>> getFatherInfo(Assembler localAssembler, ArrayList<ArrayList<String>> fatherInfo) {
@@ -951,14 +962,14 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
     // ArrayList<ArrayList<String>> fatherInfo = new
     // ArrayList<ArrayList<String>>();
 
-    for (int i = 0; i < localAssembler.getModel().getNumberOfElements(); i++) {
+    for (int i = 0; i < this.stepLocal.getAssembler().getModel().getNumberOfElements(); i++) {
 
       // setting the local model name in a certain local element
-      String localName = localAssembler.getModel().getLabel();
-      ((GFemElement) localAssembler.getModel().getElementsList().get(i)).setElementValues("LOCAL_NAME", localName);
+      String localName = this.stepLocal.getAssembler().getModel().getLabel();
+      ((GFemElement) this.stepLocal.getAssembler().getModel().getElementsList().get(i)).setElementValues("LOCAL_NAME", localName);
 
       // getting the global element for a certain local element
-      String fatherElementLabel = ((GFemElement) ((GFemElement) localAssembler.getModel().getElementsList().get(i))
+      String fatherElementLabel = ((GFemElement) ((GFemElement) this.stepLocal.getAssembler().getModel().getElementsList().get(i))
           .getElementValues("GLOBAL_ELEMENT")).getLabel();
 
       boolean createLine = true;
@@ -978,7 +989,7 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
 
             // se n�o for um dos elementos locked
             if (locked == false) {
-              fatherInfo.get(j).add(localAssembler.getModel().getElementsList().get(i).getLabel());
+              fatherInfo.get(j).add(this.stepLocal.getAssembler().getModel().getElementsList().get(i).getLabel());
             }
 
             createLine = false;
@@ -989,14 +1000,14 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
         if (createLine) {
           ArrayList<String> newLine = new ArrayList<String>();
           newLine.add(fatherElementLabel);
-          newLine.add(localAssembler.getModel().getElementsList().get(i).getLabel());
+          newLine.add(this.stepLocal.getAssembler().getModel().getElementsList().get(i).getLabel());
           fatherInfo.add(newLine);
         }
       }
       if (fatherInfo.size() == 0) {
         ArrayList<String> newLine = new ArrayList<String>();
         newLine.add(fatherElementLabel);
-        newLine.add(localAssembler.getModel().getElementsList().get(i).getLabel());
+        newLine.add(this.stepLocal.getAssembler().getModel().getElementsList().get(i).getLabel());
         fatherInfo.add(newLine);
       }
     }
@@ -1027,16 +1038,16 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
         elementsLockedDiv.add(fatherInfo.get(j).size() - 1);
       }
 
-      for (int j = 0; j < localAssembler.getModel().getNumberOfElements(); j++) {
+      for (int j = 0; j < this.stepLocal.getAssembler().getModel().getNumberOfElements(); j++) {
 
         // setting the local model name from the current element
-        String localName = localAssembler.getModel().getLabel();
-        ((GFemElement) localAssembler.getModel().getElementsList().get(j)).setElementValues("LOCAL_NAME", localName);
+        String localName = this.stepLocal.getAssembler().getModel().getLabel();
+        ((GFemElement) this.stepLocal.getAssembler().getModel().getElementsList().get(j)).setElementValues("LOCAL_NAME", localName);
 
         // getting the global element from the current element
-        Element fatherElement = ((GFemElement) ((GFemElement) localAssembler.getModel().getElementsList().get(j))
+        Element fatherElement = ((GFemElement) ((GFemElement) this.stepLocal.getAssembler().getModel().getElementsList().get(j))
             .getElementValues("GLOBAL_ELEMENT"));
-        String fatherElementLabel = ((GFemElement) ((GFemElement) localAssembler.getModel().getElementsList().get(j))
+        String fatherElementLabel = ((GFemElement) ((GFemElement) this.stepLocal.getAssembler().getModel().getElementsList().get(j))
             .getElementValues("GLOBAL_ELEMENT")).getLabel();
 
         boolean createLine = true;
@@ -1055,7 +1066,7 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
                   while (contElm < numDiv) {
                     Element mainElementTwin = fatherInfoElm.get(k).get(contElm + 1);
                     ((ArrayList<Element>) mainElementTwin.getElementValues("LOCAL_TWINS"))
-                        .add(localAssembler.getModel().getElementsList().get(j));
+                        .add(this.stepLocal.getAssembler().getModel().getElementsList().get(j));
                     contElm++;
                   }
                   if (contElm == numDiv) {
@@ -1066,18 +1077,18 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
 
               // se n�o for um dos elementos locked
               if (locked == false) {
-                fatherInfo.get(k).add(localAssembler.getModel().getElementsList().get(j).getLabel());
-                fatherInfoElm.get(k).add(localAssembler.getModel().getElementsList().get(j));
+                fatherInfo.get(k).add(this.stepLocal.getAssembler().getModel().getElementsList().get(j).getLabel());
+                fatherInfoElm.get(k).add(this.stepLocal.getAssembler().getModel().getElementsList().get(j));
 
                 // Element mainElementTwin = fatherInfoElm.get(k).get(contElm);
-                Element mainElementTwin = localAssembler.getModel().getElementsList().get(j);
+                Element mainElementTwin = this.stepLocal.getAssembler().getModel().getElementsList().get(j);
                 if (((ArrayList<Element>) mainElementTwin.getElementValues("LOCAL_TWINS")) != null) {
                   ((ArrayList<Element>) mainElementTwin.getElementValues("LOCAL_TWINS"))
-                      .add(localAssembler.getModel().getElementsList().get(j));
+                      .add(this.stepLocal.getAssembler().getModel().getElementsList().get(j));
                 } else {
                   ArrayList<Element> createMainTwin = new ArrayList<Element>();
-                  createMainTwin.add(localAssembler.getModel().getElementsList().get(j));
-                  localAssembler.getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
+                  createMainTwin.add(this.stepLocal.getAssembler().getModel().getElementsList().get(j));
+                  this.stepLocal.getAssembler().getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
                 }
 
               }
@@ -1094,12 +1105,12 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
             newLine.add(fatherElementLabel);
             newLineElm.add(fatherElement);
 
-            newLine.add(localAssembler.getModel().getElementsList().get(j).getLabel());
-            newLineElm.add(localAssembler.getModel().getElementsList().get(j));
+            newLine.add(this.stepLocal.getAssembler().getModel().getElementsList().get(j).getLabel());
+            newLineElm.add(this.stepLocal.getAssembler().getModel().getElementsList().get(j));
 
             ArrayList<Element> createMainTwin = new ArrayList<Element>();
-            createMainTwin.add(localAssembler.getModel().getElementsList().get(j));
-            localAssembler.getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
+            createMainTwin.add(this.stepLocal.getAssembler().getModel().getElementsList().get(j));
+            this.stepLocal.getAssembler().getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
 
             fatherInfo.add(newLine);
             fatherInfoElm.add(newLineElm);
@@ -1112,12 +1123,12 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
           newLine.add(fatherElementLabel);
           newLineElm.add(fatherElement);
 
-          newLine.add(localAssembler.getModel().getElementsList().get(j).getLabel());
-          newLineElm.add(localAssembler.getModel().getElementsList().get(j));
+          newLine.add(this.stepLocal.getAssembler().getModel().getElementsList().get(j).getLabel());
+          newLineElm.add(this.stepLocal.getAssembler().getModel().getElementsList().get(j));
 
           ArrayList<Element> createMainTwin = new ArrayList<Element>();
-          createMainTwin.add(localAssembler.getModel().getElementsList().get(j));
-          localAssembler.getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
+          createMainTwin.add(this.stepLocal.getAssembler().getModel().getElementsList().get(j));
+          this.stepLocal.getAssembler().getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
 
           fatherInfo.add(newLine);
           fatherInfoElm.add(newLineElm);
@@ -1142,7 +1153,7 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
     } else if (this.enrichmentType.equals("SGFEMgl")) {
       enrichGL = new StableGlobalLocalEnrichment();
       enrichGL.setLabel("StableGlobalLocalEnrichment");
-      ((StableGlobalLocalEnrichment) enrichGL).setModel((GFemModel) this.localAssembler.getModel());
+      ((StableGlobalLocalEnrichment) enrichGL).setModel((GFemModel) this.stepLocal.getAssembler().getModel());
     } else if (this.enrichmentType.equals("GFEMgl")) {
       enrichGL = new GlobalLocalEnrichment();
       enrichGL.setLabel("GlobalLocalEnrichment");
@@ -1321,8 +1332,8 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
                 currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
               } else {
                 StringPointValues newDofLabel = new StringPointValues();
-                newDofLabel.addPointValue("dx");
-                newDofLabel.addPointValue("dy");
+                newDofLabel.addPointValue("Dx");
+                newDofLabel.addPointValue("Dy");
                 currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
                 BooleanPointValues newRestraints = new BooleanPointValues();
                 newRestraints.addPointValue(false);
@@ -1360,9 +1371,9 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
             }
             if (problemDimension == 3) {
               StringPointValues newDofLabel = new StringPointValues();
-              newDofLabel.addPointValue("dx");
-              newDofLabel.addPointValue("dy");
-              newDofLabel.addPointValue("dz");
+              newDofLabel.addPointValue("Dx");
+              newDofLabel.addPointValue("Dy");
+              newDofLabel.addPointValue("Dz");
               currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
               BooleanPointValues newRestraints = new BooleanPointValues();
               newRestraints.addPointValue(false);
@@ -1411,8 +1422,8 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
                 // currentNode.setNodeValues(Node.ENRICHMENT_TYPE,
                 // newEnrichmentArray);
               } else {
-                newDofLabel.addPointValue("dx");
-                newDofLabel.addPointValue("dy");
+                newDofLabel.addPointValue("Dx");
+                newDofLabel.addPointValue("Dy");
                 for (int k = 2; k < numberOfNodalDofLabels; k++) {
                   if (!currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl1" + glCycle)
                       && !currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl2" + glCycle)) {
@@ -1424,9 +1435,8 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
               }
             }
             if (problemDimension == 3) {
-              newDofLabel.addPointValue("dx");
-              newDofLabel.addPointValue("dy");
-              newDofLabel.addPointValue("dz");
+              newDofLabel.addPointValue("Dx");
+              newDofLabel.addPointValue("Dy");
               for (int k = 3; k < numberOfNodalDofLabels; k++) {
                 if (!currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl1" + glCycle)
                     && !currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl2" + glCycle)
@@ -1781,4 +1791,6 @@ public class GlobalLocalNonLinear extends StaticEquilibriumPath implements Obser
     }
     return displacement;
   }
+
+
 }

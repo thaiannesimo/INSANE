@@ -373,7 +373,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 
     // System.out.println(dGamma);
 
-    System.out.println(d);
+    //  System.out.println(d);
 
     // END OF THE NEWTON-RAPHSON ALGORITHM
   }
