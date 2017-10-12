@@ -62,6 +62,9 @@ public abstract class RadialFunction {
     if (st.equals(MultiquadricRf.class.getSimpleName())) {
       return new MultiquadricRf();
     }
+    if (st.equals(ExponentialRf.class.getSimpleName())) {
+      return new ExponentialRf();
+    }
     return null;
 
   }
