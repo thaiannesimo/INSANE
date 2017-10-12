@@ -46,6 +46,8 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichmen
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.NearTipEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentModeI;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentModeII;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -80,20 +82,24 @@ public class LEFMcrackGrowthByGfem {
   /** The discontinuous enrichment. */
   private DiscontinuousEnrichment enrichmentDiscontinuous = new DiscontinuousEnrichment();
   
-  /** The near tip enrichment. */
+  /** The near tip enrichment for last point. */
   private NearTipEnrichment enrichmentNearTip = new NearTipEnrichment();
   
   /** Polynomial enrichment */
   private PolynomialEnrichment enrichmentPoly = new PolynomialEnrichment();
   
-  /** The crack enrichment for mode I. */
-  private CrackEnrichmentModeI enrichmentCrackI = new CrackEnrichmentModeI();
-  private CrackEnrichmentModeII enrichmentCrackII = new CrackEnrichmentModeII();
+  /** The crack enrichment for mode I for last point */
+//  private CrackEnrichmentModeI enrichmentCrackI = new CrackEnrichmentModeI();
+//  private CrackEnrichmentModeII enrichmentCrackII = new CrackEnrichmentModeII();
+  private StableCrackEnrichmentModeI enrichmentCrackI = new StableCrackEnrichmentModeI();
+  private StableCrackEnrichmentModeII enrichmentCrackII = new StableCrackEnrichmentModeII();
   
-  /** If first point is also a crack tip */
+  /** If first point is also a crack tip o be evaluated */
   private NearTipEnrichment enrichmentNearTipFirstP = new NearTipEnrichment();
-  private CrackEnrichmentModeI enrichmentCrackIFirstP = new CrackEnrichmentModeI();
-  private CrackEnrichmentModeII enrichmentCrackIFirstP_II = new CrackEnrichmentModeII();
+//  private CrackEnrichmentModeI enrichmentCrackIFirstP = new CrackEnrichmentModeI();
+//  private CrackEnrichmentModeII enrichmentCrackIFirstP_II = new CrackEnrichmentModeII();
+  private StableCrackEnrichmentModeI enrichmentCrackIFirstP = new StableCrackEnrichmentModeI();
+  private StableCrackEnrichmentModeII enrichmentCrackIFirstP_II = new StableCrackEnrichmentModeII();
   
   /** The Model. */
   private Model model;
@@ -138,9 +144,6 @@ public class LEFMcrackGrowthByGfem {
   
   /** The second point of discontinuity in the element. */
   public static final String ELM_SECOND_POINT_INTERNAL = "ELM_SECOND_POINT_INTERNAL_";
-  
-  private int intFirstPointCount = 0;
-  private int intLastPointCount = 0;
   
   private boolean isFirstElemOnOuterBoundary = false;
   ElementLine FirstElemOnOuterBoundEdges;
@@ -545,7 +548,7 @@ public class LEFMcrackGrowthByGfem {
     } else {
       // The first element.
       if (firstPointInsideElem) {
-        this.intFirstPointCount += 1;
+//        this.intFirstPointCount += 1;
         elemDiscontinuity.get(0).setElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL, firstPoint);
       } else {
         elemDiscontinuity.get(0).setElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT, firstPoint);
@@ -1106,7 +1109,7 @@ public class LEFMcrackGrowthByGfem {
           secondElementPoint = (IPoint3d) currentFirstPointElem.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT);
   
           this.totalCrackLenghFirst += this.crackIncrement;
-//          System.out.println("New firstPoint: (" + firstElementPoint.getX() + ", " + firstElementPoint.getY() + ")");
+          System.out.println("New firstPoint: (" + firstElementPoint.getX() + ", " + firstElementPoint.getY() + ")");
           
           //if current element is FirstElemOnOuterBoundary, so we have to stop the crack first point near to outer boundary of the problem
           if (this.isFirstElemOnOuterBoundary) {
@@ -1456,7 +1459,7 @@ public class LEFMcrackGrowthByGfem {
             lastPoint.getY() + this.crackIncrement * Math.sin(lastPointCrackData.get(1)), 0);
         
         this.totalCrackLenghLast += this.crackIncrement;
-//        System.out.println("New secondPoint: (" + secondElementPoint.getX() + ", " + secondElementPoint.getY() + ")");
+        System.out.println("New secondPoint: (" + secondElementPoint.getX() + ", " + secondElementPoint.getY() + ")");
         
         //if current element is LastElemOnOuterBoundary, so we have to stop the crack last point near to outer boundary of the problem
         if (this.isLastElemOnOuterBoundary) {
@@ -3505,8 +3508,8 @@ public class LEFMcrackGrowthByGfem {
           interacIntegral = new StressIntensityFactors(point, theta0, this.integralRadiusMultiplier, fracModes, model);
           KI = interacIntegral.getInteractionIntegral().get(0);
           KII = interacIntegral.getInteractionIntegral().get(1);
-//          System.out.println("modeI SIF of the " + pointName + " is " + KI);
-//          System.out.println("modeII SIF of the " + pointName + " is " + KII);
+          System.out.println("modeI SIF of the " + pointName + " is " + KI);
+          System.out.println("modeII SIF of the " + pointName + " is " + KII);
           
           if ((Math.pow(KI, 2) + Math.pow(KII, 2)) >= Math.pow(Kc, 2)) {
             canPropagate = 1;
@@ -3549,8 +3552,6 @@ public class LEFMcrackGrowthByGfem {
               value = theta_2 % (2 * Math.PI);
               theta_2 = value * (2 * Math.PI);
             }
-//            System.out.println("Theta of the \"" + pointName + "\" is, interctInteg: " + Math.toDegrees(theta_1));
-//            System.out.println("Theta of the \"" + pointName + "\" is, interctInteg_new: " + Math.toDegrees(theta_2));
             
 //            theta = theta_2;
             if (firstOrLastPoint == 1) {
@@ -3586,6 +3587,10 @@ public class LEFMcrackGrowthByGfem {
                 }
               }
             }
+            
+            System.out.println("Theta of the \"" + pointName + "\" is, interctInteg: " + Math.toDegrees(theta));
+            System.out.println("Theta of the \"" + pointName + "\" is, interctInteg_new: " + Math.toDegrees(theta_2));
+            
             CrackPropagationData.add(canPropagate);
             CrackPropagationData.add(theta);
             
