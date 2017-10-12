@@ -1585,11 +1585,11 @@ public class StressIntensityFactors {
    */
   public double getElasticModule() {
     double E = 0;
-    if (this.getModel().getElementsList().get(0).getAnalysisModel() instanceof GFemPlaneStress) {
-      E = this.getModel().getMaterialsList().get(0).getMaterialValues("Elasticity".toUpperCase());
-    } else if (this.getModel().getElementsList().get(0).getAnalysisModel() instanceof GFemPlaneStrain) {
+    if (this.getModel().getElementsList().get(0).getAnalysisModel() instanceof GFemPlaneStrain) {
       E = this.getModel().getMaterialsList().get(0).getMaterialValues("Elasticity".toUpperCase()) / 
           (1 - Math.pow(this.getModel().getElementsList().get(0).getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"), 2));
+    } else {
+      E = this.getModel().getMaterialsList().get(0).getMaterialValues("Elasticity".toUpperCase());
     }
     
     return E;

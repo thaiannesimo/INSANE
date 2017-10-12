@@ -23,7 +23,6 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.persistence;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -386,22 +385,12 @@ import org.apache.axiom.om.OMNamespace;
 import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 
 /**
-<<<<<<< HEAD
- * A class representing PersistenceAsXML using XML Schema for validation and
- * Axiom (Axis2) to handle xml files.
- * The Class ValidateSAXStream, validates the xml file against the Insane XML
- * Schema
- * 
- * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca,
- *         Jamile Fuina, Samuel Penna, Luciana Camara, Anderson Wolenski
-=======
  * A class representing PersistenceAiosXML using XML Schema for validation and Axiom (Axis2) to handle xml files. The
  * Class ValidateSAXStream, validates the xml file against the Insane XML Schema
  * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca, Jamile Fuina, Samuel Penna, Luciana Camara,
- *         Anderson Wolenski
->>>>>>> refs/remotes/origin/master
+ *         Anderson Wolenski, Mohammad Malekan
  * @since September 2003.
- * @version 14/11/2012, last modified May 2014
+ * @version 14/11/2012, last modified June 2017
  */
 public class PersistenceAsXml extends Observable implements Persistence, Observer, Serializable {
 
@@ -458,6 +447,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
   /** Define the DiscontinuityType. */
   String DiscontinuityType = "";
+  GFemElement element;
+  //globl-local step counter, for crack propagation using GFEM
+  private int step_GL_counter = 0;
 
   /**
    * Initialize this persistence.
@@ -475,21 +467,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     root.addAttribute("xsi:schemaLocation", "http://www.dees.ufmg.br insane.xsd", null);
   }
 
-  /**
-<<<<<<< HEAD
-   * Generates an Insane Model Object from a XML file. The AXIOM (Axis2 api) is
-   * used to handle the reading of the xml
-   * 
-   * @param fileName
-   *          The output file name
-   * @throws Exception
-   *           An Exception can be thrown
-=======
+ /**
    * Generates an Insane Model Object from a XML file. The AXIOM (Axis2 api) is used to handle the reading of the xml
    * @param fileName The output file name
    * @throws Exception An Exception can be thrown
->>>>>>> refs/remotes/origin/master
    */
+  public 
   public void fillInsaneFromFile(String fileName) throws Exception {
     fillModelFromFile(fileName);
     fillSolutionFromFile(fileName);
@@ -504,7 +487,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof HpCloudModel) {
       fillEnrichmentListFromFile(fileName);
     }
-
     fillProblemDriverFromFile(fileName);
     fillGlobalAnalysisModelFromFile(fileName);
     fillConstraintImpositionMethodFromFile(fileName);
@@ -558,16 +540,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-<<<<<<< HEAD
-   * Fills the nodal distribution mode: True: Automatic Nodal Distribution;
-   * False: Manual Nodal Distribution.
-   * 
-   * @param fileName
-   *          the with data.
-=======
    * Fills the nodal distribution mode: True: Automatic Nodal Distribution; False: Manual Nodal Distribution.
    * @param fileName the with data.
->>>>>>> refs/remotes/origin/master
    */
   public void fillNodalDistributionType(String fileName) {
     try {
@@ -585,19 +559,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     }
   }
 
-  /**
-<<<<<<< HEAD
-   * Fills the external domain limits vertices. If nodal distribution type is
-   * manual, also identifies and fills the external nodes, which is necessary
-   * when creating the Voronoi cells.
-   * 
-   * @param fileName
-   *          the with data.
-=======
+   /**
    * Fills the external domain limits vertices. If nodal distribution type is manual, also identifies and fills the
    * external nodes, which is necessary when creating the Voronoi cells.
    * @param fileName the with data.
->>>>>>> refs/remotes/origin/master
    */
   @SuppressWarnings("unchecked")
   public void fillDomainLimitsVertices(String fileName) {
@@ -690,20 +655,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-<<<<<<< HEAD
-   * Fills the necessary information to create the automatic node distribution.
-   * Finally creates instances of the first Node, first mFreeNode and first
-   * Element at its respectively lists. So the original lists are cleaned and
-   * filled with the new created objects.
-   * 
-   * @param fileName
-   *          the with data.
-=======
    * Fills the necessary information to create the automatic node distribution. Finally creates instances of the first
    * Node, first mFreeNode and first Element at its respectively lists. So the original lists are cleaned and filled
    * with the new created objects.
    * @param fileName the with data.
->>>>>>> refs/remotes/origin/master
    */
   @SuppressWarnings("unchecked")
   public void fillAutomaticNodalDistribution(String fileName) {
@@ -866,21 +821,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-<<<<<<< HEAD
-   * This method calculates the Voronoi vertices for each node. This method is
-   * originated wrote for MeshFree Methods with SCNI (Stabilized Conforming
-   * Nodal Integration) by Breno Faria, 2013.
-   * 
-   * @param fileName
-   *          the with data.
-   * @throws Exception
-   *           The exception.
-=======
    * This method calculates the Voronoi vertices for each node. This method is originated wrote for MeshFree Methods
    * with SCNI (Stabilized Conforming Nodal Integration) by Breno Faria, 2013.
    * @param fileName the with data.
    * @throws Exception The exception.
->>>>>>> refs/remotes/origin/master
    */
   public void fillVoronoiFromFile(String fileName) throws Exception {
     try {
@@ -923,18 +867,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
     }
   }
-
+  
   /**
    * This method computes and fills a list of T3 triangle elements based on a set of nodes. This method is only
    * necessary when using MFree with SCNI scheme. So it is possible to the INSANE Post Processor drawing the smoothed
    * results.
-<<<<<<< HEAD
-   * 
-   * @param elements
-   *          the list to create the list of triangles elements
-=======
    * @param elements the list to create the list of triangles elements
->>>>>>> refs/remotes/origin/master
    */
   public void fillElementsToTriangulation(HashMap<Integer, List<IPoint3d>> elements) {
     Element elm;
@@ -984,20 +922,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-<<<<<<< HEAD
-   * This method fills a String that identifies the constraint imposition method
-   * of the model, like Lagrange Multipliers or Penalty Method, if any is used.
-   * 
-   * @param fileName
-   *          the with data.
-   * @throws Exception
-   *           The exception.
-=======
    * This method fills a String that identifies the constraint imposition method of the model, like Lagrange Multipliers
    * or Penalty Method, if any is used.
    * @param fileName the with data.
    * @throws Exception The exception.
->>>>>>> refs/remotes/origin/master
    */
   public void fillConstraintImpositionMethodFromFile(String fileName) throws Exception {
     try {
@@ -1018,19 +946,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
     }
   }
-
+  
   /**
    * This method fill the solution.
-<<<<<<< HEAD
-   * 
-   * @param fileName
-   *          the with data.
-   * @throws Exception
-   *           The exception.
-=======
    * @param fileName the with data.
    * @throws Exception The exception.
->>>>>>> refs/remotes/origin/master
    */
   @SuppressWarnings("unchecked")
   public void fillSolutionFromFile(String fileName) throws Exception {
@@ -1072,10 +992,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals(GlobalLocal.class.getSimpleName())) {
         solution = new GlobalLocal();
         ((GlobalLocal) solution).setGlobalPath(fileName);
-        // } else if ((solElement.getAttributeValue(new QName(null,
-        // "class"))).trim().equals("GlobalLocalThreeScale")) {
-        // solution = new GlobalLocalThreeScale();
-        // ((GlobalLocalThreeScale) solution).setGlobalPath(fileName);
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim()
           .equals(BemSteadyState.class.getSimpleName())) {
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals(GlobalLocalQuasiStatic.class.getSimpleName())) {
@@ -1203,95 +1119,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       } else {
         printSteps = 1;
       }
-
-      // //Implementations for the SIF calculations
-      // crackData crackData;
-      // crackData = new crackData();
-      // // Read "<crackTipPoint ...>"
-      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
-      // "crackTipPoint"));
-      // if (!(xmlElement == null)) {
-      // text = xmlElement.getText().trim();
-      // ArrayList<Double> crackTipPointCoordinates = new ArrayList<Double>();
-      // StringTokenizer stk = new StringTokenizer(text, " ");
-      // int cont = stk.countTokens();
-      // for (int i = 0; i < cont; i++) {
-      // crackTipPointCoordinates.add(Double.parseDouble(stk.nextToken()));
-      // }
-      // ((crackData) crackData).setCrackTipPoint(crackTipPointCoordinates);
-      // }
-      //
-      // // Read "<numberOfElementLayers ...>"
-      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
-      // "numberOfElementLayers"));
-      // if (!(xmlElement == null)) {
-      // text = xmlElement.getText().trim();
-      // ((J_integralPath)
-      // J_path).setNumberOfElementLayers(Integer.parseInt(text));
-      // }
-      //
-      // // Read "<crackDirectionAngle ...>"
-      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
-      // "crackDirectionAngle"));
-      // if (!(xmlElement == null)) {
-      // text = xmlElement.getText().trim();
-      // ((crackData)
-      // crackData).setCrackDirectionAngle(Double.parseDouble(text));
-      // }
-      //
-      // Read "<elementsIntersectedByCrack ...>"
-      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
-      // "elementsIntersectedByCrack"));
-      // if (!(xmlElement == null)) {
-      // text = xmlElement.getText().trim();
-      // ArrayList<String> elementsPassedByCrack = new ArrayList<String>();
-      // StringTokenizer stk = new StringTokenizer(text, " ");
-      // int cont = stk.countTokens();
-      // for (int i = 0; i < cont; i++) {
-      // elementsPassedByCrack.add(stk.nextToken());
-      // }
-      // ((crackData)
-      // crackData).setElemIntersectedByCrack(elementsPassedByCrack);
-      // }
-      //
-      // // Read "<crackModes ...>"
-      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
-      // "crackModes"));
-      // if (!(xmlElement == null)) {
-      // text = xmlElement.getText().trim();
-      // StringTokenizer stk = new StringTokenizer(text, " ");
-      // int cont = stk.countTokens();
-      // int[] crackModes = new int[cont];
-      // for (int i = 0; i < cont; i++) {
-      // crackModes[i] = Integer.parseInt(stk.nextToken());
-      // }
-      // ((crackData) crackData).setCrackModes(crackModes);
-      // }
-      //
-      // // Read "<analyticKI ...>"
-      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
-      // "InteractIntegRadiusMultiplier"));
-      // if (!(xmlElement == null)) {
-      // text = xmlElement.getText().trim();
-      // ((crackData)
-      // crackData).setIntegralRadiusMultiplier(Double.parseDouble(text));
-      // }
-      //
-      // stressMethod stressMethod = new stressMethod();
-      // stressMethod.setCrackData(crackData);
-      // stressMethod.setModel(this.model);
-      //
-      // interacInteg = new computeInteractionIntegral();
-      // interacInteg.setModel(this.model);
-      // interacInteg.setCrackData(crackData);
-      // if ((solElement.getAttributeValue(new QName(null,
-      // "class"))).trim().equals("LEFMcrackPropagationEquilibriumPath")) {
-      // ((LEFMcrackPropagationEquilibriumPath)
-      // solution).setStressMethod(stressMethod);
-      // ((LEFMcrackPropagationEquilibriumPath)
-      // solution).setInteracIntegral(interacInteg);
-      // }
-      // end of Implementations for the SIF calculations
 
       // Read "<Step ...>"
       OMElement stepElement = solElement.getFirstChildWithName(new QName(ns, "Step"));
@@ -2052,16 +1879,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
   /**
    * This method fill the nonlocal model parameters.
-<<<<<<< HEAD
-   * 
-   * @param fileName
-   *          the with data.
-   * @throws Exception
-   *           The exception.
-=======
    * @param fileName the with data.
    * @throws Exception The exception.
->>>>>>> refs/remotes/origin/master
    */
   public void fillNonLocalParametersFromFile(String fileName) throws Exception {
     DistributionFunction alpha;
@@ -6741,11 +6560,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
   /**
    * This method fill the restraints.
-   * 
-   * @param fileName
-   *          the with data.
-   * @throws Exception
-   *           The exception.
    * @param fileName the with data.
    * @throws Exception The exception.
    */
