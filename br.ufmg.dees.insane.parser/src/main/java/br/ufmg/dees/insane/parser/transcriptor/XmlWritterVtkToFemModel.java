@@ -147,29 +147,51 @@ public class XmlWritterVtkToFemModel {
     text.println();
     
     CrackTranscription crackPropagation = model.getCrack();
-    text.println("    <IsWithCrackPropagation boolean='" + crackPropagation.isWithCrackPropagation() + "'>");
-    text.println("      <OnlyOneCrack>" + crackPropagation.isOnlyOneCrack() + "</OnlyOneCrack>");
-    text.println("    </IsWithCrackPropagation>");
-    text.println();
+    if (crackPropagation != null) {
+      text.println("    <IsWithCrackPropagation boolean='" + crackPropagation.isWithCrackPropagation() + "'>");
+      text.println("      <OnlyOneCrack>" + crackPropagation.isOnlyOneCrack() + "</OnlyOneCrack>");
+      text.println("    </IsWithCrackPropagation>");
+      text.println();
+    } else {
+      text.println("    <IsWithCrackPropagation boolean='false'>");
+      text.println("      <OnlyOneCrack>true</OnlyOneCrack>");
+      text.println("    </IsWithCrackPropagation>");
+      text.println();
+    }
     
     SurfaceDiscontinuityTranscription surfaceDiscontinuity = model.getSurfaceDiscontinuity();
-    text.println("    <DiscontinuityList>");
-    text.println("      <Discontinuity class='" + surfaceDiscontinuity.getDiscontinuityClass() + "' label='surface discontinuity'>");
-    text.println("        <SolidFileName>" + surfaceDiscontinuity.getSolidFile() + "</SolidFileName>");
-    text.println("        <NumberOfIntegrationPoints>" + surfaceDiscontinuity.getNumberOfIntegrationPoints() + "</NumberOfIntegrationPoints>");
-    text.println("        <SurfaceDiscontinuityFileName>" + surfaceDiscontinuity.getSurfaceDiscontinuityFile() + "</SurfaceDiscontinuityFileName>");
-    text.println("      </Discontinuity>");
-    text.println("    </DiscontinuityList>");
+    if (surfaceDiscontinuity != null) {
+      text.println("    <DiscontinuityList>");
+      text.println("      <Discontinuity class='" + surfaceDiscontinuity.getDiscontinuityClass() + "' label='surface discontinuity'>");
+      text.println("        <SolidFileName>" + surfaceDiscontinuity.getSolidFile() + "</SolidFileName>");
+      text.println("        <NumberOfIntegrationPoints>" + surfaceDiscontinuity.getNumberOfIntegrationPoints() + "</NumberOfIntegrationPoints>");
+      text.println("        <SurfaceDiscontinuityFileName>" + surfaceDiscontinuity.getSurfaceDiscontinuityFile() + "</SurfaceDiscontinuityFileName>");
+      text.println("      </Discontinuity>");
+      text.println("    </DiscontinuityList>");
+    }
     
     text.println("  </Model>");
     text.println();
 
+    nos = model.getNodes();
+    boolean hasLoad = false;
     text.println("  <LoadingList>");
     text.println("    <Loading label='C1'>");
-    text.println("       <PointLoad elm='E1'>");
-    text.println("         <Point>0.0 0.0 0.0</Point>");
-    text.println("         <Load>0.000E00 0.000E00 0.000E00</Load>");
-    text.println("       </PointLoad>");
+    for (int i = 0; i < nos.length; i++) {
+      if (nos[i].hasPointLoad()) {
+        hasLoad = true;
+        text.println("       <PointLoad elm='" + nos[i].getPointLoadElementId() + "'>");
+        text.println("         <Point>" + nos[i].printCoord() + "</Point>");
+        text.println("         <Load>" + nos[i].printNodalLoad() + "</Load>"); 
+        text.println("       </PointLoad>");
+      }
+    }
+    if (!hasLoad) {
+      text.println("       <PointLoad elm='E1'>");
+      text.println("         <Point>0.0 0.0 0.0</Point>");
+      text.println("         <Load>0.000E00 0.000E00 0.000E00</Load>");
+      text.println("       </PointLoad>");
+    }
     text.println("    </Loading>");
     text.println("  </LoadingList>");
     text.println(); 

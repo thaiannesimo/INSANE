@@ -22,6 +22,8 @@ public class TranscriptionVtkToModelData {
   private String femDataFile;
   private String solid3DFile;
   private String crack2DFile;
+  private String vtkGeo3DFile;
+  private String vtkGeo2DFile;
   private VtkTopology vtkTopology3D;
   private VtkTopology vtkTopology2D;
 
@@ -96,9 +98,15 @@ public class TranscriptionVtkToModelData {
     // VTK DATASET 3D
     FileReader fiVtkDataSet3D = null;
     try {
-      fiVtkDataSet3D = new FileReader(solid3DFile);
-
-      FillingModelDataFromVtkFiles.readVtkDataSet3D(fiVtkDataSet3D, model, this);
+      if (solid3DFile != null) {
+        fiVtkDataSet3D = new FileReader(solid3DFile);
+      } else if (vtkGeo3DFile != null) {
+        fiVtkDataSet3D = new FileReader(vtkGeo3DFile);
+      }
+      
+      if (fiVtkDataSet3D != null) {
+        FillingModelDataFromVtkFiles.readVtkDataSet3D(fiVtkDataSet3D, model, this);
+      }
 
     } catch (Exception e) {
       String msg = "DATA READING ERROR!!!\n" + e.getMessage();
@@ -108,9 +116,15 @@ public class TranscriptionVtkToModelData {
     // VTK DATASET 2D
     FileReader fiVtkDataSet2D = null;
     try {
-      fiVtkDataSet2D = new FileReader(crack2DFile);
-
-      FillingModelDataFromVtkFiles.readVtkDataSet2D(fiVtkDataSet2D, model, this);
+      if (crack2DFile != null) {
+        fiVtkDataSet2D = new FileReader(crack2DFile);
+      } else if (vtkGeo2DFile != null) {
+        fiVtkDataSet2D = new FileReader(vtkGeo2DFile);
+      }
+      
+      if (fiVtkDataSet2D != null) {
+        FillingModelDataFromVtkFiles.readVtkDataSet2D(fiVtkDataSet2D, model, this);
+      }
 
     } catch (Exception e) {
       String msg = "DATA READING ERROR!!!\n" + e.getMessage();
@@ -137,9 +151,15 @@ public class TranscriptionVtkToModelData {
     //VTK Topology 3D
     FileReader fiVtkTopo3D = null;
     try {
-      fiVtkTopo3D = new FileReader(solid3DFile);
+      if (solid3DFile != null) {
+        fiVtkTopo3D = new FileReader(solid3DFile);
+      } else if (vtkGeo3DFile != null) {
+        fiVtkTopo3D = new FileReader(vtkGeo3DFile);
+      }
 
-      FillingModelDataFromVtkFiles.readVtkTopology3D(fiVtkTopo3D, model, this);
+      if (fiVtkTopo3D != null) {
+        FillingModelDataFromVtkFiles.readVtkTopology3D(fiVtkTopo3D, model, this);
+      }
 
     } catch (Exception e) {
       String msg = "DATA READING ERROR!!!\n" + e.getMessage();
@@ -149,37 +169,80 @@ public class TranscriptionVtkToModelData {
     //VTK Topology 2D
     FileReader fiVtkTopo2D = null;
     try {
-      fiVtkTopo2D = new FileReader(crack2DFile);
+      if (crack2DFile != null) {
+        fiVtkTopo2D = new FileReader(crack2DFile);
+      } else if (vtkGeo2DFile != null) {
+        fiVtkTopo2D = new FileReader(vtkGeo2DFile);
+      }
 
-      FillingModelDataFromVtkFiles.readVtkTopology2D(fiVtkTopo2D, model, this);
+      if (fiVtkTopo2D != null) {
+        FillingModelDataFromVtkFiles.readVtkTopology2D(fiVtkTopo2D, model, this);
+      }
 
     } catch (Exception e) {
       String msg = "DATA READING ERROR!!!\n" + e.getMessage();
       System.out.println(msg);
     }
     
-    //Nodes 3D
+    //Nodes
     try {
+      UnstructuredGrid grid = null;
+      int nodeDofs = 0;
+      if (solid3DFile != null || vtkGeo3DFile != null) {
+        grid = (UnstructuredGrid) this.getVtkTopology3D();
+        nodeDofs = 3;
+      } else if (vtkGeo2DFile != null) {
+        grid = (UnstructuredGrid) this.getVtkTopology2D();
+        nodeDofs = 2;
+      }
       
-      UnstructuredGrid grid3D = (UnstructuredGrid) this.getVtkTopology3D();
-      int nodeDofs = 3;
-      FillingModelDataFromVtkFiles.setNodes(model, grid3D, nodeDofs);
+      FillingModelDataFromVtkFiles.setNodes(model, grid, nodeDofs);
       
     } catch (Exception e) {
       String msg = "DATA READING ERROR!!!\n" + e.getMessage();
       System.out.println(msg);
     }
 
-    //Elements 3D
+    //Elements
     try {
+      UnstructuredGrid grid = null;
+      if (solid3DFile != null || vtkGeo3DFile != null) {
+        grid = (UnstructuredGrid) this.getVtkTopology3D();
+      } else if (vtkGeo2DFile != null) {
+        grid = (UnstructuredGrid) this.getVtkTopology2D();
+      }
 
-      UnstructuredGrid grid3D = (UnstructuredGrid) this.getVtkTopology3D();
-      FillingModelDataFromVtkFiles.setElements(model, grid3D, this);
+      FillingModelDataFromVtkFiles.setElements(model, grid, this);
 
     } catch (Exception e) {
       String msg = "DATA READING ERROR!!!\n" + e.getMessage();
       System.out.println(msg);
     }
+    
+    // Force Boundary Conditions
+    FileReader fiForceBc = null;
+    try {
+      fiForceBc = new FileReader(femDataFile);
+
+      FillingModelDataFromVtkFiles.readForceBoundaryConditions(fiForceBc, model);
+
+    } catch (Exception e) {
+      String msg = "DATA READING ERROR!!!\n" + e.getMessage();
+      System.out.println(msg);
+    }
+    
+    // Displacement Boundary Conditions
+    FileReader fiDisplacementBc = null;
+    try {
+      fiDisplacementBc = new FileReader(femDataFile);
+
+      FillingModelDataFromVtkFiles.readDisplacementBoundaryConditions(fiDisplacementBc, model);
+
+    } catch (Exception e) {
+      String msg = "DATA READING ERROR!!!\n" + e.getMessage();
+      System.out.println(msg);
+    }
+    
   }
 
   /**
@@ -228,6 +291,38 @@ public class TranscriptionVtkToModelData {
    */
   public void setCrack2DFile(String crack2dFile) {
     crack2DFile = crack2dFile;
+  }
+  
+  /**
+   * Returns the vtkGeo3DFile.
+   * @return the vtkGeo3DFile
+   */
+  public String getVtkGeo3DFile() {
+    return vtkGeo3DFile;
+  }
+
+  /**
+   * Sets the vtkGeo3DFile.
+   * @param vtkGeo3DFile the vtkGeo3DFile to set
+   */
+  public void setVtkGeo3DFile(String vtkGeo3DFile) {
+    this.vtkGeo3DFile = vtkGeo3DFile;
+  }
+
+  /**
+   * Returns the vtkGeo2DFile.
+   * @return the vtkGeo2DFile
+   */
+  public String getVtkGeo2DFile() {
+    return vtkGeo2DFile;
+  }
+
+  /**
+   * Sets the vtkGeo2DFile.
+   * @param vtkGeo2DFile the vtkGeo2DFile to set
+   */
+  public void setVtkGeo2DFile(String vtkGeo2DFile) {
+    this.vtkGeo2DFile = vtkGeo2DFile;
   }
 
   /**

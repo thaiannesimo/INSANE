@@ -13,10 +13,18 @@ import br.ufmg.dees.insane.parser.transcriptor.modeldata.NodeTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.modeldata.SectionTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.modeldata.SurfaceDiscontinuityTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.modeldata.TranscriptionModel;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
 import java.io.FileReader;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
 import java.util.ListIterator;
+import java.util.Set;
 import java.util.StringTokenizer;
+import java.util.Vector;
+
 import org.apache.commons.lang3.text.WordUtils;
 
 /**
@@ -351,7 +359,7 @@ public class FillingModelDataFromVtkFiles {
     double initCrackShearStiff = 0;
     String materialClass = null;
 
-    findLineStartingWithString(fi, "NUMBER OF INTEGRATION POINTS:");
+    //findLineStartingWithString(fi, "NUMBER OF INTEGRATION POINTS:");
     String line = "";
     StringBuilder auxBuilder1 = new StringBuilder();
     StringBuilder auxBuilder2 = new StringBuilder();
@@ -455,22 +463,28 @@ public class FillingModelDataFromVtkFiles {
     if (vtkMd.getVtkTopology3D() instanceof UnstructuredGrid) {
       
       UnstructuredGrid grid = (UnstructuredGrid) vtkMd.getVtkTopology3D();
+      String vtk3DFile = null;
+      if (vtkMd.getSolid3DFile() != null) {
+        vtk3DFile = vtkMd.getSolid3DFile();
+      } else if (vtkMd.getVtkGeo3DFile() != null) {
+        vtk3DFile = vtkMd.getVtkGeo3DFile();
+      }
       try {
-        fi = new FileReader(vtkMd.getSolid3DFile());
+        fi = new FileReader(vtk3DFile);
       } catch (Exception e) {
         e.printStackTrace();
       }
       readVtkPoints(fi, md, grid);
       
       try {
-        fi = new FileReader(vtkMd.getSolid3DFile());
+        fi = new FileReader(vtk3DFile);
       } catch (Exception e) {
         e.printStackTrace();
       }
       readVtkCells(fi, md, grid);
       
       try {
-        fi = new FileReader(vtkMd.getSolid3DFile());
+        fi = new FileReader(vtk3DFile);
       } catch (Exception e) {
         e.printStackTrace();
       }
@@ -500,22 +514,28 @@ public class FillingModelDataFromVtkFiles {
     if (vtkMd.getVtkTopology2D() instanceof UnstructuredGrid) {
       
       UnstructuredGrid grid = (UnstructuredGrid) vtkMd.getVtkTopology2D();
+      String vtk2DFile = null;
+      if (vtkMd.getCrack2DFile() != null) {
+        vtk2DFile = vtkMd.getCrack2DFile();
+      } else if (vtkMd.getVtkGeo2DFile() != null) {
+        vtk2DFile = vtkMd.getVtkGeo2DFile();
+      }
       try {
-        fi = new FileReader(vtkMd.getCrack2DFile());
+        fi = new FileReader(vtk2DFile);
       } catch (Exception e) {
         e.printStackTrace();
       }
       readVtkPoints(fi, md, grid);
       
       try {
-        fi = new FileReader(vtkMd.getCrack2DFile());
+        fi = new FileReader(vtk2DFile);
       } catch (Exception e) {
         e.printStackTrace();
       }
       readVtkCells(fi, md, grid);
       
       try {
-        fi = new FileReader(vtkMd.getCrack2DFile());
+        fi = new FileReader(vtk2DFile);
       } catch (Exception e) {
         e.printStackTrace();
       }
@@ -730,5 +750,454 @@ public class FillingModelDataFromVtkFiles {
 
     md.setElements(elSet); 
   }
+  
+  /**
+   * readForceBoundaryConditions method.
+   * @param fi file reader
+   * @param md model
+   */
+  public static void readForceBoundaryConditions(FileReader fi, TranscriptionModel md) {
+    
+    Vector<Bc> forceBCs = new Vector<Bc>();
 
+    Bc forceBc = null;
+    Plane forcePlane = null;
+    int numberOfForceBcs = 0;
+    int numberOfForceRestrictingPlanes = 0;
+    boolean beginOfForceBCs = false;
+    boolean endOfForceBCs = false;
+
+    String line = "";
+
+    do {
+      try {
+        line = readLine(fi);
+        if (line.startsWith("NUMBER OF FORCE BCs:")) {
+          beginOfForceBCs = true;
+          StringTokenizer str = new StringTokenizer(line);
+          int nTokensIgnoredInThisLine = 4;
+          for (int i = 0; i < nTokensIgnoredInThisLine; i++) {
+            str.nextToken();
+          }
+          numberOfForceBcs = Integer.parseInt(str.nextToken().trim());
+        }
+        
+        if (beginOfForceBCs && !endOfForceBCs) {
+          for (int i = 0; i < numberOfForceBcs; i++) {
+            forceBc = new FillingModelDataFromVtkFiles().new Bc();
+            line = readLine(fi);
+            if (line.startsWith("FORCE BC VALUE:")) {
+              forceBc.value = new Vector<Double>(3);
+              
+              StringTokenizer str = new StringTokenizer(line);
+              int nTokensIgnoredInThisLine = 3;
+              for (int j = 0; j < nTokensIgnoredInThisLine; j++) {
+                str.nextToken();
+              }
+              double fx = Double.parseDouble(str.nextToken().trim());
+              double fy = Double.parseDouble(str.nextToken().trim());
+              double fz = Double.parseDouble(str.nextToken().trim());
+              forceBc.value.add(0, fx);
+              forceBc.value.add(1, fy);
+              forceBc.value.add(2, fz);
+            }
+            
+            line = readLine(fi);
+            if (line.startsWith("NUMBER OF FORCE RESTRICTING PLANES:")) {
+              StringTokenizer str = new StringTokenizer(line);
+              int nTokensIgnoredInThisLine = 5;
+              for (int j = 0; j < nTokensIgnoredInThisLine; j++) {
+                str.nextToken();
+              }
+              numberOfForceRestrictingPlanes = Integer.parseInt(str.nextToken().trim());
+            }
+            
+            forceBc.restrictingPlanes = new Vector<Plane>();
+            for (int j = 0; j < numberOfForceRestrictingPlanes; j++) {
+              forcePlane = new FillingModelDataFromVtkFiles().new Plane();
+              forcePlane.pointOfPlane = new IPoint3d();
+              forcePlane.normal = new IPoint3d();
+              line = readLine(fi);
+              if (line.startsWith("FORCE RESTRICTING PLANE POINT:")) {
+                StringTokenizer str = new StringTokenizer(line);
+                int nTokensIgnoredInThisLine = 4;
+                for (int k = 0; k < nTokensIgnoredInThisLine; k++) {
+                  str.nextToken();
+                }
+                double x = Double.parseDouble(str.nextToken().trim());
+                double y = Double.parseDouble(str.nextToken().trim());
+                double z = Double.parseDouble(str.nextToken().trim());
+                forcePlane.pointOfPlane.setX(x);
+                forcePlane.pointOfPlane.setY(y);
+                forcePlane.pointOfPlane.setZ(z);
+              }
+              
+              line = readLine(fi);
+              if (line.startsWith("FORCE RESTRICTING PLANE NORMAL:")) {
+                StringTokenizer str = new StringTokenizer(line);
+                int nTokensIgnoredInThisLine = 4;
+                for (int k = 0; k < nTokensIgnoredInThisLine; k++) {
+                  str.nextToken();
+                }
+                double x = Double.parseDouble(str.nextToken().trim());
+                double y = Double.parseDouble(str.nextToken().trim());
+                double z = Double.parseDouble(str.nextToken().trim());
+                forcePlane.normal.setX(x);
+                forcePlane.normal.setY(y);
+                forcePlane.normal.setZ(z);
+              }
+              forceBc.restrictingPlanes.addElement(forcePlane);
+            }
+            forceBCs.add(forceBc);
+          }
+          endOfForceBCs = true;
+        }
+        
+        
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+
+    } while (!line.equalsIgnoreCase(""));
+    
+    setForceBcAtNodes(md, forceBCs);
+
+  }
+  
+  /**
+   * readDisplacementBoundaryConditions method.
+   * @param fi file reader
+   * @param md model
+   */
+  public static void readDisplacementBoundaryConditions(FileReader fi, TranscriptionModel md) {
+    
+    Vector<Bc> displacementBCs = new Vector<Bc>();
+
+    String line = "";
+    
+    Bc displacementBc = null;
+    Plane displacementPlane = null;
+    int numberOfDisplacementBcs = 0;
+    int numberOfDisplacementRestrictingPlanes = 0;
+    boolean beginOfDisplacementBCs = false;
+    boolean endOfDisplacementBCs = false;
+    
+    do {
+      try {
+        line = readLine(fi);
+        if (line.startsWith("NUMBER OF DISPLACEMENT BCs:")) {
+          beginOfDisplacementBCs = true;
+          StringTokenizer str = new StringTokenizer(line);
+          int nTokensIgnoredInThisLine = 4;
+          for (int i = 0; i < nTokensIgnoredInThisLine; i++) {
+            str.nextToken();
+          }
+          numberOfDisplacementBcs = Integer.parseInt(str.nextToken().trim());
+        }
+        
+        if (beginOfDisplacementBCs && !endOfDisplacementBCs) {
+          for (int i = 0; i < numberOfDisplacementBcs; i++) {
+            displacementBc = new FillingModelDataFromVtkFiles().new Bc();
+            line = readLine(fi);
+            if (line.startsWith("DISPLACEMENT BC VALUE:")) {
+              displacementBc.value = new Vector<Double>(3);
+              
+              StringTokenizer str = new StringTokenizer(line);
+              int nTokensIgnoredInThisLine = 3;
+              for (int j = 0; j < nTokensIgnoredInThisLine; j++) {
+                str.nextToken();
+              }
+              double x = Double.parseDouble(str.nextToken().trim());
+              double y = Double.parseDouble(str.nextToken().trim());
+              double z = Double.parseDouble(str.nextToken().trim());
+              displacementBc.value.add(0, x);
+              displacementBc.value.add(1, y);
+              displacementBc.value.add(2, z);
+            }
+            
+            line = readLine(fi);
+            if (line.startsWith("DISPLACEMENT BC RESTRAINTS:")) {
+              displacementBc.displacementRestraints = new Vector<Boolean>();
+              
+              StringTokenizer str = new StringTokenizer(line);
+              int nTokensIgnoredInThisLine = 3;
+              for (int j = 0; j < nTokensIgnoredInThisLine; j++) {
+                str.nextToken();
+              }
+              boolean x = Boolean.parseBoolean(str.nextToken().trim());
+              boolean y = Boolean.parseBoolean(str.nextToken().trim());
+              boolean z = Boolean.parseBoolean(str.nextToken().trim());
+              displacementBc.displacementRestraints.add(0, x);
+              displacementBc.displacementRestraints.add(1, y);
+              displacementBc.displacementRestraints.add(2, z);
+            }
+            
+            line = readLine(fi);
+            if (line.startsWith("NUMBER OF DISPLACEMENT RESTRICTING PLANES:")) {
+              StringTokenizer str = new StringTokenizer(line);
+              int nTokensIgnoredInThisLine = 5;
+              for (int j = 0; j < nTokensIgnoredInThisLine; j++) {
+                str.nextToken();
+              }
+              numberOfDisplacementRestrictingPlanes = Integer.parseInt(str.nextToken().trim());
+            }
+            
+            displacementBc.restrictingPlanes = new Vector<Plane>();
+            for (int j = 0; j < numberOfDisplacementRestrictingPlanes; j++) {
+              displacementPlane = new FillingModelDataFromVtkFiles().new Plane();
+              displacementPlane.pointOfPlane = new IPoint3d();
+              displacementPlane.normal = new IPoint3d();
+              line = readLine(fi);
+              if (line.startsWith("DISPLACEMENT RESTRICTING PLANE POINT:")) {
+                StringTokenizer str = new StringTokenizer(line);
+                int nTokensIgnoredInThisLine = 4;
+                for (int k = 0; k < nTokensIgnoredInThisLine; k++) {
+                  str.nextToken();
+                }
+                double x = Double.parseDouble(str.nextToken().trim());
+                double y = Double.parseDouble(str.nextToken().trim());
+                double z = Double.parseDouble(str.nextToken().trim());
+                displacementPlane.pointOfPlane.setX(x);
+                displacementPlane.pointOfPlane.setY(y);
+                displacementPlane.pointOfPlane.setZ(z);
+              }
+              
+              line = readLine(fi);
+              if (line.startsWith("DISPLACEMENT RESTRICTING PLANE NORMAL:")) {
+                StringTokenizer str = new StringTokenizer(line);
+                int nTokensIgnoredInThisLine = 4;
+                for (int k = 0; k < nTokensIgnoredInThisLine; k++) {
+                  str.nextToken();
+                }
+                double x = Double.parseDouble(str.nextToken().trim());
+                double y = Double.parseDouble(str.nextToken().trim());
+                double z = Double.parseDouble(str.nextToken().trim());
+                displacementPlane.normal.setX(x);
+                displacementPlane.normal.setY(y);
+                displacementPlane.normal.setZ(z);
+              }
+              displacementBc.restrictingPlanes.addElement(displacementPlane);
+            }
+            displacementBCs.add(displacementBc);
+          }
+          endOfDisplacementBCs = true;
+        }
+        
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+
+    } while (!line.equalsIgnoreCase(""));
+    
+    setDisplacementBcAtNodes(md, displacementBCs);
+
+  }
+  
+  class Plane {
+    IPoint3d normal;
+    IPoint3d pointOfPlane;
+  }
+  
+  class Bc {
+    Vector<Double> value = new Vector<Double>();
+    Vector<Plane> restrictingPlanes = new Vector<Plane>();
+    Vector<Boolean> displacementRestraints = new Vector<Boolean>();
+  }
+  
+  private static void getPointsAbovePlaneInit(Vector<IPoint3d> pts, Vector<Integer> ptIds, IPoint3d normalOfPlane, IPoint3d ptOfPlane) {
+    Vector<Integer> ptIdsOut = new Vector<Integer>();
+    for (int curPtId = 0; curPtId < pts.size(); curPtId++) {
+      double scalProd = 0.0;
+      double a = 0;
+      double b = 0;
+      double c = 0;
+      for (int j = 0; j < 3; j++) {
+        if (j == 0) {
+          a = (pts.get(curPtId)).getX();
+          b = ptOfPlane.getX();
+          c = normalOfPlane.getX();
+        } else if (j == 1) {
+          a = (pts.get(curPtId)).getY();
+          b = ptOfPlane.getY();
+          c = normalOfPlane.getY();
+        } else if (j == 2) {
+          a = (pts.get(curPtId)).getZ();
+          b = ptOfPlane.getZ();
+          c = normalOfPlane.getZ();
+        }
+        scalProd += (a - b) * c;
+      }
+
+      if (scalProd > 0.0) {
+        ptIdsOut.add(curPtId);
+      }
+    }
+    ptIds.addAll(ptIdsOut);
+  }
+
+  private static void getPointsAbovePlane(Vector<IPoint3d> pts, Vector<Integer> ptIds, IPoint3d normalOfPlane, IPoint3d ptOfPlane) {
+    Vector<Integer> ptIdsOut = new Vector<Integer>();
+    for (int i = 0; i < ptIds.size(); i++) {
+      int curPtId = ptIds.get(i);
+      double scalProd = 0.0;
+      double a = 0;
+      double b = 0;
+      double c = 0;
+      for (int j = 0; j < 3; j++) {
+        if (j == 0) {
+          a = (pts.get(curPtId)).getX();
+          b = ptOfPlane.getX();
+          c = normalOfPlane.getX();
+        } else if (j == 1) {
+          a = (pts.get(curPtId)).getY();
+          b = ptOfPlane.getY();
+          c = normalOfPlane.getY();
+        } else if (j == 2) {
+          a = (pts.get(curPtId)).getZ();
+          b = ptOfPlane.getZ();
+          c = normalOfPlane.getZ();
+        }
+        scalProd += (a - b) * c;
+      }
+
+      if (scalProd > 0.0) {
+        ptIdsOut.add(curPtId);
+      }
+    }
+    ptIds.addAll(ptIdsOut);
+    List<Integer> duplicatedPointIdsList = getDuplicatedPointIdsList(ptIds);
+    ptIds.removeAllElements();
+    ptIds.addAll(duplicatedPointIdsList);
+  }
+
+  private static Vector<Integer> getPtIdsInRegionRestrictedByPlanes(Vector<IPoint3d> pts, Vector<Plane> restrictingPlanes) {
+    Vector<Integer> ptIdsInRegion = new Vector<Integer>();
+    for (int planeId = 0; planeId < restrictingPlanes.size(); planeId++) {
+      Plane curPlane = restrictingPlanes.get(planeId);
+      if (planeId == 0) {
+        getPointsAbovePlaneInit(pts, ptIdsInRegion, curPlane.normal, curPlane.pointOfPlane);
+      } else {
+        getPointsAbovePlane(pts, ptIdsInRegion, curPlane.normal, curPlane.pointOfPlane);
+      }
+    }
+    return ptIdsInRegion;
+  }
+  
+  private static List<Integer> getDuplicatedPointIdsList(Vector<Integer> pointIds) {
+    List<Integer> list = new ArrayList<Integer>();
+    for (int i = 0; i < pointIds.size(); i++) {
+      list.add(pointIds.get(i));
+    }
+    
+    List<Integer> duplicatedPointIdsList = new ArrayList<Integer>();
+    Set<Integer> uniqueSet = new HashSet<Integer>(list);
+    for (Integer pointId : uniqueSet) {
+      //System.out.println(pointId + ": " + Collections.frequency(list, pointId));
+      int freq = Collections.frequency(list, pointId);
+      if (freq == 2) {
+        duplicatedPointIdsList.add(pointId);
+      }
+    }
+    return duplicatedPointIdsList;
+  }
+  
+  private static void setForceBcAtNodes(TranscriptionModel md, Vector<Bc> forceBCs) {
+    Vector<IPoint3d> points = new Vector<IPoint3d>();
+    int nNodes = md.getNodes().length;
+    NodeTranscription[] nodes = md.getNodes();
+    for (int i = 0; i < nNodes; i++) {
+      NodeTranscription node = nodes[i];
+      IPoint3d point = new IPoint3d();
+      point.setX(node.getX());
+      point.setY(node.getY());
+      point.setZ(node.getZ());
+      points.add(point);
+    }
+    for (int i = 0; i < forceBCs.size(); i++) {
+      Bc curForceBc = forceBCs.get(i);
+      Vector<Integer> curAffectedPoints = getPtIdsInRegionRestrictedByPlanes(points, curForceBc.restrictingPlanes);
+      if (!curAffectedPoints.isEmpty()) {
+        nodes = md.getNodes();
+        for (int j = 0; j < nNodes; j++) {
+          NodeTranscription node = nodes[j];
+          int nodeId = Integer.parseInt(node.getId());
+          for (int k = 0; k < curAffectedPoints.size(); k++) {
+            int currentPointId = curAffectedPoints.get(k) + 1;
+            if (currentPointId == nodeId) {
+              node.setLoadX(curForceBc.value.get(0));
+              node.setLoadY(curForceBc.value.get(1));
+              node.setLoadZ(curForceBc.value.get(2));
+              node.setHasPointLoad(true); 
+              String elmIdIbelongTo = getElementIdIBelongTo(md, node);
+              node.setPointLoadElementId(elmIdIbelongTo); 
+            }
+          }
+        }
+      } else {
+        System.out.println("The force boudary conditions points wasn't found"); 
+      }
+    } 
+  }
+  
+  private static void setDisplacementBcAtNodes(TranscriptionModel md, Vector<Bc> displacementBCs) {
+    Vector<IPoint3d> points = new Vector<IPoint3d>();
+    int nNodes = md.getNodes().length;
+    NodeTranscription[] nodes = md.getNodes();
+    for (int i = 0; i < nNodes; i++) {
+      NodeTranscription node = nodes[i];
+      IPoint3d point = new IPoint3d();
+      point.setX(node.getX());
+      point.setY(node.getY());
+      point.setZ(node.getZ());
+      points.add(point);
+    }
+    
+    for (int i = 0; i < displacementBCs.size(); i++) {
+      Bc curDisplacementBc = displacementBCs.get(i);
+      Vector<Integer> curAffectedPoints = getPtIdsInRegionRestrictedByPlanes(points, curDisplacementBc.restrictingPlanes);
+      if (!curAffectedPoints.isEmpty()) {
+        nodes = md.getNodes();
+        for (int j = 0; j < nNodes; j++) {
+          NodeTranscription node = nodes[j];
+          int dof = node.getDof();
+          int nodeId = Integer.parseInt(node.getId());
+          for (int k = 0; k < curAffectedPoints.size(); k++) {
+            int currentPointId = curAffectedPoints.get(k) + 1;
+            if (currentPointId == nodeId) {
+              for (int n = 0; n < dof; n++) {
+                if (node.getPreDisplacements()[n] == 0) {
+                  node.getPreDisplacements()[n] = curDisplacementBc.value.get(n);
+                }
+              }
+              boolean[] restraints = new boolean[dof];
+              for (int n = 0; n < dof; n++) {
+                restraints[n] = curDisplacementBc.displacementRestraints.get(n);
+              }
+              node.setRestraint(restraints);
+            }
+          }
+        }
+      } else {
+        System.out.println("The predisplacement and restraint boudary conditions points wasn't found");
+      }
+    }  
+  }
+  
+  private static String getElementIdIBelongTo(TranscriptionModel model, NodeTranscription node) {
+    String elmId = "";
+    ElementTranscription[] elements = model.getElements();
+    for (int i = 0; i < elements.length; i++) {
+      ElementTranscription element = elements[i];
+      NodeTranscription[] incidence = element.getInc();
+      for (int j = 0; j < incidence.length; j++) {
+        NodeTranscription inc = incidence[j];
+        if (inc.getId().equals(node.getId())) {
+          elmId = element.getId();
+          j = incidence.length;
+          i = elements.length;
+        }
+      }
+    }
+    return elmId;
+  }
 }

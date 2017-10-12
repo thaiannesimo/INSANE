@@ -1,0 +1,288 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.geometry.surface3d;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.ListIterator;
+
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+/**
+ * A class that defines a planar facet for a 3D surface geometry.
+ * @author Kelson Wolff & Roque Pitangueira
+ * @since October, 2017
+ */
+/**
+ * @author Kelson
+ *
+ */
+public class Facet {
+  
+  /**
+   * The label of this facet.
+   */
+  private int label;
+  
+  /**
+   * The edges belonging to this facet.
+   */
+  private List<FacetEdge> myEdges;
+  
+  /**
+   * The vertices belonging to this facet.
+   */
+  private List<Vertex> myVertices;
+  
+  /**
+   * The normal vector of this planar facet.
+   */
+  private IVector normalVector;
+  
+  /**
+   * The list of facet neighbors of this facet.
+   */
+  private List<Facet> myNeighbors;
+  
+  /**
+   * The default constructor of the Facet class.
+   */
+  public Facet() {
+    this.myEdges = new ArrayList<FacetEdge>();
+    this.normalVector = new IVector(3);
+    this.myNeighbors = new ArrayList<Facet>();
+    this.myVertices = new ArrayList<Vertex>();
+  }
+
+  /**
+   * Returns the label of this facet.
+   * @return the label
+   */
+  public int getLabel() {
+    return label;
+  }
+
+  /**
+   * Sets the label of this facet.
+   * @param label the label to set
+   */
+  public void setLabel(int label) {
+    this.label = label;
+  }
+
+  /**
+   * Returns the edges belonging to this facet.
+   * @return the myEdges
+   */
+  public List<FacetEdge> getMyEdges() {
+    return myEdges;
+  }
+
+  /**
+   * Sets the edges belonging to this facet.
+   * @param myEdges the myEdges to set
+   */
+  public void setMyEdges(List<FacetEdge> myEdges) {
+    this.myEdges = myEdges;
+  }
+
+  /**
+   * Returns the vertices belonging to this facet.
+   * @return the myVertices
+   */
+  public List<Vertex> getMyVertices() {
+    return myVertices;
+  }
+
+  /**
+   * Sets the vertices belonging to this facet.
+   * @param myVertices the myVertices to set
+   */
+  public void setMyVertices(List<Vertex> myVertices) {
+    this.myVertices = myVertices;
+  }
+  
+  /**
+   * Adds a vertex to the vertices list belonging to this facet.
+   * @param vertex The vertex to add.
+   */
+  public void addVertex(Vertex vertex) {
+    this.myVertices.add(vertex);
+  }
+
+  /**
+   * Adds an edge to the list of edges belonging to this facet.
+   * @param edge the edge to add.
+   */
+  public void addEdge(FacetEdge edge) {
+    this.myEdges.add(edge);
+  }
+
+  /**
+   * Returns the normal vector of this planar facet.
+   * @return the normalVector
+   */
+  public IVector getNormalVector() {
+    if (this.normalVector.isZero(0.000000000001)) {
+      this.computeNormalVector();
+    }
+    return normalVector;
+  }
+
+  /**
+   * Sets the normal vector of this planar facet.
+   * @param normalVector the normalVector to set
+   */
+  public void setNormalVector(IVector normalVector) {
+    this.normalVector = normalVector;
+  }
+
+  /**
+   * Returns the list of facet neighbors of this facet.
+   * @return the myNeighbors
+   */
+  public List<Facet> getMyNeighbors() {
+    return myNeighbors;
+  }
+
+  /**
+   * Sets the list of facet neighbors of this facet.
+   * @param myNeighbors the myNeighbors to set
+   */
+  public void setMyNeighbors(List<Facet> myNeighbors) {
+    this.myNeighbors = myNeighbors;
+  }
+  
+  /**
+   * Adds a facet neighbor to the list of facet neighbors of this facet.
+   * @param neighbor The facet neighbor to add.
+   */
+  public void addNeighbor(Facet neighbor) {
+    this.myNeighbors.add(neighbor);
+  }
+  
+  /**
+   * Returns the area of this facet. This method is implemented only for plane triangular facets which vertices are
+   * defined in the CCW orientation.
+   * @return The area of this facet.
+   */
+  public double getMyArea() {
+    double area = 0;
+    if (this.getMyEdges().size() == 3) {
+      IVector u = this.getFirstVector();
+      IVector v = this.getSecondVector();
+      v.negate();
+      IVector crossProduct = u.cross(v);
+      area = 0.5 * (crossProduct.norm());
+    } else {
+      System.out.println("The facet has to be a triangle");
+    }
+    return area;
+  }
+  
+  
+  /**
+   * Returns the centroid of this facet. This method is implemented only for plane facets.
+   * @return The centroid of this facet.
+   */
+  public IPoint3d getMyCentroid() {
+    int n = this.getMyVertices().size();
+    ListIterator<Vertex> vertices = this.getMyVertices().listIterator();
+    double x = 0;
+    double y = 0;
+    double z = 0;
+    while (vertices.hasNext()) {
+      Vertex vertex = vertices.next();
+      x += (1/n) * vertex.getCoords().getX();
+      y += (1/n) * vertex.getCoords().getY();
+      z += (1/n) * vertex.getCoords().getZ();
+    }
+    IPoint3d centroid = new IPoint3d(x, y, z);
+    
+    return centroid;
+  }
+  
+  /**
+   * Computes the normal vector of this facet. This method is implemented only for plane triangular facets which vertices are
+   * defined in the CCW orientation.
+   */
+  private void computeNormalVector() {
+    if (this.getMyEdges().size() == 3) {
+      IVector u = this.getFirstVector();
+      IVector v = this.getSecondVector();
+      IVector crossProduct = u.cross(v);
+      double norm = crossProduct.norm();
+      IVector normal = crossProduct.scaleVector(norm);
+      this.setNormalVector(normal);
+    } else {
+      System.out.println("The facet has to be a triangle");
+    }
+  }
+  
+  /**
+   * Returns the first edge of this facet as a vector. This method is implemented only for plane triangular facets which vertices are
+   * defined in the CCW orientation.
+   * @return the first edge of this facet as a vector.
+   */
+  private IVector getFirstVector() {
+    FacetEdge edge = this.getMyEdges().get(0);
+    Vertex a = edge.getMyVertices().get(0);
+    Vertex b = edge.getMyVertices().get(1);
+    double x = b.getCoords().getX() - a.getCoords().getX();
+    double y = b.getCoords().getY() - a.getCoords().getY();
+    double z = b.getCoords().getZ() - a.getCoords().getZ();
+    IVector firstVector = new IVector(3);
+    firstVector.setElement(0, x);
+    firstVector.setElement(1, y);
+    firstVector.setElement(2, z);
+    
+    return firstVector;
+  }
+  
+  /**
+   * Returns the second edge of this facet as a vector. This method is implemented only for plane triangular facets which vertices are
+   * defined in the CCW orientation.
+   * @return the second edge of this facet as a vector.
+   */
+  private IVector getSecondVector() {
+    FacetEdge edge = this.getMyEdges().get(1);
+    Vertex b = edge.getMyVertices().get(1);
+    Vertex c = edge.getMyVertices().get(2);
+    double x = c.getCoords().getX() - b.getCoords().getX();
+    double y = c.getCoords().getY() - b.getCoords().getY();
+    double z = c.getCoords().getZ() - b.getCoords().getZ();
+    IVector secondVector = new IVector(3);
+    secondVector.setElement(0, x);
+    secondVector.setElement(1, y);
+    secondVector.setElement(2, z);
+    
+    return secondVector;
+  }
+  
+
+}

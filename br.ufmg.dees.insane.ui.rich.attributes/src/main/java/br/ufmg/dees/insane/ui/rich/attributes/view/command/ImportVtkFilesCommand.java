@@ -36,11 +36,21 @@ import br.ufmg.dees.insane.parser.transcriptor.XmlWritterVtkToFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXml;
 import br.ufmg.dees.insane.ui.rich.attributes.GfemInternalInterfaceAttributes;
 
+import java.awt.GridBagLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.ListIterator;
 
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JFileChooser;
+import javax.swing.JFrame;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextArea;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to
@@ -50,7 +60,16 @@ import javax.swing.JOptionPane;
  * @author Kelson Wolff, Roque Pitangueira
  * @since 19/07/2017
  */
-public class ImportVtkFilesCommand implements Command {
+public class ImportVtkFilesCommand extends JFrame implements Command, ActionListener {
+  
+  private static final long serialVersionUID = 1L;
+  
+  JPanel jPanel = new JPanel();
+  JButton jButton = new JButton("Click");
+  JTextArea textArea = new JTextArea(5, 100);
+  GridBagLayout gridBagLayout1 = new GridBagLayout();
+  GridBagLayout gridBagLayout2 = new GridBagLayout();
+  private int checkedOption = 0;
   
   private InsaneInterface owner;
   private JFileChooser fileChooser = new JFileChooser();
@@ -85,7 +104,16 @@ public class ImportVtkFilesCommand implements Command {
    * @throws Exception exception
    */
   public void execute() {
-    File[] files = new File[3];
+    
+    this.showMultipleInputMessageDialog();
+    
+    String femDataFile = null;
+    String solid3DFile = null;
+    String crack2DFile = null;
+    String vtkGeo2DFile = null;
+    String vtkGeo3DFile = null;
+    
+    ArrayList<File> files = new ArrayList<File>();
     String path = "";
     validFile = false;
     while (!validFile) {
@@ -94,13 +122,35 @@ public class ImportVtkFilesCommand implements Command {
       if (retVal == JFileChooser.APPROVE_OPTION) {
         // Checks if the file exists and is readable
         path = fileChooser.getSelectedFile().getPath();
+        
+        switch (checkedOption) {
+          case 1:
+            files.add(new File(path + File.separator + "FEMDATA.txt"));
+            files.add(new File(path + File.separator + "SOLID3D.vtk"));
+            files.add(new File(path + File.separator + "CRACK2D.vtk"));
+            femDataFile = files.get(0).getPath();
+            solid3DFile = files.get(1).getPath();
+            crack2DFile = files.get(2).getPath();
+            break;
+          case 2:
+            files.add(new File(path + File.separator + "FEMDATA.txt"));
+            files.add(new File(path + File.separator + "VTKGEO3D.vtk"));
+            femDataFile = files.get(0).getPath();
+            vtkGeo3DFile = files.get(1).getPath();
+            break;
+          case 3:
+            files.add(new File(path + File.separator + "FEMDATA.txt"));
+            files.add(new File(path + File.separator + "VTKGEO2D.vtk"));
+            femDataFile = files.get(0).getPath();
+            vtkGeo2DFile = files.get(1).getPath();
+            break;
+          default:
+            break;
+        }
 
-        files[0] = new File(path + File.separator + "FEMDATA.txt");
-        files[1] = new File(path + File.separator + "SOLID3D.vtk");
-        files[2] = new File(path + File.separator + "CRACK2D.vtk"); 
-
-        for (int i = 0; i < files.length; i++) {
-          File file = files[i];
+        ListIterator<File> filesIterator = files.listIterator();
+        while (filesIterator.hasNext()) {
+          File file = filesIterator.next();
           if (file.exists() && file.isFile() && file.canRead()) {
             validFile = true;
           } else {
@@ -113,14 +163,12 @@ public class ImportVtkFilesCommand implements Command {
       }
     }
 
-    String femDataFile = files[0].getPath();
-    String solid3DFile = files[1].getPath();
-    String crack2DFile = files[2].getPath();
-
     TranscriptionVtkToModelData transcriptor = new TranscriptionVtkToModelData();
     transcriptor.setFemDataFile(femDataFile); 
     transcriptor.setSolid3DFile(solid3DFile);
     transcriptor.setCrack2DFile(crack2DFile);
+    transcriptor.setVtkGeo3DFile(vtkGeo3DFile);
+    transcriptor.setVtkGeo2DFile(vtkGeo2DFile);
 
     try {
       transcriptor.fillModelFromVtk();
@@ -179,6 +227,51 @@ public class ImportVtkFilesCommand implements Command {
   public void redo() {
     // TODO Auto-generated method stub
 
+  }
+
+  @Override
+  public void actionPerformed(ActionEvent e) {
+    if (e.getSource() == jButton) {
+      showMultipleInputMessageDialog();
+    }
+  }
+  
+  private void showMultipleInputMessageDialog() {
+
+    textArea.setText("");
+    final JCheckBox checkBoxA = new JCheckBox();
+    final JCheckBox checkBoxB = new JCheckBox();
+    final JCheckBox checkBoxC = new JCheckBox();
+    
+    String text1 = "Check only one option below:" + "\n" + "\n";
+    String textA = "Import 3D crack propagation files:" + "\n" + "FEMDATA.txt + SOLID3D.vtk + CRACK2D.vtk";
+    String textB = "Import standard 3D vtk file:" + "\n" + "FEMDATA.txt + VTKGEO3D.vtk";
+    String textC = "Import standard 2D vtk file:" + "\n" + "FEMDATA.txt + VTKGEO2D.vtk";
+    String textError = "You must choose at least one option and no more than one";
+
+    Object[] inputFields = { text1,
+        textA, checkBoxA, "\n",
+        textB, checkBoxB, "\n",
+        textC, checkBoxC, "\n" };
+
+    int option = JOptionPane.showConfirmDialog(this, inputFields, "Import VTK files", JOptionPane.OK_CANCEL_OPTION, JOptionPane.INFORMATION_MESSAGE);
+
+    if (option == JOptionPane.OK_OPTION) {
+      String text = "";
+      if (checkBoxA.isSelected()) {
+        text = textA;
+        checkedOption = 1;
+      } else if (checkBoxB.isSelected()) {
+        text = textB;
+        checkedOption = 2;
+      } else if (checkBoxC.isSelected()) {
+        text = textC;
+        checkedOption = 3;
+      } else {
+        JOptionPane.showMessageDialog(this, textError);
+      }
+      textArea.setText(text);
+    }
   }
 
 }
