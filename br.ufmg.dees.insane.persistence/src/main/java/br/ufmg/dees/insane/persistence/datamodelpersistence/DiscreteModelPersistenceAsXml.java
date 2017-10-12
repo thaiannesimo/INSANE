@@ -484,17 +484,31 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
               //The label of the face
               label = elmFace.getAttributeValue(new QName(null, "label")).trim();
-              face = this.discreteModel.getDomainTopology().getFace(label);
 
-              //The analysis model
-              am = elmFace.getFirstChildWithName(new QName(ns, "AnalysisModel")).getText().trim();
-              face.setValue(DataModel.ANALYSIS_MODEL, AnalysisModel.createInstance(am));
+              if (!(label == null)) {
+                face = this.discreteModel.getDomainTopology().getFace(label);
 
-              //The constitutive model
-              cm = elmFace.getFirstChildWithName(new QName(ns, "ConstitutiveModel")).getText().trim();
-              face.setValue(DataModel.CONSTITUTIVE_MODEL, ConstitutiveModel.createInstance(cm, 
-                  this.discreteModel.getGlobalAnalysisModel().getClass().getSimpleName()));  
+                //The analysis model
+                am = elmFace.getFirstChildWithName(new QName(ns, "AnalysisModel")).getText().trim();
+                face.setValue(DataModel.ANALYSIS_MODEL, AnalysisModel.createInstance(am));  
 
+                //The constitutive model
+                cm = elmFace.getFirstChildWithName(new QName(ns, "ConstitutiveModel")).getText().trim();
+                face.setValue(DataModel.CONSTITUTIVE_MODEL, ConstitutiveModel.createInstance(cm, 
+                    this.discreteModel.getGlobalAnalysisModel().getClass().getSimpleName()));  
+              } else {
+                //The analysis model
+                am = elmFace.getFirstChildWithName(new QName(ns, "AnalysisModel")).getText().trim();
+                //The constitutive model
+                cm = elmFace.getFirstChildWithName(new QName(ns, "ConstitutiveModel")).getText().trim();
+                ListIterator<Face> faces = this.getDiscreteModel().getDomainTopology().getFacesList().listIterator();
+                while (faces.hasNext()) {
+                  face = faces.next();
+                  face.setValue(DataModel.ANALYSIS_MODEL, AnalysisModel.createInstance(am));
+                  face.setValue(DataModel.CONSTITUTIVE_MODEL, ConstitutiveModel.createInstance(cm, 
+                      this.discreteModel.getGlobalAnalysisModel().getClass().getSimpleName()));
+                }
+              }
             } //End of <Face>
 
           }
@@ -761,7 +775,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                 text = xmlElement.getText().trim();
                 ((SmoothingDomain) intDom).setDg(this.discreteModel.getDegeneration(text));
               }
-              
+
               //The <AnalysisModel>
               xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "AnalysisModel"));
               if (!(xmlElement == null)) {
@@ -769,7 +783,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                 am = AnalysisModel.createInstance(text);
                 ((SmoothingDomain) intDom).setAnalysisModel(am);
               }
-              
+
               //The <ConstitutiveModel>
               xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "ConstitutiveModel"));
               if (!(xmlElement == null)) {
@@ -777,7 +791,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                 cm = ConstitutiveModel.createInstance(text, this.discreteModel.getGlobalAnalysisModel().getClass().getSimpleName());
                 ((SmoothingDomain) intDom).setConstitutiveModel(cm);
               }
-              
+
             }
 
             //The <IntegrationOrder>
@@ -1281,9 +1295,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       //Adding the radial function to the basis functions
       elmBasisFunc.addChild(elmRadialFunction);
     }
-    
+
     elmShape.addChild(elmBasisFunc);
-    
+
     //Fill the <PolynomialReproduction>
     if (this.getDiscreteModel().getShape() instanceof RPimPolyReproductionShape) {
       OMElement elmPolynomialRep = Persistence.getFac().createOMElement("PolynomialReproduction", "http://www.dees.ufmg.br", null);
@@ -1295,10 +1309,10 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       OMElement elmNumberPolyTerms = Persistence.getFac().createOMElement("NumberPolynomialTerms", "http://www.dees.ufmg.br", null);
       elmNumberPolyTerms.addChild(Persistence.getFac().createOMText(String.valueOf(((RPimPolyReproductionShape) this.getDiscreteModel().getShape()).getNumPolynomialTerms())));
       elmPolynomialRep.addChild(elmNumberPolyTerms);
-      
+
       elmShape.addChild(elmPolynomialRep);
     }
-    
+
     this.elmDiscreteModelParameters.addChild(elmShape);
 
     //Fill the <SupportNodesSelection>
@@ -3446,17 +3460,17 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           OMElement elmDegeneration = fac.createOMElement("Degeneration", "http://www.dees.ufmg.br", null);
           elmDegeneration.addChild(fac.createOMText(((SmoothingDomain) intDom).getDg().getOriginalLabel()));
           elmIntDom.addChild(elmDegeneration);
-          
+
           //Create the <AnalysisModel>
           OMElement elmAnalysisModel = fac.createOMElement("AnalysisModel", "http://www.dees.ufmg.br", null);
           elmAnalysisModel.addChild(fac.createOMText(((SmoothingDomain) intDom).getAnalysisModel().getLabel()));
           elmIntDom.addChild(elmAnalysisModel);
-          
+
           //Create the <ConstitutiveModel>
           OMElement elmConstitutiveModel = fac.createOMElement("ConstitutiveModel", "http://www.dees.ufmg.br", null);
           elmConstitutiveModel.addChild(fac.createOMText(((SmoothingDomain) intDom).getConstitutiveModel().getLabel()));
           elmIntDom.addChild(elmConstitutiveModel);
-          
+
         }
 
         //Set the integration order
@@ -4621,7 +4635,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         //Appending the step
         fileWriter.append(step);
         fileWriter.append(this.COMMA_DELIMITER);
-        
+
         //Appending the load factor
         fileWriter.append(loadFactor);
         fileWriter.append(this.COMMA_DELIMITER);
@@ -4837,16 +4851,16 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             } //End loop over the integration points
           } //End loop over the integration cells
         } else {
-          
+
           dg = ((SmoothingDomain) intDom).getDg();
-          
+
           //Appending the step
           fileWriter.append(step);
           fileWriter.append(this.COMMA_DELIMITER);
-          
+
           fileWriter.append(intDom.getLabel());
           fileWriter.append(this.COMMA_DELIMITER);
-          
+
           fileWriter.append(String.valueOf(intDom.getValues().get(SmoothingDomain.SMOOTHING_AREA)));
           fileWriter.append(this.COMMA_DELIMITER);
 

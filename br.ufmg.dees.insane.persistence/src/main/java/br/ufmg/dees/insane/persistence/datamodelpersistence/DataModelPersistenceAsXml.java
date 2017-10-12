@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.persistence.datamodelpersistence;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -168,19 +169,19 @@ public class DataModelPersistenceAsXml extends Persistence {
       String domain = discreteModelParametersElement.getAttributeValue(new QName(null, "domain")).trim();
       this.dataModel.addDiscreteModelParameters(DataModel.MODEL, modelType);
       this.dataModel.addDiscreteModelParameters(DataModel.DOMAIN, domain);
-      
+
       //Reading the <PimModelGenerator>
       if (!(discreteModelParametersElement.getFirstChildWithName(new QName(ns, "DiscreteModelGenerator")) == null)) {
         text = discreteModelParametersElement.getFirstChildWithName(new QName(ns, "DiscreteModelGenerator")).getText().trim();
         this.dataManager = MeshfreeModelGenerator.createInstance(text);
       }
 
-//      //Initialization of the model generator
-//      if (modelType.equals(NsPimMeshfreeModel.class.getSimpleName())) {
-//        this.dataManager = new PimModelGenerator();
-//      } else {
-//        throw new Exception("Invalid ProblemGenerator");
-//      }
+      //      //Initialization of the model generator
+      //      if (modelType.equals(NsPimMeshfreeModel.class.getSimpleName())) {
+      //        this.dataManager = new PimModelGenerator();
+      //      } else {
+      //        throw new Exception("Invalid ProblemGenerator");
+      //      }
 
       //Setting the data model into the data manager
       this.dataManager.setDataModel(this.dataModel);
@@ -215,16 +216,16 @@ public class DataModelPersistenceAsXml extends Persistence {
           text = nodesStrategyElement.getAttributeValue(new QName(null, "type")).trim();
           //Creating an instance of the nodal distribution strategy
           nodesStrategy = NodalDistributionStrategy.createInstance(text);
-          
+
           //Reading the <TriangularSubdivisionSize>
           if (!(nodesStrategyElement.getFirstChildWithName(new QName(ns, "TriangularSubdivisionSize")) == null)) {
             text = nodesStrategyElement.getFirstChildWithName(new QName(ns, "TriangularSubdivisionSize")).getText().trim();
             ((RandomDistribution) nodesStrategy).setSubdivisionSize(Double.parseDouble(text));
           }
-          
+
           //Setting the nodal distribution stategy into the model
           this.dataModel.setNodalDistribution(nodesStrategy);
-          
+
         } else {
           throw new Exception("Invalid NodalDistributionStrategy Class");
         } //End of <NodalDistributionStrategy>
@@ -248,7 +249,7 @@ public class DataModelPersistenceAsXml extends Persistence {
             intOrder[0] = Integer.parseInt(intDomStrategyElement.getAttributeValue(new QName(null, "intOrd")).trim());
           }
           intDomStrategy.setIntegrationOrder(intOrder);
-          
+
           //The number of cells for each integration domain
           int cellsNumb = Integer.parseInt(intDomStrategyElement.getAttributeValue(new QName(null, "cells")).trim());
           ((TriangularCellBased2D) intDomStrategy).setNumberOfCells(cellsNumb);
@@ -311,7 +312,7 @@ public class DataModelPersistenceAsXml extends Persistence {
             shape.setBasisFunction(bf);
 
           } //End of <BasisFunctions>
-          
+
           if (shape instanceof RPimPolyReproductionShape) {
             //Read the <PolynomialReproduction>
             OMElement elmPolyRep = elmShape.getFirstChildWithName(new QName(ns, "PolynomialReproduction"));
@@ -410,32 +411,51 @@ public class DataModelPersistenceAsXml extends Persistence {
           HashMap<String, Object> faceAttributesMap = new HashMap<>();
           //The face label
           String faceLabel = faceAttributes.getAttributeValue(new QName(null, "label"));
-          //The analysis model
-          String amLabel = faceAttributes.getFirstChildWithName(new QName(ns, "AnalysisModel")).getText().trim();
-          AnalysisModel am = AnalysisModel.createInstance(amLabel);
-          //The constitutive model
-          String cmLabel = faceAttributes.getFirstChildWithName(new QName(ns, "ConstitutiveModel")).getText().trim();
-          ConstitutiveModel cm = ConstitutiveModel.createInstance(cmLabel, amLabel);
-          //The degeneration
-          String dgLabel = faceAttributes.getFirstChildWithName(new QName(ns, "Degeneration")).getText().trim();
-          Degeneration dg = this.dataModel.getPhysicalModel().getDegeneration(dgLabel);
-          //The shape function
-//          String shapeLabel = faceAttributes.getFirstChildWithName(new QName(ns, "ShapeFunction")).getText().trim();
-//          ArrayList<MeshfreeShape> shapes = (ArrayList<MeshfreeShape>) this.dataModel.getDiscreteModelParameters().get(DataModel.SHAPE_FUNCTIONS_LIST);
-//          ListIterator<MeshfreeShape> shapesList = shapes.listIterator();
-//          while (shapesList.hasNext()) {
-//            MeshfreeShape shape = shapesList.next();
-//            if (shapeLabel.equals(shape.getLabel())) {
-//              faceAttributesMap.put(DataModel.SHAPE_FUNCTION, shape);
-//            }
-//          }
 
-          faceAttributesMap.put(DataModel.ANALYSIS_MODEL, am);
-          faceAttributesMap.put(DataModel.CONSTITUTIVE_MODEL, cm);
-          faceAttributesMap.put(DataModel.DEGENERATION, dg);
+          if (!(faceLabel == null)) {
 
-          //Adding the attributes of this face to the faces attributes map in the data manager
-          this.dataModel.addFaceAttribute(faceLabel, faceAttributesMap);
+            //The analysis model
+            String amLabel = faceAttributes.getFirstChildWithName(new QName(ns, "AnalysisModel")).getText().trim();
+            AnalysisModel am = AnalysisModel.createInstance(amLabel);
+            //The constitutive model
+            String cmLabel = faceAttributes.getFirstChildWithName(new QName(ns, "ConstitutiveModel")).getText().trim();
+            ConstitutiveModel cm = ConstitutiveModel.createInstance(cmLabel, amLabel);
+            //The degeneration
+            String dgLabel = faceAttributes.getFirstChildWithName(new QName(ns, "Degeneration")).getText().trim();
+            Degeneration dg = this.dataModel.getPhysicalModel().getDegeneration(dgLabel);
+
+
+            faceAttributesMap.put(DataModel.ANALYSIS_MODEL, am);
+            faceAttributesMap.put(DataModel.CONSTITUTIVE_MODEL, cm);
+            faceAttributesMap.put(DataModel.DEGENERATION, dg);
+
+            //Adding the attributes of this face to the faces attributes map in the data manager
+            this.dataModel.addFaceAttribute(faceLabel, faceAttributesMap);
+
+          } else {
+
+            //The analysis model
+            String amLabel = faceAttributes.getFirstChildWithName(new QName(ns, "AnalysisModel")).getText().trim();
+            //The constitutive model
+            String cmLabel = faceAttributes.getFirstChildWithName(new QName(ns, "ConstitutiveModel")).getText().trim();
+            //The degeneration
+            String dgLabel = faceAttributes.getFirstChildWithName(new QName(ns, "Degeneration")).getText().trim();
+            
+            ListIterator<Face> faces = this.dataModel.getPhysicalModel().getDomainTopology().getFacesList().listIterator();
+            while (faces.hasNext()) {
+              String label = faces.next().getId();
+              AnalysisModel am = AnalysisModel.createInstance(amLabel);
+              ConstitutiveModel cm = ConstitutiveModel.createInstance(cmLabel, amLabel);
+              Degeneration dg = this.dataModel.getPhysicalModel().getDegeneration(dgLabel);
+              faceAttributesMap = new HashMap<>();
+              faceAttributesMap.put(DataModel.ANALYSIS_MODEL, am);
+              faceAttributesMap.put(DataModel.CONSTITUTIVE_MODEL, cm);
+              faceAttributesMap.put(DataModel.DEGENERATION, dg);
+              this.dataModel.addFaceAttribute(label, faceAttributesMap);
+              
+            }
+            
+          }
         }
       }
 
