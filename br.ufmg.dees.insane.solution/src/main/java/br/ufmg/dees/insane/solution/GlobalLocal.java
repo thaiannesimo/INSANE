@@ -32,8 +32,6 @@ import java.util.ListIterator;
 import java.util.Observable;
 import java.util.Observer;
 
-import no.uib.cipr.matrix.Matrix;
-import no.uib.cipr.matrix.Vector;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.BfsKirchhoffPlate;
@@ -67,9 +65,7 @@ import br.ufmg.dees.insane.assembler.HpCloudAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementLineValue;
-import br.ufmg.dees.insane.model.femmodel.generalvalue.FemValues;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressIntensityFactors;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressMethod;
@@ -329,7 +325,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         System.out.println("\nSolving Local, 2nd step\nLocal problem number " + locNum);
 
         this.setLocalAssembler(localAssemblerList.get(j));
-        
+        ArrayList<Element> realLocalElements;
         //Débora 27/03/2017
         //This is necessary because mfreemodels have mfreelementslist and gfemmodels have elementslist 
         if(localAssembler instanceof HpCloudAssembler){
@@ -344,8 +340,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           //Débora 27/03/2017 - adapted to allow hpcloudmodels 
           for (int i = 0; i < realLocalElements.size(); i++) {
             ArrayList<Element> localElements = new ArrayList<Element>();
-            localElements.add(localAssembler.getModel().getElementsList().get(i));
-            ((GFemElement) localAssembler.getModel().getElementsList().get(i)).setElementValues("LOCAL_ELEMENTS", localElements);
+            localElements.add(realLocalElements.get(i));
+            realLocalElements.get(i).setElementValues("LOCAL_ELEMENTS", localElements);
           }
       
           // end - creating ArrayList with labels
@@ -1010,32 +1006,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
    */
   public LinearEquationSystems getSel() {
     return sel;
-  }
-
-  /**
-   * @param iM IMatrix
-   * @param m Matrix
-   */
-  public void iMatrixToMatrix(IMatrix iM, Matrix m) {
-    for (int i = 0; i < m.numRows(); i++) {
-      for (int j = 0; j < m.numColumns(); j++) {
-        if (iM.getElement(i, j) != 0) {
-          m.set(i, j, iM.getElement(i, j));
-        }
-      }
-    }
-  }
-
-  /**
-   * @param iV IVector
-   * @param v vector
-   */
-  public void iVectorToVector(IVector iV, Vector v) {
-    for (int i = 0; i < v.size(); i++) {
-      if (iV.getElement(i) != 0) {
-        v.set(i, iV.getElement(i));
-      }
-    }
   }
 
   /**

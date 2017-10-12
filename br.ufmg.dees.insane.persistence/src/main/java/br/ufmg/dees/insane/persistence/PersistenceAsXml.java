@@ -472,7 +472,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    * @param fileName The output file name
    * @throws Exception An Exception can be thrown
    */
-  public 
   public void fillInsaneFromFile(String fileName) throws Exception {
     fillModelFromFile(fileName);
     fillSolutionFromFile(fileName);
