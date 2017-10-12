@@ -23,12 +23,13 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.xfemmodel.phenomenadetector;
 
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.LinearElasticConstModel;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -41,76 +42,76 @@ import java.util.ListIterator;
  */
 public class CohesiveCrackPropagation extends PhenomenaDetector {
 
-	/**
-	 * Comment for <code>serialVersionUID</code>.
-	 */
-	private static final long serialVersionUID = 1L;
+  /**
+   * Comment for <code>serialVersionUID</code>.
+   */
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * The tensile strength of the material.
-	 */
-	private double tensileStrength;
+  /**
+   * The tensile strength of the material.
+   */
+  private double tensileStrength;
 
-	/**
-	 * Constructor.
-	 */
-	public CohesiveCrackPropagation() {
+  /**
+   * Constructor.
+   */
+  public CohesiveCrackPropagation() {
 
-	}
+  }
 
-	/**
-	 * @return Returns the tensileStrength.
-	 */
-	public double getTensileStrength() {
-		return tensileStrength;
-	}
+  /**
+   * @return Returns the tensileStrength.
+   */
+  public double getTensileStrength() {
+    return tensileStrength;
+  }
 
-	/**
-	 * @param tensileStrength The tensileStrength to set.
-	 */
-	public void setTensileStrength(double tensileStrength) {
-		this.tensileStrength = tensileStrength;
-	}
+  /**
+   * @param tensileStrength The tensileStrength to set.
+   */
+  public void setTensileStrength(double tensileStrength) {
+    this.tensileStrength = tensileStrength;
+  }
 
-	/**
-	 * Verifies if the tensile strength limit is reached in any degeneration
-	 * point that belongs to provided XFEMElement elm. If this limit is reached,
-	 * the crack is allowed to carry its propagation out.
-	 * 
-	 * @param elm The provided XFEMElement.
-	 * @return True if tensile strength limit is reached in any degeneration
-	 *         point that belongs to provided XFEMElement elm and false if it
-	 *         isn't reached.
-	 * @throws Exception e
-	 */
-	public boolean verifyPhenomenonOccurrence(XFEMElement elm) throws Exception {
-		ListIterator<Degeneration> dgns = elm.getDegenerations().listIterator();
-		while (dgns.hasNext()) {
-			Degeneration dg = (Degeneration) dgns.next();
-			ConstitutiveModel cm = dg.getRepresentation().getCm();
-			if (cm instanceof LinearElasticConstModel) {
-				IVector stresses = elm.getDegenerationDualInternalVariables(dg);
-				IMatrix stressTensor = elm.getAnalysisModel().getActiveDualInternalVariablesTensor(stresses);
-				IMatrix stressTensor2D = new IMatrix(2, 2);
-				for (int i = 0; i < 2; i++) {
-					for (int j = 0; j < 2; j++) {
-						stressTensor2D.setElement(i, j, stressTensor.getElement(i, j));
-					}
-				}
-				IEigenvalueDecomposition eigenValues = new IEigenvalueDecomposition(stressTensor2D);
-				IMatrix principalStresses = eigenValues.getD();
-				for (int i = 0; i < principalStresses.getNumRow(); i++) {
-					for (int j = 0; j < principalStresses.getNumCol(); j++) {
-						if (i == j) {
-							if (principalStresses.getElement(i, j) >= this.tensileStrength) {
-								return true;
-							}
-						}
-					}
-				}
-			}
-		}
-		return false;
-	}
+  /**
+   * Verifies if the tensile strength limit is reached in any degeneration point
+   * that belongs to provided XFEMElement elm. If this limit is reached, the
+   * crack is allowed to carry its propagation out.
+   * 
+   * @param elm The provided XFEMElement.
+   * @return True if tensile strength limit is reached in any degeneration point
+   *         that belongs to provided XFEMElement elm and false if it isn't
+   *         reached.
+   * @throws Exception e
+   */
+  public boolean verifyPhenomenonOccurrence(XfemElement elm) throws Exception {
+    ListIterator<Degeneration> dgns = elm.getDegenerations().listIterator();
+    while (dgns.hasNext()) {
+      Degeneration dg = (Degeneration) dgns.next();
+      ConstitutiveModel cm = dg.getRepresentation().getCm();
+      if (cm instanceof LinearElasticConstModel) {
+        IVector stresses = elm.getDegenerationDualInternalVariables(dg);
+        IMatrix stressTensor = elm.getAnalysisModel().getActiveDualInternalVariablesTensor(stresses);
+        IMatrix stressTensor2D = new IMatrix(2, 2);
+        for (int i = 0; i < 2; i++) {
+          for (int j = 0; j < 2; j++) {
+            stressTensor2D.setElement(i, j, stressTensor.getElement(i, j));
+          }
+        }
+        IEigenvalueDecomposition eigenValues = new IEigenvalueDecomposition(stressTensor2D);
+        IMatrix principalStresses = eigenValues.getD();
+        for (int i = 0; i < principalStresses.getNumRow(); i++) {
+          for (int j = 0; j < principalStresses.getNumCol(); j++) {
+            if (i == j) {
+              if (principalStresses.getElement(i, j) >= this.tensileStrength) {
+                return true;
+              }
+            }
+          }
+        }
+      }
+    }
+    return false;
+  }
 
 }

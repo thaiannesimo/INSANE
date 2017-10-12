@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.model.gfemmodel.enrichmenttype;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;

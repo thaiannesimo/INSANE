@@ -58,15 +58,15 @@ import javax.swing.event.ChangeListener;
 /**
  * The dialog to choose the refining method and start the mesh generation.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since March, 2015.
  */
 public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionListener {
 
   /**
-   * @param parent
-   * @param modal
+   * Constructor.
+   * @param parent parent
+   * @param modal modal
    */
   public DefineRefiningGenerateMeshDialog(InternalInterfacePlaneMesh parent, boolean modal) {
     super(parent.getOwner(), modal);
@@ -81,14 +81,11 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
   // labels
   private JLabel label1;
 
-  // fields
-  // private DecimalField fieldSmoothLevel;
-
   // sliders
   private JSlider sliderSmoothLevel;
 
   // fields
-  private DecimalField fieldSL;
+  private DecimalField fieldSl;
 
   // buttons
   private JRadioButton exp;
@@ -127,8 +124,7 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
     panelCenterDecision = new JPanel();
     panelCenterDecision.setLayout(null);
     panelCenterDecision.setBorder(BorderFactory.createTitledBorder(null, "Refining algorithms",
-        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION,
-        new Font("Arial", 0, 11)));
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelCenterDecision.setBounds(5, 5, 510, 120);
     getContentPane().add(panelCenterDecision);
 
@@ -189,37 +185,12 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
     label1.setBounds(120, 70, 150, 25);
     panelCenterDecision.add(label1);
 
-    // // field smooth level
-    // fieldSmoothLevel = new DecimalField();
-    // fieldSmoothLevel.setText("1.0");
-    // fieldSmoothLevel.setFont(new Font("Arial", Font.PLAIN, 11));
-    // getContentPane().add(fieldSmoothLevel);
-    // fieldSmoothLevel.setBounds(210, 50, 50, 25);
-    // panelCenterDecision.add(fieldSmoothLevel);
-    //
-    // fieldSmoothLevel.addFocusListener(new FocusListener() {
-    //
-    // public void focusGained(FocusEvent e) {
-    // fieldSmoothLevel.setSelectionStart(0);
-    // fieldSmoothLevel.setSelectionEnd(fieldSmoothLevel.getText().length());
-    // }
-    //
-    //
-    //
-    // public void focusLost(FocusEvent e) {
-    // // TODO Auto-generated method stub
-    // }
-    //
-    // });
-
     sliderSmoothLevel = new JSlider(0, 100);
     sliderSmoothLevel.setBounds(230, 70, 200, 40);
     getContentPane().add(sliderSmoothLevel);
-    // sliderSmoothLevel.addChangeListener(this);
     sliderSmoothLevel.setMinorTickSpacing(10);
     sliderSmoothLevel.setMajorTickSpacing(20);
     sliderSmoothLevel.setPaintTicks(true);
-    // sliderSmoothLevel.setPaintLabels(true);
     panelCenterDecision.add(sliderSmoothLevel);
 
     ChangeListener changeListener = new ChangeListener() {
@@ -228,47 +199,30 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
           System.out.println(sliderSmoothLevel.getValue());
           double sParam = (double) new Integer(sliderSmoothLevel.getValue());
           double s = 0.5 + sParam * 0.01;
-          // double s = 0.0005 * Math.pow(sParam, 2.0) - 0.015 * sParam + 0.5;
           s = Math.round(s * 10000.0) / 10000.0;
-          fieldSL.setText(s + "");
+          fieldSl.setText(s + "");
         }
       }
     };
     sliderSmoothLevel.addChangeListener(changeListener);
 
-    // panelCenterDecision.addFocusListener(new FocusListener() {
-    //
-    // public void focusGained(FocusEvent e) {
-    // double sParam = sliderSmoothLevel.getValue();
-    // double s = 0.0005 * Math.pow(sParam, 2.0) - 0.015 * sParam + 0.5;
-    // fieldSL.setText(s + "");
-    // }
-    //
-    // public void focusLost(FocusEvent e) {
-    // double sParam = sliderSmoothLevel.getValue();
-    // double s = 0.0005 * Math.pow(sParam, 2.0) - 0.015 * sParam + 0.5;
-    // fieldSL.setText(s + "");
-    // }
-    //
-    // });
-
     // field smooth level
-    fieldSL = new DecimalField();
+    fieldSl = new DecimalField();
     if (controller.getModel().getValues().containsKey("smooth")) {
-      fieldSL.setText("" + ((Double) controller.getModel().getValue("smooth")));
+      fieldSl.setText("" + ((Double) controller.getModel().getValue("smooth")));
     } else {
-      fieldSL.setText("1.0");
+      fieldSl.setText("1.0");
     }
-    fieldSL.setFont(new Font("Arial", Font.PLAIN, 11));
-    getContentPane().add(fieldSL);
-    fieldSL.setBounds(440, 70, 50, 20);
-    panelCenterDecision.add(fieldSL);
+    fieldSl.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(fieldSl);
+    fieldSl.setBounds(440, 70, 50, 20);
+    panelCenterDecision.add(fieldSl);
 
-    fieldSL.addFocusListener(new FocusListener() {
+    fieldSl.addFocusListener(new FocusListener() {
 
       public void focusGained(FocusEvent e) {
-        fieldSL.setSelectionStart(0);
-        fieldSL.setSelectionEnd(fieldSL.getText().length());
+        fieldSl.setSelectionStart(0);
+        fieldSl.setSelectionEnd(fieldSl.getText().length());
       }
 
       public void focusLost(FocusEvent e) {
@@ -291,8 +245,7 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
         HalfEdgeDataStructure original = new HalfEdgeDataStructure();
 
         if (controller.getModel().getValues().containsKey("originalDataStructure")) {
-          original = (HalfEdgeDataStructure) controller.getModel()
-              .getValue("originalDataStructure");
+          original = (HalfEdgeDataStructure) controller.getModel().getValue("originalDataStructure");
         } else {
           original = controller.getModel();
         }
@@ -301,15 +254,12 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
         controller.getModel().setValue("originalDataStructure", original);
         controller.getModel().setValue("smooth", sliderSmoothLevel.getValue());
 
-        // intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(false);
         controller.deSelectAll();
 
-        // this.smoothLevel = 0.0005 * Math.pow(s, 2.0) - 0.015 * s + 0.5;
+        double sL = Double.parseDouble(fieldSl.getText());
 
-        double sL = Double.parseDouble(fieldSL.getText());
-
-        ConcentratedAsymmetricMeshConstructor meshConstructor = new ConcentratedAsymmetricMeshConstructor(
-            controller, original, exp.isSelected(), sL);
+        ConcentratedAsymmetricMeshConstructor meshConstructor = new ConcentratedAsymmetricMeshConstructor(controller,
+            original, exp.isSelected(), sL);
         Thread threadMesh = new Thread(meshConstructor);
 
         GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);
@@ -352,12 +302,9 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
     controller = null;
   }
 
-  /**
-   * @param e
-   */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
 }

@@ -80,29 +80,24 @@ public class ScaleColorsComposer implements Composable {
    */
   public ScaleColorsComposer(PostpView view, HalfEdgeDataStructure model) {
     this.view = view;
-    this.scaleColorsVisualizable = ((PostpViewState) ((IView) view).getViewState())
-        .getScaleColorsViewState();
+    this.scaleColorsVisualizable = ((PostpViewState) ((IView) view).getViewState()).getScaleColorsViewState();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public synchronized void compose() {
 
   }
 
-  /** {@inheritDoc} */
   public synchronized void draw(Graphics2D g) {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable dr) {
     GL2 gl = dr.getGL().getGL2();
-    if (((PostpViewState) this.view.getViewState()).getNodalsPlotContoursViewState()
-        .isContourOnOff()
-        || ((PostpViewState) this.view.getViewState()).getNodalsPlotContoursViewState()
-            .isContourMeshStateOnOff()
-        || ((PostpViewState) this.view.getViewState()).getElementsPlotContoursViewState()
-            .isContourOnOff()) {
+    if (((PostpViewState) this.view.getViewState()).getNodalsPlotContoursViewState().isContourOnOff()
+        || ((PostpViewState) this.view.getViewState()).getNodalsPlotContoursViewState().isContourMeshStateOnOff()
+        || ((PostpViewState) this.view.getViewState()).getElementsPlotContoursViewState().isContourOnOff()) {
       if (!this.view.getViewState().isInAction()) {
 
         gl.glPushMatrix();
@@ -263,7 +258,10 @@ public class ScaleColorsComposer implements Composable {
     gl.glEnable(GL2.GL_DEPTH_TEST);
   }
 
-  /** {@inheritDoc} */
+  /**
+   * Draws ScaleBotton.
+   * @param dr de
+   */
   public void drawScaleBotton(GLAutoDrawable dr) {
     GL2 gl = dr.getGL().getGL2();
     gl.glDisable(GL2.GL_DEPTH_TEST);
@@ -393,7 +391,10 @@ public class ScaleColorsComposer implements Composable {
     gl.glEnable(GL2.GL_DEPTH_TEST);
   }
 
-  /** {@inheritDoc} */
+  /**
+   * Draws ScaleTop.
+   * @param dr dr
+   */
   public void drawScaleTop(GLAutoDrawable dr) {
     GL2 gl = dr.getGL().getGL2();
     gl.glDisable(GL2.GL_DEPTH_TEST);
@@ -508,12 +509,12 @@ public class ScaleColorsComposer implements Composable {
   }
 
   /**
+   * Draws Description.
    * @param dr GLAutoDrawable
    */
   public void drawDescription(GLAutoDrawable dr) {
     GL2 gl = dr.getGL().getGL2();
-    LinkedList<Double> resLimits = ((PostpController) this.view.getController()).getResLimits();
-
+    
     NumberFormat f;
     f = NumberFormat.getNumberInstance(Locale.UK);
     f.setMaximumFractionDigits(((PostpViewState) this.view.getViewState()).getFracDigits());
@@ -530,6 +531,7 @@ public class ScaleColorsComposer implements Composable {
 
     String max = "";
     String min = "";
+    LinkedList<Double> resLimits = ((PostpController) this.view.getController()).getResLimits();
     if (resLimits.get(resLimits.size() - 1) > 0) {
       max = "+" + f.format(resLimits.get(resLimits.size() - 1));
     } else {
@@ -563,25 +565,19 @@ public class ScaleColorsComposer implements Composable {
       glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Max.: " + max.replace(",", ""));
     }
     if (this.scaleColorsVisualizable.getInfoPosition().equals("TR3")) {
-      gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY + 1.085 * deltaY,
-          positionZ);
+      gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY + 1.085 * deltaY, positionZ);
       glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Value: " + key);
-      gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY + 1.055 * deltaY,
-          positionZ);
+      gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY + 1.055 * deltaY, positionZ);
       glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Min.: " + min.replace(",", ""));
-      gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY + 1.025 * +deltaY,
-          positionZ);
+      gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY + 1.025 * +deltaY, positionZ);
       glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Max.: " + max.replace(",", ""));
     }
     if (this.scaleColorsVisualizable.getInfoPosition().equals("BR4")) {
-      gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY - 0.030 * deltaY,
-          positionZ);
+      gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY - 0.030 * deltaY, positionZ);
       glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Value: " + key);
-      gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY - 0.060 * deltaY,
-          positionZ);
+      gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY - 0.060 * deltaY, positionZ);
       glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Min.: " + min.replace(",", ""));
-      gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY - 0.090 * +deltaY,
-          positionZ);
+      gl.glRasterPos3d(width - 1.74 * positionX + 0.1 * deltaX, positionY - 0.090 * +deltaY, positionZ);
       glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "Max.: " + max.replace(",", ""));
     }
 
@@ -589,77 +585,71 @@ public class ScaleColorsComposer implements Composable {
     gl.glEnable(GL2.GL_DEPTH_TEST);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
 
   }
 
-  /** {@inheritDoc} */
-
+  @Override
+  public void select(IPoint3d p) {
+    // TODO Auto-generated method stub
+  }
+  
+  @Override
   public void selectAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public String getLabel() {
     return ScaleColorsComposer.SCALE_COLORS_COMPOSER;
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public void deSelectAll() {
 
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public Visualizable getVisualizable() {
     return this.scaleColorsVisualizable;
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public void setVisualizable(Visualizable visualizable) {
     this.scaleColorsVisualizable = (ScaleColorsVisualizable) visualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
-  public void select(IPoint3d p) {
-    // TODO Auto-generated method stub
-  }
-
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     // TODO Auto-generated method stub
   }

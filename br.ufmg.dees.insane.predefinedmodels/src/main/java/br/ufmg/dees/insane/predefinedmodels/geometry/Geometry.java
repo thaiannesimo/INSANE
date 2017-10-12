@@ -32,140 +32,217 @@ import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * Geometry class.
+ **/
 public abstract class Geometry {
 
-    public static final String BOUNDARY = "BOUNDARY";
-    public static final String DOMAIN = "DOMAIN";
+  public static final String BOUNDARY = "BOUNDARY";
+  public static final String DOMAIN = "DOMAIN";
 
-    private String label = "";
+  private String label = "";
 
-    private String elementType;
-    private String elementGeometry;
-    private int nunFactorlessElements;
-    private BooleanPointValues bpv;
+  private String elementType;
+  private String elementGeometry;
+  private int nunFactorlessElements;
+  private BooleanPointValues bpv;
 
-    private boolean internal;
+  private boolean internal;
 
-    private ArrayList<Node> nodesList;
-    private ArrayList<Element> elementsList;
+  private ArrayList<Node> nodesList;
+  private ArrayList<Element> elementsList;
 
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
+  /**
+   * @return The elementType.
+   **/
+  public String getElementType() {
+    return elementType;
+  }
 
-    /**@return The elementType. */
-    public String getElementType() { return elementType; }
-    
-    /**@return The elementGeometry. */
-    public String getElementGeometry() { return elementGeometry; }
+  /**
+   * @return The elementGeometry.
+   **/
+  public String getElementGeometry() {
+    return elementGeometry;
+  }
 
-    /**@return The nunFactorlessElements. */
-    public int getFactorlessNumberOfLinearElements() { return nunFactorlessElements; }
+  /**
+   * @return The nunFactorlessElements.
+   **/
+  public int getFactorlessNumberOfLinearElements() {
+    return nunFactorlessElements;
+  }
 
-    /**@return The bpv. */
-    public BooleanPointValues displacementPrescribed() { return bpv; }
+  /**
+   * @return The bpv.
+   **/
+  public BooleanPointValues displacementPrescribed() {
+    return bpv;
+  }
 
-    /**@return If is a internal. */
-    public boolean isInternal() { return internal; }
+  /**
+   * @return If is a internal.
+   **/
+  public boolean isInternal() {
+    return internal;
+  }
 
-    /**@return The label. */
-    public String getLabel() { return label; }
+  /**
+   * @return The label.
+   **/
+  public String getLabel() {
+    return label;
+  }
 
-    /**@return The nodesList. */
-    public ArrayList<Node> getNodesList() { return nodesList; }
+  /**
+   * @return The nodesList.
+   **/
+  public ArrayList<Node> getNodesList() {
+    return nodesList;
+  }
 
-    /**@return The elementsList. */
-    public ArrayList<Element> getElementsList() { return elementsList; }
+  /**
+   * @return The elementsList.
+   **/
+  public ArrayList<Element> getElementsList() {
+    return elementsList;
+  }
 
+  /**
+   * @param elementType The elementType to be set.
+   **/
+  public void setElementType(String elementType) {
+    this.elementType = elementType;
+  }
 
+  /**
+   * @param elementGeometry The elementGeometry to be set.
+   **/
+  public void setElementGeometry(String elementGeometry) {
+    this.elementGeometry = elementGeometry;
+  }
 
-    /**@param elementType The elementType to be set. */
-    public void setElementType(String elementType) { this.elementType = elementType; }
-    
-    /**@param elementGeometry The elementGeometry to be set. */
-    public void setElementGeometry(String elementGeometry) { this.elementGeometry = elementGeometry; }
+  /**
+   * @param nunFactorlessElements The nunFactorlessElements to be set.
+   **/
+  public void setNunOfFactorlessElements(int nunFactorlessElements) {
+    this.nunFactorlessElements = nunFactorlessElements;
+  }
 
-    /**@param nunFactorlessElements The nunFactorlessElements to be set. */
-    public void setNunOfFactorlessElements(int nunFactorlessElements) { this.nunFactorlessElements = nunFactorlessElements; }
+  /**
+   * @param bpv The bpv to be set.
+   **/
+  public void setPrescribedDisplacement(BooleanPointValues bpv) {
+    this.bpv = bpv;
+  }
 
-    /**@param bpv The bpv to be set. */
-    public void setPrescribedDisplacement(BooleanPointValues bpv) { this.bpv = bpv; }
+  /**
+   * @param internal The internal status.
+   **/
+  public void setInternal(boolean internal) {
+    this.internal = internal;
+  }
 
-    /**@param internal The internal status. */
-    public void setInternal(boolean internal) { this.internal = internal; }
+  /**
+   * @param label The label to be set.
+   **/
+  public void setLabel(String label) {
+    this.label = label;
+  }
 
-    /**@param label The label to be set. */
-    public void setLabel(String label) { this.label = label; }
+  /**
+   * @param nodesList The nodesList to be set.
+   **/
+  public void setNodesList(ArrayList<Node> nodesList) {
+    this.nodesList = nodesList;
+  }
 
-    /**@param nodesList The nodesList to be set. */
-    public void setNodesList(ArrayList<Node> nodesList) { this.nodesList = nodesList; }
+  /**
+   * @param elementsList The elementsList to be set.
+   **/
+  public void setElementsList(ArrayList<Element> elementsList) {
+    this.elementsList = elementsList;
+  }
 
-    /**@param elementsList The elementsList to be set. */
-    public void setElementsList(ArrayList<Element> elementsList) { this.elementsList = elementsList; }
+  /**
+   * @param a A BemNode to be added.
+   **/
+  public void add(Node a) {
+    nodesList.add(a);
+  }
 
+  /**
+   * @param a A BemElement to be added.
+   **/
+  public void add(Element a) {
+    elementsList.add(a);
+  }
 
+  /**
+   * @param label A String.
+   * @param array An ArrayList of GeometryCorner.
+   * @return A GeometryCorner.
+   */
+  public static GeometryCorner getGeometryCorner(String label, ArrayList<GeometryCorner> array) {
+    for (int i = 0; i < array.size(); i++) {
+      if (array.get(i).getLabel().equals(label)) {
+        return array.get(i);
+      }
+    }
+    return null;
+  }
 
-    /**@param a A BemNode to be added. */
-    public void add(Node a) { nodesList.add(a); }
+  /**
+   * @param label A String.
+   * @param array An ArrayList of GeometryEdge.
+   * @return A GeometryEdge.
+   */
+  public static GeometryEdge getGeometryEdge(String label, ArrayList<GeometryEdge> array) {
+    for (int i = 0; i < array.size(); i++) {
+      if (array.get(i).getLabel().equals(label)) {
+        return array.get(i);
+      }
+    }
+    return null;
+  }
 
-    /**@param a A BemElement to be added. */
-    public void add(Element a) { elementsList.add(a); }
+  /**
+   * @param c A GeometryCorner.
+   * @param edges An ArrayList of GeometryElement.
+   * @return A GeometryEdge[].
+   */
+  public static GeometryEdge[] getGeometryEdgesByCorner(GeometryCorner c, ArrayList<GeometryEdge> edges) {
 
+    GeometryEdge[] ge = new GeometryEdge[edges.size()];
 
+    int iEdge = 0;
 
-    /**@param label A String.
-     * @param array An ArrayList<GeometryCorner>.
-     * @return A GeometryCorner. */
-    public static GeometryCorner getGeometryCorner(String label, ArrayList<GeometryCorner> array) {
-        for (int i = 0; i < array.size(); i++) {
-            if (array.get(i).getLabel().equals(label)) { return array.get(i); }
-        }
-        return null;
+    for (int i = 0; i < edges.size(); i++) {
+
+      GeometryEdge g = edges.get(i);
+
+      if (g.getPi() == c || g.getPf() == c) {
+        ge[iEdge] = g;
+        iEdge++;
+      }
+
     }
 
+    return ge;
+  }
 
-    /**@param label A String.
-     * @param array An ArrayList<GeometryEdge>.
-     * @return A GeometryEdge. */
-    public static GeometryEdge getGeometryEdge(String label, ArrayList<GeometryEdge> array) {
-        for (int i = 0; i < array.size(); i++) {
-            if (array.get(i).getLabel().equals(label)) { return array.get(i); }
-        }
-        return null;
+  /**
+   * @param label A String.
+   * @param array An ArrayList of GeometrySurface.
+   * @return A GeometrySurface.
+   */
+  public static Geometry getGeometrySurface(String label, ArrayList<GeometrySurface> array) {
+    for (int i = 0; i < array.size(); i++) {
+      if (array.get(i).getLabel().equals(label)) {
+        return array.get(i);
+      }
     }
-    
-    /**@param c A GeometryCorner.
-     * @param edges An ArrayList<GeometryElement>.
-     * @return A GeometryEdge[]. */
-    public static GeometryEdge[] getGeometryEdgesByCorner(GeometryCorner c, ArrayList<GeometryEdge> edges) {
-
-        GeometryEdge[] ge = new GeometryEdge[edges.size()];
-        
-        int iEdge = 0;
-    	
-    	for (int i = 0; i < edges.size(); i++) {
-
-            GeometryEdge g = edges.get(i);
-
-            if (g.getPi() == c || g.getPf() == c) {
-            	ge[iEdge] = g;
-                iEdge++;                
-            }
-            
-    	}
-
-        return ge;
-    }
-
-    /**@param label A String.
-     * @param array An ArrayList<GeometrySurface>.
-     * @return A GeometrySurface. */
-    public static Geometry getGeometrySurface(String label, ArrayList<GeometrySurface> array) {
-        for (int i = 0; i < array.size(); i++) {
-            if (array.get(i).getLabel().equals(label)) { return array.get(i); }
-        }
-        return null;
-    }
+    return null;
+  }
 
 }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -34,45 +35,47 @@ import br.ufmg.dees.insane.commons.view.jogl.IView;
  */
 public class ZoomInCommand implements Command {
 
-	private InternalInterface intFrame;
+  private InternalInterface intFrame;
 
-	/**
-	 * The constructor.
-	 * @param parent the InternalInterfaceCrossSection
-	 */
-	public ZoomInCommand(InternalInterface parent) {
-		this.intFrame = parent;
-	}
+  /**
+   * The constructor.
+   * 
+   * @param parent the InternalInterfaceCrossSection
+   */
+  public ZoomInCommand(InternalInterface parent) {
+    this.intFrame = parent;
+  }
 
-	/** {@inheritDoc} */
-	public void execute() {
-		double[] limits = ((IView) intFrame.getView()).getViewState().getLimits();
-		double w = limits[3];
-		double h = limits[4];
-		double d = limits[5];
+  @Override
+  public void execute() {
+    double[] limits = ((IView) intFrame.getView()).getViewState().getLimits();
+    double w = limits[3];
+    double h = limits[4];
+    double d = limits[5];
 
-		double[] newLimits = limits;
-		newLimits[3] = w - (w * 0.5);
-		newLimits[4] = h - (h * 0.5);
-		newLimits[5] = d - (d * 0.5);
+    double[] newLimits = limits;
+    newLimits[3] = w - (w * 0.5);
+    newLimits[4] = h - (h * 0.5);
+    newLimits[5] = d - (d * 0.5);
 
-		((IView) intFrame.getView()).getViewState().setLimits(newLimits);
-		((IView) intFrame.getView()).getViewState().setLimitsHasChanged(true);
-		((IView) intFrame.getView()).getDrawingArea().setLimits(newLimits[0], newLimits[1], newLimits[2], newLimits[3], newLimits[4], newLimits[5]);
-		((IView) intFrame.getView()).getDrawingArea().display();
+    ((IView) intFrame.getView()).getViewState().setLimits(newLimits);
+    ((IView) intFrame.getView()).getViewState().setLimitsHasChanged(true);
+    ((IView) intFrame.getView()).getDrawingArea().setLimits(newLimits[0], newLimits[1], newLimits[2], newLimits[3],
+        newLimits[4], newLimits[5]);
+    ((IView) intFrame.getView()).getDrawingArea().display();
 
-	}
+  }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-	}
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

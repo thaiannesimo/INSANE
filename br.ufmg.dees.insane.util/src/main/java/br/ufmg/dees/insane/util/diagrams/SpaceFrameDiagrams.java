@@ -40,7 +40,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * 
  * A class to evaluate force and displacement diagrams in a given space frame
  * bar.
  * 
@@ -59,7 +58,6 @@ public class SpaceFrameDiagrams extends BarDiagrams {
     super();
   }
 
-  /** {@inheritDoc} */
   @Override
   protected IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs,
       ArrayList<PointValueArray> lfs) {
@@ -105,12 +103,15 @@ public class SpaceFrameDiagrams extends BarDiagrams {
         double dfx = (pointForceB.getDoublePointValue(0) - pointForceA.getDoublePointValue(0)) * dX / (xB - xA);
         double dfy = (pointForceB.getDoublePointValue(1) - pointForceA.getDoublePointValue(1)) * dX / (xB - xA);
         double dfz = (pointForceB.getDoublePointValue(2) - pointForceA.getDoublePointValue(2)) * dX / (xB - xA);
-        double dmx = (pointForceB.getDoublePointValue(3) - pointForceA.getDoublePointValue(3)) * dX / (xB - xA);
-        double dmy = (pointForceB.getDoublePointValue(4) - pointForceA.getDoublePointValue(4)) * dX / (xB - xA);
-        double dmz = (pointForceB.getDoublePointValue(5) - pointForceA.getDoublePointValue(5)) * dX / (xB - xA);
+        
         fx += pointForceA.getDoublePointValue(0) * dX + dfx * dX / 2.0;
         fy += pointForceA.getDoublePointValue(1) * dX + dfy * dX / 2.0;
         fz += pointForceA.getDoublePointValue(2) * dX + dfz * dX / 2.0;
+        
+        double dmx = (pointForceB.getDoublePointValue(3) - pointForceA.getDoublePointValue(3)) * dX / (xB - xA);
+        double dmy = (pointForceB.getDoublePointValue(4) - pointForceA.getDoublePointValue(4)) * dX / (xB - xA);
+        double dmz = (pointForceB.getDoublePointValue(5) - pointForceA.getDoublePointValue(5)) * dX / (xB - xA);
+        
         mx += pointForceA.getDoublePointValue(3) * dX + dmx * dX / 2.0;
         my += pointForceA.getDoublePointValue(4) * dX + dmy * dX / 2.0;
         mz += pointForceA.getDoublePointValue(5) * dX + dmz * dX / 2.0;
@@ -135,14 +136,12 @@ public class SpaceFrameDiagrams extends BarDiagrams {
     return f;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected String[] getForceLabels() {
     String[] dLabels = { "Nx", "Vy", "Vz", "Tx", "My", "Mz" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, PointValues da,
       SectionProperties cs) {
@@ -193,7 +192,6 @@ public class SpaceFrameDiagrams extends BarDiagrams {
     return dB;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected StringPointValues getDisplacementLabels() {
     StringPointValues spv = new StringPointValues();
@@ -206,7 +204,6 @@ public class SpaceFrameDiagrams extends BarDiagrams {
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected IVector getLocalDisplacements(IVector globalDisplacements) {
     IMatrix mat = new IMatrix(12, 12);
@@ -275,7 +272,6 @@ public class SpaceFrameDiagrams extends BarDiagrams {
     return mat.mul(globalDisplacements);
   }
 
-  /** {@inheritDoc} */
   @Override
   public Increment getDeformedShape(HashMap<String, ISequence> displacementDiagrams) {
     ISequence dx = displacementDiagrams.get("Dx");

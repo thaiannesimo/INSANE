@@ -39,161 +39,169 @@ import java.util.LinkedList;
  */
 public class Face implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private LinkedList<Loop> loopList = new LinkedList<Loop>();
-	private HashMap<String, Object> values;
-	private ArrayList<String> keys;
-	private Solid planarSubdivision;
-	private String id;
-	private LinkedList<Vertex> internalVertices = new LinkedList<Vertex>();
-	
-	/**
-	 * The constructor of this class.
-	 */
-	public Face() {
-		this.values = new HashMap<String, Object>();
-		this.keys = new ArrayList<String>();
-	}
+  private LinkedList<Loop> loopList = new LinkedList<Loop>();
+  private HashMap<String, Object> values;
+  private ArrayList<String> keys;
+  private Solid planarSubdivision;
+  private String id;
+  private LinkedList<Vertex> internalVertices = new LinkedList<Vertex>();
 
-	/**
-	 * The constructor of this class.
-	 * @param id The identification of this face.
-	 * @param loop The loop.
-	 */
-	public Face(String id, Loop loop) {
-		this.id = id;
-		this.loopList.add(loop);
-		this.values = new HashMap<String, Object>();
-		this.keys = new ArrayList<String>();
-	}
+  /**
+   * The constructor of this class.
+   */
+  public Face() {
+    this.values = new HashMap<String, Object>();
+    this.keys = new ArrayList<String>();
+  }
 
-	/**
-	 * @return Returns the planarSubdivision.
-	 */
-	public Solid getPlanarSubdivision() {
-		return planarSubdivision;
-	}
+  /**
+   * The constructor of this class.
+   * 
+   * @param id The identification of this face.
+   * @param loop The loop.
+   */
+  public Face(String id, Loop loop) {
+    this.id = id;
+    this.loopList.add(loop);
+    this.values = new HashMap<String, Object>();
+    this.keys = new ArrayList<String>();
+  }
 
-	/**
-	 * @param planarSubdivision The planarSubdivision to set.
-	 */
-	public void setPlanarSubdivision(Solid planarSubdivision) {
-		this.planarSubdivision = planarSubdivision;
-	}
+  /**
+   * @return Returns the planarSubdivision.
+   */
+  public Solid getPlanarSubdivision() {
+    return planarSubdivision;
+  }
 
-	/**
-	 * @return Returns the index.
-	 */
-	public String getId() {
-		return id;
-	}
+  /**
+   * @param planarSubdivision The planarSubdivision to set.
+   */
+  public void setPlanarSubdivision(Solid planarSubdivision) {
+    this.planarSubdivision = planarSubdivision;
+  }
 
-	/**
-	 * @param id The index to set.
-	 */
-	public void setIndex(String id) {
-		this.id = id;
-	}
+  /**
+   * @return Returns the index.
+   */
+  public String getId() {
+    return id;
+  }
 
-	/**
-	 * @return Returns the loopList.
-	 */
-	public LinkedList<Loop> getLoopList() {
-		return loopList;
-	}
+  /**
+   * @param id The index to set.
+   */
+  public void setIndex(String id) {
+    this.id = id;
+  }
 
-	/**
-	 * @param loopList The loopList to set.
-	 */
-	public void setLoopList(LinkedList<Loop> loopList) {
-		this.loopList = loopList;
-	}
-	
-	/** 
-	 * Returns a value of this face.
-	 * @param key The key of the value.
-	 * @return The face value.
-	 */
-	public Object getValue(String key) {
-		return this.values.get(key);
-	}
+  /**
+   * @return Returns the loopList.
+   */
+  public LinkedList<Loop> getLoopList() {
+    return loopList;
+  }
 
-	/**
-	 * The method set a value at a key of the face values.
-	 * @param key The key of the value.
-	 * @param value The value.
-	 */
-	public void setValue(String key, Object value) {
-		if (!this.keys.contains(key)) {
-			this.keys.add(key);
-		}
-		this.values.put(key, value);
-	}
+  /**
+   * @param loopList The loopList to set.
+   */
+  public void setLoopList(LinkedList<Loop> loopList) {
+    this.loopList = loopList;
+  }
 
-	/**
-	 * Returns true if the node has the point values for the key.
-	 * 
-	 * @param key The key of the point values.
-	 * @return True if the node has the point values for the key.
-	 */
-	public boolean valuesContainsKey(String key) {
-		return this.values.containsKey(key);
-	}
+  /**
+   * Returns a value of this face.
+   * 
+   * @param key The key of the value.
+   * @return The face value.
+   */
+  public Object getValue(String key) {
+    return this.values.get(key);
+  }
 
-	/**
-	 * The method return the values.
-	 * 
-	 * @return Returns The values.
-	 */
-	public HashMap<String, Object> getValues() {
-		return this.values;
-	}
+  /**
+   * The method set a value at a key of the face values.
+   * 
+   * @param key The key of the value.
+   * @param value The value.
+   */
+  public void setValue(String key, Object value) {
+    if (!this.keys.contains(key)) {
+      this.keys.add(key);
+    }
+    this.values.put(key, value);
+  }
 
-	/**
-	 * Returns the keys of this face.
-	 * @return The keys of this face.
-	 */
-	public ArrayList<String> getKeys() {
-		return keys;
-	}
+  /**
+   * Returns true if the node has the point values for the key.
+   * 
+   * @param key The key of the point values.
+   * @return True if the node has the point values for the key.
+   */
+  public boolean valuesContainsKey(String key) {
+    return this.values.containsKey(key);
+  }
 
-	/**
-	 * @param keys The keys to set.
-	 */
-	public void setKeys(ArrayList<String> keys) {
-		this.keys = keys;
-	}
+  /**
+   * The method return the values.
+   * 
+   * @return Returns The values.
+   */
+  public HashMap<String, Object> getValues() {
+    return this.values;
+  }
 
-	/**The method sets the HashMap.
-	 * @param values the values to set
-	 */
-	public void setValues(HashMap<String, Object> values) {
-		this.values = values;
-	}
+  /**
+   * Returns the keys of this face.
+   * 
+   * @return The keys of this face.
+   */
+  public ArrayList<String> getKeys() {
+    return keys;
+  }
 
-	/**
-	 * Returns true if the face contains the vertex.
-	 * @param vertex The vertex
-	 * @return If the face contains the vertex
-	 */
-	public boolean contains(Vertex vertex) {
-		boolean contains = false;
-		for (int i = 0; i < this.loopList.size(); i++) {
-			for (int j = 0; j < this.loopList.get(i).getHalfEdgeList().size(); j++) {
-				if (vertex.equals(this.loopList.get(i).getHalfEdgeList().get(j).getVertex())) {
-					contains = true;
-					break;
-				}
-			}
-		}
-		return contains;
-	}
+  /**
+   * @param keys The keys to set.
+   */
+  public void setKeys(ArrayList<String> keys) {
+    this.keys = keys;
+  }
 
-	/**
-	 * @return the internalVertices
-	 */
-	public LinkedList<Vertex> getInternalVertices() {
-		return internalVertices;
-	}
+  /**
+   * The method sets the HashMap.
+   * 
+   * @param values the values to set
+   */
+  public void setValues(HashMap<String, Object> values) {
+    this.values = values;
+  }
+
+  /**
+   * Returns true if the face contains the vertex.
+   * 
+   * @param vertex The vertex
+   * @return If the face contains the vertex
+   */
+  public boolean contains(Vertex vertex) {
+    boolean contains = false;
+    for (int i = 0; i < this.loopList.size(); i++) {
+      for (int j = 0; j < this.loopList.get(i).getHalfEdgeList().size(); j++) {
+        if (vertex.equals(this.loopList.get(i).getHalfEdgeList().get(j).getVertex())) {
+          contains = true;
+          break;
+        }
+      }
+    }
+    return contains;
+  }
+
+  /**
+   * Returns the internalVertices.
+   * @return the internalVertices
+   */
+  public LinkedList<Vertex> getInternalVertices() {
+    return internalVertices;
+  }
 }

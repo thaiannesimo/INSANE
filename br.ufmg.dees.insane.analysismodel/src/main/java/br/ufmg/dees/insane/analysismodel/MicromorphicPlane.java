@@ -33,7 +33,6 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 /**
  * A class representing a MicromorphicPlane.
- * 
  * @author Jamile Fuina
  * @since 12/06/2008
  */
@@ -49,7 +48,6 @@ public abstract class MicromorphicPlane extends Micromorphic {
 
   /**
    * Returns the inverse of jacobian matrix.
-   * 
    * @param a The jacobian matrix.
    * @return the inverse of jacobian matrix.
    */
@@ -60,30 +58,28 @@ public abstract class MicromorphicPlane extends Micromorphic {
     b.setElement(1, 0, ((-1) * (a.getElement(0, 1))));
     b.setElement(1, 1, a.getElement(0, 0));
     b.transpose();
-    b.setScale(1.0 / a.determinantLU());
+    b.setScale(1.0 / a.determinantLu());
     return (b);
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDominion() {
     return 2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
     return (gps.getThickness());
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getFactorCoupleStressXCurvaturesOperator(IMatrix m, IMatrix p) {
     double lf = p.getElement(3, 0);
     m.scale(1.0 / (lf * lf));
     return m;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Tensor getStressOrStrainTensor(IVector a, IMatrix p) {
     Tensor aux = new Tensor(2);
     aux.setElement(0, 0, a.getElement(0));
@@ -94,7 +90,7 @@ public abstract class MicromorphicPlane extends Micromorphic {
     return aux;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getStressOrStrainVector(IVector a) {
     IVector vec = new IVector(5);
     vec.setElement(0, a.getElement(0));
@@ -105,7 +101,7 @@ public abstract class MicromorphicPlane extends Micromorphic {
     return vec;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix reducedStressXStrainOperator(IMatrix a) {
     IMatrix m = new IMatrix(5, 5);
     m.setElement(0, 0, a.getElement(0, 0));
@@ -124,17 +120,17 @@ public abstract class MicromorphicPlane extends Micromorphic {
     return m;
   }
 
-  /** {@inheritDoc} */ // Used in microplane
+  @Override // Used in microplane
   public int getNumberStressOrStrain() {
     return 5;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberCoupleStressOrCurvatures() {
     return 4;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getCoupleStressOrCurvaturesVector(IVector a) {
     IVector vec = new IVector(4);
     vec.setElement(0, a.getElement(11));
@@ -144,7 +140,7 @@ public abstract class MicromorphicPlane extends Micromorphic {
     return vec;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix reducedCoupleStressXCurvaturesOperator(IMatrix a) {
     IMatrix m = new IMatrix(4, 4);
     m.setElement(0, 0, a.getElement(2, 2));

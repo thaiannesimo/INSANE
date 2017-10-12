@@ -23,72 +23,74 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.persistence;
 
 /**
  * A class that represents a Q12 sub-parametric element.
  * @author Lapo Gori
  * @since december 2014
- *
  */
 public class SubQ12 extends SubParametricQuadrilateral {
 
-	/**
-	 * @param nNodes number of nodes
-	 */
-	public SubQ12(int nNodes) {
-		super(nNodes);
-		// TODO Auto-generated constructor stub
-	}
-	
-	@Override
-	public void generatesNodes() {
-		
-		/**The xi coordinates of the nodes to be added to a specific side.*/
-		double[] a = new double[2];
-		
-		/**The eta coordinates of the nodes to be added to a specific side.*/
-		double[] b = new double[2];
-		
-		//Node 1
-		super.getElement().addNode(super.getNode(0));
-		
-		//Nodes 2 and 3
-		a[0] = -1. / 3;
-		b[0] = -1;
-		a[1] = 1. / 3;
-		b[1] = -1;
-		setBoundaryNodes(0, 1, a, b);
-		
-		//Node 4
-		super.getElement().addNode(super.getNode(1));
-		
-		//Nodes 5 and 6
-		a[0] = 1;
-		b[0] = -1. / 3;
-		a[1] = 1;
-		b[1] = 1. / 3;
-		setBoundaryNodes(1, 2, a, b);
-		
-		//Node 7
-		super.getElement().addNode(super.getNode(2));
-		
-		//Nodes 8 and 9
-		a[0] = 1. / 3;
-		b[0] = 1;
-		a[1] = -1. / 3;
-		b[1] = 1;
-		setBoundaryNodes(3, 2, a, b);
-		
-		//Node 10
-		super.getElement().addNode(super.getNode(3));
-		
-		//Nodes 11 and 12
-		a[0] = -1;
-		b[0] = 1. / 3;
-		a[1] = -1;
-		b[1] = -1. / 3;
-		setBoundaryNodes(0, 3, a, b);
-		
-	}
+  /**
+   * Constructor.
+   * @param nNodes number of nodes
+   */
+  public SubQ12(int nNodes) {
+    super(nNodes);
+    // TODO Auto-generated constructor stub
+  }
+
+  @Override
+  public void generatesNodes() {
+
+    /** The xi coordinates of the nodes to be added to a specific side. */
+    double[] a = new double[2];
+
+    /** The eta coordinates of the nodes to be added to a specific side. */
+    double[] b = new double[2];
+
+    // Node 1
+    super.getElement().addNode(super.getNode(0));
+
+    // Nodes 2 and 3
+    a[0] = -1. / 3;
+    b[0] = -1;
+    a[1] = 1. / 3;
+    b[1] = -1;
+    setBoundaryNodes(0, 1, a, b);
+
+    // Node 4
+    super.getElement().addNode(super.getNode(1));
+
+    // Nodes 5 and 6
+    a[0] = 1;
+    b[0] = -1. / 3;
+    a[1] = 1;
+    b[1] = 1. / 3;
+    setBoundaryNodes(1, 2, a, b);
+
+    // Node 7
+    super.getElement().addNode(super.getNode(2));
+
+    // Nodes 8 and 9
+    a[0] = 1. / 3;
+    b[0] = 1;
+    a[1] = -1. / 3;
+    b[1] = 1;
+    setBoundaryNodes(3, 2, a, b);
+
+    // Node 10
+    super.getElement().addNode(super.getNode(3));
+
+    // Nodes 11 and 12
+    a[0] = -1;
+    b[0] = 1. / 3;
+    a[1] = -1;
+    b[1] = -1. / 3;
+    setBoundaryNodes(0, 3, a, b);
+
+  }
+  
 }

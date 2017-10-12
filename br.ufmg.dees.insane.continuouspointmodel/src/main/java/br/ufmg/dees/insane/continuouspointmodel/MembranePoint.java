@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.continuouspointmodel;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -33,329 +34,308 @@ import java.io.Serializable;
 
 /**
  * A class representing an ReissnerMindlinPlatePoint analysis model.
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @since 13/05/2013
  */
-public class MembranePoint extends ContinuousPointModel implements Serializable  {
+public class MembranePoint extends ContinuousPointModel implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * Constructs a KirchhoffPlate AnalysisModel.
-	 */
-	public MembranePoint() {
-		
-	}
+  /**
+   * Constructs a KirchhoffPlate AnalysisModel.
+   */
+  public MembranePoint() {
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		IMatrix l = new IMatrix(3, 3);
-		l.setElement(0, 0, 1.0);
-		l.setElement(1, 1, 1.0);
-		l.setElement(2, 2, 1.0);
-		return l;
-	}
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getCompliance(IMatrix e) {
-		IMatrix c = new IMatrix(3, 3);
+  @Override
+  public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+    IMatrix l = new IMatrix(3, 3);
+    l.setElement(0, 0, 1.0);
+    l.setElement(1, 1, 1.0);
+    l.setElement(2, 2, 1.0);
+    return l;
+  }
 
-		double ex = e.getElement(0, 0);
-		double vxy = e.getElement(0, 1);
+  @Override
+  public IMatrix getCompliance(IMatrix e) {
+    IMatrix c = new IMatrix(3, 3);
 
-		double vyx = e.getElement(1, 0);
-		double ey = e.getElement(1, 1);
+    double ex = e.getElement(0, 0);
+    double vxy = e.getElement(0, 1);
 
-		double gxy = e.getElement(3, 3);
+    double vyx = e.getElement(1, 0);
+    double ey = e.getElement(1, 1);
 
-		c.setElement(0, 0, 1.0 / ex);
-		c.setElement(0, 1, -vyx / ey);
-		c.setElement(1, 0, -vxy / ex);
-		c.setElement(1, 1, 1.0 / ey);
-		c.setElement(2, 2, 1.0 / gxy);
+    double gxy = e.getElement(3, 3);
 
-		return c;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getDualInternalVariableOperator(IMatrix e) {
-		IMatrix d = new IMatrix(3, 3);
-		double ex = e.getElement(0, 0);
-		double ey = e.getElement(1, 1);
-		double vxy = e.getElement(0, 1);
-		double vyx = e.getElement(1, 0);
-		double gxy = e.getElement(3, 3);
-		double k = (1 / (1 - (vxy * vyx)));
+    c.setElement(0, 0, 1.0 / ex);
+    c.setElement(0, 1, -vyx / ey);
+    c.setElement(1, 0, -vxy / ex);
+    c.setElement(1, 1, 1.0 / ey);
+    c.setElement(2, 2, 1.0 / gxy);
 
-		d.setElement(0, 0, (k * ex));
-		d.setElement(0, 1, (k * vxy * ex));
-		d.setElement(1, 0, (k * vyx * ex));
-		d.setElement(1, 1, (k * ey));
-		d.setElement(2, 2, (k * (1 - (vyx * vxy)) * gxy));
-		return (d);
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
-		Tensor s = new Tensor(4);
+    return c;
+  }
 
-		double ex = e.getElement(0, 0);
-		double vxy = e.getElement(0, 1);
-		double vyx = e.getElement(1, 0);
-		double ey = e.getElement(1, 1);
-		double gxy = e.getElement(3, 3);
+  @Override
+  public IMatrix getDualInternalVariableOperator(IMatrix e) {
+    IMatrix d = new IMatrix(3, 3);
+    double ex = e.getElement(0, 0);
+    double ey = e.getElement(1, 1);
+    double vxy = e.getElement(0, 1);
+    double vyx = e.getElement(1, 0);
+    double gxy = e.getElement(3, 3);
+    double k = (1 / (1 - (vxy * vyx)));
 
-		double k = 1.0 / (1.0 - vxy * vyx);
-		s.setElement(0, 0, k * ex);
-		s.setElement(1, 1, k * vxy * ex);
-		s.setElement(3, 3, k * vyx * ey);
-		s.setElement(4, 4, k * ey);
-		s.setElement(0, 4, gxy);
-		s.setElement(1, 3, gxy);
-		s.setElement(4, 0, gxy);
-		s.setElement(3, 1, gxy);
-		return s;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public Tensor getComplianceTensor(IMatrix e) {
-		Tensor c = new Tensor(4);
+    d.setElement(0, 0, (k * ex));
+    d.setElement(0, 1, (k * vxy * ex));
+    d.setElement(1, 0, (k * vyx * ex));
+    d.setElement(1, 1, (k * ey));
+    d.setElement(2, 2, (k * (1 - (vyx * vxy)) * gxy));
+    return (d);
+  }
 
-		double ex = e.getElement(0, 0);
-		double vxy = e.getElement(0, 1);
+  @Override
+  public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
+    Tensor s = new Tensor(4);
 
-		double vyx = e.getElement(1, 0);
-		double ey = e.getElement(1, 1);
+    double ex = e.getElement(0, 0);
+    double vxy = e.getElement(0, 1);
+    double vyx = e.getElement(1, 0);
+    double ey = e.getElement(1, 1);
+    double gxy = e.getElement(3, 3);
 
-		double gxy = e.getElement(3, 3);
+    double k = 1.0 / (1.0 - vxy * vyx);
+    s.setElement(0, 0, k * ex);
+    s.setElement(1, 1, k * vxy * ex);
+    s.setElement(3, 3, k * vyx * ey);
+    s.setElement(4, 4, k * ey);
+    s.setElement(0, 4, gxy);
+    s.setElement(1, 3, gxy);
+    s.setElement(4, 0, gxy);
+    s.setElement(3, 1, gxy);
+    return s;
+  }
 
-		c.setElement(0, 0, 1.0 / ex);
-		c.setElement(1, 1, -vyx / ey);
-		c.setElement(3, 3, -vxy / ex);
-		c.setElement(4, 4, 1.0 / ey);
-		c.setElement(0, 4, 1.0 / gxy);
-		c.setElement(1, 3, 1.0 / gxy);
-		c.setElement(3, 1, 1.0 / gxy);
-		c.setElement(4, 0, 1.0 / gxy);
+  @Override
+  public Tensor getComplianceTensor(IMatrix e) {
+    Tensor c = new Tensor(4);
 
-		return c;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getMaterialDirectionMatrix(double angle) {
+    double ex = e.getElement(0, 0);
+    double vxy = e.getElement(0, 1);
 
-		// .................[  c*c     s*s      s*c   ]
-		// transformation = [  s*s     c*c     -s*c   ]
-		// .................[ -2*s*c  2*s*c   c*c-s*s ]
+    double vyx = e.getElement(1, 0);
+    double ey = e.getElement(1, 1);
 
-		double c = Math.cos(angle);
-		double s = Math.sin(angle);
+    double gxy = e.getElement(3, 3);
 
-		if (Math.abs(c) < ContinuousPointModel.ZERO) {
-			c = 0.0;
-		}
-		if (Math.abs(s) < ContinuousPointModel.ZERO) {
-			s = 0.0;
-		}
+    c.setElement(0, 0, 1.0 / ex);
+    c.setElement(1, 1, -vyx / ey);
+    c.setElement(3, 3, -vxy / ex);
+    c.setElement(4, 4, 1.0 / ey);
+    c.setElement(0, 4, 1.0 / gxy);
+    c.setElement(1, 3, 1.0 / gxy);
+    c.setElement(3, 1, 1.0 / gxy);
+    c.setElement(4, 0, 1.0 / gxy);
 
-		IMatrix te = new IMatrix(3, 3);
-		te.setElement(0, 0, c * c);
-		te.setElement(0, 1, s * s);
-		te.setElement(0, 2, s * c);
+    return c;
+  }
 
-		te.setElement(1, 0, s * s);
-		te.setElement(1, 1, c * c);
-		te.setElement(1, 2, -s * c);
+  @Override
+  public IMatrix getMaterialDirectionMatrix(double angle) {
 
-		te.setElement(2, 0, -2 * c * s);
-		te.setElement(2, 1, 2 * c * s);
-		te.setElement(2, 2, c * c - s * s);
+    // .................[ c*c s*s s*c ]
+    // transformation = [ s*s c*c -s*c ]
+    // .................[ -2*s*c 2*s*c c*c-s*s ]
 
-		return te;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public int getNumberOfInternalVariables() {
-		return 3; 
-	}
+    double c = Math.cos(angle);
+    double s = Math.sin(angle);
 
-	/** {@inheritDoc} */
-	@Override
-	public int getNumberOfDualInternalVariables() {
-		return 3; 
-	}
+    if (Math.abs(c) < ContinuousPointModel.ZERO) {
+      c = 0.0;
+    }
+    if (Math.abs(s) < ContinuousPointModel.ZERO) {
+      s = 0.0;
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
-		return toTensor(a);	
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public String[] getInternalVariablesLabels() {
-		//EPSILONxx, EPSILONyy, GAMAxy
-		String[] dLabels = {"\u03b5xx", "\u03b5yy", "\u03b3xy"};
-		return dLabels;
-	}
+    IMatrix te = new IMatrix(3, 3);
+    te.setElement(0, 0, c * c);
+    te.setElement(0, 1, s * s);
+    te.setElement(0, 2, s * c);
 
-	/** {@inheritDoc} */
-	@Override
-	public String[] getDualInternalVariablesLabels() {
-		//SIGMAxx, SIGMAyy, TAUxy
-		String[] dLabels = {"\u03c3xx", "\u03c3yy", "\u03c4xy"};
-		return dLabels;
-	}
+    te.setElement(1, 0, s * s);
+    te.setElement(1, 1, c * c);
+    te.setElement(1, 2, -s * c);
 
-	/** {@inheritDoc} */
-	@Override
-	public IVector expandVector(IVector a) {
-		IVector vector = new IVector(6);
-		vector.setElement(0, a.getElement(0));
-		vector.setElement(1, a.getElement(1));
-		vector.setElement(2, a.getElement(2));
-		return vector;
-	}
+    te.setElement(2, 0, -2 * c * s);
+    te.setElement(2, 1, 2 * c * s);
+    te.setElement(2, 2, c * c - s * s);
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix toTensor(IVector a) {
-		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setElement(0, 0, a.getElement(0));
-		tensor.setElement(0, 1, a.getElement(2));
-		tensor.setElement(1, 0, a.getElement(2));
-		tensor.setElement(1, 1, a.getElement(1));
-		return tensor;
-	}
+    return te;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IVector reducedVector(IVector a) {
-		IVector vector = new IVector(3);
-		vector.setElement(0, a.getElement(0));
-		vector.setElement(1, a.getElement(1));
-		vector.setElement(2, a.getElement(2));
-		return vector;
-	}
+  @Override
+  public int getNumberOfInternalVariables() {
+    return 3;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IVector toVector(IMatrix a) {
-		IVector vector = new IVector(3);
-		vector.setElement(0, a.getElement(0, 0));
-		vector.setElement(1, a.getElement(1, 1));
-		vector.setElement(2, a.getElement(0, 1));
-		return vector;
-	}
+  @Override
+  public int getNumberOfDualInternalVariables() {
+    return 3;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public String getLabel() {
-		return "MembranePoint";
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getActiveInternalVariablesTensor(IVector a) {
-		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setElement(0, 0, a.getElement(0));
-		tensor.setElement(0, 1, a.getElement(2) / 2.0);
-		tensor.setElement(1, 1, a.getElement(1));
-		tensor.setElement(1, 0, a.getElement(2) / 2.0);
-		return tensor;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IVector getActiveInternalVariablesVector(IMatrix a) {
-		IVector vec = new IVector(3);
-		vec.setElement(0, a.getElement(0, 0));
-		vec.setElement(1, a.getElement(1, 1));
-		vec.setElement(2, a.getElement(0, 1) * 2.0);
-		return vec;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
-		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setElement(0, 0, a.getElement(0));
-		tensor.setElement(0, 1, a.getElement(2));
-		tensor.setElement(1, 1, a.getElement(1));
-		tensor.setElement(1, 0, a.getElement(2));
-		return tensor;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IVector getActiveDualInternalVariablesVector(IMatrix a) {
-		IVector vec = new IVector(3);
-		vec.setElement(0, a.getElement(0, 0));
-		vec.setElement(1, a.getElement(1, 1));
-		vec.setElement(2, a.getElement(0, 1));
-		return vec;
-	}
+  @Override
+  public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
+    return toTensor(a);
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
- 
-        //................[ l1    m1    n1 ] eigenvector 1
-		// eigenVectors = [ l2    m2    n2 ] eigenvector 2
-		//................[ l3    m3    n3 ] eigenvector 3
-		
-		//.................[ l1*l1        m1*m1       l1*m1   ]
-		// transfomation = [ l2*l2        m2*m2       l2*m2   ]
-		//.................[ 2*l1*l2     2*m1*m2   l1*m2+l2*m1 ]
+  @Override
+  public String[] getInternalVariablesLabels() {
+    // EPSILONxx, EPSILONyy, GAMAxy
+    String[] dLabels = { "εxx", "εyy", "γxy" };
+    return dLabels;
+  }
 
-		IMatrix te = new IMatrix(3, 3);
-		
-		te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
-		te.setElement(0, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
-		te.setElement(0, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 1));
+  @Override
+  public String[] getDualInternalVariablesLabels() {
+    // SIGMAxx, SIGMAyy, TAUxy
+    String[] dLabels = { "σxx", "σyy", "τxy" };
+    return dLabels;
+  }
 
-		te.setElement(1, 0, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 0));
-		te.setElement(1, 1, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 1));
-		te.setElement(1, 2, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
+  @Override
+  public IVector expandVector(IVector a) {
+    IVector vector = new IVector(6);
+    vector.setElement(0, a.getElement(0));
+    vector.setElement(1, a.getElement(1));
+    vector.setElement(2, a.getElement(2));
+    return vector;
+  }
 
-		te.setElement(2, 0, 2.0 * eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
-		te.setElement(2, 1, 2.0 * eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
-		te.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1) + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
+  @Override
+  public IMatrix toTensor(IVector a) {
+    IMatrix tensor = new IMatrix(3, 3);
+    tensor.setElement(0, 0, a.getElement(0));
+    tensor.setElement(0, 1, a.getElement(2));
+    tensor.setElement(1, 0, a.getElement(2));
+    tensor.setElement(1, 1, a.getElement(1));
+    return tensor;
+  }
 
-		return te;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix reduceToMatrix(Tensor tensor) {
-		IMatrix s = new IMatrix(3, 3);
+  @Override
+  public IVector reducedVector(IVector a) {
+    IVector vector = new IVector(3);
+    vector.setElement(0, a.getElement(0));
+    vector.setElement(1, a.getElement(1));
+    vector.setElement(2, a.getElement(2));
+    return vector;
+  }
 
-		s.setElement(0, 0, tensor.getElement(0, 0));
-		s.setElement(0, 1, tensor.getElement(1, 1));
-		s.setElement(0, 2, tensor.getElement(0, 1));
+  @Override
+  public IVector toVector(IMatrix a) {
+    IVector vector = new IVector(3);
+    vector.setElement(0, a.getElement(0, 0));
+    vector.setElement(1, a.getElement(1, 1));
+    vector.setElement(2, a.getElement(0, 1));
+    return vector;
+  }
 
-		s.setElement(1, 0, tensor.getElement(3, 3));
-		s.setElement(1, 1, tensor.getElement(4, 4));
-		s.setElement(1, 2, tensor.getElement(3, 4));
+  @Override
+  public String getLabel() {
+    return "MembranePoint";
+  }
 
-		s.setElement(2, 0, tensor.getElement(0, 3));
-		s.setElement(2, 1, tensor.getElement(1, 4));
-		s.setElement(2, 2, tensor.getElement(0, 4));
+  @Override
+  public IMatrix getActiveInternalVariablesTensor(IVector a) {
+    IMatrix tensor = new IMatrix(3, 3);
+    tensor.setElement(0, 0, a.getElement(0));
+    tensor.setElement(0, 1, a.getElement(2) / 2.0);
+    tensor.setElement(1, 1, a.getElement(1));
+    tensor.setElement(1, 0, a.getElement(2) / 2.0);
+    return tensor;
+  }
 
-		return s;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
-		return e;
-	}
-	
+  @Override
+  public IVector getActiveInternalVariablesVector(IMatrix a) {
+    IVector vec = new IVector(3);
+    vec.setElement(0, a.getElement(0, 0));
+    vec.setElement(1, a.getElement(1, 1));
+    vec.setElement(2, a.getElement(0, 1) * 2.0);
+    return vec;
+  }
+
+  @Override
+  public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
+    IMatrix tensor = new IMatrix(3, 3);
+    tensor.setElement(0, 0, a.getElement(0));
+    tensor.setElement(0, 1, a.getElement(2));
+    tensor.setElement(1, 1, a.getElement(1));
+    tensor.setElement(1, 0, a.getElement(2));
+    return tensor;
+  }
+
+  @Override
+  public IVector getActiveDualInternalVariablesVector(IMatrix a) {
+    IVector vec = new IVector(3);
+    vec.setElement(0, a.getElement(0, 0));
+    vec.setElement(1, a.getElement(1, 1));
+    vec.setElement(2, a.getElement(0, 1));
+    return vec;
+  }
+
+  @Override
+  public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
+
+    // ................[ l1 m1 n1 ] eigenvector 1
+    // eigenVectors = [ l2 m2 n2 ] eigenvector 2
+    // ................[ l3 m3 n3 ] eigenvector 3
+
+    // .................[ l1*l1 m1*m1 l1*m1 ]
+    // transfomation = [ l2*l2 m2*m2 l2*m2 ]
+    // .................[ 2*l1*l2 2*m1*m2 l1*m2+l2*m1 ]
+
+    IMatrix te = new IMatrix(3, 3);
+
+    te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
+    te.setElement(0, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
+    te.setElement(0, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 1));
+
+    te.setElement(1, 0, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 0));
+    te.setElement(1, 1, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 1));
+    te.setElement(1, 2, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
+
+    te.setElement(2, 0, 2.0 * eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
+    te.setElement(2, 1, 2.0 * eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
+    te.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1)
+        + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
+
+    return te;
+  }
+
+  @Override
+  public IMatrix reduceToMatrix(Tensor tensor) {
+    IMatrix s = new IMatrix(3, 3);
+
+    s.setElement(0, 0, tensor.getElement(0, 0));
+    s.setElement(0, 1, tensor.getElement(1, 1));
+    s.setElement(0, 2, tensor.getElement(0, 1));
+
+    s.setElement(1, 0, tensor.getElement(3, 3));
+    s.setElement(1, 1, tensor.getElement(4, 4));
+    s.setElement(1, 2, tensor.getElement(3, 4));
+
+    s.setElement(2, 0, tensor.getElement(0, 3));
+    s.setElement(2, 1, tensor.getElement(1, 4));
+    s.setElement(2, 2, tensor.getElement(0, 4));
+
+    return s;
+  }
+
+  @Override
+  public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
+    return e;
+  }
+
 }

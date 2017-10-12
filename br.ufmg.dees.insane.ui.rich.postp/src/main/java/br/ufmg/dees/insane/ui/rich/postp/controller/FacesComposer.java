@@ -106,7 +106,7 @@ public class FacesComposer implements Composable {
     this.meshVisualizable = ((PostpViewState) view.getViewState()).getMeshVisualizable();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public synchronized void compose() {
     if (meshVisualizable.isMeshOnOff() && !(this.view.getViewState().isInAction())) {
       if (((PostpController) view.getController()).getVisibleFacesList().size() == 0) {
@@ -173,15 +173,13 @@ public class FacesComposer implements Composable {
           if (face.getPlanarSubdivision().getValues().containsKey("info")) {
             String info = (String) face.getPlanarSubdivision().getValue("info");
             if (info.equals("Reinforcement_Bar")) {
-              LineDraw line = new LineDraw(verticesList.get(0).getCoords(),
-                  verticesList.get(1).getCoords());
+              LineDraw line = new LineDraw(verticesList.get(0).getCoords(), verticesList.get(1).getCoords());
               line.setWidth(3.0f);
               line.setColor(new Color(200, 0, 0));
               this.facesDraw2.add(line);
             }
           } else {
-            LineDraw line = new LineDraw(verticesList.get(0).getCoords(),
-                verticesList.get(1).getCoords());
+            LineDraw line = new LineDraw(verticesList.get(0).getCoords(), verticesList.get(1).getCoords());
             line.setColor(new Color(0, 0, 255));
             this.facesDraw2.add(line);
 
@@ -210,7 +208,7 @@ public class FacesComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable dr) {
     if (faceVisualizable.isOn() && !(this.view.getViewState().isInAction())) {
       facesDraw(dr);
@@ -401,7 +399,7 @@ public class FacesComposer implements Composable {
           gl.glColor3i(255, 255, 255);
           gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
           gl.glEnable(GL2.GL_DEPTH_TEST);
-          glut.glutBitmapString(faceVisualizable.getFontOpenGL(), face.getId());
+          glut.glutBitmapString(faceVisualizable.getFontOpenGl(), face.getId());
           gl.glDisable(GL2.GL_DEPTH_TEST);
         }
       }
@@ -441,7 +439,7 @@ public class FacesComposer implements Composable {
     return d;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
     Draw draw;
     if (((PostpViewState) view.getViewState()).getFaceVisualizable().isSelectable()) {
@@ -465,7 +463,12 @@ public class FacesComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
+  public void select(Point p) {
+    // TODO Auto-generated method stub
+  }
+  
+  @Override
   public void selectAll() {
     ListIterator<Face> fcs = modelFemMesh.getFacesList().listIterator();
     while (fcs.hasNext()) {
@@ -475,28 +478,28 @@ public class FacesComposer implements Composable {
     this.view.getDrawingArea().recompose();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     this.facesDraw = new ArrayList<Draw>();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Visualizable getVisualizable() {
     return faceVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return FacesComposer.FACES_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable visualizable) {
     this.faceVisualizable = (FaceVisualizable) visualizable;
   }
@@ -519,33 +522,28 @@ public class FacesComposer implements Composable {
     this.selectedFaces = selectedFaces;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return this.faceVisualizable.isOn();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     this.faceVisualizable.setIsOn(isOn);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     return this.modelFemMesh;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     this.modelFemMesh = dataStructure;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
-    // TODO Auto-generated method stub
-  }
-
-  /** {@inheritDoc} */
-  public void select(Point p) {
     // TODO Auto-generated method stub
   }
 

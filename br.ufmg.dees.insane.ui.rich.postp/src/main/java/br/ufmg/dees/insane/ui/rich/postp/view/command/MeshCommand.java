@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -32,57 +33,61 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * Command to set on/off the mesh of the current model.
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @since January 2005
  */
 public class MeshCommand implements Command {
 
-	private GeneralInternalInterfacePostp parent;
+  private GeneralInternalInterfacePostp parent;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param parent The parent.
-	 */
-	public MeshCommand(GeneralInternalInterfacePostp parent) {
-		this.parent = parent;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param parent The parent.
+   */
+  public MeshCommand(GeneralInternalInterfacePostp parent) {
+    this.parent = parent;
+  }
 
-	/** {@inheritDoc} */
-	public synchronized void execute() {
-		if (((PostpViewState) ((IView) this.parent.getView()).getViewState()).getMeshVisualizable().isMeshOnOff()) {
-			((PostpViewState) ((IView) this.parent.getView()).getViewState()).getMeshVisualizable().setMeshOnOff(false);
-			((IView) this.parent.getView()).getDrawingArea().display();
-		} else {
-			((PostpViewState) ((IView) this.parent.getView()).getViewState()).getMeshVisualizable().setMeshOnOff(true);
-			((IView) this.parent.getView()).getDrawingArea().display();
-		}
-		parent.getView().getDrawingArea().display();
-	}
+  @Override
+  public synchronized void execute() {
+    if (((PostpViewState) ((IView) this.parent.getView()).getViewState()).getMeshVisualizable().isMeshOnOff()) {
+      ((PostpViewState) ((IView) this.parent.getView()).getViewState()).getMeshVisualizable().setMeshOnOff(false);
+      ((IView) this.parent.getView()).getDrawingArea().display();
+    } else {
+      ((PostpViewState) ((IView) this.parent.getView()).getViewState()).getMeshVisualizable().setMeshOnOff(true);
+      ((IView) this.parent.getView()).getDrawingArea().display();
+    }
+    parent.getView().getDrawingArea().display();
+  }
 
-	/** {@inheritDoc} */
-	public void undo() {
+  @Override
+  public void undo() {
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void redo() {
+  @Override
+  public void redo() {
 
-	}
+  }
 
-	/**
-	 * The method return the getParent.
-	 * @return the parent
-	 */
-	public GeneralInternalInterfacePostp getParent() {
-		return parent;
-	}
+  /**
+   * The method return the getParent.
+   * 
+   * @return the parent
+   */
+  public GeneralInternalInterfacePostp getParent() {
+    return parent;
+  }
 
-	/**
-	 * The method sets the InternalInterfacePostp.
-	 * @param parent the parent to set
-	 */
-	public void setParent(GeneralInternalInterfacePostp parent) {
-		this.parent = parent;
-	}
+  /**
+   * The method sets the InternalInterfacePostp.
+   * 
+   * @param parent the parent to set
+   */
+  public void setParent(GeneralInternalInterfacePostp parent) {
+    this.parent = parent;
+  }
 
 }

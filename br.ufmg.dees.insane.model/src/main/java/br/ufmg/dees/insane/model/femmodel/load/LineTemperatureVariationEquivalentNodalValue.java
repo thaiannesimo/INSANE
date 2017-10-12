@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.load;
 
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -33,49 +34,51 @@ import br.ufmg.dees.insane.util.loads.PointLoad;
 import java.util.ListIterator;
 
 /**
- * A class to obtain the equivalent nodal values associated with temperature variation prescribed in a line of an element.
+ * A class to obtain the equivalent nodal values associated with temperature
+ * variation prescribed in a line of an element.
+ * 
  * @author Guilherme Botelho, Roque Pitangueira
  * @since July 2015
  *
  */
-public class LineTemperatureVariationEquivalentNodalValue extends TemperatureVariationEquivalentNodalValue{
-	/**
-	 * The constructor.
-	 * @param element The element that contains the prescribed inital strain
-	 * @param load The load prescribed in a line of the element
-	 */
-	public LineTemperatureVariationEquivalentNodalValue(Element element, ElementLoad load) {
-		super(element, load);
-	}
+public class LineTemperatureVariationEquivalentNodalValue extends TemperatureVariationEquivalentNodalValue {
+  /**
+   * The constructor.
+   * 
+   * @param element The element that contains the prescribed inital strain
+   * @param load The load prescribed in a line of the element
+   */
+  public LineTemperatureVariationEquivalentNodalValue(Element element, ElementLoad load) {
+    super(element, load);
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public double getTransformationFactor(double[] naturalCoords) {
+  @Override
+  public double getTransformationFactor(double[] naturalCoords) {
 
-		PointLoad pf;
-		double delX, delY, delZ;
-		IMatrix aux;
-		IVector n = new IVector(this.getElmLoad().getPointLoadsList().size());
-		IVector x = new IVector(this.getElmLoad().getPointLoadsList().size());
-		IVector y = new IVector(this.getElmLoad().getPointLoadsList().size());
-		IVector z = new IVector(this.getElmLoad().getPointLoadsList().size());
+    PointLoad pf;
+    double delX, delY, delZ;
+    IMatrix aux;
+    IVector n = new IVector(this.getElmLoad().getPointLoadsList().size());
+    IVector x = new IVector(this.getElmLoad().getPointLoadsList().size());
+    IVector y = new IVector(this.getElmLoad().getPointLoadsList().size());
+    IVector z = new IVector(this.getElmLoad().getPointLoadsList().size());
 
-		n.zero();
-		aux = (this.getElmLoad().getShape()).getDerivedShapeFunction(naturalCoords, null);
-		aux.getRow(0, n);
-		ListIterator<PointLoad> pfs = this.getElmLoad().getPointLoadsList().listIterator();
-		int i = 0;
-		while (pfs.hasNext()) {
-			pf = pfs.next();
-			x.setElement(i, ((pf.getCoord()).getX()));
-			y.setElement(i, ((pf.getCoord()).getY()));
-			z.setElement(i, ((pf.getCoord()).getZ()));
-			i++;
-		}
-		delX = n.dot(x); //n x x
-		delY = n.dot(y); //n x y
-		delZ = n.dot(z); //n x z
+    n.zero();
+    aux = (this.getElmLoad().getShape()).getDerivedShapeFunction(naturalCoords, null);
+    aux.getRow(0, n);
+    ListIterator<PointLoad> pfs = this.getElmLoad().getPointLoadsList().listIterator();
+    int i = 0;
+    while (pfs.hasNext()) {
+      pf = pfs.next();
+      x.setElement(i, ((pf.getCoord()).getX()));
+      y.setElement(i, ((pf.getCoord()).getY()));
+      z.setElement(i, ((pf.getCoord()).getZ()));
+      i++;
+    }
+    delX = n.dot(x); // n x x
+    delY = n.dot(y); // n x y
+    delZ = n.dot(z); // n x z
 
-		return (Math.sqrt((delX * delX) + (delY * delY) + (delZ * delZ)));
-	}
+    return (Math.sqrt((delX * delX) + (delY * delY) + (delZ * delZ)));
+  }
 }

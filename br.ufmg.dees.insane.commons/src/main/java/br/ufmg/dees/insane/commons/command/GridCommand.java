@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -31,50 +32,51 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import java.util.ResourceBundle;
 
 /**
- *
+ * Grid Command.
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @since January 2004 - Modified April 2007
  */
 public class GridCommand implements Command {
 
-	private InsaneInterface parent;
+  private InsaneInterface parent;
 
-	/**
-	 *  Creates new GridCommand. 
-	 *  @param parent The parent InternalInterface
-	 */
-	public GridCommand(InsaneInterface parent) {
-		this.parent = parent;
-	}  
+  /**
+   * Creates new GridCommand.
+   * 
+   * @param parent The parent InternalInterface
+   */
+  public GridCommand(InsaneInterface parent) {
+    this.parent = parent;
+  }
 
-	/** {@inheritDoc} */
-	public void execute() {
-		
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichFull", parent.getLocale());
-		InternalInterface intFrame = parent.getActiveInternalFrame();
-		
-		if (intFrame != null) {
-			if (intFrame.getView().getViewState().isGridOn()) {
-				intFrame.getView().getViewState().setGrid(false);
-				intFrame.getView().getDrawingArea().setGridOn(false);
-				parent.addOutputText(bundle.getString("cmGrid1"));
-			} else {
-				intFrame.getView().getViewState().setGrid(true);
-				intFrame.getView().getDrawingArea().setGridOn(true);
-				parent.addOutputText(bundle.getString("cmGrid2"));
-			}
-			parent.getStatusBar().setStateButtons();
-			intFrame.getView().getDrawingArea().display();
-		}		
-	}
+  @Override
+  public void execute() {
 
-	/** {@inheritDoc} */
-	public void undo() {
-	}
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.full.langpack.UiRichFull",
+        parent.getLocale());
+    InternalInterface intFrame = parent.getActiveInternalFrame();
 
-	/** {@inheritDoc} */
-	public void redo() {
-	}
+    if (intFrame != null) {
+      if (intFrame.getView().getViewState().isGridOn()) {
+        intFrame.getView().getViewState().setGrid(false);
+        intFrame.getView().getDrawingArea().setGridOn(false);
+        parent.addOutputText(bundle.getString("cmGrid1"));
+      } else {
+        intFrame.getView().getViewState().setGrid(true);
+        intFrame.getView().getDrawingArea().setGridOn(true);
+        parent.addOutputText(bundle.getString("cmGrid2"));
+      }
+      parent.getStatusBar().setStateButtons();
+      intFrame.getView().getDrawingArea().display();
+    }
+  }
 
-//****************************************************************************  
+  @Override
+  public void undo() {
+  }
+
+  @Override
+  public void redo() {
+  }
+
 }

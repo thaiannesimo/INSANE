@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view;
 
 import java.awt.Color;
@@ -38,267 +39,282 @@ import javax.swing.JProgressBar;
 
 /**
  * Class representing the SplashScreen of the application.
+ * 
  * @author Flavio Fonseca, Roque Pitangueira
  * @since January 2004
  */
 public final class LoadingSplashScreen extends JProgressBar {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** Message to be shown with the image. */
-	private final String message = "Loading Files";
+  /** Message to be shown with the image. */
+  private final String message = "Loading Files";
 
-	private Toolkit toolkit;
-	private static LoadingSplashScreen splash;
-	private static int progressHeight = 25; 
-	private double progress;
-	private Image offscreenImg;
-	private Graphics offscreenGfx;
-	private FontMetrics fm;
-	private int progressCont = 100;
+  private Toolkit toolkit;
+  private static LoadingSplashScreen splash;
+  private static int progressHeight = 25;
+  private double progress;
+  private Image offscreenImg;
+  private Graphics offscreenGfx;
+  private FontMetrics fm;
+  private int progressCont = 100;
 
-	/**
-	 * Singleton to guaratee that there will be only one instace in memory.
-	 */
-	static {
-		splash = new LoadingSplashScreen();
-	}
+  /**
+   * Singleton to guaratee that there will be only one instace in memory.
+   */
+  static {
+    splash = new LoadingSplashScreen();
+  }
 
-	/**
-	 * The constructor of this class.
-	 */
-	private LoadingSplashScreen() {
-		setVisible(false);
-		toolkit = Toolkit.getDefaultToolkit();
-	}
+  /**
+   * The constructor of this class.
+   */
+  private LoadingSplashScreen() {
+    setVisible(false);
+    toolkit = Toolkit.getDefaultToolkit();
+  }
 
-	/**
-	 * @return The instance splash.
-	 */
-	public static LoadingSplashScreen getInstance() {
-		return splash;
-	}
+  /**
+   * @return The instance splash.
+   */
+  public static LoadingSplashScreen getInstance() {
+    return splash;
+  }
 
-	/**
-	 * Method initSplash.
-	 */
-	private void initSplash() {
-		setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-		setBackground(Color.white);
+  /**
+   * Method initSplash.
+   */
+  private void initSplash() {
+    setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+    setBackground(Color.white);
 
-		Font font = new Font("Dialog", Font.PLAIN, 10);
-		setFont(font);
-		fm = getFontMetrics(font);
+    Font font = new Font("Dialog", Font.PLAIN, 10);
+    setFont(font);
+    fm = getFontMetrics(font);
 
-		setSize(200, progressHeight);
+    setSize(200, progressHeight);
 
-		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-		Dimension size = getSize();
+    Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+    Dimension size = getSize();
 
-		if (size.width > screenSize.width) {
-			size.width = screenSize.width;
-		}
+    if (size.width > screenSize.width) {
+      size.width = screenSize.width;
+    }
 
-		if (size.height > screenSize.height) {
-			size.height = screenSize.height;
-		}
+    if (size.height > screenSize.height) {
+      size.height = screenSize.height;
+    }
 
-		setVisible(true);
-	}
+    setVisible(true);
+  }
 
-	/**
-	 * The method initialize the splashscreen.
-	 */
-	public void openSplash() {
-		setCursor(new Cursor(Cursor.WAIT_CURSOR));
-		initSplash();
-	}
+  /**
+   * The method initialize the splashscreen.
+   */
+  public void openSplash() {
+    setCursor(new Cursor(Cursor.WAIT_CURSOR));
+    initSplash();
+  }
 
+  /**
+   * The method finish the splashscreen.
+   */
+  public void finish() {
+    setVisible(false);
+    remove(splash);
+    splash = new LoadingSplashScreen();
+  }
 
-	/**
-	 * The method finish the splashscreen.
-	 */
-	public void finish() {
-		setVisible(false);
-		remove(splash);
-		splash = new LoadingSplashScreen();
-	}
+  /**
+   * advance method.
+   */
+  public synchronized void advance() {
+    progress += 1;
+    repaint();
+    // wait for it to be painted to ensure progress is updated continuously
+    try {
+      wait();
+    } catch (InterruptedException ie) {
+      //does nothing
+    }
+  }
 
+  @Override
+  public void update(Graphics g) {
+    paint(g);
+  }
 
-	/**
-	 * 
-	 */
-	public synchronized void advance() {
-		progress += 1;
-		repaint();
-		// wait for it to be painted to ensure progress is updated continuously
-		try {
-			wait();
-		} catch (InterruptedException ie) {
-		}
-	}
+  @Override
+  public synchronized void paint(Graphics g) {
+    Dimension size = getSize();
 
-	/** {@inheritDoc} */
-	public void update(Graphics g) {
-		paint(g);
-	}
+    if (offscreenImg == null) {
+      offscreenImg = createImage(size.width, size.height);
+      offscreenGfx = offscreenImg.getGraphics();
+      offscreenGfx.setFont(getFont());
+    }
 
+    offscreenGfx.setColor(Color.gray);
+    // offscreenGfx.drawRect(0,0,size.width -2,size.height-2);
+    offscreenGfx.drawRect(0, 0, size.width - 2, progressHeight + 1);
 
-	/** {@inheritDoc} */
-	public synchronized void paint(Graphics g) {
-		Dimension size = getSize();
+    offscreenGfx.drawImage(null, 1, 1, this);
 
-		if (offscreenImg == null) {
-			offscreenImg = createImage(size.width, size.height);
-			offscreenGfx = offscreenImg.getGraphics();
-			offscreenGfx.setFont(getFont());
-		}
+    // Obs: This should not be hardcoded
+    offscreenGfx.setColor(new Color(168, 173, 189));
+    offscreenGfx.fillRect(1, 1, (int) ((this.getWidth() - 2) * progress) / progressCont, progressHeight);
 
-		offscreenGfx.setColor(Color.gray);
-		// offscreenGfx.drawRect(0,0,size.width -2,size.height-2);
-		offscreenGfx.drawRect(0, 0, size.width - 2, progressHeight + 1);
+    offscreenGfx.setColor(Color.BLACK);
+    offscreenGfx.drawString(message, (getWidth() - fm.stringWidth(message)) / 2, progressHeight - fm.getDescent() - 5);
 
-		offscreenGfx.drawImage(null, 1, 1, this);
+    g.drawImage(offscreenImg, 0, 0, this);
 
-		// Obs: This should not be hardcoded
-		offscreenGfx.setColor(new Color(168, 173, 189));
-		offscreenGfx.fillRect(1, 1, (int) ((this.getWidth() - 2) * progress) / progressCont, progressHeight);
+    notify();
 
-		offscreenGfx.setColor(Color.BLACK);
-		offscreenGfx.drawString(message, (getWidth() - fm.stringWidth(message)) / 2, progressHeight - fm.getDescent() - 5);
+  }
 
-		g.drawImage(offscreenImg, 0, 0, this);
+  /**
+   * The method return the progressCont.
+   * 
+   * @return Returns The progressCont.
+   */
+  public int getProgressCont() {
+    return progressCont;
+  }
 
-		notify();
+  /**
+   * The method set the field progressCont from the parameter progressCont.
+   * 
+   * @param progressCont The progressCont to set.
+   */
+  public void setProgressCont(int progressCont) {
+    this.progressCont = progressCont;
+  }
 
-	}
+  /**
+   * The method returns the toolkit.
+   * 
+   * @return the toolkit
+   */
+  public Toolkit getToolkit() {
+    return toolkit;
+  }
 
-	/**
-	 * The method return the progressCont.
-	 * @return Returns The progressCont.
-	 */
-	public int getProgressCont() {
-		return progressCont;
-	}
+  /**
+   * Set toolkit to toolkit.
+   * 
+   * @param toolkit the toolkit to set
+   */
+  public void setToolkit(Toolkit toolkit) {
+    this.toolkit = toolkit;
+  }
 
-	/**
-	 * The method set the field progressCont from the parameter progressCont.
-	 * @param progressCont The progressCont to set.
-	 */
-	public void setProgressCont(int progressCont) {
-		this.progressCont = progressCont;
-	}
+  /**
+   * The method returns the splash.
+   * 
+   * @return the splash
+   */
+  public static LoadingSplashScreen getSplash() {
+    return splash;
+  }
 
-	/**
-	 * The method returns the toolkit.
-	 * @return the toolkit
-	 */
-	public Toolkit getToolkit() {
-		return toolkit;
-	}
+  /**
+   * Set splash to splash.
+   * 
+   * @param splash the splash to set
+   */
+  public static void setSplash(LoadingSplashScreen splash) {
+    LoadingSplashScreen.splash = splash;
+  }
 
-	/**
-	 * Set toolkit to toolkit. 
-	 * @param toolkit the toolkit to set
-	 */
-	public void setToolkit(Toolkit toolkit) {
-		this.toolkit = toolkit;
-	}
+  /**
+   * The method returns the progress.
+   * 
+   * @return the progress
+   */
+  public double getProgress() {
+    return progress;
+  }
 
-	/**
-	 * The method returns the splash.
-	 * @return the splash
-	 */
-	public static LoadingSplashScreen getSplash() {
-		return splash;
-	}
+  /**
+   * Set progress to progress.
+   * 
+   * @param progress the progress to set
+   */
+  public void setProgress(double progress) {
+    this.progress = progress;
+  }
 
-	/**
-	 * Set splash to splash. 
-	 * @param splash the splash to set
-	 */
-	public static void setSplash(LoadingSplashScreen splash) {
-		LoadingSplashScreen.splash = splash;
-	}
+  /**
+   * The method returns the offscreenImg.
+   * 
+   * @return the offscreenImg
+   */
+  public Image getOffscreenImg() {
+    return offscreenImg;
+  }
 
-	/**
-	 * The method returns the progress.
-	 * @return the progress
-	 */
-	public double getProgress() {
-		return progress;
-	}
+  /**
+   * Set offscreenImg to offscreenImg.
+   * 
+   * @param offscreenImg the offscreenImg to set
+   */
+  public void setOffscreenImg(Image offscreenImg) {
+    this.offscreenImg = offscreenImg;
+  }
 
-	/**
-	 * Set progress to progress. 
-	 * @param progress the progress to set
-	 */
-	public void setProgress(double progress) {
-		this.progress = progress;
-	}
+  /**
+   * The method returns the offscreenGfx.
+   * 
+   * @return the offscreenGfx
+   */
+  public Graphics getOffscreenGfx() {
+    return offscreenGfx;
+  }
 
-	/**
-	 * The method returns the offscreenImg.
-	 * @return the offscreenImg
-	 */
-	public Image getOffscreenImg() {
-		return offscreenImg;
-	}
+  /**
+   * Set offscreenGfx to offscreenGfx.
+   * 
+   * @param offscreenGfx the offscreenGfx to set
+   */
+  public void setOffscreenGfx(Graphics offscreenGfx) {
+    this.offscreenGfx = offscreenGfx;
+  }
 
-	/**
-	 * Set offscreenImg to offscreenImg. 
-	 * @param offscreenImg the offscreenImg to set
-	 */
-	public void setOffscreenImg(Image offscreenImg) {
-		this.offscreenImg = offscreenImg;
-	}
+  /**
+   * The method returns the fm.
+   * 
+   * @return the fm
+   */
+  public FontMetrics getFm() {
+    return fm;
+  }
 
-	/**
-	 * The method returns the offscreenGfx.
-	 * @return the offscreenGfx
-	 */
-	public Graphics getOffscreenGfx() {
-		return offscreenGfx;
-	}
+  /**
+   * Set fm to fm.
+   * 
+   * @param fm the fm to set
+   */
+  public void setFm(FontMetrics fm) {
+    this.fm = fm;
+  }
 
-	/**
-	 * Set offscreenGfx to offscreenGfx. 
-	 * @param offscreenGfx the offscreenGfx to set
-	 */
-	public void setOffscreenGfx(Graphics offscreenGfx) {
-		this.offscreenGfx = offscreenGfx;
-	}
+  /**
+   * The method returns the message.
+   * 
+   * @return the message
+   */
+  public String getMessage() {
+    return message;
+  }
 
-	/**
-	 * The method returns the fm.
-	 * @return the fm
-	 */
-	public FontMetrics getFm() {
-		return fm;
-	}
+  /**
+   * The method returns the progressHeight.
+   * 
+   * @return the progressHeight
+   */
+  public static int getProgressHeight() {
+    return progressHeight;
+  }
 
-	/**
-	 * Set fm to fm. 
-	 * @param fm the fm to set
-	 */
-	public void setFm(FontMetrics fm) {
-		this.fm = fm;
-	}
-
-	/**
-	 * The method returns the message.
-	 * @return the message
-	 */
-	public String getMessage() {
-		return message;
-	}
-
-	/**
-	 * The method returns the progressHeight.
-	 * @return the progressHeight
-	 */
-	public static int getProgressHeight() {
-		return progressHeight;
-	}
-	
 }

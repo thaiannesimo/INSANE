@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructVertex;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHEDS;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHeds;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.awt.Dimension;
@@ -65,494 +65,501 @@ import javax.swing.border.TitledBorder;
 
 public class DrawPlaneFrameDialog extends JDialog implements ActionListener {
 
-	private static final long serialVersionUID = 1L;
-	// labels
-	private JLabel labelVCoordX;
-	private JLabel labelVCoordY;
-	private JLabel labelVCoordZ;
-	private JLabel labelDistX;
-	private JLabel labelDistY;
-	private JLabel labelSubHorizontal;
-	private JLabel labelSubVertical;
-	private JLabel warning;
-
-	// fields
-	private DecimalField fieldVCoordX;
-	private DecimalField fieldVCoordY;
-	private DecimalField fieldVCoordZ;
-	private DecimalField fieldDX;
-	private DecimalField fieldDY;
-	private DecimalField fieldSubHorizontal;
-	private DecimalField fieldSubVertical;
-
-	// buttons
-	private JButton okButton;
-	private JButton closeButton;
-
-	// panels
-	private JPanel panelVertex;
-	private JPanel panelDistances;
-	private JPanel panelSubdivisions;
-
-	private InternalInterface intFrame;
-	private HalfEdgeDataStructure dataStructure;
-	private Controller controller;
-	private DrawingArea da;
-	private ViewState state;
-	private ResourceBundle bundle;
-
-	private IPoint3d vCoords;
-	private Vertex v;
-	private double x;
-	private double y;
-	private double z;
-	private double dx;
-	private double dy;
-	private int subHorizontal;
-	private int subVertical;
-
-	/**
-	 * The Constructor method for this class.
-	 * 
-	 * @param parent the parent
-	 * @param modal the modal
-	 */
-	public DrawPlaneFrameDialog(InternalInterface parent, boolean modal) {
-		super(parent.getOwner(), modal);
-		this.intFrame = parent;
-		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-		this.da = ((IView) intFrame.getView()).getDrawingArea();
-		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-		this.state = ((IView) this.intFrame.getView()).getViewState();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-		initComponents();
-	}
-
-	/**
-	 * Initializes the components of the dialog.
-	 * 
-	 */
-	public void initComponents() {
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);
-
-		Dimension dim = new Dimension(415, 190);
-		this.setSize(dim);
-		this.setPreferredSize(dim);
-		this.setMaximumSize(dim);
-		this.setMinimumSize(dim);
-
-		this.setResizable(false);
-		this.setTitle(bundle.getString("dlgDPFrameTitle"));
-		this.setLocationRelativeTo(this.intFrame.getOwner());
-		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-
-		getContentPane().setLayout(null);
-
-		// panel vertex
-		panelVertex = new JPanel();
-		panelVertex.setLayout(null);
-		panelVertex.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDPFVertex"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panelVertex.setBounds(5, 5, 150, 100);
-		getContentPane().add(panelVertex);
-
-		// label vertex 1 coordinate X
-		labelVCoordX = new JLabel();
-		labelVCoordX.setText(bundle.getString("dlgCoordX2"));
-		labelVCoordX.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelVertex.add(labelVCoordX);
-		labelVCoordX.setBounds(10, 15, 75, 25);
-
-		// field vertex 1 coordinate X
-		fieldVCoordX = new DecimalField();
-		fieldVCoordX.setText("0.0");
-		fieldVCoordX.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelVertex.add(fieldVCoordX);
-		fieldVCoordX.setBounds(90, 15, 50, 25);
-
-		// label vertex coordinate Y
-		labelVCoordY = new JLabel();
-		labelVCoordY.setText(bundle.getString("dlgCoordY2"));
-		labelVCoordY.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelVertex.add(labelVCoordY);
-		labelVCoordY.setBounds(10, 40, 75, 25);
-
-		// field vertex coordinate Y
-		fieldVCoordY = new DecimalField();
-		fieldVCoordY.setText("0.0");
-		fieldVCoordY.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelVertex.add(fieldVCoordY);
-		fieldVCoordY.setBounds(90, 40, 50, 25);
-
-		// label vertex coordinate Z
-		labelVCoordZ = new JLabel();
-		labelVCoordZ.setText(bundle.getString("dlgCoordZ2"));
-		labelVCoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelVertex.add(labelVCoordZ);
-		labelVCoordZ.setBounds(10, 65, 75, 25);
-
-		// field vertex coordinate Z
-		fieldVCoordZ = new DecimalField();
-		fieldVCoordZ.setText("0.0");
-		if (state.isZLocked()) {
-			fieldVCoordZ.setText("" + state.getZ());
-		}
-		fieldVCoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelVertex.add(fieldVCoordZ);
-		fieldVCoordZ.setBounds(90, 65, 50, 25);
-
-		// panel distances
-		panelDistances = new JPanel();
-		panelDistances.setLayout(null);
-		panelDistances.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgPFPanelDist"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panelDistances.setBounds(160, 5, 250, 50);
-		getContentPane().add(panelDistances);
-
-		// label distance x
-		labelDistX = new JLabel();
-		labelDistX.setText(bundle.getString("dlgDPFHor"));
-		labelDistX.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelDistances.add(labelDistX);
-		labelDistX.setBounds(10, 15, 60, 25);
-
-		// field distance x
-		fieldDX = new DecimalField();
-		fieldDX.setText("0.0");
-		fieldDX.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelDistances.add(fieldDX);
-		fieldDX.setBounds(75, 15, 50, 25);
-
-		// label distance y
-		labelDistY = new JLabel();
-		labelDistY.setText(bundle.getString("dlgDPFVer"));
-		labelDistY.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelDistances.add(labelDistY);
-		labelDistY.setBounds(135, 15, 60, 25);
-
-		// field distance y
-		fieldDY = new DecimalField();
-		fieldDY.setText("0.0");
-		fieldDY.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelDistances.add(fieldDY);
-		fieldDY.setBounds(190, 15, 50, 25);
-
-		// panel subdivisions
-		panelSubdivisions = new JPanel();
-		panelSubdivisions.setLayout(null);
-		panelSubdivisions.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgPFSub"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panelSubdivisions.setBounds(160, 55, 250, 50);
-		getContentPane().add(panelSubdivisions);
-
-		// label sub x
-		labelSubHorizontal = new JLabel();
-		labelSubHorizontal.setText(bundle.getString("dlgDPFHor"));
-		labelSubHorizontal.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelSubdivisions.add(labelSubHorizontal);
-		labelSubHorizontal.setBounds(10, 15, 60, 25);
-
-		// field sub x
-		fieldSubHorizontal = new DecimalField();
-		fieldSubHorizontal.setText("1");
-		fieldSubHorizontal.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelSubdivisions.add(fieldSubHorizontal);
-		fieldSubHorizontal.setBounds(75, 15, 50, 25);
-
-		// label sub y
-		labelSubVertical = new JLabel();
-		labelSubVertical.setText(bundle.getString("dlgDPFVer"));
-		labelSubVertical.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelSubdivisions.add(labelSubVertical);
-		labelSubVertical.setBounds(135, 15, 60, 25);
-
-		// field sub y
-		fieldSubVertical = new DecimalField();
-		fieldSubVertical.setText("1");
-		fieldSubVertical.setFont(new Font("Arial", Font.PLAIN, 11));
-		panelSubdivisions.add(fieldSubVertical);
-		fieldSubVertical.setBounds(190, 15, 50, 25);
-
-		// ok button
-		okButton = new JButton();
-		okButton.setText("OK");
-		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(okButton);
-		okButton.setBounds(95, 115, 80, 25);
-		okButton.addActionListener(new ActionListener() {
-
-			public void actionPerformed(ActionEvent event) {
-
-				if (state.isZLocked()) {
-					z = state.getZ();
-				}
-
-				try {
-					x = Double.parseDouble(fieldVCoordX.getText());
-					y = Double.parseDouble(fieldVCoordY.getText());
-					z = Double.parseDouble(fieldVCoordZ.getText());
-					vCoords = new IPoint3d(x, y, z);
-				} catch (NumberFormatException nfe) {
-					x = 0;
-					y = 0;
-					z = 0;
-					vCoords = null;
-				}
-
-				try {
-					dx = Double.parseDouble(fieldDX.getText());
-					dy = Double.parseDouble(fieldDY.getText());
-				} catch (NumberFormatException nfe) {
-					dx = 0;
-					dy = 0;
-				}
-
-				try {
-					subHorizontal = Integer.parseInt(fieldSubHorizontal.getText());
-					subVertical = Integer.parseInt(fieldSubVertical.getText());
-				} catch (NumberFormatException nfe) {
-					subHorizontal = 0;
-					subVertical = 0;
-				}
-
-				if ((vCoords != null) & (dx > 0) & (dy > 0) & (subHorizontal > 0) & (subVertical > 0)) {
-					// Clear all the geometry
-					dataStructure.getVerticesList().clear();
-					dataStructure.getEdgesList().clear();
-					dataStructure.getFacesList().clear();
-
-					controller.getSelectedVerticesList().clear();
-					controller.getSelectedEdgesList().clear();
-					controller.getSelectedFacesList().clear();
-
-					if (dataStructure.getFacesList().size() != 0) {
-						if ((dataStructure.getFacesList().getFirst().getId()) == null) {
-							dataStructure.getFacesList().removeFirst();
-						}
-						dataStructure.getEdgesList().clear();
-						dataStructure.getVerticesList().clear();
-					} else {
-						InitHEDS opMVFS = new InitHEDS(dataStructure);
-						opMVFS.addVertex(vCoords);
-					}
-
-					if (dataStructure.verifyVertex(vCoords)) {
-						ConstructVertex opMV = new ConstructVertex(dataStructure);
-						opMV.addVertex(vCoords);
-						v = dataStructure.getVerticesList().getLast();
-					} else {
-						v = dataStructure.getVertex(vCoords);
-					}
-
-					if (dataStructure.getFacesList().size() != 0) {
-						if ((dataStructure.getFacesList().getFirst().getId()) == null) {
-							dataStructure.getFacesList().removeFirst();
-						}
-					}
-
-					create();
-					clearAll();
-					repaintAll();
-				} else {
-					JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgPFError1") + bundle.getString("dlgPFError2") + bundle.getString("dlgPFError3"), bundle.getString("dlgPFError"), 2);
-				}
-
-			}
-		});
-		getRootPane().setDefaultButton(okButton);
-
-		// close button
-		closeButton = new JButton();
-		closeButton.setText(bundle.getString("dlgClose"));
-		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(closeButton);
-		closeButton.setBounds(240, 115, 80, 25);
-		closeButton.addActionListener(new ActionListener() {
-
-			public void actionPerformed(ActionEvent event) {
-				clearAll();
-				close();
-			}
-		});
-
-		// warnings
-		warning = new JLabel();
-		warning.setText(bundle.getString("dlgDPFWMsg"));
-		warning.setFont(new Font("Arial", Font.ITALIC, 9));
-		getContentPane().add(warning);
-		warning.setBounds(5, 140, 300, 25);
-
-	} // end of initComponents
-
-	/**
-	 * The method disposes this dialog.
-	 */
-	private void close() {
-		this.dispose();
-	}
-
-	/** {@inheritDoc} */
-	public void actionPerformed(ActionEvent e) {
-		// TODO Auto-generated method stub
-
-	}
-
-	/**
-	 * This method creates the new frame wall.
-	 */
-	private void create() {
-		if ((v != null) & (dx > 0) & (subVertical > 0) & (dy > 0) & (subHorizontal > 0)) {
-
-			for (int i = 1; i <= subVertical; i++) {
-				for (int j = 1; j <= subHorizontal; j++) {
-
-					// Creates the vertices of the rectangles
-					LinkedList<Vertex> vList = new LinkedList<Vertex>();
-					ConstructVertex opMV = new ConstructVertex(dataStructure);
-					ConstructEdge opME = new ConstructEdge(dataStructure);
-					IPoint3d p1, p2, p3, p4;
-					Vertex a1, a2, a3, a4;
-
-					p1 = new IPoint3d(x + (dx) * (j - 1), y + (dy) * (i - 1), z);
-					p2 = new IPoint3d(p1.getX() + dx, p1.getY() + dy, z);
-					p3 = new IPoint3d(p2.getX(), p1.getY(), z);
-					p4 = new IPoint3d(p1.getX(), p2.getY(), z);
-
-					if ((j == 1) & (i == 1)) {
-						vList.add(v);
-
-						opMV.addVertex(p3);
-						a3 = dataStructure.getVerticesList().getLast();
-						vList.add(a3);
-
-						opMV.addVertex(p2);
-						a2 = dataStructure.getVerticesList().getLast();
-						vList.add(a2);
-
-						opMV.addVertex(p4);
-						a4 = dataStructure.getVerticesList().getLast();
-						vList.add(a4);
-					}
-
-					if ((j > 1) & (i == 1)) {
-						a1 = dataStructure.getVertex(p1);
-						vList.add(a1);
-
-						opMV.addVertex(p3);
-						a3 = dataStructure.getVerticesList().getLast();
-						vList.add(a3);
-
-						opMV.addVertex(p2);
-						a2 = dataStructure.getVerticesList().getLast();
-						vList.add(a2);
-
-						a4 = dataStructure.getVertex(p4);
-						vList.add(a4);
-					}
-
-					if ((j == 1) & (i > 1)) {
-						a1 = dataStructure.getVertex(p1);
-						vList.add(a1);
-
-						a3 = dataStructure.getVertex(p3);
-						vList.add(a3);
-
-						opMV.addVertex(p2);
-						a2 = dataStructure.getVerticesList().getLast();
-						vList.add(a2);
-
-						opMV.addVertex(p4);
-						a4 = dataStructure.getVerticesList().getLast();
-						vList.add(a4);
-					}
-
-					if ((j > 1) & (i > 1)) {
-						a1 = dataStructure.getVertex(p1);
-						vList.add(a1);
-
-						a3 = dataStructure.getVertex(p3);
-						vList.add(a3);
-
-						opMV.addVertex(p2);
-						a2 = dataStructure.getVerticesList().getLast();
-						vList.add(a2);
-
-						a4 = dataStructure.getVertex(p4);
-						vList.add(a4);
-					}
-
-					// Create the edges of the rectangles
-					if ((j == 1) & (i == 1)) {
-
-						opME.addEdge(vList.get(1), vList.get(2));
-
-						opME.addEdge(vList.get(2), vList.get(3));
-
-						opME.addEdge(vList.get(3), vList.get(0));
-					}
-
-					if ((j > 1) & (i == 1)) {
-
-						opME.addEdge(vList.get(1), vList.get(2));
-
-						opME.addEdge(vList.get(2), vList.get(3));
-					}
-
-					if ((j == 1) & (i > 1)) {
-						opME.addEdge(vList.get(1), vList.get(2));
-
-						opME.addEdge(vList.get(2), vList.get(3));
-
-						opME.addEdge(vList.get(3), vList.get(0));
-					}
-
-					if ((j > 1) & (i > 1)) {
-						opME.addEdge(vList.get(1), vList.get(2));
-
-						opME.addEdge(vList.get(2), vList.get(3));
-					}
-
-				}
-			}
-			controller.setModel(dataStructure);
-			da.recompose();
-			da.display();
-		}
-	}
-
-	/**
-	 * Clears and repaints all fields.
-	 */
-	private void repaintAll() {
-		fieldVCoordX.setText("0.0");
-		fieldVCoordY.setText("0.0");
-		fieldVCoordZ.setText("0.0");
-
-		fieldVCoordX.repaint();
-		fieldVCoordY.repaint();
-		fieldVCoordZ.repaint();
-
-		fieldSubHorizontal.setText("1");
-		fieldSubVertical.setText("1");
-
-		fieldSubHorizontal.repaint();
-		fieldSubVertical.repaint();
-
-		fieldDX.setText("0.0");
-		fieldDY.setText("0.0");
-
-		fieldDX.repaint();
-		fieldDY.repaint();
-
-		da.recompose();
-		da.display();
-	}
-
-	/**
-	 * Clears the initial variables.
-	 */
-	private void clearAll() {
-		vCoords = null;
-		v = null;
-	}
-
-} // end of this class
-
+  private static final long serialVersionUID = 1L;
+  // labels
+  private JLabel labelVCoordX;
+  private JLabel labelVCoordY;
+  private JLabel labelVCoordZ;
+  private JLabel labelDistX;
+  private JLabel labelDistY;
+  private JLabel labelSubHorizontal;
+  private JLabel labelSubVertical;
+  private JLabel warning;
+
+  // fields
+  private DecimalField fieldVCoordX;
+  private DecimalField fieldVCoordY;
+  private DecimalField fieldVCoordZ;
+  private DecimalField fieldDx;
+  private DecimalField fieldDy;
+  private DecimalField fieldSubHorizontal;
+  private DecimalField fieldSubVertical;
+
+  // buttons
+  private JButton okButton;
+  private JButton closeButton;
+
+  // panels
+  private JPanel panelVertex;
+  private JPanel panelDistances;
+  private JPanel panelSubdivisions;
+
+  private InternalInterface intFrame;
+  private HalfEdgeDataStructure dataStructure;
+  private Controller controller;
+  private DrawingArea da;
+  private ViewState state;
+  private ResourceBundle bundle;
+
+  private IPoint3d vCoords;
+  private Vertex v;
+  private double x;
+  private double y;
+  private double z;
+  private double dx;
+  private double dy;
+  private int subHorizontal;
+  private int subVertical;
+
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param parent the parent
+   * @param modal the modal
+   */
+  public DrawPlaneFrameDialog(InternalInterface parent, boolean modal) {
+    super(parent.getOwner(), modal);
+    this.intFrame = parent;
+    this.controller = (Controller) ((IView) intFrame.getView()).getController();
+    this.da = ((IView) intFrame.getView()).getDrawingArea();
+    this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
+    this.state = ((IView) this.intFrame.getView()).getViewState();
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+        intFrame.getOwner().getLocale());
+    initComponents();
+  }
+
+  /**
+   * Initializes the components of the dialog.
+   * 
+   */
+  public void initComponents() {
+    Image ico = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    this.setIconImage(ico);
+
+    Dimension dim = new Dimension(415, 190);
+    this.setSize(dim);
+    this.setPreferredSize(dim);
+    this.setMaximumSize(dim);
+    this.setMinimumSize(dim);
+
+    this.setResizable(false);
+    this.setTitle(bundle.getString("dlgDPFrameTitle"));
+    this.setLocationRelativeTo(this.intFrame.getOwner());
+    setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+
+    getContentPane().setLayout(null);
+
+    // panel vertex
+    panelVertex = new JPanel();
+    panelVertex.setLayout(null);
+    panelVertex.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDPFVertex"),
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    panelVertex.setBounds(5, 5, 150, 100);
+    getContentPane().add(panelVertex);
+
+    // label vertex 1 coordinate X
+    labelVCoordX = new JLabel();
+    labelVCoordX.setText(bundle.getString("dlgCoordX2"));
+    labelVCoordX.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex.add(labelVCoordX);
+    labelVCoordX.setBounds(10, 15, 75, 25);
+
+    // field vertex 1 coordinate X
+    fieldVCoordX = new DecimalField();
+    fieldVCoordX.setText("0.0");
+    fieldVCoordX.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex.add(fieldVCoordX);
+    fieldVCoordX.setBounds(90, 15, 50, 25);
+
+    // label vertex coordinate Y
+    labelVCoordY = new JLabel();
+    labelVCoordY.setText(bundle.getString("dlgCoordY2"));
+    labelVCoordY.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex.add(labelVCoordY);
+    labelVCoordY.setBounds(10, 40, 75, 25);
+
+    // field vertex coordinate Y
+    fieldVCoordY = new DecimalField();
+    fieldVCoordY.setText("0.0");
+    fieldVCoordY.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex.add(fieldVCoordY);
+    fieldVCoordY.setBounds(90, 40, 50, 25);
+
+    // label vertex coordinate Z
+    labelVCoordZ = new JLabel();
+    labelVCoordZ.setText(bundle.getString("dlgCoordZ2"));
+    labelVCoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex.add(labelVCoordZ);
+    labelVCoordZ.setBounds(10, 65, 75, 25);
+
+    // field vertex coordinate Z
+    fieldVCoordZ = new DecimalField();
+    fieldVCoordZ.setText("0.0");
+    if (state.isZLocked()) {
+      fieldVCoordZ.setText("" + state.getZ());
+    }
+    fieldVCoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex.add(fieldVCoordZ);
+    fieldVCoordZ.setBounds(90, 65, 50, 25);
+
+    // panel distances
+    panelDistances = new JPanel();
+    panelDistances.setLayout(null);
+    panelDistances.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgPFPanelDist"),
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    panelDistances.setBounds(160, 5, 250, 50);
+    getContentPane().add(panelDistances);
+
+    // label distance x
+    labelDistX = new JLabel();
+    labelDistX.setText(bundle.getString("dlgDPFHor"));
+    labelDistX.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelDistances.add(labelDistX);
+    labelDistX.setBounds(10, 15, 60, 25);
+
+    // field distance x
+    fieldDx = new DecimalField();
+    fieldDx.setText("0.0");
+    fieldDx.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelDistances.add(fieldDx);
+    fieldDx.setBounds(75, 15, 50, 25);
+
+    // label distance y
+    labelDistY = new JLabel();
+    labelDistY.setText(bundle.getString("dlgDPFVer"));
+    labelDistY.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelDistances.add(labelDistY);
+    labelDistY.setBounds(135, 15, 60, 25);
+
+    // field distance y
+    fieldDy = new DecimalField();
+    fieldDy.setText("0.0");
+    fieldDy.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelDistances.add(fieldDy);
+    fieldDy.setBounds(190, 15, 50, 25);
+
+    // panel subdivisions
+    panelSubdivisions = new JPanel();
+    panelSubdivisions.setLayout(null);
+    panelSubdivisions.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgPFSub"),
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    panelSubdivisions.setBounds(160, 55, 250, 50);
+    getContentPane().add(panelSubdivisions);
+
+    // label sub x
+    labelSubHorizontal = new JLabel();
+    labelSubHorizontal.setText(bundle.getString("dlgDPFHor"));
+    labelSubHorizontal.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelSubdivisions.add(labelSubHorizontal);
+    labelSubHorizontal.setBounds(10, 15, 60, 25);
+
+    // field sub x
+    fieldSubHorizontal = new DecimalField();
+    fieldSubHorizontal.setText("1");
+    fieldSubHorizontal.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelSubdivisions.add(fieldSubHorizontal);
+    fieldSubHorizontal.setBounds(75, 15, 50, 25);
+
+    // label sub y
+    labelSubVertical = new JLabel();
+    labelSubVertical.setText(bundle.getString("dlgDPFVer"));
+    labelSubVertical.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelSubdivisions.add(labelSubVertical);
+    labelSubVertical.setBounds(135, 15, 60, 25);
+
+    // field sub y
+    fieldSubVertical = new DecimalField();
+    fieldSubVertical.setText("1");
+    fieldSubVertical.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelSubdivisions.add(fieldSubVertical);
+    fieldSubVertical.setBounds(190, 15, 50, 25);
+
+    // ok button
+    okButton = new JButton();
+    okButton.setText("OK");
+    okButton.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(okButton);
+    okButton.setBounds(95, 115, 80, 25);
+    okButton.addActionListener(new ActionListener() {
+
+      public void actionPerformed(ActionEvent event) {
+
+        if (state.isZLocked()) {
+          z = state.getZ();
+        }
+
+        try {
+          x = Double.parseDouble(fieldVCoordX.getText());
+          y = Double.parseDouble(fieldVCoordY.getText());
+          z = Double.parseDouble(fieldVCoordZ.getText());
+          vCoords = new IPoint3d(x, y, z);
+        } catch (NumberFormatException nfe) {
+          x = 0;
+          y = 0;
+          z = 0;
+          vCoords = null;
+        }
+
+        try {
+          dx = Double.parseDouble(fieldDx.getText());
+          dy = Double.parseDouble(fieldDy.getText());
+        } catch (NumberFormatException nfe) {
+          dx = 0;
+          dy = 0;
+        }
+
+        try {
+          subHorizontal = Integer.parseInt(fieldSubHorizontal.getText());
+          subVertical = Integer.parseInt(fieldSubVertical.getText());
+        } catch (NumberFormatException nfe) {
+          subHorizontal = 0;
+          subVertical = 0;
+        }
+
+        if ((vCoords != null) & (dx > 0) & (dy > 0) & (subHorizontal > 0) & (subVertical > 0)) {
+          // Clear all the geometry
+          dataStructure.getVerticesList().clear();
+          dataStructure.getEdgesList().clear();
+          dataStructure.getFacesList().clear();
+
+          controller.getSelectedVerticesList().clear();
+          controller.getSelectedEdgesList().clear();
+          controller.getSelectedFacesList().clear();
+
+          if (dataStructure.getFacesList().size() != 0) {
+            if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+              dataStructure.getFacesList().removeFirst();
+            }
+            dataStructure.getEdgesList().clear();
+            dataStructure.getVerticesList().clear();
+          } else {
+            InitHeds opMvFs = new InitHeds(dataStructure);
+            opMvFs.addVertex(vCoords);
+          }
+
+          if (dataStructure.verifyVertex(vCoords)) {
+            ConstructVertex opMv = new ConstructVertex(dataStructure);
+            opMv.addVertex(vCoords);
+            v = dataStructure.getVerticesList().getLast();
+          } else {
+            v = dataStructure.getVertex(vCoords);
+          }
+
+          if (dataStructure.getFacesList().size() != 0) {
+            if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+              dataStructure.getFacesList().removeFirst();
+            }
+          }
+
+          create();
+          clearAll();
+          repaintAll();
+        } else {
+          JOptionPane.showMessageDialog(intFrame,
+              bundle.getString("dlgPFError1") + bundle.getString("dlgPFError2") + bundle.getString("dlgPFError3"),
+              bundle.getString("dlgPFError"), 2);
+        }
+
+      }
+    });
+    getRootPane().setDefaultButton(okButton);
+
+    // close button
+    closeButton = new JButton();
+    closeButton.setText(bundle.getString("dlgClose"));
+    closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(closeButton);
+    closeButton.setBounds(240, 115, 80, 25);
+    closeButton.addActionListener(new ActionListener() {
+
+      public void actionPerformed(ActionEvent event) {
+        clearAll();
+        close();
+      }
+    });
+
+    // warnings
+    warning = new JLabel();
+    warning.setText(bundle.getString("dlgDPFWMsg"));
+    warning.setFont(new Font("Arial", Font.ITALIC, 9));
+    getContentPane().add(warning);
+    warning.setBounds(5, 140, 300, 25);
+
+  }
+
+  /**
+   * The method disposes this dialog.
+   */
+  private void close() {
+    this.dispose();
+  }
+
+  @Override
+  public void actionPerformed(ActionEvent e) {
+    // TODO Auto-generated method stub
+  }
+
+  /**
+   * This method creates the new frame wall.
+   */
+  private void create() {
+    if ((v != null) & (dx > 0) & (subVertical > 0) & (dy > 0) & (subHorizontal > 0)) {
+
+      for (int i = 1; i <= subVertical; i++) {
+        for (int j = 1; j <= subHorizontal; j++) {
+
+          // Creates the vertices of the rectangles
+          LinkedList<Vertex> vList = new LinkedList<Vertex>();
+          ConstructVertex opMv = new ConstructVertex(dataStructure);
+          ConstructEdge opMe = new ConstructEdge(dataStructure);
+          Vertex a1; 
+          Vertex a2;
+          Vertex a3;
+          Vertex a4;
+
+          IPoint3d p1 = new IPoint3d(x + (dx) * (j - 1), y + (dy) * (i - 1), z);
+          IPoint3d p2 = new IPoint3d(p1.getX() + dx, p1.getY() + dy, z);
+          IPoint3d p3 = new IPoint3d(p2.getX(), p1.getY(), z);
+          IPoint3d p4 = new IPoint3d(p1.getX(), p2.getY(), z);
+
+          if ((j == 1) & (i == 1)) {
+            vList.add(v);
+
+            opMv.addVertex(p3);
+            a3 = dataStructure.getVerticesList().getLast();
+            vList.add(a3);
+
+            opMv.addVertex(p2);
+            a2 = dataStructure.getVerticesList().getLast();
+            vList.add(a2);
+
+            opMv.addVertex(p4);
+            a4 = dataStructure.getVerticesList().getLast();
+            vList.add(a4);
+          }
+
+          if ((j > 1) & (i == 1)) {
+            a1 = dataStructure.getVertex(p1);
+            vList.add(a1);
+
+            opMv.addVertex(p3);
+            a3 = dataStructure.getVerticesList().getLast();
+            vList.add(a3);
+
+            opMv.addVertex(p2);
+            a2 = dataStructure.getVerticesList().getLast();
+            vList.add(a2);
+
+            a4 = dataStructure.getVertex(p4);
+            vList.add(a4);
+          }
+
+          if ((j == 1) & (i > 1)) {
+            a1 = dataStructure.getVertex(p1);
+            vList.add(a1);
+
+            a3 = dataStructure.getVertex(p3);
+            vList.add(a3);
+
+            opMv.addVertex(p2);
+            a2 = dataStructure.getVerticesList().getLast();
+            vList.add(a2);
+
+            opMv.addVertex(p4);
+            a4 = dataStructure.getVerticesList().getLast();
+            vList.add(a4);
+          }
+
+          if ((j > 1) & (i > 1)) {
+            a1 = dataStructure.getVertex(p1);
+            vList.add(a1);
+
+            a3 = dataStructure.getVertex(p3);
+            vList.add(a3);
+
+            opMv.addVertex(p2);
+            a2 = dataStructure.getVerticesList().getLast();
+            vList.add(a2);
+
+            a4 = dataStructure.getVertex(p4);
+            vList.add(a4);
+          }
+
+          // Create the edges of the rectangles
+          if ((j == 1) & (i == 1)) {
+
+            opMe.addEdge(vList.get(1), vList.get(2));
+
+            opMe.addEdge(vList.get(2), vList.get(3));
+
+            opMe.addEdge(vList.get(3), vList.get(0));
+          }
+
+          if ((j > 1) & (i == 1)) {
+
+            opMe.addEdge(vList.get(1), vList.get(2));
+
+            opMe.addEdge(vList.get(2), vList.get(3));
+          }
+
+          if ((j == 1) & (i > 1)) {
+            opMe.addEdge(vList.get(1), vList.get(2));
+
+            opMe.addEdge(vList.get(2), vList.get(3));
+
+            opMe.addEdge(vList.get(3), vList.get(0));
+          }
+
+          if ((j > 1) & (i > 1)) {
+            opMe.addEdge(vList.get(1), vList.get(2));
+
+            opMe.addEdge(vList.get(2), vList.get(3));
+          }
+
+        }
+      }
+      controller.setModel(dataStructure);
+      da.recompose();
+      da.display();
+    }
+  }
+
+  /**
+   * Clears and repaints all fields.
+   */
+  private void repaintAll() {
+    fieldVCoordX.setText("0.0");
+    fieldVCoordY.setText("0.0");
+    fieldVCoordZ.setText("0.0");
+
+    fieldVCoordX.repaint();
+    fieldVCoordY.repaint();
+    fieldVCoordZ.repaint();
+
+    fieldSubHorizontal.setText("1");
+    fieldSubVertical.setText("1");
+
+    fieldSubHorizontal.repaint();
+    fieldSubVertical.repaint();
+
+    fieldDx.setText("0.0");
+    fieldDy.setText("0.0");
+
+    fieldDx.repaint();
+    fieldDy.repaint();
+
+    da.recompose();
+    da.display();
+  }
+
+  /**
+   * Clears the initial variables.
+   */
+  private void clearAll() {
+    vCoords = null;
+    v = null;
+  }
+
+}

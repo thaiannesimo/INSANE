@@ -30,29 +30,24 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
- * This class represents a membrane Analysis Model (a spacial plane stress).
- * 
+ * This class represents a membrane Analysis Model (a spatial plane stress).
  * @author Pitangueira, R. L. and Penna, S. S.
  * @since 23/03/2009
- *
  */
 public class Membrane extends PlaneStress {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public int getDominion() {
     return 2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getGeometricDominion() {
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getLocalCartesianNodalCoordsMatrix(IMatrix cn) {
     int nNos = cn.getNumRow();
@@ -71,7 +66,6 @@ public class Membrane extends PlaneStress {
 
   /**
    * Returns the rotation matrix for a frame in the space.
-   * 
    * @param cN The matrix containing nodal coordinates in cartesian system.
    * @return The local stiffness matrix for the type of FrameAnalysisModel.
    */
@@ -151,22 +145,18 @@ public class Membrane extends PlaneStress {
     return l;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     // EPSILONxx, EPSILONyy, GAMMAxy, EPSILONzz
-    String[] dLabels = { "Generalized_Strain_Dxx", "Generalized_Strain_Dyy",
-        "Generalized_Strain_Dxy" };
+    String[] dLabels = { "Generalized_Strain_Dxx", "Generalized_Strain_Dyy", "Generalized_Strain_Dxy" };
     // String[] dLabels = { "\u03b5xx", "\u03b5yy", "\u03b3xy", "\u03b5zz" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     // SIGMAxx, SIGMAyy, TAUxy, SIGMAzz
-    String[] dLabels = { "Generalized_Stress_Sxx", "Generalized_Stress_Syy",
-        "Generalized_Stress_Sxy" };
+    String[] dLabels = { "Generalized_Stress_Sxx", "Generalized_Stress_Syy", "Generalized_Stress_Sxy" };
     // String[] dLabels = { "\u03c3xx", "\u03c3yy", "\u03c4xy", "\u03c3zz" };
     return dLabels;
   }

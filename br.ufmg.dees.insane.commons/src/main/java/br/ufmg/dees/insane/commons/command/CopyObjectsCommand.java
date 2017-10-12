@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -30,52 +31,55 @@ import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * A command to copy objects.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 19 fev 2009
  */
 public class CopyObjectsCommand implements Command {
 
-	private InternalInterface	intFrame;
-	private boolean hasFaces;
+  private InternalInterface intFrame;
+  private boolean hasFaces;
 
-	/**
-	 * Default constructor.
-	 * @param parent The InternalInterfaceGeo
-	 * @param hasFaces a boolean indicating whether the model has faces or not
-	 */
-	public CopyObjectsCommand(InternalInterface parent, boolean hasFaces) {
-		this.intFrame = parent;
-		this.hasFaces = hasFaces;
-	}
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterfaceGeo
+   * @param hasFaces a boolean indicating whether the model has faces or not
+   */
+  public CopyObjectsCommand(InternalInterface parent, boolean hasFaces) {
+    this.intFrame = parent;
+    this.hasFaces = hasFaces;
+  }
 
-	/**
-	 * The execute method.
-	 */
-	public void execute() {
-		boolean v = ((IView) intFrame.getView()).getController().getSelectedVerticesList().size() == 0;
-		boolean e = ((IView) intFrame.getView()).getController().getSelectedEdgesList().size() == 0;
-		boolean f = ((IView) intFrame.getView()).getController().getSelectedFacesList().size() == 0;
-		
-		((IView) intFrame.getView()).getDrawingArea().removeAllCommands();
+  /**
+   * The execute method.
+   */
+  public void execute() {
+    boolean v = ((IView) intFrame.getView()).getController().getSelectedVerticesList().size() == 0;
+    boolean e = ((IView) intFrame.getView()).getController().getSelectedEdgesList().size() == 0;
+    boolean f = ((IView) intFrame.getView()).getController().getSelectedFacesList().size() == 0;
 
-		if (v && e && f) {
-			new CopyObjectsNoneSelectedCommand(intFrame, hasFaces).execute();
-		} else {
-			((IView) intFrame.getView()).getDrawingArea().setClickedCommand(new CopyObjectsSelectedCommand(intFrame, hasFaces));
-		}
+    ((IView) intFrame.getView()).getDrawingArea().removeAllCommands();
 
-		((IView) intFrame.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
-		((IView) intFrame.getView()).getDrawingArea().setCursor();
-		((IView) intFrame.getView()).getDrawingArea().setShape(null);
-		((IView) intFrame.getView()).getDrawingArea().setMovedCommand(new DoesNothingCommand());
-	}
-	
-	/** Impossible to undo - not implemented. */
-	public void undo() {
-	}
+    if (v && e && f) {
+      new CopyObjectsNoneSelectedCommand(intFrame, hasFaces).execute();
+    } else {
+      ((IView) intFrame.getView()).getDrawingArea()
+          .setClickedCommand(new CopyObjectsSelectedCommand(intFrame, hasFaces));
+    }
 
-	/** Impossible to redo - not implemented. */
-	public void redo() {
-	}
+    ((IView) intFrame.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
+    ((IView) intFrame.getView()).getDrawingArea().setCursor();
+    ((IView) intFrame.getView()).getDrawingArea().setShape(null);
+    ((IView) intFrame.getView()).getDrawingArea().setMovedCommand(new DoesNothingCommand());
+  }
+
+  /** Impossible to undo - not implemented. */
+  public void undo() {
+  }
+
+  /** Impossible to redo - not implemented. */
+  public void redo() {
+  }
 
 } // end of this class

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.dialogs.DrawSpaceFrameDialog;
@@ -31,58 +32,49 @@ import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * A command to add space frames.
+ * 
  * @author Nassrrlh, Jale Peterson.
  * @since 20/12/2011
  */
 public class DrawSpaceFrameCommand implements Command {
 
-	private InternalInterface	intFrame;
+  private InternalInterface intFrame;
 
-// *****************************************************************************
+  /** This constructor default. */
+  public DrawSpaceFrameCommand() {
+  }
 
-	/** This constructor default. */
-	public DrawSpaceFrameCommand() {
-	}
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterfaceGeo
+   */
+  public DrawSpaceFrameCommand(InternalInterface parent) {
+    this.intFrame = parent;
+  }
 
-	/**
-	 * 
-	 * Default constructor.
-	 * @param parent The InternalInterfaceGeo
-	 */
-	public DrawSpaceFrameCommand(InternalInterface parent) {
-		this.intFrame = parent;
-	}
+  /**
+   * The execute method.<br>
+   * Prepares the Interface to receive data to add points.
+   */
+  public void execute() {
+    ((IView) intFrame.getView()).getDrawingArea().removeAllCommands();
 
-// ***************************************************************************
+    DrawSpaceFrameDialog deg = new DrawSpaceFrameDialog(intFrame, false);
+    deg.setVisible(true);
 
-	/**
-	 * The execute method.<br>
-	 * Prepares the Interface to receive data to add points.
-	 */
-	public void execute() {
-		((IView) intFrame.getView()).getDrawingArea().removeAllCommands();
+    ((IView) intFrame.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
+    ((IView) intFrame.getView()).getDrawingArea().setCursor();
+    ((IView) intFrame.getView()).getDrawingArea().setShape(null);
+    ((IView) intFrame.getView()).getDrawingArea().setMovedCommand(new DoesNothingCommand());
+  }
 
-		DrawSpaceFrameDialog deg = new DrawSpaceFrameDialog(intFrame, false);
-		deg.setVisible(true);
+  /** Impossible to undo - not implemented. */
+  public void undo() {
+  }
 
-		((IView) intFrame.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
-		((IView) intFrame.getView()).getDrawingArea().setCursor();
-		((IView) intFrame.getView()).getDrawingArea().setShape(null);
-		((IView) intFrame.getView()).getDrawingArea().setMovedCommand(new DoesNothingCommand());
-	}
+  /** Impossible to redo - not implemented. */
+  public void redo() {
+  }
 
-// ****************************************************************************
-
-	/** Impossible to undo - not implemented. */
-	public void undo() {
-	}
-
-// ****************************************************************************
-
-	/** Impossible to redo - not implemented. */
-	public void redo() {
-	}
-
-// ****************************************************************************
-
-} // end of this class
+}

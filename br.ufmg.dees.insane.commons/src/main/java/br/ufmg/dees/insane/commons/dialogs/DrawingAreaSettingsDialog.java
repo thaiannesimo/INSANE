@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.dialogs;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -57,380 +58,391 @@ import javax.swing.JTextField;
 
 /**
  * A dialog to Grid Command.
+ * 
  * @author Samuel Penna, Debora Cordeiro, Roque Pitangueira,
  * @since 22/06/2007
  * @version 16/10/2009
  */
 public class DrawingAreaSettingsDialog extends JDialog implements ActionListener {
 
-	// -----------------------------------------------------------------------------
-	// Fields
-	// -----------------------------------------------------------------------------
+  private static final long serialVersionUID = 1L;
+  public static final int OK_OPTION = 0;
+  public static final int CANCEL_OPTION = 1;
+  private JButton btnApply;
+  private JButton btnOk;
+  private JButton btnCancel;
+  private JButton btnBackground;
+  private JButton btnGridColor;
+  private JButton btnCaptureLimits;
+  private int optionButton = CANCEL_OPTION;
+  private Container container;
+  private final InternalInterface intFrame;
+  private final InsaneInterface frame;
+  private final ResourceBundle bundle;
+  private JTextField txtfX0;
+  private JTextField txtfY0;
+  private JTextField txtfZ0;
+  private JTextField txtfW;
+  private JTextField txtfH;
+  private JTextField txtfD;
+  private JTextField txtfGridColor;
+  private JTextField txtfBackground;
+  private JLabel lblX0;
+  private JLabel lblY0;
+  private JLabel lblZ0;
+  private JLabel lblW;
+  private JLabel lblH;
+  private JLabel lblD;
+  private JLabel lblCapture;
+  private JLabel lblColor1;
+  private JLabel lblColor2;
+  private double gridw;
+  private double gridh;
+  private final ViewState state;
+  private double[] limits = new double[6];
+  private NumberFormat numberFormat;
 
-	private static final long serialVersionUID = 1L;
-	public static final int OK_OPTION = 0;
-	public static final int CANCEL_OPTION = 1;
-	private JButton btnApply, btnOk, btnCancel, btnBackground, btnGridColor, btnCaptureLimits;
-	private int optionButton = CANCEL_OPTION;
-	private Container container;
-	private final InternalInterface intFrame;
-	private final InsaneInterface frame;
-	private final ResourceBundle bundle;
-	private JTextField txtfX0, txtfY0, txtfZ0, txtfW, txtfH, txtfD, txtfGridColor, txtfBackground;
-	private JLabel lblX0, lblY0, lblZ0, lblW, lblH, lblD, lblCapture, lblColor1, lblColor2;
-	private double gridw;
-	private double gridh;
-	private final ViewState state;
-	private double[] limits = new double[6];
-	private NumberFormat numberFormat;
+  /**
+   * Default constructor.
+   * 
+   * @param parent A JInternalFrame.
+   */
+  public DrawingAreaSettingsDialog(JInternalFrame parent) {
+    this.intFrame = (InternalInterface) parent;
+    this.frame = (InsaneInterface) intFrame.getOwner();
+    this.state = ((IView) this.intFrame.getView()).getViewState();
+    this.limits = (state.getLimits());
+    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons", frame.getLocale());
+    this.setTitle(bundle.getString("dlgLimDialog_msg0"));
 
-	// -----------------------------------------------------------------------------
-	// Constructor
-	// -----------------------------------------------------------------------------
+    setUpFormat();
 
-	/**
-	 * Default constructor.
-	 * @param parent A JInternalFrame.
-	 */
-	public DrawingAreaSettingsDialog(JInternalFrame parent) {
-		this.intFrame = (InternalInterface) parent;
-		this.frame = (InsaneInterface) intFrame.getOwner();
-		this.state = ((IView) this.intFrame.getView()).getViewState();
-		this.limits = (state.getLimits());
-		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.Commons", frame.getLocale());
-		this.setTitle(bundle.getString("dlgLimDialog_msg0"));
+    initialize();
 
-		setUpFormat();
+    this.setDimensionComponent(this, new Dimension(300, 320));
+    this.setLocationRelativeTo(this.intFrame.getOwner());
+    this.setResizable(false);
+    this.setVisible(true);
+    this.validate();
+  }
 
-		initialize();
+  /** Initializes the components of the dialog. */
+  public void initialize() {
+    Image ico = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    this.setIconImage(ico);
 
-		this.setDimensionComponent(this, new Dimension(300, 320));
-		this.setLocationRelativeTo(this.intFrame.getOwner());
-		this.setResizable(false);
-		this.setVisible(true);
-		this.validate();
-	}
+    this.setAlwaysOnTop(true);
 
-	/** Initializes the components of the dialog. */
-	public void initialize() {
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);
+    Dimension dimTxtFields = new Dimension(45, 25);
 
-		this.setAlwaysOnTop(true);
-		
-		Dimension dimTxtFields = new Dimension(45, 25);
+    txtfX0 = new JTextField(numberFormat.format(limits[0]));
+    this.setDimensionComponent(txtfX0, dimTxtFields);
+    txtfY0 = new JTextField(numberFormat.format(limits[1]));
+    this.setDimensionComponent(txtfY0, dimTxtFields);
+    txtfZ0 = new JTextField(numberFormat.format(limits[2]));
+    this.setDimensionComponent(txtfZ0, dimTxtFields);
+    txtfW = new JTextField(numberFormat.format(limits[3]));
+    this.setDimensionComponent(txtfW, dimTxtFields);
+    txtfH = new JTextField(numberFormat.format(limits[4]));
+    this.setDimensionComponent(txtfH, dimTxtFields);
+    txtfD = new JTextField(numberFormat.format(limits[5]));
+    this.setDimensionComponent(txtfD, dimTxtFields);
 
-		txtfX0 = new JTextField(numberFormat.format(limits[0]));
-		this.setDimensionComponent(txtfX0, dimTxtFields);
-		txtfY0 = new JTextField(numberFormat.format(limits[1]));
-		this.setDimensionComponent(txtfY0, dimTxtFields);
-		txtfZ0 = new JTextField(numberFormat.format(limits[2]));
-		this.setDimensionComponent(txtfZ0, dimTxtFields);
-		txtfW = new JTextField(numberFormat.format(limits[3]));
-		this.setDimensionComponent(txtfW, dimTxtFields);
-		txtfH = new JTextField(numberFormat.format(limits[4]));
-		this.setDimensionComponent(txtfH, dimTxtFields);
-		txtfD = new JTextField(numberFormat.format(limits[5]));
-		this.setDimensionComponent(txtfD, dimTxtFields);
+    txtfGridColor = new JTextField();
+    txtfGridColor.setEditable(false);
+    txtfGridColor.setBackground(state.getGridColor());
+    this.setDimensionComponent(txtfGridColor, new Dimension(50, 25));
 
-		txtfGridColor = new JTextField();
-		txtfGridColor.setEditable(false);
-		txtfGridColor.setBackground(state.getGridColor());
-		this.setDimensionComponent(txtfGridColor, new Dimension(50, 25));
+    txtfBackground = new JTextField();
+    txtfBackground.setEditable(false);
+    txtfBackground.setBackground(state.getBgcolor());
+    this.setDimensionComponent(txtfBackground, new Dimension(50, 25));
 
-		txtfBackground = new JTextField();
-		txtfBackground.setEditable(false);
-		txtfBackground.setBackground(state.getBgcolor());
-		this.setDimensionComponent(txtfBackground, new Dimension(50, 25));
+    lblX0 = new JLabel(bundle.getString("dlgLimDialog_msg2"));
+    this.setDimensionComponent(lblX0, new Dimension(55, 25));
 
-		lblX0 = new JLabel(bundle.getString("dlgLimDialog_msg2"));
-		this.setDimensionComponent(lblX0, new Dimension(55, 25));
+    lblY0 = new JLabel(bundle.getString("dlgLimDialog_msg3"));
+    this.setDimensionComponent(lblY0, new Dimension(55, 25));
 
-		lblY0 = new JLabel(bundle.getString("dlgLimDialog_msg3"));
-		this.setDimensionComponent(lblY0, new Dimension(55, 25));
+    lblZ0 = new JLabel(bundle.getString("dlgLimDialog_msg4"));
+    this.setDimensionComponent(lblZ0, new Dimension(55, 25));
 
-		lblZ0 = new JLabel(bundle.getString("dlgLimDialog_msg4"));
-		this.setDimensionComponent(lblZ0, new Dimension(55, 25));
+    lblW = new JLabel(bundle.getString("dlgLimDialog_msg5"));
+    this.setDimensionComponent(lblW, new Dimension(85, 25));
 
-		lblW = new JLabel(bundle.getString("dlgLimDialog_msg5"));
-		this.setDimensionComponent(lblW, new Dimension(85, 25));
+    lblH = new JLabel(bundle.getString("dlgLimDialog_msg6"));
+    this.setDimensionComponent(lblH, new Dimension(85, 25));
 
-		lblH = new JLabel(bundle.getString("dlgLimDialog_msg6"));
-		this.setDimensionComponent(lblH, new Dimension(85, 25));
+    lblD = new JLabel(bundle.getString("dlgLimDialog_msg7"));
+    this.setDimensionComponent(lblD, new Dimension(85, 25));
 
-		lblD = new JLabel(bundle.getString("dlgLimDialog_msg7"));
-		this.setDimensionComponent(lblD, new Dimension(85, 25));
+    lblCapture = new JLabel(bundle.getString("dlgLimDialog_msg10"));
+    this.setDimensionComponent(lblCapture, new Dimension(120, 25));
 
-		lblCapture = new JLabel(bundle.getString("dlgLimDialog_msg10"));
-		this.setDimensionComponent(lblCapture, new Dimension(120, 25));
+    lblColor1 = new JLabel(bundle.getString("dlgLimDialog_msg8"));
+    this.setDimensionComponent(lblColor1, new Dimension(80, 25));
 
-		lblColor1 = new JLabel(bundle.getString("dlgLimDialog_msg8"));
-		this.setDimensionComponent(lblColor1, new Dimension(80, 25));
+    lblColor2 = new JLabel(bundle.getString("dlgLimDialog_msg9"));
+    this.setDimensionComponent(lblColor2, new Dimension(80, 25));
 
-		lblColor2 = new JLabel(bundle.getString("dlgLimDialog_msg9"));
-		this.setDimensionComponent(lblColor2, new Dimension(80, 25));
+    // Buttons
+    btnCaptureLimits = new JButton(bundle.getString("btnCaptureLimits"));
+    this.setDimensionComponent(btnCaptureLimits, new Dimension(100, 25));
+    btnCaptureLimits.addActionListener(this);
 
-		// ----------------------------------------------------------------------
-		// Buttons
-		Dimension dimButtons = new Dimension(85, 25);
+    Dimension dimButtons = new Dimension(85, 25);
+    
+    btnApply = new JButton("Apply");
+    this.setDimensionComponent(btnApply, dimButtons);
+    btnApply.addActionListener(this);
 
-		btnCaptureLimits = new JButton(bundle.getString("btnCaptureLimits"));
-		this.setDimensionComponent(btnCaptureLimits, new Dimension(100, 25));
-		btnCaptureLimits.addActionListener(this);
+    btnOk = new JButton(bundle.getString("btnOk2"));
+    this.setDimensionComponent(btnOk, dimButtons);
+    btnOk.addActionListener(this);
 
-		btnApply = new JButton("Apply");
-		this.setDimensionComponent(btnApply, dimButtons);
-		btnApply.addActionListener(this);
-		
-		btnOk = new JButton(bundle.getString("btnOk2"));
-		this.setDimensionComponent(btnOk, dimButtons);
-		btnOk.addActionListener(this);
+    btnCancel = new JButton(bundle.getString("btnClose"));
+    this.setDimensionComponent(btnCancel, dimButtons);
+    btnCancel.addActionListener(this);
+    getRootPane().setDefaultButton(btnCancel);
 
-		btnCancel = new JButton(bundle.getString("btnClose"));
-		this.setDimensionComponent(btnCancel, dimButtons);
-		btnCancel.addActionListener(this);
-		getRootPane().setDefaultButton(btnCancel);
+    btnBackground = new JButton(bundle.getString("btnBackgroundChoose"));
+    this.setDimensionComponent(btnBackground, new Dimension(100, 25));
+    btnBackground.addActionListener(this);
 
-		btnBackground = new JButton(bundle.getString("btnBackgroundChoose"));
-		this.setDimensionComponent(btnBackground, new Dimension(100, 25));
-		btnBackground.addActionListener(this);
+    btnGridColor = new JButton(bundle.getString("btnGridColorChoose"));
+    this.setDimensionComponent(btnGridColor, new Dimension(100, 25));
+    btnGridColor.addActionListener(this);
 
-		btnGridColor = new JButton(bundle.getString("btnGridColorChoose"));
-		this.setDimensionComponent(btnGridColor, new Dimension(100, 25));
-		btnGridColor.addActionListener(this);
+    // panel Limits
+    FlowLayout layout = new FlowLayout(FlowLayout.LEFT);
+    layout.setHgap(5);
 
-		// ----------------------------------------------------------------------
-		// panel Limits
-		FlowLayout layout = new FlowLayout(FlowLayout.LEFT);
-		layout.setHgap(5);
+    JPanel panelLimits = new JPanel();
+    panelLimits.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgLimDialog_msg1")));
+    panelLimits.setLayout(new BoxLayout(panelLimits, BoxLayout.Y_AXIS));
+    this.setDimensionComponent(panelLimits, new Dimension(270, 150));
 
-		JPanel panelLimits = new JPanel();
-		panelLimits.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgLimDialog_msg1")));
-		panelLimits.setLayout(new BoxLayout(panelLimits, BoxLayout.Y_AXIS));
-		this.setDimensionComponent(panelLimits, new Dimension(270, 150));
+    JPanel panelln1 = new JPanel();
+    panelln1.setLayout(layout);
+    this.setDimensionComponent(panelln1, new Dimension(270, 30));
+    panelln1.add(lblX0);
+    panelln1.add(txtfX0);
+    panelln1.add(lblW);
+    panelln1.add(txtfW);
 
-		JPanel panelln1 = new JPanel();
-		panelln1.setLayout(layout);
-		this.setDimensionComponent(panelln1, new Dimension(270, 30));
-		panelln1.add(lblX0);
-		panelln1.add(txtfX0);
-		panelln1.add(lblW);
-		panelln1.add(txtfW);
+    JPanel panelln2 = new JPanel();
+    panelln2.setLayout(layout);
+    this.setDimensionComponent(panelln2, new Dimension(270, 30));
+    panelln2.add(lblY0);
+    panelln2.add(txtfY0);
+    panelln2.add(lblH);
+    panelln2.add(txtfH);
 
-		JPanel panelln2 = new JPanel();
-		panelln2.setLayout(layout);
-		this.setDimensionComponent(panelln2, new Dimension(270, 30));
-		panelln2.add(lblY0);
-		panelln2.add(txtfY0);
-		panelln2.add(lblH);
-		panelln2.add(txtfH);
+    JPanel panelln3 = new JPanel();
+    panelln3.setLayout(layout);
+    this.setDimensionComponent(panelln3, new Dimension(270, 30));
+    panelln3.add(lblZ0);
+    panelln3.add(txtfZ0);
+    panelln3.add(lblD);
+    panelln3.add(txtfD);
 
-		JPanel panelln3 = new JPanel();
-		panelln3.setLayout(layout);
-		this.setDimensionComponent(panelln3, new Dimension(270, 30));
-		panelln3.add(lblZ0);
-		panelln3.add(txtfZ0);
-		panelln3.add(lblD);
-		panelln3.add(txtfD);
+    JPanel panelln4 = new JPanel();
+    panelln4.setLayout(layout);
+    this.setDimensionComponent(panelln4, new Dimension(270, 30));
+    panelln4.add(lblCapture);
+    panelln4.add(btnCaptureLimits);
 
-		JPanel panelln4 = new JPanel();
-		panelln4.setLayout(layout);
-		this.setDimensionComponent(panelln4, new Dimension(270, 30));
-		panelln4.add(lblCapture);
-		panelln4.add(btnCaptureLimits);
+    panelLimits.add(panelln1);
+    panelLimits.add(panelln2);
+    panelLimits.add(panelln3);
+    panelLimits.add(panelln4);
 
-		panelLimits.add(panelln1);
-		panelLimits.add(panelln2);
-		panelLimits.add(panelln3);
-		panelLimits.add(panelln4);
-		
-		// ----------------------------------------------------------------------
-		// panel Color
-		FlowLayout layout2 = new FlowLayout(FlowLayout.LEFT);
-		// layout2.setHgap(15);
+    // panel Color
+    JPanel panelColor = new JPanel();
+    panelColor.setBorder(BorderFactory.createTitledBorder(bundle.getString("uiColorsGridSettings")));
+    panelColor.setLayout(new BoxLayout(panelColor, BoxLayout.Y_AXIS));
+    this.setDimensionComponent(panelColor, new Dimension(270, 85));
 
-		JPanel panelColor = new JPanel();
-		panelColor.setBorder(BorderFactory.createTitledBorder(bundle.getString("uiColorsGridSettings")));
-		panelColor.setLayout(new BoxLayout(panelColor, BoxLayout.Y_AXIS));
-		this.setDimensionComponent(panelColor, new Dimension(270, 85));
+    FlowLayout layout2 = new FlowLayout(FlowLayout.LEFT);
+    
+    JPanel panelGridColor = new JPanel();
+    panelGridColor.setLayout(layout2);
+    this.setDimensionComponent(panelGridColor, new Dimension(270, 30));
+    panelGridColor.add(lblColor1);
+    panelGridColor.add(txtfGridColor);
+    panelGridColor.add(btnGridColor);
 
-		JPanel panelGridColor = new JPanel();
-		panelGridColor.setLayout(layout2);
-		this.setDimensionComponent(panelGridColor, new Dimension(270, 30));
-		panelGridColor.add(lblColor1);
-		panelGridColor.add(txtfGridColor);
-		panelGridColor.add(btnGridColor);
+    JPanel pabelBackground = new JPanel();
+    pabelBackground.setLayout(layout2);
+    this.setDimensionComponent(pabelBackground, new Dimension(270, 30));
+    pabelBackground.add(lblColor2);
+    pabelBackground.add(txtfBackground);
+    pabelBackground.add(btnBackground);
 
-		JPanel pabelBackground = new JPanel();
-		pabelBackground.setLayout(layout2);
-		this.setDimensionComponent(pabelBackground, new Dimension(270, 30));
-		pabelBackground.add(lblColor2);
-		pabelBackground.add(txtfBackground);
-		pabelBackground.add(btnBackground);
+    panelColor.add(pabelBackground);
+    panelColor.add(panelGridColor);
 
-		panelColor.add(pabelBackground);
-		panelColor.add(panelGridColor);
+    // panelNorth
+    JPanel panelNorth = new JPanel();
+    panelNorth.setLayout(new BoxLayout(panelNorth, BoxLayout.Y_AXIS));
+    this.setDimensionComponent(panelNorth, new Dimension(270, 270));
+    panelNorth.add(panelLimits);
+    panelNorth.add(panelColor);
 
-		// ----------------------------------------------------------------------
-		// panelNorth
-		JPanel panelNorth = new JPanel();
-		panelNorth.setLayout(new BoxLayout(panelNorth, BoxLayout.Y_AXIS));
-		this.setDimensionComponent(panelNorth, new Dimension(270, 270));
-		panelNorth.add(panelLimits);
-		panelNorth.add(panelColor);
+    // panelButtons
+    JPanel panelButtons = new JPanel();
+    FlowLayout layout3 = new FlowLayout(FlowLayout.CENTER);
+    panelButtons.setLayout(layout3);
+    this.setDimensionComponent(panelButtons, new Dimension(270, 40));
+    panelButtons.add(btnApply);
+    panelButtons.add(btnOk);
+    panelButtons.add(btnCancel);
 
-		// ----------------------------------------------------------------------
-		// panelButtons
-		JPanel panelButtons = new JPanel();
-		FlowLayout layout3 = new FlowLayout(FlowLayout.CENTER);
-		//layout3.setHgap(35);
-		panelButtons.setLayout(layout3);
-		this.setDimensionComponent(panelButtons, new Dimension(270, 40));
-		panelButtons.add(btnApply);
-		panelButtons.add(btnOk);
-		panelButtons.add(btnCancel);
-		//panelButtons.add(new JLabel(" "));
+    // The Container
+    container = getContentPane();
+    container.setLayout(new BorderLayout());
+    container.add(BorderLayout.CENTER, panelNorth);
+    container.add(BorderLayout.SOUTH, panelButtons);
+  }
 
-		// ----------------------------------------------------------------------
-		// The Container
-		container = getContentPane();
-		container.setLayout(new BorderLayout());
-		container.add(BorderLayout.CENTER, panelNorth);
-		container.add(BorderLayout.SOUTH, panelButtons);
-	}
+  /**
+   * Sets the dimensions for the components.
+   * 
+   * @param comp The Component.
+   * @param dim The Dimension.
+   */
+  private void setDimensionComponent(Component comp, Dimension dim) {
+    comp.setSize(dim);
+    comp.setPreferredSize(dim);
+    comp.setMinimumSize(dim);
+    comp.setMaximumSize(dim);
+  }
 
-	/**
-	 * Sets the dimensions for the components.
-	 * @param comp The Component.
-	 * @param dim The Dimension.
-	 */
-	private void setDimensionComponent(Component comp, Dimension dim) {
-		comp.setSize(dim);
-		comp.setPreferredSize(dim);
-		comp.setMinimumSize(dim);
-		comp.setMaximumSize(dim);
-	}
+  /**
+   * Returns the option_button.
+   * 
+   * @return optionButton
+   */
+  public int getOptionButton() {
+    return this.optionButton;
+  }
 
-	/**
-	 * Returns the option_button.
-	 * @return optionButton
-	 */
-	public int getOptionButton() {
-		return this.optionButton;
-	}
+  @Override
+  public void actionPerformed(ActionEvent e) {
+    if (e.getSource() == btnOk) {
+      this.applySettings();
+      this.applyColors();
+      this.optionButton = OK_OPTION;
+      this.setVisible(false);
+    } else if (e.getSource() == btnApply) {
+      this.applySettings();
+      this.applyColors();
+    } else if (e.getSource() == btnBackground) {
+      txtfBackground.setBackground(
+          JColorChooser.showDialog(this, bundle.getString("dlgLimDialog_msg6"), txtfBackground.getBackground()));
+      this.applyColors();
+    } else if (e.getSource() == btnGridColor) {
+      txtfGridColor.setBackground(
+          JColorChooser.showDialog(this, bundle.getString("dlgLimDialog_msg6"), txtfGridColor.getBackground()));
+      this.applyColors();
+    } else if (e.getSource() == btnCaptureLimits) {
+      captureLimits();
+    } else {
+      this.optionButton = CANCEL_OPTION;
+      this.setVisible(false);
+    }
+  }
 
-	/** {@inheritDoc} */
-	public void actionPerformed(ActionEvent e) {
-		if (e.getSource() == btnOk) {
-			this.applySettings();
-			this.applyColors();
-			this.optionButton = OK_OPTION;
-			this.setVisible(false);
-		} else if (e.getSource() == btnApply) {
-			this.applySettings();
-			this.applyColors();
-			//this.optionButton = OK_OPTION;
-			//this.setVisible(false);
-		} else if (e.getSource() == btnBackground) {
-			txtfBackground.setBackground(JColorChooser.showDialog(this, bundle.getString("dlgLimDialog_msg6"), txtfBackground.getBackground()));
-			this.applyColors();
-		} else if (e.getSource() == btnGridColor) {
-			txtfGridColor.setBackground(JColorChooser.showDialog(this, bundle.getString("dlgLimDialog_msg6"), txtfGridColor.getBackground()));
-			this.applyColors();
-		} else if (e.getSource() == btnCaptureLimits) {
-			captureLimits();
-		} else {
-			this.optionButton = CANCEL_OPTION;
-			this.setVisible(false);
-		}
-	}
+  /** Apply the chooses. */
+  private void applySettings() {
+    limits[0] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfX0.getText())));
+    limits[1] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfY0.getText())));
+    limits[2] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfZ0.getText())));
+    limits[3] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfW.getText())));
+    limits[4] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfH.getText())));
+    limits[5] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfD.getText())));
 
-	/** Apply the chooses. */
-	private void applySettings() {
-			limits[0] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfX0.getText())));
-			limits[1] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfY0.getText())));
-			limits[2] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfZ0.getText())));
-			limits[3] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfW.getText())));
-			limits[4] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfH.getText())));
-			limits[5] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfD.getText())));
+    InternalInterface intF = this.intFrame;
 
-			InternalInterface intF = this.intFrame;	
+    ((IView) intF.getView()).getViewState().setFirstLimits(limits);
+    ((IView) intF.getView()).getViewState().setLimits(limits);
+    ((IView) intF.getView()).getViewState().setBasePoint(new Vertex("", new IPoint3d(limits[0], limits[1], limits[2])));
+    ((IView) intF.getView()).getViewState().setLimitsHasChanged(true);
+    ((IView) intF.getView()).getDrawingArea().recompose();
+    ((IView) intF.getView()).getDrawingArea().display();
+  }
 
-			((IView) intF.getView()).getViewState().setFirstLimits(limits);
-			((IView) intF.getView()).getViewState().setLimits(limits);
-			((IView) intF.getView()).getViewState().setBasePoint(new Vertex("", new IPoint3d(limits[0], limits[1], limits[2])));
-			((IView) intF.getView()).getViewState().setLimitsHasChanged(true);
-			((IView) intF.getView()).getDrawingArea().recompose();
-			((IView) intF.getView()).getDrawingArea().display();
-	}
+  /** Apply the colors. */
+  private void applyColors() {
+    InternalInterface intF = (InternalInterface) frame.getDesktop().getSelectedFrame();
+    state.setGridColor(txtfGridColor.getBackground());
+    state.setBgcolor(txtfBackground.getBackground());
+    ((IView) intF.getView()).getDrawingArea().recompose();
+    ((IView) intF.getView()).getDrawingArea().display();
+  }
 
-	/** Apply the colors. */
-	private void applyColors() {
-		InternalInterface intF = (InternalInterface) frame.getDesktop().getSelectedFrame();
-		state.setGridColor(txtfGridColor.getBackground());
-		state.setBgcolor(txtfBackground.getBackground());
-		((IView) intF.getView()).getDrawingArea().recompose();
-		((IView) intF.getView()).getDrawingArea().display();
-	}
+  /** Apply the limits. */
+  private void captureLimits() {
+    double[] newLimits = new double[6];
+    newLimits[0] = ((IView) intFrame.getView()).getViewState().getBasePoint().getCoords().getX();
+    newLimits[1] = ((IView) intFrame.getView()).getViewState().getBasePoint().getCoords().getY();
+    newLimits[2] = ((IView) intFrame.getView()).getViewState().getBasePoint().getCoords().getZ();
+    newLimits[3] = ((IView) intFrame.getView()).getViewState().getLimits()[3];
+    newLimits[4] = ((IView) intFrame.getView()).getViewState().getLimits()[4];
+    newLimits[5] = ((IView) intFrame.getView()).getViewState().getLimits()[5];
 
-	/** Apply the limits. */
-	private void captureLimits() {
-		double[] newLimits = new double[6];
-		newLimits[0] = ((IView) intFrame.getView()).getViewState().getBasePoint().getCoords().getX();
-		newLimits[1] = ((IView) intFrame.getView()).getViewState().getBasePoint().getCoords().getY();
-		newLimits[2] = ((IView) intFrame.getView()).getViewState().getBasePoint().getCoords().getZ();
-		newLimits[3] = ((IView) intFrame.getView()).getViewState().getLimits()[3];
-		newLimits[4] = ((IView) intFrame.getView()).getViewState().getLimits()[4];
-		newLimits[5] = ((IView) intFrame.getView()).getViewState().getLimits()[5];
+    this.txtfX0.setText(numberFormat.format(newLimits[0]));
+    this.txtfY0.setText(numberFormat.format(newLimits[1]));
+    this.txtfZ0.setText(numberFormat.format(newLimits[2]));
+    this.txtfW.setText(numberFormat.format(newLimits[3]));
+    this.txtfH.setText(numberFormat.format(newLimits[4]));
+    this.txtfD.setText(numberFormat.format(newLimits[5]));
+  }
 
-		this.txtfX0.setText(numberFormat.format(newLimits[0]));
-		this.txtfY0.setText(numberFormat.format(newLimits[1]));
-		this.txtfZ0.setText(numberFormat.format(newLimits[2]));
-		this.txtfW.setText(numberFormat.format(newLimits[3]));
-		this.txtfH.setText(numberFormat.format(newLimits[4]));
-		this.txtfD.setText(numberFormat.format(newLimits[5]));
-	}
+  /**
+   * Sets the number format.
+   */
+  private void setUpFormat() {
+    numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+    numberFormat.setMaximumFractionDigits(3);
+    numberFormat.setGroupingUsed(false);
+  }
 
-	/**
-	 * Sets the number format.
-	 */
-	private void setUpFormat() {
-		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-		numberFormat.setMaximumFractionDigits(3);
-		numberFormat.setGroupingUsed(false);
-	}
+  /**
+   * Return the double.
+   * 
+   * @return the gridw the double.
+   */
+  public double getGridw() {
+    return gridw;
+  }
 
-	/**
-	 * Return the double.
-	 * @return the gridw the double.
-	 */
-	public double getGridw() {
-		return gridw;
-	}
+  /**
+   * Set the double to gridw.
+   * 
+   * @param gridw the gridw to set
+   */
+  public void setGridw(double gridw) {
+    this.gridw = gridw;
+  }
 
-	/**
-	 * Set the double to gridw.
-	 * @param gridw the gridw to set
-	 */
-	public void setGridw(double gridw) {
-		this.gridw = gridw;
-	}
+  /**
+   * Return the double.
+   * 
+   * @return the gridh the double.
+   */
+  public double getGridh() {
+    return gridh;
+  }
 
-	/**
-	 * Return the double.
-	 * @return the gridh the double.
-	 */
-	public double getGridh() {
-		return gridh;
-	}
+  /**
+   * Set the double to gridh.
+   * 
+   * @param gridh the gridh to set
+   */
+  public void setGridh(double gridh) {
+    this.gridh = gridh;
+  }
 
-	/**
-	 * Set the double to gridh.
-	 * @param gridh the gridh to set
-	 */
-	public void setGridh(double gridh) {
-		this.gridh = gridh;
-	}
-
-} // end
-
+}

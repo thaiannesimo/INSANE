@@ -100,8 +100,7 @@ public abstract class ParserElementValue {
       HashMap<String, IVector> validValues = getValidValues(elmLoad, doflabels);
       String[] keys = getKeys(validValues.keySet());
       for (int i = 0; i < validValues.size(); i++) {
-        values
-            .add(new IValue(keys[i], coords, getValues(geometricShape, validValues.get(keys[i]))));
+        values.add(new IValue(keys[i], coords, getValues(geometricShape, validValues.get(keys[i]))));
       }
     }
     return values;
@@ -217,8 +216,7 @@ public abstract class ParserElementValue {
     IVector v = new IVector(aux);
     IVector temp = rotation.mul(v);
     IPoint3d pRes = new IPoint3d(translation.getElement(0, 0) + temp.getElement(0),
-        translation.getElement(1, 1) + temp.getElement(1),
-        translation.getElement(2, 2) + temp.getElement(2));
+        translation.getElement(1, 1) + temp.getElement(1), translation.getElement(2, 2) + temp.getElement(2));
     return pRes;
   }
 

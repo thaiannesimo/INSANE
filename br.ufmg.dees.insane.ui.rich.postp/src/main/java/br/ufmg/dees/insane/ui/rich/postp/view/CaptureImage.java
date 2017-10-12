@@ -23,152 +23,165 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view;
 
 import java.io.File;
 
 /**
- * This class is an implementation of the interface Command. its unabled to undo or redo. its "execute" method encodes the current drawing image as a
- * PNG image in a given file.
+ * This class is an implementation of the interface Command. its unabled to undo
+ * or redo. its "execute" method encodes the current drawing image as a PNG
+ * image in a given file.
+ * 
  * @author Penna, Samuel
  */
 public class CaptureImage {
 
-	private File figure;
-	private String fileName;
-	private Object isnFile;
+  private File figure;
+  private String fileName;
+  private Object isnFile;
 
-	/**
-	 * The constructor of this class.
-	 * @param figure The image
-	 * @param fileName The file name
-	 * @param isnFile The object
-	 */
-	public CaptureImage(File figure, String fileName, Object isnFile) {
-		this.figure = figure;
-		this.fileName = fileName;
-		this.isnFile = isnFile;
-	}
+  /**
+   * The constructor of this class.
+   * 
+   * @param figure The image
+   * @param fileName The file name
+   * @param isnFile The object
+   */
+  public CaptureImage(File figure, String fileName, Object isnFile) {
+    this.figure = figure;
+    this.fileName = fileName;
+    this.isnFile = isnFile;
+  }
 
-	/**
-	 * The constructor of this class.
-	 */
-	public CaptureImage() {
-		figure = new File(fileName);
-	}
+  /**
+   * The constructor of this class.
+   */
+  public CaptureImage() {
+    figure = new File(fileName);
+  }
 
-	/**
-	 * The method capture the drawing area image.
-	 */
-	public void capture() {
-//		FemModel femModel = (FemModel) ((StepModel) isnFile).getModel();
-//		Solution solution = ((StepModel) isnFile).getSolution();
-//		FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
-//
-//		PostpModel postpModel = new PostpModel();
-//		try {
-//			postpModel.addStep(parserPostpModel.getStepPostp());
-//		} catch (Exception e1) {
-//			// TODO Auto-generated catch block
-//			// do nothing!
-//		}
-//		postpModel.setLabel(figure.getName().replaceAll(".isn", ""));
-//		InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
-//		intFrame.setModel(postpModel.getStepList().get(0));
-//		intFrame.setPostpModel(postpModel);
-//		intFrame.setTitle(postpModel.getLabel());
-//		intFrame.getView().getController().init();
-//		intFrame.getView().getController().compose();
-//		intFrame.getView().getDrawingArea().repaint();
-//
-//		PostpViewState state = (PostpViewState) (intFrame).getView().getViewState();
-//		intFrame.getView().getDrawingArea().setBackground(Color.WHITE);
-//		state.setBgcolor(Color.WHITE);
-//		state.getFaceVisualizable().setIsOn(true);
-//		state.getEdgeVisualizable().setIsOn(true);
-//		state.getEdgeVisualizable().setColor(new Color(0, 0, 0));
-//		(state).getMeshVisualizable().setIsOn(true);
-//		// cor laranja insane=new Color(255,156,0)
-//
-//		Iterator<ImageWriter> writers = ImageIO.getImageWritersByFormatName("PNG");
-//		ImageWriter writer = writers.next();
-//		try {
-//			ImageOutputStream ios = ImageIO.createImageOutputStream(figure);
-//			writer.setOutput(ios);
-//			// getting and writing the buffered image in the output stream
-//			if (intFrame instanceof InternalInterfacePostpJOGL) {
-//				writer.write((intFrame).getView().getDrawingArea().getImage());
-//			} else {
-//				System.out.println("No image to capture");
-//			}
-//			writer.reset();
-//		} catch (IllegalArgumentException e) {
-//			System.out.println("One of the arguments to write image is null");
-//			e.printStackTrace();
-//		} catch (IOException ie) {
-//			System.out.println("Exception occured in I/O");
-//			ie.printStackTrace();
-//		}
-	}
+  /**
+   * The method capture the drawing area image.
+   */
+  public void capture() {
+    // FemModel femModel = (FemModel) ((StepModel) isnFile).getModel();
+    // Solution solution = ((StepModel) isnFile).getSolution();
+    // FemModelToPostpModel parserPostpModel = new
+    // FemModelToPostpModel(femModel, solution);
+    //
+    // PostpModel postpModel = new PostpModel();
+    // try {
+    // postpModel.addStep(parserPostpModel.getStepPostp());
+    // } catch (Exception e1) {
+    // // TODO Auto-generated catch block
+    // // do nothing!
+    // }
+    // postpModel.setLabel(figure.getName().replaceAll(".isn", ""));
+    // InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
+    // intFrame.setModel(postpModel.getStepList().get(0));
+    // intFrame.setPostpModel(postpModel);
+    // intFrame.setTitle(postpModel.getLabel());
+    // intFrame.getView().getController().init();
+    // intFrame.getView().getController().compose();
+    // intFrame.getView().getDrawingArea().repaint();
+    //
+    // PostpViewState state = (PostpViewState)
+    // (intFrame).getView().getViewState();
+    // intFrame.getView().getDrawingArea().setBackground(Color.WHITE);
+    // state.setBgcolor(Color.WHITE);
+    // state.getFaceVisualizable().setIsOn(true);
+    // state.getEdgeVisualizable().setIsOn(true);
+    // state.getEdgeVisualizable().setColor(new Color(0, 0, 0));
+    // (state).getMeshVisualizable().setIsOn(true);
+    // // cor laranja insane=new Color(255,156,0)
+    //
+    // Iterator<ImageWriter> writers =
+    // ImageIO.getImageWritersByFormatName("PNG");
+    // ImageWriter writer = writers.next();
+    // try {
+    // ImageOutputStream ios = ImageIO.createImageOutputStream(figure);
+    // writer.setOutput(ios);
+    // // getting and writing the buffered image in the output stream
+    // if (intFrame instanceof InternalInterfacePostpJOGL) {
+    // writer.write((intFrame).getView().getDrawingArea().getImage());
+    // } else {
+    // System.out.println("No image to capture");
+    // }
+    // writer.reset();
+    // } catch (IllegalArgumentException e) {
+    // System.out.println("One of the arguments to write image is null");
+    // e.printStackTrace();
+    // } catch (IOException ie) {
+    // System.out.println("Exception occured in I/O");
+    // ie.printStackTrace();
+    // }
+  }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-	}
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
-	/**
-	 * The method return the figure.
-	 * @return the figure
-	 */
-	public File getFigure() {
-		return figure;
-	}
+  /**
+   * The method return the figure.
+   * 
+   * @return the figure
+   */
+  public File getFigure() {
+    return figure;
+  }
 
-	/**
-	 * The method sets the figure to figure.  
-	 * @param figure the figure to set
-	 */
-	public void setFigure(File figure) {
-		this.figure = figure;
-	}
+  /**
+   * The method sets the figure to figure.
+   * 
+   * @param figure the figure to set
+   */
+  public void setFigure(File figure) {
+    this.figure = figure;
+  }
 
-	/**
-	 * The method return the fileName.
-	 * @return the fileName
-	 */
-	public String getFileName() {
-		return fileName;
-	}
+  /**
+   * The method return the fileName.
+   * 
+   * @return the fileName
+   */
+  public String getFileName() {
+    return fileName;
+  }
 
-	/**
-	 * The method sets the fileName to fileName.  
-	 * @param fileName the fileName to set
-	 */
-	public void setFileName(String fileName) {
-		this.fileName = fileName;
-	}
+  /**
+   * The method sets the fileName to fileName.
+   * 
+   * @param fileName the fileName to set
+   */
+  public void setFileName(String fileName) {
+    this.fileName = fileName;
+  }
 
-	/**
-	 * The method return the isnFile.
-	 * @return the isnFile
-	 */
-	public Object getIsnFile() {
-		return isnFile;
-	}
+  /**
+   * The method return the isnFile.
+   * 
+   * @return the isnFile
+   */
+  public Object getIsnFile() {
+    return isnFile;
+  }
 
-	/**
-	 * The method sets the isnFile to isnFile.  
-	 * @param isnFile the isnFile to set
-	 */
-	public void setIsnFile(Object isnFile) {
-		this.isnFile = isnFile;
-	}
+  /**
+   * The method sets the isnFile to isnFile.
+   * 
+   * @param isnFile the isnFile to set
+   */
+  public void setIsnFile(Object isnFile) {
+    this.isnFile = isnFile;
+  }
 
 }

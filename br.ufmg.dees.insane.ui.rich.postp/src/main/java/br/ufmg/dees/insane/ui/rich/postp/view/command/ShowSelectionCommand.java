@@ -67,7 +67,7 @@ public class ShowSelectionCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void execute() {
     state = (PostpViewState) ((IView) this.parent.getView()).getViewState();
@@ -77,28 +77,22 @@ public class ShowSelectionCommand implements Command {
       Object obj = it.next();
       if (obj instanceof Vertex) {
         state.getVertexVisualizable().getInvisibleList().add(obj);
-        if (!((PostpController) ((IView) parent.getView()).getController()).getVisibleVerticesList()
-            .contains(obj)) {
-          ((PostpController) ((IView) parent.getView()).getController()).getVisibleVerticesList()
-              .add((Vertex) obj);
+        if (!((PostpController) ((IView) parent.getView()).getController()).getVisibleVerticesList().contains(obj)) {
+          ((PostpController) ((IView) parent.getView()).getController()).getVisibleVerticesList().add((Vertex) obj);
         }
       }
       if (obj instanceof Face) {
         state.getFaceVisualizable().getInvisibleList().add(obj);
-        if (!((PostpController) ((IView) parent.getView()).getController()).getVisibleFacesList()
-            .contains(obj)) {
-          ((PostpController) ((IView) parent.getView()).getController()).getVisibleFacesList()
-              .add((Face) obj);
+        if (!((PostpController) ((IView) parent.getView()).getController()).getVisibleFacesList().contains(obj)) {
+          ((PostpController) ((IView) parent.getView()).getController()).getVisibleFacesList().add((Face) obj);
         }
         HalfEdgeDataStructure dtSt = new HalfEdgeDataStructure();
         LinkedList<Edge> edges = dtSt.getEdges((Face) obj);
         for (Iterator<Edge> iterator = edges.iterator(); iterator.hasNext();) {
           Edge ed = (Edge) iterator.next();
           state.getEdgeVisualizable().getInvisibleList().add(ed);
-          if (!((PostpController) ((IView) parent.getView()).getController()).getVisibleEdgesList()
-              .contains(ed)) {
-            ((PostpController) ((IView) parent.getView()).getController()).getVisibleEdgesList()
-                .add((Edge) ed);
+          if (!((PostpController) ((IView) parent.getView()).getController()).getVisibleEdgesList().contains(ed)) {
+            ((PostpController) ((IView) parent.getView()).getController()).getVisibleEdgesList().add((Edge) ed);
           }
         }
 
@@ -122,13 +116,13 @@ public class ShowSelectionCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void redo() {
 

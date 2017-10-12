@@ -27,8 +27,8 @@
 package br.ufmg.dees.insane.model.femmodel.problemdriver;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
@@ -57,7 +57,6 @@ public class Membrane extends Parametric {
     return "Membrane";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getC(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -105,29 +104,25 @@ public class Membrane extends Parametric {
           kCsi++;
         }
         double[] naturalCoordsShear = representation.getNaturalcoords().toDouble();
-        IVector shapeFunction = shape.getShapeFunction(naturalCoordsShear,
-            cartesianNodalCoordsMatrix);
-        derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoordsShear,
-            cartesianNodalCoordsMatrix);
+        IVector shapeFunction = shape.getShapeFunction(naturalCoordsShear, cartesianNodalCoordsMatrix);
+        derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoordsShear, cartesianNodalCoordsMatrix);
         IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoordsShear,
             cartesianNodalCoordsMatrix);
-        IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction,
-            secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+        IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction,
+            shapeFunction, cartesianNodalCoordsMatrix);
         IMatrix matrixC = degeneration.mountC();
         IMatrix kS = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
         kS.mulTransposeLeft(matrixB, matrixC);
         stiffnessMatrixShear.mul(kS, matrixB);
         double weightShear = representation.getWeight();
-        double intFactor = analysisModel.getIntegrationFactor(shapeFunction,
-            cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
-        double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,
-            cartesianNodalCoordsMatrix);
+        double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
+            degeneration.getGeometricProperties());
+        double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
         double coeff = e.getElmCoefficient();
         stiffnessMatrixShear.setScale(weightShear * jac * intFactor * coeff);
         stiffnessMatrix.add(stiffnessMatrixShear);
       }
-      IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
+      IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
       stiffnessMatrix.mul(matrixT);
       matrixT.transpose();
       matrixT.mul(stiffnessMatrix);

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -30,49 +31,49 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.SettingEnrichmentDialog;
 
 /**
- * This command is used to create a new material. 
+ * This command is used to create a new material.
+ * 
  * @author deboracordeiro
  * @since 2009
  */
 public class CreateEnrichmentCommand implements Command {
-	
-	private InternalInterface parent;
-	
-	/**
-	 * The Constructor.
-	 * @param parent the {@link InternalInterface}
-	 */
-	public CreateEnrichmentCommand(InternalInterface parent) {
-		this.parent = parent;
-	}
-	
-	/**
-	 * The execute method.<br>
-	 * Initializes the {@link SettingEnrichmentDialog}.
-	 */
-	public void execute() {
-			
-		SettingEnrichmentDialog dlg = new SettingEnrichmentDialog(parent);
-		dlg.setVisible(true);	
-		
-	}
-	
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-		// TODO Auto-generated method stub
-		
-	}
-	
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-		// TODO Auto-generated method stub
-		
-	}
 
-	
+  private InternalInterface parent;
+
+  /**
+   * The Constructor.
+   * 
+   * @param parent the {@link InternalInterface}
+   */
+  public CreateEnrichmentCommand(InternalInterface parent) {
+    this.parent = parent;
+  }
+
+  /**
+   * The execute method.<br>
+   * Initializes the {@link SettingEnrichmentDialog}.
+   */
+  public void execute() {
+
+    SettingEnrichmentDialog dlg = new SettingEnrichmentDialog(parent);
+    dlg.setVisible(true);
+
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+    // TODO Auto-generated method stub
+
+  }
+
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+    // TODO Auto-generated method stub
+
+  }
 
 }

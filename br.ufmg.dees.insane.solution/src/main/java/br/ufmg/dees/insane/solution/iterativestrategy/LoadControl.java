@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.solution.iterativestrategy;
 
 import br.ufmg.dees.insane.solution.step.Step;
@@ -32,90 +33,75 @@ import java.util.HashMap;
 
 /**
  * A class defining a Load Control.
- * 
  * @author Jamile Fuina, Roque Pitangueira
  * @since March 2005
  */
 public class LoadControl implements IterativeStrategy, Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private double loadFactor;
+  private double loadFactor;
 
-	public static final String LOAD_FACTOR = "LOAD_FACTOR";
+  public static final String LOAD_FACTOR = "LOAD_FACTOR";
 
-	/**
-	 * Constructor method.
-	 */
-	public LoadControl() {
-	}
+  /**
+   * Constructor method.
+   */
+  public LoadControl() {
+  }
 
-	/**
-	 * (non-Javadoc).
-	 * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
-	 * @param map map
-	 */
-	public void setIterativeStrategy(HashMap<String, Object> map) {
-		this.loadFactor = (Double) map.get(LoadControl.LOAD_FACTOR);
-	}
+  @Override
+  public void setIterativeStrategy(HashMap<String, Object> map) {
+    this.loadFactor = (Double) map.get(LoadControl.LOAD_FACTOR);
+  }
 
-	/**
-	 * (non-Javadoc).
-	 * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#getKeys()
-	 * @return keys
-	 */
-	public String[] getKeys() {
-		String[] keys = new String[1];
-		keys[0] = LoadControl.LOAD_FACTOR;
-		return keys;
-	}
+  @Override
+  public String[] getKeys() {
+    String[] keys = new String[1];
+    keys[0] = LoadControl.LOAD_FACTOR;
+    return keys;
+  }
 
-	/**
-	 * @param loadFactor the load factor adopted to the Load Control Strategy
-	 */
-	public LoadControl(double loadFactor) {
-		this.loadFactor = loadFactor;
-	}
+  /**
+   * Constructor.
+   * @param loadFactor the load factor adopted to the Load Control Strategy
+   */
+  public LoadControl(double loadFactor) {
+    this.loadFactor = loadFactor;
+  }
 
-	/** {@inheritDoc} */
+  @Override
+  public double getPredictor() {
+    return loadFactor;
+  }
 
-	public double getPredictor() {
-		return loadFactor;
-	}
+  @Override
+  public double getCorrector() {
+    return 0.0;
+  }
 
-	/** {@inheritDoc} */
+  @Override
+  public double getLoadFactor() {
+    return loadFactor;
+  }
 
-	public double getCorrector() {
-		return 0.0;
-	}
+  @Override
+  public void setLoadFactor(double lf) {
+    this.loadFactor = lf;
+  }
 
-	/** {@inheritDoc} */
+  @Override
+  public double getLambda() {
+    return loadFactor;
+  }
 
-	public double getLoadFactor() {
-		return loadFactor;
-	}
+  @Override
+  public void setStep(Step sp) {
+  }
 
-	/** {@inheritDoc} */
-
-	public void setLoadFactor(double lf) {
-		this.loadFactor = lf;
-	}
-
-	/** {@inheritDoc} */
-
-	public double getLambda() {
-		return loadFactor;
-	}
-
-	/** {@inheritDoc} */
-
-	public void setStep(Step sp) {
-	}
-
-	/** {@inheritDoc} */
-
-	public Step getStep() {
-		return null;
-	}
+  @Override
+  public Step getStep() {
+    return null;
+  }
 
 }

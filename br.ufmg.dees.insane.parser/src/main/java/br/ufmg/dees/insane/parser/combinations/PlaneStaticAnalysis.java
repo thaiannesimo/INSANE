@@ -38,17 +38,17 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.LinearElasticConstModel;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.material.VolumetricDeviatoricMaterial;
-import br.ufmg.dees.insane.materialMedia.material.VolumetricMaterial;
-import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.DamageLawContinuumPolynomial;
-import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.DamageLawExponential;
-import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.HardeningLawLinear;
-import br.ufmg.dees.insane.materialMedia.material.inelasticlaw.InelasticLaw;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.VolumetricDeviatoricMaterial;
+import br.ufmg.dees.insane.materialmedia.material.VolumetricMaterial;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawContinuumPolynomial;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponential;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawLinear;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
@@ -57,14 +57,14 @@ import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.load.ElementAreaLoad;
 import br.ufmg.dees.insane.model.femmodel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
-import br.ufmg.dees.insane.model.femmodel.load.FEMLoading;
+import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.Parametric;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGFEM;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeI;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
@@ -72,8 +72,8 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFEMPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
@@ -86,8 +86,8 @@ import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.OrthogonalResidueControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.UpdateOrthogonalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.WorkControl;
-import br.ufmg.dees.insane.solution.solveradapter.FEMSolverAdapter;
-import br.ufmg.dees.insane.solution.solveradapter.GFEMSolverAdapter;
+import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
+import br.ufmg.dees.insane.solution.solveradapter.GfemSolverAdapter;
 import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.Step;
@@ -113,22 +113,16 @@ import java.util.HashMap;
 import java.util.LinkedList;
 
 /**
- * A class to combine the numerical core classes resulting in a plane static
- * analysis by FEM or GFEM.
- * 
- * @author Samuel Penna & Roque Pitangueira & Carlos Belem & Debora Cordeiro &
- *         Leandro Lopes.
+ * A class to combine the numerical core classes resulting in a plane static analysis by FEM or GFEM.
+ * @author Samuel Penna & Roque Pitangueira & Carlos Belem & Debora Cordeiro & Leandro Lopes.
  * @since 17/03/2015
  * @version 25/06/2015
  */
 public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
 
-  private boolean isGFEM;
+  private boolean isGfem;
 
   private boolean withCrackPropagation;
 
@@ -161,16 +155,14 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   public static final String MLFICM_VOLUMETRIC_DEVIATORIC_DAMAGE_MODEL = "Volumetric Damage - MLFICM_Volumetric_Deviatoric_DamageModel";
 
   /**
-   * Constructor default.
+   * Default constructor.
    */
   public PlaneStaticAnalysis() {
 
   }
 
   /**
-   * Constructs a Plane Static Analysis By FEM or GFEM and assigns the chosen
-   * analysis model.
-   * 
+   * Constructs a Plane Static Analysis By FEM or GFEM and assigns the chosen analysis model.
    * @param analysisModelLabel the label of the chosen analysis model
    */
   public PlaneStaticAnalysis(String analysisModelLabel) {
@@ -183,8 +175,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     super.setDiscontinuityMap(new HashMap<String, LinkedList<Vertex>>());
 
     // Setting the default Degeneration
-    this.addDegeneration("Section", "PrescribedDegeneration",
-        this.getValidDegenerationMap("PrescribedDegeneration"));
+    this.addDegeneration("Section", "PrescribedDegeneration", this.getValidDegenerationMap("PrescribedDegeneration"));
 
     // setting problemDriver
     super.setProblemDriver(null);
@@ -205,20 +196,16 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     enrichmentParametersY.add(0);
     ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
     enrichmentParametersZ.add(0);
-    ((PolynomialEnrichment) this.getEnrichmentMap().get("E1-PolynomialEnrichment"))
-        .setEnrichmentParameters(enrichmentParametersX, enrichmentParametersY,
-            enrichmentParametersZ);
+    ((PolynomialEnrichment) this.getEnrichmentMap().get("E1-PolynomialEnrichment")).setEnrichmentParameters(enrichmentParametersX, enrichmentParametersY, enrichmentParametersZ);
   }
 
-  /**
-   * @return the label of this class.
-   */
+  @Override
   public String getLabel() {
     return "Plane Static Analysis";
   }
 
-  /** {@inheritDoc} */
-  protected ArrayList<AnalysisModel> getValidAnalysisModelsFromINSANE() {
+  @Override
+  protected ArrayList<AnalysisModel> getValidAnalysisModelsFromInsane() {
     ArrayList<AnalysisModel> anlModelList = new ArrayList<AnalysisModel>();
     anlModelList.add(new PlaneStress());
     anlModelList.add(new PlaneStrain());
@@ -226,7 +213,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     return anlModelList;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String[] getConstitutiveModelTypes() {
     String[] types = new String[21];
     types[0] = PlaneStaticAnalysis.LINEAR_ANALYSIS;
@@ -255,7 +242,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     return types;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<String> getValidIterativeStrategyTypes() {
     if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
       ArrayList<String> m = new ArrayList<String>();
@@ -266,7 +253,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String[] getIterativeStrategyKeys(String key) {
     if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
       String[] isKeys = new String[1];
@@ -277,10 +264,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     }
   }
 
-  /**
-   * @return the valid iterative strategy list.
-   */
-  protected ArrayList<IterativeStrategy> getValidIterativeStrategyFromINSANE() {
+  @Override
+  protected ArrayList<IterativeStrategy> getValidIterativeStrategyFromInsane() {
     if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
       return null;
     } else {
@@ -297,10 +282,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     }
   }
 
-  /**
-   * @return the valid steps list.
-   */
-  public String[] getValidStepsFromINSANE() {
+  @Override
+  public String[] getValidStepsFromInsane() {
     if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
       String[] keys = new String[1];
       keys[0] = "Not Supported";
@@ -313,13 +296,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     }
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.parser.combinations.Combinable#getStep(java.lang.String)
-   * @param key string
-   * @return step
-   */
+  @Override
   protected Step getStep(String key) {
     if (key.equals("StandardNewtonRaphson")) {
       return new StandardNewtonRaphson();
@@ -330,9 +307,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     return null;
   }
 
-  /**
-   * @return the solution values.
-   */
+  @Override
   public String[] getSolutionValues() {
     if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
       SteadyState sol = new SteadyState();
@@ -343,27 +318,22 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     }
   }
 
-  /**
-   * @return the analysis type list.
-   */
+  @Override
   public Solution getSolution() {
     if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
       SteadyState sep = new SteadyState();
-      if (isGFEM) {
+      if (isGfem) {
         sep.setSolverType(1);
       }
       return sep;
     } else {
       IterativeStrategy[] is = new IterativeStrategy[1];
-      is[0] = this.getIterativeStrategy(
-          (String) this.getSolutionMap().get(StaticEquilibriumPath.ITERATIVE_STRATEGY));
+      is[0] = this.getIterativeStrategy((String) this.getSolutionMap().get(StaticEquilibriumPath.ITERATIVE_STRATEGY));
 
-      this.getSolutionMap().put(LoadControl.LOAD_FACTOR,
-          Double.parseDouble((String) (this.getSolutionMap().get(LoadControl.LOAD_FACTOR))));
+      this.getSolutionMap().put(LoadControl.LOAD_FACTOR, Double.parseDouble((String) (this.getSolutionMap().get(LoadControl.LOAD_FACTOR))));
 
       if (is[0] instanceof DisplacementControl) {
-        this.getSolutionMap().put(DisplacementControl.DIRECTION_CONTROL, Integer
-            .parseInt((String) (this.getSolutionMap().get(DisplacementControl.DIRECTION_CONTROL))));
+        this.getSolutionMap().put(DisplacementControl.DIRECTION_CONTROL, Integer.parseInt((String) (this.getSolutionMap().get(DisplacementControl.DIRECTION_CONTROL))));
       }
 
       is[0].setIterativeStrategy(this.getSolutionMap());
@@ -371,21 +341,17 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       this.getSolutionMap().put(StaticEquilibriumPath.ITERATIVE_STRATEGY, is);
 
       Step step = this.getStep((String) this.getSolutionMap().get("STEP"));
-      if (isGFEM) {
-        step.setSolverAdapter(new GFEMSolverAdapter());
+      if (isGfem) {
+        step.setSolverAdapter(new GfemSolverAdapter());
       } else {
-        step.setSolverAdapter(new FEMSolverAdapter());
+        step.setSolverAdapter(new FemSolverAdapter());
       }
       this.getSolutionMap().put(StaticEquilibriumPath.STEP, step);
 
-      this.getSolutionMap().put(StaticEquilibriumPath.NUM_MAX_ITERATIONS, Integer.parseInt(
-          (String) (this.getSolutionMap().get(StaticEquilibriumPath.NUM_MAX_ITERATIONS))));
-      this.getSolutionMap().put(StaticEquilibriumPath.NUM_MAX_STEPS, Integer
-          .parseInt((String) (this.getSolutionMap().get(StaticEquilibriumPath.NUM_MAX_STEPS))));
-      this.getSolutionMap().put(StaticEquilibriumPath.CONVERGENCE_TYPE, Byte
-          .parseByte((String) (this.getSolutionMap().get(StaticEquilibriumPath.CONVERGENCE_TYPE))));
-      this.getSolutionMap().put(StaticEquilibriumPath.TOLERANCE, Double
-          .parseDouble((String) (this.getSolutionMap().get(StaticEquilibriumPath.TOLERANCE))));
+      this.getSolutionMap().put(StaticEquilibriumPath.NUM_MAX_ITERATIONS, Integer.parseInt((String) (this.getSolutionMap().get(StaticEquilibriumPath.NUM_MAX_ITERATIONS))));
+      this.getSolutionMap().put(StaticEquilibriumPath.NUM_MAX_STEPS, Integer.parseInt((String) (this.getSolutionMap().get(StaticEquilibriumPath.NUM_MAX_STEPS))));
+      this.getSolutionMap().put(StaticEquilibriumPath.CONVERGENCE_TYPE, Byte.parseByte((String) (this.getSolutionMap().get(StaticEquilibriumPath.CONVERGENCE_TYPE))));
+      this.getSolutionMap().put(StaticEquilibriumPath.TOLERANCE, Double.parseDouble((String) (this.getSolutionMap().get(StaticEquilibriumPath.TOLERANCE))));
 
       StaticEquilibriumPath sep = new StaticEquilibriumPath();
       sep.setStaticEquilibriumPath(this.getSolutionMap());
@@ -393,9 +359,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     }
   }
 
-  /**
-   * @return the analysis type list.
-   */
+  @Override
   public String getSolutionName() {
     if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
       return "SteadyState";
@@ -404,19 +368,15 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
-  protected ArrayList<Degeneration> getValidDegenerationsFromINSANE() {
-    ArrayList<Degeneration> degenerationsList = Degeneration
-        .getCombinables(this.getAnalysisModel());
+  protected ArrayList<Degeneration> getValidDegenerationsFromInsane() {
+    ArrayList<Degeneration> degenerationsList = Degeneration.getCombinables(this.getAnalysisModel());
     return degenerationsList;
   }
 
-  /**
-   * @return the arraylist of degenerations.
-   */
+  @Override
   public ArrayList<String> getValidDegenerationTypes() {
-    ArrayList<Degeneration> degenerationList = this.getValidDegenerationsFromINSANE();
+    ArrayList<Degeneration> degenerationList = this.getValidDegenerationsFromInsane();
     ArrayList<String> m = new ArrayList<String>();
     for (int i = 0; i < degenerationList.size(); i++) {
       if (degenerationList.get(i) instanceof PrescribedDegeneration) {
@@ -426,15 +386,9 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     return m;
   }
 
-  /**
-   * This method returns a hash map with the necessary values for a given
-   * instance.
-   * 
-   * @param s the instance name
-   * @return the material values
-   */
+  @Override
   public Object getValidDegenerationMap(String s) {
-    ArrayList<Degeneration> degenerationList = this.getValidDegenerationsFromINSANE();
+    ArrayList<Degeneration> degenerationList = this.getValidDegenerationsFromInsane();
     Degeneration deg = null;
     for (int i = 0; i < degenerationList.size(); i++) {
       String aux = degenerationList.get(i).getClass().getName().substring(47);
@@ -456,13 +410,6 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     return values;
   }
 
-  /**
-   * Allows the degeneration creation.
-   * 
-   * @param label the degeneration's label.
-   * @param instance the type.
-   * @param values the degeneration's value.
-   */
   @SuppressWarnings("unchecked")
   @Override
   public void addDegeneration(String label, String instance, Object values) {
@@ -474,12 +421,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     }
   }
 
-  /**
-   * This method returns an object with the existing degeneration values.
-   * 
-   * @param key the material's name
-   * @return the map with the materials values
-   */
+  @Override
   public HashMap<String, Double> getDegenerationValues(String key) {
     HashMap<String, Double> map = new HashMap<String, Double>();
     if (this.getDegenerationsMap().keySet().contains(key)) {
@@ -490,49 +432,25 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     return map;
   }
 
-  /**
-   * This method sets a degeneration value by receiving the degeneration's
-   * label, the value's key and the value itself.
-   * 
-   * @param key the values's name
-   * @param label the degeneration's label
-   * @param value the value
-   */
+  @Override
   public void setDegenerationValues(String label, String key, double value) {
     if (this.getDegenerationsMap().get(label) instanceof PrescribedDegeneration) {
-      ((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setDegenerationValues2(key,
-          value);
+      ((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setDegenerationValues2(key, value);
     }
   }
 
-  /**
-   * This method sets a material value by receiving the material's label, the
-   * value's key and the value itself.
-   * 
-   * @param key the values's name
-   * @param label the degeneration's label
-   * @param value the value
-   */
+  @Override
   public void setMaterialValues(String label, String key, double value) {
     this.getMaterialsMap().get(label).setMaterialValues(key, value);
   }
 
-  /**
-   * Sets a material at a prescribed degeneration.
-   * 
-   * @param label the degeneration's label.
-   * @param instance the type.
-   * @param mat the degeneration's material.
-   */
   @Override
   public void setMaterialAtDegeneration(String label, String instance, String mat) {
     if (instance.equals("PrescribedDegeneration")) {
-      ((PrescribedDegeneration) this.getDegenerationsMap().get(label))
-          .setMaterial(this.getMaterialsMap().get(mat));
+      ((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setMaterial(this.getMaterialsMap().get(mat));
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<String> getUsedMaterialsList() {
     ArrayList<String> keysDegenerations = new ArrayList<String>();
@@ -548,12 +466,6 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     return usedMat;
   }
 
-  /**
-   * Gets the material of a prescribed degeneration.
-   * 
-   * @param deg the degeneration's label
-   * @return mat the material's label
-   */
   @Override
   public String getMaterialOfDegeneration(String deg) {
     Degeneration degeneretion = this.getDegenerationsMap().get(deg);
@@ -565,38 +477,28 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     return mat;
   }
 
-  /**
-   * Builder of the finite element model.
-   * 
-   * @param dataStructure the data structure
-   * @return femModel
-   */
+  @Override
   public FemModel buildFemModel(HalfEdgeDataStructure dataStructure) {
-    isGFEM = false;
+    isGfem = false;
     FemModel model;
-    ArrayList<String> dOFLabels = super.getAnalysisModelDOFLabels().getPointValue();
+    ArrayList<String> dofLabels = super.getAnalysisModelDofLabels().getPointValue();
 
     // the constitutive models
     String text = null;
 
     if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.LINEAR_ANALYSIS)) {
       text = LinearElasticConstModel.class.getSimpleName();
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.FIXED_SMEARED_CRACKING)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.FIXED_SMEARED_CRACKING)) {
       text = "MLFOCM_SCM_FD";
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.ROTATING_SMEARED_CRACKING)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.ROTATING_SMEARED_CRACKING)) {
       text = "MLFOCM_SCM_RD";
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_MAZARS)) {
       text = "SLFICM_Mazars";
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_DEVREE)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_DEVREE)) {
       text = "SLFICM_SIDamage_DeVree";
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_LEMAITRE_CHABOCHE)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_LEMAITRE_CHABOCHE)) {
       text = "SLFICM_SIDamage_LemaitreChaboche";
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.SLFICM_MAZARS_LEMAITRE)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_MAZARS_LEMAITRE)) {
       text = "SLFICM_MazarsLemaitre";
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SIMO_JU)) {
       text = "SLFICM_SimoJu";
@@ -604,41 +506,31 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       text = "SLFICM_IFIDamage";
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_JU)) {
       text = "SLFICM_Ju";
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_MAZARS)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_MAZARS)) {
       text = "SLFICM_SIDamage_Mazars";
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.SLFOCM_SO_DAMAGE_DEBORST)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFOCM_SO_DAMAGE_DEBORST)) {
       text = "SLFOCM_SODamage_DeBorst";
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_LEMAITRE)) {
       text = "SLFEPCM_Lemaitre";
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.SLFOCM_PLASTICITY_VONMISES)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFOCM_PLASTICITY_VONMISES)) {
       text = "SLFOCM_Plasticity_VonMises";
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.SLFEPCM_MIX_HARDENING_VONMISES)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_MIX_HARDENING_VONMISES)) {
       text = "SLFEPCM_Mix_Hardening_VonMises";
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.SLFEPCM_DRUCKER_PRAGER)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_DRUCKER_PRAGER)) {
       text = "SLFEPCM_DruckerPrager";
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_RANKINE)) {
       text = "SLFEPCM_Rankine";
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.SLFEPCM_MICROMORPHIC_PLASTICITY_VONMISES)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_MICROMORPHIC_PLASTICITY_VONMISES)) {
       text = "SLFEPCM_Micromorphic_Plasticity_VonMises";
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.MLFOCM_THEMODYNAMICAL_FORCE_DAMAGE)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.MLFOCM_THEMODYNAMICAL_FORCE_DAMAGE)) {
       text = "MLFOCM_Themodynamical_Force_Damage";
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFOCM_PSEUDO_RANKINE)) {
       text = "SLFOCM_PseudoRankine";
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.MLFICM_BD_DAMAGE_MODEL)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.MLFICM_BD_DAMAGE_MODEL)) {
       text = "MLFICM_BD_DamageModel";
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DAMAGE_MODEL)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DAMAGE_MODEL)) {
       text = "MLFICM_Volumetric_DamageModel";
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DEVIATORIC_DAMAGE_MODEL)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DEVIATORIC_DAMAGE_MODEL)) {
       text = "MLFICM_Volumetric_Deviatoric_DamageModel";
     }
 
@@ -646,19 +538,19 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
     // Checks whether the analysis is by FEM or GFEM
     if (withCrackPropagation) {
-      isGFEM = true;
+      isGfem = true;
     } else if (super.getDiscontinuitiesKeys().size() != 0) {
-      isGFEM = true;
+      isGfem = true;
     } else {
       for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
         if (dataStructure.getVerticesList().get(i).getValues().containsKey(Node.ENRICHMENT_TYPE)) {
-          isGFEM = true;
+          isGfem = true;
           break;
         }
       }
     }
 
-    if (!isGFEM) {
+    if (!isGfem) {
       // The model
       model = new FemModel();
 
@@ -694,22 +586,21 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         DoublePointValues preDisplacements = new DoublePointValues();
         preDisplacements.setPoint(vertex.getCoords());
 
-        for (int j = 0; j < dOFLabels.size(); j++) {
+        for (int j = 0; j < dofLabels.size(); j++) {
           try {
-            restraints.addPointValue((Boolean) vertex.getValue("RESTRAINTS-" + dOFLabels.get(j)));
+            restraints.addPointValue((Boolean) vertex.getValue("RESTRAINTS-" + dofLabels.get(j)));
           } catch (NullPointerException e) {
             restraints.addPointValue(false);
           }
 
           try {
-            springs.addPointValue((Double) vertex.getValue("SPRING-" + dOFLabels.get(j)));
+            springs.addPointValue((Double) vertex.getValue("SPRING-" + dofLabels.get(j)));
           } catch (NullPointerException e) {
             springs.addPointValue(0.0);
           }
 
           try {
-            preDisplacements
-                .addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
+            preDisplacements.addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + dofLabels.get(j)));
           } catch (NullPointerException e) {
             preDisplacements.addPointValue(0.0);
           }
@@ -719,11 +610,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         node.setNodeValues(Node.RESTRAINTS, restraints);
         node.setNodeValues(Node.COEFFICIENTS_C, springs);
         node.setNodeValues(Node.PRE_STATE_VARIABLE, preDisplacements);
-
-        /*****************************************/
         node.setAngle(0.0);
-        /*****************************************/
-
         model.add(node);
       }
 
@@ -743,34 +630,25 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         element.setLabel(face.getId());
         element.setAnalysisModel(super.getAnalysisModel());
         element.setProblemDriver(super.getProblemDriver());
-        /*****************************************/
         if (element instanceof Triangular) {
-          element.setShape(super.getNCSTriangularShape());
+          element.setShape(super.getNcsTriangularShape());
         } else {
-          element.setShape(super.getNCSQuadrilateralShape());
+          element.setShape(super.getNcsQuadrilateralShape());
         }
-        /*****************************************/
         element.setConstitutiveModel(super.getConstitutiveModel());
-        element.addDegeneration(
-            (Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));
+        element.addDegeneration((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));
 
-        /*****************************************/
-        if (!model.getDegenerationsList().contains(
-            (Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))) {
+        if (!model.getDegenerationsList().contains((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))) {
           model.add((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));
         }
 
-        if (!model.getMaterialsList().contains(
-            ((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))
-                .getMaterial())) {
-          model.add(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))
-              .getMaterial());
+        if (!model.getMaterialsList().contains(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial())) {
+          model.add(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial());
         }
 
         if (!model.getConstitutiveModelsList().contains(super.getConstitutiveModel())) {
           model.add(super.getConstitutiveModel());
         }
-        /*****************************************/
         incidence.clear();
         HalfEdge halfEdge;
         for (int j = 0; j < face.getLoopList().get(0).getHalfEdgeList().size(); j++) {
@@ -788,21 +666,16 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
           DoublePointValues preDisplacements = new DoublePointValues();
           preDisplacements.setPoint(incidence.get(j).getCoords());
 
-          for (int k = 0; k < dOFLabels.size(); k++) {
+          for (int k = 0; k < dofLabels.size(); k++) {
             try {
-              preDisplacements.addPointValue(
-                  (Double) incidence.get(j).getValue("PREDISPLACEMENT-" + dOFLabels.get(k)));
+              preDisplacements.addPointValue((Double) incidence.get(j).getValue("PREDISPLACEMENT-" + dofLabels.get(k)));
             } catch (NullPointerException e) {
               preDisplacements.addPointValue(0.0);
             }
           }
 
           elementNode.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, preDisplacements);
-
-          /*****************************************/
           elementNode.setAngle(0.0);
-          /*****************************************/
-
           list.add(elementNode);
         }
 
@@ -820,7 +693,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
         super.setProblemDriver(new GFemParametric());
       } else {
-        super.setProblemDriver(new GFEMPhysicallyNonLinear());
+        super.setProblemDriver(new GFemPhysicallyNonLinear());
       }
       model.setProblemDriver(this.getProblemDriver());
 
@@ -868,8 +741,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
             Face face = dataStructure.getFacesList().get(j);
             if (face.contains(vertex)) {
               for (int k = 0; k < face.getLoopList().get(0).getHalfEdgeList().size(); k++) {
-                double dist = vertex
-                    .distanceTo(face.getLoopList().get(0).getHalfEdgeList().get(k).getVertex());
+                double dist = vertex.distanceTo(face.getLoopList().get(0).getHalfEdgeList().get(k).getVertex());
                 if (dist > h) {
                   h = dist;
                 }
@@ -899,67 +771,59 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         DoublePointValues preDisplacements = new DoublePointValues();
         preDisplacements.setPoint(vertex.getCoords());
 
-        ArrayList<String> enrichmentDOFLabels = new ArrayList<String>();
-        enrichmentDOFLabels.addAll(dOFLabels);
+        ArrayList<String> enrichmentDofLabels = new ArrayList<String>();
+        enrichmentDofLabels.addAll(dofLabels);
 
         if (enrichment instanceof CrackEnrichmentModeI) {
           // ux_crackTip e uy_crackTip
           for (int j = 0; j < 2; j++) {
-            enrichmentDOFLabels.add("e" + (j + 1));
+            enrichmentDofLabels.add("e" + (j + 1));
           }
         } else if (enrichment instanceof GlobalLocalEnrichment) {
           // u_local e v_local
           for (int j = 0; j < 2; j++) {
-            enrichmentDOFLabels.add("e" + (j + 1));
+            enrichmentDofLabels.add("e" + (j + 1));
           }
         } else if (enrichment instanceof PolynomialEnrichment) {
           // DOF_Originals * Monomials
-          for (int j = 0; j < dOFLabels.size()
-              * ((PolynomialEnrichment) enrichment).getEnrichmentParametersX().size(); j++) {
-            enrichmentDOFLabels.add("e" + (j + 1));
+          for (int j = 0; j < dofLabels.size() * ((PolynomialEnrichment) enrichment).getEnrichmentParametersX().size(); j++) {
+            enrichmentDofLabels.add("e" + (j + 1));
           }
         } else if (enrichment instanceof TrigonometricEnrichment) {
           // DOF_Originals * Levels * 2 DOF_Additional
-          for (int j = 0; j < dOFLabels.size()
-              * ((TrigonometricEnrichment) enrichment).getAssociateFrequency().size() * 2; j++) {
-            enrichmentDOFLabels.add("e" + (j + 1));
+          for (int j = 0; j < dofLabels.size() * ((TrigonometricEnrichment) enrichment).getAssociateFrequency().size() * 2; j++) {
+            enrichmentDofLabels.add("e" + (j + 1));
           }
         }
 
-        StringPointValues spvDOFLabels = new StringPointValues();
-        for (int j = 0; j < enrichmentDOFLabels.size(); j++) {
-          spvDOFLabels.addPointValue(enrichmentDOFLabels.get(j));
+        StringPointValues spvDofLabels = new StringPointValues();
+        for (int j = 0; j < enrichmentDofLabels.size(); j++) {
+          spvDofLabels.addPointValue(enrichmentDofLabels.get(j));
 
           try {
-            restraints.addPointValue(
-                (Boolean) vertex.getValue("RESTRAINTS-" + enrichmentDOFLabels.get(j)));
+            restraints.addPointValue((Boolean) vertex.getValue("RESTRAINTS-" + enrichmentDofLabels.get(j)));
           } catch (NullPointerException e) {
             restraints.addPointValue(false);
           }
 
           try {
-            springs.addPointValue((Double) vertex.getValue("SPRING-" + enrichmentDOFLabels.get(j)));
+            springs.addPointValue((Double) vertex.getValue("SPRING-" + enrichmentDofLabels.get(j)));
           } catch (NullPointerException e) {
             springs.addPointValue(0.0);
           }
 
           try {
-            preDisplacements.addPointValue(
-                (Double) vertex.getValue("PREDISPLACEMENT-" + enrichmentDOFLabels.get(j)));
+            preDisplacements.addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + enrichmentDofLabels.get(j)));
           } catch (NullPointerException e) {
             preDisplacements.addPointValue(0.0);
           }
         }
 
-        node.setNodeValues(Node.DOF_LABELS, spvDOFLabels);
+        node.setNodeValues(Node.DOF_LABELS, spvDofLabels);
         node.setNodeValues(Node.RESTRAINTS, restraints);
         node.setNodeValues(Node.COEFFICIENTS_C, springs);
         node.setNodeValues(Node.PRE_STATE_VARIABLE, preDisplacements);
-
-        /*****************************************/
         node.setAngle(0.0);
-        /*****************************************/
-
         model.add(node);
       }
 
@@ -979,35 +843,26 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         element.setLabel(face.getId());
         element.setAnalysisModel(analysisModel);
         element.setProblemDriver(super.getProblemDriver());
-        /*****************************************/
         if (element instanceof Triangular) {
-          element.setShape(super.getNCSTriangularShape());
+          element.setShape(super.getNcsTriangularShape());
         } else {
-          element.setShape(super.getNCSQuadrilateralShape());
+          element.setShape(super.getNcsQuadrilateralShape());
         }
         model.add(element.getShape());
-        /*****************************************/
         element.setConstitutiveModel(super.getConstitutiveModel());
-        element.addDegeneration(
-            (Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));
+        element.addDegeneration((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));
 
-        /*****************************************/
-        if (!model.getDegenerationsList().contains(
-            (Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))) {
+        if (!model.getDegenerationsList().contains((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))) {
           model.add((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));
         }
 
-        if (!model.getMaterialsList().contains(
-            ((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))
-                .getMaterial())) {
-          model.add(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))
-              .getMaterial());
+        if (!model.getMaterialsList().contains(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial())) {
+          model.add(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial());
         }
 
         if (!model.getConstitutiveModelsList().contains(super.getConstitutiveModel())) {
           model.add(super.getConstitutiveModel());
         }
-        /*****************************************/
         incidence.clear();
         HalfEdge halfEdge;
         for (int j = 0; j < face.getLoopList().get(0).getHalfEdgeList().size(); j++) {
@@ -1025,36 +880,30 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
           DoublePointValues preDisplacements = new DoublePointValues();
           preDisplacements.setPoint(incidence.get(j).getCoords());
 
-          for (int k = 0; k < elementNode.getNode().getNodeValues(Node.PRE_STATE_VARIABLE)
-              .getSize(); k++) {
+          for (int k = 0; k < elementNode.getNode().getNodeValues(Node.PRE_STATE_VARIABLE).getSize(); k++) {
             try {
-              preDisplacements.addPointValue((Double) elementNode.getNode()
-                  .getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(k));
+              preDisplacements.addPointValue((Double) elementNode.getNode().getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(k));
             } catch (NullPointerException e) {
               preDisplacements.addPointValue(0.0);
             }
           }
 
           elementNode.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, preDisplacements);
-
-          /*****************************************/
           elementNode.setAngle(0.0);
-          /*****************************************/
-
           list.add(elementNode);
         }
 
         element.setIncidence(list);
 
-        int[] defaultIO = element.getShape().getDerivedIntegrationOrder();
+        int[] defaultIo = element.getShape().getDerivedIntegrationOrder();
         int[] integrationOrder = new int[3];
         if (element instanceof Triangular) {
-          for (int j = 0; j < defaultIO.length; j++) {
-            integrationOrder[j] = 2 * defaultIO[j] + 1;
+          for (int j = 0; j < defaultIo.length; j++) {
+            integrationOrder[j] = 2 * defaultIo[j] + 1;
           }
         } else {
-          for (int j = 0; j < defaultIO.length; j++) {
-            integrationOrder[j] = 2 * defaultIO[j];
+          for (int j = 0; j < defaultIo.length; j++) {
+            integrationOrder[j] = 2 * defaultIo[j];
           }
         }
         element.setIntegrationOrder(integrationOrder);
@@ -1069,7 +918,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     // setting the Loadings list
     for (int i = 0; i < this.getLoadings().size(); i++) {
       Loading loading = this.getLoadings().get(i);
-      FEMLoading newLoading = new FEMLoading();
+      FemLoading newLoading = new FemLoading();
 
       newLoading.setLabel(loading.getId());
 
@@ -1077,21 +926,17 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       ArrayList<String> keysNodal = new ArrayList<String>();
       keysNodal.addAll(loading.getNodalLoads().keySet());
       HashMap<Node, PointValues> mapNodal = new HashMap<Node, PointValues>();
-      if (!isGFEM) {
+      if (!isGfem) {
         for (int j = 0; j < loading.getNodalLoads().keySet().size(); j++) {
-          mapNodal.put(model.getNode(keysNodal.get(j)),
-              loading.getNodalLoads().get(keysNodal.get(j)));
+          mapNodal.put(model.getNode(keysNodal.get(j)), loading.getNodalLoads().get(keysNodal.get(j)));
         }
       } else {
         for (int j = 0; j < loading.getNodalLoads().keySet().size(); j++) {
-          int cont = model.getNode(keysNodal.get(j)).getNumberOfDegreesOfFreedom()
-              - loading.getNodalLoads().get(keysNodal.get(j)).getSize();
+          int cont = model.getNode(keysNodal.get(j)).getNumberOfDegreesOfFreedom() - loading.getNodalLoads().get(keysNodal.get(j)).getSize();
           if (cont == 0) {
-            mapNodal.put(model.getNode(keysNodal.get(j)),
-                loading.getNodalLoads().get(keysNodal.get(j)));
+            mapNodal.put(model.getNode(keysNodal.get(j)), loading.getNodalLoads().get(keysNodal.get(j)));
           } else {
-            DoublePointValues nodalLoad = new DoublePointValues(
-                loading.getNodalLoads().get(keysNodal.get(j)));
+            DoublePointValues nodalLoad = new DoublePointValues(loading.getNodalLoads().get(keysNodal.get(j)));
             for (int k = 0; k < cont; k++) {
               nodalLoad.addPointValue(0.0);
             }
@@ -1101,8 +946,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       }
       newLoading.setNodalValues(mapNodal);
 
-      // the point loads and line loads on the edges of the element and the area
-      // loads on the face of the element
+      // the point loads and line loads on the edges of the element and the area loads on the face of the element
       ArrayList<String> keysPLoad = new ArrayList<String>();
       keysPLoad.addAll(loading.getElementLoads().keySet());
       HashMap<Element, ArrayList<PointLoad>> mapPLoad = new HashMap<Element, ArrayList<PointLoad>>();
@@ -1121,11 +965,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
             }
           }
 
-          double[][] m = {
-              { edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(),
-                  edge.getVStart().getCoords().getZ() },
-              { edge.getVEnd().getCoords().getX(), edge.getVEnd().getCoords().getY(),
-                  edge.getVEnd().getCoords().getZ() } };
+          double[][] m = { { edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(), edge.getVStart().getCoords().getZ() },
+              { edge.getVEnd().getCoords().getX(), edge.getVEnd().getCoords().getY(), edge.getVEnd().getCoords().getZ() } };
           IMatrix matrix = new IMatrix(m);
           IMatrix rot = this.getEdgeRotationMatrix(matrix);
           IMatrix rotation = new IMatrix(rot.getMatrix());
@@ -1144,9 +985,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
               temp.mul(rotation, pVector);
 
               PointLoad pl = new PointLoad();
-              pl.setCoord(edge.getVStart().getCoords().getX() + temp.getElement(0),
-                  edge.getVStart().getCoords().getY() + temp.getElement(1),
-                  edge.getVStart().getCoords().getZ() + temp.getElement(2));
+              pl.setCoord(edge.getVStart().getCoords().getX() + temp.getElement(0), edge.getVStart().getCoords().getY() + temp.getElement(1), edge.getVStart().getCoords().getZ() + temp.getElement(2));
               pl.setLoad(domainLoads.get(k).getList().get(0).getLoads());
 
               pointLoads.add(pl);
@@ -1161,24 +1000,20 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
               IVector temp2 = new IVector(p2Vector.getSize());
               temp2.mul(rotation, p2Vector);
 
-              ElementLoad el = new ElementLineLoad();
-
               PointLoad pl1 = new PointLoad();
-              pl1.setCoord(edge.getVStart().getCoords().getX() + temp1.getElement(0),
-                  edge.getVStart().getCoords().getY() + temp1.getElement(1),
+              pl1.setCoord(edge.getVStart().getCoords().getX() + temp1.getElement(0), edge.getVStart().getCoords().getY() + temp1.getElement(1),
                   edge.getVStart().getCoords().getZ() + temp1.getElement(2));
               pl1.setLoad(domainLoads.get(k).getList().get(0).getLoads());
 
               PointLoad pl2 = new PointLoad();
-              pl2.setCoord(edge.getVStart().getCoords().getX() + temp2.getElement(0),
-                  edge.getVStart().getCoords().getY() + temp2.getElement(1),
+              pl2.setCoord(edge.getVStart().getCoords().getX() + temp2.getElement(0), edge.getVStart().getCoords().getY() + temp2.getElement(1),
                   edge.getVStart().getCoords().getZ() + temp2.getElement(2));
               pl2.setLoad(domainLoads.get(k).getList().get(1).getLoads());
 
+              ElementLoad el = new ElementLineLoad();
               ((ElementLineLoad) el).add(pl1);
               ((ElementLineLoad) el).add(pl2);
               ((ElementLineLoad) el).initShape();
-
               elementLoads.add(el);
             }
           }
@@ -1187,10 +1022,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
           boolean found = false;
 
           for (int k = 0; k < dataStructure.getFacesList().size(); k++) {
-            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0)
-                .getHalfEdgeList().size(); l++) {
-              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l)
-                  .getEdge().getId().equals(keysPLoad.get(j))) {
+            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().size(); l++) {
+              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getEdge().getId().equals(keysPLoad.get(j))) {
                 key = dataStructure.getFacesList().get(k).getId();
                 found = true;
                 break;
@@ -1258,16 +1091,12 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
         if (keysIniEq.get(j).split("-")[1].trim().equals("I")) {
 
-          InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
-
           String key = "";
           boolean found = false;
 
           for (int k = 0; k < dataStructure.getFacesList().size(); k++) {
-            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0)
-                .getHalfEdgeList().size(); l++) {
-              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l)
-                  .getEdge().getId().equals(keysIniEq.get(j).split("-")[0].trim())) {
+            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().size(); l++) {
+              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getEdge().getId().equals(keysIniEq.get(j).split("-")[0].trim())) {
                 key = dataStructure.getFacesList().get(k).getId();
                 found = true;
                 break;
@@ -1285,12 +1114,12 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
           Edge edge = null;
 
           for (int k = 0; k < dataStructure.getEdgesList().size(); k++) {
-            if (keysIniEq.get(j).split("-")[0].trim()
-                .equals(dataStructure.getEdgesList().get(k).getId())) {
+            if (keysIniEq.get(j).split("-")[0].trim().equals(dataStructure.getEdgesList().get(k).getId())) {
               edge = dataStructure.getEdgesList().get(k);
             }
           }
 
+          InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
           iniEqLoad.setElement(model.getElement(key));
           iniEqLoad.setNodeLabel(edge.getVStart().getId());
           iniEqLoad.setLoad(loading.getInitialEquivalentNodalLoads().get(keysIniEq.get(j)));
@@ -1299,16 +1128,12 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
         } else if (keysIniEq.get(j).split("-")[1].trim().equals("F")) {
 
-          InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
-
           String key = "";
           boolean found = false;
 
           for (int k = 0; k < dataStructure.getFacesList().size(); k++) {
-            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0)
-                .getHalfEdgeList().size(); l++) {
-              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l)
-                  .getEdge().getId().equals(keysIniEq.get(j).split("-")[0].trim())) {
+            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().size(); l++) {
+              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getEdge().getId().equals(keysIniEq.get(j).split("-")[0].trim())) {
                 key = dataStructure.getFacesList().get(k).getId();
                 found = true;
                 break;
@@ -1326,16 +1151,15 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
           Edge edge = null;
 
           for (int k = 0; k < dataStructure.getEdgesList().size(); k++) {
-            if (keysIniEq.get(j).split("-")[0].trim()
-                .equals(dataStructure.getEdgesList().get(k).getId())) {
+            if (keysIniEq.get(j).split("-")[0].trim().equals(dataStructure.getEdgesList().get(k).getId())) {
               edge = dataStructure.getEdgesList().get(k);
             }
           }
 
+          InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
           iniEqLoad.setElement(model.getElement(key));
           iniEqLoad.setNodeLabel(edge.getVEnd().getId());
           iniEqLoad.setLoad(loading.getInitialEquivalentNodalLoads().get(keysIniEq.get(j)));
-
           arrayIniEq.add(iniEqLoad);
 
         }
@@ -1348,8 +1172,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
       for (int j = 0; j < loading.getTemperature().keySet().size(); j++) {
 
-        DoublePointValues tempLoad = new DoublePointValues(
-            loading.getTemperature().get(keysTemp.get(j)));
+        DoublePointValues tempLoad = new DoublePointValues(loading.getTemperature().get(keysTemp.get(j)));
 
         newLoading.setElmThermalLoad(model.getElement(keysTemp.get(j)), tempLoad);
 
@@ -1370,8 +1193,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         LoadCase newLoadCase = new LoadCase();
 
         newLoadCase.setLabel(loadCase.getLoading().getId());
-        if (this.getConstitutiveModel() instanceof LinearElasticConstModel
-            && !withCrackPropagation) {
+        if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
           newLoadCase.setIsIncremental(false);
         } else {
           newLoadCase.setIsIncremental(loadCase.isIncremental());
@@ -1386,20 +1208,16 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       model.add(newLoadComb);
     }
 
-    if (isGFEM) {
+    if (isGfem) {
       for (int i = 0; i < super.getDiscontinuitiesKeys().size(); i++) {
-        IPoint3d firstPoint = ((LinkedList<Vertex>) super.getDiscontinuityMap()
-            .get(super.getDiscontinuitiesKeys().get(i))).get(0).getCoords();
-        IPoint3d secondPoint = ((LinkedList<Vertex>) super.getDiscontinuityMap()
-            .get(super.getDiscontinuitiesKeys().get(i))).get(1).getCoords();
+        IPoint3d firstPoint = ((LinkedList<Vertex>) super.getDiscontinuityMap().get(super.getDiscontinuitiesKeys().get(i))).get(0).getCoords();
+        IPoint3d secondPoint = ((LinkedList<Vertex>) super.getDiscontinuityMap().get(super.getDiscontinuitiesKeys().get(i))).get(1).getCoords();
         String label = super.getDiscontinuitiesKeys().get(i);
 
         if (((GFemModel) model).getDiscontinuityType().equals("DiscontinuityByGFEM")) {
-          ((GFemModel) model).getDiscontinuities()
-              .add(new DiscontinuityByGFEM(firstPoint, secondPoint, label, model));
+          ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
         } else if (((GFemModel) model).getDiscontinuityType().equals("crackGrowthByGFEM")) {
-          ((GFemModel) model).getDiscontinuities()
-              .add(new DiscontinuityByGFEM(firstPoint, secondPoint, label, model));
+          ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));
         }
 
       }
@@ -1413,18 +1231,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     return model;
   }
 
-  /**
-   * Verifies if everything is ok with the model information. a) Element without
-   * section b) Section without material c) Section with null thickness d) No
-   * load combinations e) Load combination without load cases f) There is an
-   * element that is not triangular or quadrilateral h) There is a material
-   * without inelastic law and it is necessary l) The solution is incremental
-   * but there is no load case incremental m) Checks whether the analysis is by
-   * GFEM and the analysis model is Axisymmetric
-   * 
-   * @param dataStructure the Half Edge Data Structure to verify
-   * @return message The error message.
-   */
+  @Override
   public String verifyDataConsistency(HalfEdgeDataStructure dataStructure) {
     int a = 0;
     int b = 0;
@@ -1443,20 +1250,14 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))) == null) {
         a++;
       } else {
-        if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))
-            .getMaterial() == null) {
+        if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial() == null) {
           b++;
-        } else if ((Material.requiresDamageLaw(
-            ((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))
-                .getMaterial()))
-            && (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))
-                .getMaterial().getDamageLaw() == null)) {
+        } else if ((Material.requiresDamageLaw(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial()))
+            && (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial().getDamageLaw() == null)) {
           h++;
         }
-        if ((Degeneration) super.getDegenerationsMap()
-            .get(face.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-          if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))
-              .getDegenerationValues().get(Degeneration.THICKNESS) == 0.0) {
+        if ((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
+          if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.THICKNESS) == 0.0) {
             c++;
           }
         }
@@ -1474,24 +1275,20 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     }
 
     for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
-      if (dataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().size() < 3
-          || dataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList()
-              .size() > 4) {
+      if (dataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().size() < 3 || dataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().size() > 4) {
         f++;
       }
     }
 
     for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
-      if (dataStructure.getEdgesList().get(i).getRightHalfEdge().getLoop() == null
-          && dataStructure.getEdgesList().get(i).getLeftHalfEdge().getLoop() == null) {
+      if (dataStructure.getEdgesList().get(i).getRightHalfEdge().getLoop() == null && dataStructure.getEdgesList().get(i).getLeftHalfEdge().getLoop() == null) {
         f++;
       }
     }
 
     if (this.getConstitutiveModelLabel() == null) {
       g++;
-    } else if (!(this.getConstitutiveModel() instanceof LinearElasticConstModel)
-        || withCrackPropagation) {
+    } else if (!(this.getConstitutiveModel() instanceof LinearElasticConstModel) || withCrackPropagation) {
       for (int i = 0; i < this.getLoadCombinations().size(); i++) {
         int aux = 0;
         for (int j = 0; j < this.getLoadCombinations().get(i).getLoadCasesList().size(); j++) {
@@ -1582,12 +1379,13 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   }
 
   @Override
-  protected ArrayList<Shape> getValidShapesFromINSANE() {
+  protected ArrayList<Shape> getValidShapesFromInsane() {
     // TODO Auto-generated method stub
     return null;
   }
 
   /**
+   * Returns the edge rotation matrix.
    * @param cN the matrix
    * @return the matrix
    */
@@ -1595,7 +1393,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     return ((Plane) this.getAnalysisModel()).getEdgeRotationMatrix(cN);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setConstitutiveModelLabel(String constitutiveModelLabel) {
 
     super.setConstitutiveModelLabel(constitutiveModelLabel);
@@ -1617,45 +1415,36 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.LINEAR_ANALYSIS)) {
       text = LinearElasticConstModel.class.getSimpleName();
 
-      this.setConstitutiveModel(
-          ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+      this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
       if (!withCrackPropagation) {
-        this.addMaterial("Material", "LinearElasticIsotropic",
-            this.getValidMaterialMap("LinearElasticIsotropic"));
+        this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));
       } else {
-        this.addMaterial("Material", "ConcreteCohesiveCrack",
-            this.getValidMaterialMap("ConcreteCohesiveCrack"));
+        this.addMaterial("Material", "ConcreteCohesiveCrack", this.getValidMaterialMap("ConcreteCohesiveCrack"));
       }
 
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
 
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.FIXED_SMEARED_CRACKING)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.FIXED_SMEARED_CRACKING)) {
       text = "MLFOCM_SCM_FD";
 
-      this.setConstitutiveModel(
-          ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+      this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
-      this.addMaterial("Material", "FMBMCarreiraIngraffea",
-          this.getValidMaterialMap("FMBMCarreiraIngraffea"));
+      this.addMaterial("Material", "FMBMCarreiraIngraffea", this.getValidMaterialMap("FMBMCarreiraIngraffea"));
 
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
 
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.ROTATING_SMEARED_CRACKING)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.ROTATING_SMEARED_CRACKING)) {
       text = "MLFOCM_SCM_RD";
 
-      this.setConstitutiveModel(
-          ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+      this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
-      this.addMaterial("Material", "FMBMCarreiraIngraffea",
-          this.getValidMaterialMap("FMBMCarreiraIngraffea"));
+      this.addMaterial("Material", "FMBMCarreiraIngraffea", this.getValidMaterialMap("FMBMCarreiraIngraffea"));
 
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
@@ -1663,8 +1452,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_MAZARS)) {
       text = "SLFICM_Mazars";
 
-      this.setConstitutiveModel(
-          ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+      this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
       this.addMaterial("Material", "MazarsDamage", this.getValidMaterialMap("MazarsDamage"));
@@ -1672,52 +1460,38 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
 
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_DEVREE)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_DEVREE)) {
       text = "SLFICM_SIDamage_DeVree";
 
-      this.setConstitutiveModel(
-          ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+      this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
       this.addMaterial("Material", "DeVreeMaterial", this.getValidMaterialMap("DeVreeMaterial"));
-      this.getMaterialsMap().get("Material")
-          .setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION,
-              InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+      this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
 
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
 
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_LEMAITRE_CHABOCHE)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_LEMAITRE_CHABOCHE)) {
       text = "SLFICM_SIDamage_LemaitreChaboche";
 
-      this.setConstitutiveModel(
-          ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+      this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
-      this.addMaterial("Material", "LemaitreChabocheMaterial",
-          this.getValidMaterialMap("LemaitreChabocheMaterial"));
-      this.getMaterialsMap().get("Material")
-          .setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION,
-              InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+      this.addMaterial("Material", "LemaitreChabocheMaterial", this.getValidMaterialMap("LemaitreChabocheMaterial"));
+      this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
 
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
 
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.SLFICM_MAZARS_LEMAITRE)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_MAZARS_LEMAITRE)) {
       text = "SLFICM_MazarsLemaitre";
 
-      this.setConstitutiveModel(
-          ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+      this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
-      this.addMaterial("Material", "MazarsLemaitreMaterial",
-          this.getValidMaterialMap("MazarsLemaitreMaterial"));
-      this.getMaterialsMap().get("Material")
-          .setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION,
-              InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+      this.addMaterial("Material", "MazarsLemaitreMaterial", this.getValidMaterialMap("MazarsLemaitreMaterial"));
+      this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
 
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
@@ -1725,14 +1499,11 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SIMO_JU)) {
       text = "SLFICM_SimoJu";
 
-      this.setConstitutiveModel(
-          ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+      this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
       this.addMaterial("Material", "SimoJuMaterial", this.getValidMaterialMap("SimoJuMaterial"));
-      this.getMaterialsMap().get("Material")
-          .setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION,
-              InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+      this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
 
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
@@ -1740,14 +1511,11 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_IFI_DAMAGE)) {
       text = "SLFICM_IFIDamage";
 
-      this.setConstitutiveModel(
-          ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+      this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
       this.addMaterial("Material", "IFIMaterial", this.getValidMaterialMap("IFIMaterial"));
-      this.getMaterialsMap().get("Material")
-          .setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION,
-              InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+      this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
 
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
@@ -1755,46 +1523,35 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_JU)) {
       text = "SLFICM_Ju";
 
-      this.setConstitutiveModel(
-          ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+      this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
       this.addMaterial("Material", "JuMaterial", this.getValidMaterialMap("JuMaterial"));
-      this.getMaterialsMap().get("Material")
-          .setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION,
-              InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+      this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
 
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
 
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_MAZARS)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_MAZARS)) {
       text = "SLFICM_SIDamage_Mazars";
 
-      this.setConstitutiveModel(
-          ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+      this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
       this.addMaterial("Material", "MazarsMaterial", this.getValidMaterialMap("MazarsMaterial"));
-      this.getMaterialsMap().get("Material")
-          .setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION,
-              InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+      this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
 
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
 
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.SLFOCM_SO_DAMAGE_DEBORST)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFOCM_SO_DAMAGE_DEBORST)) {
       text = "SLFOCM_SODamage_DeBorst";
 
-      this.setConstitutiveModel(
-          ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+      this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
       this.addMaterial("Material", "DeBorstMaterial", this.getValidMaterialMap("DeBorstMaterial"));
-      this.getMaterialsMap().get("Material")
-          .setDamageLaw(InelasticLaw.createInstance(DamageLawExponential.DESCRIPTION,
-              InelasticLaw.getParameters(DamageLawExponential.DESCRIPTION)));
+      this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawExponential.DESCRIPTION, InelasticLaw.getParameters(DamageLawExponential.DESCRIPTION)));
 
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
@@ -1802,63 +1559,47 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_LEMAITRE)) {
       text = "SLFEPCM_Lemaitre";
 
-      this.setConstitutiveModel(
-          ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+      this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
-      this.addMaterial("Material", "LemaitreMaterial",
-          this.getValidMaterialMap("LemaitreMaterial"));
-      this.getMaterialsMap().get("Material")
-          .setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION,
-              InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
+      this.addMaterial("Material", "LemaitreMaterial", this.getValidMaterialMap("LemaitreMaterial"));
+      this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
 
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
 
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.SLFOCM_PLASTICITY_VONMISES)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFOCM_PLASTICITY_VONMISES)) {
       text = "SLFOCM_Plasticity_VonMises";
 
-      this.setConstitutiveModel(
-          ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+      this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
       this.addMaterial("Material", "VonMises", this.getValidMaterialMap("VonMises"));
-      this.getMaterialsMap().get("Material")
-          .setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION,
-              InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
+      this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
 
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
 
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.SLFEPCM_MIX_HARDENING_VONMISES)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_MIX_HARDENING_VONMISES)) {
       text = "SLFEPCM_Mix_Hardening_VonMises";
 
-      this.setConstitutiveModel(
-          ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+      this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
       this.addMaterial("Material", "VonMises", this.getValidMaterialMap("VonMises"));
-      this.getMaterialsMap().get("Material")
-          .setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION,
-              InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
+      this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
 
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
 
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.SLFEPCM_DRUCKER_PRAGER)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_DRUCKER_PRAGER)) {
       text = "SLFEPCM_DruckerPrager";
 
-      this.setConstitutiveModel(
-          ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+      this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
       this.addMaterial("Material", "DruckerPrager", this.getValidMaterialMap("DruckerPrager"));
-      this.getMaterialsMap().get("Material")
-          .setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION,
-              InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
+      this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
 
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
@@ -1866,47 +1607,35 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_RANKINE)) {
       text = "SLFEPCM_Rankine";
 
-      this.setConstitutiveModel(
-          ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+      this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
       this.addMaterial("Material", "VonMises", this.getValidMaterialMap("VonMises"));
-      this.getMaterialsMap().get("Material")
-          .setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION,
-              InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
+      this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
 
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
 
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.SLFEPCM_MICROMORPHIC_PLASTICITY_VONMISES)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFEPCM_MICROMORPHIC_PLASTICITY_VONMISES)) {
       text = "SLFEPCM_Micromorphic_Plasticity_VonMises";
 
-      this.setConstitutiveModel(
-          ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+      this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
       this.addMaterial("Material", "PolarVonMises", this.getValidMaterialMap("PolarVonMises"));
-      this.getMaterialsMap().get("Material")
-          .setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION,
-              InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
+      this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(HardeningLawLinear.DESCRIPTION, InelasticLaw.getParameters(HardeningLawLinear.DESCRIPTION)));
 
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
 
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.MLFOCM_THEMODYNAMICAL_FORCE_DAMAGE)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.MLFOCM_THEMODYNAMICAL_FORCE_DAMAGE)) {
       text = "MLFOCM_Themodynamical_Force_Damage";
 
-      this.setConstitutiveModel(
-          ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+      this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
-      this.addMaterial("Material", "ThermoForceMaterial",
-          this.getValidMaterialMap("ThermoForceMaterial"));
-      this.getMaterialsMap().get("Material")
-          .setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION,
-              InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+      this.addMaterial("Material", "ThermoForceMaterial", this.getValidMaterialMap("ThermoForceMaterial"));
+      this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
 
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
@@ -1914,69 +1643,53 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFOCM_PSEUDO_RANKINE)) {
       text = "SLFOCM_PseudoRankine";
 
-      this.setConstitutiveModel(
-          ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+      this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
-      this.addMaterial("Material", "PseudoRankineDamage",
-          this.getValidMaterialMap("PseudoRankineDamage"));
+      this.addMaterial("Material", "PseudoRankineDamage", this.getValidMaterialMap("PseudoRankineDamage"));
 
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
 
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.MLFICM_BD_DAMAGE_MODEL)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.MLFICM_BD_DAMAGE_MODEL)) {
       text = "MLFICM_BD_DamageModel";
 
-      this.setConstitutiveModel(
-          ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+      this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
-      this.addMaterial("Material", "BidissipativeMaterial",
-          this.getValidMaterialMap("BidissipativeMaterial"));
+      this.addMaterial("Material", "BidissipativeMaterial", this.getValidMaterialMap("BidissipativeMaterial"));
 
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
 
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DAMAGE_MODEL)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DAMAGE_MODEL)) {
       text = "MLFICM_Volumetric_DamageModel";
 
-      this.setConstitutiveModel(
-          ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+      this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
-      this.addMaterial("Material", "VolumetricMaterial",
-          this.getValidMaterialMap("VolumetricMaterial"));
-      ((VolumetricMaterial) this.getMaterialsMap().get("Material")).setVolumetricTensionLaw(
-          InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION,
-              InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
-      ((VolumetricMaterial) this.getMaterialsMap().get("Material")).setVolumetricCompressionLaw(
-          InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION,
-              InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+      this.addMaterial("Material", "VolumetricMaterial", this.getValidMaterialMap("VolumetricMaterial"));
+      ((VolumetricMaterial) this.getMaterialsMap().get("Material"))
+          .setVolumetricTensionLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+      ((VolumetricMaterial) this.getMaterialsMap().get("Material"))
+          .setVolumetricCompressionLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
 
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
 
-    } else if (this.getConstitutiveModelLabel()
-        .equals(PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DEVIATORIC_DAMAGE_MODEL)) {
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DEVIATORIC_DAMAGE_MODEL)) {
       text = "MLFICM_Volumetric_Deviatoric_DamageModel";
 
-      this.setConstitutiveModel(
-          ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+      this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
-      this.addMaterial("Material", "VolumetricDeviatoricMaterial",
-          this.getValidMaterialMap("VolumetricDeviatoricMaterial"));
-      ((VolumetricMaterial) this.getMaterialsMap().get("Material")).setVolumetricTensionLaw(
-          InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION,
-              InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
-      ((VolumetricMaterial) this.getMaterialsMap().get("Material")).setVolumetricCompressionLaw(
-          InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION,
-              InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+      this.addMaterial("Material", "VolumetricDeviatoricMaterial", this.getValidMaterialMap("VolumetricDeviatoricMaterial"));
+      ((VolumetricMaterial) this.getMaterialsMap().get("Material"))
+          .setVolumetricTensionLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+      ((VolumetricMaterial) this.getMaterialsMap().get("Material"))
+          .setVolumetricCompressionLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
       ((VolumetricDeviatoricMaterial) this.getMaterialsMap().get("Material"))
-          .setDeviatoricLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION,
-              InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+          .setDeviatoricLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
 
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
@@ -1986,6 +1699,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   }
 
   /**
+   * Returns the withCrackPropagation.
    * @return the withCrackPropagation
    */
   public boolean isWithCrackPropagation() {
@@ -1993,6 +1707,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   }
 
   /**
+   * Sets the withCrackPropagation.
    * @param withCrackPropagation the withCrackPropagation to set
    */
   public void setWithCrackPropagation(boolean withCrackPropagation) {
@@ -2000,6 +1715,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   }
 
   /**
+   * Returns the onlyOneCrack.
    * @return the onlyOneCrack
    */
   public boolean isOnlyOneCrack() {
@@ -2007,29 +1723,19 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   }
 
   /**
+   * Sets the onlyOneCrack.
    * @param onlyOneCrack the onlyOneCrack to set
    */
   public void setOnlyOneCrack(boolean onlyOneCrack) {
     this.onlyOneCrack = onlyOneCrack;
   }
 
+  /**
+   * Returns functions map.
+   * @return functions map
+   */
   public HashMap<String, Double> getFunctionsMap() {
     return null;
   }
-
-  // public void setLoadings(ArrayList<Loading> loadings) {
-  // super.setLoadings(loadings);
-  // }
-  //
-  //
-  // public void setLoadCombinations(ArrayList<LoadCombination>
-  // loadCombinations) {
-  // super.setLoadCombinations(loadCombinations);
-  // }
-  //
-  //
-  // public void setLoadCases(ArrayList<LoadCase> loadCases) {
-  // super.setLoadCases(loadCases);
-  // }
 
 }

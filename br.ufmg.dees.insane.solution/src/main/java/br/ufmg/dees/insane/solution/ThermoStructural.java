@@ -28,17 +28,17 @@ package br.ufmg.dees.insane.solution;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
-import br.ufmg.dees.insane.analysismodel.BFSKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.Beam;
-import br.ufmg.dees.insane.analysismodel.CKZKirchhoffPlate;
+import br.ufmg.dees.insane.analysismodel.BfsKirchhoffPlate;
+import br.ufmg.dees.insane.analysismodel.CkzKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.CowperKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysismodel.Grid;
 import br.ufmg.dees.insane.analysismodel.Heterosis;
-import br.ufmg.dees.insane.analysismodel.Line_1D;
-import br.ufmg.dees.insane.analysismodel.Line_2D;
-import br.ufmg.dees.insane.analysismodel.Line_3D;
-import br.ufmg.dees.insane.analysismodel.MZCKirchhoffPlate;
+import br.ufmg.dees.insane.analysismodel.Line1D;
+import br.ufmg.dees.insane.analysismodel.Line2D;
+import br.ufmg.dees.insane.analysismodel.Line3D;
+import br.ufmg.dees.insane.analysismodel.MzcKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.PlaneFrame;
 import br.ufmg.dees.insane.analysismodel.PlaneStrain;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
@@ -67,7 +67,6 @@ import java.util.Observer;
 
 /**
  * A class representing a Thermo-Structural Solver.
- * 
  * @author Guilherme Botelho, Roque Pitangueira
  * @since October 2015
  */
@@ -86,13 +85,11 @@ public class ThermoStructural extends Solution implements Observer, Serializable
   // private ValueCombination thermalRestraintCombination;
   // private ValueCombination structuralRestraintCombination;
 
-  /** {@inheritDoc} */
   @Override
   public Assembler getAssembler() {
     return this.assembler;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setAssembler(Assembler asb) {
     this.assembler = asb;
@@ -100,6 +97,7 @@ public class ThermoStructural extends Solution implements Observer, Serializable
   }
 
   /**
+   * Returns keys.
    * @return keys
    */
   public String[] getKeys() {
@@ -108,7 +106,7 @@ public class ThermoStructural extends Solution implements Observer, Serializable
     return keys;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void update(Observable o, Object arg) {
     this.hasChanged();
@@ -116,7 +114,6 @@ public class ThermoStructural extends Solution implements Observer, Serializable
     this.notifyObservers(this);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void execute() throws Exception {
     // Solving the thermal problem
@@ -322,97 +319,84 @@ public class ThermoStructural extends Solution implements Observer, Serializable
 
   /**
    * Returns the Cup*Xp of this Assembler FemModel.
-   * <p>
-   * The data is stored in the same order of equations.<br>
-   * Ex.: CupXp[0] is related to equation -1.
    * 
+   * <p>The data is stored in the same order of equations.<br>
+   * Ex.: CupXp[0] is related to equation -1.
    * @return The Cup*Xp of this Assembler FemModel.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-   *           execution when runned by web Service - substitution of
-   *           system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
+   *           substitution of system.exit)
    */
+  /*
   private IVector getCupXp() throws Exception {
     IMatrix cup = assembler.getCup();
     IVector fed = new IVector(cup.getNumRow());
     fed.mul(cup, assembler.getXp());
     fed.negate();
     return (fed);
-  }
+  }*/
 
   /**
    * Returns the Cpp*Xp of this Assembler FemModel.
-   * <p>
-   * The data is stored in the same order of equations.<br>
-   * Ex.: CppXp[0] is related to equation -1.
    * 
+   * <p>The data is stored in the same order of equations.<br>
+   * Ex.: CppXp[0] is related to equation -1.
    * @return The Cpp*Xp of this Assembler FemModel.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-   *           execution when runned by web Service - substitution of
-   *           system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
+   *           substitution of system.exit)
    */
+  /*
   private IVector getCppXp() throws Exception {
     IMatrix cpp = assembler.getCpp();
     IVector fed = new IVector(cpp.getNumRow());
     fed.mul(cpp, assembler.getXp());
     return (fed);
-  }
+  }*/
 
-  /** {@inheritDoc} */
   @Override
   public void addObserver(Observer arg0) {
   }
 
-  /** {@inheritDoc} */
   @Override
   public LoadCombination getLoadCombination() {
     return loadCombination;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ValueCombination getRestraintCombination() {
     return restraintCombination;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setLoadCombination(LoadCombination lc) {
     this.getAssembler().getModel().setCurrentLoadCombination(lc.getLabel());
     this.loadCombination = lc;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setRestraintCombination(ValueCombination lc) {
     ((GFemModel) this.getAssembler().getModel()).setCurrentRestraintCombination(lc.getLabel());
     this.restraintCombination = lc;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BFSKirchhoffPlate
-        || am instanceof CKZKirchhoffPlate || am instanceof CowperKirchhoffPlate
-        || am instanceof EulerSpaceFrame || am instanceof Grid || am instanceof Heterosis
-        || am instanceof Line_1D || am instanceof Line_2D || am instanceof Line_3D
-        || am instanceof MZCKirchhoffPlate || am instanceof PlaneFrame || am instanceof PlaneStrain
-        || am instanceof PlaneStress || am instanceof PlaneTruss || am instanceof PolarPlaneStrain
-        || am instanceof PolarPlaneStress || am instanceof ReissnerMindlinPlate
-        || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss
-        || am instanceof TimoshenkoSpaceFrame) {
+    if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BfsKirchhoffPlate || am instanceof CkzKirchhoffPlate || am instanceof CowperKirchhoffPlate || am instanceof EulerSpaceFrame
+        || am instanceof Grid || am instanceof Heterosis || am instanceof Line1D || am instanceof Line2D || am instanceof Line3D || am instanceof MzcKirchhoffPlate || am instanceof PlaneFrame
+        || am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PlaneTruss || am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof ReissnerMindlinPlate
+        || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss || am instanceof TimoshenkoSpaceFrame) {
       return true;
     }
     return false;
   }
 
   /**
+   * Returns the sel.
    * @return the sel
    */
   public LinearEquationSystems getSel() {
     return sel;
   }
 
-  // b is global coordinate and e1 is the element that b lies on it.
   /**
    * @param b global coordinate
    * @param e1 is the element that b lies on it

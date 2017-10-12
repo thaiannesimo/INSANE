@@ -73,66 +73,64 @@ public class TriangularLagrangeanExtrapolation2D extends LagrangeanExtrapolation
     IMatrix fiQsi = new IMatrix(1, num);
 
     switch (num) {
-    case 1:
-      fiQsi.setElement(0, 0, 1);
-      break;
-    case 3:
-      fiQsi.setElement(0, 0, 1);
-      fiQsi.setElement(0, 1, p.getCsi1());
-      fiQsi.setElement(0, 2, p.getCsi2());
-      break;
-    case 4:
-      fiQsi.setElement(0, 0, 1);
-      fiQsi.setElement(0, 1, p.getCsi1());
-      fiQsi.setElement(0, 2, p.getCsi2());
-      fiQsi.setElement(0, 3, p.getCsi1() * p.getCsi2());
-      break;
-    case 6:
-      fiQsi.setElement(0, 0, 1);
-      fiQsi.setElement(0, 1, p.getCsi1());
-      fiQsi.setElement(0, 2, p.getCsi2());
-      fiQsi.setElement(0, 3, p.getCsi1() * p.getCsi1());
-      fiQsi.setElement(0, 5, p.getCsi1() * p.getCsi2());
-      fiQsi.setElement(0, 4, p.getCsi2() * p.getCsi2());
-      break;
-    case 7:
-      fiQsi.setElement(0, 0, 1);
-      fiQsi.setElement(0, 1, p.getCsi1());
-      fiQsi.setElement(0, 2, p.getCsi2());
-      fiQsi.setElement(0, 3, p.getCsi1() * p.getCsi1());
-      fiQsi.setElement(0, 4, p.getCsi1() * p.getCsi2());
-      fiQsi.setElement(0, 5, p.getCsi2() * p.getCsi2());
-      fiQsi.setElement(0, 6, p.getCsi1() * p.getCsi1() * p.getCsi2() * p.getCsi2());
-      break;
-    case 13:
-      fiQsi.setElement(0, 0, 1);
-      fiQsi.setElement(0, 1, p.getCsi1());
-      fiQsi.setElement(0, 2, p.getCsi2());
-      fiQsi.setElement(0, 3, p.getCsi1() * p.getCsi1());
-      fiQsi.setElement(0, 4, p.getCsi1() * p.getCsi2());
-      fiQsi.setElement(0, 5, p.getCsi2() * p.getCsi2());
-      fiQsi.setElement(0, 6, p.getCsi1() * p.getCsi1() * p.getCsi1());
-      fiQsi.setElement(0, 7, p.getCsi1() * p.getCsi1() * p.getCsi2());
-      fiQsi.setElement(0, 8, p.getCsi1() * p.getCsi2() * p.getCsi2());
-      fiQsi.setElement(0, 9, p.getCsi2() * p.getCsi2() * p.getCsi2());
-      fiQsi.setElement(0, 10, p.getCsi1() * p.getCsi1() * p.getCsi1() * p.getCsi2());
-      fiQsi.setElement(0, 11, p.getCsi1() * p.getCsi1() * p.getCsi2() * p.getCsi2());
-      fiQsi.setElement(0, 12, p.getCsi1() * p.getCsi2() * p.getCsi2() * p.getCsi2());
-      break;
-    default:
-      break;
+      case 1:
+        fiQsi.setElement(0, 0, 1);
+        break;
+      case 3:
+        fiQsi.setElement(0, 0, 1);
+        fiQsi.setElement(0, 1, p.getCsi1());
+        fiQsi.setElement(0, 2, p.getCsi2());
+        break;
+      case 4:
+        fiQsi.setElement(0, 0, 1);
+        fiQsi.setElement(0, 1, p.getCsi1());
+        fiQsi.setElement(0, 2, p.getCsi2());
+        fiQsi.setElement(0, 3, p.getCsi1() * p.getCsi2());
+        break;
+      case 6:
+        fiQsi.setElement(0, 0, 1);
+        fiQsi.setElement(0, 1, p.getCsi1());
+        fiQsi.setElement(0, 2, p.getCsi2());
+        fiQsi.setElement(0, 3, p.getCsi1() * p.getCsi1());
+        fiQsi.setElement(0, 5, p.getCsi1() * p.getCsi2());
+        fiQsi.setElement(0, 4, p.getCsi2() * p.getCsi2());
+        break;
+      case 7:
+        fiQsi.setElement(0, 0, 1);
+        fiQsi.setElement(0, 1, p.getCsi1());
+        fiQsi.setElement(0, 2, p.getCsi2());
+        fiQsi.setElement(0, 3, p.getCsi1() * p.getCsi1());
+        fiQsi.setElement(0, 4, p.getCsi1() * p.getCsi2());
+        fiQsi.setElement(0, 5, p.getCsi2() * p.getCsi2());
+        fiQsi.setElement(0, 6, p.getCsi1() * p.getCsi1() * p.getCsi2() * p.getCsi2());
+        break;
+      case 13:
+        fiQsi.setElement(0, 0, 1);
+        fiQsi.setElement(0, 1, p.getCsi1());
+        fiQsi.setElement(0, 2, p.getCsi2());
+        fiQsi.setElement(0, 3, p.getCsi1() * p.getCsi1());
+        fiQsi.setElement(0, 4, p.getCsi1() * p.getCsi2());
+        fiQsi.setElement(0, 5, p.getCsi2() * p.getCsi2());
+        fiQsi.setElement(0, 6, p.getCsi1() * p.getCsi1() * p.getCsi1());
+        fiQsi.setElement(0, 7, p.getCsi1() * p.getCsi1() * p.getCsi2());
+        fiQsi.setElement(0, 8, p.getCsi1() * p.getCsi2() * p.getCsi2());
+        fiQsi.setElement(0, 9, p.getCsi2() * p.getCsi2() * p.getCsi2());
+        fiQsi.setElement(0, 10, p.getCsi1() * p.getCsi1() * p.getCsi1() * p.getCsi2());
+        fiQsi.setElement(0, 11, p.getCsi1() * p.getCsi1() * p.getCsi2() * p.getCsi2());
+        fiQsi.setElement(0, 12, p.getCsi1() * p.getCsi2() * p.getCsi2() * p.getCsi2());
+        break;
+      default:
+        break;
     }
 
     return fiQsi;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected IMatrix fi(INaturalCoords p) {
     return fiQsi(p);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix mountG() {
     int num = this.getNaturalCoords().size();
@@ -147,14 +145,12 @@ public class TriangularLagrangeanExtrapolation2D extends LagrangeanExtrapolation
     return g;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix invG() {
     IMatrix invG = this.mountG().pseudoInverse();
     return invG;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double extrapolateTo(IPoint3d p) {
     INaturalCoords in = new INaturalCoords();
@@ -172,7 +168,6 @@ public class TriangularLagrangeanExtrapolation2D extends LagrangeanExtrapolation
     return value;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix valuesMatrix() {
     int num = this.getValues().size();

@@ -85,15 +85,13 @@ public class ContoursElementLayersResultsComposer implements Composable {
     this.view = view;
     // this.postpViewState = ((PostpViewStateJOGL) view.getViewStateJOGL());
     this.scaleColorsVisualizable = ((PostpViewState) view.getViewState()).getScaleColorsViewState();
-    this.elementsPlotContoursVisualizable = ((PostpViewState) view.getViewState())
-        .getElementsPlotContoursViewState();
+    this.elementsPlotContoursVisualizable = ((PostpViewState) view.getViewState()).getElementsPlotContoursViewState();
     this.modelFemMesh = modelFemMesh;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void compose() {
-    if (this.elementsPlotContoursVisualizable.isContourOnOff()
-        && !this.view.getViewState().isInAction()) {
+    if (this.elementsPlotContoursVisualizable.isContourOnOff() && !this.view.getViewState().isInAction()) {
       if (this.elementsPlotContoursVisualizable.isOn()) {
         this.key = this.elementsPlotContoursVisualizable.getKeyValue();
         contourElementsDiscontinuousCompose();
@@ -187,10 +185,9 @@ public class ContoursElementLayersResultsComposer implements Composable {
             }
 
             Loop loop = t.getLoopList().get(0);
-            ContourCalculator
-                .setDigits(((PostpViewState) this.view.getViewState()).getFracDigits());
-            ContourCalculator calc = new ContourCalculator(
-                this.scaleColorsVisualizable.getColorsPalette(), max, min, isLine);
+            ContourCalculator.setDigits(((PostpViewState) this.view.getViewState()).getFracDigits());
+            ContourCalculator calc = new ContourCalculator(this.scaleColorsVisualizable.getColorsPalette(), max, min,
+                isLine);
             resLimits = calc.getRespLimits();
             for (int l = 0; l < loop.getHalfEdgeList().size(); l++) {
               HalfEdge he = loop.getHalfEdgeList().get(l);
@@ -213,7 +210,7 @@ public class ContoursElementLayersResultsComposer implements Composable {
     ((PostpController) ((IView) this.view).getController()).setResLimits(resLimits);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable drawable) {
     GL2 gl = drawable.getGL().getGL2();
     if (!this.view.getViewState().isInAction()) {
@@ -233,8 +230,6 @@ public class ContoursElementLayersResultsComposer implements Composable {
       float inc = 1.0f;
       // This "for" is in regressive way
       for (int j = (contoursList.size() - 2); j > 0; j--) {
-        Contour contour = contoursList.get(j - 1);
-        Color color = (this.scaleColorsVisualizable.getColorsPalette().get(j - 1));
 
         gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
         gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
@@ -242,8 +237,12 @@ public class ContoursElementLayersResultsComposer implements Composable {
 
         gl.glBegin(GL2.GL_POLYGON);
         float[] colorsB = new float[3];
+
+        Color color = (this.scaleColorsVisualizable.getColorsPalette().get(j - 1));
         color.getRGBColorComponents(colorsB);
         gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
+        
+        Contour contour = contoursList.get(j - 1);
         for (int i = 0; i < contour.getContoursVertices().size(); i++) {
           IPoint3d p = contour.getContoursVertices().get(i);
           gl.glVertex3d(p.getX(), p.getY(), p.getZ());
@@ -259,7 +258,6 @@ public class ContoursElementLayersResultsComposer implements Composable {
       for (int j = (contoursList.size() - 2); j > 0; j--) {
         Contour contour = contoursList.get(j - 1);
         if (contour.isLine()) {
-          Color color = (this.scaleColorsVisualizable.getColorsPalette().get(j - 1));
 
           gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
           gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
@@ -267,6 +265,7 @@ public class ContoursElementLayersResultsComposer implements Composable {
           gl.glLineWidth(((PostpViewState) this.view.getViewState()).getRangeWidth());
           gl.glBegin(GL2.GL_LINES);
           float[] colorsB = new float[3];
+          Color color = (this.scaleColorsVisualizable.getColorsPalette().get(j - 1));
           color.getRGBColorComponents(colorsB);
           gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 
@@ -295,8 +294,7 @@ public class ContoursElementLayersResultsComposer implements Composable {
     for (int m = 0; m < solids.size(); m++) {
       Solid solidAux = solids.get(m);
       if (solidAux.getValues().containsKey("LayersList")) {
-        LinkedList<Solid> solidsList = ((HalfEdgeDataStructure) solidAux.getValue("LayersList"))
-            .getSolidsList();
+        LinkedList<Solid> solidsList = ((HalfEdgeDataStructure) solidAux.getValue("LayersList")).getSolidsList();
 
         // inicializando o vMin com o primeiro valor existente na lista.
         for (int i = 0; i < solidsList.size(); i++) {
@@ -344,8 +342,7 @@ public class ContoursElementLayersResultsComposer implements Composable {
     for (int m = 0; m < solids.size(); m++) {
       Solid solidAux = solids.get(m);
       if (solidAux.getValues().containsKey("LayersList")) {
-        LinkedList<Solid> solidsList = ((HalfEdgeDataStructure) solidAux.getValue("LayersList"))
-            .getSolidsList();
+        LinkedList<Solid> solidsList = ((HalfEdgeDataStructure) solidAux.getValue("LayersList")).getSolidsList();
 
         // inicializando o vMax com o primeiro valor existente na lista.
         for (int i = 0; i < solidsList.size(); i++) {
@@ -379,73 +376,73 @@ public class ContoursElementLayersResultsComposer implements Composable {
     return vMax;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point arg0) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
+  public void select(IPoint3d p) {
+    // TODO Auto-generated method stub
+  }
+  
+  @Override
   public void selectAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return ContoursElementLayersResultsComposer.CONTOURS_ELEMENTS_RESULTS;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public Visualizable getVisualizable() {
     // TODO Auto-generated method stub
     return elementsPlotContoursVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable visualizable) {
     this.elementsPlotContoursVisualizable = (ContoursElementsResultsVisualizable) visualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     // TODO Auto-generated method stub
     return elementsPlotContoursVisualizable.isOn();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     elementsPlotContoursVisualizable.setIsOn(isOn);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-    // TODO Auto-generated method stub
-  }
-
-  /** {@inheritDoc} */
-  public void select(IPoint3d p) {
     // TODO Auto-generated method stub
   }
 

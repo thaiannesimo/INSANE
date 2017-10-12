@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.crosssection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -36,93 +37,107 @@ import javax.swing.JOptionPane;
 
 /**
  * This command allows the user to verify if the drawn crossSection is valid.
+ * 
  * @author Debora Cordeiro
- *  
+ * 
  */
 public class IsCrossSectionValidCommand implements Command {
 
-	private InternalInterface parent;
-	private String msg1 = "";
-	private String msg2 = "";
-	
-	/**
-	 * The constructor.
-	 * @param parent the InternalInterfaceCrossSection
-	 */
-	public IsCrossSectionValidCommand(InternalInterface parent) {
-		this.parent = parent;
-		
-	}
-	/**
-	 * Verifies.
-	 */	
-	public void execute() {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichCrossSection", parent.getLocale());
-		
-		int size = ((CrossSectionController) ((IView) parent.getView()).getController()).getCrossSection().getDataStructure().getFacesList().size();
-		if (size != 0) {
-			if (!((CrossSectionController) ((IView) parent.getView()).getController()).getCrossSection().isModelValid()) {
-				msg1 += bundle.getString("intersectionWarning1");
-			
-			} else {
-				msg2 += bundle.getString("intersectionWarning2");
-				
-			}
-			
-			if (!((CrossSectionController) ((IView) parent.getView()).getController()).getCrossSection().isModelValid2()) {
-				msg1 += bundle.getString("intersectionWarning3");
-				
-			} else {
-				msg2 += bundle.getString("intersectionWarning4");
-				
-			}
-		} else {
-			msg1 = bundle.getString("discretizeWarning");
-		}
-		
-				
-		if (msg1.equals("")) {
-			JOptionPane.showMessageDialog(parent, msg2, bundle.getString("discretizeWarningTitle2"), JOptionPane.WARNING_MESSAGE);
-		} else {
-			JOptionPane.showMessageDialog(parent, msg1, bundle.getString("discretizeWarningTitle"), JOptionPane.INFORMATION_MESSAGE);
-		}
+  private InternalInterface parent;
+  private String msg1 = "";
+  private String msg2 = "";
 
-	}
+  /**
+   * The constructor.
+   * 
+   * @param parent the InternalInterfaceCrossSection
+   */
+  public IsCrossSectionValidCommand(InternalInterface parent) {
+    this.parent = parent;
 
-	/**
-	 * @return the msg1
-	 */
-	public String getMsg1() {
-		return msg1;
-	}
-	/**
-	 * @param msg1 the msg1 to set
-	 */
-	public void setMsg1(String msg1) {
-		this.msg1 = msg1;
-	}
-	/**
-	 * @return the msg2
-	 */
-	public String getMsg2() {
-		return msg2;
-	}
-	/**
-	 * @param msg2 the msg2 to set
-	 */
-	public void setMsg2(String msg2) {
-		this.msg2 = msg2;
-	}
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-	}
+  }
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  /**
+   * Verifies.
+   */
+  public void execute() {
+    ResourceBundle bundle = ResourceBundle
+        .getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection", parent.getLocale());
+
+    int size = ((CrossSectionController) ((IView) parent.getView()).getController()).getCrossSection()
+        .getDataStructure().getFacesList().size();
+    if (size != 0) {
+      if (!((CrossSectionController) ((IView) parent.getView()).getController()).getCrossSection().isModelValid()) {
+        msg1 += bundle.getString("intersectionWarning1");
+
+      } else {
+        msg2 += bundle.getString("intersectionWarning2");
+
+      }
+
+      if (!((CrossSectionController) ((IView) parent.getView()).getController()).getCrossSection().isModelValid2()) {
+        msg1 += bundle.getString("intersectionWarning3");
+
+      } else {
+        msg2 += bundle.getString("intersectionWarning4");
+
+      }
+    } else {
+      msg1 = bundle.getString("discretizeWarning");
+    }
+
+    if (msg1.equals("")) {
+      JOptionPane.showMessageDialog(parent, msg2, bundle.getString("discretizeWarningTitle2"),
+          JOptionPane.WARNING_MESSAGE);
+    } else {
+      JOptionPane.showMessageDialog(parent, msg1, bundle.getString("discretizeWarningTitle"),
+          JOptionPane.INFORMATION_MESSAGE);
+    }
+
+  }
+
+  /**
+   * Returns the msg1.
+   * @return the msg1
+   */
+  public String getMsg1() {
+    return msg1;
+  }
+
+  /**
+   * Sets the msg1.
+   * @param msg1 the msg1 to set
+   */
+  public void setMsg1(String msg1) {
+    this.msg1 = msg1;
+  }
+
+  /**
+   * Returns the msg2.
+   * @return the msg2
+   */
+  public String getMsg2() {
+    return msg2;
+  }
+
+  /**
+   * Sets the msg2.
+   * @param msg2 the msg2 to set
+   */
+  public void setMsg2(String msg2) {
+    this.msg2 = msg2;
+  }
+
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

@@ -23,23 +23,25 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.shape;
 
-/** 
- * A class interface  representing a FlatShellShape.
+/**
+ * A class interface representing a FlatShellShape.
+ * 
  * @author Samuel Silva Penna
  * @since 24/08/2012
  */
 public interface FlatShellShape {
 
-	/**
-	 * @return the bending shape.
-	 */
-	public Shape getBendingShapeFunction();
-	
-	/**
-	 * @return the membrane shape.
-	 */
-	public Shape getMembraneShapeFunction();
+  /**
+   * @return the bending shape.
+   */
+  public Shape getBendingShapeFunction();
+
+  /**
+   * @return the membrane shape.
+   */
+  public Shape getMembraneShapeFunction();
 
 }

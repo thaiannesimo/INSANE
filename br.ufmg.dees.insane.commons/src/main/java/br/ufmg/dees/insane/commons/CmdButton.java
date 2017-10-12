@@ -23,7 +23,9 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
 
@@ -31,63 +33,66 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 
 /**
- *
+ * CmdButton.
  * @author Flavio Fonseca, Roque Pitangueira
  * @since January 2004
  */
 public class CmdButton extends JButton implements CommandHolder {
-	
-	private static final long serialVersionUID = 1L;
-	private Command command;
-    
-    /** 
-     * Creates new CmdMenu.
-     */
-    public CmdButton() {
-    }
-	
-    /**
-     * Constructor.
-     * @param name name
-     */
-    public CmdButton(String name) {
-        super(name);
-    }
-	
-    /**
-     * Constructor.
-     * @param icon icon
-     */
-    public CmdButton(ImageIcon icon) {
-        super(icon);
-    }
-	
-    /**
-     * Constructor.
-     * @param name name
-     * @param icon icon
-     */
-    public CmdButton(String name, ImageIcon icon) {
-        super(name, icon);
-    }
 
-    /** {@inheritDoc} */
-    public void setCommand(Command cmd) {
-        command = cmd;
+  private static final long serialVersionUID = 1L;
+  private Command command;
+
+  /**
+   * Creates new CmdMenu.
+   */
+  public CmdButton() {
+  }
+
+  /**
+   * Constructor.
+   * 
+   * @param name name
+   */
+  public CmdButton(String name) {
+    super(name);
+  }
+
+  /**
+   * Constructor.
+   * 
+   * @param icon icon
+   */
+  public CmdButton(ImageIcon icon) {
+    super(icon);
+  }
+
+  /**
+   * Constructor.
+   * 
+   * @param name name
+   * @param icon icon
+   */
+  public CmdButton(String name, ImageIcon icon) {
+    super(name, icon);
+  }
+
+  @Override
+  public void setCommand(Command cmd) {
+    command = cmd;
+  }
+
+  @Override
+  public Command getCommand() {
+    return command;
+  }
+
+  /**
+   * Remove listeners.
+   */
+  public void removeListeners() {
+    for (int i = 0; i < this.getActionListeners().length; i++) {
+      this.removeActionListener(this.getActionListeners()[i]);
     }
-    
-    /** {@inheritDoc} */
-    public Command getCommand() {
-        return command;
-    }
-    
-    /**
-     * Remove listeners.
-     */
-    public void removeListeners() {
-		for (int i = 0; i < this.getActionListeners().length; i++) {
-			this.removeActionListener(this.getActionListeners()[i]);
-		}
-	}
-    
+  }
+
 }

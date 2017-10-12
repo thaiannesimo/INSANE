@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.crosssection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -30,45 +31,47 @@ import br.ufmg.dees.insane.ui.rich.crosssection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.dialog.DrawRectangleDialog;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. 
- *  
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo.
+ * 
  * @author Debora Cordeiro
  * @since 2008
  */
 public class DrawRectangleCommand implements Command {
 
-	private InternalInterfaceCrossSection intFrame;
+  private InternalInterfaceCrossSection intFrame;
 
-	/**
-	 * The constructor.
-	 * @param parent the InternalInterfaceCrossSection
-	 */
-	public DrawRectangleCommand(InternalInterfaceCrossSection parent) {
-		this.intFrame = parent;
+  /**
+   * The constructor.
+   * 
+   * @param parent the InternalInterfaceCrossSection
+   */
+  public DrawRectangleCommand(InternalInterfaceCrossSection parent) {
+    this.intFrame = parent;
 
-	}
+  }
 
-	/**
-	 *The execute method for this command. It calls the dialog box.
-	 */
-	public void execute() {		
-				
-		DrawRectangleDialog dlg = new DrawRectangleDialog(intFrame, false);
-		dlg.setVisible(true);
-	
-	}
+  /**
+   * The execute method for this command. It calls the dialog box.
+   */
+  public void execute() {
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
+    DrawRectangleDialog dlg = new DrawRectangleDialog(intFrame, false);
+    dlg.setVisible(true);
 
-	}
+  }
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

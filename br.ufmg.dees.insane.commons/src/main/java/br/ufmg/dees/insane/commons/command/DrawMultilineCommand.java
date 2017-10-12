@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -36,58 +37,57 @@ import br.ufmg.dees.insane.commons.view.jogl.IView;
  */
 public class DrawMultilineCommand implements Command {
 
-	private InternalInterface intFrame;
-	private boolean hasFaces;
+  private InternalInterface intFrame;
+  private boolean hasFaces;
 
-	/** This constructor default. */
-	public DrawMultilineCommand() {
-	}
+  /** This constructor default. */
+  public DrawMultilineCommand() {
+  }
 
-	/**
-	 * 
-	 * Default constructor.
-	 * 
-	 * @param parent The InternalInterfaceGeo
-	 * @param hasFaces a boolean indicating whether the model has faces or not
-	 */
-	public DrawMultilineCommand(InternalInterface parent, boolean hasFaces) {
-		this.intFrame = parent;
-		this.hasFaces = hasFaces;
-	}
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterfaceGeo
+   * @param hasFaces a boolean indicating whether the model has faces or not
+   */
+  public DrawMultilineCommand(InternalInterface parent, boolean hasFaces) {
+    this.intFrame = parent;
+    this.hasFaces = hasFaces;
+  }
 
-	// ***************************************************************************
+  // ***************************************************************************
 
-	/**
-	 * The execute method.<br>
-	 * Prepares the Interface to receive data to add points.
-	 */
-	public void execute() {
-		((IView) intFrame.getView()).getDrawingArea().removeAllCommands();
+  /**
+   * The execute method.<br>
+   * Prepares the Interface to receive data to add points.
+   */
+  public void execute() {
+    ((IView) intFrame.getView()).getDrawingArea().removeAllCommands();
 
-		if (intFrame.isKeyboardOn()) {
-			new DrawMultilineKeyboardCommand(intFrame, hasFaces).execute();
-		} else {
-			((IView) intFrame.getView()).getDrawingArea().setClickedCommand(new DrawMultilineMouseCommand(intFrame));
-		}
+    if (intFrame.isKeyboardOn()) {
+      new DrawMultilineKeyboardCommand(intFrame, hasFaces).execute();
+    } else {
+      ((IView) intFrame.getView()).getDrawingArea().setClickedCommand(new DrawMultilineMouseCommand(intFrame));
+    }
 
-		((IView) intFrame.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
-		((IView) intFrame.getView()).getDrawingArea().setCursor();
-		((IView) intFrame.getView()).getDrawingArea().setShape(null);
-		((IView) intFrame.getView()).getDrawingArea().setMovedCommand(new DoesNothingCommand());
-	}
+    ((IView) intFrame.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
+    ((IView) intFrame.getView()).getDrawingArea().setCursor();
+    ((IView) intFrame.getView()).getDrawingArea().setShape(null);
+    ((IView) intFrame.getView()).getDrawingArea().setMovedCommand(new DoesNothingCommand());
+  }
 
-	// ****************************************************************************
+  // ****************************************************************************
 
-	/** Impossible to undo - not implemented. */
-	public void undo() {
-	}
+  /** Impossible to undo - not implemented. */
+  public void undo() {
+  }
 
-	// ****************************************************************************
+  // ****************************************************************************
 
-	/** Impossible to redo - not implemented. */
-	public void redo() {
-	}
+  /** Impossible to redo - not implemented. */
+  public void redo() {
+  }
 
-	// ****************************************************************************
+  // ****************************************************************************
 
 } // end of this class

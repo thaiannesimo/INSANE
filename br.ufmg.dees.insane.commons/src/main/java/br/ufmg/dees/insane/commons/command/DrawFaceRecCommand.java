@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -30,61 +31,51 @@ import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * A command to add rectangles.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 16 jan 2009
  */
 public class DrawFaceRecCommand implements Command {
 
-	private InternalInterface	intFrame;
+  private InternalInterface intFrame;
 
-// *****************************************************************************
+  /** This constructor default. */
+  public DrawFaceRecCommand() {
+  }
 
-	/** This constructor default. */
-	public DrawFaceRecCommand() {
-	}
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterfaceGeo
+   */
+  public DrawFaceRecCommand(InternalInterface parent) {
+    this.intFrame = parent;
+  }
 
-	/**
-	 * 
-	 * Default constructor.
-	 * @param parent The InternalInterfaceGeo
-	 */
-	public DrawFaceRecCommand(InternalInterface parent) {
-		this.intFrame = parent;
-	}
+  /**
+   * The execute method.<br>
+   * Prepares the Interface to receive data to add points.
+   */
+  public void execute() {
+    ((IView) intFrame.getView()).getDrawingArea().removeAllCommands();
 
-// ***************************************************************************
+    if (intFrame.isKeyboardOn()) {
+      new DrawFaceRecKeyboardCommand(intFrame).execute();
+    } else {
+      ((IView) intFrame.getView()).getDrawingArea().setClickedCommand(new DrawFaceRecMouseCommand(intFrame));
+    }
 
-	/**
-	 * The execute method.<br>
-	 * Prepares the Interface to receive data to add points.
-	 */
-	public void execute() {
-		((IView) intFrame.getView()).getDrawingArea().removeAllCommands();
+    ((IView) intFrame.getView()).getDrawingArea().setCursor();
+    ((IView) intFrame.getView()).getDrawingArea().setShape(null);
+    ((IView) intFrame.getView()).getDrawingArea().setMovedCommand(new DoesNothingCommand());
+  }
 
-		if (intFrame.isKeyboardOn()) {
-			new DrawFaceRecKeyboardCommand(intFrame).execute();
-		} else {
-			((IView) intFrame.getView()).getDrawingArea().setClickedCommand(new DrawFaceRecMouseCommand(intFrame));
-		}
+  /** Impossible to undo - not implemented. */
+  public void undo() {
+  }
 
-		//((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));
-		((IView) intFrame.getView()).getDrawingArea().setCursor();
-		((IView) intFrame.getView()).getDrawingArea().setShape(null);
-		((IView) intFrame.getView()).getDrawingArea().setMovedCommand(new DoesNothingCommand());
-	}
+  /** Impossible to redo - not implemented. */
+  public void redo() {
+  }
 
-// ****************************************************************************
-
-	/** Impossible to undo - not implemented. */
-	public void undo() {
-	}
-
-// ****************************************************************************
-
-	/** Impossible to redo - not implemented. */
-	public void redo() {
-	}
-
-// ****************************************************************************
-
-} // end of this class
+}

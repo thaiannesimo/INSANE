@@ -33,7 +33,6 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 /**
  * A class representing an analysis model for a micro-polar continuum in a plane state.
- * 
  * @author Lapo Gori
  * @since March 2016
  */
@@ -50,7 +49,6 @@ public abstract class MicroPolarPlane extends MicroPolar {
 
   /**
    * Returns the inverse of jacobian matrix.
-   * 
    * @param a The jacobian matrix.
    * @return the inverse of jacobian matrix.
    */
@@ -61,23 +59,20 @@ public abstract class MicroPolarPlane extends MicroPolar {
     b.setElement(1, 0, ((-1) * (a.getElement(0, 1))));
     b.setElement(1, 1, a.getElement(0, 0));
     b.transpose();
-    b.setScale(1.0 / a.determinantLU());
+    b.setScale(1.0 / a.determinantLu());
     return (b);
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDominion() {
     return 2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
     return (gps.getThickness());
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
     IMatrix matrixN = new IMatrix(3, (3 * (n.getSize())));
@@ -89,7 +84,6 @@ public abstract class MicroPolarPlane extends MicroPolar {
     return matrixN;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix transf = new IMatrix(dl.getNumCol() * 3, dl.getNumCol() * 3);
@@ -97,7 +91,6 @@ public abstract class MicroPolarPlane extends MicroPolar {
     return transf;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix r = new IMatrix(3, 3);
@@ -105,16 +98,14 @@ public abstract class MicroPolarPlane extends MicroPolar {
     return r;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix r = new IMatrix(3, 3);
     return r;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
@@ -122,9 +113,8 @@ public abstract class MicroPolarPlane extends MicroPolar {
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dx")) {
       return 0;
     } else if (s.trim().equals("Dy")) {
@@ -136,9 +126,8 @@ public abstract class MicroPolarPlane extends MicroPolar {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dx") || s.trim().equals("Dy") || s.trim().equals("MRz")) {
       b = true;
@@ -146,9 +135,8 @@ public abstract class MicroPolarPlane extends MicroPolar {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 3 * n;
   }
 

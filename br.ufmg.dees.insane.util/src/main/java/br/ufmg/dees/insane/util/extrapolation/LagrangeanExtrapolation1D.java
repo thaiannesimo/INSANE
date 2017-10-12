@@ -58,7 +58,6 @@ public class LagrangeanExtrapolation1D extends LagrangeanExtrapolation {
     super(natCoords, values);
   }
 
-  /** {@inheritDoc} */
   @Override
   protected IMatrix fiQsi(INaturalCoords p) {
     int num = this.getNaturalCoords().size();
@@ -69,7 +68,6 @@ public class LagrangeanExtrapolation1D extends LagrangeanExtrapolation {
     return fiQsi;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected IMatrix fi(INaturalCoords p) {
     IMatrix fi = fiQsi(p);

@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.predefinedmodels.meshingbem;
 
-
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
@@ -45,160 +44,210 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 
-/**  */
+/**
+ * BemMesh class.
+ **/
 public abstract class BemMesh {
 
-	private BemModel model;
+  private BemModel model;
 
-	private ArrayList<GeometryCorner> cornersGeometry;
-	private ArrayList<GeometryEdge> edgesGeometry;
-	private ArrayList<GeometrySurface> surfaceGeometry;
+  private ArrayList<GeometryCorner> cornersGeometry;
+  private ArrayList<GeometryEdge> edgesGeometry;
+  private ArrayList<GeometrySurface> surfaceGeometry;
 
-	private int overallDiscretizationFactor;
+  private int overallDiscretizationFactor;
 
-	//-----------------------------------------------------------------------------------------------------------------------------------------------------
-	//-----------------------------------------------------------------------------------------------------------------------------------------------------
-	//-----------------------------------------------------------------------------------------------------------------------------------------------------
+  /**
+   * @param overallFactor The overallFactor to be set.
+   **/
+  public void setOverallFactor(int overallFactor) {
+    overallDiscretizationFactor = overallFactor;
+  }
 
-	/**@param overallFactor The overallFactor to be set. */
-	public void setOverallFactor(int overallFactor) { overallDiscretizationFactor = overallFactor; }
+  /**
+   * @param cornersGeometry The cornersGeometry to be set.
+   **/
+  public void setCornersGeometry(ArrayList<GeometryCorner> cornersGeometry) {
+    this.cornersGeometry = cornersGeometry;
+  }
 
-	/**@param cornersGeometry The cornersGeometry to be set. */
-	public void setCornersGeometry(ArrayList<GeometryCorner> cornersGeometry) { this.cornersGeometry = cornersGeometry; }
+  /**
+   * @param edgesGeometry The edgesGeometry to be set.
+   **/
+  public void setEdgesGeometry(ArrayList<GeometryEdge> edgesGeometry) {
+    this.edgesGeometry = edgesGeometry;
+  }
 
-	/**@param edgesGeometry The edgesGeometry to be set. */
-	public void setEdgesGeometry(ArrayList<GeometryEdge> edgesGeometry) { this.edgesGeometry = edgesGeometry; }
+  /**
+   * @param surfaceGeometry The surfaceGeometry to be set.
+   **/
+  public void setSurfaceGeometry(ArrayList<GeometrySurface> surfaceGeometry) {
+    this.surfaceGeometry = surfaceGeometry;
+  }
 
-	/**@param surfaceGeometry The surfaceGeometry to be set. */
-	public void setSurfaceGeometry(ArrayList<GeometrySurface> surfaceGeometry) { this.surfaceGeometry = surfaceGeometry; }
+  /**
+   * @param model A BemModel.
+   **/
+  public void setModel(BemModel model) {
+    this.model = model;
+  }
 
-	/**@param model A BemModel.  */
-	public void setModel(BemModel model) { this.model = model; }
+  /**
+   * @return The overallFactor.
+   **/
+  public int getOverallFactor() {
+    return overallDiscretizationFactor;
+  }
 
+  /**
+   * @return The cornersGeometry.
+   **/
+  public ArrayList<GeometryCorner> getCornersGeometry() {
+    return cornersGeometry;
+  }
 
+  /**
+   * @return The edgesGeometry.
+   **/
+  public ArrayList<GeometryEdge> getEdgesGeometry() {
+    return edgesGeometry;
+  }
 
-	/**@return The overallFactor. */
-	public int getOverallFactor() { return overallDiscretizationFactor; }
+  /**
+   * @return The surfaceGeometry.
+   **/
+  public ArrayList<GeometrySurface> getSurfaceGeometry() {
+    return surfaceGeometry;
+  }
 
-	/**@return The cornersGeometry. */
-	public ArrayList<GeometryCorner> getCornersGeometry() { return cornersGeometry; }
+  /**
+   * @return The model.
+   **/
+  public BemModel getModel() {
+    return model;
+  }
 
-	/**@return The edgesGeometry. */
-	public ArrayList<GeometryEdge> getEdgesGeometry() { return edgesGeometry; }
+  /**
+   * createBoundaryNodesAndElements.
+   */
+  public abstract void createBoundaryNodesAndElements();
 
-	/**@return The surfaceGeometry. */
-	public ArrayList<GeometrySurface> getSurfaceGeometry() { return surfaceGeometry; }
+  /**
+   * createDomainNodesAndElements.
+   */
+  public abstract void createDomainNodesAndElements();
 
-	/**@return The model. */
-	public BemModel getModel() { return model; }
+  /**
+   * setImposedElementDiscontinuities.
+   */
+  public abstract void setImposedElementDiscontinuities();
 
-	//-----------------------------------------------------------------------------------------------------------------------------------------------------
-	//-----------------------------------------------------------------------------------------------------------------------------------------------------
-	//-----------------------------------------------------------------------------------------------------------------------------------------------------
+  /**
+   * @param accumlatedPerimeter A double.
+   * @return A double.
+   */
+  public abstract double locateAllNodesOnPerimeter(double accumlatedPerimeter);
 
-	/**  */
-	public abstract void createBoundaryNodesAndElements();
+  /**
+   * @param model A BemModel.
+   * @param p A IPoint3d.
+   * @param bpv A BooleanPointValues.
+   */
+  public static void setParticularNodeBoundaryConditionAtArbitraryPoint(BemModel model, IPoint3d p, BooleanPointValues bpv) {
 
-	/**  */
-	public abstract void createDomainNodesAndElements();
+    for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
+      BemNode n = (BemNode) nl.next();
+      if (n.getPoint().equals(p)) {
+        n.setNodeValues(Node.RESTRAINTS, bpv);
+        changeNodeElementsBoundaryCondition(model, n, bpv);
+        return;
+      }
+    }
 
-	/**  */
-	public abstract void setImposedElementDiscontinuities();
+    System.out.print("\nNo node found to apply prescribed particular boundary condition at given point. \n\n");
+    throw new UnsupportedOperationException();
 
-	/**@param accumlatedPerimeter A double.
-	 * @return A double. */
-	public abstract double locateAllNodesOnPerimeter(double accumlatedPerimeter);
+  }
 
-	/**@param model A BemModel.
-	 * @param p A IPoint3d.
-	 * @param bpv A BooleanPointValues. */
-	public static void setParticularNodeBoundaryConditionAtArbitraryPoint(BemModel model, IPoint3d p, BooleanPointValues bpv) {
+  /**
+   * @param model A BemModel.
+   * @param pi A IPoint3d.
+   * @param pf A IPoint3d.
+   * @param bpv A BooleanPointValues.
+   */
+  public static void setParticularNodeBoundaryConditionAlongArbitraryLine(BemModel model, IPoint3d pi, IPoint3d pf, BooleanPointValues bpv) {
 
-		for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
-			BemNode n = (BemNode) nl.next();
-			if (n.getPoint().equals(p)) {
-				n.setNodeValues(Node.RESTRAINTS, bpv);
-				changeNodeElementsBoundaryCondition(model, n, bpv);
-				return;
-			}
-		}
+    boolean consitency = false;
 
-		System.out.print("\nNo node found to apply prescribed particular boundary condition at given point. \n\n");
-		throw new UnsupportedOperationException();
+    for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
+      BemNode n = (BemNode) nl.next();
+      if (doesPointBelongsToArbitraryLine(n.getPoint(), pi, pf)) {
+        n.setNodeValues(Node.RESTRAINTS, bpv);
+        changeNodeElementsBoundaryCondition(model, n, bpv);
+        consitency = true;
+      }
+    }
 
+    if (!consitency) {
+      System.out.print("\nNo node found to apply prescribed particular boundary condition at given line. \n\n");
+      throw new UnsupportedOperationException();
+    }
 
-	}
+  }
 
-	/**@param model A BemModel.
-	 * @param pi A IPoint3d.
-	 * @param pf A IPoint3d.
-	 * @param bpv A BooleanPointValues. */
-	public static void setParticularNodeBoundaryConditionAlongArbitraryLine(BemModel model, IPoint3d pi, IPoint3d pf, BooleanPointValues bpv) {
+  /**
+   * @param model A BemModel.
+   * @param n A BemNode.
+   * @param bpv A BooleanPointValues.
+   */
+  public static void changeNodeElementsBoundaryCondition(BemModel model, BemNode n, BooleanPointValues bpv) {
 
-		boolean consitency = false;
+    ArrayList<BemElement> elements = model.getNodeBoundaryElements(n);
 
-		for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
-			BemNode n = (BemNode) nl.next();
-			if (doesPointBelongsToArbitraryLine(n.getPoint(), pi, pf)) {
-				n.setNodeValues(Node.RESTRAINTS, bpv);
-				changeNodeElementsBoundaryCondition(model, n, bpv);
-				consitency = true;
-			}
-		}
+    for (int j = 0; j < elements.size(); j++) {
 
-		if (!consitency) {
-			System.out.print("\nNo node found to apply prescribed particular boundary condition at given line. \n\n");
-			throw new UnsupportedOperationException();
-		}
+      HashMap<String, Object> hash = new HashMap<String, Object>();
+      hash.put(ElementNode.TRACTION_PRESCRIBED, Mesh.getElementNodeTractionPrescriptonStatus(bpv));
+      elements.get(j).getIncidence().get(elements.get(j).coincidesWithWhichIncidence(n)).setElementNodeValues(hash);
 
-	}
+    }
 
-	/**@param model A BemModel.
-	 * @param n A BemNode.
-	 * @param bpv A BooleanPointValues. */
-	public static void changeNodeElementsBoundaryCondition(BemModel model, BemNode n, BooleanPointValues bpv) {
+  }
 
-		ArrayList<BemElement> elements = model.getNodeBoundaryElements(n);
+  /**
+   * @param p A IPoint3d.
+   * @param a A IPoint3d.
+   * @param b A IPoint3d.
+   * @return A boolean.
+   */
+  public static boolean doesPointBelongsToArbitraryLine(IPoint3d p, IPoint3d a, IPoint3d b) {
+    double d1 = a.distance(p);
+    double d2 = p.distance(b);
+    double d = a.distance(b);
+    if (d1 + d2 == d) {
+      return true;
+    }
+    return false;
+  }
 
-		for (int j = 0; j < elements.size(); j++) {
+  /**
+   * @param g A Geometry.
+   * @param bpv A BooleanPointValues.
+   */
+  public static void setParticularNodeBoundaryConditionAlongGivenGeometry(Geometry g, BooleanPointValues bpv) {
 
-			HashMap<String, Object> hash = new HashMap<String, Object>();
-			hash.put(ElementNode.TRACTION_PRESCRIBED, Mesh.getElementNodeTractionPrescriptonStatus(bpv));
-			elements.get(j).getIncidence().get(elements.get(j).coincidesWithWhichIncidence(n)).setElementNodeValues(hash);
+    for (Node n : g.getNodesList()) {
+      n.setNodeValues(Node.RESTRAINTS, bpv);
+    }
 
-		}
+    for (Element e : g.getElementsList()) {
+      for (int j = 0; j < e.getIncidence().size(); j++) {
+        HashMap<String, Object> hash = new HashMap<String, Object>();
+        hash.put(ElementNode.TRACTION_PRESCRIBED, Mesh.getElementNodeTractionPrescriptonStatus(bpv));
+        e.getIncidence().get(j).setElementNodeValues(hash);
+      }
+    }
 
-	}
-
-	/**@param p A IPoint3d.
-	 * @param a A IPoint3d.
-	 * @param b A IPoint3d.
-	 * @return A boolean. */
-	public static boolean doesPointBelongsToArbitraryLine(IPoint3d p, IPoint3d a, IPoint3d b) {
-		double d1 = a.distance(p);
-		double d2 = p.distance(b);
-		double d = a.distance(b);
-		if (d1 + d2 == d) { return true; }
-		return false;
-	}
-
-	/**@param g A Geometry.
-	 * @param bpv A BooleanPointValues. */
-	public static void setParticularNodeBoundaryConditionAlongGivenGeometry(Geometry g, BooleanPointValues bpv) {
-
-		for (Node n : g.getNodesList()) {
-			n.setNodeValues(Node.RESTRAINTS, bpv);
-		}
-
-		for (Element e : g.getElementsList()) {
-			for (int j = 0; j < e.getIncidence().size(); j++) {
-				HashMap<String, Object> hash = new HashMap<String, Object>();
-				hash.put(ElementNode.TRACTION_PRESCRIBED, Mesh.getElementNodeTractionPrescriptonStatus(bpv));
-				e.getIncidence().get(j).setElementNodeValues(hash);
-			}
-		}
-
-	}
-
+  }
 
 }

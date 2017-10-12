@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.crosssection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -30,46 +31,47 @@ import br.ufmg.dees.insane.ui.rich.crosssection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.dialog.DrawPolygonDialog;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. 
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo.
+ * 
  * @author Débora Cordeiro
  * @since 2008
  */
 public class DrawPolygonCommand implements Command {
 
-	private InternalInterfaceCrossSection parent;
+  private InternalInterfaceCrossSection parent;
 
-	/**
-	 * The constructor.
-	 * @param parent the InternalInterfaceCrossSection
-	 */
-	public DrawPolygonCommand(InternalInterfaceCrossSection parent) {
-		this.parent = parent;
-	
-	}
+  /**
+   * The constructor.
+   * 
+   * @param parent the InternalInterfaceCrossSection
+   */
+  public DrawPolygonCommand(InternalInterfaceCrossSection parent) {
+    this.parent = parent;
 
-	/**
-	 *	Calls the DrawPolygonDialog.
-	 */
-	public void execute() {
+  }
 
-	DrawPolygonDialog dlg = new DrawPolygonDialog(parent, false);
-	dlg.setVisible(true);
-		
-	
-	
-	}
+  /**
+   * Calls the DrawPolygonDialog.
+   */
+  public void execute() {
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-		
-	}
+    DrawPolygonDialog dlg = new DrawPolygonDialog(parent, false);
+    dlg.setVisible(true);
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  }
+
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

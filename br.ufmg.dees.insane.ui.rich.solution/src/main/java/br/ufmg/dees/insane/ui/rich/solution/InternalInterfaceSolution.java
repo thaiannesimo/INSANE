@@ -105,17 +105,11 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
     this.setInitialInterface();
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
   @Override
   public int getModule() {
     return InsaneConstants.MODULE_PROCESSOR;
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
   @Override
   public ArrayList<JMenu> getMenuList() {
 
@@ -137,9 +131,6 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
     return menus;
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
   @Override
   public ArrayList<JToolBar> getNorthToolBarList() {
 
@@ -159,9 +150,6 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
     return tbs;
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
   @Override
   public ArrayList<JToolBar> getEastToolBarList() {
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
@@ -169,9 +157,6 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
     return tbs;
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
   @Override
   public ArrayList<JToolBar> getWestToolBarList() {
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
@@ -179,9 +164,6 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
     return tbs;
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
   @Override
   public void setInitialInterface() {
 
@@ -238,9 +220,6 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
   public void setMessage(String str) {
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
   @Override
   public void actionPerformed(ActionEvent evt) {
     this.setInterfaceCommands();
@@ -260,36 +239,26 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 
   }
 
-  /** 
-   * {@inheritDoc}.
-   **/
+
   @Override
   public IView getView() {
     return view;
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
   @Override
   public void setView(IView view) {
     this.view = view;
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
   @Override
   public void setStateUndoRedo() {
 
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
+  @Override
   public void setAllLabels(Locale currentLoc) {
     this.currentLocale = currentLoc;
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichSolution", currentLocale);
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.solution.langpack.UiRichSolution", currentLocale);
 
     menuSolution.setText(bundle.getString("uiMenuSolution"));
     itemOpenLearn.setText(bundle.getString("uiOpenLearn"));

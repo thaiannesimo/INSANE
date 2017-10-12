@@ -23,8 +23,8 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.commons.command;
 
+package br.ufmg.dees.insane.commons.command;
 
 /**
  * @author Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel
@@ -33,21 +33,24 @@ package br.ufmg.dees.insane.commons.command;
  */
 public class DoesNothingCommand implements Command {
 
-	/**
-	 * Creates new DoesNothingCommand.
-	 *
-	 * @see gui.command.Command#execute()
-	 */
-	public DoesNothingCommand() {
-	}
+  /**
+   * Creates new DoesNothingCommand.
+   *
+   * @see gui.command.Command#execute()
+   */
+  public DoesNothingCommand() {
+  }
 
-	/** {@inheritDoc} */
-	public void execute() { }
+  @Override
+  public void execute() {
+  }
 
-	/** {@inheritDoc} */
-	public void undo() { }
+  @Override
+  public void undo() {
+  }
 
-	/** {@inheritDoc} */
-	public void redo() { }
+  @Override
+  public void redo() {
+  }
 
 }

@@ -23,53 +23,56 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 
-	/**
-	 * Command to show or hide the edges label.
-	 * @author Samuel Penna, Roque Pitangueira, Debora Cordeiro
-	 * @since January 2009
-	 */
-	public class ShowEdgesAxisCommand implements Command {
+/**
+ * Command to show or hide the edges label.
+ * 
+ * @author Samuel Penna, Roque Pitangueira, Debora Cordeiro
+ * @since January 2009
+ */
+public class ShowEdgesAxisCommand implements Command {
 
-		private InternalInterface parent;
+  private InternalInterface parent;
 
-		/**
-		 * The Constructor method for this class.
-		 * @param parent The parent interface.
-		 */
-		public ShowEdgesAxisCommand(InternalInterface parent) {
-			this.parent = parent;
-		}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param parent The parent interface.
+   */
+  public ShowEdgesAxisCommand(InternalInterface parent) {
+    this.parent = parent;
+  }
 
-		/**
-		 * The Constructor method for this class.
-		 */
-		public ShowEdgesAxisCommand() {
+  /**
+   * The Constructor method for this class.
+   */
+  public ShowEdgesAxisCommand() {
 
-		}
+  }
 
-		/** {@inheritDoc} */
-		public void execute() {
-			if ((((IView) parent.getView()).getViewState()).getElementLoadVisualizable().isAxisOn()) {
-				(((IView) parent.getView()).getViewState()).getElementLoadVisualizable().setAxisOn(false);
-			} else {
-				(((IView) parent.getView()).getViewState()).getElementLoadVisualizable().setAxisOn(true);
-			}
-			((IView) parent.getView()).getDrawingArea().recompose();	
-		}
+  @Override
+  public void execute() {
+    if ((((IView) parent.getView()).getViewState()).getElementLoadVisualizable().isAxisOn()) {
+      (((IView) parent.getView()).getViewState()).getElementLoadVisualizable().setAxisOn(false);
+    } else {
+      (((IView) parent.getView()).getViewState()).getElementLoadVisualizable().setAxisOn(true);
+    }
+    ((IView) parent.getView()).getDrawingArea().recompose();
+  }
 
-		/** {@inheritDoc} */
-		public void undo() {
+  @Override
+  public void undo() {
 
-		}
+  }
 
-		/** {@inheritDoc} */
-		public void redo() {
+  @Override
+  public void redo() {
 
-		}
-		
-	}
+  }
+
+}

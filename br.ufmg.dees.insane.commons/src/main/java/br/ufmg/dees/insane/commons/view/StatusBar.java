@@ -96,8 +96,6 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 
     this.parent = parent;
     JPanel statusBar = new JPanel();
-    JPanel state = new JPanel();
-    JPanel modules = new JPanel();
 
     textArea = new TextAreaPanel(parent);
 
@@ -106,7 +104,10 @@ public class StatusBar extends JPanel implements InterfaceComponent {
     coordField.setEditable(false);
     coordField.setBorder(BorderFactory.createEmptyBorder(2, 3, 1, 3));
 
+    JPanel state = new JPanel();
     state.setLayout(new GridLayout(1, 3, 1, 1));
+
+    JPanel modules = new JPanel();
     modules.setLayout(new GridLayout(1, 4, 1, 1));
 
     gridCmd = new GridCommand(parent);
@@ -173,15 +174,11 @@ public class StatusBar extends JPanel implements InterfaceComponent {
     this.disableStateButtons();
 
     this.add(BorderLayout.SOUTH, statusBar);
-    // this.add(BorderLayout.NORTH, textArea);
   }
 
-  /*
-   * @inheritDoc(non-Javadoc)
-   * @see br.ufmg.dees.insane.commons.view.InterfaceComponent#setAllLabels(java.util.Locale)
-   */
+  @Override
   public void setAllLabels(Locale currentLocale) {
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichFull",
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.full.langpack.UiRichFull",
         currentLocale);
     grid.setText(bundle.getString("gGrid"));
     snap.setText(bundle.getString("gSnap"));
@@ -199,6 +196,7 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 
   /**
    * getTextArea().
+   * 
    * @return the TextArea;
    */
   public TextAreaPanel getTextArea() {
@@ -405,6 +403,7 @@ public class StatusBar extends JPanel implements InterfaceComponent {
   }
 
   /**
+   * Returns the grid.
    * @return the grid
    */
   public CmdToggleButton getGridButton() {
@@ -412,6 +411,7 @@ public class StatusBar extends JPanel implements InterfaceComponent {
   }
 
   /**
+   * Returns the snap.
    * @return the snap
    */
   public CmdToggleButton getSnapButton() {
@@ -419,9 +419,10 @@ public class StatusBar extends JPanel implements InterfaceComponent {
   }
 
   /**
-   * @return the kbd
+   * Return the keyboard.
+   * @return the keyboard.
    */
-  public CmdToggleButton getKeyBoardButton() {
+  public CmdToggleButton getKeyboardButton() {
     return kbd;
   }
 }

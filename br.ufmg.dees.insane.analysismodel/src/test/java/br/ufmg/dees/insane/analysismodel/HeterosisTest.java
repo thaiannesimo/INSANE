@@ -33,8 +33,7 @@ import junit.framework.TestCase;
 
 /**
  * A test of class Heterosis.
- * 
- * @author Samir
+ * @author Samir Saliba
  * @since 16/10/2006
  */
 
@@ -45,7 +44,6 @@ public class HeterosisTest extends TestCase {
   private IVector n;
   private IMatrix c;
 
-  /** {@inheritDoc} */
   @Override
   protected void setUp() throws Exception {
     het = new Heterosis();
@@ -99,7 +97,7 @@ public class HeterosisTest extends TestCase {
   }
 
   /**
-   * 
+   * testGetInternalVariableOperator.
    */
   public void testGetInternalVariableOperator() {
     IMatrix b = new IMatrix(5, 26);
@@ -126,7 +124,7 @@ public class HeterosisTest extends TestCase {
   }
 
   /**
-   * 
+   * testGetStateVariableOperator.
    */
   public void testGetStateVariableOperator() {
     IMatrix n1 = new IMatrix(3, 26);
@@ -147,7 +145,7 @@ public class HeterosisTest extends TestCase {
   }
 
   /**
-   * 
+   * testGetGeometricOperator.
    */
   public void testGetGeometricOperator() {
     IMatrix n1 = new IMatrix(3, 27);
@@ -182,7 +180,7 @@ public class HeterosisTest extends TestCase {
   }
 
   /**
-   * 
+   * testGetJacobianTransformation.
    */
   public void testGetJacobianTransformation() {
     double detJ = 6.25;
@@ -191,7 +189,7 @@ public class HeterosisTest extends TestCase {
   }
 
   /**
-   * 
+   * testGetTransformationMatrix.
    */
   public void testGetTransformationMatrix() {
     IMatrix t = new IMatrix(26, 26);
@@ -209,7 +207,7 @@ public class HeterosisTest extends TestCase {
   }
 
   /**
-   * 
+   * testGetJacobian.
    */
   public void testGetJacobian() {
     IMatrix j = new IMatrix(2, 2);

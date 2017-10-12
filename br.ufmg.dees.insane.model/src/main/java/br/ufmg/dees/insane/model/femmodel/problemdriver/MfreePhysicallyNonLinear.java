@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Line;
 import br.ufmg.dees.insane.analysismodel.Plane;
 import br.ufmg.dees.insane.analysismodel.Solid;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
@@ -59,8 +59,6 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
     return "MfreePhysicallyNonLinear";
   }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings("unchecked")
   @Override
   public IMatrix getIncrementalC(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -101,8 +99,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
       IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords,
-          cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       // IMatrix secondDerivedShapeFunction =
       // shape.getSecondDerivedShapeFunction(naturalCoords,
       // cartesianNodalCoordsMatrix);
@@ -113,8 +110,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       // ArrayList<MfreeNode> degsd = e.findPointSupportDomain(xq, sd);
       ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues()
           .get(Degeneration.SUPPORT_DOMAIN);
-      couplingElement = (Element) degeneration.getMeshFreeValues()
-          .get(Degeneration.COUPLING_ELEMENT);
+      couplingElement = (Element) degeneration.getMeshFreeValues().get(Degeneration.COUPLING_ELEMENT);
       IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
 
       // Finally, evaluates shape function and its derivatives
@@ -136,8 +132,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       // IMatrix matrixB =
       // analysisModel.getInternalVariablesOperator(derivedShapeFunction,
       // secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-      IMatrix matrixB = analysisModel.getInternalVariablesOperator(dphi, null, phi,
-          cartesianNodalCoordsMatrix);
+      IMatrix matrixB = analysisModel.getInternalVariablesOperator(dphi, null, phi, cartesianNodalCoordsMatrix);
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
       IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
       IMatrix matrixC = degeneration.mountCt();
@@ -145,10 +140,9 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       k1.mulTransposeLeft(matrixB, matrixC);
       stiffnessMatrix.mul(k1, matrixB);
       double weight = degeneration.getRepresentation().getWeight();
-      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
-      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction,
-          cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
+          degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
       stiffnessMatrix.setScale(weight * jac * coeff);
 
@@ -189,14 +183,12 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
         // If xq is inside coupling element, then evaluate its contribution
         // if (insideElement) {
         Shape femShape = couplingElement.getShape();
-        IMatrix elemCartesianNodalCoordsMatrix = couplingElement
-            .getLocalCartesianNodalCoordsMatrix();
-        IVector femShapeFunction = femShape.getShapeFunction(elemNaturalCoords,
-            elemCartesianNodalCoordsMatrix);
+        IMatrix elemCartesianNodalCoordsMatrix = couplingElement.getLocalCartesianNodalCoordsMatrix();
+        IVector femShapeFunction = femShape.getShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
         IMatrix femDerivedShapeFunction = femShape.getDerivedShapeFunction(elemNaturalCoords,
             elemCartesianNodalCoordsMatrix);
-        IMatrix femSecondDerivedShapeFunction = femShape
-            .getSecondDerivedShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
+        IMatrix femSecondDerivedShapeFunction = femShape.getSecondDerivedShapeFunction(elemNaturalCoords,
+            elemCartesianNodalCoordsMatrix);
 
         // Evaluate B^T D B for fem
         AnalysisModel femAnalysisModel = couplingElement.getAnalysisModel();
@@ -211,8 +203,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
         int nodeDOF;
         for (int i = 0; i < couplingElement.getIncidence().size(); i++) {
           nodeDOF = couplingElement.getIncidence().get(i).getNumberOfDegreesOfFreedom();
-          if (couplingElement.getIncidence().get(i).getNodeValues(MfreeNode.ACTIVE)
-              .getBooleanPointValue(0)) {
+          if (couplingElement.getIncidence().get(i).getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0)) {
             int index = lookup(couplingElement.getIncidence().get(i).getLabel(), degsd);
             // Copy ...
             for (int n = 0; n < nodeDOF; n++) {
@@ -281,7 +272,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       // dgDOF should be accounted for by counting the nDOF of each node in
       // degsd list
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getAnalysisModel().getNumberOfDOF(degsd.size());
+      int dgDOF = e.getAnalysisModel().getNumberOfDof(degsd.size());
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
       int n = 0;
@@ -298,8 +289,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
 
       for (int i = 0; i < dgDOF; i++) {
         for (int j = 0; j < dgDOF; j++) {
-          cellStiffnessMatrix.setElement(degLocalEqn[i], degLocalEqn[j],
-              stiffnessMatrix.getElement(i, j));
+          cellStiffnessMatrix.setElement(degLocalEqn[i], degLocalEqn[j], stiffnessMatrix.getElement(i, j));
         }
       }
 
@@ -333,8 +323,6 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
     return -1;
   }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings("unchecked")
   @Override
   public IMatrix getTotalC(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -375,8 +363,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
       IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords,
-          cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       // IMatrix secondDerivedShapeFunction =
       // shape.getSecondDerivedShapeFunction(naturalCoords,
       // cartesianNodalCoordsMatrix);
@@ -387,8 +374,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       // ArrayList<MfreeNode> degsd = e.findPointSupportDomain(xq, sd);
       ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues()
           .get(Degeneration.SUPPORT_DOMAIN);
-      couplingElement = (Element) degeneration.getMeshFreeValues()
-          .get(Degeneration.COUPLING_ELEMENT);
+      couplingElement = (Element) degeneration.getMeshFreeValues().get(Degeneration.COUPLING_ELEMENT);
       IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
 
       // Finally, evaluates shape function and its derivatives
@@ -410,8 +396,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       // IMatrix matrixB =
       // analysisModel.getInternalVariablesOperator(derivedShapeFunction,
       // secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-      IMatrix matrixB = analysisModel.getInternalVariablesOperator(dphi, null, phi,
-          cartesianNodalCoordsMatrix);
+      IMatrix matrixB = analysisModel.getInternalVariablesOperator(dphi, null, phi, cartesianNodalCoordsMatrix);
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
       IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
       IMatrix matrixC = degeneration.mountCs();
@@ -419,10 +404,9 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       k1.mulTransposeLeft(matrixB, matrixC);
       stiffnessMatrix.mul(k1, matrixB);
       double weight = degeneration.getRepresentation().getWeight();
-      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
-      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction,
-          cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
+          degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
       stiffnessMatrix.setScale(weight * jac * coeff);
 
@@ -463,14 +447,12 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
         // If xq is inside coupling element, then evaluate its contribution
         // if (insideElement) {
         Shape femShape = couplingElement.getShape();
-        IMatrix elemCartesianNodalCoordsMatrix = couplingElement
-            .getLocalCartesianNodalCoordsMatrix();
-        IVector femShapeFunction = femShape.getShapeFunction(elemNaturalCoords,
-            elemCartesianNodalCoordsMatrix);
+        IMatrix elemCartesianNodalCoordsMatrix = couplingElement.getLocalCartesianNodalCoordsMatrix();
+        IVector femShapeFunction = femShape.getShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
         IMatrix femDerivedShapeFunction = femShape.getDerivedShapeFunction(elemNaturalCoords,
             elemCartesianNodalCoordsMatrix);
-        IMatrix femSecondDerivedShapeFunction = femShape
-            .getSecondDerivedShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
+        IMatrix femSecondDerivedShapeFunction = femShape.getSecondDerivedShapeFunction(elemNaturalCoords,
+            elemCartesianNodalCoordsMatrix);
 
         // Evaluate B^T D B for fem
         AnalysisModel femAnalysisModel = couplingElement.getAnalysisModel();
@@ -485,8 +467,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
         int nodeDOF;
         for (int i = 0; i < couplingElement.getIncidence().size(); i++) {
           nodeDOF = couplingElement.getIncidence().get(i).getNumberOfDegreesOfFreedom();
-          if (couplingElement.getIncidence().get(i).getNodeValues(MfreeNode.ACTIVE)
-              .getBooleanPointValue(0)) {
+          if (couplingElement.getIncidence().get(i).getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0)) {
             int index = lookup(couplingElement.getIncidence().get(i).getLabel(), degsd);
             // Copy ...
             for (int n = 0; n < nodeDOF; n++) {
@@ -555,7 +536,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       // dgDOF should be accounted for by counting the nDOF of each node in
       // degsd list
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getAnalysisModel().getNumberOfDOF(degsd.size());
+      int dgDOF = e.getAnalysisModel().getNumberOfDof(degsd.size());
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
       int n = 0;
@@ -572,8 +553,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
 
       for (int i = 0; i < dgDOF; i++) {
         for (int j = 0; j < dgDOF; j++) {
-          cellStiffnessMatrix.setElement(degLocalEqn[i], degLocalEqn[j],
-              stiffnessMatrix.getElement(i, j));
+          cellStiffnessMatrix.setElement(degLocalEqn[i], degLocalEqn[j], stiffnessMatrix.getElement(i, j));
         }
       }
 
@@ -584,8 +564,6 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
     return (finalStiffnessMatrix);
   }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings("unchecked")
   @Override
   public IMatrix getIncrementalCnm(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -620,8 +598,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
       IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords,
-          cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       // IMatrix secondDerivedShapeFunction =
       // shape.getSecondDerivedShapeFunction(naturalCoords,
       // cartesianNodalCoordsMatrix);
@@ -639,8 +616,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
       // TODO I should have implemented the 2nd derivative
 
-      IMatrix matrixB = analysisModel.getInternalVariablesOperator(dphi, null, phi,
-          cartesianNodalCoordsMatrix);
+      IMatrix matrixB = analysisModel.getInternalVariablesOperator(dphi, null, phi, cartesianNodalCoordsMatrix);
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
 
       IMatrix nitscheSecTerm = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
@@ -656,17 +632,15 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       IMatrix k1 = new IMatrix(ort.getNumRow(), matrixCB.getNumCol());
       k1.mul(ort, matrixCB);
       // Matriz das funcoes de forma N
-      IMatrix stateVariableOperator = analysisModel.getStateVariablesOperator(dphi, phi,
-          cartesianNodalCoordsMatrix);
+      IMatrix stateVariableOperator = analysisModel.getStateVariablesOperator(dphi, phi, cartesianNodalCoordsMatrix);
       // Montagem do segundo termo Transpoe N e faz N^t(n^tDB)
       nitscheSecTerm.mul((stateVariableOperator.transpose3()), k1);
 
       // Termos da integração
       double weight = degeneration.getRepresentation().getWeight();
-      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
-      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction,
-          cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
+          degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
 
       // Realiza a integracao de contorno
@@ -683,7 +657,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       // Assembler do Segundo termo local em coordenadas globais colocando na
       // finalStifenesMatrix as contribuicoes de cada celula
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getAnalysisModel().getNumberOfDOF(degsd.size());
+      int dgDOF = e.getAnalysisModel().getNumberOfDof(degsd.size());
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
       int n = 0;
@@ -713,8 +687,6 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
     return (finalStiffnessMatrix);
   }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings("unchecked")
   @Override
   public IMatrix getTotalCnm(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -749,8 +721,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
       IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords,
-          cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       // IMatrix secondDerivedShapeFunction =
       // shape.getSecondDerivedShapeFunction(naturalCoords,
       // cartesianNodalCoordsMatrix);
@@ -768,8 +739,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
       // TODO I should have implemented the 2nd derivative
 
-      IMatrix matrixB = analysisModel.getInternalVariablesOperator(dphi, null, phi,
-          cartesianNodalCoordsMatrix);
+      IMatrix matrixB = analysisModel.getInternalVariablesOperator(dphi, null, phi, cartesianNodalCoordsMatrix);
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
 
       IMatrix nitscheSecTerm = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
@@ -785,17 +755,15 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       IMatrix k1 = new IMatrix(ort.getNumRow(), matrixCB.getNumCol());
       k1.mul(ort, matrixCB);
       // Matriz das funcoes de forma N
-      IMatrix stateVariableOperator = analysisModel.getStateVariablesOperator(dphi, phi,
-          cartesianNodalCoordsMatrix);
+      IMatrix stateVariableOperator = analysisModel.getStateVariablesOperator(dphi, phi, cartesianNodalCoordsMatrix);
       // Montagem do segundo termo Transpoe N e faz N^t(n^tDB)
       nitscheSecTerm.mul((stateVariableOperator.transpose3()), k1);
 
       // Termos da integração
       double weight = degeneration.getRepresentation().getWeight();
-      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
-      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction,
-          cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
+          degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
 
       // Realiza a integracao de contorno
@@ -812,7 +780,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       // Assembler do Segundo termo local em coordenadas globais colocando na
       // finalStifenesMatrix as contribuicoes de cada celula
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getAnalysisModel().getNumberOfDOF(degsd.size());
+      int dgDOF = e.getAnalysisModel().getNumberOfDof(degsd.size());
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
       int n = 0;
@@ -842,8 +810,6 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
     return (finalStiffnessMatrix);
   }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings("unchecked")
   @Override
   public IVector getIncrementalRNmComplementary(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -863,8 +829,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       for (int node = 0; node < nod; ++node) {
         Node n = e.getNode(node).getNode();
         if (n.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(dir)) {
-          prescribedX.addElement(node, dir,
-              n.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(dir));
+          prescribedX.addElement(node, dir, n.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(dir));
         } else {
           prescribedX.addElement(node, dir, 0.0);
         }
@@ -892,8 +857,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
       IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords,
-          cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       // IMatrix secondDerivedShapeFunction =
       // shape.getSecondDerivedShapeFunction(naturalCoords,
       // cartesianNodalCoordsMatrix);
@@ -913,8 +877,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
       // TODO I should have implemented the 2nd derivative
 
-      IMatrix matrixB = analysisModel.getInternalVariablesOperator(dphi, null, phi,
-          cartesianNodalCoordsMatrix); // rps
+      IMatrix matrixB = analysisModel.getInternalVariablesOperator(dphi, null, phi, cartesianNodalCoordsMatrix); // rps
       matrixB = degeneration.internalVariableOperatorModifier(matrixB); // rps
       IMatrix matrixC = degeneration.mountCt();
       IMatrix matrixCB = new IMatrix(matrixC.getNumRow(), matrixB.getNumCol());
@@ -932,17 +895,16 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
 
       // Termos da integracao
       double weight = degeneration.getRepresentation().getWeight();
-      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
-      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction,
-          cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
+          degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
 
       // Realiza a integracao de contorno
       force.scale(weight * jac * coeff);
 
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getGlobalAnalysisModel().getNumberOfDOF(degsd.size());
+      int dgDOF = e.getGlobalAnalysisModel().getNumberOfDof(degsd.size());
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
       int n = 0;
@@ -970,8 +932,6 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
     return finalForce;
   }
 
-  /** {@inheritDoc} */
-  @SuppressWarnings("unchecked")
   @Override
   public IVector getTotalRNmComplementary(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -991,8 +951,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       for (int node = 0; node < nod; ++node) {
         Node n = e.getNode(node).getNode();
         if (n.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(dir)) {
-          prescribedX.addElement(node, dir,
-              n.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(dir));
+          prescribedX.addElement(node, dir, n.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(dir));
         } else {
           prescribedX.addElement(node, dir, 0.0);
         }
@@ -1020,8 +979,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
       IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords,
-          cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       // IMatrix secondDerivedShapeFunction =
       // shape.getSecondDerivedShapeFunction(naturalCoords,
       // cartesianNodalCoordsMatrix);
@@ -1041,8 +999,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
       // TODO I should have implemented the 2nd derivative
 
-      IMatrix matrixB = analysisModel.getInternalVariablesOperator(dphi, null, phi,
-          cartesianNodalCoordsMatrix);
+      IMatrix matrixB = analysisModel.getInternalVariablesOperator(dphi, null, phi, cartesianNodalCoordsMatrix);
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
       IMatrix matrixC = degeneration.mountCs();
       IMatrix matrixCB = new IMatrix(matrixC.getNumRow(), matrixB.getNumCol());
@@ -1060,17 +1017,16 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
 
       // Termos da integracao
       double weight = degeneration.getRepresentation().getWeight();
-      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
-      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction,
-          cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
+          degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
 
       // Realiza a integracao de contorno
       force.scale(weight * jac * coeff);
 
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getGlobalAnalysisModel().getNumberOfDOF(degsd.size());
+      int dgDOF = e.getGlobalAnalysisModel().getNumberOfDof(degsd.size());
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
       int n = 0;
@@ -1098,7 +1054,6 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
     return finalForce;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof Line || am instanceof Plane

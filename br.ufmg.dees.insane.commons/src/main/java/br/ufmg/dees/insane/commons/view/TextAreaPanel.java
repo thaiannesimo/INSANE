@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.view;
 
 import br.ufmg.dees.insane.commons.dialogs.TextAreaDialog;
@@ -52,7 +53,8 @@ import javax.swing.ScrollPaneConstants;
 public class TextAreaPanel extends JPanel implements InterfaceComponent {
 
   private static final long serialVersionUID = 1L;
-  private final JButton editBtn, clearBtn;
+  private final JButton editBtn;
+  private final JButton clearBtn;
   private final Interface parent;
   private final JTextArea textArea;
 
@@ -147,8 +149,7 @@ public class TextAreaPanel extends JPanel implements InterfaceComponent {
    * @param currentLocale current locale
    */
   public void setAllLabels(Locale currentLocale) {
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.Commons",
-        currentLocale);
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons", currentLocale);
     editBtn.setText(bundle.getString("gHistory"));
     clearBtn.setText(bundle.getString("gClear"));
   }

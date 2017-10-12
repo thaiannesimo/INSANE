@@ -63,19 +63,26 @@ public class DoublePointValues extends PointValues implements Serializable {
     doublePointValue = aux;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<Double> getPointValue() {
     return this.doublePointValue;
   }
 
-  /** {@inheritDoc} */
+  @Override
+  public Double getPointValue(int i) {
+    return this.doublePointValue.get(i);
+  }
+
   @Override
   public ArrayList<Double> getDoublePointValue() {
     return this.doublePointValue;
   }
 
-  /** {@inheritDoc} */
+  @Override
+  public double getDoublePointValue(int i) {
+    return this.doublePointValue.get(i);
+  }
+  
   @Override
   public ArrayList<Integer> getIntPointValue() {
     ArrayList<Integer> aux = new ArrayList<Integer>();
@@ -85,44 +92,32 @@ public class DoublePointValues extends PointValues implements Serializable {
     return aux;
   }
 
-  /** {@inheritDoc} */
+  @Override
+  public int getIntPointValue(int i) {
+    return doublePointValue.get(i).intValue();
+  }
+  
   @Override
   public ArrayList<Boolean> getBooleanPointValue() {
     return null;
   }
 
-  /** {@inheritDoc} */
-  @Override
-  public Double getPointValue(int i) {
-    return this.doublePointValue.get(i);
-  }
-
-  /** {@inheritDoc} */
-  @Override
-  public double getDoublePointValue(int i) {
-    return this.doublePointValue.get(i);
-  }
-
-  /** {@inheritDoc} */
-  @Override
-  public int getIntPointValue(int i) {
-    return doublePointValue.get(i).intValue();
-  }
-
-  /** {@inheritDoc} */
   @Override
   public boolean getBooleanPointValue(int i) {
     return false;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setPointValueAsDouble(ArrayList<Double> dpv) {
     this.doublePointValue = dpv;
-
   }
 
-  /** {@inheritDoc} */
+
+  @Override
+  public void setPointValueAsDouble(int i, double d) {
+    this.doublePointValue.set(i, d);
+  }
+
   @Override
   public void setPointValueAsInt(ArrayList<Integer> ipv) {
     ArrayList<Double> aux = new ArrayList<Double>();
@@ -132,25 +127,15 @@ public class DoublePointValues extends PointValues implements Serializable {
     this.doublePointValue = aux;
   }
 
-  /** {@inheritDoc} */
+  @Override
+  public void setPointValueAsInt(int i, int integer) {
+    this.doublePointValue.set(i, (double) integer);
+  }
+  
   @Override
   public void setPointValueAsBoolean(ArrayList<Boolean> bpv) {
   }
 
-  /** {@inheritDoc} */
-  @Override
-  public void setPointValueAsDouble(int i, double d) {
-    this.doublePointValue.set(i, d);
-  }
-
-  /** {@inheritDoc} */
-  @Override
-  public void setPointValueAsInt(int i, int integer) {
-    this.doublePointValue.set(i, (double) integer);
-
-  }
-
-  /** {@inheritDoc} */
   @Override
   public void setPointValueAsBoolean(int i, boolean b) {
   }
@@ -167,53 +152,44 @@ public class DoublePointValues extends PointValues implements Serializable {
     this.doublePointValue.add(i, d);
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<String> getStringPointValue() {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getStringPointValue(int i) {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setPointValueAsString(ArrayList<String> spv) {
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setPointValueAsString(int i, String s) {
   }
 
-  /** {@inheritDoc} */
   @Override
   public void addPointValue(double d) {
     this.doublePointValue.add(d);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void addPointValue(int integer) {
     this.doublePointValue.add((double) integer);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void addPointValue(boolean b) {
   }
 
-  /** {@inheritDoc} */
   @Override
   public void addPointValue(String s) {
     Double aux = Double.parseDouble(s);
     this.doublePointValue.add(aux);
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getSize() {
     return this.doublePointValue.size();

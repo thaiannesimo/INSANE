@@ -36,38 +36,38 @@ import java.util.ArrayList;
  */
 public class DeleteFace {
 
-	private HalfEdgeDataStructure dataStructure;
-	private Face face;
-	private ArrayList<Object> objectsRemoved;
+  private HalfEdgeDataStructure dataStructure;
+  private Face face;
+  private ArrayList<Object> objectsRemoved;
 
-	/**
-	 * This operator removes one face of the model.
-	 * 
-	 * @param mdlHE the half-edge data structure of the model.
-	 */
-	public DeleteFace(HalfEdgeDataStructure mdlHE) {
-		this.dataStructure = mdlHE;
-		this.objectsRemoved = new ArrayList<Object>();
-	}
+  /**
+   * This operator removes one face of the model.
+   * 
+   * @param mdlHe the half-edge data structure of the model.
+   */
+  public DeleteFace(HalfEdgeDataStructure mdlHe) {
+    this.dataStructure = mdlHe;
+    this.objectsRemoved = new ArrayList<Object>();
+  }
 
-	/**
-	 * Removes the face from the Planar Subdivision.
-	 * 
-	 * @param fc The face
-	 */
-	public void removeFace(Face fc) {
-		face = fc;
-		objectsRemoved.add(face);
-		dataStructure.removeFace(face);
-	}
+  /**
+   * Removes the face from the Planar Subdivision.
+   * 
+   * @param fc The face
+   */
+  public void removeFace(Face fc) {
+    face = fc;
+    objectsRemoved.add(face);
+    dataStructure.removeFace(face);
+  }
 
-	/**
-	 * Returns a list with the objects that was removed.
-	 * 
-	 * @return The list of objects
-	 */
-	public ArrayList<Object> getObjectsRemoved() {
-		return this.objectsRemoved;
-	}
+  /**
+   * Returns a list with the objects that was removed.
+   * 
+   * @return The list of objects
+   */
+  public ArrayList<Object> getObjectsRemoved() {
+    return this.objectsRemoved;
+  }
 
 }

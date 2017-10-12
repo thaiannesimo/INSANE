@@ -37,7 +37,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing Plane.
- * 
  * @author Jamile Fuina
  * @since 05/05/2005
  */
@@ -53,7 +52,6 @@ public abstract class Plane extends AnalysisModel {
   public Plane() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
     IMatrix matrixN = new IMatrix(2, 2 * (n.getSize()));
@@ -65,59 +63,51 @@ public abstract class Plane extends AnalysisModel {
     return matrixN;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
     return (gps.getThickness());
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDominion() {
     return 2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
     return e;
   }
 
   /**
-   * completar.
-   * 
-   * @param e completar
-   * @param b completar
-   * @return completar
+   * Returns Deviatoric Internal Variables.
+   * @param e e
+   * @param b b
+   * @return Deviatoric Internal Variables
    */
   public IVector getDeviatoricInternalVariables(IVector e, IMatrix b) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     IMatrix jacobian = new IMatrix(2, 2);
     jacobian.mul(dl, cN);
-    double detJ = jacobian.determinantLU();
+    double detJ = jacobian.determinantLu();
     return detJ;
   }
 
   /**
    * Returns the jacobian matrix.
-   * 
    * @param dl The matrix of local derivates
    * @param cN The matrix of nodal coordinates.
    * @return dl * cN The jacobian matrix.
@@ -130,7 +120,6 @@ public abstract class Plane extends AnalysisModel {
 
   /**
    * Returns the inverse of jacobian matrix.
-   * 
    * @param a The jacobian matrix.
    * @return the inverse of jacobian matrix.
    */
@@ -141,11 +130,10 @@ public abstract class Plane extends AnalysisModel {
     b.setElement(1, 0, -1.0 * a.getElement(0, 1));
     b.setElement(1, 1, a.getElement(0, 0));
     b.transpose();
-    b.setScale(1.0 / a.determinantLU());
+    b.setScale(1.0 / a.determinantLu());
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix transf = new IMatrix(cN.getNumRow() * 2, cN.getNumRow() * 2);
@@ -153,7 +141,6 @@ public abstract class Plane extends AnalysisModel {
     return transf;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getPrincipalValues(IVector s) {
     double ex = s.getElement(0);
@@ -178,7 +165,6 @@ public abstract class Plane extends AnalysisModel {
     return res;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getPrincipalDirection(IVector s) {
     double ex = s.getElement(0);
@@ -215,7 +201,6 @@ public abstract class Plane extends AnalysisModel {
     return angle;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
 
@@ -238,13 +223,11 @@ public abstract class Plane extends AnalysisModel {
 
     te.setElement(2, 0, 2.0 * eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
     te.setElement(2, 1, 2.0 * eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
-    te.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1)
-        + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
+    te.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1) + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
 
     return te;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStressTransformationMatrix(IMatrix eigenVectors) {
 
@@ -263,14 +246,12 @@ public abstract class Plane extends AnalysisModel {
 
     ts.setElement(2, 0, 2 * eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
     ts.setElement(2, 1, 2 * eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
-    ts.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1)
-        + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
+    ts.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1) + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
 
     ts.transpose();
     return ts;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix r = new IMatrix(3, 3);
@@ -280,7 +261,6 @@ public abstract class Plane extends AnalysisModel {
 
   /**
    * Returns the rotation matrix of an edge in a frame in the space.
-   * 
    * @param cN The matrix containing nodal coordinates in cartesian system.
    * @return The rotation matrix of an edge for the type of AnalysisModel.
    */
@@ -302,43 +282,38 @@ public abstract class Plane extends AnalysisModel {
     return t;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix r = new IMatrix(3, 3);
     return r;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
     double[] angles = { 0, 0, 0 };
     return angles;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dx")) {
       return 0;
     } else if (s.trim().equals("Dy")) {
@@ -348,9 +323,8 @@ public abstract class Plane extends AnalysisModel {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dx") || s.trim().equals("Dy")) {
       b = true;
@@ -358,16 +332,13 @@ public abstract class Plane extends AnalysisModel {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 2 * n;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n,
-      IMatrix c) {
+  public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     int nNos = d.getNumCol();
     IMatrix dG = new IMatrix(2, d.getNumCol());
     IMatrix b = new IMatrix(4, 2 * nNos);
@@ -382,16 +353,13 @@ public abstract class Plane extends AnalysisModel {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c,
-      IMatrix u) {
+  public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     IMatrix ucn = new IMatrix(c.getNumRow(), c.getNumCol());
     ucn.add(c, u);
     IVector displ = new IVector(u.getNumRow() * u.getNumCol());
@@ -420,7 +388,6 @@ public abstract class Plane extends AnalysisModel {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     IVector displ = new IVector(u.getNumRow() * u.getNumCol());
@@ -449,7 +416,6 @@ public abstract class Plane extends AnalysisModel {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getPrincipalDualInternalVariables(IVector s) {
     IVector principalStress = new IVector(3);
@@ -464,7 +430,6 @@ public abstract class Plane extends AnalysisModel {
     return principalStress;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean checksStrainLocalization(IMatrix ct) {
     double tolerance = 1.0e-6;
@@ -490,7 +455,8 @@ public abstract class Plane extends AnalysisModel {
     double e1 = c1122 + c1221;
     double f1 = c2112 + c2211;
 
-    // a * y^4 + b * y^2 + c = 0.0 --> where: y^2 = cos(psi)^2 = x --> a * x^2 + b * x + c = 0.0
+    // a * y^4 + b * y^2 + c = 0.0 --> where: y^2 = cos(psi)^2 = x --> a * x^2 +
+    // b * x + c = 0.0
 
     double a = (a1 - b1) * (c1 - d1) + e1 * f1;
     double b = a1 * d1 + b1 * c1 - 2 * b1 * d1 - e1 * f1;

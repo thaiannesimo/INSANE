@@ -33,7 +33,6 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 /**
  * A class representing a line analysis model.
- * 
  * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca, Jamile Fuina
  * @since September 2004, last modified June 2008
  */
@@ -49,12 +48,10 @@ public abstract class Line extends AnalysisModel {
 
   /**
    * Returns the number of degrees of freedom for this analysis model.
-   * 
    * @return The number of degrees of freedom for this analysis model.
    */
   protected abstract int getNdf();
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(1, 1);
@@ -62,7 +59,6 @@ public abstract class Line extends AnalysisModel {
     return d;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getCompliance(IMatrix e) {
     IMatrix c = new IMatrix(1, 1);
@@ -71,7 +67,6 @@ public abstract class Line extends AnalysisModel {
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
     Tensor d = new Tensor(4);
@@ -79,27 +74,23 @@ public abstract class Line extends AnalysisModel {
     return d;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
     e.setElement(0, 0, e.getElement(0, 0) * gps.getArea());
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
     s.setElement(0, s.getElement(0) * gps.getArea());
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
     IMatrix matrixN = new IMatrix(this.getNdf(), this.getNdf() * n.getSize());
@@ -111,19 +102,16 @@ public abstract class Line extends AnalysisModel {
     return matrixN;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 1;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 1;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     // SIGMAxx
@@ -132,7 +120,6 @@ public abstract class Line extends AnalysisModel {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     // EPSILONxx
@@ -141,7 +128,6 @@ public abstract class Line extends AnalysisModel {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix r = new IMatrix(3, 3);
@@ -149,21 +135,18 @@ public abstract class Line extends AnalysisModel {
     return r;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix r = new IMatrix(3, 3);
     return r;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
     double[] angles = { 0, 0, 0 };
     return angles;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     IMatrix jacobian = new IMatrix(dl.getNumRow(), cN.getNumCol());
@@ -177,7 +160,6 @@ public abstract class Line extends AnalysisModel {
 
   /**
    * Returns the jacobian matrix.
-   * 
    * @param dl The matrix of local derivates.
    * @param cN The matrix of nodal coordinates.
    * @return dl * cN The jacobian matrix.
@@ -190,7 +172,6 @@ public abstract class Line extends AnalysisModel {
 
   /**
    * Returns the inverse of jacobian matrix.
-   * 
    * @param a The jacobian matrix.
    * @return the inverse of jacobian matrix.
    */
@@ -201,7 +182,6 @@ public abstract class Line extends AnalysisModel {
     return (b);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getGeometricOperator(IVector n1) {
     IMatrix geoOp = new IMatrix(3, 3 * n1.getSize());
@@ -213,19 +193,16 @@ public abstract class Line extends AnalysisModel {
     return geoOp;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getIntegrationFactor(IVector n, IMatrix cn, GeometricProperties gps) {
     return 1.0;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getDeviatoricDualInternalVariable(IVector s) {
     IVector deviatoric = new IVector(3);
@@ -236,24 +213,20 @@ public abstract class Line extends AnalysisModel {
     return deviatoric;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getJ2(IVector s) {
     IVector dev = this.getDeviatoricDualInternalVariable(s);
-    double j2 = (dev.getElement(0) * dev.getElement(0) + dev.getElement(1) * dev.getElement(1)
-        + dev.getElement(2) * dev.getElement(2)) / 2.0;
+    double j2 = (dev.getElement(0) * dev.getElement(0) + dev.getElement(1) * dev.getElement(1) + dev.getElement(2) * dev.getElement(2)) / 2.0;
     return j2;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public IVector getdJ2dSIG(IVector s) {
+  public IVector getdJ2dSig(IVector s) {
     IVector derivate = new IVector(1);
     derivate.setElement(0, (2.0 * s.getElement(0)) / 3.0);
     return derivate;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -261,7 +234,6 @@ public abstract class Line extends AnalysisModel {
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reducedMatrix(IMatrix a) {
     IMatrix tensor = new IMatrix(1, 1);
@@ -269,7 +241,6 @@ public abstract class Line extends AnalysisModel {
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveInternalVariablesTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -277,7 +248,6 @@ public abstract class Line extends AnalysisModel {
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveInternalVariablesVector(IMatrix a) {
     IVector vec = new IVector(1);
@@ -285,7 +255,6 @@ public abstract class Line extends AnalysisModel {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveDualInternalVariablesVector(IMatrix a) {
     IVector vec = new IVector(1);
@@ -293,7 +262,6 @@ public abstract class Line extends AnalysisModel {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reduceToMatrix(Tensor tensor) {
     IMatrix s = new IMatrix(1, 1);

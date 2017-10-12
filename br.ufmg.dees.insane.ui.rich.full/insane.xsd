@@ -69,6 +69,16 @@
 				<xs:element minOccurs="0" ref="SubLocalSolverType"/>
 				<xs:element minOccurs="0" ref="LocalEnrichedNodes"/>
 				<xs:element minOccurs="0" ref="SubLocalPath"/>
+				<xs:element minOccurs="0" ref="StepLocal"/>
+				<xs:element minOccurs="0" ref="NumMaxStepsLocal"/>
+				<xs:element minOccurs="0" ref="ConvergenceTypeLocal"/>
+				<xs:element minOccurs="0" ref="IterativeStrategyListLocal"/>
+				<xs:element minOccurs="0" ref="ToleranceLocal"/>
+				<xs:element minOccurs="0" ref="NumMaxIterationsLocal"/>
+				<xs:element minOccurs="0" ref="IncrementalFactorLocal"/>
+				<xs:element minOccurs="0" ref="IterationControlLocal"/>
+				<xs:element minOccurs="0" ref="FinalLoadFactorLocal"/>
+				<xs:element minOccurs="0" ref="EquilibriumTypeLocal"/>
 			</xs:all>
 			<xs:attribute name="class" type="xs:NCName" use="required"/>
 		</xs:complexType>
@@ -161,6 +171,63 @@
 	<xs:element name="StepNumber" type="xs:integer"/>
 	<xs:element name="FinalLoadFactor" type="xs:double"/>
 	<xs:element name="ReturnMappingAlgorithm" type="xs:string"/>
+	
+	<xs:element name="StepLocal">
+	<xs:complexType>
+		<xs:all>
+			<xs:element ref="NumMaxIterationsLocal"/>
+			<xs:element ref="ToleranceLocal"/>
+			<xs:element ref="ConvergenceTypeLocal"/>
+			<xs:element minOccurs="0" ref="EquilibriumTypeLocal"/>
+			<xs:element minOccurs="0" ref="LoadFactorMultiplierLocal"/>
+		</xs:all>
+		<xs:attribute name="class" type="xs:NCName" use="required"/>
+	</xs:complexType>
+	</xs:element>
+	<xs:element name="NumMaxStepsLocal" type="xs:integer"/>
+	<xs:element name="NumMaxIterationsLocal" type="xs:integer"/>
+	<xs:element name="ToleranceLocal" type="xs:double"/>
+	<xs:element name="ConvergenceTypeLocal" type="xs:integer"/>
+	<xs:element name="EquilibriumTypeLocal" type="xs:string"/>
+	<xs:element name="LoadFactorMultiplierLocal" type="xs:double"/>
+	
+	<xs:element name="ToleranceControlLocal">
+		<xs:complexType>
+			<xs:all>
+				<xs:element ref="IncrementalFactorLocal"/>
+				<xs:element ref="IterationControlLocal"/>
+				<xs:element ref="ToleranceLimitLocal"/>
+			</xs:all>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="IncrementalFactorLocal" type="xs:double"/>
+	<xs:element name="IterationControlLocal" type="xs:integer"/>
+	<xs:element name="ToleranceLimitLocal" type="xs:double"/>
+		
+	<xs:element name="IterativeStrategyListLocal">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element maxOccurs="unbounded" ref="IterativeStrategyLocal"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:element name="IterativeStrategyLocal">
+		<xs:complexType>
+			<xs:all>
+				<xs:element minOccurs="0" ref="NodeControlLocal"/>
+				<xs:element minOccurs="0" ref="DirectionControlLocal"/>
+			</xs:all>
+			<xs:attribute name="LoadFactorLocal" type="xs:double" use="required"/>
+			<xs:attribute name="class" type="xs:NCName" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	
+	<xs:element name="NodeControlLocal" type="xs:string"/>
+	<xs:element name="DirectionControlLocal" type="xs:string"/>
+	<xs:element name="StepNumberLocal" type="xs:integer"/>
+	<xs:element name="FinalLoadFactorLocal" type="xs:double"/>
 		
 	<xs:element name="ModalProblem">
 		<xs:complexType>

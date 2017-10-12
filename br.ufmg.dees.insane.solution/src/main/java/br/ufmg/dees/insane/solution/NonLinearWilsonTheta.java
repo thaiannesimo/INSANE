@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class defining a Wilson-Theta Non-Linear Dynamic Solution.
- * 
  * @author Flavio Fonseca, Roque Pitangueira
  * @since July 2008
  */
@@ -48,7 +47,6 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
   private double error = 0.0;
   private IMatrix cuut;
 
-  /** {@inheritDoc} */
   @Override
   protected void kinematicSolver() throws Exception {
     double deltaT = (this.getTimeVector()[1] - this.getTimeVector()[0]);
@@ -93,9 +91,7 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
   }
 
   /**
-   * Solves the problem for displacements, using the modified Newton-Raphson
-   * scheme.
-   * 
+   * Solves the problem for displacements, using the modified Newton-Raphson scheme.
    * @param thetaDeltaT the time interval of each time step multiplied by theta
    * @throws Exception An Exception can be thrown
    */
@@ -103,7 +99,7 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
     this.setCuut(this.getAssembler().getIncrementalCuu());
     this.updateDampingMatrix();
     this.getDeltaX().zero();
-    IMatrix kTilde = new IMatrix(this.kTilde(thetaDeltaT));
+    IMatrix kTilde = new IMatrix(this.ktilde(thetaDeltaT));
     IVector deltaF = new IVector(getForces().getColumn(1));
     deltaF.sub(getForces().getColumn(0));
     IVector deltaFTilde = this.deltaFTilde(deltaF, thetaDeltaT);
@@ -137,8 +133,7 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
       } else if (convType == DynamicNonLinearSolution.DISPLACEMENT) {
         convergence = this.checkConvergence(dx, this.getDeltaX());
       } else if (convType == DynamicNonLinearSolution.BOTH) {
-        convergence = this.checkConvergence(dR2, deltaFTilde)
-            && this.checkConvergence(dx, this.getDeltaX());
+        convergence = this.checkConvergence(dR2, deltaFTilde) && this.checkConvergence(dx, this.getDeltaX());
       }
 
       this.hasChanged();
@@ -157,9 +152,7 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
   }
 
   /**
-   * Solves the problem for displacements, using the standard Newton-Raphson
-   * scheme.
-   * 
+   * Solves the problem for displacements, using the standard Newton-Raphson scheme.
    * @param thetaDeltaT the time interval of each time step multiplied by theta
    * @throws Exception An Exception can be thrown
    */
@@ -167,7 +160,7 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
     this.setCuut(this.getAssembler().getIncrementalCuu());
     this.updateDampingMatrix();
     this.getDeltaX().zero();
-    IMatrix kTilde = new IMatrix(this.kTilde(thetaDeltaT));
+    IMatrix kTilde = new IMatrix(this.ktilde(thetaDeltaT));
     IVector deltaF = new IVector(getForces().getColumn(1));
     deltaF.sub(getForces().getColumn(0));
     IVector deltaFTilde = this.deltaFTilde(deltaF, thetaDeltaT);
@@ -181,7 +174,7 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
     // perfoming iterations
     while (this.getCurrentIteration() <= this.getNumMaxIterations()) {
       this.setCuut(this.getAssembler().getIncrementalCuu());
-      kTilde = new IMatrix(this.kTilde(thetaDeltaT));
+      kTilde = new IMatrix(this.ktilde(thetaDeltaT));
       this.updateDampingMatrix();
 
       // calculating dx
@@ -204,8 +197,7 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
       } else if (convType == DynamicNonLinearSolution.DISPLACEMENT) {
         convergence = this.checkConvergence(dx, this.getDeltaX());
       } else if (convType == DynamicNonLinearSolution.BOTH) {
-        convergence = this.checkConvergence(dR2, deltaFTilde)
-            && this.checkConvergence(dx, this.getDeltaX());
+        convergence = this.checkConvergence(dR2, deltaFTilde) && this.checkConvergence(dx, this.getDeltaX());
       }
 
       this.hasChanged();
@@ -223,9 +215,8 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
     }
   }
 
-  /** {@inheritDoc} */
   @Override
-  protected IMatrix kTilde(double thetaDeltaT) {
+  protected IMatrix ktilde(double thetaDeltaT) {
     IMatrix kTilde = new IMatrix(this.getCuut());
     IMatrix aux = new IMatrix(this.getAuu());
     aux.scale(6.0 / (thetaDeltaT * thetaDeltaT));
@@ -236,21 +227,18 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
     return kTilde;
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public String getIterationMethod() {
     return iterationMethod;
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public void setIterationMethod(String iterationMethod) {
     this.iterationMethod = iterationMethod;
   }
 
   /**
    * Checks if the convergence occurs.
-   * 
    * @param v1 first vector
    * @param v2 second vector
    * @return if the convergence occurs
@@ -282,6 +270,7 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
   }
 
   /**
+   * Returns the cuut.
    * @return the cuut
    */
   public IMatrix getCuut() {
@@ -289,68 +278,60 @@ public class NonLinearWilsonTheta extends WilsonTheta implements DynamicNonLinea
   }
 
   /**
+   * Sets the cuut.
    * @param cuut the cuut to set
    */
   public void setCuut(IMatrix cuut) {
     this.cuut = cuut;
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public double getTolerance() {
     return tolerance;
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public void setTolerance(double tolerance) {
     this.tolerance = tolerance;
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public int getCurrentIteration() {
     return currentIteration;
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public void setCurrentIteration(int currentIteration) {
     this.currentIteration = currentIteration;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public int getNumMaxIterations() {
     return numMaxIterations;
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public void setNumMaxIterations(int numMaxIterations) {
     this.numMaxIterations = numMaxIterations;
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public boolean getConvergence() {
     return convergence;
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public double getError() {
     return this.error;
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public byte getConvType() {
     return convType;
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public void setConvType(byte convType) {
     this.convType = convType;
   }

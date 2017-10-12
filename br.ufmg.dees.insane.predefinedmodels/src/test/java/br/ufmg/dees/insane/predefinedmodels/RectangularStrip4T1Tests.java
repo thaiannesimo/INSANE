@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.predefinedmodels;
 
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.bemmodel.integration.BemIntegrationCriterionBeer;
 import br.ufmg.dees.insane.model.bemmodel.integration.BemRegularIntegrator;
 import br.ufmg.dees.insane.model.bemmodel.integration.Strongly2D3DGaoDavies;
@@ -38,14 +38,14 @@ import br.ufmg.dees.insane.predefinedmodels.main.Solver.BoundaryContinuity;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.DomainContinuity;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.ElementsGeometry2DSelector;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.ElementsGeometry3DSelector;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.FirstBIEFormulation;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.FirstBIESelector;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.FirstBieFormulation;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.FirstBieSelector;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.MethodSelector;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.ModelSelector;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.SecondBIEFormulation;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.SecondBIESelector;
-import br.ufmg.dees.insane.predefinedmodels.modelsbem.BEM_RectangularStrip1.RectangularStripLoads;
-import br.ufmg.dees.insane.predefinedmodels.modelsbem.BEM_RectangularStrip4;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.SecondBieFormulation;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.SecondBieSelector;
+import br.ufmg.dees.insane.predefinedmodels.modelsbem.BemRectangularStrip1.RectangularStripLoads;
+import br.ufmg.dees.insane.predefinedmodels.modelsbem.BemRectangularStrip4;
 import br.ufmg.dees.insane.predefinedmodels.selectors.AnalysisSelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.ConstitutiveModelSelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.IterativeStrategySelector;
@@ -58,9 +58,8 @@ import junit.framework.TestCase;
 import org.junit.Ignore;
 
 /**
- * A test for the preDefinedModels. This class tests the usage of of multiple
- * formulations and elements types to the solution of a steady state analysis.
- * 
+ * A test for the preDefinedModels. This class tests the usage of of multiple formulations and elements types to the
+ * solution of a steady state analysis.
  * @since January 2014
  */
 @Ignore
@@ -83,24 +82,21 @@ public class RectangularStrip4T1Tests extends TestCase {
     Solver.setSizeFactors(1, 1, 1);
     Solver.setNumberOfSteps(1, 1, 1);
 
-    Solver.setElementsContinuity(BoundaryContinuity.IMPOSE_CONTINUITY, 1.0, Math.PI / 0.5,
-        DomainContinuity.IMPOSE_CONTINUITY, 1.0);
+    Solver.setElementsContinuity(BoundaryContinuity.IMPOSE_CONTINUITY, 1.0, Math.PI / 0.5, DomainContinuity.IMPOSE_CONTINUITY, 1.0);
 
-    Solver.setMaterialType(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC,
-        ConstitutiveModelSelector.CM_LINEAR_ELASTIC);
-    Solver.setAnalysisTypeAndParameters(AnalysisSelector.STEADY_STATE,
-        IterativeStrategySelector.NONE, 0, 1E-4, 1, false);
+    Solver.setMaterialType(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC, ConstitutiveModelSelector.CM_LINEAR_ELASTIC);
+    Solver.setAnalysisTypeAndParameters(AnalysisSelector.STEADY_STATE, IterativeStrategySelector.NONE, 0, 1E-4, 1, false);
     Solver.setToleranceControlParameters(false, 0, 0, 0);
 
     Solver.setDomainDiscretization(true, false);
 
     Solver.setSolveMethodProblem(true, MethodSelector.BEM, ModelSelector.BEM_RECTANGULAR_STRIP_4);
 
-    BEM_RectangularStrip4.setModelMaterialParameters(20000.0, 0.2, null);
-    BEM_RectangularStrip4.setModelDispCtrlParameters(0, 0, 0);
+    BemRectangularStrip4.setModelMaterialParameters(20000.0, 0.2, null);
+    BemRectangularStrip4.setModelDispCtrlParameters(0, 0, 0);
 
-    BEM_RectangularStrip4.setModelDimensionsParameters(1.0, 1.0);
-    BEM_RectangularStrip4.setModelDircretizationParameters(1, 1);
+    BemRectangularStrip4.setModelDimensionsParameters(1.0, 1.0);
+    BemRectangularStrip4.setModelDircretizationParameters(1, 1);
 
     BemRegularIntegrator.setSubdivisionFactor(1);
 
@@ -117,25 +113,22 @@ public class RectangularStrip4T1Tests extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testUniformTractionQuadrilateralLinear.
+   */
   public void testUniformTractionQuadrilateralLinear() {
 
-    BEMTestsAuxiliaryClass.printTestHeader(printComparisons,
-        (Thread.currentThread().getStackTrace())[1].getMethodName());
+    BemTestsAuxiliaryClass.printTestHeader(printComparisons, (Thread.currentThread().getStackTrace())[1].getMethodName());
 
     BemRegularIntegrator.setSubdivisionFactor(0);
 
-    BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_I, 1.0);
-    Solver.setElementsShapesTypes(ShapeTypeSelector.LINEAR, ShapeTypeSelector.LINEAR,
-        ShapeTypeSelector.NONE);
-    Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL,
-        ElementsGeometry3DSelector.NONE);
+    BemRectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_I, 1.0);
+    Solver.setElementsShapesTypes(ShapeTypeSelector.LINEAR, ShapeTypeSelector.LINEAR, ShapeTypeSelector.NONE);
+    Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL, ElementsGeometry3DSelector.NONE);
 
     boundarySolRef = uniformTractionTestsBoundarySolution;
-    stressSolRef = BEMTestsAuxiliaryClass
-        .assembleUniformVector(uniformTractionTestsStressNodalSolution, 25);
-    strainSolRef = BEMTestsAuxiliaryClass
-        .assembleUniformVector(uniformTractionTestsStrainNodalSolution, 25);
+    stressSolRef = BemTestsAuxiliaryClass.assembleUniformVector(uniformTractionTestsStressNodalSolution, 25);
+    strainSolRef = BemTestsAuxiliaryClass.assembleUniformVector(uniformTractionTestsStrainNodalSolution, 25);
 
     tol = 1E-10;
 
@@ -143,25 +136,22 @@ public class RectangularStrip4T1Tests extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testUniformTractionQuadrilateralQuadratic.
+   */
   public void testUniformTractionQuadrilateralQuadratic() {
 
-    BEMTestsAuxiliaryClass.printTestHeader(printComparisons,
-        (Thread.currentThread().getStackTrace())[1].getMethodName());
+    BemTestsAuxiliaryClass.printTestHeader(printComparisons, (Thread.currentThread().getStackTrace())[1].getMethodName());
 
     BemRegularIntegrator.setSubdivisionFactor(0);
 
-    BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_I, 1.0);
-    Solver.setElementsShapesTypes(ShapeTypeSelector.QUADRATIC, ShapeTypeSelector.QUADRATIC,
-        ShapeTypeSelector.NONE);
-    Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL,
-        ElementsGeometry3DSelector.NONE);
+    BemRectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_I, 1.0);
+    Solver.setElementsShapesTypes(ShapeTypeSelector.QUADRATIC, ShapeTypeSelector.QUADRATIC, ShapeTypeSelector.NONE);
+    Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL, ElementsGeometry3DSelector.NONE);
 
     boundarySolRef = uniformTractionTestsBoundarySolution;
-    stressSolRef = BEMTestsAuxiliaryClass
-        .assembleUniformVector(uniformTractionTestsStressNodalSolution, 21);
-    strainSolRef = BEMTestsAuxiliaryClass
-        .assembleUniformVector(uniformTractionTestsStrainNodalSolution, 21);
+    stressSolRef = BemTestsAuxiliaryClass.assembleUniformVector(uniformTractionTestsStressNodalSolution, 21);
+    strainSolRef = BemTestsAuxiliaryClass.assembleUniformVector(uniformTractionTestsStrainNodalSolution, 21);
 
     tol = 1E-10;
 
@@ -169,23 +159,20 @@ public class RectangularStrip4T1Tests extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testUniformTractionTriangularLinear.
+   */
   public void testUniformTractionTriangularLinear() {
 
-    BEMTestsAuxiliaryClass.printTestHeader(printComparisons,
-        (Thread.currentThread().getStackTrace())[1].getMethodName());
+    BemTestsAuxiliaryClass.printTestHeader(printComparisons, (Thread.currentThread().getStackTrace())[1].getMethodName());
 
-    BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_I, 1.0);
-    Solver.setElementsShapesTypes(ShapeTypeSelector.LINEAR, ShapeTypeSelector.LINEAR,
-        ShapeTypeSelector.NONE);
-    Solver.setElementsGeometries(ElementsGeometry2DSelector.TRIANGULAR,
-        ElementsGeometry3DSelector.NONE);
+    BemRectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_I, 1.0);
+    Solver.setElementsShapesTypes(ShapeTypeSelector.LINEAR, ShapeTypeSelector.LINEAR, ShapeTypeSelector.NONE);
+    Solver.setElementsGeometries(ElementsGeometry2DSelector.TRIANGULAR, ElementsGeometry3DSelector.NONE);
 
     boundarySolRef = uniformTractionTestsBoundarySolution;
-    stressSolRef = BEMTestsAuxiliaryClass
-        .assembleUniformVector(uniformTractionTestsStressNodalSolution, 41);
-    strainSolRef = BEMTestsAuxiliaryClass
-        .assembleUniformVector(uniformTractionTestsStrainNodalSolution, 41);
+    stressSolRef = BemTestsAuxiliaryClass.assembleUniformVector(uniformTractionTestsStressNodalSolution, 41);
+    strainSolRef = BemTestsAuxiliaryClass.assembleUniformVector(uniformTractionTestsStrainNodalSolution, 41);
 
     tol = 1E-10;
 
@@ -193,42 +180,36 @@ public class RectangularStrip4T1Tests extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * auxUniformTractionVariations.
+   */
   private static void auxUniformTractionVariations() {
 
     for (AssemblerSelector pAssembler : AssemblerSelector.values()) {
       if (pAssembler != AssemblerSelector.IMPLICITR) {
 
-        for (FirstBIESelector pFirstBie : FirstBIESelector.values()) {
-          if (pFirstBie != FirstBIESelector.NONE) {
+        for (FirstBieSelector pFirstBie : FirstBieSelector.values()) {
+          if (pFirstBie != FirstBieSelector.NONE) {
 
-            for (FirstBIEFormulation pFirstBieBoundaryFormulation : FirstBIEFormulation.values()) {
-              if (pFirstBieBoundaryFormulation != FirstBIEFormulation.NONE) {
+            for (FirstBieFormulation pFirstBieBoundaryFormulation : FirstBieFormulation.values()) {
+              if (pFirstBieBoundaryFormulation != FirstBieFormulation.NONE) {
 
-                for (FirstBIEFormulation pFirstBieDomainFormulation : FirstBIEFormulation
-                    .values()) {
-                  if (pFirstBieDomainFormulation != FirstBIEFormulation.NONE
-                      && pFirstBieDomainFormulation != FirstBIEFormulation.ICPV) {
+                for (FirstBieFormulation pFirstBieDomainFormulation : FirstBieFormulation.values()) {
+                  if (pFirstBieDomainFormulation != FirstBieFormulation.NONE && pFirstBieDomainFormulation != FirstBieFormulation.ICPV) {
 
-                    for (SecondBIESelector pSecondBie : SecondBIESelector.values()) {
-                      if (pSecondBie != SecondBIESelector.NONE) {
+                    for (SecondBieSelector pSecondBie : SecondBieSelector.values()) {
+                      if (pSecondBie != SecondBieSelector.NONE) {
 
-                        for (SecondBIEFormulation pSecondBieBoundaryFormulation : SecondBIEFormulation
-                            .values()) {
-                          if (pSecondBieBoundaryFormulation != SecondBIEFormulation.NONE
-                              && pSecondBieBoundaryFormulation != SecondBIEFormulation.C) {
+                        for (SecondBieFormulation pSecondBieBoundaryFormulation : SecondBieFormulation.values()) {
+                          if (pSecondBieBoundaryFormulation != SecondBieFormulation.NONE && pSecondBieBoundaryFormulation != SecondBieFormulation.C) {
 
-                            for (SecondBIEFormulation pSecondBieDomainFormulation : SecondBIEFormulation
-                                .values()) {
-                              if (pSecondBieDomainFormulation != SecondBIEFormulation.NONE
-                                  && pSecondBieDomainFormulation != SecondBIEFormulation.BR) {
+                            for (SecondBieFormulation pSecondBieDomainFormulation : SecondBieFormulation.values()) {
+                              if (pSecondBieDomainFormulation != SecondBieFormulation.NONE && pSecondBieDomainFormulation != SecondBieFormulation.BR) {
 
                                 Solver.setBemAssembler(pAssembler, 4);
 
-                                Solver.setFirstBIEFormulations(pFirstBie,
-                                    pFirstBieBoundaryFormulation, pFirstBieDomainFormulation);
-                                Solver.setSecondBIEFormulations(pSecondBie,
-                                    pSecondBieBoundaryFormulation, pSecondBieDomainFormulation);
+                                Solver.setFirstBieFormulations(pFirstBie, pFirstBieBoundaryFormulation, pFirstBieDomainFormulation);
+                                Solver.setSecondBieFormulations(pSecondBie, pSecondBieBoundaryFormulation, pSecondBieDomainFormulation);
 
                                 executeAndCheckNodesSolutions();
 
@@ -248,25 +229,22 @@ public class RectangularStrip4T1Tests extends TestCase {
     }
   }
 
-  /**  */
+  /**
+   * testUniformDomainStressQuadrilateralLinear.
+   */
   public void testUniformDomainStressQuadrilateralLinear() {
 
-    BEMTestsAuxiliaryClass.printTestHeader(printComparisons,
-        (Thread.currentThread().getStackTrace())[1].getMethodName());
+    BemTestsAuxiliaryClass.printTestHeader(printComparisons, (Thread.currentThread().getStackTrace())[1].getMethodName());
 
     BemRegularIntegrator.setSubdivisionFactor(0);
 
-    BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_III, 1.0);
-    Solver.setElementsShapesTypes(ShapeTypeSelector.LINEAR, ShapeTypeSelector.LINEAR,
-        ShapeTypeSelector.NONE);
-    Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL,
-        ElementsGeometry3DSelector.NONE);
+    BemRectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_III, 1.0);
+    Solver.setElementsShapesTypes(ShapeTypeSelector.LINEAR, ShapeTypeSelector.LINEAR, ShapeTypeSelector.NONE);
+    Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL, ElementsGeometry3DSelector.NONE);
 
     boundarySolRef = uniformDomainStressTestsBoundarySolution;
-    stressSolRef = BEMTestsAuxiliaryClass
-        .assembleUniformVector(uniformDomainStressTestsStressNodalSolution, 25);
-    strainSolRef = BEMTestsAuxiliaryClass
-        .assembleUniformVector(uniformDomainStressTestsStrainNodalSolution, 25);
+    stressSolRef = BemTestsAuxiliaryClass.assembleUniformVector(uniformDomainStressTestsStressNodalSolution, 25);
+    strainSolRef = BemTestsAuxiliaryClass.assembleUniformVector(uniformDomainStressTestsStrainNodalSolution, 25);
 
     tol = 1E-10;
 
@@ -274,25 +252,22 @@ public class RectangularStrip4T1Tests extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * testUniformDomainStressQuadrilateralQuadratic.
+   */
   public void testUniformDomainStressQuadrilateralQuadratic() {
 
-    BEMTestsAuxiliaryClass.printTestHeader(printComparisons,
-        (Thread.currentThread().getStackTrace())[1].getMethodName());
+    BemTestsAuxiliaryClass.printTestHeader(printComparisons, (Thread.currentThread().getStackTrace())[1].getMethodName());
 
     BemRegularIntegrator.setSubdivisionFactor(0);
 
-    BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_III, 1.0);
-    Solver.setElementsShapesTypes(ShapeTypeSelector.QUADRATIC, ShapeTypeSelector.QUADRATIC,
-        ShapeTypeSelector.NONE);
-    Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL,
-        ElementsGeometry3DSelector.NONE);
+    BemRectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_III, 1.0);
+    Solver.setElementsShapesTypes(ShapeTypeSelector.QUADRATIC, ShapeTypeSelector.QUADRATIC, ShapeTypeSelector.NONE);
+    Solver.setElementsGeometries(ElementsGeometry2DSelector.QUADRILATERAL, ElementsGeometry3DSelector.NONE);
 
     boundarySolRef = uniformDomainStressTestsBoundarySolution;
-    stressSolRef = BEMTestsAuxiliaryClass
-        .assembleUniformVector(uniformDomainStressTestsStressNodalSolution, 21);
-    strainSolRef = BEMTestsAuxiliaryClass
-        .assembleUniformVector(uniformDomainStressTestsStrainNodalSolution, 21);
+    stressSolRef = BemTestsAuxiliaryClass.assembleUniformVector(uniformDomainStressTestsStressNodalSolution, 21);
+    strainSolRef = BemTestsAuxiliaryClass.assembleUniformVector(uniformDomainStressTestsStrainNodalSolution, 21);
 
     tol = 1E-10;
 
@@ -300,71 +275,37 @@ public class RectangularStrip4T1Tests extends TestCase {
 
   }
 
-  // /** */
-  // public void testUniformDomainStressTriangularLinear() {
-  //
-  // if (printComparisons) { System.out.println("\n------------------\n" +
-  // (Thread.currentThread().getStackTrace())[1].getMethodName() +
-  // "\n------------------"); }
-  //
-  // BEM_RectangularStrip4.setModelLoadParameters(RectangularStripLoads.UNIFORM_TRACTION_III,
-  // 1.0);
-  // Solver.setElementsShapesTypes(ShapeTypeSelector.LINEAR,
-  // ShapeTypeSelector.LINEAR, ShapeTypeSelector.NONE);
-  // Solver.setElementsGeometries(ElementsGeometry2DSelector.TRIANGULAR,
-  // ElementsGeometry3DSelector.NONE);
-  //
-  // boundarySolRef = uniformDomainStressTestsBoundarySolution;
-  // stressSolRef =
-  // BEMTestsAuxiliaryClass.assembleUniformVector(uniformDomainStressTestsStressNodalSolution,
-  // 41);
-  // strainSolRef =
-  // BEMTestsAuxiliaryClass.assembleUniformVector(uniformDomainStressTestsStrainNodalSolution,
-  // 41);
-  //
-  // tol = 1E-5;
-  //
-  // auxUniformDomainStressVariations();
-  //
-  // }
-
-  /**  */
+  /**
+   * auxUniformDomainStressVariations.
+   */
   private static void auxUniformDomainStressVariations() {
 
     for (AssemblerSelector pAssembler : AssemblerSelector.values()) {
       if (pAssembler != AssemblerSelector.IMPLICITR) {
 
-        for (FirstBIESelector pFirstBie : FirstBIESelector.values()) {
-          if (pFirstBie != FirstBIESelector.NONE) {
+        for (FirstBieSelector pFirstBie : FirstBieSelector.values()) {
+          if (pFirstBie != FirstBieSelector.NONE) {
 
-            for (FirstBIEFormulation pFirstBieBoundaryFormulation : FirstBIEFormulation.values()) {
-              if (pFirstBieBoundaryFormulation != FirstBIEFormulation.NONE) {
+            for (FirstBieFormulation pFirstBieBoundaryFormulation : FirstBieFormulation.values()) {
+              if (pFirstBieBoundaryFormulation != FirstBieFormulation.NONE) {
 
-                for (FirstBIEFormulation pFirstBieDomainFormulation : FirstBIEFormulation
-                    .values()) {
-                  if (pFirstBieDomainFormulation != FirstBIEFormulation.NONE
-                      && pFirstBieDomainFormulation != FirstBIEFormulation.ICPV) {
+                for (FirstBieFormulation pFirstBieDomainFormulation : FirstBieFormulation.values()) {
+                  if (pFirstBieDomainFormulation != FirstBieFormulation.NONE && pFirstBieDomainFormulation != FirstBieFormulation.ICPV) {
 
-                    for (SecondBIESelector pSecondBie : SecondBIESelector.values()) {
-                      if (pSecondBie != SecondBIESelector.NONE) {
+                    for (SecondBieSelector pSecondBie : SecondBieSelector.values()) {
+                      if (pSecondBie != SecondBieSelector.NONE) {
 
-                        for (SecondBIEFormulation pSecondBieBoundaryFormulation : SecondBIEFormulation
-                            .values()) {
-                          if (pSecondBieBoundaryFormulation != SecondBIEFormulation.NONE
-                              && pSecondBieBoundaryFormulation != SecondBIEFormulation.C
-                              && pSecondBieBoundaryFormulation != SecondBIEFormulation.SR) {
+                        for (SecondBieFormulation pSecondBieBoundaryFormulation : SecondBieFormulation.values()) {
+                          if (pSecondBieBoundaryFormulation != SecondBieFormulation.NONE && pSecondBieBoundaryFormulation != SecondBieFormulation.C
+                              && pSecondBieBoundaryFormulation != SecondBieFormulation.SR) {
 
-                            for (SecondBIEFormulation pSecondBieDomainFormulation : SecondBIEFormulation
-                                .values()) {
-                              if (pSecondBieDomainFormulation != SecondBIEFormulation.NONE
-                                  && pSecondBieDomainFormulation != SecondBIEFormulation.BR) {
+                            for (SecondBieFormulation pSecondBieDomainFormulation : SecondBieFormulation.values()) {
+                              if (pSecondBieDomainFormulation != SecondBieFormulation.NONE && pSecondBieDomainFormulation != SecondBieFormulation.BR) {
 
                                 Solver.setBemAssembler(pAssembler, 4);
 
-                                Solver.setFirstBIEFormulations(pFirstBie,
-                                    pFirstBieBoundaryFormulation, pFirstBieDomainFormulation);
-                                Solver.setSecondBIEFormulations(pSecondBie,
-                                    pSecondBieBoundaryFormulation, pSecondBieDomainFormulation);
+                                Solver.setFirstBieFormulations(pFirstBie, pFirstBieBoundaryFormulation, pFirstBieDomainFormulation);
+                                Solver.setSecondBieFormulations(pSecondBie, pSecondBieBoundaryFormulation, pSecondBieDomainFormulation);
 
                                 executeAndCheckNodesSolutions();
 
@@ -384,25 +325,25 @@ public class RectangularStrip4T1Tests extends TestCase {
     }
   }
 
-  /** */
+  /**
+   * executeAndCheckNodesSolutions.
+   */
   private static void executeAndCheckNodesSolutions() {
 
     Solver.execute();
-
-    IVector boundarySol = Solver.getCurrentBemAnalysis().getBemModel()
-        .getBoundarySolutionFromNodesAsVector();
-    IVector stressSol = Solver.getCurrentBemAnalysis().getBemModel()
-        .getSecondVariableFromActiveInitialFieldNodes(Degeneration.DIVAR);
-    IVector strainSol = Solver.getCurrentBemAnalysis().getBemModel()
-        .getSecondVariableFromActiveInitialFieldNodes(Degeneration.IVAR);
 
     if (printComparisons) {
       System.out.println(Solver.getCurrentBemAnalysis().getBemModel().getLabel() + "\t");
     }
 
-    BEMTestsAuxiliaryClass.compareTwoVectors(boundarySolRef, boundarySol, tol, printComparisons);
-    BEMTestsAuxiliaryClass.compareTwoVectors(stressSolRef, stressSol, tol, printComparisons);
-    BEMTestsAuxiliaryClass.compareTwoVectors(strainSolRef, strainSol, tol, printComparisons);
+    IVector boundarySol = Solver.getCurrentBemAnalysis().getBemModel().getBoundarySolutionFromNodesAsVector();
+    BemTestsAuxiliaryClass.compareTwoVectors(boundarySolRef, boundarySol, tol, printComparisons);
+    
+    IVector stressSol = Solver.getCurrentBemAnalysis().getBemModel().getSecondVariableFromActiveInitialFieldNodes(Degeneration.DIVAR);
+    BemTestsAuxiliaryClass.compareTwoVectors(stressSolRef, stressSol, tol, printComparisons);
+    
+    IVector strainSol = Solver.getCurrentBemAnalysis().getBemModel().getSecondVariableFromActiveInitialFieldNodes(Degeneration.IVAR);
+    BemTestsAuxiliaryClass.compareTwoVectors(strainSolRef, strainSol, tol, printComparisons);
 
     if (printComparisons) {
       System.out.println();
@@ -410,27 +351,18 @@ public class RectangularStrip4T1Tests extends TestCase {
 
   }
 
-  private static IVector uniformTractionTestsStressNodalSolution = new IVector(
-      new double[] { 1.0, 0.0, 0.0 });
-  private static IVector uniformTractionTestsStrainNodalSolution = new IVector(
-      new double[] { +0.00005, -0.00001, 0.0 });
+  private static IVector uniformTractionTestsStressNodalSolution = new IVector(new double[] { 1.0, 0.0, 0.0 });
+  private static IVector uniformTractionTestsStrainNodalSolution = new IVector(new double[] { +0.00005, -0.00001, 0.0 });
 
-  private static IVector uniformTractionTestsBoundarySolution = new IVector(
-      new double[] { -1.0000000, +0.0000000, +0.0000500, +0.0000000, +0.0000500, -0.0000100,
-          -1.0000000, -0.0000100, -1.0000000, -0.0000075, -1.0000000, -0.0000050, -1.0000000,
-          -0.0000025, +0.0000125, +0.0000000, +0.0000250, +0.0000000, +0.0000375, +0.0000000,
-          +0.0000500, -0.0000025, +0.0000500, -0.0000050, +0.0000500, -0.0000075, +0.0000375,
-          -0.0000100, +0.0000250, -0.0000100, +0.0000125, -0.0000100 });
+  private static IVector uniformTractionTestsBoundarySolution = new IVector(new double[] { -1.0000000, +0.0000000, +0.0000500, +0.0000000, +0.0000500, -0.0000100, -1.0000000, -0.0000100, -1.0000000,
+      -0.0000075, -1.0000000, -0.0000050, -1.0000000, -0.0000025, +0.0000125, +0.0000000, +0.0000250, +0.0000000, +0.0000375, +0.0000000, +0.0000500, -0.0000025, +0.0000500, -0.0000050, +0.0000500,
+      -0.0000075, +0.0000375, -0.0000100, +0.0000250, -0.0000100, +0.0000125, -0.0000100 });
 
-  private static IVector uniformDomainStressTestsStressNodalSolution = new IVector(
-      new double[] { 1.0, 2.0, 0.0 });
-  private static IVector uniformDomainStressTestsStrainNodalSolution = new IVector(
-      new double[] { +0.00003, +0.00009, 0.0 });
+  private static IVector uniformDomainStressTestsStressNodalSolution = new IVector(new double[] { 1.0, 2.0, 0.0 });
+  private static IVector uniformDomainStressTestsStrainNodalSolution = new IVector(new double[] { +0.00003, +0.00009, 0.0 });
 
-  private static IVector uniformDomainStressTestsBoundarySolution = new IVector(new double[] {
-      0.0000000, 0.0000000, 0.0000300, 0.0000000, 0.0000300, 0.0000900, 0.0000000, 0.0000900,
-      0.0000000, 0.0000675, 0.0000000, 0.0000450, 0.0000000, 0.0000225, 0.0000075, 0.0000000,
-      0.0000150, 0.0000000, 0.0000225, 0.0000000, 0.0000300, 0.0000225, 0.0000300, 0.0000450,
-      0.0000300, 0.0000675, 0.0000225, 0.0000900, 0.0000150, 0.0000900, 0.0000075, 0.0000900 });
+  private static IVector uniformDomainStressTestsBoundarySolution = new IVector(
+      new double[] { 0.0000000, 0.0000000, 0.0000300, 0.0000000, 0.0000300, 0.0000900, 0.0000000, 0.0000900, 0.0000000, 0.0000675, 0.0000000, 0.0000450, 0.0000000, 0.0000225, 0.0000075, 0.0000000,
+          0.0000150, 0.0000000, 0.0000225, 0.0000000, 0.0000300, 0.0000225, 0.0000300, 0.0000450, 0.0000300, 0.0000675, 0.0000225, 0.0000900, 0.0000150, 0.0000900, 0.0000075, 0.0000900 });
 
 }

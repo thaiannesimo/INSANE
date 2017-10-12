@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -32,42 +33,44 @@ import java.awt.Point;
 
 /**
  * Command which prepares the Interface to receive data to add lines.
+ * 
  * @author Samuel Silva Penna.
  * @since 12/04/2009
  */
 public class RotationMouseCommand implements Command {
 
-	private InternalInterface intFrame;
-	private boolean first = true;
+  private InternalInterface intFrame;
+  private boolean first = true;
 
-	/**
-	 * Creates new RotationMouseCommand.
-	 * @param parent The parent InternalInterface
-	 */
-	public RotationMouseCommand(InternalInterface parent) {
-		this.intFrame = parent;
-	}
+  /**
+   * Creates new RotationMouseCommand.
+   * 
+   * @param parent The parent InternalInterface
+   */
+  public RotationMouseCommand(InternalInterface parent) {
+    this.intFrame = parent;
+  }
 
-	/** {@inheritDoc} */
-	public void execute() {
-		((IView) intFrame.getView()).getViewState().setInAction(true);
-		if (first) {
-			Point pp = ((IView) intFrame.getView()).getDrawingArea().getEventMousePressed().getPoint();
-			((IView) intFrame.getView()).getDrawingArea().startDrag(pp);
-			first = false;
-		} else {
-			Point pd = ((IView) intFrame.getView()).getDrawingArea().getEventMouseDragged().getPoint();
-			((IView) intFrame.getView()).getDrawingArea().drag(pd);
-		}
-		((IView) intFrame.getView()).getDrawingArea().display();
-	}
+  @Override
+  public void execute() {
+    ((IView) intFrame.getView()).getViewState().setInAction(true);
+    if (first) {
+      Point pp = ((IView) intFrame.getView()).getDrawingArea().getEventMousePressed().getPoint();
+      ((IView) intFrame.getView()).getDrawingArea().startDrag(pp);
+      first = false;
+    } else {
+      Point pd = ((IView) intFrame.getView()).getDrawingArea().getEventMouseDragged().getPoint();
+      ((IView) intFrame.getView()).getDrawingArea().drag(pd);
+    }
+    ((IView) intFrame.getView()).getDrawingArea().display();
+  }
 
-	/** Impossible to redo - Not implemented. */
-	public void redo() {
-	}
+  /** Impossible to redo - Not implemented. */
+  public void redo() {
+  }
 
-	/** Impossible to undo - Not implemented. */
-	public void undo() {
-	}
+  /** Impossible to undo - Not implemented. */
+  public void undo() {
+  }
 
 }

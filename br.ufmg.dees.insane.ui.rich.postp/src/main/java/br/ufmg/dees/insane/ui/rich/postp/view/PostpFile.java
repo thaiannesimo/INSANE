@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view;
 
 import br.ufmg.dees.insane.model.postp.PostpModel;
@@ -31,50 +32,55 @@ import java.io.Serializable;
 
 /**
  * A class representing the state of the model.
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @since november 2007
  */
 public class PostpFile implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private PostpModel model;
-	private PostpViewState viewState;
+  private PostpModel model;
+  private PostpViewState viewState;
 
-	/**
-	 * The class constructor.
-	 */
-	public PostpFile() {
-	}
+  /**
+   * The class constructor.
+   */
+  public PostpFile() {
+  }
 
-	/**
-	 * @return the viewState
-	 */
-	public PostpViewState getViewState() {
-		return viewState;
-	}
+  /**
+   * Returns the viewState.
+   * @return the viewState
+   */
+  public PostpViewState getViewState() {
+    return viewState;
+  }
 
-	/**
-	 * @param viewState the viewState to set
-	 */
-	public void setViewState(PostpViewState viewState) {
-		this.viewState = viewState;
-	}
+  /**
+   * Sets the viewState.
+   * @param viewState the viewState to set
+   */
+  public void setViewState(PostpViewState viewState) {
+    this.viewState = viewState;
+  }
 
-	/**
-	 * The method returns the model.
-	 * @return the model
-	 */
-	public PostpModel getModel() {
-		return model;
-	}
+  /**
+   * The method returns the model.
+   * 
+   * @return the model
+   */
+  public PostpModel getModel() {
+    return model;
+  }
 
-	/**
-	 * Set PostpModel to model. 
-	 * @param model the model to set
-	 */
-	public void setModel(PostpModel model) {
-		this.model = model;
-	}
+  /**
+   * Set PostpModel to model.
+   * 
+   * @param model the model to set
+   */
+  public void setModel(PostpModel model) {
+    this.model = model;
+  }
 
 }

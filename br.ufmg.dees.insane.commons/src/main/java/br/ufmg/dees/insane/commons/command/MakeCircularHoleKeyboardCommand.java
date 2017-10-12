@@ -30,42 +30,42 @@ import br.ufmg.dees.insane.commons.dialogs.MakeCircularHoleDialog;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo.
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo.
  * 
  * @author Vilela, Carlos Henrique Belem
  * @since 30 jan 2009
  */
 public class MakeCircularHoleKeyboardCommand implements Command {
 
-	private InternalInterface parent;
+  private InternalInterface parent;
 
-	/**
-	 * @param parent the parent internal interface
-	 */
-	public MakeCircularHoleKeyboardCommand(InternalInterface parent) {
-		this.parent = parent;
+  /**
+   * Constructor.
+   * @param parent the parent internal interface
+   */
+  public MakeCircularHoleKeyboardCommand(InternalInterface parent) {
+    this.parent = parent;
 
-	}
+  }
 
-	/**
-	 * 
-	 */
-	public void execute() {
-		MakeCircularHoleDialog deg = new MakeCircularHoleDialog(parent, false);
-		deg.setVisible(true);
-	}
+  @Override
+  public void execute() {
+    MakeCircularHoleDialog deg = new MakeCircularHoleDialog(parent, false);
+    deg.setVisible(true);
+  }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-		
-	}
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

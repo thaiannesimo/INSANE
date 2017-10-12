@@ -34,9 +34,8 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
- * A class representing analysis model referring to the triagular plate-bending element conforming
- * of three nodes developed by Cowper, Kosko, Lindberg and Olson, called Cowper triangle.
- * 
+ * A class representing analysis model referring to the triagular plate-bending element conforming of three nodes
+ * developed by Cowper, Kosko, Lindberg and Olson, called Cowper triangle.
  * @author Samir Silva
  * @since 08/11/2006
  */
@@ -53,13 +52,11 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
   public CowperKirchhoffPlate() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "CowperKirchhoffPlate";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getGeometricOperator(IVector n1) {
     IMatrix n = new IMatrix(3, 9);
@@ -87,7 +84,6 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
     return n;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix transf = new IMatrix(18, 18);
@@ -95,9 +91,8 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
     return transf;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dz");
     spv.addPointValue("Rx");
@@ -108,20 +103,18 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dz")) {
       return 0;
     } else if (s.trim().equals("Rx")) {
@@ -139,28 +132,22 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
     }
   }
 
-  /** {@inheritDoc} */
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
-    if (s.trim().equals("Dz") || s.trim().equals("Rx") || s.trim().equals("Ry")
-        || s.trim().equals("Wxx") || s.trim().equals("Wxy") || s.trim().equals("Wyy")) {
+    if (s.trim().equals("Dz") || s.trim().equals("Rx") || s.trim().equals("Ry") || s.trim().equals("Wxx") || s.trim().equals("Wxy") || s.trim().equals("Wyy")) {
       b = true;
     }
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 6 * n;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStiffnessMatrix(IMatrix cN, double[] properties) {
-    int numberOfDegreesOfFreedom = this.getDOFLabels(1).get(0).getSize() * cN.getNumRow();
-    IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 
     double x1 = cN.getElement(0, 0);
     double x2 = cN.getElement(1, 0);
@@ -176,15 +163,13 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
     this.b = ((x3 - x1) * (x2 - x1) + (y3 - y1) * (y2 - y1)) / r;
     this.c = ((x2 - x1) * (y3 - y1) - (x3 - x1) * (y2 - y1)) / r;
 
-    double t = properties[0];
-    double elast = properties[1];
-    double v = properties[2];
+    final double t = properties[0];
+    final double elast = properties[1];
+    final double v = properties[2];
 
-    double d = (elast * t * t * t) / (12 * (1 - v * v));
-
-    IMatrix t1 = this.t();
-    IMatrix r1 = this.r(x1, x2, y1, y2);
-    IMatrix k = this.k(v);
+    IMatrix t1 = this.matrixT();
+    IMatrix r1 = this.matrixR(x1, x2, y1, y2);
+    IMatrix k = this.matrixK(v);
 
     IMatrix t2r = new IMatrix(20, 18);
     t2r.setZero();
@@ -193,17 +178,18 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
     IMatrix k1 = new IMatrix(t2r.getNumCol(), k.getNumCol());
     k1.mulTransposeLeft(t2r, k);
 
+    double d = (elast * t * t * t) / (12 * (1 - v * v));
+
+    int numberOfDegreesOfFreedom = this.getDofLabels(1).get(0).getSize() * cN.getNumRow();
+    IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
     finalStiffnessMatrix.mul(k1, t2r);
     finalStiffnessMatrix.setScale(d);
 
     return (finalStiffnessMatrix);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getMassMatrix(IMatrix cN, double[] properties) {
-    int numberOfDegreesOfFreedom = this.getDOFLabels(1).get(0).getSize() * cN.getNumRow();
-    IMatrix massMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 
     double x1 = cN.getElement(0, 0);
     double x2 = cN.getElement(1, 0);
@@ -219,19 +205,16 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
     this.b = ((x3 - x1) * (x2 - x1) + (y3 - y1) * (y2 - y1)) / r;
     this.c = ((x2 - x1) * (y3 - y1) - (x3 - x1) * (y2 - y1)) / r;
 
-    double t = properties[0];
-    double d = properties[3];
-
-    IMatrix t1 = this.t();
-    IMatrix r1 = this.r(x1, x2, y1, y2);
+    IMatrix t1 = this.matrixT();
+    IMatrix r1 = this.matrixR(x1, x2, y1, y2);
 
     IMatrix m1 = new IMatrix(20, 20);
-    int[] m = this.m();
-    int[] n = this.n();
+    int[] m = this.arrayM();
+    int[] n = this.arrayN();
 
     for (int i = 0; i > 20; i++) {
       for (int j = 0; j > 20; j++) {
-        m1.setElement(i, j, this.f(m[i] + m[j], n[i] + n[j]));
+        m1.setElement(i, j, this.coeffF(m[i] + m[j], n[i] + n[j]));
       }
     }
 
@@ -241,17 +224,19 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
     IMatrix m2 = new IMatrix(t2r.getNumCol(), m1.getNumCol());
     m2.mulTransposeLeft(t2r, m1);
 
+    int numberOfDegreesOfFreedom = this.getDofLabels(1).get(0).getSize() * cN.getNumRow();
+    IMatrix massMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
     massMatrix.mul(m2, t2r);
+
+    double t = properties[0];
+    double d = properties[3];
     massMatrix.setScale(d * t);
 
     return (massMatrix);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDampingMatrix(IMatrix cN, double[] properties) {
-    int numberOfDegreesOfFreedom = this.getDOFLabels(1).get(0).getSize();
-    IMatrix dampMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 
     double x1 = cN.getElement(0, 0);
     double x2 = cN.getElement(1, 0);
@@ -267,19 +252,16 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
     this.b = ((x3 - x1) * (x2 - x1) + (y3 - y1) * (y2 - y1)) / r;
     this.c = ((x2 - x1) * (y3 - y1) - (x3 - x1) * (y2 - y1)) / r;
 
-    double t = properties[0];
-    double d = properties[4];
-
-    IMatrix t1 = this.t();
-    IMatrix r1 = this.r(x1, x2, y1, y2);
+    IMatrix t1 = this.matrixT();
+    IMatrix r1 = this.matrixR(x1, x2, y1, y2);
 
     IMatrix m1 = new IMatrix(20, 20);
-    int[] m = this.m();
-    int[] n = this.n();
+    int[] m = this.arrayM();
+    int[] n = this.arrayN();
 
     for (int i = 0; i > 20; i++) {
       for (int j = 0; j > 20; j++) {
-        m1.setElement(i, j, this.f(m[i] + m[j], n[i] + n[j]));
+        m1.setElement(i, j, this.coeffF(m[i] + m[j], n[i] + n[j]));
       }
     }
 
@@ -289,17 +271,22 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
     IMatrix m2 = new IMatrix(t2r.getNumCol(), m1.getNumCol());
     m2.mulTransposeLeft(t2r, m1);
 
+    int numberOfDegreesOfFreedom = this.getDofLabels(1).get(0).getSize();
+    IMatrix dampMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
     dampMatrix.mul(m2, t2r);
+
+    double t = properties[0];
+    double d = properties[4];
     dampMatrix.setScale(d * t);
 
     return (dampMatrix);
   }
 
   /**
-   * 
-   * @return m
+   * Returns arrayM.
+   * @return arrayM
    */
-  private int[] m() {
+  private int[] arrayM() {
     int[] m = new int[20];
     m[0] = 0;
     m[1] = 1;
@@ -326,10 +313,10 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
   }
 
   /**
-   * 
-   * @return n
+   * Returns arrayN.
+   * @return arrayN
    */
-  private int[] n() {
+  private int[] arrayN() {
     int[] n = new int[20];
     n[0] = 0;
     n[1] = 0;
@@ -356,31 +343,29 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
   }
 
   /**
-   * 
+   * Returns coeffF.
    * @param m m
    * @param n n
-   * @return f
+   * @return coeffF
    */
-  private double f(int m, int n) {
+  private double coeffF(int m, int n) {
     double f = 0.0;
-    f = (Math.pow(this.c, (n + 1)) * (Math.pow(this.a, (m + 1)) - (Math.pow((-this.b), (m + 1))))
-        * this.factorial(m) * this.factorial(n)) / this.factorial((m + n + 2));
+    f = (Math.pow(this.c, (n + 1)) * (Math.pow(this.a, (m + 1)) - (Math.pow((-this.b), (m + 1)))) * this.factorial(m) * this.factorial(n)) / this.factorial((m + n + 2));
     return f;
   }
 
   /**
-   * 
+   * Returns matrixK.
    * @param v v
-   * @return k
+   * @return matrixK
    */
-  private IMatrix k(double v) {
+  private IMatrix matrixK(double v) {
     IMatrix k = new IMatrix(20, 20);
-    int[] m = this.m();
-    int[] n = this.n();
+    int[] m = this.arrayM();
+    int[] n = this.arrayN();
 
     for (int i = 0; i < 20; i++) {
       for (int j = 0; j < 20; j++) {
-        double kij = 0.0;
         double k1 = 0.0;
         double k2 = 0.0;
         double k3 = 0.0;
@@ -393,21 +378,20 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
         if (mi < 2 || mj < 2) {
           k1 = 0;
         } else {
-          k1 = mi * mj * (mi - 1) * (mj - 1) * this.f(mi + mj - 4, ni + nj);
+          k1 = mi * mj * (mi - 1) * (mj - 1) * this.coeffF(mi + mj - 4, ni + nj);
         }
         if (ni < 2 || nj < 2) {
           k2 = 0;
         } else {
-          k2 = ni * nj * (ni - 1) * (nj - 1) * this.f(mi + mj, ni + nj - 4);
+          k2 = ni * nj * (ni - 1) * (nj - 1) * this.coeffF(mi + mj, ni + nj - 4);
         }
-        k3 = 2 * (1 - v) * mi * mj * ni * nj + v * mi * nj * (mi - 1) * (nj - 1)
-            + v * mj * ni * (mj - 1) * (ni - 1);
+        k3 = 2 * (1 - v) * mi * mj * ni * nj + v * mi * nj * (mi - 1) * (nj - 1) + v * mj * ni * (mj - 1) * (ni - 1);
         if (k3 == 0) {
           k4 = 0;
         } else {
-          k4 = this.f(mi + mj - 2, ni + nj - 2);
+          k4 = this.coeffF(mi + mj - 2, ni + nj - 2);
         }
-        kij = k1 + k2 + (k3 * k4);
+        double kij = k1 + k2 + (k3 * k4);
 
         k.setElement(i, j, kij);
       }
@@ -417,10 +401,10 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
   }
 
   /**
-   * 
-   * @return t
+   * Returns matrixT.
+   * @return matrixT
    */
-  private IMatrix t() {
+  private IMatrix matrixT() {
     IMatrix t = new IMatrix(20, 20);
 
     t.setElement(0, 0, 1);
@@ -522,18 +506,14 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
     t.setElement(17, 19, 20 * Math.pow(this.c, 3));
 
     t.setElement(18, 15, 5 * Math.pow(this.a, 4) * this.c);
-    t.setElement(18, 16,
-        (3 * Math.pow(this.a, 2) * Math.pow(this.c, 3) - 2 * Math.pow(this.a, 4) * this.c));
-    t.setElement(18, 17,
-        (-2 * this.a * Math.pow(this.c, 4) + 3 * Math.pow(this.a, 3) * Math.pow(this.c, 2)));
+    t.setElement(18, 16, (3 * Math.pow(this.a, 2) * Math.pow(this.c, 3) - 2 * Math.pow(this.a, 4) * this.c));
+    t.setElement(18, 17, (-2 * this.a * Math.pow(this.c, 4) + 3 * Math.pow(this.a, 3) * Math.pow(this.c, 2)));
     t.setElement(18, 18, (Math.pow(this.c, 5) - 4 * Math.pow(this.a, 2) * Math.pow(this.c, 3)));
     t.setElement(18, 19, 5 * this.a * Math.pow(this.c, 4));
 
     t.setElement(19, 15, 5 * Math.pow(this.b, 4) * this.c);
-    t.setElement(19, 16,
-        (3 * Math.pow(this.b, 2) * Math.pow(this.c, 3) - 2 * Math.pow(this.b, 4) * this.c));
-    t.setElement(19, 17,
-        (2 * this.b * Math.pow(this.c, 4) - 3 * Math.pow(this.b, 3) * Math.pow(this.c, 2)));
+    t.setElement(19, 16, (3 * Math.pow(this.b, 2) * Math.pow(this.c, 3) - 2 * Math.pow(this.b, 4) * this.c));
+    t.setElement(19, 17, (2 * this.b * Math.pow(this.c, 4) - 3 * Math.pow(this.b, 3) * Math.pow(this.c, 2)));
     t.setElement(19, 18, (Math.pow(this.c, 5) - 4 * Math.pow(this.b, 2) * Math.pow(this.c, 3)));
     t.setElement(19, 19, -5 * this.b * Math.pow(this.c, 4));
 
@@ -541,14 +521,14 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
   }
 
   /**
-   * 
+   * Returns matrixR.
    * @param x1 x1
    * @param x2 x2
    * @param y1 y1
    * @param y2 y2
-   * @return r
+   * @return matrixR
    */
-  private IMatrix r(double x1, double x2, double y1, double y2) {
+  private IMatrix matrixR(double x1, double x2, double y1, double y2) {
     IMatrix r1 = new IMatrix(18, 18);
 
     double r = Math.sqrt(Math.pow((x2 - x1), 2) + Math.pow((y2 - y1), 2));
@@ -604,7 +584,7 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
   }
 
   /**
-   * 
+   * t2.
    * @param t IMatrix
    * @return t2
    */
@@ -623,7 +603,7 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
   }
 
   /**
-   * 
+   * factorial.
    * @param num number
    * @return factorial
    */

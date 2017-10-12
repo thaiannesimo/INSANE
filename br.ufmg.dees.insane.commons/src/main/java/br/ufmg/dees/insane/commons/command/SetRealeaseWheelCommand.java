@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -34,34 +35,36 @@ import br.ufmg.dees.insane.commons.view.jogl.IView;
  */
 public class SetRealeaseWheelCommand implements Command {
 
-	private InternalInterface intFrame;
-	private Command cmd;
+  private InternalInterface intFrame;
+  private Command cmd;
 
-	/**
-	 * Creates new SetWhellReleaseMouseCommand.
-	 * 
-	 * @param parent The parent InternalInterface
-	 * @param cmd cmd.
-	 */
-	public SetRealeaseWheelCommand(InternalInterface parent, Command cmd) {
-		this.intFrame = parent;
-		this.cmd = cmd;
-	}
+  /**
+   * Creates new SetWhellReleaseMouseCommand.
+   * 
+   * @param parent The parent InternalInterface
+   * @param cmd cmd.
+   */
+  public SetRealeaseWheelCommand(InternalInterface parent, Command cmd) {
+    this.intFrame = parent;
+    this.cmd = cmd;
+  }
 
-	/** The execute method.<br> */
-	public void execute() {
-		((IView) intFrame.getView()).getDrawingArea().setMouseWheelReleasedCmd(cmd);
-		((IView) intFrame.getView()).getViewState().setInAction(false);
-		((IView) intFrame.getView()).getController().compose();
-		((IView) intFrame.getView()).getDrawingArea().display();
-	}
+  /**
+   * The execute method.<br>
+   */
+  public void execute() {
+    ((IView) intFrame.getView()).getDrawingArea().setMouseWheelReleasedCmd(cmd);
+    ((IView) intFrame.getView()).getViewState().setInAction(false);
+    ((IView) intFrame.getView()).getController().compose();
+    ((IView) intFrame.getView()).getDrawingArea().display();
+  }
 
-	/** Impossible to undo - not implemented. */
-	public void undo() {
-	}
+  /** Impossible to undo - not implemented. */
+  public void undo() {
+  }
 
-	/** Impossible to redo - not implemented. */
-	public void redo() {
-	}
+  /** Impossible to redo - not implemented. */
+  public void redo() {
+  }
 
 }

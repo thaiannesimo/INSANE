@@ -41,77 +41,88 @@ import java.awt.Point;
  */
 public class MoveMouseCommand implements Command {
 
-	private final InternalInterface intFrame;
-	private double iniX;
-	private double iniY;
-	private boolean first = true;
+  private final InternalInterface intFrame;
+  private double iniX;
+  private double iniY;
+  private boolean first = true;
 
-	/**
-	 * Cancel all commands and sets the cursor to the selection mode.
-	 * @param parent The parent InternalInterface
-	 */
-	public MoveMouseCommand(InternalInterface parent) {
-		this.intFrame = (InternalInterface) parent;
-	}
+  /**
+   * Cancel all commands and sets the cursor to the selection mode.
+   * 
+   * @param parent The parent InternalInterface
+   */
+  public MoveMouseCommand(InternalInterface parent) {
+    this.intFrame = (InternalInterface) parent;
+  }
 
-	/** {@inheritDoc} */
-	public void execute() {
-		((IView) this.intFrame.getView()).getViewState().setInAction(true);
-		IPoint3d p = new IPoint3d();
-		double th = p.getX();
-		double tv = p.getY();
+  @Override
+  public void execute() {
+    ((IView) this.intFrame.getView()).getViewState().setInAction(true);
+    IPoint3d p = new IPoint3d();
+    double th = p.getX();
+    double tv = p.getY();
 
-		if (first) {
+    if (first) {
 
-			IPoint3d pIni = new IPoint3d(((IView) intFrame.getView()).getDrawingArea().getWorldUnity(new Point(((IView) intFrame.getView()).getDrawingArea().getPCX(), ((IView) intFrame.getView()).getDrawingArea().getPCY())));
+      IPoint3d pIni = new IPoint3d(((IView) intFrame.getView()).getDrawingArea()
+          .getWorldUnity(new Point(((IView) intFrame.getView()).getDrawingArea().getPcx(),
+              ((IView) intFrame.getView()).getDrawingArea().getPcy())));
 
-			iniX = pIni.getX();
-			iniY = pIni.getY();
+      iniX = pIni.getX();
+      iniY = pIni.getY();
 
-			p = new IPoint3d(((IView) intFrame.getView()).getDrawingArea().getWorldUnity(new Point(((IView) intFrame.getView()).getDrawingArea().getDCX(), ((IView) intFrame.getView()).getDrawingArea().getDCY())));
+      p = new IPoint3d(((IView) intFrame.getView()).getDrawingArea()
+          .getWorldUnity(new Point(((IView) intFrame.getView()).getDrawingArea().getDcx(),
+              ((IView) intFrame.getView()).getDrawingArea().getDcy())));
 
-			th = p.getX();
-			tv = p.getY();
+      th = p.getX();
+      tv = p.getY();
 
-			p = new IPoint3d(((IView) intFrame.getView()).getDrawingArea().getWorldUnity(new Point(((IView) intFrame.getView()).getDrawingArea().getDCX(), ((IView) intFrame.getView()).getDrawingArea().getDCY())));
+      p = new IPoint3d(((IView) intFrame.getView()).getDrawingArea()
+          .getWorldUnity(new Point(((IView) intFrame.getView()).getDrawingArea().getDcx(),
+              ((IView) intFrame.getView()).getDrawingArea().getDcy())));
 
-			iniX = p.getX();
-			iniY = p.getY();
-			
-			((IView) intFrame.getView()).getViewState().setTranslating(true);
-			first = false;
-		} else {
-			p = new IPoint3d(((IView) intFrame.getView()).getDrawingArea().getWorldUnity(new Point(((IView) intFrame.getView()).getDrawingArea().getDCX(), ((IView) intFrame.getView()).getDrawingArea().getDCY())));
+      iniX = p.getX();
+      iniY = p.getY();
 
-			th = p.getX();
-			tv = p.getY();
+      ((IView) intFrame.getView()).getViewState().setTranslating(true);
+      first = false;
+    } else {
+      p = new IPoint3d(((IView) intFrame.getView()).getDrawingArea()
+          .getWorldUnity(new Point(((IView) intFrame.getView()).getDrawingArea().getDcx(),
+              ((IView) intFrame.getView()).getDrawingArea().getDcy())));
 
-			double movX = -iniX + th + ((IView) intFrame.getView()).getViewState().getTranslationX();
-			double movY = -iniY + tv + ((IView) intFrame.getView()).getViewState().getTranslationY();
-			// Using limits and reseting zoom
-			((IView) intFrame.getView()).getViewState().setTranslationX(movX);
-			((IView) intFrame.getView()).getViewState().setTranslationY(movY);
+      th = p.getX();
+      tv = p.getY();
 
-			p = new IPoint3d(((IView) intFrame.getView()).getDrawingArea().getWorldUnity(new Point(((IView) intFrame.getView()).getDrawingArea().getDCX(), ((IView) intFrame.getView()).getDrawingArea().getDCY())));
-			iniX = p.getX();
-			iniY = p.getY();
+      double movX = -iniX + th + ((IView) intFrame.getView()).getViewState().getTranslationX();
+      double movY = -iniY + tv + ((IView) intFrame.getView()).getViewState().getTranslationY();
+      // Using limits and reseting zoom
+      ((IView) intFrame.getView()).getViewState().setTranslationX(movX);
+      ((IView) intFrame.getView()).getViewState().setTranslationY(movY);
 
-			((IView) intFrame.getView()).getViewState().setTranslating(false);
-		}
-		
-		((IView) intFrame.getView()).getDrawingArea().display();
-	}
+      p = new IPoint3d(((IView) intFrame.getView()).getDrawingArea()
+          .getWorldUnity(new Point(((IView) intFrame.getView()).getDrawingArea().getDcx(),
+              ((IView) intFrame.getView()).getDrawingArea().getDcy())));
+      iniX = p.getX();
+      iniY = p.getY();
 
-	/**
-	 * Impossible to redo - Not implemented.
-	 */
-	public void redo() {
-	}
+      ((IView) intFrame.getView()).getViewState().setTranslating(false);
+    }
 
-	/**
-	 * Impossible to undo - Not implemented.
-	 */
-	public void undo() {
-	}
+    ((IView) intFrame.getView()).getDrawingArea().display();
+  }
+
+  /**
+   * Impossible to redo - Not implemented.
+   */
+  public void redo() {
+  }
+
+  /**
+   * Impossible to undo - Not implemented.
+   */
+  public void undo() {
+  }
 
 }

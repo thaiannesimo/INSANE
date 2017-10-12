@@ -1,5 +1,3 @@
-package br.ufmg.dees.insane.ui.rich.attributes.view.command;
-
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
@@ -26,46 +24,40 @@ package br.ufmg.dees.insane.ui.rich.attributes.view.command;
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
+package br.ufmg.dees.insane.ui.rich.attributes.view.command;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.StaticDistributionfunctionsDialog;
 
 /**
- * 
+ * SetDistributionFunction Command.
  */
 public class SetDistributionFunctionCommand implements Command {
 
-	private InternalInterface intFrame;
+  private InternalInterface intFrame;
 
-	// *****************************************************************************
+  /**
+   * Creates new LimitsSettingsCommand.
+   * 
+   * @param parent the InternalInterfaceMesh
+   */
+  public SetDistributionFunctionCommand(InternalInterface parent) {
+    this.intFrame = parent;
+  }
 
-	/**
-	 * Creates new LimitsSettingsCommand.
-	 * @param parent the InternalInterfaceMesh
-	 */
-	public SetDistributionFunctionCommand(InternalInterface parent) {
-		this.intFrame = parent;
-	}
+  @Override
+  public void execute() {
+    StaticDistributionfunctionsDialog dlg = new StaticDistributionfunctionsDialog(intFrame);
+    dlg.setVisible(true);
+  }
 
-	// *****************************************************************************
+  @Override
+  public void undo() {
+  }
 
-	/** {@inheritDoc} */
-	public void execute() {
-		StaticDistributionfunctionsDialog dlg = new StaticDistributionfunctionsDialog(intFrame);
-		dlg.setVisible(true);
-	}
+  @Override
+  public void redo() {
+  }
 
-	// *****************************************************************************
-
-	/** {@inheritDoc} */
-	public void undo() {
-	}
-
-	// *****************************************************************************
-
-	/** {@inheritDoc} */
-	public void redo() {
-	}
-
-	// *****************************************************************************
 }

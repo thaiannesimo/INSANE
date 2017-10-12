@@ -25,14 +25,22 @@
  */
 package br.ufmg.dees.insane.model.gfemmodel.model;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.generalvalue.FEMValues;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGFEM;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGFEM;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGFEM;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementValue;
+import br.ufmg.dees.insane.model.femmodel.generalvalue.FemValues;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
+import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
+import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
+import br.ufmg.dees.insane.util.values.PointValue;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
 import java.util.ArrayList;
@@ -42,15 +50,11 @@ import java.util.ListIterator;
  * Class representing a GFEM model.
  * 
  * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
- * @since March 2011
+ * @since March 2011, last modified January 2017
  */
 public class GFemModel extends FemModel { 
 	
 	private static final long serialVersionUID = 1L;
-	
-	private double penaltyParameter;
-	
-	private double kappaParameter;
 	
 	private final ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
 	
@@ -61,11 +65,11 @@ public class GFemModel extends FemModel {
 	private final ArrayList<ValueCombination> restraintCombinations = new ArrayList<ValueCombination>();
 
 	/** This FemModel's restraints list. */
-	private final ArrayList<FEMValues> restraints = new ArrayList<FEMValues>();
+	private final ArrayList<FemValues> restraints = new ArrayList<FemValues>();
 	
 	/** This FemModel's discontinuity by GFEM list. */
-	private final ArrayList<DiscontinuityByGFEM> discontinuities = new ArrayList<DiscontinuityByGFEM>();
-	private final ArrayList<LEFMcrackGrowthByGFEM> discontinuitiesLEFMcrack = new ArrayList<LEFMcrackGrowthByGFEM>();
+	private final ArrayList<DiscontinuityByGfem> discontinuities = new ArrayList<DiscontinuityByGfem>();
+	private final ArrayList<LEFMcrackGrowthByGfem> discontinuitiesLEFMcrack = new ArrayList<LEFMcrackGrowthByGfem>();
 
 	/** DiscontinuityType */
 	private String discontinuityType;
@@ -122,20 +126,15 @@ public class GFemModel extends FemModel {
 	public void update() throws Exception {
 		super.update();		
 		if (withCrackPropagation) {
-			if (this.getDiscontinuityType().equals("DiscontinuityByGFEM")) {
+			if (this.getDiscontinuityType().equals(DiscontinuityByGfem.class.getSimpleName())) {
 				this.evaluateCracksPropagation();
 				if (!onlyOneCrack) {
 					this.evaluateCracksNucleation();	
 				} else if (this.discontinuities.size() == 0) {
 					this.evaluateCracksNucleation();
 				}
-			} else if (this.getDiscontinuityType().equals("LEFMcrackGrowthByGFEM")) {
+			} else if (this.getDiscontinuityType().equals(LEFMcrackGrowthByGfem.class.getSimpleName())) {
 				this.evaluateCracksPropagationLEFM();
-				if (!this.isOnlyOneCrack()) {
-					this.evaluateCracksNucleation();	
-				} else if (this.discontinuitiesLEFMcrack.size() == 0) {
-					this.evaluateCracksNucleation();
-				}
 			}
 		}
 	}
@@ -208,7 +207,7 @@ public class GFemModel extends FemModel {
 	 * Returns this Model's Values list.
 	 * @return This Model's Values list.
 	 */
-	public ArrayList<FEMValues> getRestraintsList() {
+	public ArrayList<FemValues> getRestraintsList() {
 		return (restraints);
 	}
 
@@ -217,9 +216,9 @@ public class GFemModel extends FemModel {
 	 * @param a The label of the desired Values.
 	 * @return The Values with the specified label.
 	 */
-	public FEMValues getRestraints(String a) {
-		FEMValues restraint;
-		ListIterator<FEMValues> lcs = restraints.listIterator();
+	public FemValues getRestraints(String a) {
+		FemValues restraint;
+		ListIterator<FemValues> lcs = restraints.listIterator();
 		while (lcs.hasNext()) {
 			restraint = lcs.next();
 			if (restraint.getLabel().equals(a)) {
@@ -233,13 +232,13 @@ public class GFemModel extends FemModel {
 	 * Adds the specified ValueCase to the Values list.
 	 * @param a The Values to be added to the Values list.
 	 */
-	public void add(FEMValues a) {
+	public void add(FemValues a) {
 		if (restraints.isEmpty()) {
 			restraints.add(a);
 			return;
 		} else {
-			FEMValues lc;
-			ListIterator<FEMValues> lcs = restraints.listIterator();
+			FemValues lc;
+			ListIterator<FemValues> lcs = restraints.listIterator();
 			while (lcs.hasNext()) {
 				lc = lcs.next();
 				if (!lc.getLabel().equals(a.getLabel())) {
@@ -254,9 +253,9 @@ public class GFemModel extends FemModel {
 	 * Removes the specified Values.
 	 * @param a The Values to be removed.
 	 */
-	public void remove(FEMValues a) {
-		FEMValues lc;
-		ListIterator<FEMValues> lcs = restraints.listIterator();
+	public void remove(FemValues a) {
+		FemValues lc;
+		ListIterator<FemValues> lcs = restraints.listIterator();
 		while (lcs.hasNext()) {
 			lc = lcs.next();
 			if (lc.getLabel().equals(a.getLabel())) {
@@ -281,38 +280,7 @@ public class GFemModel extends FemModel {
 		this.currentRestraintCombination = lc;
 	}
 	
-	/**
-	 * Gets the penalty parameter.
-	 * @return penalty parameter
-	 */
-	public double getPenaltyParameter() {
-		return penaltyParameter;
-	}
-	
-	/**
-	 * Gets the kappa.
-	 * @return kappa
-	 */
-	public double getKappaParameter() {
-		return this.kappaParameter;
-	}
-	
-	/**
-	 * Sets the kappa.
-	 * @param kappa kappa
-	 */
-	public void setKappaParameter(double kappa) {
-		this.kappaParameter = kappa;
-	}
 
-	/**
-	 * Sets the penalty parameter.
-	 * @param penaltyParameter penalty parameter
-	 */
-	public void setPenaltyParameter(double penaltyParameter) {
-		this.penaltyParameter = penaltyParameter;
-	}
-	
 	
 //	public AnalysisModel getAnalysisModel(String a) {
 //		AnalysisModel am;
@@ -329,7 +297,7 @@ public class GFemModel extends FemModel {
 	/**
 	 * @return the discontinuities
 	 */
-	public ArrayList<DiscontinuityByGFEM> getDiscontinuities() {
+	public ArrayList<DiscontinuityByGfem> getDiscontinuities() {
 		return discontinuities;
 	}
 	
@@ -379,7 +347,7 @@ public class GFemModel extends FemModel {
 			Element elm = elements.next();
 			if (!elm.isSplit()) {
 				if (elm.checksStrainLocalization()) {
-					this.discontinuities.add(new DiscontinuityByGFEM("D" + (discontinuities.size() + 1), this, elm));
+					this.discontinuities.add(new DiscontinuityByGfem("D" + (discontinuities.size() + 1), this, elm));
 					if (onlyOneCrack) {
 						break;
 					}
@@ -402,17 +370,17 @@ public class GFemModel extends FemModel {
 	/**
 	 * @return the discontinuities
 	 */
-	public ArrayList<LEFMcrackGrowthByGFEM> getDiscontinuitiesLEFMcrack() {
+	public ArrayList<LEFMcrackGrowthByGfem> getDiscontinuitiesLEFMcrack() {
 		return discontinuitiesLEFMcrack;
 	}
 	
 	/**
-	 * Method responsible for evaluating the cracks propagation for LEFMcrackGrowthByGFEM
-	 * @throws Exception 
+	 * Method responsible for evaluating the cracks propagation for LEFMcrackGrowthByGfem
 	 */
 	private void evaluateCracksPropagationLEFM() throws Exception {
 		for (int i = 0; i < discontinuitiesLEFMcrack.size(); i++) {
 			discontinuitiesLEFMcrack.get(i).update();
 		}
 	}
+		
 }

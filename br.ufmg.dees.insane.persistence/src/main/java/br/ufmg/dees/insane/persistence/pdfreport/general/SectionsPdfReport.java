@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.persistence.pdfreport.general;
 
 import br.ufmg.dees.insane.persistence.pdfreport.PdfReportTools;
@@ -33,16 +34,14 @@ import com.itextpdf.text.Element;
 import com.itextpdf.text.Phrase;
 import com.itextpdf.text.pdf.PdfPTable;
 
-import org.apache.axiom.om.OMElement;
-
 import java.util.Iterator;
 
 import javax.xml.namespace.QName;
 
+import org.apache.axiom.om.OMElement;
+
 /**
- * A class to create a pdf report file from a INSANE xml file for any type of
- * cross section.
- * 
+ * A class to create a pdf report file from a INSANE xml file for any type of cross section.
  * @author Pitangueira, Roque Luiz.
  * @since 21.05.2011
  */
@@ -53,7 +52,6 @@ public class SectionsPdfReport {
 
   /**
    * Constructs an instance of SectionsPDFReport and initializes the fields.
-   * 
    * @param xmlFile The xml file name
    * @param doc The document
    */
@@ -64,30 +62,27 @@ public class SectionsPdfReport {
 
   /**
    * Creates the document.
-   * 
    * @return The document
    */
   @SuppressWarnings("rawtypes")
   public Document getDoc() {
     try {
-      OMElement root = PdfReportTools.readXmlFile(this.xmlFile);
-      String ns = root.getNamespace().getNamespaceURI();
       Phrase inputInfo = new Phrase();
       Chunk inputTitle = new Chunk("CROSS SECTION DATA"); // 0 spaces
       inputTitle.setFont(PdfReportTools.boldFont());
       inputInfo.add(inputTitle);
       inputInfo.add(Chunk.NEWLINE);
+      OMElement root = PdfReportTools.readXmlFile(this.xmlFile);
+      String ns = root.getNamespace().getNamespaceURI();
       OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
       // Read "<DegenerationList ...>"
-      OMElement degenerationListElement = modelElement
-          .getFirstChildWithName(new QName(ns, "DegenerationList"));
+      OMElement degenerationListElement = modelElement.getFirstChildWithName(new QName(ns, "DegenerationList"));
       if (!(degenerationListElement == null)) {
         Iterator degenerationListIter = degenerationListElement.getChildElements();
         while (degenerationListIter.hasNext()) {
           OMElement degenerationNode = (OMElement) degenerationListIter.next();
           // read each Degeneration
-          if (!(degenerationNode == null)
-              && (degenerationNode.getLocalName().trim().equals("Degeneration"))) {
+          if (!(degenerationNode == null) && (degenerationNode.getLocalName().trim().equals("Degeneration"))) {
             inputInfo.add(this.printTitle(degenerationNode));
             PdfPTable tableCSs = new PdfPTable(2);
             tableCSs.setHorizontalAlignment(Element.ALIGN_LEFT);
@@ -107,6 +102,7 @@ public class SectionsPdfReport {
   }
 
   /**
+   * Sets the doc.
    * @param doc The doc to set
    */
   public void setDoc(Document doc) {
@@ -114,6 +110,7 @@ public class SectionsPdfReport {
   }
 
   /**
+   * Returns the xmlFile.
    * @return the xmlFile
    */
   public String getXmlFile() {
@@ -129,7 +126,6 @@ public class SectionsPdfReport {
 
   /**
    * Creates a text with the label, section type and section properties.
-   * 
    * @param node The axiom xml node
    * @return A text with the label, section type and section properties.
    */

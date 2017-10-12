@@ -23,12 +23,13 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.node;
 
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XFEMElementNode;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XfemElementNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
@@ -377,43 +378,36 @@ public class Node extends IPoint3d implements java.io.Serializable {
     nodeLabels.put(key, label);
   }
 
-  /** {@inheritDoc} */
   @Override
   public double[] getCoords() {
     return this.getPoint().getCoords();
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getX() {
     return this.getPoint().getX();
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getY() {
     return this.getPoint().getY();
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getZ() {
     return this.getPoint().getZ();
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setX(double x) {
     this.getPoint().setX(x);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setY(double y) {
     this.getPoint().setY(y);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setZ(double z) {
     this.getPoint().setZ(z);
@@ -542,24 +536,21 @@ public class Node extends IPoint3d implements java.io.Serializable {
   @SuppressWarnings("unchecked")
   private void writeObject(ObjectOutputStream stream) throws IOException {
     HashMap<String, Object> hm1 = this.getNodeValues();
-    if (hm1.containsKey(XFEMElementNode.XFEM_NODE_VALUES)) {
-      HashMap<String, Object> hm2 = (HashMap<String, Object>) hm1
-          .get(XFEMElementNode.XFEM_NODE_VALUES);
+    if (hm1.containsKey(XfemElementNode.XFEM_NODE_VALUES)) {
+      HashMap<String, Object> hm2 = (HashMap<String, Object>) hm1.get(XfemElementNode.XFEM_NODE_VALUES);
 
       // ELEMENTS_THAT_I_BELONG_TO ==> ACTIONS BEFORE defaultWriteObject()
-      List<XFEMElement> elementsThatIBelongTo = (List<XFEMElement>) hm2
-          .get(XFEMElementNode.ELEMENTS_THAT_I_BELONG_TO);
-      hm2.remove(XFEMElementNode.ELEMENTS_THAT_I_BELONG_TO);
+      List<XfemElement> elementsThatIBelongTo = (List<XfemElement>) hm2.get(XfemElementNode.ELEMENTS_THAT_I_BELONG_TO);
+      hm2.remove(XfemElementNode.ELEMENTS_THAT_I_BELONG_TO);
 
       // ENRICHMENT_ITEM_LIST_OF_NODE ==> ACTIONS BEFORE defaultWriteObject()
       List<EnrichmentItem> enrichmentItemListOfNode = (List<EnrichmentItem>) hm2
-          .get(XFEMElementNode.ENRICHMENT_ITEM_LIST_OF_NODE);
-      ListIterator<EnrichmentItem> enrichmentItemListOfNodeIterator = enrichmentItemListOfNode
-          .listIterator();
-      List<List<XFEMElement>> listOfenrichmentItemInteractedElements = new ArrayList<List<XFEMElement>>();
+          .get(XfemElementNode.ENRICHMENT_ITEM_LIST_OF_NODE);
+      ListIterator<EnrichmentItem> enrichmentItemListOfNodeIterator = enrichmentItemListOfNode.listIterator();
+      List<List<XfemElement>> listOfenrichmentItemInteractedElements = new ArrayList<List<XfemElement>>();
       while (enrichmentItemListOfNodeIterator.hasNext()) {
         EnrichmentItem enrichmentItem = enrichmentItemListOfNodeIterator.next();
-        List<XFEMElement> interactedElements = enrichmentItem.getInteractedElements();
+        List<XfemElement> interactedElements = enrichmentItem.getInteractedElements();
         listOfenrichmentItemInteractedElements.add(interactedElements);
         enrichmentItem.getInteractedElements().clear();
       }
@@ -567,14 +558,14 @@ public class Node extends IPoint3d implements java.io.Serializable {
       stream.defaultWriteObject();
 
       // ELEMENTS_THAT_I_BELONG_TO ==> ACTIONS AFTER defaultWriteObject()
-      hm2.put(XFEMElementNode.ELEMENTS_THAT_I_BELONG_TO, elementsThatIBelongTo);
+      hm2.put(XfemElementNode.ELEMENTS_THAT_I_BELONG_TO, elementsThatIBelongTo);
 
       // ENRICHMENT_ITEM_LIST_OF_NODE ==> ACTIONS AFTER defaultWriteObject()
       int i = 0;
       enrichmentItemListOfNodeIterator = enrichmentItemListOfNode.listIterator();
       while (enrichmentItemListOfNodeIterator.hasNext()) {
         EnrichmentItem enrichmentItem = enrichmentItemListOfNodeIterator.next();
-        List<XFEMElement> interactedElements = listOfenrichmentItemInteractedElements.get(i);
+        List<XfemElement> interactedElements = listOfenrichmentItemInteractedElements.get(i);
         enrichmentItem.setInteractedElements(interactedElements);
         i++;
       }

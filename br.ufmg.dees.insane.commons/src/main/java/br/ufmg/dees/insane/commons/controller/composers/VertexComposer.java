@@ -50,210 +50,218 @@ import java.util.Locale;
 
 /**
  * This class composes a vertex.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 17 out 2008
  */
 public class VertexComposer implements Composable {
 
-	public static final String VERTEX_COMPOSER = "VERTEX_COMPOSER";
-	private HalfEdgeDataStructure dataStructure;
-	private DrawingArea da;
-	private IView view;
-	private Controller controller;
-	private VertexVisualizable vertexVisualizable;
-	private ArrayList<PointDraw> vertexList;
-	private LinkedList<Vertex> vList;
-	private GLUT glut = new GLUT();
+  public static final String VERTEX_COMPOSER = "VERTEX_COMPOSER";
+  private HalfEdgeDataStructure dataStructure;
+  private DrawingArea da;
+  private IView view;
+  private Controller controller;
+  private VertexVisualizable vertexVisualizable;
+  private ArrayList<PointDraw> vertexList;
+  private LinkedList<Vertex> vList;
+  private GLUT glut = new GLUT();
 
-	/**
-	 * This is the default constructor.
-	 * @param view the view
-	 * @param dataStructure the Data Structure
-	 */
-	public VertexComposer(IView view, HalfEdgeDataStructure dataStructure) {
-		this.view = view;
-		this.vertexVisualizable = ((ViewState) view.getViewState()).getVertexVisualizable();
-		this.da = (DrawingArea) ((IView) this.view).getDrawingArea();
-		this.controller = (Controller) ((IView) this.view).getController();
-		this.dataStructure = dataStructure;
-	}
+  /**
+   * This is the default constructor.
+   * 
+   * @param view the view
+   * @param dataStructure the Data Structure
+   */
+  public VertexComposer(IView view, HalfEdgeDataStructure dataStructure) {
+    this.view = view;
+    this.vertexVisualizable = ((ViewState) view.getViewState()).getVertexVisualizable();
+    this.da = (DrawingArea) ((IView) this.view).getDrawingArea();
+    this.controller = (Controller) ((IView) this.view).getController();
+    this.dataStructure = dataStructure;
+  }
 
-	/** {@inheritDoc} */
-	public void compose() {
-		vertexList = new ArrayList<PointDraw>();
-		vList = this.dataStructure.getVerticesList();
-		for (int i = 0; i < vList.size(); i++) {
-			if (!vertexVisualizable.getInvisibleList().contains(vList.get(i))) {
-				if (vList.get(i).isCtrlVertex()) {
-					if (vertexVisualizable.isCtrlPtsOn()) {
-						IPoint3d coords = vList.get(i).getCoords();
-						PointDraw pD = new PointDraw(coords, this.view, vList.get(i));
-						vertexList.add(pD);
-					}
-				} else {
-					IPoint3d coords = vList.get(i).getCoords();
-					PointDraw pD = new PointDraw(coords, this.view, vList.get(i));
-					vertexList.add(pD);
-				}
-			}
-		}
-	}
+  @Override
+  public void compose() {
+    vertexList = new ArrayList<PointDraw>();
+    vList = this.dataStructure.getVerticesList();
+    for (int i = 0; i < vList.size(); i++) {
+      if (!vertexVisualizable.getInvisibleList().contains(vList.get(i))) {
+        if (vList.get(i).isCtrlVertex()) {
+          if (vertexVisualizable.isCtrlPtsOn()) {
+            IPoint3d coords = vList.get(i).getCoords();
+            PointDraw pD = new PointDraw(coords, this.view, vList.get(i));
+            vertexList.add(pD);
+          }
+        } else {
+          IPoint3d coords = vList.get(i).getCoords();
+          PointDraw pD = new PointDraw(coords, this.view, vList.get(i));
+          vertexList.add(pD);
+        }
+      }
+    }
+  }
 
-	/** {@inheritDoc} */
-	public void display(GLAutoDrawable drawable) {
-		if (!(this.view.getViewState().isInAction())) {			
-			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-			Point auxView = da.getViewUnity(aux);
-			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-			IPoint3d aux2 = new IPoint3d(da.getWorldUnity(auxView2));
-			double delta = aux2.distance(aux);
+  @Override
+  public void display(GLAutoDrawable drawable) {
+    if (!(this.view.getViewState().isInAction())) {
+      IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+      Point auxView = da.getViewUnity(aux);
+      Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
+      IPoint3d aux2 = new IPoint3d(da.getWorldUnity(auxView2));
+      double delta = aux2.distance(aux);
 
-			GL2 gl = drawable.getGL().getGL2();
+      GL2 gl = drawable.getGL().getGL2();
 
-			for (int i = 0; i < vertexList.size(); i++) {
-				PointDraw pD = vertexList.get(i);
-				Vertex v = (Vertex) pD.getRepresents();
+      for (int i = 0; i < vertexList.size(); i++) {
+        PointDraw pD = vertexList.get(i);
+        Vertex v = (Vertex) pD.getRepresents();
 
-				if (controller.getSelectedVerticesList().contains(v)) {
-					pD.setSelected(true);
-					pD.setColor(view.getViewState().getSelectionVisualizable().getVertexSelectedColor());
-				} else if (vertexVisualizable.isCtrlPtsOn()) {
-					if (v.isCtrlVertex() && dataStructure.getEdges(v).isEmpty()) {
-						pD.setSize(1);
-						pD.setColor(vertexVisualizable.getCtrlPtsColor());
-					} else {
-						pD.setColor(vertexVisualizable.getColor());
-					}
-				} else if (!vertexVisualizable.isCtrlPtsOn()) {
-					if (v.isCtrlVertex() && dataStructure.getEdges(v).isEmpty()) {
-						vertexList.remove(pD);
-					} else {
-						pD.setColor(vertexVisualizable.getColor());
-					}
-				}
+        if (controller.getSelectedVerticesList().contains(v)) {
+          pD.setSelected(true);
+          pD.setColor(view.getViewState().getSelectionVisualizable().getVertexSelectedColor());
+        } else if (vertexVisualizable.isCtrlPtsOn()) {
+          if (v.isCtrlVertex() && dataStructure.getEdges(v).isEmpty()) {
+            pD.setSize(1);
+            pD.setColor(vertexVisualizable.getCtrlPtsColor());
+          } else {
+            pD.setColor(vertexVisualizable.getColor());
+          }
+        } else if (!vertexVisualizable.isCtrlPtsOn()) {
+          if (v.isCtrlVertex() && dataStructure.getEdges(v).isEmpty()) {
+            vertexList.remove(pD);
+          } else {
+            pD.setColor(vertexVisualizable.getColor());
+          }
+        }
 
-				pD.draw(gl);
+        pD.draw(gl);
 
-				if (this.getVisualizable().isLabelOn()) {
-					gl.glRasterPos3f((float) (vertexList.get(i).getPoint().getX() - delta), (float) (vertexList.get(i).getPoint().getY() - delta), (float) (vertexList.get(i).getPoint().getZ()));
-					glut.glutBitmapString(vertexVisualizable.getFontOpenGL(), ((Vertex) vertexList.get(i).getRepresents()).getId());
-				}
+        if (this.getVisualizable().isLabelOn()) {
+          gl.glRasterPos3f((float) (vertexList.get(i).getPoint().getX() - delta),
+              (float) (vertexList.get(i).getPoint().getY() - delta), (float) (vertexList.get(i).getPoint().getZ()));
+          glut.glutBitmapString(vertexVisualizable.getFontOpenGl(),
+              ((Vertex) vertexList.get(i).getRepresents()).getId());
+        }
 
-				if (((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
-					float x = (float) (v.getCoords().getX());
-					float y = (float) (v.getCoords().getY());
-					float z = (float) (v.getCoords().getZ());
+        if (((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
+          float x = (float) (v.getCoords().getX());
+          float y = (float) (v.getCoords().getY());
+          float z = (float) (v.getCoords().getZ());
 
-					NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-					numberFormat.setMaximumFractionDigits(3);
+          NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+          numberFormat.setMaximumFractionDigits(3);
 
-					gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
-					glut.glutBitmapString(vertexVisualizable.getFontOpenGL(), "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
-				}
-			}			
-		}
-	}
-	
-	/** {@inheritDoc} */
-	public boolean contains(IPoint3d arg0) {
-		// TODO Auto-generated method stub
-		return false;
-	}
+          gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
+          glut.glutBitmapString(vertexVisualizable.getFontOpenGl(),
+              "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
+        }
+      }
+    }
+  }
 
-	/** {@inheritDoc} */
-	public void select(Point p) {
-		if (vertexVisualizable.isSelectable()) {
-			for (int i = 0; i < vertexList.size(); i++) {
-				PointDraw draw = vertexList.get(i);
-				if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
-					controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
-				} // end of "if"
-			} // end of "for"
-		} // end of "if"
-	}
+  @Override
+  public boolean contains(IPoint3d arg0) {
+    // TODO Auto-generated method stub
+    return false;
+  }
 
-	/** {@inheritDoc} */
-	public void select(IPoint3d p) {
-		if (vertexVisualizable.isSelectable()) {
-			for (int i = 0; i < vertexList.size(); i++) {
-				PointDraw draw = vertexList.get(i);
-				if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
-					controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
-				} else if (draw.contains(p) & controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
-					controller.getSelectedVerticesList().remove((Vertex) draw.getRepresents());
-				}
-			} // end of "for"
-		} // end of "if"
-	}
+  @Override
+  public void select(Point p) {
+    if (vertexVisualizable.isSelectable()) {
+      for (int i = 0; i < vertexList.size(); i++) {
+        PointDraw draw = vertexList.get(i);
+        if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+          controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
+        } // end of "if"
+      } // end of "for"
+    } // end of "if"
+  }
 
-	/** {@inheritDoc} */
-	public void selectAll() {
-		if (vertexVisualizable.isSelectable()) {
-			for (int i = 0; i < vertexList.size(); i++) {
-				PointDraw draw = vertexList.get(i);
-				if (!controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
-					controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
-				}
-			}
-		}
-	}
+  @Override
+  public void select(IPoint3d p) {
+    if (vertexVisualizable.isSelectable()) {
+      for (int i = 0; i < vertexList.size(); i++) {
+        PointDraw draw = vertexList.get(i);
+        if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+          controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
+        } else if (draw.contains(p) & controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+          controller.getSelectedVerticesList().remove((Vertex) draw.getRepresents());
+        }
+      } // end of "for"
+    } // end of "if"
+  }
 
-	/** {@inheritDoc} */
-	public String getLabel() {
-		return VERTEX_COMPOSER;
-	}
-	
-	/** {@inheritDoc} */
-	public boolean isOn() {
-		return this.view.getViewState().getVertexVisualizable().isOn();
-	}
+  @Override
+  public void selectAll() {
+    if (vertexVisualizable.isSelectable()) {
+      for (int i = 0; i < vertexList.size(); i++) {
+        PointDraw draw = vertexList.get(i);
+        if (!controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+          controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
+        }
+      }
+    }
+  }
 
-	/** {@inheritDoc} */
-	public void setIsOn(boolean isOn) {
-		this.view.getViewState().getVertexVisualizable().setIsOn(isOn);
+  @Override
+  public String getLabel() {
+    return VERTEX_COMPOSER;
+  }
 
-	}
+  @Override
+  public boolean isOn() {
+    return this.view.getViewState().getVertexVisualizable().isOn();
+  }
 
-	/** {@inheritDoc} */
-	public Visualizable getVisualizable() {
-		return vertexVisualizable;
-	}
+  @Override
+  public void setIsOn(boolean isOn) {
+    this.view.getViewState().getVertexVisualizable().setIsOn(isOn);
 
-	/** {@inheritDoc} */
-	public void setVisualizable(Visualizable arg0) {
+  }
 
-	}
+  @Override
+  public Visualizable getVisualizable() {
+    return vertexVisualizable;
+  }
 
-	/**
-	 * @return the Data Structure
-	 */
-	public HalfEdgeDataStructure getDataStructure() {
-		return dataStructure;
-	}
+  @Override
+  public void setVisualizable(Visualizable arg0) {
 
-	/**
-	 * @param dataStructure the Data Structure to set
-	 */
-	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-		this.dataStructure = dataStructure;
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void deSelectAll() {
-		controller.setSelectedVerticesList(new ArrayList<Vertex>());
-	}
+  /**
+   * Returns the Data Structure.
+   * @return the Data Structure
+   */
+  public HalfEdgeDataStructure getDataStructure() {
+    return dataStructure;
+  }
 
-	/**
-	 * Return the vertexList.
-	 * @return the vertexList
-	 */
-	public ArrayList<PointDraw> getVertexList() {
-		return vertexList;
-	}
+  /**
+   * Sets the Data Structure.
+   * @param dataStructure the Data Structure to set
+   */
+  public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+    this.dataStructure = dataStructure;
+  }
 
-	/** {@inheritDoc} */
-	public void removeAll() {
-		// TODO Auto-generated method stub
-	}
+  @Override
+  public void deSelectAll() {
+    controller.setSelectedVerticesList(new ArrayList<Vertex>());
+  }
+
+  /**
+   * Return the vertexList.
+   * 
+   * @return the vertexList
+   */
+  public ArrayList<PointDraw> getVertexList() {
+    return vertexList;
+  }
+
+  @Override
+  public void removeAll() {
+    // TODO Auto-generated method stub
+  }
 
 }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -37,124 +38,136 @@ import javax.swing.JInternalFrame;
 
 /**
  * Command to back to the previous step.
+ * 
  * @author Samuel Silva Penna, Roque Pitangueira
  * @since December 2006
  */
 public class StepBackwardCommand implements Command {
 
-	private GeneralInternalInterfacePostp parent;
-	private PostpModel postpModel = new PostpModel();
-	private StepPostp stepPostp = new StepPostp();
-	private ArrayList<String> steps;
+  private GeneralInternalInterfacePostp parent;
+  private PostpModel postpModel = new PostpModel();
+  private StepPostp stepPostp = new StepPostp();
+  private ArrayList<String> steps;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param parent The parent interface.
-	 */
-	public StepBackwardCommand(JInternalFrame parent) {
-		this.parent = (GeneralInternalInterfacePostp) parent;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param parent The parent interface.
+   */
+  public StepBackwardCommand(JInternalFrame parent) {
+    this.parent = (GeneralInternalInterfacePostp) parent;
+  }
 
-	/**
-	 * The Constructor method for this class.
-	 */
-	public StepBackwardCommand() {
+  /**
+   * The Constructor method for this class.
+   */
+  public StepBackwardCommand() {
 
-	}
+  }
 
-	/** {@inheritDoc} */
+  @Override
 
-	public void execute() {
-		int index = (int) Integer.parseInt(GeneralInternalInterfacePostp.getCurrentStepField().getText());
-		int cont = (int) Integer.parseInt(GeneralInternalInterfacePostp.getCurrentStepField().getText());
-		if (index == 0) {
-			cont = this.parent.getPostpModel().getModelList().size() - 1;
-			GeneralInternalInterfacePostp.getCurrentStepField().setText((this.parent.getPostpModel().getModelList().get(cont)).getLabel());
-			this.parent.setStep((this.parent.getPostpModel().getModelList().get(cont)).getModel());
-		} else {
-			cont -= 1;
-			GeneralInternalInterfacePostp.getCurrentStepField().setText((this.parent.getPostpModel().getModelList().get(cont)).getLabel());
-			this.parent.setStep((this.parent.getPostpModel().getModelList().get(cont)).getModel());
-		}
-		GeneralInternalInterfacePostp.getCurrentStepField().setText("" + cont);
-		((IView) this.parent.getView()).getController().compose();
-		((IView) this.parent.getView()).getDrawingArea().display();
-	}
+  public void execute() {
+    int index = (int) Integer.parseInt(GeneralInternalInterfacePostp.getCurrentStepField().getText());
+    int cont = (int) Integer.parseInt(GeneralInternalInterfacePostp.getCurrentStepField().getText());
+    if (index == 0) {
+      cont = this.parent.getPostpModel().getModelList().size() - 1;
+      GeneralInternalInterfacePostp.getCurrentStepField()
+          .setText((this.parent.getPostpModel().getModelList().get(cont)).getLabel());
+      this.parent.setStep((this.parent.getPostpModel().getModelList().get(cont)).getModel());
+    } else {
+      cont -= 1;
+      GeneralInternalInterfacePostp.getCurrentStepField()
+          .setText((this.parent.getPostpModel().getModelList().get(cont)).getLabel());
+      this.parent.setStep((this.parent.getPostpModel().getModelList().get(cont)).getModel());
+    }
+    GeneralInternalInterfacePostp.getCurrentStepField().setText("" + cont);
+    ((IView) this.parent.getView()).getController().compose();
+    ((IView) this.parent.getView()).getDrawingArea().display();
+  }
 
-	/** {@inheritDoc} */
+  @Override
 
-	public void undo() {
+  public void undo() {
 
-	}
+  }
 
-	/** {@inheritDoc} */
+  @Override
 
-	public void redo() {
+  public void redo() {
 
-	}
+  }
 
-	/**
-	 * The method return the getParent.
-	 * @return the parent
-	 */
-	public GeneralInternalInterfacePostp getParent() {
-		return parent;
-	}
+  /**
+   * The method return the getParent.
+   * 
+   * @return the parent
+   */
+  public GeneralInternalInterfacePostp getParent() {
+    return parent;
+  }
 
-	/**
-	 * The method sets the InternalInterfacePostp.
-	 * @param parent the parent to set
-	 */
-	public void setParent(GeneralInternalInterfacePostp parent) {
-		this.parent = parent;
-	}
+  /**
+   * The method sets the InternalInterfacePostp.
+   * 
+   * @param parent the parent to set
+   */
+  public void setParent(GeneralInternalInterfacePostp parent) {
+    this.parent = parent;
+  }
 
-	/**
-	 * The method return the getPostpModel.
-	 * @return the postpModel
-	 */
-	public PostpModel getPostpModel() {
-		return postpModel;
-	}
+  /**
+   * The method return the getPostpModel.
+   * 
+   * @return the postpModel
+   */
+  public PostpModel getPostpModel() {
+    return postpModel;
+  }
 
-	/**
-	 * The method sets the PostpModel.
-	 * @param postpModel the postpModel to set
-	 */
-	public void setPostpModel(PostpModel postpModel) {
-		this.postpModel = postpModel;
-	}
+  /**
+   * The method sets the PostpModel.
+   * 
+   * @param postpModel the postpModel to set
+   */
+  public void setPostpModel(PostpModel postpModel) {
+    this.postpModel = postpModel;
+  }
 
-	/**
-	 * The method return the getStepPostp.
-	 * @return the stepPostp
-	 */
-	public StepPostp getStepPostp() {
-		return stepPostp;
-	}
+  /**
+   * The method return the getStepPostp.
+   * 
+   * @return the stepPostp
+   */
+  public StepPostp getStepPostp() {
+    return stepPostp;
+  }
 
-	/**
-	 * The method sets the StepPostp.
-	 * @param stepPostp the stepPostp to set
-	 */
-	public void setStepPostp(StepPostp stepPostp) {
-		this.stepPostp = stepPostp;
-	}
+  /**
+   * The method sets the StepPostp.
+   * 
+   * @param stepPostp the stepPostp to set
+   */
+  public void setStepPostp(StepPostp stepPostp) {
+    this.stepPostp = stepPostp;
+  }
 
-	/**
-	 * The method return the getSteps.
-	 * @return the steps
-	 */
-	public ArrayList<String> getSteps() {
-		return steps;
-	}
+  /**
+   * The method return the getSteps.
+   * 
+   * @return the steps
+   */
+  public ArrayList<String> getSteps() {
+    return steps;
+  }
 
-	/**
-	 * The method sets the ArrayList.
-	 * @param steps the steps to set
-	 */
-	public void setSteps(ArrayList<String> steps) {
-		this.steps = steps;
-	}
+  /**
+   * The method sets the ArrayList.
+   * 
+   * @param steps the steps to set
+   */
+  public void setSteps(ArrayList<String> steps) {
+    this.steps = steps;
+  }
 
 }

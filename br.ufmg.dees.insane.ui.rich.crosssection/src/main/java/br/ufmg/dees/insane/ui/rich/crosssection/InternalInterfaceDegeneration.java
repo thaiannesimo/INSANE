@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.ui.rich.crosssection.view.command.DrawTBeamCommand2;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.command.DrawUniversalBeamCommand2;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.command.MeshGeneratingCommand;
 import br.ufmg.dees.insane.ui.rich.geo.PlaneInternalInterfaceGeo;
-import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLView;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglView;
 
 import java.awt.Dimension;
 import java.awt.event.InputEvent;
@@ -80,8 +80,8 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
   // Menu Draw Beam
   private static JMenu menuDrawB = new JMenu();
 
-  private static CmdMenu drawUniversalBeamM = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
+  private static CmdMenu drawUniversalBeamM = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
   private static CmdMenu drawTBeamM = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionT.gif")));
   private static CmdMenu drawLBeamM = new CmdMenu(
@@ -92,8 +92,8 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
   // Draw Tool Bar Beam
   private static JToolBar drawBToolBar = new JToolBar();
 
-  private static CmdButton drawUniversalBeamCommand = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
+  private static CmdButton drawUniversalBeamCommand = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSection16.gif")));
   private static CmdButton drawTBeamCommand = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CrossSectionT.gif")));
   private static CmdButton drawLBeamCommand = new CmdButton(
@@ -154,13 +154,13 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
     frame.getItemOpenGeometry().setCommand(cmdOpen);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JMenu> getMenuList() {
     ArrayList<JMenu> menus = new ArrayList<JMenu>();
     menus = super.getMenuList();
     menus.add(getMenuDrawB());
 
-    ((DrawingArea) ((GeoJOGLView) this.getView()).getDrawingArea()).removeAllCommands();
+    ((DrawingArea) ((GeoJoglView) this.getView()).getDrawingArea()).removeAllCommands();
     this.setMenuFile();
     this.setStateButtons();
 
@@ -203,7 +203,7 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
     return menuDrawB;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JToolBar> getNorthToolBarList() {
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
     tbs.add(getToolBarFile());
@@ -265,11 +265,6 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
     return drawBToolBar;
   }
 
-  /**
-   * Makes the ToolBar Xml with its components.
-   * {@inheritDoc}
-   * @return fileToolBar
-   */
   @Override
   public JToolBar getToolBarFile() {
     fileToolBar.removeAll();
@@ -296,7 +291,7 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
     return fileToolBar;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setAllLabels(Locale currentLoc) {
     super.setAllLabels(currentLoc);
 
@@ -337,16 +332,14 @@ public class InternalInterfaceDegeneration extends PlaneInternalInterfaceGeo {
     frame.getStatusBar().enableStateButtons();
     frame.getStatusBar().setStateButtons();
 
-    frame.getStatusBar().getGridButton().setEnabled(true); // REVISAO: false -->
-                                                           // true
+    frame.getStatusBar().getGridButton().setEnabled(true);
     frame.getStatusBar().getGridButton().setSelected(false);
 
-    frame.getStatusBar().getSnapButton().setEnabled(true); // REVISAO: false -->
-                                                           // true
+    frame.getStatusBar().getSnapButton().setEnabled(true);
     frame.getStatusBar().getSnapButton().setSelected(false);
 
-    frame.getStatusBar().getKeyBoardButton().setEnabled(true);
-    frame.getStatusBar().getKeyBoardButton().setSelected(false);
+    frame.getStatusBar().getKeyboardButton().setEnabled(true);
+    frame.getStatusBar().getKeyboardButton().setSelected(false);
 
     frame.getStatusBar().getMeshBtn().setEnabled(false);
     frame.getStatusBar().getMeshBtn().setSelected(false);

@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesJOGLFile;
+import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesJoglFile;
 import br.ufmg.dees.insane.ui.rich.crosssection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crosssection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crosssection.controller.CrossSectionController;
@@ -44,10 +44,10 @@ import br.ufmg.dees.insane.ui.rich.crosssection.model.DiscreteCrossSectionFile;
 import br.ufmg.dees.insane.ui.rich.crosssection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.CrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.DiscreteCrossSectionView;
-import br.ufmg.dees.insane.ui.rich.geo.GeneralInternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLFile;
+import br.ufmg.dees.insane.ui.rich.geo.GeneralInternalInterfaceGeoJogl;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglFile;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceUnidimensionalMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLFile;
+import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJoglFile;
 
 import java.awt.Toolkit;
 import java.io.File;
@@ -58,12 +58,11 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to
+ * This class is an implementation of the interface Command. It's unable to
  * undo or redo. Its "execute" opens a stored model calling a file chooser to
  * get the file.
  * 
- * @author Samuel Penna, Flavio Fonseca, Roque Pitangueira, Debora Cordeiro,
- *         Carlos Belem
+ * @author Samuel Penna, Flavio Fonseca, Roque Pitangueira, Debora Cordeiro, Carlos Belem
  * @since 20/07/2009
  * @see gui.command.Command
  */
@@ -72,14 +71,10 @@ public class OpenCommand implements Command {
   private InsaneInterface parent;
   private JFileChooser fileChooser = new JFileChooser();
   private final ExtensionFileFilter filter = new ExtensionFileFilter("imesh", "INSANE-MESH Files");
-  private final ExtensionFileFilter filter2 = new ExtensionFileFilter("igeo",
-      "INSANE-GEOMETRY Files");
-  private final ExtensionFileFilter filter3 = new ExtensionFileFilter("idcs",
-      "INSANE-DISCRETECROSSECTION Files");
-  private final ExtensionFileFilter filter4 = new ExtensionFileFilter("icss",
-      "INSANE-CROSSECTION Files");
-  private final ExtensionFileFilter filter5 = new ExtensionFileFilter("iatt",
-      "INSANE-ATTRIBUTES Files");
+  private final ExtensionFileFilter filter2 = new ExtensionFileFilter("igeo", "INSANE-GEOMETRY Files");
+  private final ExtensionFileFilter filter3 = new ExtensionFileFilter("idcs", "INSANE-DISCRETECROSSECTION Files");
+  private final ExtensionFileFilter filter4 = new ExtensionFileFilter("icss", "INSANE-CROSSECTION Files");
+  private final ExtensionFileFilter filter5 = new ExtensionFileFilter("iatt", "INSANE-ATTRIBUTES Files");
   private boolean validFile;
 
   /**
@@ -112,8 +107,8 @@ public class OpenCommand implements Command {
           validFile = true;
         } else {
           JOptionPane.showMessageDialog(parent,
-              "File \"" + fileChooser.getSelectedFile().getPath() + "\" doesn't exist.",
-              "Error Message", JOptionPane.ERROR_MESSAGE);
+              "File \"" + fileChooser.getSelectedFile().getPath() + "\" doesn't exist.", "Error Message",
+              JOptionPane.ERROR_MESSAGE);
         }
       } else {
         return;
@@ -123,14 +118,12 @@ public class OpenCommand implements Command {
     String path = fileChooser.getSelectedFile().getParent();
     Object objAux = new Object();
     try {
-      ObjectInputStream stream = new ObjectInputStream(
-          new FileInputStream(fileChooser.getSelectedFile()));
+      ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
       objAux = stream.readObject();
       stream.close();
     } catch (Exception exc) {
       Toolkit.getDefaultToolkit().beep();
-      JOptionPane.showMessageDialog(parent, "Couldn't open file!", "Error Message",
-          JOptionPane.ERROR_MESSAGE);
+      JOptionPane.showMessageDialog(parent, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
     }
 
     if (objAux instanceof CrossSectionFile) {
@@ -145,12 +138,11 @@ public class OpenCommand implements Command {
         intFrame.setPath(path);
         intFrame.setModelName(modelName);
         intFrame.validate();
-        ((CrossSectionView) intFrame.getView())
-            .setViewState(((CrossSectionFile) objAux).getViewState());
-        ((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) intFrame).getView())
-            .getController()).setCrossSection(model);
-        ((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) intFrame).getView())
-            .getController()).init();
+        ((CrossSectionView) intFrame.getView()).setViewState(((CrossSectionFile) objAux).getViewState());
+        ((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) intFrame).getView()).getController())
+            .setCrossSection(model);
+        ((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) intFrame).getView()).getController())
+            .init();
         intFrame.setTitle(model.getLabel());
         parent.addInternalFrame(intFrame);
         intFrame.toFront();
@@ -160,8 +152,7 @@ public class OpenCommand implements Command {
         parent.getItemSaveAs().setVisible(true);
 
         String message = "A model with same name was found and overrided!";
-        JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning",
-            JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
 
       } else {
         model.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".icss", ""));
@@ -170,12 +161,11 @@ public class OpenCommand implements Command {
         intFrame.setPath(path);
         intFrame.setModelName(modelName);
         intFrame.validate();
-        ((CrossSectionView) intFrame.getView())
-            .setViewState(((CrossSectionFile) objAux).getViewState());
-        ((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) intFrame).getView())
-            .getController()).setCrossSection(model);
-        ((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) intFrame).getView())
-            .getController()).init();
+        ((CrossSectionView) intFrame.getView()).setViewState(((CrossSectionFile) objAux).getViewState());
+        ((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) intFrame).getView()).getController())
+            .setCrossSection(model);
+        ((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) intFrame).getView()).getController())
+            .init();
         intFrame.setTitle(model.getLabel());
         parent.addInternalFrame(intFrame);
         intFrame.toFront();
@@ -210,8 +200,7 @@ public class OpenCommand implements Command {
         parent.getItemSaveAs().setVisible(true);
 
         String message = "A model with same name was found and overrided!";
-        JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning",
-            JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
 
       } else {
         model.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".idcs", ""));
@@ -234,8 +223,8 @@ public class OpenCommand implements Command {
         parent.getItemSaveAs().setVisible(true);
       }
 
-    } else if (objAux instanceof GeoJOGLFile) {
-      GeoJOGLFile file = (GeoJOGLFile) objAux;
+    } else if (objAux instanceof GeoJoglFile) {
+      GeoJoglFile file = (GeoJoglFile) objAux;
 
       HalfEdgeDataStructure dataStructure = file.getDataStructure();
 
@@ -244,7 +233,7 @@ public class OpenCommand implements Command {
       if (ModelList.getModelList().containsKey(dataStructure.getId())) {
         ModelList.getModelList().remove(dataStructure.getId());
         ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-        GeneralInternalInterfaceGeoJOGL intFrame = new GeneralInternalInterfaceGeoJOGL();
+        GeneralInternalInterfaceGeoJogl intFrame = new GeneralInternalInterfaceGeoJogl();
         intFrame.setInitialInterface();
         intFrame.setPath(path);
         intFrame.setModelName(modelName);
@@ -258,13 +247,12 @@ public class OpenCommand implements Command {
         intFrame.toFront();
 
         String message = "A model with same name was found and overrided!";
-        JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning",
-            JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
 
       } else {
         dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".igeo", ""));
         ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-        GeneralInternalInterfaceGeoJOGL intFrame = new GeneralInternalInterfaceGeoJOGL();
+        GeneralInternalInterfaceGeoJogl intFrame = new GeneralInternalInterfaceGeoJogl();
         intFrame.setInitialInterface();
         intFrame.setPath(path);
         intFrame.setModelName(modelName);
@@ -278,8 +266,8 @@ public class OpenCommand implements Command {
         parent.addInternalFrame(intFrame);
         intFrame.toFront();
       }
-    } else if (objAux instanceof MeshJOGLFile) {
-      MeshJOGLFile file = (MeshJOGLFile) objAux;
+    } else if (objAux instanceof MeshJoglFile) {
+      MeshJoglFile file = (MeshJoglFile) objAux;
 
       HalfEdgeDataStructure dataStructure = file.getDataStructure();
 
@@ -302,8 +290,7 @@ public class OpenCommand implements Command {
         intFrame.toFront();
 
         String message = "A model with same name was found and overrided!";
-        JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning",
-            JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
 
       } else {
         dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".imesh", ""));
@@ -322,8 +309,8 @@ public class OpenCommand implements Command {
         parent.addInternalFrame(intFrame);
         intFrame.toFront();
       }
-    } else if (objAux instanceof AttributesJOGLFile) {
-      AttributesJOGLFile file = (AttributesJOGLFile) objAux;
+    } else if (objAux instanceof AttributesJoglFile) {
+      AttributesJoglFile file = (AttributesJoglFile) objAux;
 
       HalfEdgeDataStructure dataStructure = file.getDataStructure();
 
@@ -340,16 +327,14 @@ public class OpenCommand implements Command {
         intFrame.setCombinable(file.getCombinable());
         ((IView) intFrame.getView()).setViewState(file.getViewState());
         ((IView) intFrame.getView()).getController().setModel(dataStructure);
-        (((IView) ((GeneralInternalInterfaceAttributes) intFrame).getView()).getController())
-            .init();
+        (((IView) ((GeneralInternalInterfaceAttributes) intFrame).getView()).getController()).init();
         parent.addInternalFrame(intFrame);
         parent.getItemSave().setVisible(true);
         parent.getItemSaveAs().setVisible(true);
         intFrame.toFront();
 
         String message = "A model with same name was found and overrided!";
-        JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning",
-            JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
 
       } else {
         dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".iatt", ""));
@@ -362,8 +347,7 @@ public class OpenCommand implements Command {
         intFrame.setCombinable(file.getCombinable());
         ((IView) intFrame.getView()).setViewState(file.getViewState());
         ((IView) intFrame.getView()).getController().setModel(dataStructure);
-        (((IView) ((GeneralInternalInterfaceAttributes) intFrame).getView()).getController())
-            .init();
+        (((IView) ((GeneralInternalInterfaceAttributes) intFrame).getView()).getController()).init();
 
         intFrame.setTitle(dataStructure.getId());
         parent.addInternalFrame(intFrame);

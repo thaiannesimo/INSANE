@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -33,45 +34,48 @@ import javax.swing.JOptionPane;
 
 /**
  * A command to rotate objects.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 06 mar 2009
  */
 public class ShowDistanceBetweenVerticesNoneSelectedCommand implements Command {
 
-	private InternalInterface			intFrame;
-	private ResourceBundle				bundle;
+  private InternalInterface intFrame;
+  private ResourceBundle bundle;
 
-	/**
-	 * Default constructor.
-	 * @param parent The InternalInterfaceGeo
-	 */
-	public ShowDistanceBetweenVerticesNoneSelectedCommand(InternalInterface parent) {
-		this.intFrame = parent;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-	}
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterfaceGeo
+   */
+  public ShowDistanceBetweenVerticesNoneSelectedCommand(InternalInterface parent) {
+    this.intFrame = parent;
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+        intFrame.getOwner().getLocale());
+  }
 
-	/**
-	 * The execute method.
-	 */
-	public void execute() {
-		JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdSDMsg1"), "Info", 1);
-	}
-	
-	/**
-	 * The execute2 method.
-	 */
-	public void execute2() {
-		JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdSDMsg4"), "Info", 1);
-	}
-	
-	/** The undo method. */
-	public void undo() {
-		
-	}
+  /**
+   * The execute method.
+   */
+  public void execute() {
+    JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdSDMsg1"), "Info", 1);
+  }
 
-	/** The redo method. */
-	public void redo() {
-		
-	}
-	
+  /**
+   * The execute2 method.
+   */
+  public void execute2() {
+    JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdSDMsg4"), "Info", 1);
+  }
+
+  /** The undo method. */
+  public void undo() {
+
+  }
+
+  /** The redo method. */
+  public void redo() {
+
+  }
+
 }

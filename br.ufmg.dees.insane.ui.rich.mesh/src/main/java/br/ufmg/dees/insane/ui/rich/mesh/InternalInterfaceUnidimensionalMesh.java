@@ -50,11 +50,11 @@ import br.ufmg.dees.insane.commons.command.SelectClearCommand;
 import br.ufmg.dees.insane.commons.command.SelectLineCommand;
 import br.ufmg.dees.insane.commons.command.SelectMouseCommand;
 import br.ufmg.dees.insane.commons.command.SelectWindowCommand;
-import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommand;
-import br.ufmg.dees.insane.commons.command.SetPerspectiveSWCommand;
-import br.ufmg.dees.insane.commons.command.SetPlanXYCommand;
-import br.ufmg.dees.insane.commons.command.SetPlanXZCommand;
-import br.ufmg.dees.insane.commons.command.SetPlanYZCommand;
+import br.ufmg.dees.insane.commons.command.SetPerspectiveSeCommand;
+import br.ufmg.dees.insane.commons.command.SetPerspectiveSwCommand;
+import br.ufmg.dees.insane.commons.command.SetPlanXyCommand;
+import br.ufmg.dees.insane.commons.command.SetPlanXzCommand;
+import br.ufmg.dees.insane.commons.command.SetPlanYzCommand;
 import br.ufmg.dees.insane.commons.command.SetRotationMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetRotationXCommand;
 import br.ufmg.dees.insane.commons.command.SetRotationYCommand;
@@ -80,9 +80,9 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshJOGLController;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLView;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLViewState;
+import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshJoglController;
+import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJoglView;
+import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJoglViewState;
 //import br.ufmg.dees.insane.ui.rich.mesh.view.command.ChooseAnalysisModelCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.OpenMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SaveFileAsMeshCommand;
@@ -116,18 +116,15 @@ import javax.swing.event.InternalFrameListener;
  * @version 18/02/2008
  * @version 24 July 2009 (adapted to OpenGL)
  */
-public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
-    implements InternalFrameListener {
+public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh implements InternalFrameListener {
 
   private static final long serialVersionUID = 1L;
 
   private Locale currentLocale;
 
-  private IView view = new MeshJOGLView(this);
+  private IView view = new MeshJoglView(this);
 
   private static DecimalField dcfAngIncr = new DecimalField();
-
-  // private Command cmdInformation = new NotImplementedCommand(this);
 
   // File Commands
   private Command cmdOpenMesh = new OpenMeshCommand(this);
@@ -156,14 +153,14 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
   private Command setRotationMouseCmd = new SetRotationMouseCommand(this);
   private Command setSpinMouseCmd; // = new SetSpinMouseCommand(this);
 
-  private Command cmdSetPlanXY = new SetPlanXYCommand(this);
-  private Command cmdSetPlanXZ = new SetPlanXZCommand(this);
-  private Command cmdSetPlanYZ = new SetPlanYZCommand(this);
+  private Command cmdSetPlanXy = new SetPlanXyCommand(this);
+  private Command cmdSetPlanXz = new SetPlanXzCommand(this);
+  private Command cmdSetPlanYz = new SetPlanYzCommand(this);
   private Command cmdRotationX = new SetRotationXCommand(this);
   private Command cmdRotationY = new SetRotationYCommand(this);
   private Command cmdRotationZ = new SetRotationZCommand(this);
-  private Command cmdPerspectiveSE = new SetPerspectiveSECommand(this);
-  private Command cmdPerspectiveSW = new SetPerspectiveSWCommand(this);
+  private Command cmdPerspectiveSe = new SetPerspectiveSeCommand(this);
+  private Command cmdPerspectiveSw = new SetPerspectiveSwCommand(this);
   private Command cmdHideSelected = new HideSelectionCommand(this);
   private Command cmdShowSelected = new ShowSelectionCommand(this);
   private Command cmdShowAll = new ShowAllCommand(this);
@@ -205,10 +202,6 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
   private Command cmdShowNodesCoords = new ShowVerticesCoordsCommand(this);
   private Command cmdShowElementsLabels = new ShowEdgesLabelCommand(this);
 
-  // ****************************************************************************
-  // Menu Itens
-  // ****************************************************************************
-
   // Menu File
   private static JMenu menuFile = new JMenu();
   private static CmdMenu itemOpen = new CmdMenu(
@@ -241,8 +234,8 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
   private static CmdMenu itemToolBars = new CmdMenu();
   private static CmdMenu itemShowAxis = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AxisXYZ.gif")));
-  private static CmdMenu itemGrid = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LimitsSettings.gif")));
+  private static CmdMenu itemGrid = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LimitsSettings.gif")));
   private static CmdMenu itemLimits = new CmdMenu();
   private static CmdMenu itemVEF = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SettingsVEF.gif")));
@@ -269,21 +262,21 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
   private static CmdMenu itemSelect = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
   private static CmdMenu itemSelectByLine = new CmdMenu();
-  private static CmdMenu itemSelectByWindow = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionWindow.gif")));
-  private static CmdMenu itemSelectByName = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectAllText16.gif")));
-  private static CmdMenu itemSelAllVertex = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllV16.gif")));
-  private static CmdMenu itemSelAllEdges = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllE16.gif")));
-  private static CmdMenu itemSelAllFaces = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllF16.gif")));
-  private static CmdMenu itemSelAllBoundaries = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectBoundary.gif")));
+  private static CmdMenu itemSelectByWindow = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionWindow.gif")));
+  private static CmdMenu itemSelectByName = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectAllText16.gif")));
+  private static CmdMenu itemSelAllVertex = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllV16.gif")));
+  private static CmdMenu itemSelAllEdges = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllE16.gif")));
+  private static CmdMenu itemSelAllFaces = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllF16.gif")));
+  private static CmdMenu itemSelAllBoundaries = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectBoundary.gif")));
   private static CmdMenu itemSelectAll = new CmdMenu();
-  private static CmdMenu itemDeSelectAll = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
+  private static CmdMenu itemDeSelectAll = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
 
   // Menu View
   private static JMenu menuView = new JMenu();
@@ -308,8 +301,8 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
   private static CmdMenu itemAll = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
-  private static CmdMenu itemLastZoom = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
+  private static CmdMenu itemLastZoom = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
   private static CmdMenu itemRedraw = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
   private static CmdMenu itemPan = new CmdMenu(
@@ -347,10 +340,6 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
   private static CmdMenu itemSetAttributes = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel.gif")));
 
-  // ****************************************************************************
-  // ToolBars Butons
-  // ****************************************************************************
-
   // ToolBar File
   private static JToolBar fileToolBar = new JToolBar();
   private static CmdButton btnOpen = new CmdButton(
@@ -376,8 +365,8 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
   private static CmdButton btnZoomAll = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
-  private static CmdButton btnZoomPrevious = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
+  private static CmdButton btnZoomPrevious = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
   private static CmdButton btnRedraw = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
 
@@ -425,10 +414,10 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
   private static CmdButton btnSelectFace = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
-  private static CmdButton btnSelectBoundary = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectBoundary.gif")));
-  private static CmdButton btnSelectClear = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
+  private static CmdButton btnSelectBoundary = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectBoundary.gif")));
+  private static CmdButton btnSelectClear = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
 
   // ToolBar Modify
   private static JToolBar modifyToolBar = new JToolBar();
@@ -462,19 +451,19 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
 
   // ToolBar OnOff
   private static JToolBar onOffToolBar = new JToolBar();
-  private static CmdButton showElementLoadsButton = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLoad.gif")));
+  private static CmdButton showElementLoadsButton = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLoad.gif")));
   private static CmdButton showNodalLoadsButton = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodalLoad.gif")));
 
   // ToolBar Show
   private static JToolBar showToolBar = new JToolBar();
-  private static CmdButton showNodesLabelButton = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabel.gif")));
-  private static CmdButton showNodesCoordsButton = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesCoord.gif")));
-  private static CmdButton showElementsLabelsButton = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLabel.gif")));
+  private static CmdButton showNodesLabelButton = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabel.gif")));
+  private static CmdButton showNodesCoordsButton = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesCoord.gif")));
+  private static CmdButton showElementsLabelsButton = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLabel.gif")));
   private static CmdButton showElementsSectionButton = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SectionList.gif")));
   private static CmdButton btnShowSelected = new CmdButton(
@@ -483,8 +472,6 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowAll.gif")));
   private static CmdButton btnHideSelected = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HideSelection.gif")));
-
-  // *****************************************************************************
 
   /**
    * The constructor method. <br>
@@ -500,17 +487,15 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
   }
 
   /**
-   * @return the internal interface label's.
+   * Returns the internal interface label.
+   * @return the internal interface label
    */
   public String getLabel() {
     return "InternalInterfaceMeshJOGL";
   }
 
-  // ****************************************************************************
-
   /**
    * Initializes the internal frame.
-   * 
    * @throws Exception The txt
    */
   private void init() throws Exception {
@@ -520,34 +505,30 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     this.setInitialInterface();
   }
 
-  // ****************************************************************************
-
   /** Sets the initial Interface. */
   public void setInitialInterface() {
     this.addInternalFrameListener(this);
     // Makes the panelDraw
     this.getDrawArea().setLayout(new BorderLayout());
     this.getDrawArea().removeAll();
-    this.getDrawArea().add(((MeshJOGLView) this.view).getDrawingArea(), BorderLayout.CENTER);
+    this.getDrawArea().add(((MeshJoglView) this.view).getDrawingArea(), BorderLayout.CENTER);
     this.getDrawArea().repaint();
     this.getDrawArea().updateUI();
 
     // Updates the DrawingArea
-    DrawingArea da = ((MeshJOGLView) this.view).getDrawingArea();
+    DrawingArea da = ((MeshJoglView) this.view).getDrawingArea();
 
     da.setBackground(((IView) this.view).getViewState().getBgcolor());
     da.setGridColor(((IView) this.view).getViewState().getGridColor());
     da.removeAllCommands();
     da.setWheelCommand(cmdZoomWheel);
-    // da.setMouseWheelDraggedCmd(new SetWheelMoveMouseB2Command(this));
     da.setCursor();
     da.setClickedCommand(null);
 
-    ((MeshJOGLController) ((IView) this.view).getController()).init();
+    ((MeshJoglController) ((IView) this.view).getController()).init();
     // Setting the initial limits to use at the zoom commands...
     ((IView) this.view).getViewState().setLimits(((IView) this.view).getViewState().getWidth(),
-        ((IView) this.view).getViewState().getHeight(),
-        ((IView) this.view).getViewState().getWidth() * 9.0);
+        ((IView) this.view).getViewState().getHeight(), ((IView) this.view).getViewState().getWidth() * 9.0);
 
     double[] initialLimits = new double[6];
 
@@ -564,15 +545,11 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
 
     ((IView) this.view).getDrawingArea().setView((IView) view);
     ((IView) this.view).getDrawingArea().setLimits(((IView) this.view).getViewState().getWidth(),
-        ((IView) this.view).getViewState().getHeight(),
-        ((IView) this.view).getViewState().getWidth() * 2);
+        ((IView) this.view).getViewState().getHeight(), ((IView) this.view).getViewState().getWidth() * 2);
   }
-
-  // ****************************************************************************
 
   /**
    * Sets the coordinates to the status bar.
-   * 
    * @param x The String x
    * @param y The String y
    */
@@ -584,14 +561,11 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     nf.setMinimumIntegerDigits(1);
 
     InsaneInterface owner = ((InsaneInterface) this.getOwner());
-    owner.setCoord("X= " + x, " |  Y= " + y, " |  Z= ");
+    owner.setCoord("X = " + x, " |  Y = " + y, " |  Z = ");
   }
-
-  // ****************************************************************************
 
   /**
    * Sets the Mesh Model to this Internal Interface.
-   * 
    * @param dataStructure the half-edge data structure
    */
   public void setMeshModel(HalfEdgeDataStructure dataStructure) {
@@ -600,76 +574,54 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     ((IView) this.view).getController().compose();
   }
 
-  // ****************************************************************************
-
   /**
-   * sets Defaults.
+   * Sets Defaults.
    */
   public void setDefault() {
-    ((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getFaceVisualizable()
-        .setIsOn(true);
-    ((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getEdgeVisualizable()
-        .setIsOn(true);
-    ((MeshJOGLViewState) ((MeshJOGLView) this.view).getViewState()).getVertexVisualizable()
-        .setIsOn(true);
+    ((MeshJoglViewState) ((MeshJoglView) this.view).getViewState()).getFaceVisualizable().setIsOn(true);
+    ((MeshJoglViewState) ((MeshJoglView) this.view).getViewState()).getEdgeVisualizable().setIsOn(true);
+    ((MeshJoglViewState) ((MeshJoglView) this.view).getViewState()).getVertexVisualizable().setIsOn(true);
   }
 
-  // ****************************************************************************
   /**
    * Gets the Geometric Model.
-   * 
    * @return MeshPrepModel
    */
   public HalfEdgeDataStructure getModel() {
     HalfEdgeDataStructure dataStructure;
-    dataStructure = ((MeshJOGLController) ((MeshJOGLView) this.getView()).getController())
-        .getModel();
+    dataStructure = ((MeshJoglController) ((MeshJoglView) this.getView()).getController()).getModel();
     return dataStructure;
   }
 
-  // ****************************************************************************
-
   /**
    * Returns the current controller.
-   * 
    * @return The current controller.
    */
-  public MeshJOGLController getController() {
-    return (MeshJOGLController) ((MeshJOGLView) this.getView()).getController();
+  public MeshJoglController getController() {
+    return (MeshJoglController) ((MeshJoglView) this.getView()).getController();
   }
 
-  // ****************************************************************************
-
-  /** {@inheritDoc} */
+  @Override
   public void update(Observable arg0, Object arg1) {
     this.getView().getDrawingArea().recompose();
-    // this.getModel().setIsModified(true);
-    this.setTitle(
-        "<+>  " + ((IView) this.view).getController().getModel().getId() + " - " + this.getName());
+    this.setTitle("<+>  " + ((IView) this.view).getController().getModel().getId() + " - " + this.getName());
 
   }
-
-  // ****************************************************************************
 
   /**
    * Return the name of the internal frame.
-   * 
    * @return this.getName()
    */
   public String getIntFrameName() {
     return this.getName();
   }
 
-  // ****************************************************************************
-
-  /** {@inheritDoc} */
+  @Override
   public int getModule() {
     return InsaneConstants.MODULE_MESH;
   }
 
-  // ****************************************************************************
-
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JMenu> getMenuList() {
 
     ArrayList<JMenu> menus = new ArrayList<JMenu>();
@@ -679,7 +631,6 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     menus.add(getMenuSelect());
     menus.add(getMenuSettings());
     menus.add(getMenuMesh());
-    // menus.add(getMenuModel());
     menus.add(getMenuWindow());
     itemDivideFramed.setEnabled(true);
     itemBreak.setEnabled(true);
@@ -691,9 +642,7 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     return menus;
   }
 
-  // ****************************************************************************
-
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JToolBar> getNorthToolBarList() {
 
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
@@ -701,16 +650,13 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     tbs.add(getToolBarFile());
     tbs.add(getToolBarSettings());
     tbs.add(getToolBarMesh());
-    // tbs.add(getToolBarModel());
     btnDivideFramed.setEnabled(true);
     btnBreak.setEnabled(true);
 
     return tbs;
   }
 
-  // ****************************************************************************
-
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JToolBar> getEastToolBarList() {
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
     tbs.add(getToolBarZoom());
@@ -719,9 +665,7 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     return tbs;
   }
 
-  // ****************************************************************************
-
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JToolBar> getWestToolBarList() {
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
     tbs.add(getToolBarSelect());
@@ -733,8 +677,6 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     return tbs;
   }
 
-  // ****************************************************************************
-
   /** Makes the File menu with its components. */
   private void setMenuFile() {
     InsaneInterface frame = (InsaneInterface) this.getOwner();
@@ -745,9 +687,7 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     frame.getItemOpenMesh().setCommand(cmdOpenMesh);
   }
 
-  // ****************************************************************************
-
-  /** {@inheritDoc} */
+  @Override
   public void setStateUndoRedo() {
     InsaneInterface frame = ((InsaneInterface) this.getOwner());
 
@@ -770,25 +710,20 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     }
   }
 
-  // ****************************************************************************
-
   /** Sets the state of the buttons Grid / Snap / Keyboard. */
   private void setStateButtons() {
     InsaneInterface frame = (InsaneInterface) this.getOwner();
     frame.getStatusBar().enableStateButtons();
     frame.getStatusBar().setStateButtons();
-    frame.getStatusBar().getKeyBoardButton().setEnabled(false);
-    frame.getStatusBar().getKeyBoardButton().setSelected(false);
+    frame.getStatusBar().getKeyboardButton().setEnabled(false);
+    frame.getStatusBar().getKeyboardButton().setSelected(false);
 
   }
 
-  // ****************************************************************************
-
-  /** {@inheritDoc} */
+  @Override
   public void setAllLabels(Locale currentLoc) {
     this.currentLocale = currentLoc;
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
-        currentLocale);
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", currentLocale);
 
     // Menu File
     menuFile.setText(bundle.getString("uiMnuFile"));
@@ -959,20 +894,14 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
 
   }
 
-  // ****************************************************************************
-
-  /** {@inheritDoc} */
+  @Override
   public void actionPerformed(ActionEvent evt) {
-    // ((NewModelMeshCommand)this.cmdNewModel).setFrame((InsaneInterface)this.getOwner());
     CommandHolder obj = (CommandHolder) evt.getSource();
     obj.getCommand().execute();
   }
 
-  // ****************************************************************************
-
   /**
    * Makes the Window menu with its components.
-   * 
    * @return menuWindow
    */
   private JMenu getMenuWindow() {
@@ -994,11 +923,8 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     return menuWindow;
   }
 
-  // ***************************************************************************
-
   /**
    * Makes the Settings menu with its components.
-   * 
    * @return menuSettings
    */
   private JMenu getMenuSettings() {
@@ -1037,11 +963,8 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     return menuSettings;
   }
 
-  // ***************************************************************************
-
   /**
    * Makes the View menu with its components.
-   * 
    * @return menuView
    */
   private JMenu getMenuView() {
@@ -1125,27 +1048,27 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
 
     menuView.add(itemXYPlan);
     itemXYPlan.removeListeners();
-    itemXYPlan.setCommand(cmdSetPlanXY);
+    itemXYPlan.setCommand(cmdSetPlanXy);
     itemXYPlan.addActionListener(this);
 
     menuView.add(itemXZPlan);
     itemXZPlan.removeListeners();
-    itemXZPlan.setCommand(cmdSetPlanXZ);
+    itemXZPlan.setCommand(cmdSetPlanXz);
     itemXZPlan.addActionListener(this);
 
     menuView.add(itemYZPlan);
     itemYZPlan.removeListeners();
-    itemYZPlan.setCommand(cmdSetPlanYZ);
+    itemYZPlan.setCommand(cmdSetPlanYz);
     itemYZPlan.addActionListener(this);
 
     menuView.add(itemPerspectSE);
     itemPerspectSE.removeListeners();
-    itemPerspectSE.setCommand(cmdPerspectiveSE);
+    itemPerspectSE.setCommand(cmdPerspectiveSe);
     itemPerspectSE.addActionListener(this);
 
     menuView.add(itemPerspectSW);
     itemPerspectSW.removeListeners();
-    itemPerspectSW.setCommand(cmdPerspectiveSW);
+    itemPerspectSW.setCommand(cmdPerspectiveSw);
     itemPerspectSW.addActionListener(this);
 
     menuView.addSeparator();
@@ -1185,11 +1108,8 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     return menuView;
   }
 
-  // ****************************************************************************
-
   /**
    * Makes the Edit menu with its components.
-   * 
    * @return menuEdit
    */
   private JMenu getMenuEdit() {
@@ -1224,8 +1144,6 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
 
     return menuEdit;
   }
-
-  // ****************************************************************************
 
   /**
    * Makes the Select menu.
@@ -1298,11 +1216,8 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     return menuSelect;
   }
 
-  // ****************************************************************************
-
   /**
    * Makes the Mesh menu with its components.
-   * 
    * @return menuMesh
    */
   private JMenu getMenuMesh() {
@@ -1328,11 +1243,6 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
 
     menuMesh.addSeparator();
 
-    // menuMesh.add(itemSetAttributes);
-    // itemSetAttributes.removeListeners();
-    // itemSetAttributes.setCommand(cmdSetAttributes);
-    // itemSetAttributes.addActionListener(this);
-
     menuMesh.addSeparator();
 
     menuMesh.add(itemListElements);
@@ -1343,13 +1253,8 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     return menuMesh;
   }
 
-  // ****************************************************************************
-  // ToolBars
-  // ****************************************************************************
-
   /**
    * Makes the ToolBar File with its components.
-   * 
    * @return fileToolBar
    */
   private JToolBar getToolBarFile() {
@@ -1409,11 +1314,8 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     return fileToolBar;
   }
 
-  // ****************************************************************************
-
   /**
    * Makes the ToolBar Mesh with its components.
-   * 
    * @return meshToolBar
    */
   private JToolBar getToolBarMesh() {
@@ -1432,20 +1334,11 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     btnDivideFramed.setCommand(cmdDivideOpenFace);
     btnDivideFramed.addActionListener(this);
 
-    // meshToolBar.add(btnSetAttributes);
-    // setDimensionButtons(btnSetAttributes);
-    // btnSetAttributes.removeListeners();
-    // btnSetAttributes.setCommand(cmdSetAttributes);
-    // btnSetAttributes.addActionListener(this);
-
     return meshToolBar;
   }
 
-  // ****************************************************************************
-
   /**
    * Makes the ToolBar Settings with its components.
-   * 
    * @return settingsToolBar
    */
   private JToolBar getToolBarSettings() {
@@ -1474,11 +1367,8 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     return settingsToolBar;
   }
 
-  // ****************************************************************************
-
   /**
    * Makes the ToolBar Zoom with its components.
-   * 
    * @return zoomToolBar
    */
   private JToolBar getToolBarZoom() {
@@ -1530,11 +1420,8 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     return zoomToolBar;
   }
 
-  // ****************************************************************************
-
   /**
    * Makes the ToolBar Mouse with its components.
-   * 
    * @return mouseToolBar
    */
   private JToolBar getToolBarMouse() {
@@ -1571,11 +1458,8 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     return mouseToolBar;
   }
 
-  // ****************************************************************************
-
   /**
    * Makes the ToolBar View with its components.
-   * 
    * @return viewToolBar
    */
   private JToolBar getToolBarView() {
@@ -1586,31 +1470,31 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     viewToolBar.add(btnXY);
     setDimensionButtons(btnXY);
     btnXY.removeListeners();
-    btnXY.setCommand(cmdSetPlanXY);
+    btnXY.setCommand(cmdSetPlanXy);
     btnXY.addActionListener(this);
 
     viewToolBar.add(btnYZ);
     setDimensionButtons(btnYZ);
     btnYZ.removeListeners();
-    btnYZ.setCommand(cmdSetPlanYZ);
+    btnYZ.setCommand(cmdSetPlanYz);
     btnYZ.addActionListener(this);
 
     viewToolBar.add(btnXZ);
     setDimensionButtons(btnXZ);
     btnXZ.removeListeners();
-    btnXZ.setCommand(cmdSetPlanXZ);
+    btnXZ.setCommand(cmdSetPlanXz);
     btnXZ.addActionListener(this);
 
     viewToolBar.add(btnIsoSE);
     setDimensionButtons(btnIsoSE);
     btnIsoSE.removeListeners();
-    btnIsoSE.setCommand(cmdPerspectiveSE);
+    btnIsoSE.setCommand(cmdPerspectiveSe);
     btnIsoSE.addActionListener(this);
 
     viewToolBar.add(btnIsoSW);
     setDimensionButtons(btnIsoSW);
     btnIsoSW.removeListeners();
-    btnIsoSW.setCommand(cmdPerspectiveSW);
+    btnIsoSW.setCommand(cmdPerspectiveSw);
     btnIsoSW.addActionListener(this);
 
     NumberFormat numberFormat = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
@@ -1652,11 +1536,8 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     return viewToolBar;
   }
 
-  // ****************************************************************************
-
   /**
    * Makes the ToolBar Inquiry with its components.
-   * 
    * @return inquiryToolBar
    */
   private JToolBar getToolBarInquiry() {
@@ -1677,11 +1558,8 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     return inquiryToolBar;
   }
 
-  // ****************************************************************************
-
   /**
    * Makes the ToolBar Modify with its components.
-   * 
    * @return modifyToolBar
    */
   private JToolBar getToolBarModify() {
@@ -1697,11 +1575,8 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     return modifyToolBar;
   }
 
-  // ****************************************************************************
-
   /**
    * Makes the ToolBar Select with its components.
-   * 
    * @return selectToolBar
    */
   private JToolBar getToolBarSelect() {
@@ -1741,11 +1616,8 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     return selectToolBar;
   }
 
-  // ****************************************************************************
-
   /**
    * Makes the Show/Hide ToolBar with its components.
-   * 
    * @return loadsToolBar
    */
   private JToolBar getToolBarOnOff() {
@@ -1775,11 +1647,8 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     return onOffToolBar;
   }
 
-  // ****************************************************************************
-
   /**
    * Makes the Show/Hide Element ToolBar with its components.
-   * 
    * @return showElemToolBar
    */
   private JToolBar getToolBarShowHideObjects() {
@@ -1807,22 +1676,16 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     return showToolBar;
   }
 
-  // ****************************************************************************
-
   /**
    * Return the angle increment to rotations.
-   * 
    * @return dcfAngIncr
    */
   public double getAngIncr() {
     return Double.valueOf(dcfAngIncr.getText());
   }
 
-  // ****************************************************************************
-
   /**
    * Sets the dimension for the buttons.
-   * 
    * @param btn The CmdButton
    */
   private void setDimensionButtons(CmdButton btn) {
@@ -1834,6 +1697,7 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
   }
 
   /**
+   * Returns the btnSelect.
    * @return the btnSelect
    */
   public static CmdButton getBtnSelect() {
@@ -1841,6 +1705,7 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
   }
 
   /**
+   * Returns the btnSelectEdge.
    * @return the btnSelectEdge
    */
   public static CmdButton getBtnSelectEdge() {
@@ -1848,6 +1713,7 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
   }
 
   /**
+   * Returns the btnSelectFace.
    * @return the btnSelectFace
    */
   public static CmdButton getBtnSelectFace() {
@@ -1855,6 +1721,7 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
   }
 
   /**
+   * Returns the btnSelectVertex.
    * @return the btnSelectVertex
    */
   public static CmdButton getBtnSelectVertex() {
@@ -1862,6 +1729,7 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
   }
 
   /**
+   * Returns the btnSelectBoundary.
    * @return the btnSelectBoundary
    */
   public static CmdButton getBtnSelectBoundary() {
@@ -1870,7 +1738,6 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
 
   /**
    * The method return the getShowNodesButton.
-   * 
    * @return the showNodesButton
    */
   public static CmdButton getShowNodalLoadsButton() {
@@ -1879,7 +1746,6 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
 
   /**
    * The method return the getShowLoadsButton.
-   * 
    * @return the showElementLoadsButton
    */
   public static CmdButton getShowElementLoadsButton() {
@@ -1887,6 +1753,7 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
   }
 
   /**
+   * Returns the showNodesLabelButton.
    * @return the showNodesLabelButton
    */
   public static CmdButton getShowNodesLabelButton() {
@@ -1894,6 +1761,7 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
   }
 
   /**
+   * Returns the showNodesCoordsButton.
    * @return the showNodesCoordsButton
    */
   public static CmdButton getShowNodesCoordsButton() {
@@ -1901,6 +1769,7 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
   }
 
   /**
+   * Returns the showElementsLabelsButton.
    * @return the showElementsLabelsButton
    */
   public static CmdButton getShowElementsLabelsButton() {
@@ -1908,6 +1777,7 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
   }
 
   /**
+   * Returns the showElementsSectionButton.
    * @return the showElementsSectionButton
    */
   public static CmdButton getShowElementsSectionButton() {
@@ -1915,6 +1785,7 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
   }
 
   /**
+   * Returns the itemSelAllVertex.
    * @return the itemSelAllVertex
    */
   public static CmdMenu getItemSelAllVertex() {
@@ -1922,6 +1793,7 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
   }
 
   /**
+   * Returns the itemSelAllEdges.
    * @return the itemSelAllEdges
    */
   public static CmdMenu getItemSelAllEdges() {
@@ -1929,6 +1801,7 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
   }
 
   /**
+   * Returns the itemSelAllFaces.
    * @return the itemSelAllFaces
    */
   public static CmdMenu getItemSelAllFaces() {
@@ -1978,9 +1851,8 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
     }
   }
 
-  // ****************************************************************************
-
   /**
+   * Returns the view.
    * @return the view
    */
   public IView getView() {
@@ -1988,49 +1860,50 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
   }
 
   /**
+   * Sets the view.
    * @param view the view to set
    */
   public void setView(IView view) {
     this.view = view;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameActivated(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameClosed(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameClosing(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameDeactivated(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameDeiconified(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameIconified(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameOpened(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
@@ -2042,5 +1915,4 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMesh
 
   }
 
-  // ****************************************************************************
-} // end of this class
+}

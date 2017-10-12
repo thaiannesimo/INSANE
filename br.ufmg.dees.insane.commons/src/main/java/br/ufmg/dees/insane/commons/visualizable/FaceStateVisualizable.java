@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.visualizable;
 
 import java.awt.Color;
@@ -38,33 +39,30 @@ import java.util.ArrayList;
  */
 public class FaceStateVisualizable extends FaceVisualizable implements Visualizable, Serializable {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * The Constructor method for this class.
-	 */
-	public FaceStateVisualizable() {
-		setDefault();
-	}
+  /**
+   * The Constructor method for this class.
+   */
+  public FaceStateVisualizable() {
+    setDefault();
+  }
 
-	/** {@inheritDoc} */
-	public void setDefault() {
-		this.setColor(new Color(0, 51, 102));
-		this.setLabel("");
-		this.setLabelColor(Color.RED);
-		this.setLabelFontType("Arial");
-		this.setLabelSize(10);
-		this.setLabelStyle((byte) Font.PLAIN);
-		this.setLabelOn(false);
-		this.setIsOn(false);
-		this.setFillType("TRANSPARENT");
-		this.setIntensity(0.75f);
-		this.setBlend(false);
-		this.setSelectable(true);
-		this.setInvisibleList(new ArrayList<Object>());
-	}
+  @Override
+  public void setDefault() {
+    this.setColor(new Color(0, 51, 102));
+    this.setLabel("");
+    this.setLabelColor(Color.RED);
+    this.setLabelFontType("Arial");
+    this.setLabelSize(10);
+    this.setLabelStyle((byte) Font.PLAIN);
+    this.setLabelOn(false);
+    this.setIsOn(false);
+    this.setFillType("TRANSPARENT");
+    this.setIntensity(0.75f);
+    this.setBlend(false);
+    this.setSelectable(true);
+    this.setInvisibleList(new ArrayList<Object>());
+  }
 
 } // End Of This Class

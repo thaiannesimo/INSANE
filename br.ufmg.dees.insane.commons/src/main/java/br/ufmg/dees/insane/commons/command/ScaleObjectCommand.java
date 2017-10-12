@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
@@ -32,53 +33,55 @@ import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * A command to scale objects.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 06 mar 2009
  */
 public class ScaleObjectCommand implements Command {
 
-	private InternalInterface	intFrame;
-	private Controller		controller;
-	private DrawingArea		da;
+  private InternalInterface intFrame;
+  private Controller controller;
+  private DrawingArea da;
 
-	/**
-	 * Default constructor.
-	 * @param parent The InternalInterfaceGeo
-	 */
-	public ScaleObjectCommand(InternalInterface parent) {
-		this.intFrame = parent;
-		this.controller = (Controller) ((IView) parent.getView()).getController();
-		this.da = ((IView) intFrame.getView()).getDrawingArea();
-	}
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterfaceGeo
+   */
+  public ScaleObjectCommand(InternalInterface parent) {
+    this.intFrame = parent;
+    this.controller = (Controller) ((IView) parent.getView()).getController();
+    this.da = ((IView) intFrame.getView()).getDrawingArea();
+  }
 
-	/**
-	 * The execute method.
-	 */
-	public void execute() {
-		boolean v = controller.getSelectedVerticesList().size() == 0;
-		boolean e = controller.getSelectedEdgesList().size() == 0;
-		boolean f = controller.getSelectedFacesList().size() == 0;
-		
-		da.removeAllCommands();
+  /**
+   * The execute method.
+   */
+  public void execute() {
+    boolean v = controller.getSelectedVerticesList().size() == 0;
+    boolean e = controller.getSelectedEdgesList().size() == 0;
+    boolean f = controller.getSelectedFacesList().size() == 0;
 
-		if ((v && e && f) || (!v && e && f)) {
-			new ScaleObjectNoneSelectedCommand(intFrame).execute();
-		} else {
-			new ScaleObjectSelectedCommand(intFrame).execute();
-		}
+    da.removeAllCommands();
 
-		da.setRightClickedCommand(new CancelCommand(intFrame));
-		da.setCursor();
-		da.setShape(null);
-		da.setMovedCommand(new DoesNothingCommand());
-	}
+    if ((v && e && f) || (!v && e && f)) {
+      new ScaleObjectNoneSelectedCommand(intFrame).execute();
+    } else {
+      new ScaleObjectSelectedCommand(intFrame).execute();
+    }
 
-	/** Impossible to undo - not implemented. */
-	public void undo() {
-	}
+    da.setRightClickedCommand(new CancelCommand(intFrame));
+    da.setCursor();
+    da.setShape(null);
+    da.setMovedCommand(new DoesNothingCommand());
+  }
 
-	/** Impossible to redo - not implemented. */
-	public void redo() {
-	}
+  /** Impossible to undo - not implemented. */
+  public void undo() {
+  }
+
+  /** Impossible to redo - not implemented. */
+  public void redo() {
+  }
 
 } // end of this class

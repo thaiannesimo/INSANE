@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.controller;
 
 import br.ufmg.dees.insane.analysismodel.Plate;
@@ -77,23 +78,13 @@ public class RestraintsComposer implements Composable {
   public RestraintsComposer(IView view, HalfEdgeDataStructure model) {
     this.view = view;
     this.attributesViewState = ((AttributesViewState) view.getViewState());
-    this.restraintsVisualizable = ((AttributesViewState) view.getViewState())
-        .getRestraintsVisualizable();
+    this.restraintsVisualizable = ((AttributesViewState) view.getViewState()).getRestraintsVisualizable();
     this.vertices = model.getVerticesList();
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void compose() {
-    // if (this.restraintsVisualizable.isOn() &&
-    // !(this.view.getViewStateJOGL().isInAction())) {
-    // if (((AttributesViewState) ((IViewJOGL)
-    // view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
-    // restraintsCompose();
-    // } else {
-    // restraintsComposeSelection();
-    // }
-    // }
     if (this.restraintsVisualizable.isOn()) {
       restraintsCompose();
     }
@@ -141,21 +132,21 @@ public class RestraintsComposer implements Composable {
 
         // Restraints DX
         if (rdx) {
-          Draw draw = new RestraintsDraw.DX(vertex.getCoords(), this.view, vertex);
+          Draw draw = new RestraintsDraw.Dx(vertex.getCoords(), this.view, vertex);
           draw.setRepresents(vertex);
           restraintsDraw.add(draw);
         }
 
         // Restraints DY
         if (rdy) {
-          Draw draw = new RestraintsDraw.DY(vertex.getCoords(), this.view, vertex);
+          Draw draw = new RestraintsDraw.Dy(vertex.getCoords(), this.view, vertex);
           draw.setRepresents(vertex);
           restraintsDraw.add(draw);
         }
 
         // Restraints DZ
         if (rdz) {
-          Draw draw = new RestraintsDraw.DZ(vertex.getCoords(), this.view, vertex);
+          Draw draw = new RestraintsDraw.Dz(vertex.getCoords(), this.view, vertex);
           draw.setRepresents(vertex);
           restraintsDraw.add(draw);
         }
@@ -165,9 +156,9 @@ public class RestraintsComposer implements Composable {
           Draw draw;
           if (((AttributesController) this.view.getController()).getIntFrame().getCombinable()
               .getAnalysisModel() instanceof Plate) {
-            draw = new RestraintsDraw.RXPlate(vertex.getCoords(), this.view, vertex);
+            draw = new RestraintsDraw.RxPlate(vertex.getCoords(), this.view, vertex);
           } else {
-            draw = new RestraintsDraw.RX(vertex.getCoords(), this.view, vertex);
+            draw = new RestraintsDraw.Rx(vertex.getCoords(), this.view, vertex);
           }
           draw.setRepresents(vertex);
           restraintsDraw.add(draw);
@@ -178,9 +169,9 @@ public class RestraintsComposer implements Composable {
           Draw draw;
           if (((AttributesController) this.view.getController()).getIntFrame().getCombinable()
               .getAnalysisModel() instanceof Plate) {
-            draw = new RestraintsDraw.RYPlate(vertex.getCoords(), this.view, vertex);
+            draw = new RestraintsDraw.RyPlate(vertex.getCoords(), this.view, vertex);
           } else {
-            draw = new RestraintsDraw.RY(vertex.getCoords(), this.view, vertex);
+            draw = new RestraintsDraw.Ry(vertex.getCoords(), this.view, vertex);
           }
           draw.setRepresents(vertex);
           restraintsDraw.add(draw);
@@ -188,7 +179,7 @@ public class RestraintsComposer implements Composable {
 
         // Restraint RZ
         if (rrz) {
-          Draw draw = new RestraintsDraw.RZ(vertex.getCoords(), this.view, vertex);
+          Draw draw = new RestraintsDraw.Rz(vertex.getCoords(), this.view, vertex);
           draw.setRepresents(vertex);
           restraintsDraw.add(draw);
         }
@@ -197,7 +188,7 @@ public class RestraintsComposer implements Composable {
     } // end loop of vertices
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable dr) {
     GL2 gl = dr.getGL().getGL2();
     gl.glEnable(GL2.GL_DEPTH_TEST);
@@ -213,76 +204,75 @@ public class RestraintsComposer implements Composable {
     gl.glDisable(GL2.GL_DEPTH_TEST);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point arg0) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
+  public void select(IPoint3d p) {
+    // TODO Auto-generated method stub
+  }
+  
+  @Override
   public void selectAll() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return RestraintsComposer.RESTRAINTS_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Visualizable getVisualizable() {
     return restraintsVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable visualizable) {
     this.restraintsVisualizable = (RestraintsVisualizable) visualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return this.restraintsVisualizable.isOn();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     this.restraintsVisualizable.setIsOn(isOn);
   }
 
-  /** {@inheritDoc} */
   public void unSelectAll() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-    // TODO Auto-generated method stub
-  }
-
-  /** {@inheritDoc} */
-  public void select(IPoint3d p) {
     // TODO Auto-generated method stub
   }
 

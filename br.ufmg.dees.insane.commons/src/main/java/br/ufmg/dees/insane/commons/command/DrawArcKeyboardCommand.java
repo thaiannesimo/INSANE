@@ -23,50 +23,53 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.dialogs.DrawArcDialog;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. 
- *  
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 19 nov 2008
  */
 public class DrawArcKeyboardCommand implements Command {
 
-	private InternalInterface parent;
-	private boolean hasFaces;
+  private InternalInterface parent;
+  private boolean hasFaces;
 
-	/**
-	 * @param parent the parent internal interface
-	 * @param hasFaces a boolean indicating whether the model has faces or not
-	 */
-	public DrawArcKeyboardCommand(InternalInterface parent, boolean hasFaces) {
-		this.parent = parent;
-		this.hasFaces = hasFaces;	
-	}
+  /**
+   * Constructor.
+   * @param parent the parent internal interface
+   * @param hasFaces a boolean indicating whether the model has faces or not
+   */
+  public DrawArcKeyboardCommand(InternalInterface parent, boolean hasFaces) {
+    this.parent = parent;
+    this.hasFaces = hasFaces;
+  }
 
-	/**
-	 * 	The execute method.
-	 */
-	public void execute() {
-		DrawArcDialog dlg = new DrawArcDialog(parent, false, hasFaces);
-		dlg.setVisible(true);
-	}
+  /**
+   * The execute method.
+   */
+  public void execute() {
+    DrawArcDialog dlg = new DrawArcDialog(parent, false, hasFaces);
+    dlg.setVisible(true);
+  }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-		
-	}
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

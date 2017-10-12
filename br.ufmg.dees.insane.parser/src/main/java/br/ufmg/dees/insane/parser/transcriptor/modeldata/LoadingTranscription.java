@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.parser.transcriptor.modeldata;
 
 /**
@@ -33,68 +34,66 @@ package br.ufmg.dees.insane.parser.transcriptor.modeldata;
 
 public class LoadingTranscription {
 
-	private String id;
-	private String type;
+  private String id;
+  private String type;
 
-	/**
-	 * The constructor of this class.
-	 * @param id id
-	 * @param tipo type
-	 */
-	public LoadingTranscription(String id, String tipo) {
-		super();
-		this.id = id;
-		this.type = tipo;
-	}
-	
-	/**
-	 * The constructor of this class.
-	 * @param id id
-	 */
-	public LoadingTranscription(String id) {
-		super();
-		this.id = id;
-	}
-	
-	/**
-	 * The constructor of this class.
-	 */
-	public LoadingTranscription() {
-		super();
-	}
+  /**
+   * The constructor of this class.
+   * @param id id
+   * @param tipo type
+   */
+  public LoadingTranscription(String id, String tipo) {
+    super();
+    this.id = id;
+    this.type = tipo;
+  }
 
-	/**
-	 * Return the String.
-	 * @return the id the String.
-	 */
-	public String getId() {
-		return id;
-	}
+  /**
+   * The constructor of this class.
+   * @param id id
+   */
+  public LoadingTranscription(String id) {
+    super();
+    this.id = id;
+  }
 
-	/**
-	 * Set the String to id.
-	 * @param id the id to set
-	 */
-	public void setId(String id) {
-		this.id = id;
-	}
+  /**
+   * The constructor of this class.
+   */
+  public LoadingTranscription() {
+    super();
+  }
 
-	/**
-	 * Return the String.
-	 * @return the type the String.
-	 */
-	public String getType() {
-		return type;
-	}
+  /**
+   * Return the String.
+   * @return the id the String.
+   */
+  public String getId() {
+    return id;
+  }
 
-	/**
-	 * Set the String to type.
-	 * @param type the type to set
-	 */
-	public void setType(String type) {
-		this.type = type;
-	}
+  /**
+   * Set the String to id.
+   * @param id the id to set
+   */
+  public void setId(String id) {
+    this.id = id;
+  }
 
-	
+  /**
+   * Return the String.
+   * @return the type the String.
+   */
+  public String getType() {
+    return type;
+  }
+
+  /**
+   * Set the String to type.
+   * @param type the type to set
+   */
+  public void setType(String type) {
+    this.type = type;
+  }
 
 }

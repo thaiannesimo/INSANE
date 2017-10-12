@@ -54,9 +54,7 @@ public class ControlSequencesDialogCommand implements Command {
     this.intFrame = (InternalInterfaceXyzPlot) parent;
   }
 
-  /**
-   * {@inheritDoc}.
-   */
+  @Override
   public void execute() {
 
     if (((InternalInterfaceXyzPlot) intFrame.getOwner().getActiveInternalFrame())
@@ -77,15 +75,11 @@ public class ControlSequencesDialogCommand implements Command {
 
   }
 
-  /** 
-   * {@inheritDoc}.
-   */
+  @Override
   public void undo() {
   }
 
-  /** 
-   * {@inheritDoc}.
-   */
+  @Override
   public void redo() {
   }
 

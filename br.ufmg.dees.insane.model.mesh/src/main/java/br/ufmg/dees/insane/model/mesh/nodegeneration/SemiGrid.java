@@ -37,8 +37,7 @@ import java.util.LinkedList;
  * This is the class responsible for generating nodes belonging to a predefined
  * grid.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
  * @since July, 2015.
  */
 public class SemiGrid {
@@ -62,18 +61,15 @@ public class SemiGrid {
     this.d = d;
     this.boundary = boundary;
     this.boundaryNodes = boundary.getBoundaryNodes();
-    // for (int i = 0; i < boundary.getNewNodes().size(); i++) {
-    // this.nodes.add((IPoint3d) boundary.getNewNodes().get(i).clone());
-    // }
     initialNodeNumber = boundary.getNewDataStructure().getVerticesList().size();
     for (int i = 0; i < initialNodeNumber; i++) {
-      this.nodes.add(
-          (IPoint3d) boundary.getNewDataStructure().getVerticesList().get(i).getCoords().clone());
+      this.nodes.add((IPoint3d) boundary.getNewDataStructure().getVerticesList().get(i).getCoords().clone());
     }
     this.hex = hex;
   }
 
   /**
+   * Returns d.
    * @return d
    */
   public double getD() {
@@ -81,13 +77,15 @@ public class SemiGrid {
   }
 
   /**
-   * @param d
+   * Sets d.
+   * @param d d
    */
   public void setD(double d) {
     this.d = d;
   }
 
   /**
+   * Returns percentageTol.
    * @return percentageTol
    */
   public double getPercentageTol() {
@@ -95,13 +93,15 @@ public class SemiGrid {
   }
 
   /**
-   * @param percentageTol
+   * Sets percentageTol.
+   * @param percentageTol percentageTol
    */
   public void setPercentageTol(double percentageTol) {
     this.percentageTol = percentageTol;
   }
 
   /**
+   * Returns newDataStructure.
    * @return newDataStructure
    */
   public HalfEdgeDataStructure getNewDataStructure() {
@@ -109,13 +109,15 @@ public class SemiGrid {
   }
 
   /**
-   * @param newDataStructure
+   * Sets newDataStructure.
+   * @param newDataStructure newDataStructure
    */
   public void setNewDataStructure(HalfEdgeDataStructure newDataStructure) {
     this.newDataStructure = newDataStructure;
   }
 
   /**
+   * Returns boundaryNodes.
    * @return boundaryNodes
    */
   public LinkedList<IPoint3d> getBoundary() {
@@ -123,13 +125,15 @@ public class SemiGrid {
   }
 
   /**
-   * @param boundary
+   * Sets boundaryNodes.
+   * @param boundary boundary 
    */
   public void setBoundary(LinkedList<IPoint3d> boundary) {
     this.boundaryNodes = boundary;
   }
 
   /**
+   * Returns nodes.
    * @return nodes
    */
   public LinkedList<IPoint3d> getNodes() {
@@ -137,7 +141,8 @@ public class SemiGrid {
   }
 
   /**
-   * @param nodes
+   * Sets nodes.
+   * @param nodes nodes
    */
   public void setNodes(LinkedList<IPoint3d> nodes) {
     this.nodes = nodes;
@@ -256,13 +261,14 @@ public class SemiGrid {
   }
 
   /**
-   * @return .
+   * Returns HalfEdgeDataStructure.
+   * @return HalfEdgeDataStructure
    */
-  public HalfEdgeDataStructure fillHEDS() {
+  public HalfEdgeDataStructure fillHeds() {
     newDataStructure = new HalfEdgeDataStructure();
-    ConstructVertex opMV = new ConstructVertex(newDataStructure);
+    ConstructVertex opmv = new ConstructVertex(newDataStructure);
     for (int i = 0; i < nodes.size(); i++) {
-      opMV.addVertex(nodes.get(i));
+      opmv.addVertex(nodes.get(i));
     }
     return newDataStructure;
   }

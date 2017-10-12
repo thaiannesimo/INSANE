@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.visualizable;
 
 import java.awt.Color;
@@ -37,33 +38,32 @@ import java.util.ArrayList;
  * @since October 2007
  */
 public class EdgeStateVisualizable extends EdgeVisualizable implements Visualizable, Serializable {
-	
-	private static final long serialVersionUID = 1L;
 
-	/**
-	 * The Constructor method for this class.
-	 */
-	public EdgeStateVisualizable() {
-		setDefault();
-	}
+  private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc} */
-	@Override
-	public void setDefault() {
-		this.setColor(Color.RED);
-		this.setLabel("");
-		this.setLabelColor(Color.RED);
-		this.setLabelFontType("Arial");
-		this.setLabelSize(10);
-		this.setLabelStyle((byte) Font.PLAIN);
-		this.setLabelOn(false);
-		this.setIsOn(false);
-		this.setWidth(1.0f);
-		this.setSelectable(true);
-		this.setInvisibleList(new ArrayList<Object>());
-		this.setLabelPlace((byte) 1);
-		this.setIntensity(0.5f);
-		this.setBlend(false);
-	}
+  /**
+   * The Constructor method for this class.
+   */
+  public EdgeStateVisualizable() {
+    setDefault();
+  }
+
+  @Override
+  public void setDefault() {
+    this.setColor(Color.RED);
+    this.setLabel("");
+    this.setLabelColor(Color.RED);
+    this.setLabelFontType("Arial");
+    this.setLabelSize(10);
+    this.setLabelStyle((byte) Font.PLAIN);
+    this.setLabelOn(false);
+    this.setIsOn(false);
+    this.setWidth(1.0f);
+    this.setSelectable(true);
+    this.setInvisibleList(new ArrayList<Object>());
+    this.setLabelPlace((byte) 1);
+    this.setIntensity(0.5f);
+    this.setBlend(false);
+  }
 
 } // end of this class

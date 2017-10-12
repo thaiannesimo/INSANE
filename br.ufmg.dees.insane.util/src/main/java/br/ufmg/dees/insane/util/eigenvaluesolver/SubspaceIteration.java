@@ -45,7 +45,6 @@ public class SubspaceIteration extends EigenvalueSolver implements java.io.Seria
   /** The extended subspace number of modes. */
   private int extendedNumOfModes;
 
-  /** {@inheritDoc} */
   @Override
   public void modalSolver() {
     IMatrix lu = new IMatrix(this.getA().getNumRow(), this.getA().getNumCol());
@@ -62,20 +61,12 @@ public class SubspaceIteration extends EigenvalueSolver implements java.io.Seria
 
     this.setLambda(new IVector(extendedNumOfModes));
 
-    IMatrix q = new IMatrix(extendedNumOfModes, extendedNumOfModes); // subspace
-                                                                     // eigenvector
+    IMatrix q = new IMatrix(extendedNumOfModes, extendedNumOfModes); // subspace eigenvector
     IMatrix aux;
-    IVector phii = new IVector(this.getA().getNumRow()); // current phi column
-                                                         // being calculated
-    IMatrix psl = new IMatrix(this.getA().getNumRow(), extendedNumOfModes); // pseudo
-                                                                            // static
-                                                                            // load
-    IMatrix sa = new IMatrix(extendedNumOfModes, extendedNumOfModes); // subspace
-                                                                      // a
-                                                                      // matrix
-    IMatrix sb = new IMatrix(extendedNumOfModes, extendedNumOfModes); // subspace
-                                                                      // b
-                                                                      // matrix
+    IVector phii = new IVector(this.getA().getNumRow()); // current phi column being calculated
+    IMatrix psl = new IMatrix(this.getA().getNumRow(), extendedNumOfModes); // pseudo static load
+    IMatrix sa = new IMatrix(extendedNumOfModes, extendedNumOfModes); // subspace a matrix
+    IMatrix sb = new IMatrix(extendedNumOfModes, extendedNumOfModes); // subspace b matrix
     double calculatedPrecision = 1;
     this.getLambda().setElement(0, 1);
     this.randomPhiGenerator();
@@ -126,7 +117,6 @@ public class SubspaceIteration extends EigenvalueSolver implements java.io.Seria
     this.numOfNullEigenValues();
   }
 
-  /** {@inheritDoc} */
   @Override
   public void randomPhiGenerator() {
     this.setPhi(new IMatrix(this.getA().getNumRow(), extendedNumOfModes));

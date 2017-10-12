@@ -51,6 +51,7 @@ public class PhysicalProperties {
   private double momentOfInertiaCentroidY;
 
   /**
+   * Constructor.
    * @param dataStructure the Half Edge Data Structure
    */
   public PhysicalProperties(HalfEdgeDataStructure dataStructure) {
@@ -58,6 +59,7 @@ public class PhysicalProperties {
   }
 
   /**
+   * Returns dataStructure.
    * @return dataStructure
    */
   public HalfEdgeDataStructure getDataStructure() {
@@ -65,6 +67,7 @@ public class PhysicalProperties {
   }
 
   /**
+   * Returns area.
    * @return area
    */
   public double getArea() {
@@ -72,6 +75,7 @@ public class PhysicalProperties {
   }
 
   /**
+   * Returns momentOfInertiaX.
    * @return momentOfInertiaX
    */
   public double getMomentOfInertiaX() {
@@ -79,6 +83,7 @@ public class PhysicalProperties {
   }
 
   /**
+   * Returns momentOfInertiaY.
    * @return momentOfInertiaY
    */
   public double getMomentOfInertiaY() {
@@ -86,6 +91,7 @@ public class PhysicalProperties {
   }
 
   /**
+   * Returns the first moment of area about the x axis.
    * @return qX the first moment of area about the x axis
    */
   public double getqX() {
@@ -93,6 +99,7 @@ public class PhysicalProperties {
   }
 
   /**
+   * Returns the first moment of area about the y axis.
    * @return qY the first moment of area about the y axis
    */
   public double getqY() {
@@ -100,6 +107,7 @@ public class PhysicalProperties {
   }
 
   /**
+   * Returns polarMomentOfInertia.
    * @return polarMomentOfInertia
    */
   public double getPolarMomentOfInertia() {
@@ -107,6 +115,7 @@ public class PhysicalProperties {
   }
 
   /**
+   * Returns centroid.
    * @return centroid
    */
   public IPoint3d getCentroid() {
@@ -114,6 +123,7 @@ public class PhysicalProperties {
   }
 
   /**
+   * Returns momentOfInertiaCentroidX.
    * @return momentOfInertiaCentroidX
    */
   public double getMomentOfInertiaCentroidX() {
@@ -121,6 +131,7 @@ public class PhysicalProperties {
   }
 
   /**
+   * Returns momentOfInertiaCentroidY.
    * @return momentOfInertiaCentroidY
    */
   public double getMomentOfInertiaCentroidY() {
@@ -152,24 +163,20 @@ public class PhysicalProperties {
       for (int j = 0; j < triangulo.getLoopList().getFirst().getHalfEdgeList().size(); j++) {
         if ((j == (triangulo.getLoopList().getFirst().getHalfEdgeList().size() - 1))) {
 
-          pontoIni = triangulo.getLoopList().getFirst().getHalfEdgeList().get(j).getVertex()
-              .getCoords();
+          pontoIni = triangulo.getLoopList().getFirst().getHalfEdgeList().get(j).getVertex().getCoords();
           xIni = pontoIni.getX();
           yIni = pontoIni.getY();
 
-          pontoEnd = triangulo.getLoopList().getFirst().getHalfEdgeList().get(0).getVertex()
-              .getCoords();
+          pontoEnd = triangulo.getLoopList().getFirst().getHalfEdgeList().get(0).getVertex().getCoords();
           xEnd = pontoEnd.getX();
           yEnd = pontoEnd.getY();
 
         } else {
-          pontoIni = triangulo.getLoopList().getFirst().getHalfEdgeList().get(j).getVertex()
-              .getCoords();
+          pontoIni = triangulo.getLoopList().getFirst().getHalfEdgeList().get(j).getVertex().getCoords();
           xIni = pontoIni.getX();
           yIni = pontoIni.getY();
 
-          pontoEnd = triangulo.getLoopList().getFirst().getHalfEdgeList().get(j + 1).getVertex()
-              .getCoords();
+          pontoEnd = triangulo.getLoopList().getFirst().getHalfEdgeList().get(j + 1).getVertex().getCoords();
           xEnd = pontoEnd.getX();
           yEnd = pontoEnd.getY();
         }

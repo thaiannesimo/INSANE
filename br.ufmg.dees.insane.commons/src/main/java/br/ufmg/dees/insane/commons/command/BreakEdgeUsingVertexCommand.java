@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
@@ -44,63 +45,62 @@ import javax.swing.JOptionPane;
  */
 public class BreakEdgeUsingVertexCommand implements Command {
 
-	private InternalInterface intFrame;
-	private Controller controller;
-	private DrawingArea da;
-	private ResourceBundle bundle;
+  private InternalInterface intFrame;
+  private Controller controller;
+  private DrawingArea da;
+  private ResourceBundle bundle;
 
-	/**
-	 * 
-	 * Default constructor.
-	 * 
-	 * @param parent The InternalInterfaceGeo
-	 */
-	public BreakEdgeUsingVertexCommand(InternalInterface parent) {
-		this.intFrame = parent;
-		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-		this.da = ((IView) intFrame.getView()).getDrawingArea();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.DrawingAreaJOGL", intFrame.getLocale());
-	}
+  /**
+   * Default constructor.
+   * @param parent The InternalInterfaceGeo
+   */
+  public BreakEdgeUsingVertexCommand(InternalInterface parent) {
+    this.intFrame = parent;
+    this.controller = (Controller) ((IView) intFrame.getView()).getController();
+    this.da = ((IView) intFrame.getView()).getDrawingArea();
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+        intFrame.getLocale());
+  }
 
-	/**
-	 * The execute method.<br>
-	 */
-	public void execute() {
-		boolean v = controller.getSelectedVerticesList().size() == 1;
-		boolean e = controller.getSelectedEdgesList().size() == 1;
+  /**
+   * The execute method.<br>
+   */
+  public void execute() {
+    boolean v = controller.getSelectedVerticesList().size() == 1;
+    boolean e = controller.getSelectedEdgesList().size() == 1;
 
-		da.removeAllCommands();
+    da.removeAllCommands();
 
-		if (v && e) {
-			// creating the new edges
-			ConstructEdge opME = new ConstructEdge(controller.getModel());
-			opME.addEdge(controller.getSelectedEdgesList().get(0).getVStart(), controller.getSelectedVerticesList().get(0));
-			opME.addEdge(controller.getSelectedVerticesList().get(0), controller.getSelectedEdgesList().get(0).getVEnd());
+    if (v && e) {
+      // creating the new edges
+      ConstructEdge opMe = new ConstructEdge(controller.getModel());
+      opMe.addEdge(controller.getSelectedEdgesList().get(0).getVStart(), controller.getSelectedVerticesList().get(0));
+      opMe.addEdge(controller.getSelectedVerticesList().get(0), controller.getSelectedEdgesList().get(0).getVEnd());
 
-			// remove the old edge
-			RemoveEdge opKE = new RemoveEdge(controller.getModel());
-			opKE.removeEdge(controller.getSelectedEdgesList().get(0).getId());
+      // remove the old edge
+      RemoveEdge opKe = new RemoveEdge(controller.getModel());
+      opKe.removeEdge(controller.getSelectedEdgesList().get(0).getId());
 
-			da.recompose();
-			da.display();
-			controller.deSelectAll();
+      da.recompose();
+      da.display();
+      controller.deSelectAll();
 
-		} else {
-			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdBEUVMsg"), "Ooops...", 1);
-		}
+    } else {
+      JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdBEUVMsg"), "Ooops...", 1);
+    }
 
-		da.setRightClickedCommand(new CancelCommand(intFrame));
-		da.setCursor();
-		da.setShape(null);
-		da.setMovedCommand(new DoesNothingCommand());
-	}
+    da.setRightClickedCommand(new CancelCommand(intFrame));
+    da.setCursor();
+    da.setShape(null);
+    da.setMovedCommand(new DoesNothingCommand());
+  }
 
-	/** Impossible to undo - not implemented. */
-	public void undo() {
-	}
+  /** Impossible to undo - not implemented. */
+  public void undo() {
+  }
 
-	/** Impossible to redo - not implemented. */
-	public void redo() {
-	}
+  /** Impossible to redo - not implemented. */
+  public void redo() {
+  }
 
 } // end of this class

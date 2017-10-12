@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -33,68 +34,72 @@ import br.ufmg.dees.insane.geometry.geometrictransformations.transformations.Rot
 
 /**
  * This class is used to apply a geometric transformation over the elements.
+ * 
  * @author Carlos Belem, Samuel Penna, Roque Pitangueira
  * @since 2 June 2009
  */
 public class SetPerspectiveCommand implements Command {
-	
-	private InternalInterface parent;
-	
-	/**
-	 * The constructor.
-	 * @param parent The JFrame parent.
-	 */
-	public SetPerspectiveCommand(InternalInterface parent) {
-		this.parent = parent;
-	}
-	
-	/**
-	 * The default constructor.
-	 */
-	public SetPerspectiveCommand() {
-	}
-	
-	/**
-	 * The execute method.
-	 */
-	public void execute() {
-		((IView) parent.getView()).getViewState().getGeoTransform().clearTransformation();
-		((IView) parent.getView()).getViewState().getGeoTransform().addTransformation(new Axonometric(0, 0));
-		
-		RotationInX rotation1 = new RotationInX(-75);
-		((IView) parent.getView()).getViewState().getGeoTransform().addTransformation(rotation1);
-		
-		Matrix4f thisRot = new Matrix4f(((IView) parent.getView()).getViewState().getGeoTransform().getMatrix());
-		((IView) parent.getView()).getDrawingArea().setThisRot(thisRot);
-		((IView) parent.getView()).getDrawingArea().display();
-	}
-	
-	/**
-	 * Impossible to undo - Not implemented.
-	 */
-	public void undo() {
-	}
-	
-	/**
-	 * Impossible to redo - Not implemented.
-	 */
-	public void redo() {
-	}
-	
-	/**
-	 * Gets the parent InternalInterface of the command.
-	 * @return return the parent InternalInterface of the command
-	 */
-	public InternalInterface getParent() {
-		return parent;
-	}
-	
-	/**
-	 * Sets the parent InternalInterface of the command.
-	 * @param parent The parent InternalInterface to be set
-	 */
-	public void setParent(InternalInterface parent) {
-		this.parent = parent;
-	}
-	
+
+  private InternalInterface parent;
+
+  /**
+   * The constructor.
+   * 
+   * @param parent The JFrame parent.
+   */
+  public SetPerspectiveCommand(InternalInterface parent) {
+    this.parent = parent;
+  }
+
+  /**
+   * The default constructor.
+   */
+  public SetPerspectiveCommand() {
+  }
+
+  /**
+   * The execute method.
+   */
+  public void execute() {
+    ((IView) parent.getView()).getViewState().getGeoTransform().clearTransformation();
+    ((IView) parent.getView()).getViewState().getGeoTransform().addTransformation(new Axonometric(0, 0));
+
+    RotationInX rotation1 = new RotationInX(-75);
+    ((IView) parent.getView()).getViewState().getGeoTransform().addTransformation(rotation1);
+
+    Matrix4f thisRot = new Matrix4f(((IView) parent.getView()).getViewState().getGeoTransform().getMatrix());
+    ((IView) parent.getView()).getDrawingArea().setThisRot(thisRot);
+    ((IView) parent.getView()).getDrawingArea().display();
+  }
+
+  /**
+   * Impossible to undo - Not implemented.
+   */
+  public void undo() {
+  }
+
+  /**
+   * Impossible to redo - Not implemented.
+   */
+  public void redo() {
+  }
+
+  /**
+   * Gets the parent InternalInterface of the command.
+   * 
+   * @return return the parent InternalInterface of the command
+   */
+  public InternalInterface getParent() {
+    return parent;
+  }
+
+  /**
+   * Sets the parent InternalInterface of the command.
+   * 
+   * @param parent The parent InternalInterface to be set
+   */
+  public void setParent(InternalInterface parent) {
+    this.parent = parent;
+  }
+
 }

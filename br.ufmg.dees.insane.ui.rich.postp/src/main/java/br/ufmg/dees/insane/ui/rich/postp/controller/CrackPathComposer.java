@@ -81,22 +81,18 @@ public class CrackPathComposer implements Composable {
     this.solidsList = model.getSolidsList();
     for (int i = 0; i < solidsList.size(); i++) {
       if (solidsList.get(i).getValues().containsKey("ElementCrackPropagation")) {
-        cracks.add(new Edge(
-            ((LinkedList<Vertex>) solidsList.get(i).getValue("ElementCrackPropagation")).get(0),
-            ((LinkedList<Vertex>) solidsList.get(i).getValue("ElementCrackPropagation")).get(
-                ((LinkedList<Vertex>) solidsList.get(i).getValue("ElementCrackPropagation")).size()
-                    - 1)));
+        cracks.add(new Edge(((LinkedList<Vertex>) solidsList.get(i).getValue("ElementCrackPropagation")).get(0),
+            ((LinkedList<Vertex>) solidsList.get(i).getValue("ElementCrackPropagation"))
+                .get(((LinkedList<Vertex>) solidsList.get(i).getValue("ElementCrackPropagation")).size() - 1)));
       }
     }
     if (model.getValues().containsKey("DiscontinuitiesList")) {
       ArrayList<String> keys = new ArrayList<String>();
-      keys.addAll(
-          ((HashMap<String, LinkedList<Vertex>>) model.getValues().get("DiscontinuitiesList"))
-              .keySet());
+      keys.addAll(((HashMap<String, LinkedList<Vertex>>) model.getValues().get("DiscontinuitiesList")).keySet());
       LinkedList<Vertex> pathPoints;
       for (int i = 0; i < keys.size(); i++) {
-        pathPoints = ((HashMap<String, LinkedList<Vertex>>) model.getValues()
-            .get("DiscontinuitiesList")).get(keys.get(i));
+        pathPoints = ((HashMap<String, LinkedList<Vertex>>) model.getValues().get("DiscontinuitiesList"))
+            .get(keys.get(i));
         for (int j = 0; j < pathPoints.size() - 1; j++) {
           cracks.add(new Edge(pathPoints.get(j), pathPoints.get(j + 1)));
         }
@@ -105,7 +101,7 @@ public class CrackPathComposer implements Composable {
     this.crackPathVisualizable = view.getViewState().getCrackPathVisualizable();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public synchronized void compose() {
     if (crackPathVisualizable.isOn()) {
       crackPathCompose();
@@ -120,8 +116,7 @@ public class CrackPathComposer implements Composable {
     for (int i = 0; i < this.cracks.size(); i++) {
       Edge edge = this.cracks.get(i);
 
-      LineDraw line = new LineDraw(edge.getVStart().getCoords(), edge.getVEnd().getCoords(),
-          this.view, edge);
+      LineDraw line = new LineDraw(edge.getVStart().getCoords(), edge.getVEnd().getCoords(), this.view, edge);
       line.setColor(this.crackPathVisualizable.getColor());
       ((LineDraw) line).setWidth(this.crackPathVisualizable.getWidth());
       ((LineDraw) line).setIntensity(this.crackPathVisualizable.getIntensity());
@@ -130,7 +125,7 @@ public class CrackPathComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable drawable) {
     GL2 gl = drawable.getGL().getGL2();
     if (this.crackPathVisualizable.isOn() && !(this.view.getViewState().isInAction())) {
@@ -145,17 +140,17 @@ public class CrackPathComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
     if (crackPathVisualizable.isSelectable()) {
       for (int i = 0; i < crackPathDraw.size(); i++) {
         LineDraw draw = crackPathDraw.get(i);
-        if (draw.contains(p) & !this.view.getController().getSelectedEdgesList()
-            .contains((Edge) draw.getRepresents())) {
+        if (draw.contains(p)
+            & !this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
           this.view.getController().getSelectedEdgesList().add((Edge) draw.getRepresents());
           this.view.getController().getSelections().add((Edge) draw.getRepresents());
-        } else if (draw.contains(p) & this.view.getController().getSelectedEdgesList()
-            .contains((Edge) draw.getRepresents())) {
+        } else if (draw.contains(p)
+            & this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
           this.view.getController().getSelectedEdgesList().remove((Edge) draw.getRepresents());
           this.view.getController().getSelections().remove((Edge) draw.getRepresents());
         }
@@ -164,17 +159,17 @@ public class CrackPathComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
     if (crackPathVisualizable.isSelectable()) {
       for (int i = 0; i < crackPathDraw.size(); i++) {
         LineDraw draw = crackPathDraw.get(i);
-        if (draw.contains(p) & !this.view.getController().getSelectedEdgesList()
-            .contains((Edge) draw.getRepresents())) {
+        if (draw.contains(p)
+            & !this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
           this.view.getController().getSelectedEdgesList().add((Edge) draw.getRepresents());
           this.view.getController().getSelections().add((Edge) draw.getRepresents());
-        } else if (draw.contains(p) & this.view.getController().getSelectedEdgesList()
-            .contains((Edge) draw.getRepresents())) {
+        } else if (draw.contains(p)
+            & this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
           this.view.getController().getSelectedEdgesList().remove((Edge) draw.getRepresents());
           this.view.getController().getSelections().remove((Edge) draw.getRepresents());
         }
@@ -183,13 +178,12 @@ public class CrackPathComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void selectAll() {
     if (crackPathVisualizable.isSelectable()) {
       for (int i = 0; i < crackPathDraw.size(); i++) {
         LineDraw draw = crackPathDraw.get(i);
-        if (!this.view.getController().getSelectedEdgesList()
-            .contains((Edge) draw.getRepresents())) {
+        if (!this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
           this.view.getController().getSelectedEdgesList().add((Edge) draw.getRepresents());
         }
       } // end of "for"
@@ -197,63 +191,63 @@ public class CrackPathComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public String getLabel() {
     return CrackPathComposer.CRACK_PATH_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void deSelectAll() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public Visualizable getVisualizable() {
     // TODO Auto-generated method stub
     return crackPathVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void setVisualizable(Visualizable visualizable) {
     this.crackPathVisualizable = (CrackPathVisualizable) visualizable;
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean arg0) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     // TODO Auto-generated method stub
   }

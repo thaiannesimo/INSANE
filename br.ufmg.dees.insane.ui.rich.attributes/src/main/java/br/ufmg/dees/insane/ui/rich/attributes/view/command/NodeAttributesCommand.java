@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -58,14 +59,13 @@ public class NodeAttributesCommand implements Command, Cloneable {
   public NodeAttributesCommand(InternalInterfaceAttributes parent, int pane) {
     this.intFrame = parent;
     this.pane = pane;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichMeshJOGL",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
         intFrame.getLocale());
   }
 
   /** Execute method. */
   public void execute() {
-    AttributesController controller = (AttributesController) ((IView) this.intFrame.getView())
-        .getController();
+    AttributesController controller = (AttributesController) ((IView) this.intFrame.getView()).getController();
     LinkedList<Vertex> selected = new LinkedList<Vertex>();
 
     for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
@@ -87,8 +87,8 @@ public class NodeAttributesCommand implements Command, Cloneable {
       dlg.getTabbedPane().setSelectedIndex(pane);
       dlg.setVisible(true);
     } else {
-      JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdNodeAtt"),
-          bundle.getString("warning"), JOptionPane.WARNING_MESSAGE);
+      JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdNodeAtt"), bundle.getString("warning"),
+          JOptionPane.WARNING_MESSAGE);
     }
 
     controller.deSelectAll();
@@ -102,7 +102,7 @@ public class NodeAttributesCommand implements Command, Cloneable {
   public void redo() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Object clone() {
     try {
       NodeAttributesCommand cmd = (NodeAttributesCommand) super.clone();

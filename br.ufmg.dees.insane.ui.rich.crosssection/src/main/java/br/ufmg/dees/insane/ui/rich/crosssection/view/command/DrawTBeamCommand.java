@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.crosssection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -31,57 +32,59 @@ import br.ufmg.dees.insane.ui.rich.crosssection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.dialog.DrawTBeamDialog;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. 
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo.
+ * 
  * @author Carlos Henrique Belem Vilela
  * @since 2008
  */
 public class DrawTBeamCommand implements Command {
 
-	private InternalInterface parent;
-	
-	/**
-	 * the {@link Constructor#}.
-	 * @param parent the internal interface
-	 */
-	public DrawTBeamCommand(InternalInterface parent) {
-		this.parent = parent;
-	}
+  private InternalInterface parent;
 
-	/**
-	 * Calls the dialog.
-	 */
-	public void execute() {
-				
-		DrawTBeamDialog dlg = new DrawTBeamDialog(parent, false);
-		dlg.setVisible(true);		
-		
-	}
+  /**
+   * Constructor. 
+   * @param parent the internal interface
+   */
+  public DrawTBeamCommand(InternalInterface parent) {
+    this.parent = parent;
+  }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-		
-	}
+  @Override
+  public void execute() {
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+    DrawTBeamDialog dlg = new DrawTBeamDialog(parent, false);
+    dlg.setVisible(true);
 
-	/**
-	 * @return the parent
-	 */
-	public InternalInterface getParent() {
-		return parent;
-	}
+  }
 
-	/**
-	 * @param parent the parent to set
-	 */
-	public void setParent(InternalInterfaceCrossSection parent) {
-		this.parent = parent;
-	}
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
+
+  /**
+   * Returns the parent.
+   * @return the parent
+   */
+  public InternalInterface getParent() {
+    return parent;
+  }
+
+  /**
+   * Sets the parent.
+   * @param parent the parent to set
+   */
+  public void setParent(InternalInterfaceCrossSection parent) {
+    this.parent = parent;
+  }
 
 }

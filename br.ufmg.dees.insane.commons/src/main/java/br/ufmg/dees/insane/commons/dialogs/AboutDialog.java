@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.dialogs;
 
 import br.ufmg.dees.insane.commons.InsaneProperties;
@@ -52,226 +53,224 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.border.MatteBorder;
 
 /**
+ * About Dialog.
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @since July 2004
  */
 public class AboutDialog extends EnhancedDialog {
 
-	private static final long serialVersionUID = 1L;
-	private final JButton close;
+  private static final long serialVersionUID = 1L;
+  private final JButton close;
 
-	/**
-	 * Constructor.
-	 * @param parent The parent InsaneInterface
-	 */
-	public AboutDialog(InsaneInterface parent) {
-		super(parent, "", true);
+  /**
+   * Constructor.
+   * 
+   * @param parent The parent InsaneInterface
+   */
+  public AboutDialog(InsaneInterface parent) {
+    super(parent, "", true);
 
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichFull", parent.getLocale());
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.full.langpack.UiRichFull",
+        parent.getLocale());
 
-		this.setTitle(bundle.getString("aboutTitle"));
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);
-		
-		JPanel content = new JPanel(new BorderLayout());
-		content.setBorder(new EmptyBorder(12, 12, 12, 12));
-		setContentPane(content);
+    this.setTitle(bundle.getString("aboutTitle"));
+    Image ico = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    this.setIconImage(ico);
 
-		content.add(BorderLayout.CENTER, new AboutPanel(parent));
+    JPanel content = new JPanel(new BorderLayout());
+    content.setBorder(new EmptyBorder(12, 12, 12, 12));
+    setContentPane(content);
 
-		JPanel buttonPanel = new JPanel();
-		buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.X_AXIS));
-		buttonPanel.setBorder(new EmptyBorder(12, 0, 0, 0));
+    content.add(BorderLayout.CENTER, new AboutPanel(parent));
 
-		buttonPanel.add(Box.createGlue());
-		close = new JButton(bundle.getString("aboutClose"));
-		close.addActionListener(new ActionHandler());
-		getRootPane().setDefaultButton(close);
-		buttonPanel.add(close);
-		buttonPanel.add(Box.createGlue());
-		content.add(BorderLayout.SOUTH, buttonPanel);
+    JPanel buttonPanel = new JPanel();
+    buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.X_AXIS));
+    buttonPanel.setBorder(new EmptyBorder(12, 0, 0, 0));
 
-		pack();
-		setResizable(false);
-		setLocationRelativeTo(parent);
-		this.setVisible(true);
-	}
+    buttonPanel.add(Box.createGlue());
+    close = new JButton(bundle.getString("aboutClose"));
+    close.addActionListener(new ActionHandler());
+    getRootPane().setDefaultButton(close);
+    buttonPanel.add(close);
+    buttonPanel.add(Box.createGlue());
+    content.add(BorderLayout.SOUTH, buttonPanel);
 
-	/**ok() method.*/
-	@Override
-	public void ok() {
-		dispose();
-	}
+    pack();
+    setResizable(false);
+    setLocationRelativeTo(parent);
+    this.setVisible(true);
+  }
 
-	/**cancel() method.*/
-	@Override
-	public void cancel() {
-		dispose();
-	}
+  /** ok() method. */
+  @Override
+  public void ok() {
+    dispose();
+  }
 
-	/**
-	 * A implementation of  ActionListener.
-	 *
-	 */
-	class ActionHandler implements ActionListener {
-		
-		/** {@inheritDoc} */
-		public void actionPerformed(ActionEvent evt) {
-			dispose();
-		}
-	}
+  /** cancel() method. */
+  @Override
+  public void cancel() {
+    dispose();
+  }
 
-	/**
-	 * A JComponent implementation to the Help About panel.
-	 *
-	 */
-	static class AboutPanel extends JComponent {
+  /**
+   * A implementation of ActionListener.
+   *
+   */
+  class ActionHandler implements ActionListener {
 
-		private static final long serialVersionUID = 1L;
+    @Override
+    public void actionPerformed(ActionEvent evt) {
+      dispose();
+    }
+  }
 
-		private final InsaneInterface parent;
-		private final ImageIcon image;
-		private final Vector<String> text;
-		private int scrollPosition;
-		private final AnimationThread thread;
-		private int maxWidth;
-		private final FontMetrics fm;
+  /**
+   * A JComponent implementation to the Help About panel.
+   *
+   */
+  static class AboutPanel extends JComponent {
 
-		public static final int TOP = 5;
-		public static final int BOTTOM = 130;
-		public static final int LEFT = 200;
+    private static final long serialVersionUID = 1L;
 
-		/**
-		 * The constructor.
-		 * @param parent The parent InsaneInterface
-		 */
-		AboutPanel(InsaneInterface parent) {
-			this.parent = parent;
-			setFont(new Font("Dialog", Font.PLAIN, 15));
-			fm = getFontMetrics(getFont());
+    private final InsaneInterface parent;
+    private final ImageIcon image;
+    private final Vector<String> text;
+    private int scrollPosition;
+    private final AnimationThread thread;
+    private int maxWidth;
+    private final FontMetrics fm;
 
-			setForeground(new Color(96, 96, 96));
-			image = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane.jpg"));
+    public static final int TOP = 5;
+    public static final int BOTTOM = 130;
+    public static final int LEFT = 200;
 
-			setBorder(new MatteBorder(1, 1, 1, 1, Color.gray));
+    /**
+     * The constructor.
+     * 
+     * @param parent The parent InsaneInterface
+     */
+    AboutPanel(InsaneInterface parent) {
+      this.parent = parent;
+      setFont(new Font("Dialog", Font.PLAIN, 15));
+      fm = getFontMetrics(getFont());
 
-			text = new Vector<String>(50);
+      setForeground(new Color(96, 96, 96));
+      image = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane.jpg"));
 
-			String str = InsaneProperties.getAboutText(parent.getLocale());
-			StringTokenizer st = new StringTokenizer(str, "||");
-			while (st.hasMoreTokens()) {
-				String line = st.nextToken();
-				text.addElement(line);
-				maxWidth = Math.max(maxWidth,
-						fm.stringWidth(line) + 10);
-			}
+      setBorder(new MatteBorder(1, 1, 1, 1, Color.gray));
 
-			scrollPosition = -270;
+      text = new Vector<String>(50);
 
-			thread = new AnimationThread();
-		}
+      String str = InsaneProperties.getAboutText(parent.getLocale());
+      StringTokenizer st = new StringTokenizer(str, "||");
+      while (st.hasMoreTokens()) {
+        String line = st.nextToken();
+        text.addElement(line);
+        maxWidth = Math.max(maxWidth, fm.stringWidth(line) + 10);
+      }
 
-		/** {@inheritDoc} */
-		@Override
-		public void paintComponent(Graphics g) {
-			g.setColor(Color.BLACK);
+      scrollPosition = -270;
 
-			image.paintIcon(this, g, 1, 1);
+      thread = new AnimationThread();
+    }
 
-			FontMetrics fm = g.getFontMetrics();
-			
-			ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.Commons", parent.getCurrentLocale());
-			String version = bundle.getString("gVersion") + " " + InsaneProperties.getVersion();
-			g.setFont(new Font("Dialog", Font.PLAIN, 15));
-			g.setColor(Color.WHITE);
-			g.drawString(version, 20, image.getIconHeight() - fm.getDescent() - 15);
-			
-			g = g.create((getWidth() + LEFT - maxWidth) / 2, TOP, maxWidth, getHeight() - TOP - BOTTOM);
+    @Override
+    public void paintComponent(Graphics g) {
+      g.setColor(Color.BLACK);
 
-			int height = fm.getHeight();
-			int firstLine = scrollPosition / height;
+      image.paintIcon(this, g, 1, 1);
 
-			int firstLineOffset = height - scrollPosition % height;
-			int lines = (getHeight() - TOP - BOTTOM) / height;
+      FontMetrics fm = g.getFontMetrics();
 
-			int y = firstLineOffset;
+      ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons",
+          parent.getCurrentLocale());
+      String version = bundle.getString("gVersion") + " " + InsaneProperties.getVersion();
+      g.setFont(new Font("Dialog", Font.PLAIN, 15));
+      g.setColor(Color.WHITE);
+      g.drawString(version, 20, image.getIconHeight() - fm.getDescent() - 15);
 
-			//g.setFont(new Font("Dialog", Font.PLAIN, 10));
-			g.setColor(Color.BLACK);
-			
-			for (int i = 0; i <= lines; i++) {
-				if (i + firstLine >= 0 && i + firstLine < text.size()) {
-					String line = text.get(i + firstLine);
-					g.drawString(line, (maxWidth - fm.stringWidth(line)) / 2, y);
-				}
-				y += fm.getHeight();
-			}
-		}
-		/** {@inheritDoc} */
-		@Override
-		public Dimension getPreferredSize() {
-			return new Dimension(1 + image.getIconWidth(),
-					1 + image.getIconHeight());
-		}
+      g = g.create((getWidth() + LEFT - maxWidth) / 2, TOP, maxWidth, getHeight() - TOP - BOTTOM);
 
-		/** {@inheritDoc} */
-		@Override
-		public void addNotify() {
-			super.addNotify();
-			thread.start();
-		}
+      int height = fm.getHeight();
+      int firstLine = scrollPosition / height;
 
-		/** {@inheritDoc} */
-		@Override
-		public void removeNotify() {
-			super.removeNotify();
-			thread.kill();
-		}
+      int firstLineOffset = height - scrollPosition % height;
+      int lines = (getHeight() - TOP - BOTTOM) / height;
 
+      int y = firstLineOffset;
 
-		/**
-		 * A class representing the help animation.
-		 *
-		 */
-		class AnimationThread extends Thread {
-			private boolean running = true;
+      g.setColor(Color.BLACK);
 
-			
-			/**
-			 * The constructor.
-			 */
-			AnimationThread() {
-				super("About box animation thread");
-				setPriority(Thread.MIN_PRIORITY);
-			}
-			
-			/** {@inheritDoc} */
-			public void kill() {
-				running = false;
-			}
+      for (int i = 0; i <= lines; i++) {
+        if (i + firstLine >= 0 && i + firstLine < text.size()) {
+          String line = text.get(i + firstLine);
+          g.drawString(line, (maxWidth - fm.stringWidth(line)) / 2, y);
+        }
+        y += fm.getHeight();
+      }
+    }
 
-			/** {@inheritDoc} */
-			@Override
-			public void run() {
-				FontMetrics fm = getFontMetrics(getFont());
-				int max = (text.size() * fm.getHeight());
+    @Override
+    public Dimension getPreferredSize() {
+      return new Dimension(1 + image.getIconWidth(), 1 + image.getIconHeight());
+    }
 
-				while (running)	{
-					scrollPosition += 2;
+    @Override
+    public void addNotify() {
+      super.addNotify();
+      thread.start();
+    }
 
-					if (scrollPosition > max) {
-						scrollPosition = -250;	
-					}
-					try	{
-						Thread.sleep(100);
-					} catch (Exception e) { }
+    @Override
+    public void removeNotify() {
+      super.removeNotify();
+      thread.kill();
+    }
 
-					repaint(LEFT + getWidth() / 2 - maxWidth, TOP, maxWidth * 2, getHeight() - TOP - BOTTOM);
-				}
-			}
+    /**
+     * A class representing the help animation.
+     *
+     */
+    class AnimationThread extends Thread {
+      private boolean running = true;
 
-		}
+      /**
+       * The constructor.
+       */
+      AnimationThread() {
+        super("About box animation thread");
+        setPriority(Thread.MIN_PRIORITY);
+      }
 
-	}
+      public void kill() {
+        running = false;
+      }
+
+      @Override
+      public void run() {
+        FontMetrics fm = getFontMetrics(getFont());
+        int max = (text.size() * fm.getHeight());
+
+        while (running) {
+          scrollPosition += 2;
+
+          if (scrollPosition > max) {
+            scrollPosition = -250;
+          }
+          try {
+            Thread.sleep(100);
+          } catch (Exception e) {
+            //does nothing
+          }
+
+          repaint(LEFT + getWidth() / 2 - maxWidth, TOP, maxWidth * 2, getHeight() - TOP - BOTTOM);
+        }
+      }
+
+    }
+
+  }
 
 }

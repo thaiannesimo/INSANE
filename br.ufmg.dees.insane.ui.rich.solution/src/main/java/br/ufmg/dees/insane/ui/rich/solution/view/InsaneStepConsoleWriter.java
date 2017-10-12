@@ -110,7 +110,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
    */
   private void initComponents() {
 
-    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichSolution", parent.getCurrentLocale());
+    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.solution.langpack.UiRichSolution", parent.getCurrentLocale());
 
     this.setTitle(bundle.getString("swConsoleWriter"));
     Image ico = Toolkit.getDefaultToolkit()
@@ -178,10 +178,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
     this.dispose();
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
-
+  @Override
   public void update(Observable o, Object arg) {
     DecimalFormat fmt = new DecimalFormat();
     DecimalFormatSymbols fsym = new DecimalFormatSymbols();

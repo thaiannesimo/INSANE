@@ -48,7 +48,6 @@ public class FrameGeometricallyNonLinear extends Frame {
     return "FrameGeometricallyNonLinear";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIncrementalC(Element e) throws Exception {
     FrameElement e1 = (FrameElement) e;
@@ -73,7 +72,6 @@ public class FrameGeometricallyNonLinear extends Frame {
     return (aux2);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getE(Element e) {
 
@@ -98,7 +96,6 @@ public class FrameGeometricallyNonLinear extends Frame {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getF(Element e) throws Exception {
     FrameElement e1 = (FrameElement) e;
@@ -145,7 +142,7 @@ public class FrameGeometricallyNonLinear extends Frame {
         elm.getActionsAtExtremitiesPreviousIteration());
 
     if (elm.hasLiberations()) {
-      int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize() * 2;
+      int ndf = elm.getAnalysisModel().getDofLabels(1).get(0).getSize() * 2;
       IMatrix mat2 = new IMatrix(ndf, ndf);
 
       // Changing stiffness matrix because of liberations at extremity
@@ -195,7 +192,7 @@ public class FrameGeometricallyNonLinear extends Frame {
     IVector vec = anl.getLocalInternalForceVector(prop, prevU, u, prevF, f);
 
     if (elm.hasLiberations()) {
-      int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize() * 2;
+      int ndf = elm.getAnalysisModel().getDofLabels(1).get(0).getSize() * 2;
 
       IVector vec2 = new IVector(ndf);
 

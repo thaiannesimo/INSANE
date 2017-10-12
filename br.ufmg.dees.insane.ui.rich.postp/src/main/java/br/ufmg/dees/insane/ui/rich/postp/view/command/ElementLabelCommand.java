@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -30,42 +31,48 @@ import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 
 /**
  * Command to set on/off the element labels.
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @since December 2006
  */
 public class ElementLabelCommand implements Command {
 
-//	private GeneralInternalInterfacePostpJOGL parent;
+  // private GeneralInternalInterfacePostpJOGL parent;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param parent The parent interface
-	 */
-	public ElementLabelCommand(GeneralInternalInterfacePostp parent) {
-//		this.parent = parent;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param parent The parent interface
+   */
+  public ElementLabelCommand(GeneralInternalInterfacePostp parent) {
+    // this.parent = parent;
+  }
 
-	/** {@inheritDoc} */
-	public void execute() {
-//		if (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getFaceVisualizable().isLabelOn()) {
-//			((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getFaceVisualizable().setLabelOn(false);
-//			parent.getView().getDrawingArea().setRepainting(false);
-//		} else {
-//			((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getFaceVisualizable().setLabelOn(true);
-//			parent.getView().getDrawingArea().setRepainting(true);
-//			parent.getView().getDrawingArea().repaint();
-//		}
-//		parent.getView().getDrawingArea().repaint();
-	}
+  @Override
+  public void execute() {
+    // if (((PostpViewStateJOGL) ((IViewJOGL)
+    // this.parent.getView()).getViewStateJOGL()).getFaceVisualizable().isLabelOn())
+    // {
+    // ((PostpViewStateJOGL) ((IViewJOGL)
+    // this.parent.getView()).getViewStateJOGL()).getFaceVisualizable().setLabelOn(false);
+    // parent.getView().getDrawingArea().setRepainting(false);
+    // } else {
+    // ((PostpViewStateJOGL) ((IViewJOGL)
+    // this.parent.getView()).getViewStateJOGL()).getFaceVisualizable().setLabelOn(true);
+    // parent.getView().getDrawingArea().setRepainting(true);
+    // parent.getView().getDrawingArea().repaint();
+    // }
+    // parent.getView().getDrawingArea().repaint();
+  }
 
-	/** {@inheritDoc} */
-	public void undo() {
+  @Override
+  public void undo() {
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void redo() {
+  @Override
+  public void redo() {
 
-	}
+  }
 
 }

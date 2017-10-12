@@ -122,7 +122,6 @@ public class PostpController extends Controller {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public synchronized void init() {
     this.clearComposers();
@@ -145,12 +144,10 @@ public class PostpController extends Controller {
     contoursNodalResultsComposer = new ContoursNodalResultsComposer(this.view, this.model);
     this.addComposer(contoursNodalResultsComposer);
 
-    contoursNodalLayersResultsComposer = new ContoursNodalLayersResultsComposer(this.view,
-        this.model);
+    contoursNodalLayersResultsComposer = new ContoursNodalLayersResultsComposer(this.view, this.model);
     this.addComposer(contoursNodalLayersResultsComposer);
 
-    contoursElementsLayersResultsComposer = new ContoursElementLayersResultsComposer(this.view,
-        this.model);
+    contoursElementsLayersResultsComposer = new ContoursElementLayersResultsComposer(this.view, this.model);
     this.addComposer(contoursElementsLayersResultsComposer);
 
     contoursElementsResultsComposer = new ContoursElementResultsComposer(this.view, this.model);
@@ -198,13 +195,11 @@ public class PostpController extends Controller {
     this.addComposer(crackPathComposer);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IView getView() {
     return this.view;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void add(Object arg0) {
     // TODO Auto-generated method stub
@@ -219,7 +214,6 @@ public class PostpController extends Controller {
     numberFormat.setMaximumFractionDigits(10);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void compose() {
 
@@ -246,7 +240,6 @@ public class PostpController extends Controller {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public synchronized void display(GLAutoDrawable drawable) {
     boolean temp = true;
@@ -273,7 +266,6 @@ public class PostpController extends Controller {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public void fit() {
     Rectangle2D.Double limits = findMinMax();
@@ -300,7 +292,6 @@ public class PostpController extends Controller {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public synchronized Rectangle2D.Double findMinMax() {
     IMatrix pt = new IMatrix(1, 4);
@@ -338,42 +329,36 @@ public class PostpController extends Controller {
     return limits;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Object get(Point2D arg0) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isSelected() {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Point pick(Point arg0) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void remove(Object arg0) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public void removeAll() {
     // TODO Auto-generated method stub
@@ -389,25 +374,16 @@ public class PostpController extends Controller {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public void selectAll() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setView(IView view) {
     this.view = (PostpView) view;
   }
-
-  // /** {@inheritDoc} */
-  // @Override
-  // public void select(Point p) {
-  // // TODO Auto-generated method stub
-  //
-  // }
 
   /**
    * Return the HalfEdgeDataStructure.
@@ -439,6 +415,7 @@ public class PostpController extends Controller {
   }
 
   /**
+   * Returns the intFrame.
    * @return the intFrame
    */
   public GeneralInternalInterfacePostp getIntFrame() {
@@ -446,25 +423,23 @@ public class PostpController extends Controller {
   }
 
   /**
+   * Sets the intFrame.
    * @param intFrame the intFrame to set
    */
   public void setIntFrame(GeneralInternalInterfacePostp intFrame) {
     this.intFrame = intFrame;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void clearComposers() {
     this.getComposers().clear();
   }
 
-  /** {@inheritDoc} */
   @Override
   public void addComposer(Composable c) {
     this.getComposers().add(c);
   }
 
-  /** {@inheritDoc} */
   @Override
   public void removeComposer(String label) {
     Iterator<Composable> it = this.getComposers().iterator();
@@ -532,6 +507,7 @@ public class PostpController extends Controller {
   }
 
   /**
+   * Returns the visibleVerticesList.
    * @return the visibleVerticesList
    */
   public ArrayList<Vertex> getVisibleVerticesList() {
@@ -539,6 +515,7 @@ public class PostpController extends Controller {
   }
 
   /**
+   * Sets the visibleVerticesList.
    * @param visibleVerticesList the visibleVerticesList to set
    */
   public void setVisibleVerticesList(ArrayList<Vertex> visibleVerticesList) {
@@ -546,6 +523,7 @@ public class PostpController extends Controller {
   }
 
   /**
+   * Returns the visibleFacesList.
    * @return the visibleFacesList
    */
   public ArrayList<Face> getVisibleFacesList() {
@@ -553,6 +531,7 @@ public class PostpController extends Controller {
   }
 
   /**
+   * Sets the visibleFacesList.
    * @param visibleFacesList the visibleFacesList to set
    */
   public void setVisibleFacesList(ArrayList<Face> visibleFacesList) {
@@ -560,6 +539,7 @@ public class PostpController extends Controller {
   }
 
   /**
+   * Returns the visibleEdgesList.
    * @return the visibleEdgesList
    */
   public ArrayList<Edge> getVisibleEdgesList() {
@@ -567,6 +547,7 @@ public class PostpController extends Controller {
   }
 
   /**
+   * Sets the visibleEdgesList.
    * @param visibleEdgesList the visibleEdgesList to set
    */
   public void setVisibleEdgesList(ArrayList<Edge> visibleEdgesList) {
@@ -591,14 +572,12 @@ public class PostpController extends Controller {
     this.keyDiagram = keyDiagram;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Vertex computeBarycenter() {
     this.setBarycenter(ComputationalGeometry.barycentre(this.vertices));
     return this.getBarycenter();
   }
 
-  /** {@inheritDoc} */
   @Override
   public List<ArrayList<Object>> removeSelection() {
     // TODO Auto-generated method stub
@@ -631,6 +610,7 @@ public class PostpController extends Controller {
   }
 
   /**
+   * Sets postpModel.
    * @param postpModel postpmodel
    */
   public void setPostpModel(PostpModel postpModel) {
@@ -645,34 +625,34 @@ public class PostpController extends Controller {
   //
   // // getting delta value
   // IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-  // Point auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
+  // Point auxView = this.view.getDrawingAreaJogl().getViewUnity(aux);
   // Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
   // IPoint3d aux2 = new
-  // IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
+  // IPoint3d(this.view.getDrawingAreaJogl().getWorldUnity(auxView2));
   // double deltaY = 35.0 * aux2.distance(aux);
   // double deltaX = 1.2 * deltaY / 35.0;
   //
   // // getting delta value
-  // aux = new IPoint3d(this.view.getDrawingAreaJOGL().getWidth(), 0.0, 0.0);
-  // auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
+  // aux = new IPoint3d(this.view.getDrawingAreaJogl().getWidth(), 0.0, 0.0);
+  // auxView = this.view.getDrawingAreaJogl().getViewUnity(aux);
   // auxView2 = new Point(0, 0);
   // aux2 = new
-  // IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
+  // IPoint3d(this.view.getDrawingAreaJogl().getWorldUnity(auxView2));
   // double width = aux2.getX();
   //
   // // getting delta value
-  // aux = new IPoint3d(0.0, this.view.getDrawingAreaJOGL().getHeight(), 0.0);
-  // auxView = this.view.getDrawingAreaJOGL().getViewUnity(aux);
+  // aux = new IPoint3d(0.0, this.view.getDrawingAreaJogl().getHeight(), 0.0);
+  // auxView = this.view.getDrawingAreaJogl().getViewUnity(aux);
   // auxView2 = new Point(0, 0);
   // aux2 = new
-  // IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
+  // IPoint3d(this.view.getDrawingAreaJogl().getWorldUnity(auxView2));
   // double heigth = aux2.getY();
   //
   // double delta = 2 * deltaX;
   //
   // double positionX = 0.97 * width;
   // double positionY = -0.94 * heigth;
-  // double positionZ = this.view.getDrawingAreaJOGL().getLimits()[4];
+  // double positionZ = this.view.getDrawingAreaJogl().getLimits()[4];
   //
   // GLU glu = new GLU();
   // gl.glEnable(GL.GL_LIGHT0);

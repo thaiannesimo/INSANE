@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -75,8 +76,7 @@ import javax.swing.event.ChangeListener;
  * @author Cordeiro, Debora; Lopes, Leandro
  * @since 21 Oct 2009
  */
-public class LoadingElementsConcentratedDialog extends JDialog
-    implements ActionListener, ChangeListener {
+public class LoadingElementsConcentratedDialog extends JDialog implements ActionListener, ChangeListener {
 
   private static final long serialVersionUID = 1L;
 
@@ -99,8 +99,8 @@ public class LoadingElementsConcentratedDialog extends JDialog
   private ArrayList<Edge> edgeList;
   private Combinable combinable;
   private ArrayList<String> leftList;
-  private ArrayList<String> loadingsID;
-  private ArrayList<String> concLoadID;
+  private ArrayList<String> loadingsId;
+  private ArrayList<String> concLoadId;
   private ArrayList<DomainLoad> concLoadsList;
   private Image ico;
 
@@ -114,19 +114,18 @@ public class LoadingElementsConcentratedDialog extends JDialog
    * @param parent The InternalInterfaceAttributes
    * @param edgeList ArrayList of edges
    */
-  public LoadingElementsConcentratedDialog(/* General */InternalInterfaceAttributes parent,
-      ArrayList<Edge> edgeList) {
+  public LoadingElementsConcentratedDialog(/* General */InternalInterfaceAttributes parent, ArrayList<Edge> edgeList) {
     this.intFrame = parent;
     this.edgeList = edgeList;
     this.combinable = intFrame.getCombinable();
-    this.loadingsID = combinable.getLoadingsLabels();
-    this.concLoadID = new ArrayList<String>();
-    this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
+    this.loadingsId = combinable.getLoadingsLabels();
+    this.concLoadId = new ArrayList<String>();
+    this.leftList = combinable.getAnalysisModelDofLabels().getPointValue();
     numberFormat = NumberFormat.getNumberInstance(Locale.UK);
     numberFormat.setMaximumFractionDigits(3);
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
         intFrame.getOwner().getLocale());
-    this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichMeshJOGL",
+    this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
         intFrame.getOwner().getLocale());
     this.w = 520;
     init();
@@ -178,8 +177,7 @@ public class LoadingElementsConcentratedDialog extends JDialog
 
     JPanel loadingPanel = new JPanel();
     loadingPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-    loadingPanel
-        .setBorder(BorderFactory.createTitledBorder(bundle2.getString("dlgLECChooseLoading")));
+    loadingPanel.setBorder(BorderFactory.createTitledBorder(bundle2.getString("dlgLECChooseLoading")));
     this.setDimensionComponent(loadingPanel, dimLoadingPanel);
 
     Dimension dimComboBox = new Dimension(180, 25);
@@ -187,11 +185,11 @@ public class LoadingElementsConcentratedDialog extends JDialog
 
     this.setDimensionComponent(loadings, dimComboBox);
 
-    for (int i = 0; i < loadingsID.size(); i++) {
-      loadings.addItem(loadingsID.get(i));
+    for (int i = 0; i < loadingsId.size(); i++) {
+      loadings.addItem(loadingsId.get(i));
     }
 
-    if (loadingsID.size() != 0) {
+    if (loadingsId.size() != 0) {
       loadings.setSelectedIndex(0);
     }
 
@@ -218,8 +216,7 @@ public class LoadingElementsConcentratedDialog extends JDialog
 
     JPanel loadingPanel2 = new JPanel();
     loadingPanel2.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-    loadingPanel2
-        .setBorder(BorderFactory.createTitledBorder(bundle2.getString("dlgLECChooseConcLoad")));
+    loadingPanel2.setBorder(BorderFactory.createTitledBorder(bundle2.getString("dlgLECChooseConcLoad")));
     this.setDimensionComponent(loadingPanel2, dimLoadingPanel);
 
     Dimension dimComboBox = new Dimension(180, 25);
@@ -256,11 +253,10 @@ public class LoadingElementsConcentratedDialog extends JDialog
     distancePanel.setLayout(new BoxLayout(distancePanel, BoxLayout.X_AXIS));
     this.setDimensionComponent(distancePanel, dimDistancePanel);
 
-    String length = numberFormat.format(edgeList.get(0).getLength());
-
     JPanel panelLength = new JPanel();
     panelLength.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
     panelLength.setBorder(BorderFactory.createTitledBorder(bundle2.getString("length")));
+    String length = numberFormat.format(edgeList.get(0).getLength());
     fieldLenght = new JTextField();
     fieldLenght.setText("" + length);
     fieldLenght.setEditable(false);
@@ -297,15 +293,14 @@ public class LoadingElementsConcentratedDialog extends JDialog
   private JPanel getAnalysisPanel() {
 
     Dimension dimAnalysisPanel = new Dimension(w, 45);
-    Dimension dimTxtf = new Dimension(w - 20, 20);
 
     JPanel elemAnalysisPanel = new JPanel();
     elemAnalysisPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-    elemAnalysisPanel
-        .setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg0")));
+    elemAnalysisPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg0")));
     this.setDimensionComponent(elemAnalysisPanel, dimAnalysisPanel);
 
     JLabel label = new JLabel(combinable.getAnalysisModelLabel());
+    Dimension dimTxtf = new Dimension(w - 20, 20);
     this.setDimensionComponent(label, dimTxtf);
 
     elemAnalysisPanel.add(label);
@@ -323,8 +318,7 @@ public class LoadingElementsConcentratedDialog extends JDialog
     panelLoads.setLayout(new BoxLayout(panelLoads, BoxLayout.X_AXIS));
     this.setDimensionComponent(panelLoads, new Dimension(w, 190));
 
-    ImageIcon img = new ImageIcon(
-        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElementLoad.gif"));
+    ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElementLoad.gif"));
     panelLoads.add(getImagePanel(img));
 
     tableLoads = new TwoPanelsTable(panelLoads, leftList, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
@@ -399,8 +393,6 @@ public class LoadingElementsConcentratedDialog extends JDialog
     return panelButtons;
   }
 
-  // ****************************************************************************
-
   /**
    * Sets the dimensions for the components.
    * 
@@ -414,7 +406,7 @@ public class LoadingElementsConcentratedDialog extends JDialog
     comp.setMaximumSize(dim);
   }
 
-  /** {@inheritDoc} */
+  @Override
   @SuppressWarnings({ "rawtypes", "unchecked" })
   public void actionPerformed(ActionEvent e) {
 
@@ -447,7 +439,7 @@ public class LoadingElementsConcentratedDialog extends JDialog
         fieldDistA.setEnabled(true);
       }
     } else if (e.getSource() == loadings) {
-      updateConcLoadsID();
+      updateConcLoadsId();
       updateConcLoads();
 
       // Habilita o botao modify se existir algum carregamento selecionado.
@@ -487,8 +479,6 @@ public class LoadingElementsConcentratedDialog extends JDialog
 
         if (control) {
           for (int i = 0; i < edgeList.size(); i++) {
-            DomainPontualLoad pl = new DomainPontualLoad((String) concLoads.getSelectedItem());
-            ArrayList<PointLoad> list = new ArrayList<PointLoad>();
             PointLoad pointLoad = new PointLoad();
             pointLoad.setCoord(Double.parseDouble(fieldDistA.getText()), 0.0, 0.0);
             DoublePointValues values = new DoublePointValues();
@@ -500,13 +490,15 @@ public class LoadingElementsConcentratedDialog extends JDialog
             }
 
             pointLoad.setLoad(values);
+            ArrayList<PointLoad> list = new ArrayList<PointLoad>();
             list.add(pointLoad);
+
+            DomainPontualLoad pl = new DomainPontualLoad((String) concLoads.getSelectedItem());
             pl.setList(list);
 
             try {
               this.combinable.getLoading((String) loadings.getSelectedItem())
-                  .getDomainLoad(edgeList.get(i).getId(), (String) concLoads.getSelectedItem())
-                  .setList(list);
+                  .getDomainLoad(edgeList.get(i).getId(), (String) concLoads.getSelectedItem()).setList(list);
             } catch (NullPointerException n) {
               try {
                 this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads()
@@ -534,12 +526,12 @@ public class LoadingElementsConcentratedDialog extends JDialog
           ((IView) intFrame.getView()).getDrawingArea().display();
         } else {
           fieldDistA.setText("0.0");
-          JOptionPane.showMessageDialog(this, bundle2.getString("dlgLECWarning"),
-              bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
+          JOptionPane.showMessageDialog(this, bundle2.getString("dlgLECWarning"), bundle2.getString("errorMessage"),
+              JOptionPane.ERROR_MESSAGE);
         }
       } catch (NumberFormatException exc) {
-        JOptionPane.showMessageDialog(this, bundle2.getString("dlgLEDWarning2"),
-            bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(this, bundle2.getString("dlgLEDWarning2"), bundle2.getString("errorMessage"),
+            JOptionPane.ERROR_MESSAGE);
       }
     }
   }
@@ -555,11 +547,10 @@ public class LoadingElementsConcentratedDialog extends JDialog
       for (int i = 0; i < l.getElementLoads().get(edgeList.get(0).getId()).size(); i++) {
         if (l.getElementLoads().get(edgeList.get(0).getId()).get(i).getId()
             .equals((String) concLoads.getSelectedItem())) {
-          valuesA = l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(0)
-              .getLoads();
+          valuesA = l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(0).getLoads();
           if (fieldDistA != null) {
-            fieldDistA.setText("" + l.getElementLoads().get(edgeList.get(0).getId()).get(i)
-                .getList().get(0).getCoord().getX());
+            fieldDistA.setText(
+                "" + l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(0).getCoord().getX());
           }
           i = l.getElementLoads().get(edgeList.get(0).getId()).size();
         }
@@ -581,15 +572,15 @@ public class LoadingElementsConcentratedDialog extends JDialog
   /**
    * Updates the concentrated loads ids.
    */
-  public void updateConcLoadsID() {
+  public void updateConcLoadsId() {
     try {
-      concLoadID = new ArrayList<String>();
+      concLoadId = new ArrayList<String>();
       Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
       ArrayList<DomainLoad> values = l.getElementLoads().get(edgeList.get(0).getId());
 
       for (int i = 0; i < values.size(); i++) {
         if (values.get(i) instanceof DomainPontualLoad) {
-          concLoadID.add(values.get(i).getId());
+          concLoadId.add(values.get(i).getId());
         }
       }
     } catch (NullPointerException e) {
@@ -607,8 +598,8 @@ public class LoadingElementsConcentratedDialog extends JDialog
 
       if (loadings.getSelectedItem() != null) {
         if (edgeList.size() == 1) {
-          concLoadsList = this.combinable.getLoading((String) loadings.getSelectedItem())
-              .getElementLoads().get(edgeList.get(0).getId());
+          concLoadsList = this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads()
+              .get(edgeList.get(0).getId());
         }
       }
       concLoads.removeAllItems();
@@ -634,6 +625,7 @@ public class LoadingElementsConcentratedDialog extends JDialog
   }
 
   /**
+   * Returns the loadings.
    * @return the loadings
    */
   public JComboBox<String> getLoadings() {
@@ -641,6 +633,7 @@ public class LoadingElementsConcentratedDialog extends JDialog
   }
 
   /**
+   * Sets the loadings.
    * @param loadings the loadings to set
    */
   public void setLoadings(JComboBox<String> loadings) {
@@ -648,6 +641,7 @@ public class LoadingElementsConcentratedDialog extends JDialog
   }
 
   /**
+   * Returns the concLoads.
    * @return the concLoads
    */
   public JComboBox<String> getConcLoads() {
@@ -655,6 +649,7 @@ public class LoadingElementsConcentratedDialog extends JDialog
   }
 
   /**
+   * Sets the concLoads.
    * @param concLoads the concLoads to set
    */
   public void setConcLoads(JComboBox<String> concLoads) {
@@ -662,28 +657,31 @@ public class LoadingElementsConcentratedDialog extends JDialog
   }
 
   /**
-   * @return the concLoadID
+   * Returns the concLoadId.
+   * @return the concLoadId
    */
-  public ArrayList<String> getConcLoadID() {
-    return concLoadID;
+  public ArrayList<String> getConcLoadId() {
+    return concLoadId;
   }
 
   /**
-   * @param concLoadID the concLoadID to set
+   * Sets the concLoadId.
+   * @param concLoadId the concLoadID to set
    */
-  public void setConcLoadID(ArrayList<String> concLoadID) {
-    this.concLoadID = concLoadID;
+  public void setConcLoadId(ArrayList<String> concLoadId) {
+    this.concLoadId = concLoadId;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void stateChanged(ChangeEvent e) {
   }
 
   /**
-   * @return the allConcLoadID
+   * Returns the allConcLoadId.
+   * @return the allConcLoadId
    */
-  public ArrayList<String> getAllConcLoadID() {
-    ArrayList<String> allConcLoadID = new ArrayList<String>();
+  public ArrayList<String> getAllConcLoadId() {
+    ArrayList<String> allConcLoadId = new ArrayList<String>();
     Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
 
     ArrayList<String> keys = new ArrayList<String>();
@@ -692,21 +690,21 @@ public class LoadingElementsConcentratedDialog extends JDialog
     for (int i = 0; i < keys.size(); i++) {
       ArrayList<DomainLoad> values = l.getElementLoads().get(keys.get(i));
       for (int j = 0; j < values.size(); j++) {
-        if (values.get(j) instanceof DomainPontualLoad
-            && !allConcLoadID.contains(values.get(j).getId())) {
-          allConcLoadID.add(values.get(j).getId());
+        if (values.get(j) instanceof DomainPontualLoad && !allConcLoadId.contains(values.get(j).getId())) {
+          allConcLoadId.add(values.get(j).getId());
         }
       }
     }
 
-    return allConcLoadID;
+    return allConcLoadId;
   }
 
   /**
-   * @return the allLoadID
+   * Returns the allLoadId.
+   * @return the allLoadId
    */
-  public ArrayList<String> getAllLoadID() {
-    ArrayList<String> allLoadID = new ArrayList<String>();
+  public ArrayList<String> getAllLoadId() {
+    ArrayList<String> allLoadId = new ArrayList<String>();
     Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
 
     ArrayList<String> keys = new ArrayList<String>();
@@ -715,11 +713,11 @@ public class LoadingElementsConcentratedDialog extends JDialog
     for (int i = 0; i < keys.size(); i++) {
       ArrayList<DomainLoad> values = l.getElementLoads().get(keys.get(i));
       for (int j = 0; j < values.size(); j++) {
-        allLoadID.add(values.get(j).getId());
+        allLoadId.add(values.get(j).getId());
       }
     }
 
-    return allLoadID;
+    return allLoadId;
   }
 
 }

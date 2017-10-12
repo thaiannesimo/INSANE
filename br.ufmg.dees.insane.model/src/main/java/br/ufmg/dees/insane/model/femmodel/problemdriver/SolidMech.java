@@ -38,73 +38,61 @@ public abstract class SolidMech extends ProblemDriver implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public String getStateVariableLabel() {
     return "Displacements";
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getDerivedStateVariableLabel() {
     return "Velocities";
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getSecondDerivedStateVariableLabel() {
     return "Accelerations";
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getDualVariableLabel() {
     return "Force";
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getUnknownDualVariableLabel() {
     return "Reactions";
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getInternalVariableLabel() {
     return "GeneralizedStrains";
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getInternalDualVariableLabel() {
     return "GeneralizedStresses";
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getMPInternalVariableLabel() {
     return "Strain";
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getMPInternalDualVariableLabel() {
     return "Stress";
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getCoefficientALabel() {
     return "Mass";
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getCoefficientBLabel() {
     return "Damping";
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getCoefficientCLabel() {
     return "Stiffness";

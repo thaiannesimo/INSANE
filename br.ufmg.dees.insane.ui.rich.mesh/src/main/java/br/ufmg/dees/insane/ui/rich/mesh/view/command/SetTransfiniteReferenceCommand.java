@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -34,54 +35,56 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.SetTransfiniteReferenceDialo
 import javax.swing.JOptionPane;
 
 /**
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since May, 2016.
  */
 public class SetTransfiniteReferenceCommand implements Command {
 
-	private InternalInterface intFrame;
-	private Controller controller;
+  private InternalInterface intFrame;
+  private Controller controller;
 
-	/**
-	 * @param parent 
-	 */
-	public SetTransfiniteReferenceCommand(InternalInterface parent) {
-		this.intFrame = parent;
-		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-		controller.deSelectAll();
-	}
+  /**
+   * Constructor.
+   * @param parent parent InternalInterface
+   */
+  public SetTransfiniteReferenceCommand(InternalInterface parent) {
+    this.intFrame = parent;
+    this.controller = (Controller) ((IView) intFrame.getView()).getController();
+    controller.deSelectAll();
+  }
 
-	/**
-	 * @see br.ufmg.dees.insane.commons.command.Command#execute()
-	 */
-	public void execute() {
+  /**
+   * @see br.ufmg.dees.insane.commons.command.Command#execute()
+   */
+  public void execute() {
 
-		int e = controller.getSelectedEdgesList().size();
-		int v = controller.getSelectedVerticesList().size();
+    int e = controller.getSelectedEdgesList().size();
+    int v = controller.getSelectedVerticesList().size();
 
-		if (e != 0 && v == 1) {
+    if (e != 0 && v == 1) {
 
-			SetTransfiniteReferenceDialog dlg = new SetTransfiniteReferenceDialog(intFrame, false);
-			dlg.setVisible(true);
+      SetTransfiniteReferenceDialog dlg = new SetTransfiniteReferenceDialog(intFrame, false);
+      dlg.setVisible(true);
 
-		} else {
-			JOptionPane.showMessageDialog(intFrame, "Select some edeges and one vertex (wich must be start or end to all the selected edges).", "Info", 1);
-		}
+    } else {
+      JOptionPane.showMessageDialog(intFrame,
+          "Select some edeges and one vertex (wich must be start or end to all the selected edges).", "Info", 1);
+    }
 
-	}
+  }
 
-	/**
-	 * @see br.ufmg.dees.insane.commons.command.Command#undo()
-	 */
-	public void undo() {
+  /**
+   * @see br.ufmg.dees.insane.commons.command.Command#undo()
+   */
+  public void undo() {
 
-	}
+  }
 
-	/**
-	 * @see br.ufmg.dees.insane.commons.command.Command#redo()
-	 */
-	public void redo() {
+  /**
+   * @see br.ufmg.dees.insane.commons.command.Command#redo()
+   */
+  public void redo() {
 
-	}
+  }
 
 }

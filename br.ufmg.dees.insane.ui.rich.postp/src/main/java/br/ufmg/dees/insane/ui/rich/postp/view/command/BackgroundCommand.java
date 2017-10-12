@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -41,100 +42,108 @@ import java.awt.Color;
  */
 public class BackgroundCommand implements Command {
 
-	private GeneralInternalInterfacePostp intFrame;
+  private GeneralInternalInterfacePostp intFrame;
 
-	/**
-	 * @see gui.command.Command#execute()
-	 * @param parent The JFrame parent.
-	 */
-	public BackgroundCommand(GeneralInternalInterfacePostp parent) {
-		this.intFrame = parent;
-	}
+  /**
+   * @see gui.command.Command#execute()
+   * @param parent The JFrame parent.
+   */
+  public BackgroundCommand(GeneralInternalInterfacePostp parent) {
+    this.intFrame = parent;
+  }
 
-	/** {@inheritDoc} */
+  @Override
 
-	public void execute() {
-		PostpViewState state = ((PostpViewState) ((IView) this.intFrame.getView()).getViewState());
-		if (!state.isBackgroundDefault()) {
-			state.setBackgroundDefault(true);
-			GeneralInternalInterfacePostp.getItemBackgroundDefault().setSelected(true);
-			GeneralInternalInterfacePostp.getItemBackground().setSelected(false);
+  public void execute() {
+    PostpViewState state = ((PostpViewState) ((IView) this.intFrame.getView()).getViewState());
+    if (!state.isBackgroundDefault()) {
+      state.setBackgroundDefault(true);
+      GeneralInternalInterfacePostp.getItemBackgroundDefault().setSelected(true);
+      GeneralInternalInterfacePostp.getItemBackground().setSelected(false);
 
-			for (int i = 0; i < this.intFrame.getOwner().getDesktop().getAllFrames().length; i++) {
-				if (this.intFrame.getOwner().getDesktop().getAllFrames()[i] instanceof GeneralInternalInterfacePostp) {
-					PostpViewState currentState = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getViewState());
+      for (int i = 0; i < this.intFrame.getOwner().getDesktop().getAllFrames().length; i++) {
+        if (this.intFrame.getOwner().getDesktop().getAllFrames()[i] instanceof GeneralInternalInterfacePostp) {
+          PostpViewState currentState = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) this.intFrame
+              .getOwner().getDesktop().getAllFrames()[i]).getView()).getViewState());
 
-					currentState.getEdgeVisualizable().setColor(Color.WHITE);
-					currentState.getEdgeVisualizable().setLabelColor(Color.WHITE);
+          currentState.getEdgeVisualizable().setColor(Color.WHITE);
+          currentState.getEdgeVisualizable().setLabelColor(Color.WHITE);
 
-					currentState.getVertexVisualizable().setColor(Color.WHITE);
-					currentState.getVertexVisualizable().setLabelColor(Color.WHITE);
-					
-					currentState.getCrackPathVisualizable().setColor(Color.BLACK);
-					currentState.getCrackPathVisualizable().setLabelColor(Color.BLACK);
+          currentState.getVertexVisualizable().setColor(Color.WHITE);
+          currentState.getVertexVisualizable().setLabelColor(Color.WHITE);
 
-					currentState.setBgcolor(Color.BLACK);
-				}
-				((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getViewState().setLimitsHasChanged(true);
-				((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getDrawingArea().recompose();
-				((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getDrawingArea().display();
-			}
+          currentState.getCrackPathVisualizable().setColor(Color.BLACK);
+          currentState.getCrackPathVisualizable().setLabelColor(Color.BLACK);
 
-		} else {
-			state.setBackgroundDefault(false);
-			GeneralInternalInterfacePostp.getItemBackgroundDefault().setSelected(false);
-			GeneralInternalInterfacePostp.getItemBackground().setSelected(true);
+          currentState.setBgcolor(Color.BLACK);
+        }
+        ((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView())
+            .getViewState().setLimitsHasChanged(true);
+        ((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView())
+            .getDrawingArea().recompose();
+        ((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView())
+            .getDrawingArea().display();
+      }
 
-			for (int i = 0; i < this.intFrame.getOwner().getDesktop().getAllFrames().length; i++) {
-				if (this.intFrame.getOwner().getDesktop().getAllFrames()[i] instanceof GeneralInternalInterfacePostp) {
-					PostpViewState currentState = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getViewState());
+    } else {
+      state.setBackgroundDefault(false);
+      GeneralInternalInterfacePostp.getItemBackgroundDefault().setSelected(false);
+      GeneralInternalInterfacePostp.getItemBackground().setSelected(true);
 
-					currentState.getEdgeVisualizable().setColor(Color.BLACK);
-					currentState.getEdgeVisualizable().setLabelColor(Color.BLACK);
+      for (int i = 0; i < this.intFrame.getOwner().getDesktop().getAllFrames().length; i++) {
+        if (this.intFrame.getOwner().getDesktop().getAllFrames()[i] instanceof GeneralInternalInterfacePostp) {
+          PostpViewState currentState = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) this.intFrame
+              .getOwner().getDesktop().getAllFrames()[i]).getView()).getViewState());
 
-					currentState.getVertexVisualizable().setColor(Color.BLACK);
-					currentState.getVertexVisualizable().setLabelColor(Color.BLACK);
-					
-					currentState.getCrackPathVisualizable().setColor(Color.WHITE);
-					currentState.getCrackPathVisualizable().setLabelColor(Color.WHITE);
+          currentState.getEdgeVisualizable().setColor(Color.BLACK);
+          currentState.getEdgeVisualizable().setLabelColor(Color.BLACK);
 
-					currentState.setBgcolor(Color.WHITE);
-				}
-				((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getViewState().setLimitsHasChanged(true);
-				((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getDrawingArea().recompose();
-				((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getDrawingArea().display();
-			}
-		}
-	}
+          currentState.getVertexVisualizable().setColor(Color.BLACK);
+          currentState.getVertexVisualizable().setLabelColor(Color.BLACK);
 
-	/** {@inheritDoc} */
+          currentState.getCrackPathVisualizable().setColor(Color.WHITE);
+          currentState.getCrackPathVisualizable().setLabelColor(Color.WHITE);
 
-	public void undo() {
+          currentState.setBgcolor(Color.WHITE);
+        }
+        ((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView())
+            .getViewState().setLimitsHasChanged(true);
+        ((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView())
+            .getDrawingArea().recompose();
+        ((IView) ((GeneralInternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView())
+            .getDrawingArea().display();
+      }
+    }
+  }
 
-	}
+  @Override
 
-	/** {@inheritDoc} */
+  public void undo() {
 
-	public void redo() {
+  }
 
-	}
+  @Override
 
-	/**
-	 * The method return the getIntFrame.
-	 * 
-	 * @return the intFrame
-	 */
-	public GeneralInternalInterfacePostp getIntFrame() {
-		return intFrame;
-	}
+  public void redo() {
 
-	/**
-	 * The method sets the InternalInterfacePostp.
-	 * 
-	 * @param intFrame the intFrame to set
-	 */
-	public void setIntFrame(GeneralInternalInterfacePostp intFrame) {
-		this.intFrame = intFrame;
-	}
+  }
+
+  /**
+   * The method return the getIntFrame.
+   * 
+   * @return the intFrame
+   */
+  public GeneralInternalInterfacePostp getIntFrame() {
+    return intFrame;
+  }
+
+  /**
+   * The method sets the InternalInterfacePostp.
+   * 
+   * @param intFrame the intFrame to set
+   */
+  public void setIntFrame(GeneralInternalInterfacePostp intFrame) {
+    this.intFrame = intFrame;
+  }
 
 }

@@ -38,9 +38,8 @@ import java.util.ArrayList;
 
 /**
  * A class representing an analysis model.
- * 
- * @author Flavio Fonseca, Marcelo Lucas, Roque Pitangueira, Luciana Camara, Marcos Fonseca, Jamile
- *         Fuina, Samuel Penna, Leandro Lopes
+ * @author Flavio Fonseca, Marcelo Lucas, Roque Pitangueira, Luciana Camara, Marcos Fonseca, Jamile Fuina, Samuel Penna,
+ *         Leandro Lopes
  * @since September 2003, last modified June 2015
  */
 
@@ -50,7 +49,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Returns the IVector containing dual internal variables of the point.
-   * 
    * @param s The IVector containing dual internal variables of the point.
    * @return The IVector containing deviatoric dual internal variables of the point.
    */
@@ -60,65 +58,54 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Returns the Internal Variable Operator matrix related to analysis model type (Ex: matrix B).
-   * 
    * @param d The matrix containing local derivates of shape functions.
    * @param d2 The matrix containing local second derivates of shape functions.
    * @param n The vector containing shape functions in natural coordinates.
    * @param c The matrix containing nodal coordinates in cartesian system.
-   * @return The matrix representing the transformation between internal variable and state variable
-   *         (B)
+   * @return The matrix representing the transformation between internal variable and state variable (B)
    */
   public abstract IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c);
 
   /**
    * Returns the Internal Variable operator matrix related to analysis model type.
-   * 
    * @param d The matrix containing derivates of the shape functions.
    * @param d2 The matrix containing local second derivates of shape functions.
    * @param n The vector containing shape functions.
    * @param c The matrix containing nodal coordinates.
    * @param u The vector containing the nodal state variables
-   * @return The matrix representing the transformation between internal variable and state variable
-   *         (B)
+   * @return The matrix representing the transformation between internal variable and state variable (B)
    */
-  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c,
-      IMatrix u) {
+  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
    * Mounts the matrix of the material properties for the analysis model type.
-   * 
    * @param e The matrix of material properties.
-   * @return The matrix representing the transformation between dual internal variable and the
-   *         internal variable (D)
+   * @return The matrix representing the transformation between dual internal variable and the internal variable (D)
    */
   public abstract IMatrix getDualInternalVariablesOperator(IMatrix e);
 
   /**
-   * Mounts the constitutive operator for the analysis model type, using the informed matrix of
-   * material properties. The operator is represented by a fourth-order tensor for a classic
-   * continuum. In case of a generalized continuum, the dimension of the tensor depends on the
-   * peculiar continuum model.
-   * 
+   * Mounts the constitutive operator for the analysis model type, using the informed matrix of material properties. The
+   * operator is represented by a fourth-order tensor for a classic continuum. In case of a generalized continuum, the
+   * dimension of the tensor depends on the peculiar continuum model.
    * @param e The matrix of material properties.
-   * @return The tensor representing the transformation between the dual internal variables tensor
-   *         and the internal variables tensor.
+   * @return The tensor representing the transformation between the dual internal variables tensor and the internal
+   *         variables tensor.
    */
   public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
-   * METHOD FOR GENERALIZED CONTINUA Mounts one of the constitutive operators for the analysis model
-   * type, using the informed matrix of material properties. The operator is represented by a
-   * fourth-order tensor, with dimension dependent on the specific operator of the peculiar
-   * generalized continuum considered.
-   * 
+   * METHOD FOR GENERALIZED CONTINUA Mounts one of the constitutive operators for the analysis model type, using the
+   * informed matrix of material properties. The operator is represented by a fourth-order tensor, with dimension
+   * dependent on the specific operator of the peculiar generalized continuum considered.
    * @param e The matrix of material properties.
    * @param n The index that identifies the constitutive operator.
-   * @return The tensor representing the transformation between one of the dual internal variables
-   *         tensors and the correspondent internal variables tensor.
+   * @return The tensor representing the transformation between one of the dual internal variables tensors and the
+   *         correspondent internal variables tensor.
    */
   public Tensor getDualInternalVariablesOperatorTensor(IMatrix e, int n) {
     throw new UnsupportedOperationException("Operation not supported");
@@ -126,10 +113,8 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Mounts the matrix of the material properties for the analysis model type.
-   * 
    * @param tensor The tensor to be reduced.
-   * @return The matrix representing the transformation between dual internal variable and the
-   *         internal variable (D)
+   * @return The matrix representing the transformation between dual internal variable and the internal variable (D)
    */
   public IMatrix reduceToMatrix(Tensor tensor) {
     throw new UnsupportedOperationException("Operation not supported");
@@ -137,7 +122,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Reduce the generalized constitutive operator to a matrix, according to this constitutive model.
-   * 
    * @param tn The generalized tensor representing the constitutive operator
    * @param n The index that identifies which one of the matrices must be mounted
    * @return On of the constitutive matrices of the considered generalized continuum.
@@ -148,24 +132,21 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Mounts the compliance matrix of the material properties for the analysis model type.
-   * 
    * @param e The matrix of material properties.
-   * @return The matrix representing the transformation between dual internal variable and the
-   *         internal variable (D)
+   * @return The matrix representing the transformation between dual internal variable and the internal variable (D)
    */
   public IMatrix getCompliance(IMatrix e) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
-   * METHOD FOR GENERALIZED CONTINUA Mounts one of the compliance matrix for the analysis model
-   * type, using the informed matrix of material properties. The dimension of the matrices depends
-   * on the peculiar continuum model and on the peculiar analysis model.
-   * 
+   * METHOD FOR GENERALIZED CONTINUA Mounts one of the compliance matrix for the analysis model type, using the informed
+   * matrix of material properties. The dimension of the matrices depends on the peculiar continuum model and on the
+   * peculiar analysis model.
    * @param e The matrix of material properties.
    * @param n The index that identifies the compliance sub-matrix.
-   * @return The tensor representing the transformation between one of the internal variables
-   *         tensors and the correspondent dual internal variables tensor.
+   * @return The tensor representing the transformation between one of the internal variables tensors and the
+   *         correspondent dual internal variables tensor.
    */
   public IMatrix getCompliance(IMatrix e, int n) {
     throw new UnsupportedOperationException("Operation not supported");
@@ -173,25 +154,21 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Mounts the compliance matrix of the material properties for the analysis model type.
-   * 
    * @param e The matrix of material properties.
-   * @return The matrix representing the transformation between dual internal variable and the
-   *         internal variable (D)
+   * @return The matrix representing the transformation between dual internal variable and the internal variable (D)
    */
   public Tensor getComplianceTensor(IMatrix e) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
-   * METHOD FOR GENERALIZED CONTINUA Mounts one of the compliance constitutive operators for the
-   * analysis model type, using the informed matrix of material properties. The operator is
-   * represented by a fourth-order tensor, with dimension dependent on the specific operator of the
-   * peculiar generalized continuum considered.
-   * 
+   * METHOD FOR GENERALIZED CONTINUA Mounts one of the compliance constitutive operators for the analysis model type,
+   * using the informed matrix of material properties. The operator is represented by a fourth-order tensor, with
+   * dimension dependent on the specific operator of the peculiar generalized continuum considered.
    * @param e The matrix of material properties.
    * @param n The index that identifies the constitutive operator.
-   * @return The tensor representing the transformation between one of the internal variables
-   *         tensors and the correspondent dual internal variables tensor.
+   * @return The tensor representing the transformation between one of the internal variables tensors and the
+   *         correspondent dual internal variables tensor.
    */
   public IMatrix getComplianceTensor(IMatrix e, int n) {
     throw new UnsupportedOperationException("Operation not supported");
@@ -199,9 +176,7 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Modifies matrix of the Internal Variable Operator for the analysis model type.
-   * 
-   * @param e The matrix representing the transformation between internal variable and state
-   *          variable (B).
+   * @param e The matrix representing the transformation between internal variable and state variable (B).
    * @param p The matrix of material properties.
    * @return The matrix B modified.
    */
@@ -211,7 +186,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Modifies vector of the Internal Variable for the analysis model type.
-   * 
    * @param e The vector representing the internal variables.
    * @param p The matrix of material properties.
    * @return The modified vector of the Internal Variable.
@@ -222,9 +196,7 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Modifies matrix of the Dual Internal Variable Operator for the analysis model type.
-   * 
-   * @param e The matrix representing the transformation between dual internal variable and the
-   *          internal variable (D).
+   * @param e The matrix representing the transformation between dual internal variable and the internal variable (D).
    * @param gps The GeometricProperties of Degeneration.
    * @return The Dual Internal Variable Operator modified.
    */
@@ -232,7 +204,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Modifies vector of the Dual Internal Variable Operator for the analysis model type.
-   * 
    * @param s The Dual Internal Variable Vector.
    * @param gps The GeometricProperties of Degeneration.
    * @return The Dual Internal Variable Vector modified.
@@ -241,7 +212,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Mounts the State Variable operator matrix accordingly to the AnalysisModel.
-   * 
    * @param d The matrix containing local derivates of shape functions.
    * @param n The vector containing shape functions in natural coordinates.
    * @param c The matrix containing nodal coordinates in cartesian system.
@@ -250,9 +220,19 @@ public abstract class AnalysisModel implements Serializable {
   public abstract IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c);
 
   /**
-   * Mounts the Geometric operator matrix accordingly to the AnalysisModel. The geometric operator
-   * is a matrix that multiplies the nodal coordinates to obtain the coordinates of a given point.
-   * 
+   * getStateVariablesOperator.
+   * @param d IMatrix
+   * @param n IMatrix
+   * @param c IMatrix
+   * @return IMatrix
+   */
+  public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+
+  /**
+   * Mounts the Geometric operator matrix accordingly to the AnalysisModel. The geometric operator is a matrix that
+   * multiplies the nodal coordinates to obtain the coordinates of a given point.
    * @param n A IVector containing the shape functions values at the given point.
    * @return The Geometric operator matrix accordingly to the AnalysisModel type.
    */
@@ -268,52 +248,42 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Returns the number of internal variables according to this Analysis model type.
-   * 
    * @return the number of internal variables according to this Analysis model type.
    */
   public abstract int getNumberOfInternalVariables();
 
   /**
    * Returns the number of dual internal variables according to this Analysis model type.
-   * 
    * @return the number of dual internal variables according to this Analysis model type.
    */
   public abstract int getNumberOfDualInternalVariables();
 
   /**
    * Returns the String representing the non zero internal variables labels of this Analysis Model.
-   * 
-   * @return The string containing the label of non zero internal labels direction of this Analysis
-   *         Model.
+   * @return The string containing the label of non zero internal labels direction of this Analysis Model.
    */
   public abstract String[] getInternalVariablesLabels();
 
   /**
-   * Returns the String representing the non zero internal dual variables labels of this Analysis
-   * Model.
-   * 
-   * @return The string containing the label of non zero internal dual variables labels of this
-   *         Analysis Model.
+   * Returns the String representing the non zero internal dual variables labels of this Analysis Model.
+   * @return The string containing the label of non zero internal dual variables labels of this Analysis Model.
    */
   public abstract String[] getDualInternalVariablesLabels();
 
   /**
    * Returns the type of this Analysis Model.
-   * 
    * @return The type of this Analysis Model.
    */
   public abstract String getLabel();
 
   /**
    * Returns the Dominion of this Analysis Model.
-   * 
    * @return The Dominion of this Analysis Model.
    */
   public abstract int getDominion();
 
   /**
    * Returns the geometric Domain of this Analysis Model.
-   * 
    * @return The Dominion of this Analysis Model.
    */
   public int getGeometricDominion() {
@@ -322,7 +292,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Returns the integration factor according to analysis model type.
-   * 
    * @param n The vector containing the shape functions.
    * @param cN The matrix containing the nodal coordinates in cartesian system.
    * @param gps The GeometricProperties of Degeneration.
@@ -334,7 +303,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Returns the jacobian transformation according to analysis model type.
-   * 
    * @param dl The matrix containing local derivates of shape functions.
    * @param cN The matrix containing the nodal coordinates in cartesian system.
    * @return The jacobian transformation according to analysis model type.
@@ -344,23 +312,18 @@ public abstract class AnalysisModel implements Serializable {
   }
 
   /**
-   * Returns the transformation matrix between local and global axis accordingly to this
-   * AnalysisModel type.
-   * 
+   * Returns the transformation matrix between local and global axis accordingly to this AnalysisModel type.
    * @param dl the matrix containing the natural derivates in a point.
    * @param cN The matrix containing the nodal coordinates in cartesian system.
-   * @return The transformation matrix between local and global axis accordingly to this
-   *         AnalysisModel type.
+   * @return The transformation matrix between local and global axis accordingly to this AnalysisModel type.
    */
   public abstract IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN);
 
   /**
-   * Returns the transformation matrix between local and global axis accordingly to this
-   * AnalysisModel type. [ l1 m1 n1 ] eigenvectors = [ l2 m2 n2 ] [ l3 m3 n3 ]
-   * 
+   * Returns the transformation matrix between local and global axis accordingly to this AnalysisModel type. [ l1 m1 n1
+   * ] eigenvectors = [ l2 m2 n2 ] [ l3 m3 n3 ]
    * @param eigenVectors the matrix containing the eigenVectors.
-   * @return The transformation matrix between local and global axis accordingly to this
-   *         AnalysisModel type.
+   * @return The transformation matrix between local and global axis accordingly to this AnalysisModel type.
    */
   public IMatrix getStressTransformationMatrix(IMatrix eigenVectors) {
     throw new UnsupportedOperationException("Operation not supported");
@@ -368,7 +331,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Return an IVector containing the stress or strain principal values.
-   * 
    * @param s The values.
    * @return the principal values.
    */
@@ -378,7 +340,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Return the angle of principal direction in plane case.
-   * 
    * @param s The values of stress or strain.
    * @return the angle.
    */
@@ -388,7 +349,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Return the strain transformation matrix in plane case.
-   * 
    * @param angle The angle of the transform direction.
    * @return the transformation matrix.
    */
@@ -397,24 +357,19 @@ public abstract class AnalysisModel implements Serializable {
   }
 
   /**
-   * Returns the transformation matrix between local and global axis accordingly to this
-   * AnalysisModel type.
-   * 
+   * Returns the transformation matrix between local and global axis accordingly to this AnalysisModel type.
    * @param eigenVectors the matrix containing the eigenVectors.
-   * @return The transformation matrix between local and global axis accordingly to this
-   *         AnalysisModel type.
+   * @return The transformation matrix between local and global axis accordingly to this AnalysisModel type.
    */
   public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
-   * Analogous of the method <tt>getStrainTransformationMatrix(IMatrix eigenVectors)</tt> adapted to
-   * enhanced tensorial formulations. While the aforementioned method is used to get the
-   * transformation matrix of a whole generalized tensor, this method returns the trasformation
-   * matrix of one of its sub-tensors, from the global system to a local system, identified by a set
-   * of eigenvectors.
-   * 
+   * Analogous of the method <tt>getStrainTransformationMatrix(IMatrix eigenVectors)</tt> adapted to enhanced tensorial
+   * formulations. While the aforementioned method is used to get the transformation matrix of a whole generalized
+   * tensor, this method returns the trasformation matrix of one of its sub-tensors, from the global system to a local
+   * system, identified by a set of eigenvectors.
    * @param eigenVectors the eigenvectors matrix
    * @param n the sub-matrix index
    * @return the transformation matrix between global and local system
@@ -425,9 +380,7 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Returns the rotation matrix for a frame in the space.
-   * 
-   * @param dl The matrix containing the values of shape function derived and evalueted in provided
-   *          points.
+   * @param dl The matrix containing the values of shape function derived and evalueted in provided points.
    * @param cN The matrix containing nodal coordinates in cartesian system.
    * @return The local stiffness matrix for the type of FrameAnalysisModel.
    */
@@ -437,9 +390,7 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Returns the translation matrix for a frame in the space.
-   * 
-   * @param dl The matrix containing the values of shape function derived and evalueted in provided
-   *          points.
+   * @param dl The matrix containing the values of shape function derived and evalueted in provided points.
    * @param cN The matrix containing nodal coordinates in cartesian system.
    * @return The local stiffness matrix for the type of FrameAnalysisModel.
    */
@@ -449,9 +400,7 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Returns the angles necessaries to rotate the element local values in the space.
-   * 
-   * @param dl The matrix containing the values of shape function derived and evalueted in provided
-   *          points.
+   * @param dl The matrix containing the values of shape function derived and evalueted in provided points.
    * @param cN The matrix containing nodal coordinates in cartesian system.
    * @return The local stiffness matrix for the type of FrameAnalysisModel.
    */
@@ -461,50 +410,44 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Returns the labels of this analysis model degrees of freedom.
-   * 
    * @return the labels of this analysis model degrees of freedom.
    */
-  public abstract StringPointValues getDOFLabels();
+  public abstract StringPointValues getDofLabels();
 
   /**
    * Returns the labels of this analysis model degrees of freedom.
-   * 
    * @param n The number of nodes.
    * @return the labels of this analysis model degrees of freedom.
    */
-  public abstract ArrayList<StringPointValues> getDOFLabels(int n);
+  public abstract ArrayList<StringPointValues> getDofLabels(int n);
 
   /**
    * Returns the number of degrees of freedom.
-   * 
    * @param n The number of nodes.
    * @return the number of degrees of freedom.
    */
-  public abstract int getNumberOfDOF(int n);
+  public abstract int getNumberOfDof(int n);
 
   /**
    * Returns the number of degrees of freedom.
-   * 
    * @param s The DOF label string.
-   * @param nDOF The number of DOF of an specified node (elements which have different dofs per
-   *          nodes. ex: Heterosis elements).
+   * @param nDof The number of DOF of an specified node (elements which have different dofs per nodes. ex: Heterosis
+   *          elements).
    * @return the index of the DOF label.
    */
-  public abstract int getDOFindex(String s, int nDOF);
+  public abstract int getDofIndex(String s, int nDof);
 
   /**
    * Checks if the analysismodel contains a DOF label.
-   * 
    * @param d The dof label to be checked.
    * @return Returns true if the analysis model contains the DOf label
    */
-  public abstract boolean containsDOFlabel(String d);
+  public abstract boolean containsDofLabel(String d);
 
   // Methods for invariants
 
   /**
    * Returns the Lame's First Parameter.
-   * 
    * @param e elastic modulus
    * @param v Poisson
    * @return Lame's First Parameter
@@ -515,7 +458,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Returns the shear modulus (Lame's Second Parameter).
-   * 
    * @param e elastic modulus
    * @param v Poisson
    * @return Lame's Second Parameter
@@ -527,7 +469,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Returns the second invariant of deviatoric stress of a given stress tensor.
-   * 
    * @param s The stress tensor.
    * @return the second invariant of deviatoric stress of a given stress tensor.
    */
@@ -536,19 +477,16 @@ public abstract class AnalysisModel implements Serializable {
   }
 
   /**
-   * Returns the derivative of the second invariant of deviatoric stresses w.r.t. the stress
-   * components.
-   * 
+   * Returns the derivative of the second invariant of deviatoric stresses w.r.t. the stress components.
    * @param s The stress tensor.
    * @return The derivative of the second invariant of deviatoric stresses.
    */
-  public IVector getdJ2dSIG(IVector s) {
+  public IVector getdJ2dSig(IVector s) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
    * Returns the third invariant of deviatoric stress of a given stress tensor.
-   * 
    * @param s The stress tensor.
    * @return the third invariant of deviatoric stress of a given stress tensor.
    */
@@ -557,19 +495,16 @@ public abstract class AnalysisModel implements Serializable {
   }
 
   /**
-   * Returns the derivative of the third invariant of deviatoric stresses w.r.t. the stress
-   * components.
-   * 
+   * Returns the derivative of the third invariant of deviatoric stresses w.r.t. the stress components.
    * @param s The stress tensor.
    * @return The derivative of the third invariant of deviatoric stresses.
    */
-  public IVector getdJ3dSIG(IVector s) {
+  public IVector getdJ3dSig(IVector s) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
    * Returns the first invariant of stress of a given stress tensor.
-   * 
    * @param s The stress tensor.
    * @return the first invariant of stress of a given stress tensor.
    */
@@ -579,17 +514,15 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Returns the derivative of the first invariant of stresses w.r.t. the stress components.
-   * 
    * @param s The stress tensor.
    * @return The derivative of the first invariant of stresses.
    */
-  public IVector getdI1dSIG(IVector s) {
+  public IVector getdI1dSig(IVector s) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
    * Returns the second invariant of stress of a given stress tensor.
-   * 
    * @param s The stress tensor.
    * @return the first invariant of stress of a given stress tensor.
    */
@@ -599,17 +532,15 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Returns the derivative of the second invariant of stresses w.r.t. the stress components.
-   * 
    * @param s The stress tensor.
    * @return The derivative of the second invariant of stresses.
    */
-  public IVector getdI2dSIG(IVector s) {
+  public IVector getdI2dSig(IVector s) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
    * Returns the third invariant of stress of a given stress tensor.
-   * 
    * @param s The stress tensor.
    * @return the third invariant of stress of a given stress tensor.
    */
@@ -619,17 +550,15 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Returns the derivative of the third invariant of stresses w.r.t. the stress components.
-   * 
    * @param s The stress tensor.
    * @return The derivative of the third invariant of stresses.
    */
-  public IVector getdI3dSIG(IVector s) {
+  public IVector getdI3dSig(IVector s) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
    * Returns the Principal Dual Internal Variables.
-   * 
    * @param s The vector containing the dual internal variables.
    * @return the Principal Dual Internal Variables.
    */
@@ -641,7 +570,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Returns the non zero internal variables tensor that performs in one point.
-   * 
    * @param a The IVector containing internal variables of the point.
    * @param b The Material that will be used to obtain material properties.
    * @return The internal variable tensor.
@@ -651,10 +579,9 @@ public abstract class AnalysisModel implements Serializable {
   }
 
   /**
-   * Expands the vector containing the internal variables to one of the tensors of internal
-   * variables. The generalized tensor of internal variables is represented by a second-order
-   * tensor, with dimension dependent on the considered generalized continuum.
-   * 
+   * Expands the vector containing the internal variables to one of the tensors of internal variables. The generalized
+   * tensor of internal variables is represented by a second-order tensor, with dimension dependent on the considered
+   * generalized continuum.
    * @param a The IVector containing the internal variables.
    * @param b The matrix of material properties.
    * @param n The index that identifies the internal variables tensor.
@@ -666,7 +593,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Returns the non zero internal dual variables tensor that performs in one point.
-   * 
    * @param a The IVector containing dual internal variables of the point.
    * @param b The Material that will be used to obtain material properties.
    * @return The IVector according this Analysis Model.
@@ -676,10 +602,9 @@ public abstract class AnalysisModel implements Serializable {
   }
 
   /**
-   * Expands the vector containing the dual internal variables to one of the tensors of dual
-   * internal variables. The generalized tensor of dual internal variables is represented by a
-   * second-order tensor, with dimension dependent on the considered generalized continuum.
-   * 
+   * Expands the vector containing the dual internal variables to one of the tensors of dual internal variables. The
+   * generalized tensor of dual internal variables is represented by a second-order tensor, with dimension dependent on
+   * the considered generalized continuum.
    * @param a The IVector containing the dual internal variables.
    * @param n The index that identifies the dual internal variables tensor.
    * @return The IMatrix representing the tensor of dual internal variables.
@@ -690,7 +615,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Expands the vector containing internal variables to a vector(6).
-   * 
    * @param a The IVector containing internal variables of the point.
    * @return The IVector(6) according this Analysis Model.
    */
@@ -700,7 +624,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Reduces the vector(6) to the vector containing internal variables.
-   * 
    * @param a The IVector(6) containing internal variables of the point.
    * @return The IVector according this Analysis Model.
    */
@@ -709,9 +632,8 @@ public abstract class AnalysisModel implements Serializable {
   }
 
   /**
-   * Expands a matrix with the lines and columns corresponding to the dual internal variables of
-   * this analysis model to a matrix 6x6 (solid case with symmetry).
-   * 
+   * Expands a matrix with the lines and columns corresponding to the dual internal variables of this analysis model to
+   * a matrix 6x6 (solid case with symmetry).
    * @param a The matrix with the lines and columns corresponding to the dual internal variables.
    * @return The matrix 6x6 (solid case with symmetry).
    */
@@ -720,9 +642,8 @@ public abstract class AnalysisModel implements Serializable {
   }
 
   /**
-   * Expands a matrix with the lines and columns corresponding to the dual internal variables of
-   * this analysis model to a matrix 6x6 (solid case with symmetry).
-   * 
+   * Expands a matrix with the lines and columns corresponding to the dual internal variables of this analysis model to
+   * a matrix 6x6 (solid case with symmetry).
    * @param a The matrix with the lines and columns corresponding to the dual internal variables.
    * @return The Tensor (solid case with symmetry).
    */
@@ -732,9 +653,8 @@ public abstract class AnalysisModel implements Serializable {
   }
 
   /**
-   * Reduces the matrix 6x6 (solid case with symmetry) to a matrix with the lines and columns
-   * corresponding to the dual internal variables.
-   * 
+   * Reduces the matrix 6x6 (solid case with symmetry) to a matrix with the lines and columns corresponding to the dual
+   * internal variables.
    * @param a The matrix(6x6).
    * @return The matrix according this Analysis Model.
    */
@@ -743,9 +663,7 @@ public abstract class AnalysisModel implements Serializable {
   }
 
   /**
-   * Expands the dual internal variables operator in accordance with the Analysis Model to a
-   * matrix(6x6).
-   * 
+   * Expands the dual internal variables operator in accordance with the Analysis Model to a matrix(6x6).
    * @param a The dual internal variables operator corresponding to the Analysis Model.
    * @return The dual internal variables operator represented in a matrix(6x6).
    */
@@ -755,7 +673,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Reduces the matrix(6x6) representing to the dual internal variables operator.
-   * 
    * @param a The matrix(6x6) representing to the dual internal variables operator.
    * @return The dual internal variables operator according this Analysis Model.
    */
@@ -764,11 +681,9 @@ public abstract class AnalysisModel implements Serializable {
   }
 
   /**
-   * Expands the vector containing the active internal variables to a tensor, containing only the
-   * energetically active variables. The tensor of active internal variables is represented by a
-   * second-order tensor, with dimension dependent on the considered continuum model (3 for a
-   * classic continuum).
-   * 
+   * Expands the vector containing the active internal variables to a tensor, containing only the energetically active
+   * variables. The tensor of active internal variables is represented by a second-order tensor, with dimension
+   * dependent on the considered continuum model (3 for a classic continuum).
    * @param a The IVector containing the active internal variables.
    * @return The IMatrix representing the tensor of active internal variables.
    */
@@ -777,24 +692,21 @@ public abstract class AnalysisModel implements Serializable {
   }
 
   /**
-   * METHOD FOR GENERALIZED CONTINUA Expands the vector containing the active internal variables to
-   * one of the tensors of energetically active internal variables of the considered generalized
-   * continuum. Such object is represented by a second order tensor with dimension dependent on the
-   * specific operator of the considered generalized continuum.
-   * 
+   * METHOD FOR GENERALIZED CONTINUA Expands the vector containing the active internal variables to one of the tensors
+   * of energetically active internal variables of the considered generalized continuum. Such object is represented by a
+   * second order tensor with dimension dependent on the specific operator of the considered generalized continuum.
    * @param a The IVector containing the active internal variables.
    * @param n The index that identifies the internal variables tensor.
-   * @return The IMatrix representing one of the tensors of active internal variables of the
-   *         considered generalized continuum.
+   * @return The IMatrix representing one of the tensors of active internal variables of the considered generalized
+   *         continuum.
    */
   public IMatrix getActiveInternalVariablesTensor(IVector a, int n) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
-   * Expands the vector containing internal dual variables to a tensor(3x3), only with the
-   * energetically active variables.
-   * 
+   * Expands the vector containing internal dual variables to a tensor(3x3), only with the energetically active
+   * variables.
    * @param a The IVector containing internal dual variables of the point.
    * @return The IMatrix(3x3) according this Analysis Model.
    */
@@ -803,25 +715,22 @@ public abstract class AnalysisModel implements Serializable {
   }
 
   /**
-   * Expands the vector containing the active dual internal variables to one of the tensors of
-   * energetically active dual internal variables of the considered generalized continuum. Such
-   * object is represented by a second order tensor with dimension dependent on the specific
-   * operator of the considered generalized continuum.
-   * 
+   * Expands the vector containing the active dual internal variables to one of the tensors of energetically active dual
+   * internal variables of the considered generalized continuum. Such object is represented by a second order tensor
+   * with dimension dependent on the specific operator of the considered generalized continuum.
    * @param a The IVector containing the active dual internal variables.
    * @param n The index that identifies the dual internal variables tensor.
-   * @return The IMatrix representing one of the tensors of active dual internal variables of the
-   *         considered generalized continuum.
+   * @return The IMatrix representing one of the tensors of active dual internal variables of the considered generalized
+   *         continuum.
    */
   public IMatrix getActiveDualInternalVariablesTensor(IVector a, int n) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
-   * Reduces the tensor(3x3) to a vector containing internal variables, only with the energetically
-   * active variables. For the enhanced tensorial formulations it reduces the generalized tensor to
-   * a vector, according to the analysis model.
-   * 
+   * Reduces the tensor(3x3) to a vector containing internal variables, only with the energetically active variables.
+   * For the enhanced tensorial formulations it reduces the generalized tensor to a vector, according to the analysis
+   * model.
    * @param a The IMatrix containing internal variables of the point.
    * @return The IVector according this Analysis Model.
    */
@@ -830,23 +739,19 @@ public abstract class AnalysisModel implements Serializable {
   }
 
   /**
-   * METHOD FOR GENERALIZED CONTINUA Reduces the generalized tensor containing the internal
-   * variables to one of the vectors containing only the energetically active internal variables,
-   * according to the analysis model.
-   * 
+   * METHOD FOR GENERALIZED CONTINUA Reduces the generalized tensor containing the internal variables to one of the
+   * vectors containing only the energetically active internal variables, according to the analysis model.
    * @param a The IMatrix representing the generalized tensor of internal variables.
    * @param n The index that identifies the considered vector.
-   * @return The IVector containing the energetically active internal variables of this analysis
-   *         model.
+   * @return The IVector containing the energetically active internal variables of this analysis model.
    */
   public IVector getActiveInternalVariablesVector(IMatrix a, int n) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
-   * Reduces the tensor(3x3) to a vector containing dual internal variables, only with the
-   * energetically active variables.
-   * 
+   * Reduces the tensor(3x3) to a vector containing dual internal variables, only with the energetically active
+   * variables.
    * @param a The IMatrix containing internal dual variables of the point.
    * @return The IVector according this Analysis Model.
    */
@@ -855,23 +760,18 @@ public abstract class AnalysisModel implements Serializable {
   }
 
   /**
-   * Reduces the generalized tensor containing the dual internal variables to one of the vectors
-   * containing only the energetically active dual internal variables, according to the analysis
-   * model.
-   * 
+   * Reduces the generalized tensor containing the dual internal variables to one of the vectors containing only the
+   * energetically active dual internal variables, according to the analysis model.
    * @param a The IMatrix representing the generalized tensor of dual internal variables.
    * @param n The index that identifies the considered vector.
-   * @return The IVector containing the energetically active dual internal variables of this
-   *         analysis model.
+   * @return The IVector containing the energetically active dual internal variables of this analysis model.
    */
   public IVector getActiveDualInternalVariablesVector(IMatrix a, int n) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
-   * Transforms the Tensor(3x3) into a vector(6) containing internal variables, also the
-   * energetically inactive ones.
-   * 
+   * Transforms the Tensor(3x3) into a vector(6) containing internal variables, also the energetically inactive ones.
    * @param a The IMatrix(3x3) containing internal variables of the point.
    * @param b The Material that will be used to obtain material properties.
    * @return The IVector(6) according this Analysis Model.
@@ -881,9 +781,8 @@ public abstract class AnalysisModel implements Serializable {
   }
 
   /**
-   * Reduces the generalized tensor containing the internal variables to one of the vectors
-   * containing the internal variables, according to the analysis model.
-   * 
+   * Reduces the generalized tensor containing the internal variables to one of the vectors containing the internal
+   * variables, according to the analysis model.
    * @param a The IMatrix representing the generalized tensor of internal variables.
    * @param b The matrix of material properties.
    * @param n The index that identifies the considered vector.
@@ -894,9 +793,7 @@ public abstract class AnalysisModel implements Serializable {
   }
 
   /**
-   * Transforms the Tensor(2) into a vector(6) containing dual internal variables, also the
-   * energetically inactive ones.
-   * 
+   * Transforms the Tensor(2) into a vector(6) containing dual internal variables, also the energetically inactive ones.
    * @param a The IMatrix(3x3) containing dual internal variables of the point.
    * @param b The Material that will be used to obtain material properties.
    * @return The IVector(6) according this Analysis Model.
@@ -907,26 +804,20 @@ public abstract class AnalysisModel implements Serializable {
 
   // Methods for nonlinear analysis
   /**
-   * Returns the Non-Linear Internal Variable Operator matrix related to analysis model type (Ex:
-   * matrix B).
-   * 
+   * Returns the Non-Linear Internal Variable Operator matrix related to analysis model type (Ex: matrix B).
    * @param d The matrix containing local derivates of shape functions.
    * @param d2 The matrix containing local second derivates of shape functions.
    * @param n The vector containing shape functions in natural coordinates.
    * @param c The matrix containing nodal coordinates in cartesian system.
-   * @return The matrix representing the transformation between internal variable and state variable
-   *         (B)
+   * @return The matrix representing the transformation between internal variable and state variable (B)
    */
-  public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n,
-      IMatrix c) {
+  public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
    * Modifies matrix of the Non-Linear Internal Variable Operator for the analysis model type.
-   * 
-   * @param e The matrix representing the transformation between internal variable and state
-   *          variable (B).
+   * @param e The matrix representing the transformation between internal variable and state variable (B).
    * @param p The matrix of material properties.
    * @return The matrix B modified.
    */
@@ -936,7 +827,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Returns the dual internal variables matrix for a point used in non-linear analysis.
-   * 
    * @param a The IVector containing dual internal variables in the point.
    * @return The dual internal variables matrix for a point used in non-linear analysis.
    */
@@ -946,7 +836,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Returns the Almansi Internal Variables.
-   * 
    * @param d The matrix containing derivates of the shape functions.
    * @param d2 The matrix containing local second derivates of shape functions.
    * @param n The vector containing shape functions.
@@ -954,14 +843,12 @@ public abstract class AnalysisModel implements Serializable {
    * @param u The vector containing the nodal state variables
    * @return the Almansi Internal Variables
    */
-  public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c,
-      IMatrix u) {
+  public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
    * Returns the Almansi Internal Variables.
-   * 
    * @param d The matrix containing derivates of the shape functions.
    * @param d2 The matrix containing local second derivates of shape functions.
    * @param n The vector containing shape functions.
@@ -975,7 +862,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Returns the local Cartesian nodal coordinates matrix.
-   * 
    * @param cn The Global Cartesian nodal coordinates matrix
    * @return The local Cartesian nodal coordinates matrix.
    */
@@ -984,28 +870,17 @@ public abstract class AnalysisModel implements Serializable {
   }
 
   /**
-   * @param d IMatrix
-   * @param n IMatrix
-   * @param c IMatrix
-   * @return IMatrix
-   */
-  public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
-    throw new UnsupportedOperationException("Operation not supported");
-  }
-
-  /**
    * Checks if an given analysismodel is combinable with this analysis model.
-   * 
    * @param am The analysis model to be checked.
    * @return Returns true if the analysis model is combinable with this analysis model.
    */
   public boolean isCombinable(AnalysisModel am) {
     boolean b = false;
-    StringPointValues dofLables = this.getDOFLabels();
+    StringPointValues dofLables = this.getDofLabels();
     for (int i = 0; i < dofLables.getSize(); i++) {
       String dof = dofLables.getStringPointValue(i);
       b = false;
-      if (am.containsDOFlabel(dof)) {
+      if (am.containsDofLabel(dof)) {
         b = true;
       } else {
         return false;
@@ -1016,7 +891,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Generates a list of the analysis models that combine with a given analysis model.
-   * 
    * @param am The given analysis model
    * @return An array with the analysis models that combine with the given analysis model
    */
@@ -1035,7 +909,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Generates a list of the INSANE solid analysis models.
-   * 
    * @return An array with the INSANE solid analysis models
    */
   public static ArrayList<AnalysisModel> getSolids() {
@@ -1046,17 +919,16 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Generates a list of the INSANE plane analysis models.
-   * 
    * @return An array with the INSANE plane analysis models
    */
   public static ArrayList<AnalysisModel> getPlanes() {
     ArrayList<AnalysisModel> amModelList = new ArrayList<AnalysisModel>();
     amModelList.add(new Axisymmetric());
-    amModelList.add(new BFSKirchhoffPlate());
-    amModelList.add(new CKZKirchhoffPlate());
+    amModelList.add(new BfsKirchhoffPlate());
+    amModelList.add(new CkzKirchhoffPlate());
     amModelList.add(new CowperKirchhoffPlate());
     amModelList.add(new Heterosis());
-    amModelList.add(new MZCKirchhoffPlate());
+    amModelList.add(new MzcKirchhoffPlate());
     amModelList.add(new MicroPolarPlaneStress());
     amModelList.add(new ContactPlanePlane());
     amModelList.add(new ContactPlaneSolid());
@@ -1070,7 +942,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Generates a list of the INSANE line analysis models.
-   * 
    * @return An array with the INSANE line analysis models
    */
   public static ArrayList<AnalysisModel> getLines() {
@@ -1078,9 +949,9 @@ public abstract class AnalysisModel implements Serializable {
     amModelList.add(new Beam());
     amModelList.add(new EulerSpaceFrame());
     amModelList.add(new Grid());
-    amModelList.add(new Line_1D());
-    amModelList.add(new Line_2D());
-    amModelList.add(new Line_3D());
+    amModelList.add(new Line1D());
+    amModelList.add(new Line2D());
+    amModelList.add(new Line3D());
     amModelList.add(new ContactPointLine());
     amModelList.add(new ContactPointPlane());
     amModelList.add(new ContactPointSolid());
@@ -1096,23 +967,22 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Returns a list with all instanciable analysis models.
-   * 
    * @return A list with all instanciable analysis models.
    */
   public static ArrayList<AnalysisModel> getInstanciables() {
     ArrayList<AnalysisModel> iams = new ArrayList<AnalysisModel>();
     iams.add(new Axisymmetric());
     iams.add(new Beam());
-    iams.add(new BFSKirchhoffPlate());
-    iams.add(new CKZKirchhoffPlate());
+    iams.add(new BfsKirchhoffPlate());
+    iams.add(new CkzKirchhoffPlate());
     iams.add(new CowperKirchhoffPlate());
     iams.add(new EulerSpaceFrame());
     iams.add(new Grid());
     iams.add(new Heterosis());
-    iams.add(new Line_1D());
-    iams.add(new Line_2D());
-    iams.add(new Line_2D_PlaneStressMfree());
-    iams.add(new Line_3D());
+    iams.add(new Line1D());
+    iams.add(new Line2D());
+    iams.add(new Line2DPlaneStressMfree());
+    iams.add(new Line3D());
     iams.add(new ContactPointLine());
     iams.add(new ContactPointPlane());
     iams.add(new ContactPointSolid());
@@ -1120,7 +990,7 @@ public abstract class AnalysisModel implements Serializable {
     iams.add(new ContactLineSolid());
     iams.add(new ContactPlanePlane());
     iams.add(new ContactPlaneSolid());
-    iams.add(new MZCKirchhoffPlate());
+    iams.add(new MzcKirchhoffPlate());
     iams.add(new MicroPolarPlaneStress());
     iams.add(new PlaneFrame());
     iams.add(new PlaneStrain());
@@ -1138,7 +1008,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * The method is a factory of the INSANE analysis models.
-   * 
    * @param s an string Identifying an analysis model.
    * @return a instance of an specified analysis model.
    */
@@ -1167,8 +1036,8 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(BemPlateReissnerMindlin.class.getSimpleName())) {
       return new BemPlateReissnerMindlin();
     }
-    if (s.equals(BFSKirchhoffPlate.class.getSimpleName())) {
-      return new BFSKirchhoffPlate();
+    if (s.equals(BfsKirchhoffPlate.class.getSimpleName())) {
+      return new BfsKirchhoffPlate();
     }
     if (s.equals(ContactPointLine.class.getSimpleName())) {
       return new ContactPointLine();
@@ -1191,11 +1060,11 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(ContactPlaneSolid.class.getSimpleName())) {
       return new ContactPlaneSolid();
     }
-    if (s.equals(CKZKirchhoffPlate.class.getSimpleName())) {
-      return new CKZKirchhoffPlate();
+    if (s.equals(CkzKirchhoffPlate.class.getSimpleName())) {
+      return new CkzKirchhoffPlate();
     }
-    if (s.equals(CKZPlaneShell.class.getSimpleName())) {
-      return new CKZPlaneShell();
+    if (s.equals(CkzPlaneShell.class.getSimpleName())) {
+      return new CkzPlaneShell();
     }
     if (s.equals(CowperKirchhoffPlate.class.getSimpleName())) {
       return new CowperKirchhoffPlate();
@@ -1215,8 +1084,8 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(EulerSpaceFrame.class.getSimpleName())) {
       return new EulerSpaceFrame();
     }
-    if (s.equals(GFemLine_1D.class.getSimpleName())) {
-      return new GFemLine_1D();
+    if (s.equals(GFemLine1D.class.getSimpleName())) {
+      return new GFemLine1D();
     }
     if (s.equals(GFemPlaneStrain.class.getSimpleName())) {
       return new GFemPlaneStrain();
@@ -1236,41 +1105,41 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(Grid.class.getSimpleName())) {
       return new Grid();
     }
-    if (s.equals(HeatTransfer_1D.class.getSimpleName())) {
-      return new HeatTransfer_1D();
+    if (s.equals(HeatTransfer1D.class.getSimpleName())) {
+      return new HeatTransfer1D();
     }
-    if (s.equals(HeatTransfer_2D.class.getSimpleName())) {
-      return new HeatTransfer_2D();
+    if (s.equals(HeatTransfer2D.class.getSimpleName())) {
+      return new HeatTransfer2D();
     }
-    if (s.equals(HeatTransfer_3D.class.getSimpleName())) {
-      return new HeatTransfer_3D();
+    if (s.equals(HeatTransfer3D.class.getSimpleName())) {
+      return new HeatTransfer3D();
     }
-    if (s.equals(HeatTransfer_Axisymmetric.class.getSimpleName())) {
-      return new HeatTransfer_Axisymmetric();
+    if (s.equals(HeatTransferAxisymmetric.class.getSimpleName())) {
+      return new HeatTransferAxisymmetric();
     }
     if (s.equals(Heterosis.class.getSimpleName())) {
       return new Heterosis();
     }
-    if (s.equals(Line_1D.class.getSimpleName())) {
-      return new Line_1D();
+    if (s.equals(Line1D.class.getSimpleName())) {
+      return new Line1D();
     }
-    if (s.equals(Line_2D.class.getSimpleName())) {
-      return new Line_2D();
+    if (s.equals(Line2D.class.getSimpleName())) {
+      return new Line2D();
     }
-    if (s.equals(Line_2D_PlaneStressMfree.class.getSimpleName())) {
-      return new Line_2D_PlaneStressMfree();
+    if (s.equals(Line2DPlaneStressMfree.class.getSimpleName())) {
+      return new Line2DPlaneStressMfree();
     }
-    if (s.equals(Line_3D.class.getSimpleName())) {
-      return new Line_3D();
+    if (s.equals(Line3D.class.getSimpleName())) {
+      return new Line3D();
     }
     if (s.equals(LineStretch.class.getSimpleName())) {
       return new LineStretch();
     }
-    if (s.equals(MZCKirchhoffPlate.class.getSimpleName())) {
-      return new MZCKirchhoffPlate();
+    if (s.equals(MzcKirchhoffPlate.class.getSimpleName())) {
+      return new MzcKirchhoffPlate();
     }
-    if (s.equals(MZCPlaneShell.class.getSimpleName())) {
-      return new MZCPlaneShell();
+    if (s.equals(MzcPlaneShell.class.getSimpleName())) {
+      return new MzcPlaneShell();
     }
     if (s.equals(MicroPolarPlaneStress.class.getSimpleName())) {
       return new MicroPolarPlaneStress();
@@ -1385,7 +1254,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Get temperature affected internal variables.
-   * 
    * @return boolean point values
    */
   public BooleanPointValues getTemperatureAffectedInternalVariables() {
@@ -1393,9 +1261,8 @@ public abstract class AnalysisModel implements Serializable {
   }
 
   /**
-   * The method checks, by singularity of acoustical tensor, if the strain localization phenomenon
-   * occurs in a provided point.
-   * 
+   * The method checks, by singularity of acoustical tensor, if the strain localization phenomenon occurs in a provided
+   * point.
    * @param ct The tangent constitutive matrix in a provided point.
    * @return True if the strain localization phenomenon occurs in a provided point.
    */
@@ -1404,13 +1271,8 @@ public abstract class AnalysisModel implements Serializable {
   }
 
   /**
-   * Return the bulk modulus of a material accoding to this analysis model. The present method
-   * referes to a general three-dimensional case, with
-   * 
-   * K = E / 3(1-2V)
-   * 
-   * This method must be overrided in case of reduced analysis models.
-   * 
+   * Return the bulk modulus of a material accoding to this analysis model. The present method referes to a general
+   * three-dimensional case, with K = E / 3(1-2V) This method must be overrided in case of reduced analysis models.
    * @param elasticity The elastic modulus of the material
    * @param poisson the Poisson's modulus of the material
    * @return The bulk modulus of the material
@@ -1422,7 +1284,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Returns the fourth-order volumetric projection tensor, according to the analysis model.
-   * 
    * @return The fourth-order volumetric projection tensor
    */
   public Tensor getVolumetricProjector() {
@@ -1431,7 +1292,6 @@ public abstract class AnalysisModel implements Serializable {
 
   /**
    * Returns the fourth-order deviatoric projection tensor, according to the analysis model.
-   * 
    * @return The fourth-order deviatoric projection tensor
    */
   public Tensor getDeviatoricProjector() {
@@ -1439,9 +1299,7 @@ public abstract class AnalysisModel implements Serializable {
   }
 
   /**
-   * Returns the fourth-order skew-symmetric deviatoric projection tensor, according to the analysis
-   * model.
-   * 
+   * Returns the fourth-order skew-symmetric deviatoric projection tensor, according to the analysis model.
    * @return The fourth-order skew-symmetric deviatoric projection tensor
    */
   public Tensor getSkewDeviatoricProjector() {

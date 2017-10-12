@@ -73,12 +73,12 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
 
   // fields
   private TextField fieldForArea;
-  private TextField fieldForIZ;
-  private TextField fieldForIY;
-  private TextField fieldForIX;
-  private TextField fieldForICZ;
-  private TextField fieldForICY;
-  private TextField fieldForICX;
+  private TextField fieldForIz;
+  private TextField fieldForIy;
+  private TextField fieldForIx;
+  private TextField fieldForIcz;
+  private TextField fieldForIcy;
+  private TextField fieldForIcx;
   private TextField fieldForFormFactorY;
   private TextField fieldForFormFactorX;
 
@@ -90,9 +90,9 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
   private JLabel labelX;
   private JLabel labelCentroid1;
   private JLabel labelCentroid2;
-  private JLabel labelCZ;
-  private JLabel labelCY;
-  private JLabel labelCX;
+  private JLabel labelCz;
+  private JLabel labelCy;
+  private JLabel labelCx;
   private JLabel labelFormFactorY;
   private JLabel labelFormFactorX;
 
@@ -113,12 +113,11 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
    * @param parent the parent
    * @param modal the modal
    */
-  public DiscreteCrossSectionPropertiesDialog(InternalInterfaceDiscreteCrossSection parent,
-      boolean modal) {
+  public DiscreteCrossSectionPropertiesDialog(InternalInterfaceDiscreteCrossSection parent, boolean modal) {
     super(parent.getOwner(), modal);
     this.intFrame = parent;
     this.state = (DiscreteCrossSectionViewState) ((IView) intFrame.getView()).getViewState();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichCrossSection",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection",
         intFrame.getOwner().getLocale());
     initComponents();
   }
@@ -128,8 +127,8 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
    */
   private void initComponents() {
 
-    DiscreteCrossSectionModel model = ((DiscreteCrossSectionController) ((IView) intFrame.getView())
-        .getController()).getDiscreteCrossSectionModel();
+    DiscreteCrossSectionModel model = ((DiscreteCrossSectionController) ((IView) intFrame.getView()).getController())
+        .getDiscreteCrossSectionModel();
 
     HalfEdgeDataStructure data = model.getDiscreteDataStructure();
 
@@ -155,12 +154,8 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
     double a = domainDiscretizedGeoProp.getArea();
     double ix = domainDiscretizedGeoProp.getInertiaZ();
     double iy = domainDiscretizedGeoProp.getInertiaY();
-    double iz = domainDiscretizedGeoProp.getInertiaX();
-    double fy = domainDiscretizedGeoProp.getFormFactorY();
-    double fx = domainDiscretizedGeoProp.getFormFactorZ();
-
-    double dA = (Double) data.getFacesList().get(0).getValue("dx")
-        * (Double) data.getFacesList().get(0).getValue("dy");
+    
+    double dA = (Double) data.getFacesList().get(0).getValue("dx") * (Double) data.getFacesList().get(0).getValue("dy");
     double auxQy = 0.0;
     double auxQx = 0.0;
 
@@ -178,13 +173,11 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
 
     model.setCentroid(new IPoint3d(xC, yC, 0.0));
 
-    // Moment of inertia (xC, yC)
-    // applying Parallel Axis Theorem... (iC = i - area * d * d)
-    double iCX = ix - a * yC * yC;
-    double iCY = iy - a * xC * xC;
+    // Moment of inertia (xC, yC) applying Parallel Axis Theorem... (iC = i - area * d * d)
+    final double icx = ix - a * yC * yC;
+    final double icy = iy - a * xC * xC;
 
-    Image ico = Toolkit.getDefaultToolkit()
-        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     this.setIconImage(ico);
     this.setSize(new Dimension(250, 475));
     this.setPreferredSize(new Dimension(250, 475));
@@ -201,9 +194,8 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
     // panel area
     panelArea = new JPanel();
     panelArea.setLayout(null);
-    panelArea.setBorder(BorderFactory.createTitledBorder(null,
-        bundle.getString("dlgDCSPPPanelArea"), TitledBorder.DEFAULT_JUSTIFICATION,
-        TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    panelArea.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDCSPPPanelArea"),
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelArea.setBounds(5, 5, 230, 60);
     getContentPane().add(panelArea);
 
@@ -211,17 +203,15 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
     panelInertia = new JPanel();
     panelInertia.setLayout(null);
     panelInertia.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCSPInertia"),
-        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION,
-        new Font("Arial", 0, 11)));
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelInertia.setBounds(5, 70, 230, 240);
     getContentPane().add(panelInertia);
 
     // panel form factors
     panelFormFactors = new JPanel();
     panelFormFactors.setLayout(null);
-    panelFormFactors.setBorder(BorderFactory.createTitledBorder(null,
-        bundle.getString("dlgDCSPPPanelFormFactors"), TitledBorder.DEFAULT_JUSTIFICATION,
-        TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    panelFormFactors.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDCSPPPanelFormFactors"),
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelFormFactors.setBounds(5, 315, 230, 90);
     getContentPane().add(panelFormFactors);
 
@@ -253,12 +243,12 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
     panelInertia.add(labelX);
     labelX.setBounds(10, 30, 50, 25);
 
-    fieldForIX = new TextField();
-    fieldForIX.setText("" + ix);
-    fieldForIX.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelInertia.add(fieldForIX);
-    fieldForIX.setBounds(60, 30, 130, 25);
-    fieldForIX.setEditable(false);
+    fieldForIx = new TextField();
+    fieldForIx.setText("" + ix);
+    fieldForIx.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelInertia.add(fieldForIx);
+    fieldForIx.setBounds(60, 30, 130, 25);
+    fieldForIx.setEditable(false);
 
     // Iy
     labelY = new JLabel();
@@ -267,12 +257,12 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
     panelInertia.add(labelY);
     labelY.setBounds(10, 60, 50, 25);
 
-    fieldForIY = new TextField();
-    fieldForIY.setText("" + iy);
-    fieldForIY.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelInertia.add(fieldForIY);
-    fieldForIY.setBounds(60, 60, 130, 25);
-    fieldForIY.setEditable(false);
+    fieldForIy = new TextField();
+    fieldForIy.setText("" + iy);
+    fieldForIy.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelInertia.add(fieldForIy);
+    fieldForIy.setBounds(60, 60, 130, 25);
+    fieldForIy.setEditable(false);
 
     // Iz
     labelZ = new JLabel();
@@ -281,12 +271,12 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
     panelInertia.add(labelZ);
     labelZ.setBounds(10, 90, 50, 25);
 
-    fieldForIZ = new TextField();
-    fieldForIZ.setText("" + iz);
-    fieldForIZ.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelInertia.add(fieldForIZ);
-    fieldForIZ.setBounds(60, 90, 130, 25);
-    fieldForIZ.setEditable(false);
+    fieldForIz = new TextField();
+    fieldForIz.setText("" + domainDiscretizedGeoProp.getInertiaX());
+    fieldForIz.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelInertia.add(fieldForIz);
+    fieldForIz.setBounds(60, 90, 130, 25);
+    fieldForIz.setEditable(false);
 
     labelCentroid1 = new JLabel();
     labelCentroid1.setText(bundle.getString("dlgCSPCentroidals"));
@@ -295,55 +285,54 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
     labelCentroid1.setBounds(10, 115, 230, 20);
 
     // Icx
-    labelCX = new JLabel();
-    labelCX.setText("ICx: ");
-    labelCX.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelInertia.add(labelCX);
-    labelCX.setBounds(10, 135, 50, 25);
+    labelCx = new JLabel();
+    labelCx.setText("ICx: ");
+    labelCx.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelInertia.add(labelCx);
+    labelCx.setBounds(10, 135, 50, 25);
 
-    fieldForICX = new TextField();
-    fieldForICX.setText("" + iCX);
-    fieldForICX.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelInertia.add(fieldForICX);
-    fieldForICX.setBounds(60, 135, 130, 25);
-    fieldForICX.setEditable(false);
+    fieldForIcx = new TextField();
+    fieldForIcx.setText("" + icx);
+    fieldForIcx.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelInertia.add(fieldForIcx);
+    fieldForIcx.setBounds(60, 135, 130, 25);
+    fieldForIcx.setEditable(false);
 
     // ICy
-    labelCY = new JLabel();
-    labelCY.setText("ICy: ");
-    labelCY.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelInertia.add(labelCY);
-    labelCY.setBounds(10, 165, 50, 25);
+    labelCy = new JLabel();
+    labelCy.setText("ICy: ");
+    labelCy.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelInertia.add(labelCy);
+    labelCy.setBounds(10, 165, 50, 25);
 
-    fieldForICY = new TextField();
-    fieldForICY.setText("" + iCY);
-    fieldForICY.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelInertia.add(fieldForICY);
-    fieldForICY.setBounds(60, 165, 130, 25);
-    fieldForICY.setEditable(false);
+    fieldForIcy = new TextField();
+    fieldForIcy.setText("" + icy);
+    fieldForIcy.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelInertia.add(fieldForIcy);
+    fieldForIcy.setBounds(60, 165, 130, 25);
+    fieldForIcy.setEditable(false);
 
     // Iz
-    labelCZ = new JLabel();
-    labelCZ.setText("ICz: ");
-    labelCZ.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelInertia.add(labelCZ);
-    labelCZ.setBounds(10, 195, 50, 25);
+    labelCz = new JLabel();
+    labelCz.setText("ICz: ");
+    labelCz.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelInertia.add(labelCz);
+    labelCz.setBounds(10, 195, 50, 25);
 
-    fieldForICZ = new TextField();
-    fieldForICZ.setText("" + (iCY + iCX));
-    fieldForICZ.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelInertia.add(fieldForICZ);
-    fieldForICZ.setBounds(60, 195, 130, 25);
-    fieldForICZ.setEditable(false);
+    fieldForIcz = new TextField();
+    fieldForIcz.setText("" + (icy + icx));
+    fieldForIcz.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelInertia.add(fieldForIcz);
+    fieldForIcz.setBounds(60, 195, 130, 25);
+    fieldForIcz.setEditable(false);
 
     NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
     numberFormat.setMaximumFractionDigits(3);
 
     labelCentroid2 = new JLabel();
-    labelCentroid2.setText(
-        bundle.getString("dlgCSPCentroid") + "(" + numberFormat.format(model.getCentroid().getX())
-            + ", " + numberFormat.format(model.getCentroid().getY()) + ", "
-            + numberFormat.format(model.getCentroid().getZ()) + ")");
+    labelCentroid2.setText(bundle.getString("dlgCSPCentroid") + "(" + numberFormat.format(model.getCentroid().getX())
+        + ", " + numberFormat.format(model.getCentroid().getY()) + ", "
+        + numberFormat.format(model.getCentroid().getZ()) + ")");
     labelCentroid2.setFont(new Font("Arial", Font.PLAIN, 11));
     panelInertia.add(labelCentroid2);
     labelCentroid2.setBounds(10, 220, 230, 25);
@@ -357,7 +346,7 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
     labelFormFactorY.setBounds(10, 20, 50, 25);
 
     fieldForFormFactorY = new TextField();
-    fieldForFormFactorY.setText("" + fy);
+    fieldForFormFactorY.setText("" + domainDiscretizedGeoProp.getFormFactorY());
     fieldForFormFactorY.setFont(new Font("Arial", Font.PLAIN, 11));
     panelFormFactors.add(fieldForFormFactorY);
     fieldForFormFactorY.setBounds(60, 20, 130, 25);
@@ -371,7 +360,7 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
     labelFormFactorX.setBounds(10, 50, 50, 25);
 
     fieldForFormFactorX = new TextField();
-    fieldForFormFactorX.setText("" + fx);
+    fieldForFormFactorX.setText("" + domainDiscretizedGeoProp.getFormFactorZ());
     fieldForFormFactorX.setFont(new Font("Arial", Font.PLAIN, 11));
     panelFormFactors.add(fieldForFormFactorX);
     fieldForFormFactorX.setBounds(60, 50, 130, 25);
@@ -400,6 +389,7 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
   }
 
   /**
+   * Returns the state.
    * @return the state
    */
   public DiscreteCrossSectionViewState getState() {
@@ -407,6 +397,7 @@ public class DiscreteCrossSectionPropertiesDialog extends JDialog {
   }
 
   /**
+   * Sets the state.
    * @param state the state to set
    */
   public void setState(DiscreteCrossSectionViewState state) {

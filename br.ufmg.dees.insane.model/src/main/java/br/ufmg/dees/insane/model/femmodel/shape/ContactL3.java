@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.shape;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -32,110 +33,102 @@ import java.io.Serializable;
 
 /**
  * A class representing a shape function for the element ContactL3.
+ * 
  * @author Saulo Silvestre, Samuel Penna, Roque Pitangueira
  * @since August 2012.
  */
 
-public class ContactL3 extends L3 implements Serializable  {
-	
-	private static final long serialVersionUID = 1L;
+public class ContactL3 extends L3 implements Serializable {
 
-	/** {@inheritDoc} */
-	@Override
-	public IVector getShapeFunction(double[] g, IMatrix cN)	{
-		double a = g[0];
+  private static final long serialVersionUID = 1L;
 
-		IVector n = new IVector(6);
+  @Override
+  public IVector getShapeFunction(double[] g, IMatrix cN) {
+    double a = g[0];
 
-		double n0 = ((0.5) * (a) * (a - 1));
-		double n1 = ((1 + a) * (1 - a));
-		double n2 = ((0.5) * (a) * (1 + a));
+    IVector n = new IVector(6);
 
-		//Alinhamento i
-		n.setElement(0, n0);
-		n.setElement(1, n1);
-		n.setElement(2, n2);
-		
-		//Alinhamento j
-		n.setElement(3, n2);
-		n.setElement(4, n1);
-		n.setElement(5, n0);
+    double n0 = ((0.5) * (a) * (a - 1));
+    double n1 = ((1 + a) * (1 - a));
+    double n2 = ((0.5) * (a) * (1 + a));
 
-		return (n);
-	}
+    // Alinhamento i
+    n.setElement(0, n0);
+    n.setElement(1, n1);
+    n.setElement(2, n2);
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
-		double a = g[0];
+    // Alinhamento j
+    n.setElement(3, n2);
+    n.setElement(4, n1);
+    n.setElement(5, n0);
 
-		IMatrix dl = new IMatrix(1, 6);
+    return (n);
+  }
 
-		//Alinhamento i
-		double dl0 = ((0.5) * (-1 + 2 * a));
-		double dl1 = ((0.5) * (-4 * a));
-		double dl2 = ((0.5) * (1 + 2 * a));
+  @Override
+  public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
+    double a = g[0];
 
-		//Alinhamento i
-		dl.setElement(0, 0, dl0);
-		dl.setElement(0, 1, dl1);
-		dl.setElement(0, 2, dl2);
-		
-		//Alinhamento j
-		dl.setElement(0, 3, dl2);
-		dl.setElement(0, 4, dl1);
-		dl.setElement(0, 5, dl0);
+    IMatrix dl = new IMatrix(1, 6);
 
-		return (dl);
-	}
+    // Alinhamento i
+    double dl0 = ((0.5) * (-1 + 2 * a));
+    double dl1 = ((0.5) * (-4 * a));
+    double dl2 = ((0.5) * (1 + 2 * a));
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getNaturalNodalCoords() {
-		IMatrix natCoords = new IMatrix(1, 6);
+    // Alinhamento i
+    dl.setElement(0, 0, dl0);
+    dl.setElement(0, 1, dl1);
+    dl.setElement(0, 2, dl2);
 
-		//Alinhamento i
-		natCoords.setElement(0, 0, -1);
-		natCoords.setElement(0, 1, 0);
-		natCoords.setElement(0, 2, 1);
-		
-		//Alinhamento j
-		natCoords.setElement(0, 3, 1);
-		natCoords.setElement(0, 4, 0);
-		natCoords.setElement(0, 5, -1);
+    // Alinhamento j
+    dl.setElement(0, 3, dl2);
+    dl.setElement(0, 4, dl1);
+    dl.setElement(0, 5, dl0);
 
-		return natCoords;
-	}
+    return (dl);
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public String getType() {
-		return "ContactL3";
-	}
+  @Override
+  public IMatrix getNaturalNodalCoords() {
+    IMatrix natCoords = new IMatrix(1, 6);
 
-	/** {@inheritDoc} */
-	@Override
-	public NaturalCoordsShape getLineShape() {
-		return new ContactL3();
-	}
+    // Alinhamento i
+    natCoords.setElement(0, 0, -1);
+    natCoords.setElement(0, 1, 0);
+    natCoords.setElement(0, 2, 1);
 
-	/** {@inheritDoc} */
-	@Override
-	public NaturalCoordsShape getAreaShape() {
-		return new ContactL3();
-	}
+    // Alinhamento j
+    natCoords.setElement(0, 3, 1);
+    natCoords.setElement(0, 4, 0);
+    natCoords.setElement(0, 5, -1);
 
-	/** {@inheritDoc} */
-	@Override
-	public NaturalCoordsShape getVolumeShape() {
-		return new ContactL3();
-	}
+    return natCoords;
+  }
 
-	
-	/** {@inheritDoc} */
-	@Override
-	public int getNumberOfNodes() {
-		return 6;
-	}
-	
-	}
+  @Override
+  public String getType() {
+    return "ContactL3";
+  }
+
+  @Override
+  public NaturalCoordsShape getLineShape() {
+    return new ContactL3();
+  }
+
+  @Override
+  public NaturalCoordsShape getAreaShape() {
+    return new ContactL3();
+  }
+
+  @Override
+  public NaturalCoordsShape getVolumeShape() {
+    return new ContactL3();
+  }
+
+  @Override
+  public int getNumberOfNodes() {
+    return 6;
+  }
+
+}

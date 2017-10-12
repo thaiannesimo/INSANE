@@ -51,8 +51,7 @@ import java.util.LinkedList;
 /**
  * A class to represent the mesh in the global coordinate system for triangles.
  * 
- * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz
- *         da Silva Pitangueira.
+ * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz da Silva Pitangueira.
  * @since March, 2014.
  */
 public class Triangular {
@@ -73,6 +72,7 @@ public class Triangular {
   }
 
   /**
+   * Returns dataStructure.
    * @return dataStructure
    */
   public HalfEdgeDataStructure getDataStructure() {
@@ -80,6 +80,7 @@ public class Triangular {
   }
 
   /**
+   * Sets dataStructure.
    * @param dataStructure The dataStructure to be set.
    */
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
@@ -87,6 +88,7 @@ public class Triangular {
   }
 
   /**
+   * Returns outerEdges.
    * @return outerEdges
    */
   public LinkedList<Edge> getOuterEdges() {
@@ -94,6 +96,7 @@ public class Triangular {
   }
 
   /**
+   * Sets outerEdges.
    * @param outerEdges The outerEdges to be set.
    */
   public void setOuterEdges(LinkedList<Edge> outerEdges) {
@@ -120,18 +123,13 @@ public class Triangular {
 
     for (int i = 0; i < 3; i++) {
 
-      IPoint3d pIni = face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getVStart()
-          .getCoords();
-      IPoint3d pEnd = face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getVEnd()
-          .getCoords();
+      IPoint3d pIni = face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getVStart().getCoords();
+      IPoint3d pEnd = face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getVEnd().getCoords();
 
       try {
-        face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve()
-            .setNParts(1);
-        pIni = face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve()
-            .getDiscrete()[0];
-        pEnd = face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve()
-            .getDiscrete()[1];
+        face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().setNParts(1);
+        pIni = face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().getDiscrete()[0];
+        pEnd = face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().getDiscrete()[1];
       } catch (NullPointerException e) {
         // TODO: handle exception
       }
@@ -143,45 +141,38 @@ public class Triangular {
 
       boolean invert;
 
-      if (face.getLoopList().getFirst().getHalfEdgeList().get(i).getVertex()
-          .isTheSame(vAux1Start)) {
+      if (face.getLoopList().getFirst().getHalfEdgeList().get(i).getVertex().isTheSame(vAux1Start)) {
         invert = false;
       } else {
         invert = true;
       }
 
-      if (face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge()
-          .getShapeCurve() instanceof L4Curve) {
-        L4Curve curve = (L4Curve) face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge()
-            .getShapeCurve();
+      if (face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve() instanceof L4Curve) {
+        L4Curve curve = (L4Curve) face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve();
         curve.setNParts(3);
         curveList[i] = curve;
 
-      } else if (face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge()
-          .getShapeCurve() instanceof L3Curve) {
-        L3Curve curve = (L3Curve) face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge()
-            .getShapeCurve();
+      } else if (face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve() instanceof L3Curve) {
+        L3Curve curve = (L3Curve) face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve();
         curve.setNParts(3);
         curveList[i] = curve;
 
       } else if (face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge()
           .getShapeCurve() instanceof CubicCurve) {
-        CubicCurve curve = (CubicCurve) face.getLoopList().getFirst().getHalfEdgeList().get(i)
-            .getEdge().getShapeCurve();
+        CubicCurve curve = (CubicCurve) face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge()
+            .getShapeCurve();
         curve.setNParts(3);
         curveList[i] = curve;
 
       } else if (face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge()
           .getShapeCurve() instanceof QuadraticCurve) {
-        QuadraticCurve curve = (QuadraticCurve) face.getLoopList().getFirst().getHalfEdgeList()
-            .get(i).getEdge().getShapeCurve();
+        QuadraticCurve curve = (QuadraticCurve) face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge()
+            .getShapeCurve();
         curve.setNParts(3);
         curveList[i] = curve;
 
-      } else if (face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge()
-          .getShapeCurve() instanceof Arc) {
-        Arc curve = (Arc) face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge()
-            .getShapeCurve();
+      } else if (face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve() instanceof Arc) {
+        Arc curve = (Arc) face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve();
         curve.setNParts(3);
         curveList[i] = curve;
 
@@ -249,9 +240,8 @@ public class Triangular {
       cartesianCoordinates.mult(formFunctions, boundaryKnots);
 
       int lastVertexId = this.getDataStructure().getVerticesList().size();
-      Vertex vAux = new Vertex((lastVertexId + 1) + "",
-          new IPoint3d(cartesianCoordinates.getElement(0), cartesianCoordinates.getElement(1),
-              cartesianCoordinates.getElement(2)));
+      Vertex vAux = new Vertex((lastVertexId + 1) + "", new IPoint3d(cartesianCoordinates.getElement(0),
+          cartesianCoordinates.getElement(1), cartesianCoordinates.getElement(2)));
 
       boolean alreadyExists = false;
 
@@ -280,11 +270,7 @@ public class Triangular {
     int contEdge = 1;
 
     for (int i = 1; i < d + 2; i++) {
-
       for (int j = 1; j < d + 2 - i; j++) {
-
-        int nElement = contFace;
-        Loop loopAux = new Loop(nElement + "");
 
         Vertex knot1 = new Vertex();
         Vertex knot2 = new Vertex();
@@ -296,6 +282,7 @@ public class Triangular {
 
         IPoint3d[] auxiliarPoints = new IPoint3d[11];
 
+        int nElement = contFace;
         for (int k = 1; k <= basis.getElement(nElement).getnKnots(); k++) {
           if (k != 1 && k != 4 && k != 7) {
             double[] naturalCoords = new double[2];
@@ -308,8 +295,8 @@ public class Triangular {
             IVector cartesianCoordinates = new IVector(3);
             cartesianCoordinates.mult(formFunctions, boundaryKnots);
 
-            auxiliarPoints[k] = new IPoint3d(cartesianCoordinates.getElement(0),
-                cartesianCoordinates.getElement(1), cartesianCoordinates.getElement(2));
+            auxiliarPoints[k] = new IPoint3d(cartesianCoordinates.getElement(0), cartesianCoordinates.getElement(1),
+                cartesianCoordinates.getElement(2));
           }
         }
 
@@ -384,6 +371,7 @@ public class Triangular {
         LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
         heList = dataStructure.getHalfEdgesToFace(aux);
 
+        Loop loopAux = new Loop(nElement + "");
         loopAux.setHalfEdgeList(heList);
 
         heList.get(0).setLoop(loopAux);
@@ -397,8 +385,7 @@ public class Triangular {
         contFace += 1;
 
         if (j != d + 1 - i) {
-          int nElement2 = contFace;
-          Loop loopAux2 = new Loop(nElement2 + "");
+          
 
           Vertex knot12 = new Vertex();
           Vertex knot22 = new Vertex();
@@ -471,7 +458,9 @@ public class Triangular {
 
           LinkedList<HalfEdge> heList2 = new LinkedList<HalfEdge>();
           heList2 = dataStructure.getHalfEdgesToFace(aux2);
-
+          
+          int nElement2 = contFace;
+          Loop loopAux2 = new Loop(nElement2 + "");
           loopAux2.setHalfEdgeList(heList2);
 
           heList2.get(0).setLoop(loopAux2);
@@ -492,14 +481,6 @@ public class Triangular {
         }
 
       }
-
     }
-    //
-    // planarSubdivision.setEdgeList(this.getDataStructure().getEdgesList());
-    // planarSubdivision.setFacesList(this.getDataStructure().getFacesList());
-    // planarSubdivision.setVertexList(this.getDataStructure()
-    // .getVerticesList());
-    // this.getDataStructure().getSolidsList().add(planarSubdivision);
-
   }
 }

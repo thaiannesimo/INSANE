@@ -28,17 +28,17 @@ package br.ufmg.dees.insane.solution;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
-import br.ufmg.dees.insane.analysismodel.BFSKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.Beam;
-import br.ufmg.dees.insane.analysismodel.CKZKirchhoffPlate;
+import br.ufmg.dees.insane.analysismodel.BfsKirchhoffPlate;
+import br.ufmg.dees.insane.analysismodel.CkzKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.CowperKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysismodel.Grid;
 import br.ufmg.dees.insane.analysismodel.Heterosis;
-import br.ufmg.dees.insane.analysismodel.Line_1D;
-import br.ufmg.dees.insane.analysismodel.Line_2D;
-import br.ufmg.dees.insane.analysismodel.Line_3D;
-import br.ufmg.dees.insane.analysismodel.MZCKirchhoffPlate;
+import br.ufmg.dees.insane.analysismodel.Line1D;
+import br.ufmg.dees.insane.analysismodel.Line2D;
+import br.ufmg.dees.insane.analysismodel.Line3D;
+import br.ufmg.dees.insane.analysismodel.MzcKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.PlaneFrame;
 import br.ufmg.dees.insane.analysismodel.PlaneStrain;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
@@ -64,7 +64,6 @@ import java.util.Observer;
 
 /**
  * This Solution solves the eigenvalue problem for a vibration modal problem.
- * 
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2007, last modified April 2014
  */
@@ -98,7 +97,6 @@ public class ModalVibration extends Solution implements ModalSolution, Observer,
 
   /**
    * Initializes the solution from a map.
-   * 
    * @param map map
    */
   public void setModalVibration(HashMap<String, Object> map) {
@@ -109,6 +107,7 @@ public class ModalVibration extends Solution implements ModalSolution, Observer,
   }
 
   /**
+   * Returns keys.
    * @return keys
    */
   public String[] getKeys() {
@@ -119,7 +118,6 @@ public class ModalVibration extends Solution implements ModalSolution, Observer,
     return keys;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void execute() throws Exception {
     currentMode = 0;
@@ -148,40 +146,34 @@ public class ModalVibration extends Solution implements ModalSolution, Observer,
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public Assembler getAssembler() {
     return this.assembler;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setAssembler(Assembler asb) {
     this.assembler = asb;
     asb.init();
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public EigenvalueSolver getModalSolver() {
     return modalSolver;
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public void setModalSolver(EigenvalueSolver modSolver) {
     this.modalSolver = modSolver;
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public IVector getNaturalFrequencies() {
     return naturalFrequencies;
   }
 
   /**
    * Sets the natural frequencies.
-   * 
    * @param natFreq the naturalFrequencies to set
    */
   public void setNaturalFrequencies(IVector natFreq) {
@@ -190,7 +182,6 @@ public class ModalVibration extends Solution implements ModalSolution, Observer,
 
   /**
    * Returns the natural vibration modes.
-   * 
    * @return the naturalVibrationModes
    */
   public IMatrix getNaturalVibrationModes() {
@@ -199,48 +190,41 @@ public class ModalVibration extends Solution implements ModalSolution, Observer,
 
   /**
    * Sets the natural vibration modes.
-   * 
    * @param natVibModes the naturalVibrationModes to set
    */
   public void setNaturalVibrationModes(IMatrix natVibModes) {
     this.naturalVibrationModes = natVibModes;
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public int getNumberOfModes() {
     return numberOfModes;
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public void setNumberOfModes(int numModes) {
     this.numberOfModes = numModes;
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public void update(Observable o, Object arg) {
     this.hasChanged();
     this.setChanged();
     this.notifyObservers(this);
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public double getPrecision() {
     return precision;
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public void setPrecision(double prec) {
     this.precision = prec;
   }
 
   /**
    * Returns the current mode.
-   * 
    * @return the currentMode
    */
   public int getCurrentMode() {
@@ -249,37 +233,28 @@ public class ModalVibration extends Solution implements ModalSolution, Observer,
 
   /**
    * Sets the current mode.
-   * 
    * @param cm the currentMode to set
    */
   public void setCurrentMode(int cm) {
     this.currentMode = cm;
   }
 
-  /** {@inheritDoc} */
   @Override
   public LoadCombination getLoadCombination() {
     return loadCombination;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setLoadCombination(LoadCombination loadCombination) {
     this.getAssembler().getModel().setCurrentLoadCombination(loadCombination.getLabel());
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BFSKirchhoffPlate
-        || am instanceof CKZKirchhoffPlate || am instanceof CowperKirchhoffPlate
-        || am instanceof EulerSpaceFrame || am instanceof Grid || am instanceof Heterosis
-        || am instanceof Line_1D || am instanceof Line_2D || am instanceof Line_3D
-        || am instanceof MZCKirchhoffPlate || am instanceof PlaneFrame || am instanceof PlaneStrain
-        || am instanceof PlaneStress || am instanceof PlaneTruss || am instanceof PolarPlaneStrain
-        || am instanceof PolarPlaneStress || am instanceof ReissnerMindlinPlate
-        || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss
-        || am instanceof TimoshenkoSpaceFrame) {
+    if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BfsKirchhoffPlate || am instanceof CkzKirchhoffPlate || am instanceof CowperKirchhoffPlate || am instanceof EulerSpaceFrame
+        || am instanceof Grid || am instanceof Heterosis || am instanceof Line1D || am instanceof Line2D || am instanceof Line3D || am instanceof MzcKirchhoffPlate || am instanceof PlaneFrame
+        || am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PlaneTruss || am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof ReissnerMindlinPlate
+        || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss || am instanceof TimoshenkoSpaceFrame) {
       return true;
     }
     return false;
@@ -294,7 +269,6 @@ public class ModalVibration extends Solution implements ModalSolution, Observer,
   @Override
   public void setRestraintCombination(ValueCombination rc) {
     // TODO Auto-generated method stub
-
   }
 
 }

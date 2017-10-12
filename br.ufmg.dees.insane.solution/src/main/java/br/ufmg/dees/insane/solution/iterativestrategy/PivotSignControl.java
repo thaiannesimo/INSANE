@@ -29,8 +29,8 @@ package br.ufmg.dees.insane.solution.iterativestrategy;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
+ * PivotSignControl class.
  * @author Samuel Penna, Roque Pitangueira
- *
  */
 public class PivotSignControl implements SignControl {
 
@@ -41,15 +41,13 @@ public class PivotSignControl implements SignControl {
 
   /**
    * The Constructor method for this class.
-   * 
    * @param cuu the reduced stiffness matrix.
    */
   public PivotSignControl(IMatrix cuu) {
     this.cuu = cuu;
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public double getSign() {
     IMatrix matL = new IMatrix(cuu.getNumRow(), cuu.getNumCol());
     IMatrix matU = new IMatrix(cuu.getNumRow(), cuu.getNumCol());
@@ -60,7 +58,6 @@ public class PivotSignControl implements SignControl {
 
   /**
    * Returns pivot.
-   * 
    * @param c the matrix
    * @return the pivot
    */

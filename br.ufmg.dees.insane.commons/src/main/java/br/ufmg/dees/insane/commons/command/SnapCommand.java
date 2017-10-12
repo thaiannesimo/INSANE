@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -31,46 +32,51 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import java.util.ResourceBundle;
 
 /**
- *
+ * Snap Command.
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @since January 2004 - Modified April 2007
  */
 public class SnapCommand implements Command {
-	
-    private InsaneInterface parent;
-    
-    /** Creates new SnapCommand.
-	 * @param parent The parent InsaneInterface
-	 */
-    public SnapCommand(InsaneInterface parent) {
-    	this.parent = parent;
-    }  
-    
-	/** Execute method. */
-    public void execute() {	
-    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichFull", parent.getLocale());
-    	InternalInterface intFrame = parent.getActiveInternalFrame();
-    	
-		if (intFrame != null) {
-			if (intFrame.getView().getViewState().isSnapOn()) {
-				intFrame.getView().getViewState().setSnap(false);
-				intFrame.getView().getDrawingArea().setSnapOn(false);
-				parent.addOutputText(bundle.getString("cmSnap1"));
-			} else {
-				intFrame.getView().getViewState().setSnap(true);
-				intFrame.getView().getDrawingArea().setSnapOn(true);
-				parent.addOutputText(bundle.getString("cmSnap2"));
-			}
-			parent.getStatusBar().setStateButtons();
-			intFrame.getView().getDrawingArea().repaint();
-		}        
-		
+
+  private InsaneInterface parent;
+
+  /**
+   * Creates new SnapCommand.
+   * 
+   * @param parent The parent InsaneInterface
+   */
+  public SnapCommand(InsaneInterface parent) {
+    this.parent = parent;
+  }
+
+  /** Execute method. */
+  public void execute() {
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.full.langpack.UiRichFull",
+        parent.getLocale());
+    InternalInterface intFrame = parent.getActiveInternalFrame();
+
+    if (intFrame != null) {
+      if (intFrame.getView().getViewState().isSnapOn()) {
+        intFrame.getView().getViewState().setSnap(false);
+        intFrame.getView().getDrawingArea().setSnapOn(false);
+        parent.addOutputText(bundle.getString("cmSnap1"));
+      } else {
+        intFrame.getView().getViewState().setSnap(true);
+        intFrame.getView().getDrawingArea().setSnapOn(true);
+        parent.addOutputText(bundle.getString("cmSnap2"));
+      }
+      parent.getStatusBar().setStateButtons();
+      intFrame.getView().getDrawingArea().repaint();
     }
-	
-	/** Impossible to undo - Not implemented. */
-    public void redo() { }
-    
-	/** Impossible to redo - Not implemented. */
-    public void undo() { }
-    
+
+  }
+
+  /** Impossible to undo - Not implemented. */
+  public void redo() {
+  }
+
+  /** Impossible to redo - Not implemented. */
+  public void undo() {
+  }
+
 }

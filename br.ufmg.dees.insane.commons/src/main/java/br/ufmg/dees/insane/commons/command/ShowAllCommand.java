@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -31,44 +32,45 @@ import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 
 /**
  * Command that makes every thing visible.
+ * 
  * @author Debora Cordeiro
  * 
  */
 public class ShowAllCommand implements Command {
 
-	private InternalInterface parent;
+  private InternalInterface parent;
 
-	/**
-	 * The constructor.
-	 * 
-	 * @param parent1 the InternalInterfaceCrossSection
-	 */
-	public ShowAllCommand(InternalInterface parent1) {
-		this.parent = parent1;
+  /**
+   * The constructor.
+   * 
+   * @param parent1 the InternalInterfaceCrossSection
+   */
+  public ShowAllCommand(InternalInterface parent1) {
+    this.parent = parent1;
 
-	}
+  }
 
-	/**
-	 * Sets the {@link EdgeVisualizable} true, and the other ones false.
-	 */
-	public void execute() {
-		(((IView) parent.getView()).getViewState()).getEdgeVisualizable().setIsOn(true);
-		(((IView) parent.getView()).getViewState()).getFaceVisualizable().setIsOn(true);
-		(((IView) parent.getView()).getViewState()).getVertexVisualizable().setIsOn(true);
-		((IView) parent.getView()).getViewState().getVertexVisualizable().getInvisibleList().clear();
-		((IView) parent.getView()).getViewState().getEdgeVisualizable().getInvisibleList().clear();
-		((IView) parent.getView()).getViewState().getFaceVisualizable().getInvisibleList().clear();
-		((IView) parent.getView()).getDrawingArea().recompose();
-	}
+  /**
+   * Sets the {@link EdgeVisualizable} true, and the other ones false.
+   */
+  public void execute() {
+    (((IView) parent.getView()).getViewState()).getEdgeVisualizable().setIsOn(true);
+    (((IView) parent.getView()).getViewState()).getFaceVisualizable().setIsOn(true);
+    (((IView) parent.getView()).getViewState()).getVertexVisualizable().setIsOn(true);
+    ((IView) parent.getView()).getViewState().getVertexVisualizable().getInvisibleList().clear();
+    ((IView) parent.getView()).getViewState().getEdgeVisualizable().getInvisibleList().clear();
+    ((IView) parent.getView()).getViewState().getFaceVisualizable().getInvisibleList().clear();
+    ((IView) parent.getView()).getDrawingArea().recompose();
+  }
 
-	/** {@inheritDoc} */
-	public void redo() {
-		// TODO Auto-generated method stub
-	}
+  @Override
+  public void redo() {
+    // TODO Auto-generated method stub
+  }
 
-	/** {@inheritDoc} */
-	public void undo() {
-		// TODO Auto-generated method stub
-	}
+  @Override
+  public void undo() {
+    // TODO Auto-generated method stub
+  }
 
 }

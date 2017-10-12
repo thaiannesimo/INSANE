@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
@@ -34,7 +35,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructVertex;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHEDS;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHeds;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -48,175 +49,177 @@ import java.util.ResourceBundle;
  */
 public class DrawCircleMouseCommand implements Command {
 
-	private InternalInterface intFrame;
-	private Controller controller;
-	private DrawingArea da;
-	private HalfEdgeDataStructure dataStructure;
-	private ResourceBundle bundle;
-	private IPoint3d point;
-	private Vertex vertex;
-	private Vertex center;
-	private int clicks = 0;
+  private InternalInterface intFrame;
+  private Controller controller;
+  private DrawingArea da;
+  private HalfEdgeDataStructure dataStructure;
+  private ResourceBundle bundle;
+  private IPoint3d point;
+  private Vertex vertex;
+  private Vertex center;
+  private int clicks = 0;
 
-	/**
-	 * Default constructor.
-	 * 
-	 * @param parent The InternalInterface
-	 */
-	public DrawCircleMouseCommand(InternalInterface parent) {
-		this.intFrame = parent;
-		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-		this.da = ((IView) intFrame.getView()).getDrawingArea();
-		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-		controller.deSelectAll();
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDCMsg1"));
-	}
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterface
+   */
+  public DrawCircleMouseCommand(InternalInterface parent) {
+    this.intFrame = parent;
+    this.controller = (Controller) ((IView) intFrame.getView()).getController();
+    this.da = ((IView) intFrame.getView()).getDrawingArea();
+    this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+        intFrame.getOwner().getLocale());
+    controller.deSelectAll();
+    ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDCMsg1"));
+  }
 
-	/**
-	 * The execute method.
-	 */
-	public void execute() {
-		clicks++;
+  /**
+   * The execute method.
+   */
+  public void execute() {
+    clicks++;
 
-		countClicks();
+    countClicks();
 
-		if ((center != null) && (vertex != null)) {
-			makeCircularEdge();
-		}
+    if ((center != null) && (vertex != null)) {
+      makeCircularEdge();
+    }
 
-		controller.deSelectAll();
-	}
+    controller.deSelectAll();
+  }
 
-	/**
-	 * Gets a point of the view and verify if it's a vertex. If it's not, it
-	 * makes a new vertex with the point's coordinates.
-	 */
-	private void getVertex() {
-		point = da.getWorldPoint();
-		// if Z is locked, get its value;
-		if (((IView) controller.getView()).getViewState().isZLocked()) {
-			point.setZ(((IView) controller.getView()).getViewState().getZ());
-		}
-		controller.select(point);
+  /**
+   * Gets a point of the view and verify if it's a vertex. If it's not, it makes
+   * a new vertex with the point's coordinates.
+   */
+  private void getVertex() {
+    point = da.getWorldPoint();
+    // if Z is locked, get its value;
+    if (((IView) controller.getView()).getViewState().isZLocked()) {
+      point.setZ(((IView) controller.getView()).getViewState().getZ());
+    }
+    controller.select(point);
 
-		if (!controller.getSelectedVerticesList().isEmpty()) {
+    if (!controller.getSelectedVerticesList().isEmpty()) {
 
-			boolean aux = false;
-			for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
-				if (!controller.getSelectedVerticesList().get(i).isCtrlVertex()) {
-					if (clicks == 1) {
-						if (!dataStructure.isStartEndEdgePoint((controller.getSelectedVerticesList().get(i).getId()))) {
-							center = controller.getSelectedVerticesList().get(i);
-							center.setCtrlVertex(true);
-							aux = true;
-						}
-					} else if (clicks == 2) {
-						vertex = controller.getSelectedVerticesList().get(i);
-						aux = true;
-					}
-				}
-			}
+      boolean aux = false;
+      for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
+        if (!controller.getSelectedVerticesList().get(i).isCtrlVertex()) {
+          if (clicks == 1) {
+            if (!dataStructure.isStartEndEdgePoint((controller.getSelectedVerticesList().get(i).getId()))) {
+              center = controller.getSelectedVerticesList().get(i);
+              center.setCtrlVertex(true);
+              aux = true;
+            }
+          } else if (clicks == 2) {
+            vertex = controller.getSelectedVerticesList().get(i);
+            aux = true;
+          }
+        }
+      }
 
-			if (!aux) {
-				ConstructVertex opMV = new ConstructVertex(dataStructure);
-				opMV.addVertex(point);
+      if (!aux) {
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(point);
 
-				if (clicks == 1) {
-					center = dataStructure.getVerticesList().getLast();
-					center.setCtrlVertex(true);
-				} else if (clicks == 2) {
-					vertex = dataStructure.getVerticesList().getLast();
-				}
-			}
+        if (clicks == 1) {
+          center = dataStructure.getVerticesList().getLast();
+          center.setCtrlVertex(true);
+        } else if (clicks == 2) {
+          vertex = dataStructure.getVerticesList().getLast();
+        }
+      }
 
-		} else {
+    } else {
 
-			if (dataStructure.getVerticesList().size() == 0) {
-				InitHEDS opMVFS = new InitHEDS(dataStructure);
-				opMVFS.addVertex(point);
-				if (clicks == 1) {
-					center = dataStructure.getVerticesList().getLast();
-					center.setCtrlVertex(true);
-				} else if (clicks == 2) {
-					vertex = dataStructure.getVerticesList().getLast();
-				}
+      if (dataStructure.getVerticesList().size() == 0) {
+        InitHeds opMvfs = new InitHeds(dataStructure);
+        opMvfs.addVertex(point);
+        if (clicks == 1) {
+          center = dataStructure.getVerticesList().getLast();
+          center.setCtrlVertex(true);
+        } else if (clicks == 2) {
+          vertex = dataStructure.getVerticesList().getLast();
+        }
 
-				controller.setModel(dataStructure);
-				da.recompose();
-				da.display();
-			} else {
-				if (dataStructure.getFacesList().size() != 0) {
-					if ((dataStructure.getFacesList().getFirst().getId()) == null) {
-						dataStructure.getFacesList().removeFirst();
-					}
-				}
+        controller.setModel(dataStructure);
+        da.recompose();
+        da.display();
+      } else {
+        if (dataStructure.getFacesList().size() != 0) {
+          if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+            dataStructure.getFacesList().removeFirst();
+          }
+        }
 
-				ConstructVertex opMV = new ConstructVertex(dataStructure);
-				opMV.addVertex(point);
-				if (clicks == 1) {
-					center = dataStructure.getVerticesList().getLast();
-					center.setCtrlVertex(true);
-				} else if (clicks == 2) {
-					vertex = dataStructure.getVerticesList().getLast();
-				}
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(point);
+        if (clicks == 1) {
+          center = dataStructure.getVerticesList().getLast();
+          center.setCtrlVertex(true);
+        } else if (clicks == 2) {
+          vertex = dataStructure.getVerticesList().getLast();
+        }
 
-				controller.setModel(dataStructure);
-				da.recompose();
-				da.display();
-			}
-		}
-	}
+        controller.setModel(dataStructure);
+        da.recompose();
+        da.display();
+      }
+    }
+  }
 
-	/**
-	 * Decides what to do, depending on the number of clicks.
-	 */
-	private void countClicks() {
+  /**
+   * Decides what to do, depending on the number of clicks.
+   */
+  private void countClicks() {
 
-		if (clicks == 1) {
-			getVertex();
-			PreviewCircleCommand pc = new PreviewCircleCommand(intFrame);
-			pc.setCenterPoint(center.getCoords());
-			da.setMovedCommand(pc);
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDCMsg2"));
-		}
+    if (clicks == 1) {
+      getVertex();
+      PreviewCircleCommand pc = new PreviewCircleCommand(intFrame);
+      pc.setCenterPoint(center.getCoords());
+      da.setMovedCommand(pc);
+      ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDCMsg2"));
+    }
 
-		if (clicks == 2) {
-			getVertex();
-			da.setMovedCommand(null);
-			da.setShape(null);
-			da.setClickedCommand(new DrawCircleMouseCommand(intFrame));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDCMsg1") + bundle.getString("cmdOR"));
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
-		}
+    if (clicks == 2) {
+      getVertex();
+      da.setMovedCommand(null);
+      da.setShape(null);
+      da.setClickedCommand(new DrawCircleMouseCommand(intFrame));
+      ((InsaneInterface) intFrame.getOwner()).getStatusBar()
+          .addText(bundle.getString("cmdDCMsg1") + bundle.getString("cmdOR"));
+      ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
+    }
 
-	}
+  }
 
-	/**
-	 * Makes a circular edge.
-	 */
-	private void makeCircularEdge() {
+  /**
+   * Makes a circular edge.
+   */
+  private void makeCircularEdge() {
 
-		Circle curve = new Circle(center.getCoords(), vertex.getCoords());
+    Circle curve = new Circle(center.getCoords(), vertex.getCoords());
 
-		ConstructEdge opME = new ConstructEdge(dataStructure);
-		opME.addEdge(vertex, vertex, center, curve);
-		controller.setModel(dataStructure);
-		da.recompose();
-		da.display();
+    ConstructEdge opMe = new ConstructEdge(dataStructure);
+    opMe.addEdge(vertex, vertex, center, curve);
+    controller.setModel(dataStructure);
+    da.recompose();
+    da.display();
 
-		clicks = 0;
+    clicks = 0;
 
-	}
+  }
 
-	/** The undo method. */
-	public void undo() {
+  /** The undo method. */
+  public void undo() {
 
-	}
+  }
 
-	/** The redo method. */
-	public void redo() {
+  /** The redo method. */
+  public void redo() {
 
-	}
+  }
 
 }

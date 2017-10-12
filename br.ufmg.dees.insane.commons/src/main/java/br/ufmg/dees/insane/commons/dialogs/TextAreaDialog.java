@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.dialogs;
 
 import br.ufmg.dees.insane.commons.view.Interface;
@@ -38,57 +39,58 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.ScrollPaneConstants;
 
-
 /**
  * A class representing console dialog on desktop.<br>
+ * 
  * @author Vilela, Carlos Henrique Belem & Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel.
  * @since october 2009
  */
 public class TextAreaDialog extends JDialog {
-	
-	
-	private static final long serialVersionUID = 1L;
-	private Interface parent;
-	private JTextArea output;
-	private Container tela;
-	
-	/**
-	 * A class representing a text area dialog.
-	 * @param owner The owner interface
-	 * @param modal Type of dialog (modal = true) 
-	 * @param ta The text
-	 */
-	public TextAreaDialog(Interface owner, boolean modal, JTextArea ta) {
-		super(owner, modal);
-		
-		parent = owner;
-		
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.Commons", parent.getLocale());
-		this.setTitle(bundle.getString("gCmdHistory"));
-		output = new JTextArea(25, 100);
-		output.setEditable(true);
-		output.setLineWrap(true);
-		output.setEditable(false);
-		output.setText(ta.getText());
-		output.setCaretPosition(output.getText().length());
 
-		JScrollPane scroller = new JScrollPane(output, ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS, ScrollPaneConstants.HORIZONTAL_SCROLLBAR_ALWAYS);
-		scroller.setBorder(BorderFactory.createLoweredBevelBorder());
-		
-        tela = getContentPane();
-        tela.setLayout(new BorderLayout());
-        tela.add(BorderLayout.CENTER,  scroller);
+  private static final long serialVersionUID = 1L;
+  private Interface parent;
+  private JTextArea output;
+  private Container tela;
 
-        setSize(parent.getDesktop().getWidth() - 50, parent.getDesktop().getHeight() - 150);
-        setLocationRelativeTo(parent);
-        setResizable(true);
-        setVisible(true);   
-		
-	}
-	
-	/** {@inheritDoc} */	
-    public void windowClosing(WindowEvent e) {
-    	System.exit(0); 
-    } 
+  /**
+   * A class representing a text area dialog.
+   * 
+   * @param owner The owner interface
+   * @param modal Type of dialog (modal = true)
+   * @param ta The text
+   */
+  public TextAreaDialog(Interface owner, boolean modal, JTextArea ta) {
+    super(owner, modal);
+
+    parent = owner;
+
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons",
+        parent.getLocale());
+    this.setTitle(bundle.getString("gCmdHistory"));
+    output = new JTextArea(25, 100);
+    output.setEditable(true);
+    output.setLineWrap(true);
+    output.setEditable(false);
+    output.setText(ta.getText());
+    output.setCaretPosition(output.getText().length());
+
+    JScrollPane scroller = new JScrollPane(output, ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS,
+        ScrollPaneConstants.HORIZONTAL_SCROLLBAR_ALWAYS);
+    scroller.setBorder(BorderFactory.createLoweredBevelBorder());
+
+    tela = getContentPane();
+    tela.setLayout(new BorderLayout());
+    tela.add(BorderLayout.CENTER, scroller);
+
+    setSize(parent.getDesktop().getWidth() - 50, parent.getDesktop().getHeight() - 150);
+    setLocationRelativeTo(parent);
+    setResizable(true);
+    setVisible(true);
+
+  }
+
+  public void windowClosing(WindowEvent e) {
+    System.exit(0);
+  }
 
 }

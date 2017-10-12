@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -33,53 +34,54 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.SetDivisionsNonSelectedDialo
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.SetDivisionsSelectedDialog;
 
 /**
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since September, 2014.
  */
 public class SetDivisionsCommand implements Command {
 
-	private InternalInterface intFrame;
-	private Controller controller;
+  private InternalInterface intFrame;
+  private Controller controller;
 
-	/**
-	 * @param parent 
-	 */
-	public SetDivisionsCommand(InternalInterface parent) {
-		this.intFrame = parent;
-		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-		controller.deSelectAll();
-	}
+  /**
+   * Constructor.
+   * @param parent parent InternalInterface
+   */
+  public SetDivisionsCommand(InternalInterface parent) {
+    this.intFrame = parent;
+    this.controller = (Controller) ((IView) intFrame.getView()).getController();
+    controller.deSelectAll();
+  }
 
-	/**
-	 * @see br.ufmg.dees.insane.commons.command.Command#execute()
-	 */
-	public void execute() {
+  /**
+   * @see br.ufmg.dees.insane.commons.command.Command#execute()
+   */
+  public void execute() {
 
-		int e = controller.getSelectedEdgesList().size();
+    int e = controller.getSelectedEdgesList().size();
 
-		if (e != 0) {
+    if (e != 0) {
 
-			SetDivisionsSelectedDialog dlg = new SetDivisionsSelectedDialog(intFrame, false);
-			dlg.setVisible(true);
+      SetDivisionsSelectedDialog dlg = new SetDivisionsSelectedDialog(intFrame, false);
+      dlg.setVisible(true);
 
-		} else {
-			new SetDivisionsNonSelectedDialog(intFrame).execute();
-		}
+    } else {
+      new SetDivisionsNonSelectedDialog(intFrame).execute();
+    }
 
-	}
+  }
 
-	/**
-	 * @see br.ufmg.dees.insane.commons.command.Command#undo()
-	 */
-	public void undo() {
+  /**
+   * @see br.ufmg.dees.insane.commons.command.Command#undo()
+   */
+  public void undo() {
 
-	}
+  }
 
-	/**
-	 * @see br.ufmg.dees.insane.commons.command.Command#redo()
-	 */
-	public void redo() {
+  /**
+   * @see br.ufmg.dees.insane.commons.command.Command#redo()
+   */
+  public void redo() {
 
-	}
+  }
 
 }

@@ -58,7 +58,7 @@ public class DiscontinuosElementsContourSelectionCommand implements Command {
     this.parent = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     if (parent != null) {
       ArrayList<String> keys = new ArrayList<String>();
@@ -80,13 +80,11 @@ public class DiscontinuosElementsContourSelectionCommand implements Command {
       for (int k = 0; k < keys.size(); k++) {
         keysString[k] = keys.get(k);
       }
-      ContoursDiscontinuousElementResultsDialog dlg = new ContoursDiscontinuousElementResultsDialog(
-          parent, keysString);
+      ContoursDiscontinuousElementResultsDialog dlg = new ContoursDiscontinuousElementResultsDialog(parent, keysString);
       dlg.setPostpModel(this.postpModel);
     } else {
       String message = "Select a Frame!";
-      JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message",
-          JOptionPane.ERROR_MESSAGE);
+      JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
     }
 
     // if (this.parent != null) {
@@ -136,12 +134,12 @@ public class DiscontinuosElementsContourSelectionCommand implements Command {
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
 
   }

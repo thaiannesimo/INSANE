@@ -32,16 +32,16 @@ import java.io.Serializable;
 
 /**
  * This class represents a vanish point projection.
+ * 
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1.0
  */
 public class TwoVanishingPoint extends Perspective implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getMatrix() {
-		return null;
-	}
+  @Override
+  public IMatrix getMatrix() {
+    return null;
+  }
 }

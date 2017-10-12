@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -36,90 +37,92 @@ import java.util.ArrayList;
 
 /**
  * Command that shows only the selected objects.
+ * 
  * @author Debora Cordeiro
- * @since March 2009 
+ * @since March 2009
  */
 public class ShowSelectionCommand implements Command {
 
-	private InternalInterface parent;
+  private InternalInterface parent;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param parent The parent interface.
-	 */
-	public ShowSelectionCommand(InternalInterface parent) {
-		this.parent = parent;		
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param parent The parent interface.
+   */
+  public ShowSelectionCommand(InternalInterface parent) {
+    this.parent = parent;
+  }
 
-	/**
-	 * The Constructor method for this class.
-	 */
-	public ShowSelectionCommand() {
+  /**
+   * The Constructor method for this class.
+   */
+  public ShowSelectionCommand() {
 
-	}
+  }
 
-	/** {@inheritDoc} */
+  @Override
 
-	public void execute() {		
-		HalfEdgeDataStructure dataStructure = ((IView) parent.getView()).getController().getModel();		
-		
-		ArrayList<Vertex> selectedVList = ((IView) parent.getView()).getController().getSelectedVerticesList();
-		ArrayList<Edge> selectedEList = ((IView) parent.getView()).getController().getSelectedEdgesList();
-		ArrayList<Face> selectedFList = ((IView) parent.getView()).getController().getSelectedFacesList();
-		
-		ArrayList<Object> invisibleVList = ((IView) parent.getView()).getViewState().getVertexVisualizable().getInvisibleList();
-		ArrayList<Object> invisibleEList = ((IView) parent.getView()).getViewState().getEdgeVisualizable().getInvisibleList();
-		ArrayList<Object> invisibleFList = ((IView) parent.getView()).getViewState().getFaceVisualizable().getInvisibleList();
-		
-		for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
-			if (!selectedVList.contains(dataStructure.getVerticesList().get(i))) {
-				invisibleVList.add(dataStructure.getVerticesList().get(i));
-			} else {
-				if (invisibleVList.contains(dataStructure.getVerticesList().get(i))) {
-					invisibleVList.remove(dataStructure.getVerticesList().get(i));
-				}
-			}
-		}
-		
-		for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
-			if (!selectedEList.contains(dataStructure.getEdgesList().get(i))) {
-				invisibleEList.add(dataStructure.getEdgesList().get(i));
-			} else {
-				if (invisibleEList.contains(dataStructure.getEdgesList().get(i))) {
-					invisibleEList.remove(dataStructure.getEdgesList().get(i));
-				}
-			}
-		}
-		
-		for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
-			if (!selectedFList.contains(dataStructure.getFacesList().get(i))) {
-				invisibleFList.add(dataStructure.getFacesList().get(i));
-			} else {
-				if (invisibleFList.contains(dataStructure.getFacesList().get(i))) {
-					invisibleFList.remove(dataStructure.getFacesList().get(i));
-				}
-			}
-		}
-		
-		((IView) parent.getView()).getViewState().getVertexVisualizable().setInvisibleList(invisibleVList);
-		((IView) parent.getView()).getViewState().getEdgeVisualizable().setInvisibleList(invisibleEList);
-		((IView) parent.getView()).getViewState().getFaceVisualizable().setInvisibleList(invisibleFList);
-		((IView) parent.getView()).getDrawingArea().recompose();
-	}
+  public void execute() {
+    HalfEdgeDataStructure dataStructure = ((IView) parent.getView()).getController().getModel();
 
-	/** {@inheritDoc} */
+    ArrayList<Vertex> selectedVList = ((IView) parent.getView()).getController().getSelectedVerticesList();
+    ArrayList<Edge> selectedEList = ((IView) parent.getView()).getController().getSelectedEdgesList();
+    ArrayList<Face> selectedFList = ((IView) parent.getView()).getController().getSelectedFacesList();
 
-	public void undo() {
+    ArrayList<Object> invisibleVList = ((IView) parent.getView()).getViewState().getVertexVisualizable()
+        .getInvisibleList();
+    ArrayList<Object> invisibleEList = ((IView) parent.getView()).getViewState().getEdgeVisualizable()
+        .getInvisibleList();
+    ArrayList<Object> invisibleFList = ((IView) parent.getView()).getViewState().getFaceVisualizable()
+        .getInvisibleList();
 
-	}
+    for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
+      if (!selectedVList.contains(dataStructure.getVerticesList().get(i))) {
+        invisibleVList.add(dataStructure.getVerticesList().get(i));
+      } else {
+        if (invisibleVList.contains(dataStructure.getVerticesList().get(i))) {
+          invisibleVList.remove(dataStructure.getVerticesList().get(i));
+        }
+      }
+    }
 
-	/** {@inheritDoc} */
+    for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
+      if (!selectedEList.contains(dataStructure.getEdgesList().get(i))) {
+        invisibleEList.add(dataStructure.getEdgesList().get(i));
+      } else {
+        if (invisibleEList.contains(dataStructure.getEdgesList().get(i))) {
+          invisibleEList.remove(dataStructure.getEdgesList().get(i));
+        }
+      }
+    }
 
-	public void redo() {
+    for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
+      if (!selectedFList.contains(dataStructure.getFacesList().get(i))) {
+        invisibleFList.add(dataStructure.getFacesList().get(i));
+      } else {
+        if (invisibleFList.contains(dataStructure.getFacesList().get(i))) {
+          invisibleFList.remove(dataStructure.getFacesList().get(i));
+        }
+      }
+    }
 
-	}
+    ((IView) parent.getView()).getViewState().getVertexVisualizable().setInvisibleList(invisibleVList);
+    ((IView) parent.getView()).getViewState().getEdgeVisualizable().setInvisibleList(invisibleEList);
+    ((IView) parent.getView()).getViewState().getFaceVisualizable().setInvisibleList(invisibleFList);
+    ((IView) parent.getView()).getDrawingArea().recompose();
+  }
 
+  @Override
 
-	
+  public void undo() {
+
+  }
+
+  @Override
+
+  public void redo() {
+
+  }
 
 }

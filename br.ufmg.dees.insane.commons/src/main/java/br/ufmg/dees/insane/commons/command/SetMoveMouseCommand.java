@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -35,50 +36,53 @@ import java.awt.Toolkit;
 
 /**
  * Command which prepares the Interface to receive data to add lines.
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @since november 2006
  * @version 15/05/2007
  */
 public class SetMoveMouseCommand implements Command {
 
-	private InternalInterface intFrame;
-	private DrawingArea da;
+  private InternalInterface intFrame;
+  private DrawingArea da;
 
-	/**
-	 * This constructor receives a desktop.
-	 * @param parent The parent InternalInterface
-	 */
-	public SetMoveMouseCommand(InternalInterface parent) {
-		this.intFrame = parent;
-		this.da = ((IView) intFrame.getView()).getDrawingArea();
-	}
+  /**
+   * This constructor receives a desktop.
+   * 
+   * @param parent The parent InternalInterface
+   */
+  public SetMoveMouseCommand(InternalInterface parent) {
+    this.intFrame = parent;
+    this.da = ((IView) intFrame.getView()).getDrawingArea();
+  }
 
-	/**
-	 * The execute method.<br>
-	 * Prepares the Interface to receive data to add lines.
-	 */
-	public void execute() {
-		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenCursor.gif"));
-		try {
-			da.setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
-		} catch (IndexOutOfBoundsException obe) {
-			System.out.println(obe.toString());
-		}
-		da.removeAllCommands();
-		da.setPressedCommand(new PanCursorCommand(intFrame));
-		da.setDraggedCommand(new MoveMouseCommand(intFrame));
-		da.setMouseReleasedCmd(new SetMoveMouseCommand(intFrame));
-		da.setRightClickedCommand(new CancelCommand(intFrame));
-		SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(intFrame, new SetMoveMouseCommand(intFrame));
-		rlsCmd.execute();
-	}
+  /**
+   * The execute method.<br>
+   * Prepares the Interface to receive data to add lines.
+   */
+  public void execute() {
+    Image img = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenCursor.gif"));
+    try {
+      da.setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
+    } catch (IndexOutOfBoundsException obe) {
+      System.out.println(obe.toString());
+    }
+    da.removeAllCommands();
+    da.setPressedCommand(new PanCursorCommand(intFrame));
+    da.setDraggedCommand(new MoveMouseCommand(intFrame));
+    da.setMouseReleasedCmd(new SetMoveMouseCommand(intFrame));
+    da.setRightClickedCommand(new CancelCommand(intFrame));
+    SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(intFrame, new SetMoveMouseCommand(intFrame));
+    rlsCmd.execute();
+  }
 
-	/** Impossible to undo - not implemented. */
-	public void undo() {
-	}
+  /** Impossible to undo - not implemented. */
+  public void undo() {
+  }
 
-	/** Impossible to redo - not implemented. */
-	public void redo() {
-	}
+  /** Impossible to redo - not implemented. */
+  public void redo() {
+  }
 
 }

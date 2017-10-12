@@ -23,46 +23,47 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.xfemmodel.crackgrowthincrementlaw;
 
 /**
- * @author Kelson Wolff 
+ * @author Kelson Wolff
  *
  */
 public class FixedIncrement extends CrackGrowthIncrementLaw {
-	
-	/**
-	 * Comment for <code>serialVersionUID</code>.
-	 */
-	private static final long serialVersionUID = 1L;
-	
-	private double delta;
 
-	/**
-	 * 
-	 */
-	public FixedIncrement() {
-		this.delta = 0.0;
-	}
+  /**
+   * Comment for <code>serialVersionUID</code>.
+   */
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * @return Returns the delta.
-	 */
-	public double getDelta() {
-		return delta;
-	}
+  private double delta;
 
-	/**
-	 * @param delta The delta to set.
-	 */
-	public void setDelta(double delta) {
-		this.delta = delta;
-	}
+  /**
+   * 
+   */
+  public FixedIncrement() {
+    this.delta = 0.0;
+  }
 
-	@Override
-	public double computeIncrementLength() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
+  /**
+   * @return Returns the delta.
+   */
+  public double getDelta() {
+    return delta;
+  }
+
+  /**
+   * @param delta The delta to set.
+   */
+  public void setDelta(double delta) {
+    this.delta = delta;
+  }
+
+  @Override
+  public double computeIncrementLength() {
+    // TODO Auto-generated method stub
+    return 0;
+  }
 
 }

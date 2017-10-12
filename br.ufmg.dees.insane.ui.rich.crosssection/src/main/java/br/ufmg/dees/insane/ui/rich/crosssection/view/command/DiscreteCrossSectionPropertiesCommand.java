@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.crosssection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -31,39 +32,41 @@ import br.ufmg.dees.insane.ui.rich.crosssection.view.dialog.DiscreteCrossSection
 
 /**
  * Gives the cross section properties through discretization.
+ * 
  * @author Débora Cordeiro
- * @since 2008 
+ * @since 2008
  */
 public class DiscreteCrossSectionPropertiesCommand implements Command {
 
-	private InternalInterfaceDiscreteCrossSection parent;
-	
-	/**
-	 * @param parent the parent internal interface
-	 */
-	public DiscreteCrossSectionPropertiesCommand(InternalInterfaceDiscreteCrossSection parent) {
-		this.parent = parent;
-	}
-	
-	/** 
-	 * Executes this command.
-	 */
-	public void execute() {
-		DiscreteCrossSectionPropertiesDialog dlg = new DiscreteCrossSectionPropertiesDialog(parent, false);
-		dlg.setVisible(true);
-		
-	}
-	
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-	}
+  private InternalInterfaceDiscreteCrossSection parent;
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  /**
+   * Constructor.
+   * @param parent the parent internal interface
+   */
+  public DiscreteCrossSectionPropertiesCommand(InternalInterfaceDiscreteCrossSection parent) {
+    this.parent = parent;
+  }
+
+  /**
+   * Executes this command.
+   */
+  public void execute() {
+    DiscreteCrossSectionPropertiesDialog dlg = new DiscreteCrossSectionPropertiesDialog(parent, false);
+    dlg.setVisible(true);
+
+  }
+
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.dialogs.RemoveHoleDialog;
@@ -30,33 +31,35 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * A command to remove holes.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 06 mai 2009
  */
 public class RemoveHoleCommand implements Command {
-	
-	private InternalInterface	intFrame;
 
-    /**
-     *  @param parent The parent InternalInterface
-     */
-    public RemoveHoleCommand(InternalInterface parent) {
-    	this.intFrame = parent;
-	
-    }
-    
-    /** {@inheritDoc} */
-    public void execute() {
-    	RemoveHoleDialog dlg = new RemoveHoleDialog(intFrame, false);
-		dlg.setVisible(true);
-	}
-	
-	/** Impossible to redo - Not implemented. */
-    public void redo() {
-    }
-    
-	/** Impossible to undo - Not implemented. */
-    public void undo() {
-    }
+  private InternalInterface intFrame;
+
+  /**
+   * Constructor.
+   * @param parent The parent InternalInterface
+   */
+  public RemoveHoleCommand(InternalInterface parent) {
+    this.intFrame = parent;
+
+  }
+
+  @Override
+  public void execute() {
+    RemoveHoleDialog dlg = new RemoveHoleDialog(intFrame, false);
+    dlg.setVisible(true);
+  }
+
+  /** Impossible to redo - Not implemented. */
+  public void redo() {
+  }
+
+  /** Impossible to undo - Not implemented. */
+  public void undo() {
+  }
+  
 }
-

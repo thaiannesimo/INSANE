@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.model.mfreemodel.influencedomain;
 
-
 /**
  * A class representing an Influence Domain geometry.
  *
@@ -36,40 +35,40 @@ package br.ufmg.dees.insane.model.mfreemodel.influencedomain;
 
 public class Brick extends Tensorial {
 
-	/**
-	 * Default constructor for a unit brick also setting its domain dimension.
-	 */
-	public Brick() {
-//		System.out.println("Brick default constructor");
-		setSideX(1.0);
-		setSideY(1.0);
-		setSideZ(1.0);
-		setDomain(3);
-	}
-	/**
-	 * Constructs a brick also setting its domain dimension.
-	 * @param sideX x-axis half length.
-	 * @param sideY y-axis half length.
-	 * @param sideZ z-axis half length.
-	 */
-	public Brick(double sideX, double sideY, double sideZ) {
-//		System.out.println("Brick constructor");
-		setSideX(sideX);
-		setSideY(sideY);
-		setSideZ(sideZ);
-		setDomain(3);
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public double getSideZ() {
-		return getSide(2);
-	}
+  /**
+   * Default constructor for a unit brick also setting its domain dimension.
+   */
+  public Brick() {
+    // System.out.println("Brick default constructor");
+    setSideX(1.0);
+    setSideY(1.0);
+    setSideZ(1.0);
+    setDomain(3);
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void setSideZ(double sideZ) {
-		setSide(2, sideZ);
-	}
-	
+  /**
+   * Constructs a brick also setting its domain dimension.
+   * 
+   * @param sideX x-axis half length.
+   * @param sideY y-axis half length.
+   * @param sideZ z-axis half length.
+   */
+  public Brick(double sideX, double sideY, double sideZ) {
+    // System.out.println("Brick constructor");
+    setSideX(sideX);
+    setSideY(sideY);
+    setSideZ(sideZ);
+    setDomain(3);
+  }
+
+  @Override
+  public double getSideZ() {
+    return getSide(2);
+  }
+
+  @Override
+  public void setSideZ(double sideZ) {
+    setSide(2, sideZ);
+  }
+
 }

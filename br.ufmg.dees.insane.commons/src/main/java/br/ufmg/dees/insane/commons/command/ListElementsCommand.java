@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
@@ -50,195 +51,196 @@ import java.util.LinkedList;
  */
 public class ListElementsCommand implements Command {
 
-	private InternalInterface intFrame;
-	private Controller controller;
-	private DrawingArea da;
+  private InternalInterface intFrame;
+  private Controller controller;
+  private DrawingArea da;
 
-	/**
-	 * Default constructor.
-	 * 
-	 * @param parent The InternalInterfaceGeo
-	 */
-	public ListElementsCommand(InternalInterface parent) {
-		this.intFrame = parent;
-		this.controller = (Controller) ((IView) parent.getView()).getController();
-		this.da = ((IView) intFrame.getView()).getDrawingArea();
-	}
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterfaceGeo
+   */
+  public ListElementsCommand(InternalInterface parent) {
+    this.intFrame = parent;
+    this.controller = (Controller) ((IView) parent.getView()).getController();
+    this.da = ((IView) intFrame.getView()).getDrawingArea();
+  }
 
-	/**
-	 * The execute method.<br>
-	 */
-	public void execute() {
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(controller.getModel().getSummary());
-		new TextAreaDialog(intFrame.getOwner(), true, ((InsaneInterface) intFrame.getOwner()).getStatusBar().getTextArea().getTextArea());
-		da.setRightClickedCommand(new CancelCommand(intFrame));
-		da.setCursor();
-		da.setShape(null);
-		da.setMovedCommand(new DoesNothingCommand());
-	}
+  /**
+   * The execute method.<br>
+   */
+  public void execute() {
+    ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(controller.getModel().getSummary());
+    new TextAreaDialog(intFrame.getOwner(), true,
+        ((InsaneInterface) intFrame.getOwner()).getStatusBar().getTextArea().getTextArea());
+    da.setRightClickedCommand(new CancelCommand(intFrame));
+    da.setCursor();
+    da.setShape(null);
+    da.setMovedCommand(new DoesNothingCommand());
+  }
 
-	/** Impossible to undo - not implemented. */
-	public void undo() {
-	}
+  /** Impossible to undo - not implemented. */
+  public void undo() {
+  }
 
-	/** Impossible to redo - not implemented. */
-	public void redo() {
-	}
+  /** Impossible to redo - not implemented. */
+  public void redo() {
+  }
 
-	/**
-	 * A method to check if the two edges have one, and only one, common vertex
-	 * (on the tip of the edges).
-	 * 
-	 * @param e1 the first edge
-	 * @param e2 the second edge
-	 * @return the result
-	 */
-	public int verify(Edge e1, Edge e2) {
-		int control = 0;
+  /**
+   * A method to check if the two edges have one, and only one, common vertex
+   * (on the tip of the edges).
+   * 
+   * @param e1 the first edge
+   * @param e2 the second edge
+   * @return the result
+   */
+  public int verify(Edge e1, Edge e2) {
+    int control = 0;
 
-		if (e1.getVStart().getId().trim() == e2.getVEnd().getId().trim()) {
-			if (e1.getVStart().getId().trim() != e2.getVStart().getId().trim()) {
-				if (e1.getVEnd().getId().trim() != e2.getVStart().getId().trim()) {
-					control = 1;
-				}
-			}
-		}
+    if (e1.getVStart().getId().trim() == e2.getVEnd().getId().trim()) {
+      if (e1.getVStart().getId().trim() != e2.getVStart().getId().trim()) {
+        if (e1.getVEnd().getId().trim() != e2.getVStart().getId().trim()) {
+          control = 1;
+        }
+      }
+    }
 
-		if (e1.getVStart().getId().trim() == e2.getVStart().getId().trim()) {
-			if (e1.getVStart().getId().trim() != e2.getVEnd().getId().trim()) {
-				if (e1.getVEnd().getId().trim() != e2.getVEnd().getId().trim()) {
-					control = 2;
-				}
-			}
-		}
+    if (e1.getVStart().getId().trim() == e2.getVStart().getId().trim()) {
+      if (e1.getVStart().getId().trim() != e2.getVEnd().getId().trim()) {
+        if (e1.getVEnd().getId().trim() != e2.getVEnd().getId().trim()) {
+          control = 2;
+        }
+      }
+    }
 
-		if (e2.getVStart().getId().trim() == e1.getVEnd().getId().trim()) {
-			if (e2.getVStart().getId().trim() != e1.getVStart().getId().trim()) {
-				if (e2.getVEnd().getId().trim() != e1.getVStart().getId().trim()) {
-					control = 3;
-				}
-			}
-		}
+    if (e2.getVStart().getId().trim() == e1.getVEnd().getId().trim()) {
+      if (e2.getVStart().getId().trim() != e1.getVStart().getId().trim()) {
+        if (e2.getVEnd().getId().trim() != e1.getVStart().getId().trim()) {
+          control = 3;
+        }
+      }
+    }
 
-		if (e2.getVEnd().getId().trim() == e1.getVEnd().getId().trim()) {
-			if (e2.getVEnd().getId().trim() != e1.getVStart().getId().trim()) {
-				if (e2.getVStart().getId().trim() != e1.getVStart().getId().trim()) {
-					control = 4;
-				}
-			}
-		}
+    if (e2.getVEnd().getId().trim() == e1.getVEnd().getId().trim()) {
+      if (e2.getVEnd().getId().trim() != e1.getVStart().getId().trim()) {
+        if (e2.getVStart().getId().trim() != e1.getVStart().getId().trim()) {
+          control = 4;
+        }
+      }
+    }
 
-		return control;
-	}
+    return control;
+  }
 
-	/**
-	 * A method to join two edges, using its common vertex.
-	 * 
-	 * @param e1 the first edge to join
-	 * @param e2 the second edge to join
-	 * @param type the type of vertex that unites the edges (see the method
-	 *        "verify(Edge, Edge)")
-	 */
-	public void join(Edge e1, Edge e2, int type) {
-		Vertex v1 = null;
-		Vertex v2 = null;
-		Vertex vDelete = null;
+  /**
+   * A method to join two edges, using its common vertex.
+   * 
+   * @param e1 the first edge to join
+   * @param e2 the second edge to join
+   * @param type the type of vertex that unites the edges (see the method
+   *          "verify(Edge, Edge)")
+   */
+  public void join(Edge e1, Edge e2, int type) {
+    Vertex v1 = null;
+    Vertex v2 = null;
+    Vertex vDelete = null;
 
-		switch (type) {
-		case 1:
-			v1 = e1.getVEnd();
-			v2 = e2.getVStart();
-			vDelete = e1.getVStart();
-			break;
-		case 2:
-			v1 = e1.getVEnd();
-			v2 = e2.getVEnd();
-			vDelete = e1.getVStart();
-			break;
-		case 3:
-			v1 = e1.getVStart();
-			v2 = e2.getVEnd();
-			vDelete = e2.getVStart();
-			break;
-		case 4:
-			v1 = e1.getVStart();
-			v2 = e2.getVStart();
-			vDelete = e2.getVStart();
-			break;
-		default:
-			break;
-		}
+    switch (type) {
+      case 1:
+        v1 = e1.getVEnd();
+        v2 = e2.getVStart();
+        vDelete = e1.getVStart();
+        break;
+      case 2:
+        v1 = e1.getVEnd();
+        v2 = e2.getVEnd();
+        vDelete = e1.getVStart();
+        break;
+      case 3:
+        v1 = e1.getVStart();
+        v2 = e2.getVEnd();
+        vDelete = e2.getVStart();
+        break;
+      case 4:
+        v1 = e1.getVStart();
+        v2 = e2.getVStart();
+        vDelete = e2.getVStart();
+        break;
+      default:
+        break;
+    }
 
-		if (v1 != null && v2 != null && vDelete != null) {
-			// getting the common faces
-			ArrayList<Face> f1 = controller.getModel().getFacesWithTheEdge(e1);
-			ArrayList<Face> f2 = controller.getModel().getFacesWithTheEdge(e2);
-			ArrayList<Face> commonFacesList = new ArrayList<Face>();
+    if (v1 != null && v2 != null && vDelete != null) {
+      // getting the common faces
+      ArrayList<Face> f1 = controller.getModel().getFacesWithTheEdge(e1);
+      ArrayList<Face> f2 = controller.getModel().getFacesWithTheEdge(e2);
+      ArrayList<Face> commonFacesList = new ArrayList<Face>();
 
-			for (int i = 0; i < f1.size(); i++) { // for each face of the edge 1
-				for (int j = 0; j < f2.size(); j++) { // for each face of the
-														// edge 2
-					if (f1.get(i) == f2.get(j)) { // if the faces are common
-						if (!commonFacesList.contains((Face) f1.get(i))) { // if
-																			// the
-																			// list
-																			// doesn't
-																			// have
-																			// the
-																			// face
-																			// yet
-							commonFacesList.add(f1.get(i)); // add the face to
-															// the common faces
-															// list
-						}
-					}
-				}
-			}
+      for (int i = 0; i < f1.size(); i++) { // for each face of the edge 1
+        for (int j = 0; j < f2.size(); j++) { // for each face of the
+          // edge 2
+          if (f1.get(i) == f2.get(j)) { // if the faces are common
+            if (!commonFacesList.contains((Face) f1.get(i))) { // if
+              // the
+              // list
+              // doesn't
+              // have
+              // the
+              // face
+              // yet
+              commonFacesList.add(f1.get(i)); // add the face to
+              // the common faces
+              // list
+            }
+          }
+        }
+      }
 
-			// deleting the common vertex
-			RemoveVertex opKV = new RemoveVertex(controller.getModel());
-			opKV.removeVertex(vDelete.getId());
+      // deleting the common vertex
+      RemoveVertex opKv = new RemoveVertex(controller.getModel());
+      opKv.removeVertex(vDelete.getId());
 
-			// creating the new joined edge
-			ConstructEdge opME = new ConstructEdge(controller.getModel());
-			opME.addEdge(v1, v2);
-			Edge edge = controller.getModel().getEdgesList().getLast();
+      // creating the new joined edge
+      ConstructEdge opMe = new ConstructEdge(controller.getModel());
+      opMe.addEdge(v1, v2);
+      Edge edge = controller.getModel().getEdgesList().getLast();
 
-			// recreating the faces (if they exist)
-			if (commonFacesList.size() != 0) {
-				for (int j = 0; j < commonFacesList.size(); j++) {
+      // recreating the faces (if they exist)
+      if (commonFacesList.size() != 0) {
+        for (int j = 0; j < commonFacesList.size(); j++) {
 
-					// getting the original edges, without the divided edge
-					ArrayList<Edge> eList = new ArrayList<Edge>();
-					String id = commonFacesList.get(j).getId();
-					for (int k = 0; k < commonFacesList.get(j).getLoopList().size(); k++) {
-						for (int l = 0; l < commonFacesList.get(j).getLoopList().get(k).getHalfEdgeList().size(); l++) {
-							Edge edgeOld = commonFacesList.get(j).getLoopList().get(k).getHalfEdgeList().get(l).getEdge();
-							double edgeOldID = Double.parseDouble(edgeOld.getId().trim());
-							double edgeID = Double.parseDouble(edge.getId().trim());
-							if (edgeOldID != edgeID) {
-								eList.add(edgeOld);
-							}
-						}
-					}
+          // getting the original edges, without the divided edge
+          ArrayList<Edge> eList = new ArrayList<Edge>();
+          for (int k = 0; k < commonFacesList.get(j).getLoopList().size(); k++) {
+            for (int l = 0; l < commonFacesList.get(j).getLoopList().get(k).getHalfEdgeList().size(); l++) {
+              Edge edgeOld = commonFacesList.get(j).getLoopList().get(k).getHalfEdgeList().get(l).getEdge();
+              double edgeOldId = Double.parseDouble(edgeOld.getId().trim());
+              double edgeId = Double.parseDouble(edge.getId().trim());
+              if (edgeOldId != edgeId) {
+                eList.add(edgeOld);
+              }
+            }
+          }
 
-					// adding the edge
-					eList.add(edge);
+          // adding the edge
+          eList.add(edge);
 
-					// recreating the old face
-					LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-					heList = controller.getModel().getHalfEdgesToFace(eList);
-					ConstructFace opMF = new ConstructFace(controller.getModel());
-					opMF.addFace(heList);
-					controller.getModel().getFacesList().getLast().setIndex(id);
+          // recreating the old face
+          LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+          heList = controller.getModel().getHalfEdgesToFace(eList);
+          ConstructFace opMf = new ConstructFace(controller.getModel());
+          opMf.addFace(heList);
+          String id = commonFacesList.get(j).getId();
+          controller.getModel().getFacesList().getLast().setIndex(id);
 
-				} // end of "for j"
-			}
-		} else {
-			System.out.println("ERROR: THIS SHOULD NEVER HAPPEN!");
-			System.exit(0);
-		}
+        } // end of "for j"
+      }
+    } else {
+      System.out.println("ERROR: THIS SHOULD NEVER HAPPEN!");
+      System.exit(0);
+    }
 
-	}
+  }
 
-} // end of this class
+}

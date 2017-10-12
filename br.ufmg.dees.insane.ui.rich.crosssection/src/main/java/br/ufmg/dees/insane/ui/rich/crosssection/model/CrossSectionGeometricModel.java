@@ -85,11 +85,9 @@ public abstract class CrossSectionGeometricModel implements Serializable {
     // Creates the edges.
     ConstructEdge me = new ConstructEdge(dataStructure);
     for (int i = 0; i < (dataStructure.getVerticesList().size() - 1); i++) {
-      me.addEdge(dataStructure.getVerticesList().get(i),
-          dataStructure.getVerticesList().get(i + 1));
+      me.addEdge(dataStructure.getVerticesList().get(i), dataStructure.getVerticesList().get(i + 1));
     }
-    me.addEdge(dataStructure.getVerticesList().getLast(),
-        dataStructure.getVerticesList().getFirst());
+    me.addEdge(dataStructure.getVerticesList().getLast(), dataStructure.getVerticesList().getFirst());
   }
 
   /**
@@ -122,8 +120,7 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 
     for (int i = 0; i < this.getDataStructure().getFacesList().size(); i++) {
       // gets the first loop's points and adds them to the points list;
-      ArrayList<IPoint3d> auxPoints = this
-          .getPointsFromLoop(this.getDataStructure().getFacesList().get(i)).get(0);
+      ArrayList<IPoint3d> auxPoints = this.getPointsFromLoop(this.getDataStructure().getFacesList().get(i)).get(0);
       pointsList.addAll(auxPoints);
 
     }
@@ -308,33 +305,33 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 
       ArrayList<GeneralPath> gPs = this.getGeneralPathsForFace(f);
 
-      double z = this.getDataStructure().getFacesList().get(g).getLoopList().getFirst()
-          .getHalfEdgeList().get(0).getVertex().getCoords().getZ();
+      double z = this.getDataStructure().getFacesList().get(g).getLoopList().getFirst().getHalfEdgeList().get(0)
+          .getVertex().getCoords().getZ();
 
       // Vertices
       LinkedList<Vertex> vList = new LinkedList<Vertex>();
-      int auxIDVertex = 1;
+      int auxIdVertex = 1;
       for (int i = 0; i <= divX; i++) {
         for (int j = 0; j <= divY; j++) {
-          vList.add(new Vertex("" + (auxIDVertex), new IPoint3d(minX + dx * i, minY + dy * j, z)));
-          auxIDVertex++;
+          vList.add(new Vertex("" + (auxIdVertex), new IPoint3d(minX + dx * i, minY + dy * j, z)));
+          auxIdVertex++;
         }
       }
 
       LinkedList<Edge> eList = new LinkedList<Edge>();
-      int auxIDEdge = 1;
+      int auxIdEdge = 1;
 
       // Vertical Edges
       for (int i = 0; i <= divX; i++) {
         for (int j = 0; j < divY; j++) {
 
-          eList.add(new Edge("" + (auxIDEdge), vList.get((int) (j + (divY + 1) * i)),
+          eList.add(new Edge("" + (auxIdEdge), vList.get((int) (j + (divY + 1) * i)),
               vList.get((int) ((j + 1) + (divY + 1) * i))));
 
           // System.out.println("Edge: V " + auxIDEdge + " vi: " +
           // vList.get(j + (divY + 1) * i).getId() + " vf: " +
           // vList.get(((j + 1) + (divY + 1) * i)).getId());
-          auxIDEdge++;
+          auxIdEdge++;
 
         }
       }
@@ -342,13 +339,13 @@ public abstract class CrossSectionGeometricModel implements Serializable {
       // Horizontal Edges
       for (int j = 0; j <= divY; j++) {
         for (int i = 0; i < divX; i++) {
-          eList.add(new Edge("" + (auxIDEdge), vList.get((int) (j + (divY + 1) * i)),
+          eList.add(new Edge("" + (auxIdEdge), vList.get((int) (j + (divY + 1) * i)),
               vList.get((int) (j + (divY + 1) * (i + 1)))));
 
           // System.out.println("Edge: H " + auxIDEdge + " vi: " +
           // vList.get(j + (divY + 1) * i).getId() + " vf: " +
           // vList.get(j + (divY + 1) * (i + 1)).getId());
-          auxIDEdge++;
+          auxIdEdge++;
 
         }
       }
@@ -384,7 +381,7 @@ public abstract class CrossSectionGeometricModel implements Serializable {
           if (control) {
             LinkedList<HalfEdge> halfEdgeList = new LinkedList<HalfEdge>();
 
-            eList.add(new Edge("" + (auxIDEdge), vList.get((int) (j + (divY + 1) * i)),
+            eList.add(new Edge("" + (auxIdEdge), vList.get((int) (j + (divY + 1) * i)),
                 vList.get((int) ((j + 1) + (divY + 1) * i))));
 
             Edge e1 = eList.get((int) ((divX + 1) * divY + i + divX * j));
@@ -443,8 +440,7 @@ public abstract class CrossSectionGeometricModel implements Serializable {
       for (int i = 0; i < fList.size(); i++) {
         // fList.get(i).setValue("material", ((Material)
         // crossSection.getDataStructure().getFacesList().get(g).getValue("material")));
-        fList.get(i).setValue("materialLabel",
-            this.getDataStructure().getFacesList().get(g).getValue("materialLabel"));
+        fList.get(i).setValue("materialLabel", this.getDataStructure().getFacesList().get(g).getValue("materialLabel"));
       }
 
       dataStructure.getFacesList().addAll(fList);
@@ -470,8 +466,7 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 
       for (int j = 0; j < dataStructure.getFacesList().size(); j++) {
         if (i != j) {
-          Area b = new Area(
-              this.getGeneralPathsForFace(dataStructure.getFacesList().get(j)).get(0));
+          Area b = new Area(this.getGeneralPathsForFace(dataStructure.getFacesList().get(j)).get(0));
           a.intersect(b);
           if (!a.isEmpty()) {
             control = false;
@@ -507,8 +502,7 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 
             for (int k = 0; k < dataStructure.getVertices(a).size(); k++) {
               for (int k2 = 0; k2 < dataStructure.getVertices(b).size(); k2++) {
-                if (dataStructure.getVertices(a).get(k)
-                    .equals(dataStructure.getVertices(b).get(k2))) {
+                if (dataStructure.getVertices(a).get(k).equals(dataStructure.getVertices(b).get(k2))) {
                   control++;
                   k = dataStructure.getVertices(a).size();
                   k2 = k;
@@ -704,9 +698,8 @@ public abstract class CrossSectionGeometricModel implements Serializable {
           // double xy = (yf - yi) * (xf * xf * yf * yf - xi * xi *
           // yi* yi) / 4.0;
 
-          double xy = (yf - yi) / 2.0
-              * (yi * (xi * xi + xi * (xf - xi) + (xf - xi) * (xf - xi) / 3.0) + (yf - yi)
-                  * (xi * xi / 2.0 + 2.0 * xi * (xf - xi) / 3.0 + (xf - xi) * (xf - xi) / 4.0));
+          double xy = (yf - yi) / 2.0 * (yi * (xi * xi + xi * (xf - xi) + (xf - xi) * (xf - xi) / 3.0)
+              + (yf - yi) * (xi * xi / 2.0 + 2.0 * xi * (xf - xi) / 3.0 + (xf - xi) * (xf - xi) / 4.0));
 
           auxIxy += xy;
 
@@ -735,20 +728,20 @@ public abstract class CrossSectionGeometricModel implements Serializable {
 
     // Moment of inertia (xC, yC)
     // applying Parallel Axis Theorem... (iC = i - area * d * d)
-    double iCX = totalIx - totalArea * yC * yC;
-    double iCY = totalIy - totalArea * xC * xC;
+    double icx = totalIx - totalArea * yC * yC;
+    double icy = totalIy - totalArea * xC * xC;
 
     // Product of inertia (xC, yC)
     // applying Parallel Axis Theorem... (iC = i - area * d * d)
-    double iCXY = totalIxy - totalArea * yC * xC;
+    double icxy = totalIxy - totalArea * yC * xC;
 
     HashMap<String, Double> map = new HashMap<String, Double>();
 
     map.put("AREA", Math.abs(totalArea));
-    map.put("Icx", Math.abs(iCX));
-    map.put("Icy", Math.abs(iCY));
-    map.put("Icz", Math.abs(iCX + iCY));
-    map.put("Icxy", iCXY);
+    map.put("Icx", Math.abs(icx));
+    map.put("Icy", Math.abs(icy));
+    map.put("Icz", Math.abs(icx + icy));
+    map.put("Icxy", icxy);
     map.put("FormFactorY", 0.0);
 
     map.put("Ix", totalIx);
@@ -756,7 +749,7 @@ public abstract class CrossSectionGeometricModel implements Serializable {
     map.put("Iz", (totalIx + totalIy));
     map.put("Ixy", totalIxy);
 
-    System.out.println("Icxy: " + iCXY);
+    System.out.println("Icxy: " + icxy);
     System.out.println("Ixy: " + totalIxy);
 
     map.put("xc", xC);
@@ -766,6 +759,7 @@ public abstract class CrossSectionGeometricModel implements Serializable {
   }
 
   /**
+   * Returns the dataStructure.
    * @return the dataStructure
    */
   public HalfEdgeDataStructure getDataStructure() {
@@ -773,6 +767,7 @@ public abstract class CrossSectionGeometricModel implements Serializable {
   }
 
   /**
+   * Sets the dataStructure.
    * @param dataStructure the dataStructure to set
    */
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
@@ -780,6 +775,7 @@ public abstract class CrossSectionGeometricModel implements Serializable {
   }
 
   /**
+   * Returns the centroid.
    * @return the centroid
    */
   public IPoint3d getCentroid() {
@@ -787,6 +783,7 @@ public abstract class CrossSectionGeometricModel implements Serializable {
   }
 
   /**
+   * Sets the centroid.
    * @param centroid the centroid to set
    */
   public void setCentroid(IPoint3d centroid) {
@@ -794,6 +791,7 @@ public abstract class CrossSectionGeometricModel implements Serializable {
   }
 
   /**
+   * Returns the map.
    * @return the map
    */
   public HashMap<String, Object> getMap() {
@@ -801,6 +799,7 @@ public abstract class CrossSectionGeometricModel implements Serializable {
   }
 
   /**
+   * Sets the map.
    * @param map the map to set
    */
   public void setMap(HashMap<String, Object> map) {
@@ -808,6 +807,7 @@ public abstract class CrossSectionGeometricModel implements Serializable {
   }
 
   /**
+   * Returns the label.
    * @return the label
    */
   public String getLabel() {
@@ -815,6 +815,7 @@ public abstract class CrossSectionGeometricModel implements Serializable {
   }
 
   /**
+   * Sets the label.
    * @param label the label to set
    */
   public void setLabel(String label) {

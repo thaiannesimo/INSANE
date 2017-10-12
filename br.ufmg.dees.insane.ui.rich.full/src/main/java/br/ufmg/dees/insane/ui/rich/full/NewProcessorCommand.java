@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
-import br.ufmg.dees.insane.persistence.PersistenceAsXML;
+import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.BuildFemModelCommand;
@@ -70,11 +70,10 @@ public class NewProcessorCommand implements Command {
     fmt.applyPattern("00");
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     this.intFrame = (InternalInterfaceAttributes) this.frame.getActiveInternalFrame();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
-        frame.getLocale());
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
 
     String msg = intFrame.getCombinable()
         .verifyDataConsistency(((IView) intFrame.getView()).getController().getModel());
@@ -88,9 +87,9 @@ public class NewProcessorCommand implements Command {
       if (dlg.isOk()) {
         q++;
         this.intFrame.setCurrentProcessing(q);
-        newdirPath = new File(
-            this.intFrame.getPath() + File.separator + "Processing-" + fmt.format(q));
+        newdirPath = new File(this.intFrame.getPath() + File.separator + "Processing-" + fmt.format(q));
         if (newdirPath.mkdir()) {
+          //does nothing
         }
 
         frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_PROCESSOR);
@@ -98,24 +97,22 @@ public class NewProcessorCommand implements Command {
         Model femModel = intFrame.getFemModel();
         Solution solution = intFrame.getSolution();
 
-        PersistenceAsXML persistence = new PersistenceAsXML();
+        PersistenceAsXml persistence = new PersistenceAsXml();
         persistence.setModel(femModel);
         persistence.setSolution(solution);
         persistence.init();
         String path = newdirPath.getAbsolutePath();
-        String modelName = this.intFrame.getModelName() + "-Processing-"
-            + String.valueOf(fmt.format(q));
+        String modelName = this.intFrame.getModelName() + "-Processing-" + String.valueOf(fmt.format(q));
         persistence.setPath(path);
         path += File.separator + modelName + ".xml";
         persistence.fillFileFromModelInputData();
-        persistence.serializeTreeIntoXMLDocument(path);
+        persistence.serializeTreeIntoXmlDocument(path);
 
         this.solver((FemModel) femModel, solution, (FemAssembler) solution.getAssembler());
       }
     } else {
-      JOptionPane.showMessageDialog(intFrame,
-          bundle.getString("cmdVerifyDataProblem") + "\n\n" + msg, bundle.getString("warning"),
-          JOptionPane.ERROR_MESSAGE);
+      JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdVerifyDataProblem") + "\n\n" + msg,
+          bundle.getString("warning"), JOptionPane.ERROR_MESSAGE);
     }
   }
 
@@ -127,14 +124,13 @@ public class NewProcessorCommand implements Command {
    * @param femAssembler assembler
    */
   private void solver(FemModel femModel, Solution solution, FemAssembler femAssembler) {
-    int nError = 0;
 
-    PersistenceAsXML pXML = new PersistenceAsXML();
-    pXML.setModel(femModel);
-    pXML.setSolution(solution);
+    PersistenceAsXml pXml = new PersistenceAsXml();
+    pXml.setModel(femModel);
+    pXml.setSolution(solution);
     String path = newdirPath.getAbsolutePath();
     String modelName = this.intFrame.getModelName();
-    pXML.setPath(path);
+    pXml.setPath(path);
     String m = "";
     if (modelName.contains(".")) {
       m = modelName.substring(0, modelName.indexOf("."));
@@ -144,11 +140,11 @@ public class NewProcessorCommand implements Command {
 
     m += "-Processing-" + String.valueOf(fmt.format(q));
 
-    pXML.setFileName(m);
+    pXml.setFileName(m);
 
-    final ShowConsoleWriter console = new ShowConsoleWriter(frame, pXML);
+    final ShowConsoleWriter console = new ShowConsoleWriter(frame, pXml);
     final Thread t1 = new Thread(console);
-    final InnerSolver s = new InnerSolver(pXML, femAssembler, intFrame);
+    final InnerSolver s = new InnerSolver(pXml, intFrame);
     console.setCurrentThread(s);
     t1.start();
     s.start();
@@ -170,12 +166,13 @@ public class NewProcessorCommand implements Command {
         double dif = (endTime - startTime) / 1000.0;
         console.getConsole().getTextArea().append("\nSolved in " + dif + " seconds.");
         console.getConsole().getTextArea().append("\nEnd solve.");
-        console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(
-            console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
+        console.getConsole().getTextAreaScrollPane().getVerticalScrollBar()
+            .setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
       }
     };
     n.start();
 
+    int nError = 0;
     if (nError == 0) {
       frame.getStatusBar().getPostBtn().setEnabled(true);
 
@@ -186,11 +183,11 @@ public class NewProcessorCommand implements Command {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
   }
 

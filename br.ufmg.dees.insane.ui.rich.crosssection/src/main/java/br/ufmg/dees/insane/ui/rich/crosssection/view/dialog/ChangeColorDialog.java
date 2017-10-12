@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.crosssection.view.dialog;
 
 import br.ufmg.dees.insane.commons.view.jogl.IView;
@@ -46,109 +47,115 @@ import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
-/**This is the dialog box for the ChangeColorCommand.  It allows the user to choose the colors.
+/**
+ * This is the dialog box for the ChangeColorCommand. It allows the user to
+ * choose the colors.
+ * 
  * @author Débora Cordeiro
- * @since 2008 
+ * @since 2008
  */
 public class ChangeColorDialog extends JDialog {
-	//Variables declaration
+  // Variables declaration
 
-	private static final long serialVersionUID = 1L;
-	private ResourceBundle bundle;
-	//labels
-	private JLabel labelColorLine;
-	private JLabel labelColorBody;
+  private static final long serialVersionUID = 1L;
+  private ResourceBundle bundle;
+  // labels
+  private JLabel labelColorLine;
+  private JLabel labelColorBody;
 
-	//buttons
-	private JButton btnColorLine;
-	private JButton btnColorBody;
-	
-	private JPanel panel;
-	private InternalInterfaceCrossSection intFrame;
-	private CrossSectionViewState state;
+  // buttons
+  private JButton btnColorLine;
+  private JButton btnColorBody;
 
+  private JPanel panel;
+  private InternalInterfaceCrossSection intFrame;
+  private CrossSectionViewState state;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param parent the parent
-	 * @param modal the modal
-	 */
-	public ChangeColorDialog(InternalInterfaceCrossSection parent, boolean modal) {
-		super(parent.getOwner(), modal);
-		this.intFrame = parent;
-		this.state = (CrossSectionViewState) ((IView) this.intFrame.getView()).getViewState();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichCrossSection", intFrame.getOwner().getLocale());
-		initComponents();
-	}
-	
-	/**
-	 * The method initializes this dialog.
-	 */
-	private void initComponents() {
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param parent the parent
+   * @param modal the modal
+   */
+  public ChangeColorDialog(InternalInterfaceCrossSection parent, boolean modal) {
+    super(parent.getOwner(), modal);
+    this.intFrame = parent;
+    this.state = (CrossSectionViewState) ((IView) this.intFrame.getView()).getViewState();
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection",
+        intFrame.getOwner().getLocale());
+    initComponents();
+  }
 
-		this.setSize(new Dimension(200, 120));
-		this.setPreferredSize(new Dimension(200, 120));
-		this.setMaximumSize(new Dimension(200, 120));
-		this.setMinimumSize(new Dimension(200, 120));
+  /**
+   * The method initializes this dialog.
+   */
+  private void initComponents() {
+    Image ico = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    this.setIconImage(ico);
 
-		this.setResizable(false);
-		this.setTitle(bundle.getString("dlgCCTitle"));
-		this.setLocationRelativeTo(this.intFrame.getOwner());
-		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+    this.setSize(new Dimension(200, 120));
+    this.setPreferredSize(new Dimension(200, 120));
+    this.setMaximumSize(new Dimension(200, 120));
+    this.setMinimumSize(new Dimension(200, 120));
 
-		getContentPane().setLayout(null);
+    this.setResizable(false);
+    this.setTitle(bundle.getString("dlgCCTitle"));
+    this.setLocationRelativeTo(this.intFrame.getOwner());
+    setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
-		panel = new JPanel();
-		panel.setLayout(null);
-		panel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCCPanel"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panel.setBounds(5, 5, 180, 80);
-		getContentPane().add(panel);
+    getContentPane().setLayout(null);
 
-		//labels
-		// line
-		labelColorLine = new JLabel();
-		labelColorLine.setText(bundle.getString("dlgCCLabelLine"));
-		labelColorLine.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(labelColorLine);
-		labelColorLine.setBounds(10, 20, 40, 25);
-		// body
-		labelColorBody = new JLabel();
-		labelColorBody.setText(bundle.getString("dlgCCLabelBody"));
-		labelColorBody.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(labelColorBody);
-		labelColorBody.setBounds(10, 50, 40, 25);
+    panel = new JPanel();
+    panel.setLayout(null);
+    panel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCCPanel"),
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    panel.setBounds(5, 5, 180, 80);
+    getContentPane().add(panel);
 
-		// buttons
+    // labels
+    // line
+    labelColorLine = new JLabel();
+    labelColorLine.setText(bundle.getString("dlgCCLabelLine"));
+    labelColorLine.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel.add(labelColorLine);
+    labelColorLine.setBounds(10, 20, 40, 25);
+    // body
+    labelColorBody = new JLabel();
+    labelColorBody.setText(bundle.getString("dlgCCLabelBody"));
+    labelColorBody.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel.add(labelColorBody);
+    labelColorBody.setBounds(10, 50, 40, 25);
 
-		btnColorLine = new JButton();
-		btnColorLine.setBackground(state.getEdgeVisualizable().getColor());
-		btnColorLine.setBounds(50, 20, 100, 25);
-		btnColorLine.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				btnColorLine.setBackground(JColorChooser.showDialog(intFrame, "", btnColorLine.getBackground()));
-				state.getEdgeVisualizable().setColor(btnColorLine.getBackground());
-				
-				((IView) intFrame.getView()).getDrawingArea().recompose();
-				setVisible(true);
-			}
-		});
-		panel.add(btnColorLine);
+    // buttons
 
-		btnColorBody = new JButton();
-		btnColorBody.setBackground(state.getFaceVisualizable().getColor());
-		btnColorBody.setBounds(50, 50, 100, 25);
-		btnColorBody.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				btnColorBody.setBackground(JColorChooser.showDialog(intFrame, "", btnColorBody.getBackground()));
-				state.getFaceVisualizable().setColor(btnColorBody.getBackground());
-				state.getFaceVisualizable().getColorBodyList().put("colorCrossSection", btnColorBody.getBackground());
-				((IView) intFrame.getView()).getDrawingArea().recompose();
-				setVisible(true);
-			}
-		});
-		panel.add(btnColorBody);
+    btnColorLine = new JButton();
+    btnColorLine.setBackground(state.getEdgeVisualizable().getColor());
+    btnColorLine.setBounds(50, 20, 100, 25);
+    btnColorLine.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent e) {
+        btnColorLine.setBackground(JColorChooser.showDialog(intFrame, "", btnColorLine.getBackground()));
+        state.getEdgeVisualizable().setColor(btnColorLine.getBackground());
 
-	}
+        ((IView) intFrame.getView()).getDrawingArea().recompose();
+        setVisible(true);
+      }
+    });
+    panel.add(btnColorLine);
+
+    btnColorBody = new JButton();
+    btnColorBody.setBackground(state.getFaceVisualizable().getColor());
+    btnColorBody.setBounds(50, 50, 100, 25);
+    btnColorBody.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent e) {
+        btnColorBody.setBackground(JColorChooser.showDialog(intFrame, "", btnColorBody.getBackground()));
+        state.getFaceVisualizable().setColor(btnColorBody.getBackground());
+        state.getFaceVisualizable().getColorBodyList().put("colorCrossSection", btnColorBody.getBackground());
+        ((IView) intFrame.getView()).getDrawingArea().recompose();
+        setVisible(true);
+      }
+    });
+    panel.add(btnColorBody);
+
+  }
 }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.view.jogl;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
@@ -33,67 +34,71 @@ import br.ufmg.dees.insane.commons.controller.Controller;
  */
 public abstract class IView {
 
-	private DrawingArea drawingArea;
+  private DrawingArea drawingArea;
 
-	private ViewState viewState;
+  private ViewState viewState;
 
-	private Controller controller;
+  private Controller controller;
 
-	/**
-	 * The constructor of this class..
-	 */
-	public IView() {
+  /**
+   * The constructor of this class..
+   */
+  public IView() {
 
-	}
+  }
 
-	/**
-	 * @return the current da.
-	 */
-	public DrawingArea getDrawingArea() {
-		return drawingArea;
-	}
+  /**
+   * Returns the current da.
+   * @return the current da
+   */
+  public DrawingArea getDrawingArea() {
+    return drawingArea;
+  }
 
-	/**
-	 * @param drawingArea set the da.
-	 */
-	public void setDrawingArea(DrawingArea drawingArea) {
-		this.drawingArea = drawingArea;
-	}
+  /**
+   * @param drawingArea set the da.
+   */
+  public void setDrawingArea(DrawingArea drawingArea) {
+    this.drawingArea = drawingArea;
+  }
 
-	/**
-	 * @return the state.
-	 */
-	public ViewState getViewState() {
-		return viewState;
-	}
+  /**
+   * Returns the state.
+   * @return the state
+   */
+  public ViewState getViewState() {
+    return viewState;
+  }
 
-	/**
-	 * @param viewState set the state.
-	 */
-	public void setViewState(ViewState viewState) {
-		this.viewState = viewState;
-	}
+  /**
+   * @param viewState set the state.
+   */
+  public void setViewState(ViewState viewState) {
+    this.viewState = viewState;
+  }
 
-	/**
-	 * @return the controller.
-	 */
-	public Controller getController() {
-		return controller;
-	}
+  /**
+   * Returns the controller.
+   * @return the controller
+   */
+  public Controller getController() {
+    return controller;
+  }
 
-	/**
-	 * @param controller set the controller.
-	 */
-	public void setController(Controller controller) {
-		this.controller = controller;
-	}
+  /**
+   * @param controller set the controller.
+   */
+  public void setController(Controller controller) {
+    this.controller = controller;
+  }
 
-	/**
-	 * Sets coords.
-	 * @param x x coord
-	 * @param y y coord
-	 * @param z z coord
-	 */
-	public abstract void setCoord(String x, String y, String z);
-	
+  /**
+   * Sets coords.
+   * 
+   * @param x x coord
+   * @param y y coord
+   * @param z z coord
+   */
+  public abstract void setCoord(String x, String y, String z);
+
 }

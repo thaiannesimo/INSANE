@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -33,57 +34,57 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.CavendishDialog;
 
 /**
  * A class to perform the transfinite meshing.
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * 
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since April, 2015.
  */
 public class GenerateRandomMeshCommand implements Command {
 
-	private InternalInterface intFrame;
-	private Controller controller;
-//	DrawingArea da;
+  private InternalInterface intFrame;
+  private Controller controller;
 
+  /**
+   * Constructor.
+   * @param parent parent InternalInterface
+   */
+  public GenerateRandomMeshCommand(InternalInterface parent) {
+    this.intFrame = parent;
+    this.controller = (Controller) ((IView) intFrame.getView()).getController();
+    // da = ((IView) intFrame.getView()).getDrawingArea();
+    controller.deSelectAll();
+  }
 
-	/**
-	 * @param parent 
-	 */
-	public GenerateRandomMeshCommand(InternalInterface parent) {
-		this.intFrame = parent;
-		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-//		da = ((IView) intFrame.getView()).getDrawingArea();
-		controller.deSelectAll();
-	}
+  /**
+   * The execute method.
+   */
+  public void execute() {
+    CavendishDialog dlg = new CavendishDialog(intFrame, false);
+    dlg.setVisible(true);
 
-	/**
-	 * The execute method.
-	 */
-	public void execute() {
-		CavendishDialog dlg = new CavendishDialog(intFrame, false);
-		dlg.setVisible(true);
-		
-	}
-	
-	/**
-	 * Clears the initial variables.
-	 */
-	public void clearAll() {
-		intFrame = null;
-		controller = null;
-//		da = null;
+  }
 
-	}
+  /**
+   * Clears the initial variables.
+   */
+  public void clearAll() {
+    intFrame = null;
+    controller = null;
+    // da = null;
 
-	/**
-	 * The undo method.
-	 */
-	public void undo() {
+  }
 
-	}
+  /**
+   * The undo method.
+   */
+  public void undo() {
 
-	/**
-	 * The redo method.
-	 */
-	public void redo() {
+  }
 
-	}
+  /**
+   * The redo method.
+   */
+  public void redo() {
+
+  }
 
 }

@@ -30,8 +30,8 @@ import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
+ * StepIncrementSignControl class.
  * @author Samuel Penna, Roque Pitangueira
- *
  */
 public class StepIncrementSignControl implements SignControl {
 
@@ -43,7 +43,6 @@ public class StepIncrementSignControl implements SignControl {
 
   /**
    * The Constructor method for this class.
-   * 
    * @param step the step;
    * @param stepIncX the step increment vector.
    */
@@ -52,8 +51,7 @@ public class StepIncrementSignControl implements SignControl {
     this.stepIncX = stepIncX;
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public double getSign() {
     IVector xp = this.step.getDxp();
     if (step.getLabel() != 1) {

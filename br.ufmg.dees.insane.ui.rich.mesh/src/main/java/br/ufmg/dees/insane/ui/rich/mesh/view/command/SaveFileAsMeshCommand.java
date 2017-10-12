@@ -34,8 +34,8 @@ import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceUnidimensionalMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLFile;
-import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJOGLViewState;
+import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJoglFile;
+import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJoglViewState;
 
 import java.awt.Toolkit;
 import java.io.File;
@@ -71,7 +71,7 @@ public class SaveFileAsMeshCommand implements Command {
   public SaveFileAsMeshCommand(InternalInterface parent) {
     this.parent = parent;
     fileChooser.setFileFilter(filter);
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichMeshJOGL",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
         parent.getLocale());
   }
 
@@ -82,11 +82,9 @@ public class SaveFileAsMeshCommand implements Command {
    * @see gui.command.Command#execute()
    */
   public void execute() {
-    this.parent = ((InternalInterface) (((InsaneInterface) parent.getOwner()).getDesktop())
-        .getSelectedFrame());
+    this.parent = ((InternalInterface) (((InsaneInterface) parent.getOwner()).getDesktop()).getSelectedFrame());
     if (this.parent instanceof InternalInterfaceUnidimensionalMesh) {
-      if (((IView) ((InternalInterfaceUnidimensionalMesh) this.parent).getView()).getController()
-          .getModel() != null) {
+      if (((IView) ((InternalInterfaceUnidimensionalMesh) this.parent).getView()).getController().getModel() != null) {
         validFile = false;
         while (!validFile) {
           // fileChooser.setCurrentDirectory(new File(((InternalInterfacePostp)
@@ -117,11 +115,9 @@ public class SaveFileAsMeshCommand implements Command {
               } else {
                 int value = 10;
                 value = JOptionPane.showConfirmDialog(parent,
-                    bundle.getString("file") + " \"" + fileChooser.getSelectedFile().getPath()
-                        + "\" " + bundle.getString("exists") + ".\n"
-                        + bundle.getString("replaceFile"),
-                    bundle.getString("warning"), JOptionPane.YES_NO_OPTION,
-                    JOptionPane.WARNING_MESSAGE);
+                    bundle.getString("file") + " \"" + fileChooser.getSelectedFile().getPath() + "\" "
+                        + bundle.getString("exists") + ".\n" + bundle.getString("replaceFile"),
+                    bundle.getString("warning"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
                 if (value == JOptionPane.YES_OPTION) {
                   validFile = true;
                 }
@@ -151,13 +147,13 @@ public class SaveFileAsMeshCommand implements Command {
         FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
         ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
-        HalfEdgeDataStructure dataStructure = ((IView) ((InternalInterfaceUnidimensionalMesh) this.parent)
-            .getView()).getController().getModel();
-        MeshJOGLViewState viewState = (MeshJOGLViewState) ((IView) ((InternalInterfaceUnidimensionalMesh) this.parent)
+        HalfEdgeDataStructure dataStructure = ((IView) ((InternalInterfaceUnidimensionalMesh) this.parent).getView())
+            .getController().getModel();
+        MeshJoglViewState viewState = (MeshJoglViewState) ((IView) ((InternalInterfaceUnidimensionalMesh) this.parent)
             .getView()).getViewState();
         Combinable combinable = ((InternalInterfaceUnidimensionalMesh) this.parent).getCombinable();
 
-        MeshJOGLFile file = new MeshJOGLFile(dataStructure, viewState, combinable);
+        MeshJoglFile file = new MeshJoglFile(dataStructure, viewState, combinable);
 
         stream.writeObject(file);
         serialStream.flush();

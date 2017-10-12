@@ -35,7 +35,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a Bond analysis model in 1D.
- * 
  * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
  * @since August 2012,last modified July 2012
  */
@@ -44,41 +43,41 @@ public class ContactPointLine extends ContactAnalysisModel {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
+  @Override
   public int getNdf() {
     return 1;
   }
 
-  /** {@inheritDoc} */
-  public int getNumberOfDOF(int n) {
+  @Override
+  public int getNumberOfDof(int n) {
     int dof = n * this.getNdf();
     return dof;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return "ContactPointLine";
   }
 
-  /** {@inheritDoc} */
-  public StringPointValues getDOFLabels() {
+  @Override
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     return spv;
   }
 
-  /** {@inheritDoc} */
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  @Override
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
     return al;
   }
 
-  /** {@inheritDoc} */
-  public boolean containsDOFlabel(String d) {
+  @Override
+  public boolean containsDofLabel(String d) {
     boolean b = false;
     if (d.trim().equals("Dx")) {
       b = true;
@@ -86,8 +85,8 @@ public class ContactPointLine extends ContactAnalysisModel {
     return b;
   }
 
-  /** {@inheritDoc} */
-  public int getDOFindex(String s, int nDOF) {
+  @Override
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dx")) {
       return 0;
     } else {
@@ -95,26 +94,30 @@ public class ContactPointLine extends ContactAnalysisModel {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getDominion() {
     return 1;
   }
 
-  /** {@inheritDoc} */
+  /**
+   * Returns Transformation Matrix.
+   * @param angle angle
+   * @return Transformation Matrix
+   */
   public IMatrix getTransformationMatrix(IMatrix angle) {
     IMatrix t = new IMatrix(2, 2);
     t.setIdentity();
     return t;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix t = new IMatrix(2, 2);
     t.setIdentity();
     return t;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     IMatrix b = new IMatrix(1, 2);
     b.setElement(0, 0, -1);
@@ -122,43 +125,43 @@ public class ContactPointLine extends ContactAnalysisModel {
     return b;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String[] getDualInternalVariablesLabels() {
     String[] dLabels = { "Stress_Sxx" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     String[] dLabels = { "Strain_exx" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfInternalVariables() {
     return 1;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfDualInternalVariables() {
     return 1;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     return 1.0;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
     return s;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(1, 1);
     d.setElement(0, 0, e.getElement(0, 0));
     return d;
   }
+  
 }

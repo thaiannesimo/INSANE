@@ -34,7 +34,6 @@ import java.io.Serializable;
 
 /**
  * A class representing a PolarPlaneStress. Modified to include the deformation ezz
- * 
  * @author Jamile Fuina
  * @since 17/11/2005
  * @version january 2015
@@ -50,7 +49,6 @@ public class PolarPlaneStressTest extends PolarPlane implements Serializable {
     super();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     int nNos = d.getNumCol();
@@ -73,7 +71,6 @@ public class PolarPlaneStressTest extends PolarPlane implements Serializable {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
     double lf = p.getElement(3, 0);
@@ -88,7 +85,6 @@ public class PolarPlaneStressTest extends PolarPlane implements Serializable {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(7, 7);
@@ -109,39 +105,30 @@ public class PolarPlaneStressTest extends PolarPlane implements Serializable {
     return d;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 7;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 7;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
-    // String[] dLabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy", "\u03baxzLf",
-    // "\u03bayzLf"};
-    String[] dLabels = { "Strain_gxx", "Strain_gxy", "Strain_gyx", "Strain_gyy", "Strain_gzz",
-        "Strain_gxzLf", "Strain_gyzLf" };
+    // String[] dLabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy", "\u03baxzLf", "\u03bayzLf"};
+    String[] dLabels = { "Strain_gxx", "Strain_gxy", "Strain_gyx", "Strain_gyy", "Strain_gzz", "Strain_gxzLf", "Strain_gyzLf" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
-    // String[] dLabels = {"\u03c3xx", "\u03c3xy", "\u03c3yx", "\u03c3yy", "\u03bcxz/Lf",
-    // "\u03bcyz/Lf"};
-    String[] dLabels = { "Stress_Sxx", "Stress_Sxy", "Stress_Syx", "Stress_Syy", "Stress_Szz",
-        "Stress_Sxz/Lf", "Stress_Syz/Lf" };
+    // String[] dLabels = {"\u03c3xx", "\u03c3xy", "\u03c3yx", "\u03c3yy", "\u03bcxz/Lf", "\u03bcyz/Lf"};
+    String[] dLabels = { "Stress_Sxx", "Stress_Sxy", "Stress_Syx", "Stress_Syy", "Stress_Szz", "Stress_Sxz/Lf", "Stress_Syz/Lf" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector expandVector(IVector a) {
     IVector vector = new IVector(18);
@@ -155,7 +142,6 @@ public class PolarPlaneStressTest extends PolarPlane implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector reducedVector(IVector a) {
     IVector vector = new IVector(7);
@@ -169,13 +155,11 @@ public class PolarPlaneStressTest extends PolarPlane implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "PolarPlaneStress";
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getJ2(IVector s) {
     double j2 = 0.0;
@@ -189,7 +173,6 @@ public class PolarPlaneStressTest extends PolarPlane implements Serializable {
     return j2;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getPMatrix() {
     IMatrix p = new IMatrix(7, 7);
@@ -211,7 +194,6 @@ public class PolarPlaneStressTest extends PolarPlane implements Serializable {
     return p;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
     IMatrix m = new IMatrix(7, 7);
@@ -231,7 +213,6 @@ public class PolarPlaneStressTest extends PolarPlane implements Serializable {
   // ------------------------------------------------------------------------
   // New methods that extends the compatibility with the filters
   // ------------------------------------------------------------------------
-  /** {@inheritDoc} */
   @Override
   public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
     Tensor s = new Tensor(4, 6);
@@ -257,16 +238,12 @@ public class PolarPlaneStressTest extends PolarPlane implements Serializable {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getCompliance(IMatrix e) {
     /*
-     * Returns the compliance matrix
-     * 
-     * | exx | | 1/E 0 0 -v/E 0 0 0 | | exy | | 0 (G+a)/4Ga -(G-a)/4Ga 0 0 0 0 | | eyx | | 0
-     * -(G-a)/4Ga (G+a)/4Ga 0 0 0 0 | | eyy | = |-v/E 0 0 1/E 0 0 0 | | ezz | |-v/E 0 0 -v/E 0 0 0 |
-     * | kxz Lf | | 0 0 0 0 0 1/2G 0 | | kyz Lf | | 0 0 0 0 0 0 1/2G |
-     * 
+     * Returns the compliance matrix | exx | | 1/E 0 0 -v/E 0 0 0 | | exy | | 0 (G+a)/4Ga -(G-a)/4Ga 0 0 0 0 | | eyx | |
+     * 0 -(G-a)/4Ga (G+a)/4Ga 0 0 0 0 | | eyy | = |-v/E 0 0 1/E 0 0 0 | | ezz | |-v/E 0 0 -v/E 0 0 0 | | kxz Lf | | 0 0
+     * 0 0 0 1/2G 0 | | kyz Lf | | 0 0 0 0 0 0 1/2G |
      */
     IMatrix c = new IMatrix(7, 7);
 
@@ -293,7 +270,6 @@ public class PolarPlaneStressTest extends PolarPlane implements Serializable {
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor getComplianceTensor(IMatrix e) {
     Tensor c = new Tensor(4, 6);
@@ -321,7 +297,6 @@ public class PolarPlaneStressTest extends PolarPlane implements Serializable {
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveInternalVariablesTensor(IVector a) {
     IMatrix tn = new IMatrix(6, 6);
@@ -338,7 +313,6 @@ public class PolarPlaneStressTest extends PolarPlane implements Serializable {
     return tn;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveInternalVariablesVector(IMatrix a) {
     IVector vec = new IVector(7);
@@ -355,7 +329,6 @@ public class PolarPlaneStressTest extends PolarPlane implements Serializable {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveDualInternalVariablesVector(IMatrix a) {
     IVector vec = new IVector(7);
@@ -372,12 +345,10 @@ public class PolarPlaneStressTest extends PolarPlane implements Serializable {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reduceToMatrix(Tensor tn) {
     /*
-     * Reduce a fourth order tensor with dimension equal to 6 to a 7 x 7 matrix, e.i. the size of
-     * the compliance matrix
+     * Reduce a fourth order tensor with dimension equal to 6 to a 7 x 7 matrix, e.i. the size of the compliance matrix
      */
     IMatrix s = new IMatrix(7, 7);
 
@@ -440,5 +411,4 @@ public class PolarPlaneStressTest extends PolarPlane implements Serializable {
     return s;
   }
 
-  // ------------------------------------------------------------------------
 }

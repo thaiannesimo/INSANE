@@ -32,47 +32,52 @@ import java.io.Serializable;
 
 /**
  * The class represents a perspective projections in x.
+ * 
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1
  */
 public class PerspectiveInX extends Perspective implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private double fx;
+  private double fx;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param fx The fx factor.
-	 */
-	public PerspectiveInX(double fx) {
-		this.fx = fx;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param fx The fx factor.
+   */
+  public PerspectiveInX(double fx) {
+    this.fx = fx;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getMatrix() {
-		IMatrix t = new IMatrix(4, 4);
-		t.setElement(0, 3, -1.0 / fx);
-		t.setElement(1, 1, 1.0);
-		t.setElement(2, 2, 1.0);
-		t.setElement(3, 3, 1.0);
+  @Override
+  public IMatrix getMatrix() {
+    IMatrix t = new IMatrix(4, 4);
+    t.setElement(0, 3, -1.0 / fx);
+    t.setElement(1, 1, 1.0);
+    t.setElement(2, 2, 1.0);
+    t.setElement(3, 3, 1.0);
 
-		return t;
-	}
+    return t;
+  }
 
-	/**The method return the getFx.
-	 * @return the fx
-	 */
-	public double getFx() {
-		return fx;
-	}
+  /**
+   * The method return the getFx.
+   * 
+   * @return the fx
+   */
+  public double getFx() {
+    return fx;
+  }
 
-	/**The method sets the double.
-	 * @param fx the fx to set
-	 */
-	public void setFx(double fx) {
-		this.fx = fx;
-	}
+  /**
+   * The method sets the double.
+   * 
+   * @param fx the fx to set
+   */
+  public void setFx(double fx) {
+    this.fx = fx;
+  }
 
-} //end of this class
+} // end of this class

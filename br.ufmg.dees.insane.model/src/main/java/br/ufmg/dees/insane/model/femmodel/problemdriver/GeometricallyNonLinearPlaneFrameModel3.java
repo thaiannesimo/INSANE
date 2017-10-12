@@ -44,14 +44,14 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends GeometricallyNonLine
     return "GeometricallyNonLinearPlaneFrameModel1";
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getIncrementalC(Element e) {
     IMatrix k = new IMatrix(6, 6);
     k.add(this.getKEFromE1(e), this.getKt2FromE2(e));
     return k;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getF(Element e) {
     IVector f = new IVector(6);
     f.zero();
@@ -97,10 +97,8 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends GeometricallyNonLine
    */
   private double getL(Element e) {
     IMatrix displacement = e.getCartesianNodalDisplacementsMatrix();
-    double auxL1 = Math
-        .pow(this.getL0X(e) + displacement.getElement(1, 0) - displacement.getElement(0, 0), 2);
-    double auxL2 = Math
-        .pow(this.getL0Y(e) + displacement.getElement(1, 1) - displacement.getElement(0, 1), 2);
+    double auxL1 = Math.pow(this.getL0X(e) + displacement.getElement(1, 0) - displacement.getElement(0, 0), 2);
+    double auxL2 = Math.pow(this.getL0Y(e) + displacement.getElement(1, 1) - displacement.getElement(0, 1), 2);
     double l = Math.pow(auxL1 + auxL2, 0.5);
     return l;
   }
@@ -219,9 +217,8 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends GeometricallyNonLine
     double tetaZ22 = tetaZ2 * tetaZ2;
 
     double u2 = l - lo;
-    double n = elasticity * a
-        * ((u2 / lo) + ((tetaZ12) / 15) + ((tetaZ22) / 15) - ((tetaZ1 * tetaZ2) / 30)); // dedu�ao
-                                                                                        // Jonatas
+    double n = elasticity * a * ((u2 / lo) + ((tetaZ12) / 15) + ((tetaZ22) / 15) - ((tetaZ1 * tetaZ2) / 30)); // dedu�ao
+                                                                                                              // Jonatas
 
     IMatrix kAux1 = new IMatrix(3, 3);
 
@@ -420,9 +417,8 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends GeometricallyNonLine
 
     kEFromE1.scale(escalar);
 
-    double n = elasticity * a
-        * ((u2 / lo) + ((tetaZ12) / 15) + ((tetaZ22) / 15) - ((tetaZ1 * tetaZ2) / 30)); // dedu�ao
-                                                                                        // Jonatas
+    double n = elasticity * a * ((u2 / lo) + ((tetaZ12) / 15) + ((tetaZ22) / 15) - ((tetaZ1 * tetaZ2) / 30)); // dedu�ao
+                                                                                                              // Jonatas
 
     IMatrix kAux1 = new IMatrix(3, 3);
 

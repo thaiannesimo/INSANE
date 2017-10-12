@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -42,199 +43,207 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
 /**
- * Command to initialialize This class is a implementation of the interface Command.
+ * Command to initialize This class is a implementation of the interface
+ * Command.
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @see br.ufmg.dees.insane.commons.command.Command
  */
 public class PopUpCommand implements Command {
 
-	private GeneralInternalInterfacePostp parent;
+  private GeneralInternalInterfacePostp parent;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param parent The parent interface.
-	 */
-	public PopUpCommand(GeneralInternalInterfacePostp parent) {
-		this.parent = parent;
-		PopupMenu demo = new PopupMenu();
-		demo.createPopupMenu();
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param parent The parent interface.
+   */
+  public PopUpCommand(GeneralInternalInterfacePostp parent) {
+    this.parent = parent;
+    PopupMenu demo = new PopupMenu();
+    demo.createPopupMenu();
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void execute() {
+  @Override
+  public void execute() {
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void undo() {
+  @Override
+  public void undo() {
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void redo() {
+  @Override
+  public void redo() {
 
-	}
+  }
 
-	/**
-	 * This inner class creates the PopUpMenu. This class is a implementation of the interface
-	 * Command.
-	 * @author Samuel Penna, Roque Pitangueira
-	 * @see br.ufmg.dees.insane.commons.command.Command
-	 */
-	public class PopupMenu {
-		private JMenuItem menuItem1;
-		private JMenuItem menuItem2;
-		private JMenuItem menuItem3;
-		private JMenuItem menuItem4;
-		private JMenuItem menuItem5;
+  /**
+   * This inner class creates the PopUpMenu. This class is a implementation of
+   * the interface Command.
+   * 
+   * @author Samuel Penna, Roque Pitangueira
+   * @see br.ufmg.dees.insane.commons.command.Command
+   */
+  public class PopupMenu {
+    private JMenuItem menuItem1;
+    private JMenuItem menuItem2;
+    private JMenuItem menuItem3;
+    private JMenuItem menuItem4;
+    private JMenuItem menuItem5;
 
-		/**
-		 * Create and initialize the popupmenu.
-		 */
-		public void createPopupMenu() {
-			// Create the popup menu.
-			JPopupMenu popup = new JPopupMenu();
+    /**
+     * Create and initialize the popupmenu.
+     */
+    public void createPopupMenu() {
+      // Create the popup menu.
+      JPopupMenu popup = new JPopupMenu();
 
-			menuItem1 = new JMenuItem("Reset");
-			menuItem1.addActionListener(new ActionListener() {
+      menuItem1 = new JMenuItem("Reset");
+      menuItem1.addActionListener(new ActionListener() {
 
-				public void actionPerformed(ActionEvent event) {
-					RedrawCommand cmd = new RedrawCommand((parent));
-					cmd.execute();
-				}
-			});
+        public void actionPerformed(ActionEvent event) {
+          RedrawCommand cmd = new RedrawCommand((parent));
+          cmd.execute();
+        }
+      });
 
-			popup.add(menuItem1);
+      popup.add(menuItem1);
 
-			menuItem2 = new JMenuItem("Information");
-			menuItem2.addActionListener(new ActionListener() {
+      menuItem2 = new JMenuItem("Information");
+      menuItem2.addActionListener(new ActionListener() {
 
-				public void actionPerformed(ActionEvent event) {
-					InformationCommand cmd = new InformationCommand((parent));
-					cmd.execute();
-				}
-			});
+        public void actionPerformed(ActionEvent event) {
+          InformationCommand cmd = new InformationCommand((parent));
+          cmd.execute();
+        }
+      });
 
-			popup.add(menuItem2);
+      popup.add(menuItem2);
 
-			popup.addSeparator();
+      popup.addSeparator();
 
-			menuItem3 = new JMenuItem("Move");
-			menuItem3.addActionListener(new ActionListener() {
+      menuItem3 = new JMenuItem("Move");
+      menuItem3.addActionListener(new ActionListener() {
 
-				public void actionPerformed(ActionEvent event) {
-					SetMoveMouseCommand cmd = new SetMoveMouseCommand((parent));
-					cmd.execute();
-				}
-			});
+        public void actionPerformed(ActionEvent event) {
+          SetMoveMouseCommand cmd = new SetMoveMouseCommand((parent));
+          cmd.execute();
+        }
+      });
 
-			popup.add(menuItem3);
+      popup.add(menuItem3);
 
-			menuItem4 = new JMenuItem("Spin");
-			menuItem4.addActionListener(new ActionListener() {
+      menuItem4 = new JMenuItem("Spin");
+      menuItem4.addActionListener(new ActionListener() {
 
-				public void actionPerformed(ActionEvent event) {
-//					SetSpinMouseCommand cmd = new SetSpinMouseCommand((parent));
-//					cmd.execute();
-				}
-			});
+        public void actionPerformed(ActionEvent event) {
+          // SetSpinMouseCommand cmd = new SetSpinMouseCommand((parent));
+          // cmd.execute();
+        }
+      });
 
-			popup.add(menuItem4);
+      popup.add(menuItem4);
 
-			menuItem5 = new JMenuItem("Rotate");
-			menuItem5.addActionListener(new ActionListener() {
+      menuItem5 = new JMenuItem("Rotate");
+      menuItem5.addActionListener(new ActionListener() {
 
-				public void actionPerformed(ActionEvent event) {
-					SetRotationMouseCommand cmd = new SetRotationMouseCommand((parent));
-					cmd.execute();
-				}
-			});
+        public void actionPerformed(ActionEvent event) {
+          SetRotationMouseCommand cmd = new SetRotationMouseCommand((parent));
+          cmd.execute();
+        }
+      });
 
-			popup.add(menuItem5);
+      popup.add(menuItem5);
 
-			// menuItem2 = new JMenuItem("Another popup menu item");
-			// menuItem2.addActionListener(
-			// new ActionListener(){
-			// public void actionPerformed(ActionEvent event){
-			// }
-			// });
-			// popup.add(menuItem2);
+      // menuItem2 = new JMenuItem("Another popup menu item");
+      // menuItem2.addActionListener(
+      // new ActionListener(){
+      // public void actionPerformed(ActionEvent event){
+      // }
+      // });
+      // popup.add(menuItem2);
 
-			MouseListener popupListener = new PopupListener(popup);
-			((IView) parent.getView()).getDrawingArea().addMouseListener(popupListener);
-		}
+      MouseListener popupListener = new PopupListener(popup);
+      ((IView) parent.getView()).getDrawingArea().addMouseListener(popupListener);
+    }
 
-		/**
-		 * Listener the mouse event to call the pop up menu. This class is a implementation of the
-		 * interface Command.
-		 * @author Samuel Penna, Roque Pitangueira
-		 * @see br.ufmg.dees.insane.commons.command.Command
-		 */
-		class PopupListener extends MouseAdapter {
+    /**
+     * Listener the mouse event to call the pop up menu. This class is a
+     * implementation of the interface Command.
+     * 
+     * @author Samuel Penna, Roque Pitangueira
+     * @see br.ufmg.dees.insane.commons.command.Command
+     */
+    class PopupListener extends MouseAdapter {
 
-			private JPopupMenu popup;
+      private JPopupMenu popup;
 
-			/**
-			 * The Constructor method for this class.
-			 * @param popupMenu The pop up menu.
-			 */
-			public PopupListener(JPopupMenu popupMenu) {
-				popup = popupMenu;
-			}
+      /**
+       * The Constructor method for this class.
+       * 
+       * @param popupMenu The pop up menu.
+       */
+      public PopupListener(JPopupMenu popupMenu) {
+        popup = popupMenu;
+      }
 
-			/** {@inheritDoc} */
-			@Override
-			public void mousePressed(MouseEvent e) {
-				maybeShowPopup(e);
-			}
+      @Override
+      public void mousePressed(MouseEvent e) {
+        maybeShowPopup(e);
+      }
 
-			/** {@inheritDoc} */
-			@Override
-			public void mouseReleased(MouseEvent e) {
-				maybeShowPopup(e);
-			}
+      @Override
+      public void mouseReleased(MouseEvent e) {
+        maybeShowPopup(e);
+      }
 
-			/**
-			 * @param e Mouse event.
-			 */
-			private void maybeShowPopup(MouseEvent e) {
-				if (e.isPopupTrigger()) {
-					popup.show(e.getComponent(), e.getX() + 5, e.getY() - 15);
-				}
-			}
+      /**
+       * @param e Mouse event.
+       */
+      private void maybeShowPopup(MouseEvent e) {
+        if (e.isPopupTrigger()) {
+          popup.show(e.getComponent(), e.getX() + 5, e.getY() - 15);
+        }
+      }
 
-			/**
-			 * @return the popup
-			 */
-			public JPopupMenu getPopup() {
-				return popup;
-			}
+      /**
+       * Returns the popup.
+       * @return the popup
+       */
+      public JPopupMenu getPopup() {
+        return popup;
+      }
 
-			/**
-			 * @param popup the popup to set
-			 */
-			public void setPopup(JPopupMenu popup) {
-				this.popup = popup;
-			}
-		}
+      /**
+       * Sets the popup.
+       * @param popup the popup to set
+       */
+      public void setPopup(JPopupMenu popup) {
+        this.popup = popup;
+      }
+    }
 
-	}
+  }
 
-	/**
-	 * The method return the getParent.
-	 * @return the parent
-	 */
-	public GeneralInternalInterfacePostp getParent() {
-		return parent;
-	}
+  /**
+   * The method return the getParent.
+   * 
+   * @return the parent
+   */
+  public GeneralInternalInterfacePostp getParent() {
+    return parent;
+  }
 
-	/**
-	 * The method sets the InternalInterfacePostp.
-	 * @param parent the parent to set
-	 */
-	public void setParent(GeneralInternalInterfacePostp parent) {
-		this.parent = parent;
-	}
+  /**
+   * The method sets the InternalInterfacePostp.
+   * 
+   * @param parent the parent to set
+   */
+  public void setParent(GeneralInternalInterfacePostp parent) {
+    this.parent = parent;
+  }
 
 }

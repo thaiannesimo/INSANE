@@ -32,61 +32,73 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.HashMap;
 
-/** A class containing the Potential2D set of fundamental solutions.
+/**
+ * A class containing the Potential2D set of fundamental solutions.
  * @author Filipe Emanuel.
- * @since July 2011 */
+ * @since July 2011. Last modified: November 2016.
+ */
 public class Potential3D extends FundamentalSolution {
 
-	@Override
-	public IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues) {
+  @Override
+  public IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector normal, HashMap<String, Double> matValues) {
 
-		IVector vDrDx = new  IVector(3);
-		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
+    IVector drdx = new IVector(3);
+    double dr = nodeP.computeRadiusAndDirectionData(nodeQ, drdx);
 
-		switch (key) {
+    switch (key) {
 
-		case FundamentalSolution.U:
+      case FundamentalSolution.U:
 
-			IMatrix statU = new IMatrix(1, 1);
-			statU.setElement(0, 0, 1 / (4.0 * Math.PI * matValues.get("CONDUCTIVITY") * dR));
-			return statU;
+        IMatrix statU = new IMatrix(1, 1);
+        statU.setElement(0, 0, 1 / (4.0 * Math.PI * dr));
+        return statU;
 
-		case FundamentalSolution.T:
+      case FundamentalSolution.T:
 
-			IMatrix statT = new IMatrix(1, 1);
-			statT.setElement(0, 0, -vNormal.dot(vDrDx) / (4.0 * Math.PI * dR * dR));
-			return statT;
+        IMatrix statT = new IMatrix(1, 1);
+        statT.setElement(0, 0, -normal.dot(drdx) / (4.0 * Math.PI * dr * dr));
+        return statT;
 
-		default:
-			throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
-		}
+      default:
+        throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
+    }
 
-	}
+  }
 
-	@Override
-	public IMatrix getKernelSize(int key) {
+  @Override
+  public IMatrix getKernelSize(int key) {
 
-		IMatrix kernel = new IMatrix(0, 0);
-		switch (key) {
-		case FundamentalSolution.U: kernel.setSize(1, 1); break;
-		case FundamentalSolution.T:	kernel.setSize(1, 1); break;
-		default: throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
-		}
-		return kernel;
+    IMatrix kernel = new IMatrix(0, 0);
+    switch (key) {
+      case FundamentalSolution.U:
+        kernel.setSize(1, 1);
+        break;
+      case FundamentalSolution.T:
+        kernel.setSize(1, 1);
+        break;
+      default:
+        throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
+    }
+    return kernel;
 
-	}
+  }
 
-	@Override
-	public int getKernelSingularityOrder(int key) {
+  @Override
+  public int getKernelSingularityOrder(int key) {
 
-		int kernel = 0;
-		switch (key) {
-		case FundamentalSolution.U:	kernel = 2; break;
-		case FundamentalSolution.T:	kernel = 3; break;
-		default: throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
-		}
-		return kernel;
+    int kernel = 0;
+    switch (key) {
+      case FundamentalSolution.U:
+        kernel = 2;
+        break;
+      case FundamentalSolution.T:
+        kernel = 3;
+        break;
+      default:
+        throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
+    }
+    return kernel;
 
-	}
+  }
 
 }

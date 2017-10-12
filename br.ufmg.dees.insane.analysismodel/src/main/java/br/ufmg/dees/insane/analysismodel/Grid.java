@@ -41,7 +41,6 @@ import java.util.HashMap;
 
 /**
  * A class representing a PlaneTruss analysis model of a FrameElement.
- * 
  * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina
  * @since September 2003, last modified June 2008
  */
@@ -49,7 +48,6 @@ public class Grid extends FrameElmAnalysis {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public int getDominion() {
     return 3;
@@ -61,7 +59,6 @@ public class Grid extends FrameElmAnalysis {
   public Grid() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     IMatrix b = new IMatrix(3, 6);
@@ -80,7 +77,6 @@ public class Grid extends FrameElmAnalysis {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(3, 3);
@@ -89,7 +85,6 @@ public class Grid extends FrameElmAnalysis {
     return d;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
     e.setElement(1, 1, e.getElement(1, 1) * gps.getInertiaX());
@@ -97,7 +92,6 @@ public class Grid extends FrameElmAnalysis {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
     s.setElement(0, 0);
@@ -106,7 +100,6 @@ public class Grid extends FrameElmAnalysis {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix n2, IVector n1, IMatrix c) {
     IMatrix n = new IMatrix(3, 6);
@@ -123,19 +116,16 @@ public class Grid extends FrameElmAnalysis {
     return (n);
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     // GAMAy, PSIx, KAPAz
@@ -144,20 +134,17 @@ public class Grid extends FrameElmAnalysis {
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     String[] dLabels = { "GeneralizedStress_Vy", "GeneralizedStress_Tx", "GeneralizedStress_Mz" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "Grid";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
 
@@ -184,7 +171,6 @@ public class Grid extends FrameElmAnalysis {
     return t;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
     // Calculating element length, cx, cy, cz and cxz
@@ -219,12 +205,13 @@ public class Grid extends FrameElmAnalysis {
     return t;
   }
 
-  // /** {@inheritDoc} */
   // @Override
   // public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
   // //Calculating element length, cos and sin
-  // IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
-  // IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1), cN.getElement(1, 2));
+  // IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1),
+  // cN.getElement(0, 2));
+  // IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1),
+  // cN.getElement(1, 2));
   // double l = point1.distance(point2);
   // double sin = (cN.getElement(1, 2) - cN.getElement(0, 2)) / l;
   // double cos = (cN.getElement(1, 0) - cN.getElement(0, 0)) / l;
@@ -240,10 +227,8 @@ public class Grid extends FrameElmAnalysis {
   // return t;
   // }
 
-  /** {@inheritDoc} */
   @Override
   public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
-    double[] angles = { 0, 0, 0 };
     // Calculating element length, cos and sin
     IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
     IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1), cN.getElement(1, 2));
@@ -263,6 +248,7 @@ public class Grid extends FrameElmAnalysis {
       vz = 0.0;
     }
 
+    double[] angles = { 0, 0, 0 };
     angles[0] = 0;
     if (vz > 0.0 && vx < 0.0) {
       angles[1] = Math.PI + Math.atan(Math.abs(vz / vx));
@@ -286,9 +272,8 @@ public class Grid extends FrameElmAnalysis {
     return angles;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dy");
     spv.addPointValue("Rx");
@@ -297,20 +282,18 @@ public class Grid extends FrameElmAnalysis {
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dy")) {
       return 0;
     } else if (s.trim().equals("Rx")) {
@@ -322,9 +305,8 @@ public class Grid extends FrameElmAnalysis {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dy") || s.trim().equals("Rx") || s.trim().equals("Rz")) {
       b = true;
@@ -332,13 +314,11 @@ public class Grid extends FrameElmAnalysis {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 3 * n;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getLocalStiffnessMatrix(double[] properties) {
     IMatrix mat = new IMatrix(6, 6);
@@ -382,7 +362,6 @@ public class Grid extends FrameElmAnalysis {
     return (mat);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getLocalMassMatrix(double[] properties) {
     IMatrix mat = new IMatrix(6, 6);
@@ -434,7 +413,6 @@ public class Grid extends FrameElmAnalysis {
     return (mat);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getLocalDampingMatrix(double[] properties) {
     IMatrix mat = new IMatrix(6, 6);
@@ -486,7 +464,6 @@ public class Grid extends FrameElmAnalysis {
     return (mat);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix nodalRotationMatrix(double angle1, double angle2) {
     IMatrix mat = new IMatrix(6, 6);
@@ -504,10 +481,8 @@ public class Grid extends FrameElmAnalysis {
     return (mat);
   }
 
-  /** {@inheritDoc} */
   @Override
-  public IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs,
-      ArrayList<PointValueArray> lfs) {
+  public IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs, ArrayList<PointValueArray> lfs) {
     // Adding the initial node forces
     double fy = ifs.getElement(0);
     double mx = ifs.getElement(1);
@@ -538,12 +513,9 @@ public class Grid extends FrameElmAnalysis {
           dX = x - xA;
         }
 
-        double dfy = (pointForceB.getDoublePointValue(0) - pointForceA.getDoublePointValue(0)) * dX
-            / (xB - xA);
-        double dmx = (pointForceB.getDoublePointValue(1) - pointForceA.getDoublePointValue(1)) * dX
-            / (xB - xA);
-        double dmz = (pointForceB.getDoublePointValue(2) - pointForceA.getDoublePointValue(2)) * dX
-            / (xB - xA);
+        double dfy = (pointForceB.getDoublePointValue(0) - pointForceA.getDoublePointValue(0)) * dX / (xB - xA);
+        double dmx = (pointForceB.getDoublePointValue(1) - pointForceA.getDoublePointValue(1)) * dX / (xB - xA);
+        double dmz = (pointForceB.getDoublePointValue(2) - pointForceA.getDoublePointValue(2)) * dX / (xB - xA);
         fy += pointForceA.getDoublePointValue(0) * dX + dfy * dX / 2.0;
         mx += pointForceA.getDoublePointValue(1) * dX + dmx * dX / 2.0;
         mz += pointForceA.getDoublePointValue(2) * dX + dmz * dX / 2.0;
@@ -563,10 +535,8 @@ public class Grid extends FrameElmAnalysis {
     return f;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb,
-      IVector dn, PointValues da, double[] ps) {
+  public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, IVector dn, PointValues da, double[] ps) {
     // forces at section A
     double mxA = fa.getDoublePointValue(1);
     double mzA = -fa.getDoublePointValue(2);
@@ -599,7 +569,6 @@ public class Grid extends FrameElmAnalysis {
     return dB;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Increment getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
     ArrayList<IPoint3d> dy = (ArrayList<IPoint3d>) displacementDiagrams.get("Dy");

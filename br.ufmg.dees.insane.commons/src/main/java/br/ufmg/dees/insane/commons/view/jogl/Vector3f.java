@@ -23,97 +23,111 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.view.jogl;
 
 /**
- *This class represents a float vector necessary to operates rotations in jogl.
- *@author Samuel Silva Penna
- *@since October 2008.
+ * This class represents a float vector necessary to operates rotations in jogl.
+ * 
+ * @author Samuel Silva Penna
+ * @since October 2008.
  *
- *        Adapted from: Created by IntelliJ IDEA. User: pepijn Date: Aug 7, 2005 Time: 6:01:31 PM
- *        To change this template use File | Settings | File Templates.
+ *        Adapted from: Created by IntelliJ IDEA. User: pepijn Date: Aug 7, 2005
+ *        Time: 6:01:31 PM To change this template use File | Settings | File
+ *        Templates.
  */
 class Vector3f {
-	
-    private float x;
-    /**
-	 * Return the float.
-	 * @return the x the float.
-	 */
-	public float getX() {
-		return x;
-	}
 
-	/**
-	 * Set the float to x.
-	 * @param x the x to set
-	 */
-	public void setX(float x) {
-		this.x = x;
-	}
+  private float x;
 
-	/**
-	 * Return the float.
-	 * @return the y the float.
-	 */
-	public float getY() {
-		return y;
-	}
+  /**
+   * Return the float.
+   * 
+   * @return the x the float.
+   */
+  public float getX() {
+    return x;
+  }
 
-	/**
-	 * Set the float to y.
-	 * @param y the y to set
-	 */
-	public void setY(float y) {
-		this.y = y;
-	}
+  /**
+   * Set the float to x.
+   * 
+   * @param x the x to set
+   */
+  public void setX(float x) {
+    this.x = x;
+  }
 
-	/**
-	 * Return the float.
-	 * @return the z the float.
-	 */
-	public float getZ() {
-		return z;
-	}
+  /**
+   * Return the float.
+   * 
+   * @return the y the float.
+   */
+  public float getY() {
+    return y;
+  }
 
-	/**
-	 * Set the float to z.
-	 * @param z the z to set
-	 */
-	public void setZ(float z) {
-		this.z = z;
-	}
+  /**
+   * Set the float to y.
+   * 
+   * @param y the y to set
+   */
+  public void setY(float y) {
+    this.y = y;
+  }
 
-	private float y;
-    private float z;
+  /**
+   * Return the float.
+   * 
+   * @return the z the float.
+   */
+  public float getZ() {
+    return z;
+  }
 
-    /**
-     * Cross product between 2 vectors.
-     * @param result the result.
-     * @param v1 the first vector.
-     * @param v2 the second vector.
-     */
-    public static void cross(Vector3f result, Vector3f v1, Vector3f v2) {
-        result.x = (v1.y * v2.z) - (v1.z * v2.y);
-        result.y = (v1.z * v2.x) - (v1.x * v2.z);
-        result.z = (v1.x * v2.y) - (v1.y * v2.x);
-    }
+  /**
+   * Set the float to z.
+   * 
+   * @param z the z to set
+   */
+  public void setZ(float z) {
+    this.z = z;
+  }
 
-    /**
-     * Dot product between 2 vectors.
-     * @param v1 the first vector.
-     * @param v2 the second vector.
-     * @return the result.
-     */
-    public static float dot(Vector3f v1, Vector3f v2) {
-        return (v1.x * v2.x) + (v1.y * v2.y) + (v1.z + v2.z);
-    }
+  private float y;
+  private float z;
 
-    /**
-     * @return the length of this vector.
-     */
-    public float length() {
-    	float l = (float) Math.sqrt(x * x + y * y + z * z);
-        return l;
-    }
+  /**
+   * Cross product between 2 vectors.
+   * 
+   * @param result the result.
+   * @param v1 the first vector.
+   * @param v2 the second vector.
+   */
+  public static void cross(Vector3f result, Vector3f v1, Vector3f v2) {
+    result.x = (v1.y * v2.z) - (v1.z * v2.y);
+    result.y = (v1.z * v2.x) - (v1.x * v2.z);
+    result.z = (v1.x * v2.y) - (v1.y * v2.x);
+  }
+
+  /**
+   * Dot product between 2 vectors.
+   * 
+   * @param v1 the first vector.
+   * @param v2 the second vector.
+   * @return the result.
+   */
+  public static float dot(Vector3f v1, Vector3f v2) {
+    return (v1.x * v2.x) + (v1.y * v2.y) + (v1.z + v2.z);
+  }
+
+  /**
+   * Returns the length of this vector.
+   * @return the length of this vector
+   */
+  public float length() {
+    float l = (float) Math.sqrt(x * x + y * y + z * z);
+    return l;
+  }
+  
 }

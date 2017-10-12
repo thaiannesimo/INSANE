@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -34,83 +35,89 @@ import java.awt.Color;
 
 /**
  * Command to show or ride the nodes.
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @since January 2004
  */
 public class ShowElementLoadsCommand implements Command {
 
-	private GeneralInternalInterfacePostp parent;
-	private PostpViewState state;
+  private GeneralInternalInterfacePostp parent;
+  private PostpViewState state;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param parent The parent interface.
-	 */
-	public ShowElementLoadsCommand(GeneralInternalInterfacePostp parent) {
-		this.parent = parent;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param parent The parent interface.
+   */
+  public ShowElementLoadsCommand(GeneralInternalInterfacePostp parent) {
+    this.parent = parent;
+  }
 
-	/**
-	 * The Constructor method for this class.
-	 */
-	public ShowElementLoadsCommand() {
+  /**
+   * The Constructor method for this class.
+   */
+  public ShowElementLoadsCommand() {
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void execute() {
-		Color c = new Color(238, 238, 238);
-		this.state = (PostpViewState) (((IView) this.parent.getView()).getViewState());
-		if (this.state.getElementLoadVisualizable().isOn()) {
-			this.state.getElementLoadVisualizable().setIsOn(false);
-			GeneralInternalInterfacePostp.getShowElementLoadsButton().setBackground(c);
-		} else {
-			this.state.getElementLoadVisualizable().setIsOn(true);
-			GeneralInternalInterfacePostp.getShowElementLoadsButton().setBackground(Color.cyan);
-		}
-		((IView) this.parent.getView()).getDrawingArea().recompose();
-	}
+  @Override
+  public void execute() {
+    Color c = new Color(238, 238, 238);
+    this.state = (PostpViewState) (((IView) this.parent.getView()).getViewState());
+    if (this.state.getElementLoadVisualizable().isOn()) {
+      this.state.getElementLoadVisualizable().setIsOn(false);
+      GeneralInternalInterfacePostp.getShowElementLoadsButton().setBackground(c);
+    } else {
+      this.state.getElementLoadVisualizable().setIsOn(true);
+      GeneralInternalInterfacePostp.getShowElementLoadsButton().setBackground(Color.cyan);
+    }
+    ((IView) this.parent.getView()).getDrawingArea().recompose();
+  }
 
-	/** {@inheritDoc} */
-	public void undo() {
+  @Override
+  public void undo() {
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void redo() {
+  @Override
+  public void redo() {
 
-	}
+  }
 
-	/**
-	 * The method return the getParent.
-	 * @return the parent
-	 */
-	public GeneralInternalInterfacePostp getParent() {
-		return parent;
-	}
+  /**
+   * The method return the getParent.
+   * 
+   * @return the parent
+   */
+  public GeneralInternalInterfacePostp getParent() {
+    return parent;
+  }
 
-	/**
-	 * The method sets the InternalInterfacePostp.
-	 * @param parent the parent to set
-	 */
-	public void setParent(GeneralInternalInterfacePostp parent) {
-		this.parent = parent;
-	}
+  /**
+   * The method sets the InternalInterfacePostp.
+   * 
+   * @param parent the parent to set
+   */
+  public void setParent(GeneralInternalInterfacePostp parent) {
+    this.parent = parent;
+  }
 
-	/**
-	 * The method return the getState.
-	 * @return the state
-	 */
-	public PostpViewState getState() {
-		return state;
-	}
+  /**
+   * The method return the getState.
+   * 
+   * @return the state
+   */
+  public PostpViewState getState() {
+    return state;
+  }
 
-	/**
-	 * The method sets the PostpViewStateJOGL.
-	 * @param state the state to set
-	 */
-	public void setState(PostpViewState state) {
-		this.state = state;
-	}
+  /**
+   * The method sets the PostpViewStateJOGL.
+   * 
+   * @param state the state to set
+   */
+  public void setState(PostpViewState state) {
+    this.state = state;
+  }
 
 }

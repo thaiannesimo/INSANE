@@ -40,8 +40,7 @@ import java.util.ArrayList;
 /**
  * The constructor of line based mesh refinement.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since March, 2016.
  */
 public class LineBasedMeshConstructor implements Runnable {
@@ -67,14 +66,13 @@ public class LineBasedMeshConstructor implements Runnable {
    * @param rate The rate of the refinement.
    * @param smoothLevel The smoothLevel to be set.
    */
-  public LineBasedMeshConstructor(Controller controller, HalfEdgeDataStructure originalMesh,
-      ArrayList<IPoint3d> list, double range, double size, double rate, double smoothLevel) {
+  public LineBasedMeshConstructor(Controller controller, HalfEdgeDataStructure originalMesh, ArrayList<IPoint3d> list,
+      double range, double size, double rate, double smoothLevel) {
     super();
     this.controller = controller;
     this.originalMesh = originalMesh;
     if (originalMesh.getValues().containsKey("originalDataStructure")) {
-      originalDataStructure = (HalfEdgeDataStructure) originalMesh
-          .getValue("originalDataStructure");
+      originalDataStructure = (HalfEdgeDataStructure) originalMesh.getValue("originalDataStructure");
     } else {
       originalDataStructure = originalMesh;
     }
@@ -85,26 +83,25 @@ public class LineBasedMeshConstructor implements Runnable {
     this.smoothLevel = smoothLevel;
 
   }
-	
-	
-	/**
-	 * Another constructor.
-	 * @param controller The controller to be set.
-	 * @param originalMesh The originalMesh to be set.
-	 * @param edge The edge to be set.
-	 * @param range The range of the refinement.
-	 * @param size The size of the mesh.
-	 * @param rate The rate of the refinement.
-	 * @param smoothLevel The smoothLevel to be set.
-	 */	
-  public LineBasedMeshConstructor(Controller controller, HalfEdgeDataStructure originalMesh,
-      Edge edge, double range, double size, double rate, double smoothLevel) {
+
+  /**
+   * Another constructor.
+   * 
+   * @param controller The controller to be set.
+   * @param originalMesh The originalMesh to be set.
+   * @param edge The edge to be set.
+   * @param range The range of the refinement.
+   * @param size The size of the mesh.
+   * @param rate The rate of the refinement.
+   * @param smoothLevel The smoothLevel to be set.
+   */
+  public LineBasedMeshConstructor(Controller controller, HalfEdgeDataStructure originalMesh, Edge edge, double range,
+      double size, double rate, double smoothLevel) {
     super();
     this.controller = controller;
     this.originalMesh = originalMesh;
     if (originalMesh.getValues().containsKey("originalDataStructure")) {
-      originalDataStructure = (HalfEdgeDataStructure) originalMesh
-          .getValue("originalDataStructure");
+      originalDataStructure = (HalfEdgeDataStructure) originalMesh.getValue("originalDataStructure");
     } else {
       originalDataStructure = originalMesh;
     }
@@ -142,6 +139,7 @@ public class LineBasedMeshConstructor implements Runnable {
   }
 
   /**
+   * Returns originalDataStructure.
    * @return originalDataStructure
    */
   public HalfEdgeDataStructure getOriginalDataStructure() {
@@ -149,6 +147,7 @@ public class LineBasedMeshConstructor implements Runnable {
   }
 
   /**
+   * Returns newDataStructure.
    * @return newDataStructure
    */
   public HalfEdgeDataStructure getNewDataStructure() {

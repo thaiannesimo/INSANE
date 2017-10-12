@@ -64,7 +64,7 @@ public class ShowRestoreSelectionCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void execute() {
     state = (PostpViewState) ((IView) this.parent.getView()).getViewState();
@@ -72,24 +72,20 @@ public class ShowRestoreSelectionCommand implements Command {
     state.getEdgeVisualizable().setInvisibleList(new ArrayList<Object>());
     state.getFaceVisualizable().setInvisibleList(new ArrayList<Object>());
     state.getDegenerationVisualizable().setInvisibleList(new ArrayList<Object>());
-    ((PostpController) ((IView) parent.getView()).getController())
-        .setSelections(new ArrayList<Object>());
-    ((PostpController) ((IView) parent.getView()).getController())
-        .setVisibleVerticesList(new ArrayList<Vertex>());
-    ((PostpController) ((IView) parent.getView()).getController())
-        .setVisibleFacesList(new ArrayList<Face>());
-    ((PostpController) ((IView) parent.getView()).getController())
-        .setVisibleEdgesList(new ArrayList<Edge>());
+    ((PostpController) ((IView) parent.getView()).getController()).setSelections(new ArrayList<Object>());
+    ((PostpController) ((IView) parent.getView()).getController()).setVisibleVerticesList(new ArrayList<Vertex>());
+    ((PostpController) ((IView) parent.getView()).getController()).setVisibleFacesList(new ArrayList<Face>());
+    ((PostpController) ((IView) parent.getView()).getController()).setVisibleEdgesList(new ArrayList<Edge>());
     ((IView) this.parent.getView()).getDrawingArea().recompose();
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void redo() {
 

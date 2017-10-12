@@ -113,8 +113,7 @@ public class AttributesCommand implements Command {
         }
       } else if (intFrame instanceof InternalInterfacePlaneMesh) {
         if (intFrame.getCombinable().getAnalysisModel() != null) {
-          SetsTwoDimensionalElementsDialog dlg = new SetsTwoDimensionalElementsDialog(intFrame,
-              true);
+          SetsTwoDimensionalElementsDialog dlg = new SetsTwoDimensionalElementsDialog(intFrame, true);
           dlg.setVisible(true);
           if (dlg.getNewDataStructure() != null) {
             this.makeModel(dlg.getNewDataStructure(), dlg.getShapesList());
@@ -141,8 +140,7 @@ public class AttributesCommand implements Command {
 
     // Creating newCombinable from combinable and assigning to the newIntFrame:
     Combinable combinable = intFrame.getCombinable();
-    Combinable newCombinable = Combinable.getInstance(combinable.getLabel(),
-        combinable.getAnalysisModelLabel());
+    Combinable newCombinable = Combinable.getInstance(combinable.getLabel(), combinable.getAnalysisModelLabel());
     newIntFrame.setCombinable(newCombinable);
 
     // Setting location and model name in newIntFrame:
@@ -159,8 +157,7 @@ public class AttributesCommand implements Command {
       RotationInX rotationX = new RotationInX(-90);
       ((IView) newIntFrame.getView()).getViewState().getGeoTransform().addTransformation(rotationX);
 
-      Matrix4f thisRot = new Matrix4f(
-          ((IView) newIntFrame.getView()).getViewState().getGeoTransform().getMatrix());
+      Matrix4f thisRot = new Matrix4f(((IView) newIntFrame.getView()).getViewState().getGeoTransform().getMatrix());
       ((IView) newIntFrame.getView()).getDrawingArea().setThisRot(thisRot);
     }
   }
@@ -177,8 +174,7 @@ public class AttributesCommand implements Command {
 
     // Creating newCombinable from combinable and assigning to the newIntFrame:
     Combinable combinable = intFrame.getCombinable();
-    Combinable newCombinable = Combinable.getInstance(combinable.getLabel(),
-        combinable.getAnalysisModelLabel());
+    Combinable newCombinable = Combinable.getInstance(combinable.getLabel(), combinable.getAnalysisModelLabel());
     newCombinable.setShapeList(shapesList);
     newIntFrame.setCombinable(newCombinable);
 
@@ -199,8 +195,7 @@ public class AttributesCommand implements Command {
       RotationInZ rotationZ = new RotationInZ(30);
       ((IView) newIntFrame.getView()).getViewState().getGeoTransform().addTransformation(rotationZ);
 
-      Matrix4f thisRot = new Matrix4f(
-          ((IView) newIntFrame.getView()).getViewState().getGeoTransform().getMatrix());
+      Matrix4f thisRot = new Matrix4f(((IView) newIntFrame.getView()).getViewState().getGeoTransform().getMatrix());
       ((IView) newIntFrame.getView()).getDrawingArea().setThisRot(thisRot);
     }
   }

@@ -40,113 +40,107 @@ import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.WindowConstants;
 
-
 /**
  * A class to perform let the user know that he mesh is being generated..
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * 
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since April, 2015.
  */
 public class GeneratingCavendishhDialog extends JDialog implements ActionListener, Runnable {
 
-	private static final long serialVersionUID = 1L;
-	private CavendishDialog 					dlg;
-	private InternalInterface			intFrame;
-//	private ResourceBundle				bundle;
+  private static final long serialVersionUID = 1L;
+  private CavendishDialog dlg;
+  private InternalInterface intFrame;
 
-	/**
-	 * Default constructor.
-	 * @param parent The InternalInterfaceGeo
-	 * @param dlg .
-	 * @param modal .
-	 */
-	public GeneratingCavendishhDialog(InternalInterface parent, CavendishDialog dlg, boolean modal) {
-		super(parent.getOwner(), modal);
-		this.intFrame = parent;
-		this.dlg = dlg;
-		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-	}
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterfaceGeo
+   * @param dlg .
+   * @param modal .
+   */
+  public GeneratingCavendishhDialog(InternalInterface parent, CavendishDialog dlg, boolean modal) {
+    super(parent.getOwner(), modal);
+    this.intFrame = parent;
+    this.dlg = dlg;
+  }
 
-	
-	/**
-	 * The ren method.
-	 */
-	public void run() {
-		initComponents();		
-	}
+  /**
+   * The run method.
+   */
+  public void run() {
+    initComponents();
+  }
 
-	// labels
-	private JLabel label1;
+  // labels
+  private JLabel label1;
 
-	// buttons
-	private JButton cancelButton;
+  // buttons
+  private JButton cancelButton;
 
-	/**
-	 * 
-	 */
-	public void initComponents() {
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);
+  /**
+   * initComponents.
+   */
+  public void initComponents() {
+    Image ico = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    this.setIconImage(ico);
 
-		Dimension dim = new Dimension(300, 175);
-		this.setSize(dim);
-		this.setPreferredSize(dim);
-		this.setMaximumSize(dim);
-		this.setMinimumSize(dim);
+    Dimension dim = new Dimension(300, 175);
+    this.setSize(dim);
+    this.setPreferredSize(dim);
+    this.setMaximumSize(dim);
+    this.setMinimumSize(dim);
 
-		this.setResizable(false);
-		this.setTitle("");
-		this.setLocationRelativeTo(this.intFrame.getOwner());
-		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+    this.setResizable(false);
+    this.setTitle("");
+    this.setLocationRelativeTo(this.intFrame.getOwner());
+    setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
-		getContentPane().setLayout(null);
+    getContentPane().setLayout(null);
 
-		// label 1
-		label1 = new JLabel();
-		label1.setText("Generating Mesh...");
-		label1.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(label1);
-		label1.setBounds(20, 30, 150, 25);
+    // label 1
+    label1 = new JLabel();
+    label1.setText("Generating Mesh...");
+    label1.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(label1);
+    label1.setBounds(20, 30, 150, 25);
 
-		// close button
-		cancelButton = new JButton();
-		cancelButton.setText("Cancel");
-		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(cancelButton);
-		cancelButton.setBounds(107, 105, 80, 25);
-		cancelButton.addActionListener(new ActionListener() {
+    // close button
+    cancelButton = new JButton();
+    cancelButton.setText("Cancel");
+    cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(cancelButton);
+    cancelButton.setBounds(107, 105, 80, 25);
+    cancelButton.addActionListener(new ActionListener() {
 
-			public void actionPerformed(ActionEvent event) {
-				dlg.cancel();
-				clearAll();
-				close();
-			}
-		});
+      public void actionPerformed(ActionEvent event) {
+        dlg.cancel();
+        clearAll();
+        close();
+      }
+    });
 
-	}
+  }
 
+  /**
+   * The method disposes this dialog.
+   */
+  private void close() {
+    this.dispose();
+  }
 
-	/**
-	 * The method disposes this dialog.
-	 */
-	private void close() {
-		this.dispose();
-	}
+  /**
+   * Clears the initial variables.
+   */
+  private void clearAll() {
+    intFrame = null;
 
-	/**
-	 * Clears the initial variables.
-	 */
-	private void clearAll() {
-		intFrame = null;
-//		bundle = null;
+  }
 
-	}
-
-	/**
-	 * @param e 
-	 */
-	public void actionPerformed(ActionEvent e) {
-		// TODO Auto-generated method stub
-
-	}
+  @Override
+  public void actionPerformed(ActionEvent e) {
+    // TODO Auto-generated method stub
+  }
 
 }

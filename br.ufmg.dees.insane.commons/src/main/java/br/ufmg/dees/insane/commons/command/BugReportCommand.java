@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -39,32 +40,36 @@ import javax.swing.JOptionPane;
  * @since July 2004
  */
 public class BugReportCommand implements Command {
-    
-    private InsaneInterface parent;
-	
-    /**
-     *  Constructor.
-     *  @param parent The parent JFrame 
-     */
-    public BugReportCommand(JFrame parent) {
-        this.parent = (InsaneInterface) parent;
-    }
-	
-    /** {@inheritDoc} */
-    public void execute() {
-    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichFull", parent.getLocale());
-    	JOptionPane.showMessageDialog(parent,
-    			bundle.getString("bug1") + "\n<html><a href:=\"insane@dees.ufmg.br\">insane@dees.ufmg.br</a></html>",
-    			bundle.getString("bug2"), JOptionPane.INFORMATION_MESSAGE);
-	}
-    
-    /**
-     * Impossible to undo - not implemented.
-     */
-    public void undo() { }
-    
-    /**
-     * Impossible to redo - not implemented.
-     */
-    public void redo() { }
+
+  private InsaneInterface parent;
+
+  /**
+   * Constructor.
+   * 
+   * @param parent The parent JFrame
+   */
+  public BugReportCommand(JFrame parent) {
+    this.parent = (InsaneInterface) parent;
+  }
+
+  @Override
+  public void execute() {
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.full.langpack.UiRichFull",
+        parent.getLocale());
+    JOptionPane.showMessageDialog(parent,
+        bundle.getString("bug1") + "\n<html><a href:=\"insane@dees.ufmg.br\">insane@dees.ufmg.br</a></html>",
+        bundle.getString("bug2"), JOptionPane.INFORMATION_MESSAGE);
+  }
+
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 }

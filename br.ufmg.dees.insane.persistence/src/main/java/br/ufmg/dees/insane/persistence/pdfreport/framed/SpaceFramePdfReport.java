@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.persistence.pdfreport.framed;
 
-import br.ufmg.dees.insane.persistence.XMLTools;
+import br.ufmg.dees.insane.persistence.XmlTools;
 import br.ufmg.dees.insane.persistence.pdfreport.PdfReportTools;
 
 import com.itextpdf.text.Chunk;
@@ -34,8 +34,6 @@ import com.itextpdf.text.DocumentException;
 import com.itextpdf.text.Element;
 import com.itextpdf.text.Phrase;
 import com.itextpdf.text.pdf.PdfPTable;
-
-import org.apache.axiom.om.OMElement;
 
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
@@ -45,19 +43,17 @@ import java.util.StringTokenizer;
 
 import javax.xml.namespace.QName;
 
+import org.apache.axiom.om.OMElement;
+
 /**
- * A class to create a pdf report file from a INSANE xml file for a space frame
- * model.
- * 
+ * A class to create a pdf report file from a INSANE xml file for a space frame model.
  * @author Pitangueira, Roque Luiz.
  * @since 21.05.2011
  */
 public class SpaceFramePdfReport extends FramedModelPdfReport {
 
   /**
-   * Constructs an instance of PDFReport for space truss model and initializes
-   * the xml root and name space.
-   * 
+   * Constructs an instance of PDFReport for space truss model and initializes the xml root and name space.
    * @param xmlFile The xml file name
    * @param pdfFile The report pdf file
    */
@@ -66,9 +62,7 @@ public class SpaceFramePdfReport extends FramedModelPdfReport {
   }
 
   /**
-   * Constructs an instance of PDFReport for space truss model and initializes
-   * the xml root and name space.
-   * 
+   * Constructs an instance of PDFReport for space truss model and initializes the xml root and name space.
    * @param xmlFile The xml file name
    */
   public SpaceFramePdfReport(String xmlFile) {
@@ -109,12 +103,10 @@ public class SpaceFramePdfReport extends FramedModelPdfReport {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   @SuppressWarnings("rawtypes")
   protected void printForces() {
     boolean exists = false;
-    ArrayList<OMElement> elementList = this.getElements();
     String[] forcesLabels = this.getForceLabels();
     PdfPTable table1 = new PdfPTable(forcesLabels.length + 1);
     table1.addCell(PdfReportTools.getEmptyCell());
@@ -143,26 +135,24 @@ public class SpaceFramePdfReport extends FramedModelPdfReport {
     nfS.setMaximumFractionDigits(3);
     nfS.setMinimumFractionDigits(3);
 
+    ArrayList<OMElement> elementList = this.getElements();
     if (!(elementList == null)) {
       Iterator elemListIter = elementList.iterator();
       while (elemListIter.hasNext()) {
         OMElement elem = (OMElement) elemListIter.next();
         if (!(elem == null)) {
-          OMElement elemValue = elem
-              .getFirstChildWithName(new QName(this.getNs(), "ElementNodeValues"));
+          OMElement elemValue = elem.getFirstChildWithName(new QName(this.getNs(), "ElementNodeValues"));
           if (!(elemValue == null)) {
-            ArrayList<OMElement> nodes = XMLTools.getAllValidChild(elemValue);
+            ArrayList<OMElement> nodes = XmlTools.getAllValidChild(elemValue);
             if (!(nodes == null)) {
               exists = true;
               OMElement ome1 = (OMElement) nodes.get(0);
               if (!(ome1 == null)) {
-                OMElement force1 = ome1
-                    .getFirstChildWithName(new QName(this.getNs(), "NodalGeneralizedStresses"));
+                OMElement force1 = ome1.getFirstChildWithName(new QName(this.getNs(), "NodalGeneralizedStresses"));
                 if (!(force1 == null)) {
                   String forces1 = force1.getText().trim();
                   StringTokenizer st1 = new StringTokenizer(forces1, " ");
-                  table1.addCell(PdfReportTools
-                      .getCell(elem.getAttributeValue(new QName(null, "label")).trim()));
+                  table1.addCell(PdfReportTools.getCell(elem.getAttributeValue(new QName(null, "label")).trim()));
                   for (int i = 0; i < forcesLabels.length; i++) {
                     String f1 = st1.nextToken();
                     table1.addCell(PdfReportTools.getCell(nfS.format(Double.parseDouble(f1)) + ""));
@@ -172,13 +162,11 @@ public class SpaceFramePdfReport extends FramedModelPdfReport {
 
               OMElement ome2 = (OMElement) nodes.get(1);
               if (!(ome2 == null)) {
-                OMElement force2 = ome2
-                    .getFirstChildWithName(new QName(this.getNs(), "NodalGeneralizedStresses"));
+                OMElement force2 = ome2.getFirstChildWithName(new QName(this.getNs(), "NodalGeneralizedStresses"));
                 if (!(force2 == null)) {
                   String forces2 = force2.getText().trim();
                   StringTokenizer st2 = new StringTokenizer(forces2, " ");
-                  table2.addCell(PdfReportTools
-                      .getCell(elem.getAttributeValue(new QName(null, "label")).trim()));
+                  table2.addCell(PdfReportTools.getCell(elem.getAttributeValue(new QName(null, "label")).trim()));
                   for (int i = 0; i < forcesLabels.length; i++) {
                     String f2 = st2.nextToken();
                     table2.addCell(PdfReportTools.getCell(nfS.format(Double.parseDouble(f2)) + ""));

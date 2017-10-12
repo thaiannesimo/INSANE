@@ -28,117 +28,117 @@ package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.transcriptor.TranscriptionAbaqusToModelData;
-import br.ufmg.dees.insane.parser.transcriptor.XMLWritterAbaqusToFemModel;
-import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXML;
+import br.ufmg.dees.insane.parser.transcriptor.XmlWritterAbaqusToFemModel;
+import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXml;
 
 import java.io.File;
 import java.io.IOException;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. Its
- * "execute" method fills the current fem model with the data from a XML file in a given file.
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo. Its "execute" method fills the current fem model with the data
+ * from a XML file in a given file.
  * 
- * @author Samuel Penna, Roque Pitangueira, Ramon Silva, Mohammad Malekan (Standalone version)
+ * @author Samuel Penna, Roque Pitangueira, Ramon Silva, Mohammad Malekan
+ *         (Standalone version)
  * @since 19/10/2008, 2015
  */
 
 public class ImportAbaqusFilesStandalone {
 
-	private static boolean validFile;
+  private static boolean validFile;
 
-	/**
-	 * Calls the file chooser an encode the fem model as a XML file.
-	 * @param args .
-	 * @throws Exception
-	 */
-	public static void main(String[] args) {
-		File[] files = new File[5];
-		String path = System.getProperty("user.dir");
-		
-		setValidFile(false);
+  /**
+   * Calls the file chooser an encode the fem model as a XML file.
+   * 
+   * @param args args
+   * @throws Exception exception
+   */
+  public static void main(String[] args) {
+    File[] files = new File[5];
+    String path = System.getProperty("user.dir");
 
-		files[0] = new File(path + File.separator + "ElementTypeList.lis");
-		files[1] = new File(path + File.separator + "MaterPropList.lis");
-		files[2] = new File(path + File.separator + "NodeList.lis");
-		files[3] = new File(path + File.separator + "BoundCondList.lis");
-		files[4] = new File(path + File.separator + "ElementList.lis");
-		//files[5] = new File(path + File.separator + "FLIST.lis");
+    setValidFile(false);
 
-		for (int i = 0; i < files.length; i++) {
-			File file = files[i];
-			if (file.exists() && file.isFile() && file.canRead()) {
-				setValidFile(true);
-			} else {
-				System.out.println("File \"" + file.getPath() + "\" doesn't exist.");
-				setValidFile(false);
-			}
-		}
+    files[0] = new File(path + File.separator + "ElementTypeList.lis");
+    files[1] = new File(path + File.separator + "MaterPropList.lis");
+    files[2] = new File(path + File.separator + "NodeList.lis");
+    files[3] = new File(path + File.separator + "BoundCondList.lis");
+    files[4] = new File(path + File.separator + "ElementList.lis");
 
-		if (!isValidFile()) {
-			System.exit(1);
-		}
-		
-		String name = "Abaqus-Insane-FemXML";
-		String fileName = path + File.separator + name + ".xml";
-		String elementTypeFile = files[0].getPath();
-		String materialListFile = files[1].getPath();
-		String nodeListFile = files[2].getPath();
-		String restraintsListFile = files[3].getPath();
-		String elementListFile = files[4].getPath();
-		// String loadingListFile = files[5].getPath();
+    for (int i = 0; i < files.length; i++) {
+      File file = files[i];
+      if (file.exists() && file.isFile() && file.canRead()) {
+        setValidFile(true);
+      } else {
+        System.out.println("File \"" + file.getPath() + "\" doesn't exist.");
+        setValidFile(false);
+      }
+    }
 
-		TranscriptionAbaqusToModelData transcriptor = new TranscriptionAbaqusToModelData();
-		transcriptor.setElementTypeFile(elementTypeFile);
-		transcriptor.setElementListFile(elementListFile);
-		transcriptor.setMaterialListFile(materialListFile);
-		transcriptor.setNodeListFile(nodeListFile);
-		transcriptor.setRestraintsListFile(restraintsListFile);
-		// transcriptor.setLoadingListFile(loadingListFile);
+    if (!isValidFile()) {
+      System.exit(1);
+    }
 
-		try {
-			transcriptor.fillModelFromAbaqus();
-		} catch (IOException e1) {
-			e1.printStackTrace();
-		}
+    String elementTypeFile = files[0].getPath();
+    String materialListFile = files[1].getPath();
+    String nodeListFile = files[2].getPath();
+    String restraintsListFile = files[3].getPath();
+    String elementListFile = files[4].getPath();
 
-		XMLWritterAbaqusToFemModel writter = new XMLWritterAbaqusToFemModel(fileName);
-		writter.setModel(transcriptor.getModel());
-		try {
-			writter.fillXMLFromModelData();
-		} catch (IOException e1) {
-			e1.printStackTrace();
-		}
+    TranscriptionAbaqusToModelData transcriptor = new TranscriptionAbaqusToModelData();
+    transcriptor.setElementTypeFile(elementTypeFile);
+    transcriptor.setElementListFile(elementListFile);
+    transcriptor.setMaterialListFile(materialListFile);
+    transcriptor.setNodeListFile(nodeListFile);
+    transcriptor.setRestraintsListFile(restraintsListFile);
 
-		PersistenceHalfEdgeAsXML p = new PersistenceHalfEdgeAsXML();
-		@SuppressWarnings("unused")
-		HalfEdgeDataStructure hemodel = new HalfEdgeDataStructure();
-		try {
-			p.fillInsaneFromFile(fileName);
-			hemodel = p.getHeModel();
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
+    try {
+      transcriptor.fillModelFromAbaqus();
+    } catch (IOException e1) {
+      e1.printStackTrace();
+    }
 
-	}
+    String name = "Abaqus-Insane-FemXML";
+    String fileName = path + File.separator + name + ".xml";
+    XmlWritterAbaqusToFemModel writter = new XmlWritterAbaqusToFemModel(fileName);
+    writter.setModel(transcriptor.getModel());
+    try {
+      writter.fillXmlFromModelData();
+    } catch (IOException e1) {
+      e1.printStackTrace();
+    }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-	}
+    PersistenceHalfEdgeAsXml p = new PersistenceHalfEdgeAsXml();
+    @SuppressWarnings("unused")
+    HalfEdgeDataStructure hemodel = new HalfEdgeDataStructure();
+    try {
+      p.fillInsaneFromFile(fileName);
+      hemodel = p.getHeModel();
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  }
 
-	public static boolean isValidFile() {
-		return validFile;
-	}
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
 
-	public static void setValidFile(boolean valid) {
-		validFile = valid;
-	}
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
+
+  public static boolean isValidFile() {
+    return validFile;
+  }
+
+  public static void setValidFile(boolean valid) {
+    validFile = valid;
+  }
 
 }

@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
-import br.ufmg.dees.insane.persistence.PersistenceAsXML;
+import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.solution.view.ShowConsoleWriter;
@@ -61,11 +61,10 @@ public class ProcessorCommand implements Command {
     this.frame = owner;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     this.intFrame = (GeneralInternalInterfaceAttributes) this.frame.getActiveInternalFrame();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep",
-        frame.getLocale());
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
 
     FemModel femModel = intFrame.getFemModel();
 
@@ -101,8 +100,7 @@ public class ProcessorCommand implements Command {
       frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
       String msg = bundle.getString("dlgProcessor_msg6");
       frame.getStatusBar().addText(msg);
-      JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"),
-          JOptionPane.WARNING_MESSAGE);
+      JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
     }
   }
 
@@ -114,17 +112,15 @@ public class ProcessorCommand implements Command {
    * @param femAssembler assembler
    */
   private void solver(FemModel femModel, Solution solution, FemAssembler femAssembler) {
-    int nError = 0;
-
     // String aux = frame.getMeshName();
 
-    PersistenceAsXML pXML = new PersistenceAsXML();
-    pXML.setModel(femModel);
-    pXML.setSolution(solution);
-    pXML.init();
-    pXML.getModel().addObserver(pXML);
-    pXML.setPath("Area de Trabalho");
-    pXML.setFileName("model");
+    PersistenceAsXml pXml = new PersistenceAsXml();
+    pXml.setModel(femModel);
+    pXml.setSolution(solution);
+    pXml.init();
+    pXml.getModel().addObserver(pXml);
+    pXml.setPath("Area de Trabalho");
+    pXml.setFileName("model");
     // PersistenceAsXML.setPath(frame.getPath());
     // PersistenceAsXML.setFileName(aux);
 
@@ -132,7 +128,7 @@ public class ProcessorCommand implements Command {
     // PersistenceAsInsane.setFileName(aux);
     // PersistenceAsInsane.setSimpleName(aux);
 
-    final ShowConsoleWriter console = new ShowConsoleWriter(frame, pXML);
+    final ShowConsoleWriter console = new ShowConsoleWriter(frame, pXml);
     // final SolverClassJOGL solver = new SolverClassJOGL(intFrame.getOwner(),
     // pXML, pInsane,
     // femModel);
@@ -140,7 +136,7 @@ public class ProcessorCommand implements Command {
     // pInsane);
     // final Solver solver = new Solver(pXML);
     final Thread t1 = new Thread(console);
-    final InnerSolver s = new InnerSolver(pXML, femAssembler, intFrame);
+    final InnerSolver s = new InnerSolver(pXml, intFrame);
     console.setCurrentThread(s);
     t1.start();
     s.start();
@@ -162,12 +158,13 @@ public class ProcessorCommand implements Command {
         double dif = (endTime - startTime) / 1000.0;
         console.getConsole().getTextArea().append("\nSolved in " + dif + " seconds.");
         console.getConsole().getTextArea().append("\nEnd solve");
-        console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(
-            console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
+        console.getConsole().getTextAreaScrollPane().getVerticalScrollBar()
+            .setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
       }
     };
     n.start();
 
+    int nError = 0;
     if (nError == 0) {
       // double loadFactor = 0;
       // int stepLabel = 0;
@@ -190,11 +187,11 @@ public class ProcessorCommand implements Command {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
   }
 

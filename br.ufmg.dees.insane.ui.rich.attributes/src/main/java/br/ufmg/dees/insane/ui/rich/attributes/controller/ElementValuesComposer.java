@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.controller;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
@@ -74,10 +75,9 @@ public class ElementValuesComposer implements Composable {
     this.elementLoadVisualizable = view.getViewState().getElementLoadVisualizable();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void compose() {
-    if (this.view.getViewState().getElementLoadVisualizable().isOn()
-        && !this.view.getViewState().isInAction()) {
+    if (this.view.getViewState().getElementLoadVisualizable().isOn() && !this.view.getViewState().isInAction()) {
       elementValueCompose();
     }
   }
@@ -96,8 +96,7 @@ public class ElementValuesComposer implements Composable {
       // Run trough the elm dual point variable
 
       if (face.getValues().containsKey("POINT_DUAL_VARIABLE-Keys")) {
-        for (int j = 0; j < ((ArrayList<String>) face.getValue("POINT_DUAL_VARIABLE-Keys"))
-            .size(); j++) {
+        for (int j = 0; j < ((ArrayList<String>) face.getValue("POINT_DUAL_VARIABLE-Keys")).size(); j++) {
           String lcKey = ((ArrayList<String>) face.getValue("POINT_DUAL_VARIABLE-Keys")).get(j);
 
           if (face.getKeys().contains(lcKey)) {
@@ -116,8 +115,7 @@ public class ElementValuesComposer implements Composable {
 
       if (face.getValues().containsKey("LINE_DUAL_VARIABLE-Keys")) {
         // Run trough the elm dual line variable
-        for (int j = 0; j < ((ArrayList<String>) face.getValue("LINE_DUAL_VARIABLE-Keys"))
-            .size(); j++) {
+        for (int j = 0; j < ((ArrayList<String>) face.getValue("LINE_DUAL_VARIABLE-Keys")).size(); j++) {
           String lcKey = ((ArrayList<String>) face.getValue("LINE_DUAL_VARIABLE-Keys")).get(j);
 
           if (face.getKeys().contains(lcKey)) {
@@ -135,8 +133,7 @@ public class ElementValuesComposer implements Composable {
 
       if (face.getValues().containsKey("AREA_DUAL_VARIABLE-Keys")) {
         // Run trough the elm dual area variable
-        for (int j = 0; j < ((ArrayList<String>) face.getValue("AREA_DUAL_VARIABLE-Keys"))
-            .size(); j++) {
+        for (int j = 0; j < ((ArrayList<String>) face.getValue("AREA_DUAL_VARIABLE-Keys")).size(); j++) {
           String lcKey = ((ArrayList<String>) face.getValue("AREA_DUAL_VARIABLE-Keys")).get(j);
 
           if (face.getKeys().contains(lcKey)) {
@@ -154,8 +151,7 @@ public class ElementValuesComposer implements Composable {
 
       if (face.getValues().containsKey("VOLUME_DUAL_VARIABLE-Keys")) {
         // Run trough the elm dual volume variable
-        for (int j = 0; j < ((ArrayList<String>) face.getValue("VOLUME_DUAL_VARIABLE-Keys"))
-            .size(); j++) {
+        for (int j = 0; j < ((ArrayList<String>) face.getValue("VOLUME_DUAL_VARIABLE-Keys")).size(); j++) {
           String lcKey = ((ArrayList<String>) face.getValue("VOLUME_DUAL_VARIABLE-Keys")).get(j);
 
           if (face.getKeys().contains(lcKey)) {
@@ -173,54 +169,9 @@ public class ElementValuesComposer implements Composable {
 
     }
 
-    // for (int k = 0; k < faces.size(); k++) {
-    // Face face = faces.get(k);
-    // if (face.getKeys().contains("POINT_DUAL_VARIABLE")) {
-    // ArrayList<IValue> valueList = (ArrayList<IValue>)
-    // face.getValue("POINT_DUAL_VARIABLE");
-    // for (int i = 0; i < valueList.size(); i++) {
-    // IValue value = valueList.get(i);
-    // ElementLoadDraw.PontualLoadDraw draw = new
-    // ElementLoadDraw.PontualLoadDraw(value,
-    // this.view);
-    // draw.setAngles((double[]) face.getValue("Angles"));
-    // elementValuesDraw.add(draw);
-    // }
-    // }
-    // if (face.getKeys().contains("LINE_DUAL_VARIABLE")) {
-    // ArrayList<IValue> valueList = (ArrayList<IValue>)
-    // face.getValue("LINE_DUAL_VARIABLE");
-    // for (int i = 0; i < valueList.size(); i++) {
-    // IValue value = valueList.get(i);
-    // ElementLoadDraw draw = new ElementLoadDraw(value, this.view);
-    // draw.setAngles((double[]) face.getValue("Angles"));
-    // elementValuesDraw.add(draw);
-    // }
-    // }
-    // if (face.getKeys().contains("AREA_DUAL_VARIABLE")) {
-    // ArrayList<IValue> valueList = (ArrayList<IValue>)
-    // face.getValue("AREA_DUAL_VARIABLE");
-    // for (int i = 0; i < valueList.size(); i++) {
-    // IValue value = valueList.get(i);
-    // ElementLoadDraw draw = new ElementLoadDraw(value, this.view);
-    // draw.setAngles((double[]) face.getValue("Angles"));
-    // elementValuesDraw.add(draw);
-    // }
-    // }
-    // if (face.getKeys().contains("VOLUME_DUAL_VARIABLE")) {
-    // ArrayList<IValue> valueList = (ArrayList<IValue>)
-    // face.getValue("VOLUME_DUAL_VARIABLE");
-    // for (int i = 0; i < valueList.size(); i++) {
-    // IValue value = valueList.get(i);
-    // ElementLoadDraw draw = new ElementLoadDraw(value, this.view);
-    // draw.setAngles((double[]) face.getValue("Angles"));
-    // elementValuesDraw.add(draw);
-    // }
-    // }
-    // }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable drawable) {
     elementValuesDraw(drawable);
   }
@@ -231,8 +182,7 @@ public class ElementValuesComposer implements Composable {
    * @param drawable The jogl drawable.
    */
   private void elementValuesDraw(GLAutoDrawable drawable) {
-    if (this.view.getViewState().getElementLoadVisualizable().isOn()
-        && !this.view.getViewState().isInAction()) {
+    if (this.view.getViewState().getElementLoadVisualizable().isOn() && !this.view.getViewState().isInAction()) {
       // Draw draw;
       for (int k = 0; k < this.elementValuesDraw.size(); k++) {
         // draw = (ElementLoadDraw) elementValuesDraw.get(k);
@@ -242,85 +192,76 @@ public class ElementValuesComposer implements Composable {
 
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public void select(Point p) {
-
   }
 
-  /** {@inheritDoc} */
-
+  @Override
+  public void select(IPoint3d p) {
+  }
+  
+  @Override
   public void selectAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public String getLabel() {
     return ElementValuesComposer.ELEMENT_VALUE_COMPOSER;
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public void deSelectAll() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
-
+  @Override
   public Visualizable getVisualizable() {
     // TODO Auto-generated method stub
     return elementLoadVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable visualizable) {
     this.elementLoadVisualizable = (ElementLoadVisualizable) visualizable;
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return this.elementLoadVisualizable.isOn();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     this.elementLoadVisualizable.setIsOn(isOn);
   }
 
-  /** {@inheritDoc} */
   public void unSelectAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     // TODO Auto-generated method stub
-  }
-
-  /** {@inheritDoc} */
-  public void select(IPoint3d p) {
-
   }
 
 }

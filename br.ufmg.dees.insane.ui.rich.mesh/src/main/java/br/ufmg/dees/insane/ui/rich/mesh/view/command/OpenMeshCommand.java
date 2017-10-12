@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.persistence.HEDSPersistence;
+import br.ufmg.dees.insane.persistence.HedsPersistence;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 
 import java.io.File;
@@ -52,8 +52,7 @@ public class OpenMeshCommand implements Command {
   private InsaneInterface owner;
   private InsaneInternalInterface parent;
   private JFileChooser fileChooser = new JFileChooser();
-  private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "imesh" },
-      "XML Files");
+  private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "imesh" }, "XML Files");
   private HalfEdgeDataStructure heds;
 
   /**
@@ -66,7 +65,8 @@ public class OpenMeshCommand implements Command {
   }
 
   /**
-   * @param owner insane interface
+   * Constructor.
+   * @param owner owner InternalInterface
    */
   public OpenMeshCommand(InsaneInterface owner) {
     this.owner = owner;
@@ -85,7 +85,7 @@ public class OpenMeshCommand implements Command {
       if (returnVal == JFileChooser.APPROVE_OPTION) {
         File newdirPath = fileChooser.getSelectedFile();
 
-        HEDSPersistence hedsP = new HEDSPersistence();
+        HedsPersistence hedsP = new HedsPersistence();
         heds = hedsP.fillInsaneFromFile(newdirPath);
 
         (((IView) parent.getView()).getController()).setModel(heds);
@@ -99,7 +99,7 @@ public class OpenMeshCommand implements Command {
       if (returnVal == JFileChooser.APPROVE_OPTION) {
         File newdirPath = fileChooser.getSelectedFile();
 
-        HEDSPersistence hedsP = new HEDSPersistence();
+        HedsPersistence hedsP = new HedsPersistence();
         heds = hedsP.fillInsaneFromFile(newdirPath);
 
         this.parent = new InternalInterfacePlaneMesh();

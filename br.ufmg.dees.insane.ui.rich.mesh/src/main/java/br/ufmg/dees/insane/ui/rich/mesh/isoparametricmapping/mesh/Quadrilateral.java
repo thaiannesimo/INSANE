@@ -51,8 +51,7 @@ import java.util.LinkedList;
 /**
  * A class to represent the mesh in the global coordinate system for triangles.
  * 
- * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz
- *         da Silva Pitangueira.
+ * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz da Silva Pitangueira.
  * @since March, 2014.
  */
 public class Quadrilateral {
@@ -73,6 +72,7 @@ public class Quadrilateral {
   }
 
   /**
+   * Returns dataStructure.
    * @return dataStructure
    */
   public HalfEdgeDataStructure getDataStructure() {
@@ -80,6 +80,7 @@ public class Quadrilateral {
   }
 
   /**
+   * Sets dataStructure.
    * @param dataStructure The dataStructure to be set.
    */
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
@@ -87,6 +88,7 @@ public class Quadrilateral {
   }
 
   /**
+   * Returns outerEdges.
    * @return outerEdges
    */
   public LinkedList<Edge> getOuterEdges() {
@@ -94,6 +96,7 @@ public class Quadrilateral {
   }
 
   /**
+   * Sets outerEdges.
    * @param outerEdges The outerEdges to be set.
    */
   public void setOuterEdges(LinkedList<Edge> outerEdges) {
@@ -124,18 +127,13 @@ public class Quadrilateral {
 
     for (int i = 0; i < 4; i++) {
 
-      IPoint3d pIni = face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getVStart()
-          .getCoords();
-      IPoint3d pEnd = face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getVEnd()
-          .getCoords();
+      IPoint3d pIni = face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getVStart().getCoords();
+      IPoint3d pEnd = face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getVEnd().getCoords();
 
       try {
-        face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve()
-            .setNParts(1);
-        pIni = face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve()
-            .getDiscrete()[0];
-        pEnd = face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve()
-            .getDiscrete()[1];
+        face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().setNParts(1);
+        pIni = face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().getDiscrete()[0];
+        pEnd = face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().getDiscrete()[1];
       } catch (NullPointerException e) {
         // TODO: handle exception
       }
@@ -147,45 +145,38 @@ public class Quadrilateral {
 
       boolean invert;
 
-      if (face.getLoopList().getFirst().getHalfEdgeList().get(i).getVertex()
-          .isTheSame(vAux1Start)) {
+      if (face.getLoopList().getFirst().getHalfEdgeList().get(i).getVertex().isTheSame(vAux1Start)) {
         invert = false;
       } else {
         invert = true;
       }
 
-      if (face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge()
-          .getShapeCurve() instanceof L4Curve) {
-        L4Curve curve = (L4Curve) face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge()
-            .getShapeCurve();
+      if (face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve() instanceof L4Curve) {
+        L4Curve curve = (L4Curve) face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve();
         curve.setNParts(3);
         curveList[i] = curve;
 
-      } else if (face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge()
-          .getShapeCurve() instanceof L3Curve) {
-        L3Curve curve = (L3Curve) face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge()
-            .getShapeCurve();
+      } else if (face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve() instanceof L3Curve) {
+        L3Curve curve = (L3Curve) face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve();
         curve.setNParts(3);
         curveList[i] = curve;
 
       } else if (face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge()
           .getShapeCurve() instanceof CubicCurve) {
-        CubicCurve curve = (CubicCurve) face.getLoopList().getFirst().getHalfEdgeList().get(i)
-            .getEdge().getShapeCurve();
+        CubicCurve curve = (CubicCurve) face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge()
+            .getShapeCurve();
         curve.setNParts(3);
         curveList[i] = curve;
 
       } else if (face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge()
           .getShapeCurve() instanceof QuadraticCurve) {
-        QuadraticCurve curve = (QuadraticCurve) face.getLoopList().getFirst().getHalfEdgeList()
-            .get(i).getEdge().getShapeCurve();
+        QuadraticCurve curve = (QuadraticCurve) face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge()
+            .getShapeCurve();
         curve.setNParts(3);
         curveList[i] = curve;
 
-      } else if (face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge()
-          .getShapeCurve() instanceof Arc) {
-        Arc curve = (Arc) face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge()
-            .getShapeCurve();
+      } else if (face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve() instanceof Arc) {
+        Arc curve = (Arc) face.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve();
         curve.setNParts(3);
         curveList[i] = curve;
 
@@ -235,9 +226,8 @@ public class Quadrilateral {
       cartesianCoordinates.mult(formFunctions, boundaryKnots);
 
       int lastVertexId = this.getDataStructure().getVerticesList().size();
-      Vertex vAux = new Vertex((lastVertexId + 1) + "",
-          new IPoint3d(cartesianCoordinates.getElement(0), cartesianCoordinates.getElement(1),
-              cartesianCoordinates.getElement(2)));
+      Vertex vAux = new Vertex((lastVertexId + 1) + "", new IPoint3d(cartesianCoordinates.getElement(0),
+          cartesianCoordinates.getElement(1), cartesianCoordinates.getElement(2)));
 
       boolean alreadyExists = false;
 
@@ -266,54 +256,20 @@ public class Quadrilateral {
     for (int i = 1; i < v + 1; i++) {
       for (int j = 1; j < h + 1; j++) {
         int nElement = (i - 1) * h + j;
-        Loop loopAux = new Loop("%inElement");
 
         Vertex knot1 = new Vertex();
-        Vertex knot2 = new Vertex();
-        Vertex knot3 = new Vertex();
-        Vertex knot4 = new Vertex();
-
         knot1 = this.getDataStructure().getVerticesList().get(indexList[nElement + i - 2]);
+        Vertex knot2 = new Vertex();
         knot2 = this.getDataStructure().getVerticesList().get(indexList[nElement + i - 1]);
+        Vertex knot3 = new Vertex();
         knot3 = this.getDataStructure().getVerticesList().get(indexList[nElement + i + h]);
+        Vertex knot4 = new Vertex();
         knot4 = this.getDataStructure().getVerticesList().get(indexList[nElement + i + h - 1]);
-
-        // IPoint3d[] auxiliarPoints = new IPoint3d[13];
-        //
-        // for (int k = 1; k <= basis.getElement(nElement).getnKnots(); k++) {
-        // if (k != 1 && k != 4 && k != 7 && k != 10) {
-        // double[] naturalCoords = new double[2];
-        // naturalCoords[0] =
-        // basis.getElement(nElement).getKnot(k).getCoordCsi();
-        // naturalCoords[1] =
-        // basis.getElement(nElement).getKnot(k).getCoordEta();
-        //
-        // Q12 q12 = new Q12();
-        // IVector formFunctions = q12.getShapeFunction(naturalCoords,
-        // boundaryKnots);
-        //
-        // IVector cartesianCoordinates = new IVector(3);
-        // cartesianCoordinates.mult(formFunctions, boundaryKnots);
-        //
-        // auxiliarPoints[k] = new IPoint3d(cartesianCoordinates.getElement(0),
-        // cartesianCoordinates.getElement(1),
-        // cartesianCoordinates.getElement(2));
-        // }
-        // }
 
         Edge newEdge1 = new Edge(knot1, knot2);
         Edge newEdge2 = new Edge(knot2, knot3);
         Edge newEdge3 = new Edge(knot3, knot4);
         Edge newEdge4 = new Edge(knot4, knot1);
-
-        // newEdge1.setShapeCurve(new L4Curve(knot1.getCoords(),
-        // auxiliarPoints[2], auxiliarPoints[3], knot2.getCoords()));
-        // newEdge2.setShapeCurve(new L4Curve(knot2.getCoords(),
-        // auxiliarPoints[5], auxiliarPoints[6], knot3.getCoords()));
-        // newEdge3.setShapeCurve(new L4Curve(knot3.getCoords(),
-        // auxiliarPoints[8], auxiliarPoints[9], knot4.getCoords()));
-        // newEdge4.setShapeCurve(new L4Curve(knot4.getCoords(),
-        // auxiliarPoints[11], auxiliarPoints[12], knot1.getCoords()));
 
         boolean alreadyExists1 = false;
         boolean alreadyExists2 = false;
@@ -390,6 +346,7 @@ public class Quadrilateral {
         LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
         heList = dataStructure.getHalfEdgesToFace(aux);
 
+        Loop loopAux = new Loop("%inElement");
         loopAux.setHalfEdgeList(heList);
 
         heList.get(0).setLoop(loopAux);
@@ -404,13 +361,5 @@ public class Quadrilateral {
 
       }
     }
-
-    // planarSubdivision.setEdgeList(this.getDataStructure().getEdgesList());
-    // planarSubdivision.setFacesList(this.getDataStructure().getFacesList());
-    // planarSubdivision.setVertexList(this.getDataStructure()
-    // .getVerticesList());
-    // this.getDataStructure().getSolidsList().add(planarSubdivision);
-
   }
-
 }

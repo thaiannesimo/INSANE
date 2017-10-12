@@ -23,9 +23,10 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel;
 
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.modeldatamanager.NonLocalDataManager;
@@ -39,7 +40,6 @@ import java.util.ListIterator;
 
 /**
  * A class representing a NonLocal FEM model.
- *
  * @author Samuel Silva Penna
  * @since October 2010, (13/10/2010)
  * @see FemModel
@@ -54,7 +54,6 @@ public class NonLocalFemModel extends FemModel implements Serializable {
 
   /**
    * (non-Javadoc).
-   * 
    * @see br.ufmg.dees.insane.model.femmodel.FemModel#init()
    */
   public void init() {
@@ -73,13 +72,10 @@ public class NonLocalFemModel extends FemModel implements Serializable {
         IVector v = elem.getCartesianPointCoords(coords);
         IPoint3d cartesianCoords = new IPoint3d(v.toDoubleArray());
         dgn.getRepresentation().setCartesianCoords(cartesianCoords);
-        dgn.getRepresentation().setConstitutiveVariables(Degeneration.ALPHA,
-            this.getDistributionFunction());
+        dgn.getRepresentation().setConstitutiveVariables(Degeneration.ALPHA, this.getDistributionFunction());
         double[] naturalCoords = dgn.getRepresentation().getNaturalcoords().toDouble();
         double weight = dgn.getRepresentation().getWeight();
-        double jac = elem.getAnalysisModel().getJacobianTransformation(
-            shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix),
-            cartesianNodalCoordsMatrix);
+        double jac = elem.getAnalysisModel().getJacobianTransformation(shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix), cartesianNodalCoordsMatrix);
         dgn.getRepresentation().setConstitutiveVariables(Degeneration.W, weight);
         dgn.getRepresentation().setConstitutiveVariables(Degeneration.J, jac);
       }
@@ -92,7 +88,6 @@ public class NonLocalFemModel extends FemModel implements Serializable {
 
   /**
    * Return the Alpha.
-   * 
    * @return the distributionFunction the Alpha.
    */
   public DistributionFunction getDistributionFunction() {
@@ -101,7 +96,6 @@ public class NonLocalFemModel extends FemModel implements Serializable {
 
   /**
    * Set the Alpha to distributionFunction.
-   * 
    * @param distributionFunction the distributionFunction to set
    */
   public void setDistributionFunction(DistributionFunction distributionFunction) {

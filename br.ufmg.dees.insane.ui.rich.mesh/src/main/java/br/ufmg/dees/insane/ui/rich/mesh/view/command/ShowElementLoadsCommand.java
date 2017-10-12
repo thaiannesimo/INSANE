@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -32,42 +33,44 @@ import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
 
 /**
  * Command that makes the Element Loads visible (or not).
+ * 
  * @author Carlos Henrique Belem Vilela
  * @since 04 may 2010
  *
  */
 public class ShowElementLoadsCommand implements Command {
-	
-	private InternalInterface parent;
-		
-	/**
-	 * The constructor.
-	 * @param parent the InternalInterface
-	 */
-	public ShowElementLoadsCommand(InternalInterface parent) {
-		this.parent = parent;
-	}
 
-	/**
-	 * Sets the {@link ElementLoadVisualizable} true, and the other ones false.
-	 */
-	public void execute() {
-		if ((((IView) parent.getView()).getViewState()).getElementLoadVisualizable().isOn()) {
-			(((IView) parent.getView()).getViewState()).getElementLoadVisualizable().setIsOn(false);
-		} else {
-			(((IView) parent.getView()).getViewState()).getElementLoadVisualizable().setIsOn(true);
-		}
-		((IView) parent.getView()).getDrawingArea().recompose();	
-	}
+  private InternalInterface parent;
 
-	/** {@inheritDoc} */
-	public void redo() {
-		// TODO Auto-generated method stub
-	}
+  /**
+   * The constructor.
+   * 
+   * @param parent the InternalInterface
+   */
+  public ShowElementLoadsCommand(InternalInterface parent) {
+    this.parent = parent;
+  }
 
-	/** {@inheritDoc} */
-	public void undo() {
-		// TODO Auto-generated method stub
-	}
+  /**
+   * Sets the {@link ElementLoadVisualizable} true, and the other ones false.
+   */
+  public void execute() {
+    if ((((IView) parent.getView()).getViewState()).getElementLoadVisualizable().isOn()) {
+      (((IView) parent.getView()).getViewState()).getElementLoadVisualizable().setIsOn(false);
+    } else {
+      (((IView) parent.getView()).getViewState()).getElementLoadVisualizable().setIsOn(true);
+    }
+    ((IView) parent.getView()).getDrawingArea().recompose();
+  }
+
+  @Override
+  public void redo() {
+    // TODO Auto-generated method stub
+  }
+
+  @Override
+  public void undo() {
+    // TODO Auto-generated method stub
+  }
 
 }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.controller;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
@@ -56,8 +57,7 @@ import java.util.ListIterator;
 /**
  * The class compose the nodal loads.
  * 
- * @author Samuel Silva Penna,Debora Coelho Cordeiro, Fernanda Mello, Tulio
- *         Antunes
+ * @author Samuel Silva Penna,Debora Coelho Cordeiro, Fernanda Mello, Tulio Antunes
  * @since 13 November 2009 Last Update: December 2012.
  */
 public class TemperatureComposer implements Composable {
@@ -98,18 +98,9 @@ public class TemperatureComposer implements Composable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void compose() {
-    // if (this.nodalLoadVisualizable.isOn() &&
-    // !this.viewState.isInAction()) {
-    // if (((MeshJOGLPrepController) ((IViewJOGL)
-    // view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
-    // restraintsCompose();
-    // } else {
-    // restraintsComposeSelection();
-    // }
-    // }
     if (this.temperatureVisualizable.isOn()) {
       temperatureCompose();
     }
@@ -132,18 +123,13 @@ public class TemperatureComposer implements Composable {
           temperatureDraw = new ArrayList<Draw>();
           for (int u = 0; u < loadCombinationUtil.getLoadCasesList().size(); u++) {
             Loading loading;
-            if (((AttributesViewState) view.getViewState()).getVisibleLoads()
-                .get(loadCombinationUtil.getLabel())
+            if (((AttributesViewState) view.getViewState()).getVisibleLoads().get(loadCombinationUtil.getLabel())
                 .contains(loadCombinationUtil.getLoadCasesList().get(u).getLabel())) {
               loading = loadCombinationUtil.getLoadCasesList().get(u).getLoading();
 
               HashMap<String, ArrayList<DomainLoad>> map = loading.getElementLoads();
               ArrayList<String> list = new ArrayList<String>();
               list.addAll(map.keySet());
-
-              // for (int j = 0; j < list.size(); j++) {
-              // edges.add(view.getControllerJOGL().getDataStructure().getEdge(list.get(j)));
-              // }
 
               Edge edge = new Edge();
 
@@ -185,7 +171,7 @@ public class TemperatureComposer implements Composable {
 
                 // TS
                 if (ts != 0.0) {
-                  TemperatureDraw draw = new TemperatureDraw.DXP(vo, view, null, rot);
+                  TemperatureDraw draw = new TemperatureDraw.DxP(vo, view, null, rot);
                   draw.setRepresents(edges);
                   draw.setOrientation(1);
                   draw.setLabelOn(false);
@@ -194,7 +180,7 @@ public class TemperatureComposer implements Composable {
 
                 // TM
                 if (tm != 0.0) {
-                  TemperatureDraw draw = new TemperatureDraw.DXP(vo, view, null, rot);
+                  TemperatureDraw draw = new TemperatureDraw.DxP(vo, view, null, rot);
                   draw.setRepresents(edges);
                   draw.setOrientation(1);
                   draw.setLabelOn(false);
@@ -203,7 +189,7 @@ public class TemperatureComposer implements Composable {
 
                 // TI
                 if (ti != 0.0) {
-                  TemperatureDraw draw = new TemperatureDraw.DXP(vo, view, null, rot);
+                  TemperatureDraw draw = new TemperatureDraw.DxP(vo, view, null, rot);
                   draw.setRepresents(edges);
                   draw.setOrientation(1);
                   draw.setLabelOn(false);
@@ -219,12 +205,12 @@ public class TemperatureComposer implements Composable {
       }
 
     } catch (Exception e) {
-
+      //TODO
     }
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable dr) {
     if (!(this.view.getViewState().isInAction())) {
       GL2 gl = dr.getGL().getGL2();
@@ -239,105 +225,78 @@ public class TemperatureComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point arg0) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
+  public void select(IPoint3d p) {
+    // TODO Auto-generated method stub
+  }
+  
+  @Override
   public void selectAll() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
   public void unSelectAll() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
-  public void select(IPoint3d p) {
-    // TODO Auto-generated method stub
-  }
-
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#getLabel()
-   * @return label
-   */
+  @Override
   public String getLabel() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#isOn()
-   * @return true or false
-   */
+  @Override
   public boolean isOn() {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#setIsOn(boolean)
-   * @param isOn true or false
-   */
+  @Override
   public void setIsOn(boolean isOn) {
     // TODO Auto-generated method stub
 
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#setVisualizable(br.ufmg.dees.insane.commons.visualizable.Visualizable)
-   * @param visualizable visualizable
-   */
+  @Override
   public void setVisualizable(Visualizable visualizable) {
     this.temperatureVisualizable = (TemperatureVisualizable) visualizable;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.controller.Composable#getVisualizable()
-   * @return visualizable
-   */
+  @Override
   public Visualizable getVisualizable() {
-
     return temperatureVisualizable;
   }
 

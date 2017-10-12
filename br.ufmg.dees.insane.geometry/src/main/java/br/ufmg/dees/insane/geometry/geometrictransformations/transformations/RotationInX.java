@@ -32,35 +32,35 @@ import java.io.Serializable;
 
 /**
  * The class represents a rotation in x axis.
+ * 
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1.0
  */
 public class RotationInX extends Transformation implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private double angle;
+  private double angle;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param angle The rotation angle.
-	 */
-	public RotationInX(double angle) {
-		this.angle = angle;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param angle The rotation angle.
+   */
+  public RotationInX(double angle) {
+    this.angle = angle;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getMatrix() {
-		IMatrix t = new IMatrix(4, 4);
-		t.setElement(0, 0, 1.0);
-		t.setElement(1, 1, Math.cos(Math.toRadians(angle)));
-		t.setElement(1, 2, Math.sin(Math.toRadians(angle)));
-		t.setElement(2, 1, -Math.sin(Math.toRadians(angle)));
-		t.setElement(2, 2, Math.cos(Math.toRadians(angle)));
-		t.setElement(3, 3, 1.0);
-		return t;
-	}
-	
+  @Override
+  public IMatrix getMatrix() {
+    IMatrix t = new IMatrix(4, 4);
+    t.setElement(0, 0, 1.0);
+    t.setElement(1, 1, Math.cos(Math.toRadians(angle)));
+    t.setElement(1, 2, Math.sin(Math.toRadians(angle)));
+    t.setElement(2, 1, -Math.sin(Math.toRadians(angle)));
+    t.setElement(2, 2, Math.cos(Math.toRadians(angle)));
+    t.setElement(3, 3, 1.0);
+    return t;
+  }
 
 }

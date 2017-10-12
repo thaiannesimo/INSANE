@@ -36,58 +36,70 @@ package br.ufmg.dees.insane.model.mfreemodel.basis;
 
 public abstract class Polynomial extends BasisFunction {
 
-	/** The number of monomials for this shape. **/
-	private int nm;
-	
-	/** The number of basis functions for this shape. **/
-	private int nbf;
+  /** The number of monomials for this shape. **/
+  private int nm;
 
-	/** The degree of the approximation for this shape. **/
-	private int degree;
+  /** The number of basis functions for this shape. **/
+  private int nbf;
 
-	/** Get the degree of approximation for this shape.
-	 * @return The degree of the approximation.
-	 */
-	public int getDegree() {
-		return degree;
-	}
-	
-	/** Set the degree of the approximation for this shape.
-	 * It also sets internal parameters, such as the number of monomials (nm)
-	 * corresponding to a 1D, and the number of basis functions (nbf) for this shape.
-	 * @param order The order of the approximation (1=linear, 2=quadratic, ...)
-	 */
-	public void setDegree(int order) {
-		degree = order;
-	}
+  /** The degree of the approximation for this shape. **/
+  private int degree;
 
-	/** Get the number of monomials for this shape.
-	 * @return Returns the number of monomials.
-	 */
-	public int getNumberOfMonomials() {
-		return nm;
-	}
-	
-	/** Set the number of monomials for this shape according to the degree of the approximation.
-	 */
-	public void setNumberOfMonomials() {
-		nm = getDegree() + 1;
-	}
+  /**
+   * Get the degree of approximation for this shape.
+   * 
+   * @return The degree of the approximation.
+   */
+  public int getDegree() {
+    return degree;
+  }
 
-	/** Get the number of basis functions for this shape according
-	 * to the degree of approximation.
-	 * @return nbf The number of basis functions for this shape.
-	 */
-	public int getNumberOfBasisFunctions() {
-		return nbf;
-	}
+  /**
+   * Set the degree of the approximation for this shape. It also sets internal
+   * parameters, such as the number of monomials (nm) corresponding to a 1D, and
+   * the number of basis functions (nbf) for this shape.
+   * 
+   * @param order The order of the approximation (1=linear, 2=quadratic, ...)
+   */
+  public void setDegree(int order) {
+    degree = order;
+  }
 
-	/** Set the number of basis functions for this shape according 
-	 *  to the degree of approximation.
-	 *  @param n The number of basis functions to be set.
-	 */
-	public void setNumberOfBasisFunctions(int n) {
-		nbf = n;
-	}
+  /**
+   * Get the number of monomials for this shape.
+   * 
+   * @return Returns the number of monomials.
+   */
+  public int getNumberOfMonomials() {
+    return nm;
+  }
+
+  /**
+   * Set the number of monomials for this shape according to the degree of the
+   * approximation.
+   */
+  public void setNumberOfMonomials() {
+    nm = getDegree() + 1;
+  }
+
+  /**
+   * Get the number of basis functions for this shape according to the degree of
+   * approximation.
+   * 
+   * @return nbf The number of basis functions for this shape.
+   */
+  public int getNumberOfBasisFunctions() {
+    return nbf;
+  }
+
+  /**
+   * Set the number of basis functions for this shape according to the degree of
+   * approximation.
+   * 
+   * @param n The number of basis functions to be set.
+   */
+  public void setNumberOfBasisFunctions(int n) {
+    nbf = n;
+  }
 
 }

@@ -36,7 +36,6 @@ public class ConstantFunction extends ScalarFunction implements java.io.Serializ
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public double getValue(double aux) {
     boolean isInValidInterval = (aux >= this.getStart() && (aux <= this.getEnd() || this.getEnd() == 0));

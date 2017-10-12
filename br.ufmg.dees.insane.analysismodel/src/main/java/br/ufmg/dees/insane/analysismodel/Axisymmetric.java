@@ -39,8 +39,8 @@ import java.util.ArrayList;
 /**
  * A class representing an axisymmetric analysis model.
  * 
- * @author Flavio Fonseca, Marco Brugiolo, Marcelo Lucas, Roque Pitangueira, Ramon Silva, Jamile
- *         Fuina, Tatiana Ribeiro, Samuel Penna
+ * @author Flavio Fonseca, Marco Brugiolo, Marcelo Lucas, Roque Pitangueira,
+ *         Ramon Silva, Jamile Fuina, Tatiana Ribeiro, Samuel Penna
  * @since September 2004, last modified June 2008
  */
 public class Axisymmetric extends Plane implements Serializable {
@@ -55,13 +55,11 @@ public class Axisymmetric extends Plane implements Serializable {
     super();
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "Axisymmetric";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getCompliance(IMatrix e) {
     IMatrix c = new IMatrix(4, 4);
@@ -98,7 +96,6 @@ public class Axisymmetric extends Plane implements Serializable {
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor getComplianceTensor(IMatrix e) {
     Tensor c = new Tensor(4);
@@ -139,7 +136,6 @@ public class Axisymmetric extends Plane implements Serializable {
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     int nNos = n.getSize();
@@ -171,7 +167,48 @@ public class Axisymmetric extends Plane implements Serializable {
     return (b);
   }
 
-  /** {@inheritDoc} */
+
+  @Override
+  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+    int nNos = d.getNumCol();
+    IMatrix dG = new IMatrix(2, d.getNumCol());
+    IMatrix b = new IMatrix(4, (2 * nNos));
+    IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
+    dG.mul(j1, d);
+
+    IMatrix l = new IMatrix(2, 2);
+    l.mul(dG, u);
+    l.transpose();
+
+    IVector x = new IVector(nNos);
+    IVector deltaX = new IVector(nNos);
+    x.zero();
+    deltaX.zero();
+    c.getColumn(0, x); // nodal x-coordinates
+    u.getColumn(0, deltaX); // nodal x-displacements
+    double r = x.dot(n); // radius at the integration point
+    double l33Up = deltaX.dot(n);
+    double l33 = l33Up / r;
+
+    for (int i = 0; i < nNos; i++) {
+      b.setElement(0, 2 * i, dG.getElement(0, i) * l.getElement(0, 0));
+      b.setElement(0, 2 * i + 1, dG.getElement(0, i) * l.getElement(1, 0));
+      b.setElement(1, 2 * i, dG.getElement(1, i) * l.getElement(0, 1));
+      b.setElement(1, 2 * i + 1, dG.getElement(1, i) * l.getElement(1, 1));
+
+      // u/r -> hoop strain
+      if (r < ZERO) {
+        b.setElement(2, 2 * i, l33 * b.getElement(0, (2 * i)));
+      } else {
+        b.setElement(2, 2 * i, l33 * (n.getElement(i)) / r);
+      }
+
+      b.setElement(3, 2 * i, dG.getElement(0, i) * l.getElement(0, 1) + dG.getElement(1, i) * l.getElement(0, 0));
+      b.setElement(3, 2 * i + 1, dG.getElement(0, i) * l.getElement(1, 1) + dG.getElement(1, i) * l.getElement(1, 0));
+    }
+    return b;
+  }
+
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(4, 4);
@@ -226,7 +263,6 @@ public class Axisymmetric extends Plane implements Serializable {
     return (d);
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
     Tensor s = new Tensor(4);
@@ -279,7 +315,6 @@ public class Axisymmetric extends Plane implements Serializable {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reduceToMatrix(Tensor tensor) {
     IMatrix s = new IMatrix(4, 4);
@@ -307,7 +342,6 @@ public class Axisymmetric extends Plane implements Serializable {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor expandToTensor(IMatrix a) {
     Tensor s = new Tensor(4);
@@ -335,7 +369,6 @@ public class Axisymmetric extends Plane implements Serializable {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
 
@@ -374,25 +407,24 @@ public class Axisymmetric extends Plane implements Serializable {
     return te;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     // Sigma_rr, Sigma_yy, Sigma_theta_theta, Sigma_ry
     String[] dLabels = { "Stress_Srr", "Stress_Syy", "Stress_Stt", "Stress_Sry" };
-    // String[] dLabels = { "\u03c3xx", "\u03c3yy", "\u03c3\u03b8\u03b8", "\u03c3xy" };
+    // String[] dLabels = { "\u03c3xx", "\u03c3yy", "\u03c3\u03b8\u03b8",
+    // "\u03c3xy" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     // Epsilon_rr, Epsilon_yy, Epsilon_theta_theta, 2*Epsilon_ry
     String[] dLabels = { "Strain_err", "Strain_eyy", "Strain_ett", "Strain_2ery" };
-    // String[] dLabels = { "\u03b5xx", "\u03b5yy", "\u03b5\u03b8\u03b8", "2\u03b5xy" };
+    // String[] dLabels = { "\u03b5xx", "\u03b5yy", "\u03b5\u03b8\u03b8",
+    // "2\u03b5xy" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
     int nNos = n.getSize();
@@ -404,29 +436,26 @@ public class Axisymmetric extends Plane implements Serializable {
     return (r);
   }
 
-  /** {@inheritDoc} */
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dx")) {
       return 0;
     } else if (s.trim().equals("Dy")) {
@@ -436,9 +465,8 @@ public class Axisymmetric extends Plane implements Serializable {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dx") || s.trim().equals("Dy")) {
       b = true;
@@ -446,19 +474,16 @@ public class Axisymmetric extends Plane implements Serializable {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
     return getActiveInternalVariablesTensor(a);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
     return getActiveDualInternalVariablesTensor(a);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector expandVector(IVector a) {
     IVector vector = new IVector(6);
@@ -471,7 +496,6 @@ public class Axisymmetric extends Plane implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveInternalVariablesTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -483,7 +507,6 @@ public class Axisymmetric extends Plane implements Serializable {
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveInternalVariablesVector(IMatrix a) {
     IVector vec = new IVector(4);
@@ -494,7 +517,6 @@ public class Axisymmetric extends Plane implements Serializable {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -506,7 +528,6 @@ public class Axisymmetric extends Plane implements Serializable {
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveDualInternalVariablesVector(IMatrix a) {
     IVector vec = new IVector(4);
@@ -517,7 +538,6 @@ public class Axisymmetric extends Plane implements Serializable {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector reducedVector(IVector a) {
     IVector vector = new IVector(4);
@@ -528,7 +548,6 @@ public class Axisymmetric extends Plane implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getInternalVariablesVector(IMatrix a, IMatrix b) {
     IVector vector = new IVector(6);
@@ -539,7 +558,6 @@ public class Axisymmetric extends Plane implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getDualInternalVariablesVector(IMatrix a, IMatrix b) {
     IVector vector = new IVector(6);
@@ -550,7 +568,6 @@ public class Axisymmetric extends Plane implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getDeviatoricDualInternalVariable(IVector s) {
     IVector deviatoric = new IVector(4);
@@ -562,7 +579,6 @@ public class Axisymmetric extends Plane implements Serializable {
     return deviatoric;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getDeviatoricInternalVariables(IVector e, IMatrix b) {
     IVector deviatoric = new IVector(4);
@@ -586,7 +602,6 @@ public class Axisymmetric extends Plane implements Serializable {
     return k;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getJ2(IVector s) {
     IVector dev = this.getDeviatoricDualInternalVariable(s);
@@ -597,9 +612,8 @@ public class Axisymmetric extends Plane implements Serializable {
     return (-s0 * s1 - s0 * s2 - s1 * s2 + s3 * s3);
   }
 
-  /** {@inheritDoc} */
   @Override
-  public IVector getdJ2dSIG(IVector s) {
+  public IVector getdJ2dSig(IVector s) {
     IVector derivate = new IVector(4);
     double s0 = s.getElement(0);
     double s1 = s.getElement(1);
@@ -613,7 +627,6 @@ public class Axisymmetric extends Plane implements Serializable {
     return derivate;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getJ3(IVector s) {
     IVector dev = this.getDeviatoricDualInternalVariable(s);
@@ -624,21 +637,17 @@ public class Axisymmetric extends Plane implements Serializable {
     return (s0 * s1 * s2 - s2 * s3 * s3);
   }
 
-  /** {@inheritDoc} */
   @Override
-  public IVector getdJ3dSIG(IVector s) {
+  public IVector getdJ3dSig(IVector s) {
     IVector derivate = new IVector(4);
     double s0 = s.getElement(0);
     double s1 = s.getElement(1);
     double s2 = s.getElement(2);
     double s3 = s.getElement(3);
 
-    double dJ3dsx = (4.0 * s1 * s2 + 2.0 * s0 * (s0 - s1 - s2) - s1 * s1 - s2 * s2 + 3.0 * s3 * s3)
-        / 9.0;
-    double dJ3dsy = (4.0 * s0 * s2 + 2.0 * s1 * (s1 - s0 - s2) - s0 * s0 - s2 * s2 + 3.0 * s3 * s3)
-        / 9.0;
-    double dJ3dsz = (4.0 * s0 * s1 + 2.0 * s2 * (s2 - s0 - s1) - s0 * s0 - s1 * s1 - 6.0 * s3 * s3)
-        / 9.0;
+    double dJ3dsx = (4.0 * s1 * s2 + 2.0 * s0 * (s0 - s1 - s2) - s1 * s1 - s2 * s2 + 3.0 * s3 * s3) / 9.0;
+    double dJ3dsy = (4.0 * s0 * s2 + 2.0 * s1 * (s1 - s0 - s2) - s0 * s0 - s2 * s2 + 3.0 * s3 * s3) / 9.0;
+    double dJ3dsz = (4.0 * s0 * s1 + 2.0 * s2 * (s2 - s0 - s1) - s0 * s0 - s1 * s1 - 6.0 * s3 * s3) / 9.0;
     double dJ3dsxy = (s3 * (s0 + s1 - 2.0 * s2)) * 2.0 / 3.0;
 
     derivate.setElement(0, dJ3dsx);
@@ -648,15 +657,13 @@ public class Axisymmetric extends Plane implements Serializable {
     return derivate;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getI1(IVector s) {
     return (s.getElement(0) + s.getElement(1) + s.getElement(2));
   }
 
-  /** {@inheritDoc} */
   @Override
-  public IVector getdI1dSIG(IVector s) {
+  public IVector getdI1dSig(IVector s) {
     IVector derivate = new IVector(3);
     derivate.setElement(0, 1.0);
     derivate.setElement(1, 1.0);
@@ -664,7 +671,6 @@ public class Axisymmetric extends Plane implements Serializable {
     return derivate;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getI2(IVector s) {
     double s0 = s.getElement(0);
@@ -674,9 +680,8 @@ public class Axisymmetric extends Plane implements Serializable {
     return (-s0 * s1 - s0 * s2 - s1 * s2 + s3 * s3);
   }
 
-  /** {@inheritDoc} */
   @Override
-  public IVector getdI2dSIG(IVector s) {
+  public IVector getdI2dSig(IVector s) {
     IVector derivate = new IVector(4);
     double s0 = s.getElement(0);
     double s1 = s.getElement(1);
@@ -690,7 +695,6 @@ public class Axisymmetric extends Plane implements Serializable {
     return derivate;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getI3(IVector s) {
     double s0 = s.getElement(0);
@@ -700,9 +704,8 @@ public class Axisymmetric extends Plane implements Serializable {
     return (s0 * s1 * s2 - s2 * s3 * s3);
   }
 
-  /** {@inheritDoc} */
   @Override
-  public IVector getdI3dSIG(IVector s) {
+  public IVector getdI3dSig(IVector s) {
     IVector derivate = new IVector(4);
     double s0 = s.getElement(0);
     double s1 = s.getElement(1);
@@ -716,22 +719,18 @@ public class Axisymmetric extends Plane implements Serializable {
     return derivate;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 4;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 4;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n,
-      IMatrix c) {
+  public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     int nNos = n.getSize();
     IMatrix invertJacobian;
     IMatrix dG = new IMatrix(2, nNos);
@@ -762,52 +761,6 @@ public class Axisymmetric extends Plane implements Serializable {
     return (b);
   }
 
-  /** {@inheritDoc} */
-  @Override
-  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c,
-      IMatrix u) {
-    int nNos = d.getNumCol();
-    IMatrix dG = new IMatrix(2, d.getNumCol());
-    IMatrix b = new IMatrix(4, (2 * nNos));
-    IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
-    dG.mul(j1, d);
-
-    IMatrix l = new IMatrix(2, 2);
-    l.mul(dG, u);
-    l.transpose();
-
-    IVector x = new IVector(nNos);
-    IVector deltaX = new IVector(nNos);
-    x.zero();
-    deltaX.zero();
-    c.getColumn(0, x); // nodal x-coordinates
-    u.getColumn(0, deltaX); // nodal x-displacements
-    double r = x.dot(n); // radius at the integration point
-    double l33Up = deltaX.dot(n);
-    double l33 = l33Up / r;
-
-    for (int i = 0; i < nNos; i++) {
-      b.setElement(0, 2 * i, dG.getElement(0, i) * l.getElement(0, 0));
-      b.setElement(0, 2 * i + 1, dG.getElement(0, i) * l.getElement(1, 0));
-      b.setElement(1, 2 * i, dG.getElement(1, i) * l.getElement(0, 1));
-      b.setElement(1, 2 * i + 1, dG.getElement(1, i) * l.getElement(1, 1));
-
-      // u/r -> hoop strain
-      if (r < ZERO) {
-        b.setElement(2, 2 * i, l33 * b.getElement(0, (2 * i)));
-      } else {
-        b.setElement(2, 2 * i, l33 * (n.getElement(i)) / r);
-      }
-
-      b.setElement(3, 2 * i,
-          dG.getElement(0, i) * l.getElement(0, 1) + dG.getElement(1, i) * l.getElement(0, 0));
-      b.setElement(3, 2 * i + 1,
-          dG.getElement(0, i) * l.getElement(1, 1) + dG.getElement(1, i) * l.getElement(1, 0));
-    }
-    return b;
-  }
-
-  /** {@inheritDoc} */
   @Override
   public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
     IMatrix mat = new IMatrix(5, 5);
@@ -823,7 +776,7 @@ public class Axisymmetric extends Plane implements Serializable {
     return mat;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public BooleanPointValues getTemperatureAffectedInternalVariables() {
     BooleanPointValues temperatureAffectedInternalVariables = new BooleanPointValues();
     temperatureAffectedInternalVariables.addPointValue(true);

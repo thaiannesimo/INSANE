@@ -34,7 +34,6 @@ import java.util.HashMap;
 
 /**
  * A class representing an BemPlaneStress analysis model.
- * 
  * @author Filipe Emanuel, Rodrigo Peixoto.
  * @since August 2011.
  */
@@ -68,8 +67,6 @@ public class BemPlaneStress extends BemPlaneElasticity {
     String[] dLabels = { "Stress_Sxx", "Stress_Syy", "Stress_Sxy" };
     return dLabels;
   }
-
-  // ----
 
   @Override
   public IMatrix getDisplacementGradientTStressMatrix(HashMap<String, Double> matValues) {
@@ -144,7 +141,6 @@ public class BemPlaneStress extends BemPlaneElasticity {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor getComplianceTensor(IMatrix e) {
     Tensor c = new Tensor(4);
@@ -198,7 +194,6 @@ public class BemPlaneStress extends BemPlaneElasticity {
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveInternalVariablesTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -219,7 +214,6 @@ public class BemPlaneStress extends BemPlaneElasticity {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -230,7 +224,6 @@ public class BemPlaneStress extends BemPlaneElasticity {
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveDualInternalVariablesVector(IMatrix a) {
     IVector vec = new IVector(3);
@@ -240,7 +233,6 @@ public class BemPlaneStress extends BemPlaneElasticity {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector reduceToVector(Tensor tensor) {
     IVector vector = new IVector(3);
@@ -276,8 +268,6 @@ public class BemPlaneStress extends BemPlaneElasticity {
     coefficients.setElement(2, 1, n0 * n1 * (1 - dc1 * n1 * n1));
     coefficients.setElement(2, 2, 2.0 * n0 * n1 * (-dc1 * n0 * n1));
 
-    // ----------------------------
-
     return coefficients;
 
   }
@@ -290,8 +280,8 @@ public class BemPlaneStress extends BemPlaneElasticity {
     IMatrix coefficients = new IMatrix(3, 3);
 
     IMatrix miE = getDualInternalVariablesOperator(matValues).inverse();
-    IMatrix cSS = getStressRecoveryInitialStressTerms(vNormal, matValues);
-    coefficients.add((miE.mul2(cSS)).add2(miE));
+    IMatrix cSs = getStressRecoveryInitialStressTerms(vNormal, matValues);
+    coefficients.add((miE.mul2(cSs)).add2(miE));
 
     return coefficients;
 
@@ -305,8 +295,8 @@ public class BemPlaneStress extends BemPlaneElasticity {
     IMatrix coefficients = new IMatrix(3, 3);
 
     IMatrix mE = getDualInternalVariablesOperator(matValues);
-    IMatrix cSS = getStressRecoveryInitialStressTerms(vNormal, matValues);
-    coefficients.add((cSS.mul2(mE)));
+    IMatrix cSs = getStressRecoveryInitialStressTerms(vNormal, matValues);
+    coefficients.add((cSs.mul2(mE)));
 
     return coefficients;
 
@@ -320,14 +310,12 @@ public class BemPlaneStress extends BemPlaneElasticity {
     IMatrix coefficients = new IMatrix(3, 3);
 
     IMatrix mE = getDualInternalVariablesOperator(matValues);
-    IMatrix cES = getStrainRecoveryInitialStressTerms(vNormal, matValues);
-    coefficients.add((cES.mul2(mE)));
+    IMatrix cEs = getStrainRecoveryInitialStressTerms(vNormal, matValues);
+    coefficients.add((cEs.mul2(mE)));
 
     return coefficients;
 
   }
-
-  // ----
 
   @Override
   public double getPoissonCoefficient(double dNu) {
@@ -404,8 +392,7 @@ public class BemPlaneStress extends BemPlaneElasticity {
     tensor.setElement(0, 1, a.getElement(2));
     tensor.setElement(1, 1, a.getElement(1));
     tensor.setElement(1, 0, a.getElement(2));
-    tensor.setElement(2, 2,
-        (-b.getElement(2, 0) / (1.0 - b.getElement(2, 0))) * (a.getElement(0) + a.getElement(1)));
+    tensor.setElement(2, 2, (-b.getElement(2, 0) / (1.0 - b.getElement(2, 0))) * (a.getElement(0) + a.getElement(1)));
     return tensor;
   }
 
@@ -434,8 +421,7 @@ public class BemPlaneStress extends BemPlaneElasticity {
 
     te.setElement(2, 0, 2.0 * eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
     te.setElement(2, 1, 2.0 * eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
-    te.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1)
-        + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
+    te.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1) + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
 
     return te;
   }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -49,143 +50,146 @@ import java.util.ResourceBundle;
  */
 public class SetSelectWindowCommand implements Command {
 
-	private InternalInterface parent;
-	private int click = 0;
-	private IPoint3d po;
+  private InternalInterface parent;
+  private int click = 0;
+  private IPoint3d po;
 
-	/**
-	 * The constructor.
-	 * 
-	 * @param parent the InternalInterfaceCrossSection
-	 */
-	public SetSelectWindowCommand(InternalInterface parent) {
-		this.parent = parent;
-	}
+  /**
+   * The constructor.
+   * 
+   * @param parent the InternalInterfaceCrossSection
+   */
+  public SetSelectWindowCommand(InternalInterface parent) {
+    this.parent = parent;
+  }
 
-	/**
-	 * 
-	 */
-	public void execute() {
-		click++;
+  @Override
+  public void execute() {
+    click++;
 
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.Commons", parent.getOwner().getLocale());
-		IPoint3d point = ((IView) parent.getView()).getDrawingArea().getWorldPoint();
-		IPoint3d[] shp = new IPoint3d[4];
-		if (click % 2 != 0) {
-			po = point;
-			PreviewSelectionBoxCommand pz = new PreviewSelectionBoxCommand(parent);
-			pz.setInitialPoint(po);
-			((IView) parent.getView()).getDrawingArea().setMovedCommand(pz);
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons",
+        parent.getOwner().getLocale());
+    IPoint3d point = ((IView) parent.getView()).getDrawingArea().getWorldPoint();
+    IPoint3d[] shp = new IPoint3d[4];
+    if (click % 2 != 0) {
+      po = point;
+      PreviewSelectionBoxCommand pz = new PreviewSelectionBoxCommand(parent);
+      pz.setInitialPoint(po);
+      ((IView) parent.getView()).getDrawingArea().setMovedCommand(pz);
 
-			((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg2"));
-		}
+      ((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg2"));
+    }
 
-		if (click % 2 == 0) {
+    if (click % 2 == 0) {
 
-			IPoint3d fin = ((IView) parent.getView()).getDrawingArea().getWorldPoint();
-			IPoint3d p1 = po;
-			IPoint3d p2 = new IPoint3d(fin.getX(), po.getY(), 0.0);
-			IPoint3d p3 = new IPoint3d(fin);
-			IPoint3d p4 = new IPoint3d(po.getX(), fin.getY(), 0.0);
+      IPoint3d fin = ((IView) parent.getView()).getDrawingArea().getWorldPoint();
+      IPoint3d p1 = po;
+      shp[0] = p1;
+      IPoint3d p2 = new IPoint3d(fin.getX(), po.getY(), 0.0);
+      shp[1] = p2;
+      IPoint3d p3 = new IPoint3d(fin);
+      shp[2] = p3;
+      IPoint3d p4 = new IPoint3d(po.getX(), fin.getY(), 0.0);
+      shp[3] = p4;
 
-			shp[0] = p1;
-			shp[1] = p2;
-			shp[2] = p3;
-			shp[3] = p4;
+      GeneralPath poly = new GeneralPath();
+      poly.moveTo(shp[0].getX(), shp[0].getY());
+      poly.lineTo(shp[1].getX(), shp[1].getY());
+      poly.lineTo(shp[2].getX(), shp[2].getY());
+      poly.lineTo(shp[3].getX(), shp[3].getY());
+      poly.closePath();
 
-			GeneralPath poly = new GeneralPath();
-			poly.moveTo(shp[0].getX(), shp[0].getY());
-			poly.lineTo(shp[1].getX(), shp[1].getY());
-			poly.lineTo(shp[2].getX(), shp[2].getY());
-			poly.lineTo(shp[3].getX(), shp[3].getY());
-			poly.closePath();
+      HalfEdgeDataStructure ds = ((IView) parent.getView()).getController().getModel();
+      System.out.println("SetSelectWindow  VerticesList.size(): " + ds.getVerticesList().size());
+      for (int k = 0; k < ds.getVerticesList().size(); k++) {
+        IPoint3d p = ds.getVerticesList().get(k).getCoords();
+        if (poly.contains(p.getX(), p.getY())) {
+          if (!((IView) parent.getView()).getController().getSelectedVerticesList()
+              .contains(ds.getVerticesList().get(k))) {
+            if (((IView) parent.getView()).getViewState().getVertexVisualizable().isSelectable()) {
+              ((IView) parent.getView()).getController().getSelectedVerticesList().add(ds.getVerticesList().get(k));
+            }
+          }
 
-			HalfEdgeDataStructure ds = ((IView) parent.getView()).getController().getModel();
-			System.out.println("SetSelectWindow  VerticesList.size(): " + ds.getVerticesList().size());
-			for (int k = 0; k < ds.getVerticesList().size(); k++) {
-				IPoint3d p = ds.getVerticesList().get(k).getCoords();
-				if (poly.contains(p.getX(), p.getY())) {
-					if (!((IView) parent.getView()).getController().getSelectedVerticesList().contains(ds.getVerticesList().get(k))) {
-						if (((IView) parent.getView()).getViewState().getVertexVisualizable().isSelectable()) {
-							((IView) parent.getView()).getController().getSelectedVerticesList().add(ds.getVerticesList().get(k));
-						}
-					}
+          LinkedList<Edge> eList = ds.getEdges(ds.getVerticesList().get(k));
+          for (int j = 0; j < eList.size(); j++) {
+            if ((poly.contains(eList.get(j).getVStart().getCoords().getX(),
+                eList.get(j).getVStart().getCoords().getY()))
+                && (poly.contains(eList.get(j).getVEnd().getCoords().getX(),
+                    eList.get(j).getVEnd().getCoords().getY()))) {
+              if (!((IView) parent.getView()).getController().getSelectedEdgesList().contains(eList.get(j))) {
+                if (((IView) parent.getView()).getViewState().getEdgeVisualizable().isSelectable()) {
+                  ((IView) parent.getView()).getController().getSelectedEdgesList().add(eList.get(j));
+                }
+              }
 
-					LinkedList<Edge> eList = ds.getEdges(ds.getVerticesList().get(k));
-					for (int j = 0; j < eList.size(); j++) {
-						if ((poly.contains(eList.get(j).getVStart().getCoords().getX(), eList.get(j).getVStart().getCoords().getY())) && (poly.contains(eList.get(j).getVEnd().getCoords().getX(), eList.get(j).getVEnd().getCoords().getY()))) {
-							if (!((IView) parent.getView()).getController().getSelectedEdgesList().contains(eList.get(j))) {
-								if (((IView) parent.getView()).getViewState().getEdgeVisualizable().isSelectable()) {
-									((IView) parent.getView()).getController().getSelectedEdgesList().add(eList.get(j));
-								}
-							}
+              ArrayList<Face> fList = ds.getFacesWithTheEdge(eList.get(j));
+              for (int i = 0; i < fList.size(); i++) {
+                if (verifyIfInside(poly, fList.get(i))) {
+                  if (!((IView) parent.getView()).getController().getSelectedFacesList().contains(fList.get(i))) {
+                    if (((IView) parent.getView()).getViewState().getFaceVisualizable().isSelectable()) {
+                      ((IView) parent.getView()).getController().getSelectedFacesList().add(fList.get(i));
+                    }
+                  }
 
-							ArrayList<Face> fList = ds.getFacesWithTheEdge(eList.get(j));
-							for (int i = 0; i < fList.size(); i++) {
-								if (verifyIfInside(poly, fList.get(i))) {
-									if (!((IView) parent.getView()).getController().getSelectedFacesList().contains(fList.get(i))) {
-										if (((IView) parent.getView()).getViewState().getFaceVisualizable().isSelectable()) {
-											((IView) parent.getView()).getController().getSelectedFacesList().add(fList.get(i));
-										}
-									}
+                }
+              }
 
-								}
-							}
+            }
+          }
+        }
+      }
 
-						}
-					}
-				}
-			}
+      ((IView) parent.getView()).getDrawingArea().recompose();
 
-			((IView) parent.getView()).getDrawingArea().recompose();
+      ((IView) parent.getView()).getDrawingArea().removeAllCommands();
+      Image img = Toolkit.getDefaultToolkit()
+          .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom24.gif"));
 
-			((IView) parent.getView()).getDrawingArea().removeAllCommands();
-			Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom24.gif"));
+      ((IView) parent.getView()).getDrawingArea().setClickedCommand(new SetSelectWindowCommand(parent));
+      ((IView) parent.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(parent));
+      ((IView) parent.getView()).getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
 
-			((IView) parent.getView()).getDrawingArea().setClickedCommand(new SetSelectWindowCommand(parent));
-			((IView) parent.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(parent));
-			// ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setCursor();
-			((IView) parent.getView()).getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
+      ((IView) parent.getView()).getDrawingArea().setMovedCommand(null);
 
-			((IView) parent.getView()).getDrawingArea().setMovedCommand(null);
-			//((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setBox(shp);
+    }
 
-		}
+  }
 
-	}
+  /**
+   * Verify if the selection contains the elements.
+   * 
+   * @param poly poly
+   * @param f face
+   * @return true or false
+   */
+  public boolean verifyIfInside(GeneralPath poly, Face f) {
+    boolean control = false;
 
-	/**
-	 * Verify if the selection contains the elements.
-	 * @param poly poly
-	 * @param f face
-	 * @return true or false
-	 */
-	public boolean verifyIfInside(GeneralPath poly, Face f) {
-		boolean control = false;
+    int modCount = 0;
+    for (int i = 0; i < f.getLoopList().get(0).getHalfEdgeList().size(); i++) {
+      if (poly.contains(f.getLoopList().get(0).getHalfEdgeList().get(i).getVertex().getCoords().getX(),
+          f.getLoopList().get(0).getHalfEdgeList().get(i).getVertex().getCoords().getY())) {
+        modCount++;
+      }
+    }
+    if (modCount == f.getLoopList().get(0).getHalfEdgeList().size()) {
+      control = true;
+    }
 
-		int modCount = 0;
-		for (int i = 0; i < f.getLoopList().get(0).getHalfEdgeList().size(); i++) {
-			if (poly.contains(f.getLoopList().get(0).getHalfEdgeList().get(i).getVertex().getCoords().getX(), f.getLoopList().get(0).getHalfEdgeList().get(i).getVertex().getCoords().getY())) {
-				modCount++;
-			}
-		}
-		if (modCount == f.getLoopList().get(0).getHalfEdgeList().size()) {
-			control = true;
-		}
+    return control;
+  }
 
-		return control;
-	}
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-	}
-
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

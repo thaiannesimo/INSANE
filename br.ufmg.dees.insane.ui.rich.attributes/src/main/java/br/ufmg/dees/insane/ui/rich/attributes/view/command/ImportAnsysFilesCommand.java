@@ -32,9 +32,9 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
 import br.ufmg.dees.insane.parser.transcriptor.TranscriptionAnsysToModelData;
-import br.ufmg.dees.insane.parser.transcriptor.XMLWritterAnsysToFemModel;
-import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXML;
-import br.ufmg.dees.insane.ui.rich.attributes.GFEMInternalInterfaceAttributes;
+import br.ufmg.dees.insane.parser.transcriptor.XmlWritterAnsysToFemModel;
+import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXml;
+import br.ufmg.dees.insane.ui.rich.attributes.GfemInternalInterfaceAttributes;
 
 import java.io.File;
 import java.io.IOException;
@@ -43,8 +43,9 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. Its
- * "execute" method fills the current fem model with the data from a XML file in a given file.
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo. Its "execute" method fills the current fem model with the data
+ * from a XML file in a given file.
  * 
  * @author Samuel Penna, Roque Pitangueira
  * @since 19/10/2008
@@ -52,139 +53,137 @@ import javax.swing.JOptionPane;
 
 public class ImportAnsysFilesCommand implements Command {
 
-	private InsaneInterface owner;
-	private JFileChooser fileChooser = new JFileChooser();
-	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "INSANE Files");
-	// private PostpModel postpModelMesh;
-	private boolean validFile;
+  private InsaneInterface owner;
+  private JFileChooser fileChooser = new JFileChooser();
+  private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "INSANE Files");
+  private boolean validFile;
 
-	/**
-	 * Creates new ImportXMLCommand and sets the FileFilter of FileChooser.
-	 * 
-	 * @param parent The JFrame parent.
-	 */
-	public ImportAnsysFilesCommand(InsaneInterface parent) {
-		this.owner = parent;
-		fileChooser.setFileFilter(filter);
-	}
+  /**
+   * Creates new ImportXMLCommand and sets the FileFilter of FileChooser.
+   * 
+   * @param parent The JFrame parent.
+   */
+  public ImportAnsysFilesCommand(InsaneInterface parent) {
+    this.owner = parent;
+    fileChooser.setFileFilter(filter);
+  }
 
-	/**
-	 * The constructor of this class.
-	 * @param parent prent
-	 * @param path path
-	 * @param modelName model label.
-	 */
-	public ImportAnsysFilesCommand(InsaneInterface parent, String path, String modelName) {
-		this.owner = parent;
-		this.fileChooser.setFileFilter(filter);
-	}
+  /**
+   * The constructor of this class.
+   * 
+   * @param parent prent
+   * @param path path
+   * @param modelName model label.
+   */
+  public ImportAnsysFilesCommand(InsaneInterface parent, String path, String modelName) {
+    this.owner = parent;
+    this.fileChooser.setFileFilter(filter);
+  }
 
-	/**
-	 * Calls the file chooser an encode the fem model as a XML file.
-	 * 
-	 * @throws Exception
-	 */
+  /**
+   * Calls the file chooser an encode the fem model as a XML file.
+   * 
+   * @throws Exception exception
+   */
 
-	public void execute() {
-		File[] files = new File[5];
-		String path = "";
-		validFile = false;
-		while (!validFile) {
-			fileChooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
-			int retVal = fileChooser.showOpenDialog(owner);
-			if (retVal == JFileChooser.APPROVE_OPTION) {
-				// Checks if the file exists and is readable
-				path = fileChooser.getSelectedFile().getPath();
+  public void execute() {
+    File[] files = new File[5];
+    String path = "";
+    validFile = false;
+    while (!validFile) {
+      fileChooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
+      int retVal = fileChooser.showOpenDialog(owner);
+      if (retVal == JFileChooser.APPROVE_OPTION) {
+        // Checks if the file exists and is readable
+        path = fileChooser.getSelectedFile().getPath();
 
-				files[0] = new File(path + File.separator + "ETLIST.lis");
-				files[1] = new File(path + File.separator + "MPLIST.lis");
-				files[2] = new File(path + File.separator + "NLIST.lis");
-				files[3] = new File(path + File.separator + "DLIST.lis");
-				files[4] = new File(path + File.separator + "ELIST.lis");
-				// files[5] = new File(path + File.separator + "FLIST.lis");
+        files[0] = new File(path + File.separator + "ETLIST.lis");
+        files[1] = new File(path + File.separator + "MPLIST.lis");
+        files[2] = new File(path + File.separator + "NLIST.lis");
+        files[3] = new File(path + File.separator + "DLIST.lis");
+        files[4] = new File(path + File.separator + "ELIST.lis");
 
-				for (int i = 0; i < files.length; i++) {
-					File file = files[i];
-					if (file.exists() && file.isFile() && file.canRead()) {
-						validFile = true;
-					} else {
-						JOptionPane.showMessageDialog(owner, "File \"" + file.getPath() + "\" doesn't exist.", "Error Message", JOptionPane.ERROR_MESSAGE);
-					}
-				}
-			} else {
-				return;
-			}
-		}
+        for (int i = 0; i < files.length; i++) {
+          File file = files[i];
+          if (file.exists() && file.isFile() && file.canRead()) {
+            validFile = true;
+          } else {
+            JOptionPane.showMessageDialog(owner, "File \"" + file.getPath() + "\" doesn't exist.", "Error Message",
+                JOptionPane.ERROR_MESSAGE);
+          }
+        }
+      } else {
+        return;
+      }
+    }
 
-		String name = "Ansys-Insane";
-		String fileName = path + File.separator + name + ".xml";
-		String elementTypeFile = files[0].getPath();
-		String materialListFile = files[1].getPath();
-		String nodeListFile = files[2].getPath();
-		String restraintsListFile = files[3].getPath();
-		String elementListFile = files[4].getPath();
-		// String loadingListFile = files[5].getPath();
+    String elementTypeFile = files[0].getPath();
+    String materialListFile = files[1].getPath();
+    String nodeListFile = files[2].getPath();
+    String restraintsListFile = files[3].getPath();
+    String elementListFile = files[4].getPath();
 
-		TranscriptionAnsysToModelData transcriptor = new TranscriptionAnsysToModelData();
-		transcriptor.setElementTypeFile(elementTypeFile);
-		transcriptor.setElementListFile(elementListFile);
-		transcriptor.setMaterialListFile(materialListFile);
-		transcriptor.setNodeListFile(nodeListFile);
-		transcriptor.setRestraintsListFile(restraintsListFile);
-		// transcriptor.setLoadingListFile(loadingListFile);
+    TranscriptionAnsysToModelData transcriptor = new TranscriptionAnsysToModelData();
+    transcriptor.setElementTypeFile(elementTypeFile);
+    transcriptor.setElementListFile(elementListFile);
+    transcriptor.setMaterialListFile(materialListFile);
+    transcriptor.setNodeListFile(nodeListFile);
+    transcriptor.setRestraintsListFile(restraintsListFile);
 
-		try {
-			transcriptor.fillModelFromAnsys();
-		} catch (IOException e1) {
-			e1.printStackTrace();
-		}
+    try {
+      transcriptor.fillModelFromAnsys();
+    } catch (IOException e1) {
+      e1.printStackTrace();
+    }
 
-		XMLWritterAnsysToFemModel writter = new XMLWritterAnsysToFemModel(fileName);
-		writter.setModel(transcriptor.getModel());
-		try {
-			writter.fillXMLFromModelData();
-		} catch (IOException e1) {
-			e1.printStackTrace();
-		}
+    String name = "Ansys-Insane";
+    String fileName = path + File.separator + name + ".xml";
+    XmlWritterAnsysToFemModel writter = new XmlWritterAnsysToFemModel(fileName);
+    writter.setModel(transcriptor.getModel());
+    try {
+      writter.fillXmlFromModelData();
+    } catch (IOException e1) {
+      e1.printStackTrace();
+    }
 
-		PersistenceHalfEdgeAsXML p = new PersistenceHalfEdgeAsXML();
-		HalfEdgeDataStructure hemodel = new HalfEdgeDataStructure();
-		try {
-			p.fillInsaneFromFile(fileName);
-			hemodel = p.getHeModel();
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
+    PersistenceHalfEdgeAsXml p = new PersistenceHalfEdgeAsXml();
+    HalfEdgeDataStructure hemodel = new HalfEdgeDataStructure();
+    try {
+      p.fillInsaneFromFile(fileName);
+      hemodel = p.getHeModel();
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
 
-		GFEMInternalInterfaceAttributes intFrame = new GFEMInternalInterfaceAttributes();
-		intFrame.setPath(path);
-		intFrame.setModelName(name);
-		intFrame.validate();
+    GfemInternalInterfaceAttributes intFrame = new GfemInternalInterfaceAttributes();
+    intFrame.setPath(path);
+    intFrame.setModelName(name);
+    intFrame.validate();
 
-		PlaneStaticAnalysis combinable = new PlaneStaticAnalysis();
-		combinable.setAnalysisModel("PlaneStress");
-		intFrame.setCombinable(combinable);
+    PlaneStaticAnalysis combinable = new PlaneStaticAnalysis();
+    combinable.setAnalysisModel("PlaneStress");
+    intFrame.setCombinable(combinable);
 
-		intFrame.setModel(hemodel);
-		intFrame.setInitialInterface();
-		intFrame.setTitle(intFrame.getLabel() + "-" + hemodel.getId());
-		this.owner.addInternalFrame(intFrame);
-		this.owner.getItemSave().setVisible(true);
-		this.owner.getItemSaveAs().setVisible(true);
-		intFrame.toFront();
+    intFrame.setModel(hemodel);
+    intFrame.setInitialInterface();
+    intFrame.setTitle(intFrame.getLabel() + "-" + hemodel.getId());
+    this.owner.addInternalFrame(intFrame);
+    this.owner.getItemSave().setVisible(true);
+    this.owner.getItemSaveAs().setVisible(true);
+    intFrame.toFront();
 
-	}
+  }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-	}
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

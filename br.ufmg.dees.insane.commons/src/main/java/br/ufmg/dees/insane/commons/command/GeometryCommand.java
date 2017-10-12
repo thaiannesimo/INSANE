@@ -23,39 +23,41 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
-*
-* @author Fonseca, Flavio & Pitangueira, Roque
-* @since  April 2007
-*/
+ * Geometry command.
+ * @author Fonseca, Flavio & Pitangueira, Roque
+ * @since April 2007
+ */
 public class GeometryCommand implements Command {
-	
-	private InsaneInterface parent;
 
-	/** 
-	 * Creates new GeometryCommand.
-	 * @param parent The parent InsaneInterface
-	 */
-	public GeometryCommand(InsaneInterface parent) {
-		this.parent = parent;
-	}  
+  private InsaneInterface parent;
 
-	/** {@inheritDoc} */
-	public void execute() {
-		parent.getStatusBar().setModuleButtons(InsaneConstants.MODULE_GEOMETRY);
-	}
+  /**
+   * Creates new GeometryCommand.
+   * 
+   * @param parent The parent InsaneInterface
+   */
+  public GeometryCommand(InsaneInterface parent) {
+    this.parent = parent;
+  }
 
-	/** {@inheritDoc} */
-	public void undo() {
-	}
+  @Override
+  public void execute() {
+    parent.getStatusBar().setModuleButtons(InsaneConstants.MODULE_GEOMETRY);
+  }
 
-	/** {@inheritDoc} */
-	public void redo() {
-	}
+  @Override
+  public void undo() {
+  }
+
+  @Override
+  public void redo() {
+  }
 
 }

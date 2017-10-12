@@ -30,7 +30,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
  * A class representing GfemPlaneStress.
- * 
  * @author Felicio Bruzzi, Phillipe Alves, Roque Pitangueira
  * @since 3/2012
  */
@@ -45,27 +44,25 @@ public class GFemPlaneStrain extends PlaneStrain implements GFemAnalysisModel {
     super();
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "GFemPlaneStrain";
   }
 
-  /** MODIFICADO PARA GL */
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
-    int nGL = dG.getNumCol();
-    IMatrix b = new IMatrix(3, nGL * 2);
+    int nGl = dG.getNumCol();
+    IMatrix b = new IMatrix(3, nGl * 2);
     int problemDimension = c.getNumCol();
     if (problemDimension == 2) {
-      for (int i = 0; i < nGL; i++) {
+      for (int i = 0; i < nGl; i++) {
         b.setElement(0, (2 * i), dG.getElement(0, i)); // du/dx
         b.setElement(1, ((2 * i) + 1), dG.getElement(3, i)); // dv/dy
         b.setElement(2, (2 * i), dG.getElement(2, i)); // du/dy
         b.setElement(2, ((2 * i) + 1), dG.getElement(1, i)); // dv/dx
       }
     } else {
-      for (int i = 0; i < nGL; i++) {
+      for (int i = 0; i < nGl; i++) {
         b.setElement(0, 2 * i, dG.getElement(0, i));
         b.setElement(1, 2 * i + 1, dG.getElement(1, i));
         b.setElement(2, 2 * i, dG.getElement(1, i));
@@ -75,9 +72,9 @@ public class GFemPlaneStrain extends PlaneStrain implements GFemAnalysisModel {
     return b;
   }
 
-  // /** {@inheritDoc} */
   // @Override
-  // public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector n, IMatrix c) {
+  // public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector
+  // n, IMatrix c) {
   // int nNos = d.getNumCol();
   // //IMatrix dG = new IMatrix(2, d.getNumCol());
   // IMatrix b = new IMatrix(4, 2 * nNos);
@@ -94,9 +91,9 @@ public class GFemPlaneStrain extends PlaneStrain implements GFemAnalysisModel {
   // return b;
   // }
 
-  // /** {@inheritDoc} */
   // @Override
-  // public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector n, IMatrix c) {
+  // public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector
+  // n, IMatrix c) {
   // int nGL = dG.getNumCol();
   // IMatrix b = new IMatrix(3, (2 * nGL));
   // b.setZero();
@@ -109,7 +106,6 @@ public class GFemPlaneStrain extends PlaneStrain implements GFemAnalysisModel {
   // return b;
   // }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
     IMatrix matrixN = new IMatrix(2, 2 * (n.getNumCol()));
@@ -120,17 +116,19 @@ public class GFemPlaneStrain extends PlaneStrain implements GFemAnalysisModel {
     return matrixN;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix matrixT = new IMatrix(dl.getNumCol() * 2, dl.getNumCol() * 2);
     matrixT.setIdentity();
     return matrixT;
   }
 
-@Override
-public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n) {
-	// TODO Auto-generated method stub
-	return null;
-}
+
+  @Override
+  public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
 }
+

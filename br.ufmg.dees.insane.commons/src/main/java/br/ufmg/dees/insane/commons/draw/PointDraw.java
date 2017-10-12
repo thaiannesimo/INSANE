@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.draw;
 
 import br.ufmg.dees.insane.commons.view.jogl.IView;
@@ -38,171 +39,173 @@ import java.awt.Shape;
 import java.awt.geom.GeneralPath;
 
 /**
+ * PointDraw class.
  * @author Samuel Penna, Carlos Belem
  * @since September 2008
  * @version 11/02/2009
  */
 public class PointDraw extends Draw {
 
-	private Polygon shape;
-	private IPoint3d point;
-	private int size;
-	private int tol = 20;
-	private String label;
-	private boolean isSelected = false;
+  private Polygon shape;
+  private IPoint3d point;
+  private int size;
+  private int tol = 20;
+  private String label;
+  private boolean isSelected = false;
 
-	/**
-	 * The constructor of this class.
-	 * @param point the point.
-	 */
-	public PointDraw(IPoint3d point) {
-		this.point = point;
-	}
+  /**
+   * The constructor of this class.
+   * @param point the point.
+   */
+  public PointDraw(IPoint3d point) {
+    this.point = point;
+  }
 
-	/**
-	 * The constructor of this class.
-	 * @param point the point.
-	 * @param view the view.
-	 * @param represents the represents.
-	 */
-	public PointDraw(IPoint3d point, IView view, Object represents) {
-		this.point = point;
-		this.setView(view);
-		this.setRepresents(represents);
-		this.size = view.getViewState().getVertexVisualizable().getMarkSize();
-		this.label = ((Vertex) represents).getId();
-		super.setLabel("" + label);
-	}
+  /**
+   * The constructor of this class.
+   * @param point the point.
+   * @param view the view.
+   * @param represents the represents.
+   */
+  public PointDraw(IPoint3d point, IView view, Object represents) {
+    this.point = point;
+    this.setView(view);
+    this.setRepresents(represents);
+    this.size = view.getViewState().getVertexVisualizable().getMarkSize();
+    this.label = ((Vertex) represents).getId();
+    super.setLabel("" + label);
+  }
 
-	/** {@inheritDoc} */
-	public void draw(GL2 gl) {
-		if (!isSelected) {
-			gl.glEnable(GL2.GL_DEPTH_TEST);
-//			gl.glLoadName(label);
-			gl.glPointSize(size);
-			gl.glBegin(GL2.GL_POINTS);
-			float[] colors = new float[3];
-			this.getColor().getRGBColorComponents(colors);
-			gl.glColor3f(colors[0], colors[1], colors[2]);
-			double x = point.getX();
-			double y = point.getY();
-			double z = point.getZ();
-			gl.glVertex3d(x, y, z);
-			gl.glEnd();
-			gl.glDisable(GL2.GL_DEPTH_TEST);
-			gl.glFlush();
-		} else {
+  @Override
+  public void draw(GL2 gl) {
+    if (!isSelected) {
+      gl.glEnable(GL2.GL_DEPTH_TEST);
+      gl.glPointSize(size);
+      gl.glBegin(GL2.GL_POINTS);
+      float[] colors = new float[3];
+      this.getColor().getRGBColorComponents(colors);
+      gl.glColor3f(colors[0], colors[1], colors[2]);
+      double x = point.getX();
+      double y = point.getY();
+      double z = point.getZ();
+      gl.glVertex3d(x, y, z);
+      gl.glEnd();
+      gl.glDisable(GL2.GL_DEPTH_TEST);
+      gl.glFlush();
+    } else {
+      //does nothing
+    }
 
-		}
+  }
 
-	}
+  @Override
+  public boolean contains(Point p) {
+    shape = new Polygon();
 
-	/** {@inheritDoc} */
-	@Override
-	public boolean contains(Point p) {
-		shape = new Polygon();
+    Point pv = ((IView) this.getView()).getDrawingArea().getViewPoint(point);
 
-		Point pv = ((IView) this.getView()).getDrawingArea().getViewPoint(point);
+    shape.addPoint(pv.x + tol, pv.y + tol);
+    shape.addPoint(pv.x + tol, pv.y - tol);
+    shape.addPoint(pv.x - tol, pv.y - tol);
+    shape.addPoint(pv.x - tol, pv.y + tol);
 
-		shape.addPoint(pv.x + tol, pv.y + tol);
-		shape.addPoint(pv.x + tol, pv.y - tol);
-		shape.addPoint(pv.x - tol, pv.y - tol);
-		shape.addPoint(pv.x - tol, pv.y + tol);
+    return shape.contains(p);
+  }
 
-		return shape.contains(p);
-	}
+  /**
+   * Returns if the given point is contained.
+   * @param p the point to be checked
+   * @return if the given point is contained
+   */
+  public boolean contains(IPoint3d p) {
+    boolean control = false;
 
-	/** {@inheritDoc} */
+    IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+    Point auxView = ((IView) this.getView()).getDrawingArea().getViewUnity(aux);
+    Point auxView2 = new Point(auxView.x + 1, auxView.y + tol);
+    IPoint3d aux2 = new IPoint3d(((IView) this.getView()).getDrawingArea().getWorldUnity(auxView2));
+    double delta = aux.distance(aux2) / 2.0;
 
-	public boolean contains(IPoint3d p) {
-		boolean control = false;
+    GeneralPath gp = new GeneralPath();
 
-		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-		Point auxView = ((IView) this.getView()).getDrawingArea().getViewUnity(aux);
-		Point auxView2 = new Point(auxView.x + 1, auxView.y + tol);
-		IPoint3d aux2 = new IPoint3d(((IView) this.getView()).getDrawingArea().getWorldUnity(auxView2));
-		double delta = aux.distance(aux2) / 2.0;
+    gp.moveTo(point.getX() + delta, point.getY() + delta);
+    gp.lineTo(point.getX() + delta, point.getY() - delta);
+    gp.lineTo(point.getX() - delta, point.getY() - delta);
+    gp.lineTo(point.getX() - delta, point.getY() + delta);
+    gp.closePath();
+    if (gp.contains(p.getX(), p.getY())) {
+      if ((point.getZ() - delta <= p.getZ()) && (point.getZ() + delta >= p.getZ())) {
+        control = true;
+      }
+    }
 
-		GeneralPath gp = new GeneralPath();
+    return control;
+  }
 
-		gp.moveTo(point.getX() + delta, point.getY() + delta);
-		gp.lineTo(point.getX() + delta, point.getY() - delta);
-		gp.lineTo(point.getX() - delta, point.getY() - delta);
-		gp.lineTo(point.getX() - delta, point.getY() + delta);
-		gp.closePath();
-		if (gp.contains(p.getX(), p.getY())) {
-			if ((point.getZ() - delta <= p.getZ()) && (point.getZ() + delta >= p.getZ())) {
-				control = true;
-			}
-		}
+  @Override
+  public Rectangle getBounds() {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-		return control;
-	}
+  @Override
+  public Point getLocation() {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	/** {@inheritDoc} */
-	public Rectangle getBounds() {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  @Override
+  public int getOrientation() {
+    // TODO Auto-generated method stub
+    return 0;
+  }
 
-	/** {@inheritDoc} */
-	public Point getLocation() {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  @Override
+  public Shape getRotatedBounds() {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	/** {@inheritDoc} */
-	public int getOrientation() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
+  @Override
+  public void setLocation(Point loc) {
+    // TODO Auto-generated method stub
+  }
 
-	/** {@inheritDoc} */
-	public Shape getRotatedBounds() {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  @Override
+  public void setOrientation(int orient) {
+    // TODO Auto-generated method stub
+  }
 
-	/** {@inheritDoc} */
-	public void setLocation(Point loc) {
-		// TODO Auto-generated method stub
-	}
+  /**
+   * Return the int.
+   * @return the size the int.
+   */
+  public int getSize() {
+    return size;
+  }
 
-	/** {@inheritDoc} */
-	public void setOrientation(int orient) {
-		// TODO Auto-generated method stub
-	}
+  /**
+   * Set the int to size.
+   * @param size the size to set
+   */
+  public void setSize(int size) {
+    this.size = size;
+  }
 
-	/**
-	 * Return the int.
-	 * @return the size the int.
-	 */
-	public int getSize() {
-		return size;
-	}
+  /**
+   * Return the IPoint3d.
+   * @return the point the IPoint3d.
+   */
+  public IPoint3d getPoint() {
+    return point;
+  }
 
-	/**
-	 * Set the int to size.
-	 * @param size the size to set
-	 */
-	public void setSize(int size) {
-		this.size = size;
-	}
-
-	/**
-	 * Return the IPoint3d.
-	 * @return the point the IPoint3d.
-	 */
-	public IPoint3d getPoint() {
-		return point;
-	}
-
-	/**
-	 * Set the IPoint3d to point.
-	 * @param point the point to set
-	 */
-	public void setPoint(IPoint3d point) {
-		this.point = point;
-	}
+  /**
+   * Set the IPoint3d to point.
+   * @param point the point to set
+   */
+  public void setPoint(IPoint3d point) {
+    this.point = point;
+  }
 
 }

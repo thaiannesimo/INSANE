@@ -51,8 +51,7 @@ import javax.swing.border.TitledBorder;
 /**
  * A class to organize the semi-grid mesh generator.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since April, 2015.
  */
 public class DefineGridGenerateMeshDialog extends JDialog implements ActionListener {
@@ -62,11 +61,9 @@ public class DefineGridGenerateMeshDialog extends JDialog implements ActionListe
    * 
    * @param parent The parent to be set.
    * @param modal The modal to be set.
-   * @param elementSize The average size of the sides of the triangular
-   *          elements.
+   * @param elementSize The average size of the sides of the triangular elements.
    */
-  public DefineGridGenerateMeshDialog(InternalInterfacePlaneMesh parent, boolean modal,
-      double elementSize) {
+  public DefineGridGenerateMeshDialog(InternalInterfacePlaneMesh parent, boolean modal, double elementSize) {
     super(parent.getOwner(), modal);
     clearAll();
     this.intFrame = parent;
@@ -91,7 +88,7 @@ public class DefineGridGenerateMeshDialog extends JDialog implements ActionListe
   private Controller controller;
 
   /**
-   * 
+   * initComponents.
    */
   public void initComponents() {
     Image ico = Toolkit.getDefaultToolkit()
@@ -115,8 +112,7 @@ public class DefineGridGenerateMeshDialog extends JDialog implements ActionListe
     panelCenterDecision = new JPanel();
     panelCenterDecision.setLayout(null);
     panelCenterDecision.setBorder(BorderFactory.createTitledBorder(null, "Refining algorithms",
-        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION,
-        new Font("Arial", 0, 11)));
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelCenterDecision.setBounds(5, 5, 275, 80);
     getContentPane().add(panelCenterDecision);
 
@@ -175,17 +171,15 @@ public class DefineGridGenerateMeshDialog extends JDialog implements ActionListe
         HalfEdgeDataStructure original = new HalfEdgeDataStructure();
 
         if (controller.getModel().getValues().containsKey("originalDataStructure")) {
-          original = (HalfEdgeDataStructure) controller.getModel()
-              .getValue("originalDataStructure");
+          original = (HalfEdgeDataStructure) controller.getModel().getValue("originalDataStructure");
         } else {
           original = controller.getModel();
         }
 
-        // intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(false);
         controller.deSelectAll();
 
-        GridBasedMeshConstructor meshConstructor = new GridBasedMeshConstructor(controller,
-            original, original.getFacesList().getFirst(), elementSize, hex.isSelected());
+        GridBasedMeshConstructor meshConstructor = new GridBasedMeshConstructor(controller, original,
+            original.getFacesList().getFirst(), elementSize, hex.isSelected());
         Thread threadMesh = new Thread(meshConstructor);
 
         GeneratingMeshDialog dlg = new GeneratingMeshDialog(intFrame, threadMesh, false);
@@ -214,9 +208,7 @@ public class DefineGridGenerateMeshDialog extends JDialog implements ActionListe
     controller = null;
   }
 
-  /**
-   * @param e
-   */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
 

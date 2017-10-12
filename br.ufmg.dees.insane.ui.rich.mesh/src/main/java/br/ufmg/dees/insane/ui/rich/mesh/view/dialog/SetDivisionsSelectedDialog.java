@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
@@ -48,175 +49,170 @@ import javax.swing.JLabel;
 import javax.swing.WindowConstants;
 
 /**
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since September, 2014.
  */
 public class SetDivisionsSelectedDialog extends JDialog implements ActionListener {
 
+  /**
+   * The constructor.
+   * 
+   * @param parent parent
+   * @param modal modal
+   */
+  public SetDivisionsSelectedDialog(InternalInterface parent, boolean modal) {
+    super(parent.getOwner(), modal);
+    clearAll();
+    this.intFrame = parent;
+    this.controller = (Controller) ((IView) intFrame.getView()).getController();
+    this.da = ((IView) intFrame.getView()).getDrawingArea();
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
+        intFrame.getOwner().getLocale());
+    initComponents();
+  }
 
-	/**
-	 * The constructor.
-	 * @param parent 
-	 * @param modal 
-	 */
-	public SetDivisionsSelectedDialog(InternalInterface parent, boolean modal) {
-		super(parent.getOwner(), modal);
-		clearAll();
-		this.intFrame = parent;
-		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-		this.da = ((IView) intFrame.getView()).getDrawingArea();
-		//this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", intFrame.getOwner().getLocale());
-		initComponents();
-	}
+  private static final long serialVersionUID = 1L;
 
-	private static final long serialVersionUID = 1L;
+  // labels
+  private JLabel label1;
+  private JLabel label2;
 
-	// labels
-	private JLabel label1;
-	private JLabel label2;
+  // fields
+  private DecimalField fieldNumberOfDivisions;
 
-	// fields
-	private DecimalField fieldNumberOfDivisions;
+  // buttons
+  private JButton okButton;
+  private JButton closeButton;
 
-	// buttons
-	private JButton okButton;
-	private JButton closeButton;
+  private InternalInterface intFrame;
+  private Controller controller;
+  private DrawingArea da;
+  private ResourceBundle bundle;
+  private int nDivisions;
 
-	private InternalInterface intFrame;
-	//private HalfEdgeDataStructure dataStructure;
-	//private Edge edge;
-	private Controller controller;
-	private DrawingArea da;
-	private ResourceBundle bundle;
-	private int nDivisions;
+  /**
+   * initComponents.
+   */
+  public void initComponents() {
+    Image ico = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    this.setIconImage(ico);
 
-	/**
-	 * 
-	 */
-	public void initComponents() {
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);
+    Dimension dim = new Dimension(300, 150);
+    this.setSize(dim);
+    this.setPreferredSize(dim);
+    this.setMaximumSize(dim);
+    this.setMinimumSize(dim);
 
-		Dimension dim = new Dimension(300, 150);
-		this.setSize(dim);
-		this.setPreferredSize(dim);
-		this.setMaximumSize(dim);
-		this.setMinimumSize(dim);
+    this.setResizable(false);
+    this.setLocationRelativeTo(this.intFrame.getOwner());
+    setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
-		this.setResizable(false);
-		this.setLocationRelativeTo(this.intFrame.getOwner());
-		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+    getContentPane().setLayout(null);
 
-		getContentPane().setLayout(null);
+    // label 1
+    label1 = new JLabel();
+    label1.setText(bundle.getString("dlgIsoMapping_msg1"));
+    label1.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(label1);
+    label1.setBounds(20, 30, 150, 25);
 
-		// label 1
-		label1 = new JLabel();
-		label1.setText(bundle.getString("dlgIsoMapping_msg1"));
-		label1.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(label1);
-		label1.setBounds(20, 30, 150, 25);
+    // label 2
+    label2 = new JLabel();
+    label2.setText(bundle.getString("dlgIsoMapping_msg2"));
+    label2.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(label2);
+    label2.setBounds(225, 30, 50, 25);
 
-		// label 2
-		label2 = new JLabel();
-		label2.setText(bundle.getString("dlgIsoMapping_msg2"));
-		label2.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(label2);
-		label2.setBounds(225, 30, 50, 25);
+    // field number of divisions
+    fieldNumberOfDivisions = new DecimalField();
+    fieldNumberOfDivisions.setText("2");
+    fieldNumberOfDivisions.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(fieldNumberOfDivisions);
+    fieldNumberOfDivisions.setBounds(120, 30, 100, 25);
+    fieldNumberOfDivisions.addFocusListener(new FocusListener() {
 
-		// field number of divisions
-		fieldNumberOfDivisions = new DecimalField();
-		fieldNumberOfDivisions.setText("2");
-		fieldNumberOfDivisions.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(fieldNumberOfDivisions);
-		fieldNumberOfDivisions.setBounds(120, 30, 100, 25);
-		fieldNumberOfDivisions.addFocusListener(new FocusListener() {
+      public void focusGained(FocusEvent e) {
+        fieldNumberOfDivisions.setSelectionStart(0);
+        fieldNumberOfDivisions.setSelectionEnd(fieldNumberOfDivisions.getText().length());
+      }
 
-			public void focusGained(FocusEvent e) {
-				fieldNumberOfDivisions.setSelectionStart(0);
-				fieldNumberOfDivisions.setSelectionEnd(fieldNumberOfDivisions.getText().length());
-			}
+      public void focusLost(FocusEvent e) {
+        // TODO Auto-generated method stub
+      }
 
-			public void focusLost(FocusEvent e) {
-				// TODO Auto-generated method stub
-			}
+    });
 
-		});
+    // ok button
+    okButton = new JButton();
+    okButton.setText("OK");
+    okButton.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(okButton);
+    okButton.setBounds(35, 80, 80, 25);
+    okButton.addActionListener(new ActionListener() {
 
-		// ok button
-		okButton = new JButton();
-		okButton.setText("OK");
-		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(okButton);
-		okButton.setBounds(35, 80, 80, 25);
-		okButton.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent event) {
 
-			public void actionPerformed(ActionEvent event) {
+        boolean ok = true;
+        try {
+          nDivisions = Integer.parseInt(fieldNumberOfDivisions.getText());
+        } catch (Exception e) {
+          nDivisions = 0;
+          ok = false;
+        }
 
-				boolean ok = true;
-				try {
-					nDivisions = Integer.parseInt(fieldNumberOfDivisions.getText());
-				} catch (Exception e) {
-					nDivisions = 0;
-					ok = false;
-				}
+        if (ok) {
+          for (int i = 0; i < controller.getSelectedEdgesList().size(); i++) {
+            Divisions.setNumberOfDivisions(controller.getSelectedEdgesList().get(i), nDivisions);
+          }
+          intFrame.getView().getViewState().getEdgeVisualizable().setMarkOn(true);
+          controller.deSelectAll();
+          da.recompose();
+          da.display();
+          clearAll();
+          close();
+        }
+      }
+    });
 
-				if (ok) {
-					for (int i = 0; i < controller.getSelectedEdgesList().size(); i++) {
-						Divisions.setNumberOfDivisions(controller.getSelectedEdgesList().get(i), nDivisions);
-					}
-					intFrame.getView().getViewState().getEdgeVisualizable().setMarkOn(true);
-					controller.deSelectAll();
-					da.recompose();
-					da.display();
-					clearAll();
-					close();
-				}
-			}
-		});
+    // close button
+    closeButton = new JButton();
+    closeButton.setText(bundle.getString("dlgClose"));
+    closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(closeButton);
+    closeButton.setBounds(180, 80, 80, 25);
+    closeButton.addActionListener(new ActionListener() {
 
-		// close button
-		closeButton = new JButton();
-		closeButton.setText(bundle.getString("dlgClose"));
-		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(closeButton);
-		closeButton.setBounds(180, 80, 80, 25);
-		closeButton.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent event) {
+        clearAll();
+        close();
+      }
+    });
 
-			public void actionPerformed(ActionEvent event) {
-				clearAll();
-				close();
-			}
-		});
+  }
 
-	}
+  /**
+   * The method disposes this dialog.
+   */
+  private void close() {
+    this.dispose();
+  }
 
-	/**
-	 * The method disposes this dialog.
-	 */
-	private void close() {
-		this.dispose();
-	}
+  /**
+   * Clears the initial variables.
+   */
+  private void clearAll() {
+    intFrame = null;
+    controller = null;
+    da = null;
+    bundle = null;
+    nDivisions = 0;
 
-	/**
-	 * Clears the initial variables.
-	 */
-	private void clearAll() {
-		intFrame = null;
-		//dataStructure = null;
-		//edge = null;
-		controller = null;
-		da = null;
-		bundle = null;
-		nDivisions = 0;
+  }
 
-	}
-	/**
-	 * @param e  
-	 */
-	public void actionPerformed(ActionEvent e) {
-		// TODO Auto-generated method stub
-
-	}
+  @Override
+  public void actionPerformed(ActionEvent e) {
+    // TODO Auto-generated method stub
+  }
 
 }

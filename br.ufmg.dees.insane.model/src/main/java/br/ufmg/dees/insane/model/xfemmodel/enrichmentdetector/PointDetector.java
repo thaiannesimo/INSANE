@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.xfemmodel.enrichmentdetector;
 
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
@@ -34,22 +35,27 @@ import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem;
  */
 public abstract class PointDetector extends EnrichmentDetector {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
+  /**
+   * 
+   */
+  private static final long serialVersionUID = 1L;
 
-	/** 
-	 * 
-	 */
-	public PointDetector() {
-		// TODO Auto-generated constructor stub
-	}
+  /** 
+   * 
+   */
+  public PointDetector() {
+    // TODO Auto-generated constructor stub
+  }
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.xfemmodel.enrichmentdetector.EnrichmentDetector#setEnrichedNodes(br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem)
-	 */
-	@Override
-	public abstract void setEnrichedNodes(EnrichmentItem enrItem, XFemModel model);
+  /*
+   * (non-Javadoc)
+   * 
+   * @see
+   * br.ufmg.dees.insane.model.xfemmodel.enrichmentdetector.EnrichmentDetector#
+   * setEnrichedNodes(br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.
+   * EnrichmentItem)
+   */
+  @Override
+  public abstract void setEnrichedNodes(EnrichmentItem enrItem, XFemModel model);
 
 }

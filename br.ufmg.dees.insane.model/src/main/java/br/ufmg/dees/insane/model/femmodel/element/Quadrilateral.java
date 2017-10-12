@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.element;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -30,19 +31,19 @@ import br.ufmg.dees.insane.analysismodel.KirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.Plane;
 import br.ufmg.dees.insane.analysismodel.PolarPlane;
 import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationLeukart;
-import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationLeukartSimo;
-import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationLeukartVree;
-import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationMicropolar;
-import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationMicrostretch;
-import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationOzbolt;
-import br.ufmg.dees.insane.materialMedia.degeneration.PlaneShellThickness;
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
-import br.ufmg.dees.insane.materialMedia.degeneration.Thickness;
-import br.ufmg.dees.insane.materialMedia.degeneration.UnifiedMicroplaneDegeneration;
-import br.ufmg.dees.insane.materialMedia.materialpoint.MaterialPoint;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukart;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukartSimo;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukartVree;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicropolar;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicrostretch;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationOzbolt;
+import br.ufmg.dees.insane.materialmedia.degeneration.PlaneShellThickness;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
+import br.ufmg.dees.insane.materialmedia.degeneration.Thickness;
+import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegeneration;
+import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.util.extrapolation.LagrangeanExtrapolation2D;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -67,13 +68,11 @@ public class Quadrilateral extends ParametricElement {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   @Override
   public void addDegeneration(Degeneration dg) {
     if (dg instanceof PrescribedDegeneration) {
       try {
-        this.getDegenerations()
-            .add((PrescribedDegeneration) (((PrescribedDegeneration) dg).clone()));
+        this.getDegenerations().add((PrescribedDegeneration) (((PrescribedDegeneration) dg).clone()));
       } catch (CloneNotSupportedException e) {
         e.printStackTrace();
       }
@@ -107,8 +106,7 @@ public class Quadrilateral extends ParametricElement {
         e1.printStackTrace();
       }
       this.getDegenerations().add(dgn);
-    } else if (dg instanceof MicroplaneDegenerationLeukartVree
-        || dg instanceof MicroplaneDegenerationLeukartSimo) {
+    } else if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
       MicroplaneDegenerationLeukart dgn = (MicroplaneDegenerationLeukart) dg;
       try {
         dgn = (MicroplaneDegenerationLeukart) ((MicroplaneDegenerationLeukart) dg).clone();
@@ -126,8 +124,7 @@ public class Quadrilateral extends ParametricElement {
     } else if (dg instanceof MicroplaneDegenerationMicrostretch) {
       MicroplaneDegenerationMicrostretch dgn = (MicroplaneDegenerationMicrostretch) dg;
       try {
-        dgn = (MicroplaneDegenerationMicrostretch) ((MicroplaneDegenerationMicrostretch) dg)
-            .clone();
+        dgn = (MicroplaneDegenerationMicrostretch) ((MicroplaneDegenerationMicrostretch) dg).clone();
         for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
           try {
             dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
@@ -182,7 +179,6 @@ public class Quadrilateral extends ParametricElement {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public void initDegenerations() {
     int k = 1;
@@ -194,8 +190,8 @@ public class Quadrilateral extends ParametricElement {
         nc.setCsi1(ip.getCoord(this.getIntegrationOrder()[0] - 1, i));
         nc.setCsi2(ip.getCoord(this.getIntegrationOrder()[0] - 1, j));
         representation.setNaturalcoords(nc);
-        representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0] - 1, i)
-            * ip.getWeight(this.getIntegrationOrder()[0] - 1, j));
+        representation.setWeight(
+            ip.getWeight(this.getIntegrationOrder()[0] - 1, i) * ip.getWeight(this.getIntegrationOrder()[0] - 1, j));
         representation.setAnalysisModel(this.getAnalysisModel());
         representation.setCm(this.getConstitutiveModel());
         (this.getDegenerations().get(k - 1)).setRepresentation(representation);
@@ -205,13 +201,11 @@ public class Quadrilateral extends ParametricElement {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getElmCoefficient() {
     return 1.0;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
     LagrangeanExtrapolation2D extra = new LagrangeanExtrapolation2D(natCoords, value);
@@ -224,7 +218,6 @@ public class Quadrilateral extends ParametricElement {
     return values;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof Plane || am instanceof PolarPlane || am instanceof KirchhoffPlate

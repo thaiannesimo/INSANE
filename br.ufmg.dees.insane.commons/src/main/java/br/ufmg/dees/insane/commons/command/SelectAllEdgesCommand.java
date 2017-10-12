@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
@@ -32,69 +33,62 @@ import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 
 /**
+ * SelectAllEdges Command.
  * @author Vilela, Carlos Henrique Belem
  * @since 19 jan 2009
  */
 public class SelectAllEdgesCommand implements Command {
 
-	private InternalInterface	intFrame;
-	private Controller		controller;
-	private DrawingArea		da;
-	private IView 			view;
-	private ViewState		viewState;
-	private static final String EDGES_COMPOSER = "EDGES_COMPOSER";
-	private int clicks = 0;
-// ****************************************************************************
+  private InternalInterface intFrame;
+  private Controller controller;
+  private DrawingArea da;
+  private IView view;
+  private ViewState viewState;
+  private static final String EDGES_COMPOSER = "EDGES_COMPOSER";
+  private int clicks = 0;
 
-	/**
-	 * Creates new SelectAllEdgesCommand.
-	 * @param parent the parent Internal Interface GeoJOGL
-	 */
-	public SelectAllEdgesCommand(InternalInterface parent) {
-		this.intFrame = parent;
-		this.controller = (Controller) ((IView) parent.getView()).getController();
-		this.view = (IView) intFrame.getView();
-		this.viewState = (ViewState) view.getViewState();
-		this.da = ((IView) intFrame.getView()).getDrawingArea();
-	}
+  /**
+   * Creates new SelectAllEdgesCommand.
+   * 
+   * @param parent the parent Internal Interface GeoJOGL
+   */
+  public SelectAllEdgesCommand(InternalInterface parent) {
+    this.intFrame = parent;
+    this.controller = (Controller) ((IView) parent.getView()).getController();
+    this.view = (IView) intFrame.getView();
+    this.viewState = (ViewState) view.getViewState();
+    this.da = ((IView) intFrame.getView()).getDrawingArea();
+  }
 
-// ****************************************************************************
+  /**
+   * The execute method.
+   */
+  public void execute() {
 
-	/**
-	 * The execute method.
-	 */
-	public void execute() {
-		
-		viewState.getEdgeVisualizable().setSelectable(true);
-		
-		clicks++;
-		if (clicks % 2 != 0) {
-			controller.getComposer(EDGES_COMPOSER).selectAll();
-			da.recompose();
-			da.display();	
-		} else {
-			controller.getComposer(EDGES_COMPOSER).deSelectAll();
-			da.recompose();
-			da.display();
-		}
-		
-	}
+    viewState.getEdgeVisualizable().setSelectable(true);
 
-// ****************************************************************************
+    clicks++;
+    if (clicks % 2 != 0) {
+      controller.getComposer(EDGES_COMPOSER).selectAll();
+      da.recompose();
+      da.display();
+    } else {
+      controller.getComposer(EDGES_COMPOSER).deSelectAll();
+      da.recompose();
+      da.display();
+    }
+  }
 
-	/** The undo method. */
-	public void undo() {
-		controller.deSelectAll();
-		da.recompose();
-		da.display();
-	}
+  /** The undo method. */
+  public void undo() {
+    controller.deSelectAll();
+    da.recompose();
+    da.display();
+  }
 
-// ****************************************************************************
+  /** The redo method. */
+  public void redo() {
+    this.execute();
+  }
 
-	/** The redo method. */
-	public void redo() {
-		this.execute();
-	}
-
-// ****************************************************************************
-} // end of this class
+}

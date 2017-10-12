@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
@@ -38,7 +39,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.CreateHole;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHEDS;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHeds;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.RemoveVertex;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -56,256 +57,261 @@ import javax.swing.JOptionPane;
  */
 public class MakeCircularHoleMouseCommand implements Command {
 
-	private InternalInterface intFrame;
-	private Controller controller;
-	private DrawingArea da;
-	private HalfEdgeDataStructure dataStructure;
-	private ResourceBundle bundle;
-	private IPoint3d point;
-	private Vertex vertex;
-	private Vertex center;
-	private double ray;
-	private Face faceOriginal;
-	private PreviewCircleCommand pc;
-	private int clicks = 0;
-	private LinkedList<IPoint3d> pList = new LinkedList<IPoint3d>();
+  private InternalInterface intFrame;
+  private Controller controller;
+  private DrawingArea da;
+  private HalfEdgeDataStructure dataStructure;
+  private ResourceBundle bundle;
+  private IPoint3d point;
+  private Vertex vertex;
+  private Vertex center;
+  private double ray;
+  private Face faceOriginal;
+  private PreviewCircleCommand pc;
+  private int clicks = 0;
+  private LinkedList<IPoint3d> pList = new LinkedList<IPoint3d>();
 
-	/**
-	 * Default constructor.
-	 * 
-	 * @param parent The InternalInterface
-	 */
-	public MakeCircularHoleMouseCommand(InternalInterface parent) {
-		this.intFrame = parent;
-		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-		this.da = ((IView) intFrame.getView()).getDrawingArea();
-		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMCHMsg1"));
-	}
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterface
+   */
+  public MakeCircularHoleMouseCommand(InternalInterface parent) {
+    this.intFrame = parent;
+    this.controller = (Controller) ((IView) intFrame.getView()).getController();
+    this.da = ((IView) intFrame.getView()).getDrawingArea();
+    this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+        intFrame.getOwner().getLocale());
+    ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMCHMsg1"));
+  }
 
-	/**
-	 * The execute method.
-	 */
-	public void execute() {
-		clicks++;
+  /**
+   * The execute method.
+   */
+  public void execute() {
+    clicks++;
 
-		countClicks();
+    countClicks();
 
-		if ((center != null) && (vertex != null) && (ray != 0)) {
-			makeCircularHole();
-		}
-	}
+    if ((center != null) && (vertex != null) && (ray != 0)) {
+      makeCircularHole();
+    }
+  }
 
-	/**
-	 * Gets a point of the view and verify if it's a vertex. If it's not, it
-	 * makes a new vertex with the point's coordinates.
-	 */
-	private void getVertex() {
-		point = da.getWorldPoint();
-		controller.select(point);
+  /**
+   * Gets a point of the view and verify if it's a vertex. If it's not, it makes
+   * a new vertex with the point's coordinates.
+   */
+  private void getVertex() {
+    point = da.getWorldPoint();
+    controller.select(point);
 
-		if (!controller.getSelectedVerticesList().isEmpty()) {
+    if (!controller.getSelectedVerticesList().isEmpty()) {
 
-			point = controller.getSelectedVerticesList().get(0).getCoords();
+      point = controller.getSelectedVerticesList().get(0).getCoords();
 
-		} else {
+    } else {
 
-			if (dataStructure.getVerticesList().size() == 0) {
-				InitHEDS opMVFS = new InitHEDS(dataStructure);
-				opMVFS.addVertex(point);
+      if (dataStructure.getVerticesList().size() == 0) {
+        InitHeds opMvfs = new InitHeds(dataStructure);
+        opMvfs.addVertex(point);
 
-				// if Z is locked, get its value;
-				if (((IView) controller.getView()).getViewState().isZLocked()) {
-					dataStructure.getVerticesList().getLast().getCoords().setZ(((IView) controller.getView()).getViewState().getZ());
-				}
+        // if Z is locked, get its value;
+        if (((IView) controller.getView()).getViewState().isZLocked()) {
+          dataStructure.getVerticesList().getLast().getCoords()
+              .setZ(((IView) controller.getView()).getViewState().getZ());
+        }
 
-				controller.setModel(dataStructure);
-				da.recompose();
-				da.display();
-			} else {
-				if (dataStructure.getFacesList().size() != 0) {
-					if ((dataStructure.getFacesList().getFirst().getId()) == null) {
-						dataStructure.getFacesList().removeFirst();
-					}
-				}
+        controller.setModel(dataStructure);
+        da.recompose();
+        da.display();
+      } else {
+        if (dataStructure.getFacesList().size() != 0) {
+          if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+            dataStructure.getFacesList().removeFirst();
+          }
+        }
 
-				// if Z is locked, get its value;
-				if (((IView) controller.getView()).getViewState().isZLocked()) {
-					dataStructure.getVerticesList().getLast().getCoords().setZ(((IView) controller.getView()).getViewState().getZ());
-				}
+        // if Z is locked, get its value;
+        if (((IView) controller.getView()).getViewState().isZLocked()) {
+          dataStructure.getVerticesList().getLast().getCoords()
+              .setZ(((IView) controller.getView()).getViewState().getZ());
+        }
 
-				ConstructVertex opMV = new ConstructVertex(dataStructure);
-				opMV.addVertex(point);
-				controller.setModel(dataStructure);
-				da.recompose();
-				da.display();
-			}
-		}
-	}
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(point);
+        controller.setModel(dataStructure);
+        da.recompose();
+        da.display();
+      }
+    }
+  }
 
-	/**
-	 * Decides what to do, depending on the number of clicks.
-	 */
-	private void countClicks() {
+  /**
+   * Decides what to do, depending on the number of clicks.
+   */
+  private void countClicks() {
 
-		if (clicks == 1) {
-			controller.deSelectAll();
-			da.recompose();
-			da.display();
-			point = da.getWorldPoint();
-			controller.select(point);
-			if (!controller.getSelectedFacesList().isEmpty()) {
-				faceOriginal = dataStructure.getFace(controller.getSelectedFacesList().get(0).getId());
-			} else {
-				JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdMRHMsg4"), "Ooops...", 2);
-				controller.deSelectAll();
-				clicks = 0;
-				da.setClickedCommand(new MakeCircularHoleMouseCommand(intFrame));
-			}
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMCHMsg2"));
-		}
+    if (clicks == 1) {
+      controller.deSelectAll();
+      da.recompose();
+      da.display();
+      point = da.getWorldPoint();
+      controller.select(point);
+      if (!controller.getSelectedFacesList().isEmpty()) {
+        faceOriginal = dataStructure.getFace(controller.getSelectedFacesList().get(0).getId());
+      } else {
+        JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdMRHMsg4"), "Ooops...", 2);
+        controller.deSelectAll();
+        clicks = 0;
+        da.setClickedCommand(new MakeCircularHoleMouseCommand(intFrame));
+      }
+      ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMCHMsg2"));
+    }
 
-		if (clicks == 2) {
-			da.recompose();
-			da.display();
-			getVertex();
+    if (clicks == 2) {
+      da.recompose();
+      da.display();
+      getVertex();
 
-			center = dataStructure.getVertex(point);
-			center.setCtrlVertex(true);
-			center.setNotMovable(true);
+      center = dataStructure.getVertex(point);
+      center.setCtrlVertex(true);
+      center.setNotMovable(true);
 
-			if (this.hasOnlyStraightEdges(faceOriginal)) {
-				if (dataStructure.isVertexOnFace(center, faceOriginal)) {
-					pc = new PreviewCircleCommand(intFrame);
-					pc.setCenterPoint(center.getCoords());
-					da.setMovedCommand(pc);
-				} else {
-					clicks--;
-					RemoveVertex opKV = new RemoveVertex(dataStructure);
-					opKV.removeVertex(dataStructure.getVerticesList().getLast().getId());
-					center = null;
-				}
-			} else {
-				pc = new PreviewCircleCommand(intFrame);
-				pc.setCenterPoint(center.getCoords());
-				da.setMovedCommand(pc);
-			}
-		}
+      if (this.hasOnlyStraightEdges(faceOriginal)) {
+        if (dataStructure.isVertexOnFace(center, faceOriginal)) {
+          pc = new PreviewCircleCommand(intFrame);
+          pc.setCenterPoint(center.getCoords());
+          da.setMovedCommand(pc);
+        } else {
+          clicks--;
+          RemoveVertex opKv = new RemoveVertex(dataStructure);
+          opKv.removeVertex(dataStructure.getVerticesList().getLast().getId());
+          center = null;
+        }
+      } else {
+        pc = new PreviewCircleCommand(intFrame);
+        pc.setCenterPoint(center.getCoords());
+        da.setMovedCommand(pc);
+      }
+    }
 
-		if (clicks == 3) {
-			int control = 0;
+    if (clicks == 3) {
+      int control = 0;
 
-			da.recompose();
-			da.display();
-			getVertex();
+      da.recompose();
+      da.display();
+      getVertex();
 
-			vertex = dataStructure.getVertex(point);
-			vertex.setCtrlVertex(false);
+      vertex = dataStructure.getVertex(point);
+      vertex.setCtrlVertex(false);
 
-			for (int i = 0; i < pc.getAuxiliarPoints().length; i++) {
-				Vertex v = new Vertex("", pc.getAuxiliarPoints()[i]);
-				if (dataStructure.isVertexOnFace(v, faceOriginal)) {
-					control++;
-				}
-			}
+      for (int i = 0; i < pc.getAuxiliarPoints().length; i++) {
+        Vertex v = new Vertex("", pc.getAuxiliarPoints()[i]);
+        if (dataStructure.isVertexOnFace(v, faceOriginal)) {
+          control++;
+        }
+      }
 
-			if (this.hasOnlyStraightEdges(faceOriginal)) {
-				if (dataStructure.isVertexOnFace(vertex, faceOriginal) && control == pc.getAuxiliarPoints().length) {
-					ray = (center.getCoords()).distance(vertex.getCoords());
-					da.setMovedCommand(null);
-					da.setShape(null);
-					da.setClickedCommand(new MakeCircularHoleMouseCommand(intFrame));
-					((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMCHMsg1") + bundle.getString("cmdOR"));
-					((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
-				} else {
-					clicks--;
-					RemoveVertex opKV = new RemoveVertex(dataStructure);
-					opKV.removeVertex(dataStructure.getVerticesList().getLast().getId());
-					vertex = null;
-					ray = 0;
-				}
-			} else {
-				ray = (center.getCoords()).distance(vertex.getCoords());
-				da.setMovedCommand(null);
-				da.setShape(null);
-				da.setClickedCommand(new MakeCircularHoleMouseCommand(intFrame));
-				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMCHMsg1") + bundle.getString("cmdOR"));
-				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
-			}
-		}
-	}
+      if (this.hasOnlyStraightEdges(faceOriginal)) {
+        if (dataStructure.isVertexOnFace(vertex, faceOriginal) && control == pc.getAuxiliarPoints().length) {
+          ray = (center.getCoords()).distance(vertex.getCoords());
+          da.setMovedCommand(null);
+          da.setShape(null);
+          da.setClickedCommand(new MakeCircularHoleMouseCommand(intFrame));
+          ((InsaneInterface) intFrame.getOwner()).getStatusBar()
+              .addText(bundle.getString("cmdMCHMsg1") + bundle.getString("cmdOR"));
+          ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
+        } else {
+          clicks--;
+          RemoveVertex opKv = new RemoveVertex(dataStructure);
+          opKv.removeVertex(dataStructure.getVerticesList().getLast().getId());
+          vertex = null;
+          ray = 0;
+        }
+      } else {
+        ray = (center.getCoords()).distance(vertex.getCoords());
+        da.setMovedCommand(null);
+        da.setShape(null);
+        da.setClickedCommand(new MakeCircularHoleMouseCommand(intFrame));
+        ((InsaneInterface) intFrame.getOwner()).getStatusBar()
+            .addText(bundle.getString("cmdMCHMsg1") + bundle.getString("cmdOR"));
+        ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
+      }
+    }
+  }
 
-	/**
-	 * Makes a circular hole using the two selected vertices.
-	 */
-	private void makeCircularHole() {
-		// creates the circular edge
-		for (double a = 0; a < 2 * Math.PI; a += 2 * Math.PI / 100) {
-			double x = ray * Math.cos(a) + center.getCoords().getX();
-			double y = ray * Math.sin(a) + center.getCoords().getY();
+  /**
+   * Makes a circular hole using the two selected vertices.
+   */
+  private void makeCircularHole() {
+    // creates the circular edge
+    for (double a = 0; a < 2 * Math.PI; a += 2 * Math.PI / 100) {
+      double x = ray * Math.cos(a) + center.getCoords().getX();
+      double y = ray * Math.sin(a) + center.getCoords().getY();
 
-			IPoint3d point = new IPoint3d();
-			point.setX(x);
-			point.setY(y);
-			point.setZ(center.getCoords().getZ());
+      IPoint3d point = new IPoint3d();
+      point.setX(x);
+      point.setY(y);
+      point.setZ(center.getCoords().getZ());
 
-			pList.add(point);
-		}
+      pList.add(point);
+    }
 
-		Circle curve = new Circle(center.getCoords(), vertex.getCoords());
-		Vertex v = dataStructure.getVertex(vertex.getCoords());
-		ConstructEdge opME = new ConstructEdge(dataStructure);
-		opME.addEdge(v, v, curve);
-		Edge edge = dataStructure.getEdgesList().getLast();
+    Circle curve = new Circle(center.getCoords(), vertex.getCoords());
+    Vertex v = dataStructure.getVertex(vertex.getCoords());
+    ConstructEdge opMe = new ConstructEdge(dataStructure);
+    opMe.addEdge(v, v, curve);
+    Edge edge = dataStructure.getEdgesList().getLast();
 
-		// kills the internal face and creates the hole on the original face
-		CreateHole opKFME = new CreateHole(dataStructure);
-		opKFME.makeCircularHole(faceOriginal, edge);
+    // kills the internal face and creates the hole on the original face
+    CreateHole opKfme = new CreateHole(dataStructure);
+    opKfme.makeCircularHole(faceOriginal, edge);
 
-		controller.setModel(dataStructure);
-		da.recompose();
-		da.display();
+    controller.setModel(dataStructure);
+    da.recompose();
+    da.display();
 
-		clicks = 0;
-		controller.deSelectAll();
-	}
+    clicks = 0;
+    controller.deSelectAll();
+  }
 
-	/**
-	 * Verifies if the face contains only straight edges.
-	 * 
-	 * @param f the face to verify
-	 * @return true if it contains only straight edges
-	 */
-	public boolean hasOnlyStraightEdges(Face f) {
-		boolean control = true;
+  /**
+   * Verifies if the face contains only straight edges.
+   * 
+   * @param f the face to verify
+   * @return true if it contains only straight edges
+   */
+  public boolean hasOnlyStraightEdges(Face f) {
+    boolean control = true;
 
-		LinkedList<Edge> eList = new LinkedList<Edge>();
+    LinkedList<Edge> eList = new LinkedList<Edge>();
 
-		for (int i = 0; i < f.getLoopList().size(); i++) {
-			Loop loop = f.getLoopList().get(i);
-			for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
-				eList.add(loop.getHalfEdgeList().get(j).getEdge());
-			}
-		}
+    for (int i = 0; i < f.getLoopList().size(); i++) {
+      Loop loop = f.getLoopList().get(i);
+      for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
+        eList.add(loop.getHalfEdgeList().get(j).getEdge());
+      }
+    }
 
-		for (int i = 0; i < eList.size(); i++) {
-			if (eList.get(i).getShapeCurve() != null) {
-				control = false;
-			}
-		}
+    for (int i = 0; i < eList.size(); i++) {
+      if (eList.get(i).getShapeCurve() != null) {
+        control = false;
+      }
+    }
 
-		return control;
-	}
+    return control;
+  }
 
-	/** The undo method. */
-	public void undo() {
+  /** The undo method. */
+  public void undo() {
 
-	}
+  }
 
-	/** The redo method. */
-	public void redo() {
+  /** The redo method. */
+  public void redo() {
 
-	}
+  }
 
 }

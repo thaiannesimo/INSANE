@@ -32,9 +32,9 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.PlateStaticLinearAnalysis;
 import br.ufmg.dees.insane.parser.transcriptor.TranscriptionAbaqusToModelData;
-import br.ufmg.dees.insane.parser.transcriptor.XMLWritterAbaqusToFemModel;
-import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXML;
-import br.ufmg.dees.insane.ui.rich.attributes.GFEMInternalInterfaceAttributes;
+import br.ufmg.dees.insane.parser.transcriptor.XmlWritterAbaqusToFemModel;
+import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXml;
+import br.ufmg.dees.insane.ui.rich.attributes.GfemInternalInterfaceAttributes;
 
 import java.io.File;
 import java.io.IOException;
@@ -55,9 +55,7 @@ public class ImportAbaqusFilesCommand implements Command {
 
   private InsaneInterface owner;
   private JFileChooser fileChooser = new JFileChooser();
-  private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" },
-      "INSANE Files");
-  // private PostpModel postpModelMesh;
+  private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "INSANE Files");
   private boolean validFile;
 
   /**
@@ -85,7 +83,7 @@ public class ImportAbaqusFilesCommand implements Command {
   /**
    * Calls the file chooser an encode the fem model as a XML file.
    * 
-   * @throws Exception
+   * @throws Exception exception
    */
 
   public void execute() {
@@ -104,15 +102,14 @@ public class ImportAbaqusFilesCommand implements Command {
         files[2] = new File(path + File.separator + "NodeList.lis");
         files[3] = new File(path + File.separator + "BoundCondList.lis");
         files[4] = new File(path + File.separator + "ElementList.lis");
-        // files[5] = new File(path + File.separator + "FLIST.lis");
 
         for (int i = 0; i < files.length; i++) {
           File file = files[i];
           if (file.exists() && file.isFile() && file.canRead()) {
             validFile = true;
           } else {
-            JOptionPane.showMessageDialog(owner, "File \"" + file.getPath() + "\" doesn't exist.",
-                "Error Message", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(owner, "File \"" + file.getPath() + "\" doesn't exist.", "Error Message",
+                JOptionPane.ERROR_MESSAGE);
           }
         }
       } else {
@@ -120,14 +117,11 @@ public class ImportAbaqusFilesCommand implements Command {
       }
     }
 
-    String name = "Abaqus-to-FemXML";
-    String fileName = path + File.separator + name + ".xml";
     String elementTypeFile = files[0].getPath();
     String materialListFile = files[1].getPath();
     String nodeListFile = files[2].getPath();
     String restraintsListFile = files[3].getPath();
     String elementListFile = files[4].getPath();
-    // String loadingListFile = files[5].getPath();
 
     TranscriptionAbaqusToModelData transcriptor = new TranscriptionAbaqusToModelData();
     transcriptor.setElementTypeFile(elementTypeFile);
@@ -135,7 +129,6 @@ public class ImportAbaqusFilesCommand implements Command {
     transcriptor.setMaterialListFile(materialListFile);
     transcriptor.setNodeListFile(nodeListFile);
     transcriptor.setRestraintsListFile(restraintsListFile);
-    // transcriptor.setLoadingListFile(loadingListFile);
 
     try {
       transcriptor.fillModelFromAbaqus();
@@ -143,15 +136,17 @@ public class ImportAbaqusFilesCommand implements Command {
       e1.printStackTrace();
     }
 
-    XMLWritterAbaqusToFemModel writter = new XMLWritterAbaqusToFemModel(fileName);
+    String name = "Abaqus-to-FemXML";
+    String fileName = path + File.separator + name + ".xml";
+    XmlWritterAbaqusToFemModel writter = new XmlWritterAbaqusToFemModel(fileName);
     writter.setModel(transcriptor.getModel());
     try {
-      writter.fillXMLFromModelData();
+      writter.fillXmlFromModelData();
     } catch (IOException e1) {
       e1.printStackTrace();
     }
 
-    PersistenceHalfEdgeAsXML p = new PersistenceHalfEdgeAsXML();
+    PersistenceHalfEdgeAsXml p = new PersistenceHalfEdgeAsXml();
     HalfEdgeDataStructure hemodel = new HalfEdgeDataStructure();
     try {
       p.fillInsaneFromFile(fileName);
@@ -160,7 +155,7 @@ public class ImportAbaqusFilesCommand implements Command {
       e.printStackTrace();
     }
 
-    GFEMInternalInterfaceAttributes intFrame = new GFEMInternalInterfaceAttributes();
+    GfemInternalInterfaceAttributes intFrame = new GfemInternalInterfaceAttributes();
     intFrame.setPath(path);
     intFrame.setModelName(name);
     intFrame.validate();

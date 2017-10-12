@@ -30,44 +30,44 @@ import br.ufmg.dees.insane.commons.dialogs.RemoveObjectsDialog;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. 
- *  
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 03 nov 2008
  */
 public class RemoveObjectsNoneSelectedCommand implements Command {
 
-	private InternalInterface parent;
-	private boolean hasFaces;
+  private InternalInterface parent;
+  private boolean hasFaces;
 
-	/**
-	 * @param parent the parent internal interface
-	 * @param hasFaces a boolean indicating whether the model has faces or not
-	 */
-	public RemoveObjectsNoneSelectedCommand(InternalInterface parent, boolean hasFaces) {
-		this.parent = parent;
-		this.hasFaces = hasFaces;
-	}
+  /**
+   * Constructor.
+   * @param parent the parent internal interface
+   * @param hasFaces a boolean indicating whether the model has faces or not
+   */
+  public RemoveObjectsNoneSelectedCommand(InternalInterface parent, boolean hasFaces) {
+    this.parent = parent;
+    this.hasFaces = hasFaces;
+  }
 
-	/**
-	 * 	
-	 */
-	public void execute() {
-		RemoveObjectsDialog dlg = new RemoveObjectsDialog(parent, false, hasFaces);
-		dlg.setVisible(true);
-	}
+  @Override
+  public void execute() {
+    RemoveObjectsDialog dlg = new RemoveObjectsDialog(parent, false, hasFaces);
+    dlg.setVisible(true);
+  }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-		
-	}
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

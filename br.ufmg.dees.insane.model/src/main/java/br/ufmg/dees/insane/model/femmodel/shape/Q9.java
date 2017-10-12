@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.shape;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -30,171 +31,161 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.io.Serializable;
 
-
 /**
  * A class representing a shape function for the quadrilateral element Q9.
+ * 
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
  * @since December 2003, last modified September 2007
  */
-public class Q9 extends NCSQuadrilateral  implements Serializable {
-	
-	private static final long serialVersionUID = 1L;
+public class Q9 extends NcsQuadrilateral implements Serializable {
 
-	/** {@inheritDoc} */
-	@Override
-	public IVector getShapeFunction(double[] g, IMatrix cN) {
-		double a = g[0];
-		double b = g[1];
+  private static final long serialVersionUID = 1L;
 
-		IVector n = new IVector(9);
+  @Override
+  public IVector getShapeFunction(double[] g, IMatrix cN) {
+    double a = g[0];
+    double b = g[1];
 
-		double n0 = ((0.25) * (1 - a) * (1 - b) * (a * b));
-		double n1 = ((-0.5) * (1 - (a * a)) * (1 - b) * (b));
-		double n2 = ((-0.25) * (1 + a) * (1 - b) * (a * b));
-		double n3 = ((0.5) * (1 + a) * (1 - (b * b)) * (a));
-		double n4 = ((0.25) * (1 + a) * (1 + b) * (a * b));
-		double n5 = ((0.5) * (1 - (a * a)) * (1 + b) * (b));
-		double n6 = ((-0.25) * (1 - a) * (1 + b) * (a * b));
-		double n7 = ((-0.5) * (1 - a) * (1 - (b * b)) * (a));
-		double n8 = ((1 - (a * a)) * (1 - (b * b)));
+    IVector n = new IVector(9);
 
-		n.setElement(0, n0);
-		n.setElement(1, n1);
-		n.setElement(2, n2);
-		n.setElement(3, n3);
-		n.setElement(4, n4);
-		n.setElement(5, n5);
-		n.setElement(6, n6);
-		n.setElement(7, n7);
-		n.setElement(8, n8);
+    double n0 = ((0.25) * (1 - a) * (1 - b) * (a * b));
+    double n1 = ((-0.5) * (1 - (a * a)) * (1 - b) * (b));
+    double n2 = ((-0.25) * (1 + a) * (1 - b) * (a * b));
+    double n3 = ((0.5) * (1 + a) * (1 - (b * b)) * (a));
+    double n4 = ((0.25) * (1 + a) * (1 + b) * (a * b));
+    double n5 = ((0.5) * (1 - (a * a)) * (1 + b) * (b));
+    double n6 = ((-0.25) * (1 - a) * (1 + b) * (a * b));
+    double n7 = ((-0.5) * (1 - a) * (1 - (b * b)) * (a));
+    double n8 = ((1 - (a * a)) * (1 - (b * b)));
 
-		return (n);
-	}
+    n.setElement(0, n0);
+    n.setElement(1, n1);
+    n.setElement(2, n2);
+    n.setElement(3, n3);
+    n.setElement(4, n4);
+    n.setElement(5, n5);
+    n.setElement(6, n6);
+    n.setElement(7, n7);
+    n.setElement(8, n8);
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
-		double a = g[0]; //g[0] refere-se a coordenada xi
-		double b = g[1]; //g[1] refere-se a coordenada eta
+    return (n);
+  }
 
-		IMatrix dl = new IMatrix(2, 9);
+  @Override
+  public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
+    double a = g[0]; // g[0] refere-se a coordenada xi
+    double b = g[1]; // g[1] refere-se a coordenada eta
 
-		//derivadas em relacao a xi (a = xi e b = eta)
-		double dl0 = (0.25) * (1 - 2 * a) * (1 - b) * b;
-		double dl1 = (1 - b) * a * b;
-		double dl2 = (-1) * (0.25) * (1 + 2 * a) * (1 - b) * b;
-		double dl3 = (0.5) * (1 + 2 * a) * (1 - (b * b));
-		double dl4 = (0.25) * (1 + 2 * a) * (1 + b) * b;
-		double dl5 = (-1) * (1 + b) * a * b;
-		double dl6 = (-1) * (0.25) * (1 - 2 * a) * (1 + b) * b;
-		double dl7 = (-1) * (0.5) * (1 - 2 * a) * (1 - (b * b));
-		double dl8 = (-1) * 2 * (1 - (b * b)) * a;
-		//derivadas em relacao a eta (a = xi e b = eta)
-		double dl9 = (0.25) * (1 - a) * (1 - 2 * b) * a;
-		double dl10 = (-1) * (0.5) * (1 - (a * a)) * (1 - 2 * b);
-		double dl11 = (-1) * (0.25) * (1 + a) * (1 - 2 * b) * a;
-		double dl12 = (-1) * (1 + a) * a * b;
-		double dl13 = (0.25) * (1 + a) * (1 + 2 * b) * a;
-		double dl14 = (0.5) * (1 - (a * a)) * (1 + 2 * b);
-		double dl15 = (-1) * (0.25) * (1 - a) * (1 + 2 * b) * a;
-		double dl16 = (1 - a) * a * b;
-		double dl17 = (-1) * 2 * (1 - (a * a)) * b;
+    IMatrix dl = new IMatrix(2, 9);
 
-		//derivadas em relacao a xi na linha 0 da IMatrix
-		dl.setElement(0, 0, dl0);
-		dl.setElement(0, 1, dl1);
-		dl.setElement(0, 2, dl2);
-		dl.setElement(0, 3, dl3);
-		dl.setElement(0, 4, dl4);
-		dl.setElement(0, 5, dl5);
-		dl.setElement(0, 6, dl6);
-		dl.setElement(0, 7, dl7);
-		dl.setElement(0, 8, dl8);
-		//derivadas em relacao a eta na linha 1 da IMatrix
-		dl.setElement(1, 0, dl9);
-		dl.setElement(1, 1, dl10);
-		dl.setElement(1, 2, dl11);
-		dl.setElement(1, 3, dl12);
-		dl.setElement(1, 4, dl13);
-		dl.setElement(1, 5, dl14);
-		dl.setElement(1, 6, dl15);
-		dl.setElement(1, 7, dl16);
-		dl.setElement(1, 8, dl17);
+    // derivadas em relacao a xi (a = xi e b = eta)
+    double dl0 = (0.25) * (1 - 2 * a) * (1 - b) * b;
+    double dl1 = (1 - b) * a * b;
+    double dl2 = (-1) * (0.25) * (1 + 2 * a) * (1 - b) * b;
+    double dl3 = (0.5) * (1 + 2 * a) * (1 - (b * b));
+    double dl4 = (0.25) * (1 + 2 * a) * (1 + b) * b;
+    double dl5 = (-1) * (1 + b) * a * b;
+    double dl6 = (-1) * (0.25) * (1 - 2 * a) * (1 + b) * b;
+    double dl7 = (-1) * (0.5) * (1 - 2 * a) * (1 - (b * b));
+    double dl8 = (-1) * 2 * (1 - (b * b)) * a;
+    // derivadas em relacao a eta (a = xi e b = eta)
+    double dl9 = (0.25) * (1 - a) * (1 - 2 * b) * a;
+    double dl10 = (-1) * (0.5) * (1 - (a * a)) * (1 - 2 * b);
+    double dl11 = (-1) * (0.25) * (1 + a) * (1 - 2 * b) * a;
+    double dl12 = (-1) * (1 + a) * a * b;
+    double dl13 = (0.25) * (1 + a) * (1 + 2 * b) * a;
+    double dl14 = (0.5) * (1 - (a * a)) * (1 + 2 * b);
+    double dl15 = (-1) * (0.25) * (1 - a) * (1 + 2 * b) * a;
+    double dl16 = (1 - a) * a * b;
+    double dl17 = (-1) * 2 * (1 - (a * a)) * b;
 
-		return (dl);
-	}
+    // derivadas em relacao a xi na linha 0 da IMatrix
+    dl.setElement(0, 0, dl0);
+    dl.setElement(0, 1, dl1);
+    dl.setElement(0, 2, dl2);
+    dl.setElement(0, 3, dl3);
+    dl.setElement(0, 4, dl4);
+    dl.setElement(0, 5, dl5);
+    dl.setElement(0, 6, dl6);
+    dl.setElement(0, 7, dl7);
+    dl.setElement(0, 8, dl8);
+    // derivadas em relacao a eta na linha 1 da IMatrix
+    dl.setElement(1, 0, dl9);
+    dl.setElement(1, 1, dl10);
+    dl.setElement(1, 2, dl11);
+    dl.setElement(1, 3, dl12);
+    dl.setElement(1, 4, dl13);
+    dl.setElement(1, 5, dl14);
+    dl.setElement(1, 6, dl15);
+    dl.setElement(1, 7, dl16);
+    dl.setElement(1, 8, dl17);
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getNaturalNodalCoords() {
-		IMatrix natCoords = new IMatrix(2, 9);
+    return (dl);
+  }
 
-		//coordenadas naturais de xi
-		natCoords.setElement(0, 0, -1);
-		natCoords.setElement(0, 1, 0);
-		natCoords.setElement(0, 2, 1);
-		natCoords.setElement(0, 3, 1);
-		natCoords.setElement(0, 4, 1);
-		natCoords.setElement(0, 5, 0);
-		natCoords.setElement(0, 6, -1);
-		natCoords.setElement(0, 7, -1);
-		natCoords.setElement(0, 8, 0);
+  @Override
+  public IMatrix getNaturalNodalCoords() {
+    IMatrix natCoords = new IMatrix(2, 9);
 
-		//coodenadas naturais de eta
-		natCoords.setElement(1, 0, -1);
-		natCoords.setElement(1, 1, -1);
-		natCoords.setElement(1, 2, -1);
-		natCoords.setElement(1, 3, 0);
-		natCoords.setElement(1, 4, 1);
-		natCoords.setElement(1, 5, 1);
-		natCoords.setElement(1, 6, 1);
-		natCoords.setElement(1, 7, 0);
-		natCoords.setElement(1, 8, 0);
+    // coordenadas naturais de xi
+    natCoords.setElement(0, 0, -1);
+    natCoords.setElement(0, 1, 0);
+    natCoords.setElement(0, 2, 1);
+    natCoords.setElement(0, 3, 1);
+    natCoords.setElement(0, 4, 1);
+    natCoords.setElement(0, 5, 0);
+    natCoords.setElement(0, 6, -1);
+    natCoords.setElement(0, 7, -1);
+    natCoords.setElement(0, 8, 0);
 
-		return natCoords;
-	}
+    // coodenadas naturais de eta
+    natCoords.setElement(1, 0, -1);
+    natCoords.setElement(1, 1, -1);
+    natCoords.setElement(1, 2, -1);
+    natCoords.setElement(1, 3, 0);
+    natCoords.setElement(1, 4, 1);
+    natCoords.setElement(1, 5, 1);
+    natCoords.setElement(1, 6, 1);
+    natCoords.setElement(1, 7, 0);
+    natCoords.setElement(1, 8, 0);
 
-	/** {@inheritDoc} */
-	@Override
-	public String getType() {
-		return "Q9";
-	}
+    return natCoords;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public NaturalCoordsShape getLineShape() {
-		return new L3();
-	}
+  @Override
+  public String getType() {
+    return "Q9";
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public NaturalCoordsShape getAreaShape() {
-		return new Q9();
-	}
+  @Override
+  public NaturalCoordsShape getLineShape() {
+    return new L3();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public NaturalCoordsShape getVolumeShape() {
-		return new Q9();
-	}
+  @Override
+  public NaturalCoordsShape getAreaShape() {
+    return new Q9();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public int getIntegrationOrder() {
-		return 3;
-	}
+  @Override
+  public NaturalCoordsShape getVolumeShape() {
+    return new Q9();
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public int[] getDerivedIntegrationOrder() {
-		int[] a = {3, 3};
-		return a;
-	}
+  @Override
+  public int getIntegrationOrder() {
+    return 3;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public int getNumberOfNodes() {
-		return 9;
-	}
+  @Override
+  public int[] getDerivedIntegrationOrder() {
+    int[] a = { 3, 3 };
+    return a;
+  }
+
+  @Override
+  public int getNumberOfNodes() {
+    return 9;
+  }
 
 }

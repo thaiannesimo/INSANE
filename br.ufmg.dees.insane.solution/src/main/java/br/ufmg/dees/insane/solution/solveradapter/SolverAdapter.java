@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.solution.solveradapter;
 
 import br.ufmg.dees.insane.assembler.Assembler;
@@ -36,51 +37,60 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  */
 public abstract class SolverAdapter {
 
-	private Assembler assembler;
+  private Assembler assembler;
 
-	/**
-	 * Evaluates and returns the xp vector.
-	 * @param c The current equation system matrix.
-	 * @param p The vector p.
-	 * @return The xp vector.
-	 */
-	public abstract IVector getXP(IMatrix c, IVector p);
+  /**
+   * Evaluates and returns the xp vector.
+   * @param c The current equation system matrix.
+   * @param p The vector p.
+   * @return The xp vector.
+   */
+  public abstract IVector getXp(IMatrix c, IVector p);
 
-	/**
-	 * Evaluates and returns the dxq vector.
-	 * @param c The current equation system matrix.
-	 * @param q The current vector q.
-	 * @return The dxq vector.
-	 */
-	public abstract IVector getXQ(IMatrix c, IVector q);
+  /**
+   * Evaluates and returns the dxq vector.
+   * @param c The current equation system matrix.
+   * @param q The current vector q.
+   * @return The dxq vector.
+   */
+  public abstract IVector getXq(IMatrix c, IVector q);
 
-	/**
-	 * Initializes the solver adaptor variables.
-	 * */
-	public void initIterationSolverVariables() {
-	}
+  /**
+   * Initializes the solver adaptor variables.
+   */
+  public void initIterationSolverVariables() {
+  }
 
-	/** Assigns and updates the solver adaptor variables.
-	 * @param lambda The control variable.
-	 * */
-	public void assignAndUpdateSolverVariables(double lambda) {
-	}
-	
-	/** Updates the solver adaptor variables for new active nodes in the model.
-	 * @param factor A double.
-	 * @return A boolean indicating if new nodes were activated. */
-	public boolean updateAssemblerForNewNodes(double factor) {
-		return false;
-	}
+  /**
+   * Assigns and updates the solver adaptor variables.
+   * @param lambda The control variable.
+   */
+  public void assignAndUpdateSolverVariables(double lambda) {
+  }
 
-	/** @return the assembler */
-	public Assembler getAssembler() {
-		return assembler;
-	}
+  /**
+   * Updates the solver adaptor variables for new active nodes in the model.
+   * @param factor A double.
+   * @return A boolean indicating if new nodes were activated.
+   */
+  public boolean updateAssemblerForNewNodes(double factor) {
+    return false;
+  }
 
-	/** @param assembler the assembler to set */
-	public void setAssembler(Assembler assembler) {
-		this.assembler = assembler;
-	}
+  /**
+   * Returns the assembler.
+   * @return the assembler
+   **/
+  public Assembler getAssembler() {
+    return assembler;
+  }
+
+  /**
+   * Sets the assembler.
+   * @param assembler the assembler to set
+   **/
+  public void setAssembler(Assembler assembler) {
+    this.assembler = assembler;
+  }
 
 }

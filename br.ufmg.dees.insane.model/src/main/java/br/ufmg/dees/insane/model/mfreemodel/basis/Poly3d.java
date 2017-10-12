@@ -40,104 +40,106 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 public class Poly3d extends Polynomial {
 
-	/**
-	 *  Constructor for a polynomial in 3D space.
-	 *  @param order The polynomial's order (1=linear, 2=quadratic, ...)
-	 */
-	public Poly3d(int order) {
-		setDegree(order);
-		setNumberOfMonomials();
-		setNumberOfBasisFunctions((order + 1) * (order + 2) * (order + 3) / 6);
-		System.out.println(" *** Polynomial basis: Polynomial 3D degree = " + order + " # of basis functions = " + getNumberOfBasisFunctions());
-	}
+  /**
+   * Constructor for a polynomial in 3D space.
+   * 
+   * @param order The polynomial's order (1=linear, 2=quadratic, ...)
+   */
+  public Poly3d(int order) {
+    setDegree(order);
+    setNumberOfMonomials();
+    setNumberOfBasisFunctions((order + 1) * (order + 2) * (order + 3) / 6);
+    System.out.println(" *** Polynomial basis: Polynomial 3D degree = " + order + " # of basis functions = "
+        + getNumberOfBasisFunctions());
+  }
 
-	/** {@inheritDoc} */	
-	public IVector computeBasis(IPoint3d xq) {
-		int m = getNumberOfBasisFunctions();
-		int nm = getNumberOfMonomials();
-		int n = getDegree();
-		double x = xq.getX();
-		double y = xq.getY();
-		double z = xq.getZ();
-		IVector p = new IVector(m);
-		
-		int l = 0;
-		for (int i = 0; i < nm; i++) {
-			for (int j = 0; j < nm; j++) {
-				for (int k = 0; k < nm; k++) {
-					if ((i + j + k) <= n) {
-						p.setElement(l, Math.pow(x, k) * Math.pow(y, j) * Math.pow(z, i));
-						l++;
-					}
-				}
-			}
-		}
-		
-		return p;
-	}
+  @Override
+  public IVector computeBasis(IPoint3d xq) {
+    int m = getNumberOfBasisFunctions();
+    int nm = getNumberOfMonomials();
+    int n = getDegree();
+    double x = xq.getX();
+    double y = xq.getY();
+    double z = xq.getZ();
+    IVector p = new IVector(m);
 
-	/** {@inheritDoc} */	
-	public IMatrix computeBasisFirstDerivative(IPoint3d xq) {
-		int m = getNumberOfBasisFunctions();
-		int nm = getNumberOfMonomials();
-		int n = getDegree();
-		double x = xq.getX();
-		double y = xq.getY();
-		double z = xq.getZ();
-		IMatrix dp = new IMatrix(m, 3);
-		
-		// dp/dx
-		int l = 0;
-		for (int i = 0; i < nm; i++) {
-			for (int j = 0; j < nm; j++) {
-				for (int k = 0; k < nm; k++) {
-					if ((i + j + k) <= n) {
-						if (k == 0) {
-							dp.setElement(l, 0, 0.0);
-						} else {
-							dp.setElement(l, 0, (k * Math.pow(x, (k - 1))) * Math.pow(y, j) * Math.pow(z, i));
-						}
-						l++;
-					}
-				}
-			}
-		}
-		
-		// dp/dy
-		l = 0;
-		for (int i = 0; i < nm; i++) {
-			for (int j = 0; j < nm; j++) {
-				for (int k = 0; k < nm; k++) {
-					if ((i + j + k) <= n) {
-						if (j == 0) {
-							dp.setElement(l, 1, 0.0);
-						} else {
-							dp.setElement(l, 1, Math.pow(x, k) * (j * Math.pow(y, (j - 1))) * Math.pow(z, i));
-						}
-						l++;
-					}
-				}
-			}
-		}
-		
-		// dp/dz
-		l = 0;
-		for (int i = 0; i < nm; i++) {
-			for (int j = 0; j < nm; j++) {
-				for (int k = 0; k < nm; k++) {
-					if ((i + j + k) <= n) {
-						if (i == 0) {
-							dp.setElement(l, 2, 0.0);
-						} else {
-							dp.setElement(l, 2, Math.pow(x, k) * Math.pow(y, j) * (i * Math.pow(z, (i - 1))));
-						}
-						l++;
-					}
-				}
-			}
-		}
-		
-		return dp;
-	}
-	
+    int l = 0;
+    for (int i = 0; i < nm; i++) {
+      for (int j = 0; j < nm; j++) {
+        for (int k = 0; k < nm; k++) {
+          if ((i + j + k) <= n) {
+            p.setElement(l, Math.pow(x, k) * Math.pow(y, j) * Math.pow(z, i));
+            l++;
+          }
+        }
+      }
+    }
+
+    return p;
+  }
+
+  @Override
+  public IMatrix computeBasisFirstDerivative(IPoint3d xq) {
+    int m = getNumberOfBasisFunctions();
+    int nm = getNumberOfMonomials();
+    int n = getDegree();
+    double x = xq.getX();
+    double y = xq.getY();
+    double z = xq.getZ();
+    IMatrix dp = new IMatrix(m, 3);
+
+    // dp/dx
+    int l = 0;
+    for (int i = 0; i < nm; i++) {
+      for (int j = 0; j < nm; j++) {
+        for (int k = 0; k < nm; k++) {
+          if ((i + j + k) <= n) {
+            if (k == 0) {
+              dp.setElement(l, 0, 0.0);
+            } else {
+              dp.setElement(l, 0, (k * Math.pow(x, (k - 1))) * Math.pow(y, j) * Math.pow(z, i));
+            }
+            l++;
+          }
+        }
+      }
+    }
+
+    // dp/dy
+    l = 0;
+    for (int i = 0; i < nm; i++) {
+      for (int j = 0; j < nm; j++) {
+        for (int k = 0; k < nm; k++) {
+          if ((i + j + k) <= n) {
+            if (j == 0) {
+              dp.setElement(l, 1, 0.0);
+            } else {
+              dp.setElement(l, 1, Math.pow(x, k) * (j * Math.pow(y, (j - 1))) * Math.pow(z, i));
+            }
+            l++;
+          }
+        }
+      }
+    }
+
+    // dp/dz
+    l = 0;
+    for (int i = 0; i < nm; i++) {
+      for (int j = 0; j < nm; j++) {
+        for (int k = 0; k < nm; k++) {
+          if ((i + j + k) <= n) {
+            if (i == 0) {
+              dp.setElement(l, 2, 0.0);
+            } else {
+              dp.setElement(l, 2, Math.pow(x, k) * Math.pow(y, j) * (i * Math.pow(z, (i - 1))));
+            }
+            l++;
+          }
+        }
+      }
+    }
+
+    return dp;
+  }
+
 }

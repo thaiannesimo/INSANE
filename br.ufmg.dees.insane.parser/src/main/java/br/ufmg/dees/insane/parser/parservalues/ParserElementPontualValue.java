@@ -94,7 +94,6 @@ public class ParserElementPontualValue extends ParserElementValue {
     return false;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<Double> getValues(Shape shape, IVector values) {
     return null;

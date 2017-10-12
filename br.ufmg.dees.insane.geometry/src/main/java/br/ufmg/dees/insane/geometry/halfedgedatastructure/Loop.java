@@ -38,69 +38,67 @@ import java.util.List;
  */
 public class Loop implements Serializable {
 
-	/**   */
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private LinkedList<HalfEdge> halfEdgeList = new LinkedList<HalfEdge>();
-	private Face face;
-	private String id;
+  private LinkedList<HalfEdge> halfEdgeList = new LinkedList<HalfEdge>();
+  private Face face;
+  private String id;
 
-	
-	/**
-	 * The constructor of this class.
-	 */
-	public Loop() {
+  /**
+   * The constructor of this class.
+   */
+  public Loop() {
 
-	}
+  }
 
-	
-	/**
-	 * The constructor of this class.
-	 * @param id The identification of this loop. 
-	 */
-	public Loop(String id) {
-		this.id = id;
-	}
+  /**
+   * The constructor of this class.
+   * 
+   * @param id The identification of this loop.
+   */
+  public Loop(String id) {
+    this.id = id;
+  }
 
-	/**
-	 * @return Returns the halfEdgeList.
-	 */
-	public List<HalfEdge> getHalfEdgeList() {
-		return halfEdgeList;
-	}
+  /**
+   * @return Returns the halfEdgeList.
+   */
+  public List<HalfEdge> getHalfEdgeList() {
+    return halfEdgeList;
+  }
 
-	/**
-	 * @param halfEdgeList The halfEdgeList to set.
-	 */
-	public void setHalfEdgeList(LinkedList<HalfEdge> halfEdgeList) {
-		this.halfEdgeList = halfEdgeList;
-	}
+  /**
+   * @param halfEdgeList The halfEdgeList to set.
+   */
+  public void setHalfEdgeList(LinkedList<HalfEdge> halfEdgeList) {
+    this.halfEdgeList = halfEdgeList;
+  }
 
-	/**
-	 * @return Returns the face.
-	 */
-	public Face getFace() {
-		return face;
-	}
+  /**
+   * @return Returns the face.
+   */
+  public Face getFace() {
+    return face;
+  }
 
-	/**
-	 * @param face The face to set.
-	 */
-	public void setFace(Face face) {
-		this.face = face;
-	}
+  /**
+   * @param face The face to set.
+   */
+  public void setFace(Face face) {
+    this.face = face;
+  }
 
-	/**
-	 * @return Returns the id.
-	 */
-	public String getId() {
-		return id;
-	}
+  /**
+   * @return Returns the id.
+   */
+  public String getId() {
+    return id;
+  }
 
-	/**
-	 * @param id The id to set.
-	 */
-	public void setId(String id) {
-		this.id = id;
-	}
+  /**
+   * @param id The id to set.
+   */
+  public void setId(String id) {
+    this.id = id;
+  }
 }

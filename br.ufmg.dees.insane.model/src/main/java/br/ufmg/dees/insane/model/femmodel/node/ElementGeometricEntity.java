@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.node;
 
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
@@ -30,71 +31,75 @@ import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import java.util.ArrayList;
 
 /**
- * A class representing a element geometric entity (Ex.: an Line, an Area or a Volume).
+ * A class representing a element geometric entity (Ex.: an Line, an Area or a
+ * Volume).
+ * 
  * @author Samuel Penna, Roque Pitangueira
- * @since  October 2007, last modified October 2007
+ * @since October 2007, last modified October 2007
  */
 
 public abstract class ElementGeometricEntity implements java.io.Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** The nodes of this geometric entity. */
-	private ArrayList<ElementNode> nodes = new ArrayList<ElementNode>();
-	
-	/** The shape function of this geometric entity. */
-	private Shape shape;
-	
-	/**
-	 * Constructs a ElementGeometricEntity and sets its list of nodes.
-	 * @param nodes The nodes of this ElementGeometricEntity.
-	 */
-	public ElementGeometricEntity(ArrayList<ElementNode> nodes) {
-		this.nodes = nodes;
-	}
-	
-	/**
-	 * Constructs a ElementGeometricEntity and sets its attributes.
-	 * @param nodes The nodes of this geometric entity
-	 * @param shape The shape function of this geometric entity
-	 */
-	public ElementGeometricEntity(ArrayList<ElementNode> nodes, Shape shape) {
-		this.nodes = nodes;
-		this.shape = shape;
-	}
-	
-	/**
-	 * Constructor method.
-	 */
-	public ElementGeometricEntity() {
-	}
+  /** The nodes of this geometric entity. */
+  private ArrayList<ElementNode> nodes = new ArrayList<ElementNode>();
 
-	/**
-	 * @return the nodes
-	 */
-	public ArrayList<ElementNode> getNodes() {
-		return nodes;
-	}
+  /** The shape function of this geometric entity. */
+  private Shape shape;
 
-	/**
-	 * @param nodes the nodes to set
-	 */
-	public void setNodes(ArrayList<ElementNode> nodes) {
-		this.nodes = nodes;
-	}
+  /**
+   * Constructs a ElementGeometricEntity and sets its list of nodes.
+   * 
+   * @param nodes The nodes of this ElementGeometricEntity.
+   */
+  public ElementGeometricEntity(ArrayList<ElementNode> nodes) {
+    this.nodes = nodes;
+  }
 
-	/**
-	 * @return the shape
-	 */
-	public Shape getShape() {
-		return shape;
-	}
+  /**
+   * Constructs a ElementGeometricEntity and sets its attributes.
+   * 
+   * @param nodes The nodes of this geometric entity
+   * @param shape The shape function of this geometric entity
+   */
+  public ElementGeometricEntity(ArrayList<ElementNode> nodes, Shape shape) {
+    this.nodes = nodes;
+    this.shape = shape;
+  }
 
-	/**
-	 * @param shape the shape to set
-	 */
-	public void setShape(Shape shape) {
-		this.shape = shape;
-	}
+  /**
+   * Constructor method.
+   */
+  public ElementGeometricEntity() {
+  }
+
+  /**
+   * @return the nodes
+   */
+  public ArrayList<ElementNode> getNodes() {
+    return nodes;
+  }
+
+  /**
+   * @param nodes the nodes to set
+   */
+  public void setNodes(ArrayList<ElementNode> nodes) {
+    this.nodes = nodes;
+  }
+
+  /**
+   * @return the shape
+   */
+  public Shape getShape() {
+    return shape;
+  }
+
+  /**
+   * @param shape the shape to set
+   */
+  public void setShape(Shape shape) {
+    this.shape = shape;
+  }
 
 }

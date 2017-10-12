@@ -89,11 +89,11 @@ import br.ufmg.dees.insane.commons.command.SelectLineCommand;
 import br.ufmg.dees.insane.commons.command.SelectMouseCommand;
 import br.ufmg.dees.insane.commons.command.SelectWindowCommand;
 import br.ufmg.dees.insane.commons.command.SetMoveMouseCommand;
-import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommand;
-import br.ufmg.dees.insane.commons.command.SetPerspectiveSWCommand;
-import br.ufmg.dees.insane.commons.command.SetPlanXYCommand;
-import br.ufmg.dees.insane.commons.command.SetPlanXZCommand;
-import br.ufmg.dees.insane.commons.command.SetPlanYZCommand;
+import br.ufmg.dees.insane.commons.command.SetPerspectiveSeCommand;
+import br.ufmg.dees.insane.commons.command.SetPerspectiveSwCommand;
+import br.ufmg.dees.insane.commons.command.SetPlanXyCommand;
+import br.ufmg.dees.insane.commons.command.SetPlanXzCommand;
+import br.ufmg.dees.insane.commons.command.SetPlanYzCommand;
 import br.ufmg.dees.insane.commons.command.SetRotationMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetRotationXCommand;
 import br.ufmg.dees.insane.commons.command.SetRotationYCommand;
@@ -117,7 +117,7 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.geo.view.GeoJOGLView;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglView;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -143,15 +143,16 @@ import javax.swing.event.InternalFrameEvent;
 import javax.swing.event.InternalFrameListener;
 
 /**
+ * PlaneInternalInterfaceGeo class.
  * @author Carlos Henrique Belem Vilela, Samuel Silva Penna & Roque Pitangueira
  * @since 17 out 2008
  */
-public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implements InternalFrameListener {
+public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJogl implements InternalFrameListener {
 
   private static final long serialVersionUID = 1L;
   private Locale currentLocale;
 
-  private IView view = new GeoJOGLView(this);
+  private IView view = new GeoJoglView(this);
   private InsaneProperties properties = new InsaneProperties();
   private JPanel drawArea = new JPanel();
   private ArrayList<Command> undoList = new ArrayList<Command>();
@@ -164,8 +165,6 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
   // File Commands
   private Command cmdClose = new CloseAndSaveCommand(this, this.setExtension());
   private Command cmdExit = new ExitCommand(this);
-  private Command cmdNewModel; // = new
-                               // NewGeoModelCommand((InsaneInterface)this.getOwner());
   private Command cmdOpen = new LoadXmlCommand(this, extension);
   private Command cmdSaveFile = new SaveXmlCommand(this, extension);
   private Command cmdSaveFileAs = new SaveAsXmlCommand(this, extension);
@@ -185,14 +184,14 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
   private Command cmdZoomAll = new ZoomAllCommand(this);
   private Command cmdLastZoom = new LastZoomCommand(this);
   private Command cmdRedraw = new RedrawCommand(this);
-  private Command cmdSetPlanXY = new SetPlanXYCommand(this);
-  private Command cmdSetPlanXZ = new SetPlanXZCommand(this);
-  private Command cmdSetPlanYZ = new SetPlanYZCommand(this);
+  private Command cmdSetPlanXy = new SetPlanXyCommand(this);
+  private Command cmdSetPlanXz = new SetPlanXzCommand(this);
+  private Command cmdSetPlanYz = new SetPlanYzCommand(this);
   private Command cmdRotationX = new SetRotationXCommand(this);
   private Command cmdRotationY = new SetRotationYCommand(this);
   private Command cmdRotationZ = new SetRotationZCommand(this);
-  private Command cmdPerspectiveSE = new SetPerspectiveSECommand(this);
-  private Command cmdPerspectiveSW = new SetPerspectiveSWCommand(this);
+  private Command cmdPerspectiveSe = new SetPerspectiveSeCommand(this);
+  private Command cmdPerspectiveSw = new SetPerspectiveSwCommand(this);
   private Command cmdShowSelected = new ShowSelectionCommand(this);
   private Command cmdHideSelected = new HideSelectionCommand(this);
   private Command cmdShowAll = new ShowAllCommand(this);
@@ -704,27 +703,27 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
     this.setInitialInterface();
 
     ((IView) this.view).getController().init();
-    ((GeoJOGLView) this.view).getViewState().setLimits(((GeoJOGLView) this.view).getViewState().getWidth(),
-        ((GeoJOGLView) this.view).getViewState().getHeight(), ((GeoJOGLView) this.view).getViewState().getWidth() * 9);
+    ((GeoJoglView) this.view).getViewState().setLimits(((GeoJoglView) this.view).getViewState().getWidth(),
+        ((GeoJoglView) this.view).getViewState().getHeight(), ((GeoJoglView) this.view).getViewState().getWidth() * 9);
 
     double[] initialLimits = new double[6];
 
-    initialLimits[0] = (((GeoJOGLView) this.view).getViewState().getLimits())[0];
-    initialLimits[1] = (((GeoJOGLView) this.view).getViewState().getLimits())[1];
-    initialLimits[2] = (((GeoJOGLView) this.view).getViewState().getLimits())[2];
-    initialLimits[3] = (((GeoJOGLView) this.view).getViewState().getLimits())[3];
-    initialLimits[4] = (((GeoJOGLView) this.view).getViewState().getLimits())[4];
-    initialLimits[5] = (((GeoJOGLView) this.view).getViewState().getLimits())[5];
+    initialLimits[0] = (((GeoJoglView) this.view).getViewState().getLimits())[0];
+    initialLimits[1] = (((GeoJoglView) this.view).getViewState().getLimits())[1];
+    initialLimits[2] = (((GeoJoglView) this.view).getViewState().getLimits())[2];
+    initialLimits[3] = (((GeoJoglView) this.view).getViewState().getLimits())[3];
+    initialLimits[4] = (((GeoJoglView) this.view).getViewState().getLimits())[4];
+    initialLimits[5] = (((GeoJoglView) this.view).getViewState().getLimits())[5];
 
-    ((GeoJOGLView) this.view).getViewState().setFirstLimits(initialLimits);
+    ((GeoJoglView) this.view).getViewState().setFirstLimits(initialLimits);
 
-    ((GeoJOGLView) this.view).getViewState().getPreviousLimits().add(initialLimits);
+    ((GeoJoglView) this.view).getViewState().getPreviousLimits().add(initialLimits);
 
-    ((GeoJOGLView) this.view).getDrawingArea().setView((GeoJOGLView) view);
-    ((GeoJOGLView) this.view).getDrawingArea().setLimits(((GeoJOGLView) this.view).getViewState().getWidth(),
-        ((GeoJOGLView) this.view).getViewState().getHeight(), ((GeoJOGLView) this.view).getViewState().getWidth() * 2);
+    ((GeoJoglView) this.view).getDrawingArea().setView((GeoJoglView) view);
+    ((GeoJoglView) this.view).getDrawingArea().setLimits(((GeoJoglView) this.view).getViewState().getWidth(),
+        ((GeoJoglView) this.view).getViewState().getHeight(), ((GeoJoglView) this.view).getViewState().getWidth() * 2);
 
-    ((GeoJOGLView) this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
+    ((GeoJoglView) this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
   }
 
   /**
@@ -734,17 +733,16 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
     return ((IView) this.getView()).getController().getModel();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getModule() {
     return InsaneConstants.MODULE_GEOMETRY;
   }
 
-  /** {@inheritDoc} */
   public InsaneProperties getProperties() {
     return properties;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JMenu> getMenuList() {
     ArrayList<JMenu> menus = new ArrayList<JMenu>();
     menus.add(getMenuEdit());
@@ -755,14 +753,14 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
     menus.add(getMenuModify());
     menus.add(getMenuWindow());
 
-    ((DrawingArea) ((GeoJOGLView) this.view).getDrawingArea()).removeAllCommands();
+    ((DrawingArea) ((GeoJoglView) this.view).getDrawingArea()).removeAllCommands();
     this.setMenuFile();
     this.setStateButtons();
 
     return menus;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JToolBar> getNorthToolBarList() {
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
     tbs.add(getToolBarFile());
@@ -773,7 +771,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
     return tbs;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JToolBar> getEastToolBarList() {
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
     tbs.add(getToolBarZoom());
@@ -782,7 +780,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
     return tbs;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public ArrayList<JToolBar> getWestToolBarList() {
     ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
     tbs.add(getToolBarSelect());
@@ -802,10 +800,10 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
     frame.getItemOpenGeometry().setCommand(cmdOpen);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setAllLabels(Locale currentLoc) {
     this.currentLocale = currentLoc;
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", currentLocale);
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", currentLocale);
 
     this.setTitle(bundle.getString("geometry") + ": " + this.getModelName());
 
@@ -1391,27 +1389,27 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
     menuView.add(itemXYPlan);
     itemXYPlan.removeListeners();
-    itemXYPlan.setCommand(cmdSetPlanXY);
+    itemXYPlan.setCommand(cmdSetPlanXy);
     itemXYPlan.addActionListener(this);
 
     menuView.add(itemXZPlan);
     itemXZPlan.removeListeners();
-    itemXZPlan.setCommand(cmdSetPlanXZ);
+    itemXZPlan.setCommand(cmdSetPlanXz);
     itemXZPlan.addActionListener(this);
 
     menuView.add(itemYZPlan);
     itemYZPlan.removeListeners();
-    itemYZPlan.setCommand(cmdSetPlanYZ);
+    itemYZPlan.setCommand(cmdSetPlanYz);
     itemYZPlan.addActionListener(this);
 
     menuView.add(itemPerspectSE);
     itemPerspectSE.removeListeners();
-    itemPerspectSE.setCommand(cmdPerspectiveSE);
+    itemPerspectSE.setCommand(cmdPerspectiveSe);
     itemPerspectSE.addActionListener(this);
 
     menuView.add(itemPerspectSW);
     itemPerspectSW.removeListeners();
-    itemPerspectSW.setCommand(cmdPerspectiveSW);
+    itemPerspectSW.setCommand(cmdPerspectiveSw);
     itemPerspectSW.addActionListener(this);
 
     menuView.addSeparator();
@@ -1877,31 +1875,31 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
     viewToolBar.add(btnXY);
     setDimensionButtons(btnXY);
     btnXY.removeListeners();
-    btnXY.setCommand(cmdSetPlanXY);
+    btnXY.setCommand(cmdSetPlanXy);
     btnXY.addActionListener(this);
 
     viewToolBar.add(btnYZ);
     setDimensionButtons(btnYZ);
     btnYZ.removeListeners();
-    btnYZ.setCommand(cmdSetPlanYZ);
+    btnYZ.setCommand(cmdSetPlanYz);
     btnYZ.addActionListener(this);
 
     viewToolBar.add(btnXZ);
     setDimensionButtons(btnXZ);
     btnXZ.removeListeners();
-    btnXZ.setCommand(cmdSetPlanXZ);
+    btnXZ.setCommand(cmdSetPlanXz);
     btnXZ.addActionListener(this);
 
     viewToolBar.add(btnIsoSE);
     setDimensionButtons(btnIsoSE);
     btnIsoSE.removeListeners();
-    btnIsoSE.setCommand(cmdPerspectiveSE);
+    btnIsoSE.setCommand(cmdPerspectiveSe);
     btnIsoSE.addActionListener(this);
 
     viewToolBar.add(btnIsoSW);
     setDimensionButtons(btnIsoSW);
     btnIsoSW.removeListeners();
-    btnIsoSW.setCommand(cmdPerspectiveSW);
+    btnIsoSW.setCommand(cmdPerspectiveSw);
     btnIsoSW.addActionListener(this);
 
     NumberFormat numberFormat = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
@@ -2222,14 +2220,14 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
     return modifyToolBar;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setInitialInterface() {
-    ((GeoJOGLView) view).getDrawingArea().recompose();
+    ((GeoJoglView) view).getDrawingArea().recompose();
     drawArea.removeAll();
-    drawArea.add(((GeoJOGLView) view).getDrawingArea(), BorderLayout.CENTER);
-    ((GeoJOGLView) view).getDrawingArea().removeAllCommands();
-    ((GeoJOGLView) view).getDrawingArea().setCursor();
-    ((GeoJOGLView) view).getDrawingArea().setClickedCommand(new SelectCommand(this));
+    drawArea.add(((GeoJoglView) view).getDrawingArea(), BorderLayout.CENTER);
+    ((GeoJoglView) view).getDrawingArea().removeAllCommands();
+    ((GeoJoglView) view).getDrawingArea().setCursor();
+    ((GeoJoglView) view).getDrawingArea().setClickedCommand(new SelectCommand(this));
     drawArea.repaint();
     drawArea.updateUI();
     this.repaint();
@@ -2292,7 +2290,6 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
   }
 
   /** Method which executes the desired action to each command. */
-  /** {@inheritDoc} */
   @Override
   public void actionPerformed(ActionEvent evt) {
     CommandHolder obj = (CommandHolder) evt.getSource();
@@ -2311,14 +2308,15 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
     frame.getStatusBar().getSnapButton().setEnabled(true);
     frame.getStatusBar().getSnapButton().setSelected(false);
 
-    frame.getStatusBar().getKeyBoardButton().setEnabled(true);
-    frame.getStatusBar().getKeyBoardButton().setSelected(false);
+    frame.getStatusBar().getKeyboardButton().setEnabled(true);
+    frame.getStatusBar().getKeyboardButton().setSelected(false);
 
     frame.getStatusBar().getMeshBtn().setEnabled(true);
     frame.getStatusBar().getMeshBtn().setSelected(false);
   }
 
   /**
+   * Sets DimensionButtons.
    * @param btn CmdButton
    */
   private void setDimensionButtons(CmdButton btn) {
@@ -2338,6 +2336,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
   class IntFrameListner implements InternalFrameListener {
 
     /**
+     * internalFrameOpened.
      * @param e the Internal Frame Event
      */
     public void internalFrameOpened(InternalFrameEvent e) {
@@ -2345,6 +2344,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
     }
 
     /**
+     * internalFrameClosing.
      * @param e the Internal Frame Event
      */
     public void internalFrameClosing(InternalFrameEvent e) {
@@ -2352,6 +2352,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
     }
 
     /**
+     * internalFrameClosed.
      * @param e the Internal Frame Event
      */
     public void internalFrameClosed(InternalFrameEvent e) {
@@ -2359,6 +2360,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
     }
 
     /**
+     * internalFrameIconified.
      * @param e the Internal Frame Event
      */
     public void internalFrameIconified(InternalFrameEvent e) {
@@ -2366,6 +2368,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
     }
 
     /**
+     * internalFrameDeiconified.
      * @param e the Internal Frame Event
      */
     public void internalFrameDeiconified(InternalFrameEvent e) {
@@ -2373,6 +2376,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
     }
 
     /**
+     * internalFrameActivated.
      * @param e the Internal Frame Event
      */
     public void internalFrameActivated(InternalFrameEvent e) {
@@ -2380,6 +2384,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
     }
 
     /**
+     * internalFrameDeactivated.
      * @param e the Internal Frame Event
      */
     public void internalFrameDeactivated(InternalFrameEvent e) {
@@ -2397,6 +2402,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
   }
 
   /**
+   * Returns view.
    * @return view
    */
   public IView getView() {
@@ -2404,19 +2410,23 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
   }
 
   /**
-   * @param viewGL the view GL
+   * Sets the view GL.
+   * @param viewGl the view GL
    */
-  public void setViewGL(GeoJOGLView viewGL) {
-    this.view = viewGL;
+  public void setViewGl(GeoJoglView viewGl) {
+    this.view = viewGl;
   }
 
-  /**	 */
+  /**
+   * Sets StateUndoRedo.
+   **/
   public void setStateUndoRedo() {
     // TODO Auto-generated method stub
 
   }
 
   /**
+   * Returns the undoList.
    * @return the undoList
    */
   public ArrayList<Command> getUndoList() {
@@ -2424,6 +2434,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
   }
 
   /**
+   * Sets the undoList.
    * @param undoList the undoList to set
    */
   public void setUndoList(ArrayList<Command> undoList) {
@@ -2431,6 +2442,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
   }
 
   /**
+   * Returns the btnSelect.
    * @return the btnSelect
    */
   public static CmdButton getBtnSelect() {
@@ -2438,6 +2450,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
   }
 
   /**
+   * Returns the btnSelectEdge.
    * @return the btnSelectEdge
    */
   public static CmdButton getBtnSelectEdge() {
@@ -2445,6 +2458,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
   }
 
   /**
+   * Returns the btnSelectFace.
    * @return the btnSelectFace
    */
   public static CmdButton getBtnSelectFace() {
@@ -2452,6 +2466,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
   }
 
   /**
+   * Returns the btnSelectVertex.
    * @return the btnSelectVertex
    */
   public static CmdButton getBtnSelectVertex() {
@@ -2459,7 +2474,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameActivated(InternalFrameEvent e) {
     getOwner().getDesktop().setSelectedFrame(e.getInternalFrame());
     setInternalFrame();
@@ -2472,37 +2487,37 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJOGL implemen
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameClosed(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameClosing(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameDeactivated(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameDeiconified(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameIconified(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void internalFrameOpened(InternalFrameEvent e) {
     // TODO Auto-generated method stub
 

@@ -33,7 +33,6 @@ import java.io.Serializable;
 
 /**
  * A class representing a PolarPlaneStrain.
- * 
  * @author Jamile Fuina
  * @since 17/11/2005
  */
@@ -48,7 +47,6 @@ public class PolarPlaneStrainMicroplane extends PolarPlane implements Serializab
     super();
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     int nNos = d.getNumCol();
@@ -71,7 +69,6 @@ public class PolarPlaneStrainMicroplane extends PolarPlane implements Serializab
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
     double lf = p.getElement(3, 0);
@@ -89,7 +86,6 @@ public class PolarPlaneStrainMicroplane extends PolarPlane implements Serializab
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "PolarPlaneStrainMicroplane";

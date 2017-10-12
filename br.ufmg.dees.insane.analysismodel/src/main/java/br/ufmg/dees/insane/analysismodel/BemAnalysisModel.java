@@ -37,7 +37,6 @@ import java.util.HashMap;
 
 /**
  * A class representing a generic BemAnalysisModel. Temporary.
- * 
  * @author Filipe Emanuel
  * @since September 2011
  */
@@ -113,15 +112,15 @@ public abstract class BemAnalysisModel extends AnalysisModel {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -129,29 +128,27 @@ public abstract class BemAnalysisModel extends AnalysisModel {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     // TODO Auto-generated method stub
     return 0;
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     // TODO Auto-generated method stub
     return 0;
   }
 
   @Override
-  public boolean containsDOFlabel(String d) {
+  public boolean containsDofLabel(String d) {
     // TODO Auto-generated method stub
     return false;
   }
 
   /**
-   * Returns the stress recovery terms due to prescribed initial stresses. Used for the local
-   * recovery approach. (YET TO EVALUATE THE POSSIBILITY OF A BETTER WAY)
-   * 
-   * @param vNormal A vector containing the normal direction cosines of the surface at the field
-   *          point.
+   * Returns the stress recovery terms due to prescribed initial stresses. Used for the local recovery approach. (YET TO
+   * EVALUATE THE POSSIBILITY OF A BETTER WAY)
+   * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
    * @param matValues A IMatrix containing the material properties values.
    * @return The matrix containing the stress recovery terms coefficients.
    */
@@ -160,11 +157,9 @@ public abstract class BemAnalysisModel extends AnalysisModel {
   }
 
   /**
-   * Returns the stress recovery terms due to prescribed initial strains. Used for the local
-   * recovery approach. (YET TO EVALUATE THE POSSIBILITY OF A BETTER WAY)
-   * 
-   * @param vNormal A vector containing the normal direction cosines of the surface at the field
-   *          point.
+   * Returns the stress recovery terms due to prescribed initial strains. Used for the local recovery approach. (YET TO
+   * EVALUATE THE POSSIBILITY OF A BETTER WAY)
+   * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
    * @param matValues A IMatrix containing the material properties values.
    * @return The matrix containing the stress recovery terms coefficients.
    */
@@ -173,11 +168,9 @@ public abstract class BemAnalysisModel extends AnalysisModel {
   }
 
   /**
-   * Returns the strain recovery terms due to prescribed initial stresses. Used for the local
-   * recovery approach. (YET TO EVALUATE THE POSSIBILITY OF A BETTER WAY)
-   * 
-   * @param vNormal A vector containing the normal direction cosines of the surface at the field
-   *          point.
+   * Returns the strain recovery terms due to prescribed initial stresses. Used for the local recovery approach. (YET TO
+   * EVALUATE THE POSSIBILITY OF A BETTER WAY)
+   * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
    * @param matValues A IMatrix containing the material properties values.
    * @return The matrix containing the stress recovery terms coefficients.
    */
@@ -186,11 +179,9 @@ public abstract class BemAnalysisModel extends AnalysisModel {
   }
 
   /**
-   * Returns the strain recovery terms due to prescribed initial strains. Used for the local
-   * recovery approach. (YET TO EVALUATE THE POSSIBILITY OF A BETTER WAY)
-   * 
-   * @param vNormal A vector containing the normal direction cosines of the surface at the field
-   *          point.
+   * Returns the strain recovery terms due to prescribed initial strains. Used for the local recovery approach. (YET TO
+   * EVALUATE THE POSSIBILITY OF A BETTER WAY)
+   * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
    * @param matValues A IMatrix containing the material properties values.
    * @return The matrix containing the stress recovery terms coefficients.
    */
@@ -204,7 +195,6 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 
   /**
    * Get the displacement gradient A matrix in local coordinates.
-   * 
    * @param matValues A HashMap containing the material properties values.
    * @return The displacement gradient A matrix.
    */
@@ -214,20 +204,17 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 
   /**
    * Get the displacement gradient B matrix in local coordinates.
-   * 
    * @param matValues A HashMap containing the material properties values.
    * @param dl A matrix containing local derivatives of shape functions.
    * @param cN A matrix containing the nodal coordinates in Cartesian system.
    * @return The displacement gradient B matrix.
    */
-  public IMatrix getDisplacementGradientBMatrix(HashMap<String, Double> matValues, IMatrix dl,
-      IMatrix cN) {
+  public IMatrix getDisplacementGradientBMatrix(HashMap<String, Double> matValues, IMatrix dl, IMatrix cN) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
    * Get the displacement gradient C matrix in local coordinates.
-   * 
    * @param matValues A HashMap containing the material properties values.
    * @return The displacement gradient C matrix.
    */
@@ -237,7 +224,6 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 
   /**
    * Get the T matrix which relates the stress with the displacement gradient.
-   * 
    * @param matValues A HashMap containing the material properties values.
    * @return The T matrix.
    */
@@ -247,7 +233,6 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 
   /**
    * Get the T matrix which relates the strain with the displacement gradient.
-   * 
    * @return The T matrix.
    */
   public IMatrix getDisplacementGradientTStrainMatrix() {
@@ -256,7 +241,6 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 
   /**
    * Get the X matrix which relates the displacements with the displacement gradient.
-   * 
    * @param x A array with the Cartesian coordinates.
    * @return The X matrix.
    */
@@ -265,9 +249,7 @@ public abstract class BemAnalysisModel extends AnalysisModel {
   }
 
   /**
-   * Get the N matrix which relates the stress with the tractions. Used with the displacement
-   * gradient.
-   * 
+   * Get the N matrix which relates the stress with the tractions. Used with the displacement gradient.
    * @param n A IVector with the outward normal components.
    * @return The N matrix.
    */
@@ -277,7 +259,6 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 
   /**
    * Get the L rotation matrix. Used with the displacement gradient.
-   * 
    * @param dl A matrix containing local derivatives of shape functions.
    * @param cN A matrix containing the nodal coordinates in Cartesian system.
    * @param n A IVector with the outward normal components.
@@ -287,13 +268,8 @@ public abstract class BemAnalysisModel extends AnalysisModel {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
-  // ----------------------------------------------- //
-  // ----------------------------------------------- //
-  // ----------------------------------------------- //
-
   /**
    * Reduce the given tensor to the vector format.
-   * 
    * @param e The tensor to be reduced.
    * @return A vector.
    */
@@ -303,7 +279,6 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 
   /**
    * Get the mSymGrad matrix which represents the symmetric part of a gradient vector v.
-   * 
    * @param v An IVector: the gradient of an scalar function.
    * @return The mSymGrad matrix.
    */
@@ -313,7 +288,6 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 
   /**
    * Get the mGrad matrix which represents a gradient vector v.
-   * 
    * @param v An IVector: the gradient of an scalar function.
    * @return The mGrad matrix.
    */

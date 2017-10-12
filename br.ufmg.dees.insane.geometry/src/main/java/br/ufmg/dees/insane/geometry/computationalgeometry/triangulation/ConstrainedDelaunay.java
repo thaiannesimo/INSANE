@@ -33,49 +33,54 @@ import br.ufmg.dees.insane.geometry.meshboundary.VariableDistanceBoundary;
 import java.util.LinkedList;
 import java.util.Vector;
 
-public class ConstrainedDelaunay extends Delaunay{
+public class ConstrainedDelaunay extends Delaunay {
 
-	public ConstrainedDelaunay(){
-		super(0);
-	}
-	
-	public ConstrainedDelaunay(LinkedList<Vertex> vertices) {
-		super(vertices);
-		super.setDelaunay(this);
-		tris = new Vector<TriangleD>();
-		nodes = new Vector<NodeD>();
-		edges = new Vector<EdgeD>();
-	}
-	
-	/**
-	 * This method applies boundary restrictions to the triangulation.
-	 * @param boundary The boundary
-	 */
-	public void applyBoundaryRestrictions(Boundary boundary) {
-		
-		for (int j = 0; j < this.getTris().size(); j++) {
-			if (!boundary.checkBoundary(this.getTriBaricenter(j))) {
-				this.getTris().remove(j);
-				j--;
-			}
-		}
-		
-	}
-	
-	/**
-	 * This method applies boundary restrictions to the triangulation.
-	 * @param boundary The boundary
-	 */
-	public void applyBoundaryRestrictions(VariableDistanceBoundary boundary) {
-		
-		for (int j = 0; j < this.getTris().size(); j++) {
-			if (!boundary.checkBoundary(this.getTriBaricenter(j))) {
-				this.getTris().remove(j);
-				j--;
-			}
-		}
-		
-	}
-	
-	
+  public ConstrainedDelaunay() {
+    super(0);
+  }
+
+  /**
+   * Constructor.
+   * @param vertices vertices
+   */
+  public ConstrainedDelaunay(LinkedList<Vertex> vertices) {
+    super(vertices);
+    super.setDelaunay(this);
+    tris = new Vector<TriangleD>();
+    nodes = new Vector<NodeD>();
+    edges = new Vector<EdgeD>();
+  }
+
+  /**
+   * This method applies boundary restrictions to the triangulation.
+   * 
+   * @param boundary The boundary
+   */
+  public void applyBoundaryRestrictions(Boundary boundary) {
+
+    for (int j = 0; j < this.getTris().size(); j++) {
+      if (!boundary.checkBoundary(this.getTriBaricenter(j))) {
+        this.getTris().remove(j);
+        j--;
+      }
+    }
+
+  }
+
+  /**
+   * This method applies boundary restrictions to the triangulation.
+   * 
+   * @param boundary The boundary
+   */
+  public void applyBoundaryRestrictions(VariableDistanceBoundary boundary) {
+
+    for (int j = 0; j < this.getTris().size(); j++) {
+      if (!boundary.checkBoundary(this.getTriBaricenter(j))) {
+        this.getTris().remove(j);
+        j--;
+      }
+    }
+
+  }
+
 }

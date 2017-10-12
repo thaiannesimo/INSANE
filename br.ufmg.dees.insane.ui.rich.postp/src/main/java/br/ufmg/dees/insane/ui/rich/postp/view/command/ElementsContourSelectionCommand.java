@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -34,109 +35,120 @@ import java.util.ArrayList;
 
 /**
  * Command to set the element result dialog.
+ * 
  * @author Samuel Silva Penna
  * @since December 2008
  */
 public class ElementsContourSelectionCommand implements Command {
 
-//	private GeneralInternalInterfacePostpJOGL parent;
-	private StepPostp model;
-	private PostpModel postpModel;
+  // private GeneralInternalInterfacePostpJOGL parent;
+  private StepPostp model;
+  private PostpModel postpModel;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param parent The parent interface
-	 */
-	public ElementsContourSelectionCommand(GeneralInternalInterfacePostp parent) {
-//		this.parent = parent;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param parent The parent interface
+   */
+  public ElementsContourSelectionCommand(GeneralInternalInterfacePostp parent) {
+    // this.parent = parent;
+  }
 
-	/** {@inheritDoc} */
-	public void execute() {
-//		if (parent != null) {
-//			ArrayList<String> keys = new ArrayList<String>();
-//			this.model = this.parent.getModel();
-//			this.postpModel = this.parent.getPostpModel();
-//			for (int i = 0; i < (this.model.getGeoPostpModelList().get(1)).getPoints().size(); i++) {
-//				PointModel p = (this.model.getGeoPostpModelList().get(1)).getPoints().get(i);
-//				for (int j = 0; j < p.getKeys().size(); j++) {
-//					String key = (p).getKeys().get(j);
-//					if (p.getValue(key) instanceof Double) {
-//						// add the keys if only the keys wasn't add yet.
-//						if (!this.checkKey(keys, key)) {
-//							keys.add(key);
-//						}
-//					}
-//				}
-//			}
-//			String[] keysString = new String[keys.size()];
-//			for (int k = 0; k < keys.size(); k++) {
-//				keysString[k] = keys.get(k);
-//			}
-//			ContoursElementResultsSelectionDialog dlg = new ContoursElementResultsSelectionDialog(parent, keysString);
-//			dlg.setPostpModel(this.postpModel);
-//			dlg.setStePostp(this.model);
-//		} else {
-//			String message = "Select a Frame!";
-//			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
-//		}
-	}
+  @Override
+  public void execute() {
+    // if (parent != null) {
+    // ArrayList<String> keys = new ArrayList<String>();
+    // this.model = this.parent.getModel();
+    // this.postpModel = this.parent.getPostpModel();
+    // for (int i = 0; i <
+    // (this.model.getGeoPostpModelList().get(1)).getPoints().size(); i++) {
+    // PointModel p =
+    // (this.model.getGeoPostpModelList().get(1)).getPoints().get(i);
+    // for (int j = 0; j < p.getKeys().size(); j++) {
+    // String key = (p).getKeys().get(j);
+    // if (p.getValue(key) instanceof Double) {
+    // // add the keys if only the keys wasn't add yet.
+    // if (!this.checkKey(keys, key)) {
+    // keys.add(key);
+    // }
+    // }
+    // }
+    // }
+    // String[] keysString = new String[keys.size()];
+    // for (int k = 0; k < keys.size(); k++) {
+    // keysString[k] = keys.get(k);
+    // }
+    // ContoursElementResultsSelectionDialog dlg = new
+    // ContoursElementResultsSelectionDialog(parent, keysString);
+    // dlg.setPostpModel(this.postpModel);
+    // dlg.setStePostp(this.model);
+    // } else {
+    // String message = "Select a Frame!";
+    // JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error
+    // Message", JOptionPane.ERROR_MESSAGE);
+    // }
+  }
 
-	/**
-	 * Check if a key is in an specified list.
-	 * @param list The list.
-	 * @param s The specified key.
-	 * @return true or false.
-	 */
-	public boolean checkKey(ArrayList<String> list, String s) {
-		for (int i = 0; i < list.size(); i++) {
-			if ((list.get(i)).equals(s)) {
-				return true;
-			}
-		}
-		return false;
-	}
+  /**
+   * Check if a key is in an specified list.
+   * 
+   * @param list The list.
+   * @param s The specified key.
+   * @return true or false.
+   */
+  public boolean checkKey(ArrayList<String> list, String s) {
+    for (int i = 0; i < list.size(); i++) {
+      if ((list.get(i)).equals(s)) {
+        return true;
+      }
+    }
+    return false;
+  }
 
-	/** {@inheritDoc} */
-	public void undo() {
-		
-	}
+  @Override
+  public void undo() {
 
-	/** {@inheritDoc} */
-	public void redo() {
-		
-	}
+  }
 
-	/**
-	 * The method return the model.
-	 * @return Returns The model.
-	 */
-	public StepPostp getModel() {
-		return model;
-	}
+  @Override
+  public void redo() {
 
-	/**
-	 * The method set the field model from the parameter model.
-	 * @param model The model to set.
-	 */
-	public void setModel(StepPostp model) {
-		this.model = model;
-	}
+  }
 
-	/**
-	 * The method return the postpModel.
-	 * @return Returns The postpModel.
-	 */
-	public PostpModel getPostpModel() {
-		return postpModel;
-	}
+  /**
+   * The method return the model.
+   * 
+   * @return Returns The model.
+   */
+  public StepPostp getModel() {
+    return model;
+  }
 
-	/**
-	 * The method set the field postpModel from the parameter postpModel.
-	 * @param postpModel The postpModel to set.
-	 */
-	public void setPostpModel(PostpModel postpModel) {
-		this.postpModel = postpModel;
-	}
+  /**
+   * The method set the field model from the parameter model.
+   * 
+   * @param model The model to set.
+   */
+  public void setModel(StepPostp model) {
+    this.model = model;
+  }
+
+  /**
+   * The method return the postpModel.
+   * 
+   * @return Returns The postpModel.
+   */
+  public PostpModel getPostpModel() {
+    return postpModel;
+  }
+
+  /**
+   * The method set the field postpModel from the parameter postpModel.
+   * 
+   * @param postpModel The postpModel to set.
+   */
+  public void setPostpModel(PostpModel postpModel) {
+    this.postpModel = postpModel;
+  }
 
 }

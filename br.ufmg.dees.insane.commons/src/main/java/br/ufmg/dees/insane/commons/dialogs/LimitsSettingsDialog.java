@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.dialogs;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -46,163 +47,172 @@ import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
-/**This is the dialog box to set limits. 
+/**
+ * This is the dialog box to set limits.
+ * 
  * @author Debora Cordeiro, Carlos Belem
  * @since 22 abr 2009
  */
 public class LimitsSettingsDialog extends JDialog {
 
-	//Variables declaration
-	private static final long serialVersionUID = 1L;
-	private ResourceBundle bundle;
+  // Variables declaration
+  private static final long serialVersionUID = 1L;
+  private ResourceBundle bundle;
 
-	//fields
-	private TextField fieldForX;
-	private TextField fieldForY;
-	private TextField fieldForZ;
-	//labels
-	private JLabel labelX;
-	private JLabel labelY;
-	private JLabel labelZ;
-	//buttons
-	private JButton okButton;
-	private JButton cancelButton;
-	
-	private JPanel panel;
-	private InternalInterface intFrame;
-	private ViewState state;
+  // fields
+  private TextField fieldForX;
+  private TextField fieldForY;
+  private TextField fieldForZ;
+  // labels
+  private JLabel labelX;
+  private JLabel labelY;
+  private JLabel labelZ;
+  // buttons
+  private JButton okButton;
+  private JButton cancelButton;
 
-	/**
-	 * The Constructor method for this class. This Dialog allows the user to change the limits. 
-	 * @param parent the parent
-	 * @param modal the modal
-	 */
-	public LimitsSettingsDialog(InternalInterface parent, boolean modal) {
-		super(parent.getOwner(), modal);
-		this.intFrame = parent;
-		this.state = (ViewState) ((IView) intFrame.getView()).getViewState();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichCrossSection", intFrame.getOwner().getLocale());
-		initComponents();
-	}
-	
-	/**
-	 * The method initializes this dialog.
-	 */
-	private void initComponents() {
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);
-		this.setSize(new Dimension(250, 220));
-		this.setPreferredSize(new Dimension(250, 220));
-		this.setMaximumSize(new Dimension(250, 220));
-		this.setMinimumSize(new Dimension(250, 220));
+  private JPanel panel;
+  private InternalInterface intFrame;
+  private ViewState state;
 
-		this.setResizable(false);
-		this.setTitle(bundle.getString("dlgSLTitle"));
-		this.setLocationRelativeTo(this.intFrame.getOwner());
-		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+  /**
+   * The Constructor method for this class. This Dialog allows the user to
+   * change the limits.
+   * 
+   * @param parent the parent
+   * @param modal the modal
+   */
+  public LimitsSettingsDialog(InternalInterface parent, boolean modal) {
+    super(parent.getOwner(), modal);
+    this.intFrame = parent;
+    this.state = (ViewState) ((IView) intFrame.getView()).getViewState();
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection",
+        intFrame.getOwner().getLocale());
+    initComponents();
+  }
 
-		getContentPane().setLayout(null);
+  /**
+   * The method initializes this dialog.
+   */
+  private void initComponents() {
+    Image ico = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    this.setIconImage(ico);
+    this.setSize(new Dimension(250, 220));
+    this.setPreferredSize(new Dimension(250, 220));
+    this.setMaximumSize(new Dimension(250, 220));
+    this.setMinimumSize(new Dimension(250, 220));
 
-		panel = new JPanel();
-		panel.setLayout(null);
-		panel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSLPPanel"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panel.setBounds(5, 5, 230, 115);
-		getContentPane().add(panel);
+    this.setResizable(false);
+    this.setTitle(bundle.getString("dlgSLTitle"));
+    this.setLocationRelativeTo(this.intFrame.getOwner());
+    setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
-		//labels
-		// x
-		labelX = new JLabel();
-		labelX.setText(bundle.getString("dlgSLLLabelX"));
-		labelX.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(labelX);
-		labelX.setBounds(10, 20, 100, 25);
-		// y
-		labelY = new JLabel();
-		labelY.setText(bundle.getString("dlgSLLLabelY"));
-		labelY.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(labelY);
-		labelY.setBounds(10, 50, 100, 25);
-		// z
-		labelZ = new JLabel();
-		labelZ.setText(bundle.getString("dlgSLLLabelZ"));
-		labelZ.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(labelZ);
-		labelZ.setBounds(10, 80, 100, 25);
+    getContentPane().setLayout(null);
 
-		//fields
-		fieldForX = new TextField();
-		fieldForX.setText("" + ((IView) intFrame.getView()).getViewState().getLimits()[3]);
-		fieldForX.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(fieldForX);
-		fieldForX.setBounds(110, 20, 50, 25);
+    panel = new JPanel();
+    panel.setLayout(null);
+    panel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSLPPanel"),
+        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    panel.setBounds(5, 5, 230, 115);
+    getContentPane().add(panel);
 
-		fieldForY = new TextField();
-		fieldForY.setText("" + ((IView) intFrame.getView()).getViewState().getLimits()[4]);
-		fieldForY.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(fieldForY);
-		fieldForY.setBounds(110, 50, 50, 25);
+    // labels
+    // x
+    labelX = new JLabel();
+    labelX.setText(bundle.getString("dlgSLLLabelX"));
+    labelX.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel.add(labelX);
+    labelX.setBounds(10, 20, 100, 25);
+    // y
+    labelY = new JLabel();
+    labelY.setText(bundle.getString("dlgSLLLabelY"));
+    labelY.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel.add(labelY);
+    labelY.setBounds(10, 50, 100, 25);
+    // z
+    labelZ = new JLabel();
+    labelZ.setText(bundle.getString("dlgSLLLabelZ"));
+    labelZ.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel.add(labelZ);
+    labelZ.setBounds(10, 80, 100, 25);
 
-		fieldForZ = new TextField();
-		fieldForZ.setText("" + ((IView) intFrame.getView()).getViewState().getLimits()[5]);
-		fieldForZ.setFont(new Font("Arial", Font.PLAIN, 11));
-		panel.add(fieldForZ);
-		fieldForZ.setBounds(110, 80, 50, 25);
+    // fields
+    fieldForX = new TextField();
+    fieldForX.setText("" + ((IView) intFrame.getView()).getViewState().getLimits()[3]);
+    fieldForX.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel.add(fieldForX);
+    fieldForX.setBounds(110, 20, 50, 25);
 
-		// OK button
-		okButton = new JButton();
+    fieldForY = new TextField();
+    fieldForY.setText("" + ((IView) intFrame.getView()).getViewState().getLimits()[4]);
+    fieldForY.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel.add(fieldForY);
+    fieldForY.setBounds(110, 50, 50, 25);
 
-		okButton.setText(bundle.getString("dlgSLBtnOk"));
-		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(okButton);
-		okButton.setBounds(30, 130, 80, 25);
-		okButton.addActionListener(new ActionListener() {
+    fieldForZ = new TextField();
+    fieldForZ.setText("" + ((IView) intFrame.getView()).getViewState().getLimits()[5]);
+    fieldForZ.setFont(new Font("Arial", Font.PLAIN, 11));
+    panel.add(fieldForZ);
+    fieldForZ.setBounds(110, 80, 50, 25);
 
-			public void actionPerformed(ActionEvent event) {
-				double limX = Double.parseDouble(fieldForX.getText());
-				double limY = Double.parseDouble(fieldForY.getText());
-				double limZ = Double.parseDouble(fieldForZ.getText());
-				
-				((IView) intFrame.getView()).getViewState().setLimits(limX, limY, limZ);
-				((IView) intFrame.getView()).getViewState().setLimitsHasChanged(true);
-				((IView) intFrame.getView()).getDrawingArea().recompose();
-			
-				close();
-			}
-		});
+    // OK button
+    okButton = new JButton();
 
-		// Cancel button
-		cancelButton = new JButton();
-		cancelButton.setText(bundle.getString("dlgSLBtnCancel"));
-		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(cancelButton);
-		cancelButton.setBounds(140, 130, 80, 25);
-		cancelButton.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent event) {
-				close();
-			}
-		});
-		
-	} //end of initComponents
+    okButton.setText(bundle.getString("dlgSLBtnOk"));
+    okButton.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(okButton);
+    okButton.setBounds(30, 130, 80, 25);
+    okButton.addActionListener(new ActionListener() {
 
-	/**
-	 * The method disposes this dialog.
-	 */
-	private void close() {
-		this.dispose();
-	}
+      public void actionPerformed(ActionEvent event) {
+        double limX = Double.parseDouble(fieldForX.getText());
+        double limY = Double.parseDouble(fieldForY.getText());
+        double limZ = Double.parseDouble(fieldForZ.getText());
 
-	/**
-	 * @return the state
-	 */
-	public ViewState getState() {
-		return state;
-	}
+        ((IView) intFrame.getView()).getViewState().setLimits(limX, limY, limZ);
+        ((IView) intFrame.getView()).getViewState().setLimitsHasChanged(true);
+        ((IView) intFrame.getView()).getDrawingArea().recompose();
 
-	/**
-	 * @param state the state to set
-	 */
-	public void setState(ViewState state) {
-		this.state = state;
-	}
+        close();
+      }
+    });
+
+    // Cancel button
+    cancelButton = new JButton();
+    cancelButton.setText(bundle.getString("dlgSLBtnCancel"));
+    cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(cancelButton);
+    cancelButton.setBounds(140, 130, 80, 25);
+    cancelButton.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent event) {
+        close();
+      }
+    });
+
+  }
+
+  /**
+   * The method disposes this dialog.
+   */
+  private void close() {
+    this.dispose();
+  }
+
+  /**
+   * Returns the state.
+   * @return the state
+   */
+  public ViewState getState() {
+    return state;
+  }
+
+  /**
+   * Sets the state.
+   * @param state the state to set
+   */
+  public void setState(ViewState state) {
+    this.state = state;
+  }
 
 }

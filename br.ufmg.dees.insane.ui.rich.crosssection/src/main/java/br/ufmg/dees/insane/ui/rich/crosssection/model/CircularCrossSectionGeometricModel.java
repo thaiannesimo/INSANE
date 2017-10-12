@@ -40,8 +40,7 @@ import java.io.Serializable;
  * 
  * @author Debora Cordeiro
  */
-public class CircularCrossSectionGeometricModel extends CrossSectionGeometricModel
-    implements Serializable {
+public class CircularCrossSectionGeometricModel extends CrossSectionGeometricModel implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -73,23 +72,24 @@ public class CircularCrossSectionGeometricModel extends CrossSectionGeometricMod
    */
   public void computePoints() {
 
-    ConstructVertex opMV = new ConstructVertex(this.getDataStructure());
+    ConstructVertex opmv = new ConstructVertex(this.getDataStructure());
     IPoint3d start = new IPoint3d(p.getX() - r, p.getY(), p.getZ());
-    opMV.addVertex(p);
-    opMV.addVertex(start);
+    opmv.addVertex(p);
+    opmv.addVertex(start);
 
     Circle curve = new Circle(p, start);
     Vertex vertex = this.getDataStructure().getVerticesList().getLast();
 
-    ConstructEdge opME = new ConstructEdge(this.getDataStructure());
-    opME.addEdge(vertex, vertex, curve);
+    ConstructEdge opme = new ConstructEdge(this.getDataStructure());
+    opme.addEdge(vertex, vertex, curve);
 
-    ConstructFace opMF = new ConstructFace(this.getDataStructure());
-    opMF.addCircularFace(this.getDataStructure().getEdges(vertex).get(0));
+    ConstructFace opmf = new ConstructFace(this.getDataStructure());
+    opmf.addCircularFace(this.getDataStructure().getEdges(vertex).get(0));
 
   }
 
   /**
+   * Returns the p.
    * @return the p
    */
   public IPoint3d getP() {
@@ -97,6 +97,7 @@ public class CircularCrossSectionGeometricModel extends CrossSectionGeometricMod
   }
 
   /**
+   * Sets the p.
    * @param p the p to set
    */
   public void setP(IPoint3d p) {
@@ -104,6 +105,7 @@ public class CircularCrossSectionGeometricModel extends CrossSectionGeometricMod
   }
 
   /**
+   * Returns the r.
    * @return the r
    */
   public double getR() {
@@ -111,38 +113,11 @@ public class CircularCrossSectionGeometricModel extends CrossSectionGeometricMod
   }
 
   /**
+   * Sets the r.
    * @param r the r to set
    */
   public void setR(double r) {
     this.r = r;
   }
-
-  // /** {@inheritDoc} */
-  // @Override
-  // public HashMap<String, Double> calculateProperties() {
-  //
-  // double i = 1.0 / 4.0 * Math.PI * r * r;
-  //
-  //// ((PrescribedDegeneration) this.getDegeneration()).setIx(i);
-  //// ((PrescribedDegeneration) this.getDegeneration()).setIy(i);
-  //// ((PrescribedDegeneration) this.getDegeneration()).setIz(2.0 * i);
-  //// ((PrescribedDegeneration) this.getDegeneration()).setFormFactorY(0.0);
-  ////
-  // HashMap<String, Double> map = new HashMap<String, Double>();
-  //
-  // map.put("AREA", Math.abs(Math.PI * r * r));
-  // map.put("Icx", Math.abs(i));
-  // map.put("Icy", Math.abs(i));
-  // map.put("Icz", Math.abs(i * 2));
-  //
-  // map.put("Ix", i);
-  // map.put("Iy", i);
-  // map.put("Iz", (i * 2));
-  //
-  // map.put("FormFactorY", 0.0);
-  //
-  // return map;
-  //
-  // }
 
 }

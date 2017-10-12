@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp;
 
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
@@ -35,37 +36,40 @@ import br.ufmg.dees.insane.parser.combinations.FramedStaticPhisicallyNonLinearAn
 import javax.swing.event.InternalFrameListener;
 
 /**
+ * InternalInterfacePostp.
  * @author Samuel Penna, Roque Pitangueira
  * @since 29/10/2008
  */
 public abstract class InternalInterfacePostp extends InsaneInternalInterface implements InternalFrameListener {
 
-	/**
-	 * The default serial version ID.
-	 */
-	private static final long serialVersionUID = 1L;
+  /**
+   * The default serial version ID.
+   */
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * A method to return an instance of the InternalInterfaceMeshJOGL according to the Combinable type.
-	 * @param combinable The Combinable instance
-	 * @return the InternalInterfaceMeshJOGL instance
-	 */
-	public static InternalInterfacePostp createInstance(Combinable combinable) {
-		InternalInterfacePostp in = new GeneralInternalInterfacePostp();
-		
-		if (combinable instanceof FramedStaticLinearAnalysis) {
-			
-		} else if (combinable instanceof FramedStaticPhisicallyNonLinearAnalysis) {
-			
-		} else if (combinable instanceof FramedDynamicLinearModalAnalysis) {
-			
-		} else if (combinable instanceof FramedStaticGeometricallyNonLinearAnalysis) {
-			
-		} else {
-			in = new GeneralInternalInterfacePostp();
-		}
-		
-		return in;
-	}
-	
+  /**
+   * A method to return an instance of the InternalInterfaceMeshJOGL according
+   * to the Combinable type.
+   * 
+   * @param combinable The Combinable instance
+   * @return the InternalInterfaceMeshJOGL instance
+   */
+  public static InternalInterfacePostp createInstance(Combinable combinable) {
+    InternalInterfacePostp in = new GeneralInternalInterfacePostp();
+
+    if (combinable instanceof FramedStaticLinearAnalysis) {
+      //does nothing?
+    } else if (combinable instanceof FramedStaticPhisicallyNonLinearAnalysis) {
+      //does nothing?
+    } else if (combinable instanceof FramedDynamicLinearModalAnalysis) {
+      //does nothing?
+    } else if (combinable instanceof FramedStaticGeometricallyNonLinearAnalysis) {
+      //does nothing?
+    } else {
+      in = new GeneralInternalInterfacePostp();
+    }
+
+    return in;
+  }
+
 } // end of this class

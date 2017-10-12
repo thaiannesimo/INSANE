@@ -23,53 +23,55 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.dialogs.ColorSettingsDialog;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
-
 /**
  * This command changes the colors.
+ * 
  * @author Debora Cordeiro, Carlos Belem
  * @since 2008
- *  
+ * 
  */
 public class ColorSettingsCommand implements Command {
 
-	private InternalInterface parent;
-	private boolean hasFaces;
+  private InternalInterface parent;
+  private boolean hasFaces;
 
-	/**
-	 * The constructor. 
-	 * @param parent The InternalInterfaceCrossSection
-	 * @param hasFaces a boolean indicating whether the model has faces or not
-	 */
-	public ColorSettingsCommand(InternalInterface parent, boolean hasFaces) {
-		this.parent = parent;
-		this.hasFaces = hasFaces;	
-	}
-	
-	/**
-	 *The execute method for this command. It calls the dialog box.
-	 */
-	public void execute() {
-		
-		ColorSettingsDialog dlg = new ColorSettingsDialog(parent, false, hasFaces);
-		dlg.setVisible(true);	
-			
-	}
+  /**
+   * The constructor.
+   * 
+   * @param parent The InternalInterfaceCrossSection
+   * @param hasFaces a boolean indicating whether the model has faces or not
+   */
+  public ColorSettingsCommand(InternalInterface parent, boolean hasFaces) {
+    this.parent = parent;
+    this.hasFaces = hasFaces;
+  }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-	}
+  /**
+   * The execute method for this command. It calls the dialog box.
+   */
+  public void execute() {
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+    ColorSettingsDialog dlg = new ColorSettingsDialog(parent, false, hasFaces);
+    dlg.setVisible(true);
+
+  }
+
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

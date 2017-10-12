@@ -32,15 +32,15 @@ import java.io.Serializable;
 
 /**
  * The class represents an orthographic projection.
+ * 
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1
  */
 public abstract class Orthographics extends Parallels implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc} */
-	@Override
-	public abstract IMatrix getMatrix();
+  @Override
+  public abstract IMatrix getMatrix();
 
 }

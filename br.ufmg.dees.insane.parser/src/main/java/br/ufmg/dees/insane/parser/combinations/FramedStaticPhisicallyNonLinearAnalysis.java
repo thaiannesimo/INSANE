@@ -38,18 +38,18 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.materialMedia.constitutivemodel.OnePointConstModel;
-import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.materialpoint.MaterialPoint;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.OnePointConstModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.CrossSection;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
-import br.ufmg.dees.insane.model.femmodel.load.FEMLoading;
+import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -94,32 +94,25 @@ import java.util.HashMap;
 import java.util.LinkedList;
 
 /**
- * A class to combine the numerical core classes resulting in a framed static
- * non linear analysis.
- * 
+ * A class to combine the numerical core classes resulting in a framed static non linear analysis.
  * @author Samuel Penna & Roque Pitangueira & Carlos Belem & Debora Cordeiro.
  * @since 18/05/2010
  */
 public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implements Serializable {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
   private HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap;
   private ContinuousPointModel continuousPointModel;
 
   /**
-   * Constructor default.
+   * Default constructor.
    */
   public FramedStaticPhisicallyNonLinearAnalysis() {
 
   }
 
   /**
-   * Constructs a Framed Static Phisically Non Linear Analysis and assigns the
-   * chosen analysis model.
-   * 
+   * Constructs a Framed Static Phisically Non Linear Analysis and assigns the chosen analysis model.
    * @param analysisModelLabel the label of the chosen analysis model
    */
   public FramedStaticPhisicallyNonLinearAnalysis(String analysisModelLabel) {
@@ -131,7 +124,6 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
     this.setConstitutiveModel(new OnePointConstModel());
 
     this.addMaterial("Material", "ConcreteEC2", this.getValidMaterialMap("ConcreteEC2"));
-    HalfEdgeDataStructure data = new HalfEdgeDataStructure();
     Vertex v1 = new Vertex("v1", new IPoint3d(-1.0, -1.0, 0.0));
     Vertex v2 = new Vertex("v2", new IPoint3d(1.0, -1.0, 0.0));
     Vertex v3 = new Vertex("v3", new IPoint3d(-1.0, 1.0, 0.0));
@@ -142,6 +134,8 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
     verticesList.add(v2);
     verticesList.add(v3);
     verticesList.add(v4);
+
+    HalfEdgeDataStructure data = new HalfEdgeDataStructure();
     data.setVerticesList(verticesList);
 
     LinkedList<HalfEdge> halfEdgeList = new LinkedList<HalfEdge>();
@@ -176,18 +170,12 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
     super.setLoadCases(new ArrayList<LoadCase>());
   }
 
-  /**
-   * @return the label of this class.
-   */
+  @Override
   public String getLabel() {
     return "Framed Static Phisically Non-Linear Analysis";
   }
 
-  /**
-   * A method to set the analysis model.
-   * 
-   * @param s the AnalysisModel label
-   */
+  @Override
   public void setAnalysisModel(String s) {
     super.setAnalysisModel(s);
 
@@ -198,8 +186,8 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
     }
   }
 
-  /** {@inheritDoc} */
-  protected ArrayList<AnalysisModel> getValidAnalysisModelsFromINSANE() {
+  @Override
+  protected ArrayList<AnalysisModel> getValidAnalysisModelsFromInsane() {
     ArrayList<AnalysisModel> anlModelList = new ArrayList<AnalysisModel>();
     anlModelList.add(new TimoshenkoSpaceFrame());
     anlModelList.add(new EulerSpaceFrame());
@@ -207,10 +195,8 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
     return anlModelList;
   }
 
-  /**
-   * @return the analysis type list.
-   */
-  protected ArrayList<IterativeStrategy> getValidIterativeStrategyFromINSANE() {
+  @Override
+  protected ArrayList<IterativeStrategy> getValidIterativeStrategyFromInsane() {
     ArrayList<IterativeStrategy> iteStratList = new ArrayList<IterativeStrategy>();
     iteStratList.add(new LoadControl());
     iteStratList.add(new DisplacementControl());
@@ -224,23 +210,15 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
     return iteStratList;
   }
 
-  /**
-   * @return the analysis type list.
-   */
-  public String[] getValidStepsFromINSANE() {
+  @Override
+  public String[] getValidStepsFromInsane() {
     String[] keys = new String[2];
     keys[0] = "StandardNewtonRaphson";
     keys[1] = "ModifiedNewtonRaphson";
     return keys;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.parser.combinations.Combinable#getStep(java.lang.String)
-   * @param key string
-   * @return step
-   */
+  @Override
   protected Step getStep(String key) {
     if (key.equals("StandardNewtonRaphson")) {
       return new StandardNewtonRaphson();
@@ -251,28 +229,21 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
     return null;
   }
 
-  /**
-   * @return the analysis type list.
-   */
+  @Override
   public String[] getSolutionValues() {
     StaticEquilibriumPath sol = new StaticEquilibriumPath();
     return sol.getKeys();
   }
 
-  /**
-   * @return the analysis type list.
-   */
+  @Override
   public Solution getSolution() {
     IterativeStrategy[] is = new IterativeStrategy[1];
-    is[0] = this.getIterativeStrategy(
-        (String) this.getSolutionMap().get(StaticEquilibriumPath.ITERATIVE_STRATEGY));
+    is[0] = this.getIterativeStrategy((String) this.getSolutionMap().get(StaticEquilibriumPath.ITERATIVE_STRATEGY));
 
-    this.getSolutionMap().put(LoadControl.LOAD_FACTOR,
-        Double.parseDouble((String) (this.getSolutionMap().get(LoadControl.LOAD_FACTOR))));
+    this.getSolutionMap().put(LoadControl.LOAD_FACTOR, Double.parseDouble((String) (this.getSolutionMap().get(LoadControl.LOAD_FACTOR))));
 
     if (is[0] instanceof DisplacementControl) {
-      this.getSolutionMap().put(DisplacementControl.DIRECTION_CONTROL, Integer
-          .parseInt((String) (this.getSolutionMap().get(DisplacementControl.DIRECTION_CONTROL))));
+      this.getSolutionMap().put(DisplacementControl.DIRECTION_CONTROL, Integer.parseInt((String) (this.getSolutionMap().get(DisplacementControl.DIRECTION_CONTROL))));
     }
 
     is[0].setIterativeStrategy(this.getSolutionMap());
@@ -282,48 +253,39 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
     Step step = this.getStep((String) this.getSolutionMap().get("STEP"));
     this.getSolutionMap().put(StaticEquilibriumPath.STEP, step);
 
-    this.getSolutionMap().put(StaticEquilibriumPath.NUM_MAX_ITERATIONS, Integer
-        .parseInt((String) (this.getSolutionMap().get(StaticEquilibriumPath.NUM_MAX_ITERATIONS))));
-    this.getSolutionMap().put(StaticEquilibriumPath.NUM_MAX_STEPS, Integer
-        .parseInt((String) (this.getSolutionMap().get(StaticEquilibriumPath.NUM_MAX_STEPS))));
-    this.getSolutionMap().put(StaticEquilibriumPath.CONVERGENCE_TYPE, Byte
-        .parseByte((String) (this.getSolutionMap().get(StaticEquilibriumPath.CONVERGENCE_TYPE))));
-    this.getSolutionMap().put(StaticEquilibriumPath.TOLERANCE,
-        Double.parseDouble((String) (this.getSolutionMap().get(StaticEquilibriumPath.TOLERANCE))));
+    this.getSolutionMap().put(StaticEquilibriumPath.NUM_MAX_ITERATIONS, Integer.parseInt((String) (this.getSolutionMap().get(StaticEquilibriumPath.NUM_MAX_ITERATIONS))));
+    this.getSolutionMap().put(StaticEquilibriumPath.NUM_MAX_STEPS, Integer.parseInt((String) (this.getSolutionMap().get(StaticEquilibriumPath.NUM_MAX_STEPS))));
+    this.getSolutionMap().put(StaticEquilibriumPath.CONVERGENCE_TYPE, Byte.parseByte((String) (this.getSolutionMap().get(StaticEquilibriumPath.CONVERGENCE_TYPE))));
+    this.getSolutionMap().put(StaticEquilibriumPath.TOLERANCE, Double.parseDouble((String) (this.getSolutionMap().get(StaticEquilibriumPath.TOLERANCE))));
 
     StaticEquilibriumPath sep = new StaticEquilibriumPath();
     sep.setStaticEquilibriumPath(this.getSolutionMap());
     return sep;
   }
 
-  /**
-   * @return the analysis type list.
-   */
+  @Override
   public String getSolutionName() {
     return "StaticEquilibriumPath";
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void addMaterial(String label, String instance, HashMap<String, Double> map) {
     Material mat = Material.createInstance(instance);
     mat.setMaterialValues(map);
     super.getMaterialsMap().put(label, mat);
   }
 
-  /** {@inheritDoc} */
   @Override
-  protected ArrayList<Degeneration> getValidDegenerationsFromINSANE() {
+  protected ArrayList<Degeneration> getValidDegenerationsFromInsane() {
     ArrayList<Degeneration> degenerationsList = new ArrayList<Degeneration>();
     degenerationsList.add(new CrossSection());
 
     return degenerationsList;
   }
 
-  /**
-   * @return the arraylist of degenerations.
-   */
+  @Override
   public ArrayList<String> getValidDegenerationTypes() {
-    ArrayList<Degeneration> degenerationList = this.getValidDegenerationsFromINSANE();
+    ArrayList<Degeneration> degenerationList = this.getValidDegenerationsFromInsane();
     ArrayList<String> m = new ArrayList<String>();
     for (int i = 0; i < degenerationList.size(); i++) {
       if (degenerationList.get(i) instanceof CrossSection) {
@@ -334,13 +296,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 
   }
 
-  /**
-   * This method returns a hash map with the necessary values for a given
-   * instance.
-   * 
-   * @param s the instance name
-   * @return the material values
-   */
+  @Override
   public Object getValidDegenerationMap(String s) {
 
     Degeneration deg = null;
@@ -352,14 +308,6 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 
     return values;
   }
-
-  /**
-   * Allows the degeneration creation.
-   * 
-   * @param label the degeneration's label.
-   * @param instance the type.
-   * @param values the degeneration's value.
-   */
 
   @Override
   public void addDegeneration(String label, String instance, Object values) {
@@ -377,12 +325,9 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
         matPoint.setLabel("MP-" + f.getId().trim());
         matPoint.setContinuousPointModel(continuousPointModel);
         matPoint.setCm(this.getConstitutiveModel());
-        // matPoint.setCm(new OnePointConstModel());
         matPoint.setMaterial(this.getMaterialsMap().get(f.getValue("materialLabel")));
-        matPoint.setPoint(new IPoint3d(((IPoint3d) f.getValue("point")).getZ(),
-            ((IPoint3d) f.getValue("point")).getY(), ((IPoint3d) f.getValue("point")).getX()));
-        matPoint.setVolume((Double) f.getValue("dz"), (Double) f.getValue("dy"),
-            (Double) f.getValue("dx"));
+        matPoint.setPoint(new IPoint3d(((IPoint3d) f.getValue("point")).getZ(), ((IPoint3d) f.getValue("point")).getY(), ((IPoint3d) f.getValue("point")).getX()));
+        matPoint.setVolume((Double) f.getValue("dz"), (Double) f.getValue("dy"), (Double) f.getValue("dx"));
         matPoints.add(matPoint);
       }
 
@@ -396,7 +341,6 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 
   /**
    * Allows the degeneration creation.
-   * 
    * @param data the data structure
    * @return the map
    */
@@ -411,25 +355,19 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
       double dy = (Double) face.getValue("dy");
       double dz = (Double) face.getValue("dz");
 
-      IGeometricPoint newGeoP = new IGeometricPoint(new IPoint3d(-p.getZ(), p.getY(), -p.getX()),
-          new IVolume(dz, dy, dx));
+      IGeometricPoint newGeoP = new IGeometricPoint(new IPoint3d(-p.getZ(), p.getY(), -p.getX()), new IVolume(dz, dy, dx));
 
       newGeoPoints.add(newGeoP);
 
     }
 
-    DomainDiscretizedGeometricProperties domainDiscretizedGeoProp = new DomainDiscretizedGeometricProperties(
-        newGeoPoints);
+    DomainDiscretizedGeometricProperties domainDiscretizedGeoProp = new DomainDiscretizedGeometricProperties(newGeoPoints);
 
     double a = domainDiscretizedGeoProp.getArea();
     double ix = domainDiscretizedGeoProp.getInertiaZ();
     double iy = domainDiscretizedGeoProp.getInertiaY();
-    // double iz = domainDiscretizedGeoProp.getInertiaX();
-    double fy = domainDiscretizedGeoProp.getFormFactorY();
-    double fx = domainDiscretizedGeoProp.getFormFactorZ();
 
-    double dA = (Double) data.getFacesList().get(0).getValue("dx")
-        * (Double) data.getFacesList().get(0).getValue("dy");
+    double dA = (Double) data.getFacesList().get(0).getValue("dx") * (Double) data.getFacesList().get(0).getValue("dy");
     double auxQy = 0.0;
     double auxQx = 0.0;
 
@@ -445,46 +383,37 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
     double xC = auxQy / a;
     double yC = auxQx / a;
 
-    // Moment of inertia (xC, yC)
-    // applying Parallel Axis Theorem... (iC = i - area * d * d)
-    double iCX = ix - a * yC * yC;
-    double iCY = iy - a * xC * xC;
-
-    double iCXY = 0.0;
+    double icxy = 0.0;
 
     for (int i = 0; i < data.getFacesList().size(); i++) {
-      iCXY += dA * (((IPoint3d) data.getFacesList().get(i).getValue("point")).getX() - xC)
-          * (((IPoint3d) data.getFacesList().get(i).getValue("point")).getY() - yC);
+      icxy += dA * (((IPoint3d) data.getFacesList().get(i).getValue("point")).getX() - xC) * (((IPoint3d) data.getFacesList().get(i).getValue("point")).getY() - yC);
     }
 
-    System.out.println("Icxy: discrete " + iCXY);
+    // Moment of inertia (xC, yC) applying Parallel Axis Theorem... (iC = i - area * d * d)
+    double icx = ix - a * yC * yC;
+    double icy = iy - a * xC * xC;
 
-    data.getVerticesList().get(0).setValue("PRODUCT_OF_INERTIA_YZ", iCXY);
-    data.getVerticesList().get(0).setValue("INERTIA_y", iCY);
-    data.getVerticesList().get(0).setValue("INERTIA_X", iCX + iCY);
-    data.getVerticesList().get(0).setValue("INERTIA_Z", iCX);
-    data.getVerticesList().get(0).setValue("AREA", iCX);
+    data.getVerticesList().get(0).setValue("PRODUCT_OF_INERTIA_YZ", icxy);
+    data.getVerticesList().get(0).setValue("INERTIA_y", icy);
+    data.getVerticesList().get(0).setValue("INERTIA_X", icx + icy);
+    data.getVerticesList().get(0).setValue("INERTIA_Z", icx);
+    data.getVerticesList().get(0).setValue("AREA", icx);
     data.getVerticesList().get(0).setValue("Centroid", new IPoint3d(xC, yC, 0.0));
 
     HashMap<String, Double> map = new HashMap<String, Double>();
     map.put("AREA", a);
-    map.put("INERTIA_X", iCX + iCY);
-    map.put("INERTIA_y", iCY);
-    map.put("INERTIA_Z", iCX);
+    map.put("INERTIA_X", icx + icy);
+    map.put("INERTIA_y", icy);
+    map.put("INERTIA_Z", icx);
     map.put("HEIGHT", 0.0);
     map.put("THICKNESS", 0.0);
-    map.put("FORM_FACTOR_Y", fy);
-    map.put("FORM_FACTOR_Z", fx);
+    map.put("FORM_FACTOR_Y", domainDiscretizedGeoProp.getFormFactorY());
+    map.put("FORM_FACTOR_Z", domainDiscretizedGeoProp.getFormFactorZ());
 
     return map;
   }
 
-  /**
-   * This method returns an object with the existing degeneration values.
-   * 
-   * @param key the material's name
-   * @return the map with the materials values
-   */
+  @Override
   public HashMap<String, Double> getDegenerationValues(String key) {
     HashMap<String, Double> map = new HashMap<String, Double>();
     if (this.getDegenerationsMap().keySet().contains(key)) {
@@ -493,8 +422,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 
       } else {
         map = new HashMap<String, Double>();
-        map.put("MATERIAL_POINTS", Double
-            .parseDouble("" + this.getDegenerationsMap().get(key).getMaterialPoints().size()));
+        map.put("MATERIAL_POINTS", Double.parseDouble("" + this.getDegenerationsMap().get(key).getMaterialPoints().size()));
       }
     }
 
@@ -502,31 +430,16 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 
   }
 
-  /**
-   * This method sets a degeneration value by receiving the degeneration's
-   * label, the value's key and the value itself.
-   * 
-   * @param key the values's name
-   * @param label the degeneration's label
-   * @param value the value
-   */
+  @Override
   public void setDegenerationValues(String label, String key, double value) {
 
   }
 
-  /**
-   * This method sets a material value by receiving the material's label, the
-   * value's key and the value itself.
-   * 
-   * @param key the values's name
-   * @param label the degeneration's label
-   * @param value the value
-   */
+  @Override
   public void setMaterialValues(String label, String key, double value) {
     this.getMaterialsMap().get(label).setMaterialValues(key, value);
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<String> getUsedMaterialsList() {
     ArrayList<String> usedMat = new ArrayList<String>();
@@ -546,12 +459,6 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
     return usedMat;
   }
 
-  /**
-   * Gets the material of a prescribed degeneration.
-   * 
-   * @param deg the degeneration's label
-   * @return mat the material's label
-   */
   @Override
   public String getMaterialOfDegeneration(String deg) {
     Degeneration degeneretion = this.getDegenerationsMap().get(deg);
@@ -565,14 +472,9 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
     return mat;
   }
 
-  /**
-   * Gets the material of a prescribed degeneration.
-   * 
-   * @param dataStructure the data structure
-   * @return femModel
-   */
+  @Override
   public FemModel buildFemModel(HalfEdgeDataStructure dataStructure) {
-    ArrayList<String> dOFLabels = super.getAnalysisModelDOFLabels().getPointValue();
+    ArrayList<String> dofLabels = super.getAnalysisModelDofLabels().getPointValue();
 
     FemModel model = new FemModel();
 
@@ -616,28 +518,27 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
       DoublePointValues springs = new DoublePointValues();
       springs.setPoint(vertex.getCoords());
 
-      for (int j = 0; j < dOFLabels.size(); j++) {
+      for (int j = 0; j < dofLabels.size(); j++) {
         try {
-          restraints.addPointValue((Boolean) vertex.getValue("RESTRAINT-" + dOFLabels.get(j)));
+          restraints.addPointValue((Boolean) vertex.getValue("RESTRAINT-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
           restraints.addPointValue(false);
         }
 
         try {
-          preDisplacements
-              .addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
+          preDisplacements.addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
           preDisplacements.addPointValue(0.0);
         }
 
         try {
-          mass.addPointValue((Double) vertex.getValue("MASS-" + dOFLabels.get(j)));
+          mass.addPointValue((Double) vertex.getValue("MASS-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
           mass.addPointValue(0.0);
         }
 
         try {
-          springs.addPointValue((Double) vertex.getValue("SPRING-" + dOFLabels.get(j)));
+          springs.addPointValue((Double) vertex.getValue("SPRING-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
           springs.addPointValue(0.0);
         }
@@ -647,11 +548,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
       node.setNodeValues(Node.PRE_STATE_VARIABLE, preDisplacements);
       node.setNodeValues(Node.COEFFICIENTS_C, springs);
       node.setNodeValues(Node.COEFFICIENTS_A, mass);
-
-      /*****************************************/
       node.setAngle(0.0);
-      /*****************************************/
-
       model.add(node);
     }
 
@@ -663,38 +560,22 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
       element.setLabel(edge.getId());
       element.setAnalysisModel(super.getAnalysisModel());
       element.setMyProblemDriver(super.getProblemDriver());
-      /*****************************************/
 
-      element.setShape(this.getValidShapesFromINSANE().get(0));
+      element.setShape(this.getValidShapesFromInsane().get(0));
 
-      /*****************************************/
-      // element.setConstitutiveModel(((Degeneration)
-      // super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial().getConstitutiveModels().get(0));
-      element.addDegeneration(
-          (Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")));
+      element.addDegeneration((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")));
 
-      /*****************************************/
-      if (!model.getDegenerationsList().contains(
-          (Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))) {
+      if (!model.getDegenerationsList().contains((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))) {
         model.add((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")));
       }
 
-      if (!model.getMaterialsList()
-          .contains(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))
-              .getMaterial())) {
-        model.add(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))
-            .getMaterial());
+      if (!model.getMaterialsList().contains(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial())) {
+        model.add(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial());
       }
 
-      if (!model.getConstitutiveModelsList()
-          .contains(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))
-              .getMaterial().getConstitutiveModels().get(0))) {
-        model.add(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))
-            .getMaterial().getConstitutiveModels().get(0));
+      if (!model.getConstitutiveModelsList().contains(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial().getConstitutiveModels().get(0))) {
+        model.add(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial().getConstitutiveModels().get(0));
       }
-      /*****************************************/
-
-      ArrayList<ElementNode> list = new ArrayList<ElementNode>();
 
       // initial incidence node
       ElementNode enStart = new ElementNode();
@@ -716,29 +597,27 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
       DoublePointValues preDisplacementsF = new DoublePointValues();
       preDisplacementsF.setPoint(edge.getVStart().getCoords());
 
-      for (int j = 0; j < dOFLabels.size(); j++) {
+      for (int j = 0; j < dofLabels.size(); j++) {
         try {
-          releasesI.addPointValue((Boolean) edge.getValue("RELEASE-" + dOFLabels.get(j) + "-I"));
+          releasesI.addPointValue((Boolean) edge.getValue("RELEASE-" + dofLabels.get(j) + "-I"));
         } catch (NullPointerException e) {
           releasesI.addPointValue(false);
         }
 
         try {
-          releasesF.addPointValue((Boolean) edge.getValue("RELEASE-" + dOFLabels.get(j) + "-F"));
+          releasesF.addPointValue((Boolean) edge.getValue("RELEASE-" + dofLabels.get(j) + "-F"));
         } catch (NullPointerException e) {
           releasesF.addPointValue(false);
         }
 
         try {
-          preDisplacementsI.addPointValue(
-              (Double) edge.getVStart().getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
+          preDisplacementsI.addPointValue((Double) edge.getVStart().getValue("PREDISPLACEMENT-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
           preDisplacementsI.addPointValue(0.0);
         }
 
         try {
-          preDisplacementsF.addPointValue(
-              (Double) edge.getVEnd().getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
+          preDisplacementsF.addPointValue((Double) edge.getVEnd().getValue("PREDISPLACEMENT-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
           preDisplacementsF.addPointValue(0.0);
         }
@@ -750,11 +629,10 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
       enStart.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, preDisplacementsI);
       enEnd.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, preDisplacementsF);
 
-      /*****************************************/
       enStart.setAngle(0.0);
       enEnd.setAngle(0.0);
-      /*****************************************/
 
+      ArrayList<ElementNode> list = new ArrayList<ElementNode>();
       list.add(enStart);
       list.add(enEnd);
 
@@ -766,7 +644,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
     // setting the Loadings list
     for (int i = 0; i < this.getLoadings().size(); i++) {
       Loading loading = this.getLoadings().get(i);
-      FEMLoading newLoading = new FEMLoading();
+      FemLoading newLoading = new FemLoading();
 
       newLoading.setLabel(loading.getId());
 
@@ -775,8 +653,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
       keysNodal.addAll(loading.getNodalLoads().keySet());
       HashMap<Node, PointValues> mapNodal = new HashMap<Node, PointValues>();
       for (int j = 0; j < loading.getNodalLoads().keySet().size(); j++) {
-        mapNodal.put(model.getNode(keysNodal.get(j)),
-            loading.getNodalLoads().get(keysNodal.get(j)));
+        mapNodal.put(model.getNode(keysNodal.get(j)), loading.getNodalLoads().get(keysNodal.get(j)));
       }
       newLoading.setNodalValues(mapNodal);
 
@@ -800,7 +677,6 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 
             pointLoads.add(pl);
           } else if (domainLoads.get(k) instanceof DomainLineLoad) {
-            ElementLoad el = new ElementLineLoad();
 
             PointLoad pl1 = new PointLoad();
             pl1.setCoord(domainLoads.get(k).getList().get(0).getCoord());
@@ -810,6 +686,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
             pl2.setCoord(domainLoads.get(k).getList().get(1).getCoord());
             pl2.setLoad(domainLoads.get(k).getList().get(1).getLoads());
 
+            ElementLoad el = new ElementLineLoad();
             ((ElementLineLoad) el).add(pl1);
             ((ElementLineLoad) el).add(pl2);
             ((ElementLineLoad) el).initShape();
@@ -836,8 +713,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
           InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
 
           iniEqLoad.setElement(model.getElement(keysIniEq.get(j).split("-")[1].trim()));
-          iniEqLoad.setNodeLabel((model.getElement(keysIniEq.get(j).split("-")[1].trim()))
-              .getIncidence().get(0).getLabel());
+          iniEqLoad.setNodeLabel((model.getElement(keysIniEq.get(j).split("-")[1].trim())).getIncidence().get(0).getLabel());
           iniEqLoad.setLoad(loading.getInitialEquivalentNodalLoads().get(keysIniEq.get(j)));
 
           arrayIniEq.add(iniEqLoad);
@@ -847,8 +723,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
           InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
 
           iniEqLoad.setElement(model.getElement(keysIniEq.get(j).split("-")[1].trim()));
-          iniEqLoad.setNodeLabel((model.getElement(keysIniEq.get(j).split("-")[1].trim()))
-              .getIncidence().get(1).getLabel());
+          iniEqLoad.setNodeLabel((model.getElement(keysIniEq.get(j).split("-")[1].trim())).getIncidence().get(1).getLabel());
           iniEqLoad.setLoad(loading.getInitialEquivalentNodalLoads().get(keysIniEq.get(j)));
 
           arrayIniEq.add(iniEqLoad);
@@ -863,8 +738,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 
       for (int j = 0; j < loading.getTemperature().keySet().size(); j++) {
 
-        DoublePointValues tempLoad = new DoublePointValues(
-            loading.getTemperature().get(keysTemp.get(j)));
+        DoublePointValues tempLoad = new DoublePointValues(loading.getTemperature().get(keysTemp.get(j)));
 
         newLoading.setElmThermalLoad(model.getElement(keysTemp.get(j)), tempLoad);
 
@@ -899,24 +773,25 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
     return model;
   }
 
-  /**
-   * Verifies if everything is ok with the model information. a) Element without
-   * section b) Section without material c) Section with null inertia d) Section
-   * without alpha (if there is a temperature change) e) Section without height
-   * (if there is a temperature change) f) Load combination without load cases
-   * g) No load combinations
-   * 
-   * @param dataStructure the Half Edge Data Structure to verify
-   * @return message The error message.
-   */
+  @Override
   public String verifyDataConsistency(HalfEdgeDataStructure dataStructure) {
     int a = 0;
     int b = 0;
     int c = 0;
+
+    //just to avoid warnings... correct checking must be implemented
+    a = 0;
+    b = 0;
+    c = 0;
+    
     int d = 0;
     int e = 0;
     int f = 0;
     int g = 0;
+
+    //just to avoid warnings... correct checking must be implemented
+    d = 0;
+    e = 0;
 
     ArrayList<String> edgesWithTemp = new ArrayList<String>();
 
@@ -925,8 +800,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
       ArrayList<String> list = new ArrayList<String>();
       list.addAll(l.getTemperature().keySet());
       for (int k = 0; k < list.size(); k++) {
-        if ((l.getTemperature().get(list.get(k)).getDoublePointValue(0) != 0.0)
-            || (l.getTemperature().get(list.get(k)).getDoublePointValue(0) != 0.0)
+        if ((l.getTemperature().get(list.get(k)).getDoublePointValue(0) != 0.0) || (l.getTemperature().get(list.get(k)).getDoublePointValue(0) != 0.0)
             || (l.getTemperature().get(list.get(k)).getDoublePointValue(0) != 0.0)) {
 
           edgesWithTemp.add(list.get(k));
@@ -990,29 +864,24 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
     return msg;
   }
 
-  /**
-   * @return the degenerationsDataStructureMap
-   */
+
+  @Override
   public HashMap<String, HalfEdgeDataStructure> getDegenerationsDataStructureMap() {
     return degenerationsDataStructureMap;
   }
 
-  /**
-   * @param degenerationsDataStructureMap the degenerationsDataStructureMap to
-   *          set
-   */
-  public void setDegenerationsDataStructureMap(
-      HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap) {
+  @Override
+  public void setDegenerationsDataStructureMap(HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap) {
     this.degenerationsDataStructureMap = degenerationsDataStructureMap;
   }
 
   @Override
   public void setMaterialAtDegeneration(String label, String instance, String mat) {
     // TODO Auto-generated method stub
-
   }
 
   /**
+   * Returns the continuousPointModel.
    * @return the continuousPointModel
    */
   public ContinuousPointModel getContinuousPointModel() {
@@ -1020,6 +889,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
   }
 
   /**
+   * Sets ContinuousPointModel.
    * @param continuousPointModel the continuousPointModel to set
    */
   public void setContinuousPointModel(ContinuousPointModel continuousPointModel) {
@@ -1027,7 +897,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
   }
 
   @Override
-  protected ArrayList<Shape> getValidShapesFromINSANE() {
+  protected ArrayList<Shape> getValidShapesFromInsane() {
     ArrayList<Shape> list = new ArrayList<Shape>();
     if (this.getAnalysisModel() instanceof EulerSpaceFrame) {
       list.add(new HermiteL2());
@@ -1038,4 +908,5 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
     }
     return list;
   }
+  
 }

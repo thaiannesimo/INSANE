@@ -33,31 +33,35 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.util.ArrayList;
 
-/** A class defining a BEM integration criteria.
+/**
+ * A class defining a BEM integration criteria.
+ * 
  * @author Filipe Emanuel
  * @since June 2012
  */
 public abstract class BemIntegrationCriteria {
 
-	private ArrayList<IMatrix> integCriterion;
+  private ArrayList<IMatrix> integCriterion;
 
-	/**
-	 * Get the gauss quadrature order for regular integration for given minimum distance and singularity order.
-	 * @param be The boundary element to be integrated.
-	 * @param cp The current collocation node.
-	 * @param fs The fundamental solution.
-	 * @return The Gauss quadrature order.
-	 */
-	public abstract int getNumberOfGaussPoints(BemElement be, BemNode cp, FundamentalSolution fs);
+  /**
+   * Get the gauss quadrature order for regular integration for given minimum
+   * distance and singularity order.
+   * 
+   * @param be The boundary element to be integrated.
+   * @param cp The current collocation node.
+   * @param fs The fundamental solution.
+   * @return The Gauss quadrature order.
+   */
+  public abstract int getNumberOfGaussPoints(BemElement be, BemNode cp, FundamentalSolution fs);
 
-	/** @return The integration criterion */
-	public ArrayList<IMatrix> getIntegCriterion() {
-		return integCriterion;
-	}
+  /** @return The integration criterion */
+  public ArrayList<IMatrix> getIntegCriterion() {
+    return integCriterion;
+  }
 
-	/** @param integCriterion The integration criterion to be set*/
-	public void setIntegCriterion(ArrayList<IMatrix> integCriterion) {
-		this.integCriterion = integCriterion;
-	}
+  /** @param integCriterion The integration criterion to be set */
+  public void setIntegCriterion(ArrayList<IMatrix> integCriterion) {
+    this.integCriterion = integCriterion;
+  }
 
 }

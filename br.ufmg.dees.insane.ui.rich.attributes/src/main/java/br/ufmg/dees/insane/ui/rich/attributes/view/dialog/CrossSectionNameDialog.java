@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -49,158 +50,145 @@ import javax.swing.JTextField;
  */
 public class CrossSectionNameDialog extends JDialog implements ActionListener {
 
-	private static final long serialVersionUID = 1L;
-	public static final int OK_OPTION = 0;
-	public static final int CANCEL_OPTION = 1;
-	private JButton btnOk, btnCancel;
-	private boolean existName;
-	private int optionButton = CANCEL_OPTION;
-	private JTextField txtfName;
-	private Container container;
-	private ResourceBundle bundle;
-	private ArrayList<String> listNames;
+  private static final long serialVersionUID = 1L;
+  public static final int OK_OPTION = 0;
+  public static final int CANCEL_OPTION = 1;
+  private JButton btnOk;
+  private JButton btnCancel;
+  private boolean existName;
+  private int optionButton = CANCEL_OPTION;
+  private JTextField txtfName;
+  private Container container;
+  private ResourceBundle bundle;
+  private ArrayList<String> listNames;
 
-	/**
-	 * Default constructor.
-	 * @param frame The InsaneInterface
-	 * @param dlg The JDialog
-	 * @param listNames The ArrayList of strings
-	 */
-	public CrossSectionNameDialog(InsaneInterface frame, JDialog dlg, ArrayList<String> listNames) {
-		super(dlg, null, true);
-		this.listNames = listNames;
-		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", frame.getLocale());
-		this.setTitle(bundle.getString("dlgCrossSec_msg7"));
-		initialize();
-		this.setDimensionComponent(this, new Dimension(240, 100));
-		this.setLocationRelativeTo(dlg);
-		this.setVisible(true);
-	}
+  /**
+   * Default constructor.
+   * 
+   * @param frame The InsaneInterface
+   * @param dlg The JDialog
+   * @param listNames The ArrayList of strings
+   */
+  public CrossSectionNameDialog(InsaneInterface frame, JDialog dlg, ArrayList<String> listNames) {
+    super(dlg, null, true);
+    this.listNames = listNames;
+    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
+    this.setTitle(bundle.getString("dlgCrossSec_msg7"));
+    initialize();
+    this.setDimensionComponent(this, new Dimension(240, 100));
+    this.setLocationRelativeTo(dlg);
+    this.setVisible(true);
+  }
 
-	
+  /** Initializes the components of the dialog. */
+  public void initialize() {
+    Dimension dimTxtFields = new Dimension(150, 20);
+    Dimension dimLabels = new Dimension(50, 20);
 
-	/** Initializes the components of the dialog. */
-	public void initialize() {
-		Dimension dimPanel = new Dimension(240, 35);
-		Dimension dimButtons = new Dimension(85, 25);
-		Dimension dimTxtFields = new Dimension(150, 20);
-		Dimension dimLabels = new Dimension(50, 20);
+    // Labels
+    JLabel lblName = new JLabel(bundle.getString("dlgCrossSec_msg4"));
+    this.setDimensionComponent(lblName, dimLabels);
 
-		// ----------------------------------------------------------------------
-		// Labels
-		JLabel lblName = new JLabel(bundle.getString("dlgCrossSec_msg4"));
-		this.setDimensionComponent(lblName, dimLabels);
+    // TextFields
+    txtfName = new JTextField("Section" + (listNames.size() + 1));
+    this.setDimensionComponent(txtfName, dimTxtFields);
 
-		// ----------------------------------------------------------------------
-		// TextFields
-		txtfName = new JTextField("Section" + (listNames.size() + 1));
-		this.setDimensionComponent(txtfName, dimTxtFields);
+    // Buttons
+    Dimension dimButtons = new Dimension(85, 25);
+    btnOk = new JButton(bundle.getString("btnOk"));
+    this.setDimensionComponent(btnOk, dimButtons);
+    btnOk.addActionListener(this);
 
-		// ----------------------------------------------------------------------
-		// Buttons
-		btnOk = new JButton(bundle.getString("btnOk"));
-		this.setDimensionComponent(btnOk, dimButtons);
-		btnOk.addActionListener(this);
+    btnCancel = new JButton(bundle.getString("btnCancel"));
+    this.setDimensionComponent(btnCancel, dimButtons);
+    btnCancel.addActionListener(this);
+    getRootPane().setDefaultButton(btnCancel);
 
-		btnCancel = new JButton(bundle.getString("btnCancel"));
-		this.setDimensionComponent(btnCancel, dimButtons);
-		btnCancel.addActionListener(this);
-		getRootPane().setDefaultButton(btnCancel);
+    // Panels
+    JPanel panel1 = new JPanel();
+    panel1.setLayout(new FlowLayout(FlowLayout.LEFT));
+    Dimension dimPanel = new Dimension(240, 35);
+    this.setDimensionComponent(panel1, dimPanel);
+    panel1.add(lblName);
+    panel1.add(txtfName);
 
-		// ----------------------------------------------------------------------
-		// Panels
-		JPanel panel1 = new JPanel();
-		panel1.setLayout(new FlowLayout(FlowLayout.LEFT));
-		this.setDimensionComponent(panel1, dimPanel);
-		panel1.add(lblName);
-		panel1.add(txtfName);
+    JPanel panelButtons = new JPanel();
+    panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 0));
+    this.setDimensionComponent(panelButtons, dimPanel);
+    panelButtons.add(btnOk);
+    panelButtons.add(btnCancel);
 
-		JPanel panelButtons = new JPanel();
-		panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 0));
-		this.setDimensionComponent(panelButtons, dimPanel);
-		panelButtons.add(btnOk);
-		panelButtons.add(btnCancel);
+    // The Container
+    container = getContentPane();
+    container.setLayout(new BorderLayout());
+    container.add(BorderLayout.CENTER, panel1);
+    container.add(BorderLayout.SOUTH, panelButtons);
+  }
 
-		// ----------------------------------------------------------------------
-		// The Container
-		container = getContentPane();
-		container.setLayout(new BorderLayout());
-		container.add(BorderLayout.CENTER, panel1);
-		container.add(BorderLayout.SOUTH, panelButtons);
-	}
+  /**
+   * Sets the dimensions for the components.
+   * 
+   * @param comp The Component
+   * @param dim The Dimension
+   */
+  private void setDimensionComponent(Component comp, Dimension dim) {
+    comp.setSize(dim);
+    comp.setPreferredSize(dim);
+    comp.setMinimumSize(dim);
+    comp.setMaximumSize(dim);
+  }
 
-	
+  @Override
+  public String getName() {
+    return this.txtfName.getText();
+  }
 
-	/**
-	 * Sets the dimensions for the components.
-	 * @param comp The Component
-	 * @param dim The Dimension
-	 */
-	private void setDimensionComponent(Component comp, Dimension dim) {
-		comp.setSize(dim);
-		comp.setPreferredSize(dim);
-		comp.setMinimumSize(dim);
-		comp.setMaximumSize(dim);
-	}
+  /**
+   * Returns the option_button.
+   * 
+   * @return optionButton
+   */
+  public int getOptionButton() {
+    return this.optionButton;
+  }
 
-	
+  @Override
+  public void actionPerformed(ActionEvent e) {
 
-	/** {@inheritDoc} */
-	public String getName() {
-		return this.txtfName.getText();
-	}
+    if (e.getSource() == btnOk) {
+      if (!nameExist()) {
+        this.setVisible(false);
+        this.optionButton = OK_OPTION;
+      } else {
+        this.setVisible(true);
+      }
+    } else {
+      this.setVisible(false);
+      this.optionButton = CANCEL_OPTION;
+    }
+  }
 
-	
+  /**
+   * Verify if the name of the model already exist.
+   * 
+   * @return existName
+   */
+  private boolean nameExist() {
+    this.existName = false;
 
-	/**
-	 * Returns the option_button.
-	 * @return optionButton
-	 */
-	public int getOptionButton() {
-		return this.optionButton;
-	}
+    if (listNames.size() != 0) {
+      for (int i = 0; i < listNames.size(); i++) {
+        String name = listNames.get(i);
 
-	
+        if (name.equalsIgnoreCase(txtfName.getText())) {
 
-	/** {@inheritDoc} */
-	public void actionPerformed(ActionEvent e) {
+          String message = bundle.getString("dlgCrossSec_msg8");
+          JOptionPane.showMessageDialog(this, message, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
+          existName = true;
+        }
+      } // end for
+    }
+    return this.existName;
+  }
 
-		if (e.getSource() == btnOk) {
-			if (!nameExist()) {
-				this.setVisible(false);
-				this.optionButton = OK_OPTION;
-			} else {
-				this.setVisible(true);
-			}
-		} else {
-			this.setVisible(false);
-			this.optionButton = CANCEL_OPTION;
-		}
-	}
-
-	
-
-	/**
-	 * Verify if the name of the model already exist.
-	 * @return existName
-	 */
-	private boolean nameExist() {
-		this.existName = false;
-
-		if (listNames.size() != 0) {
-			for (int i = 0; i < listNames.size(); i++) {
-				String name = listNames.get(i);
-
-				if (name.equalsIgnoreCase(txtfName.getText())) {
-
-					String message = bundle.getString("dlgCrossSec_msg8");
-					JOptionPane.showMessageDialog(this, message, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
-					existName = true;
-				}
-			} // end for
-		}
-		return this.existName;
-	}
-
-} // end
-
+}

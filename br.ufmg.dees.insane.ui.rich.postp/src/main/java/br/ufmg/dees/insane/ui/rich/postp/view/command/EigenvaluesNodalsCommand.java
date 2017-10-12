@@ -58,7 +58,7 @@ public class EigenvaluesNodalsCommand implements Command {
     this.parent = parent;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     if (parent != null) {
       ArrayList<String> keys = new ArrayList<String>();
@@ -85,8 +85,7 @@ public class EigenvaluesNodalsCommand implements Command {
       dlg.setVisible(true);
     } else {
       String message = "Select a Frame!";
-      JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message",
-          JOptionPane.ERROR_MESSAGE);
+      JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
     }
   }
 
@@ -106,12 +105,12 @@ public class EigenvaluesNodalsCommand implements Command {
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
 
   }

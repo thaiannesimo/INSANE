@@ -36,67 +36,72 @@ import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
-
-/**This is the command that discretizes a given cross section. 
-* @author Débora Cordeiro
-* @since 2008
-*/
+/**
+ * This is the command that discretizes a given cross section.
+ * 
+ * @author Débora Cordeiro
+ * @since 2008
+ */
 public class DiscretizeCrossSectionCommand implements Command {
 
-	private InternalInterfaceCrossSection parent;
-	
-	/**
-	 * the Constructor.
-	 * @param parent the InternalInterfaceCrossSection
-	 */
-	public DiscretizeCrossSectionCommand(InternalInterfaceCrossSection parent) {
-		this.parent = parent;
+  private InternalInterfaceCrossSection parent;
 
-	}
+  /**
+   * the Constructor.
+   * 
+   * @param parent the InternalInterfaceCrossSection
+   */
+  public DiscretizeCrossSectionCommand(InternalInterfaceCrossSection parent) {
+    this.parent = parent;
 
-	/**
-	 * The execute method.<br>
-	 * Calls the {@link DiscretizeCrossSectionDialog}
-	 */
-	public void execute() {
-		String msg1 = "";
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichCrossSection", parent.getLocale());
-					
-		int size = ((CrossSectionController) ((IView) parent.getView()).getController()).getCrossSection().getDataStructure().getFacesList().size();
-		if (size != 0) {
-			if (!((CrossSectionController) ((IView) parent.getView()).getController()).getCrossSection().isModelValid()) {
-				msg1 += bundle.getString("intersectionWarning1");
-			
-			} 
-			
-			if (!((CrossSectionController) ((IView) parent.getView()).getController()).getCrossSection().isModelValid2()) {
-				msg1 += bundle.getString("intersectionWarning3");
-						
-			}
-		} else {
-			msg1 = bundle.getString("discretizeWarning");
-		
-		}		
-		
-		if (msg1.equals("")) {
-			DiscretizeCrossSectionDialog dlg = new DiscretizeCrossSectionDialog(parent, false);
-			dlg.setVisible(true);	
-		} else {
-			JOptionPane.showMessageDialog(parent, msg1, bundle.getString("discretizeWarningTitle"), JOptionPane.INFORMATION_MESSAGE);
-		}
-	}
+  }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
+  /**
+   * The execute method.<br>
+   * Calls the {@link DiscretizeCrossSectionDialog}
+   */
+  public void execute() {
+    String msg1 = "";
+    ResourceBundle bundle = ResourceBundle
+        .getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection", parent.getLocale());
 
-	}
+    int size = ((CrossSectionController) ((IView) parent.getView()).getController()).getCrossSection()
+        .getDataStructure().getFacesList().size();
+    if (size != 0) {
+      if (!((CrossSectionController) ((IView) parent.getView()).getController()).getCrossSection().isModelValid()) {
+        msg1 += bundle.getString("intersectionWarning1");
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+      }
+
+      if (!((CrossSectionController) ((IView) parent.getView()).getController()).getCrossSection().isModelValid2()) {
+        msg1 += bundle.getString("intersectionWarning3");
+
+      }
+    } else {
+      msg1 = bundle.getString("discretizeWarning");
+
+    }
+
+    if (msg1.equals("")) {
+      DiscretizeCrossSectionDialog dlg = new DiscretizeCrossSectionDialog(parent, false);
+      dlg.setVisible(true);
+    } else {
+      JOptionPane.showMessageDialog(parent, msg1, bundle.getString("discretizeWarningTitle"),
+          JOptionPane.INFORMATION_MESSAGE);
+    }
+  }
+
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

@@ -23,40 +23,41 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.VisibleLoadCombinationDialog;
 
-
 /**
  * Class to command the load visibility.
  *
  */
 public class VisibleLoadCombinationCommand implements Command {
-	
-	private InternalInterfaceAttributes	intFrame;
-	    
-    /**
-     *  @param parent The parent InternalInterface
-     */
-    public VisibleLoadCombinationCommand(/*General*/InternalInterfaceAttributes parent) {
-    	this.intFrame = parent;
-	
-    }
 
-	 /** {@inheritDoc} */
-    public void execute() {
-    	VisibleLoadCombinationDialog dlg = new VisibleLoadCombinationDialog(intFrame);
-		dlg.setVisible(true);
-	}
+  private InternalInterfaceAttributes intFrame;
 
-	/** Impossible to redo - Not implemented. */
-    public void redo() {
-    }
-    
-	/** Impossible to undo - Not implemented. */
-    public void undo() {
-    }
+  /**
+   * Constructor.
+   * @param parent The parent InternalInterface
+   */
+  public VisibleLoadCombinationCommand(/* General */InternalInterfaceAttributes parent) {
+    this.intFrame = parent;
+
+  }
+
+  @Override
+  public void execute() {
+    VisibleLoadCombinationDialog dlg = new VisibleLoadCombinationDialog(intFrame);
+    dlg.setVisible(true);
+  }
+
+  /** Impossible to redo - Not implemented. */
+  public void redo() {
+  }
+
+  /** Impossible to undo - Not implemented. */
+  public void undo() {
+  }
 }

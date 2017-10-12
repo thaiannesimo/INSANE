@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -33,9 +34,8 @@ import java.beans.PropertyVetoException;
 import javax.swing.JInternalFrame;
 
 /**
- * This class is a implementation of the interface Command.
- * its unabled to undo or redo.
- * its "execute" method simple closes the current model.
+ * This class is a implementation of the interface Command. its unabled to undo
+ * or redo. its "execute" method simple closes the current model.
  *
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @since January 2004
@@ -43,53 +43,53 @@ import javax.swing.JInternalFrame;
  * @version 18/05/2007
  */
 public class CloseCommand implements Command {
-    
-    private InternalInterface intFrame;
-	
-    /**
-     * Creates new CloseCommand.
-     *
-     * @see gui.command.AAAcommand#execute()
-     * @param parent The JInternalFrame parent.
-     */
-    public CloseCommand(InternalInterface parent) {
-        this.intFrame = parent;
+
+  private InternalInterface intFrame;
+
+  /**
+   * Creates new CloseCommand.
+   *
+   * @see gui.command.AAAcommand#execute()
+   * @param parent The JInternalFrame parent.
+   */
+  public CloseCommand(InternalInterface parent) {
+    this.intFrame = parent;
+  }
+
+  /**
+   * Closes the current model.
+   */
+  public void execute() {
+    JInternalFrame interAux = ((InsaneInterface) intFrame.getOwner()).getDesktop().getSelectedFrame();
+    try {
+      interAux.setIcon(true);
+    } catch (PropertyVetoException e1) {
+      // TODO Auto-generated catch block
+      e1.printStackTrace();
     }
-	
-    /**
-     * Closes the current model.
-     */
-    public void execute() {
-    	JInternalFrame interAux = ((InsaneInterface) intFrame.getOwner()).getDesktop().getSelectedFrame();
-    	try {
-			interAux.setIcon(true);
-		} catch (PropertyVetoException e1) {
-			// TODO Auto-generated catch block
-			e1.printStackTrace();
-		}
-    	interAux.dispose();
-    	try {
-			((InsaneInterface) intFrame.getOwner()).getDesktop().getAllFrames()[0].setSelected(true);
-		} catch (PropertyVetoException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-    	((InsaneInterface) intFrame.getOwner()).getStatusBar().disableStateButtons();
-    	((InsaneInterface) intFrame.getOwner()).getItemClose().setCommand(new DoesNothingCommand());
-    	((InsaneInterface) intFrame.getOwner()).getItemSave().setCommand(new DoesNothingCommand());
-    	((InsaneInterface) intFrame.getOwner()).getItemSaveAs().setCommand(new DoesNothingCommand());
+    interAux.dispose();
+    try {
+      ((InsaneInterface) intFrame.getOwner()).getDesktop().getAllFrames()[0].setSelected(true);
+    } catch (PropertyVetoException e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
     }
- 
-    /**
-     * Impossible to undo - Not implemented.
-     */
-    public void undo() {
-    }
-	
-    /**
-     * Impossible to redo - Not implemented.
-     */
-    public void redo() {
-    }
-    
+    ((InsaneInterface) intFrame.getOwner()).getStatusBar().disableStateButtons();
+    ((InsaneInterface) intFrame.getOwner()).getItemClose().setCommand(new DoesNothingCommand());
+    ((InsaneInterface) intFrame.getOwner()).getItemSave().setCommand(new DoesNothingCommand());
+    ((InsaneInterface) intFrame.getOwner()).getItemSaveAs().setCommand(new DoesNothingCommand());
+  }
+
+  /**
+   * Impossible to undo - Not implemented.
+   */
+  public void undo() {
+  }
+
+  /**
+   * Impossible to redo - Not implemented.
+   */
+  public void redo() {
+  }
+
 }

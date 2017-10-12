@@ -62,7 +62,7 @@ public class SelectClearCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
     ((IView) this.parent.getView()).getController().deSelectAll();
     ((IView) this.parent.getView()).getDrawingArea().display();
@@ -70,13 +70,11 @@ public class SelectClearCommand implements Command {
     ((IView) this.parent.getView()).getViewState().getFaceVisualizable().setSelectable(false);
     ((IView) this.parent.getView()).getViewState().getEdgeVisualizable().setSelectable(false);
     ((IView) this.parent.getView()).getViewState().getVertexVisualizable().setSelectable(false);
-    ((IView) this.parent.getView()).getViewState().getDegenerationVisualizable()
-        .setSelectable(false);
+    ((IView) this.parent.getView()).getViewState().getDegenerationVisualizable().setSelectable(false);
 
     ((IView) this.parent.getView()).getController().setSelectedEdgesList(new ArrayList<Edge>());
     ((IView) this.parent.getView()).getController().setSelectedFacesList(new ArrayList<Face>());
-    ((IView) this.parent.getView()).getController()
-        .setSelectedVerticesList(new ArrayList<Vertex>());
+    ((IView) this.parent.getView()).getController().setSelectedVerticesList(new ArrayList<Vertex>());
 
     ((IView) this.parent.getView()).getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 
@@ -85,12 +83,12 @@ public class SelectClearCommand implements Command {
     GeneralInternalInterfacePostp.getDegenerationSelectButton().setBackground(Color.LIGHT_GRAY);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void undo() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void redo() {
   }
 

@@ -34,7 +34,6 @@ import java.util.HashMap;
 
 /**
  * A class representing an BemPlaneStrain analysis model.
- * 
  * @author Filipe Emanuel, Rodrigo Peixoto.
  * @since August 2011.
  */
@@ -68,8 +67,6 @@ public class BemPlaneStrain extends BemPlaneElasticity {
     String[] dLabels = { "Stress_Sxx", "Stress_Syy", "Stress_Sxy", "Stress_Szz" };
     return dLabels;
   }
-
-  // ----
 
   @Override
   public IMatrix getDisplacementGradientTStressMatrix(HashMap<String, Double> matValues) {
@@ -187,8 +184,6 @@ public class BemPlaneStrain extends BemPlaneElasticity {
     coefficients.setElement(3, 2, dNu * dc1 * n1 * n0);
     coefficients.setElement(3, 3, -1.0);
 
-    // ----------------------------
-
     return coefficients;
 
   }
@@ -201,8 +196,8 @@ public class BemPlaneStrain extends BemPlaneElasticity {
     IMatrix coefficients = new IMatrix(4, 4);
 
     IMatrix miE = getDualInternalVariablesOperator(matValues).inverse();
-    IMatrix cSS = getStressRecoveryInitialStressTerms(vNormal, matValues);
-    coefficients.add((miE.mul2(cSS)).add2(miE));
+    IMatrix cSs = getStressRecoveryInitialStressTerms(vNormal, matValues);
+    coefficients.add((miE.mul2(cSs)).add2(miE));
 
     return coefficients;
 
@@ -216,8 +211,8 @@ public class BemPlaneStrain extends BemPlaneElasticity {
     IMatrix coefficients = new IMatrix(4, 4);
 
     IMatrix mE = getDualInternalVariablesOperator(matValues);
-    IMatrix cSS = getStressRecoveryInitialStressTerms(vNormal, matValues);
-    coefficients.add((cSS.mul2(mE)));
+    IMatrix cSs = getStressRecoveryInitialStressTerms(vNormal, matValues);
+    coefficients.add((cSs.mul2(mE)));
 
     return coefficients;
 
@@ -231,8 +226,8 @@ public class BemPlaneStrain extends BemPlaneElasticity {
     IMatrix coefficients = new IMatrix(4, 4);
 
     IMatrix mE = getDualInternalVariablesOperator(matValues);
-    IMatrix cES = getStrainRecoveryInitialStressTerms(vNormal, matValues);
-    coefficients.add((cES.mul2(mE)));
+    IMatrix cEs = getStrainRecoveryInitialStressTerms(vNormal, matValues);
+    coefficients.add((cEs.mul2(mE)));
 
     return coefficients;
 
@@ -429,7 +424,6 @@ public class BemPlaneStrain extends BemPlaneElasticity {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveInternalVariablesTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -441,7 +435,6 @@ public class BemPlaneStrain extends BemPlaneElasticity {
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveInternalVariablesVector(IMatrix a) {
     IVector vec = new IVector(4);
@@ -452,7 +445,6 @@ public class BemPlaneStrain extends BemPlaneElasticity {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -464,7 +456,6 @@ public class BemPlaneStrain extends BemPlaneElasticity {
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveDualInternalVariablesVector(IMatrix a) {
     IVector vec = new IVector(4);

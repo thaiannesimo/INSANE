@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.crosssection.view.command;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
@@ -50,154 +51,165 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. Its
- * "execute" opens a stored model calling a file chooser to get the file.
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo. Its "execute" opens a stored model calling a file chooser to
+ * get the file.
+ * 
  * @author Samuel Penna, Flavio Fonseca, Roque Pitangueira, Debora Cordeiro
  * @since 20/07/2009
  * @see gui.command.Command
  */
 public class OpenCommand implements Command {
 
-	private InternalInterface parent;
-	private JFileChooser fileChooser = new JFileChooser();
-	private final ExtensionFileFilter filter = new ExtensionFileFilter("icss", "INSANE-CROSSECTION Files");
-	private final ExtensionFileFilter filter2 = new ExtensionFileFilter("idcs", "INSANE-DISCRETECROSSECTION Files");
-	private boolean validFile;
+  private InternalInterface parent;
+  private JFileChooser fileChooser = new JFileChooser();
+  private final ExtensionFileFilter filter = new ExtensionFileFilter("icss", "INSANE-CROSSECTION Files");
+  private final ExtensionFileFilter filter2 = new ExtensionFileFilter("idcs", "INSANE-DISCRETECROSSECTION Files");
+  private boolean validFile;
 
-	/**
-	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
-	 * @param parent The JFrame parent.
-	 */
-	public OpenCommand(InternalInterface parent) {
-		this.parent = parent;
-		fileChooser.setFileFilter(filter2);
-		fileChooser.setFileFilter(filter);
-	}
+  /**
+   * Creates new OpenCommand and sets the FileFilter do FileChooser.
+   * 
+   * @param parent The JFrame parent.
+   */
+  public OpenCommand(InternalInterface parent) {
+    this.parent = parent;
+    fileChooser.setFileFilter(filter2);
+    fileChooser.setFileFilter(filter);
+  }
 
-	/**
-	 * Calls the file chooser and opens a stored model.
-	 * @see gui.command.Command#execute()
-	 */
-	public void execute() {
-		validFile = false;
-		while (!validFile) {
-			int retVal = fileChooser.showOpenDialog(parent);
-			if (retVal == JFileChooser.APPROVE_OPTION) {
-				// Checks if the file exists and is readable
-				File file = fileChooser.getSelectedFile();
-				
-				if (file.exists() && file.isFile() && file.canRead()) {
-					validFile = true;
-				} else {
-					JOptionPane.showMessageDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" doesn't exist.", "Error Message", JOptionPane.ERROR_MESSAGE);
-				}
-			} else {
-				return;
-			}
-		}
-		Object objAux = new Object();
-		try {
-			ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
-			objAux = stream.readObject();
-			stream.close();
-		} catch (Exception exc) {
-			Toolkit.getDefaultToolkit().beep();
-			JOptionPane.showMessageDialog(parent, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
-		}
+  /**
+   * Calls the file chooser and opens a stored model.
+   * 
+   * @see gui.command.Command#execute()
+   */
+  public void execute() {
+    validFile = false;
+    while (!validFile) {
+      int retVal = fileChooser.showOpenDialog(parent);
+      if (retVal == JFileChooser.APPROVE_OPTION) {
+        // Checks if the file exists and is readable
+        File file = fileChooser.getSelectedFile();
 
-		if (objAux instanceof CrossSectionFile) {
-			CrossSectionGeometricModel model = ((CrossSectionFile) objAux).getModel();
+        if (file.exists() && file.isFile() && file.canRead()) {
+          validFile = true;
+        } else {
+          JOptionPane.showMessageDialog(parent,
+              "File \"" + fileChooser.getSelectedFile().getPath() + "\" doesn't exist.", "Error Message",
+              JOptionPane.ERROR_MESSAGE);
+        }
+      } else {
+        return;
+      }
+    }
+    Object objAux = new Object();
+    try {
+      ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
+      objAux = stream.readObject();
+      stream.close();
+    } catch (Exception exc) {
+      Toolkit.getDefaultToolkit().beep();
+      JOptionPane.showMessageDialog(parent, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
+    }
 
-			model.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".icss", ""));
+    if (objAux instanceof CrossSectionFile) {
+      CrossSectionGeometricModel model = ((CrossSectionFile) objAux).getModel();
 
-			if (ModelList.getModelList().containsKey(model.getLabel())) {
-				ModelList.getModelList().remove(model.getLabel());
-				ModelList.getModelList().put(model.getLabel(), model);
-				InternalInterfaceCrossSection intFrame = new InternalInterfaceCrossSection();
-				intFrame.validate();
-				((CrossSectionView) intFrame.getView()).setViewState(((CrossSectionFile) objAux).getViewState());
-				((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) intFrame).getView()).getController()).setCrossSection(model);
-				((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) intFrame).getView()).getController()).init();
-				intFrame.setTitle(model.getLabel());
-				intFrame.setCombinable(((CrossSectionFile) objAux).getCombinable());
-				parent.getOwner().addInternalFrame(intFrame);
-				intFrame.toFront();
-				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + intFrame.getModelName());
-			//	((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
-				
-				String message = "A model with same name was found and overrided!";
-				JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
+      model.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".icss", ""));
 
-			} else {
-				model.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".icss", ""));
-				ModelList.getModelList().put(model.getLabel(), model);
-				InternalInterfaceCrossSection intFrame = new InternalInterfaceCrossSection();
-				intFrame.validate();
-				((CrossSectionView) intFrame.getView()).setViewState(((CrossSectionFile) objAux).getViewState());
-				((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) intFrame).getView()).getController()).setCrossSection(model);
-				((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) intFrame).getView()).getController()).init();
-				intFrame.setTitle(model.getLabel());
-				intFrame.setCombinable(((CrossSectionFile) objAux).getCombinable());
-				parent.getOwner().addInternalFrame(intFrame);
-				intFrame.toFront();
-				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + intFrame.getModelName());
-				// ((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
-			}
+      if (ModelList.getModelList().containsKey(model.getLabel())) {
+        ModelList.getModelList().remove(model.getLabel());
+        ModelList.getModelList().put(model.getLabel(), model);
+        InternalInterfaceCrossSection intFrame = new InternalInterfaceCrossSection();
+        intFrame.validate();
+        ((CrossSectionView) intFrame.getView()).setViewState(((CrossSectionFile) objAux).getViewState());
+        ((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) intFrame).getView()).getController())
+            .setCrossSection(model);
+        ((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) intFrame).getView()).getController())
+            .init();
+        intFrame.setTitle(model.getLabel());
+        intFrame.setCombinable(((CrossSectionFile) objAux).getCombinable());
+        parent.getOwner().addInternalFrame(intFrame);
+        intFrame.toFront();
+        intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + intFrame.getModelName());
+        // ((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
 
-		} else if (objAux instanceof DiscreteCrossSectionFile) {
-			DiscreteCrossSectionModel model = ((DiscreteCrossSectionFile) objAux).getModel();
+        String message = "A model with same name was found and overrided!";
+        JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
 
-			model.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".idcs", ""));
+      } else {
+        model.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".icss", ""));
+        ModelList.getModelList().put(model.getLabel(), model);
+        InternalInterfaceCrossSection intFrame = new InternalInterfaceCrossSection();
+        intFrame.validate();
+        ((CrossSectionView) intFrame.getView()).setViewState(((CrossSectionFile) objAux).getViewState());
+        ((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) intFrame).getView()).getController())
+            .setCrossSection(model);
+        ((CrossSectionController) ((IView) ((InternalInterfaceCrossSection) intFrame).getView()).getController())
+            .init();
+        intFrame.setTitle(model.getLabel());
+        intFrame.setCombinable(((CrossSectionFile) objAux).getCombinable());
+        parent.getOwner().addInternalFrame(intFrame);
+        intFrame.toFront();
+        intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + intFrame.getModelName());
+        // ((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
+      }
 
-			if (ModelList.getModelList().containsKey(model.getLabel())) {
-				ModelList.getModelList().remove(model.getLabel());
-				ModelList.getModelList().put(model.getLabel(), model);
-				InternalInterfaceDiscreteCrossSection intFrame = new InternalInterfaceDiscreteCrossSection();
-				intFrame.validate();
-				
-				((DiscreteCrossSectionView) intFrame.getView()).setViewState(((DiscreteCrossSectionFile) objAux).getViewState());
-				intFrame.setModel(model);
-				intFrame.setTitle(model.getLabel());
-				intFrame.setCombinable(((DiscreteCrossSectionFile) objAux).getCombinable());
-				parent.getOwner().addInternalFrame(intFrame);
-				intFrame.toFront();
-				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + intFrame.getModelName());
-						
-				String message = "A model with same name was found and overrided!";
-				JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
+    } else if (objAux instanceof DiscreteCrossSectionFile) {
+      DiscreteCrossSectionModel model = ((DiscreteCrossSectionFile) objAux).getModel();
 
-			} else {
-				model.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".idcs", ""));
-				ModelList.getModelList().put(model.getLabel(), model);
-				InternalInterfaceDiscreteCrossSection intFrame = new InternalInterfaceDiscreteCrossSection();
-				intFrame.validate();
-				
-				((DiscreteCrossSectionView) intFrame.getView()).setViewState(((DiscreteCrossSectionFile) objAux).getViewState());
-				intFrame.setModel(model);
-				intFrame.setTitle(model.getLabel());
-				intFrame.setCombinable(((DiscreteCrossSectionFile) objAux).getCombinable());
-				
-				parent.getOwner().addInternalFrame(intFrame);
-				intFrame.toFront();
-				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + intFrame.getModelName());
-			 
-			}
+      model.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".idcs", ""));
 
-		}
+      if (ModelList.getModelList().containsKey(model.getLabel())) {
+        ModelList.getModelList().remove(model.getLabel());
+        ModelList.getModelList().put(model.getLabel(), model);
+        InternalInterfaceDiscreteCrossSection intFrame = new InternalInterfaceDiscreteCrossSection();
+        intFrame.validate();
 
+        ((DiscreteCrossSectionView) intFrame.getView())
+            .setViewState(((DiscreteCrossSectionFile) objAux).getViewState());
+        intFrame.setModel(model);
+        intFrame.setTitle(model.getLabel());
+        intFrame.setCombinable(((DiscreteCrossSectionFile) objAux).getCombinable());
+        parent.getOwner().addInternalFrame(intFrame);
+        intFrame.toFront();
+        intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + intFrame.getModelName());
 
-	}
+        String message = "A model with same name was found and overrided!";
+        JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-	}
+      } else {
+        model.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".idcs", ""));
+        ModelList.getModelList().put(model.getLabel(), model);
+        InternalInterfaceDiscreteCrossSection intFrame = new InternalInterfaceDiscreteCrossSection();
+        intFrame.validate();
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+        ((DiscreteCrossSectionView) intFrame.getView())
+            .setViewState(((DiscreteCrossSectionFile) objAux).getViewState());
+        intFrame.setModel(model);
+        intFrame.setTitle(model.getLabel());
+        intFrame.setCombinable(((DiscreteCrossSectionFile) objAux).getCombinable());
+
+        parent.getOwner().addInternalFrame(intFrame);
+        intFrame.toFront();
+        intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + intFrame.getModelName());
+
+      }
+
+    }
+
+  }
+
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

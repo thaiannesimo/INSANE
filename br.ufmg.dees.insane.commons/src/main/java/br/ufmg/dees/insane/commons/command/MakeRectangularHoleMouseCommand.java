@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
@@ -38,7 +39,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructVertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.CreateHole;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHEDS;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.InitHeds;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.RemoveVertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -55,250 +56,255 @@ import javax.swing.JOptionPane;
  */
 public class MakeRectangularHoleMouseCommand implements Command {
 
-	private InternalInterface intFrame;
-	private Controller controller;
-	private DrawingArea da;
-	private HalfEdgeDataStructure dataStructure;
-	private ResourceBundle bundle;
-	private IPoint3d point;
-	private Vertex v1;
-	private Vertex v2;
-	private Face faceOriginal;
-	private Face faceHole;
-	private int clicks = 0;
+  private InternalInterface intFrame;
+  private Controller controller;
+  private DrawingArea da;
+  private HalfEdgeDataStructure dataStructure;
+  private ResourceBundle bundle;
+  private IPoint3d point;
+  private Vertex v1;
+  private Vertex v2;
+  private Face faceOriginal;
+  private Face faceHole;
+  private int clicks = 0;
 
-	/**
-	 * Default constructor.
-	 * 
-	 * @param parent The InternalInterfaceGeo
-	 */
-	public MakeRectangularHoleMouseCommand(InternalInterface parent) {
-		this.intFrame = parent;
-		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-		this.da = ((IView) intFrame.getView()).getDrawingArea();
-		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg1"));
-	}
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterfaceGeo
+   */
+  public MakeRectangularHoleMouseCommand(InternalInterface parent) {
+    this.intFrame = parent;
+    this.controller = (Controller) ((IView) intFrame.getView()).getController();
+    this.da = ((IView) intFrame.getView()).getDrawingArea();
+    this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+        intFrame.getOwner().getLocale());
+    ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg1"));
+  }
 
-	/**
-	 * The execute method.<br>
-	 * It adds points using the mouse to enter its coords.
-	 */
-	public void execute() {
-		clicks++;
+  /**
+   * The execute method.<br>
+   * It adds points using the mouse to enter its coords.
+   */
+  public void execute() {
+    clicks++;
 
-		countClicks();
+    countClicks();
 
-		if ((v1 != null) && (v2 != null)) {
-			makeRectangularHole();
-		}
-	}
+    if ((v1 != null) && (v2 != null)) {
+      makeRectangularHole();
+    }
+  }
 
-	/**
-	 * Gets a point of the view and verify if it's a vertex. If it's not, makes
-	 * a new vertex with the points coordinates.
-	 */
-	private void getVertex() {
-		point = da.getWorldPoint();
-		controller.select(point);
+  /**
+   * Gets a point of the view and verify if it's a vertex. If it's not, makes a
+   * new vertex with the points coordinates.
+   */
+  private void getVertex() {
+    point = da.getWorldPoint();
+    controller.select(point);
 
-		if (!controller.getSelectedVerticesList().isEmpty()) {
+    if (!controller.getSelectedVerticesList().isEmpty()) {
 
-			point = controller.getSelectedVerticesList().get(0).getCoords();
+      point = controller.getSelectedVerticesList().get(0).getCoords();
 
-		} else {
+    } else {
 
-			if (dataStructure.getVerticesList().size() == 0) {
-				InitHEDS opMVFS = new InitHEDS(dataStructure);
-				opMVFS.addVertex(point);
+      if (dataStructure.getVerticesList().size() == 0) {
+        InitHeds opMvfs = new InitHeds(dataStructure);
+        opMvfs.addVertex(point);
 
-				// if Z is locked, get its value;
-				if (((IView) controller.getView()).getViewState().isZLocked()) {
-					dataStructure.getVerticesList().getLast().getCoords().setZ(((IView) controller.getView()).getViewState().getZ());
-				}
+        // if Z is locked, get its value;
+        if (((IView) controller.getView()).getViewState().isZLocked()) {
+          dataStructure.getVerticesList().getLast().getCoords()
+              .setZ(((IView) controller.getView()).getViewState().getZ());
+        }
 
-				controller.setModel(dataStructure);
-				da.recompose();
-				da.display();
-			} else {
-				if (dataStructure.getFacesList().size() != 0) {
-					if ((dataStructure.getFacesList().getFirst().getId()) == null) {
-						dataStructure.getFacesList().removeFirst();
-					}
-				}
+        controller.setModel(dataStructure);
+        da.recompose();
+        da.display();
+      } else {
+        if (dataStructure.getFacesList().size() != 0) {
+          if ((dataStructure.getFacesList().getFirst().getId()) == null) {
+            dataStructure.getFacesList().removeFirst();
+          }
+        }
 
-				// if Z is locked, get its value;
-				if (((IView) controller.getView()).getViewState().isZLocked()) {
-					dataStructure.getVerticesList().getLast().getCoords().setZ(((IView) controller.getView()).getViewState().getZ());
-				}
+        // if Z is locked, get its value;
+        if (((IView) controller.getView()).getViewState().isZLocked()) {
+          dataStructure.getVerticesList().getLast().getCoords()
+              .setZ(((IView) controller.getView()).getViewState().getZ());
+        }
 
-				ConstructVertex opMV = new ConstructVertex(dataStructure);
-				opMV.addVertex(point);
-				controller.setModel(dataStructure);
-				da.recompose();
-				da.display();
-			}
-		}
-	}
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(point);
+        controller.setModel(dataStructure);
+        da.recompose();
+        da.display();
+      }
+    }
+  }
 
-	/**
-	 * Decides what to do, depending on the number of clicks.
-	 */
-	private void countClicks() {
+  /**
+   * Decides what to do, depending on the number of clicks.
+   */
+  private void countClicks() {
 
-		if (clicks == 1) {
-			controller.deSelectAll();
-			da.recompose();
-			da.display();
+    if (clicks == 1) {
+      controller.deSelectAll();
+      da.recompose();
+      da.display();
 
-			point = da.getWorldPoint();
-			controller.select(point);
+      point = da.getWorldPoint();
+      controller.select(point);
 
-			if (!controller.getSelectedFacesList().isEmpty()) {
-				faceOriginal = dataStructure.getFace(controller.getSelectedFacesList().get(0).getId());
-			} else {
-				JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdMRHMsg4"), "Ooops...", 2);
-				controller.deSelectAll();
-				clicks = 0;
-				da.setClickedCommand(new MakeRectangularHoleMouseCommand(intFrame));
-			}
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg2"));
-		}
+      if (!controller.getSelectedFacesList().isEmpty()) {
+        faceOriginal = dataStructure.getFace(controller.getSelectedFacesList().get(0).getId());
+      } else {
+        JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdMRHMsg4"), "Ooops...", 2);
+        controller.deSelectAll();
+        clicks = 0;
+        da.setClickedCommand(new MakeRectangularHoleMouseCommand(intFrame));
+      }
+      ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg2"));
+    }
 
-		if (clicks == 2) {
-			da.recompose();
-			da.display();
-			getVertex();
+    if (clicks == 2) {
+      da.recompose();
+      da.display();
+      getVertex();
 
-			v1 = dataStructure.getVertex(point);
-			v1.setCtrlVertex(false);
-			v1.setNotMovable(false);
+      v1 = dataStructure.getVertex(point);
+      v1.setCtrlVertex(false);
+      v1.setNotMovable(false);
 
-			if (this.hasOnlyStraightEdges(faceOriginal)) {
-				if (dataStructure.isVertexOnFace(v1, faceOriginal)) {
-					PreviewRectangleCommand pr = new PreviewRectangleCommand(intFrame);
-					pr.setInitialPoint(point);
-					da.setMovedCommand(pr);
-					((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg3"));
-				} else {
-					clicks--;
-					RemoveVertex opKV = new RemoveVertex(dataStructure);
-					opKV.removeVertex(dataStructure.getVerticesList().getLast().getId());
-					v1 = null;
-				}
-			} else {
-				PreviewRectangleCommand pr = new PreviewRectangleCommand(intFrame);
-				pr.setInitialPoint(point);
-				da.setMovedCommand(pr);
-				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg3"));
-			}
-		}
+      if (this.hasOnlyStraightEdges(faceOriginal)) {
+        if (dataStructure.isVertexOnFace(v1, faceOriginal)) {
+          PreviewRectangleCommand pr = new PreviewRectangleCommand(intFrame);
+          pr.setInitialPoint(point);
+          da.setMovedCommand(pr);
+          ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg3"));
+        } else {
+          clicks--;
+          RemoveVertex opKv = new RemoveVertex(dataStructure);
+          opKv.removeVertex(dataStructure.getVerticesList().getLast().getId());
+          v1 = null;
+        }
+      } else {
+        PreviewRectangleCommand pr = new PreviewRectangleCommand(intFrame);
+        pr.setInitialPoint(point);
+        da.setMovedCommand(pr);
+        ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg3"));
+      }
+    }
 
-		if (clicks == 3) {
-			da.recompose();
-			da.display();
-			getVertex();
+    if (clicks == 3) {
+      da.recompose();
+      da.display();
+      getVertex();
 
-			v2 = dataStructure.getVertex(point);
-			v2.setCtrlVertex(false);
-			v2.setNotMovable(false);
+      v2 = dataStructure.getVertex(point);
+      v2.setCtrlVertex(false);
+      v2.setNotMovable(false);
 
-			if (this.hasOnlyStraightEdges(faceOriginal)) {
-				if (dataStructure.isVertexOnFace(v2, faceOriginal)) {
-					da.setMovedCommand(null);
-					da.setShape(null);
-					da.setClickedCommand(new MakeRectangularHoleMouseCommand(intFrame));
-					((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg1") + bundle.getString("cmdOR"));
-					((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
-				} else {
-					clicks--;
-					RemoveVertex opKV = new RemoveVertex(dataStructure);
-					opKV.removeVertex(dataStructure.getVerticesList().getLast().getId());
-					v2 = null;
-				}
-			} else {
-				da.setMovedCommand(null);
-				da.setShape(null);
-				da.setClickedCommand(new MakeRectangularHoleMouseCommand(intFrame));
-				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMRHMsg1") + bundle.getString("cmdOR"));
-				((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
-			}
-		}
-	}
+      if (this.hasOnlyStraightEdges(faceOriginal)) {
+        if (dataStructure.isVertexOnFace(v2, faceOriginal)) {
+          da.setMovedCommand(null);
+          da.setShape(null);
+          da.setClickedCommand(new MakeRectangularHoleMouseCommand(intFrame));
+          ((InsaneInterface) intFrame.getOwner()).getStatusBar()
+              .addText(bundle.getString("cmdMRHMsg1") + bundle.getString("cmdOR"));
+          ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
+        } else {
+          clicks--;
+          RemoveVertex opKv = new RemoveVertex(dataStructure);
+          opKv.removeVertex(dataStructure.getVerticesList().getLast().getId());
+          v2 = null;
+        }
+      } else {
+        da.setMovedCommand(null);
+        da.setShape(null);
+        da.setClickedCommand(new MakeRectangularHoleMouseCommand(intFrame));
+        ((InsaneInterface) intFrame.getOwner()).getStatusBar()
+            .addText(bundle.getString("cmdMRHMsg1") + bundle.getString("cmdOR"));
+        ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
+      }
+    }
+  }
 
-	/**
-	 * Makes a rectangular hole using the two selected vertices.
-	 */
-	private void makeRectangularHole() {
-		// creates the vertices of the rectangle
-		LinkedList<Vertex> vList = new LinkedList<Vertex>();
-		ConstructVertex opMV = new ConstructVertex(dataStructure);
+  /**
+   * Makes a rectangular hole using the two selected vertices.
+   */
+  private void makeRectangularHole() {
+    // creates the vertices of the rectangle
+    LinkedList<Vertex> vList = new LinkedList<Vertex>();
+    ConstructVertex opMv = new ConstructVertex(dataStructure);
 
-		vList.add(dataStructure.getVertex(v1.getCoords()));
+    vList.add(dataStructure.getVertex(v1.getCoords()));
 
-		IPoint3d p1 = new IPoint3d(v2.getCoords().getX(), v1.getCoords().getY(), v1.getCoords().getZ());
-		opMV.addVertex(p1);
-		vList.add(dataStructure.getVertex(p1));
+    IPoint3d p1 = new IPoint3d(v2.getCoords().getX(), v1.getCoords().getY(), v1.getCoords().getZ());
+    opMv.addVertex(p1);
+    vList.add(dataStructure.getVertex(p1));
 
-		vList.add(dataStructure.getVertex(v2.getCoords()));
+    vList.add(dataStructure.getVertex(v2.getCoords()));
 
-		IPoint3d p2 = new IPoint3d(v1.getCoords().getX(), v2.getCoords().getY(), v2.getCoords().getZ());
-		opMV.addVertex(p2);
-		vList.add(dataStructure.getVertex(p2));
+    IPoint3d p2 = new IPoint3d(v1.getCoords().getX(), v2.getCoords().getY(), v2.getCoords().getZ());
+    opMv.addVertex(p2);
+    vList.add(dataStructure.getVertex(p2));
 
-		// creates the edges and the rectangular face
-		ConstructFace opMF = new ConstructFace(dataStructure);
-		opMF.addFaceByVertices(vList);
-		faceHole = dataStructure.getFacesList().getLast();
+    // creates the edges and the rectangular face
+    ConstructFace opMf = new ConstructFace(dataStructure);
+    opMf.addFaceByVertices(vList);
+    faceHole = dataStructure.getFacesList().getLast();
 
-		// kills the internal face and creates the hole on the original face
-		CreateHole opKFME = new CreateHole(dataStructure);
-		opKFME.makeHole(faceOriginal, faceHole);
+    // kills the internal face and creates the hole on the original face
+    CreateHole opKfme = new CreateHole(dataStructure);
+    opKfme.makeHole(faceOriginal, faceHole);
 
-		controller.setModel(dataStructure);
-		da.recompose();
-		da.display();
+    controller.setModel(dataStructure);
+    da.recompose();
+    da.display();
 
-		clicks = 0;
-		controller.deSelectAll();
-	}
+    clicks = 0;
+    controller.deSelectAll();
+  }
 
-	/**
-	 * Verifies if the face contains only straight edges.
-	 * 
-	 * @param f the face to verify
-	 * @return true if the face contains only straight edges
-	 */
-	public boolean hasOnlyStraightEdges(Face f) {
-		boolean control = true;
+  /**
+   * Verifies if the face contains only straight edges.
+   * 
+   * @param f the face to verify
+   * @return true if the face contains only straight edges
+   */
+  public boolean hasOnlyStraightEdges(Face f) {
+    boolean control = true;
 
-		LinkedList<Edge> eList = new LinkedList<Edge>();
+    LinkedList<Edge> eList = new LinkedList<Edge>();
 
-		for (int i = 0; i < f.getLoopList().size(); i++) {
-			Loop loop = f.getLoopList().get(i);
-			for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
-				eList.add(loop.getHalfEdgeList().get(j).getEdge());
-			}
-		}
+    for (int i = 0; i < f.getLoopList().size(); i++) {
+      Loop loop = f.getLoopList().get(i);
+      for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
+        eList.add(loop.getHalfEdgeList().get(j).getEdge());
+      }
+    }
 
-		for (int i = 0; i < eList.size(); i++) {
-			if (eList.get(i).getShapeCurve() != null) {
-				control = false;
-			}
-		}
+    for (int i = 0; i < eList.size(); i++) {
+      if (eList.get(i).getShapeCurve() != null) {
+        control = false;
+      }
+    }
 
-		return control;
-	}
+    return control;
+  }
 
-	/** The undo method. */
-	public void undo() {
+  /** The undo method. */
+  public void undo() {
 
-	}
+  }
 
-	/** The redo method. */
-	public void redo() {
+  /** The redo method. */
+  public void redo() {
 
-	}
+  }
 
 }

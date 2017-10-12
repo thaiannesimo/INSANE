@@ -26,9 +26,9 @@
 
 package br.ufmg.dees.insane.util.pointvalues;
 
-import junit.framework.TestCase;
-
 import java.util.ArrayList;
+
+import junit.framework.TestCase;
 
 /**
  * A class representing BooleanPointValuesTest.
@@ -42,9 +42,6 @@ public class StringPointValuesTest extends TestCase {
   private ArrayList<String> s;
   private ArrayList<Boolean> b;
 
-  /**
-   * {@inheritDoc}.
-   **/
   @Override
   protected void setUp() throws Exception {
     spv = new StringPointValues();

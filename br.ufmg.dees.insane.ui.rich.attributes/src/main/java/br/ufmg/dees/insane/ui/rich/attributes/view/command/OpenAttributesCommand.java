@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
@@ -31,7 +32,7 @@ import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesJOGLFile;
+import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesJoglFile;
 
 import java.awt.Toolkit;
 import java.io.File;
@@ -67,7 +68,7 @@ public class OpenAttributesCommand implements Command {
   public OpenAttributesCommand(/* General */InternalInterfaceAttributes parent) {
     this.parent = parent;
     fileChooser.setFileFilter(filter);
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichMeshJOGL",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
         parent.getLocale());
   }
 
@@ -86,10 +87,11 @@ public class OpenAttributesCommand implements Command {
         if (file.exists() && file.isFile() && file.canRead()) {
           validFile = true;
         } else {
-          JOptionPane.showMessageDialog(parent,
-              bundle.getString("file") + " \"" + fileChooser.getSelectedFile().getPath() + "\" "
-                  + bundle.getString("doesntExist") + ".",
-              bundle.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
+          JOptionPane
+              .showMessageDialog(parent,
+                  bundle.getString("file") + " \"" + fileChooser.getSelectedFile().getPath() + "\" "
+                      + bundle.getString("doesntExist") + ".",
+                  bundle.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
         }
       } else {
         return;
@@ -97,18 +99,17 @@ public class OpenAttributesCommand implements Command {
     }
     Object objAux = new Object();
     try {
-      ObjectInputStream stream = new ObjectInputStream(
-          new FileInputStream(fileChooser.getSelectedFile()));
+      ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
       objAux = stream.readObject();
       stream.close();
     } catch (Exception exc) {
       Toolkit.getDefaultToolkit().beep();
-      JOptionPane.showMessageDialog(parent, bundle.getString("openError"),
-          bundle.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
+      JOptionPane.showMessageDialog(parent, bundle.getString("openError"), bundle.getString("errorMessage"),
+          JOptionPane.ERROR_MESSAGE);
     }
 
-    if (objAux instanceof AttributesJOGLFile) {
-      AttributesJOGLFile file = (AttributesJOGLFile) objAux;
+    if (objAux instanceof AttributesJoglFile) {
+      AttributesJoglFile file = (AttributesJoglFile) objAux;
 
       HalfEdgeDataStructure dataStructure = file.getDataStructure();
 
@@ -117,8 +118,7 @@ public class OpenAttributesCommand implements Command {
       if (ModelList.getModelList().containsKey(dataStructure.getId())) {
         ModelList.getModelList().remove(dataStructure.getId());
         ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-        InternalInterfaceAttributes intFrame = InternalInterfaceAttributes
-            .createInstance(file.getCombinable());
+        InternalInterfaceAttributes intFrame = InternalInterfaceAttributes.createInstance(file.getCombinable());
         intFrame.setInitialInterface();
         intFrame.validate();
         intFrame.setCombinable(file.getCombinable());
@@ -139,8 +139,7 @@ public class OpenAttributesCommand implements Command {
         // list);
         // }
 
-        (((IView) (/* (GeneralInternalInterfaceAttributes) */ intFrame).getView()).getController())
-            .init();
+        (((IView) (/* (GeneralInternalInterfaceAttributes) */ intFrame).getView()).getController()).init();
         parent.getOwner().addInternalFrame(intFrame);
         intFrame.toFront();
         // ((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
@@ -152,16 +151,14 @@ public class OpenAttributesCommand implements Command {
       } else {
         dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".iatt", ""));
         ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-        InternalInterfaceAttributes intFrame = InternalInterfaceAttributes
-            .createInstance(file.getCombinable());
+        InternalInterfaceAttributes intFrame = InternalInterfaceAttributes.createInstance(file.getCombinable());
         intFrame.setInitialInterface();
         intFrame.validate();
         intFrame.setCombinable(file.getCombinable());
         ((IView) intFrame.getView()).setViewState(file.getViewState());
         ((IView) intFrame.getView()).getController().setModel(dataStructure);
 
-        (((IView) (/* (GeneralInternalInterfaceAttributes) */ intFrame).getView()).getController())
-            .init();
+        (((IView) (/* (GeneralInternalInterfaceAttributes) */ intFrame).getView()).getController()).init();
         intFrame.setTitle(dataStructure.getId());
         parent.getOwner().addInternalFrame(intFrame);
         intFrame.toFront();

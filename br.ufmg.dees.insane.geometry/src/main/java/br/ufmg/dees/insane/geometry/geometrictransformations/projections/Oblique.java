@@ -30,15 +30,15 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
  * This class represents oblique parallels projection.
+ * 
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1.0
  */
 public abstract class Oblique extends Parallels {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc} */
-	@Override
-	public abstract IMatrix getMatrix();
+  @Override
+  public abstract IMatrix getMatrix();
 
 }

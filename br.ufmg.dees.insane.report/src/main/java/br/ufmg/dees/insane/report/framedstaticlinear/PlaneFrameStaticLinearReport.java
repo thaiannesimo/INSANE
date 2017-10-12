@@ -26,8 +26,8 @@
 
 package br.ufmg.dees.insane.report.framedstaticlinear;
 
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.report.Report;
@@ -85,9 +85,6 @@ public class PlaneFrameStaticLinearReport extends Report {
     document = super.getDocument();
   }
 
-  /** 
-   * {@inheritDoc}.
-   **/
   @Override
   public boolean composeReport() {
     boolean okay = true;

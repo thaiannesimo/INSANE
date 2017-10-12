@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.crosssection.view;
 
 import br.ufmg.dees.insane.commons.view.jogl.ViewState;
@@ -30,70 +31,72 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import java.io.Serializable;
 
 /**
- * @author deboracordeiro
+ * DiscreteCrossSectionViewState class.
+ * @author Debora Cordeiro
  *
  */
 public class DiscreteCrossSectionViewState extends ViewState implements Serializable {
 
-	 private DiscretizationVisualizable discretizationVisualizable = new DiscretizationVisualizable();
-	 private MaterialPointVisualizable materialPointVisualizable = new MaterialPointVisualizable();
-	 private CentroidVisualizable centroidVisualizable = new CentroidVisualizable();
-	
-	 
-		/**
-		 * Comment for <code>serialVersionUID</code>.
-		 */
-		private static final long serialVersionUID = 1L;
-		
-	    /**
-	     * The class constructor. 
-	     */
-	    public DiscreteCrossSectionViewState() {   
-	        setSnap(false);
-	        setGrid(false);
-	    }
+  private DiscretizationVisualizable discretizationVisualizable = new DiscretizationVisualizable();
+  private MaterialPointVisualizable materialPointVisualizable = new MaterialPointVisualizable();
+  private CentroidVisualizable centroidVisualizable = new CentroidVisualizable();
 
-		/**
-		 * @return the discretizationVisualizable
-		 */
-		public DiscretizationVisualizable getDiscretizationVisualizable() {
-			return discretizationVisualizable;
-		}
+  private static final long serialVersionUID = 1L;
 
-		/**
-		 * @param discretizationVisualizable the discretizationVisualizable to set
-		 */
-		public void setDiscretizationVisualizable(DiscretizationVisualizable discretizationVisualizable) {
-			this.discretizationVisualizable = discretizationVisualizable;
-		}
+  /**
+   * The class constructor.
+   */
+  public DiscreteCrossSectionViewState() {
+    setSnap(false);
+    setGrid(false);
+  }
 
-		/**
-		 * @return the materialPointVisualizable
-		 */
-		public MaterialPointVisualizable getMaterialPointVisualizable() {
-			return materialPointVisualizable;
-		}
+  /**
+   * Returns the discretizationVisualizable.
+   * @return the discretizationVisualizable
+   */
+  public DiscretizationVisualizable getDiscretizationVisualizable() {
+    return discretizationVisualizable;
+  }
 
-		/**
-		 * @param materialPointVisualizable the materialPointVisualizable to set
-		 */
-		public void setMaterialPointVisualizable(MaterialPointVisualizable materialPointVisualizable) {
-			this.materialPointVisualizable = materialPointVisualizable;
-		}
+  /**
+   * Sets the discretizationVisualizable.
+   * @param discretizationVisualizable the discretizationVisualizable to set
+   */
+  public void setDiscretizationVisualizable(DiscretizationVisualizable discretizationVisualizable) {
+    this.discretizationVisualizable = discretizationVisualizable;
+  }
 
-		/**
-		 * @return the centroidVisualizable
-		 */
-		public CentroidVisualizable getCentroidVisualizable() {
-			return centroidVisualizable;
-		}
+  /**
+   * Returns the materialPointVisualizable.
+   * @return the materialPointVisualizable
+   */
+  public MaterialPointVisualizable getMaterialPointVisualizable() {
+    return materialPointVisualizable;
+  }
 
-		/**
-		 * @param centroidVisualizable the centroidVisualizable to set
-		 */
-		public void setCentroidVisualizable(CentroidVisualizable centroidVisualizable) {
-			this.centroidVisualizable = centroidVisualizable;
-		}
+  /**
+   * Sets the materialPointVisualizable.
+   * @param materialPointVisualizable the materialPointVisualizable to set
+   */
+  public void setMaterialPointVisualizable(MaterialPointVisualizable materialPointVisualizable) {
+    this.materialPointVisualizable = materialPointVisualizable;
+  }
 
-		
+  /**
+   * Returns the centroidVisualizable.
+   * @return the centroidVisualizable
+   */
+  public CentroidVisualizable getCentroidVisualizable() {
+    return centroidVisualizable;
+  }
+
+  /**
+   * Sets the centroidVisualizable.
+   * @param centroidVisualizable the centroidVisualizable to set
+   */
+  public void setCentroidVisualizable(CentroidVisualizable centroidVisualizable) {
+    this.centroidVisualizable = centroidVisualizable;
+  }
+
 }

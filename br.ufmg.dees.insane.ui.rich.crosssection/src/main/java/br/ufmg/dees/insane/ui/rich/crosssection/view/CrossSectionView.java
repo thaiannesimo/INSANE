@@ -35,47 +35,47 @@ import com.jogamp.opengl.GLCapabilities;
 import com.jogamp.opengl.GLProfile;
 
 /**
- * @author Roque TODO To change the template for this generated type comment go
- *         to Window - Preferences - Java - Code Style - Code Templates
+ * InternalInterfaceCrossSection class.
+ * @author Roque
  */
 public class CrossSectionView extends IView {
 
-	private InternalInterfaceCrossSection parent;
+  private InternalInterfaceCrossSection parent;
 
-	/**
-	 * The constructor of this class.
-	 * @param parent the parent
-	 */
-	public CrossSectionView(InternalInterfaceCrossSection parent) {
-		this.parent = parent;
-		super.setViewState(new CrossSectionViewState());
+  /**
+   * The constructor of this class.
+   * @param parent the parent
+   */
+  public CrossSectionView(InternalInterfaceCrossSection parent) {
+    this.parent = parent;
+    super.setViewState(new CrossSectionViewState());
 
-		// Get the default OpenGL profile, reflecting the best for your running platform
-		GLProfile glp = GLProfile.getDefault();
-		// Specifies a set of OpenGL capabilities, based on your profile.
-		GLCapabilities caps = new GLCapabilities(glp);
-		caps.setDoubleBuffered(true);
-		caps.setHardwareAccelerated(true);
+    // Get the default OpenGL profile, reflecting the best for your running
+    // platform
+    GLProfile glp = GLProfile.getDefault();
+    // Specifies a set of OpenGL capabilities, based on your profile.
+    GLCapabilities caps = new GLCapabilities(glp);
+    caps.setDoubleBuffered(true);
+    caps.setHardwareAccelerated(true);
 
-		DrawingArea canvas = new DrawingArea(this, caps);
+    DrawingArea canvas = new DrawingArea(this, caps);
 
-		super.setDrawingArea(canvas);
-		super.setController(new CrossSectionController(this));
-	}
-	
-	/**
-	 * @param x coord x
-	 * @param y coord y
-	 * @param z coord z
-	 */
-	public void setCoord(String x, String y, String z) {
-		this.parent.setCoord(x, y, z);
-	}
-	
-	/** {@inheritDoc} */
-	public InternalInterfaceCrossSection getParent() {
-		return parent;
-	}
-	
-	
+    super.setDrawingArea(canvas);
+    super.setController(new CrossSectionController(this));
+  }
+
+  /**
+   * Set coords.
+   * @param x coord x
+   * @param y coord y
+   * @param z coord z
+   */
+  public void setCoord(String x, String y, String z) {
+    this.parent.setCoord(x, y, z);
+  }
+
+  public InternalInterfaceCrossSection getParent() {
+    return parent;
+  }
+
 }

@@ -23,14 +23,15 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.element;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
-import br.ufmg.dees.insane.materialMedia.degeneration.Solid;
-import br.ufmg.dees.insane.materialMedia.materialpoint.MaterialPoint;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
+import br.ufmg.dees.insane.materialmedia.degeneration.Solid;
+import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
@@ -42,84 +43,80 @@ import java.util.List;
 
 /**
  * A class representing a tetrahedral parametric element.
+ * 
  * @author Marcelo Lucas, Roque Pitangueira
  * @since June 2004
  */
 public class Tetrahedral extends ParametricElement {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc} */
-	@Override
-	public void addDegeneration(Degeneration dg) {
-		if (dg instanceof PrescribedDegeneration) {
-			try {
-				this.getDegenerations().add((PrescribedDegeneration) (((PrescribedDegeneration) dg).clone()));
-			} catch (CloneNotSupportedException e) {
-				e.printStackTrace();
-			}
-		} else {
-			Degeneration dgn = new Solid();
-			dgn.setOriginalLabel(dg.getOriginalLabel());
+  @Override
+  public void addDegeneration(Degeneration dg) {
+    if (dg instanceof PrescribedDegeneration) {
+      try {
+        this.getDegenerations().add((PrescribedDegeneration) (((PrescribedDegeneration) dg).clone()));
+      } catch (CloneNotSupportedException e) {
+        e.printStackTrace();
+      }
+    } else {
+      Degeneration dgn = new Solid();
+      dgn.setOriginalLabel(dg.getOriginalLabel());
 
-			for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
-				try {
-					(dgn).add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
-				} catch (CloneNotSupportedException e) {
-					e.printStackTrace();
-				}
-			}
-			this.getDegenerations().add(dgn);
-		}
-	}
+      for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+        try {
+          (dgn).add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+        } catch (CloneNotSupportedException e) {
+          e.printStackTrace();
+        }
+      }
+      this.getDegenerations().add(dgn);
+    }
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public void initDegenerations() {
-		int k = 1;
-		IntegrationPoint ip = new VolumeGaussPoint();
-		for (int i = 0; i < (this.getIntegrationOrder()[0]); i++) {
-			Representation representation = new Representation();
-			INaturalCoords nc = new INaturalCoords();
-			nc.setCsi1(ip.getCoord(this.getIntegrationOrder()[0] - 1, (4 * i)));
-			nc.setCsi2(ip.getCoord(this.getIntegrationOrder()[0] - 1, (4 * i + 1)));
-			nc.setCsi3(ip.getCoord(this.getIntegrationOrder()[0] - 1, (4 * i + 2)));
-			nc.setCsi4(ip.getCoord(this.getIntegrationOrder()[0] - 1, (4 * i + 3)));
-			representation.setNaturalcoords(nc);
-			representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0] - 1, i));
-			representation.setAnalysisModel(this.getAnalysisModel());
-			representation.setCm(this.getConstitutiveModel());
-			(this.getDegenerations().get(k - 1)).setRepresentation(representation);
-			(this.getDegenerations().get(k - 1)).setLabel("IP-" + k);
-			k++;
-		}		
-	}
+  @Override
+  public void initDegenerations() {
+    int k = 1;
+    IntegrationPoint ip = new VolumeGaussPoint();
+    for (int i = 0; i < (this.getIntegrationOrder()[0]); i++) {
+      Representation representation = new Representation();
+      INaturalCoords nc = new INaturalCoords();
+      nc.setCsi1(ip.getCoord(this.getIntegrationOrder()[0] - 1, (4 * i)));
+      nc.setCsi2(ip.getCoord(this.getIntegrationOrder()[0] - 1, (4 * i + 1)));
+      nc.setCsi3(ip.getCoord(this.getIntegrationOrder()[0] - 1, (4 * i + 2)));
+      nc.setCsi4(ip.getCoord(this.getIntegrationOrder()[0] - 1, (4 * i + 3)));
+      representation.setNaturalcoords(nc);
+      representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0] - 1, i));
+      representation.setAnalysisModel(this.getAnalysisModel());
+      representation.setCm(this.getConstitutiveModel());
+      (this.getDegenerations().get(k - 1)).setRepresentation(representation);
+      (this.getDegenerations().get(k - 1)).setLabel("IP-" + k);
+      k++;
+    }
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public double getElmCoefficient() {
-		return (0.16666666666666667);
-	}
+  @Override
+  public double getElmCoefficient() {
+    return (0.16666666666666667);
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> a, ArrayList<Double> d) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  @Override
+  public IVector extrapolatesToNodes(ArrayList<INaturalCoords> a, ArrayList<Double> d) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof br.ufmg.dees.insane.analysismodel.Solid) {
-			return true;
-		}
-		return false;
-	}
+  @Override
+  public boolean isCombinable(AnalysisModel am) {
+    if (am instanceof br.ufmg.dees.insane.analysismodel.Solid) {
+      return true;
+    }
+    return false;
+  }
 
-	@Override
-	public void setListOfSegments(List<Segment> listOfSegments) {
-		// TODO Auto-generated method stub
-		
-	} 
+  @Override
+  public void setListOfSegments(List<Segment> listOfSegments) {
+    // TODO Auto-generated method stub
+
+  }
 }

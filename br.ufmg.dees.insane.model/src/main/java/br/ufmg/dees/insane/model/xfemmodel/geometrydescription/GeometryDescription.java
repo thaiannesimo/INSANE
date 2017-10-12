@@ -23,38 +23,39 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.xfemmodel.geometrydescription;
 
 import br.ufmg.dees.insane.model.xfemmodel.geometryentity.GeometryEntity;
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
-
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 
 /**
  * @author Kelson Wolff
  *
  */
 public abstract class GeometryDescription implements java.io.Serializable {
-	
-	/**
-	 * Comment for <code>serialVersionUID</code>.
-	 */
-	private static final long serialVersionUID = 1L;
- 
-	/**
-	 * 
-	 */
-	public GeometryDescription() {
-		// TODO Auto-generated constructor stub
-	}
-	
-	/**
-	 * Returns true if the provided element e interacts with provided geometry gE
-	 * and false if there is no interaction between them.
-	 * @param e The provided XFEMElement. 
-	 * @param gE The provided GeometryEntity.
-	 * @return True if the provided element e interacts with provided geometry gE
-	 * and false if there is no interaction between them.
-	 */
-	public abstract boolean interactsWith(XFEMElement e, GeometryEntity gE);
+
+  /**
+   * Comment for <code>serialVersionUID</code>.
+   */
+  private static final long serialVersionUID = 1L;
+
+  /**
+   * 
+   */
+  public GeometryDescription() {
+    // TODO Auto-generated constructor stub
+  }
+
+  /**
+   * Returns true if the provided element e interacts with provided geometry gE
+   * and false if there is no interaction between them.
+   * 
+   * @param e The provided XFEMElement.
+   * @param gE The provided GeometryEntity.
+   * @return True if the provided element e interacts with provided geometry gE
+   *         and false if there is no interaction between them.
+   */
+  public abstract boolean interactsWith(XfemElement e, GeometryEntity gE);
 
 }

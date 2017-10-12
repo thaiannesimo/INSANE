@@ -57,13 +57,12 @@ public class PlaneTrussDiagrams extends BarDiagrams {
     super();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HashMap<String, ISequence> getDisplacementDiagrams(HashMap<String, ISequence> forceDiagrams,
       IVector globalDisp, SectionProperties crossSection) {
     IVector localDisp = this.getLocalDisplacements(globalDisp);
     StringPointValues displacementLabels = this.getDisplacementLabels();
     HashMap<String, ISequence> dispDiagrams = new HashMap<String, ISequence>();
-    double l = this.getLength();
     double min1 = localDisp.getElement(0);
     double max1 = localDisp.getElement(0);
     if (localDisp.getElement(2) > max1) {
@@ -72,6 +71,7 @@ public class PlaneTrussDiagrams extends BarDiagrams {
     if (localDisp.getElement(2) < min1) {
       min1 = localDisp.getElement(2);
     }
+    double l = this.getLength();
     dispDiagrams.put(displacementLabels.getStringPointValue(0), new ISequence());
     dispDiagrams.get(displacementLabels.getStringPointValue(0)).add(new IPoint3d(0.0, localDisp.getElement(0), 0.0));
     dispDiagrams.get(displacementLabels.getStringPointValue(0)).add(new IPoint3d(l, localDisp.getElement(2), 0.0));
@@ -95,7 +95,6 @@ public class PlaneTrussDiagrams extends BarDiagrams {
     return dispDiagrams;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs,
       ArrayList<PointValueArray> lfs) {
@@ -140,21 +139,18 @@ public class PlaneTrussDiagrams extends BarDiagrams {
     return f;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected String[] getForceLabels() {
     String[] dLabels = { "Nx", "Vy" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, PointValues da,
       SectionProperties cs) {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected StringPointValues getDisplacementLabels() {
     StringPointValues spv = new StringPointValues();
@@ -163,7 +159,6 @@ public class PlaneTrussDiagrams extends BarDiagrams {
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected IVector getLocalDisplacements(IVector globalDisplacements) {
     double l = this.getLength();
@@ -183,7 +178,6 @@ public class PlaneTrussDiagrams extends BarDiagrams {
     return t.mul(globalDisplacements);
   }
 
-  /** {@inheritDoc} */
   @Override
   public Increment getDeformedShape(HashMap<String, ISequence> displacementDiagrams) {
     ISequence dx = displacementDiagrams.get("Dx");

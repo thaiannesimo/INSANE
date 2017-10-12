@@ -40,18 +40,23 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 public abstract class BasisFunction {
 
-	/** 
-	 * Returns the IVector containing the values of the basis function evaluated at node xq.
-	 * @param xq The node at which the basis function will evaluated.
-	 * @return The IVector containing the values of the basis function evaluated in provided points.
-	 */
-	public abstract IVector computeBasis(IPoint3d xq);
+  /**
+   * Returns the IVector containing the values of the basis function evaluated
+   * at node xq.
+   * 
+   * @param xq The node at which the basis function will evaluated.
+   * @return The IVector containing the values of the basis function evaluated
+   *         in provided points.
+   */
+  public abstract IVector computeBasis(IPoint3d xq);
 
-	/** 
-	 * Returns the IMatrix containing the values of the basis function first derivative evaluated at node xq.
-	 * @param xq The node at which the basis function will evaluated.
-	 * @return The IVector containing the values of the basis function evaluated in provided points.
-	 */
-	public abstract IMatrix computeBasisFirstDerivative(IPoint3d xq);
+  /**
+   * Returns the IMatrix containing the values of the basis function first
+   * derivative evaluated at node xq.
+   * 
+   * @param xq The node at which the basis function will evaluated.
+   * @return The IVector containing the values of the basis function evaluated
+   *         in provided points.
+   */
+  public abstract IMatrix computeBasisFirstDerivative(IPoint3d xq);
 }
-

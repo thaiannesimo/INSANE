@@ -1,0 +1,595 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.ui.rich.geo.controller;
+
+import br.ufmg.dees.insane.commons.controller.Composable;
+import br.ufmg.dees.insane.commons.controller.Controller;
+import br.ufmg.dees.insane.commons.controller.composers.AxisComposer;
+import br.ufmg.dees.insane.commons.controller.composers.EdgesComposer;
+import br.ufmg.dees.insane.commons.controller.composers.FacesComposer;
+import br.ufmg.dees.insane.commons.controller.composers.VertexComposer;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglView;
+import br.ufmg.dees.insane.util.geometry.Arc;
+import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+
+import com.jogamp.opengl.GLAutoDrawable;
+
+import java.awt.Point;
+import java.awt.geom.Point2D;
+import java.awt.geom.Rectangle2D;
+import java.text.NumberFormat;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Locale;
+
+/**
+ * The geometric controller for the Data Structure.
+ * 
+ * @author Carlos Henrique Belem Vilela
+ * @since 21 out 2008
+ */
+
+public class GeoJoglPrepController extends Controller {
+
+  private VertexComposer vertexComposer;
+  private EdgesComposer edgesComposer;
+  private FacesComposer facesComposer;
+  private AxisComposer axisComposer;
+  private GeoJoglView view;
+  private GLAutoDrawable drawable;
+  private NumberFormat numberFormat;
+  private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
+  private ArrayList<Vertex> selectedVerticesList = new ArrayList<Vertex>();
+  private ArrayList<Edge> selectedEdgesList = new ArrayList<Edge>();
+  private ArrayList<Face> selectedFacesList = new ArrayList<Face>();
+
+  /**
+   * The default constructor.
+   * 
+   * @param dataStructure the Data Structure
+   */
+  public GeoJoglPrepController(HalfEdgeDataStructure dataStructure) {
+    setUpFormat();
+  }
+
+  /**
+   * The constructor method geoJOGLController, initializes IView.
+   * 
+   * @param vs a IView
+   */
+  public GeoJoglPrepController(GeoJoglView vs) {
+    this.view = vs;
+    super.setView(vs);
+    setUpFormat();
+  }
+
+  @Override
+  public synchronized void init() {
+    this.clearComposers();
+
+    facesComposer = new FacesComposer((GeoJoglView) view, dataStructure);
+    facesComposer.getVisualizable().setIsOn(true);
+    this.getComposers().add(facesComposer);
+
+    edgesComposer = new EdgesComposer((GeoJoglView) view, dataStructure);
+    edgesComposer.getVisualizable().setIsOn(true);
+    this.getComposers().add(edgesComposer);
+
+    vertexComposer = new VertexComposer((GeoJoglView) view, dataStructure);
+    vertexComposer.getVisualizable().setIsOn(true);
+    this.getComposers().add(vertexComposer);
+
+    axisComposer = new AxisComposer((GeoJoglView) view);
+    axisComposer.getVisualizable().setIsOn(true);
+    this.getComposers().add(axisComposer);
+
+  }
+
+  /**
+   * The method gets the GeoJOGLView.
+   * 
+   * @return the GeoJOGLView
+   */
+  public IView getView() {
+    return this.view;
+  }
+
+  /**
+   * The method sets the GeoJOGLView.
+   * 
+   * @param newView a new GeoJOGLView
+   */
+  public void setView(GeoJoglView newView) {
+    this.view = newView;
+  }
+
+  @Override
+  public void setView(IView view) {
+    this.view = (GeoJoglView) view;
+  }
+  
+  @Override
+  public void add(Object obj) {
+
+  }
+
+  @Override
+  public void remove(Object obj) {
+
+  }
+
+  /** Renumerate all faces, edges and vertex of the Planar Subdivision. */
+  public void renumElements() {
+    HalfEdgeDataStructure mdlDataStructure = dataStructure;
+    int cont;
+
+    // Renumerate Vertex
+    Vertex v;
+    cont = 1;
+    ListIterator<Vertex> itrV = mdlDataStructure.getVerticesList().listIterator();
+    while (itrV.hasNext()) {
+      v = itrV.next();
+      v.setId("" + cont);
+      cont++;
+    }
+
+    // Renumerate Edges
+    Edge edge;
+    cont = 1;
+    ListIterator<Edge> itrE = mdlDataStructure.getEdgesList().listIterator();
+    while (itrE.hasNext()) {
+      edge = itrE.next();
+      edge.setId("" + cont);
+      edge.getLeftHalfEdge().setId("he" + cont + "L");
+      edge.getRightHalfEdge().setId("he" + cont + "R");
+      cont++;
+    }
+
+    // Renumerate Faces
+    Face face;
+    cont = 1;
+    ListIterator<Face> itrF = mdlDataStructure.getFacesList().listIterator();
+    while (itrF.hasNext()) {
+      face = itrF.next();
+      face.setIndex("R" + cont);
+      for (int i = 0; i < face.getLoopList().size(); i++) {
+        Loop loop = face.getLoopList().get(i);
+        loop.setId("L" + i + "-R" + cont);
+      }
+      cont++;
+    }
+  }
+
+  /**
+   * Renumber all faces, edges and vertex of the Planar Subdivision.
+   * 
+   * @param obj An object.
+   */
+  public void renumerate(Object obj) {
+    HalfEdgeDataStructure mdlDataStructure = dataStructure;
+    int cont;
+
+    // Renumerate Vertex
+    if (obj instanceof Vertex) {
+      Vertex v;
+      cont = 1;
+      ListIterator<Vertex> itrV = mdlDataStructure.getVerticesList().listIterator();
+      while (itrV.hasNext()) {
+        v = itrV.next();
+        v.setId("" + cont);
+        cont++;
+      }
+    }
+
+    // Renumerate Edges
+    if (obj instanceof Edge) {
+      Edge edge;
+      cont = 1;
+      ListIterator<Edge> itrE = mdlDataStructure.getEdgesList().listIterator();
+      while (itrE.hasNext()) {
+        edge = itrE.next();
+        edge.setId("" + cont);
+        edge.getLeftHalfEdge().setId("he" + cont + "L");
+        edge.getRightHalfEdge().setId("he" + cont + "R");
+        cont++;
+      }
+    }
+
+    // Renumerate Face
+    if (obj instanceof Face) {
+      Face face;
+      cont = 1;
+      ListIterator<Face> itrF = mdlDataStructure.getFacesList().listIterator();
+      while (itrF.hasNext()) {
+        face = itrF.next();
+        face.setIndex("F" + cont);
+        for (int i = 0; i < face.getLoopList().size(); i++) {
+          Loop loop = face.getLoopList().get(i);
+          loop.setId("L" + i + "-F" + cont);
+        }
+        cont++;
+      }
+    }
+
+  }
+
+  /**
+   * Sets up the number format.
+   */
+  private void setUpFormat() {
+    numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+    numberFormat.setMaximumFractionDigits(10);
+  }
+
+  /**
+   * Searches if the model already contains a specified 2d point.
+   * 
+   * @param p2d A Point2D.
+   * @return true or false.
+   */
+  public boolean contains(Point2D p2d) {
+    return false;
+  }
+
+  /**
+   * Searches if the model already contains a specified 3d point.
+   * 
+   * @param p3d A IPoint3d.
+   * @return true or false.
+   */
+  public boolean contains(IPoint3d p3d) {
+    IPoint3d pt;
+    ListIterator<Vertex> itr = dataStructure.getVerticesList().listIterator();
+    while (itr.hasNext()) {
+      pt = (itr.next()).getCoords();
+      if ((pt.getX() == p3d.getX()) & (pt.getY() == p3d.getY()) & (pt.getZ() == p3d.getZ())) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  @Override
+  public synchronized Rectangle2D.Double findMinMax() {
+    IMatrix pt = new IMatrix(1, 4);
+
+    LinkedList<Vertex> vertices = dataStructure.getVerticesList();
+
+    double xMin = ((vertices.get(0)).getCoords()).getX();
+    double yMin = ((vertices.get(0)).getCoords()).getY();
+    double xMax = ((vertices.get(0)).getCoords()).getX();
+    double yMax = ((vertices.get(0)).getCoords()).getY();
+
+    for (int i = 0; i < vertices.size(); i++) {
+      pt.setElement(0, 0, ((vertices.get(i)).getCoords()).getX());
+      pt.setElement(0, 1, ((vertices.get(i)).getCoords()).getY());
+      pt.setElement(0, 2, ((vertices.get(i)).getCoords()).getZ());
+      pt.setElement(0, 3, 1);
+
+      if (pt.getElement(0, 0) <= xMin) {
+        xMin = pt.getElement(0, 0);
+      }
+      if (pt.getElement(0, 1) <= yMin) {
+        yMin = pt.getElement(0, 1);
+      }
+      if (pt.getElement(0, 0) >= xMax) {
+        xMax = pt.getElement(0, 0);
+      }
+      if (pt.getElement(0, 1) >= yMax) {
+        yMax = pt.getElement(0, 1);
+      }
+    }
+    yMin -= 0.000005;
+    yMax += 0.000005;
+    xMin -= 0.000005;
+    xMax += 0.000005;
+
+    Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, xMax, yMax);
+    return limits;
+  }
+
+  /**
+   * This method gets the cross section points of the first loop of each face.
+   * 
+   * @return pointsList the list
+   */
+  public ArrayList<IPoint3d> getPointsList() {
+    ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
+    for (int i = 0; i < this.getModel().getFacesList().size(); i++) {
+      // gets the first loop's points and adds them to the points list;
+      ArrayList<IPoint3d> auxPoints = this.getPointsFromLoop(this.getModel().getFacesList().get(i)).get(0);
+      pointsList.addAll(auxPoints);
+
+    }
+    return pointsList;
+  }
+
+  /**
+   * This method gets the vertices of each loop of a particular face.
+   * 
+   * @param f the face
+   * @return map the HashMap
+   */
+  public HashMap<Integer, ArrayList<IPoint3d>> getPointsFromLoop(Face f) {
+
+    HashMap<Integer, ArrayList<IPoint3d>> map = new HashMap<Integer, ArrayList<IPoint3d>>();
+
+    for (int i = 0; i < f.getLoopList().size(); i++) {
+      ArrayList<IPoint3d> pList = new ArrayList<IPoint3d>();
+
+      for (int k = 0; k < f.getLoopList().get(i).getHalfEdgeList().size(); k++) {
+        Edge edge = f.getLoopList().get(i).getHalfEdgeList().get(k).getEdge();
+        Vertex v = f.getLoopList().get(i).getHalfEdgeList().get(k).getVertex();
+        pList.add(v.getCoords());
+
+        IPoint3d[] auxPoints;
+
+        if (edge.getShapeCurve() != null) {
+          if (edge.getShapeCurve() instanceof Circle) {
+            auxPoints = ((Circle) edge.getShapeCurve()).getAuxiliarPoints();
+          } else {
+
+            if (edge.getShapeCurve() instanceof Arc) {
+              auxPoints = ((Arc) edge.getShapeCurve()).getAuxiliarPoints();
+            } else {
+              auxPoints = edge.getShapeCurve().getDiscrete();
+            }
+
+          }
+
+          for (int j = 0; j < auxPoints.length; j++) {
+            pList.add(auxPoints[j]);
+          }
+
+        }
+      }
+
+      map.put(i, pList);
+    }
+
+    return map;
+  }
+
+  @Override
+  public Object get(Point2D arg0) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  public ArrayList<Object> getSelection() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public boolean isSelected() {
+    // TODO Auto-generated method stub
+    return false;
+  }
+
+  @Override
+  public Point pick(Point arg0) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public void removeAll() {
+    Iterator<Composable> it = this.getComposers().iterator();
+    while (it.hasNext()) {
+      Composable composable = it.next();
+      composable.removeAll();
+    }
+  }
+
+  @Override
+  public List<ArrayList<Object>> removeSelection() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public void selectAll() {
+    Iterator<Composable> it = this.getComposers().iterator();
+    while (it.hasNext()) {
+      it.next().selectAll();
+    }
+  }
+
+  /**
+   * Returns the Data Structure.
+   * @return the Data Structure
+   */
+  public HalfEdgeDataStructure getModel() {
+    return dataStructure;
+  }
+
+  /**
+   * Sets Model.
+   * @param dataStructure the Data Structure to set
+   */
+  public void setModel(HalfEdgeDataStructure dataStructure) {
+    this.dataStructure = dataStructure;
+
+    Iterator<Composable> it = this.getComposers().iterator();
+    while (it.hasNext()) {
+      Composable composable = it.next();
+      if (composable.getVisualizable().isOn()) {
+        composable.setDataStructure(dataStructure);
+      }
+    }
+  }
+
+  /**
+   * Returns the Vertex Composer.
+   * @return the Vertex Composer
+   */
+  public VertexComposer getVertexComposer() {
+    return vertexComposer;
+  }
+
+  /**
+   * Sets VertexComposer.
+   * @param vertexComposer the Vertex Composer to set
+   */
+  public void setVertexComposer(VertexComposer vertexComposer) {
+    this.vertexComposer = vertexComposer;
+  }
+
+  /**
+   * Returns the Edges Composer.
+   * @return the Edges Composer
+   */
+  public EdgesComposer getEdgesComposer() {
+    return edgesComposer;
+  }
+
+  /**
+   * Sets EdgesComposer.
+   * @param edgesComposer the Edges Composer to set
+   */
+  public void setEdgesComposer(EdgesComposer edgesComposer) {
+    this.edgesComposer = edgesComposer;
+  }
+
+  /**
+   * Returns the Faces Composer.
+   * @return the Faces Composer
+   */
+  public FacesComposer getFacesComposer() {
+    return facesComposer;
+  }
+
+  /**
+   * Sets FacesComposer.
+   * @param facesComposer the Faces Composer to set
+   */
+  public void setFacesComposer(FacesComposer facesComposer) {
+    this.facesComposer = facesComposer;
+  }
+
+  /**
+   * Return the axisComposer.
+   * 
+   * @return the axisComposer
+   */
+  public AxisComposer getAxisComposer() {
+    return axisComposer;
+  }
+
+  /**
+   * Sets AxisComposer.
+   * @param axisComposer the axisComposer to set
+   */
+  public void setAxisComposer(AxisComposer axisComposer) {
+    this.axisComposer = axisComposer;
+  }
+
+  /**
+   * Returns the drawable.
+   * @return the drawable
+   */
+  public GLAutoDrawable getDrawable() {
+    return drawable;
+  }
+
+  /**
+   * Sets Drawable.
+   * @param drawable the drawable to set
+   */
+  public void setDrawable(GLAutoDrawable drawable) {
+    this.drawable = drawable;
+  }
+
+  @Override
+  public Vertex computeBarycenter() {
+    this.setBarycenter(ComputationalGeometry.barycentre2(getAllPointsList()));
+    return this.getBarycenter();
+  }
+
+  /**
+   * Returns the list of selected vertices.
+   * @return the list of selected vertices
+   */
+  public ArrayList<Vertex> getSelectedVerticesList() {
+    return selectedVerticesList;
+  }
+
+  /**
+   * Sets SelectedVerticesList.
+   * @param selectedVerticesList the list of selected vertices to set
+   */
+  public void setSelectedVerticesList(ArrayList<Vertex> selectedVerticesList) {
+    this.selectedVerticesList = selectedVerticesList;
+  }
+
+  /**
+   * Returns the list of selected edges.
+   * @return the list of selected edges
+   */
+  public ArrayList<Edge> getSelectedEdgesList() {
+    return selectedEdgesList;
+  }
+
+  /**
+   * Sets SelectedEdgesList.
+   * @param selectedEdgesList the list of selected edges to set
+   */
+  public void setSelectedEdgesList(ArrayList<Edge> selectedEdgesList) {
+    this.selectedEdgesList = selectedEdgesList;
+  }
+
+  /**
+   * Returns the list of selected faces.
+   * @return the list of selected faces
+   */
+  public ArrayList<Face> getSelectedFacesList() {
+    return selectedFacesList;
+  }
+
+  /**
+   * Sets SelectedFacesList.
+   * @param selectedFacesList the list of selected faces to set
+   */
+  public void setSelectedFacesList(ArrayList<Face> selectedFacesList) {
+    this.selectedFacesList = selectedFacesList;
+  }
+
+} // end of this class

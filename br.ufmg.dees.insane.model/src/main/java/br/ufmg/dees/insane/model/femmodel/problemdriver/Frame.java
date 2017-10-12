@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.FrameElement;
 import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.femmodel.shape.CCSUnidimensional;
+import br.ufmg.dees.insane.model.femmodel.shape.CcsUnidimensional;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -63,7 +63,6 @@ public class Frame extends SolidMech {
     return "Frame";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getC(Element e) throws Exception {
 
@@ -88,14 +87,12 @@ public class Frame extends SolidMech {
     return (aux2);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getLocalC(Element e) {
     return this.localCorrectedStiffnessMatrix((FrameElement) e);
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getF(Element e) throws Exception {
     IMatrix k = this.getC(e);
@@ -107,7 +104,6 @@ public class Frame extends SolidMech {
     return p;
   }
 
-  /** {@inheritDoc} */
   public IVector getLocalF(Element e) throws Exception {
     IVector p = this.getF(e);
     return this.toOriginalLocal((FrameElement) e, p);
@@ -140,7 +136,6 @@ public class Frame extends SolidMech {
     return (aux1);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getE(Element e) {
 
@@ -182,7 +177,7 @@ public class Frame extends SolidMech {
 
     if (elm.hasLiberations()) {
 
-      int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize() * 2;
+      int ndf = elm.getAnalysisModel().getDofLabels(1).get(0).getSize() * 2;
 
       IMatrix mat2 = new IMatrix(ndf, ndf);
 
@@ -222,10 +217,10 @@ public class Frame extends SolidMech {
    */
   @SuppressWarnings("unchecked")
   private IVector localEquivalentForceVector(FrameElement elm) {
-    int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize() * 2;
-    int ndfByNode = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize();
+    int ndf = elm.getAnalysisModel().getDofLabels(1).get(0).getSize() * 2;
+    int ndfByNode = elm.getAnalysisModel().getDofLabels(1).get(0).getSize();
     FrameElmAnalysis anl = (FrameElmAnalysis) elm.getAnalysisModel();
-    CCSUnidimensional shp = (CCSUnidimensional) elm.getShape();
+    CcsUnidimensional shp = (CcsUnidimensional) elm.getShape();
 
     IMatrix cn = elm.getCartesianNodalCoordsMatrix();
 
@@ -245,8 +240,8 @@ public class Frame extends SolidMech {
     // Calculating equivalent forces for elmPointForces
     if (elm.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {
       PointLoad elmPF;
-      ListIterator<PointLoad> elmPFs = ((ArrayList<PointLoad>) elm.getElementValues()
-          .get(Element.POINT_DUAL_VARIABLE)).listIterator();
+      ListIterator<PointLoad> elmPFs = ((ArrayList<PointLoad>) elm.getElementValues().get(Element.POINT_DUAL_VARIABLE))
+          .listIterator();
       while (elmPFs.hasNext()) {
         elmPF = elmPFs.next();
 
@@ -274,8 +269,8 @@ public class Frame extends SolidMech {
       PointLoad pf1;
       PointLoad pf2;
       @SuppressWarnings("rawtypes")
-      ListIterator<ElementLoad> bfs = ((ArrayList) elm.getElementValues()
-          .get(Element.LINE_DUAL_VARIABLE)).listIterator();
+      ListIterator<ElementLoad> bfs = ((ArrayList) elm.getElementValues().get(Element.LINE_DUAL_VARIABLE))
+          .listIterator();
       while (bfs.hasNext()) {
         bf = bfs.next();
         pf1 = bf.getPointLoadsList().get(0);
@@ -284,8 +279,7 @@ public class Frame extends SolidMech {
         // Setting the values of the vectors a and b (lEFV =
         // IntegratedShapeFunctionMultX * a + IntegratedShapeFunction * b)
         for (int i = 0; i < ndfByNode; i++) {
-          a.setElement(i,
-              (pf2.getLoad(i) - pf1.getLoad(i)) / (pf2.getCoord().getX() - pf1.getCoord().getX()));
+          a.setElement(i, (pf2.getLoad(i) - pf1.getLoad(i)) / (pf2.getCoord().getX() - pf1.getCoord().getX()));
           b.setElement(i, -(a.getElement(i)) * pf2.getCoord().getX() + pf2.getLoad(i));
         }
 
@@ -321,14 +315,10 @@ public class Frame extends SolidMech {
         f1.zero();
         f1 = new IVector(ndf);
         double factor1 = elm.getElasticity() * elm.getThermalCoefficient() * elm.getArea()
-            * ((DoublePointValues) elm.getElementValues(Element.TEMPERATURE_VARIATION))
-                .getDoublePointValue(1);
-        double factor2 = elm.getElasticity() * elm.getThermalCoefficient() * elm.getIz()
-            / elm.getHeight()
-            * (((DoublePointValues) elm.getElementValues(Element.TEMPERATURE_VARIATION))
-                .getDoublePointValue(2)
-                - ((DoublePointValues) elm.getElementValues(Element.TEMPERATURE_VARIATION))
-                    .getDoublePointValue(0));
+            * ((DoublePointValues) elm.getElementValues(Element.TEMPERATURE_VARIATION)).getDoublePointValue(1);
+        double factor2 = elm.getElasticity() * elm.getThermalCoefficient() * elm.getIz() / elm.getHeight()
+            * (((DoublePointValues) elm.getElementValues(Element.TEMPERATURE_VARIATION)).getDoublePointValue(2)
+                - ((DoublePointValues) elm.getElementValues(Element.TEMPERATURE_VARIATION)).getDoublePointValue(0));
         if (anl instanceof SpaceFrame) {
           f1.setElement(0, -factor1);
           f1.setElement(5, -factor2);
@@ -399,7 +389,7 @@ public class Frame extends SolidMech {
     IVector vec = this.localEquivalentForceVector(elm);
 
     if (elm.hasLiberations()) {
-      int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize() * 2;
+      int ndf = elm.getAnalysisModel().getDofLabels(1).get(0).getSize() * 2;
       FrameElmAnalysis anl = (FrameElmAnalysis) elm.getAnalysisModel();
 
       IVector vec2 = new IVector(ndf);
@@ -440,7 +430,6 @@ public class Frame extends SolidMech {
     return (vec);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getA(Element e) {
 
@@ -449,8 +438,7 @@ public class Frame extends SolidMech {
     IMatrix cn = e.getCartesianNodalCoordsMatrix();
 
     IMatrix t = e1.getAnalysisModel().getTransformationMatrix(null, cn);
-    IMatrix m = ((FrameElmAnalysis) e1.getAnalysisModel())
-        .getLocalMassMatrix(e1.getPropertiesArray());
+    IMatrix m = ((FrameElmAnalysis) e1.getAnalysisModel()).getLocalMassMatrix(e1.getPropertiesArray());
 
     IMatrix aux1 = new IMatrix(t.getNumCol(), m.getNumRow());
     IMatrix aux2 = new IMatrix(aux1.getNumCol(), t.getNumCol());
@@ -461,7 +449,6 @@ public class Frame extends SolidMech {
     return (aux2);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getB(Element e) {
 
@@ -470,8 +457,7 @@ public class Frame extends SolidMech {
     IMatrix cn = e.getCartesianNodalCoordsMatrix();
 
     IMatrix t = e1.getAnalysisModel().getTransformationMatrix(null, cn);
-    IMatrix c = ((FrameElmAnalysis) e1.getAnalysisModel())
-        .getLocalDampingMatrix(e1.getPropertiesArray());
+    IMatrix c = ((FrameElmAnalysis) e1.getAnalysisModel()).getLocalDampingMatrix(e1.getPropertiesArray());
 
     IMatrix aux1 = new IMatrix(t.getNumCol(), c.getNumRow());
     IMatrix aux2 = new IMatrix(aux1.getNumCol(), t.getNumCol());
@@ -482,41 +468,35 @@ public class Frame extends SolidMech {
     return (aux2);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIncrementalA(Element e) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIncrementalB(Element e) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIncrementalC(Element e) throws Exception {
     return this.getC(e);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTotalA(Element e) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTotalB(Element e) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTotalC(Element e) {
     // TODO Auto-generated method stub
@@ -547,7 +527,6 @@ public class Frame extends SolidMech {
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof FrameElmAnalysis) {

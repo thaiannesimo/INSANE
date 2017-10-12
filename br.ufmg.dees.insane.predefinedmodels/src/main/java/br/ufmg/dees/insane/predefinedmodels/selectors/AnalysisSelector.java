@@ -33,145 +33,203 @@ import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
-import br.ufmg.dees.insane.solution.solveradapter.BEMSolverAdapter;
-import br.ufmg.dees.insane.solution.solveradapter.FEMSolverAdapter;
-import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson_BEM;
+import br.ufmg.dees.insane.solution.solveradapter.BemSolverAdapter;
+import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
 
-/** */
+/**
+ * AnalysisSelector class.
+ */
 public abstract class AnalysisSelector {
 
-	public static final String AUTO = "AUTO";
-	public static final String STEADY_STATE = "SS";
-	public static final String STATIC_EQUILIBRIUM_PATH = "SEP";
+  public static final String AUTO = "AUTO";
+  public static final String STEADY_STATE = "SS";
+  public static final String STATIC_EQUILIBRIUM_PATH = "SEP";
 
-	// Solver types (only for linear elastic analysis - still needs generalization):
+  // Solver types (only for linear elastic analysis - still needs generalization):
 
-	public static final String CROUT = "CROUT";
-	public static final String CHOLESKY = "CHOLESKY";
-	public static final String PRE_CONDITIONED_CONJUGATE_GRADIENTS = "PCCG";
-	public static final String BABUSKA = "BABUSKA";
+  public static final String CROUT = "CROUT";
+  public static final String CHOLESKY = "CHOLESKY";
+  public static final String PRE_CONDITIONED_CONJUGATE_GRADIENTS = "PCCG";
+  public static final String BABUSKA = "BABUSKA";
 
-	/**@param currentNumberOfSteps An int.
-	 * @return A Solution. */
-	public static Solution create(int currentNumberOfSteps) {
+  /**
+   * create method.
+   * @param currentNumberOfSteps An int
+   * @return A Solution.
+   */
+  public static Solution create(int currentNumberOfSteps) {
 
-		if (Solver.getAnalysis().equals(STEADY_STATE)) {
+    if (Solver.getAnalysis().equals(STEADY_STATE)) {
 
-			if (Solver.getMethod().equals(MethodSelector.FEM)) {
-				SteadyState solution = new SteadyState();
-				solution.setSolverType(selectSolver());
-				return solution;
-			}
+      if (Solver.getMethod().equals(MethodSelector.FEM)) {
+        SteadyState solution = new SteadyState();
+        solution.setSolverType(selectSolver());
+        return solution;
+      }
 
-			if (Solver.getMethod().equals(MethodSelector.BEM)) {
-				BemSteadyState solution = new BemSteadyState();
-				solution.setSolverType(selectSolver());
-				return solution;
-			}
+      if (Solver.getMethod().equals(MethodSelector.BEM)) {
+        BemSteadyState solution = new BemSteadyState();
+        solution.setSolverType(selectSolver());
+        return solution;
+      }
 
-		}
+    }
 
-		if (Solver.getAnalysis().equals(STATIC_EQUILIBRIUM_PATH)) {
+    if (Solver.getAnalysis().equals(STATIC_EQUILIBRIUM_PATH)) {
 
-			StaticEquilibriumPath solution = new StaticEquilibriumPath();
-			StandardNewtonRaphson_BEM step = new StandardNewtonRaphson_BEM();
+      StandardNewtonRaphsonBem step = new StandardNewtonRaphsonBem();
 
-			step.setTolerance(Solver.getConvergenceTolerance());
-			step.setConvType((byte) Solver.getConvergenceType());
-			step.setNumMaxIterations(Solver.getMaxNumberOfIterations());
+      step.setTolerance(Solver.getConvergenceTolerance());
+      step.setConvType((byte) Solver.getConvergenceType());
+      step.setNumMaxIterations(Solver.getMaxNumberOfIterations());
 
-			if (Solver.getToleranceControl()) {
-				step.getToleranceControl().setCurrentTolerance(Solver.getConvergenceTolerance());
-				step.getToleranceControl().setControled(Solver.getToleranceControl());
-				step.getToleranceControl().setIterationControl(Solver.getNumberOfIterationsToChangeTolerance());
-				step.getToleranceControl().setIncFactor(Solver.getToleranceIncrementFactor());
-				step.getToleranceControl().setToleranceLimit(Solver.getToleranceLimit());
-			}
+      if (Solver.getToleranceControl()) {
+        step.getToleranceControl().setCurrentTolerance(Solver.getConvergenceTolerance());
+        step.getToleranceControl().setControled(Solver.getToleranceControl());
+        step.getToleranceControl().setIterationControl(Solver.getNumberOfIterationsToChangeTolerance());
+        step.getToleranceControl().setIncFactor(Solver.getToleranceIncrementFactor());
+        step.getToleranceControl().setToleranceLimit(Solver.getToleranceLimit());
+      }
 
-			if (Solver.getMethod().equals(MethodSelector.FEM)) { step.setSolverAdapter(new FEMSolverAdapter()); }
-			if (Solver.getMethod().equals(MethodSelector.BEM)) { step.setSolverAdapter(new BEMSolverAdapter()); }
+      if (Solver.getMethod().equals(MethodSelector.FEM)) {
+        step.setSolverAdapter(new FemSolverAdapter());
+      }
+      if (Solver.getMethod().equals(MethodSelector.BEM)) {
+        step.setSolverAdapter(new BemSolverAdapter());
+      }
 
-			solution.setStep(step);
-			solution.setNumMaxSteps(currentNumberOfSteps);
+      StaticEquilibriumPath solution = new StaticEquilibriumPath();
+      solution.setStep(step);
+      solution.setNumMaxSteps(currentNumberOfSteps);
 
-			return solution;
+      return solution;
 
-		}
+    }
 
-		System.out.print("\n\nUndefined type of solution. \n\n");
-		throw new UnsupportedOperationException();
+    System.out.print("\n\nUndefined type of solution. \n\n");
+    throw new UnsupportedOperationException();
 
-	}
+  }
 
-	/** Defines the solver type for evaluation of linear algebraic systems.
-	 * @return An integer. */
-	public static int selectSolver() {
+  /**
+   * Defines the solver type for evaluation of linear algebraic systems.
+   * @return An integer.
+   */
+  public static int selectSolver() {
 
-		int sType = 0;
+    int sType = 0;
 
-		if (Solver.getSolverType().equals(CROUT)) { sType = 0; }
-		if (Solver.getSolverType().equals(CHOLESKY)) { sType = 1; }
-		if (Solver.getSolverType().equals(PRE_CONDITIONED_CONJUGATE_GRADIENTS)) { sType = 3; }
-		if (Solver.getSolverType().equals(BABUSKA)) { sType = 4; }
+    if (Solver.getSolverType().equals(CROUT)) {
+      sType = 0;
+    }
+    if (Solver.getSolverType().equals(CHOLESKY)) {
+      sType = 1;
+    }
+    if (Solver.getSolverType().equals(PRE_CONDITIONED_CONJUGATE_GRADIENTS)) {
+      sType = 3;
+    }
+    if (Solver.getSolverType().equals(BABUSKA)) {
+      sType = 4;
+    }
 
-		return sType;
+    return sType;
 
-	}
+  }
 
-	/**@param model A BemModel.
-	 * @param progressiveCellActivation A boolean.*/
-	public static void changeModelDueToChosenSolution(BemModel model, boolean progressiveCellActivation) {
+  /**
+   * @param model A BemModel.
+   * @param progressiveCellActivation A boolean.
+   */
+  public static void changeModelDueToChosenSolution(BemModel model, boolean progressiveCellActivation) {
 
-		if (Solver.getAnalysis().equals(STEADY_STATE)) {
+    if (Solver.getAnalysis().equals(STEADY_STATE)) {
 
-			// (* Deactivating all automatic generated internal elements.
-			// They are still used to interpolate nodal evaluated
-			// variables during visual post-processing. *)
-			model.deactivateAllInternalElements();
+      // (* Deactivating all automatic generated internal elements.
+      // They are still used to interpolate nodal evaluated
+      // variables during visual post-processing. *)
+      model.deactivateAllInternalElements();
 
-		}
+    }
 
-		if (Solver.getAnalysis().equals(STATIC_EQUILIBRIUM_PATH)) {
-			if (progressiveCellActivation) {
-				model.deactivateAllInternalElementsAndItsIncidences();
-			}
-		}
+    if (Solver.getAnalysis().equals(STATIC_EQUILIBRIUM_PATH)) {
+      if (progressiveCellActivation) {
+        model.deactivateAllInternalElementsAndItsIncidences();
+      }
+    }
 
-	}
+  }
 
-	/** */
-	public static void checkAnalysisType() {
+  /**
+   * Checks AnalysisType.
+   */
+  public static void checkAnalysisType() {
 
-		if (Solver.getAnalysis().equals(AnalysisSelector.AUTO)) {
-			if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) { Solver.setAnalysisType(STEADY_STATE);  return; }
-			if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) { Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);  return; }
-			if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS)) { Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);  return; }
-			if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) { Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);  return; }
-			if (Solver.getMaterial().equals(MaterialSelector.M_JU)) { Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);  return; }
-			if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU)) { Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);  return; }
-			if (Solver.getMaterial().equals(MaterialSelector.M_OLIVER)) { Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);  return; }
-			if (Solver.getMaterial().equals(MaterialSelector.M_LEMAITRE_CHABOCHE)) { Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);  return; }
-			if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT)) { Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);  return; }
-			if (Solver.getMaterial().equals(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT)) { Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);  return; }
-			System.out.print("\n\nCould not defined analysis type by using the problem materials. \n\n");
-			throw new UnsupportedOperationException();
-		}
+    if (Solver.getAnalysis().equals(AnalysisSelector.AUTO)) {
+      if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+        Solver.setAnalysisType(STEADY_STATE);
+        return;
+      }
+      if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
+        Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
+        return;
+      }
+      if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS)) {
+        Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
+        return;
+      }
+      if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
+        Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
+        return;
+      }
+      if (Solver.getMaterial().equals(MaterialSelector.M_JU)) {
+        Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
+        return;
+      }
+      if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU)) {
+        Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
+        return;
+      }
+      if (Solver.getMaterial().equals(MaterialSelector.M_OLIVER)) {
+        Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
+        return;
+      }
+      if (Solver.getMaterial().equals(MaterialSelector.M_LEMAITRE_CHABOCHE)) {
+        Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
+        return;
+      }
+      if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT)) {
+        Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
+        return;
+      }
+      if (Solver.getMaterial().equals(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT)) {
+        Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
+        return;
+      }
+      System.out.print("\n\nCould not defined analysis type by using the problem materials. \n\n");
+      throw new UnsupportedOperationException();
+    }
 
-	}
+  }
 
-	/** */
-	public static void checkMethodType() {
+  /**
+   * Checks MethodType.
+   */
+  public static void checkMethodType() {
 
-		if (Solver.getMethod().equals(MethodSelector.AUTO)) {
-			if (Solver.getProblem().toString().split("_")[0].equals("BEM")) { Solver.setMethod(MethodSelector.BEM); return; }
-			if (Solver.getProblem().toString().split("_")[0].equals("FEM")) { Solver.setMethod(MethodSelector.FEM); return; }
-			System.out.print("\n\nCould not defined method by using problem name. \n\n");
-			throw new UnsupportedOperationException();
-		}
+    if (Solver.getMethod().equals(MethodSelector.AUTO)) {
+      if (Solver.getProblem().toString().split("_")[0].equals("BEM")) {
+        Solver.setMethod(MethodSelector.BEM);
+        return;
+      }
+      if (Solver.getProblem().toString().split("_")[0].equals("FEM")) {
+        Solver.setMethod(MethodSelector.FEM);
+        return;
+      }
+      System.out.print("\n\nCould not defined method by using problem name. \n\n");
+      throw new UnsupportedOperationException();
+    }
 
-	}
-
-
-
+  }
 
 }

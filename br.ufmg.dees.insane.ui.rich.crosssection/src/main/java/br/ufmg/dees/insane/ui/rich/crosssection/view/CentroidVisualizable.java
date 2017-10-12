@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.crosssection.view;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
@@ -32,128 +33,132 @@ import java.io.Serializable;
 
 /**
  * The centroid visualizable.
+ * 
  * @author Debora Cordeiro
  *
  */
 public class CentroidVisualizable implements Visualizable, Serializable {
-	
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
 
-	private Color color = new Color(0, 255, 0);
-	
-	private boolean isOn = true;
-	
-	/** 
-	 * The constructor. 
-	 *  
-	 **/
-	public CentroidVisualizable() {
-		
-	}
-	
-	/** {@inheritDoc} */
-	public Color getColor() {
+  private static final long serialVersionUID = 1L;
 
-		return color;
-	}
-	
-	/** {@inheritDoc} */
-	public String getLabel() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-	/** {@inheritDoc} */
-	public Color getLabelColor() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-	/** {@inheritDoc} */
-	public String getLabelFontType() {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  private Color color = new Color(0, 255, 0);
 
-	/** {@inheritDoc} */
-	public int getLabelSize() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-	
-	/** {@inheritDoc} */
-	public byte getLabelStyle() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-	
-	/** {@inheritDoc} */
-	public boolean isLabelOn() {
-		return false;
-	}
-	
-	/** {@inheritDoc} */
-	public boolean isOn() {
-		return isOn;
-	}
-	
-	/** {@inheritDoc} */
-	public void setColor(Color color) {
-		this.color = color;
+  private boolean isOn = true;
 
-	}
-	
-	/** {@inheritDoc} */
-	public void setDefault() {
-		// TODO Auto-generated method stub
+  /**
+   * The constructor.
+   * 
+   **/
+  public CentroidVisualizable() {
 
-	}
-	
-	/** {@inheritDoc} */
-	public void setIsOn(boolean isOn) {
-		this.isOn = isOn;
+  }
 
-	}
-	
-	/** {@inheritDoc} */
-	public void setLabel(String arg0) {
-		// TODO Auto-generated method stub
+  @Override
+  public Color getColor() {
 
-	}
-	/** {@inheritDoc} */
-	public void setLabelColor(Color arg0) {
-		// TODO Auto-generated method stub
+    return color;
+  }
 
-	}
-	/** {@inheritDoc} */
-	public void setLabelFontType(String arg0) {
-		// TODO Auto-generated method stub
+  @Override
+  public String getLabel() {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	}
-	/** {@inheritDoc} */
-	public void setLabelOn(boolean arg0) {
-		// TODO Auto-generated method stub
+  @Override
+  public Color getLabelColor() {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	}
-	/** {@inheritDoc} */
-	public void setLabelSize(int arg0) {
-		// TODO Auto-generated method stub
+  @Override
+  public String getLabelFontType() {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	}
-	/** {@inheritDoc} */
-	public void setLabelStyle(byte arg0) {
-		// TODO Auto-generated method stub
+  @Override
+  public int getLabelSize() {
+    // TODO Auto-generated method stub
+    return 0;
+  }
 
-	}
-	
-	/**
-	 * @return the selectable
-	 */
-	public boolean isSelectable() {
-		return false;
-	}
+  @Override
+  public byte getLabelStyle() {
+    // TODO Auto-generated method stub
+    return 0;
+  }
+
+  @Override
+  public boolean isLabelOn() {
+    return false;
+  }
+
+  @Override
+  public boolean isOn() {
+    return isOn;
+  }
+
+  @Override
+  public void setColor(Color color) {
+    this.color = color;
+
+  }
+
+  @Override
+  public void setDefault() {
+    // TODO Auto-generated method stub
+
+  }
+
+  @Override
+  public void setIsOn(boolean isOn) {
+    this.isOn = isOn;
+
+  }
+
+  @Override
+  public void setLabel(String arg0) {
+    // TODO Auto-generated method stub
+
+  }
+
+  @Override
+  public void setLabelColor(Color arg0) {
+    // TODO Auto-generated method stub
+
+  }
+
+  @Override
+  public void setLabelFontType(String arg0) {
+    // TODO Auto-generated method stub
+
+  }
+
+  @Override
+  public void setLabelOn(boolean arg0) {
+    // TODO Auto-generated method stub
+
+  }
+
+  @Override
+  public void setLabelSize(int arg0) {
+    // TODO Auto-generated method stub
+
+  }
+
+  @Override
+  public void setLabelStyle(byte arg0) {
+    // TODO Auto-generated method stub
+
+  }
+
+  /**
+   * Return if is selectable.
+   * @return the selectable
+   */
+  public boolean isSelectable() {
+    return false;
+  }
 
 }

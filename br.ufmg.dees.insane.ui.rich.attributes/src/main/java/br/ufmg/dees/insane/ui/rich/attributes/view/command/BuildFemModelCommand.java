@@ -41,6 +41,7 @@ public class BuildFemModelCommand implements Command {
   private InternalInterfaceAttributes intFrame;
 
   /**
+   * Constructor.
    * @param parent The parent InternalInterface
    */
   public BuildFemModelCommand(InternalInterfaceAttributes parent) {
@@ -48,12 +49,12 @@ public class BuildFemModelCommand implements Command {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void execute() {
-    intFrame.getBtnExportXMLFem().setEnabled(true);
-    intFrame.getItemExportFEM().setEnabled(true);
-    intFrame.setFemModel(intFrame.getCombinable()
-        .buildFemModel(((IView) intFrame.getView()).getController().getModel()));
+    intFrame.getBtnExportXmlFem().setEnabled(true);
+    intFrame.getItemExportFem().setEnabled(true);
+    intFrame
+        .setFemModel(intFrame.getCombinable().buildFemModel(((IView) intFrame.getView()).getController().getModel()));
   }
 
   /** Impossible to redo - Not implemented. */

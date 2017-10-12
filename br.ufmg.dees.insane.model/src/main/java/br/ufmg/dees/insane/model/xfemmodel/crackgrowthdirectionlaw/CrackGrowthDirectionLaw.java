@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw;
 
 import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.CrackTip;
@@ -33,23 +34,23 @@ import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.CrackTip;
  */
 public abstract class CrackGrowthDirectionLaw implements java.io.Serializable {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
+  /**
+   * 
+   */
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * 
-	 */
-	public CrackGrowthDirectionLaw() {
-		// TODO Auto-generated constructor stub
-	}
+  /**
+   * 
+   */
+  public CrackGrowthDirectionLaw() {
+    // TODO Auto-generated constructor stub
+  }
 
-	/**
-	 * 
-	 * @param aTip  aTip
-	 * @return angle
-	 */
-	public abstract double computeGrowthAngle(CrackTip aTip);
+  /**
+   * 
+   * @param aTip aTip
+   * @return angle
+   */
+  public abstract double computeGrowthAngle(CrackTip aTip);
 
 }

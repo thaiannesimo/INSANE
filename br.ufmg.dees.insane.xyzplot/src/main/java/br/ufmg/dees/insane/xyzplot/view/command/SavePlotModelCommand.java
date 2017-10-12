@@ -66,9 +66,7 @@ public class SavePlotModelCommand implements Command {
     this.parent = parent;
   }
 
-  /** 
-   * {@inheritDoc}.
-   */
+  @Override
   public void execute() {
     Thread exec = new Thread() {
       @Override
@@ -120,15 +118,11 @@ public class SavePlotModelCommand implements Command {
     exec.start();
   }
 
-  /** 
-   * {@inheritDoc}.
-   */
+  @Override
   public void undo() {
   }
 
-  /** 
-   * {@inheritDoc}.
-   */
+  @Override
   public void redo() {
   }
 

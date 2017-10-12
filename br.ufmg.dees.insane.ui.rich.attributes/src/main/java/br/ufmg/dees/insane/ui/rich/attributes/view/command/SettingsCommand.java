@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -30,47 +31,49 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.SettingsDialog;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo.
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo.
  * 
  * @author Vilela, Carlos Henrique Belem
  * @since 14 January 2010
  */
 public class SettingsCommand implements Command {
 
-	private InternalInterface parent;
+  private InternalInterface parent;
 
-	/**
-	 * @param parent the parent internal interface
-	 */
-	public SettingsCommand(InternalInterface parent) {
-		this.parent = parent;
-	}
+  /**
+   * Constructor.
+   * @param parent the parent internal interface
+   */
+  public SettingsCommand(InternalInterface parent) {
+    this.parent = parent;
+  }
 
-	/**
-	 * The execute method.
-	 */
-	public void execute() {
-		boolean hasFace;
-		if (parent.getView().getController().getModel().getFacesList().size() == 0) {
-			hasFace = false;
-		} else {
-			hasFace = true;
-		}
-		SettingsDialog dlg = new SettingsDialog(parent, false, hasFace);
-		dlg.setVisible(true);
-	}
+  /**
+   * The execute method.
+   */
+  public void execute() {
+    boolean hasFace;
+    if (parent.getView().getController().getModel().getFacesList().size() == 0) {
+      hasFace = false;
+    } else {
+      hasFace = true;
+    }
+    SettingsDialog dlg = new SettingsDialog(parent, false, hasFace);
+    dlg.setVisible(true);
+  }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
 
-	}
+  }
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

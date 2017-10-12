@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.crosssection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -31,53 +32,59 @@ import br.ufmg.dees.insane.ui.rich.crosssection.InternalInterfaceDiscreteCrossSe
 import br.ufmg.dees.insane.ui.rich.crosssection.view.DiscreteCrossSectionViewState;
 
 /**
+ * ShowMaterialPointsCoords command.
  * @author Débora Cordeiro
- *  
+ * 
  */
 public class ShowMaterialPointsCoords implements Command {
 
-	private InternalInterfaceDiscreteCrossSection parent;
-	private double show = 0.0; 
-	
-	
-	/**
-	 * The constructor.
-	 * @param parent the InternalInterfaceCrossSection
-	 */
-	public ShowMaterialPointsCoords(InternalInterfaceDiscreteCrossSection parent) {
-		this.parent = parent;
+  private InternalInterfaceDiscreteCrossSection parent;
+  private double show = 0.0;
 
-	}
-	/**
-	 * Calls the Set Limits dialog.
-	 */	
-	public void execute() {
-		show++;
-		//if show is odd...
-		if (show % 2 != 0) {
-			((DiscreteCrossSectionViewState) ((IView) parent.getView()).getViewState()).getMaterialPointVisualizable().setIsOn(true);
-			((DiscreteCrossSectionViewState) ((IView) parent.getView()).getViewState()).getMaterialPointVisualizable().setCoordsOn(true);
-		
-			//if show is even...
-		} else { 
-			((DiscreteCrossSectionViewState) ((IView) parent.getView()).getViewState()).getMaterialPointVisualizable().setIsOn(true);
-			((DiscreteCrossSectionViewState) ((IView) parent.getView()).getViewState()).getMaterialPointVisualizable().setCoordsOn(false);	
-		}
-		
-		((IView) parent.getView()).getDrawingArea().recompose();	
+  /**
+   * The constructor.
+   * 
+   * @param parent the InternalInterfaceCrossSection
+   */
+  public ShowMaterialPointsCoords(InternalInterfaceDiscreteCrossSection parent) {
+    this.parent = parent;
 
-	}
+  }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-	}
+  /**
+   * Calls the Set Limits dialog.
+   */
+  public void execute() {
+    show++;
+    // if show is odd...
+    if (show % 2 != 0) {
+      ((DiscreteCrossSectionViewState) ((IView) parent.getView()).getViewState()).getMaterialPointVisualizable()
+          .setIsOn(true);
+      ((DiscreteCrossSectionViewState) ((IView) parent.getView()).getViewState()).getMaterialPointVisualizable()
+          .setCoordsOn(true);
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+      // if show is even...
+    } else {
+      ((DiscreteCrossSectionViewState) ((IView) parent.getView()).getViewState()).getMaterialPointVisualizable()
+          .setIsOn(true);
+      ((DiscreteCrossSectionViewState) ((IView) parent.getView()).getViewState()).getMaterialPointVisualizable()
+          .setCoordsOn(false);
+    }
+
+    ((IView) parent.getView()).getDrawingArea().recompose();
+
+  }
+
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

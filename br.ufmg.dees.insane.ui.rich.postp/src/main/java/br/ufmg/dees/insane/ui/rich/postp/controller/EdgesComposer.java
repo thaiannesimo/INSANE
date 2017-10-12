@@ -82,7 +82,7 @@ public class EdgesComposer implements Composable {
     this.meshVisualizable = ((PostpViewState) view.getViewState()).getMeshVisualizable();
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public synchronized void compose() {
     if (meshVisualizable.isMeshOnOff()) {
@@ -102,14 +102,11 @@ public class EdgesComposer implements Composable {
     for (int i = 0; i < this.edges.size(); i++) {
       Edge edge = this.edges.get(i);
 
-      boolean cntrl = edge.getLeftHalfEdge().getLoop().getFace().getPlanarSubdivision().getValues()
-          .containsKey("info");
+      boolean cntrl = edge.getLeftHalfEdge().getLoop().getFace().getPlanarSubdivision().getValues().containsKey("info");
       if (cntrl) {
-        String info = (String) edge.getLeftHalfEdge().getLoop().getFace().getPlanarSubdivision()
-            .getValue("info");
+        String info = (String) edge.getLeftHalfEdge().getLoop().getFace().getPlanarSubdivision().getValue("info");
         if (info.equals("Reinforcement_Bar")) {
-          LineDraw line = new LineDraw(edge.getVStart().getCoords(), edge.getVEnd().getCoords(),
-              this.view, edge);
+          LineDraw line = new LineDraw(edge.getVStart().getCoords(), edge.getVEnd().getCoords(), this.view, edge);
           line.setWidth(3.0f);
           line.setStippled(true);
           line.setColor(new Color(200, 0, 0));
@@ -117,8 +114,7 @@ public class EdgesComposer implements Composable {
         }
       } else {
         if (!edgeVisualizable.getInvisibleList().contains(edge)) {
-          LineDraw line = new LineDraw(edge.getVStart().getCoords(), edge.getVEnd().getCoords(),
-              this.view, edge);
+          LineDraw line = new LineDraw(edge.getVStart().getCoords(), edge.getVEnd().getCoords(), this.view, edge);
           line.setColor(this.edgeVisualizable.getColor());
           ((LineDraw) line).setWidth(this.edgeVisualizable.getWidth());
           ((LineDraw) line).setIntensity(this.edgeVisualizable.getIntensity());
@@ -143,7 +139,7 @@ public class EdgesComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable drawable) {
     GL2 gl = drawable.getGL().getGL2();
     if (this.edgeVisualizable.isOn()) {
@@ -169,17 +165,16 @@ public class EdgesComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
     // if (edgeVisualizable.isSelectable()) {
     for (int i = 0; i < edgesDraw.size(); i++) {
       LineDraw draw = edgesDraw.get(i);
-      if (draw.contains(p) & !this.view.getController().getSelectedEdgesList()
-          .contains((Edge) draw.getRepresents())) {
+      if (draw.contains(p) & !this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
         this.view.getController().getSelectedEdgesList().add((Edge) draw.getRepresents());
         this.view.getController().getSelections().add((Edge) draw.getRepresents());
-      } else if (draw.contains(p) & this.view.getController().getSelectedEdgesList()
-          .contains((Edge) draw.getRepresents())) {
+      } else if (draw.contains(p)
+          & this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
         this.view.getController().getSelectedEdgesList().remove((Edge) draw.getRepresents());
         this.view.getController().getSelections().remove((Edge) draw.getRepresents());
       }
@@ -188,19 +183,18 @@ public class EdgesComposer implements Composable {
     // } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
     // if (edgeVisualizable.isSelectable()) {
 
     for (int i = 0; i < edgesDraw.size(); i++) {
       LineDraw draw = edgesDraw.get(i);
 
-      if (draw.contains(p) & !this.view.getController().getSelectedEdgesList()
-          .contains((Edge) draw.getRepresents())) {
+      if (draw.contains(p) & !this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
         this.view.getController().getSelectedEdgesList().add((Edge) draw.getRepresents());
         this.view.getController().getSelections().add((Edge) draw.getRepresents());
-      } else if (draw.contains(p) & this.view.getController().getSelectedEdgesList()
-          .contains((Edge) draw.getRepresents())) {
+      } else if (draw.contains(p)
+          & this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
         this.view.getController().getSelectedEdgesList().remove((Edge) draw.getRepresents());
         this.view.getController().getSelections().remove((Edge) draw.getRepresents());
       }
@@ -209,7 +203,7 @@ public class EdgesComposer implements Composable {
     // } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void selectAll() {
     // if (edgeVisualizable.isSelectable()) {
 
@@ -223,63 +217,63 @@ public class EdgesComposer implements Composable {
     // } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public String getLabel() {
     return EdgesComposer.EDGES_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void deSelectAll() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public Visualizable getVisualizable() {
     // TODO Auto-generated method stub
     return edgeVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public void setVisualizable(Visualizable visualizable) {
     this.edgeVisualizable = (EdgeVisualizable) visualizable;
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean arg0) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     // TODO Auto-generated method stub
   }

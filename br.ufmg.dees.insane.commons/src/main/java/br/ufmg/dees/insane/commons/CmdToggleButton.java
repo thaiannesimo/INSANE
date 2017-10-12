@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -32,55 +33,58 @@ import javax.swing.ImageIcon;
 import javax.swing.JToggleButton;
 
 /**
+ * CmdToggleButton.
  * @author Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel
  * @since January 2004
  */
 public class CmdToggleButton extends JToggleButton implements CommandHolder {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private Command command;
+  private Command command;
 
-	/** 
-	 * Creates new CmdMenu.
-	 */
-	public CmdToggleButton() {
-	}
-	
-	/**
-	 * Creates new CmdToggleButton with specified name.
-	 * @param name name
-	 */
-	public CmdToggleButton(String name) {
-		super(name);
-	}
-	
-	/**
-	 * Creates new CmdToggleButton with specified name and icon.
-	 * @param name name
-	 * @param icon icon
-	 */
-	public CmdToggleButton(String name, ImageIcon icon) {
-		super(name, icon);
-	}
+  /**
+   * Creates new CmdMenu.
+   */
+  public CmdToggleButton() {
+  }
 
-	/** {@inheritDoc} */
-	public void setCommand(Command cmd) {
-		command = cmd;
-	}
-	
-	/** {@inheritDoc} */
-	public Command getCommand() {
-		return command;
-	}
-	
-	/**
-	 * Remove listeners.
-	 */
-	public void removeListeners() {
-		for (int i = 0; i < this.getActionListeners().length; i++) {
-			this.removeActionListener(this.getActionListeners()[i]);
-		}
-	}
+  /**
+   * Creates new CmdToggleButton with specified name.
+   * 
+   * @param name name
+   */
+  public CmdToggleButton(String name) {
+    super(name);
+  }
+
+  /**
+   * Creates new CmdToggleButton with specified name and icon.
+   * 
+   * @param name name
+   * @param icon icon
+   */
+  public CmdToggleButton(String name, ImageIcon icon) {
+    super(name, icon);
+  }
+
+  @Override
+  public void setCommand(Command cmd) {
+    command = cmd;
+  }
+
+  @Override
+  public Command getCommand() {
+    return command;
+  }
+
+  /**
+   * Remove listeners.
+   */
+  public void removeListeners() {
+    for (int i = 0; i < this.getActionListeners().length; i++) {
+      this.removeActionListener(this.getActionListeners()[i]);
+    }
+  }
 
 }

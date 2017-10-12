@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.crosssection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -33,44 +34,44 @@ import br.ufmg.dees.insane.ui.rich.crosssection.view.dialog.DrawLBeamDialog2;
 /**
  * This class is an implementation of the interface Command. It's unabled to
  * undo or redo.
- * @author Carlos Henrique Bel??m Vilela & Debora Coelho cordeiro ; Edited: Procopio, Carlos & Amorim, Maria & Sales, Gabriel (02/07/2015).
+ * 
+ * @author Carlos Henrique Belém Vilela & Debora Coelho cordeiro ; Edited:
+ *         Procopio, Carlos & Amorim, Maria & Sales, Gabriel (02/07/2015).
  * @since 2008
  */
 public class DrawLBeamCommand2 implements Command {
 
-	private InternalInterfaceDegeneration parent;
+  private InternalInterfaceDegeneration parent;
 
-	/**
-	 * the {@link Constructor#}.
-	 * @param parent the internal interface
-	 */
-	public DrawLBeamCommand2(InternalInterfaceDegeneration parent) {
-		this.parent = parent;
+  /**
+   * Constructor.   * 
+   * @param parent the internal interface
+   */
+  public DrawLBeamCommand2(InternalInterfaceDegeneration parent) {
+    this.parent = parent;
 
-	}
+  }
 
-	/**
-	 * 
-	 */
-	public void execute() {
-		((IView) parent.getView()).getDrawingArea().removeAllCommands();
-	
-		DrawLBeamDialog2 dlg = new DrawLBeamDialog2(parent, false);
-		dlg.setVisible(true);
-	
-	}
+  @Override
+  public void execute() {
+    ((IView) parent.getView()).getDrawingArea().removeAllCommands();
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-		
-	}
+    DrawLBeamDialog2 dlg = new DrawLBeamDialog2(parent, false);
+    dlg.setVisible(true);
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  }
+
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

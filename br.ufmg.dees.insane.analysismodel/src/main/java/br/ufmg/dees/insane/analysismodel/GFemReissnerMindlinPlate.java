@@ -1,5 +1,5 @@
 /*
- * INSANE - Interactive Structural Analysis Environment
+* INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing a generalized Reissner Mindlin Plate.
- * 
  * @author Felicio Bruzzi, Roque Pitangueira
  * @since 10/28/2013, last modified October 2013
  */
@@ -133,6 +132,7 @@ public class GFemReissnerMindlinPlate extends ReissnerMindlinPlate implements GF
     return matrixN;
   }
 
+
   public IMatrix getStateVariablesOperator(IMatrix matrixD, IMatrix n) {
 		int nNodes = matrixD.getNumCol();
 		IMatrix matrixDn = new IMatrix(6, (3 * nNodes));
@@ -149,3 +149,4 @@ public class GFemReissnerMindlinPlate extends ReissnerMindlinPlate implements GF
 		return matrixDn;
 	}
 }
+

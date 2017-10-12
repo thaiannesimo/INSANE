@@ -105,7 +105,7 @@ public class MaterialsComposer implements Composable {
     this.meshVisualizable = ((PostpViewState) view.getViewState()).getMeshVisualizable();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public synchronized void compose() {
     if (meshVisualizable.isMeshOnOff() && !(this.view.getViewState().isInAction())) {
       if (((PostpController) view.getController()).getVisibleFacesList().size() == 0) {
@@ -173,8 +173,7 @@ public class MaterialsComposer implements Composable {
 
           this.facesDraw.add(draw);
         } else {
-          LineDraw line = new LineDraw(verticesList.get(0).getCoords(),
-              verticesList.get(1).getCoords());
+          LineDraw line = new LineDraw(verticesList.get(0).getCoords(), verticesList.get(1).getCoords());
           line.setColor(new Color(0, 0, 255));
           this.facesDraw2.add(line);
         }
@@ -204,7 +203,7 @@ public class MaterialsComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable dr) {
     if (materialsVisualizable.isOn() && !(this.view.getViewState().isInAction())) {
       facesDraw(dr);
@@ -327,7 +326,6 @@ public class MaterialsComposer implements Composable {
 
     gl.glEnable(GL2.GL_DEPTH_TEST);
     for (int k = 0; k < this.facesDraw.size(); k++) {
-      FaceDraw face = ((FaceDraw) this.facesDraw.get(k));
 
       // if (selectedFaces.contains(face.getRepresents())) {
       // face.setColor(this.view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
@@ -340,6 +338,7 @@ public class MaterialsComposer implements Composable {
       gl.glPolygonOffset(0.6f, 0.6f);
       // double[] factor = new double[10];
       // gl.glGetDoublev(GL2.GL_POLYGON_OFFSET_FACTOR,factor,0);
+      FaceDraw face = ((FaceDraw) this.facesDraw.get(k));
       face.setIntensity(materialsVisualizable.getIntensity());
       face.draw(gl);
       gl.glDisable(GL2.GL_POLYGON_OFFSET_FILL);
@@ -405,7 +404,7 @@ public class MaterialsComposer implements Composable {
           gl.glColor3i(255, 255, 255);
           gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
           gl.glEnable(GL2.GL_DEPTH_TEST);
-          glut.glutBitmapString(materialsVisualizable.getFontOpenGL(), face.getId());
+          glut.glutBitmapString(materialsVisualizable.getFontOpenGl(), face.getId());
           gl.glDisable(GL2.GL_DEPTH_TEST);
         }
       }
@@ -445,7 +444,7 @@ public class MaterialsComposer implements Composable {
     return d;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
     Draw draw;
     if (((PostpViewState) view.getViewState()).getFaceVisualizable().isSelectable()) {
@@ -467,7 +466,12 @@ public class MaterialsComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
+  public void select(Point p) {
+    // TODO Auto-generated method stub
+  }
+
+  @Override
   public void selectAll() {
     ListIterator<Face> fcs = modelFemMesh.getFacesList().listIterator();
     while (fcs.hasNext()) {
@@ -477,28 +481,28 @@ public class MaterialsComposer implements Composable {
     this.view.getDrawingArea().recompose();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     this.facesDraw = new ArrayList<Draw>();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Visualizable getVisualizable() {
     return materialsVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return MaterialsComposer.MATERIALS_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable visualizable) {
     this.materialsVisualizable = (MaterialsVisualizable) visualizable;
   }
@@ -521,33 +525,28 @@ public class MaterialsComposer implements Composable {
     this.selectedFaces = selectedFaces;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return this.materialsVisualizable.isOn();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     this.materialsVisualizable.setIsOn(isOn);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     return this.modelFemMesh;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     this.modelFemMesh = dataStructure;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
-    // TODO Auto-generated method stub
-  }
-
-  /** {@inheritDoc} */
-  public void select(Point p) {
     // TODO Auto-generated method stub
   }
 

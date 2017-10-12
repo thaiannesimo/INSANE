@@ -23,11 +23,12 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.parser.parservalues;
 
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
-import br.ufmg.dees.insane.model.femmodel.shape.NCSTriangular;
+import br.ufmg.dees.insane.model.femmodel.shape.NcsTriangular;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -53,11 +54,10 @@ public class ParserElementAreaValue extends ParserElementValue {
     this.setElementValues(Element.AREA_DUAL_VARIABLE);
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<Double> getValues(Shape shape, IVector values) {
     ArrayList<Double> result = new ArrayList<Double>();
-    if (shape instanceof NCSTriangular) {
+    if (shape instanceof NcsTriangular) {
       double delta1 = 0.1;
       double delta2 = 0.1;
       double qsi = 1.0;

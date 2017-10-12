@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -32,60 +33,63 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * Show the local axis of the current model.
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @see br.ufmg.dees.insane.commons.command.Command
  * @since December 2006.
  */
 public class ViewLocalAxisCommand implements Command {
 
-	private GeneralInternalInterfacePostp intFrame;
+  private GeneralInternalInterfacePostp intFrame;
 
-	/**
-	 * @see gui.command.Command#execute()
-	 * @param parent The JFrame parent.
-	 */
-	public ViewLocalAxisCommand(GeneralInternalInterfacePostp parent) {
-		this.intFrame = parent;
-	}
+  /**
+   * @see gui.command.Command#execute()
+   * @param parent The JFrame parent.
+   */
+  public ViewLocalAxisCommand(GeneralInternalInterfacePostp parent) {
+    this.intFrame = parent;
+  }
 
-	/** {@inheritDoc} */
+  @Override
 
-	public void execute() {
-		PostpViewState state = ((PostpViewState) ((IView) this.intFrame.getView()).getViewState());
-		if (state.isLocalAxisOn()) {
-			state.setLocalAxisOn(false);
-		} else {
-			state.setLocalAxisOn(true);
-		}
-		this.intFrame.getView().getDrawingArea().display();
-	}
+  public void execute() {
+    PostpViewState state = ((PostpViewState) ((IView) this.intFrame.getView()).getViewState());
+    if (state.isLocalAxisOn()) {
+      state.setLocalAxisOn(false);
+    } else {
+      state.setLocalAxisOn(true);
+    }
+    this.intFrame.getView().getDrawingArea().display();
+  }
 
-	/** {@inheritDoc} */
+  @Override
 
-	public void undo() {
+  public void undo() {
 
-	}
+  }
 
-	/** {@inheritDoc} */
+  @Override
 
-	public void redo() {
+  public void redo() {
 
-	}
+  }
 
-	/**
-	 * The method return the getIntFrame.
-	 * @return the intFrame
-	 */
-	public GeneralInternalInterfacePostp getIntFrame() {
-		return intFrame;
-	}
+  /**
+   * The method return the getIntFrame.
+   * 
+   * @return the intFrame
+   */
+  public GeneralInternalInterfacePostp getIntFrame() {
+    return intFrame;
+  }
 
-	/**
-	 * The method sets the InternalInterfacePostp.
-	 * @param intFrame the intFrame to set
-	 */
-	public void setIntFrame(GeneralInternalInterfacePostp intFrame) {
-		this.intFrame = intFrame;
-	}
+  /**
+   * The method sets the InternalInterfacePostp.
+   * 
+   * @param intFrame the intFrame to set
+   */
+  public void setIntFrame(GeneralInternalInterfacePostp intFrame) {
+    this.intFrame = intFrame;
+  }
 
 }

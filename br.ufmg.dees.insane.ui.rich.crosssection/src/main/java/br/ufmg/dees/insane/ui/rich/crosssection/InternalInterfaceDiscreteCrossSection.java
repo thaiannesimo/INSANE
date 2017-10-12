@@ -111,8 +111,8 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
   private static CmdMenu itemAll = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
-  private static CmdMenu itemLastZoom = new CmdMenu(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
+  private static CmdMenu itemLastZoom = new CmdMenu(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
   private static CmdMenu itemRedraw = new CmdMenu(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
   private static CmdMenu itemMoveDialog = new CmdMenu("Move");
@@ -138,8 +138,8 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
   private static CmdButton selectButton = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
-  private static CmdButton clearSelectionButton = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
+  private static CmdButton clearSelectionButton = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
 
   // ToolBar Show
   private static JToolBar showToolBar = new JToolBar();
@@ -174,10 +174,10 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/About16.gif")));
   private static CmdButton chooseCrossSectionMaterialCommand = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Triangulate.gif")));
-  private static CmdButton showMaterialPointsLabelButton = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabel.gif")));
-  private static CmdButton showMaterialPointsCoordsButton = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesCoord.gif")));
+  private static CmdButton showMaterialPointsLabelButton = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabel.gif")));
+  private static CmdButton showMaterialPointsCoordsButton = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesCoord.gif")));
   private static CmdButton showMaterialInformationCommand = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material16.gif")));
   private static CmdButton createMaterialBtn = new CmdButton(
@@ -197,14 +197,14 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
   private static CmdButton zoomAll = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
-  private static CmdButton zoomPrevious = new CmdButton(new ImageIcon(
-      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
+  private static CmdButton zoomPrevious = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
   private static CmdButton redraw = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
 
   // Commands
   private Command addCmdDisProp = new DiscreteCrossSectionPropertiesCommand(this);
-  private Command addCmdCM = new ChoseCrossSectionMaterialCommand(this);
+  private Command addCmdCm = new ChoseCrossSectionMaterialCommand(this);
   private Command addCmdSel = new SelectMouseCommand(this);
   private Command addCmdClearSelection = new ClearSelectionCommand(this);
   private Command addCmdShowLabels = new ShowMaterialPointsLabels(this);
@@ -214,10 +214,10 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
   private final Command setRotationMouseCmd = new SetRotationMouseCommand(this);
   private Command redrawCmd = new RedrawCommand(this);
   private Command zoomCmd = new ZoomCommand(this);
-  private Command addCmdZI = new ZoomInCommand(this);
-  private Command addCmdZO = new ZoomOutCommand(this);
+  private Command addCmdZi = new ZoomInCommand(this);
+  private Command addCmdZo = new ZoomOutCommand(this);
   private Command zoomAllCmd = new ZoomAllCommand(this);
-  private Command addCmdZE = new ZoomExtentsCommand(this);
+  private Command addCmdZe = new ZoomExtentsCommand(this);
   private Command zoonPreviousCmd = new LastZoomCommand(this);
   private Command createMaterialCmd = new CreateMaterialCommand(this);
   private Command exportModelCmd = new ExportCrossSectionCommand(this);
@@ -239,7 +239,8 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
   }
 
   /**
-   * @return the internal interface label's.
+   * Returns the internal interface label's.
+   * @return the internal interface label's
    */
   public String getLabel() {
     return "InternalInterfaceDiscreteCrossSection";
@@ -271,6 +272,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
   }
 
   /**
+   * Sets model.
    * @param model the model to set
    */
   public void setModel(DiscreteCrossSectionModel model) {
@@ -291,7 +293,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
     ((DiscreteCrossSectionController) ((IView) view).getController()).init();
     this.addInternalFrameListener(new IntFrameListner());
     this.setInitialInterface();
-    // (((IViewJOGL) view).getDrawingAreaJOGL()).setLimits(50, 50, 50);
+    // (((IViewJOGL) view).getDrawingAreaJogl()).setLimits(50, 50, 50);
 
     double[] initialLimits = new double[6];
 
@@ -309,30 +311,33 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
     ((IView) this.view).getDrawingArea().setView((IView) view);
     ((IView) this.view).getDrawingArea().setLimits(((IView) this.view).getViewState().getWidth(),
-        ((IView) this.view).getViewState().getHeight(),
-        ((IView) this.view).getViewState().getWidth());
+        ((IView) this.view).getViewState().getHeight(), ((IView) this.view).getViewState().getWidth());
 
     this.model = model;
   }
 
+  @Override
+  public void setModel(HalfEdgeDataStructure model) {
+    // TODO Auto-generated method stub
+  }
+  
   /**
+   * Returns the model.
    * @return the model
    */
   public DiscreteCrossSectionModel getModelCrossSection() {
     return model;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getModule() {
     // TODO Auto-generated method stub
     return 0;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<JToolBar> getEastToolBarList() {
-    ArrayList<JToolBar> toolBars = new ArrayList<JToolBar>();
+
     zoomToolBar.removeAll();
     zoomToolBar.setFloatable(true);
 
@@ -354,13 +359,13 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
     zoomToolBar.add(zoomIn);
     setDimensionButtons(zoomIn);
-    zoomIn.setCommand(addCmdZI);
+    zoomIn.setCommand(addCmdZi);
     zoomIn.removeListeners();
     zoomIn.addActionListener(this);
 
     zoomToolBar.add(zoomOut);
     setDimensionButtons(zoomOut);
-    zoomOut.setCommand(addCmdZO);
+    zoomOut.setCommand(addCmdZo);
     zoomOut.removeListeners();
     zoomOut.addActionListener(this);
 
@@ -372,7 +377,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
     zoomToolBar.add(fit);
     setDimensionButtons(fit);
-    fit.setCommand(addCmdZE);
+    fit.setCommand(addCmdZe);
     fit.removeListeners();
     fit.addActionListener(this);
 
@@ -423,6 +428,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
     moveButton.addActionListener(this);
     moveButton.setEnabled(false);
 
+    ArrayList<JToolBar> toolBars = new ArrayList<JToolBar>();
     toolBars.add(zoomToolBar);
     toolBars.add(viewToolBar);
     toolBars.add(mouseToolBar);
@@ -430,17 +436,14 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
     return toolBars;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<JMenu> getMenuList() {
-    ArrayList<JMenu> menus = new ArrayList<JMenu>();
 
     menuDiscreteCrossSection.removeAll();
 
     menuDiscreteCrossSection.add(discreteCrossSectionPropertiesM);
     discreteCrossSectionPropertiesM.setCommand(addCmdDisProp);
-    discreteCrossSectionPropertiesM
-        .setText(bundle.getString("textDiscreteCrossSectionPropertiesM"));
+    discreteCrossSectionPropertiesM.setText(bundle.getString("textDiscreteCrossSectionPropertiesM"));
     discreteCrossSectionPropertiesM.removeListeners();
     discreteCrossSectionPropertiesM.addActionListener(this);
 
@@ -451,7 +454,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
     createMaterialM.addActionListener(this);
 
     menuDiscreteCrossSection.add(chooseMaterialsM);
-    chooseMaterialsM.setCommand(addCmdCM);
+    chooseMaterialsM.setCommand(addCmdCm);
     chooseMaterialsM.setText(bundle.getString("textChooseCrossSectionMaterialsM"));
     chooseMaterialsM.removeListeners();
     chooseMaterialsM.addActionListener(this);
@@ -487,12 +490,12 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
     itemWindow.addActionListener(this);
 
     menuView.add(itemZoomIn);
-    itemZoomIn.setCommand(addCmdZI);
+    itemZoomIn.setCommand(addCmdZi);
     itemZoomIn.removeListeners();
     itemZoomIn.addActionListener(this);
 
     menuView.add(itemZoomOut);
-    itemZoomOut.setCommand(addCmdZO);
+    itemZoomOut.setCommand(addCmdZo);
     itemZoomOut.removeListeners();
     itemZoomOut.addActionListener(this);
 
@@ -503,7 +506,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
     itemAll.setEnabled(true);
 
     menuView.add(itemExtents);
-    itemExtents.setCommand(addCmdZE);
+    itemExtents.setCommand(addCmdZe);
     itemExtents.removeListeners();
     itemExtents.addActionListener(this);
 
@@ -547,16 +550,16 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
     itemViewGlobalAxis.addActionListener(this);
     itemViewGlobalAxis.setEnabled(false);
 
+    ArrayList<JMenu> menus = new ArrayList<JMenu>();
     menus.add(menuDiscreteCrossSection);
     menus.add(menuSettings);
     menus.add(menuView);
     return menus;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<JToolBar> getNorthToolBarList() {
-    ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
+
     // Setting file tool bar
     fileToolBar.removeAll();
     fileToolBar.setFloatable(true);
@@ -586,8 +589,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
     northtoolBar.add(discreteCrossSectionPropertiesCommand);
     setDimensionButtons(discreteCrossSectionPropertiesCommand);
-    discreteCrossSectionPropertiesCommand
-        .setToolTipText(bundle.getString("toolTipDiscreteCrossSectionproperties"));
+    discreteCrossSectionPropertiesCommand.setToolTipText(bundle.getString("toolTipDiscreteCrossSectionproperties"));
     discreteCrossSectionPropertiesCommand.setCommand(addCmdDisProp);
     discreteCrossSectionPropertiesCommand.removeListeners();
     discreteCrossSectionPropertiesCommand.addActionListener(this);
@@ -604,9 +606,8 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 
     northtoolBar.add(chooseCrossSectionMaterialCommand);
     setDimensionButtons(chooseCrossSectionMaterialCommand);
-    chooseCrossSectionMaterialCommand
-        .setToolTipText(bundle.getString("textChooseCrossSectionMaterialsM"));
-    chooseCrossSectionMaterialCommand.setCommand(addCmdCM);
+    chooseCrossSectionMaterialCommand.setToolTipText(bundle.getString("textChooseCrossSectionMaterialsM"));
+    chooseCrossSectionMaterialCommand.setCommand(addCmdCm);
     chooseCrossSectionMaterialCommand.removeListeners();
     chooseCrossSectionMaterialCommand.addActionListener(this);
     if (this.getCombinable() instanceof FramedStaticLinearAnalysis) {
@@ -619,15 +620,14 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
     exportModelBtn.removeListeners();
     exportModelBtn.addActionListener(this);
 
+    ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
     tbs.add(fileToolBar);
     tbs.add(northtoolBar);
     return tbs;
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<JToolBar> getWestToolBarList() {
-    ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
     selectToolBar.removeAll();
     selectToolBar.setFloatable(true);
@@ -666,6 +666,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
     showMaterialInformationCommand.removeListeners();
     showMaterialInformationCommand.addActionListener(this);
 
+    ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
     tbs.add(selectToolBar);
     tbs.add(showToolBar);
     tbs.add(toolBar);
@@ -683,41 +684,42 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
   }
 
   /**
+   * IntFrameListner inner class.
    * @author Debora Cordeiro
    * @since 2008
    */
   class IntFrameListner implements InternalFrameListener {
-    /** {@inheritDoc} */
+    @Override
     public void internalFrameOpened(InternalFrameEvent e) {
 
     }
 
-    /** {@inheritDoc} */
+    @Override
     public void internalFrameClosing(InternalFrameEvent e) {
 
     }
 
-    /** {@inheritDoc} */
+    @Override
     public void internalFrameClosed(InternalFrameEvent e) {
 
     }
 
-    /** {@inheritDoc} */
+    @Override
     public void internalFrameIconified(InternalFrameEvent e) {
 
     }
 
-    /** {@inheritDoc} */
+    @Override
     public void internalFrameDeiconified(InternalFrameEvent e) {
 
     }
 
-    /** {@inheritDoc} */
+    @Override
     public void internalFrameActivated(InternalFrameEvent e) {
 
     }
 
-    /** {@inheritDoc} */
+    @Override
     public void internalFrameDeactivated(InternalFrameEvent e) {
 
     }
@@ -725,6 +727,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
   }
 
   /**
+   * Returns the view.
    * @return the view
    */
   public IView getView() {
@@ -732,34 +735,32 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
   }
 
   /**
+   * sets the view.
    * @param view the view to set
    */
   public void setView(IView view) {
     this.view = view;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setInitialInterface() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setStateUndoRedo() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setAllLabels(Locale currentLoc) {
     this.currentLocale = currentLoc;
-    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichCrossSection",
+    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection",
         currentLocale);
 
-    this.setTitle(
-        bundle.getString("INSANEDiscreteCrossSectionTitle") + InsaneProperties.getVersion());
+    this.setTitle(bundle.getString("INSANEDiscreteCrossSectionTitle") + InsaneProperties.getVersion());
 
     menuDiscreteCrossSection.setText(bundle.getString("menuDiscreteCrossSection"));
 
@@ -801,8 +802,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
     // Show toolbar
     showToolBar.setName(bundle.getString("showToolBarName"));
     showMaterialPointsCoordsButton.setToolTipText(bundle.getString("toolTipShowMatPointsCoords"));
-    showMaterialPointsLabelButton
-        .setToolTipText(bundle.getString("toolTipShowMaterialPointsLabel"));
+    showMaterialPointsLabelButton.setToolTipText(bundle.getString("toolTipShowMaterialPointsLabel"));
     showMaterialInformationCommand.setToolTipText(bundle.getString("toolTipShowMaterialInfo"));
 
     // Zoom Tool Bar
@@ -854,8 +854,8 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
     frame.getStatusBar().getSnapButton().setEnabled(false);
     frame.getStatusBar().getSnapButton().setSelected(false);
 
-    frame.getStatusBar().getKeyBoardButton().setEnabled(false);
-    frame.getStatusBar().getKeyBoardButton().setSelected(false);
+    frame.getStatusBar().getKeyboardButton().setEnabled(false);
+    frame.getStatusBar().getKeyboardButton().setSelected(false);
   }
 
   /**
@@ -872,17 +872,6 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
   }
 
   @Override
-  public void setModel(HalfEdgeDataStructure model) {
-    // TODO Auto-generated method stub
-
-  }
-
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.view.InternalInterface#getModel()
-   * @return HEDS
-   */
   public HalfEdgeDataStructure getModel() {
     // TODO Auto-generated method stub
     return null;

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -30,62 +31,68 @@ import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * A command to make polygonal holes.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 30 jan 2009
  */
 public class MakePolygonalHoleCommand implements Command {
 
-	private InternalInterface	intFrame;
+  private InternalInterface intFrame;
 
-// *****************************************************************************
+  // *****************************************************************************
 
-	/** This constructor default. */
-	public MakePolygonalHoleCommand() {
-	}
+  /** This constructor default. */
+  public MakePolygonalHoleCommand() {
+  }
 
-	/**
-	 * Default constructor.
-	 * @param parent The InternalInterfaceGeo
-	 */
-	public MakePolygonalHoleCommand(InternalInterface parent) {
-		this.intFrame = parent;
-	}
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterfaceGeo
+   */
+  public MakePolygonalHoleCommand(InternalInterface parent) {
+    this.intFrame = parent;
+  }
 
-// ***************************************************************************
+  // ***************************************************************************
 
-	/**
-	 * The execute method.<br>
-	 */
-	public void execute() {
-		((IView) intFrame.getView()).getDrawingArea().removeAllCommands();
+  /**
+   * The execute method.<br>
+   */
+  public void execute() {
+    ((IView) intFrame.getView()).getDrawingArea().removeAllCommands();
 
-		if (intFrame.isKeyboardOn()) {
-			new MakePolygonalHoleKeyboardCommand(intFrame).execute();
-		} else {
-			//JOptionPane.showMessageDialog(intFrame, "THE MOUSE COMMAND IS UNABLED!\n\nPlease use the keyboard command instead.", "Attention!", 1);
-			//((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new MakePolygonalHoleMouseCommand(intFrame));
-			new MakeHoleCommand(intFrame).execute();
+    if (intFrame.isKeyboardOn()) {
+      new MakePolygonalHoleKeyboardCommand(intFrame).execute();
+    } else {
+      // JOptionPane.showMessageDialog(intFrame, "THE MOUSE COMMAND IS
+      // UNABLED!\n\nPlease use the keyboard command instead.", "Attention!",
+      // 1);
+      // ((IViewJOGL)
+      // intFrame.getView()).getDrawingAreaJogl().setClickedCommand(new
+      // MakePolygonalHoleMouseCommand(intFrame));
+      new MakeHoleCommand(intFrame).execute();
 
-		}
+    }
 
-		((IView) intFrame.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
-		((IView) intFrame.getView()).getDrawingArea().setCursor();
-		((IView) intFrame.getView()).getDrawingArea().setShape(null);
-		((IView) intFrame.getView()).getDrawingArea().setMovedCommand(new DoesNothingCommand());
-	}
+    ((IView) intFrame.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(intFrame));
+    ((IView) intFrame.getView()).getDrawingArea().setCursor();
+    ((IView) intFrame.getView()).getDrawingArea().setShape(null);
+    ((IView) intFrame.getView()).getDrawingArea().setMovedCommand(new DoesNothingCommand());
+  }
 
-// ****************************************************************************
+  // ****************************************************************************
 
-	/** Impossible to undo - not implemented. */
-	public void undo() {
-	}
+  /** Impossible to undo - not implemented. */
+  public void undo() {
+  }
 
-// ****************************************************************************
+  // ****************************************************************************
 
-	/** Impossible to redo - not implemented. */
-	public void redo() {
-	}
+  /** Impossible to redo - not implemented. */
+  public void redo() {
+  }
 
-// ****************************************************************************
+  // ****************************************************************************
 
 } // end of this class

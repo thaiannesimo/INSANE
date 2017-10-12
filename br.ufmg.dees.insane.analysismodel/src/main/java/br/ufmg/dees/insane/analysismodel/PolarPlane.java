@@ -32,7 +32,6 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 /**
  * A class representing a PolarPlane.
- * 
  * @author Jamile Fuina
  * @since 17/11/2005
  */
@@ -46,7 +45,6 @@ public abstract class PolarPlane extends MicromorphicPlane {
   public PolarPlane() {
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
     IMatrix matrixN = new IMatrix(3, (3 * (n.getSize())));
@@ -58,7 +56,6 @@ public abstract class PolarPlane extends MicromorphicPlane {
     return matrixN;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix transf = new IMatrix(dl.getNumCol() * 3, dl.getNumCol() * 3);
@@ -66,7 +63,6 @@ public abstract class PolarPlane extends MicromorphicPlane {
     return transf;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix r = new IMatrix(3, 3);
@@ -74,16 +70,14 @@ public abstract class PolarPlane extends MicromorphicPlane {
     return r;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix r = new IMatrix(3, 3);
     return r;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
@@ -91,9 +85,8 @@ public abstract class PolarPlane extends MicromorphicPlane {
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dx")) {
       return 0;
     } else if (s.trim().equals("Dy")) {
@@ -105,9 +98,8 @@ public abstract class PolarPlane extends MicromorphicPlane {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dx") || s.trim().equals("Dy") || s.trim().equals("MRz")) {
       b = true;
@@ -115,17 +107,14 @@ public abstract class PolarPlane extends MicromorphicPlane {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 3 * n;
   }
 
-  // The methods below are mentioned only to class PolarPlaneStrainMicroplane and
-  // PolarPlaneStressMicroplane.
-  // Those that is common to the too much children of PolarPlane are override for them.
+  // The methods below are mentioned only to class PolarPlaneStrainMicroplane and PolarPlaneStressMicroplane.
+  // Those that is common to the too much children of PolarPlane are overriden for them.
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(9, 9);
@@ -162,35 +151,28 @@ public abstract class PolarPlane extends MicromorphicPlane {
     return d;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 9;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 9;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
-    String[] dLabels = { "Strain_gxx", "Strain_gxy", "Strain_gyx", "Strain_gyy", "Strain_gzz",
-        "Strain_kxzLf", "Strain_kyzLf", "Strain_kzxLf", "Strain_kzyLf" };
+    String[] dLabels = { "Strain_gxx", "Strain_gxy", "Strain_gyx", "Strain_gyy", "Strain_gzz", "Strain_kxzLf", "Strain_kyzLf", "Strain_kzxLf", "Strain_kzyLf" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
-    String[] dLabels = { "Stress_Sxx", "Stress_Sxy", "Stress_Syx", "Stress_Syy", "Stress_Szz",
-        "Stress_Sxz/Lf", "Stress_Syz/Lf", "Stress_Szx/Lf", "Stress_Szy/Lf" };
+    String[] dLabels = { "Stress_Sxx", "Stress_Sxy", "Stress_Syx", "Stress_Syy", "Stress_Szz", "Stress_Sxz/Lf", "Stress_Syz/Lf", "Stress_Szx/Lf", "Stress_Szy/Lf" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector expandVector(IVector a) {
     IVector vector = new IVector(18);
@@ -206,7 +188,6 @@ public abstract class PolarPlane extends MicromorphicPlane {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector reducedVector(IVector a) {
     IVector vector = new IVector(9);
@@ -222,7 +203,7 @@ public abstract class PolarPlane extends MicromorphicPlane {
     return vector;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector groupVectorMicropolar(IVector stress, IVector couplestress) {
     IVector group = new IVector(9);
     group.setElement(0, stress.getElement(0));
@@ -237,7 +218,7 @@ public abstract class PolarPlane extends MicromorphicPlane {
     return group;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix groupIMatrixMicropolar(IMatrix ctStress, IMatrix ctCouplestress) {
     IMatrix group = new IMatrix(9, 9);
     ctStress.copySubMatrix(0, 0, 5, 5, 0, 0, group);

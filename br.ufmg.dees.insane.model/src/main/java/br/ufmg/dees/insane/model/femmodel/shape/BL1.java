@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.shape;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -30,98 +31,99 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.io.Serializable;
 
-/** A class representing a shape function for L1 constant elements.
- * @author Rodrigo Peixoto, Filipe Emanuel 
- * @since April 2013 */
-public class BL1 extends L2 implements Serializable  {
-	
-	private static final long serialVersionUID = 1L;
-	
-	/** {@inheritDoc} */
-	public String getType() {
-		return "BL1";
-	}
-	
-	/** {@inheritDoc} */
-	public IVector getShapeFunction(double[] g, IMatrix cN)	{
-		
-		double[] lb = new double[2];
-		lb[0] = 1.0;
-		lb[1] = 1.0;
+/**
+ * A class representing a shape function for L1 constant elements.
+ * 
+ * @author Rodrigo Peixoto, Filipe Emanuel
+ * @since April 2013
+ */
+public class BL1 extends L2 implements Serializable {
 
-		return getShapeFunction(g, cN, lb);
-		
-	}
-	
-	/** {@inheritDoc} */
-	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN)	{
-		
-		double[] lb = new double[2];
-		lb[0] = 1.0;
-		lb[1] = 1.0;
+  private static final long serialVersionUID = 1L;
 
-		return getDerivedShapeFunction(g, cN, lb);
-		
-	}
+  @Override
+  public String getType() {
+    return "BL1";
+  }
 
-	/** {@inheritDoc} */
-	public IVector getShapeFunction(double[] g, IMatrix cN, double[] lb)	{
-			
-		IVector n = new IVector(1);
+  @Override
+  public IVector getShapeFunction(double[] g, IMatrix cN) {
 
-		n.setElement(0, 1.0);
+    double[] lb = new double[2];
+    lb[0] = 1.0;
+    lb[1] = 1.0;
 
-		return (n);
-		
-	}
+    return getShapeFunction(g, cN, lb);
 
-	/** {@inheritDoc} */
-	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN, double[] lb) {
-		
-		double d1 = 1.0;
-		double d2 = 1.0;
-		
-		IMatrix dl = new IMatrix(1, 2);
+  }
 
-		dl.setElement(0, 0, -1.0 / (d1 + d2));
-		dl.setElement(0, 1, 1.0 / (d1 + d2));
+  @Override
+  public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
 
-		return (dl);
-		
-	}
+    double[] lb = new double[2];
+    lb[0] = 1.0;
+    lb[1] = 1.0;
 
-	/** {@inheritDoc} */
-	public IMatrix getNaturalNodalCoords() {
-		
-		IMatrix natCoords = new IMatrix(1, 2);
-		
-		natCoords.setElement(0, 0, -1);
-		natCoords.setElement(0, 1, 1);
+    return getDerivedShapeFunction(g, cN, lb);
 
-		return natCoords;
-		
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public int getNumberOfNodes() {
-		return 1;
-	}
+  }
 
-	/** {@inheritDoc} */
-	public NaturalCoordsShape getLineShape() {
-		return new BL2();
-	}
+  @Override
+  public IVector getShapeFunction(double[] g, IMatrix cN, double[] lb) {
 
-	/** {@inheritDoc} */
-	public NaturalCoordsShape getAreaShape() {
-		return new BL2();
-	}
+    IVector n = new IVector(1);
 
-	/** {@inheritDoc} */
-	public NaturalCoordsShape getVolumeShape() {
-		return new BL2();
-	}
-	
+    n.setElement(0, 1.0);
+
+    return (n);
+
+  }
+
+  @Override
+  public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN, double[] lb) {
+
+    double d1 = 1.0;
+    double d2 = 1.0;
+
+    IMatrix dl = new IMatrix(1, 2);
+
+    dl.setElement(0, 0, -1.0 / (d1 + d2));
+    dl.setElement(0, 1, 1.0 / (d1 + d2));
+
+    return (dl);
+
+  }
+
+  @Override
+  public IMatrix getNaturalNodalCoords() {
+
+    IMatrix natCoords = new IMatrix(1, 2);
+
+    natCoords.setElement(0, 0, -1);
+    natCoords.setElement(0, 1, 1);
+
+    return natCoords;
+
+  }
+
+  @Override
+  public int getNumberOfNodes() {
+    return 1;
+  }
+
+  @Override
+  public NaturalCoordsShape getLineShape() {
+    return new BL2();
+  }
+
+  @Override
+  public NaturalCoordsShape getAreaShape() {
+    return new BL2();
+  }
+
+  @Override
+  public NaturalCoordsShape getVolumeShape() {
+    return new BL2();
+  }
+
 }
-

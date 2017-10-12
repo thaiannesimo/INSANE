@@ -85,11 +85,10 @@ public class DegenerationComposer implements Composable {
     da = this.view.getDrawingArea();
     controller = (PostpController) this.view.getController();
     this.solidsList = model.getSolidsList();
-    this.degenerationVisualizable = ((PostpViewState) view.getViewState())
-        .getDegenerationVisualizable();
+    this.degenerationVisualizable = ((PostpViewState) view.getViewState()).getDegenerationVisualizable();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void compose() {
     if (degenerationVisualizable.isOn()) {
       if (((PostpController) ((IView) view).getController()).getVisibleVerticesList().size() == 0) {
@@ -128,8 +127,7 @@ public class DegenerationComposer implements Composable {
       LinkedList<Vertex> vList = (LinkedList<Vertex>) solid.getValue("DegenerationsPoints");
       for (int j = 0; j < vList.size(); j++) {
         Vertex v = vList.get(j);
-        if (((PostpController) ((IView) view).getController()).getVisibleVerticesList()
-            .contains(v)) {
+        if (((PostpController) ((IView) view).getController()).getVisibleVerticesList().contains(v)) {
           VertexDraw point = new VertexDraw(v.getCoords(), this.view, v);
           degenerationDraw.add(point);
         }
@@ -137,7 +135,7 @@ public class DegenerationComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable dr) {
     if (this.degenerationVisualizable.isOn() && !this.view.getViewState().isInAction()) {
       degenerationsDraw(dr);
@@ -167,9 +165,9 @@ public class DegenerationComposer implements Composable {
       }
 
       if (this.getVisualizable().isLabelOn()) {
-        gl.glRasterPos3f((float) (v.getCoords().getX() - delta),
-            (float) (v.getCoords().getY() - delta), (float) (v.getCoords().getZ()));
-        glut.glutBitmapString(degenerationVisualizable.getFontOpenGL(),
+        gl.glRasterPos3f((float) (v.getCoords().getX() - delta), (float) (v.getCoords().getY() - delta),
+            (float) (v.getCoords().getZ()));
+        glut.glutBitmapString(degenerationVisualizable.getFontOpenGl(),
             ((Vertex) degenerationDraw.get(i).getRepresents()).getId());
       }
 
@@ -182,24 +180,21 @@ public class DegenerationComposer implements Composable {
         numberFormat.setMaximumFractionDigits(3);
 
         gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
-        glut.glutBitmapString(degenerationVisualizable.getFontOpenGL(),
-            "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", "
-                + numberFormat.format(z) + ")");
+        glut.glutBitmapString(degenerationVisualizable.getFontOpenGl(),
+            "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
       }
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
     if (degenerationVisualizable.isSelectable()) {
       for (int i = 0; i < degenerationDraw.size(); i++) {
         VertexDraw draw = (VertexDraw) degenerationDraw.get(i);
-        if (draw.contains(p)
-            && !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+        if (draw.contains(p) && !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
           controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
           controller.getSelections().add((Vertex) draw.getRepresents());
-        } else if (draw.contains(p)
-            && controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+        } else if (draw.contains(p) && controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
           controller.getSelectedVerticesList().remove((Vertex) draw.getRepresents());
           controller.getSelections().remove((Vertex) draw.getRepresents());
         }
@@ -208,13 +203,12 @@ public class DegenerationComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
     if (degenerationVisualizable.isSelectable()) {
       for (int i = 0; i < degenerationDraw.size(); i++) {
         VertexDraw draw = (VertexDraw) degenerationDraw.get(i);
-        if (draw.contains(p)
-            & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
+        if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
           controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
         } // end of "if"
       } // end of "for"
@@ -222,7 +216,7 @@ public class DegenerationComposer implements Composable {
     } // end of "if"
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void selectAll() {
     if (degenerationVisualizable.isSelectable()) {
       for (int i = 0; i < degenerationDraw.size(); i++) {
@@ -235,18 +229,18 @@ public class DegenerationComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return DegenerationComposer.DEGENERATION_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
     ArrayList<Object> selections = ((IView) this.view).getController().getSelections();
     ListIterator<Draw> pts = degenerationDraw.listIterator();
@@ -257,38 +251,38 @@ public class DegenerationComposer implements Composable {
     selections.clear();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Visualizable getVisualizable() {
     return degenerationVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable visualizable) {
     this.degenerationVisualizable = (DegenerationVisualizable) visualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return degenerationVisualizable.isOn();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     degenerationVisualizable.setIsOn(isOn);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     // TODO Auto-generated method stub
   }

@@ -83,20 +83,16 @@ public class ClearSelectionCommand implements Command {
       ArrayList<Edge> newEmptylistE = new ArrayList<Edge>();
       ArrayList<Face> newEmptylistF = new ArrayList<Face>();
 
-      ((CrossSectionController) ((IView) parent1.getView()).getController())
-          .setSelectedVerticesList(newEmptylistV);
-      ((CrossSectionController) ((IView) parent1.getView()).getController())
-          .setSelectedEdgesList(newEmptylistE);
-      ((CrossSectionController) ((IView) parent1.getView()).getController())
-          .setSelectedFacesList(newEmptylistF);
+      ((CrossSectionController) ((IView) parent1.getView()).getController()).setSelectedVerticesList(newEmptylistV);
+      ((CrossSectionController) ((IView) parent1.getView()).getController()).setSelectedEdgesList(newEmptylistE);
+      ((CrossSectionController) ((IView) parent1.getView()).getController()).setSelectedFacesList(newEmptylistF);
 
       ((IView) parent1.getView()).getDrawingArea().setClickedCommand(null);
       ((IView) parent1.getView()).getDrawingArea().recompose();
 
     } else {
       ArrayList<Face> newEmptylist = new ArrayList<Face>();
-      ((DiscreteCrossSectionController) ((IView) parent2.getView()).getController())
-          .setSelectedFacesList(newEmptylist);
+      ((DiscreteCrossSectionController) ((IView) parent2.getView()).getController()).setSelectedFacesList(newEmptylist);
 
       ((IView) parent2.getView()).getDrawingArea().setClickedCommand(null);
       ((IView) parent2.getView()).getDrawingArea().recompose();

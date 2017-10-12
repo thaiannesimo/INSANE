@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view;
 
 import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
@@ -35,55 +36,57 @@ import com.jogamp.opengl.GLProfile;
 
 /**
  * This class makes the view for the preprocessor (adapted do JOGL).
+ * 
  * @author Vilela, Carlos & Pitangueira, Roque & Cordeiro, Debora
  * @since 31 July 2009
  */
 public class AttributesView extends IView {
-	
-	private InternalInterfaceAttributes parent;
-	
-	/**
-	 * Default constructor.
-	 * @param parent The InternalInterfaceAttributes
-	 */
-	public AttributesView(InternalInterfaceAttributes parent) {
-		this.parent = parent;
-		super.setViewState(new AttributesViewState());
 
-		// Get the default OpenGL profile, reflecting the best for your running platform
-		GLProfile glp = GLProfile.getDefault();
-		// Specifies a set of OpenGL capabilities, based on your profile.
-		GLCapabilities caps = new GLCapabilities(glp);
-		caps.setDoubleBuffered(true);
-		caps.setHardwareAccelerated(true);
+  private InternalInterfaceAttributes parent;
 
-		DrawingArea canvas = new DrawingArea(this, caps);
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterfaceAttributes
+   */
+  public AttributesView(InternalInterfaceAttributes parent) {
+    this.parent = parent;
+    super.setViewState(new AttributesViewState());
 
-		super.setDrawingArea(canvas);
-		super.setController(new AttributesController(this));
-		
-		AttributesViewState attributesViewState = new AttributesViewState();
-		//attributesViewState.setDistort(false);
-		//attributesViewState.initMeshVisualizables;
-		super.setViewState(attributesViewState);
-		
-	}
-	
-	/**
-	 * @param x coord x
-	 * @param y coord y
-	 * @param z coord z
-	 */
-	public void setCoord(String x, String y, String z) {
-		this.parent.setCoord(x, y, z);
-	}
+    // Get the default OpenGL profile, reflecting the best for your running platform
+    GLProfile glp = GLProfile.getDefault();
+    // Specifies a set of OpenGL capabilities, based on your profile.
+    GLCapabilities caps = new GLCapabilities(glp);
+    caps.setDoubleBuffered(true);
+    caps.setHardwareAccelerated(true);
 
-	/**
-	 * Return the parent.
-	 * @return the parent
-	 */
-	public InternalInterfaceAttributes getParent() {
-		return parent;
-	}
+    DrawingArea canvas = new DrawingArea(this, caps);
 
-}  // end of this class
+    super.setDrawingArea(canvas);
+    super.setController(new AttributesController(this));
+
+    AttributesViewState attributesViewState = new AttributesViewState();
+    super.setViewState(attributesViewState);
+
+  }
+
+  /**
+   * Sets coords.
+   * @param x coord x
+   * @param y coord y
+   * @param z coord z
+   */
+  public void setCoord(String x, String y, String z) {
+    this.parent.setCoord(x, y, z);
+  }
+
+  /**
+   * Return the parent.
+   * 
+   * @return the parent
+   */
+  public InternalInterfaceAttributes getParent() {
+    return parent;
+  }
+
+}

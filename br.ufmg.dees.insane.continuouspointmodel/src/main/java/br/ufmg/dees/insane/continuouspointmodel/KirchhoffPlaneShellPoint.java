@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.continuouspointmodel;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -30,51 +31,50 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.io.Serializable;
 
-/** 
- * A class representing analysis model referring to the
- * elements of Kirchhoff Plate.
-* @author Samuel Penna, Roque Pitangueira
+/**
+ * A class representing analysis model referring to the elements of Kirchhoff
+ * Plate.
+ * 
+ * @author Samuel Penna, Roque Pitangueira
  * @since 13/05/2013
  */
-public class KirchhoffPlaneShellPoint extends KirchhoffPlatePoint implements Serializable  {
+public class KirchhoffPlaneShellPoint extends KirchhoffPlatePoint implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * Constructs a KirchhoffPlate AnalysisModel.
-	 */
-	public KirchhoffPlaneShellPoint() {
-	}
+  /**
+   * Constructs a KirchhoffPlate AnalysisModel.
+   */
+  public KirchhoffPlaneShellPoint() {
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		IMatrix l = new IMatrix(3, 6);
-		l.setElement(0, 0, 1.0);
-		l.setElement(1, 1, 1.0);
-		l.setElement(2, 2, 1.0);
-		l.setElement(0, 3, c.getElement(2, 0));
-		l.setElement(1, 4, c.getElement(2, 0));
-		l.setElement(2, 5, c.getElement(2, 0));
-		return l;
-	}
-	
-	/**
-	 * @param v The vector with all variables.
-	 * @return The vector with the current variables.
-	 */
-	public IVector getCurrentVariables(IVector v) {
-		IVector aux = new IVector(3);
-		aux.setElement(0, v.getElement(3));
-		aux.setElement(1, v.getElement(4));
-		aux.setElement(2, v.getElement(5));
-		return aux;
-	}
+  @Override
+  public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+    IMatrix l = new IMatrix(3, 6);
+    l.setElement(0, 0, 1.0);
+    l.setElement(1, 1, 1.0);
+    l.setElement(2, 2, 1.0);
+    l.setElement(0, 3, c.getElement(2, 0));
+    l.setElement(1, 4, c.getElement(2, 0));
+    l.setElement(2, 5, c.getElement(2, 0));
+    return l;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public String getLabel() {
-		return "KirchhoffPlaneShellPoint";
-	}
-	
+  /**
+   * @param v The vector with all variables.
+   * @return The vector with the current variables.
+   */
+  public IVector getCurrentVariables(IVector v) {
+    IVector aux = new IVector(3);
+    aux.setElement(0, v.getElement(3));
+    aux.setElement(1, v.getElement(4));
+    aux.setElement(2, v.getElement(5));
+    return aux;
+  }
+
+  @Override
+  public String getLabel() {
+    return "KirchhoffPlaneShellPoint";
+  }
+
 }

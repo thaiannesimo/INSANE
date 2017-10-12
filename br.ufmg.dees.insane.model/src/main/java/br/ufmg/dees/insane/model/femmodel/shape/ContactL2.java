@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.shape;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -32,88 +33,81 @@ import java.io.Serializable;
 
 /**
  * A class representing a shape function for the element ContactL2.
+ * 
  * @author Saulo Silvestre, Samuel Penna, Roque Pitangueira
  * @since August 2012.
  */
-public class ContactL2 extends L2 implements Serializable  {
-	
-	private static final long serialVersionUID = 1L;
+public class ContactL2 extends L2 implements Serializable {
 
-	/** {@inheritDoc} */
-	@Override
-	public IVector getShapeFunction(double[] g, IMatrix cN) {
-		double a = g[0];
+  private static final long serialVersionUID = 1L;
 
-		IVector n = new IVector(4);
+  @Override
+  public IVector getShapeFunction(double[] g, IMatrix cN) {
+    double a = g[0];
 
-		double n0 = ((0.5) * (1 - a));
-		double n1 = ((0.5) * (1 + a));
-		
+    IVector n = new IVector(4);
 
-		n.setElement(0, n0);
-		n.setElement(1, n1);
-		n.setElement(2, n1);
-		n.setElement(3, n0);
+    double n0 = ((0.5) * (1 - a));
+    double n1 = ((0.5) * (1 + a));
 
-		return (n);
-	}
+    n.setElement(0, n0);
+    n.setElement(1, n1);
+    n.setElement(2, n1);
+    n.setElement(3, n0);
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
-		IMatrix dl = new IMatrix(1, 4);
+    return (n);
+  }
 
-		//derivadas em relacao a xi (a = xi e b = eta)
-		double dl0 = ((-1) * (0.5));
-		double dl1 = ((0.5));
+  @Override
+  public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
+    IMatrix dl = new IMatrix(1, 4);
 
-		//derivadas em relacao a xi na linha 0 da IMatrix
-		dl.setElement(0, 0, dl0);
-		dl.setElement(0, 1, dl1);
-		dl.setElement(0, 2, dl1);
-		dl.setElement(0, 3, dl0);
+    // derivadas em relacao a xi (a = xi e b = eta)
+    double dl0 = ((-1) * (0.5));
+    double dl1 = ((0.5));
 
-		return (dl);
-	}
+    // derivadas em relacao a xi na linha 0 da IMatrix
+    dl.setElement(0, 0, dl0);
+    dl.setElement(0, 1, dl1);
+    dl.setElement(0, 2, dl1);
+    dl.setElement(0, 3, dl0);
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getNaturalNodalCoords() {
-		IMatrix natCoords = new IMatrix(1, 4);
+    return (dl);
+  }
 
-		//Alinhamento i
-		natCoords.setElement(0, 0, -1);
-		natCoords.setElement(0, 1, 1);
-		
-		//Alinhamento j
-		natCoords.setElement(0, 2, 1);
-		natCoords.setElement(0, 3, -1);
+  @Override
+  public IMatrix getNaturalNodalCoords() {
+    IMatrix natCoords = new IMatrix(1, 4);
 
-		return natCoords;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public String getType() {
-		return "ContactL2";
-	}
+    // Alinhamento i
+    natCoords.setElement(0, 0, -1);
+    natCoords.setElement(0, 1, 1);
 
-	/** {@inheritDoc} */
-	@Override
-	public NaturalCoordsShape getLineShape() {
-		return new ContactL2();
-	}
+    // Alinhamento j
+    natCoords.setElement(0, 2, 1);
+    natCoords.setElement(0, 3, -1);
 
-	/** {@inheritDoc} */
-	@Override
-	public NaturalCoordsShape getAreaShape() {
-		return new ContactL2();
-	}
+    return natCoords;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public NaturalCoordsShape getVolumeShape() {
-		return new ContactL2();
-	}
+  @Override
+  public String getType() {
+    return "ContactL2";
+  }
+
+  @Override
+  public NaturalCoordsShape getLineShape() {
+    return new ContactL2();
+  }
+
+  @Override
+  public NaturalCoordsShape getAreaShape() {
+    return new ContactL2();
+  }
+
+  @Override
+  public NaturalCoordsShape getVolumeShape() {
+    return new ContactL2();
+  }
 
 }

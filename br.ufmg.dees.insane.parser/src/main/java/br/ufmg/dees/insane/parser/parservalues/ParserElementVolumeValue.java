@@ -53,7 +53,6 @@ public class ParserElementVolumeValue extends ParserElementValue {
     this.setElementValues(Element.VOLUME_DUAL_VARIABLE);
   }
 
-  /** {@inheritDoc} */
   @Override
   public ArrayList<Double> getValues(Shape shape, IVector values) {
     ArrayList<Double> result = new ArrayList<Double>();

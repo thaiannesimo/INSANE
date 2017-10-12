@@ -33,12 +33,10 @@ import java.io.Serializable;
 
 /**
  * A class defining a Displacement Control.
- * 
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since July 2005
  */
-public class MfreeDisplacementControl extends DisplacementControl
-    implements IterativeStrategy, Serializable {
+public class MfreeDisplacementControl extends DisplacementControl implements IterativeStrategy, Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -92,9 +90,7 @@ public class MfreeDisplacementControl extends DisplacementControl
 
   /**
    * Creates new Displacement Control with given attributes.
-   * 
-   * @param loadFactor the displacement adopted to the Displacement Control
-   *          Strategy
+   * @param loadFactor the displacement adopted to the Displacement Control Strategy
    * @param nodeControl node label
    * @param directionControl direction
    */
@@ -104,11 +100,9 @@ public class MfreeDisplacementControl extends DisplacementControl
     setDirectionControl(directionControl);
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getPredictor() {
-    int eqCtrl = getStep().getAssembler().getModel().getNode(getNodeControl())
-        .getNodeValues(Node.EQUATIONS).getIntPointValue(getDirectionControl() - 1);
+    int eqCtrl = getStep().getAssembler().getModel().getNode(getNodeControl()).getNodeValues(Node.EQUATIONS).getIntPointValue(getDirectionControl() - 1);
     // IVector xp = ((MfreeStandardNewtonRaphson) this.step).getDxpMfree();
     double dxp = ((MfreeStandardNewtonRaphson) getStep()).getDxpMfree().getElement(eqCtrl - 1);
     double lambda = getLoadFactor() / dxp;
@@ -117,11 +111,9 @@ public class MfreeDisplacementControl extends DisplacementControl
     return lambda;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getCorrector() throws Exception {
-    int eqCtrl = getStep().getAssembler().getModel().getNode(getNodeControl())
-        .getNodeValues(Node.EQUATIONS).getIntPointValue(getDirectionControl() - 1);
+    int eqCtrl = getStep().getAssembler().getModel().getNode(getNodeControl()).getNodeValues(Node.EQUATIONS).getIntPointValue(getDirectionControl() - 1);
     double dxq = ((MfreeStandardNewtonRaphson) getStep()).getDxqMfree().getElement(eqCtrl - 1);
     double dxp = ((MfreeStandardNewtonRaphson) getStep()).getDxpMfree().getElement(eqCtrl - 1);
     double lambda = -dxq / dxp;
@@ -130,65 +122,5 @@ public class MfreeDisplacementControl extends DisplacementControl
     // this.step.getDxp().getElement(eqCtrl - 1);
     return lambda;
   }
-
-  // /** {@inheritDoc} */
-  //
-  // public double getLoadFactor() {
-  // return loadFactor;
-  // }
-  //
-  // /** {@inheritDoc} */
-  //
-  // public void setLoadFactor(double lf) {
-  // this.loadFactor = lf;
-  // }
-  //
-  // /** {@inheritDoc} */
-  //
-  // public double getLambda() {
-  // return lambda;
-  // }
-  //
-  // /**
-  // * @return Returns the nodeControl.
-  // */
-  // public String getNodeControl() {
-  // return nodeControl;
-  // }
-  //
-  // /**
-  // * Sets node control.
-  // * @param no node label
-  // */
-  // public void setNodeControl(String no) {
-  // this.nodeControl = no;
-  // }
-  //
-  // /**
-  // * @return Returns the directionControl.
-  // */
-  // public int getDirectionControl() {
-  // return directionControl;
-  // }
-  //
-  // /**
-  // * Sets direction control.
-  // * @param dir direction
-  // */
-  // public void setDirectionControl(int dir) {
-  // this.directionControl = dir;
-  // }
-  //
-  // /** {@inheritDoc} */
-  //
-  // public void setStep(Step sp) {
-  // this.step = sp;
-  // }
-  //
-  // /** {@inheritDoc} */
-  //
-  // public Step getStep() {
-  // return step;
-  // }
 
 }

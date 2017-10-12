@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
@@ -36,7 +37,6 @@ import java.util.ListIterator;
 
 /**
  * A class representing a FEM model.
- * 
  * @author Flavio Fonseca, Roque Pitangueira, Luciana Camara
  * @since September 2003, last modified August 2012
  */
@@ -44,7 +44,11 @@ public class FemModel extends Model implements java.io.Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
+  private double penaltyParameter;
+  
+  private double kappaParameter;
+  
+  @Override
   public void init() {
     this.initKeys();
     ListIterator<Node> i = this.getNodesList().listIterator();
@@ -61,34 +65,27 @@ public class FemModel extends Model implements java.io.Serializable {
   }
 
   /**
-   * Initiates the static variables of the node, according the Model Problem
-   * Driver.
+   * Initiates the static variables of the node, according the Model Problem Driver.
    */
   public void initKeys() {
     Node.setNodeLabels(Node.STATE_VARIABLE, this.getProblemDriver().getStateVariableLabel());
-    Node.setNodeLabels(Node.DERIVED_STATE_VARIABLE,
-        this.getProblemDriver().getDerivedStateVariableLabel());
-    Node.setNodeLabels(Node.SECOND_DERIVED_STATE_VARIABLE,
-        this.getProblemDriver().getSecondDerivedStateVariableLabel());
+    Node.setNodeLabels(Node.DERIVED_STATE_VARIABLE, this.getProblemDriver().getDerivedStateVariableLabel());
+    Node.setNodeLabels(Node.SECOND_DERIVED_STATE_VARIABLE, this.getProblemDriver().getSecondDerivedStateVariableLabel());
     Node.setNodeLabels(Node.DUAL_VARIABLE, this.getProblemDriver().getDualVariableLabel());
-    Node.setNodeLabels(Node.PRE_STATE_VARIABLE,
-        "Prescribed " + this.getProblemDriver().getStateVariableLabel());
-    Node.setNodeLabels(Node.PRE_DERIVED_STATE_VARIABLE,
-        "Prescribed " + this.getProblemDriver().getDerivedStateVariableLabel());
-    Node.setNodeLabels(Node.PRE_DUAL_VARIABLE,
-        "Prescribed " + this.getProblemDriver().getDualVariableLabel());
-    Node.setNodeLabels(Node.UNKNOWN_DUAL_VARIABLE,
-        "Unknown " + this.getProblemDriver().getDualVariableLabel());
+    Node.setNodeLabels(Node.PRE_STATE_VARIABLE, "Prescribed " + this.getProblemDriver().getStateVariableLabel());
+    Node.setNodeLabels(Node.PRE_DERIVED_STATE_VARIABLE, "Prescribed " + this.getProblemDriver().getDerivedStateVariableLabel());
+    Node.setNodeLabels(Node.PRE_DUAL_VARIABLE, "Prescribed " + this.getProblemDriver().getDualVariableLabel());
+    Node.setNodeLabels(Node.UNKNOWN_DUAL_VARIABLE, "Unknown " + this.getProblemDriver().getDualVariableLabel());
     Node.setNodeLabels(Node.COEFFICIENTS_A, this.getProblemDriver().getCoefficientALabel());
     Node.setNodeLabels(Node.COEFFICIENTS_B, this.getProblemDriver().getCoefficientBLabel());
     Node.setNodeLabels(Node.COEFFICIENTS_C, this.getProblemDriver().getCoefficientCLabel());
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void clean() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void cleanResults() {
     ListIterator<Node> i = this.getNodesList().listIterator();
     while (i.hasNext()) {
@@ -97,7 +94,7 @@ public class FemModel extends Model implements java.io.Serializable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void update() throws Exception {
     this.setChanged();
     this.hasChanged();
@@ -111,17 +108,15 @@ public class FemModel extends Model implements java.io.Serializable {
 
   /**
    * Returns the keys for nodal values.
-   * 
    * @return the keys for nodal values
    */
   public ArrayList<String> getNodeKeys() {
     ArrayList<String> keys = new ArrayList<String>();
     for (int i = 0; i < this.getAnalysisModelsList().size(); i++) {
       AnalysisModel anl = this.getAnalysisModelsList().get(i);
-      StringPointValues dofLabels = anl.getDOFLabels();
+      StringPointValues dofLabels = anl.getDofLabels();
       for (int j = 0; j < dofLabels.getSize(); j++) {
-        keys.add(
-            this.getProblemDriver().getStateVariableLabel() + "-" + dofLabels.getPointValue(j));
+        keys.add(this.getProblemDriver().getStateVariableLabel() + "-" + dofLabels.getPointValue(j));
         keys.add(this.getProblemDriver().getDualVariableLabel() + "-" + dofLabels.getPointValue(j));
       }
     }
@@ -130,7 +125,6 @@ public class FemModel extends Model implements java.io.Serializable {
 
   /**
    * Returns the keys for element values.
-   * 
    * @return the keys for element values
    */
   public ArrayList<String> getElementKeys() {
@@ -147,4 +141,38 @@ public class FemModel extends Model implements java.io.Serializable {
     return keys;
   }
 
+
+  /**
+   * Gets the penalty parameter.
+   * @return penalty parameter
+   */
+  public double getPenaltyParameter() {
+    return penaltyParameter;
+  }
+  
+  /**
+   * Gets the kappa.
+   * @return kappa
+   */
+  public double getKappaParameter() {
+    return this.kappaParameter;
+  }
+  
+  /**
+   * Sets the kappa.
+   * @param kappa kappa
+   */
+  public void setKappaParameter(double kappa) {
+    this.kappaParameter = kappa;
+  }
+
+  /**
+   * Sets the penalty parameter.
+   * @param penaltyParameter penalty parameter
+   */
+  public void setPenaltyParameter(double penaltyParameter) {
+    this.penaltyParameter = penaltyParameter;
+  }
+  
 }
+

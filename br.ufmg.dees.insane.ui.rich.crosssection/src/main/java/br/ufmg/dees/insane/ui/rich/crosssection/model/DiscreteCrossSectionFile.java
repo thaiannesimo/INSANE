@@ -31,68 +31,79 @@ import br.ufmg.dees.insane.ui.rich.crosssection.view.DiscreteCrossSectionViewSta
 
 import java.io.Serializable;
 
-
-
 /**
- * This class is used to store a model, its combinable, an the viewstate necessary for its visualization.
+ * This class is used to store a model, its combinable, an the viewstate
+ * necessary for its visualization.
+ * 
  * @author Debora Cordeiro
  */
 public class DiscreteCrossSectionFile implements Serializable {
-	
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
-	private DiscreteCrossSectionModel model;
-	private DiscreteCrossSectionViewState viewState;
-	private Combinable combinable;
-	
-	/**
-	 * The constructor.
-	 * @param model the model
-	 * @param viewState the view state
-	 * @param combinable the combinable
-	 */
-	public DiscreteCrossSectionFile(DiscreteCrossSectionModel model, DiscreteCrossSectionViewState viewState, Combinable combinable) {
-		this.model = model;
-		this.viewState = viewState;
-		this.combinable = combinable;
-	}
-	/**
-	 * @return the model
-	 */
-	public DiscreteCrossSectionModel getModel() {
-		return model;
-	}
-	/**
-	 * @param model the model to set
-	 */
-	public void setModel(DiscreteCrossSectionModel model) {
-		this.model = model;
-	}
-	/**
-	 * @return the viewState
-	 */
-	public DiscreteCrossSectionViewState getViewState() {
-		return viewState;
-	}
-	/**
-	 * @param viewState the viewState to set
-	 */
-	public void setViewState(DiscreteCrossSectionViewState viewState) {
-		this.viewState = viewState;
-	}
-	/**
-	 * @return the combinable
-	 */
-	public Combinable getCombinable() {
-		return combinable;
-	}
-	/**
-	 * @param combinable the combinable to set
-	 */
-	public void setCombinable(Combinable combinable) {
-		this.combinable = combinable;
-	}
+
+  private static final long serialVersionUID = 1L;
+  private DiscreteCrossSectionModel model;
+  private DiscreteCrossSectionViewState viewState;
+  private Combinable combinable;
+
+  /**
+   * The constructor.
+   * 
+   * @param model the model
+   * @param viewState the view state
+   * @param combinable the combinable
+   */
+  public DiscreteCrossSectionFile(DiscreteCrossSectionModel model, DiscreteCrossSectionViewState viewState,
+      Combinable combinable) {
+    this.model = model;
+    this.viewState = viewState;
+    this.combinable = combinable;
+  }
+
+  /**
+   * Returns the model.
+   * @return the model
+   */
+  public DiscreteCrossSectionModel getModel() {
+    return model;
+  }
+
+  /**
+   * Sets the model.
+   * @param model the model to set
+   */
+  public void setModel(DiscreteCrossSectionModel model) {
+    this.model = model;
+  }
+
+  /**
+   * Returns the viewState.
+   * @return the viewState
+   */
+  public DiscreteCrossSectionViewState getViewState() {
+    return viewState;
+  }
+
+  /**
+   * Sets the viewState.
+   * @param viewState the viewState to set
+   */
+  public void setViewState(DiscreteCrossSectionViewState viewState) {
+    this.viewState = viewState;
+  }
+
+  /**
+   * Returns the combinable.
+   * @return the combinable
+   */
+  public Combinable getCombinable() {
+    return combinable;
+  }
+
+  /**
+   * Sets the combinable.
+   * @param combinable the combinable to set
+   */
+  public void setCombinable(Combinable combinable) {
+    this.combinable = combinable;
+  }
 
 }

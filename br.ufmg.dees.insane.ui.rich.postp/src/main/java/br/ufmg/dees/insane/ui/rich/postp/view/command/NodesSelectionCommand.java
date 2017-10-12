@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -37,85 +38,91 @@ import java.awt.Cursor;
 
 /**
  * Command to select a node.
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @since January 2004
  */
 public class NodesSelectionCommand implements Command {
 
-	private GeneralInternalInterfacePostp parent;
-	private PostpViewState state;
+  private GeneralInternalInterfacePostp parent;
+  private PostpViewState state;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param parent The parent interface.
-	 */
-	public NodesSelectionCommand(GeneralInternalInterfacePostp parent) {
-		this.parent = parent;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param parent The parent interface.
+   */
+  public NodesSelectionCommand(GeneralInternalInterfacePostp parent) {
+    this.parent = parent;
+  }
 
-	/**
-	 * The Constructor method for this class.
-	 */
-	public NodesSelectionCommand() {
+  /**
+   * The Constructor method for this class.
+   */
+  public NodesSelectionCommand() {
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void execute() {
-		this.state = (PostpViewState) (((IView) this.parent.getView()).getViewState());
-		this.state.getFaceVisualizable().setSelectable(false);
-		this.state.getEdgeVisualizable().setSelectable(false);
-		this.state.getVertexVisualizable().setSelectable(true);
-		this.state.getDegenerationVisualizable().setSelectable(false);
+  @Override
+  public void execute() {
+    this.state = (PostpViewState) (((IView) this.parent.getView()).getViewState());
+    this.state.getFaceVisualizable().setSelectable(false);
+    this.state.getEdgeVisualizable().setSelectable(false);
+    this.state.getVertexVisualizable().setSelectable(true);
+    this.state.getDegenerationVisualizable().setSelectable(false);
 
-		GeneralInternalInterfacePostp.getNodeSelectButton().setBackground(Color.CYAN);
-		GeneralInternalInterfacePostp.getDegenerationSelectButton().setBackground(Color.LIGHT_GRAY);
-		GeneralInternalInterfacePostp.getElementSelectButton().setBackground(Color.LIGHT_GRAY);
-		((IView) parent.getView()).getDrawingArea().setClickedCommand(new SelectCommand(parent));
-		((IView) parent.getView()).getDrawingArea().setRightClickedCommand(new SelectClearCommand(parent));
-		((IView) parent.getView()).getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
-	}
+    GeneralInternalInterfacePostp.getNodeSelectButton().setBackground(Color.CYAN);
+    GeneralInternalInterfacePostp.getDegenerationSelectButton().setBackground(Color.LIGHT_GRAY);
+    GeneralInternalInterfacePostp.getElementSelectButton().setBackground(Color.LIGHT_GRAY);
+    ((IView) parent.getView()).getDrawingArea().setClickedCommand(new SelectCommand(parent));
+    ((IView) parent.getView()).getDrawingArea().setRightClickedCommand(new SelectClearCommand(parent));
+    ((IView) parent.getView()).getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+  }
 
-	/** {@inheritDoc} */
-	public void undo() {
+  @Override
+  public void undo() {
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void redo() {
+  @Override
+  public void redo() {
 
-	}
+  }
 
-	/**
-	 * The method return the getParent.
-	 * @return the parent
-	 */
-	public GeneralInternalInterfacePostp getParent() {
-		return parent;
-	}
+  /**
+   * The method return the getParent.
+   * 
+   * @return the parent
+   */
+  public GeneralInternalInterfacePostp getParent() {
+    return parent;
+  }
 
-	/**
-	 * The method sets the InternalInterfacePostp.
-	 * @param parent the parent to set
-	 */
-	public void setParent(GeneralInternalInterfacePostp parent) {
-		this.parent = parent;
-	}
+  /**
+   * The method sets the InternalInterfacePostp.
+   * 
+   * @param parent the parent to set
+   */
+  public void setParent(GeneralInternalInterfacePostp parent) {
+    this.parent = parent;
+  }
 
-	/**
-	 * The method return the getState.
-	 * @return the state
-	 */
-	public PostpViewState getState() {
-		return state;
-	}
+  /**
+   * The method return the getState.
+   * 
+   * @return the state
+   */
+  public PostpViewState getState() {
+    return state;
+  }
 
-	/**
-	 * The method sets the PostpViewStateJOGL.
-	 * @param state the state to set
-	 */
-	public void setState(PostpViewState state) {
-		this.state = state;
-	}
+  /**
+   * The method sets the PostpViewStateJOGL.
+   * 
+   * @param state the state to set
+   */
+  public void setState(PostpViewState state) {
+    this.state = state;
+  }
 
 }

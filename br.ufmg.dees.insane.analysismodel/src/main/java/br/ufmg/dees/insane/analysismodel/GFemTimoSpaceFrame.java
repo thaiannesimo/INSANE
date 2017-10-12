@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing a generalized TimoSpaceFrame.
- * 
  * @author Felicio Bruzzi, Phillipe Alves, Roque Pitangueira
  * @since 2/05/2011, last modified May 2011
  */
@@ -46,13 +45,11 @@ public class GFemTimoSpaceFrame extends TimoshenkoSpaceFrame implements GFemAnal
     super();
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "GFemTimoSpaceFrame";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     IMatrix b = new IMatrix(6, 6 * d.getNumCol());
@@ -69,7 +66,7 @@ public class GFemTimoSpaceFrame extends TimoshenkoSpaceFrame implements GFemAnal
     return b;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IMatrix n, IMatrix c) {
     IMatrix b = new IMatrix(6, 6 * d.getNumCol());
     for (int i = 0; i < d.getNumCol(); i++) {
@@ -85,7 +82,6 @@ public class GFemTimoSpaceFrame extends TimoshenkoSpaceFrame implements GFemAnal
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix t = new IMatrix(dl.getNumCol() * 6, dl.getNumCol() * 6);
@@ -93,7 +89,6 @@ public class GFemTimoSpaceFrame extends TimoshenkoSpaceFrame implements GFemAnal
     return t;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
     IMatrix n1 = new IMatrix(6, 6 * (n.getNumCol()));
@@ -108,9 +103,11 @@ public class GFemTimoSpaceFrame extends TimoshenkoSpaceFrame implements GFemAnal
     return n1;
   }
 
-@Override
-public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n) {
-	// TODO Auto-generated method stub
-	return null;
-}
+
+  @Override
+  public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
 }

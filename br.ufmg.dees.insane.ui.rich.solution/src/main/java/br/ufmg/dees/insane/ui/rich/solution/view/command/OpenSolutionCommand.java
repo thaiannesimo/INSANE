@@ -59,10 +59,7 @@ public class OpenSolutionCommand implements Command {
 
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
-
+  @Override
   public void execute() {
 
     InternalInterfaceSolution intFrame = new InternalInterfaceSolution();
@@ -75,24 +72,18 @@ public class OpenSolutionCommand implements Command {
     intFrame.toFront();
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
-
+  @Override
   public void redo() {
 
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
-
+  @Override
   public void undo() {
 
   }
 
   /**
-   * .
+   * Returns the owner.
    * @return the owner
    */
   public InsaneInterface getOwner() {
@@ -100,7 +91,7 @@ public class OpenSolutionCommand implements Command {
   }
 
   /**
-   * .
+   * Sets the owner.
    * @param owner the owner to set
    */
   public void setOwner(InsaneInterface owner) {

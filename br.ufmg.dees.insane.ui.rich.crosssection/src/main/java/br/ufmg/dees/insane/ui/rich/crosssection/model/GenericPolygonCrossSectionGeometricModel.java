@@ -40,8 +40,7 @@ import java.util.LinkedList;
  * @author Débora Cordeiro
  * @since 2008
  */
-public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeometricModel
-    implements Serializable {
+public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeometricModel implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -91,6 +90,7 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
   }
 
   /**
+   * Returns the pointList.
    * @return the pointList
    */
   public ArrayList<IPoint3d> getPointList() {
@@ -98,6 +98,7 @@ public class GenericPolygonCrossSectionGeometricModel extends CrossSectionGeomet
   }
 
   /**
+   * Sets the pointList.
    * @param pointList the pointList to set
    */
   public void setPointList(ArrayList<IPoint3d> pointList) {

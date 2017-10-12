@@ -23,49 +23,48 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
-import java.util.ResourceBundle;
-
 import javax.swing.JOptionPane;
 
 /**
  * A command to divide objects.
+ * 
  * @author Nassrrlh, Jale
  * @since 03/02/2012
  */
 public class SetDivisionsNonSelectedDialog implements Command {
 
-	private InternalInterface			intFrame;
-	private ResourceBundle				bundle;
+  private InternalInterface intFrame;
 
-	/**
-	 * Default constructor.
-	 * @param parent The InternalInterfaceGeo
-	 */
-	public SetDivisionsNonSelectedDialog(InternalInterface parent) {
-		this.intFrame = parent;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-	}
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterfaceGeo
+   */
+  public SetDivisionsNonSelectedDialog(InternalInterface parent) {
+    this.intFrame = parent;
+  }
 
-	/**
-	 * The execute method.
-	 */
-	public void execute() {
-		JOptionPane.showMessageDialog(intFrame, "Select at least one edge.", "Info", 1);
-	}
-	
-	/** The undo method. */
-	public void undo() {
-		
-	}
+  /**
+   * The execute method.
+   */
+  public void execute() {
+    JOptionPane.showMessageDialog(intFrame, "Select at least one edge.", "Info", 1);
+  }
 
-	/** The redo method. */
-	public void redo() {
-		
-	}
+  /** The undo method. */
+  public void undo() {
+
+  }
+
+  /** The redo method. */
+  public void redo() {
+
+  }
 
 }

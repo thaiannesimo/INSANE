@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.analysismodel;
 
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
@@ -34,7 +35,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a Line Contact analysis model with 3 DFO.
- * 
  * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
  * @since September 2012,last modified August 2012
  */
@@ -43,40 +43,39 @@ public class EmbeddedBond extends AnalysisModel {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
   public int getNdf() {
     return 1;
   }
 
-  /** {@inheritDoc} */
-  public int getNumberOfDOF(int n) {
+  @Override
+  public int getNumberOfDof(int n) {
     return n * this.getNdf();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return "EmbeddedBond";
   }
 
-  /** {@inheritDoc} */
-  public StringPointValues getDOFLabels() {
+  @Override
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("w");
     return spv;
   }
 
-  /** {@inheritDoc} */
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  @Override
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
     return al;
   }
 
-  /** {@inheritDoc} */
-  public boolean containsDOFlabel(String d) {
+  @Override
+  public boolean containsDofLabel(String d) {
     boolean b = false;
     if (d.trim().equals("w")) {
       b = true;
@@ -84,8 +83,8 @@ public class EmbeddedBond extends AnalysisModel {
     return b;
   }
 
-  /** {@inheritDoc} */
-  public int getDOFindex(String s, int nDOF) {
+  @Override
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("w")) {
       return 2;
     } else {
@@ -93,21 +92,24 @@ public class EmbeddedBond extends AnalysisModel {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getDominion() {
     return 1;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
 
-    IMatrix prov = new IMatrix(this.getNumberOfDOF(cN.getNumRow()),
-        this.getNumberOfDOF(cN.getNumRow()));
+    IMatrix prov = new IMatrix(this.getNumberOfDof(cN.getNumRow()), this.getNumberOfDof(cN.getNumRow()));
     prov.setIdentity();
     return prov;
   }
 
-  /** {@inheritDoc} */
+  public IMatrix getTransformationMatrix(IMatrix angle) {
+    return null;
+  }
+
+  @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 
     IMatrix bB = new IMatrix(1, d.getNumCol());
@@ -117,49 +119,44 @@ public class EmbeddedBond extends AnalysisModel {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
     return gps.getArea();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String[] getDualInternalVariablesLabels() {
     String[] dLabels = { "Stress_tauxx" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String[] getInternalVariablesLabels() {
     String[] dLabels = { "wxx" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfInternalVariables() {
     return 1;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public int getNumberOfDualInternalVariables() {
     return 1;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(1, 1);
     d.setElement(0, 0, e.getElement(0, 0));
     return d;
   }
 
-  /** {@inheritDoc} */
-  public IMatrix getTransformationMatrix(IMatrix angle) {
-    return null;
-  }
-
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 
-    IMatrix matrixN = new IMatrix(4, this.getNumberOfDOF(n.getSize()));
+    IMatrix matrixN = new IMatrix(4, this.getNumberOfDof(n.getSize()));
     matrixN.setZero();
 
     IMatrix l = new IMatrix(2, n.getSize());
@@ -174,13 +171,13 @@ public class EmbeddedBond extends AnalysisModel {
     }
 
     matrixN.add(l, 0, 0);
-    matrixN.add(l, 2, (int) (this.getNumberOfDOF(n.getSize()) * 0.5));
+    matrixN.add(l, 2, (int) (this.getNumberOfDof(n.getSize()) * 0.5));
 
     return matrixN;
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getGeometricOperator(IVector n1) {
     IMatrix geoOp = new IMatrix(3, n1.getSize() * 3);
     for (int i = 0; i < (n1.getSize()); i++) {
@@ -201,6 +198,6 @@ public class EmbeddedBond extends AnalysisModel {
   @Override
   public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
     return s;
-  };
+  }
 
 }

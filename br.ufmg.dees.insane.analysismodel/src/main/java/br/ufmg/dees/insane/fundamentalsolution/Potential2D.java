@@ -32,98 +32,119 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.HashMap;
 
-/** A class containing the Potential2D set of fundamental solutions.
+/**
+ * A class containing the Potential2D set of fundamental solutions.
  * @author Filipe Emanuel.
- * @since July 2011 */
+ * @since July 2011. Last modified: November 2016.
+ */
 public class Potential2D extends FundamentalSolution {
 
-	@Override
-	public IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues) {
+  @Override
+  public IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector normal, HashMap<String, Double> matValues) {
 
-		IVector vDrDx = new  IVector(2);
-		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
+    IVector drdx = new IVector(2);
+    double dr = nodeP.computeRadiusAndDirectionData(nodeQ, drdx);
 
-		switch (key) {
+    switch (key) {
 
-		case FundamentalSolution.U:
+      case FundamentalSolution.U:
 
-			IMatrix statU = new IMatrix(1, 1);
-			statU.setElement(0, 0, -Math.log(dR) / (2.0 * Math.PI * matValues.get("CONDUCTIVITY")));
-			return statU;
+        IMatrix statU = new IMatrix(1, 1);
+        statU.setElement(0, 0, -Math.log(dr) / (2.0 * Math.PI));
+        return statU;
 
-		case FundamentalSolution.T:
+      case FundamentalSolution.T:
 
-			IMatrix statT = new IMatrix(1, 1);
-			statT.setElement(0, 0, -vNormal.dot(vDrDx) / (2.0 * Math.PI * dR));
-			return statT;
+        IMatrix statT = new IMatrix(1, 1);
+        statT.setElement(0, 0, -normal.dot(drdx) / (2.0 * Math.PI * dr));
+        return statT;
 
-		default:
-			throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
-		}
+      default:
+        throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
+    }
 
-	}
+  }
 
-	@Override
-	public IMatrix getKernelSize(int key) {
+  @Override
+  public IMatrix getKernelSize(int key) {
 
-		IMatrix kernel = new IMatrix(0, 0);
-		switch (key) {
-		case FundamentalSolution.U: kernel.setSize(1, 1); break;
-		case FundamentalSolution.T:	kernel.setSize(1, 1); break;
-		default: throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
-		}
-		return kernel;
+    IMatrix kernel = new IMatrix(0, 0);
+    switch (key) {
+      case FundamentalSolution.U:
+        kernel.setSize(1, 1);
+        break;
+      case FundamentalSolution.T:
+        kernel.setSize(1, 1);
+        break;
+      default:
+        throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
+    }
+    return kernel;
 
-	}
+  }
 
-	@Override
-	public int getKernelSingularityOrder(int key) {
+  @Override
+  public int getKernelSingularityOrder(int key) {
 
-		int kernel = 0;
-		switch (key) {
-		case FundamentalSolution.U:	kernel = 1; break;
-		case FundamentalSolution.T:	kernel = 2; break;
-		default: throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
-		}
-		return kernel;
+    int kernel = 0;
+    switch (key) {
+      case FundamentalSolution.U:
+        kernel = 1;
+        break;
+      case FundamentalSolution.T:
+        kernel = 2;
+        break;
+      default:
+        throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
+    }
+    return kernel;
 
-	}
+  }
 
-	@Override
-	public IMatrix getKernelRegularPartFor1DWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues, double gXi) {
-		switch (key) {
-		case FundamentalSolution.U:
-			IMatrix kernelPart = new IMatrix(1, 1);
-			kernelPart.getMatrix()[0][0] = -(1.0 / (2 * Math.PI * matValues.get("CONDUCTIVITY"))) * Math.log(gXi);
-			return kernelPart;
-		default:
-			throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
-		}
-	}
+  @Override
+  public IMatrix getKernelRegularPartFor1dWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector normal, HashMap<String, Double> matValues, double gxi) {
+    switch (key) {
+      case FundamentalSolution.U:
+        IMatrix kernelPart = new IMatrix(1, 1);
+        kernelPart.getMatrix()[0][0] = -(1.0 / (2 * Math.PI)) * Math.log(gxi);
+        return kernelPart;
+      default:
+        throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
+    }
+  }
 
-	@Override
-	public IMatrix getKernelSingularPartFor1DWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues) {
-		switch (key) {
-		case FundamentalSolution.U:
-			IMatrix kernelPart = new IMatrix(1, 1);
-			kernelPart.getMatrix()[0][0] = 1.0 / (2.0 * Math.PI * matValues.get("CONDUCTIVITY"));
-			return kernelPart;
-		default:
-			throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
-		}
-	}
+  @Override
+  public IMatrix getKernelSingularPartFor1dWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector normal, HashMap<String, Double> matValues) {
+    switch (key) {
+      case FundamentalSolution.U:
+        IMatrix kernelPart = new IMatrix(1, 1);
+        kernelPart.getMatrix()[0][0] = 1.0 / (2.0 * Math.PI);
+        return kernelPart;
+      default:
+        throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
+    }
+  }
 
-	@Override
-	public IMatrix getKernelPartFor1DStronglyIntegration(int key, HashMap<String, Double> matValues) {
-		switch (key) {
-		case FundamentalSolution.T:
-			IMatrix kernelPart = new IMatrix(1, 1);
-			kernelPart.getMatrix()[0][0] = 0.0;
-			return kernelPart;
-		default:
-			throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
-		}
+  @Override
+  public IMatrix getKernelPartFor1DStronglyIntegration(int key, HashMap<String, Double> matValues) {
+    switch (key) {
+      case FundamentalSolution.T:
+        IMatrix kernelPart = new IMatrix(1, 1);
+        kernelPart.getMatrix()[0][0] = 0.0;
+        return kernelPart;
+      default:
+        throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
+    }
 
-	}
+  }
+
+  @Override
+  public double getAnalyticalIntegrationConstant(HashMap<String, Double> matValues, double le) {
+
+    double c1 = (le / (2.0 * Math.PI)) * (Math.log(2.0 / le) + 1.0);
+
+    return c1;
+
+  }
 
 }

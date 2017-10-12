@@ -98,7 +98,7 @@ public class FacesStateComposer implements Composable {
     this.faces = model.getFacesList();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public synchronized void compose() {
     if (meshVisualizable.isMeshStateOnOff() && !this.view.getViewState().isInAction()) {
       if (((PostpController) ((IView) view).getController()).getVisibleFacesList().size() == 0) {
@@ -190,8 +190,7 @@ public class FacesStateComposer implements Composable {
             this.faceOnMeshStateDraw.add(draw);
           }
         } else {
-          LineDraw line = new LineDraw(deformedFacePoints.get(0).getCoords(),
-              deformedFacePoints.get(1).getCoords());
+          LineDraw line = new LineDraw(deformedFacePoints.get(0).getCoords(), deformedFacePoints.get(1).getCoords());
           line.setColor(new Color(0, 0, 255));
           this.faceOnMeshStateDraw2.add(line);
         }
@@ -283,8 +282,7 @@ public class FacesStateComposer implements Composable {
             this.faceOnMeshStateDraw.add(draw);
           }
         } else {
-          LineDraw line = new LineDraw(deformedFacePoints.get(0).getCoords(),
-              deformedFacePoints.get(1).getCoords());
+          LineDraw line = new LineDraw(deformedFacePoints.get(0).getCoords(), deformedFacePoints.get(1).getCoords());
           line.setColor(new Color(0, 0, 255));
           this.faceOnMeshStateDraw2.add(line);
         }
@@ -294,7 +292,7 @@ public class FacesStateComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable dr) {
     if (faceStateVisualizable.isOn() && !(this.view.getViewState().isInAction())) {
       facesDraw(dr);
@@ -328,7 +326,11 @@ public class FacesStateComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  
+  /**
+   * facesDrawT method.
+   * @param drawable drawable
+   */
   public void facesDrawT(GLAutoDrawable drawable) {
     GL2 gl = drawable.getGL().getGL2();
     float[] colorsB = new float[3];
@@ -422,71 +424,71 @@ public class FacesStateComposer implements Composable {
     return d;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
+  public void select(IPoint3d p) {
+    // TODO Auto-generated method stub
+  }
+  
+  @Override
   public void selectAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return FacesStateComposer.FACES_STATE_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Visualizable getVisualizable() {
     return faceStateVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable visualizable) {
     this.faceStateVisualizable = (FaceStateVisualizable) visualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     // TODO Auto-generated method stub
     return faceStateVisualizable.isOn();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     faceStateVisualizable.setIsOn(isOn);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-    // TODO Auto-generated method stub
-  }
-
-  /** {@inheritDoc} */
-  public void select(IPoint3d p) {
     // TODO Auto-generated method stub
   }
 
@@ -497,10 +499,8 @@ public class FacesStateComposer implements Composable {
   class TessellCallBack implements GLUtessellatorCallback {
     private GL2 gl;
 
-    // private GLU glu;
-
     /**
-     * 
+     * TessellCallBack class.
      * @param gl gl
      * @param glu glu
      */
@@ -510,7 +510,7 @@ public class FacesStateComposer implements Composable {
     }
 
     /**
-     * 
+     * begin method.
      * @param type type
      */
     public void begin(int type) {
@@ -518,14 +518,14 @@ public class FacesStateComposer implements Composable {
     }
 
     /**
-     * 
+     * end method.
      */
     public void end() {
       gl.glEnd();
     }
 
     /**
-     * 
+     * vertex method.
      * @param vertexData vertexData
      */
     public void vertex(Object vertexData) {
@@ -541,7 +541,7 @@ public class FacesStateComposer implements Composable {
     }
 
     /**
-     * 
+     * vertexData method.
      * @param vertexData vertexData
      * @param polygonData polygonData
      */
@@ -576,18 +576,19 @@ public class FacesStateComposer implements Composable {
     }
 
     /**
+     * combineData method.
      * @param coords coords
      * @param data Object[] data
      * @param weight weight
      * @param outData Object[] outData
      * @param polygonData the polygonData
      */
-    public void combineData(double[] coords, Object[] data, float[] weight, Object[] outData,
-        Object polygonData) {
+    public void combineData(double[] coords, Object[] data, float[] weight, Object[] outData, Object polygonData) {
 
     }
 
     /**
+     * error method.
      * @param errnum the number of the error
      */
     public void error(int errnum) {
@@ -599,6 +600,7 @@ public class FacesStateComposer implements Composable {
     }
 
     /**
+     * beginData method.
      * @param type type
      * @param polygonData polygonData
      */
@@ -607,18 +609,21 @@ public class FacesStateComposer implements Composable {
     }
 
     /**
+     * endData method.
      * @param polygonData polygonData
      */
     public void endData(Object polygonData) {
     }
 
     /**
+     * edgeFlag method.
      * @param boundaryEdge the boundary edge
      */
     public void edgeFlag(boolean boundaryEdge) {
     }
 
     /**
+     * edgeFlagData method.
      * @param boundaryEdge the boundary edge
      * @param polygonData polygonData
      */
@@ -626,6 +631,7 @@ public class FacesStateComposer implements Composable {
     }
 
     /**
+     * errorData method.
      * @param errnum the number of the error
      * @param polygonData polygonData
      */

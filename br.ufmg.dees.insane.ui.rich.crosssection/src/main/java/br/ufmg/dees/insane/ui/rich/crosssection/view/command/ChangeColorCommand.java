@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.crosssection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -30,46 +31,47 @@ import br.ufmg.dees.insane.commons.dialogs.ColorSettingsDialog;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.crosssection.InternalInterfaceCrossSection;
 
-
 /**
  * This command changes the colors.
+ * 
  * @author Debora Cordeiro
  * @since 2008
- *  
+ * 
  */
 public class ChangeColorCommand implements Command {
 
-	private InternalInterface parent;
+  private InternalInterface parent;
 
-	/**
-	 * The constructor. 
-	 * @param parent The InternalInterfaceCrossSection
-	 */
-	public ChangeColorCommand(InternalInterfaceCrossSection parent) {
-		this.parent = parent;
-	
-	}
-	
-	/**
-	 *The execute method for this command. It calls the dialog box.
-	 */
-	public void execute() {
-		
-		ColorSettingsDialog dlg = new ColorSettingsDialog(parent, false, true);
-		dlg.setVisible(true);	
-		
-	}
+  /**
+   * The constructor.
+   * 
+   * @param parent The InternalInterfaceCrossSection
+   */
+  public ChangeColorCommand(InternalInterfaceCrossSection parent) {
+    this.parent = parent;
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-	}
+  }
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  /**
+   * The execute method for this command. It calls the dialog box.
+   */
+  public void execute() {
+
+    ColorSettingsDialog dlg = new ColorSettingsDialog(parent, false, true);
+    dlg.setVisible(true);
+
+  }
+
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

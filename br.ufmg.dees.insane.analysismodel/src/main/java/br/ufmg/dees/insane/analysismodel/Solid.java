@@ -39,7 +39,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a solid analysis model of a ParametricElement.
- * 
  * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca, Ramon Silva, Jamile Fuina, Samuel Penna
  * @since September 2004, last modified June 2008
  */
@@ -54,13 +53,11 @@ public class Solid extends AnalysisModel implements Serializable {
     super();
   }
 
-  /** {@inheritDoc} */
   @Override
   public String getLabel() {
     return "Solid";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     int nNos = d.getNumCol();
@@ -85,10 +82,8 @@ public class Solid extends AnalysisModel implements Serializable {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c,
-      IMatrix u) {
+  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
 
     int nNos = d.getNumCol();
     IMatrix invertJacobian;
@@ -106,36 +101,26 @@ public class Solid extends AnalysisModel implements Serializable {
       b.setElement(0, 2 * i, dG.getElement(0, i) * l.getElement(0, 0));
       b.setElement(1, 2 * i, dG.getElement(1, i) * l.getElement(0, 1));
       b.setElement(2, 2 * i, dG.getElement(2, i) * l.getElement(0, 2));
-      b.setElement(3, 2 * i,
-          dG.getElement(1, i) * l.getElement(0, 0) + dG.getElement(0, i) * l.getElement(0, 1));
-      b.setElement(4, 2 * i,
-          dG.getElement(2, i) * l.getElement(0, 0) + dG.getElement(0, i) * l.getElement(0, 2));
-      b.setElement(5, 2 * i,
-          dG.getElement(2, i) * l.getElement(0, 1) + dG.getElement(1, i) * l.getElement(0, 2));
+      b.setElement(3, 2 * i, dG.getElement(1, i) * l.getElement(0, 0) + dG.getElement(0, i) * l.getElement(0, 1));
+      b.setElement(4, 2 * i, dG.getElement(2, i) * l.getElement(0, 0) + dG.getElement(0, i) * l.getElement(0, 2));
+      b.setElement(5, 2 * i, dG.getElement(2, i) * l.getElement(0, 1) + dG.getElement(1, i) * l.getElement(0, 2));
       b.setElement(0, (2 * i) + 1, dG.getElement(0, i) * l.getElement(1, 0));
       b.setElement(1, (2 * i) + 1, dG.getElement(1, i) * l.getElement(1, 1));
       b.setElement(2, (2 * i) + 1, dG.getElement(2, i) * l.getElement(1, 2));
-      b.setElement(3, (2 * i) + 1,
-          dG.getElement(1, i) * l.getElement(1, 0) + dG.getElement(0, i) * l.getElement(1, 1));
-      b.setElement(4, (2 * i) + 1,
-          dG.getElement(2, i) * l.getElement(1, 0) + dG.getElement(0, i) * l.getElement(1, 2));
-      b.setElement(5, (2 * i) + 1,
-          dG.getElement(2, i) * l.getElement(1, 1) + dG.getElement(1, i) * l.getElement(1, 2));
+      b.setElement(3, (2 * i) + 1, dG.getElement(1, i) * l.getElement(1, 0) + dG.getElement(0, i) * l.getElement(1, 1));
+      b.setElement(4, (2 * i) + 1, dG.getElement(2, i) * l.getElement(1, 0) + dG.getElement(0, i) * l.getElement(1, 2));
+      b.setElement(5, (2 * i) + 1, dG.getElement(2, i) * l.getElement(1, 1) + dG.getElement(1, i) * l.getElement(1, 2));
       b.setElement(0, (2 * i) + 2, dG.getElement(0, i) * l.getElement(2, 0));
       b.setElement(1, (2 * i) + 2, dG.getElement(1, i) * l.getElement(2, 1));
       b.setElement(2, (2 * i) + 2, dG.getElement(2, i) * l.getElement(2, 2));
-      b.setElement(3, (2 * i) + 2,
-          dG.getElement(1, i) * l.getElement(2, 0) + dG.getElement(0, i) * l.getElement(2, 1));
-      b.setElement(4, (2 * i) + 2,
-          dG.getElement(2, i) * l.getElement(2, 0) + dG.getElement(0, i) * l.getElement(2, 2));
-      b.setElement(5, (2 * i) + 2,
-          dG.getElement(2, i) * l.getElement(2, 1) + dG.getElement(1, i) * l.getElement(2, 2));
+      b.setElement(3, (2 * i) + 2, dG.getElement(1, i) * l.getElement(2, 0) + dG.getElement(0, i) * l.getElement(2, 1));
+      b.setElement(4, (2 * i) + 2, dG.getElement(2, i) * l.getElement(2, 0) + dG.getElement(0, i) * l.getElement(2, 2));
+      b.setElement(5, (2 * i) + 2, dG.getElement(2, i) * l.getElement(2, 1) + dG.getElement(1, i) * l.getElement(2, 2));
     }
 
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getCompliance(IMatrix e) {
     IMatrix c = new IMatrix(6, 6);
@@ -176,7 +161,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor getComplianceTensor(IMatrix e) {
     Tensor c = new Tensor(4);
@@ -228,7 +212,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(6, 6);
@@ -285,7 +268,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return (d);
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
     Tensor s = new Tensor(4);
@@ -338,7 +320,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reduceToMatrix(Tensor tensor) {
     IMatrix s = new IMatrix(6, 6);
@@ -388,7 +369,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor expandToTensor(IMatrix a) {
     Tensor s = new Tensor(4);
@@ -438,7 +418,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
     IMatrix matrixN = new IMatrix(3, (3 * (n.getSize())));
@@ -450,50 +429,41 @@ public class Solid extends AnalysisModel implements Serializable {
     return matrixN;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfDualInternalVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getNumberOfInternalVariables() {
     return 6;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getDualInternalVariablesLabels() {
     // "sigmaXX", "sigmaYY", "sigmaZZ", "tauXY", "tauXZ", "tauYZ"
-    String[] dLabels = { "Stress_Sxx", "Stress_Syy", "Stress_Szz", "Stress_Sxy", "Stress_Sxz",
-        "Stress_Syz" };
+    String[] dLabels = { "Stress_Sxx", "Stress_Syy", "Stress_Szz", "Stress_Sxy", "Stress_Sxz", "Stress_Syz" };
     // String[] dLabels = {"\u03c3xx", "\u03c3yy", "\u03c3zz", "\u03c3xy", "\u03c3xz", "\u03c3yz"};
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public String[] getInternalVariablesLabels() {
     // "epsilonXX", "epsilonYY", "epsilonZZ", "gammaXY", "gammaXZ", "gammaYZ"
-    String[] dLabels = { "Strain_exx", "Strain_eyy", "Strain_ezz", "Strain_2exy", "Strain_2exz",
-        "Strain_2eyz" };
-    // String[] dLabels = {"\u03b5xx", "\u03b5yy", "\u03b5zz", "2\u03b5xy", "2\u03b5xz",
-    // "2\u03b5yz"};
+    String[] dLabels = { "Strain_exx", "Strain_eyy", "Strain_ezz", "Strain_2exy", "Strain_2exz", "Strain_2eyz" };
+    // String[] dLabels = {"\u03b5xx", "\u03b5yy", "\u03b5zz", "2\u03b5xy", "2\u03b5xz", "2\u03b5yz"};
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
     IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
     jacobian.mul(dl, cN);
-    return jacobian.determinantLU();
+    return jacobian.determinantLu();
   }
 
   /**
    * Returns the jacobian matrix.
-   * 
    * @param dl The matrix of local derivates.
    * @param cN The matrix of nodal coordinates.
    * @return dl * cN The jacobian matrix.
@@ -506,57 +476,43 @@ public class Solid extends AnalysisModel implements Serializable {
 
   /**
    * Return the inverse of jacobian matrix.
-   * 
    * @param a The jacobian matrix.
    * @return the inverse of jacobian matrix.
    */
   protected IMatrix invertJacobian(IMatrix a) {
     IMatrix b = new IMatrix(3, 3);
 
-    b.setElement(0, 0, (((a.getElement(1, 1)) * (a.getElement(2, 2)))
-        - ((a.getElement(1, 2)) * (a.getElement(2, 1)))));
-    b.setElement(0, 1, (-1) * (((a.getElement(1, 0)) * (a.getElement(2, 2)))
-        - ((a.getElement(1, 2)) * (a.getElement(2, 0)))));
-    b.setElement(0, 2, (((a.getElement(1, 0)) * (a.getElement(2, 1)))
-        - ((a.getElement(1, 1)) * (a.getElement(2, 0)))));
-    b.setElement(1, 0, (-1) * (((a.getElement(0, 1)) * (a.getElement(2, 2)))
-        - ((a.getElement(0, 2)) * (a.getElement(2, 1)))));
-    b.setElement(1, 1, (((a.getElement(0, 0)) * (a.getElement(2, 2)))
-        - ((a.getElement(0, 2)) * (a.getElement(2, 0)))));
-    b.setElement(1, 2, (-1) * (((a.getElement(0, 0)) * (a.getElement(2, 1)))
-        - ((a.getElement(0, 1)) * (a.getElement(2, 0)))));
-    b.setElement(2, 0, (((a.getElement(0, 1)) * (a.getElement(1, 2)))
-        - ((a.getElement(0, 2)) * (a.getElement(1, 1)))));
-    b.setElement(2, 1, (-1) * (((a.getElement(0, 0)) * (a.getElement(1, 2)))
-        - ((a.getElement(0, 2)) * (a.getElement(1, 0)))));
-    b.setElement(2, 2, (((a.getElement(0, 0)) * (a.getElement(1, 1)))
-        - ((a.getElement(0, 1)) * (a.getElement(1, 0)))));
+    b.setElement(0, 0, (((a.getElement(1, 1)) * (a.getElement(2, 2))) - ((a.getElement(1, 2)) * (a.getElement(2, 1)))));
+    b.setElement(0, 1, (-1) * (((a.getElement(1, 0)) * (a.getElement(2, 2))) - ((a.getElement(1, 2)) * (a.getElement(2, 0)))));
+    b.setElement(0, 2, (((a.getElement(1, 0)) * (a.getElement(2, 1))) - ((a.getElement(1, 1)) * (a.getElement(2, 0)))));
+    b.setElement(1, 0, (-1) * (((a.getElement(0, 1)) * (a.getElement(2, 2))) - ((a.getElement(0, 2)) * (a.getElement(2, 1)))));
+    b.setElement(1, 1, (((a.getElement(0, 0)) * (a.getElement(2, 2))) - ((a.getElement(0, 2)) * (a.getElement(2, 0)))));
+    b.setElement(1, 2, (-1) * (((a.getElement(0, 0)) * (a.getElement(2, 1))) - ((a.getElement(0, 1)) * (a.getElement(2, 0)))));
+    b.setElement(2, 0, (((a.getElement(0, 1)) * (a.getElement(1, 2))) - ((a.getElement(0, 2)) * (a.getElement(1, 1)))));
+    b.setElement(2, 1, (-1) * (((a.getElement(0, 0)) * (a.getElement(1, 2))) - ((a.getElement(0, 2)) * (a.getElement(1, 0)))));
+    b.setElement(2, 2, (((a.getElement(0, 0)) * (a.getElement(1, 1))) - ((a.getElement(0, 1)) * (a.getElement(1, 0)))));
 
     b.transpose();
-    b.setScale((1.0 / (a.determinantLU())));
+    b.setScale((1.0 / (a.determinantLu())));
 
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getGeometricOperator(IVector n) {
     IMatrix matrixN = new IMatrix(3, (3 * (n.getSize())));
@@ -568,25 +524,21 @@ public class Solid extends AnalysisModel implements Serializable {
     return matrixN;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
     return getActiveInternalVariablesTensor(a);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
     return getActiveDualInternalVariablesTensor(a);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector expandVector(IVector a) {
     return a;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveInternalVariablesTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -605,7 +557,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveInternalVariablesVector(IMatrix a) {
     IVector vec = new IVector(6);
@@ -618,7 +569,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
     IMatrix tensor = new IMatrix(3, 3);
@@ -637,7 +587,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return tensor;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getActiveDualInternalVariablesVector(IMatrix a) {
     IVector vec = new IVector(6);
@@ -650,13 +599,11 @@ public class Solid extends AnalysisModel implements Serializable {
     return vec;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector reducedVector(IVector a) {
     return a;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getInternalVariablesVector(IMatrix a, IMatrix b) {
     IVector vector = new IVector(6);
@@ -669,7 +616,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getDualInternalVariablesVector(IMatrix a, IMatrix b) {
     IVector vector = new IVector(6);
@@ -682,19 +628,16 @@ public class Solid extends AnalysisModel implements Serializable {
     return vector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public int getDominion() {
     return 3;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
     return 1.0;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix transf = new IMatrix(dl.getNumCol() * 3, dl.getNumCol() * 3);
@@ -702,7 +645,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return transf;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
 
@@ -742,37 +684,27 @@ public class Solid extends AnalysisModel implements Serializable {
     te.setElement(3, 0, 2.0 * eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
     te.setElement(3, 1, 2.0 * eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
     te.setElement(3, 2, 2.0 * eigenVectors.getElement(0, 2) * eigenVectors.getElement(1, 2));
-    te.setElement(3, 3, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1)
-        + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
-    te.setElement(3, 4, eigenVectors.getElement(0, 2) * eigenVectors.getElement(1, 0)
-        + eigenVectors.getElement(1, 2) * eigenVectors.getElement(0, 0));
-    te.setElement(3, 5, eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 2)
-        + eigenVectors.getElement(1, 1) * eigenVectors.getElement(0, 2));
+    te.setElement(3, 3, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1) + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
+    te.setElement(3, 4, eigenVectors.getElement(0, 2) * eigenVectors.getElement(1, 0) + eigenVectors.getElement(1, 2) * eigenVectors.getElement(0, 0));
+    te.setElement(3, 5, eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 2) + eigenVectors.getElement(1, 1) * eigenVectors.getElement(0, 2));
 
     te.setElement(4, 0, 2.0 * eigenVectors.getElement(2, 0) * eigenVectors.getElement(0, 0));
     te.setElement(4, 1, 2.0 * eigenVectors.getElement(2, 1) * eigenVectors.getElement(0, 1));
     te.setElement(4, 2, 2.0 * eigenVectors.getElement(2, 2) * eigenVectors.getElement(0, 2));
-    te.setElement(4, 3, eigenVectors.getElement(2, 0) * eigenVectors.getElement(0, 1)
-        + eigenVectors.getElement(0, 0) * eigenVectors.getElement(2, 1));
-    te.setElement(4, 4, eigenVectors.getElement(2, 2) * eigenVectors.getElement(0, 0)
-        + eigenVectors.getElement(0, 2) * eigenVectors.getElement(2, 0));
-    te.setElement(4, 5, eigenVectors.getElement(2, 1) * eigenVectors.getElement(0, 2)
-        + eigenVectors.getElement(0, 1) * eigenVectors.getElement(2, 2));
+    te.setElement(4, 3, eigenVectors.getElement(2, 0) * eigenVectors.getElement(0, 1) + eigenVectors.getElement(0, 0) * eigenVectors.getElement(2, 1));
+    te.setElement(4, 4, eigenVectors.getElement(2, 2) * eigenVectors.getElement(0, 0) + eigenVectors.getElement(0, 2) * eigenVectors.getElement(2, 0));
+    te.setElement(4, 5, eigenVectors.getElement(2, 1) * eigenVectors.getElement(0, 2) + eigenVectors.getElement(0, 1) * eigenVectors.getElement(2, 2));
 
     te.setElement(5, 0, 2.0 * eigenVectors.getElement(1, 0) * eigenVectors.getElement(2, 0));
     te.setElement(5, 1, 2.0 * eigenVectors.getElement(1, 1) * eigenVectors.getElement(2, 1));
     te.setElement(5, 2, 2.0 * eigenVectors.getElement(1, 2) * eigenVectors.getElement(2, 2));
-    te.setElement(5, 3, eigenVectors.getElement(1, 0) * eigenVectors.getElement(2, 1)
-        + eigenVectors.getElement(2, 0) * eigenVectors.getElement(1, 1));
-    te.setElement(5, 4, eigenVectors.getElement(1, 2) * eigenVectors.getElement(2, 0)
-        + eigenVectors.getElement(2, 2) * eigenVectors.getElement(1, 0));
-    te.setElement(5, 5, eigenVectors.getElement(1, 1) * eigenVectors.getElement(2, 2)
-        + eigenVectors.getElement(2, 1) * eigenVectors.getElement(1, 2));
+    te.setElement(5, 3, eigenVectors.getElement(1, 0) * eigenVectors.getElement(2, 1) + eigenVectors.getElement(2, 0) * eigenVectors.getElement(1, 1));
+    te.setElement(5, 4, eigenVectors.getElement(1, 2) * eigenVectors.getElement(2, 0) + eigenVectors.getElement(2, 2) * eigenVectors.getElement(1, 0));
+    te.setElement(5, 5, eigenVectors.getElement(1, 1) * eigenVectors.getElement(2, 2) + eigenVectors.getElement(2, 1) * eigenVectors.getElement(1, 2));
 
     return te;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix r = new IMatrix(3, 3);
@@ -780,21 +712,19 @@ public class Solid extends AnalysisModel implements Serializable {
     return r;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
     IMatrix r = new IMatrix(3, 3);
     return r;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
     double[] angles = { 0, 0, 0 };
     return angles;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IVector getDeviatoricDualInternalVariable(IVector s) {
     IVector deviatoric = new IVector(6);
     double p = (s.getElement(0) + s.getElement(1) + s.getElement(2)) / 3.0;
@@ -808,6 +738,7 @@ public class Solid extends AnalysisModel implements Serializable {
   }
 
   /**
+   * Returns deviatoric internal variable.
    * @param e e
    * @param b b
    * @return deviatoric internal variable
@@ -826,7 +757,6 @@ public class Solid extends AnalysisModel implements Serializable {
 
   /**
    * Returns the Lame's First Parameter for Solid.
-   * 
    * @param e elastic modulus
    * @param v Poisson
    * @return Lame's First Parameter
@@ -836,7 +766,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return k;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getJ2(IVector s) {
     IVector dev = this.getDeviatoricDualInternalVariable(s);
@@ -849,9 +778,8 @@ public class Solid extends AnalysisModel implements Serializable {
     return (-(s1 * s2 - s5 * s5) - (s0 * s2 - s4 * s4) - (s0 * s1 - s3 * s3));
   }
 
-  /** {@inheritDoc} */
   @Override
-  public IVector getdJ2dSIG(IVector s) {
+  public IVector getdJ2dSig(IVector s) {
     IVector derivate = new IVector(6);
     double s0 = s.getElement(0);
     double s1 = s.getElement(1);
@@ -869,7 +797,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return derivate;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getJ3(IVector s) {
     IVector dev = this.getDeviatoricDualInternalVariable(s);
@@ -882,9 +809,8 @@ public class Solid extends AnalysisModel implements Serializable {
     return (s0 * (s1 * s2 - s5 * s5) - s3 * (s3 * s2 - s5 * s4) + s4 * (s3 * s5 - s1 * s4));
   }
 
-  /** {@inheritDoc} */
   @Override
-  public IVector getdJ3dSIG(IVector s) {
+  public IVector getdJ3dSig(IVector s) {
     IVector derivate = new IVector(6);
     double s0 = s.getElement(0);
     double s1 = s.getElement(1);
@@ -893,12 +819,9 @@ public class Solid extends AnalysisModel implements Serializable {
     double s4 = s.getElement(4);
     double s5 = s.getElement(5);
 
-    double dJ3dsx = (4.0 * s1 * s2 + 2.0 * s0 * (s0 - s1 - s2) - s1 * s1 - s2 * s2
-        + 3.0 * (s3 * s3 + s4 * s4 - 2.0 * s5 * s5)) / 9.0;
-    double dJ3dsy = (4.0 * s0 * s2 + 2.0 * s1 * (s1 - s0 - s2) - s0 * s0 - s2 * s2
-        + 3.0 * (s3 * s3 + s5 * s5 - 2.0 * s4 * s4)) / 9.0;
-    double dJ3dsz = (4.0 * s0 * s1 + 2.0 * s2 * (s2 - s0 - s1) - s0 * s0 - s1 * s1
-        + 3.0 * (s4 * s4 + s5 * s5 - 2.0 * s3 * s3)) / 9.0;
+    double dJ3dsx = (4.0 * s1 * s2 + 2.0 * s0 * (s0 - s1 - s2) - s1 * s1 - s2 * s2 + 3.0 * (s3 * s3 + s4 * s4 - 2.0 * s5 * s5)) / 9.0;
+    double dJ3dsy = (4.0 * s0 * s2 + 2.0 * s1 * (s1 - s0 - s2) - s0 * s0 - s2 * s2 + 3.0 * (s3 * s3 + s5 * s5 - 2.0 * s4 * s4)) / 9.0;
+    double dJ3dsz = (4.0 * s0 * s1 + 2.0 * s2 * (s2 - s0 - s1) - s0 * s0 - s1 * s1 + 3.0 * (s4 * s4 + s5 * s5 - 2.0 * s3 * s3)) / 9.0;
     double dJ3dsxy = (s3 * (s0 + s1 - 2.0 * s2) + 3.0 * s4 * s5) * 2.0 / 3.0;
     double dJ3dsxz = (s4 * (s0 + s2 - 2.0 * s1) + 3.0 * s3 * s5) * 2.0 / 3.0;
     double dJ3dsyz = (s5 * (s1 + s2 - 2.0 * s0) + 3.0 * s3 * s4) * 2.0 / 3.0;
@@ -912,15 +835,13 @@ public class Solid extends AnalysisModel implements Serializable {
     return derivate;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getI1(IVector s) {
     return (s.getElement(0) + s.getElement(1) + s.getElement(2));
   }
 
-  /** {@inheritDoc} */
   @Override
-  public IVector getdI1dSIG(IVector s) {
+  public IVector getdI1dSig(IVector s) {
     IVector derivate = new IVector(3);
     derivate.setElement(0, 1.0);
     derivate.setElement(1, 1.0);
@@ -928,7 +849,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return derivate;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getI2(IVector s) {
     double s0 = s.getElement(0);
@@ -940,9 +860,8 @@ public class Solid extends AnalysisModel implements Serializable {
     return ((s1 * s2 - s5 * s5) + (s0 * s2 - s4 * s4) + (s0 * s1 - s3 * s3));
   }
 
-  /** {@inheritDoc} */
   @Override
-  public IVector getdI2dSIG(IVector s) {
+  public IVector getdI2dSig(IVector s) {
     IVector derivate = new IVector(6);
     double s0 = s.getElement(0);
     double s1 = s.getElement(1);
@@ -960,7 +879,6 @@ public class Solid extends AnalysisModel implements Serializable {
     return derivate;
   }
 
-  /** {@inheritDoc} */
   @Override
   public double getI3(IVector s) {
     double s0 = s.getElement(0);
@@ -972,9 +890,8 @@ public class Solid extends AnalysisModel implements Serializable {
     return (s0 * (s1 * s2 - s5 * s5) - s3 * (s3 * s2 - s5 * s4) + s4 * (s3 * s5 - s1 * s4));
   }
 
-  /** {@inheritDoc} */
   @Override
-  public IVector getdI3dSIG(IVector s) {
+  public IVector getdI3dSig(IVector s) {
     IVector derivate = new IVector(6);
     double s0 = s.getElement(0);
     double s1 = s.getElement(1);
@@ -992,9 +909,8 @@ public class Solid extends AnalysisModel implements Serializable {
     return derivate;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
@@ -1003,20 +919,18 @@ public class Solid extends AnalysisModel implements Serializable {
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
     return al;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dx")) {
       return 0;
     } else if (s.trim().equals("Dy")) {
@@ -1028,9 +942,8 @@ public class Solid extends AnalysisModel implements Serializable {
     }
   }
 
-  /** {@inheritDoc} */
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dx") || s.trim().equals("Dy") || s.trim().equals("Dz")) {
       b = true;
@@ -1038,44 +951,36 @@ public class Solid extends AnalysisModel implements Serializable {
     return b;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 3 * n;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix expandDualInternalVariablesOperator(IMatrix a) {
     return a;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
     return a;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix expandMatrix(IMatrix a) {
     return a;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reducedMatrix(IMatrix a) {
     return a;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n,
-      IMatrix c) {
+  public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     int nNos = d.getNumCol();
     IMatrix invertJacobian;
     IMatrix dG = new IMatrix(3, d.getNumCol());
-    IMatrix b = new IMatrix(9, (3 * nNos));
     IMatrix bTilde = new IMatrix(3, 3 * nNos - 2);
 
     invertJacobian = this.invertJacobian(this.getJacobian(d, c));
@@ -1087,6 +992,7 @@ public class Solid extends AnalysisModel implements Serializable {
       bTilde.setElement(2, 3 * i, dG.getElement(2, i)); // dw/dz
     }
 
+    IMatrix b = new IMatrix(9, (3 * nNos));
     bTilde.copySubMatrix(0, 0, 3, 3 * nNos - 2, 0, 0, b);
     bTilde.copySubMatrix(0, 0, 3, 3 * nNos - 2, 3, 1, b);
     bTilde.copySubMatrix(0, 0, 3, 3 * nNos - 2, 6, 2, b);
@@ -1095,13 +1001,11 @@ public class Solid extends AnalysisModel implements Serializable {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
     return e;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
 
@@ -1125,10 +1029,8 @@ public class Solid extends AnalysisModel implements Serializable {
     return mat;
   }
 
-  /** {@inheritDoc} */
   @Override
-  public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c,
-      IMatrix u) {
+  public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     IMatrix ucn = new IMatrix(c.getNumRow(), c.getNumCol());
     ucn.add(c, u);
     IVector displ = new IVector(u.getNumRow() * u.getNumCol());
@@ -1157,7 +1059,6 @@ public class Solid extends AnalysisModel implements Serializable {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
     IVector displ = new IVector(u.getNumRow() * u.getNumCol());
@@ -1186,7 +1087,6 @@ public class Solid extends AnalysisModel implements Serializable {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getPrincipalDualInternalVariables(IVector s) {
     double a = -this.getI1(s);
@@ -1197,7 +1097,7 @@ public class Solid extends AnalysisModel implements Serializable {
     return principalStress;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public BooleanPointValues getTemperatureAffectedInternalVariables() {
     BooleanPointValues temperatureAffectedInternalVariables = new BooleanPointValues();
     temperatureAffectedInternalVariables.addPointValue(true);
@@ -1208,4 +1108,5 @@ public class Solid extends AnalysisModel implements Serializable {
     temperatureAffectedInternalVariables.addPointValue(false);
     return temperatureAffectedInternalVariables;
   }
+
 }

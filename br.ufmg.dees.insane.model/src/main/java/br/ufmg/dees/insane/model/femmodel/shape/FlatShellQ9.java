@@ -23,35 +23,37 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.shape;
 
-/** 
- * A class representing shape for flat shell element. 
+/**
+ * A class representing shape for flat shell element.
+ * 
  * @author Samuel Silva Penna
  * @since 24/08/2012
  */
 public class FlatShellQ9 extends Q9 implements FlatShellShape {
 
-	private static final long serialVersionUID = 1L;
-	
-	/** {@inheritDoc} */
-	public String getType() {
-		return FlatShellQ9.class.getSimpleName();
-	}
-	
-	/**
-	 * @see br.ufmg.dees.insane.model.femmodel.shape.FlatShellShape#getBendingShapeFunction()
-	 * @return shape.
-	 */
-	public Shape getBendingShapeFunction() {
-		return new Q9();
-	} 
-	
-	/**
-	 * @see br.ufmg.dees.insane.model.femmodel.shape.FlatShellShape#getBendingShapeFunction()
-	 * @return shape.
-	 */
-	public Shape getMembraneShapeFunction() {
-		return new Q9();
-	}
+  private static final long serialVersionUID = 1L;
+
+  @Override
+  public String getType() {
+    return FlatShellQ9.class.getSimpleName();
+  }
+
+  /**
+   * @see br.ufmg.dees.insane.model.femmodel.shape.FlatShellShape#getBendingShapeFunction()
+   * @return shape.
+   */
+  public Shape getBendingShapeFunction() {
+    return new Q9();
+  }
+
+  /**
+   * @see br.ufmg.dees.insane.model.femmodel.shape.FlatShellShape#getBendingShapeFunction()
+   * @return shape.
+   */
+  public Shape getMembraneShapeFunction() {
+    return new Q9();
+  }
 }

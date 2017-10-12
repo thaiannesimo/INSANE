@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.view;
 
 import br.ufmg.dees.insane.commons.InsaneProperties;
@@ -49,151 +50,149 @@ import java.util.ResourceBundle;
  */
 public final class SplashScreen extends Window {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private Locale currentLocale;
+  private Locale currentLocale;
 
-	/** Message to be show with the image. */
-	private String message;
-	
-	private String versionMessage;
+  /** Message to be show with the image. */
+  private String message;
 
-	/** Image to be show in the SplashScreen. */
-	private Image splashImage;
-	
-	private final Toolkit toolkit;
-	private static SplashScreen splash;
-	private Image offscreenImg;
-	private Graphics offscreenGfx;
-	private FontMetrics fm;
+  private String versionMessage;
 
-	/**
-	 * Singleton to guaratee that there will be only one instace in memory.
-	 */
-	static {
-		splash = new SplashScreen();
-	}
+  /** Image to be show in the SplashScreen. */
+  private Image splashImage;
 
-	/**
-	 * Constructor.
-	 */
-	private SplashScreen() {
-		super(new Frame());
-		setVisible(false);
-		splashImage = null;
-		toolkit = Toolkit.getDefaultToolkit();
-	}
+  private final Toolkit toolkit;
+  private static SplashScreen splash;
+  private Image offscreenImg;
+  private Graphics offscreenGfx;
+  private FontMetrics fm;
 
-	/**
-	 * Returns an instance of the SplashScreen.
-	 * @return an instance of the SplashScreen
-	 */
-	public static SplashScreen getInstance() {
-		return splash;
-	}
+  /**
+   * Singleton to guaratee that there will be only one instace in memory.
+   */
+  static {
+    splash = new SplashScreen();
+  }
 
-	/**
-	 * Method initSplash.
-	 */
-	private void initSplash() {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.Commons", currentLocale);
-		versionMessage = bundle.getString("gVersion") + " " + InsaneProperties.getVersion();
-		message = bundle.getString("gLoading") + " INSANE";
+  /**
+   * Constructor.
+   */
+  private SplashScreen() {
+    super(new Frame());
+    setVisible(false);
+    splashImage = null;
+    toolkit = Toolkit.getDefaultToolkit();
+  }
 
-		setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-		setBackground(Color.white);
+  /**
+   * Returns an instance of the SplashScreen.
+   * 
+   * @return an instance of the SplashScreen
+   */
+  public static SplashScreen getInstance() {
+    return splash;
+  }
 
-		Font font = new Font("Dialog", Font.PLAIN, 15);
-		
-		setFont(font);
-		fm = getFontMetrics(font);
+  /**
+   * Method initSplash.
+   */
+  private void initSplash() {
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons", currentLocale);
+    versionMessage = bundle.getString("gVersion") + " " + InsaneProperties.getVersion();
+    message = bundle.getString("gLoading") + " INSANE";
 
-		// Loads image into memory
-		MediaTracker media = new MediaTracker(this);
-		splashImage = toolkit.getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane.jpg"));
-		
+    setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+    setBackground(Color.white);
 
-		if (splashImage != null) {
-			media.addImage(splashImage, 0);
+    Font font = new Font("Dialog", Font.PLAIN, 15);
 
-			try {
-				media.waitForID(0);
-			} catch (InterruptedException ie) {
-			}
-		}
+    setFont(font);
+    fm = getFontMetrics(font);
 
-		// Sets SplashScreen's size and position
-		setSize(splashImage.getWidth(this), splashImage.getHeight(this));
+    // Loads image into memory
+    MediaTracker media = new MediaTracker(this);
+    splashImage = toolkit.getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane.jpg"));
 
-		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-		Dimension size = getSize();
+    if (splashImage != null) {
+      media.addImage(splashImage, 0);
 
-		if (size.width > screenSize.width) {
-			size.width = screenSize.width;
-		}
+      try {
+        media.waitForID(0);
+      } catch (InterruptedException ie) {
+        //does nothing
+      }
+    }
 
-		if (size.height > screenSize.height) {
-			size.height = screenSize.height;
-		}
+    // Sets SplashScreen's size and position
+    setSize(splashImage.getWidth(this), splashImage.getHeight(this));
 
-		setLocation((screenSize.width - size.width) / 2, (screenSize.height - size.height) / 2);
-		setVisible(true);
-	}
+    Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+    Dimension size = getSize();
 
-	/**
-	 * Opens splash.
-	 */
-	public void openSplash() {
+    if (size.width > screenSize.width) {
+      size.width = screenSize.width;
+    }
 
-		setCursor(new Cursor(Cursor.WAIT_CURSOR));
-		initSplash();
+    if (size.height > screenSize.height) {
+      size.height = screenSize.height;
+    }
 
-	}
+    setLocation((screenSize.width - size.width) / 2, (screenSize.height - size.height) / 2);
+    setVisible(true);
+  }
 
-	/**
-	 * Finishes splash.
-	 */
-	public void finish() {
-		setVisible(false);
-		dispose();
-	}
+  /**
+   * Opens splash.
+   */
+  public void openSplash() {
 
-	/** {@inheritDoc} */
-	@Override
-	public void update(Graphics g) {
-		paint(g);
-	}
+    setCursor(new Cursor(Cursor.WAIT_CURSOR));
+    initSplash();
 
-	/** {@inheritDoc} */
-	@Override
-	public synchronized void paint(Graphics g) {
-		Dimension size = getSize();
+  }
 
-		if (offscreenImg == null) {
-			offscreenImg = createImage(size.width, size.height);
-			offscreenGfx = offscreenImg.getGraphics();
-			offscreenGfx.setFont(getFont());
-		}
+  /**
+   * Finishes splash.
+   */
+  public void finish() {
+    setVisible(false);
+    dispose();
+  }
 
-		offscreenGfx.setColor(Color.BLACK);
-		offscreenGfx.drawImage(splashImage, 0, 0, this);
-		
-		offscreenGfx.drawRect(0, 0, size.width - 1, size.height - 1);
-		
-		offscreenGfx.setColor(Color.WHITE);
-		offscreenGfx.drawString(versionMessage, 20, splashImage.getHeight(this) - 2 * fm.getDescent() - 35);
-		offscreenGfx.drawString(message, 20, splashImage.getHeight(this) - fm.getDescent() - 15);
-		
-		g.drawImage(offscreenImg, 0, 0, this);
+  @Override
+  public void update(Graphics g) {
+    paint(g);
+  }
 
-		notify();
+  @Override
+  public synchronized void paint(Graphics g) {
+    Dimension size = getSize();
 
-	}
+    if (offscreenImg == null) {
+      offscreenImg = createImage(size.width, size.height);
+      offscreenGfx = offscreenImg.getGraphics();
+      offscreenGfx.setFont(getFont());
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public void setLocale(Locale loc) {
-		currentLocale = loc;
-	}
+    offscreenGfx.setColor(Color.BLACK);
+    offscreenGfx.drawImage(splashImage, 0, 0, this);
+
+    offscreenGfx.drawRect(0, 0, size.width - 1, size.height - 1);
+
+    offscreenGfx.setColor(Color.WHITE);
+    offscreenGfx.drawString(versionMessage, 20, splashImage.getHeight(this) - 2 * fm.getDescent() - 35);
+    offscreenGfx.drawString(message, 20, splashImage.getHeight(this) - fm.getDescent() - 15);
+
+    g.drawImage(offscreenImg, 0, 0, this);
+
+    notify();
+
+  }
+
+  @Override
+  public void setLocale(Locale loc) {
+    currentLocale = loc;
+  }
 
 }

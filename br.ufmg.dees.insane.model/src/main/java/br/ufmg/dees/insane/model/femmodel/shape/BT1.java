@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.shape;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -30,59 +31,62 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.io.Serializable;
 
-/** A class representing a shape function for triangular constant elements.
- * @author Rodrigo Peixoto, Filipe Emanuel 
- * @since May 2013 */
-public class BT1 extends BT3 implements Serializable  {
-	
-	private static final long serialVersionUID = 1L;
-	
-	/** {@inheritDoc} */
-	public String getType() {
-		return "BT1";
-	}
-	
-	/** {@inheritDoc} */
-	public IVector getShapeFunction(double[] g, IMatrix cN)	{
-		
-		IVector n = new IVector(1);
+/**
+ * A class representing a shape function for triangular constant elements.
+ * 
+ * @author Rodrigo Peixoto, Filipe Emanuel
+ * @since May 2013
+ */
+public class BT1 extends BT3 implements Serializable {
 
-		n.setElement(0, 1.0);
+  private static final long serialVersionUID = 1L;
 
-		return (n);
-		
-	}
-	
-	/** {@inheritDoc} */
-	public IVector getShapeFunction(double[] g, IMatrix cN, double[] lb)	{
+  @Override
+  public String getType() {
+    return "BT1";
+  }
 
-		return getShapeFunction(g, cN);
+  @Override
+  public IVector getShapeFunction(double[] g, IMatrix cN) {
 
-	}
-	
-	/** {@inheritDoc} */
-	public int getNumberOfNodes() {
-		return 1;
-	}
+    IVector n = new IVector(1);
 
-	/** {@inheritDoc} */
-	public NaturalCoordsShape getLineShape() {
-		return null;
-	}
+    n.setElement(0, 1.0);
 
-	/** {@inheritDoc} */
-	public NaturalCoordsShape getAreaShape() {
-		return null;
-	}
+    return (n);
 
-	/** {@inheritDoc} */
-	public NaturalCoordsShape getVolumeShape() {
-		return null;
-	}
-	
-	/** {@inheritDoc} */
-	public int getNumberOfNaturalCoords() {
-		return 2;
-	}
-		
+  }
+
+  @Override
+  public IVector getShapeFunction(double[] g, IMatrix cN, double[] lb) {
+
+    return getShapeFunction(g, cN);
+
+  }
+
+  @Override
+  public int getNumberOfNodes() {
+    return 1;
+  }
+
+  @Override
+  public NaturalCoordsShape getLineShape() {
+    return null;
+  }
+
+  @Override
+  public NaturalCoordsShape getAreaShape() {
+    return null;
+  }
+
+  @Override
+  public NaturalCoordsShape getVolumeShape() {
+    return null;
+  }
+
+  @Override
+  public int getNumberOfNaturalCoords() {
+    return 2;
+  }
+
 }

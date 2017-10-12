@@ -31,9 +31,9 @@ import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysismodel.Grid;
-import br.ufmg.dees.insane.analysismodel.Line_1D;
-import br.ufmg.dees.insane.analysismodel.Line_2D;
-import br.ufmg.dees.insane.analysismodel.Line_3D;
+import br.ufmg.dees.insane.analysismodel.Line1D;
+import br.ufmg.dees.insane.analysismodel.Line2D;
+import br.ufmg.dees.insane.analysismodel.Line3D;
 import br.ufmg.dees.insane.analysismodel.PlaneFrame;
 import br.ufmg.dees.insane.analysismodel.PlaneStrain;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
@@ -57,7 +57,6 @@ import java.util.HashMap;
 
 /**
  * A class defining a Static Equilibrium Path.
- * 
  * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca
  * @since March 2005, last modified October 2007
  */
@@ -84,7 +83,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
   /**
    * Initializes the solution from a map.
-   * 
    * @param map map
    */
   public void setStaticEquilibriumPath(HashMap<String, Object> map) {
@@ -93,11 +91,11 @@ public class StaticEquilibriumPath extends EquilibriumPath {
     this.setNumMaxIterations((Integer) map.get(StaticEquilibriumPath.NUM_MAX_ITERATIONS));
     this.setTolerance((Double) map.get(StaticEquilibriumPath.TOLERANCE));
     this.step.setConvType((Byte) map.get(StaticEquilibriumPath.CONVERGENCE_TYPE));
-    this.setIterativeStrategy(
-        (IterativeStrategy[]) map.get(StaticEquilibriumPath.ITERATIVE_STRATEGY));
+    this.setIterativeStrategy((IterativeStrategy[]) map.get(StaticEquilibriumPath.ITERATIVE_STRATEGY));
   }
 
   /**
+   * Returns keys.
    * @return keys
    */
   public String[] getKeys() {
@@ -110,7 +108,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
     return keys;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void execute() throws Exception {
     int cont = 0;
@@ -162,7 +159,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
   /**
    * Returns iterative strategy array.
-   * 
    * @return iterative strategy array
    */
   public IterativeStrategy[] getIterativeStrategy() {
@@ -171,7 +167,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
   /**
    * Sets iterative strategy array.
-   * 
    * @param itestr the iterative strategy array.
    */
   public void setIterativeStrategy(IterativeStrategy[] itestr) {
@@ -180,7 +175,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
   /**
    * Sets the maximum number of iterations.
-   * 
    * @param nmi the maximum number of iterations
    */
   public void setNumMaxIterations(int nmi) {
@@ -189,7 +183,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
   /**
    * Sets tolerance.
-   * 
    * @param tol the tolerance to set
    */
   public void setTolerance(double tol) {
@@ -198,7 +191,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
   /**
    * Returns the step.
-   * 
    * @return the step
    */
   public Step getStep() {
@@ -207,48 +199,38 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
   /**
    * Sets the step.
-   * 
    * @param sp the step to set
    */
   public void setStep(Step sp) {
     this.step = sp;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Assembler getAssembler() {
     return this.step.getAssembler();
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setAssembler(Assembler assembler) {
     this.step.setAssembler(assembler);
   }
 
-  /** {@inheritDoc} */
   @Override
   public LoadCombination getLoadCombination() {
     return loadCombination;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setLoadCombination(LoadCombination loadCombination) {
     this.getAssembler().getModel().setCurrentLoadCombination(loadCombination.getLabel());
     this.loadCombination = loadCombination;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress
-        || am instanceof Axisymmetric || am instanceof Beam || am instanceof Grid
-        || am instanceof Line_1D || am instanceof Line_2D || am instanceof Line_3D
-        || am instanceof PlaneFrame || am instanceof PlaneStrain || am instanceof PlaneStress
-        || am instanceof PlaneTruss || am instanceof Solid || am instanceof SpaceFrame
-        || am instanceof SpaceTruss || am instanceof TimoshenkoSpaceFrame
-        || am instanceof EulerSpaceFrame) {
+    if (am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof Axisymmetric || am instanceof Beam || am instanceof Grid || am instanceof Line1D || am instanceof Line2D
+        || am instanceof Line3D || am instanceof PlaneFrame || am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PlaneTruss || am instanceof Solid || am instanceof SpaceFrame
+        || am instanceof SpaceTruss || am instanceof TimoshenkoSpaceFrame || am instanceof EulerSpaceFrame) {
       return true;
     }
     return false;
@@ -263,7 +245,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
   @Override
   public void setRestraintCombination(ValueCombination rc) {
     // TODO Auto-generated method stub
-
   }
 
 }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
@@ -33,209 +34,230 @@ import java.io.Serializable;
 
 /**
  * A class representing the state of the model.
+ * 
  * @author Samuel Penna, Roque Pitangueira
  * @since april 2005
  */
 public class ContoursNodalResultsVisualizable implements Visualizable, Serializable {
 
-	/**   */
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private Color color = Color.YELLOW;
-	private String label = "";
-	private Color labelColor = Color.RED;
-	private String labelFontType = "Arial";
-	private int labelSize = 10;
-	private byte labelStyle = Font.PLAIN;
-	private boolean isLabelOn = false;
-	private boolean isOn = true;
-	private String keyValue = "";
-	private boolean isContourOnOff = false;
-	private boolean isContourMeshStateOnOff = false;
+  private Color color = Color.YELLOW;
+  private String label = "";
+  private Color labelColor = Color.RED;
+  private String labelFontType = "Arial";
+  private int labelSize = 10;
+  private byte labelStyle = Font.PLAIN;
+  private boolean isLabelOn = false;
+  private boolean isOn = true;
+  private String keyValue = "";
+  private boolean isContourOnOff = false;
+  private boolean isContourMeshStateOnOff = false;
 
-	/**
-	 * The class constructor.
-	 */
-	public ContoursNodalResultsVisualizable() {
+  /**
+   * The class constructor.
+   */
+  public ContoursNodalResultsVisualizable() {
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void setDefault() {
+  @Override
+  public void setDefault() {
 
-	}
+  }
 
-	/**
-	 * The method return the color.
-	 * @return the color
-	 */
-	public Color getColor() {
-		return color;
-	}
+  /**
+   * The method return the color.
+   * 
+   * @return the color
+   */
+  public Color getColor() {
+    return color;
+  }
 
-	/**
-	 * The method sets the color to color.  
-	 * @param color the color to set
-	 */
-	public void setColor(Color color) {
-		this.color = color;
-	}
+  /**
+   * The method sets the color to color.
+   * 
+   * @param color the color to set
+   */
+  public void setColor(Color color) {
+    this.color = color;
+  }
 
-	/**
-	 * The method return the label.
-	 * @return the label
-	 */
-	public String getLabel() {
-		return label;
-	}
+  /**
+   * The method return the label.
+   * 
+   * @return the label
+   */
+  public String getLabel() {
+    return label;
+  }
 
-	/**
-	 * The method sets the label to label.  
-	 * @param label the label to set
-	 */
-	public void setLabel(String label) {
-		this.label = label;
-	}
+  /**
+   * The method sets the label to label.
+   * 
+   * @param label the label to set
+   */
+  public void setLabel(String label) {
+    this.label = label;
+  }
 
-	/**
-	 * The method return the labelColor.
-	 * @return the labelColor
-	 */
-	public Color getLabelColor() {
-		return labelColor;
-	}
+  /**
+   * The method return the labelColor.
+   * 
+   * @return the labelColor
+   */
+  public Color getLabelColor() {
+    return labelColor;
+  }
 
-	/**
-	 * The method sets the labelColor to labelColor.  
-	 * @param labelColor the labelColor to set
-	 */
-	public void setLabelColor(Color labelColor) {
-		this.labelColor = labelColor;
-	}
+  /**
+   * The method sets the labelColor to labelColor.
+   * 
+   * @param labelColor the labelColor to set
+   */
+  public void setLabelColor(Color labelColor) {
+    this.labelColor = labelColor;
+  }
 
-	/**
-	 * The method return the labelFontType.
-	 * @return the labelFontType
-	 */
-	public String getLabelFontType() {
-		return labelFontType;
-	}
+  /**
+   * The method return the labelFontType.
+   * 
+   * @return the labelFontType
+   */
+  public String getLabelFontType() {
+    return labelFontType;
+  }
 
-	/**
-	 * The method sets the labelFontType to labelFontType.  
-	 * @param labelFontType the labelFontType to set
-	 */
-	public void setLabelFontType(String labelFontType) {
-		this.labelFontType = labelFontType;
-	}
+  /**
+   * The method sets the labelFontType to labelFontType.
+   * 
+   * @param labelFontType the labelFontType to set
+   */
+  public void setLabelFontType(String labelFontType) {
+    this.labelFontType = labelFontType;
+  }
 
-	/**
-	 * The method return the labelSize.
-	 * @return the labelSize
-	 */
-	public int getLabelSize() {
-		return labelSize;
-	}
+  /**
+   * The method return the labelSize.
+   * 
+   * @return the labelSize
+   */
+  public int getLabelSize() {
+    return labelSize;
+  }
 
-	/**
-	 * The method sets the labelSize to labelSize.  
-	 * @param labelSize the labelSize to set
-	 */
-	public void setLabelSize(int labelSize) {
-		this.labelSize = labelSize;
-	}
+  /**
+   * The method sets the labelSize to labelSize.
+   * 
+   * @param labelSize the labelSize to set
+   */
+  public void setLabelSize(int labelSize) {
+    this.labelSize = labelSize;
+  }
 
-	/**
-	 * The method return the labelStyle.
-	 * @return the labelStyle
-	 */
-	public byte getLabelStyle() {
-		return labelStyle;
-	}
+  /**
+   * The method return the labelStyle.
+   * 
+   * @return the labelStyle
+   */
+  public byte getLabelStyle() {
+    return labelStyle;
+  }
 
-	/**
-	 * The method sets the labelStyle to labelStyle.  
-	 * @param labelStyle the labelStyle to set
-	 */
-	public void setLabelStyle(byte labelStyle) {
-		this.labelStyle = labelStyle;
-	}
+  /**
+   * The method sets the labelStyle to labelStyle.
+   * 
+   * @param labelStyle the labelStyle to set
+   */
+  public void setLabelStyle(byte labelStyle) {
+    this.labelStyle = labelStyle;
+  }
 
-	/**
-	 * The method return the isLabelOn.
-	 * @return the isLabelOn
-	 */
-	public boolean isLabelOn() {
-		return isLabelOn;
-	}
+  /**
+   * The method return the isLabelOn.
+   * 
+   * @return the isLabelOn
+   */
+  public boolean isLabelOn() {
+    return isLabelOn;
+  }
 
-	/**
-	 * The method sets the isLabelOn to isLabelOn.  
-	 * @param isLabelOn the isLabelOn to set
-	 */
-	public void setLabelOn(boolean isLabelOn) {
-		this.isLabelOn = isLabelOn;
-	}
+  /**
+   * The method sets the isLabelOn to isLabelOn.
+   * 
+   * @param isLabelOn the isLabelOn to set
+   */
+  public void setLabelOn(boolean isLabelOn) {
+    this.isLabelOn = isLabelOn;
+  }
 
-	/**
-	 * The method return the isOn.
-	 * @return the isOn
-	 */
-	public boolean isOn() {
-		return isOn;
-	}
+  /**
+   * The method return the isOn.
+   * 
+   * @return the isOn
+   */
+  public boolean isOn() {
+    return isOn;
+  }
 
-	/** {@inheritDoc} */
-	public void setIsOn(boolean isOn) {
-		this.isOn = isOn;
-	}
+  @Override
+  public void setIsOn(boolean isOn) {
+    this.isOn = isOn;
+  }
 
-	/**
-	 * The method return the keyValue.
-	 * @return the keyValue
-	 */
-	public String getKeyValue() {
-		return keyValue;
-	}
+  /**
+   * The method return the keyValue.
+   * 
+   * @return the keyValue
+   */
+  public String getKeyValue() {
+    return keyValue;
+  }
 
-	/**
-	 * The method sets the keyValue to keyValue.  
-	 * @param keyValue the keyValue to set
-	 */
-	public void setKeyValue(String keyValue) {
-		this.keyValue = keyValue;
-	}
+  /**
+   * The method sets the keyValue to keyValue.
+   * 
+   * @param keyValue the keyValue to set
+   */
+  public void setKeyValue(String keyValue) {
+    this.keyValue = keyValue;
+  }
 
-	/**
-	 * The method return the isContourOnOff.
-	 * @return the isContourOnOff
-	 */
-	public boolean isContourOnOff() {
-		return isContourOnOff;
-	}
+  /**
+   * The method return the isContourOnOff.
+   * 
+   * @return the isContourOnOff
+   */
+  public boolean isContourOnOff() {
+    return isContourOnOff;
+  }
 
-	/**
-	 * The method sets the isContourOnOff to isContourOnOff.  
-	 * @param isContourOnOff the isContourOnOff to set
-	 */
-	public void setContourOnOff(boolean isContourOnOff) {
-		this.isContourOnOff = isContourOnOff;
-	}
+  /**
+   * The method sets the isContourOnOff to isContourOnOff.
+   * 
+   * @param isContourOnOff the isContourOnOff to set
+   */
+  public void setContourOnOff(boolean isContourOnOff) {
+    this.isContourOnOff = isContourOnOff;
+  }
 
-	/**
-	 * The method return the isContourMeshStateOnOff.
-	 * @return the isContourMeshStateOnOff
-	 */
-	public boolean isContourMeshStateOnOff() {
-		return isContourMeshStateOnOff;
-	}
+  /**
+   * The method return the isContourMeshStateOnOff.
+   * 
+   * @return the isContourMeshStateOnOff
+   */
+  public boolean isContourMeshStateOnOff() {
+    return isContourMeshStateOnOff;
+  }
 
-	/**
-	 * The method sets the isContourMeshStateOnOff to isContourMeshStateOnOff.  
-	 * @param isContourMeshStateOnOff the isContourMeshStateOnOff to set
-	 */
-	public void setContourMeshStateOnOff(boolean isContourMeshStateOnOff) {
-		this.isContourMeshStateOnOff = isContourMeshStateOnOff;
-	}
+  /**
+   * The method sets the isContourMeshStateOnOff to isContourMeshStateOnOff.
+   * 
+   * @param isContourMeshStateOnOff the isContourMeshStateOnOff to set
+   */
+  public void setContourMeshStateOnOff(boolean isContourMeshStateOnOff) {
+    this.isContourMeshStateOnOff = isContourMeshStateOnOff;
+  }
 
 }

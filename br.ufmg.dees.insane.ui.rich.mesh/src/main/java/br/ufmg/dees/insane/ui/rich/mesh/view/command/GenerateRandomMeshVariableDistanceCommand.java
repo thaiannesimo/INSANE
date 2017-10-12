@@ -35,61 +35,62 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.DefineRefiningGenerateMeshDi
 
 /**
  * A class to perform the transfinite meshing.
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * 
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since April, 2015.
  */
 public class GenerateRandomMeshVariableDistanceCommand implements Command {
 
-	private InternalInterface intFrame;
-	private Controller controller;
-//	DrawingArea da;
+  private InternalInterface intFrame;
+  private Controller controller;
 
+  /**
+   * Constructor.
+   * @param parent parent InternalInterface
+   */
+  public GenerateRandomMeshVariableDistanceCommand(InternalInterface parent) {
+    this.intFrame = parent;
+    this.controller = (Controller) ((IView) intFrame.getView()).getController();
+    // da = ((IView) intFrame.getView()).getDrawingArea();
+    controller.deSelectAll();
+  }
 
-	/**
-	 * @param parent 
-	 */
-	public GenerateRandomMeshVariableDistanceCommand(InternalInterface parent) {
-		this.intFrame = parent;
-		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-//		da = ((IView) intFrame.getView()).getDrawingArea();
-		controller.deSelectAll();
-	}
+  /**
+   * The execute method.
+   */
+  public void execute() {
 
-	/**
-	 * The execute method.
-	 */
-	public void execute() {
+    this.controller = (Controller) ((IView) intFrame.getView()).getController();
+    // da = ((IView) intFrame.getView()).getDrawingArea();
 
-		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-//		da = ((IView) intFrame.getView()).getDrawingArea();
-		
-		DefineRefiningGenerateMeshDialog dlg = new DefineRefiningGenerateMeshDialog((InternalInterfacePlaneMesh) intFrame, false);
-		dlg.setVisible(true);		
+    DefineRefiningGenerateMeshDialog dlg = new DefineRefiningGenerateMeshDialog((InternalInterfacePlaneMesh) intFrame,
+        false);
+    dlg.setVisible(true);
 
-	}
-	
-	/**
-	 * Clears the initial variables.
-	 */
-	public void clearAll() {
-		intFrame = null;
-		controller = null;
-//		da = null;
+  }
 
-	}
+  /**
+   * Clears the initial variables.
+   */
+  public void clearAll() {
+    intFrame = null;
+    controller = null;
+    // da = null;
 
-	/**
-	 * The undo method.
-	 */
-	public void undo() {
+  }
 
-	}
+  /**
+   * The undo method.
+   */
+  public void undo() {
 
-	/**
-	 * The redo method.
-	 */
-	public void redo() {
+  }
 
-	}
+  /**
+   * The redo method.
+   */
+  public void redo() {
+
+  }
 
 }

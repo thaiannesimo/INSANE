@@ -39,7 +39,6 @@ public class HarmonicFunction extends ScalarFunction implements java.io.Serializ
   /** The frequency of this function. */
   private double frequency;
 
-  /** {@inheritDoc} */
   @Override
   public double getValue(double aux) {
     boolean isInValidInterval = (aux >= this.getStart() && (aux <= this.getEnd() || this.getEnd() == 0));

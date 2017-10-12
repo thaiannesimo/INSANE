@@ -83,32 +83,30 @@ public class PostpViewState extends ViewState implements Serializable {
     meshVisualizable = new MeshVisualizable();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Projection getProjection() {
     return projection;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setProjection(Projection projection) {
     this.projection = projection;
   }
 
-  /** {@inheritDoc} */
   public String getName() {
     return name;
   }
 
-  /** {@inheritDoc} */
   public void setName(String name) {
     this.name = name;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getPath() {
     return path;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setPath(String path) {
     this.path = path;
   }
@@ -127,8 +125,7 @@ public class PostpViewState extends ViewState implements Serializable {
    * 
    * @param nodalsPlotContoursViewState the nodalsPlotContoursViewState to set
    */
-  public void setNodalsPlotContoursViewState(
-      ContoursNodalResultsVisualizable nodalsPlotContoursViewState) {
+  public void setNodalsPlotContoursViewState(ContoursNodalResultsVisualizable nodalsPlotContoursViewState) {
     this.nodalsPlotContoursViewState = nodalsPlotContoursViewState;
   }
 
@@ -421,6 +418,7 @@ public class PostpViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Returns the diagramViewState.
    * @return the diagramViewState
    */
   public DiagramVisualizable getDiagramViewState() {
@@ -428,6 +426,7 @@ public class PostpViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets the diagramViewState.
    * @param diagramViewState the diagramViewState to set
    */
   public void setDiagramViewState(DiagramVisualizable diagramViewState) {
@@ -469,8 +468,7 @@ public class PostpViewState extends ViewState implements Serializable {
    * @param elementsPlotContoursViewState the elementsPlotContoursViewState to
    *          set
    */
-  public void setElementsPlotContoursViewState(
-      ContoursElementsResultsVisualizable elementsPlotContoursViewState) {
+  public void setElementsPlotContoursViewState(ContoursElementsResultsVisualizable elementsPlotContoursViewState) {
     this.elementsPlotContoursViewState = elementsPlotContoursViewState;
   }
 
@@ -489,6 +487,7 @@ public class PostpViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Returns if the background is default.
    * @return true or false
    */
   public boolean isBackgroundDefault() {
@@ -496,6 +495,7 @@ public class PostpViewState extends ViewState implements Serializable {
   }
 
   /**
+   * Sets if the background is default.
    * @param isBackgroundDefault true or false
    */
   public void setBackgroundDefault(boolean isBackgroundDefault) {

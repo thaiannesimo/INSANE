@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -36,60 +37,76 @@ import java.util.ResourceBundle;
 import javax.swing.JInternalFrame;
 
 /**
- * This class is a implementation of the interface Command. This command set the first limits initialized as the current one.
+ * This class is a implementation of the interface Command. This command set the
+ * first limits initialized as the current one.
+ * 
  * @author Samuel Penna, Roque Pitangueira, Debora Cordeiro
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class ZoomAllCommand implements Command {
 
-	private InternalInterface intFrame;
+  private InternalInterface intFrame;
 
-	/** Creates new ZoomAllCommand.
-	 * @param parent The parent JInternalFrame
-	 */
-	public ZoomAllCommand(JInternalFrame parent) {
-		this.intFrame = (InternalInterface) parent;
-	}
+  /**
+   * Creates new ZoomAllCommand.
+   * 
+   * @param parent The parent JInternalFrame
+   */
+  public ZoomAllCommand(JInternalFrame parent) {
+    this.intFrame = (InternalInterface) parent;
+  }
 
-	/** Creates new ZoomAllCommand. */ 
-	public ZoomAllCommand() {
-	}
+  /** Creates new ZoomAllCommand. */
+  public ZoomAllCommand() {
+  }
 
-	/** {@inheritDoc} */
-	public void execute() {
-		((IView) intFrame.getView()).getViewState().setTranslationX(0.0);
-		((IView) intFrame.getView()).getViewState().setTranslationY(0.0);
-		((IView) intFrame.getView()).getViewState().setTranslationZ(0.0);
-		
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.Commons", intFrame.getOwner().getLocale());
-		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomAll"));
-		
-		((IView) intFrame.getView()).getViewState().setLimits(((IView) intFrame.getView()).getViewState().getFirstLimits()[3], ((IView) intFrame.getView()).getViewState().getFirstLimits()[4], ((IView) intFrame.getView()).getViewState().getFirstLimits()[5]);
-		((IView) intFrame.getView()).getViewState().setLimitsHasChanged(true);
-		((IView) intFrame.getView()).getViewState().setBasePoint(new Vertex("", new IPoint3d(((IView) intFrame.getView()).getViewState().getFirstLimits()[0], ((IView) intFrame.getView()).getViewState().getFirstLimits()[1], ((IView) intFrame.getView()).getViewState().getFirstLimits()[2])));
-		((IView) intFrame.getView()).getDrawingArea().display();
-	}
+  @Override
+  public void execute() {
+    ((IView) intFrame.getView()).getViewState().setTranslationX(0.0);
+    ((IView) intFrame.getView()).getViewState().setTranslationY(0.0);
+    ((IView) intFrame.getView()).getViewState().setTranslationZ(0.0);
 
-	/** {@inheritDoc} */
-	public void redo() { }
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons",
+        intFrame.getOwner().getLocale());
+    ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomAll"));
 
-	/** {@inheritDoc} */
-	public void undo() { }
+    ((IView) intFrame.getView()).getViewState().setLimits(
+        ((IView) intFrame.getView()).getViewState().getFirstLimits()[3],
+        ((IView) intFrame.getView()).getViewState().getFirstLimits()[4],
+        ((IView) intFrame.getView()).getViewState().getFirstLimits()[5]);
+    ((IView) intFrame.getView()).getViewState().setLimitsHasChanged(true);
+    ((IView) intFrame.getView()).getViewState()
+        .setBasePoint(new Vertex("",
+            new IPoint3d(((IView) intFrame.getView()).getViewState().getFirstLimits()[0],
+                ((IView) intFrame.getView()).getViewState().getFirstLimits()[1],
+                ((IView) intFrame.getView()).getViewState().getFirstLimits()[2])));
+    ((IView) intFrame.getView()).getDrawingArea().display();
+  }
 
-	/**
-	 * Gets the parent InternalInterface of the command.
-	 * @return return the parent InternalInterface of the command
-	 */
-	public InternalInterface getParent() {
-		return intFrame;
-	}
+  @Override
+  public void redo() {
+  }
 
-	/**
-	 * Sets the parent InternalInterface of the command.
-	 * @param parent The parent InternalInterface to be set
-	 */
-	public void setParent(InternalInterface parent) {
-		this.intFrame = parent;
-	}
+  @Override
+  public void undo() {
+  }
+
+  /**
+   * Gets the parent InternalInterface of the command.
+   * 
+   * @return return the parent InternalInterface of the command
+   */
+  public InternalInterface getParent() {
+    return intFrame;
+  }
+
+  /**
+   * Sets the parent InternalInterface of the command.
+   * 
+   * @param parent The parent InternalInterface to be set
+   */
+  public void setParent(InternalInterface parent) {
+    this.intFrame = parent;
+  }
 
 }

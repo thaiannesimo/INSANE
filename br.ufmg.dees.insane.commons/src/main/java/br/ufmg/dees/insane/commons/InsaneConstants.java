@@ -23,26 +23,28 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons;
 
 /**
  * Defines some constants.
+ * 
  * @author Flavio Fonseca
  * @since April 2007
  */
 public class InsaneConstants {
-	
-	//Modules constants 
-	public static final int MODULE_NONE = 0;
-	public static final int MODULE_GEOMETRY = 1;
-	public static final int MODULE_MESH = 2;
-	public static final int MODULE_PROCESSOR = 3;
-	public static final int MODULE_POSTPROCESSOR = 4;
-	public static final int MODULE_ATTRIBUTES = 5;
-	public static final int MODULE_CROSSSECTION = 6;
-	
-	//Toolbar constants
-	public static final int TOOLBAR_NORTH = 1;
-	public static final int TOOLBAR_EAST = 2;
-	public static final int TOOLBAR_WEST = 3;
+
+  // Modules constants
+  public static final int MODULE_NONE = 0;
+  public static final int MODULE_GEOMETRY = 1;
+  public static final int MODULE_MESH = 2;
+  public static final int MODULE_PROCESSOR = 3;
+  public static final int MODULE_POSTPROCESSOR = 4;
+  public static final int MODULE_ATTRIBUTES = 5;
+  public static final int MODULE_CROSSSECTION = 6;
+
+  // Toolbar constants
+  public static final int TOOLBAR_NORTH = 1;
+  public static final int TOOLBAR_EAST = 2;
+  public static final int TOOLBAR_WEST = 3;
 }

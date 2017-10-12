@@ -30,8 +30,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGFEM;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGFEM;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
@@ -46,9 +45,9 @@ import java.util.ArrayList;
  */
 public class PolynomialEnrichment extends EnrichmentType {
 
-	private LEFMcrackGrowthByGFEM crackGrowthByGFEM;
-	public void setDiscontinuity(LEFMcrackGrowthByGFEM crackGrowthByGFEM, ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ) {
-		this.crackGrowthByGFEM = crackGrowthByGFEM;
+	private LEFMcrackGrowthByGfem crackGrowthByGfem;
+	public void setDiscontinuity(LEFMcrackGrowthByGfem crackGrowthByGfem, ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ) {
+		this.crackGrowthByGfem = crackGrowthByGfem;
 		this.setEnrichmentParameters(parX, parY, parZ);
 	}
 	

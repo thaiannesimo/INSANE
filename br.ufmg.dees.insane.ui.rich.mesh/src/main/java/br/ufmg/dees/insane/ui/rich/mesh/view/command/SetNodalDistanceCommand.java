@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -33,53 +34,55 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.SetNodalDistanceNonSelectedD
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.SetNodalDistanceSelectedDialog;
 
 /**
+ * SetNodalDistance Command.
  * @author gabriel
  * 
  */
 public class SetNodalDistanceCommand implements Command {
 
-	private InternalInterface intFrame;
-	private Controller controller;
+  private InternalInterface intFrame;
+  private Controller controller;
 
-	/**
-	 * @param parent 
-	 */
-	public SetNodalDistanceCommand(InternalInterface parent) {
-		this.intFrame = parent;
-		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-		controller.deSelectAll();
-	}
+  /**
+   * Constructor.
+   * @param parent parent InternalInterface
+   */
+  public SetNodalDistanceCommand(InternalInterface parent) {
+    this.intFrame = parent;
+    this.controller = (Controller) ((IView) intFrame.getView()).getController();
+    controller.deSelectAll();
+  }
 
-	/**
-	 * The execute method.
-	 */
-	public void execute() {
+  /**
+   * The execute method.
+   */
+  public void execute() {
 
-		int v = controller.getSelectedVerticesList().size();
+    int v = controller.getSelectedVerticesList().size();
 
-		if (v != 0) {
+    if (v != 0) {
 
-			SetNodalDistanceSelectedDialog dlg = new SetNodalDistanceSelectedDialog(intFrame, false);
-			dlg.setVisible(true);
+      SetNodalDistanceSelectedDialog dlg = new SetNodalDistanceSelectedDialog(intFrame, false);
+      dlg.setVisible(true);
 
-		} else {
-			new SetNodalDistanceNonSelectedDialog(intFrame).execute();
-		}
+    } else {
+      new SetNodalDistanceNonSelectedDialog(intFrame).execute();
+    }
 
-	}
+  }
 
-	/**
-	 * The undo method.
-	 */
-	public void undo() {
+  /**
+   * The undo method.
+   */
+  public void undo() {
 
-	}
+  }
 
-	/**
-	 * The redo method.
-	 */
-	public void redo() {
+  /**
+   * The redo method.
+   */
+  public void redo() {
 
-	}
+  }
 
 }

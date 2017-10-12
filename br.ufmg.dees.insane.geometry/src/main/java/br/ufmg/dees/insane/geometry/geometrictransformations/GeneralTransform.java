@@ -32,42 +32,47 @@ import java.io.Serializable;
 
 /**
  * This class is used to apply a geometric transformation over the elements.
+ * 
  * @author Samuel Penna, Roque Pitangueira.
  * @since august 2005
  */
 public class GeneralTransform extends GeoTransform implements Serializable {
 
-	private static final long serialVersionUID = 1L;
-	private IMatrix matrix;
+  private static final long serialVersionUID = 1L;
+  private IMatrix matrix;
 
-	/**
-	 * The Constructor method for this class.
-	 */
-	public GeneralTransform() {
+  /**
+   * The Constructor method for this class.
+   */
+  public GeneralTransform() {
 
-	}
+  }
 
-	/**
-	 * The Constructor method for this class.
-	 * @param matrix The transformation matrix
-	 */
-	public GeneralTransform(IMatrix matrix) {
-		this.matrix = matrix;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param matrix The transformation matrix
+   */
+  public GeneralTransform(IMatrix matrix) {
+    this.matrix = matrix;
+  }
 
-	/**The method return the getMatrix.
-	 * @return the matrix
-	 */
-	public IMatrix getMatrix() {
-		return matrix;
-	}
+  /**
+   * The method return the getMatrix.
+   * 
+   * @return the matrix
+   */
+  public IMatrix getMatrix() {
+    return matrix;
+  }
 
-	/**The method sets the IMatrix.
-	 * @param matrix the matrix to set
-	 */
-	public void setMatrix(IMatrix matrix) {
-		this.matrix = matrix;
-	}
+  /**
+   * The method sets the IMatrix.
+   * 
+   * @param matrix the matrix to set
+   */
+  public void setMatrix(IMatrix matrix) {
+    this.matrix = matrix;
+  }
 
-	
-} //end of this class
+} // end of this class

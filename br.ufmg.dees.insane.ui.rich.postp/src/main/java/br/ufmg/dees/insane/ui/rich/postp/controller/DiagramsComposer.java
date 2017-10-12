@@ -91,7 +91,7 @@ public class DiagramsComposer implements Composable {
     this.diagramVisualizable = ((PostpViewState) view.getViewState()).getDiagramViewState();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void compose() {
     if (diagramVisualizable.isDiagramOnOff() && !this.view.getViewState().isInAction()) {
       diagramCompose();
@@ -121,8 +121,8 @@ public class DiagramsComposer implements Composable {
           Vertex vi = solid.getVerticesList().getFirst();
           Vertex vf = solid.getVerticesList().getLast();
           ISequence diagram = ((ISequence) solid.getValue(key));
-          DiagramDraw draw = new DiagramDraw((ArrayList<IPoint3d>) diagram.getPointsList(),
-              vi.getCoords(), vf.getCoords(), this.view);
+          DiagramDraw draw = new DiagramDraw((ArrayList<IPoint3d>) diagram.getPointsList(), vi.getCoords(),
+              vf.getCoords(), this.view);
 
           IPoint3d pmax = diagram.computeMaxY();
           draw.getValues().add(pmax);
@@ -145,8 +145,8 @@ public class DiagramsComposer implements Composable {
           Vertex vi = solid.getVerticesList().getFirst();
           Vertex vf = solid.getVerticesList().getLast();
           Increment deformedShape = ((Increment) solid.getValue(key));
-          DeformedShapeDraw draw = new DeformedShapeDraw(deformedShape.getPointsList(),
-              deformedShape.getDeltaList(), vi.getCoords(), vf.getCoords(), this.view);
+          DeformedShapeDraw draw = new DeformedShapeDraw(deformedShape.getPointsList(), deformedShape.getDeltaList(),
+              vi.getCoords(), vf.getCoords(), this.view);
           draw.setWidth(diagramVisualizable.getWidth());
           draw.setColor(color);
           draw.setDeformedScale(diagramVisualizable.getDeformedScale());
@@ -166,8 +166,7 @@ public class DiagramsComposer implements Composable {
    */
   private double findMaxAbsValue(String key) {
     double maxAbsValue = 0.0;
-    double max = Math
-        .abs(((ISequence) this.modelFemMesh.getSolidsList().get(0).getValue(key)).getMax());
+    double max = Math.abs(((ISequence) this.modelFemMesh.getSolidsList().get(0).getValue(key)).getMax());
 
     Iterator<Solid> it = this.modelFemMesh.getSolidsList().iterator();
     while (it.hasNext()) {
@@ -186,7 +185,7 @@ public class DiagramsComposer implements Composable {
     return maxAbsValue;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable dr) {
     if (diagramVisualizable.isDiagramOnOff() && !this.view.getViewState().isInAction()) {
       diagramDraw(dr);
@@ -230,13 +229,15 @@ public class DiagramsComposer implements Composable {
       DiagramDraw fD = (DiagramDraw) diagramDraw.get(i);
       // Face f = (Face) fD.getRepresents();
 
-      ArrayList<IPoint3d> pointsList = fD.getPoints();
-      LinkedList<double[]> coordsList = new LinkedList<double[]>();
       double[] temp = new double[3];
       temp[0] = fD.getVi().getX();
       temp[1] = fD.getVi().getY();
       temp[2] = fD.getVi().getZ();
+      
+      LinkedList<double[]> coordsList = new LinkedList<double[]>();
       coordsList.add(temp);
+      
+      ArrayList<IPoint3d> pointsList = fD.getPoints();
       for (int j = 0; j < pointsList.size(); j++) {
         IPoint3d p = fD.toGlobal(pointsList.get(j));
         temp = new double[3];
@@ -287,72 +288,72 @@ public class DiagramsComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void selectAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return DiagramsComposer.DIAGRAM_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Visualizable getVisualizable() {
     // TODO Auto-generated method stub
     return diagramVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable visualizable) {
     this.diagramVisualizable = (DiagramVisualizable) visualizable;
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return this.diagramVisualizable.isOn();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     this.diagramVisualizable.setIsOn(isOn);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     // TODO Auto-generated method stub
   }

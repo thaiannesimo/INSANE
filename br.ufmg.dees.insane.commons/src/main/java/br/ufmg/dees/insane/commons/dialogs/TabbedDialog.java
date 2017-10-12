@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.dialogs;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -42,8 +43,8 @@ import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 
 /**
- * An abstract class extending JComponent representing a dialog on screen.
- * This class provides a tabbed pane for the dialog.
+ * An abstract class extending JComponent representing a dialog on screen. This
+ * class provides a tabbed pane for the dialog.
  *
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @see gui.InsaneInterface
@@ -51,97 +52,94 @@ import javax.swing.JTabbedPane;
  */
 public class TabbedDialog extends JComponent implements ActionListener {
 
-	private static final long serialVersionUID = 1L;
-	public static final int OK_OPTION = 0;
-	public static final int CANCEL_OPTION = 1;
+  private static final long serialVersionUID = 1L;
+  public static final int OK_OPTION = 0;
+  public static final int CANCEL_OPTION = 1;
 
-	private int command;
-	private JTabbedPane tabbedPane = new JTabbedPane();
-	private JDialog dlg;
-	private JPanel confirmationPane = new JPanel();
-	private JButton ok = new JButton("OK");
-	private JButton cancel = new JButton("Cancel");
+  private int command;
+  private JTabbedPane tabbedPane = new JTabbedPane();
+  private JDialog dlg;
+  private JPanel confirmationPane = new JPanel();
+  private JButton ok = new JButton("OK");
+  private JButton cancel = new JButton("Cancel");
 
-	/** 
-    * Shows this dialog.
-	* @param parent This dialog's parent
-	* @param title The title of this dialog
-	* @return The associated command
-	*/
-	public int showDialog(InternalInterface parent, String title) {
-		return this.showDialog(parent.getOwner(), title);
-	}
+  /**
+   * Shows this dialog.
+   * 
+   * @param parent This dialog's parent
+   * @param title The title of this dialog
+   * @return The associated command
+   */
+  public int showDialog(InternalInterface parent, String title) {
+    return this.showDialog(parent.getOwner(), title);
+  }
 
-	/** 
-    * Shows this dialog.
-	* @param parent This dialog's parent
-	* @param title The title of this dialog
-	* @return The associated command
-	*/
-	public int showDialog(JFrame parent, String title) {
-		dlg = new JDialog(parent, title, true);
-		dlg.setMaximumSize(new Dimension(400, 300));
-		dlg.setLocationRelativeTo(parent);
-		dlg.getContentPane().setLayout(new BorderLayout());
-		dlg.getContentPane().add(tabbedPane, BorderLayout.CENTER);
-		dlg.getContentPane().add(confirmationPane, BorderLayout.SOUTH);
-		dlg.getRootPane().setDefaultButton(ok);
+  /**
+   * Shows this dialog.
+   * 
+   * @param parent This dialog's parent
+   * @param title The title of this dialog
+   * @return The associated command
+   */
+  public int showDialog(JFrame parent, String title) {
+    dlg = new JDialog(parent, title, true);
+    dlg.setMaximumSize(new Dimension(400, 300));
+    dlg.setLocationRelativeTo(parent);
+    dlg.getContentPane().setLayout(new BorderLayout());
+    dlg.getContentPane().add(tabbedPane, BorderLayout.CENTER);
+    dlg.getContentPane().add(confirmationPane, BorderLayout.SOUTH);
+    dlg.getRootPane().setDefaultButton(ok);
 
-		//Sets up confirmation pane
-		confirmationPane.add(ok);
-		ok.addActionListener(this);
+    // Sets up confirmation pane
+    confirmationPane.add(ok);
+    ok.addActionListener(this);
 
-		cancel.setMnemonic(KeyEvent.VK_C);
-		confirmationPane.add(cancel);
-		cancel.addActionListener(this);
-		dlg.pack();
-		dlg.setVisible(true);
-		return command;
-	}
+    cancel.setMnemonic(KeyEvent.VK_C);
+    confirmationPane.add(cancel);
+    cancel.addActionListener(this);
+    dlg.pack();
+    dlg.setVisible(true);
+    return command;
+  }
 
-	/** {@inheritDoc} */
-	public void actionPerformed(ActionEvent e) {
-		JButton btn = (JButton) e.getSource();
-		if (btn.getActionCommand() == "OK") {
-			command = OK_OPTION;
-			approvedPerform();
-		} else {
-			command = CANCEL_OPTION;
-		}
-		dlg.setVisible(false);
-	}
-	
-	/** {@inheritDoc} */
-	public void approvedPerform() {
+  @Override
+  public void actionPerformed(ActionEvent e) {
+    JButton btn = (JButton) e.getSource();
+    if (btn.getActionCommand() == "OK") {
+      command = OK_OPTION;
+      approvedPerform();
+    } else {
+      command = CANCEL_OPTION;
+    }
+    dlg.setVisible(false);
+  }
 
-	}
+  public void approvedPerform() {
 
-	/** {@inheritDoc} */
-	public void addTab(String title, Component component) {
-		tabbedPane.addTab(title, component);
-	}
+  }
 
-	/**
-	 * 
-	 */
-	public void cancel() {
-		command = CANCEL_OPTION;
-	}
+  public void addTab(String title, Component component) {
+    tabbedPane.addTab(title, component);
+  }
 
-	/** {@inheritDoc} */
-	public void setButtonsEnabled(boolean val) {
-		ok.setEnabled(val);
-		cancel.setEnabled(val);
-	}
-	
-	/** {@inheritDoc} */
-	public void removeAllTabs() {
-		tabbedPane.removeAll();
-	}
-	
-	/** {@inheritDoc} */
-	public JTabbedPane getTablePane() { 
-		return this.tabbedPane; 
-	} 
+  /**
+   * cancel method.
+   */
+  public void cancel() {
+    command = CANCEL_OPTION;
+  }
+
+  public void setButtonsEnabled(boolean val) {
+    ok.setEnabled(val);
+    cancel.setEnabled(val);
+  }
+
+  public void removeAllTabs() {
+    tabbedPane.removeAll();
+  }
+
+  public JTabbedPane getTablePane() {
+    return this.tabbedPane;
+  }
 
 }

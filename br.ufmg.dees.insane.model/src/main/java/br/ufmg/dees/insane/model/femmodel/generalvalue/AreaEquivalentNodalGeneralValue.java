@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.generalvalue;
 
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -35,69 +36,71 @@ import br.ufmg.dees.insane.util.values.PointValue;
 import java.util.ListIterator;
 
 /**
- * A class to obtain the equivalente nodal values associated with a dual value prescribed in an area of an element.
+ * A class to obtain the equivalent nodal values associated with a dual value
+ * prescribed in an area of an element.
+ * 
  * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
  * @since May 2011
  * 
  */
 public class AreaEquivalentNodalGeneralValue extends EquivalentNodalGeneralValue {
 
-	/**
-	 * The constructor.
-	 * @param element The element that contains the prescribed dual value
-	 * @param load The dual value prescribed in an area of the element
-	 */
-	public AreaEquivalentNodalGeneralValue(Element element, ElementValue load) {
-		super(element, load);
-	}
+  /**
+   * The constructor.
+   * 
+   * @param element The element that contains the prescribed dual value
+   * @param load The dual value prescribed in an area of the element
+   */
+  public AreaEquivalentNodalGeneralValue(Element element, ElementValue load) {
+    super(element, load);
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public double getTransformationFactor(double[] naturalCoords) {
+  @Override
+  public double getTransformationFactor(double[] naturalCoords) {
 
-		PointValue pf;
-		IMatrix n;
-		IPoint3d a = new IPoint3d();
-		IPoint3d b = new IPoint3d();
-		IPoint3d aVecB = new IPoint3d();
-		IVector vectorX = new IVector(this.getElmValue().getPointValuesList().size());
-		IVector vectorY = new IVector(this.getElmValue().getPointValuesList().size());
-		IVector vectorZ = new IVector(this.getElmValue().getPointValuesList().size());
-		IVector nXi = new IVector(this.getElmValue().getPointValuesList().size());
-		IVector nEta = new IVector(this.getElmValue().getPointValuesList().size());
+    PointValue pf;
+    IMatrix n;
+    IPoint3d a = new IPoint3d();
+    IPoint3d b = new IPoint3d();
+    IPoint3d aVecB = new IPoint3d();
+    IVector vectorX = new IVector(this.getElmValue().getPointValuesList().size());
+    IVector vectorY = new IVector(this.getElmValue().getPointValuesList().size());
+    IVector vectorZ = new IVector(this.getElmValue().getPointValuesList().size());
+    IVector nXi = new IVector(this.getElmValue().getPointValuesList().size());
+    IVector nEta = new IVector(this.getElmValue().getPointValuesList().size());
 
-		ListIterator<PointValue> pfs = this.getElmValue().getPointValuesList().listIterator();
-		int i = 0;
-		while (pfs.hasNext()) {
-			pf = pfs.next();
-			vectorX.setElement(i, ((pf.getCoord()).getX()));
-			vectorY.setElement(i, ((pf.getCoord()).getY()));
-			vectorZ.setElement(i, ((pf.getCoord()).getZ()));
-			i++;
-		}
-		n = (this.getElmValue().getShape()).getDerivedShapeFunction(naturalCoords, null);
-		n.getRow(0, nXi);
-		n.getRow(1, nEta);
-		a.setX(nXi.dot(vectorX));
-		a.setY(nXi.dot(vectorY));
-		a.setZ(nXi.dot(vectorZ));
-		b.setX(nEta.dot(vectorX));
-		b.setY(nEta.dot(vectorY));
-		b.setZ(nEta.dot(vectorZ));
+    ListIterator<PointValue> pfs = this.getElmValue().getPointValuesList().listIterator();
+    int i = 0;
+    while (pfs.hasNext()) {
+      pf = pfs.next();
+      vectorX.setElement(i, ((pf.getCoord()).getX()));
+      vectorY.setElement(i, ((pf.getCoord()).getY()));
+      vectorZ.setElement(i, ((pf.getCoord()).getZ()));
+      i++;
+    }
+    n = (this.getElmValue().getShape()).getDerivedShapeFunction(naturalCoords, null);
+    n.getRow(0, nXi);
+    n.getRow(1, nEta);
+    a.setX(nXi.dot(vectorX));
+    a.setY(nXi.dot(vectorY));
+    a.setZ(nXi.dot(vectorZ));
+    b.setX(nEta.dot(vectorX));
+    b.setY(nEta.dot(vectorY));
+    b.setZ(nEta.dot(vectorZ));
 
-		aVecB.setX((a.getY() * b.getZ()) - (a.getZ() * b.getY()));
-		aVecB.setY((a.getZ() * b.getX()) - (a.getX() * b.getZ()));
-		aVecB.setZ((a.getX() * b.getY()) - (a.getY() * b.getX()));
+    aVecB.setX((a.getY() * b.getZ()) - (a.getZ() * b.getY()));
+    aVecB.setY((a.getZ() * b.getX()) - (a.getX() * b.getZ()));
+    aVecB.setZ((a.getX() * b.getY()) - (a.getY() * b.getX()));
 
-		double j;
-		j = (Math.sqrt((aVecB.getX() * aVecB.getX()) + (aVecB.getY() * aVecB.getY()) + (aVecB.getZ() * aVecB.getZ())));
-		
-		if (this.getElement() instanceof Triangular) {
-			j *= 0.5;
-		}
-				
-		return j;
-		
-	}
+    double j;
+    j = (Math.sqrt((aVecB.getX() * aVecB.getX()) + (aVecB.getY() * aVecB.getY()) + (aVecB.getZ() * aVecB.getZ())));
+
+    if (this.getElement() instanceof Triangular) {
+      j *= 0.5;
+    }
+
+    return j;
+
+  }
 
 }

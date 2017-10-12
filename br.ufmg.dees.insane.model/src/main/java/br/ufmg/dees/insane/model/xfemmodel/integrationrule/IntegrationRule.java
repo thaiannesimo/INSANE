@@ -23,9 +23,10 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.xfemmodel.integrationrule;
 
-import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XFEMElement;
+import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
@@ -37,64 +38,63 @@ import java.util.List;
  */
 public abstract class IntegrationRule implements java.io.Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	private int numberOfIntegrationPoints;
-	private List<IPoint3d> integrationPointsList;
-	private List<Double> weightList;
+  private int numberOfIntegrationPoints;
+  private List<IPoint3d> integrationPointsList;
+  private List<Double> weightList;
 
-	/**
-	 * Constructor.
-	 */
-	public IntegrationRule() {
-		this.numberOfIntegrationPoints = 0;
-		this.integrationPointsList = new ArrayList<IPoint3d>();
-		this.weightList = new ArrayList<Double>();
-	}
+  /**
+   * Constructor.
+   */
+  public IntegrationRule() {
+    this.numberOfIntegrationPoints = 0;
+    this.integrationPointsList = new ArrayList<IPoint3d>();
+    this.weightList = new ArrayList<Double>();
+  }
 
-	/**
-	 * @return the integrationPointsList
-	 */
-	public List<IPoint3d> getIntegrationPointsList() {
-		return integrationPointsList;
-	}
+  /**
+   * @return the integrationPointsList
+   */
+  public List<IPoint3d> getIntegrationPointsList() {
+    return integrationPointsList;
+  }
 
-	/**
-	 * @return the numberOfIntegrationPoints
-	 */
-	public int getNumberOfIntegrationPoints() {
-		return numberOfIntegrationPoints;
-	}
+  /**
+   * @return the numberOfIntegrationPoints
+   */
+  public int getNumberOfIntegrationPoints() {
+    return numberOfIntegrationPoints;
+  }
 
-	/**
-	 * @return the weightList
-	 */
-	public List<Double> getWeightList() {
-		return weightList;
-	}
+  /**
+   * @return the weightList
+   */
+  public List<Double> getWeightList() {
+    return weightList;
+  }
 
-	/**
-	 * Computes new integration points for provided XFEMElement e, splited by a
-	 * crack.
-	 * 
-	 * @param e The provided XFEMElement.
-	 * @param nPoints The number of integration points for provided XFEMElement
-	 *        e.
-	 */
-	public abstract void setUpIntegrationPoints(XFEMElement e, int nPoints);
+  /**
+   * Computes new integration points for provided XFEMElement e, splited by a
+   * crack.
+   * 
+   * @param e The provided XFEMElement.
+   * @param nPoints The number of integration points for provided XFEMElement e.
+   */
+  public abstract void setUpIntegrationPoints(XfemElement e, int nPoints);
 
-	/**
-	 * @param integrationPointsList the integrationPointsList to set
-	 */
-	public void setIntegrationPointsList(List<IPoint3d> integrationPointsList) {
-		this.integrationPointsList = integrationPointsList;
-	}
+  /**
+   * @param integrationPointsList the integrationPointsList to set
+   */
+  public void setIntegrationPointsList(List<IPoint3d> integrationPointsList) {
+    this.integrationPointsList = integrationPointsList;
+  }
 
-	/**
-	 * @param weightList the weightList to set
-	 */
-	public void setWeightList(List<Double> weightList) {
-		this.weightList = weightList;
-	}
+  /**
+   * @param weightList the weightList to set
+   */
+  public void setWeightList(List<Double> weightList) {
+    this.weightList = weightList;
+  }
 
 }

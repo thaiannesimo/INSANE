@@ -28,17 +28,17 @@ package br.ufmg.dees.insane.solution;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
-import br.ufmg.dees.insane.analysismodel.BFSKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.Beam;
-import br.ufmg.dees.insane.analysismodel.CKZKirchhoffPlate;
+import br.ufmg.dees.insane.analysismodel.BfsKirchhoffPlate;
+import br.ufmg.dees.insane.analysismodel.CkzKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.CowperKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysismodel.Grid;
 import br.ufmg.dees.insane.analysismodel.Heterosis;
-import br.ufmg.dees.insane.analysismodel.Line_1D;
-import br.ufmg.dees.insane.analysismodel.Line_2D;
-import br.ufmg.dees.insane.analysismodel.Line_3D;
-import br.ufmg.dees.insane.analysismodel.MZCKirchhoffPlate;
+import br.ufmg.dees.insane.analysismodel.Line1D;
+import br.ufmg.dees.insane.analysismodel.Line2D;
+import br.ufmg.dees.insane.analysismodel.Line3D;
+import br.ufmg.dees.insane.analysismodel.MzcKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.PlaneFrame;
 import br.ufmg.dees.insane.analysismodel.PlaneStrain;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
@@ -59,7 +59,6 @@ import java.util.HashMap;
 
 /**
  * A class defining a Dynamic Equilibrium Path.
- * 
  * @author Flavio Fonseca, Roque Pitangueira
  * @since October 2007
  */
@@ -70,10 +69,10 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
   /** The assembler for this solution. */
   private Assembler assembler;
 
-  /** The time step lenght of this solution. */
+  /** The time step length of this solution. */
   private double timeStepLength;
 
-  /** The current time step lenght of this solution. */
+  /** The current time step length of this solution. */
   private double actualDeltaTime;
 
   /** The time vector of this solution. */
@@ -110,16 +109,19 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
   private IMatrix forces;
 
   /**
+   * Sets DynamicEquilibriumPath.
    * @param map map
    */
   public abstract void setDynamicEquilibriumPath(HashMap<String, Object> map);
 
   /**
+   * Returns keys.
    * @return keys
    */
   public abstract String[] getKeys();
 
   /**
+   * Returns the actualDeltaTime.
    * @return the actualDeltaTime
    */
   public double getActualDeltaTime() {
@@ -127,6 +129,7 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
   }
 
   /**
+   * Sets the actualDeltaTime.
    * @param actualDeltaTime the actualDeltaTime to set
    */
   public void setActualDeltaTime(double actualDeltaTime) {
@@ -134,6 +137,7 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
   }
 
   /**
+   * Returns the timeVector.
    * @return the timeVector
    */
   public double[] getTimeVector() {
@@ -141,19 +145,18 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
   }
 
   /**
+   * Sets the timeVector.
    * @param timeVector the timeVector to set
    */
   public void setTimeVector(double[] timeVector) {
     this.timeVector = timeVector;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Assembler getAssembler() {
     return assembler;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setAssembler(Assembler assembler) {
     this.assembler = assembler;
@@ -161,6 +164,7 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
   }
 
   /**
+   * Returns the timeStepLength.
    * @return the timeStepLength
    */
   public double getTimeStepLength() {
@@ -168,6 +172,7 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
   }
 
   /**
+   * Sets the timeStepLength.
    * @param timeStepLength the timeStepLength to set
    */
   public void setTimeStepLength(double timeStepLength) {
@@ -175,6 +180,7 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
   }
 
   /**
+   * Returns the endTime.
    * @return the endTime
    */
   public double getEndTime() {
@@ -182,6 +188,7 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
   }
 
   /**
+   * Sets the endTime.
    * @param endTime the endTime to set
    */
   public void setEndTime(double endTime) {
@@ -189,6 +196,7 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
   }
 
   /**
+   * Returns the rayleighCoefficientA.
    * @return the rayleighCoefficientA
    */
   public double getRayleighCoefficientA() {
@@ -196,6 +204,7 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
   }
 
   /**
+   * Sets the rayleighCoefficientA.
    * @param rayleighCoefficientA the rayleighCoefficientA to set
    */
   public void setRayleighCoefficientA(double rayleighCoefficientA) {
@@ -203,6 +212,7 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
   }
 
   /**
+   * Returns the rayleighCoefficientB.
    * @return the rayleighCoefficientB
    */
   public double getRayleighCoefficientB() {
@@ -210,6 +220,7 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
   }
 
   /**
+   * Sets the rayleighCoefficientB.
    * @param rayleighCoefficientB the rayleighCoefficientB to set
    */
   public void setRayleighCoefficientB(double rayleighCoefficientB) {
@@ -217,6 +228,7 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
   }
 
   /**
+   * Returns the dampingType.
    * @return the dampingType
    */
   public String getDampingType() {
@@ -224,6 +236,7 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
   }
 
   /**
+   * Sets the dampingType.
    * @param dampingType the dampingType to set
    */
   public void setDampingType(String dampingType) {
@@ -233,17 +246,13 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
   /**
    * Calculates the Rayleigh damping matrix.<br>
    * C = ar1*M + ar2*K
-   * 
    * @return The Rayleigh damping matrix
    */
   protected abstract IMatrix getRayleighDampingMatrix();
 
   /**
-   * Returns the Equivalent Nodal Force caused by prescribed displacements,
-   * velocities and accelerations.
-   * 
-   * @return the Equivalent Nodal Force caused by prescribed displacements,
-   *         velocities and accelerations
+   * Returns the Equivalent Nodal Force caused by prescribed displacements, velocities and accelerations.
+   * @return the Equivalent Nodal Force caused by prescribed displacements, velocities and accelerations
    * @throws Exception An exception can be thrown
    */
   protected IVector getPrescribedStateVarEqForces() throws Exception {
@@ -269,11 +278,10 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
   }
 
   /**
-   * Returns the Equivalent Nodal Force caused by prescribed displacements,
-   * velocities and accelerations needed for cumputing nodal reactions.
-   * 
-   * @return the Equivalent Nodal Force caused by prescribed displacements,
-   *         velocities and accelerations needed for cumputing nodal reactions.
+   * Returns the Equivalent Nodal Force caused by prescribed displacements, velocities and accelerations needed for
+   * computing nodal reactions.
+   * @return the Equivalent Nodal Force caused by prescribed displacements, velocities and accelerations needed for
+   *         computing nodal reactions.
    * @throws Exception An exception can be thrown
    */
   protected IVector getReactionsPrescribedStateVarEqForces() throws Exception {
@@ -300,7 +308,6 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 
   /**
    * Calculates the solution of the static problem of this fem model.
-   * 
    * @throws Exception An exception can be thrown
    */
   protected void staticSolver() throws Exception {
@@ -317,13 +324,11 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
     assembler.setNu(f);
   }
 
-  /** {@inheritDoc} */
   @Override
   public LoadCombination getLoadCombination() {
     return loadCombination;
   }
 
-  /** {@inheritDoc} */
   @Override
   public void setLoadCombination(LoadCombination loadCombination) {
     this.getAssembler().getModel().setCurrentLoadCombination(loadCombination.getLabel());
@@ -332,7 +337,6 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 
   /**
    * Returns Auu matrix.
-   * 
    * @return the auu
    */
   public IMatrix getAuu() {
@@ -341,7 +345,6 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 
   /**
    * Sets Auu matrix.
-   * 
    * @param auu the auu to set
    */
   public void setAuu(IMatrix auu) {
@@ -350,7 +353,6 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 
   /**
    * Returns Buu matrix.
-   * 
    * @return the buu
    */
   public IMatrix getBuu() {
@@ -359,7 +361,6 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 
   /**
    * Sets Buu matrix.
-   * 
    * @param buu the buu to set
    */
   public void setBuu(IMatrix buu) {
@@ -368,7 +369,6 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 
   /**
    * Returns Cuu matrix.
-   * 
    * @return the cuu
    */
   public IMatrix getCuu() {
@@ -377,7 +377,6 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 
   /**
    * Sets Cuu matrix.
-   * 
    * @param cuu the cuu to set
    */
   public void setCuu(IMatrix cuu) {
@@ -386,7 +385,6 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 
   /**
    * Returns Cpu matrix.
-   * 
    * @return the cpu
    */
   public IMatrix getCpu() {
@@ -395,7 +393,6 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 
   /**
    * Sets Cpu matrix.
-   * 
    * @param cpu the cpu to set
    */
   public void setCpu(IMatrix cpu) {
@@ -404,7 +401,6 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 
   /**
    * Return X vector.
-   * 
    * @return the x
    */
   public IVector getX() {
@@ -413,7 +409,6 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 
   /**
    * Sets X vector.
-   * 
    * @param x the x to set
    */
   public void setX(IVector x) {
@@ -422,7 +417,6 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 
   /**
    * Return X' vector.
-   * 
    * @return the derivedX
    */
   public IVector getDerivedX() {
@@ -431,7 +425,6 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 
   /**
    * Set X' vector.
-   * 
    * @param derivedX the derivedX to set
    */
   public void setDerivedX(IVector derivedX) {
@@ -440,7 +433,6 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 
   /**
    * Returns X" vector.
-   * 
    * @return the secondDerivedX
    */
   public IVector getSecondDerivedX() {
@@ -449,7 +441,6 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 
   /**
    * Sets X" vector.
-   * 
    * @param secondDerivedX the secondDerivedX to set
    */
   public void setSecondDerivedX(IVector secondDerivedX) {
@@ -458,7 +449,6 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 
   /**
    * Returns forces matrix.
-   * 
    * @return the forces
    */
   public IMatrix getForces() {
@@ -467,25 +457,18 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 
   /**
    * Sets forces matrix.
-   * 
    * @param forces the forces to set
    */
   public void setForces(IMatrix forces) {
     this.forces = forces;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BFSKirchhoffPlate
-        || am instanceof CKZKirchhoffPlate || am instanceof CowperKirchhoffPlate
-        || am instanceof EulerSpaceFrame || am instanceof Grid || am instanceof Heterosis
-        || am instanceof Line_1D || am instanceof Line_2D || am instanceof Line_3D
-        || am instanceof MZCKirchhoffPlate || am instanceof PlaneFrame || am instanceof PlaneStrain
-        || am instanceof PlaneStress || am instanceof PlaneTruss || am instanceof PolarPlaneStrain
-        || am instanceof PolarPlaneStress || am instanceof ReissnerMindlinPlate
-        || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss
-        || am instanceof TimoshenkoSpaceFrame) {
+    if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BfsKirchhoffPlate || am instanceof CkzKirchhoffPlate || am instanceof CowperKirchhoffPlate || am instanceof EulerSpaceFrame
+        || am instanceof Grid || am instanceof Heterosis || am instanceof Line1D || am instanceof Line2D || am instanceof Line3D || am instanceof MzcKirchhoffPlate || am instanceof PlaneFrame
+        || am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PlaneTruss || am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof ReissnerMindlinPlate
+        || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss || am instanceof TimoshenkoSpaceFrame) {
       return true;
     }
     return false;

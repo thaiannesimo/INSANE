@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.ui.rich.geo.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJogl;
 
 import java.util.ResourceBundle;
 
@@ -43,23 +43,20 @@ import javax.swing.JOptionPane;
  * @see gui.command.Command
  */
 public class ExitGeoFrameCommand implements Command {
-  private FramedStaticLinearInternalInterfaceGeoJOGL parent;
+  private FramedStaticLinearInternalInterfaceGeoJogl parent;
 
   /**
    * The constructor.
    * 
    * @param parent The JFrame parent.
    */
-  public ExitGeoFrameCommand(FramedStaticLinearInternalInterfaceGeoJOGL parent) {
+  public ExitGeoFrameCommand(FramedStaticLinearInternalInterfaceGeoJogl parent) {
     this.parent = parent;
   }
 
-  /**
-   * {@inheritDoc}.
-   **/
   @Override
   public void execute() {
-    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPrep", parent.getLocale());
+    ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", parent.getLocale());
     int result = JOptionPane.showConfirmDialog(null, bundle.getString("cmdExitGeoFrameMessage"),
         bundle.getString("cmdExitGeoFrameTitle"), JOptionPane.YES_NO_CANCEL_OPTION);
     if (result == JOptionPane.YES_OPTION) {

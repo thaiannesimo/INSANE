@@ -30,183 +30,209 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshing;
 import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshingLayer;
-import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshingTypeI;
-import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshingTypeII;
-import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshingTypeIII;
+import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshingType1;
+import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshingType2;
+import br.ufmg.dees.insane.predefinedmodels.meshing.AreaMeshingType3;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * GeometrySurface class.
+ **/
 public class GeometrySurface extends Geometry {
 
-    private ArrayList<GeometryEdge> surfaceBoundaries;
-    private ArrayList<Integer> surfaceBoundariesDirectionSign;
+  private ArrayList<GeometryEdge> surfaceBoundaries;
+  private ArrayList<Integer> surfaceBoundariesDirectionSign;
 
-    private AreaMeshing areaMeshing;
+  private AreaMeshing areaMeshing;
 
-    /**@return The surfaceBoundaries. */
-    public ArrayList<GeometryEdge> getSurfaceBoundaries() { return surfaceBoundaries; }
+  /**
+   * @return The surfaceBoundaries.
+   **/
+  public ArrayList<GeometryEdge> getSurfaceBoundaries() {
+    return surfaceBoundaries;
+  }
 
-    /**@param surfaceBoundaries The surfaceBoundaries to be set. */
-    public void setSurfaceBoundaries(ArrayList<GeometryEdge> surfaceBoundaries) { this.surfaceBoundaries = surfaceBoundaries; }
+  /**
+   * @param surfaceBoundaries The surfaceBoundaries to be set.
+   **/
+  public void setSurfaceBoundaries(ArrayList<GeometryEdge> surfaceBoundaries) {
+    this.surfaceBoundaries = surfaceBoundaries;
+  }
 
-    /**@return The surfaceBoundariesDirectionSign. */
-    public ArrayList<Integer> getSurfaceBoundariesDirectionSign() { return surfaceBoundariesDirectionSign; }
+  /**
+   * @return The surfaceBoundariesDirectionSign.
+   **/
+  public ArrayList<Integer> getSurfaceBoundariesDirectionSign() {
+    return surfaceBoundariesDirectionSign;
+  }
 
-    /**@param surfaceBoundariesDirectionSign The surfaceBoundariesDirectionSign to be set. */
-    public void setSurfaceBoundariesDirectionSign(ArrayList<Integer> surfaceBoundariesDirectionSign) { this.surfaceBoundariesDirectionSign = surfaceBoundariesDirectionSign; }
+  /**
+   * @param surfaceBoundariesDirectionSign The surfaceBoundariesDirectionSign to be set.
+   */
+  public void setSurfaceBoundariesDirectionSign(ArrayList<Integer> surfaceBoundariesDirectionSign) {
+    this.surfaceBoundariesDirectionSign = surfaceBoundariesDirectionSign;
+  }
 
-    /**@return The areaMeshing. */
-    public AreaMeshing getSurfaceAreaMeshing() { return areaMeshing; }
+  /**
+   * @return The areaMeshing.
+   **/
+  public AreaMeshing getSurfaceAreaMeshing() {
+    return areaMeshing;
+  }
 
-    /**@param areaMeshing The areaMeshing to be set. */
-    public void setSurfaceAreaMeshing(AreaMeshing areaMeshing) { this.areaMeshing = areaMeshing; }
+  /**
+   * @param areaMeshing The areaMeshing to be set.
+   **/
+  public void setSurfaceAreaMeshing(AreaMeshing areaMeshing) {
+    this.areaMeshing = areaMeshing;
+  }
 
+  /**
+   * @param label A String.
+   * @param elementType A String.
+   */
+  public void initInternalArea(String label, String elementType) {
 
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
+    setNodesList(new ArrayList<Node>());
+    setElementsList(new ArrayList<Element>());
 
-    /**@param label A String.
-     * @param elementType A String. */
-    public void initInternalArea(String label, String elementType) {
+    setLabel(label);
+    setElementType(elementType);
 
-        setNodesList(new ArrayList<Node>());
-        setElementsList(new ArrayList<Element>());
+    setInternal(true);
 
-        setLabel(label);
-        setElementType(elementType);
+  }
 
-        setInternal(true);
+  /**
+   * @param label A String.
+   * @param initialI An AreaMeshLayer.
+   * @param domainDiscretizationLength A Double.
+   * @param lambdaFactor A Double.
+   * @param elementType A String.
+   */
+  public GeometrySurface(String label, AreaMeshingLayer initialI, double domainDiscretizationLength, double lambdaFactor, String elementType) {
 
-    }
+    areaMeshing = new AreaMeshingType1(initialI, domainDiscretizationLength, lambdaFactor);
+    initInternalArea(label, elementType);
 
+  }
 
-    /**@param label A String.
-     * @param initialI An AreaMeshLayer.
-     * @param domainDiscretizationLength A Double.
-     * @param lambdaFactor A Double.
-     * @param elementType A String. */
-    public GeometrySurface(String label, AreaMeshingLayer initialI, double domainDiscretizationLength, double lambdaFactor, String elementType) {
+  /**
+   * @param label A String.
+   * @param initialI An AreaMeshLayer.
+   * @param domainDiscretizationLength A Double.
+   * @param lambdaFactor A Double.
+   * @param fixedDirection A double[].
+   * @param elementType A String.
+   */
+  public GeometrySurface(String label, AreaMeshingLayer initialI, double domainDiscretizationLength, double lambdaFactor, double[] fixedDirection, String elementType) {
 
-        areaMeshing = new AreaMeshingTypeI(initialI, domainDiscretizationLength, lambdaFactor);
-        initInternalArea(label, elementType);
+    areaMeshing = new AreaMeshingType1(initialI, domainDiscretizationLength, lambdaFactor, fixedDirection);
+    initInternalArea(label, elementType);
 
-    }
+  }
 
-    /**@param label A String.
-     * @param initialI An AreaMeshLayer.
-     * @param domainDiscretizationLength A Double.
-     * @param lambdaFactor A Double.
-     * @param fixedDirection A double[].
-     * @param elementType A String. */
-    public GeometrySurface(String label, AreaMeshingLayer initialI, double domainDiscretizationLength, double lambdaFactor, double[] fixedDirection, String elementType) {
+  /**
+   * @param label A String.
+   * @param initialI An AreaMeshLayer.
+   * @param finalI An AreaMeshLayer.
+   * @param lambdaFactor A Double.
+   * @param elementType A String.
+   */
+  public GeometrySurface(String label, AreaMeshingLayer initialI, AreaMeshingLayer finalI, Double lambdaFactor, String elementType) {
 
-        areaMeshing = new AreaMeshingTypeI(initialI, domainDiscretizationLength, lambdaFactor, fixedDirection);
-        initInternalArea(label, elementType);
+    areaMeshing = new AreaMeshingType2(initialI, finalI, lambdaFactor);
+    initInternalArea(label, elementType);
 
-    }
+  }
 
+  /**
+   * @param label A String.
+   * @param initialLayer A AreaMeshingLayer.
+   * @param rightLayer A AreaMeshingLayer.
+   * @param finalLayer A AreaMeshingLayer.
+   * @param leftLayer A AreaMeshingLayer.
+   * @param elementType A String.
+   */
+  public GeometrySurface(String label, AreaMeshingLayer initialLayer, AreaMeshingLayer rightLayer, AreaMeshingLayer finalLayer, AreaMeshingLayer leftLayer, String elementType) {
 
-    /**@param label A String.
-     * @param initialI An AreaMeshLayer.
-     * @param finalI An AreaMeshLayer.
-     * @param lambdaFactor A Double.
-     * @param elementType A String. */
-    public GeometrySurface(String label, AreaMeshingLayer initialI, AreaMeshingLayer finalI, Double lambdaFactor, String elementType) {
+    areaMeshing = new AreaMeshingType3(initialLayer, rightLayer, finalLayer, leftLayer);
+    initInternalArea(label, elementType);
 
-        areaMeshing = new AreaMeshingTypeII(initialI, finalI, lambdaFactor);
-        initInternalArea(label, elementType);
+  }
+  
+  /**
+   * @param label A String.
+   * @param bpv A BooleanPointValues
+   * @param e1 A GeometryElement.
+   * @param e2 A GeometryElement.
+   * @param e3 A GeometryElement.
+   * @param e4 A GeometryElement.
+   * @param s1 An Integer.
+   * @param s2 An Integer.
+   * @param s3 An Integer.
+   * @param s4 An Integer.
+   */
+  public GeometrySurface(String label, BooleanPointValues bpv, GeometryEdge e1, GeometryEdge e2, GeometryEdge e3, GeometryEdge e4, Integer s1, Integer s2, Integer s3, Integer s4) {
 
-    }
+    areaMeshing = new AreaMeshingType3();
 
-    /**@param label A String.
-     * @param initialLayer A AreaMeshingLayer.
-     * @param rightLayer A AreaMeshingLayer.
-     * @param finalLayer A AreaMeshingLayer.
-     * @param leftLayer A AreaMeshingLayer.
-     * @param elementType A String. */
-    public GeometrySurface(String label, AreaMeshingLayer initialLayer, AreaMeshingLayer rightLayer, AreaMeshingLayer finalLayer, AreaMeshingLayer leftLayer, String elementType) {
+    setLabel(label);
+    setPrescribedDisplacement(bpv);
 
-        areaMeshing = new AreaMeshingTypeIII(initialLayer, rightLayer, finalLayer, leftLayer);
-        initInternalArea(label, elementType);
+    surfaceBoundaries = new ArrayList<GeometryEdge>();
+    surfaceBoundaries.add(e1);
+    surfaceBoundaries.add(e2);
+    surfaceBoundaries.add(e3);
+    surfaceBoundaries.add(e4);
 
-    }
+    surfaceBoundariesDirectionSign = new ArrayList<Integer>();
+    surfaceBoundariesDirectionSign.add(s1);
+    surfaceBoundariesDirectionSign.add(s2);
+    surfaceBoundariesDirectionSign.add(s3);
+    surfaceBoundariesDirectionSign.add(s4);
 
+    setNodesList(new ArrayList<Node>());
+    setElementsList(new ArrayList<Element>());
 
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
+  }
 
+  /**
+   * @param label A String.
+   * @param e1 A GeometryElement.
+   * @param e2 A GeometryElement.
+   * @param e3 A GeometryElement.
+   * @param e4 A GeometryElement.
+   * @param s1 An Integer.
+   * @param s2 An Integer.
+   * @param s3 An Integer.
+   * @param s4 An Integer.
+   */
+  public GeometrySurface(String label, GeometryEdge e1, GeometryEdge e2, GeometryEdge e3, GeometryEdge e4, Integer s1, Integer s2, Integer s3, Integer s4) {
 
-    /**@param label A String.
-     * @param bpv A BooleanPointValues
-     * @param e1 A GeometryElement.
-     * @param e2 A GeometryElement.
-     * @param e3 A GeometryElement.
-     * @param e4 A GeometryElement.
-     * @param s1 An Integer.
-     * @param s2 An Integer.
-     * @param s3 An Integer.
-     * @param s4 An Integer. */
-    public GeometrySurface(String label, BooleanPointValues bpv, GeometryEdge e1, GeometryEdge e2, GeometryEdge e3, GeometryEdge e4, Integer s1, Integer s2, Integer s3, Integer s4) {
+    areaMeshing = new AreaMeshingType3();
 
-        areaMeshing = new AreaMeshingTypeIII();
+    setLabel(label);
 
-        setLabel(label);
-        setPrescribedDisplacement(bpv);
+    surfaceBoundaries = new ArrayList<GeometryEdge>();
+    surfaceBoundaries.add(e1);
+    surfaceBoundaries.add(e2);
+    surfaceBoundaries.add(e3);
+    surfaceBoundaries.add(e4);
 
-        surfaceBoundaries = new  ArrayList<GeometryEdge>();
-        surfaceBoundaries.add(e1);
-        surfaceBoundaries.add(e2);
-        surfaceBoundaries.add(e3);
-        surfaceBoundaries.add(e4);
+    surfaceBoundariesDirectionSign = new ArrayList<Integer>();
+    surfaceBoundariesDirectionSign.add(s1);
+    surfaceBoundariesDirectionSign.add(s2);
+    surfaceBoundariesDirectionSign.add(s3);
+    surfaceBoundariesDirectionSign.add(s4);
 
-        surfaceBoundariesDirectionSign = new ArrayList<Integer>();
-        surfaceBoundariesDirectionSign.add(s1);
-        surfaceBoundariesDirectionSign.add(s2);
-        surfaceBoundariesDirectionSign.add(s3);
-        surfaceBoundariesDirectionSign.add(s4);
+    setNodesList(new ArrayList<Node>());
+    setElementsList(new ArrayList<Element>());
 
-        setNodesList(new ArrayList<Node>());
-        setElementsList(new ArrayList<Element>());
+    setInternal(true);
 
-    }
-
-    /**@param label A String.
-     * @param e1 A GeometryElement.
-     * @param e2 A GeometryElement.
-     * @param e3 A GeometryElement.
-     * @param e4 A GeometryElement.
-     * @param s1 An Integer.
-     * @param s2 An Integer.
-     * @param s3 An Integer.
-     * @param s4 An Integer. */
-    public GeometrySurface(String label, GeometryEdge e1, GeometryEdge e2, GeometryEdge e3, GeometryEdge e4, Integer s1, Integer s2, Integer s3, Integer s4) {
-
-        areaMeshing = new AreaMeshingTypeIII();
-
-        setLabel(label);
-
-        surfaceBoundaries = new  ArrayList<GeometryEdge>();
-        surfaceBoundaries.add(e1);
-        surfaceBoundaries.add(e2);
-        surfaceBoundaries.add(e3);
-        surfaceBoundaries.add(e4);
-
-        surfaceBoundariesDirectionSign = new ArrayList<Integer>();
-        surfaceBoundariesDirectionSign.add(s1);
-        surfaceBoundariesDirectionSign.add(s2);
-        surfaceBoundariesDirectionSign.add(s3);
-        surfaceBoundariesDirectionSign.add(s4);
-
-        setNodesList(new ArrayList<Node>());
-        setElementsList(new ArrayList<Element>());
-
-        setInternal(true);
-
-    }
-
+  }
 
 }

@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A abstract class for BemSolid analysis models.
- * 
  * @author Filipe Emanuel.
  * @since December 2012.
  */
@@ -49,43 +48,43 @@ public abstract class BemSolid extends BemAnalysisModel {
 
     switch (dl.getNumRow()) {
 
-    case 1:
+      case 1:
 
-      if (cN.getNumRow() == 1) {
+        if (cN.getNumRow() == 1) {
 
-        return 1.0;
+          return 1.0;
 
-      } else {
+        } else {
 
-        IMatrix jacobian1D = new IMatrix(dl.getNumRow(), cN.getNumCol());
-        jacobian1D.mul(dl, cN);
-        double j = 0;
-        for (int i = 0; i < jacobian1D.getNumCol(); i++) {
-          j += jacobian1D.getElement(0, i) * jacobian1D.getElement(0, i);
+          IMatrix jacobian1D = new IMatrix(dl.getNumRow(), cN.getNumCol());
+          jacobian1D.mul(dl, cN);
+          double j = 0;
+          for (int i = 0; i < jacobian1D.getNumCol(); i++) {
+            j += jacobian1D.getElement(0, i) * jacobian1D.getElement(0, i);
+          }
+          return Math.sqrt(j);
+
         }
-        return Math.sqrt(j);
 
-      }
+      case 2:
 
-    case 2:
+        IMatrix tangentVectors = dl.mul2(cN);
+        IVector vNormal = new IVector(3);
+        IVector tg1 = new IVector(3);
+        tangentVectors.getRow(0, tg1);
+        IVector tg2 = new IVector(3);
+        tangentVectors.getRow(1, tg2);
+        vNormal.cross(tg1, tg2);
+        return vNormal.norm();
 
-      IMatrix tangentVectors = dl.mul2(cN);
-      IVector vNormal = new IVector(3);
-      IVector tg1 = new IVector(3);
-      tangentVectors.getRow(0, tg1);
-      IVector tg2 = new IVector(3);
-      tangentVectors.getRow(1, tg2);
-      vNormal.cross(tg1, tg2);
-      return vNormal.norm();
+      case 3:
 
-    case 3:
+        IMatrix jacobian3D = dl.mul2(cN);
+        double detJ = jacobian3D.determinantLu();
+        return detJ;
 
-      IMatrix jacobian3D = dl.mul2(cN);
-      double detJ = jacobian3D.determinantLU();
-      return detJ;
-
-    default:
-      throw new UnsupportedOperationException("Operation not supported");
+      default:
+        throw new UnsupportedOperationException("Operation not supported");
 
     }
 

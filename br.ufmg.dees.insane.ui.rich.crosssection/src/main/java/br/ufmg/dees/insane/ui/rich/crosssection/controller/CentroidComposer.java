@@ -90,22 +90,21 @@ public class CentroidComposer implements Composable {
    */
   public CentroidComposer(IView view, DiscreteCrossSectionModel discreteCrossSection) {
     this.view = view;
-    this.visualizable = ((DiscreteCrossSectionViewState) view.getViewState())
-        .getCentroidVisualizable();
+    this.visualizable = ((DiscreteCrossSectionViewState) view.getViewState()).getCentroidVisualizable();
     this.controller = ((IView) this.view).getController();
     this.discreteCrossSection = discreteCrossSection;
     this.control = 2;
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void compose() {
     pList = new ArrayList<PointDraw>();
 
     if (control == 1) {
       if (crossSection.getCentroid() != null) {
-        PointDraw pD = new PointDraw(new IPoint3d(crossSection.getCentroid().getX(),
-            crossSection.getCentroid().getY(), crossSection.getCentroid().getZ()));
+        PointDraw pD = new PointDraw(new IPoint3d(crossSection.getCentroid().getX(), crossSection.getCentroid().getY(),
+            crossSection.getCentroid().getZ()));
         pList.add(pD);
       }
     }
@@ -119,29 +118,34 @@ public class CentroidComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
 
     return CENTROID_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
+  public void select(IPoint3d p) {
+    // TODO Auto-generated method stub
+  }
+  
+  @Override
   public void selectAll() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable drawable) {
     GL2 gl = drawable.getGL().getGL2();
 
@@ -160,50 +164,48 @@ public class CentroidComposer implements Composable {
       pD.setColor(visualizable.getColor());
       pD.setSize(5);
       pD.draw(gl);
-      gl.glRasterPos3f((float) (pD.getPoint().getX() + delta),
-          (float) (pD.getPoint().getY() + delta), (float) pD.getPoint().getZ());
-      glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10,
-          "" + "(" + numberFormat.format(pD.getPoint().getX()) + ", "
-              + numberFormat.format(pD.getPoint().getY()) + ", "
-              + numberFormat.format(pD.getPoint().getZ()) + ")");
+      gl.glRasterPos3f((float) (pD.getPoint().getX() + delta), (float) (pD.getPoint().getY() + delta),
+          (float) pD.getPoint().getZ());
+      glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + "(" + numberFormat.format(pD.getPoint().getX()) + ", "
+          + numberFormat.format(pD.getPoint().getY()) + ", " + numberFormat.format(pD.getPoint().getZ()) + ")");
 
     }
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return true;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean arg0) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
   public void unSelectAll() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Visualizable getVisualizable() {
     return visualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable arg0) {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
 
   }
 
   /**
+   * Returns the crossSection.
    * @return the crossSection
    */
   public CrossSectionGeometricModel getCrossSection() {
@@ -211,6 +213,7 @@ public class CentroidComposer implements Composable {
   }
 
   /**
+   * Sets the crossSection.
    * @param crossSection the crossSection to set
    */
   public void setCrossSection(CrossSectionGeometricModel crossSection) {
@@ -245,6 +248,7 @@ public class CentroidComposer implements Composable {
   }
 
   /**
+   * Returns the discreteCrossSectionModel.
    * @return the discreteCrossSectionModel
    */
   public DiscreteCrossSectionModel getDiscreteCrossSection() {
@@ -252,6 +256,7 @@ public class CentroidComposer implements Composable {
   }
 
   /**
+   * Sets the discreteCrossSectionModel.
    * @param discreteCrossSection the discreteCrossSectionModel to set
    */
   public void setDiscreteCrossSectionModel(DiscreteCrossSectionModel discreteCrossSection) {
@@ -259,6 +264,7 @@ public class CentroidComposer implements Composable {
   }
 
   /**
+   * Returns the controller.
    * @return the controller
    */
   public Controller getController() {
@@ -266,18 +272,11 @@ public class CentroidComposer implements Composable {
   }
 
   /**
+   * Sets the controller.
    * @param controller the controller to set
    */
   public void setController(Controller controller) {
     this.controller = controller;
-  }
-
-  /**
-   * @param p the point
-   */
-  public void select(IPoint3d p) {
-    // TODO Auto-generated method stub
-
   }
 
 }

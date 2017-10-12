@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -33,57 +34,61 @@ import java.awt.Cursor;
 
 /**
  * This class is a implementation of the interface Command, it works for JOGL.
+ * 
  * @author Samuel Penna, Roque Pitangueira, Debora Cordeiro
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class SelectCommand implements Command {
 
-	private InternalInterface parent;
-	private boolean isSelected;
+  private InternalInterface parent;
+  private boolean isSelected;
 
-	/**
-	 * Creates new SelectCommand.
-	 * @param parent The parent InternalInterface
-	 */
-	public SelectCommand(InternalInterface parent) {
-		this.parent = parent;
-	}
+  /**
+   * Creates new SelectCommand.
+   * 
+   * @param parent The parent InternalInterface
+   */
+  public SelectCommand(InternalInterface parent) {
+    this.parent = parent;
+  }
 
-	/** {@inheritDoc} */
-	public void execute() {
-		((IView) parent.getView()).getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
-		((IView) parent.getView()).getDrawingArea().setPick(true);
-		((IView) parent.getView()).getDrawingArea().display();
-		IPoint3d p = ((IView) parent.getView()).getDrawingArea().getPickCoord();
-		((IView) parent.getView()).getController().select(p);
-		((IView) parent.getView()).getDrawingArea().recompose();
-		((IView) parent.getView()).getDrawingArea().display();
-	}
+  @Override
+  public void execute() {
+    ((IView) parent.getView()).getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+    ((IView) parent.getView()).getDrawingArea().setPick(true);
+    ((IView) parent.getView()).getDrawingArea().display();
+    IPoint3d p = ((IView) parent.getView()).getDrawingArea().getPickCoord();
+    ((IView) parent.getView()).getController().select(p);
+    ((IView) parent.getView()).getDrawingArea().recompose();
+    ((IView) parent.getView()).getDrawingArea().display();
+  }
 
-	/** {@inheritDoc} */
-	public void undo() {
+  @Override
+  public void undo() {
 
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void redo() {
+  @Override
+  public void redo() {
 
-	}
+  }
 
-	/**
-	 * Return the boolean.
-	 * @return the isSelected the boolean.
-	 */
-	public boolean isSelected() {
-		return isSelected;
-	}
+  /**
+   * Return the boolean.
+   * 
+   * @return the isSelected the boolean.
+   */
+  public boolean isSelected() {
+    return isSelected;
+  }
 
-	/**
-	 * Set the boolean to isSelected.
-	 * @param isSelected the isSelected to set
-	 */
-	public void setSelected(boolean isSelected) {
-		this.isSelected = isSelected;
-	}
+  /**
+   * Set the boolean to isSelected.
+   * 
+   * @param isSelected the isSelected to set
+   */
+  public void setSelected(boolean isSelected) {
+    this.isSelected = isSelected;
+  }
 
 }

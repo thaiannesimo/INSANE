@@ -32,210 +32,203 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.Curve;
 
 /**
- * This class  constructs an Edge.
+ * This class constructs an Edge.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 15 out 2008
  */
 public class ConstructEdge {
 
-	private HalfEdgeDataStructure dataStructure;
-	private Edge edge;
+  private HalfEdgeDataStructure dataStructure;
+  private Edge edge;
 
-	/**
-	 * This class constructor.
-	 * @param dataStructure the half-edge data structure
-	 */
-	public ConstructEdge(HalfEdgeDataStructure dataStructure) {
-		this.dataStructure = dataStructure;
-	}
+  /**
+   * This class constructor.
+   * 
+   * @param dataStructure the half-edge data structure
+   */
+  public ConstructEdge(HalfEdgeDataStructure dataStructure) {
+    this.dataStructure = dataStructure;
+  }
 
-	/**
-	 * Adds an edge into the planar subdivision.
-	 * @param v1 the first vertex
-	 * @param v2 the second vertex
-	 */
-	public void addEdge(Vertex v1, Vertex v2) {
-		this.edge = new Edge(v1, v2);
-		int lastEdgeId = 0;
-		try {
-			lastEdgeId = Integer.parseInt(this.dataStructure.getEdgesList().getLast().getId());
-		} catch (Exception e) {
-		}
-		this.edge.setId((lastEdgeId + 1) + "");
-		this.edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
-		this.edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
-		this.dataStructure.getEdgesList().add(edge);
-	}
+  /**
+   * Adds an edge into the planar subdivision.
+   * 
+   * @param v1 the first vertex
+   * @param v2 the second vertex
+   */
+  public void addEdge(Vertex v1, Vertex v2) {
+    this.edge = new Edge(v1, v2);
+    int lastEdgeId = 0;
+    try {
+      lastEdgeId = Integer.parseInt(this.dataStructure.getEdgesList().getLast().getId());
+    } catch (Exception e) {
+      //does nothing
+    }
+    this.edge.setId((lastEdgeId + 1) + "");
+    this.edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
+    this.edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
+    this.dataStructure.getEdgesList().add(edge);
+  }
 
-	/**
-	 * Adds an edge into the planar subdivision.
-	 * @param v1 the first vertex
-	 * @param v2 the second vertex
-	 * @param id the id of the vertex
-	 */
-	public void addEdge(Vertex v1, Vertex v2, String id) {
-		this.edge = new Edge(v1, v2);
-		this.edge.setId(id);
-		this.edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
-		this.edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
-		this.dataStructure.getEdgesList().add(edge);
-	}
-	
-	/**
-	 * Adds an edge into the planar subdivision.
-	 * @param v1 the first vertex
-	 * @param v2 the second vertex
-	 * @param curve the shape curve
-	 */
-	public void addEdge(Vertex v1, Vertex v2, Curve curve) {
-		this.edge = new Edge(v1, v2);
-		int lastEdgeId = 0;
-		try {
-			lastEdgeId = Integer.parseInt(this.dataStructure.getEdgesList().getLast().getId());
-		} catch (Exception e) {
-		}
-		this.edge.setId((lastEdgeId + 1) + "");
-		edge.setShapeCurve(curve);
-		edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
-		edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
-		this.dataStructure.getEdgesList().add(edge);
-	}
+  /**
+   * Adds an edge into the planar subdivision.
+   * 
+   * @param v1 the first vertex
+   * @param v2 the second vertex
+   * @param id the id of the vertex
+   */
+  public void addEdge(Vertex v1, Vertex v2, String id) {
+    this.edge = new Edge(v1, v2);
+    this.edge.setId(id);
+    this.edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
+    this.edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
+    this.dataStructure.getEdgesList().add(edge);
+  }
 
-	/**
-	 * Adds an edge into the planar subdivision.
-	 * @param v1 the first vertex
-	 * @param v2 the second vertex
-	 * @param curve the shape curve
-	 * @param id the id of the vertex
-	 */
-	public void addEdge(Vertex v1, Vertex v2, Curve curve, String id) {
-		this.edge = new Edge(v1, v2);
-		this.edge.setId(id);
-		edge.setShapeCurve(curve);
-		edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
-		edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
-		this.dataStructure.getEdgesList().add(edge);
-	}
-	
-//	/**
-//	 * Adds an edge into the planar subdivision.
-//	 * @param v1 the first vertex
-//	 * @param v2 the second vertex
-//	 * @param center the central vertex
-//	 * @param curve the shape curve
-//	 */
-//	public void addEdge(Vertex v1, Vertex v2, Vertex center, Curve curve) {
-//		this.edge = new Edge(v1, v2);
-//		int lastEdgeId = 0;
-//		try {
-//			lastEdgeId = Integer.parseInt(this.dataStructure.getEdgesList().getLast().getId());
-//		} catch (Exception e) {
-//			this.edge.setId((lastEdgeId + 1) + "");
-//		}
-//		edge.setCenter(center);
-//		edge.setShapeCurve(curve);
-//		edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
-//		edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
-//		this.dataStructure.getEdgesList().add(edge);
-//	}
-	
-	/**
-	 * Adds an edge into the planar subdivision.
-	 * @param v1 the first vertex
-	 * @param v2 the second vertex
-	 * @param center the central vertex
-	 * @param curve the shape curve
-	 */
-	public void addEdge(Vertex v1, Vertex v2, Vertex center, Curve curve) {
-		this.edge = new Edge(v1, v2);
-		int lastEdgeId = 0;
-		try {
-			lastEdgeId = Integer.parseInt(this.dataStructure.getEdgesList().getLast().getId());
-		} catch (Exception e) {
-		}
-		this.edge.setId((lastEdgeId + 1) + "");
-		edge.setCenter(center);
-		edge.setShapeCurve(curve);
-		edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
-		edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
-		this.dataStructure.getEdgesList().add(edge);
-	}
-	
-	/**
-	 * Adds an edge into the planar subdivision.
-	 * @param v1 the first vertex
-	 * @param v2 the second vertex
-	 * @param center the central vertex
-	 * @param curve the shape curve
-	 * @param id the edge's id
-	 */
-	public void addEdge(Vertex v1, Vertex v2, Vertex center, Curve curve, String id) {
-		this.edge = new Edge(v1, v2);
-		edge.setId(id);
-		edge.setCenter(center);
-		edge.setShapeCurve(curve);
-		edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
-		edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
-		this.dataStructure.getEdgesList().add(edge);
-	}
+  /**
+   * Adds an edge into the planar subdivision.
+   * 
+   * @param v1 the first vertex
+   * @param v2 the second vertex
+   * @param curve the shape curve
+   */
+  public void addEdge(Vertex v1, Vertex v2, Curve curve) {
+    this.edge = new Edge(v1, v2);
+    int lastEdgeId = 0;
+    try {
+      lastEdgeId = Integer.parseInt(this.dataStructure.getEdgesList().getLast().getId());
+    } catch (Exception e) {
+      //does nothing
+    }
+    this.edge.setId((lastEdgeId + 1) + "");
+    edge.setShapeCurve(curve);
+    edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
+    edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
+    this.dataStructure.getEdgesList().add(edge);
+  }
 
-	/**
-	 * Adds an edge into the planar subdivision.
-	 * @param v1 the first vertex
-	 * @param v2 the second vertex
-	 * @param control1 the first control vertex
-	 * @param control2 the second control vertex
-	 * @param curve the shape curve
-	 */
-	public void addEdge(Vertex v1, Vertex v2, Vertex control1, Vertex control2, Curve curve) {
-		this.edge = new Edge(v1, v2);
-		int lastEdgeId = 0;
-		try {
-			lastEdgeId = Integer.parseInt(this.dataStructure.getEdgesList().getLast().getId());
-		} catch (Exception e) {
-		}
-		this.edge.setId((lastEdgeId + 1) + "");
-		this.edge.setControl1(control1);
-		this.edge.setControl2(control2);
-		edge.setShapeCurve(curve);
-		edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
-		edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
-		this.dataStructure.getEdgesList().add(edge);
-	}
-	
+  /**
+   * Adds an edge into the planar subdivision.
+   * 
+   * @param v1 the first vertex
+   * @param v2 the second vertex
+   * @param curve the shape curve
+   * @param id the id of the vertex
+   */
+  public void addEdge(Vertex v1, Vertex v2, Curve curve, String id) {
+    this.edge = new Edge(v1, v2);
+    this.edge.setId(id);
+    edge.setShapeCurve(curve);
+    edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
+    edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
+    this.dataStructure.getEdgesList().add(edge);
+  }
 
-	/**
-	 * Adds an edge into the planar subdivision.
-	 * @param v1 the first vertex
-	 * @param v2 the second vertex
-	 * @param control1 the first control vertex
-	 * @param control2 the second control vertex
-	 * @param curve the shape curve
-	 * @param id the curve`s id
-	 */
-	public void addEdge(Vertex v1, Vertex v2, Vertex control1, Vertex control2, Curve curve, String id) {
-		this.edge = new Edge(v1, v2);
-		this.edge.setId(id);
-		this.edge.setControl1(control1);
-		this.edge.setControl2(control2);
-		edge.setShapeCurve(curve);
-		edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
-		edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
-		this.dataStructure.getEdgesList().add(edge);
-	}
+  /**
+   * Adds an edge into the planar subdivision.
+   * 
+   * @param v1 the first vertex
+   * @param v2 the second vertex
+   * @param center the central vertex
+   * @param curve the shape curve
+   */
+  public void addEdge(Vertex v1, Vertex v2, Vertex center, Curve curve) {
+    this.edge = new Edge(v1, v2);
+    int lastEdgeId = 0;
+    try {
+      lastEdgeId = Integer.parseInt(this.dataStructure.getEdgesList().getLast().getId());
+    } catch (Exception e) {
+      //does nothing
+    }
+    this.edge.setId((lastEdgeId + 1) + "");
+    edge.setCenter(center);
+    edge.setShapeCurve(curve);
+    edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
+    edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
+    this.dataStructure.getEdgesList().add(edge);
+  }
 
-	/**
-	 * @return the edge
-	 */
-	public Edge getEdge() {
-		return edge;
-	}
+  /**
+   * Adds an edge into the planar subdivision.
+   * 
+   * @param v1 the first vertex
+   * @param v2 the second vertex
+   * @param center the central vertex
+   * @param curve the shape curve
+   * @param id the edge's id
+   */
+  public void addEdge(Vertex v1, Vertex v2, Vertex center, Curve curve, String id) {
+    this.edge = new Edge(v1, v2);
+    edge.setId(id);
+    edge.setCenter(center);
+    edge.setShapeCurve(curve);
+    edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
+    edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
+    this.dataStructure.getEdgesList().add(edge);
+  }
 
-	/**
-	 * @param edge the edge
-	 */
-	public void setEdge(Edge edge) {
-		this.edge = edge;
-	}
+  /**
+   * Adds an edge into the planar subdivision.
+   * 
+   * @param v1 the first vertex
+   * @param v2 the second vertex
+   * @param control1 the first control vertex
+   * @param control2 the second control vertex
+   * @param curve the shape curve
+   */
+  public void addEdge(Vertex v1, Vertex v2, Vertex control1, Vertex control2, Curve curve) {
+    this.edge = new Edge(v1, v2);
+    int lastEdgeId = 0;
+    try {
+      lastEdgeId = Integer.parseInt(this.dataStructure.getEdgesList().getLast().getId());
+    } catch (Exception e) {
+      //does nothing
+    }
+    this.edge.setId((lastEdgeId + 1) + "");
+    this.edge.setControl1(control1);
+    this.edge.setControl2(control2);
+    edge.setShapeCurve(curve);
+    edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
+    edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
+    this.dataStructure.getEdgesList().add(edge);
+  }
+
+  /**
+   * Adds an edge into the planar subdivision.
+   * 
+   * @param v1 the first vertex
+   * @param v2 the second vertex
+   * @param control1 the first control vertex
+   * @param control2 the second control vertex
+   * @param curve the shape curve
+   * @param id the curve`s id
+   */
+  public void addEdge(Vertex v1, Vertex v2, Vertex control1, Vertex control2, Curve curve, String id) {
+    this.edge = new Edge(v1, v2);
+    this.edge.setId(id);
+    this.edge.setControl1(control1);
+    this.edge.setControl2(control2);
+    edge.setShapeCurve(curve);
+    edge.getLeftHalfEdge().setId("he" + this.edge.getId() + "L");
+    edge.getRightHalfEdge().setId("he" + this.edge.getId() + "R");
+    this.dataStructure.getEdgesList().add(edge);
+  }
+
+  /**
+   * Returns the edge.
+   * @return the edge
+   */
+  public Edge getEdge() {
+    return edge;
+  }
+
+  /**
+   * Sets the edge.
+   * @param edge the edge
+   */
+  public void setEdge(Edge edge) {
+    this.edge = edge;
+  }
 
 }

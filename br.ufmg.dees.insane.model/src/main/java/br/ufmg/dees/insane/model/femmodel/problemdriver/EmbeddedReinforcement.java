@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.analysismodel.PolarPlane;
 import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysismodel.Solid;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.ReinforcedElement;
@@ -58,7 +58,7 @@ public class EmbeddedReinforcement extends Parametric {
 
   private static final long serialVersionUID = 1L;
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return "EmbeddedReinforcement";
   }
@@ -74,12 +74,11 @@ public class EmbeddedReinforcement extends Parametric {
   public IMatrix getIncrementalKbb(Element e, int i) throws Exception {
 
     ReinforcedElement el = (ReinforcedElement) e;
-    CompositeReinforcedConcrete analysisModel = (CompositeReinforcedConcrete) (el
-        .getAnalysisModel());
-    ListIterator<Degeneration> gnsBond = (ListIterator<Degeneration>) ((ReinforcedLayer) el
-        .getLayer(i)).getBondDegenerations().listIterator();
-    ListIterator<Degeneration> gnsEmbedded = (ListIterator<Degeneration>) el.getLayer(i)
-        .getDegenerations().listIterator();
+    CompositeReinforcedConcrete analysisModel = (CompositeReinforcedConcrete) (el.getAnalysisModel());
+    ListIterator<Degeneration> gnsBond = (ListIterator<Degeneration>) ((ReinforcedLayer) el.getLayer(i))
+        .getBondDegenerations().listIterator();
+    ListIterator<Degeneration> gnsEmbedded = (ListIterator<Degeneration>) el.getLayer(i).getDegenerations()
+        .listIterator();
     IMatrix cN = el.getLayerCartesianNodalCoordsMatrix(i);
     String bonAm = ((ReinforcedLayer) el.getLayer(i)).getBondAnalysisModel().getLabel();
     Shape embeddedShape = el.getLayer(i).getShape();
@@ -136,12 +135,11 @@ public class EmbeddedReinforcement extends Parametric {
   public IMatrix getTotalKbb(Element e, int i) throws Exception {
 
     ReinforcedElement el = (ReinforcedElement) e;
-    CompositeReinforcedConcrete analysisModel = (CompositeReinforcedConcrete) (el
-        .getAnalysisModel());
-    ListIterator<Degeneration> gnsBond = (ListIterator<Degeneration>) ((ReinforcedLayer) el
-        .getLayer(i)).getBondDegenerations().listIterator();
-    ListIterator<Degeneration> gnsEmbedded = (ListIterator<Degeneration>) el.getLayer(i)
-        .getDegenerations().listIterator();
+    CompositeReinforcedConcrete analysisModel = (CompositeReinforcedConcrete) (el.getAnalysisModel());
+    ListIterator<Degeneration> gnsBond = (ListIterator<Degeneration>) ((ReinforcedLayer) el.getLayer(i))
+        .getBondDegenerations().listIterator();
+    ListIterator<Degeneration> gnsEmbedded = (ListIterator<Degeneration>) el.getLayer(i).getDegenerations()
+        .listIterator();
     IMatrix cN = el.getLayerCartesianNodalCoordsMatrix(i);
     String bonAm = ((ReinforcedLayer) el.getLayer(i)).getBondAnalysisModel().getLabel();
     Shape embeddedShape = el.getLayer(i).getShape();
@@ -201,17 +199,15 @@ public class EmbeddedReinforcement extends Parametric {
     int parentNDF = el.getParentNumberOfDegreesOfFreedom();
     IMatrix finalStiffnessMatrix = new IMatrix(parentNDF, parentNDF);
 
-    ListIterator<Degeneration> gnsEmbedded = (ListIterator<Degeneration>) el.getLayer(id)
-        .getDegenerations().listIterator();
-    CompositeReinforcedConcrete analysisModel = (CompositeReinforcedConcrete) (el
-        .getAnalysisModel());
+    ListIterator<Degeneration> gnsEmbedded = (ListIterator<Degeneration>) el.getLayer(id).getDegenerations()
+        .listIterator();
+    CompositeReinforcedConcrete analysisModel = (CompositeReinforcedConcrete) (el.getAnalysisModel());
     IMatrix parentCn = el.getParentCartesianNodalCoordsMatrix();
 
     while (gnsEmbedded.hasNext()) {
 
       Degeneration embeddedDegeneration = gnsEmbedded.next();
-      double[] embeddedNaturalCoords = embeddedDegeneration.getRepresentation().getNaturalcoords()
-          .toDouble();
+      double[] embeddedNaturalCoords = embeddedDegeneration.getRepresentation().getNaturalcoords().toDouble();
       double[] parentNaturalCoords = el.getPointInParentelLocalsystem(id, embeddedNaturalCoords);
       IMatrix patentD = el.getShape().getDerivedShapeFunction(parentNaturalCoords, null);
       IVector cosDir = el.getLayerDirectorsCosines(embeddedNaturalCoords, id);
@@ -245,17 +241,15 @@ public class EmbeddedReinforcement extends Parametric {
     int parentNDF = el.getParentNumberOfDegreesOfFreedom();
     IMatrix finalStiffnessMatrix = new IMatrix(parentNDF, parentNDF);
 
-    ListIterator<Degeneration> gnsEmbedded = (ListIterator<Degeneration>) el.getLayer(id)
-        .getDegenerations().listIterator();
-    CompositeReinforcedConcrete analysisModel = (CompositeReinforcedConcrete) (el
-        .getAnalysisModel());
+    ListIterator<Degeneration> gnsEmbedded = (ListIterator<Degeneration>) el.getLayer(id).getDegenerations()
+        .listIterator();
+    CompositeReinforcedConcrete analysisModel = (CompositeReinforcedConcrete) (el.getAnalysisModel());
     IMatrix parentCn = el.getParentCartesianNodalCoordsMatrix();
 
     while (gnsEmbedded.hasNext()) {
 
       Degeneration embeddedDegeneration = gnsEmbedded.next();
-      double[] embeddedNaturalCoords = embeddedDegeneration.getRepresentation().getNaturalcoords()
-          .toDouble();
+      double[] embeddedNaturalCoords = embeddedDegeneration.getRepresentation().getNaturalcoords().toDouble();
       double[] parentNaturalCoords = el.getPointInParentelLocalsystem(id, embeddedNaturalCoords);
       IMatrix patentD = el.getShape().getDerivedShapeFunction(parentNaturalCoords, null);
       IVector cosDir = el.getLayerDirectorsCosines(embeddedNaturalCoords, id);
@@ -290,28 +284,24 @@ public class EmbeddedReinforcement extends Parametric {
     int nOfLayerEquShapes = el.getLayer(id).getShape().getNumberOfNodes();
     IMatrix finalStiffnessMatrix = new IMatrix(nOfLayerEquShapes, nOfPparenEquShapes * 2);
 
-    ListIterator<Degeneration> gnsEmbedded = (ListIterator<Degeneration>) el.getLayer(id)
-        .getDegenerations().listIterator();
-    CompositeReinforcedConcrete analysisModel = (CompositeReinforcedConcrete) (el
-        .getAnalysisModel());
+    ListIterator<Degeneration> gnsEmbedded = (ListIterator<Degeneration>) el.getLayer(id).getDegenerations()
+        .listIterator();
+    CompositeReinforcedConcrete analysisModel = (CompositeReinforcedConcrete) (el.getAnalysisModel());
     IMatrix parentCn = el.getParentCartesianNodalCoordsMatrix();
     IMatrix embeddedCn = el.getLayerCartesianNodalCoordsMatrix(id);
 
     while (gnsEmbedded.hasNext()) {
 
       Degeneration embeddedDegeneration = gnsEmbedded.next();
-      double[] embeddedNaturalCoords = embeddedDegeneration.getRepresentation().getNaturalcoords()
-          .toDouble();
+      double[] embeddedNaturalCoords = embeddedDegeneration.getRepresentation().getNaturalcoords().toDouble();
       double[] parentNaturalCoords = el.getPointInParentelLocalsystem(id, embeddedNaturalCoords);
       IMatrix patentD = el.getShape().getDerivedShapeFunction(parentNaturalCoords, null);
       IVector cosDir = el.getLayerDirectorsCosines(embeddedNaturalCoords, id);
       IMatrix bS = analysisModel.getBs(patentD, parentCn, cosDir);
       IMatrix eS = embeddedDegeneration.mountCt();
-      IMatrix embeddedD = el.getLayer(id).getShape().getDerivedShapeFunction(embeddedNaturalCoords,
-          embeddedCn);
+      IMatrix embeddedD = el.getLayer(id).getShape().getDerivedShapeFunction(embeddedNaturalCoords, embeddedCn);
       String bonAm = ((ReinforcedLayer) el.getLayer(id)).getBondAnalysisModel().getLabel();
-      IMatrix bB = (analysisModel.getBondInternalVariablesOperator(embeddedD, embeddedCn, bonAm))
-          .transpose3();
+      IMatrix bB = (analysisModel.getBondInternalVariablesOperator(embeddedD, embeddedCn, bonAm)).transpose3();
       bB.mul(eS);
       bB.mul(bS);
       double weight = embeddedDegeneration.getRepresentation().getWeight();
@@ -333,33 +323,28 @@ public class EmbeddedReinforcement extends Parametric {
   public IMatrix getTotalKbs(Element e, int id) throws Exception {
 
     ReinforcedElement el = (ReinforcedElement) e;
-    CompositeReinforcedConcrete analysisModel = (CompositeReinforcedConcrete) (el
-        .getAnalysisModel());
-    int nDOFParent = analysisModel.getParentAnalysisModel()
-        .getNumberOfDOF(el.getParentIncidence().size());
+    CompositeReinforcedConcrete analysisModel = (CompositeReinforcedConcrete) (el.getAnalysisModel());
+    int nDOFParent = analysisModel.getParentAnalysisModel().getNumberOfDof(el.getParentIncidence().size());
     int nDOFLayer = el.getLayer(id).getShape().getNumberOfNodes();
     IMatrix finalStiffnessMatrix = new IMatrix(nDOFLayer, nDOFParent);
 
-    ListIterator<Degeneration> gnsEmbedded = (ListIterator<Degeneration>) el.getLayer(id)
-        .getDegenerations().listIterator();
+    ListIterator<Degeneration> gnsEmbedded = (ListIterator<Degeneration>) el.getLayer(id).getDegenerations()
+        .listIterator();
     IMatrix parentCn = el.getParentCartesianNodalCoordsMatrix();
     IMatrix embeddedCn = el.getLayerCartesianNodalCoordsMatrix(id);
 
     while (gnsEmbedded.hasNext()) {
 
       Degeneration embeddedDegeneration = gnsEmbedded.next();
-      double[] embeddedNaturalCoords = embeddedDegeneration.getRepresentation().getNaturalcoords()
-          .toDouble();
+      double[] embeddedNaturalCoords = embeddedDegeneration.getRepresentation().getNaturalcoords().toDouble();
       double[] parentNaturalCoords = el.getPointInParentelLocalsystem(id, embeddedNaturalCoords);
       IMatrix patentD = el.getShape().getDerivedShapeFunction(parentNaturalCoords, null);
       IVector cosDir = el.getLayerDirectorsCosines(embeddedNaturalCoords, id);
       IMatrix bS = analysisModel.getBs(patentD, parentCn, cosDir);
       IMatrix eS = embeddedDegeneration.mountCs();
-      IMatrix embeddedD = el.getLayer(id).getShape().getDerivedShapeFunction(embeddedNaturalCoords,
-          embeddedCn);
+      IMatrix embeddedD = el.getLayer(id).getShape().getDerivedShapeFunction(embeddedNaturalCoords, embeddedCn);
       String bonAm = ((ReinforcedLayer) el.getLayer(id)).getBondAnalysisModel().getLabel();
-      IMatrix bB = (analysisModel.getBondInternalVariablesOperator(embeddedD, embeddedCn, bonAm))
-          .transpose3();
+      IMatrix bB = (analysisModel.getBondInternalVariablesOperator(embeddedD, embeddedCn, bonAm)).transpose3();
       bB.mul(eS);
       bB.mul(bS);
       double weight = embeddedDegeneration.getRepresentation().getWeight();
@@ -385,8 +370,7 @@ public class EmbeddedReinforcement extends Parametric {
     IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
     IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
     ListIterator<Degeneration> gns = el.getDegenerations().listIterator();
-    AnalysisModel analysisModel = ((CompositeReinforcedConcrete) el.getAnalysisModel())
-        .getParentAnalysisModel();
+    AnalysisModel analysisModel = ((CompositeReinforcedConcrete) el.getAnalysisModel()).getParentAnalysisModel();
     Shape shape = el.getShape();
     IMatrix cartesianNodalCoordsMatrix = el.getParentCartesianNodalCoordsMatrix();
 
@@ -395,26 +379,23 @@ public class EmbeddedReinforcement extends Parametric {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
       IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords,
-          cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords,
           cartesianNodalCoordsMatrix);
-      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction,
-          secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction,
+          shapeFunction, cartesianNodalCoordsMatrix);
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
       IMatrix matrixC = degeneration.mountCt();
       IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
       k1.mulTransposeLeft(matrixB, matrixC);
       stiffnessMatrix.mul(k1, matrixB);
-      double intFactor = analysisModel.getIntegrationFactor(shapeFunction,
-          cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
+          degeneration.getGeometricProperties());
       double weight = degeneration.getRepresentation().getWeight();
-      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
       double coeff = e.getElmCoefficient();
       stiffnessMatrix.setScale(weight * jac * intFactor * coeff);
-      IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
+      IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
       stiffnessMatrix.mul(matrixT);
       matrixT.transpose();
       matrixT.mul(stiffnessMatrix);
@@ -438,8 +419,7 @@ public class EmbeddedReinforcement extends Parametric {
     IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
     IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
     ListIterator<Degeneration> gns = el.getDegenerations().listIterator();
-    AnalysisModel analysisModel = ((CompositeReinforcedConcrete) el.getAnalysisModel())
-        .getParentAnalysisModel();
+    AnalysisModel analysisModel = ((CompositeReinforcedConcrete) el.getAnalysisModel()).getParentAnalysisModel();
     Shape shape = el.getShape();
     IMatrix cartesianNodalCoordsMatrix = el.getParentCartesianNodalCoordsMatrix();
 
@@ -448,26 +428,23 @@ public class EmbeddedReinforcement extends Parametric {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
       IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords,
-          cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords,
           cartesianNodalCoordsMatrix);
-      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction,
-          secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction,
+          shapeFunction, cartesianNodalCoordsMatrix);
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
       IMatrix matrixC = degeneration.mountCs();
       IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
       k1.mulTransposeLeft(matrixB, matrixC);
       stiffnessMatrix.mul(k1, matrixB);
-      double intFactor = analysisModel.getIntegrationFactor(shapeFunction,
-          cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
+          degeneration.getGeometricProperties());
       double weight = degeneration.getRepresentation().getWeight();
-      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
       double coeff = e.getElmCoefficient();
       stiffnessMatrix.setScale(weight * jac * intFactor * coeff);
-      IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
+      IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
       stiffnessMatrix.mul(matrixT);
       matrixT.transpose();
       matrixT.mul(stiffnessMatrix);
@@ -477,7 +454,6 @@ public class EmbeddedReinforcement extends Parametric {
 
   };
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIncrementalC(Element e) throws Exception {
 
@@ -496,7 +472,7 @@ public class EmbeddedReinforcement extends Parametric {
     return stiffnessMatrix;
   }
 
-  /** {@inheritDoc} */
+  @Override
 
   public IMatrix getTotalC(Element e) throws Exception {
 
@@ -516,29 +492,26 @@ public class EmbeddedReinforcement extends Parametric {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public IMatrix getC(Element e) throws Exception {
     return this.getTotalC(e);
   }
 
-  /** {@inheritDoc} */
   public IVector getQs(Element e, int i) throws Exception {
 
     ReinforcedElement el = (ReinforcedElement) e;
     int parentNDF = el.getParentNumberOfDegreesOfFreedom();
     IVector finalQs = new IVector(parentNDF);
 
-    ListIterator<Degeneration> gnsEmbedded = (ListIterator<Degeneration>) el.getLayer(i)
-        .getDegenerations().listIterator();
-    CompositeReinforcedConcrete analysisModel = (CompositeReinforcedConcrete) (el
-        .getAnalysisModel());
+    ListIterator<Degeneration> gnsEmbedded = (ListIterator<Degeneration>) el.getLayer(i).getDegenerations()
+        .listIterator();
+    CompositeReinforcedConcrete analysisModel = (CompositeReinforcedConcrete) (el.getAnalysisModel());
     IMatrix parentCn = el.getParentCartesianNodalCoordsMatrix();
 
     while (gnsEmbedded.hasNext()) {
 
       Degeneration embeddedDegeneration = gnsEmbedded.next();
-      double[] embeddedNaturalCoords = embeddedDegeneration.getRepresentation().getNaturalcoords()
-          .toDouble();
+      double[] embeddedNaturalCoords = embeddedDegeneration.getRepresentation().getNaturalcoords().toDouble();
       double[] parentNaturalCoords = el.getPointInParentelLocalsystem(i, embeddedNaturalCoords);
       IMatrix patentD = el.getShape().getDerivedShapeFunction(parentNaturalCoords, null);
       IVector cosDir = el.getLayerDirectorsCosines(embeddedNaturalCoords, i);
@@ -556,16 +529,14 @@ public class EmbeddedReinforcement extends Parametric {
     return finalQs;
   }
 
-  /** {@inheritDoc} */
   public IVector getQb(Element e, int i) throws Exception {
 
     ReinforcedElement el = (ReinforcedElement) e;
-    CompositeReinforcedConcrete analysisModel = (CompositeReinforcedConcrete) (el
-        .getAnalysisModel());
-    ListIterator<Degeneration> gnsBond = (ListIterator<Degeneration>) ((ReinforcedLayer) el
-        .getLayer(i)).getBondDegenerations().listIterator();
-    ListIterator<Degeneration> gnsEmbedded = (ListIterator<Degeneration>) el.getLayer(i)
-        .getDegenerations().listIterator();
+    CompositeReinforcedConcrete analysisModel = (CompositeReinforcedConcrete) (el.getAnalysisModel());
+    ListIterator<Degeneration> gnsBond = (ListIterator<Degeneration>) ((ReinforcedLayer) el.getLayer(i))
+        .getBondDegenerations().listIterator();
+    ListIterator<Degeneration> gnsEmbedded = (ListIterator<Degeneration>) el.getLayer(i).getDegenerations()
+        .listIterator();
     IMatrix cN = el.getLayerCartesianNodalCoordsMatrix(i);
     String bonAm = ((ReinforcedLayer) el.getLayer(i)).getBondAnalysisModel().getLabel();
     Shape embeddedShape = el.getLayer(i).getShape();
@@ -606,7 +577,6 @@ public class EmbeddedReinforcement extends Parametric {
     return finalQb;
   }
 
-  /** {@inheritDoc} */
   public IMatrix getTotalK(Element e) throws Exception {
 
     ReinforcedElement el = (ReinforcedElement) e;
@@ -650,7 +620,6 @@ public class EmbeddedReinforcement extends Parametric {
 
   }
 
-  /** {@inheritDoc} */
   public IMatrix getIncrementalK(Element e) throws Exception {
 
     ReinforcedElement el = (ReinforcedElement) e;
@@ -709,8 +678,7 @@ public class EmbeddedReinforcement extends Parametric {
     IVector internalForce = new IVector(numberOfDegreesOfFreedom);
     internalForce.zero();
     ListIterator<Degeneration> gns = el.getDegenerations().listIterator();
-    AnalysisModel analysisModel = ((CompositeReinforcedConcrete) el.getAnalysisModel())
-        .getParentAnalysisModel();
+    AnalysisModel analysisModel = ((CompositeReinforcedConcrete) el.getAnalysisModel()).getParentAnalysisModel();
     Shape shape = el.getShape();
     IMatrix cartesianNodalCoordsMatrix = el.getParentCartesianNodalCoordsMatrix();
 
@@ -719,32 +687,28 @@ public class EmbeddedReinforcement extends Parametric {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
       IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords,
-          cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords,
           cartesianNodalCoordsMatrix);
       IVector f = new IVector(numberOfDegreesOfFreedom);
-      double intFactor = analysisModel.getIntegrationFactor(shapeFunction,
-          cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
-      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction,
-          secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
+          degeneration.getGeometricProperties());
+      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction,
+          shapeFunction, cartesianNodalCoordsMatrix);
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
       matrixB.transpose();
       f.mul(matrixB, ((ParametricElement) el).getDegenerationDualInternalVariables(degeneration));
-      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
       double weight = degeneration.getRepresentation().getWeight();
       double integrationCoef = (weight * jac * intFactor * (el.getElmCoefficient()));
       f.scale(integrationCoef);
-      IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
+      IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
       matrixT.transpose();
       internalForce.add(matrixT.mul(f));
     }
     return internalForce;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getF(Element e) throws Exception {
 
@@ -776,12 +740,10 @@ public class EmbeddedReinforcement extends Parametric {
     return internalForce;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof Line || am instanceof Plane || am instanceof PolarPlane
-        || am instanceof TimoshenkoSpaceFrame || am instanceof EulerSpaceFrame
-        || am instanceof ReissnerMindlinPlate || am instanceof KirchhoffPlate
+    if (am instanceof Line || am instanceof Plane || am instanceof PolarPlane || am instanceof TimoshenkoSpaceFrame
+        || am instanceof EulerSpaceFrame || am instanceof ReissnerMindlinPlate || am instanceof KirchhoffPlate
         || am instanceof Solid) {
       return true;
     }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.view;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
@@ -48,252 +49,263 @@ import javax.swing.plaf.FontUIResource;
 
 /**
  * A class representing an Internal Interface shown in an Interface.
+ * 
  * @author Samuel Penna, Flavio Fonseca
  * @since September 2006 - Modified April 2007
  */
-public abstract class InternalInterface extends JInternalFrame implements  ActionListener, Observer, InterfaceComponent {
+public abstract class InternalInterface extends JInternalFrame implements ActionListener, Observer, InterfaceComponent {
 
-	private static final long serialVersionUID = 1L;
-	
-	private Interface owner;
-	private IView view;
-	private JPanel drawArea = new JPanel();
-	private boolean keyboardState = false;
-	private boolean isGhost = false;
-	
-	private Combinable combinable; 
-	
-	/**
-	 * @return the internal interface label's.
-	 */
-	public String getLabel() {
-		return "InternalInterface";
-	}
-	
-	/**
-	 * @return the isGhost
-	 */
-	public boolean isGhost() {
-		return isGhost;
-	}
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * @param isGhost the isGhost to set
-	 */
-	public void setGhost(boolean isGhost) {
-		this.isGhost = isGhost;
-	}
+  private Interface owner;
+  private IView view;
+  private JPanel drawArea = new JPanel();
+  private boolean keyboardState = false;
+  private boolean isGhost = false;
 
-	/**
-	 * The constructor method. <br>
-	 * Calls the init() method throwing an exception.
-	 */
-	public InternalInterface() {
-	}
+  private Combinable combinable;
 
-	/**
-	 * Sets the fonts used by this InternalInterface.
-	 */
-	public void setFonts() {
+  /**
+   * Returns the internal interface label.
+   * @return the internal interface label
+   */
+  public String getLabel() {
+    return "InternalInterface";
+  }
 
-		try {
-			UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
+  /**
+   * Returns the isGhost.
+   * @return the isGhost
+   */
+  public boolean isGhost() {
+    return isGhost;
+  }
 
-			Font fontCurrent = UIManager.getFont("Button.font");
-			String name = fontCurrent.getName();
+  /**
+   * Sets the isGhost.
+   * @param isGhost the isGhost to set
+   */
+  public void setGhost(boolean isGhost) {
+    this.isGhost = isGhost;
+  }
 
-			// Creates similar font with the specified style and size
-			FontUIResource fontResourceNew = new FontUIResource(name, Font.PLAIN, 12);
+  /**
+   * The constructor method. <br>
+   * Calls the init() method throwing an exception.
+   */
+  public InternalInterface() {
+  }
 
-			// Sets all items fonts
-			UIManager.put("Button.font", fontResourceNew);
-			UIManager.put("CheckBox.font", fontResourceNew);
-			UIManager.put("CheckBoxMenuItem.font", fontResourceNew);
-			UIManager.put("ColorChooser.font", fontResourceNew);
-			UIManager.put("ComboBox.font", fontResourceNew);
-			UIManager.put("DesktopIcon.font", fontResourceNew);
-			UIManager.put("EditorPane.font", fontResourceNew);
-			UIManager.put("InternalFrame.font", fontResourceNew);
-			UIManager.put("Label.font", fontResourceNew);
-			UIManager.put("List.font", fontResourceNew);
-			UIManager.put("MenuBar.font", fontResourceNew);
-			UIManager.put("Menu.font", fontResourceNew);
-			UIManager.put("MenuItem.font", fontResourceNew);
-			UIManager.put("OptionPane.font", fontResourceNew);
-			UIManager.put("PasswordField.font", fontResourceNew);
-			UIManager.put("PopupMenu.font", fontResourceNew);
-			UIManager.put("ProgressBar.font", fontResourceNew);
-			UIManager.put("RadioButton.font", fontResourceNew);
-			UIManager.put("RadioButtonMenuItem.font", fontResourceNew);
-			UIManager.put("ScrollPane.font", fontResourceNew);
-			UIManager.put("TabbedPane.font", fontResourceNew);
-			UIManager.put("TableHeader.font", fontResourceNew);
-			UIManager.put("TextArea.font", fontResourceNew);
-			UIManager.put("TextField.font", fontResourceNew);
-			UIManager.put("TextPane.font", fontResourceNew);
-			UIManager.put("TitledBorder.font", fontResourceNew);
-			UIManager.put("ToggleButton.font", fontResourceNew);
-			UIManager.put("ToolBar.font", fontResourceNew);
-			UIManager.put("ToolTip.font", fontResourceNew);
-			UIManager.put("Tree.font", fontResourceNew);
-			UIManager.put("Viewport.font", fontResourceNew);
+  /**
+   * Sets the fonts used by this InternalInterface.
+   */
+  public void setFonts() {
 
-		} catch (Exception e) {
-		}
-	}
+    try {
+      UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
 
-	/**
-	 * Returns the current view.
-	 * @return The current view.
-	 */
-	public IView getView() {
-		return this.view;
-	}
+      Font fontCurrent = UIManager.getFont("Button.font");
+      String name = fontCurrent.getName();
 
-	/**
-	 * Sets the initial Interface.
-	 */
-	public abstract void setInitialInterface();
+      // Creates similar font with the specified style and size
+      FontUIResource fontResourceNew = new FontUIResource(name, Font.PLAIN, 12);
 
-	/** {@inheritDoc} */
-	public void actionPerformed(ActionEvent evt) {
-		CommandHolder obj = (CommandHolder) evt.getSource();
-		obj.getCommand().execute();
-	}
+      // Sets all items fonts
+      UIManager.put("Button.font", fontResourceNew);
+      UIManager.put("CheckBox.font", fontResourceNew);
+      UIManager.put("CheckBoxMenuItem.font", fontResourceNew);
+      UIManager.put("ColorChooser.font", fontResourceNew);
+      UIManager.put("ComboBox.font", fontResourceNew);
+      UIManager.put("DesktopIcon.font", fontResourceNew);
+      UIManager.put("EditorPane.font", fontResourceNew);
+      UIManager.put("InternalFrame.font", fontResourceNew);
+      UIManager.put("Label.font", fontResourceNew);
+      UIManager.put("List.font", fontResourceNew);
+      UIManager.put("MenuBar.font", fontResourceNew);
+      UIManager.put("Menu.font", fontResourceNew);
+      UIManager.put("MenuItem.font", fontResourceNew);
+      UIManager.put("OptionPane.font", fontResourceNew);
+      UIManager.put("PasswordField.font", fontResourceNew);
+      UIManager.put("PopupMenu.font", fontResourceNew);
+      UIManager.put("ProgressBar.font", fontResourceNew);
+      UIManager.put("RadioButton.font", fontResourceNew);
+      UIManager.put("RadioButtonMenuItem.font", fontResourceNew);
+      UIManager.put("ScrollPane.font", fontResourceNew);
+      UIManager.put("TabbedPane.font", fontResourceNew);
+      UIManager.put("TableHeader.font", fontResourceNew);
+      UIManager.put("TextArea.font", fontResourceNew);
+      UIManager.put("TextField.font", fontResourceNew);
+      UIManager.put("TextPane.font", fontResourceNew);
+      UIManager.put("TitledBorder.font", fontResourceNew);
+      UIManager.put("ToggleButton.font", fontResourceNew);
+      UIManager.put("ToolBar.font", fontResourceNew);
+      UIManager.put("ToolTip.font", fontResourceNew);
+      UIManager.put("Tree.font", fontResourceNew);
+      UIManager.put("Viewport.font", fontResourceNew);
 
-	/** {@inheritDoc} */
-	public void update(Observable arg0, Object arg1) {
-	}
+    } catch (Exception e) {
+      //does nothing
+    }
+  }
 
-	/**
-	 * Returns this InternalInterface's parent.
-	 * @return This InternalInterface's parent
-	 */
-	public Interface getOwner() {
-		return owner;
-	}
+  /**
+   * Returns the current view.
+   * @return The current view.
+   */
+  public IView getView() {
+    return this.view;
+  }
 
-	/**
-	 * Set this InternalInterface's owner.
-	 * @param owner This InternalInterface's owner
-	 */
-	public void setOwner(Interface owner) {
-		this.owner = owner;
-	}
+  /**
+   * Sets the initial Interface.
+   */
+  public abstract void setInitialInterface();
 
-	/**
-	 * Set this InternalInterface's keyboardState.
-	 * @param state This InternalInterface's keyboardState
-	 */
-	public void setKeyboardState(boolean state) {
-		this.keyboardState = state;
-	}
+  @Override
+  public void actionPerformed(ActionEvent evt) {
+    CommandHolder obj = (CommandHolder) evt.getSource();
+    obj.getCommand().execute();
+  }
 
-	/**
-	 * Returns this InternalInterface's keyboardState.
-	 * @return This InternalInterface's keyboardState
-	 */
-	public boolean isKeyboardOn() {
-		return this.keyboardState;
-	}
+  @Override
+  public void update(Observable arg0, Object arg1) {
+  }
 
-	/**
-	 * Updates this InternalInterface's owner. <br>
-	 * This method is called by the event handler when a internalFrameActivated event happens.
-	 */
-	public void updateOwner() {
-		owner.addMenu(this.getMenuList());
-		owner.addToolbar(this.getNorthToolBarList(), InsaneConstants.TOOLBAR_NORTH);
-		owner.addToolbar(this.getEastToolBarList(), InsaneConstants.TOOLBAR_EAST);
-		owner.addToolbar(this.getWestToolBarList(), InsaneConstants.TOOLBAR_WEST);
-		owner.repaint();
-	}
+  /**
+   * Returns this InternalInterface's parent.
+   * @return This InternalInterface's parent
+   */
+  public Interface getOwner() {
+    return owner;
+  }
 
-	
-	/**
-	 * Returns the JMenus to be added to its owner.
-	 * @return The JMenus to be added to its owner
-	 */
-	public abstract HalfEdgeDataStructure getModel();
-	
-	/**
-	 * Returns the JMenus to be added to its owner.
-	 * @return The JMenus to be added to its owner
-	 */
-	public abstract ArrayList<JMenu> getMenuList();
+  /**
+   * Set this InternalInterface's owner.
+   * @param owner This InternalInterface's owner
+   */
+  public void setOwner(Interface owner) {
+    this.owner = owner;
+  }
 
-	/**
-	 * Return the JToolBars to be added to its owner in North ToolBar.
-	 * @return The JToolBars to be added to its owner in North ToolBar
-	 */
-	public abstract ArrayList<JToolBar> getNorthToolBarList();
+  /**
+   * Set this InternalInterface's keyboardState.
+   * @param state This InternalInterface's keyboardState
+   */
+  public void setKeyboardState(boolean state) {
+    this.keyboardState = state;
+  }
 
-	/**
-	 * Return the JToolBars to be added to its owner in East ToolBar.
-	 * @return The JToolBars to be added to its owner in East ToolBar
-	 */
-	public abstract ArrayList<JToolBar> getEastToolBarList();
+  /**
+   * Returns this InternalInterface's keyboardState.
+   * @return This InternalInterface's keyboardState
+   */
+  public boolean isKeyboardOn() {
+    return this.keyboardState;
+  }
 
-	/**
-	 * Return the JToolBars to be added to its owner in West ToolBar.
-	 * @return The JToolBars to be added to its owner in West ToolBar
-	 */
-	public abstract ArrayList<JToolBar> getWestToolBarList();
-	
-	/**
-	 * Return the ImageIcon to be shown in the title bar.
-	 * @return The ImageIcon to be shown in the title bar
-	 */
-	public Image getInternalFrameIcon() {
-		Image ico = this.getOwner().getIconImage();
-		return ico;
-	}
-	
-	/**
-	 * Sets state undo and redo.
-	 */
-	public abstract void setStateUndoRedo();
+  /**
+   * Updates this InternalInterface's owner. <br>
+   * This method is called by the event handler when a internalFrameActivated
+   * event happens.
+   */
+  public void updateOwner() {
+    owner.addMenu(this.getMenuList());
+    owner.addToolbar(this.getNorthToolBarList(), InsaneConstants.TOOLBAR_NORTH);
+    owner.addToolbar(this.getEastToolBarList(), InsaneConstants.TOOLBAR_EAST);
+    owner.addToolbar(this.getWestToolBarList(), InsaneConstants.TOOLBAR_WEST);
+    owner.repaint();
+  }
 
-	/**
-	 * @return the drawArea
-	 */
-	public JPanel getDrawArea() {
-		return drawArea;
-	}
+  /**
+   * Returns the JMenus to be added to its owner.
+   * @return The JMenus to be added to its owner
+   */
+  public abstract HalfEdgeDataStructure getModel();
 
-	/**
-	 * @param drawArea the drawArea to set
-	 */
-	public void setDrawArea(JPanel drawArea) {
-		this.drawArea = drawArea;
-	}
+  /**
+   * Returns the JMenus to be added to its owner.
+   * @return The JMenus to be added to its owner
+   */
+  public abstract ArrayList<JMenu> getMenuList();
 
-	/**
-	 * @return the keyboardState
-	 */
-	public boolean isKeyboardState() {
-		return keyboardState;
-	}
+  /**
+   * Return the JToolBars to be added to its owner in North ToolBar.
+   * @return The JToolBars to be added to its owner in North ToolBar
+   */
+  public abstract ArrayList<JToolBar> getNorthToolBarList();
 
-	/**
-	 * @param view the view to set
-	 */
-	public void setView(IView view) {
-		this.view = view;
-	}
-	
-	/**
-	 * @return the combinable
-	 */
-	public Combinable getCombinable() {
-		return combinable;
-	}
+  /**
+   * Return the JToolBars to be added to its owner in East ToolBar.
+   * @return The JToolBars to be added to its owner in East ToolBar
+   */
+  public abstract ArrayList<JToolBar> getEastToolBarList();
 
-	/**
-	 * @param combinable the combinable to set
-	 */
-	public void setCombinable(Combinable combinable) {
-		this.combinable = combinable;
-	}
+  /**
+   * Return the JToolBars to be added to its owner in West ToolBar.
+   * @return The JToolBars to be added to its owner in West ToolBar
+   */
+  public abstract ArrayList<JToolBar> getWestToolBarList();
+
+  /**
+   * Return the ImageIcon to be shown in the title bar.
+   * @return The ImageIcon to be shown in the title bar
+   */
+  public Image getInternalFrameIcon() {
+    Image ico = this.getOwner().getIconImage();
+    return ico;
+  }
+
+  /**
+   * Sets state undo and redo.
+   */
+  public abstract void setStateUndoRedo();
+
+  /**
+   * Returns the drawArea.
+   * @return the drawArea
+   */
+  public JPanel getDrawArea() {
+    return drawArea;
+  }
+
+  /**
+   * Sets the drawArea.
+   * @param drawArea the drawArea to set
+   */
+  public void setDrawArea(JPanel drawArea) {
+    this.drawArea = drawArea;
+  }
+
+  /**
+   * Returns the keyboardState.
+   * @return the keyboardState
+   */
+  public boolean isKeyboardState() {
+    return keyboardState;
+  }
+
+  /**
+   * Sets View.
+   * @param view the view to set
+   */
+  public void setView(IView view) {
+    this.view = view;
+  }
+
+  /**
+   * Returns the combinable.
+   * @return the combinable
+   */
+  public Combinable getCombinable() {
+    return combinable;
+  }
+
+  /**
+   * Sets the combinable.
+   * @param combinable the combinable to set
+   */
+  public void setCombinable(Combinable combinable) {
+    this.combinable = combinable;
+  }
 
 }

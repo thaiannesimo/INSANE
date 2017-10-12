@@ -36,166 +36,221 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.util.HashMap;
 
-/** An interface for singular integration classes.
+/**
+ * An interface for singular integration classes.
+ * 
  * @author Filipe Emanuel
- * @since August 2012 */
+ * @since August 2012
+ */
 public abstract class BemIntegrator {
 
-	public static final String REGULAR = "REGULAR";
-	public static final String WEAKLY_SINGULAR = "WEAKLY_SINGULAR";
-	public static final String STRONGLY_SINGULAR = "STRONGLY_SINGULAR";
-	public static final String HYPER_SINGULAR = "STRONGLY_SINGULAR";
+  public static final String REGULAR = "REGULAR";
+  public static final String WEAKLY_SINGULAR = "WEAKLY_SINGULAR";
+  public static final String STRONGLY_SINGULAR = "STRONGLY_SINGULAR";
+  public static final String HYPER_SINGULAR = "STRONGLY_SINGULAR";
 
-	/** Evaluate BEM integrations.
-	 * @param key An id key tag for which kernel to integrate.
-	 * @param e The element to be integrated.
-	 * @param cp The collocation node.
-	 * @param fs The fundamental solution.
-	 * @return A matrix with the integration coefficients for the given e, cp, fs and key. */
-	public abstract IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs);
+  /**
+   * Evaluate BEM integrations.
+   * 
+   * @param key An id key tag for which kernel to integrate.
+   * @param e The element to be integrated.
+   * @param cp The collocation node.
+   * @param fs The fundamental solution.
+   * @return A matrix with the integration coefficients for the given e, cp, fs
+   *         and key.
+   */
+  public abstract IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs);
 
-	/** Evaluate BEM integrations.
-	 * @param coefficientsMap A hash map to hold the integration coefficients.
-	 * @param kernelKey The string of the current kernel.
-	 * @param kernelToIntegrate A int[] with the kernel to be integrated.
-	 * @param e The element to be integrated.
-	 * @param cp The collocation node.
-	 * @param fs The fundamental solution. */
-	public void integrate(HashMap<String, IMatrix> coefficientsMap, String kernelKey, int[] kernelToIntegrate, BemElement e, BemNode cp, FundamentalSolution fs) {
-		coefficientsMap.put(kernelKey, integrate(kernelToIntegrate[0], e, cp, fs));
-	}
+  /**
+   * Evaluate BEM integrations.
+   * 
+   * @param coefficientsMap A hash map to hold the integration coefficients.
+   * @param kernelKey The string of the current kernel.
+   * @param kernelToIntegrate A int[] with the kernel to be integrated.
+   * @param e The element to be integrated.
+   * @param cp The collocation node.
+   * @param fs The fundamental solution.
+   */
+  public void integrate(HashMap<String, IMatrix> coefficientsMap, String kernelKey, int[] kernelToIntegrate,
+      BemElement e, BemNode cp, FundamentalSolution fs) {
+    coefficientsMap.put(kernelKey, integrate(kernelToIntegrate[0], e, cp, fs));
+  }
 
-	/**Returns an adequate instance of BemIntegrator for the given parameters.
-	 * @param key A fundamental solution key.
-	 * @param be A BemElement.
-	 * @return An adequate instance of BemIntegrator for the given parameters. */
-	public static BemIntegrator createInstance(int key, BemElement be) {
+  /**
+   * Returns an adequate instance of BemIntegrator for the given parameters.
+   * 
+   * @param key A fundamental solution key.
+   * @param be A BemElement.
+   * @return An adequate instance of BemIntegrator for the given parameters.
+   */
+  public static BemIntegrator createInstance(int key, BemElement be) {
 
-		int order = ((BemProblemDriver) be.getProblemDriver()).getFundamentalSolution().getKernelSingularityOrder(key);
+    int order = ((BemProblemDriver) be.getProblemDriver()).getFundamentalSolution().getKernelSingularityOrder(key);
 
-		int domain = be.getAnalysisModel().getDominion();
-		int nNaturalCoords = be.getShape().getNumberOfNaturalCoords();
+    int domain = be.getAnalysisModel().getDominion();
+    int nNaturalCoords = be.getShape().getNumberOfNaturalCoords();
 
-		String singularity = getElementIntegrationSingularity(order, nNaturalCoords);
+    String singularity = getElementIntegrationSingularity(order, nNaturalCoords);
 
-		if (nNaturalCoords == 0) { return null; }
-		
-		if (singularity.equals(REGULAR)) {
-				return new BemRegularIntegrator();
-		}
+    if (nNaturalCoords == 0) {
+      return null;
+    }
 
-		if (singularity.equals(WEAKLY_SINGULAR)) {
-			switch (nNaturalCoords) {
-			case 1:
-				
-				if (be.getShape() instanceof BL1) {
-					return new BemAnalyticalIntegrator();
-				} else {
-					return new Weakly1DHuang();
-				}
-			
-			case 2:
-				
-				if (be.getShape() instanceof BT3) {
-					return new Weakly2DTriangularElements();
-				} else {
-					return new Weakly2D3DLachatWatson();
-				} 
-				
-			case 3: return new Weakly2D3DLachatWatson();
-			default: throw new UnsupportedOperationException("Error defining singular integration technique.");
-			}
-		}
+    if (singularity.equals(REGULAR)) {
+      return new BemRegularIntegrator();
+    }
 
-		if (singularity.equals(STRONGLY_SINGULAR)) {
-			switch (domain) {
-			
-			case 2:
-				switch (nNaturalCoords) {
-				case 1:
-					
-				if (be.getShape() instanceof BL1) {
-					return new BemAnalyticalIntegrator();
-				} else {
-					return new Strongly1DGuiggianiCasalini();
-				}
-				
-				case 2: 
-					
-				if (be.getShape() instanceof BT3) {
-					return new Strongly2DTriangularElements();
-				} else {
-					return new Strongly2D3DGaoDavies();
-				}	
-					
-				default: throw new UnsupportedOperationException("Error defining singular integration technique.");
-				}
-				
-			case 3:
-				switch (nNaturalCoords) {
-				case 1: return new Strongly1DGuiggianiCasalini();
-				case 2: return new Strongly2DGuiggianiGigante();
-				case 3: return new Strongly2D3DGaoDavies();
-				default: throw new UnsupportedOperationException("Error defining singular integration technique.");
-				}
-			default:
-				throw new UnsupportedOperationException("Error defining singular integration technique: Undefined domain.");
-			}
-		}
+    if (singularity.equals(WEAKLY_SINGULAR)) {
+      switch (nNaturalCoords) {
+      case 1:
 
-		if (singularity.equals(HYPER_SINGULAR)) {
-			return null;
-		}
+        if (be.getShape() instanceof BL1) {
+          return new BemAnalyticalIntegrator();
+        } else {
+          return new Weakly1DHuang();
+        }
 
-		throw new UnsupportedOperationException("Error defining singular integration technique: Undefined type of singularity.");
+      case 2:
 
-	}
+        if (be.getShape() instanceof BT3) {
+          return new Weakly2DTriangularElements();
+        } else {
+          return new Weakly2D3DLachatWatson();
+        }
 
-	/**Returns the singularity classification for the given fundamental solution singularity order and integration domain.
-	 * @param order The fundamental solution singularity order.
-	 * @param nNaturalCoords Number of natural coordinates used for element discretization.
-	 * @return The singularity classification order. */
-	private static String getElementIntegrationSingularity(int order, int nNaturalCoords) {
+      case 3:
+        return new Weakly2D3DLachatWatson();
+      default:
+        throw new UnsupportedOperationException("Error defining singular integration technique.");
+      }
+    }
 
-		String sing = null;
+    if (singularity.equals(STRONGLY_SINGULAR)) {
+      switch (domain) {
 
-		switch (nNaturalCoords) {
-		case 0: // (* Singular integration not defined for one node elements. *)
-			break;
-		case 1:
-			switch (order) {
-			case 0: sing = BemIntegrator.REGULAR; break;
-			case 1: sing = BemIntegrator.WEAKLY_SINGULAR; break;
-			case 2: sing = BemIntegrator.STRONGLY_SINGULAR; break;
-			case 3: sing = BemIntegrator.HYPER_SINGULAR; break;
-			default: throw new UnsupportedOperationException("Undefined type of singularity.");
-			}
-			break;
-		case 2:
-			switch (order) {
-			case 0: sing = BemIntegrator.REGULAR; break;
-			case 1: sing = BemIntegrator.WEAKLY_SINGULAR; break; // yet to check!
-			case 2: sing = BemIntegrator.WEAKLY_SINGULAR; break;
-			case 3: sing = BemIntegrator.STRONGLY_SINGULAR; break;
-			case 4: sing = BemIntegrator.HYPER_SINGULAR; break;
-			default: throw new UnsupportedOperationException("Undefined type of singularity.");
-			}
-			break;
-		case 3:
-			switch (order) {
-			case 0: sing = BemIntegrator.REGULAR; break;
-			case 3: sing = BemIntegrator.WEAKLY_SINGULAR; break;
-			case 4: sing = BemIntegrator.STRONGLY_SINGULAR; break;
-			default: throw new UnsupportedOperationException("Undefined type of singularity.");
-			}
-			break;
-		default:
-			throw new UnsupportedOperationException("Too many natural coordinates.");
-		}
+      case 2:
+        switch (nNaturalCoords) {
+        case 1:
 
-		return sing;
+          if (be.getShape() instanceof BL1) {
+            return new BemAnalyticalIntegrator();
+          } else {
+            return new Strongly1DGuiggianiCasalini();
+          }
 
-	}
+        case 2:
 
+          if (be.getShape() instanceof BT3) {
+            return new Strongly2DTriangularElements();
+          } else {
+            return new Strongly2D3DGaoDavies();
+          }
+
+        default:
+          throw new UnsupportedOperationException("Error defining singular integration technique.");
+        }
+
+      case 3:
+        switch (nNaturalCoords) {
+        case 1:
+          return new Strongly1DGuiggianiCasalini();
+        case 2:
+          return new Strongly2DGuiggianiGigante();
+        case 3:
+          return new Strongly2D3DGaoDavies();
+        default:
+          throw new UnsupportedOperationException("Error defining singular integration technique.");
+        }
+      default:
+        throw new UnsupportedOperationException("Error defining singular integration technique: Undefined domain.");
+      }
+    }
+
+    if (singularity.equals(HYPER_SINGULAR)) {
+      return null;
+    }
+
+    throw new UnsupportedOperationException(
+        "Error defining singular integration technique: Undefined type of singularity.");
+
+  }
+
+  /**
+   * Returns the singularity classification for the given fundamental solution
+   * singularity order and integration domain.
+   * 
+   * @param order The fundamental solution singularity order.
+   * @param nNaturalCoords Number of natural coordinates used for element
+   *          discretization.
+   * @return The singularity classification order.
+   */
+  private static String getElementIntegrationSingularity(int order, int nNaturalCoords) {
+
+    String sing = null;
+
+    switch (nNaturalCoords) {
+    case 0: // (* Singular integration not defined for one node elements. *)
+      break;
+    case 1:
+      switch (order) {
+      case 0:
+        sing = BemIntegrator.REGULAR;
+        break;
+      case 1:
+        sing = BemIntegrator.WEAKLY_SINGULAR;
+        break;
+      case 2:
+        sing = BemIntegrator.STRONGLY_SINGULAR;
+        break;
+      case 3:
+        sing = BemIntegrator.HYPER_SINGULAR;
+        break;
+      default:
+        throw new UnsupportedOperationException("Undefined type of singularity.");
+      }
+      break;
+    case 2:
+      switch (order) {
+      case 0:
+        sing = BemIntegrator.REGULAR;
+        break;
+      case 1:
+        sing = BemIntegrator.WEAKLY_SINGULAR;
+        break; // yet to check!
+      case 2:
+        sing = BemIntegrator.WEAKLY_SINGULAR;
+        break;
+      case 3:
+        sing = BemIntegrator.STRONGLY_SINGULAR;
+        break;
+      case 4:
+        sing = BemIntegrator.HYPER_SINGULAR;
+        break;
+      default:
+        throw new UnsupportedOperationException("Undefined type of singularity.");
+      }
+      break;
+    case 3:
+      switch (order) {
+      case 0:
+        sing = BemIntegrator.REGULAR;
+        break;
+      case 3:
+        sing = BemIntegrator.WEAKLY_SINGULAR;
+        break;
+      case 4:
+        sing = BemIntegrator.STRONGLY_SINGULAR;
+        break;
+      default:
+        throw new UnsupportedOperationException("Undefined type of singularity.");
+      }
+      break;
+    default:
+      throw new UnsupportedOperationException("Too many natural coordinates.");
+    }
+
+    return sing;
+
+  }
 
 }

@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
@@ -38,63 +39,65 @@ import java.util.LinkedList;
 
 /**
  * A command to make polygonal holes using the mouse.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 30 jan 2009
  */
 public class MakePolygonalHoleMouseCommand2 implements Command {
 
-	private InternalInterface			intFrame;
-	private Controller				controller;
-	private DrawingArea				da;
-	private HalfEdgeDataStructure		dataStructure;
-	private Face						faceOriginal;
-	private LinkedList<Vertex>			vList;
+  private InternalInterface intFrame;
+  private Controller controller;
+  private DrawingArea da;
+  private HalfEdgeDataStructure dataStructure;
+  private Face faceOriginal;
+  private LinkedList<Vertex> vList;
 
-	/**
-	 * Default constructor.
-	 * @param parent The InternalInterfaceGeo
-	 */
-	public MakePolygonalHoleMouseCommand2(InternalInterface parent) {
-		this.intFrame = parent;
-		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-		this.da = ((IView) intFrame.getView()).getDrawingArea();
-		this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
-		this.vList = ((MakePolygonalHoleMouseCommand) da.getClickedCommand()).getVList();
-		this.faceOriginal = ((MakePolygonalHoleMouseCommand) da.getClickedCommand()).getFaceOriginal();
-	}
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterfaceGeo
+   */
+  public MakePolygonalHoleMouseCommand2(InternalInterface parent) {
+    this.intFrame = parent;
+    this.controller = (Controller) ((IView) intFrame.getView()).getController();
+    this.da = ((IView) intFrame.getView()).getDrawingArea();
+    this.dataStructure = ((Controller) ((IView) parent.getView()).getController()).getModel();
+    this.vList = ((MakePolygonalHoleMouseCommand) da.getClickedCommand()).getVList();
+    this.faceOriginal = ((MakePolygonalHoleMouseCommand) da.getClickedCommand()).getFaceOriginal();
+  }
 
-	/**
-	 * The execute method.<br>
-	 */
-	public void execute() {
-		makeHole();
-		da.removeAllCommands();
-		new CancelCommand(intFrame);
-	}
+  /**
+   * The execute method.<br>
+   */
+  public void execute() {
+    makeHole();
+    da.removeAllCommands();
+    new CancelCommand(intFrame);
+  }
 
-	/**
-	 * Makes the polygonal hole.
-	 */
-	private void makeHole() {
-		// kills the internal face and creates the hole on the original face
-		CreateHole opKFMH = new CreateHole(dataStructure);
-		opKFMH.makeHoleByVertices(faceOriginal, vList);
-		
-		controller.setModel(dataStructure);
-		da.recompose();
-		da.display();
-		
-		controller.deSelectAll();
-	}
-	
-	/** The undo method. */
-	public void undo() {
-		
-	}
+  /**
+   * Makes the polygonal hole.
+   */
+  private void makeHole() {
+    // kills the internal face and creates the hole on the original face
+    CreateHole opKfmh = new CreateHole(dataStructure);
+    opKfmh.makeHoleByVertices(faceOriginal, vList);
 
-	/** The redo method. */
-	public void redo() {
-		
-	}
-	
+    controller.setModel(dataStructure);
+    da.recompose();
+    da.display();
+
+    controller.deSelectAll();
+  }
+
+  /** The undo method. */
+  public void undo() {
+
+  }
+
+  /** The redo method. */
+  public void redo() {
+
+  }
+
 }

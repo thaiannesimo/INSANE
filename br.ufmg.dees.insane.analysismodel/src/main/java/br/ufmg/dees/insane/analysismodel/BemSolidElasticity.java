@@ -36,7 +36,6 @@ import java.util.HashMap;
 
 /**
  * A abstract class for BemSolid analysis models.
- * 
  * @author Filipe Emanuel.
  * @since September 2011.
  */
@@ -50,7 +49,7 @@ public class BemSolidElasticity extends BemSolid {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 3 * n;
   }
 
@@ -65,7 +64,7 @@ public class BemSolidElasticity extends BemSolid {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
@@ -75,15 +74,13 @@ public class BemSolidElasticity extends BemSolid {
 
   @Override
   public String[] getDualInternalVariablesLabels() {
-    String[] dLabels = { "Stress_Sxx", "Stress_Syy", "Stress_Szz", "Stress_Sxy", "Stress_Sxz",
-        "Stress_Syz" };
+    String[] dLabels = { "Stress_Sxx", "Stress_Syy", "Stress_Szz", "Stress_Sxy", "Stress_Sxz", "Stress_Syz" };
     return dLabels;
   }
 
   @Override
   public String[] getInternalVariablesLabels() {
-    String[] dLabels = { "Strain_exx", "Strain_eyy", "Strain_ezz", "Strain_2exy", "Strain_2exz",
-        "Strain_2eyz" };
+    String[] dLabels = { "Strain_exx", "Strain_eyy", "Strain_ezz", "Strain_2exy", "Strain_2exz", "Strain_2eyz" };
     return dLabels;
   }
 
@@ -132,8 +129,7 @@ public class BemSolidElasticity extends BemSolid {
   }
 
   @Override
-  public IMatrix getDisplacementGradientBMatrix(HashMap<String, Double> matValues, IMatrix dl,
-      IMatrix cN) {
+  public IMatrix getDisplacementGradientBMatrix(HashMap<String, Double> matValues, IMatrix dl, IMatrix cN) {
 
     int iNodesPerElem = cN.getNumRow();
     int iDoF = cN.getNumCol();
@@ -169,44 +165,34 @@ public class BemSolidElasticity extends BemSolid {
 
     for (int alpha = 0; alpha < iNodesPerElem; alpha++) {
 
-      mBkmia.setElement(0, alpha * iDoF,
-          xsi1xl1 * dl.getElement(0, alpha) + xsi2xl1 * dl.getElement(1, alpha));
-      mBkmia.setElement(1, alpha * iDoF,
-          xsi1xl2 * dl.getElement(0, alpha) + xsi2xl2 * dl.getElement(1, alpha));
+      mBkmia.setElement(0, alpha * iDoF, xsi1xl1 * dl.getElement(0, alpha) + xsi2xl1 * dl.getElement(1, alpha));
+      mBkmia.setElement(1, alpha * iDoF, xsi1xl2 * dl.getElement(0, alpha) + xsi2xl2 * dl.getElement(1, alpha));
       mBkmia.setElement(2, alpha * iDoF, 0);
       mBkmia.setElement(3, alpha * iDoF, 0);
       mBkmia.setElement(4, alpha * iDoF, 0);
       mBkmia.setElement(5, alpha * iDoF, 0);
       mBkmia.setElement(6, alpha * iDoF, 0);
       mBkmia.setElement(7, alpha * iDoF, 0);
-      mBkmia.setElement(8, alpha * iDoF, -(dLambda / (dLambda + 2 * dMi))
-          * (xsi1xl1 * dl.getElement(0, alpha) + xsi2xl1 * dl.getElement(1, alpha)));
+      mBkmia.setElement(8, alpha * iDoF, -(dLambda / (dLambda + 2 * dMi)) * (xsi1xl1 * dl.getElement(0, alpha) + xsi2xl1 * dl.getElement(1, alpha)));
 
       mBkmia.setElement(0, alpha * iDoF + 1, 0);
       mBkmia.setElement(1, alpha * iDoF + 1, 0);
       mBkmia.setElement(2, alpha * iDoF + 1, 0);
-      mBkmia.setElement(3, alpha * iDoF + 1,
-          xsi1xl1 * dl.getElement(0, alpha) + xsi2xl1 * dl.getElement(1, alpha));
-      mBkmia.setElement(4, alpha * iDoF + 1,
-          xsi1xl2 * dl.getElement(0, alpha) + xsi2xl2 * dl.getElement(1, alpha));
+      mBkmia.setElement(3, alpha * iDoF + 1, xsi1xl1 * dl.getElement(0, alpha) + xsi2xl1 * dl.getElement(1, alpha));
+      mBkmia.setElement(4, alpha * iDoF + 1, xsi1xl2 * dl.getElement(0, alpha) + xsi2xl2 * dl.getElement(1, alpha));
       mBkmia.setElement(5, alpha * iDoF + 1, 0);
       mBkmia.setElement(6, alpha * iDoF + 1, 0);
       mBkmia.setElement(7, alpha * iDoF + 1, 0);
-      mBkmia.setElement(8, alpha * iDoF + 1, -(dLambda / (dLambda + 2 * dMi))
-          * (xsi1xl2 * dl.getElement(0, alpha) + xsi2xl2 * dl.getElement(1, alpha)));
+      mBkmia.setElement(8, alpha * iDoF + 1, -(dLambda / (dLambda + 2 * dMi)) * (xsi1xl2 * dl.getElement(0, alpha) + xsi2xl2 * dl.getElement(1, alpha)));
 
       mBkmia.setElement(0, alpha * iDoF + 2, 0);
       mBkmia.setElement(1, alpha * iDoF + 2, 0);
-      mBkmia.setElement(2, alpha * iDoF + 2,
-          -(xsi1xl1 * dl.getElement(0, alpha) + xsi2xl1 * dl.getElement(1, alpha)));
+      mBkmia.setElement(2, alpha * iDoF + 2, -(xsi1xl1 * dl.getElement(0, alpha) + xsi2xl1 * dl.getElement(1, alpha)));
       mBkmia.setElement(3, alpha * iDoF + 2, 0);
       mBkmia.setElement(4, alpha * iDoF + 2, 0);
-      mBkmia.setElement(5, alpha * iDoF + 2,
-          -(xsi1xl2 * dl.getElement(0, alpha) + xsi2xl2 * dl.getElement(1, alpha)));
-      mBkmia.setElement(6, alpha * iDoF + 2,
-          xsi1xl1 * dl.getElement(0, alpha) + xsi2xl1 * dl.getElement(1, alpha));
-      mBkmia.setElement(7, alpha * iDoF + 2,
-          xsi1xl2 * dl.getElement(0, alpha) + xsi2xl2 * dl.getElement(1, alpha));
+      mBkmia.setElement(5, alpha * iDoF + 2, -(xsi1xl2 * dl.getElement(0, alpha) + xsi2xl2 * dl.getElement(1, alpha)));
+      mBkmia.setElement(6, alpha * iDoF + 2, xsi1xl1 * dl.getElement(0, alpha) + xsi2xl1 * dl.getElement(1, alpha));
+      mBkmia.setElement(7, alpha * iDoF + 2, xsi1xl2 * dl.getElement(0, alpha) + xsi2xl2 * dl.getElement(1, alpha));
       mBkmia.setElement(8, alpha * iDoF + 2, 0);
 
     }
@@ -453,12 +439,9 @@ public class BemSolidElasticity extends BemSolid {
     coefficients.setElement(0, 0, (1 / m1) * jac11);
     coefficients.setElement(0, 1, (1 / m1) * jac21);
     coefficients.setElement(0, 2, (1 / m1) * jac31);
-    coefficients.setElement(1, 0,
-        n2 * coefficients.getElement(0, 2) - n3 * coefficients.getElement(0, 1));
-    coefficients.setElement(1, 1,
-        n3 * coefficients.getElement(0, 0) - n1 * coefficients.getElement(0, 2));
-    coefficients.setElement(1, 2,
-        n1 * coefficients.getElement(0, 1) - n2 * coefficients.getElement(0, 0));
+    coefficients.setElement(1, 0, n2 * coefficients.getElement(0, 2) - n3 * coefficients.getElement(0, 1));
+    coefficients.setElement(1, 1, n3 * coefficients.getElement(0, 0) - n1 * coefficients.getElement(0, 2));
+    coefficients.setElement(1, 2, n1 * coefficients.getElement(0, 1) - n2 * coefficients.getElement(0, 0));
     coefficients.setElement(2, 0, n1);
     coefficients.setElement(2, 1, n2);
     coefficients.setElement(2, 2, n3);
@@ -467,7 +450,6 @@ public class BemSolidElasticity extends BemSolid {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getCompliance(IMatrix e) {
     IMatrix c = new IMatrix(6, 6);
@@ -508,7 +490,6 @@ public class BemSolidElasticity extends BemSolid {
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix reduceToMatrix(Tensor tensor) {
 
@@ -560,7 +541,6 @@ public class BemSolidElasticity extends BemSolid {
 
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(6, 6);
@@ -617,7 +597,6 @@ public class BemSolidElasticity extends BemSolid {
     return (d);
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor getComplianceTensor(IMatrix e) {
     Tensor c = new Tensor(4);
@@ -669,7 +648,6 @@ public class BemSolidElasticity extends BemSolid {
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
     Tensor s = new Tensor(4);
@@ -722,14 +700,12 @@ public class BemSolidElasticity extends BemSolid {
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
     // TODO Auto-generated method stub
     return s;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
     // TODO Auto-generated method stub

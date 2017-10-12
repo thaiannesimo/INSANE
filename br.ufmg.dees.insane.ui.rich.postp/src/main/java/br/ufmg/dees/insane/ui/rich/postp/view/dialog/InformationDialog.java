@@ -83,7 +83,7 @@ public class InformationDialog extends JDialog {
   public InformationDialog(GeneralInternalInterfacePostp parent, ArrayList<Object> selection) {
     this.intFrame = parent;
     this.selection = selection;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichPostp",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp",
         parent.getLocale());
     this.setTitle(bundle.getString("dlgInformationTitle"));
     init();
@@ -157,7 +157,6 @@ public class InformationDialog extends JDialog {
   private void initializeComponent(Object obj) {
 
     if (obj instanceof Vertex) {
-      Vertex vertex = (Vertex) obj;
       textArea = new JTextArea();
       textArea.setBackground(Color.black);
       textArea.setForeground(Color.GREEN);
@@ -169,20 +168,20 @@ public class InformationDialog extends JDialog {
       scrollTextArea.setAutoscrolls(true);
 
       panel = new JPanel();
+      Vertex vertex = (Vertex) obj;
 
       String text = "";
       text += "  " + "Node: " + vertex.getId() + "\n";
       text += "\n";
       text += "  " + "Coords: \n";
-      text += "  " + "X: " + vertex.getCoords().getX() + "\n" + "  " + "Y: "
-          + vertex.getCoords().getY() + "\n" + "  " + "Z: " + vertex.getCoords().getZ() + "\n";
+      text += "  " + "X: " + vertex.getCoords().getX() + "\n" + "  " + "Y: " + vertex.getCoords().getY() + "\n" + "  "
+          + "Z: " + vertex.getCoords().getZ() + "\n";
       text += "\n";
       text += "  " + "Values:\n";
       text += "  " + "Number of Values: " + (vertex.getKeys().size()) + "\n";
 
       for (int i = 0; i < vertex.getKeys().size(); i++) {
-        text += "  " + vertex.getKeys().get(i) + ": " + vertex.getValue(vertex.getKeys().get(i))
-            + "\n";
+        text += "  " + vertex.getKeys().get(i) + ": " + vertex.getValue(vertex.getKeys().get(i)) + "\n";
       }
 
       textArea.setText(text);
@@ -193,7 +192,6 @@ public class InformationDialog extends JDialog {
     }
 
     if (obj instanceof Face) {
-      Face face = (Face) obj;
       textArea = new JTextArea();
       textArea.setBackground(Color.black);
       textArea.setForeground(Color.GREEN);
@@ -204,6 +202,7 @@ public class InformationDialog extends JDialog {
       scrollTextArea = new JScrollPane();
       scrollTextArea.setAutoscrolls(true);
 
+      Face face = (Face) obj;
       panel = new JPanel();
 
       String text = "";
@@ -256,7 +255,6 @@ public class InformationDialog extends JDialog {
 
     }
     if (obj instanceof Edge) {
-      Edge edge = (Edge) obj;
 
       textArea = new JTextArea();
       textArea.setBackground(Color.black);
@@ -268,6 +266,7 @@ public class InformationDialog extends JDialog {
       scrollTextArea = new JScrollPane();
       scrollTextArea.setAutoscrolls(true);
 
+      Edge edge = (Edge) obj;
       panel = new JPanel();
 
       String text = "";

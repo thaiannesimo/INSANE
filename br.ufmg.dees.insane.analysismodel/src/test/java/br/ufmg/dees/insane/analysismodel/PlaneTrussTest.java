@@ -33,7 +33,6 @@ import junit.framework.TestCase;
 
 /**
  * Test class for PlaneTruss.
- * 
  * @author Flavio Fonseca
  * @since November 2007
  */
@@ -44,10 +43,8 @@ public class PlaneTrussTest extends TestCase {
   private IMatrix cN;
   private IVector u;
 
-  /** {@inheritDoc} */
   @Override
   protected void setUp() throws Exception {
-    // ptruss = new PlaneTruss();
 
     properties = new double[15];
     properties[0] = 5.0; // this.getLength();
@@ -94,8 +91,7 @@ public class PlaneTrussTest extends TestCase {
   }
 
   /**
-   * Class under test for IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IVector
-   * u).
+   * Class under test for IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IVector u).
    */
   public void testGetLocalGeoNonLinearStiffnessMatrix() {
     IMatrix k = new IMatrix(4, 4);

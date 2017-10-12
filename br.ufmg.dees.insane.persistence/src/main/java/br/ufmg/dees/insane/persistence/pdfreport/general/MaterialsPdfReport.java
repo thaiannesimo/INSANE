@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.persistence.pdfreport.general;
 
 import br.ufmg.dees.insane.persistence.documentation.MaterialDocumentation;
@@ -33,11 +34,11 @@ import com.itextpdf.text.Document;
 import com.itextpdf.text.Phrase;
 import com.itextpdf.text.pdf.PdfPTable;
 
-import org.apache.axiom.om.OMElement;
-
 import java.util.Iterator;
 
 import javax.xml.namespace.QName;
+
+import org.apache.axiom.om.OMElement;
 
 /**
  * A class to create a pdf report file from a INSANE xml file for any type of material.
@@ -45,78 +46,79 @@ import javax.xml.namespace.QName;
  * @since 21.05.2011
  */
 public class MaterialsPdfReport {
-	private Document doc;
-	private String xmlFile;
+  private Document doc;
+  private String xmlFile;
 
-	/**
-	 * Constructs an instance of MaterialsPDFReport and initializes the fields.
-	 * @param xmlFile The xml file name
-	 * @param doc The document
-	 */
-	public MaterialsPdfReport(Document doc, String xmlFile) {
-		this.doc = doc;
-		this.xmlFile = xmlFile;
-	}
+  /**
+   * Constructs an instance of MaterialsPDFReport and initializes the fields.
+   * @param xmlFile The xml file name
+   * @param doc The document
+   */
+  public MaterialsPdfReport(Document doc, String xmlFile) {
+    this.doc = doc;
+    this.xmlFile = xmlFile;
+  }
 
+  /**
+   * Creates the document.
+   * @return The document
+   */
+  @SuppressWarnings("rawtypes")
+  public Document getDoc() {
+    try {
+      Phrase inputInfo = new Phrase();
+      Chunk inputTitle = new Chunk("MATERIAL DATA"); // 0 spaces
+      inputTitle.setFont(PdfReportTools.boldFont());
+      inputInfo.add(inputTitle);
+      inputInfo.add(Chunk.NEWLINE);
+      OMElement root = PdfReportTools.readXmlFile(this.xmlFile);
+      String ns = root.getNamespace().getNamespaceURI();
+      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      // Read "<MaterialList ...>"
+      OMElement materialListElement = modelElement.getFirstChildWithName(new QName(ns, "MaterialList"));
+      if (!(materialListElement == null)) {
+        Iterator materialListIter = materialListElement.getChildElements();
+        while (materialListIter.hasNext()) {
+          OMElement materialNode = (OMElement) materialListIter.next();
+          // read each Material
+          if (!(materialNode == null) && (materialNode.getLocalName().trim().equals("Material"))) {
+            PdfPTable tableMat = new PdfPTable(2);
+            String className = materialNode.getAttributeValue(new QName(null, "class")).trim();
+            tableMat = PdfReportTools.getTable(materialNode);
+            inputInfo.add(new Chunk(MaterialDocumentation.getMaterialDescriptionAsEnumeration(className)));
+            inputInfo.add(tableMat);
+            inputInfo.add(Chunk.NEWLINE);
+          }
+        }
+      }
+      inputInfo.add(Chunk.NEWLINE);
+      doc.add(inputInfo);
+    } catch (Exception e) {
+      System.out.println("Error in MaterialsPDFReport->getDoc(): " + e.getMessage());
+    }
+    return doc;
+  }
 
-	/**
-	 * Creates the document.
-	 * @return The document
-	 */
-	@SuppressWarnings("rawtypes")
-	public Document getDoc() {
-		try {
-			OMElement root = PdfReportTools.readXmlFile(this.xmlFile);
-			String ns = root.getNamespace().getNamespaceURI();
-			Phrase inputInfo = new Phrase();
-			Chunk inputTitle = new Chunk("MATERIAL DATA"); // 0 spaces
-			inputTitle.setFont(PdfReportTools.boldFont());
-			inputInfo.add(inputTitle);
-			inputInfo.add(Chunk.NEWLINE);
-			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
-			// Read "<MaterialList ...>"
-			OMElement materialListElement = modelElement.getFirstChildWithName(new QName(ns, "MaterialList"));
-			if (!(materialListElement == null)) {
-				Iterator materialListIter = materialListElement.getChildElements();
-				while (materialListIter.hasNext()) {
-					OMElement materialNode = (OMElement) materialListIter.next();
-					// read each Material
-					if (!(materialNode == null) && (materialNode.getLocalName().trim().equals("Material"))) {
-						PdfPTable tableMat = new PdfPTable(2);
-						String className = materialNode.getAttributeValue(new QName(null, "class")).trim();
-						tableMat = PdfReportTools.getTable(materialNode);
-						inputInfo.add(new Chunk(MaterialDocumentation.getMaterialDescriptionAsEnumeration(className)));
-						inputInfo.add(tableMat);
-						inputInfo.add(Chunk.NEWLINE);
-					} 
-				} 
-			}
-			inputInfo.add(Chunk.NEWLINE);
-			doc.add(inputInfo);
-		} catch (Exception e) {
-			System.out.println("Error in MaterialsPDFReport->getDoc(): " + e.getMessage());
-		}
-		return doc;
-	}
+  /**
+   * Sets the doc.
+   * @param doc The doc to set
+   */
+  public void setDoc(Document doc) {
+    this.doc = doc;
+  }
 
-	/**
-	 * @param doc The doc to set
-	 */
-	public void setDoc(Document doc) {
-		this.doc = doc;
-	}
+  /**
+   * Returns the xmlFile.
+   * @return the xmlFile
+   */
+  public String getXmlFile() {
+    return xmlFile;
+  }
 
-	/**
-	 * @return the xmlFile
-	 */
-	public String getXmlFile() {
-		return xmlFile;
-	}
-
-	/**
-	 * @param xmlFile The xmlFile to set.
-	 */
-	public void setXmlFile(String xmlFile) {
-		this.xmlFile = xmlFile;
-	}
+  /**
+   * @param xmlFile The xmlFile to set.
+   */
+  public void setXmlFile(String xmlFile) {
+    this.xmlFile = xmlFile;
+  }
 }

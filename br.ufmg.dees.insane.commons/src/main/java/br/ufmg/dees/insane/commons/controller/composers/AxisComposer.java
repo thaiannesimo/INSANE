@@ -41,145 +41,121 @@ import java.awt.geom.Point2D;
 
 /**
  * AxisComposer is a class responsible to compose the axis.
+ * 
  * @author Fernandez, Luiz Henrique & Pitangueira, Roque & Vilela, Carlos
  * @since 5 August 2009
- */	
+ */
 public class AxisComposer implements Composable {
 
-	private IView view;
-	private AxisVisualizable axisVisualizable;
-//	private ArrayList<Draw> axis  = new ArrayList<Draw>();
-	public static final String AXIS_COMPOSER = "AXIS_COMPOSER";
+  private IView view;
+  private AxisVisualizable axisVisualizable;
+  public static final String AXIS_COMPOSER = "AXIS_COMPOSER";
 
-	/**
-	 * The Constructor method for this class.
-	 * @param view The view
-	 */
-	public AxisComposer(IView view) {
-		this.view = view;
-		this.axisVisualizable = view.getViewState().getAxisVisualizable();
-	}
+  /**
+   * The Constructor method for this class. 
+   * @param view The view
+   */
+  public AxisComposer(IView view) {
+    this.view = view;
+    this.axisVisualizable = view.getViewState().getAxisVisualizable();
+  }
 
-	/** {@inheritDoc} */
-	public void compose() {
-//		axis = new ArrayList<Draw>();
-//		double x, y, z;
-//
-//		if (view.getViewStateJOGL().getAxisAtBaricenter()) {
-//			x = view.getControllerJOGL().getBarycenter().getCoords().getX();
-//			y = view.getControllerJOGL().getBarycenter().getCoords().getY();
-//			z = view.getControllerJOGL().getBarycenter().getCoords().getZ();
-//		} else {
-//			x = view.getViewStateJOGL().getAxisXPosition();
-//			y = view.getViewStateJOGL().getAxisYPosition();
-//			z = view.getViewStateJOGL().getAxisZPosition();
-//		}
-//
-//		IPoint3d pt = new IPoint3d(x, y, z);
-//
-//		AxisDrawLocal axisDraw = new AxisDrawLocal(pt, this.view, pt);
-//		axis.add(axisDraw);
-	}
+  @Override
+  public void compose() {
+  }
 
-	/** {@inheritDoc} */
-	public void draw(Graphics2D g) {
-//		ListIterator<Draw> pts = axis.listIterator();
-//		while (pts.hasNext()) {
-//			AxisDrawLocal ed = (AxisDrawLocal) pts.next();
-//			ed.setScale(view.getViewState().getAxisMarkSize());
-//			ed.draw(g);
-//		}
+  public void draw(Graphics2D g) {
+  }
 
-	}
+  @Override
+  public void select(Point p) {
+  }
 
-	/** {@inheritDoc} */
-	public void select(Point p) {
-	}
+  @Override
+  public void select(IPoint3d p) {
+    
+  }
+  
+  @Override
+  public void selectAll() {
+  }
 
-	/** {@inheritDoc} */
-	public void selectAll() {
-	}
+  /**
+   * Verifies if any draw contains a given point.
+   * @param p2d The given point
+   * @return true if contains and false if else
+   */
+  public boolean contains(Point2D p2d) {
+    return false;
+  }
 
-	/**
-	 * Verifies if any draw contains a given point.
-	 * @param p2d The given point
-	 * @return true if contains and false if else
-	 */
-	public boolean contains(Point2D p2d) {
-		return false;
-	}
+  @Override
+  public boolean contains(IPoint3d arg0) {
+    return false;
+  }
+  
+  @Override
+  public String getLabel() {
+    return AxisComposer.AXIS_COMPOSER;
+  }
 
-	/** {@inheritDoc} */
-	public String getLabel() {
-		return AxisComposer.AXIS_COMPOSER;
-	}
+  @Override
+  public void deSelectAll() {
+  }
 
-	/** {@inheritDoc} */
-	public boolean contains(IPoint3d arg0) {
-		return false;
-	}
+  @Override
+  public Visualizable getVisualizable() {
+    return axisVisualizable;
+  }
 
-	/** {@inheritDoc} */
-	public void deSelectAll() {
-	}
+  @Override
+  public void setVisualizable(Visualizable visualizable) {
+    this.axisVisualizable = (AxisVisualizable) visualizable;
+  }
 
-	/** {@inheritDoc} */
-	public Visualizable getVisualizable() {
-		return axisVisualizable;
-	}
+  @Override
+  public void display(GLAutoDrawable drawable) {
 
-	/** {@inheritDoc} */
-	public void setVisualizable(Visualizable visualizable) {
-		this.axisVisualizable = (AxisVisualizable) visualizable;		
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void display(GLAutoDrawable drawable) {
+  @Override
+  public HalfEdgeDataStructure getDataStructure() {
+    return null;
+  }
 
-	}
-	
-	/** {@inheritDoc} */
-	public HalfEdgeDataStructure getDataStructure() {
-		return null;
-	}
+  @Override
+  public boolean isOn() {
+    return false;
+  }
 
-	/** {@inheritDoc} */
-	public boolean isOn() {
-		return false;
-	}
+  @Override
+  public void removeAll() {
+  }
 
-	/** {@inheritDoc} */
-	public void removeAll() {
-	}
+  @Override
+  public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 
-	/** {@inheritDoc} */
-	public void select(IPoint3d p) {
-		
-	}
-	
-	/** {@inheritDoc} */
-	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-		
-	}
+  }
 
-	/** {@inheritDoc} */
-	public void setIsOn(boolean isOn) {
-		
-	}
+  @Override
+  public void setIsOn(boolean isOn) {
 
-	/**
-	 * Return the IViewJOGL.
-	 * @return the view the IViewJOGL.
-	 */
-	public IView getView() {
-		return view;
-	}
+  }
 
-	/**
-	 * Set the IViewJOGL to view.
-	 * @param view the view to set
-	 */
-	public void setView(IView view) {
-		this.view = view;
-	}
+  /**
+   * Return the IViewJOGL.
+   * @return the view the IViewJOGL.
+   */
+  public IView getView() {
+    return view;
+  }
+
+  /**
+   * Set the IViewJOGL to view.
+   * @param view the view to set
+   */
+  public void setView(IView view) {
+    this.view = view;
+  }
+  
 }

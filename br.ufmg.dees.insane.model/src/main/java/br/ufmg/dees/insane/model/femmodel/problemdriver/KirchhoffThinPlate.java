@@ -48,83 +48,69 @@ public class KirchhoffThinPlate extends SolidMech {
     return "KirchhoffThinPlate";
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getA(Element e) {
     IMatrix cartesianNodalCoordsMatrix = ((ThinPlateElement) e).getCartesianNodalCoordsMatrix();
     double[] propertiesArray = ((ThinPlateElement) e).getPropertiesArray();
-    return ((KirchhoffPlate) e.getAnalysisModel()).getMassMatrix(cartesianNodalCoordsMatrix,
-        propertiesArray);
+    return ((KirchhoffPlate) e.getAnalysisModel()).getMassMatrix(cartesianNodalCoordsMatrix, propertiesArray);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getB(Element e) {
     IMatrix cartesianNodalCoordsMatrix = ((ThinPlateElement) e).getCartesianNodalCoordsMatrix();
     double[] propertiesArray = ((ThinPlateElement) e).getPropertiesArray();
-    return ((KirchhoffPlate) e.getAnalysisModel()).getDampingMatrix(cartesianNodalCoordsMatrix,
-        propertiesArray);
+    return ((KirchhoffPlate) e.getAnalysisModel()).getDampingMatrix(cartesianNodalCoordsMatrix, propertiesArray);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getC(Element e) {
     IMatrix cartesianNodalCoordsMatrix = ((ThinPlateElement) e).getCartesianNodalCoordsMatrix();
     double[] propertiesArray = ((ThinPlateElement) e).getPropertiesArray();
-    return ((KirchhoffPlate) e.getAnalysisModel()).getStiffnessMatrix(cartesianNodalCoordsMatrix,
-        propertiesArray);
+    return ((KirchhoffPlate) e.getAnalysisModel()).getStiffnessMatrix(cartesianNodalCoordsMatrix, propertiesArray);
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getE(Element e) {
     // TODO Auto-generated method stub
     return new IVector(e.getNumberOfDegreesOfFreedom());
   }
 
-  /** {@inheritDoc} */
   @Override
   public IVector getF(Element e) throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIncrementalA(Element e) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIncrementalB(Element e) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getIncrementalC(Element e) throws Exception {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTotalA(Element e) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTotalB(Element e) {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
   @Override
   public IMatrix getTotalC(Element e) throws Exception {
     // TODO Auto-generated method stub
@@ -206,7 +192,6 @@ public class KirchhoffThinPlate extends SolidMech {
     return c;
   }
 
-  /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof KirchhoffPlate) {

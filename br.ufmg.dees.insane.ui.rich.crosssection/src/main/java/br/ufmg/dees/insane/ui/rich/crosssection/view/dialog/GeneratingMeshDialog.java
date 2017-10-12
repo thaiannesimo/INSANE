@@ -42,141 +42,140 @@ import javax.swing.JProgressBar;
 import javax.swing.WindowConstants;
 
 /**
- * The dialog to warn the user that the mesh is being generated and to cancel the process when desired.
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
+ * The dialog to warn the user that the mesh is being generated and to cancel
+ * the process when desired.
+ * 
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
+ *         Silva Penna.
  * @since March, 2015.
  */
-public class GeneratingMeshDialog  extends JDialog implements ActionListener, Runnable {
+public class GeneratingMeshDialog extends JDialog implements ActionListener, Runnable {
 
-	private static final long serialVersionUID = 1L;
-	
-	private Thread thread;
-	private InternalInterface intFrame;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * Default constructor.
-	 * @param parent 
-	 * @param thread 
-	 * @param modal 
-	 */
-	public GeneratingMeshDialog(InternalInterface parent, Thread thread, boolean modal) {
-		super(parent.getOwner(), modal);
-		this.intFrame = parent;
-		this.thread = thread;
-		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-	}
+  private Thread thread;
+  private InternalInterface intFrame;
 
+  /**
+   * Default constructor.
+   * 
+   * @param parent parent
+   * @param thread thread
+   * @param modal modal
+   */
+  public GeneratingMeshDialog(InternalInterface parent, Thread thread, boolean modal) {
+    super(parent.getOwner(), modal);
+    this.intFrame = parent;
+    this.thread = thread;
+    // this.bundle =
+    // ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
+    // intFrame.getOwner().getLocale());
+  }
 
-	/**
-	 * The run method.
-	 */
-	public void run() {		
-		try {			
-			initComponents();
-		} catch (Exception e) {
-			setEnabled(true);
-			setVisible(true);
-			this.setAlwaysOnTop(true);
-			intFrame.getView().getViewState().getVertexStateVisualizable().setIsOn(false);
-			throw new RuntimeException();
-		}		
-	}
+  /**
+   * The run method.
+   */
+  public void run() {
+    try {
+      initComponents();
+    } catch (Exception e) {
+      setEnabled(true);
+      setVisible(true);
+      this.setAlwaysOnTop(true);
+      intFrame.getView().getViewState().getVertexStateVisualizable().setIsOn(false);
+      throw new RuntimeException();
+    }
+  }
 
-	// labels
-	private JLabel label1;
+  // labels
+  private JLabel label1;
 
-	// buttons
-	private JButton cancelButton;
+  // buttons
+  private JButton cancelButton;
 
-	// bars
-	private JProgressBar progressBar;
-	
+  // bars
+  private JProgressBar progressBar;
 
-	/**
-	 * Initializes the dialog's components.
-	 */
-	public void initComponents() {
+  /**
+   * Initializes the dialog's components.
+   */
+  public void initComponents() {
 
+    Image ico = Toolkit.getDefaultToolkit()
+        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    this.setIconImage(ico);
 
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);
+    Dimension dim = new Dimension(300, 165);
+    this.setSize(dim);
+    this.setPreferredSize(dim);
+    this.setMaximumSize(dim);
+    this.setMinimumSize(dim);
 
-		Dimension dim = new Dimension(300, 165);
-		this.setSize(dim);
-		this.setPreferredSize(dim);
-		this.setMaximumSize(dim);
-		this.setMinimumSize(dim);
+    this.setResizable(false);
+    this.setTitle("");
+    this.setLocationRelativeTo(this.intFrame.getOwner());
+    setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
-		this.setResizable(false);
-		this.setTitle("");
-		this.setLocationRelativeTo(this.intFrame.getOwner());
-		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+    getContentPane().setLayout(null);
 
-		getContentPane().setLayout(null);
+    // label 1
+    label1 = new JLabel();
+    label1.setText("Generating Mesh...");
+    label1.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(label1);
+    label1.setBounds(20, 30, 150, 25);
 
-		// label 1
-		label1 = new JLabel();
-		label1.setText("Generating Mesh...");
-		label1.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(label1);
-		label1.setBounds(20, 30, 150, 25);
+    // progress bar
+    progressBar = new JProgressBar();
+    progressBar.setIndeterminate(true);
+    progressBar.setBounds(60, 65, 180, 15);
+    getContentPane().add(progressBar);
 
-		// progress bar
-		progressBar = new JProgressBar();
-		progressBar.setIndeterminate(true);
-		progressBar.setBounds(60, 65, 180, 15);
-		getContentPane().add(progressBar);
+    // close button
+    cancelButton = new JButton();
+    cancelButton.setText("Cancel");
+    cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(cancelButton);
+    cancelButton.setBounds(110, 105, 80, 25);
+    cancelButton.addActionListener(new ActionListener() {
 
+      @SuppressWarnings("deprecation")
+      public void actionPerformed(ActionEvent event) {
+        thread.stop();
+        clearAll();
+        close();
+      }
+    });
 
-		// close button
-		cancelButton = new JButton();
-		cancelButton.setText("Cancel");
-		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(cancelButton);
-		cancelButton.setBounds(110, 105, 80, 25);
-		cancelButton.addActionListener(new ActionListener() {
+    // double tStart = new Date().getTime();
+    // double tEnd;
+    //
+    // do {
+    // tEnd = new Date().getTime();
+    // } while (tEnd - tStart < 500);
 
-			@SuppressWarnings("deprecation")
-			public void actionPerformed(ActionEvent event) {
-				thread.stop();
-				clearAll();
-				close();
-			}
-		});
-		
-//		double tStart = new Date().getTime();		
-//		double tEnd;
-//		
-//		do {
-//			tEnd = new Date().getTime();
-//		} while (tEnd - tStart < 500);		
+    throw new RuntimeException();
 
-		throw new RuntimeException();
+  }
 
-	}
+  /**
+   * The method disposes this dialog.
+   */
+  private void close() {
+    this.dispose();
+  }
 
+  /**
+   * Clears the initial variables.
+   */
+  private void clearAll() {
+    intFrame = null;
+    thread = null;
+  }
 
-	/**
-	 * The method disposes this dialog.
-	 */
-	private void close() {
-		this.dispose();
-	}
-
-	/**
-	 * Clears the initial variables.
-	 */
-	private void clearAll() {
-		intFrame = null;
-		thread = null;
-	}
-
-	/**
-	 * @param e 
-	 */
-	public void actionPerformed(ActionEvent e) {
-		// TODO Auto-generated method stub
-
-	}
+  @Override
+  public void actionPerformed(ActionEvent e) {
+    // TODO Auto-generated method stub
+  }
 
 }

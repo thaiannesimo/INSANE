@@ -32,15 +32,15 @@ import java.io.Serializable;
 
 /**
  * The class represents a perspective projections.
+ * 
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1
  */
 public abstract class Perspective extends Projection implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc} */
-	@Override
-	public abstract IMatrix getMatrix();
+  @Override
+  public abstract IMatrix getMatrix();
 
 }

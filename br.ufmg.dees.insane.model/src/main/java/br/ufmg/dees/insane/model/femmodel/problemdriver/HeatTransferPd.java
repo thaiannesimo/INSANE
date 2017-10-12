@@ -27,9 +27,9 @@
 package br.ufmg.dees.insane.model.femmodel.problemdriver;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.HeatTransferAM;
-import br.ufmg.dees.insane.analysismodel.HeatTransfer_Axisymmetric;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.analysismodel.HeatTransfer;
+import br.ufmg.dees.insane.analysismodel.HeatTransferAxisymmetric;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.load.AreaEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
@@ -60,7 +60,7 @@ public class HeatTransferPd extends Parametric {
     return "HeatTransferPD";
   }
 
-  /** {@inheritDoc} */
+  @Override
   @SuppressWarnings("unchecked")
   public IMatrix getC(Element e) throws Exception {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -73,8 +73,7 @@ public class HeatTransferPd extends Parametric {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
       IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords,
-          cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, null, null,
           cartesianNodalCoordsMatrix);
       IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
@@ -83,10 +82,9 @@ public class HeatTransferPd extends Parametric {
       k1.mulTransposeLeft(matrixB, matrixC);
       stiffnessMatrix.mul(k1, matrixB);
       double weight = degeneration.getRepresentation().getWeight();
-      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,
-          cartesianNodalCoordsMatrix);
-      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction,
-          cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
+          degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
       stiffnessMatrix.setScale(weight * jac * coeff);
 
@@ -106,8 +104,7 @@ public class HeatTransferPd extends Parametric {
 
         IMatrix integrationPointsNaturalCoords = ((NaturalCoordsShape) el.getShape())
             .getIntegrationPointsNaturalCoords();
-        IVector integrationPointsWeights = ((NaturalCoordsShape) el.getShape())
-            .getIntegrationPointsWeights();
+        IVector integrationPointsWeights = ((NaturalCoordsShape) el.getShape()).getIntegrationPointsWeights();
 
         for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
           double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
@@ -119,8 +116,7 @@ public class HeatTransferPd extends Parametric {
                                                                                               // element
                                                                                               // system
           IMatrix n = equivalenteNodalValues.getStateVariableFunctionMatrix(rst);
-          IVector shapeFunctionAxisymmetric = shape.getShapeFunction(rst,
-              cartesianNodalCoordsMatrix);
+          IVector shapeFunctionAxisymmetric = shape.getShapeFunction(rst, cartesianNodalCoordsMatrix);
           double h = this.getConvectionCoef(naturalCoords, el); // Load
                                                                 // vector
                                                                 // as
@@ -145,13 +141,12 @@ public class HeatTransferPd extends Parametric {
           convStiffI.mul(n);
           convStiffI.scale(h);
           double axisymmetricIntegrationFactor;
-          if (analysisModel instanceof HeatTransfer_Axisymmetric) {
-            axisymmetricIntegrationFactor = analysisModel
-                .getIntegrationFactor(shapeFunctionAxisymmetric, cartesianNodalCoordsMatrix, null);
+          if (analysisModel instanceof HeatTransferAxisymmetric) {
+            axisymmetricIntegrationFactor = analysisModel.getIntegrationFactor(shapeFunctionAxisymmetric,
+                cartesianNodalCoordsMatrix, null);
           } else
             axisymmetricIntegrationFactor = 1.0;
-          convStiffI
-              .scale(integrationPointsWeights.getElement(i) * (j) * axisymmetricIntegrationFactor);
+          convStiffI.scale(integrationPointsWeights.getElement(i) * (j) * axisymmetricIntegrationFactor);
 
           convStiff.add(convStiffI); // adds the contribution of each
                                      // Gauss point
@@ -172,8 +167,7 @@ public class HeatTransferPd extends Parametric {
 
         IMatrix integrationPointsNaturalCoords = ((NaturalCoordsShape) el.getShape())
             .getIntegrationPointsNaturalCoords();
-        IVector integrationPointsWeights = ((NaturalCoordsShape) el.getShape())
-            .getIntegrationPointsWeights();
+        IVector integrationPointsWeights = ((NaturalCoordsShape) el.getShape()).getIntegrationPointsWeights();
 
         for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
           double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
@@ -270,9 +264,9 @@ public class HeatTransferPd extends Parametric {
     return "ThermalFlux";
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof HeatTransferAM) {
+    if (am instanceof HeatTransfer) {
       return true;
     }
     return false;

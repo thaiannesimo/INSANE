@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -33,34 +34,36 @@ import javax.swing.JComboBox;
 
 /**
  * A command to open the CreateNewLoadingDialog.
+ * 
  * @author Debora Cordeiro
  * @since 22 oct 2009
  */
 public class CreateNewLoadingCommand implements Command {
-	
-	private InternalInterface intFrame;
-	private JComboBox<String>[] loading;
 
-	/**
-	 * @param parent The parent InternalInterface
-	 * @param loading The loading JComboBox
-	 */
-	public CreateNewLoadingCommand(InternalInterface parent, JComboBox<String>[] loading) {
-		this.intFrame = parent;
-		this.loading = loading;
-	}
+  private InternalInterface intFrame;
+  private JComboBox<String>[] loading;
 
-	/** {@inheritDoc} */
-	public void execute() {
-		CreateNewLoadingDialog dlg = new CreateNewLoadingDialog(intFrame, loading);
-		dlg.setVisible(true);
-	}
+  /**
+   * Constructor.
+   * @param parent The parent InternalInterface
+   * @param loading The loading JComboBox
+   */
+  public CreateNewLoadingCommand(InternalInterface parent, JComboBox<String>[] loading) {
+    this.intFrame = parent;
+    this.loading = loading;
+  }
 
-	/** Impossible to redo - Not implemented. */
-    public void redo() {
-    }
-    
-	/** Impossible to undo - Not implemented. */
-    public void undo() {
-    }
+  @Override
+  public void execute() {
+    CreateNewLoadingDialog dlg = new CreateNewLoadingDialog(intFrame, loading);
+    dlg.setVisible(true);
+  }
+
+  /** Impossible to redo - Not implemented. */
+  public void redo() {
+  }
+
+  /** Impossible to undo - Not implemented. */
+  public void undo() {
+  }
 }

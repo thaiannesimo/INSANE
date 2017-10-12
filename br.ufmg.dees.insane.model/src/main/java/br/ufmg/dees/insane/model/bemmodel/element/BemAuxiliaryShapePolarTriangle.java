@@ -308,7 +308,6 @@ public class BemAuxiliaryShapePolarTriangle {
 
   }
 
-  /** {@inheritDoc} */
   public IVector getMappingFunctionValues(double[] rIntrCoords) {
 
     IVector vMappingFunctionValues = new IVector(3);
@@ -329,7 +328,6 @@ public class BemAuxiliaryShapePolarTriangle {
 
   }
 
-  /** {@inheritDoc} */
   public IMatrix getMappingFunctionDeriv(double[] rIntrCoords) {
 
     IMatrix mMappingFunctionDeriv = new IMatrix(3, 2);
@@ -353,7 +351,6 @@ public class BemAuxiliaryShapePolarTriangle {
 
   }
 
-  /** {@inheritDoc} */
   public double getJacobian(double[] rIntrCoords) {
 
     IMatrix mJacobianMatrix = new IMatrix(2, 2);
@@ -371,7 +368,6 @@ public class BemAuxiliaryShapePolarTriangle {
 
   }
 
-  /** {@inheritDoc} */
   public IMatrix getAllLocalCoordinates() {
     IMatrix rLocalCoordinates = new IMatrix(2, 3);
     for (int i = 0; i < 3; ++i) {
@@ -382,7 +378,6 @@ public class BemAuxiliaryShapePolarTriangle {
     return rLocalCoordinates;
   }
 
-  /** {@inheritDoc} */
   public double[] getIntrPtByDegenTriangle(double[] rIntrCoords) {
 
     IVector getMappingFunctionValues = getMappingFunctionValues(rIntrCoords);
@@ -401,7 +396,6 @@ public class BemAuxiliaryShapePolarTriangle {
     return intrPt;
   }
 
-  /** {@inheritDoc} */
   public double[] getIntrCoordOfLocNode(int iLocNod) {
     double[] intrPt = new double[2];
     intrPt[0] = mElementLocalNodes.get(iLocNod)[0];
@@ -409,7 +403,6 @@ public class BemAuxiliaryShapePolarTriangle {
     return intrPt;
   }
 
-  /** {@inheritDoc} */
   public double[] getIntrPtByPolar(double dRho, double dTheta) {
 
     int[] vSing = mElementLocalNodes.get(2);
@@ -423,7 +416,6 @@ public class BemAuxiliaryShapePolarTriangle {
     return intrPt;
   }
 
-  /** {@inheritDoc} */
   public double getRhoBar(double dTheta) {
     assert (dTheta >= 0.);
     assert (dTheta <= Math.PI);
@@ -431,7 +423,6 @@ public class BemAuxiliaryShapePolarTriangle {
     return dRhoBar;
   }
 
-  /** {@inheritDoc} */
   public double getGlobalTheta(double dTheta) {
     double dGlTheta = dTheta + mdStartAngle;
     if (dGlTheta > Math.PI) {
@@ -443,7 +434,6 @@ public class BemAuxiliaryShapePolarTriangle {
     return dGlTheta;
   }
 
-  /** {@inheritDoc} */
   public double getIntegrationAngle() {
     return mdIntAngle;
   }

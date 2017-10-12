@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -30,41 +31,43 @@ import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * Command which prepares the Interface to receive data to add lines.
+ * 
  * @author Samuel Silva Penna.
  * @since 12/04/2009
  */
 public class SetRelasedMouseCommand implements Command {
 
-	private InternalInterface intFrame;
-	private Command cmd;
+  private InternalInterface intFrame;
+  private Command cmd;
 
-	/**
-	 * Creates new SetRelasedMouseCommand.
-	 * @param parent The parent InternalInterface
-	 * @param cmd The command to be set when the mouse released
-	 */
-	public SetRelasedMouseCommand(InternalInterface parent, Command cmd) {
-		this.intFrame = parent;
-		this.cmd = cmd;
-	}
+  /**
+   * Creates new SetRelasedMouseCommand.
+   * 
+   * @param parent The parent InternalInterface
+   * @param cmd The command to be set when the mouse released
+   */
+  public SetRelasedMouseCommand(InternalInterface parent, Command cmd) {
+    this.intFrame = parent;
+    this.cmd = cmd;
+  }
 
-	/**
-	 * The execute method.<br>
-	 * Prepares the Interface to receive data to add lines.
-	 */
-	public void execute() {
-		((IView) intFrame.getView()).getDrawingArea().setReleasedCommand(cmd);
-		((IView) intFrame.getView()).getViewState().setInAction(false);
-//		((IViewJOGL) intFrame.getView()).getControllerJOGL().compose();
-		((IView) intFrame.getView()).getDrawingArea().display();
-	}
+  /**
+   * The execute method.<br>
+   * Prepares the Interface to receive data to add lines.
+   */
+  public void execute() {
+    ((IView) intFrame.getView()).getDrawingArea().setReleasedCommand(cmd);
+    ((IView) intFrame.getView()).getViewState().setInAction(false);
+    // ((IViewJOGL) intFrame.getView()).getControllerJOGL().compose();
+    ((IView) intFrame.getView()).getDrawingArea().display();
+  }
 
-	/** Impossible to undo - not implemented. */
-	public void undo() {
-	}
+  /** Impossible to undo - not implemented. */
+  public void undo() {
+  }
 
-	/** Impossible to redo - not implemented. */
-	public void redo() {
-	}
+  /** Impossible to redo - not implemented. */
+  public void redo() {
+  }
 
 }

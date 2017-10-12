@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -31,54 +32,49 @@ import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 
 /**
  * Command that makes only the edges visible.
+ * 
  * @author Debora Cordeiro
  *
  */
 public class ShowEdgesCommand implements Command {
-	
-	private InternalInterface parent;
 
-	
-	/**
-	 * The constructor.
-	 * @param parent the InternalInterface
-	 */
-	public ShowEdgesCommand(InternalInterface parent) {
-		this.parent = parent;
-		
-	}
-		
+  private InternalInterface parent;
 
-	/**
-	 * Sets the {@link EdgeVisualizable} true, and the other ones false.
-	 */
-	public void execute() {
-			
-		
-		if ((((IView) parent.getView()).getViewState()).getEdgeVisualizable().isOn()) {
-			(((IView) parent.getView()).getViewState()).getEdgeVisualizable().setIsOn(false);
-		} else {
-			(((IView) parent.getView()).getViewState()).getEdgeVisualizable().setIsOn(true);
-		}
-			
-			
-			((IView) parent.getView()).getDrawingArea().recompose();
-		
-		
-	}
+  /**
+   * The constructor.
+   * 
+   * @param parent the InternalInterface
+   */
+  public ShowEdgesCommand(InternalInterface parent) {
+    this.parent = parent;
 
-	/** {@inheritDoc} */
-	public void redo() {
-		// TODO Auto-generated method stub
-		
-	}
+  }
 
+  /**
+   * Sets the {@link EdgeVisualizable} true, and the other ones false.
+   */
+  public void execute() {
 
-	/** {@inheritDoc} */
-	public void undo() {
-		// TODO Auto-generated method stub
-		
-	}
+    if ((((IView) parent.getView()).getViewState()).getEdgeVisualizable().isOn()) {
+      (((IView) parent.getView()).getViewState()).getEdgeVisualizable().setIsOn(false);
+    } else {
+      (((IView) parent.getView()).getViewState()).getEdgeVisualizable().setIsOn(true);
+    }
+
+    ((IView) parent.getView()).getDrawingArea().recompose();
+
+  }
+
+  @Override
+  public void redo() {
+    // TODO Auto-generated method stub
+
+  }
+
+  @Override
+  public void undo() {
+    // TODO Auto-generated method stub
+
+  }
 
 }
-

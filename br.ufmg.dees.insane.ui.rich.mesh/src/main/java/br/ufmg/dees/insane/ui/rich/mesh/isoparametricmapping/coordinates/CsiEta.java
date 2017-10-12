@@ -28,117 +28,133 @@ package br.ufmg.dees.insane.ui.rich.mesh.isoparametricmapping.coordinates;
 
 /**
  * A class to represent a point in the local coordinate system for triangles.
- * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz da Silva Pitangueira.
+ * 
+ * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz da Silva Pitangueira
  * @since March, 2014
  */
 public class CsiEta {
 
-	private double coordCsi = 0.0;
-	private double coordEta = 0.0;
-	private int id = 0;
+  private double coordCsi = 0.0;
+  private double coordEta = 0.0;
+  private int id = 0;
 
-	/**
-	 * @return coordCsi
-	 */
-	public double getCoordCsi() {
-		return this.coordCsi;
-	}
+  /**
+   * Returns coordCsi.
+   * @return coordCsi
+   */
+  public double getCoordCsi() {
+    return this.coordCsi;
+  }
 
-	/**
-	 * @param coordCsi The coordCsi to be set.
-	 */
-	public void setCoordCsi(double coordCsi) {
-		this.coordCsi = coordCsi;
-	}
+  /**
+   * Sets coordCsi.
+   * @param coordCsi The coordCsi to be set
+   */
+  public void setCoordCsi(double coordCsi) {
+    this.coordCsi = coordCsi;
+  }
 
-	/**
-	 * @return coordEta
-	 */
-	public double getCoordEta() {
-		return this.coordEta;
-	}
+  /**
+   * Returns coordEta.
+   * @return coordEta
+   */
+  public double getCoordEta() {
+    return this.coordEta;
+  }
 
-	/**
-	 * @param coordEta The coordEta to be set.
-	 */
-	public void setCoordEta(double coordEta) {
-		this.coordEta = coordEta;
-	}
+  /**
+   * Sets coordEta.
+   * @param coordEta The coordEta to be set
+   */
+  public void setCoordEta(double coordEta) {
+    this.coordEta = coordEta;
+  }
 
-	/**
-	 * @return id
-	 */
-	public int getId() {
-		return this.id;
-	}
+  /**
+   * Returns id.
+   * @return id
+   */
+  public int getId() {
+    return this.id;
+  }
 
-	/**
-	 * @param id The id to be set.
-	 */
-	public void setId(int id) {
-		this.id = id;
-	}
+  /**
+   * Sets id.
+   * @param id The id to be set.
+   */
+  public void setId(int id) {
+    this.id = id;
+  }
 
-	/**
-	 * The default constructor.
-	 * @param coordCsi The coordCsi to be set.
-	 * @param coordEta The coordEta to be set.
-	 * @param id The id to be set.
-	 */
-	public CsiEta(double coordCsi, double coordEta, int id) {
-		super();
-		this.coordCsi = coordCsi;
-		this.coordEta = coordEta;
-		this.id = id;
-	}
+  /**
+   * The default constructor.
+   * 
+   * @param coordCsi The coordCsi to be set.
+   * @param coordEta The coordEta to be set.
+   * @param id The id to be set.
+   */
+  public CsiEta(double coordCsi, double coordEta, int id) {
+    super();
+    this.coordCsi = coordCsi;
+    this.coordEta = coordEta;
+    this.id = id;
+  }
 
-	/**
-	 * A method that calculates the form function related do the first vertex of the quadrilateral at a point p.
-	 * @param p The point at which the form function will be calculated.
-	 * @return The value of the form function at p.
-	 */
+  /**
+   * A method that calculates the form function related do the first vertex of
+   * the quadrilateral at a point p.
+   * 
+   * @param p The point at which the form function will be calculated.
+   * @return The value of the form function at p.
+   */
 
-	public static double formFunction1(CsiEta p) {
-		double csiP = p.getCoordCsi();
-		double etaP = p.getCoordEta();
-		double aux1 = (csiP - 1) * (etaP - 1) / 4;
-		return aux1;
-	}
+  public static double formFunction1(CsiEta p) {
+    double csiP = p.getCoordCsi();
+    double etaP = p.getCoordEta();
+    double aux1 = (csiP - 1) * (etaP - 1) / 4;
+    return aux1;
+  }
 
-	/**
-	 * A method that calculates the form function related do the second vertex of the quadrilateral at a point p.
-	 * @param p The point at which the form function will be calculated.
-	 * @return The value of the form function at p.
-	 */
-	public static double formFunction2(CsiEta p) {
-		double csiP = p.getCoordCsi();
-		double etaP = p.getCoordEta();
-		double aux1 = (csiP + 1) * (etaP - 1) / -4;
-		return aux1;
-	}
+  /**
+   * A method that calculates the form function related do the second vertex of
+   * the quadrilateral at a point p.
+   * 
+   * @param p The point at which the form function will be calculated.
+   * @return The value of the form function at p.
+   */
+  public static double formFunction2(CsiEta p) {
+    double csiP = p.getCoordCsi();
+    double etaP = p.getCoordEta();
+    double aux1 = (csiP + 1) * (etaP - 1) / -4;
+    return aux1;
+  }
 
-	/**
-	 * A method that calculates the form function related do the third vertex of the quadrilateral at a point p.
-	 * @param p The point at which the form function will be calculated.
-	 * @return The value of the form function at p.
-	 */
-	public static double formFunction3(CsiEta p) {
-		double csiP = p.getCoordCsi();
-		double etaP = p.getCoordEta();
-		double aux1 = (csiP + 1) * (etaP + 1) / 4;
-		return aux1;
-	}
+  /**
+   * A method that calculates the form function related do the third vertex of
+   * the quadrilateral at a point p.
+   * 
+   * @param p The point at which the form function will be calculated.
+   * @return The value of the form function at p.
+   */
+  public static double formFunction3(CsiEta p) {
+    double csiP = p.getCoordCsi();
+    double etaP = p.getCoordEta();
+    double aux1 = (csiP + 1) * (etaP + 1) / 4;
+    return aux1;
+  }
 
-	/**
-	 * A method that calculates the form function related do the fourth vertex of the quadrilateral at a point p.
-	 * @param p The point at which the form function will be calculated.
-	 * @return The value of the form function at p.
-	 */
-	public static double formFunction4(CsiEta p) {
-		double csiP = p.getCoordCsi();
-		double etaP = p.getCoordEta();
-		double aux1 = (csiP - 1) * (etaP + 1) / -4;
-		return aux1;
-	}
+  /**
+   * A method that calculates the form function related do the fourth vertex of
+   * the quadrilateral at a point p.
+   * 
+   * @param p The point at which the form function will be calculated.
+   * @return The value of the form function at p.
+   */
+  public static double formFunction4(CsiEta p) {
+    double csiP = p.getCoordCsi();
+    double etaP = p.getCoordEta();
+    double aux1 = (csiP - 1) * (etaP + 1) / -4;
+    return aux1;
+  }
 
 }

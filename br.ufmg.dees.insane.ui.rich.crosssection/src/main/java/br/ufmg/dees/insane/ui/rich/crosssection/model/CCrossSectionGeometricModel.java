@@ -37,8 +37,7 @@ import java.io.Serializable;
  * @author Débora Cordeiro
  * @since 2008
  */
-public class CCrossSectionGeometricModel extends CrossSectionGeometricModel
-    implements Serializable {
+public class CCrossSectionGeometricModel extends CrossSectionGeometricModel implements Serializable {
 
   private static final long serialVersionUID = 1L;
   // web thickness
@@ -104,6 +103,7 @@ public class CCrossSectionGeometricModel extends CrossSectionGeometricModel
   }
 
   /**
+   * Returns the wThic.
    * @return the wThic
    */
   public double getWThic() {
@@ -111,6 +111,7 @@ public class CCrossSectionGeometricModel extends CrossSectionGeometricModel
   }
 
   /**
+   * Sets the wThic.
    * @param thic the wThic to set
    */
   public void setWThic(double thic) {
@@ -118,6 +119,7 @@ public class CCrossSectionGeometricModel extends CrossSectionGeometricModel
   }
 
   /**
+   * Returns the fThic.
    * @return the fThic
    */
   public double getFThic() {
@@ -125,6 +127,7 @@ public class CCrossSectionGeometricModel extends CrossSectionGeometricModel
   }
 
   /**
+   * Sets the fThic.
    * @param thic the fThic to set
    */
   public void setFThic(double thic) {
@@ -132,6 +135,7 @@ public class CCrossSectionGeometricModel extends CrossSectionGeometricModel
   }
 
   /**
+   * Returns the wLen.
    * @return the wLen
    */
   public double getWLen() {
@@ -139,6 +143,7 @@ public class CCrossSectionGeometricModel extends CrossSectionGeometricModel
   }
 
   /**
+   * Sets the wLen.
    * @param len the wLen to set
    */
   public void setWLen(double len) {
@@ -146,6 +151,7 @@ public class CCrossSectionGeometricModel extends CrossSectionGeometricModel
   }
 
   /**
+   * Returns the fLen.
    * @return the fLen
    */
   public double getFLen() {
@@ -153,6 +159,7 @@ public class CCrossSectionGeometricModel extends CrossSectionGeometricModel
   }
 
   /**
+   * Sets the fLen.
    * @param len the fLen to set
    */
   public void setFLen(double len) {

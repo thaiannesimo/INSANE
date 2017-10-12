@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -31,49 +32,55 @@ import br.ufmg.dees.insane.ui.rich.postp.view.dialog.ScaleColorsSettingsDialog;
 
 /**
  * Creates and show the scale color settings dialog..
+ * 
  * @author Samuel Silva Penna, Roque Pitangueira
  * @since December 2006
  */
 public class ScaleColorsSettingsCommand implements Command {
 
-	private GeneralInternalInterfacePostp intFrame;
+  private GeneralInternalInterfacePostp intFrame;
 
-	/**
-	 * The Constructor method for this class.
-	 * @param parent The parent interface.
-	 */
-	public ScaleColorsSettingsCommand(GeneralInternalInterfacePostp parent) {
-		this.intFrame = parent;
-	}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param parent The parent interface.
+   */
+  public ScaleColorsSettingsCommand(GeneralInternalInterfacePostp parent) {
+    this.intFrame = parent;
+  }
 
-	/** {@inheritDoc} */
-	public void execute() {
-		ScaleColorsSettingsDialog dlg = new ScaleColorsSettingsDialog(this.intFrame);
-		dlg.setVisible(true);
-	}
+  @Override
+  public void execute() {
+    ScaleColorsSettingsDialog dlg = new ScaleColorsSettingsDialog(this.intFrame);
+    dlg.setVisible(true);
+  }
 
-	/** {@inheritDoc} */
-	public void undo() {
-	
-	}
-	
-	/** {@inheritDoc} */
-	public void redo() {
-	
-	}
+  @Override
+  public void undo() {
 
-	/**The method return the getIntFrame.
-	 * @return the intFrame
-	 */
-	public GeneralInternalInterfacePostp getIntFrame() {
-		return intFrame;
-	}
+  }
 
-	/**The method sets the InternalInterfacePostp.
-	 * @param intFrame the intFrame to set
-	 */
-	public void setIntFrame(GeneralInternalInterfacePostp intFrame) {
-		this.intFrame = intFrame;
-	}
+  @Override
+  public void redo() {
+
+  }
+
+  /**
+   * The method return the getIntFrame.
+   * 
+   * @return the intFrame
+   */
+  public GeneralInternalInterfacePostp getIntFrame() {
+    return intFrame;
+  }
+
+  /**
+   * The method sets the InternalInterfacePostp.
+   * 
+   * @param intFrame the intFrame to set
+   */
+  public void setIntFrame(GeneralInternalInterfacePostp intFrame) {
+    this.intFrame = intFrame;
+  }
 
 }

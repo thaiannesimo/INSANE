@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.postp.view;
 
 import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
@@ -34,48 +35,53 @@ import com.jogamp.opengl.GLCapabilities;
 import com.jogamp.opengl.GLProfile;
 
 /**
+ * PostpView class.
  * @author Samuel Penna
  */
 public class PostpView extends IView {
 
-	private GeneralInternalInterfacePostp parent;
-	
-	/**
-	 * The constructor of this class.
-	 * @param parent the interface that contain this view.
-	 */
-	public PostpView(GeneralInternalInterfacePostp parent) {
-		this.parent = parent;
-		super.setViewState(new PostpViewState());
+  private GeneralInternalInterfacePostp parent;
 
-		// Get the default OpenGL profile, reflecting the best for your running platform
-		GLProfile glp = GLProfile.getDefault();
-		// Specifies a set of OpenGL capabilities, based on your profile.
-		GLCapabilities caps = new GLCapabilities(glp);
-		caps.setDoubleBuffered(true);
-		caps.setHardwareAccelerated(true);
+  /**
+   * The constructor of this class.
+   * 
+   * @param parent the interface that contain this view.
+   */
+  public PostpView(GeneralInternalInterfacePostp parent) {
+    this.parent = parent;
+    super.setViewState(new PostpViewState());
 
-		DrawingArea canvas = new DrawingArea(this, caps);
+    // Get the default OpenGL profile, reflecting the best for your running
+    // platform
+    GLProfile glp = GLProfile.getDefault();
+    // Specifies a set of OpenGL capabilities, based on your profile.
+    GLCapabilities caps = new GLCapabilities(glp);
+    caps.setDoubleBuffered(true);
+    caps.setHardwareAccelerated(true);
 
-		super.setDrawingArea(canvas);
-		super.setController(new PostpController(this));
-	}
+    DrawingArea canvas = new DrawingArea(this, caps);
 
-	/**
-	 * @param x coord x
-	 * @param y coord y
-	 * @param z coord z
-	 */
-	public void setCoord(String x, String y, String z) {
-		this.parent.setCoord(x, y, z);
-	}
+    super.setDrawingArea(canvas);
+    super.setController(new PostpController(this));
+  }
 
-	/**
-	 * Return the parent interface.
-	 * @return the parent interface.
-	 */
-	public GeneralInternalInterfacePostp getParent() {
-		return parent;
-	}
+  /**
+   * Sets coords.
+   * @param x coord x
+   * @param y coord y
+   * @param z coord z
+   */
+  public void setCoord(String x, String y, String z) {
+    this.parent.setCoord(x, y, z);
+  }
+
+  /**
+   * Return the parent interface.
+   * 
+   * @return the parent interface.
+   */
+  public GeneralInternalInterfacePostp getParent() {
+    return parent;
+  }
 
 }

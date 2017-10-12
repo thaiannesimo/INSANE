@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -30,41 +31,33 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.ModelCrossSectionListDialog;
 
 /**
- * 
+ * CreateCrossSection command. 
  */
 public class CreateCrossSectionCommand implements Command {
-	
-	private InternalInterface intFrame;
-    
-//*****************************************************************************
-	
-    /** 
-     * Creates new LimitsSettingsCommand.
-     * @param parent the InternalInterfaceMesh
-     */
-    public CreateCrossSectionCommand(InternalInterface parent) {
-    	this.intFrame = parent;
-    }
-    
-//*****************************************************************************
-	
-    /** {@inheritDoc} */
-    public void execute() {
-    	ModelCrossSectionListDialog dlg = new ModelCrossSectionListDialog(intFrame);
-    	dlg.setVisible(true);
-    }
-	
-//*****************************************************************************
-    
-    /** {@inheritDoc} */
-    public void undo() {
-    }
-    
-//*****************************************************************************
-	
-    /** {@inheritDoc} */
-    public void redo() {
-    }
-    
-//*****************************************************************************
+
+  private InternalInterface intFrame;
+
+  /**
+   * Creates new LimitsSettingsCommand.
+   * 
+   * @param parent the InternalInterfaceMesh
+   */
+  public CreateCrossSectionCommand(InternalInterface parent) {
+    this.intFrame = parent;
+  }
+
+  @Override
+  public void execute() {
+    ModelCrossSectionListDialog dlg = new ModelCrossSectionListDialog(intFrame);
+    dlg.setVisible(true);
+  }
+
+  @Override
+  public void undo() {
+  }
+
+  @Override
+  public void redo() {
+  }
+
 }

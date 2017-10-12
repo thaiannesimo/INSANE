@@ -92,11 +92,10 @@ public class InfluenceLineComposer implements Composable {
   public InfluenceLineComposer(IView view, PostpModel postpModel) {
     this.view = view;
     this.postpModel = postpModel;
-    this.influenceLineVisualizable = ((PostpViewState) view.getViewState())
-        .getInfluenceLineViewState();
+    this.influenceLineVisualizable = ((PostpViewState) view.getViewState()).getInfluenceLineViewState();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void compose() {
     if (influenceLineVisualizable.isDiagramOnOff() && !this.view.getViewState().isInAction()) {
       influenceLineCompose();
@@ -117,8 +116,7 @@ public class InfluenceLineComposer implements Composable {
 
     String[] loadingPath = (String[]) stepAux.getModel().getValue("LoadingPath");
 
-    influenceLine = new ISequence[loadingPath.length
-        * influenceLineVisualizable.getKeyValues().size()];
+    influenceLine = new ISequence[loadingPath.length * influenceLineVisualizable.getKeyValues().size()];
 
     for (int k = 0; k < influenceLineVisualizable.getKeyValues().size(); k++) {
       String key = influenceLineVisualizable.getKeyValues().get(k);
@@ -209,9 +207,8 @@ public class InfluenceLineComposer implements Composable {
         LineDraw line = new LineDraw(vi.getCoords(), vf.getCoords(), this.view, solid);
         lineDraw.add(line);
 
-        Color color = influenceLineVisualizable.getColorsMap().get(key);
-        DiagramDraw draw = new DiagramDraw((ArrayList<IPoint3d>) influenceLine[i].getPointsList(),
-            vi.getCoords(), vf.getCoords(), this.view);
+        DiagramDraw draw = new DiagramDraw((ArrayList<IPoint3d>) influenceLine[i].getPointsList(), vi.getCoords(),
+            vf.getCoords(), this.view);
 
         IPoint3d pmax = influenceLine[i].computeMaxY();
         draw.getValues().add(pmax);
@@ -219,6 +216,7 @@ public class InfluenceLineComposer implements Composable {
         draw.getValues().add(pmin);
 
         draw.setWidth(influenceLineVisualizable.getWidth());
+        Color color = influenceLineVisualizable.getColorsMap().get(key);
         draw.setColor(color);
         draw.setLineOnOff(influenceLineVisualizable.isLineOn());
         draw.setFillOnOff(influenceLineVisualizable.isFillOn());
@@ -238,6 +236,7 @@ public class InfluenceLineComposer implements Composable {
   }
 
   /**
+   * getEffort method.
    * @param list pointsList
    * @param xs xs
    * @return dist
@@ -332,7 +331,7 @@ public class InfluenceLineComposer implements Composable {
     return maxAbsValue;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable dr) {
     if (influenceLineVisualizable.isDiagramOnOff() && !this.view.getViewState().isInAction()) {
       diagramDraw(dr);
@@ -387,13 +386,14 @@ public class InfluenceLineComposer implements Composable {
       DiagramDraw fD = (DiagramDraw) diagramDraw.get(i);
       // Face f = (Face) fD.getRepresents();
 
-      ArrayList<IPoint3d> pointsList = fD.getPoints();
-      LinkedList<double[]> coordsList = new LinkedList<double[]>();
       double[] temp = new double[3];
       temp[0] = fD.getVi().getX();
       temp[1] = fD.getVi().getY();
       temp[2] = fD.getVi().getZ();
+      LinkedList<double[]> coordsList = new LinkedList<double[]>();
       coordsList.add(temp);
+      
+      ArrayList<IPoint3d> pointsList = fD.getPoints();
       for (int j = 0; j < pointsList.size(); j++) {
         IPoint3d p = fD.toGlobal(pointsList.get(j));
         temp = new double[3];
@@ -444,72 +444,72 @@ public class InfluenceLineComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void selectAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     return InfluenceLineComposer.DIAGRAM_COMPOSER;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d arg0) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Visualizable getVisualizable() {
     // TODO Auto-generated method stub
     return influenceLineVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable visualizable) {
     this.influenceLineVisualizable = (InfluenceLineVisualizable) visualizable;
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return this.influenceLineVisualizable.isOn();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     this.influenceLineVisualizable.setIsOn(isOn);
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     // TODO Auto-generated method stub
   }
 
-  /** {@inheritDoc} */
+  @Override
   public HalfEdgeDataStructure getDataStructure() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     // TODO Auto-generated method stub
   }

@@ -23,61 +23,69 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.view.jogl;
 
 /**
- *This class represents a float 2d point necessary to operates rotations in jogl.
- *@author Samuel Silva Penna
- *@since October 2008.
+ * This class represents a float 2d point necessary to operates rotations in
+ * jogl.
+ * 
+ * @author Samuel Silva Penna
+ * @since October 2008.
  *
- *        Adapted from: Created by IntelliJ IDEA. User: pepijn Date: Aug 7, 2005 Time: 6:01:31 PM
- *        To change this template use File | Settings | File Templates.
+ *        Adapted from: Created by IntelliJ IDEA. User: pepijn Date: Aug 7, 2005
+ *        Time: 6:01:31 PM To change this template use File | Settings | File
+ *        Templates.
  */
 class Point2f {
-	
-    private float x;
-    private float y;
 
-    /**
-     * The constructor of this class.
-     * @param x the x coord.
-     * @param y the y coord.
-     */
-    public Point2f(float x, float y) {
-        this.x = x;
-        this.y = y;
-    }
+  private float x;
+  private float y;
 
-	/**
-	 * Return the float.
-	 * @return the x the float.
-	 */
-	public float getX() {
-		return x;
-	}
+  /**
+   * The constructor of this class.
+   * 
+   * @param x the x coord.
+   * @param y the y coord.
+   */
+  public Point2f(float x, float y) {
+    this.x = x;
+    this.y = y;
+  }
 
-	/**
-	 * Set the float to x.
-	 * @param x the x to set
-	 */
-	public void setX(float x) {
-		this.x = x;
-	}
+  /**
+   * Return the float.
+   * 
+   * @return the x the float.
+   */
+  public float getX() {
+    return x;
+  }
 
-	/**
-	 * Return the float.
-	 * @return the y the float.
-	 */
-	public float getY() {
-		return y;
-	}
+  /**
+   * Set the float to x.
+   * 
+   * @param x the x to set
+   */
+  public void setX(float x) {
+    this.x = x;
+  }
 
-	/**
-	 * Set the float to y.
-	 * @param y the y to set
-	 */
-	public void setY(float y) {
-		this.y = y;
-	}
+  /**
+   * Return the float.
+   * 
+   * @return the y the float.
+   */
+  public float getY() {
+    return y;
+  }
+
+  /**
+   * Set the float to y.
+   * 
+   * @param y the y to set
+   */
+  public void setY(float y) {
+    this.y = y;
+  }
 }
-

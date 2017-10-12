@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.draw;
 
 import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
@@ -40,141 +41,141 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 
 /**
+ * LDraw class.
  * @author Debora Cordeiro
  * @since 2008
  */
 public class LDraw extends CrossSectionDraw {
-	
-	private Polygon[] shape;
-	
-	/**
-	 * The constructor of this class.
-	 * @param pointsList the list of points.
-	 * @param rep the object represented.
-	 */
-	public LDraw(ArrayList<IPoint3d> pointsList, Object rep) {
-		super.setPointsList(pointsList);
-		this.setRepresents(rep);
-		shape = new Polygon[2];
-	}
-	
-	/**The constructor of this class. this constructor receives an vertices linkedList instead of a this.getPointsList().
-	 * @param verticesList the vertices list.
-	 * @param rep the representation.
-	 */
-	public LDraw(LinkedList<Vertex> verticesList, Object rep) {
-		this.setVerticesList(verticesList);
-		this.setRepresents(rep);
-		shape = new Polygon[2];
-		this.setPointsList(composePointsList(verticesList));
-	}
-	
-	/** {@inheritDoc} */
-	public void draw(GL2 gl) {
-	
-			gl.glPushMatrix();
-			gl.glPointSize(5);		
-			float[] colorsB = new float[3];
-			this.getColorB().getRGBColorComponents(colorsB);
-			gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
-			
-			gl.glBegin(GL2.GL_POLYGON);
-				gl.glVertex3d(this.getPointsList().get(0).getX(), this.getPointsList().get(0).getY(), this.getPointsList().get(0).getZ());
-				gl.glVertex3d(this.getPointsList().get(1).getX(), this.getPointsList().get(1).getY(), this.getPointsList().get(1).getZ());
-				gl.glVertex3d(this.getPointsList().get(4).getX(), this.getPointsList().get(4).getY(), this.getPointsList().get(4).getZ());
-				gl.glVertex3d(this.getPointsList().get(5).getX(), this.getPointsList().get(5).getY(), this.getPointsList().get(5).getZ());
-			gl.glEnd();
-			
-			gl.glBegin(GL2.GL_POLYGON);
-			
-				gl.glVertex3d(this.getPointsList().get(4).getX(), this.getPointsList().get(4).getY(), this.getPointsList().get(4).getZ());
-				gl.glVertex3d(this.getPointsList().get(1).getX(), this.getPointsList().get(1).getY(), this.getPointsList().get(1).getZ());
-				gl.glVertex3d(this.getPointsList().get(2).getX(), this.getPointsList().get(2).getY(), this.getPointsList().get(2).getZ());
-				gl.glVertex3d(this.getPointsList().get(3).getX(), this.getPointsList().get(3).getY(), this.getPointsList().get(3).getZ());
-				
-			gl.glEnd();
-									
-			gl.glFlush();
-			
-			gl.glBegin(GL2.GL_LINE_LOOP);
-			float[] colorsL = new float[3];
-			this.getColorL().getRGBColorComponents(colorsL);
-			gl.glColor3f(colorsL[0], colorsL[1], colorsL[2]);
-			
-			for (int i = 0; i < this.getPointsList().size(); i++) {
-				gl.glVertex3d(this.getPointsList().get(i).getX(), this.getPointsList().get(i).getY(), this.getPointsList().get(i).getZ());
-			}
-			gl.glEnd();
 
-			gl.glFlush();
-			gl.glPopMatrix();
+  private Polygon[] shape;
 
-		}
-	
-		/** {@inheritDoc} */
-		@Override
-		public boolean contains(Point p) {
-			DrawingArea da = ((IView) this.getView()).getDrawingArea();
-			boolean isPointInPolygon = false;
-	
-			Point pv0 = da.getViewPoint(this.getPointsList().get(1));
-			shape[0].addPoint(pv0.x, pv0.y);
-			Point pv1 = da.getViewPoint(this.getPointsList().get(2));
-			shape[0].addPoint(pv1.x, pv1.y);
-			Point pv4 = da.getViewPoint(this.getPointsList().get(4));
-			shape[0].addPoint(pv4.x, pv4.y);
-			Point pv5 = da.getViewPoint(this.getPointsList().get(3));
-			shape[0].addPoint(pv5.x, pv5.y);	
-			//isPointInPolygon = ComputationalGeometry.pointInPolygon(p, shape[0]);
-			isPointInPolygon = shape[0].contains(p);
-			
-			if (isPointInPolygon) {
-				
-				shape[1].addPoint(pv4.x, pv4.y);
-				shape[1].addPoint(pv1.x, pv1.y);
-				
-				Point pv2 = da.getViewPoint(this.getPointsList().get(11));
-				shape[1].addPoint(pv2.x, pv2.y);
-				Point pv3 = da.getViewPoint(this.getPointsList().get(4));
-				shape[1].addPoint(pv3.x, pv3.y);	
-				//isPointInPolygon = ComputationalGeometry.pointInPolygon(p, shape[1]);
-				isPointInPolygon = shape[1].contains(p);
-			}
-			
-			return isPointInPolygon;
-		} 
-	
-		/** {@inheritDoc} */
-		public Rectangle getBounds() {
-			// TODO Auto-generated method stub
-			return null;
-		}
-		
-		/** {@inheritDoc} */
-		public Point getLocation() {
-			// TODO Auto-generated method stub
-			return null;
-		}
-		
-		/** {@inheritDoc} */
-		public int getOrientation() {
-			// TODO Auto-generated method stub
-			return 0;
-		}
-		
-		/** {@inheritDoc} */
-		public Shape getRotatedBounds() {
-			// TODO Auto-generated method stub
-			return null;
-		}
-		
-		/** {@inheritDoc} */
-		public void setLocation(Point loc) {
-			// TODO Auto-generated method stub
-		}
-		
-		/** {@inheritDoc} */
-		public void setOrientation(int orient) {
-			// TODO Auto-generated method stub
-		}
+  /**
+   * The constructor of this class.
+   * @param pointsList the list of points.
+   * @param rep the object represented.
+   */
+  public LDraw(ArrayList<IPoint3d> pointsList, Object rep) {
+    super.setPointsList(pointsList);
+    this.setRepresents(rep);
+    shape = new Polygon[2];
+  }
+
+  /**
+   * The constructor of this class. this constructor receives an vertices linkedList instead of a this.getPointsList().
+   * @param verticesList the vertices list.
+   * @param rep the representation.
+   */
+  public LDraw(LinkedList<Vertex> verticesList, Object rep) {
+    this.setVerticesList(verticesList);
+    this.setRepresents(rep);
+    shape = new Polygon[2];
+    this.setPointsList(composePointsList(verticesList));
+  }
+
+  @Override
+  public void draw(GL2 gl) {
+
+    gl.glPushMatrix();
+    gl.glPointSize(5);
+    float[] colorsB = new float[3];
+    this.getColorB().getRGBColorComponents(colorsB);
+    gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
+
+    gl.glBegin(GL2.GL_POLYGON);
+    gl.glVertex3d(this.getPointsList().get(0).getX(), this.getPointsList().get(0).getY(), this.getPointsList().get(0).getZ());
+    gl.glVertex3d(this.getPointsList().get(1).getX(), this.getPointsList().get(1).getY(), this.getPointsList().get(1).getZ());
+    gl.glVertex3d(this.getPointsList().get(4).getX(), this.getPointsList().get(4).getY(), this.getPointsList().get(4).getZ());
+    gl.glVertex3d(this.getPointsList().get(5).getX(), this.getPointsList().get(5).getY(), this.getPointsList().get(5).getZ());
+    gl.glEnd();
+
+    gl.glBegin(GL2.GL_POLYGON);
+
+    gl.glVertex3d(this.getPointsList().get(4).getX(), this.getPointsList().get(4).getY(), this.getPointsList().get(4).getZ());
+    gl.glVertex3d(this.getPointsList().get(1).getX(), this.getPointsList().get(1).getY(), this.getPointsList().get(1).getZ());
+    gl.glVertex3d(this.getPointsList().get(2).getX(), this.getPointsList().get(2).getY(), this.getPointsList().get(2).getZ());
+    gl.glVertex3d(this.getPointsList().get(3).getX(), this.getPointsList().get(3).getY(), this.getPointsList().get(3).getZ());
+
+    gl.glEnd();
+
+    gl.glFlush();
+
+    gl.glBegin(GL2.GL_LINE_LOOP);
+    float[] colorsL = new float[3];
+    this.getColorL().getRGBColorComponents(colorsL);
+    gl.glColor3f(colorsL[0], colorsL[1], colorsL[2]);
+
+    for (int i = 0; i < this.getPointsList().size(); i++) {
+      gl.glVertex3d(this.getPointsList().get(i).getX(), this.getPointsList().get(i).getY(), this.getPointsList().get(i).getZ());
+    }
+    gl.glEnd();
+
+    gl.glFlush();
+    gl.glPopMatrix();
+
+  }
+
+  @Override
+  public boolean contains(Point p) {
+    DrawingArea da = ((IView) this.getView()).getDrawingArea();
+
+    Point pv0 = da.getViewPoint(this.getPointsList().get(1));
+    shape[0].addPoint(pv0.x, pv0.y);
+    Point pv1 = da.getViewPoint(this.getPointsList().get(2));
+    shape[0].addPoint(pv1.x, pv1.y);
+    Point pv4 = da.getViewPoint(this.getPointsList().get(4));
+    shape[0].addPoint(pv4.x, pv4.y);
+    Point pv5 = da.getViewPoint(this.getPointsList().get(3));
+    shape[0].addPoint(pv5.x, pv5.y);
+    boolean isPointInPolygon = false;
+    isPointInPolygon = shape[0].contains(p);
+
+    if (isPointInPolygon) {
+
+      shape[1].addPoint(pv4.x, pv4.y);
+      shape[1].addPoint(pv1.x, pv1.y);
+
+      Point pv2 = da.getViewPoint(this.getPointsList().get(11));
+      shape[1].addPoint(pv2.x, pv2.y);
+      Point pv3 = da.getViewPoint(this.getPointsList().get(4));
+      shape[1].addPoint(pv3.x, pv3.y);
+      isPointInPolygon = shape[1].contains(p);
+    }
+
+    return isPointInPolygon;
+  }
+
+  @Override
+  public Rectangle getBounds() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public Point getLocation() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public int getOrientation() {
+    // TODO Auto-generated method stub
+    return 0;
+  }
+
+  @Override
+  public Shape getRotatedBounds() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public void setLocation(Point loc) {
+    // TODO Auto-generated method stub
+  }
+
+  @Override
+  public void setOrientation(int orient) {
+    // TODO Auto-generated method stub
+  }
+  
 }

@@ -28,52 +28,71 @@ package br.ufmg.dees.insane.predefinedmodels.geometry;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-/**  */
+/**
+ * GeometryEdge class.
+ **/
 public abstract class GeometryEdge extends Geometry {
 
-    private GeometryCorner pi;
-    private GeometryCorner pf;
+  private GeometryCorner pi;
+  private GeometryCorner pf;
 
-    public static final String ETA = "ETA";
+  public static final String ETA = "ETA";
 
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
+  /**
+   * @return The initial GeometryCorner.
+   **/
+  public GeometryCorner getPi() {
+    return pi;
+  }
 
-    /**@return The initial GeometryCorner. */
-    public GeometryCorner getPi() { return pi; }
+  /**
+   * @return The final GeometryCorner.
+   **/
+  public GeometryCorner getPf() {
+    return pf;
+  }
 
-    /**@return The final GeometryCorner. */
-    public GeometryCorner getPf() { return pf; }
+  /**
+   * @param pi The initial GeometryCorner.
+   **/
+  public void setPi(GeometryCorner pi) {
+    this.pi = pi;
+  }
 
-    /**@param pi The initial GeometryCorner. */
-    public void setPi(GeometryCorner pi) { this.pi = pi; }
+  /**
+   * @param pf The final GeometryCorner.
+   **/
+  public void setPf(GeometryCorner pf) {
+    this.pf = pf;
+  }
 
-    /**@param pf The final GeometryCorner. */
-    public void setPf(GeometryCorner pf) { this.pf = pf; }
+  /**
+   * @param eta The natural coordinate eta (0 <= eta <= 1. ).
+   * @return The x Cartesian coordinate.
+   */
+  public abstract double getXCoordAt(double eta);
 
+  /**
+   * @param eta The natural coordinate eta (0 <= eta <= 1. ).
+   * @return The y Cartesian coordinate.
+   */
+  public abstract double getYCoordAt(double eta);
 
-    /**@param eta The natural coordinate eta (0 <= eta <= 1. ).
-     * @return The x Cartesian coordinate. */
-    public abstract double getXCoordAt(double eta);
+  /**
+   * @param eta The natural coordinate eta (0 <= eta <= 1. ).
+   * @return The z Cartesian coordinate.
+   */
+  public abstract double getZCoordAt(double eta);
 
-    /**@param eta The natural coordinate eta (0 <= eta <= 1. ).
-     * @return The y Cartesian coordinate. */
-    public abstract double getYCoordAt(double eta);
+  /**
+   * @param p A Point.
+   * @return The eta natural coordinate (0 <= eta <= 1. ).
+   */
+  public abstract double getPointLocation(IPoint3d p);
 
-    /**@param eta The natural coordinate eta (0 <= eta <= 1. ).
-     * @return The z Cartesian coordinate. */
-    public abstract double getZCoordAt(double eta);
-
-    /**@param p A Point.
-     * @return The eta natural coordinate (0 <= eta <= 1. ). */
-    public abstract double getPointLocation(IPoint3d p);
-
-    /** @return The length. */
-    public abstract double getPerimeterPart();
-
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
-    //-----------------------------------------------------------------------------------------------------------------------------------------------------
+  /**
+   * @return The length.
+   **/
+  public abstract double getPerimeterPart();
 
 }

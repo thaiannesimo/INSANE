@@ -105,10 +105,8 @@ public class GeometricallyNonLinearPlaneFrameModel1 extends GeometricallyNonLine
    */
   private double getL(Element e) {
     IMatrix displacement = e.getCartesianNodalDisplacementsMatrix();
-    double auxL1 = Math
-        .pow(this.getL0X(e) + displacement.getElement(1, 0) - displacement.getElement(0, 0), 2);
-    double auxL2 = Math
-        .pow(this.getL0Y(e) + displacement.getElement(1, 1) - displacement.getElement(0, 1), 2);
+    double auxL1 = Math.pow(this.getL0X(e) + displacement.getElement(1, 0) - displacement.getElement(0, 0), 2);
+    double auxL2 = Math.pow(this.getL0Y(e) + displacement.getElement(1, 1) - displacement.getElement(0, 1), 2);
     double l = Math.pow(auxL1 + auxL2, 0.5);
     return l;
   }
@@ -302,26 +300,18 @@ public class GeometricallyNonLinearPlaneFrameModel1 extends GeometricallyNonLine
 
     IMatrix k = new IMatrix(6, 6);
 
-    k.setElement(0, 0,
-        ((ea * s2 * u2) / (l * lo)) - ((12 * ei * c * s * (tetaz1 + tetaz2)) / (l2 * lo)));
-    k.setElement(0, 1,
-        ((6 * ei * (c2 - s2) * (tetaz1 + tetaz2)) / (l2 * lo)) - ((ea * c * s * u2) / (l * lo)));
+    k.setElement(0, 0, ((ea * s2 * u2) / (l * lo)) - ((12 * ei * c * s * (tetaz1 + tetaz2)) / (l2 * lo)));
+    k.setElement(0, 1, ((6 * ei * (c2 - s2) * (tetaz1 + tetaz2)) / (l2 * lo)) - ((ea * c * s * u2) / (l * lo)));
     k.setElement(0, 2, 0.0);
-    k.setElement(0, 3,
-        ((12 * ei * c * s * (tetaz1 + tetaz2)) / (l2 * lo)) - ((ea * s2 * u2) / (l * lo)));
-    k.setElement(0, 4,
-        ((ea * c * s * u2) / (l * lo)) - ((6 * ei * (c2 - s2) * (tetaz1 + tetaz2)) / (l2 * lo)));
+    k.setElement(0, 3, ((12 * ei * c * s * (tetaz1 + tetaz2)) / (l2 * lo)) - ((ea * s2 * u2) / (l * lo)));
+    k.setElement(0, 4, ((ea * c * s * u2) / (l * lo)) - ((6 * ei * (c2 - s2) * (tetaz1 + tetaz2)) / (l2 * lo)));
     k.setElement(0, 5, 0.0);
 
-    k.setElement(1, 0,
-        ((6 * ei * (c2 - s2) * (tetaz1 + tetaz2)) / (l2 * lo)) - ((ea * c * s * u2) / (l * lo)));
-    k.setElement(1, 1,
-        ((ea * c2 * u2) / (l * lo)) + ((12 * ei * c * s * (tetaz1 + tetaz2)) / (l2 * lo)));
+    k.setElement(1, 0, ((6 * ei * (c2 - s2) * (tetaz1 + tetaz2)) / (l2 * lo)) - ((ea * c * s * u2) / (l * lo)));
+    k.setElement(1, 1, ((ea * c2 * u2) / (l * lo)) + ((12 * ei * c * s * (tetaz1 + tetaz2)) / (l2 * lo)));
     k.setElement(1, 2, 0.0);
-    k.setElement(1, 3,
-        ((ea * c * s * u2) / (l * lo)) - ((6 * ei * (c2 - s2) * (tetaz1 + tetaz2)) / (l2 * lo)));
-    k.setElement(1, 4,
-        (-(ea * c2 * u2) / (l * lo)) - ((12 * ei * c * s * (tetaz1 + tetaz2)) / (l2 * lo)));
+    k.setElement(1, 3, ((ea * c * s * u2) / (l * lo)) - ((6 * ei * (c2 - s2) * (tetaz1 + tetaz2)) / (l2 * lo)));
+    k.setElement(1, 4, (-(ea * c2 * u2) / (l * lo)) - ((12 * ei * c * s * (tetaz1 + tetaz2)) / (l2 * lo)));
     k.setElement(1, 5, 0.0);
 
     k.setElement(2, 0, 0.0);
@@ -331,26 +321,18 @@ public class GeometricallyNonLinearPlaneFrameModel1 extends GeometricallyNonLine
     k.setElement(2, 4, 0.0);
     k.setElement(2, 5, 0.0);
 
-    k.setElement(3, 0,
-        ((12 * ei * c * s * (tetaz1 + tetaz2)) / (l2 * lo)) - ((ea * s2 * u2) / (l * lo)));
-    k.setElement(3, 1,
-        ((ea * c * s * u2) / (l * lo)) - ((6 * ei * (c2 - s2) * (tetaz1 + tetaz2)) / (l2 * lo)));
+    k.setElement(3, 0, ((12 * ei * c * s * (tetaz1 + tetaz2)) / (l2 * lo)) - ((ea * s2 * u2) / (l * lo)));
+    k.setElement(3, 1, ((ea * c * s * u2) / (l * lo)) - ((6 * ei * (c2 - s2) * (tetaz1 + tetaz2)) / (l2 * lo)));
     k.setElement(3, 2, 0.0);
-    k.setElement(3, 3,
-        ((ea * s2 * u2) / (l * lo)) - ((12 * ei * c * s * (tetaz1 + tetaz2)) / (l2 * lo)));
-    k.setElement(3, 4,
-        ((6 * ei * (c2 - s2) * (tetaz1 + tetaz2)) / (l2 * lo)) - ((ea * c * s * u2) / (l * lo)));
+    k.setElement(3, 3, ((ea * s2 * u2) / (l * lo)) - ((12 * ei * c * s * (tetaz1 + tetaz2)) / (l2 * lo)));
+    k.setElement(3, 4, ((6 * ei * (c2 - s2) * (tetaz1 + tetaz2)) / (l2 * lo)) - ((ea * c * s * u2) / (l * lo)));
     k.setElement(3, 5, 0.0);
 
-    k.setElement(4, 0,
-        ((ea * c * s * u2) / (l * lo)) - ((6 * ei * (c2 - s2) * (tetaz1 + tetaz2)) / (l2 * lo)));
-    k.setElement(4, 1,
-        (-(ea * c2 * u2) / (l * lo)) - ((12 * ei * c * s * (tetaz1 + tetaz2)) / (l2 * lo)));
+    k.setElement(4, 0, ((ea * c * s * u2) / (l * lo)) - ((6 * ei * (c2 - s2) * (tetaz1 + tetaz2)) / (l2 * lo)));
+    k.setElement(4, 1, (-(ea * c2 * u2) / (l * lo)) - ((12 * ei * c * s * (tetaz1 + tetaz2)) / (l2 * lo)));
     k.setElement(4, 2, 0.0);
-    k.setElement(4, 3,
-        ((6 * ei * (c2 - s2) * (tetaz1 + tetaz2)) / (l2 * lo)) - ((ea * c * s * u2) / (l * lo)));
-    k.setElement(4, 4,
-        ((ea * c2 * u2) / (l * lo)) + ((12 * ei * c * s * (tetaz1 + tetaz2)) / (l2 * lo)));
+    k.setElement(4, 3, ((6 * ei * (c2 - s2) * (tetaz1 + tetaz2)) / (l2 * lo)) - ((ea * c * s * u2) / (l * lo)));
+    k.setElement(4, 4, ((ea * c2 * u2) / (l * lo)) + ((12 * ei * c * s * (tetaz1 + tetaz2)) / (l2 * lo)));
     k.setElement(4, 5, 0.0);
 
     k.setElement(5, 0, 0.0);

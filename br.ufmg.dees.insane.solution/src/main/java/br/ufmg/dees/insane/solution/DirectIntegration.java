@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.solution;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -34,17 +35,16 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
  */
 public abstract class DirectIntegration extends DynamicEquilibriumPath {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc} */
-	@Override
-	protected IMatrix getRayleighDampingMatrix() {
-		IMatrix aux = new IMatrix(this.getAuu());
-		aux.scale(this.getRayleighCoefficientA());
-		IMatrix aux1 = new IMatrix(this.getCuu());
-		aux1.scale(this.getRayleighCoefficientB());
-		aux.add(aux1);
-		return aux;
-	}
-	
+  @Override
+  protected IMatrix getRayleighDampingMatrix() {
+    IMatrix aux = new IMatrix(this.getAuu());
+    aux.scale(this.getRayleighCoefficientA());
+    IMatrix aux1 = new IMatrix(this.getCuu());
+    aux1.scale(this.getRayleighCoefficientB());
+    aux.add(aux1);
+    return aux;
+  }
+
 }

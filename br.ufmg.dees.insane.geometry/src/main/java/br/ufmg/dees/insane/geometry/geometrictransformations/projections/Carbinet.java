@@ -32,17 +32,17 @@ import java.io.Serializable;
 
 /**
  * The class represents the carbinet projections.
+ * 
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1.0
  */
 public class Carbinet extends Oblique implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getMatrix() {
-		return null;
-	}
+  @Override
+  public IMatrix getMatrix() {
+    return null;
+  }
 
 }

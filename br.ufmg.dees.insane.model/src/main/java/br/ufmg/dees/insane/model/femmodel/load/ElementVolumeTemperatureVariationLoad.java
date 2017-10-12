@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.model.femmodel.load;
 
 import br.ufmg.dees.insane.model.femmodel.shape.H20;
@@ -34,50 +35,53 @@ import java.io.Serializable;
 
 /**
  * A class representing a distributed temperature variation load.<br>
- * It may be a constant distributed load, a trapezoidal distributed load or a triangular distributed load.
- * @author  Guilherme Botelho, Roque Pitangueira
- * @since  July 2015
+ * It may be a constant distributed load, a trapezoidal distributed load or a
+ * triangular distributed load.
+ * 
+ * @author Guilherme Botelho, Roque Pitangueira
+ * @since July 2015
  */
-public class ElementVolumeTemperatureVariationLoad extends ElementLoad implements Serializable{
+public class ElementVolumeTemperatureVariationLoad extends ElementLoad implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/**
-	 * Constructs a new ElementLoad.
-	 */
-	public ElementVolumeTemperatureVariationLoad() {
-		super();
-	}
+  /**
+   * Constructs a new ElementLoad.
+   */
+  public ElementVolumeTemperatureVariationLoad() {
+    super();
+  }
 
-	/**
-	 * Constructs a new ElementLoad as a copy of the given one.
-	 * @param el the ElementLoad to be copied
-	 */
-	public ElementVolumeTemperatureVariationLoad(ElementLoad el) {
-		super(el);
-		this.initShape();
-	}
+  /**
+   * Constructs a new ElementLoad as a copy of the given one.
+   * 
+   * @param el the ElementLoad to be copied
+   */
+  public ElementVolumeTemperatureVariationLoad(ElementLoad el) {
+    super(el);
+    this.initShape();
+  }
 
-	/**
-	 * Return the shape for line loads. 
-	 */
-	public void initShape() {
-		switch (this.getNumberOfLoads()) {
-		case 4:
-			this.setShape(new Tetra4());
-			break;
-		case 8:
-			this.setShape(new H8());
-			break;
-		case 10:
-			this.setShape(new Tetra10());
-			break;
-		case 20:
-			this.setShape(new H20());
-			break;
-		default:
-			break;
-		}
-	}
+  /**
+   * Return the shape for line loads.
+   */
+  public void initShape() {
+    switch (this.getNumberOfLoads()) {
+    case 4:
+      this.setShape(new Tetra4());
+      break;
+    case 8:
+      this.setShape(new H8());
+      break;
+    case 10:
+      this.setShape(new Tetra10());
+      break;
+    case 20:
+      this.setShape(new H20());
+      break;
+    default:
+      break;
+    }
+  }
 
 }

@@ -30,42 +30,44 @@ import br.ufmg.dees.insane.commons.dialogs.DrawVertexDialog;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. 
- *  
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 21 out 2008
  */
 public class DrawVertexKeyboardCommand implements Command {
 
-	private InternalInterface parent;
+  private InternalInterface parent;
 
-	/**
-	 * @param parent the parent internal interface
-	 */
-	public DrawVertexKeyboardCommand(InternalInterface parent) {
-		this.parent = parent;
-	
-	}
+  /**
+   * Constructor.
+   * @param parent the parent internal interface
+   */
+  public DrawVertexKeyboardCommand(InternalInterface parent) {
+    this.parent = parent;
 
-	/**
-	 * 	The execute method.
-	 */
-	public void execute() {
-		DrawVertexDialog dlg = new DrawVertexDialog(parent, false);
-		dlg.setVisible(true);
-	}
+  }
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-		
-	}
+  /**
+   * The execute method.
+   */
+  public void execute() {
+    DrawVertexDialog dlg = new DrawVertexDialog(parent, false);
+    dlg.setVisible(true);
+  }
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

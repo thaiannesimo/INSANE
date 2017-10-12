@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -31,33 +32,34 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.LoadCombinationsDialog
 
 /**
  * A command to open the "Load Combinations" dialog.
+ * 
  * @author Carlos Henrique Belem Vilela
  * @since 28 July 2009
  */
 public class LoadCombinationsCommand implements Command {
-	
-	private /*General*/InternalInterfaceAttributes	intFrame;
 
-    
-    /**
-     *  @param parent The parent InternalInterface
-     */
-    public LoadCombinationsCommand(/*General*/InternalInterfaceAttributes parent) {
-    	this.intFrame = parent;
-	
-    }
-    
-    /** {@inheritDoc} */
-    public void execute() {
-    	LoadCombinationsDialog dlg = new LoadCombinationsDialog(intFrame);
-		dlg.setVisible(true);
-	}
-	
-	/** Impossible to redo - Not implemented. */
-    public void redo() {
-    }
-    
-	/** Impossible to undo - Not implemented. */
-    public void undo() {
-    }
+  private InternalInterfaceAttributes intFrame;
+
+  /**
+   * Constructor.
+   * @param parent The parent InternalInterface
+   */
+  public LoadCombinationsCommand(InternalInterfaceAttributes parent) {
+    this.intFrame = parent;
+
+  }
+
+  @Override
+  public void execute() {
+    LoadCombinationsDialog dlg = new LoadCombinationsDialog(intFrame);
+    dlg.setVisible(true);
+  }
+
+  /** Impossible to redo - Not implemented. */
+  public void redo() {
+  }
+
+  /** Impossible to undo - Not implemented. */
+  public void undo() {
+  }
 }

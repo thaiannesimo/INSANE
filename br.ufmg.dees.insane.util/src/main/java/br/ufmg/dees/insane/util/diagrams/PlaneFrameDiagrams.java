@@ -40,7 +40,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * 
  * A class to evaluate force and displacement diagrams in a given plane frame
  * bar.
  * 
@@ -59,7 +58,6 @@ public class PlaneFrameDiagrams extends BarDiagrams {
     super();
   }
 
-  /** {@inheritDoc} */
   @Override
   protected IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs,
       ArrayList<PointValueArray> lfs) {
@@ -115,14 +113,12 @@ public class PlaneFrameDiagrams extends BarDiagrams {
     return f;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected String[] getForceLabels() {
     String[] dLabels = { "Nx", "Vy", "Mz" };
     return dLabels;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, PointValues da,
       SectionProperties cs) {
@@ -157,7 +153,6 @@ public class PlaneFrameDiagrams extends BarDiagrams {
     return dB;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected StringPointValues getDisplacementLabels() {
     StringPointValues spv = new StringPointValues();
@@ -167,7 +162,6 @@ public class PlaneFrameDiagrams extends BarDiagrams {
     return spv;
   }
 
-  /** {@inheritDoc} */
   @Override
   protected IVector getLocalDisplacements(IVector globalDisplacements) {
     double l = this.getLength();
@@ -189,7 +183,6 @@ public class PlaneFrameDiagrams extends BarDiagrams {
     return t.mul(globalDisplacements);
   }
 
-  /** {@inheritDoc} */
   @Override
   public Increment getDeformedShape(HashMap<String, ISequence> displacementDiagrams) {
     ISequence dx = displacementDiagrams.get("Dx");

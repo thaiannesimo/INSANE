@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
@@ -31,85 +32,83 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
+ * SelectAll Command.
  * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho
  * @version 16 jan 2009
  * @version 29 April 2009
  */
 public class SelectAllCommand implements Command {
 
-	private InternalInterface	intFrame;
-	private Controller		controller;
-	private DrawingArea		da;
-	private static final String VERTEX_COMPOSER = "VERTEX_COMPOSER";
-	private static final String EDGES_COMPOSER = "EDGES_COMPOSER";
-	private static final String FACES_COMPOSER = "FACES_COMPOSER";
-	private int clicks = 0;
-	// *****************************************************************************
+  private InternalInterface intFrame;
+  private Controller controller;
+  private DrawingArea da;
+  private static final String VERTEX_COMPOSER = "VERTEX_COMPOSER";
+  private static final String EDGES_COMPOSER = "EDGES_COMPOSER";
+  private static final String FACES_COMPOSER = "FACES_COMPOSER";
+  private int clicks = 0;
 
-	/**
-	 * Creates new SelectAllCommand.
-	 * @param parent the parent Internal Interface GeoJOGL
-	 */
-	public SelectAllCommand(InternalInterface parent) {
-		this.intFrame = parent;
-		this.controller = (Controller) ((IView) parent.getView()).getController();
-		this.da = ((IView) intFrame.getView()).getDrawingArea();
-	}
+  /**
+   * Creates new SelectAllCommand.
+   * 
+   * @param parent the parent Internal Interface GeoJOGL
+   */
+  public SelectAllCommand(InternalInterface parent) {
+    this.intFrame = parent;
+    this.controller = (Controller) ((IView) parent.getView()).getController();
+    this.da = ((IView) intFrame.getView()).getDrawingArea();
+  }
 
-	// *****************************************************************************
+  /**
+   * The execute method.
+   */
+  public void execute() {
+    clicks++;
+    if (clicks % 2 != 0) {
+      controller.selectAll();
 
-	/**
-	 * The execute method.
-	 */
-	public void execute() {
-		clicks++;
-		if (clicks % 2 != 0) {
-			controller.selectAll();
-			
-			controller.getComposer(VERTEX_COMPOSER).selectAll();
-			controller.getComposer(EDGES_COMPOSER).selectAll();
-			
-			try {
-				controller.getComposer(FACES_COMPOSER).selectAll();
-			} catch (Exception e) {	}
-			
-			da.recompose();
-			da.display();
-		} else {
-			controller.deSelectAll();
-			
-			controller.getComposer(VERTEX_COMPOSER).deSelectAll();
-			controller.getComposer(EDGES_COMPOSER).deSelectAll();
-			
-			try {
-				controller.getComposer(FACES_COMPOSER).deSelectAll();
-			} catch (Exception e) {	}
-			
-			da.recompose();
-			da.display();
-		}
-		
-	}
+      controller.getComposer(VERTEX_COMPOSER).selectAll();
+      controller.getComposer(EDGES_COMPOSER).selectAll();
 
-	// *****************************************************************************
+      try {
+        controller.getComposer(FACES_COMPOSER).selectAll();
+      } catch (Exception e) {
+        //does nothing
+      }
 
-	/**
-	 * The undo method.
-	 */
-	public void undo() {
-		controller.deSelectAll();
-		da.recompose();
-		da.display();
-	}
+      da.recompose();
+      da.display();
+    } else {
+      controller.deSelectAll();
 
-	// *****************************************************************************
+      controller.getComposer(VERTEX_COMPOSER).deSelectAll();
+      controller.getComposer(EDGES_COMPOSER).deSelectAll();
 
-	/**
-	 * The redo method.
-	 */
-	public void redo() {
-		this.execute();
-	}
+      try {
+        controller.getComposer(FACES_COMPOSER).deSelectAll();
+      } catch (Exception e) {
+        //does nothing
+      }
 
-	// ****************************************************************************
-} // end of this class
+      da.recompose();
+      da.display();
+    }
+
+  }
+
+  /**
+   * The undo method.
+   */
+  public void undo() {
+    controller.deSelectAll();
+    da.recompose();
+    da.display();
+  }
+
+  /**
+   * The redo method.
+   */
+  public void redo() {
+    this.execute();
+  }
+
+}

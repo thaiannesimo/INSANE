@@ -23,59 +23,62 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 
-	/**
-	 * Command to show or hide the edges label.
-	 * @author Samuel Penna, Roque Pitangueira, Debora Cordeiro
-	 * @since January 2009
-	 */
-	public class ShowEdgesLabelCommand implements Command {
+/**
+ * Command to show or hide the edges label.
+ * 
+ * @author Samuel Penna, Roque Pitangueira, Debora Cordeiro
+ * @since January 2009
+ */
+public class ShowEdgesLabelCommand implements Command {
 
-		private InternalInterface parent;
-		private ViewState state;
+  private InternalInterface parent;
+  private ViewState state;
 
-		/**
-		 * The Constructor method for this class.
-		 * @param parent The parent interface.
-		 */
-		public ShowEdgesLabelCommand(InternalInterface parent) {
-			this.parent = parent;
-		}
+  /**
+   * The Constructor method for this class.
+   * 
+   * @param parent The parent interface.
+   */
+  public ShowEdgesLabelCommand(InternalInterface parent) {
+    this.parent = parent;
+  }
 
-		/**
-		 * The Constructor method for this class.
-		 */
-		public ShowEdgesLabelCommand() {
+  /**
+   * The Constructor method for this class.
+   */
+  public ShowEdgesLabelCommand() {
 
-		}
+  }
 
-		/** {@inheritDoc} */
-		public void execute() {
-			
-			this.state = (((IView) this.parent.getView()).getViewState());
-			state.getEdgeVisualizable().setIsOn(true);
-			
-			if (this.state.getEdgeVisualizable().isLabelOn()) {
-				this.state.getEdgeVisualizable().setLabelOn(false);
-			} else {
-				this.state.getEdgeVisualizable().setLabelOn(true);
-			}
-			((IView) this.parent.getView()).getDrawingArea().recompose();
-		}
+  @Override
+  public void execute() {
 
-		/** {@inheritDoc} */
-		public void undo() {
+    this.state = (((IView) this.parent.getView()).getViewState());
+    state.getEdgeVisualizable().setIsOn(true);
 
-		}
+    if (this.state.getEdgeVisualizable().isLabelOn()) {
+      this.state.getEdgeVisualizable().setLabelOn(false);
+    } else {
+      this.state.getEdgeVisualizable().setLabelOn(true);
+    }
+    ((IView) this.parent.getView()).getDrawingArea().recompose();
+  }
 
-		/** {@inheritDoc} */
-		public void redo() {
+  @Override
+  public void undo() {
 
-		}
-		
-	}
+  }
+
+  @Override
+  public void redo() {
+
+  }
+
+}

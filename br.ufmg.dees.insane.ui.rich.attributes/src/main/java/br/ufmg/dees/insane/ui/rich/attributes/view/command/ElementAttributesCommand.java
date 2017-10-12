@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
 import br.ufmg.dees.insane.analysismodel.FrameElmAnalysis;
@@ -60,14 +61,13 @@ public class ElementAttributesCommand implements Command, Cloneable {
   public ElementAttributesCommand(/* General */InternalInterfaceAttributes parent, int pane) {
     this.intFrame = parent;
     this.pane = pane;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langpack.UiRichMeshJOGL",
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
         intFrame.getLocale());
   }
 
   /** Execute method. */
   public void execute() {
-    AttributesController controller = (AttributesController) ((IView) this.intFrame.getView())
-        .getController();
+    AttributesController controller = (AttributesController) ((IView) this.intFrame.getView()).getController();
     LinkedList<Edge> selectedEdge = null;
     LinkedList<Face> selectedFace = null;
 
@@ -91,14 +91,14 @@ public class ElementAttributesCommand implements Command, Cloneable {
       for (int i = 0; i < controller.getSelectedFacesList().size(); i++) {
         selectedFace.add(controller.getSelectedFacesList().get(i));
         for (int j = 0; j < controller.getSelectedFacesList().get(i).getLoopList().size(); j++) {
-          for (int k = 0; k < controller.getSelectedFacesList().get(i).getLoopList().get(j)
-              .getHalfEdgeList().size(); k++) {
-            if (!controller.getSelectedEdgesList().contains(controller.getSelectedFacesList().get(i)
-                .getLoopList().get(j).getHalfEdgeList().get(k).getEdge())) {
-              controller.getSelectedEdgesList().add(controller.getSelectedFacesList().get(i)
-                  .getLoopList().get(j).getHalfEdgeList().get(k).getEdge());
-              selectedEdge.add(controller.getSelectedFacesList().get(i).getLoopList().get(j)
-                  .getHalfEdgeList().get(k).getEdge());
+          for (int k = 0; k < controller.getSelectedFacesList().get(i).getLoopList().get(j).getHalfEdgeList()
+              .size(); k++) {
+            if (!controller.getSelectedEdgesList().contains(
+                controller.getSelectedFacesList().get(i).getLoopList().get(j).getHalfEdgeList().get(k).getEdge())) {
+              controller.getSelectedEdgesList().add(
+                  controller.getSelectedFacesList().get(i).getLoopList().get(j).getHalfEdgeList().get(k).getEdge());
+              selectedEdge.add(
+                  controller.getSelectedFacesList().get(i).getLoopList().get(j).getHalfEdgeList().get(k).getEdge());
             }
           }
         }
@@ -107,21 +107,19 @@ public class ElementAttributesCommand implements Command, Cloneable {
         if (!selectedEdge.contains(controller.getSelectedEdgesList().get(i))) {
           selectedEdge.add(controller.getSelectedEdgesList().get(i));
           if (controller.getSelectedEdgesList().get(i).getLeftHalfEdge().getLoop() != null) {
-            if (!controller.getSelectedFacesList().contains(
-                controller.getSelectedEdgesList().get(i).getLeftHalfEdge().getLoop().getFace())) {
-              controller.getSelectedFacesList().add(
-                  controller.getSelectedEdgesList().get(i).getLeftHalfEdge().getLoop().getFace());
-              selectedFace.add(
-                  controller.getSelectedEdgesList().get(i).getLeftHalfEdge().getLoop().getFace());
+            if (!controller.getSelectedFacesList()
+                .contains(controller.getSelectedEdgesList().get(i).getLeftHalfEdge().getLoop().getFace())) {
+              controller.getSelectedFacesList()
+                  .add(controller.getSelectedEdgesList().get(i).getLeftHalfEdge().getLoop().getFace());
+              selectedFace.add(controller.getSelectedEdgesList().get(i).getLeftHalfEdge().getLoop().getFace());
             }
           }
           if (controller.getSelectedEdgesList().get(i).getRightHalfEdge().getLoop() != null) {
-            if (!controller.getSelectedFacesList().contains(
-                controller.getSelectedEdgesList().get(i).getRightHalfEdge().getLoop().getFace())) {
-              controller.getSelectedFacesList().add(
-                  controller.getSelectedEdgesList().get(i).getRightHalfEdge().getLoop().getFace());
-              selectedFace.add(
-                  controller.getSelectedEdgesList().get(i).getRightHalfEdge().getLoop().getFace());
+            if (!controller.getSelectedFacesList()
+                .contains(controller.getSelectedEdgesList().get(i).getRightHalfEdge().getLoop().getFace())) {
+              controller.getSelectedFacesList()
+                  .add(controller.getSelectedEdgesList().get(i).getRightHalfEdge().getLoop().getFace());
+              selectedFace.add(controller.getSelectedEdgesList().get(i).getRightHalfEdge().getLoop().getFace());
             }
           }
         }
@@ -144,13 +142,12 @@ public class ElementAttributesCommand implements Command, Cloneable {
     }
 
     if (!selectedEdge.isEmpty() || !selectedFace.isEmpty()) {
-      ElementAttributesDialog dlg = new ElementAttributesDialog(intFrame, selectedEdge,
-          selectedFace);
+      ElementAttributesDialog dlg = new ElementAttributesDialog(intFrame, selectedEdge, selectedFace);
       dlg.getTabbedPane().setSelectedIndex(pane);
       dlg.setVisible(true);
     } else {
-      JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdElementAtt"),
-          bundle.getString("warning"), JOptionPane.WARNING_MESSAGE);
+      JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdElementAtt"), bundle.getString("warning"),
+          JOptionPane.WARNING_MESSAGE);
     }
 
     controller.deSelectAll();
@@ -164,7 +161,7 @@ public class ElementAttributesCommand implements Command, Cloneable {
   public void redo() {
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Object clone() {
     try {
       ElementAttributesCommand cmd = (ElementAttributesCommand) super.clone();

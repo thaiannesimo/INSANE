@@ -23,54 +23,55 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.crosssection.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.crosssection.InternalInterfaceDiscreteCrossSection;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.dialog.ShowMaterialInformationDialog;
 
-
 /**
- * This command shows the points that have a given material, and the color they are shown with.
+ * This command shows the points that have a given material, and the color they
+ * are shown with.
+ * 
  * @author Debora Cordeiro
  * @since 2008
- *  
+ * 
  */
 public class ShowMaterialInformationCommand implements Command {
 
-	private InternalInterfaceDiscreteCrossSection parent;
+  private InternalInterfaceDiscreteCrossSection parent;
 
-	/**
-	 * The constructor. 
-	 * @param parent The InternalInterfaceDiscreteCrossSection
-	 */
-	public ShowMaterialInformationCommand(InternalInterfaceDiscreteCrossSection parent) {
-		this.parent = parent;
-	
-	}
-	
-	/**
-	 *The execute method for this command. It calls the dialog box.
-	 */
-	public void execute() {
-		
-		ShowMaterialInformationDialog dlg = new ShowMaterialInformationDialog(parent, false);
-		dlg.setVisible(true);	
-		
-		
-		
-	}
+  /**
+   * The constructor.
+   * 
+   * @param parent The InternalInterfaceDiscreteCrossSection
+   */
+  public ShowMaterialInformationCommand(InternalInterfaceDiscreteCrossSection parent) {
+    this.parent = parent;
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {
-	}
+  }
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {
-	}
+  /**
+   * The execute method for this command. It calls the dialog box.
+   */
+  public void execute() {
+
+    ShowMaterialInformationDialog dlg = new ShowMaterialInformationDialog(parent, false);
+    dlg.setVisible(true);
+
+  }
+
+  /**
+   * Impossible to undo - not implemented.
+   */
+  public void undo() {
+  }
+
+  /**
+   * Impossible to redo - not implemented.
+   */
+  public void redo() {
+  }
 
 }

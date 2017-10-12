@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
@@ -32,56 +33,58 @@ import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
  * A command to add vertices.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 17 dez 2008
  */
 public class ObjectsInfoCommand implements Command {
 
-	private InternalInterface	intFrame;
-	private Controller		controller;
-	private DrawingArea		da;
-	private boolean             hasFaces;
+  private InternalInterface intFrame;
+  private Controller controller;
+  private DrawingArea da;
+  private boolean hasFaces;
 
-	/**
-	 * Default constructor.
-	 * @param parent The InternalInterfaceGeo
-	 * @param hasFaces a boolean indicating whether the model has faces or not
-	 */
-	public ObjectsInfoCommand(InternalInterface parent, boolean hasFaces) {
-		this.intFrame = parent;
-		this.controller = (Controller) ((IView) parent.getView()).getController();
-		this.da = ((IView) intFrame.getView()).getDrawingArea();
-		this.hasFaces = hasFaces;
-	}
+  /**
+   * Default constructor.
+   * 
+   * @param parent The InternalInterfaceGeo
+   * @param hasFaces a boolean indicating whether the model has faces or not
+   */
+  public ObjectsInfoCommand(InternalInterface parent, boolean hasFaces) {
+    this.intFrame = parent;
+    this.controller = (Controller) ((IView) parent.getView()).getController();
+    this.da = ((IView) intFrame.getView()).getDrawingArea();
+    this.hasFaces = hasFaces;
+  }
 
-	/**
-	 * The execute method.<br>
-	 */
-	public void execute() {
-		boolean v = controller.getSelectedVerticesList().size() == 0;
-		boolean e = controller.getSelectedEdgesList().size() == 0;
-		boolean f = controller.getSelectedFacesList().size() == 0;
-		
-		da.removeAllCommands();
+  /**
+   * The execute method.<br>
+   */
+  public void execute() {
+    boolean v = controller.getSelectedVerticesList().size() == 0;
+    boolean e = controller.getSelectedEdgesList().size() == 0;
+    boolean f = controller.getSelectedFacesList().size() == 0;
 
-		if (v && e && f) {
-			new ObjectsInfoNoneSelectedCommand(intFrame, hasFaces).execute();
-		} else {
-			new ObjectsInfoSelectedCommand(intFrame, hasFaces);
-		}
+    da.removeAllCommands();
 
-		da.setRightClickedCommand(new CancelCommand(intFrame));
-		da.setCursor();
-		da.setShape(null);
-		da.setMovedCommand(new DoesNothingCommand());
-	}
+    if (v && e && f) {
+      new ObjectsInfoNoneSelectedCommand(intFrame, hasFaces).execute();
+    } else {
+      new ObjectsInfoSelectedCommand(intFrame, hasFaces);
+    }
 
-	/** Impossible to undo - not implemented. */
-	public void undo() {
-	}
+    da.setRightClickedCommand(new CancelCommand(intFrame));
+    da.setCursor();
+    da.setShape(null);
+    da.setMovedCommand(new DoesNothingCommand());
+  }
 
-	/** Impossible to redo - not implemented. */
-	public void redo() {
-	}
+  /** Impossible to undo - not implemented. */
+  public void undo() {
+  }
+
+  /** Impossible to redo - not implemented. */
+  public void redo() {
+  }
 
 } // end of this class

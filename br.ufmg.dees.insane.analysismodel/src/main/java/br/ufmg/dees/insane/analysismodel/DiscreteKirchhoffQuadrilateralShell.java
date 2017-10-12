@@ -26,33 +26,31 @@
 
 package br.ufmg.dees.insane.analysismodel;
 
-/** 
+/**
  * A class representing analysis model referring to the elements of DKQ Plane Shell.
  * @author Flavio Ajeje, Roque Pitangueira
  * @since 23/03/2009
  */
 public class DiscreteKirchhoffQuadrilateralShell extends PlaneShell {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** 
-	 * Constructs a new DiscreteKirchhoffQuadrilateralShell.
-	 */	
-	public DiscreteKirchhoffQuadrilateralShell() {
-		super.setPlateAnalysisModel(new DiscreteKirchhoffQuadrilateralPlate());
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public String[] getDualInternalVariablesLabels() {
-		String[] dLabels = {"GeneralizedStress_Nxx", "GeneralizedStress_Nyy", "GeneralizedStress_Nxy", "GeneralizedStress_Mxx", "GeneralizedStress_Myy", "GeneralizedStress_Mxy"};
-		return dLabels;
-	}
+  /**
+   * Constructs a new DiscreteKirchhoffQuadrilateralShell.
+   */
+  public DiscreteKirchhoffQuadrilateralShell() {
+    super.setPlateAnalysisModel(new DiscreteKirchhoffQuadrilateralPlate());
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public String getLabel() {
-		return "DiscreteKirchhoffQuadrilateralShell";
-	}
+  @Override
+  public String[] getDualInternalVariablesLabels() {
+    String[] dLabels = { "GeneralizedStress_Nxx", "GeneralizedStress_Nyy", "GeneralizedStress_Nxy", "GeneralizedStress_Mxx", "GeneralizedStress_Myy", "GeneralizedStress_Mxy" };
+    return dLabels;
+  }
+
+  @Override
+  public String getLabel() {
+    return "DiscreteKirchhoffQuadrilateralShell";
+  }
 
 }

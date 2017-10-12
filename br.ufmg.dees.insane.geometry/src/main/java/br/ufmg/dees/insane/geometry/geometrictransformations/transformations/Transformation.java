@@ -33,15 +33,15 @@ import java.io.Serializable;
 
 /**
  * The class represents a transformation class.
+ * 
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1.0
  */
 public abstract class Transformation extends GeoTransform implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc} */
-	@Override
-	public abstract IMatrix getMatrix();
+  @Override
+  public abstract IMatrix getMatrix();
 
 }

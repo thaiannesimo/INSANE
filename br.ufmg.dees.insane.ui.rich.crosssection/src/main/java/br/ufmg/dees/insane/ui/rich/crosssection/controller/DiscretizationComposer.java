@@ -52,7 +52,7 @@ import java.util.LinkedList;
 /**
  * This is the discretization composer.
  * 
- * @author deboracordeiro
+ * @author Debora Cordeiro
  * @since 2008
  */
 public class DiscretizationComposer implements Composable {
@@ -79,14 +79,13 @@ public class DiscretizationComposer implements Composable {
     this.da = view.getDrawingArea();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void compose() {
     HalfEdgeDataStructure dataStructure = discreteCrossSection.getDiscreteDataStructure();
     faceList = new ArrayList<FaceDraw>();
 
     for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
-      LinkedList<Vertex> verticesList = dataStructure
-          .getVertices(dataStructure.getFacesList().get(i));
+      LinkedList<Vertex> verticesList = dataStructure.getVertices(dataStructure.getFacesList().get(i));
       FaceDraw fD = new FaceDraw(verticesList, view, dataStructure.getFacesList().get(i));
       faceList.add(fD);
       Vertex v1 = verticesList.get(0);
@@ -115,13 +114,13 @@ public class DiscretizationComposer implements Composable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean contains(IPoint3d p3d) {
     // TODO Auto-generated method stub
     return false;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void display(GLAutoDrawable drawable) {
     GL2 gl = drawable.getGL().getGL2();
 
@@ -131,14 +130,12 @@ public class DiscretizationComposer implements Composable {
     for (int l = 0; l < faceList.size(); l++) {
       FaceDraw fD = faceList.get(l);
       Face face = (Face) fD.getRepresents();
-      if (((DiscreteCrossSectionController) this.view.getController()).getSelectedFacesList()
-          .contains(face)) {
+      if (((DiscreteCrossSectionController) this.view.getController()).getSelectedFacesList().contains(face)) {
         fD.setColor(view.getViewState().getSelectionVisualizable().getFaceSelectedColor());
         fD.draw(gl);
       } else {
         if (face.getValue("materialLabel") != null) {
-          fD.setColor(
-              discretizationVisualizable.getColorBodyList().get(face.getValue("materialLabel")));
+          fD.setColor(discretizationVisualizable.getColorBodyList().get(face.getValue("materialLabel")));
           fD.draw(gl);
         } else {
           fD.setColor(discretizationVisualizable.getColorBodyList().get("colorCrossSection"));
@@ -146,20 +143,18 @@ public class DiscretizationComposer implements Composable {
         }
       }
 
-      double dx = (Double) discreteCrossSection.getDiscreteDataStructure().getFacesList().get(l)
-          .getValue("dx");
-      double dy = (Double) discreteCrossSection.getDiscreteDataStructure().getFacesList().get(l)
-          .getValue("dy");
+      double dx = (Double) discreteCrossSection.getDiscreteDataStructure().getFacesList().get(l).getValue("dx");
+      double dy = (Double) discreteCrossSection.getDiscreteDataStructure().getFacesList().get(l).getValue("dy");
 
       IPoint3d p = da.getWorldPoint();
       if (fD.contains(p)) {
         gl.glColor3f(0.0f, 0.0f, 0.0f);
-        double x = ((IPoint3d) discreteCrossSection.getDiscreteDataStructure().getFacesList().get(l)
-            .getValue("point")).getX();
-        double y = ((IPoint3d) discreteCrossSection.getDiscreteDataStructure().getFacesList().get(l)
-            .getValue("point")).getY();
-        double z = ((IPoint3d) discreteCrossSection.getDiscreteDataStructure().getFacesList().get(l)
-            .getValue("point")).getZ();
+        double x = ((IPoint3d) discreteCrossSection.getDiscreteDataStructure().getFacesList().get(l).getValue("point"))
+            .getX();
+        double y = ((IPoint3d) discreteCrossSection.getDiscreteDataStructure().getFacesList().get(l).getValue("point"))
+            .getY();
+        double z = ((IPoint3d) discreteCrossSection.getDiscreteDataStructure().getFacesList().get(l).getValue("point"))
+            .getZ();
         gl.glRasterPos3d(x - dx / 3, y - dy / 3, z);
         glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, "" + (l + 1));
       }
@@ -192,23 +187,23 @@ public class DiscretizationComposer implements Composable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public String getLabel() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public Visualizable getVisualizable() {
     return discretizationVisualizable;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public boolean isOn() {
     return true;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(Point p) {
     if (discretizationVisualizable.isSelectable()) {
 
@@ -224,7 +219,7 @@ public class DiscretizationComposer implements Composable {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void select(IPoint3d p) {
     if (discretizationVisualizable.isSelectable()) {
 
@@ -239,31 +234,31 @@ public class DiscretizationComposer implements Composable {
     }
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void selectAll() {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setIsOn(boolean isOn) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setVisualizable(Visualizable visualizable) {
     // TODO Auto-generated method stub
 
   }
 
-  /** {@inheritDoc} */
   public void unSelectAll() {
     // TODO Auto-generated method stub
 
   }
 
   /**
+   * Returns the faceList.
    * @return the faceList
    */
   public ArrayList<FaceDraw> getFaceList() {
@@ -271,6 +266,7 @@ public class DiscretizationComposer implements Composable {
   }
 
   /**
+   * Sets the faceList.
    * @param faceList the faceList to set
    */
   public void setFaceList(ArrayList<FaceDraw> faceList) {
@@ -278,6 +274,7 @@ public class DiscretizationComposer implements Composable {
   }
 
   /**
+   * Returns the discreteCrossSection.
    * @return the discreteCrossSection
    */
   public DiscreteCrossSectionModel getDiscreteCrossSection() {
@@ -285,24 +282,25 @@ public class DiscretizationComposer implements Composable {
   }
 
   /**
+   * Sets the discreteCrossSection.
    * @param discreteCrossSection the discreteCrossSection to set
    */
   public void setDiscreteCrossSection(DiscreteCrossSectionModel discreteCrossSection) {
     this.discreteCrossSection = discreteCrossSection;
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void deSelectAll() {
 
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void removeAll() {
     lineList = new ArrayList<LineDraw>();
     faceList = new ArrayList<FaceDraw>();
   }
 
-  /** {@inheritDoc} */
+  @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
     // TODO Auto-generated method stub
 
