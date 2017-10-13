@@ -386,7 +386,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
           localAssembler.setNu(sel.getBVector());
           localAssembler.setXp();
-          localAssembler.update();
+          //localAssembler.update();
 
           IVector desl = localAssembler.getXu();
           // Internal forces
@@ -506,7 +506,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
         globalAssembler.setNu(sel.getBVector());
         globalAssembler.setXp();
-        globalAssembler.update();
+        //globalAssembler.update();
 
         IVector desl = globalAssembler.getX();
         IVector forc = globalAssembler.getE();
