@@ -350,8 +350,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         
         //Débora 27/03/2017
         //This is necessary because mfreemodels have mfreelementslist and gfemmodels have elementslist 
-        if(localAssembler instanceof HpCloudAssembler){
-          realLocalElements = ((HpCloudModel) localAssembler.getModel()).getMfreeElementsList();
+        if(localAssembler instanceof MfreeAssembler){
+          realLocalElements = ((MfreeModel) localAssembler.getModel()).getMfreeElementsList();
         } else {
           realLocalElements = localAssembler.getModel().getElementsList();
         }
@@ -650,7 +650,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   private void loadGlobalResultsIntoLocalModel(){
     
-    ArrayList<Element> bcElements = ((HpCloudModel) localAssembler.getModel()).getMfreeBoundaryElementsList("ESSENTIAL_BOUNDARIES");  
+    ArrayList<Element> bcElements = ((MfreeModel) localAssembler.getModel()).getMfreeBoundaryElementsList("ESSENTIAL_BOUNDARIES");  
     Iterator<Element> bcElementsIterator = bcElements.listIterator();
     
     while(bcElementsIterator.hasNext()){
@@ -1124,8 +1124,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       //Débora 27-03-17 - teste para ver se funciona com hpcloudnolocal
       ArrayList<Element> elemList;
       
-      if(localAssembler instanceof HpCloudAssembler){
-        elemList = ((HpCloudModel) localAssembler.getModel()).getMfreeElementsList();
+      if(localAssembler instanceof MfreeAssembler){
+        elemList = ((MfreeModel) localAssembler.getModel()).getMfreeElementsList();
       } else {
         elemList= localAssembler.getModel().getElementsList();
       }
@@ -1177,7 +1177,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                   int numDiv = elementsLockedDiv.get(m);
                   while (contElm < numDiv) {
                     Element mainElementTwin = fatherInfoElm.get(k).get(contElm + 1);
-                    ((ArrayList<Element>) mainElementTwin.getElementValues("LOCAL_TWINS")).add(localAssembler.getModel().getElementsList().get(j));
+                    ((ArrayList<Element>) mainElementTwin.getElementValues("LOCAL_TWINS")).add(elemList.get(j));
                     contElm++;
                   }
                   if (contElm == numDiv) {
@@ -1192,7 +1192,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                 fatherInfoElm.get(k).add(elemList.get(j));
 
                 // Element mainElementTwin = fatherInfoElm.get(k).get(contElm);
-                Element mainElementTwin = localAssembler.getModel().getElementsList().get(j);
+                Element mainElementTwin = elemList.get(j);
                 if (((ArrayList<Element>) mainElementTwin.getElementValues("LOCAL_TWINS")) != null) {
 
                   ((ArrayList<Element>) mainElementTwin.getElementValues("LOCAL_TWINS"))
@@ -1218,8 +1218,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
             newLine.add(fatherElementLabel);
             newLineElm.add(fatherElement);
 
-            newLine.add(localAssembler.getModel().getElementsList().get(j).getLabel());
-            newLineElm.add(localAssembler.getModel().getElementsList().get(j));
+            newLine.add(elemList.get(j).getLabel());
+            newLineElm.add(elemList.get(j));
 
             ArrayList<Element> createMainTwin = new ArrayList<Element>();
          //   createMainTwin.add(localAssembler.getModel().getElementsList().get(j));
@@ -1938,14 +1938,14 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       for (int j = 0; j < this.localAssemblerList.size(); j++) {
         
         if (this.localAssemblerList.get(j).getModel() instanceof MfreeModel){ 
-        for (int k = 0; k < ((HpCloudModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().size(); k++) {
+        for (int k = 0; k < ((MfreeModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().size(); k++) {
         
-         if (sonListString.get(i) == ((HpCloudModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().get(k).getLabel()) {
+         if (sonListString.get(i) == ((MfreeModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().get(k).getLabel()) {
            //   Element e = ((HpCloudModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().get(k);
           //    System.out.println("GlobalLocal StringToElement: incidence " + e.getIncidence());
           //    System.out.println("GlobalLocal StringToElement: globalanalysismodel " + e.getGlobalAnalysisModel());
               
-              sonListElement.add(((HpCloudModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().get(k));
+              sonListElement.add(((MfreeModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().get(k));
             
           }
         }

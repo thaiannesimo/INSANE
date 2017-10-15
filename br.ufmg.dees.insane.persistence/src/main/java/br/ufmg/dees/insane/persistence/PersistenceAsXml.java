@@ -11561,10 +11561,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               }
             }
 
-            ListIterator<GFemElement> le = ((ArrayList<GFemElement>) auxElemGlobal.getElementValues("LOCAL_ELEMENTS"))
+            ListIterator<ParametricElement> le = ((ArrayList<ParametricElement>) auxElemGlobal.getElementValues("LOCAL_ELEMENTS"))
                 .listIterator();
             stop = false;
-            GFemElement auxElement = null;
+            ParametricElement auxElement = null;
             do {
               auxElement = le.next();
               for (int i = 0; i < auxElement.getIncidence().size(); i++) {
@@ -11579,8 +11579,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
               }
             } while (le.hasNext() && !stop);
-
-            IMatrix naturalNodalCoords = auxElement.getElm().getShape().getNaturalNodalCoords();
+            
+            IMatrix naturalNodalCoords = new IMatrix();
+            
+            if (auxElement instanceof GFemElement){
+              naturalNodalCoords = ((GFemElement) auxElement).getElm().getShape().getNaturalNodalCoords();
+            } else {
+              naturalNodalCoords = auxElement.getShape().getNaturalNodalCoords();
+            }
+            
             double[] naturalCoords = new double[naturalNodalCoords.getNumRow()];
 
             for (int i = 0; i < naturalNodalCoords.getNumRow(); i++) {
