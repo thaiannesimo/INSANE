@@ -274,7 +274,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       double strainEnergy = (desl.dot(forc)) / 2;
       System.out.println("Strain Energy, 1st step = " + strainEnergy + "\n");
       
-  //    interacIntegral = new StressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
+      //    interacIntegral = new StressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
   //    KI = interacIntegral.getInteractionIntegral().get(0);
   //    KII = interacIntegral.getInteractionIntegral().get(1);
   //    System.out.println("mode-I SIF is " + KI);

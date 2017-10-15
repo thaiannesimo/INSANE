@@ -311,7 +311,7 @@ public abstract class EquivalentNodalGeneralValue {
    * @return A vector with the Equivalent Nodal value
    */
   @SuppressWarnings("unchecked")
-  public IVector getGFemEquivalentNodalValuesFromElement() {
+  public IVector getGFemEquivalentNodalValuesFromElementNew(){
 
     IVector feq = new IVector(this.element.getNumberOfDegreesOfFreedom());
     feq.zero();
@@ -542,7 +542,7 @@ public abstract class EquivalentNodalGeneralValue {
    * @return A vector with the Equivalent Nodal value
    */
   @SuppressWarnings("unchecked")
-  public IVector getMFreeEquivalentNodalValuesFromElement() {
+  public IVector getMFreeEquivalentNodalValuesFromElementNew() {
 
     IVector feq = new IVector(this.element.getNumberOfDegreesOfFreedom());
     feq.zero();
@@ -777,7 +777,7 @@ public abstract class EquivalentNodalGeneralValue {
 	 * @return A vector with the Equivalent Nodal value
 	 */
 	@SuppressWarnings("unchecked")
-	public IVector getGFemEquivalentNodalValuesFromElementOld() {
+	public IVector getGFemEquivalentNodalValuesFromElement() {
 
 		IVector feq = new IVector(this.element.getNumberOfDegreesOfFreedom());
 		feq.zero();
