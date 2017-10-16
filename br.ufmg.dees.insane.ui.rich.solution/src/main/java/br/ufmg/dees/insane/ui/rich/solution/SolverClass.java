@@ -109,7 +109,7 @@ public class SolverClass implements Runnable {
         } else {
           a = new NonLocalFemAssembler();
         }
-        // added mesomodel check HM
+       
       } else if (p.getModel() instanceof GFemModel) {
         if (p.getSolution() instanceof GlobalLocal) {
           if (p.getSolution().getGlobalSolverType() == 200 || p.getSolution().getGlobalSolverType() == 201
