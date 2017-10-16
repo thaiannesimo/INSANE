@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.mesostructuremodel.MesoModelConstants;
 import br.ufmg.dees.insane.model.mesostructuremodel.particles.IrregularParticle;
 import br.ufmg.dees.insane.model.mesostructuremodel.particles.Particle;
 import br.ufmg.dees.insane.model.mesostructuremodel.particles.SphericalParticle;
@@ -72,11 +73,13 @@ public class FemSetuper implements Setupable {
   }
 
   @Override
-  public void setUp(Model numericalModel, ParticleDataManager dataManager) {
+  public void setUp(Model numericalModel, ParticleDataManager dataManager, String numericalTreatType) {
     
-    // (3) NON-CONFORM MESH 2 (PIXEL/VOXEL APPROACH):  
+    // (3) NON-CONFORM MESH 2 (PIXEL/VOXEL APPROACH):
+    if (numericalTreatType.equals(MesoModelConstants.NON_CONFORM_MESH_PIXEL)) {
+      setUpNonConformMeshPixelApproach(numericalModel, dataManager);
+    }
 
-    setUpNonConformMeshPixelApproach(numericalModel, dataManager);
   
   } 
 
@@ -125,6 +128,8 @@ public class FemSetuper implements Setupable {
         }
         
         if (isInsideParticle) {
+          
+          // TODO remover todas as degeneracoes, colocar a degeneracao da particula e chama init do elemento
           
           // Removing the inputed element degeneration
           element.getDegenerations().remove(0);     

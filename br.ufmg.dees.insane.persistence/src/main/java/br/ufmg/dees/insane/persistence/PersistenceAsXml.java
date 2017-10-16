@@ -1744,14 +1744,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       /* Read "<NumericalModel...>"
        * (if you want to use the random particle generator with your numerical method,
        * insert here another conditional and instantiate the numericalModel and the
-       * setupper attributes of MesostructureModel using the (numerical) model you want.)
+       * setuper attributes of MesostructureModel using the (numerical) model you want.)
        */
       xmlElement = ppElement.getFirstChildWithName(new QName(ns, "NumericalModel"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         if (text.equals(FemModel.class.getSimpleName())) {
           ((MesostructureModel) this.getModel()).setNumericalModel(new FemModel());
-          ((MesostructureModel) this.getModel()).setSetupper(new FemSetuper());
+          ((MesostructureModel) this.getModel()).setSetuper(new FemSetuper());
         }
         if (text.equals(GFemModel.class.getSimpleName())) {
           ((MesostructureModel) this.getModel()).setNumericalModel(new GFemModel());
@@ -1762,6 +1762,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         }
         // etc.
 
+      }
+      
+      /* Read "<NumericalTreatType...>"
+       * (how to treat the particle information - conform mesh, non conform mesh etc.)
+       */
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, "NumericalTreatType"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((MesostructureModel) this.getModel()).setNumericalTreatType(text);
       }
       
       // Read "<DistributionType...>" (continuous or prescribed)
