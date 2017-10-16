@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.mesostructuremodel.MesoModelConstants;
 import br.ufmg.dees.insane.model.mesostructuremodel.setuper.Setupable;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -52,6 +53,10 @@ public class MesostructureModel extends Model {
   
   /** The class responsible to setup numericalModel with the particle information. */
   private Setupable setuper;
+  
+  /** The numerical treatment type (conform mesh, non-conform mesh, muliphase element...)
+   *  to be used to solve the problem. */
+  private String numericalTreatType;
   
   /** The data manager. */
   private ParticleDataManager dataManager;
@@ -80,9 +85,9 @@ public class MesostructureModel extends Model {
   /**
    * Triggers the configuration process (setup) of the numerical model.
    */
-  public void setupNumericalModel() {
-    this.mirror(); 
-    this.setuper.setUp(numericalModel, (ParticleDataManager) dataManager);    
+  public void setUpNumericalModel() {
+    //this.mirror(); 
+    this.setuper.setUp(numericalModel, (ParticleDataManager) dataManager, numericalTreatType);    
   }
   
   
@@ -133,7 +138,7 @@ public class MesostructureModel extends Model {
    * models. Further data, specific to certain models, were added directly to numericalModel
    * in Persistence.
    */
-  private void mirror() {
+  public void mirror() {
     this.numericalModel.getAnalysisModelsList().addAll(this.getAnalysisModelsList());
     this.numericalModel.getConstitutiveModelsList().addAll(this.getConstitutiveModelsList());
     this.numericalModel.setConstraintImpositionMethod(this.getConstraintImpositionMethod());
@@ -205,8 +210,17 @@ public class MesostructureModel extends Model {
    * 
    * @param setup A setuper to this model.
    */
-  public void setSetupper(Setupable setup) {
+  public void setSetuper(Setupable setup) {
     this.setuper = setup;
+  }
+  
+  /**
+   * Sets the numerical treatment type to be performed on the numerical model.
+   * 
+   * @param ntt The type of numerical treatment of the particle info.
+   */
+  public void setNumericalTreatType(String ntt) {
+    this.numericalTreatType = ntt;
   }
 
   @Override

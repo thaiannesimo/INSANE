@@ -169,7 +169,7 @@ public class SolverClass implements Runnable {
       // entao tenho que chamar o datamanager e o setupper fora do mesomodel
       if (p.getModel() instanceof MesostructureModel) {
         ((MesostructureModel) p.getModel()).initDataManager();
-        ((MesostructureModel) p.getModel()).setupNumericalModel();
+        ((MesostructureModel) p.getModel()).setUpNumericalModel();
         a.setModel(((MesostructureModel) p.getModel()).getNumericalModel());
         ((MesostructureModel) p.getModel()).getNumericalModel().addObserver(p);
         // p.getModel().addObserver(p);

@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.mesostructuremodel.setuper;
 
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.mesostructuremodel.MesoModelConstants;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 
 /**
@@ -49,6 +50,6 @@ public interface Setupable {
    * model (FemModel, GfemModel, MfreeModel etc.) and the MesostructureModel, 
    * represented by a distribution of particles made by the dataManager.
    */
-  public abstract void setUp(Model numericalModel, ParticleDataManager dataManager);
+  public abstract void setUp(Model numericalModel, ParticleDataManager dataManager, String numericalTreatType);
 
 }

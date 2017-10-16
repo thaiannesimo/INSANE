@@ -26,27 +26,25 @@
 
 package br.ufmg.dees.insane.model.modeldatamanager;
 
+import java.text.NumberFormat;
+import java.util.ArrayList;
+import java.util.ListIterator;
+import java.util.Locale;
+import java.util.Random;
+
 import br.ufmg.dees.insane.analysismodel.Plane;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.model.mesostructuremodel.MesostructureModel;
+import br.ufmg.dees.insane.model.mesostructuremodel.MesoModelConstants;
 import br.ufmg.dees.insane.model.mesostructuremodel.particles.IrregularParticle;
 import br.ufmg.dees.insane.model.mesostructuremodel.particles.Particle;
 import br.ufmg.dees.insane.model.mesostructuremodel.particles.Sieves;
 import br.ufmg.dees.insane.model.mesostructuremodel.particles.SphericalParticle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IPolygon;
-
-import java.text.NumberFormat;
-import java.util.ArrayList;
-import java.util.ListIterator;
-import java.util.Locale;
-import java.util.Random;
 
 /**
  * This class represents a data manager for random particle distributions. 
@@ -263,7 +261,8 @@ public class ParticleDataManager extends ModelDataManager {
         /* For simplicity, the inferior bound area is equivalent to the area of 
          * a SphericalParticle, regardless the particleType. 
          */
-        Particle inferiorBound = this.createParticle("SphericalParticle", nextSieveSize / 2);
+        Particle inferiorBound = this.createParticle(MesoModelConstants.SPHERICAL, 
+            nextSieveSize / 2);
         double inferiorBoundArea = inferiorBound.getArea();
         
 //        double ratioTolerance = 0.90;
@@ -638,83 +637,77 @@ public class ParticleDataManager extends ModelDataManager {
     summary += "\n% Take-and-place duration: " + numberFormat.format(time) + "ms \n";
     
     // Preparing the string
-    switch (this.particleType) {
+    if (this.particleType.equals(MesoModelConstants.SPHERICAL)) {
+      summary += "\n% Particle type: 'SphericalParticle' \n";
+      summary += "\n% ---- PARTICLE PROPERTIES <X,Y,R> ---- \n";
+      summary += "\np=[";
+      for (int i = 0; i < this.particleList.size(); i++) {
+        Particle p = this.particleList.get(i);
+        summary += "\n " + numberFormat.format(p.getPosition().getX()) 
+            + " " + numberFormat.format(p.getPosition().getY()) + " "  
+            + numberFormat.format(p.getCharacteristicDimension());  
+      } 
+      summary += "];";      
+    } 
     
-      case "SphericalParticle":
-        summary += "\n% Particle type: 'SphericalParticle' \n";
-        summary += "\n% ---- PARTICLE PROPERTIES <X,Y,R> ---- \n";
-        summary += "\np=[";
-        for (int i = 0; i < this.particleList.size(); i++) {
-          Particle p = this.particleList.get(i);
-          summary += "\n " + numberFormat.format(p.getPosition().getX()) 
-              + " " + numberFormat.format(p.getPosition().getY()) + " "  
-              + numberFormat.format(p.getCharacteristicDimension());  
-        } 
-        summary += "];";
-        break;
-        
-      case "IrregularParticle":
-        /* The first point of a particle is placed in the end of the particle list to
-         * plot the particles in OCTAVE/MATLAB more easily.
-         */
-        summary += "\n% Particle type: 'IrregularParticle' \n";
-        summary += "\n% -- PARTICLE VERTICES COORDINATES <X,Y> -- \n";
+    if (this.particleType.equals(MesoModelConstants.IRREGULAR)) {
+      /* The first point of a particle is placed in the end of the particle list to
+       * plot the particles in OCTAVE/MATLAB more easily.
+       */
+      summary += "\n% Particle type: 'IrregularParticle' \n";
+      summary += "\n% -- PARTICLE VERTICES COORDINATES <X,Y> -- \n";
 
-        String first = "";
-        String name = "";
-        for (int i = 0; i < this.particleList.size(); i++) {
-          Particle p = this.particleList.get(i);
-          ArrayList<IPoint3d> shape = ((IPolygon) p.getShape()).getPointsList();
-          String point = "";
-          for (int j = 0; j < shape.size(); j++) {
-            IPoint3d pt = shape.get(j);
-            name = "\np" + (i + 1) + "=[";
-            if (j == 0) {
-              first = numberFormat.format(pt.getX()) + " " + numberFormat.format(pt.getY());
-            }
-            point += numberFormat.format(pt.getX()) + " " 
-                + numberFormat.format(pt.getY()) + "\n"; 
+      String first = "";
+      String name = "";
+      for (int i = 0; i < this.particleList.size(); i++) {
+        Particle p = this.particleList.get(i);
+        ArrayList<IPoint3d> shape = ((IPolygon) p.getShape()).getPointsList();
+        String point = "";
+        for (int j = 0; j < shape.size(); j++) {
+          IPoint3d pt = shape.get(j);
+          name = "\np" + (i + 1) + "=[";
+          if (j == 0) {
+            first = numberFormat.format(pt.getX()) + " " + numberFormat.format(pt.getY());
           }
-          summary += name + point + first + "];\n";   
+          point += numberFormat.format(pt.getX()) + " " 
+              + numberFormat.format(pt.getY()) + "\n"; 
         }
+        summary += name + point + first + "];\n";   
+      }
 
-        summary += "\np=[";
-        for (int i = 0; i < this.particleList.size(); i++) {  
-          summary += "p" + (i + 1) + ";";
-        }
-        summary += "];\n";
-        
-        summary += "\n% MINIMUM BOUNDING BOX OF EACH PARTICLE";
-        String aux = "\nmmb=[";
-        for (int i = 0; i < this.particleList.size(); i++) {
-          Particle p = this.particleList.get(i);
-          ArrayList<IPoint3d> shape = ((IPolygon) p.getShape()).getPointsList();
-          ArrayList<IPoint3d> hull = ComputationalGeometry.quickHull(shape);
-          ArrayList<IPoint3d> mmb = ComputationalGeometry.getMinimumBoundingBox(hull);
-          String point = ""; 
-          for (int j = 0; j < mmb.size(); j++) {
-            IPoint3d pt = mmb.get(j);
-            name = "\nmmb" + (i + 1) + "=[";
-            if (j == 0) {
-              first = numberFormat.format(pt.getX()) + " " + numberFormat.format(pt.getY());
-            }
-            point += numberFormat.format(pt.getX()) + " " 
-                + numberFormat.format(pt.getY()) + "\n"; 
+      summary += "\np=[";
+      for (int i = 0; i < this.particleList.size(); i++) {  
+        summary += "p" + (i + 1) + ";";
+      }
+      summary += "];\n";
+      
+      summary += "\n% MINIMUM BOUNDING BOX OF EACH PARTICLE";
+      String aux = "\nmmb=[";
+      for (int i = 0; i < this.particleList.size(); i++) {
+        Particle p = this.particleList.get(i);
+        ArrayList<IPoint3d> shape = ((IPolygon) p.getShape()).getPointsList();
+        ArrayList<IPoint3d> hull = ComputationalGeometry.quickHull(shape);
+        ArrayList<IPoint3d> mmb = ComputationalGeometry.getMinimumBoundingBox(hull);
+        String point = ""; 
+        for (int j = 0; j < mmb.size(); j++) {
+          IPoint3d pt = mmb.get(j);
+          name = "\nmmb" + (i + 1) + "=[";
+          if (j == 0) {
+            first = numberFormat.format(pt.getX()) + " " + numberFormat.format(pt.getY());
           }
-          summary += name + point + first + "]\n";  
-          
-          aux += "mmb" + (i + 1) + ";";
+          point += numberFormat.format(pt.getX()) + " " 
+              + numberFormat.format(pt.getY()) + "\n"; 
         }
-        aux += "];\n";
+        summary += name + point + first + "]\n";  
         
-        summary += aux;
-        
-        break;
-  
-      default:
-        break;
+        aux += "mmb" + (i + 1) + ";";
+      }
+      aux += "];\n";
+      
+      summary += aux;
+      
     }
-    
+        
     System.out.println(summary);
        
   }
