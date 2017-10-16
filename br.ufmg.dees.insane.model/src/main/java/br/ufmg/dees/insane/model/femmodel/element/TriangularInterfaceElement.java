@@ -109,21 +109,34 @@ public class TriangularInterfaceElement extends Triangular {
     this.setElementValues(TriangularInterfaceElement.HEIGHT, h);
     this.setElementValues(TriangularInterfaceElement.BASE, k);
 
+
+    double us2 = u.getElement(2);
+    double un2 = u.getElement(3);
+    double us3 = u.getElement(4);
+    double un3 = u.getElement(5);
+    
     IVector epsilonTilde = new IVector(3);
 
-    epsilonTilde.setElement(0, (u.getElement(4) - u.getElement(2)) * (1 / k));
+    epsilonTilde.setElement(0, (us3 - us2) / k);
     epsilonTilde.setElement(1, 0);
-    epsilonTilde.setElement(2, (u.getElement(5) - u.getElement(3)) * (1 / (2 * k)));
+    epsilonTilde.setElement(2, (un3 - un2) / (2 * k));
 
     double a = n1.getPoint().distance(n2.getPoint());
+    
     double b2 = Math.sqrt(Math.pow(a, 2) - Math.pow(h, 2));
     double alfa = b2 / k;
+    alfa = 0.0;
+    
+    
+    double us1 = u.getElement(0);  
+    double un1 = u.getElement(1);   
+    double un1proj = (alfa * un3) + ((1 - alfa) * un2);
+    double us1proj = (alfa * us3) + ((1 - alfa) * us2);
     
     IVector epsilonHat = new IVector(3);
     epsilonHat.setElement(0, 0);
-    epsilonHat.setElement(1, (u.getElement(1) - ((u.getElement(5) * alfa) + (u.getElement(3) * (1 - alfa)))) * (1 / h));
-    epsilonHat.setElement(2,
-        (u.getElement(0) - ((u.getElement(4) * alfa) + (u.getElement(2) * (1 - alfa)))) * (1 / (2 * h)));
+    epsilonHat.setElement(1, (un1 - un1proj) /  h);
+    epsilonHat.setElement(2, (us1 - us1proj) / (2 * h));
 
     IVector epsilonLocal = epsilonTilde.add2(epsilonHat);
     
@@ -162,7 +175,7 @@ public class TriangularInterfaceElement extends Triangular {
 
   private double getH(Node n1, Node n2, Node n3, double b) {
 
-    // Cálculo da área do triângulo
+    //  Cálculo da área do triângulo
     IMatrix coord = new IMatrix(3, 3);
 
     coord.setElement(0, 0, n1.getX());
@@ -177,6 +190,8 @@ public class TriangularInterfaceElement extends Triangular {
 
     double area = coord.determinantLu();
     double h = (area) / b;
+    h = Math.abs(h);
+    h = 0.0001;
     return h;
   }
 }
