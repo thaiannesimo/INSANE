@@ -144,6 +144,7 @@ import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+import br.ufmg.dees.insane.util.radialfunction.ExponentialRf;
 import br.ufmg.dees.insane.util.radialfunction.MultiquadricRf;
 import br.ufmg.dees.insane.util.radialfunction.RadialFunction;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
@@ -368,6 +369,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
               }
             } //End of MultiquadricRf
 
+            if (rf instanceof ExponentialRf) {
+              //Reading the <ShapeParameter>
+              if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "ShapeParameter")) == null)) {
+                ((ExponentialRf) rf).setcParameter(Double.parseDouble(elmRadialFunction
+                    .getFirstChildWithName(new QName(ns, "ShapeParameter")).getText().trim()));
+              }
+            } //End of ExponentialRf
+            
             //Adding the radial function to the basis functions
             ((RadialBasisFunctions) bf).setRf(rf);
 
@@ -1290,6 +1299,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         OMElement elmExponential = Persistence.getFac().createOMElement("Exponent", "http://www.dees.ufmg.br", null);
         elmExponential.addChild(Persistence.getFac().createOMText(String.valueOf(((MultiquadricRf) rf).getExp())));
         elmRadialFunction.addChild(elmExponential);
+      }
+      
+      //Fill the parameters of the ExponentialRf
+      if (rf instanceof ExponentialRf) {
+        //Fill the <ShapeParameter>
+        OMElement elmShapeParameter = Persistence.getFac().createOMElement("ShapeParameter", "http://www.dees.ufmg.br", null);
+        elmShapeParameter.addChild(Persistence.getFac().createOMText(String.valueOf(((ExponentialRf) rf).getcParameter())));
+        elmRadialFunction.addChild(elmShapeParameter);
       }
 
       //Adding the radial function to the basis functions

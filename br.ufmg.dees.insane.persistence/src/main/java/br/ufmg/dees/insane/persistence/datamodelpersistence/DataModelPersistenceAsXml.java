@@ -51,6 +51,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.topology.RandomDistribution;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.radialfunction.ExponentialRf;
 import br.ufmg.dees.insane.util.radialfunction.MultiquadricRf;
 import br.ufmg.dees.insane.util.radialfunction.RadialFunction;
 import br.ufmg.dees.insane.util.values.DomainAreaValue;
@@ -302,6 +303,14 @@ public class DataModelPersistenceAsXml extends Persistence {
                       .getFirstChildWithName(new QName(ns, "Exponent")).getText().trim()));
                 }
               } //End of MultiquadricRf
+              
+              if (rf instanceof ExponentialRf) {
+                //Reading the <ShapeParameter>
+                if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "ShapeParameter")) == null)) {
+                  ((ExponentialRf) rf).setcParameter(Double.parseDouble(elmRadialFunction
+                      .getFirstChildWithName(new QName(ns, "ShapeParameter")).getText().trim()));
+                }
+              } //End of ExponentialRf
 
               //Adding the radial function to the basis functions
               ((RadialBasisFunctions) bf).setRf(rf);
