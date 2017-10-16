@@ -1,43 +1,37 @@
 package br.ufmg.dees.insane.ui.rich.solution;
 
+import java.io.File;
+import java.util.Iterator;
+
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.MesostructureModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.values.ValueCombination;
 
 public class StandaloneSolver2 {
-  
-  private static boolean isSynchSolver;
-  private static SynchronizedSolverManager syncSolverManager;
-
-  /**
-   * Constructor method.
-   * 
-   * @param p PersistenceAsXML
-   */
-  public StandaloneSolver2(PersistenceAsXml p) {
-    syncSolverManager = new SynchronizedSolverManager();
-  }
 
   /**
    * Runs the solver.
    * 
-   * @param args 
+   * @param args
    */
   public static void main(String[] args) {
 
     // Getting input file
-    String path = "/home/users/insane/humberto/Documents/Insane/MesostrucureModel/";
-    String name = "novoTeste.xml";
-    String fileName = path + name;
+    String path = "/home/users/insane/humberto/Documents/Insane/MesostrucureModel";
+    String name = "novoTeste";
+    String fileName = path + File.separator + name + ".xml";
 
     // Setting file to persistence
     PersistenceAsXml p = new PersistenceAsXml();
     String aux = fileName.replace(".xml", "");
-    p.setPath(".");
-    p.setSubPath(aux);
-    p.setFileName(aux);
+    p.setPath(path);
+    p.setSubPath(name);
+    p.setFileName(name);
 
     // Filling Insane from file
     try {
@@ -48,31 +42,44 @@ public class StandaloneSolver2 {
 
     // Solving
     try {
-      Assembler a = null;      
+      Assembler a = null;
       if (((MesostructureModel) p.getModel()).getNumericalModel() instanceof FemModel) {
         a = new FemAssembler();
       }
-      
+
+      //Initializing persistence; conversation between assembler, model and solution
       p.setId("Main");
       p.init();
-      
+
       if (p.getModel() instanceof MesostructureModel) {
         ((MesostructureModel) p.getModel()).initDataManager();
-        ((MesostructureModel) p.getModel()).setupNumericalModel();
+        //((MesostructureModel) p.getModel()).setupNumericalModel();
+        ((MesostructureModel) p.getModel()).mirror();
         a.setModel(((MesostructureModel) p.getModel()).getNumericalModel());
         ((MesostructureModel) p.getModel()).getNumericalModel().addObserver(p);
-        
+
       } else { // original
         a.setModel(p.getModel());
         p.getModel().addObserver(p);
-      }    
-      
-      if (isSynchSolver) {
-        p.addObserver(syncSolverManager);
       }
-      
+
       p.getSolution().setAssembler(a);
-   
+      
+      // Setting up the numerical model
+      ((MesostructureModel) p.getModel()).setUpNumericalModel();
+
+      
+      // chamar setuper aqui (após o
+      // setAssembler->assembler.init->model.init->elem.init (cria degenearacoes)
+
+      // Setting loads
+      Iterator<LoadCombination> it = p.getModel().getLoadCombinationsList().iterator();
+      while (it.hasNext()) {
+        LoadCombination loadCombination = it.next();
+        p.getSolution().setLoadCombination(loadCombination);
+      }
+
+      // Executing solution
       try {
         p.getSolution().execute();
       } catch (Exception e) {
@@ -84,21 +91,4 @@ public class StandaloneSolver2 {
     }
   }
 
-  /**
-   * .
-   * @return true or false
-   */
-  public boolean isSynchSolver() {
-    return isSynchSolver;
-  }
-
-  /**
-   * .
-   * @param isSynchSolver true or false
-   */
-  public void setSynchSolver(boolean isSynchSolver) {
-    StandaloneSolver2.isSynchSolver = isSynchSolver;
-  }
-
-}
-
+} // end class
