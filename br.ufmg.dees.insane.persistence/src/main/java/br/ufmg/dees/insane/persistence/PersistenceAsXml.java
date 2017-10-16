@@ -1038,7 +1038,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocalQuasiStatic")) {
         solution = new GlobalLocalQuasiStatic();
         ((GlobalLocalQuasiStatic) solution).setGlobalPath(fileName);
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocalNonLinear")) {
+      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocalNonLinearCohesive")) {
         solution = new GlobalLocalNonLinearCohesive();
         ((GlobalLocalNonLinearCohesive) solution).setGlobalPath(fileName);
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim()
