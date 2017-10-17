@@ -80,6 +80,8 @@ public class Polynomial2DTest {
   @Test
   public void testGetDerivedBasisFunctions() {
     
+    final double toll = 0.000001;
+    
     Polynomial2D basisFunctions = new Polynomial2D();
     basisFunctions.setOrder(this.order);
     IMatrix functionsDer = basisFunctions.getDerivedBasisFunctions(this.point);
@@ -108,6 +110,24 @@ public class Polynomial2DTest {
     assertEquals(6.0, functionsDer.getElement(7, 1), 0.0);
     assertEquals(12.0, functionsDer.getElement(8, 1), 0.0);
     assertEquals(27.0, functionsDer.getElement(9, 1), 0.0); 
+    
+    basisFunctions.setnBasisFunctions(6);
+    functionsDer = basisFunctions.getDerivedBasisFunctions(this.point);
+    
+    assertEquals(0.0, functionsDer.getElement(0, 0), toll);
+    assertEquals(1.0, functionsDer.getElement(1, 0), toll);
+    assertEquals(4.0, functionsDer.getElement(2, 0), toll);
+    assertEquals(0.0, functionsDer.getElement(3, 0), toll);
+    assertEquals(3.0, functionsDer.getElement(4, 0), toll);
+    assertEquals(0.0, functionsDer.getElement(5, 0), toll);
+    
+    assertEquals(0.0, functionsDer.getElement(0, 1), toll);
+    assertEquals(0.0, functionsDer.getElement(1, 1), toll);
+    assertEquals(0.0, functionsDer.getElement(2, 1), toll);
+    assertEquals(1.0, functionsDer.getElement(3, 1), toll);
+    assertEquals(2.0, functionsDer.getElement(4, 1), toll);
+    assertEquals(6.0, functionsDer.getElement(5, 1), toll);
+    
   }
 
   @Test
