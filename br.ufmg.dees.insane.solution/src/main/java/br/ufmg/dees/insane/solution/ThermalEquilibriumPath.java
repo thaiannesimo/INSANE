@@ -34,8 +34,12 @@ public abstract class ThermalEquilibriumPath extends EquilibriumPath {
   /* The matrices and vectors used */
   private IMatrix buu;
   private IMatrix bup;
+  private IMatrix bpu;
+  private IMatrix bpp;
   private IMatrix cuu;
   private IMatrix cup;
+  private IMatrix cpu;
+  private IMatrix cpp;
   private IVector x;
   private IVector derivedX;
   private IMatrix forces;
@@ -163,6 +167,39 @@ public abstract class ThermalEquilibriumPath extends EquilibriumPath {
   public void setBup(IMatrix bup) {
     this.bup = bup;
   }
+  
+  /**
+   * Returns Bpu matrix.
+   * @return the bpu
+   */
+  public IMatrix getBpu() {
+    return bpu;
+  }
+
+  /**
+   * Sets Bpu matrix.
+   * @param bpu the bpu to set
+   */
+  public void setBpu(IMatrix bpu) {
+    this.bpu = bpu;
+  }
+
+  /**
+   * Returns Bpp matrix.
+   * @return the bpp
+   */
+  public IMatrix getBpp() {
+    return bpp;
+  }
+
+  /**
+   * Sets Bpp matrix.
+   * @param bpp the bpp to set
+   */
+  public void setBpp(IMatrix bpp) {
+    this.bpp = bpp;
+  }
+  
 
   /**
    * Returns Cuu matrix.
@@ -196,6 +233,38 @@ public abstract class ThermalEquilibriumPath extends EquilibriumPath {
     this.cup = cup;
   }
 
+  /**
+   * Returns Cpu matrix.
+   * @return the cpu
+   */
+  public IMatrix getCpu() {
+    return cpu;
+  }
+
+  /**
+   * Sets Cpu matrix.
+   * @param cpu the cpu to set
+   */
+  public void setCpu(IMatrix cpu) {
+    this.cpu = cpu;
+  }
+  
+  /**
+   * Returns Cpp matrix.
+   * @return the cpp
+   */
+  public IMatrix getCpp() {
+    return cpp;
+  }
+
+  /**
+   * Sets Cpp matrix.
+   * @param cpp the cpp to set
+   */
+  public void setCpp(IMatrix cpp) {
+    this.cpp = cpp;
+  }
+  
   /**
    * Return X vector.
    * @return the x
