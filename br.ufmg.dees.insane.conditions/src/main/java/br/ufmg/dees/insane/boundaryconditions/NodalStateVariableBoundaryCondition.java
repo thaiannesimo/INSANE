@@ -26,6 +26,32 @@
 
 package br.ufmg.dees.insane.boundaryconditions;
 
-public class NodalStateVariableBoundaryCondition extends StateVariableBoundaryCondition{
+import java.util.HashMap;
 
+public class NodalStateVariableBoundaryCondition extends StateVariableBoundaryCondition {
+
+  /** The label of this State Variable Boundary Condition. */
+  private String label;
+  
+  /** The values of this state variable boundary condition.
+   *  The String identifies the entity label and the Object is a
+   *  boolean vector describing the boundary condition. 
+   * */
+  private HashMap<String, Object> boundaryValues;
+
+  public String getLabel() {
+    return label;
+  }
+
+  public void setLabel(String label) {
+    this.label = label;
+  }
+
+  public HashMap<String, Object> getBoundaryValues() {
+    return boundaryValues;
+  }
+
+  public void setBoundaryValues(HashMap<String, Object> boundaryValues) {
+    this.boundaryValues = boundaryValues;
+  }
 }
