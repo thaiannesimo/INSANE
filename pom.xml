@@ -13,6 +13,7 @@
     <module>br.ufmg.dees.insane.analysismodel</module>
     <module>br.ufmg.dees.insane.assembler</module>
     <module>br.ufmg.dees.insane.commons</module>
+	<module>br.ufmg.dees.insane.conditions</module>
     <module>br.ufmg.dees.insane.continuouspointmodel</module>
     <module>br.ufmg.dees.insane.geometry</module>
     <module>br.ufmg.dees.insane.images</module>
