@@ -31,6 +31,6 @@ package br.ufmg.dees.insane.boundaryconditions;
  * @author Guilherme Botelho, Roque Pitangueira
  * @since December 2010, last modified march 2011
  */
-public class StateVariableBoundaryCondition {
+public abstract class StateVariableBoundaryCondition {
 
 }
