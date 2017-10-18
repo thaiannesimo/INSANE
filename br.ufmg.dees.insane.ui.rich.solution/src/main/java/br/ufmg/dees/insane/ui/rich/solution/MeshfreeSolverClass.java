@@ -32,6 +32,7 @@ import java.util.ResourceBundle;
 import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssembler;
 import br.ufmg.dees.insane.assembler.meshfree.SmoothedMeshfreeAssembler;
+import br.ufmg.dees.insane.assembler.meshfree.SmoothedMeshfreeAssemblerSparse;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.NsPimMeshfreeModel;
@@ -67,7 +68,11 @@ public class MeshfreeSolverClass implements Runnable {
       //Initialization of the assembler
       MeshfreeAssembler a = null;
       if (this.dmP.getDiscreteModel() instanceof NsPimMeshfreeModel) {
-        a = new SmoothedMeshfreeAssembler();
+        if (dmP.getSolution().getSolverType() == 200) {
+          a = new SmoothedMeshfreeAssemblerSparse();
+        } else {
+          a = new SmoothedMeshfreeAssembler();
+        }
       } else if (this.dmP.getDiscreteModel() instanceof MeshfreeModel) {
         a = new MeshfreeAssembler();
       } 

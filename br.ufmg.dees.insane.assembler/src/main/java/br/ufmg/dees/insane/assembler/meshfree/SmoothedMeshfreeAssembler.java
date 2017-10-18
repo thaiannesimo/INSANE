@@ -47,12 +47,6 @@ public class SmoothedMeshfreeAssembler extends MeshfreeAssembler {
 
   private static final long serialVersionUID = 1L;
 
-  /**
-   * Default constructor.
-   */
-  public SmoothedMeshfreeAssembler() {
-  }
-
   /* (non-Javadoc)
    * @see br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssembler#getApu()
    */
