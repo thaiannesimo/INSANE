@@ -57,8 +57,8 @@ public class SequenceOutput {
   public static ArrayList<String> getSequences(BemModel model) {
 
     ArrayList<String> sequencesList = new ArrayList<String>();
-    for (int i = 0; i < model.getGlobalAnalysisModel().getDOFLabels().getSize(); i++) {
-      sequencesList.add(model.getGlobalAnalysisModel().getDOFLabels().getStringPointValue(i));
+    for (int i = 0; i < model.getGlobalAnalysisModel().getDofLabels().getSize(); i++) {
+      sequencesList.add(model.getGlobalAnalysisModel().getDofLabels().getStringPointValue(i));
     }
     BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
     if (pd.getSecondBieKey() != BemProblemDriver.NONE) {
@@ -136,8 +136,8 @@ public class SequenceOutput {
    */
   public static String writeBoundarySequencesYvalues(String label, BemModel model) {
     String s = "";
-    for (int i = 0; i < model.getGlobalAnalysisModel().getDOFLabels().getSize(); i++) {
-      if (label.equals(model.getGlobalAnalysisModel().getDOFLabels().getStringPointValue(i))) {
+    for (int i = 0; i < model.getGlobalAnalysisModel().getDofLabels().getSize(); i++) {
+      if (label.equals(model.getGlobalAnalysisModel().getDofLabels().getStringPointValue(i))) {
         ListIterator<Node> list = model.getNodesList().listIterator();
         while (list.hasNext()) {
           BemNode n = (BemNode) list.next();

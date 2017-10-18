@@ -38,7 +38,6 @@ import java.util.HashMap;
 
 /**
  * This class represents Cutting Plane algorithm.
- * 
  * @author Danilo Bento Oliveira
  * @since 07/04/2015
  */
@@ -57,8 +56,8 @@ public class CuttingPlane extends ReturnMappingAlgorithm {
   }
 
   @Override
-  public void returnMappingAlgorithm(IVector e, ElastoPlasticConstitutiveModelFilter filter, AnalysisModel am,
-      Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws ReturnNotAchieved {
+  public void returnMappingAlgorithm(IVector e, ElastoPlasticConstitutiveModelFilter filter, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous)
+      throws ReturnNotAchieved {
     // Simo and Hughes "Cutting Plane" Algorithm p�g. 149.
     Tensor totalStrain = new Tensor(2);
     totalStrain.setTensor(am.getActiveInternalVariablesTensor(e));
@@ -111,8 +110,8 @@ public class CuttingPlane extends ReturnMappingAlgorithm {
       aux4.setElement(0, d2Gamma);
 
       // 4. Update state variables and consistency parameter
-      Tensor plasticStrainsINC = filter.getPlasticStrainsIncrements(aux3, am);
-      plasticStrain = plasticStrain.add2(plasticStrainsINC);
+      Tensor plasticStrainsInc = filter.getPlasticStrainsIncrements(aux3, am);
+      plasticStrain = plasticStrain.add2(plasticStrainsInc);
       cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
 
       // IVector internalVariablesINC =

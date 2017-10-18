@@ -53,11 +53,12 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/**
- * This class represents a three point bending of a Notched beam.<br>
- * Reference: Petersson, P. E., (1981), Crack growth and development of fracture zones in plain concrete and similar
- * materials, Tech. Report, TVBM-1006, Division of Building Materials, Lund Institute of Technology, Lund, Sweden.
- */
+/** This class represents a three point bending problem of a Notched beam.
+ *  Reference: Petersson, P. E., (1981), Crack growth and development
+ *              of fracture zones in plain concrete and similar materials,
+ *              Tech. Report, TVBM-1006, Division of Building Materials,
+ *              Lund Institute of Technology, Lund, Sweden.
+ * */
 public class BemCsdaPetersson1981 extends BemModelInstance {
 
   private static double dE = 30000.0;
@@ -329,7 +330,7 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
     ((BemProblemDriver) model.getProblemDriver()).setFundamentalSolution(new Kelvin2DPlaneStress());
     model.setGlobalAnalysisModel(new BemPlaneStress());
     model.setLabel(this.getClass().getSimpleName());
-    model.setCellGC(new CellWithEmbeddedDiscontinuityGenerationCriteria());
+    model.setCellGenCrit(new CellWithEmbeddedDiscontinuityGenerationCriteria());
 
   }
 

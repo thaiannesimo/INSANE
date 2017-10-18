@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMMultipleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFICMVolumetricDeviatoricDamageModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmMultipleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmVolumetricDeviatoricDamageModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
@@ -39,7 +39,6 @@ import java.util.HashMap;
 
 /**
  * A class representing a Volumetric/Deviatoric degrading material.
- * 
  * @author Samuel Silva Penna
  * @since March 2011
  */
@@ -53,18 +52,19 @@ public class VolumetricDeviatoricMaterial extends VolumetricMaterial implements 
    * Constructs a Concrete bilinear Material.
    */
   public VolumetricDeviatoricMaterial() {
-    this.setLabel("VolumetricDeviatoricMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
   }
 
   /**
    * The Constructor method for this class.
-   * 
    * @param e0 e0
    * @param ni ni
    */
   public VolumetricDeviatoricMaterial(double e0, double ni) {
-    this.setLabel("VolumetricDeviatoricMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
     this.setMaterialValues(Material.ELASTICITY, e0);
     this.setMaterialValues(Material.POISSON, ni);
@@ -75,7 +75,6 @@ public class VolumetricDeviatoricMaterial extends VolumetricMaterial implements 
     double elasticity = 0;
     double poisson = 0;
     double shearModulus = 0;
-    double shearFactor = 0;
     if (this.getMaterialValues().containsKey(Material.ELASTICITY)) {
       elasticity = this.getMaterialValues(Material.ELASTICITY);
     }
@@ -89,7 +88,9 @@ public class VolumetricDeviatoricMaterial extends VolumetricMaterial implements 
     } else {
       shearModulus = elasticity / (2.0 * (1.0 + poisson));
     }
-
+    
+    double shearFactor = 0;
+    
     IMatrix ps = new IMatrix(6, 6);
     ps.setElement(0, 0, elasticity);
     ps.setElement(0, 1, poisson);
@@ -113,23 +114,8 @@ public class VolumetricDeviatoricMaterial extends VolumetricMaterial implements 
   }
 
   @Override
-  public IMatrix getPt() {
-    return this.getPs();
-  }
-
-  @Override
-  public IMatrix getPt(IMatrix e) {
-    return this.getPt();
-  }
-
-  @Override
   public IMatrix getPs(IMatrix e) {
     return this.getPs();
-  }
-
-  @Override
-  protected double getPt(double e11) {
-    return 0.0;
   }
 
   @Override
@@ -143,9 +129,23 @@ public class VolumetricDeviatoricMaterial extends VolumetricMaterial implements 
     return e0;
   }
 
+  @Override
+  public IMatrix getPt() {
+    return this.getPs();
+  }
+
+  @Override
+  public IMatrix getPt(IMatrix e) {
+    return this.getPt();
+  }
+
+  @Override
+  protected double getPt(double e11) {
+    return 0.0;
+  }
+
   /**
    * Return the Secant Damage.
-   * 
    * @param eps strain.
    * @return damage
    */
@@ -155,7 +155,6 @@ public class VolumetricDeviatoricMaterial extends VolumetricMaterial implements 
 
   /**
    * Return the Tangent Damage.
-   * 
    * @param eps strain.
    * @return damage
    */
@@ -165,7 +164,6 @@ public class VolumetricDeviatoricMaterial extends VolumetricMaterial implements 
 
   /**
    * Return the DamageLaw.
-   * 
    * @return the deviatoricLaw the DamageLaw.
    */
   public InelasticLaw getDeviatoricLaw() {
@@ -174,37 +172,22 @@ public class VolumetricDeviatoricMaterial extends VolumetricMaterial implements 
 
   /**
    * Set the DamageLaw to deviatoricLaw.
-   * 
    * @param deviatoricLaw the deviatoricLaw to set
    */
   public void setDeviatoricLaw(InelasticLaw deviatoricLaw) {
     this.deviatoricLaw = deviatoricLaw;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.Material#getConstitutiveModels()
-   * @return list.
-   */
+  @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.Material#isCombinable(br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel,
-   *      br.ufmg.dees.insane.analysismodel.AnalysisModel)
-   * @param constModel const model
-   * @param am am.
-   * @return true or false
-   */
+  @Override
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-    if (constModel instanceof UCMMultipleLoadingFunction) {
-      if (((UCMMultipleLoadingFunction) constModel)
-          .getFilter() instanceof MLFICMVolumetricDeviatoricDamageModelFilter) {
+    if (constModel instanceof UcmMultipleLoadingFunction) {
+      if (((UcmMultipleLoadingFunction) constModel).getFilter() instanceof MlfiCmVolumetricDeviatoricDamageModelFilter) {
         return true;
       }
     }

@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.model.mfreemodel.influencedomain;
 
 /**
  * A class representing an Influence Domain geometry.
- *
  * @author Ramon Silva, Roque Pitangueira
  * @since September 2009, last modified September 2009
  */
@@ -39,7 +38,6 @@ public class Rectangle extends Tensorial {
    * Default constructor for a unit square also setting its domain dimension.
    */
   public Rectangle() {
-    // System.out.println("Rectangle default constructor");
     setSideX(1.0);
     setSideY(1.0);
     setDomain(2);
@@ -47,12 +45,10 @@ public class Rectangle extends Tensorial {
 
   /**
    * Constructs a rectangle also setting its domain dimension.
-   * 
    * @param sideX x-axis half length.
    * @param sideY y-axis half length.
    */
   public Rectangle(double sideX, double sideY) {
-    // System.out.println("Rectangle constructor");
     setSideX(sideX);
     setSideY(sideY);
     setDomain(2);

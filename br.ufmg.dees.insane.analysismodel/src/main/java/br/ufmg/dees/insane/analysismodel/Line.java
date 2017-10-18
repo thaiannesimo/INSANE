@@ -33,7 +33,6 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 /**
  * A class representing a line analysis model.
- * 
  * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca, Jamile Fuina
  * @since September 2004, last modified June 2008
  */
@@ -49,7 +48,6 @@ public abstract class Line extends AnalysisModel {
 
   /**
    * Returns the number of degrees of freedom for this analysis model.
-   * 
    * @return The number of degrees of freedom for this analysis model.
    */
   protected abstract int getNdf();
@@ -162,7 +160,6 @@ public abstract class Line extends AnalysisModel {
 
   /**
    * Returns the jacobian matrix.
-   * 
    * @param dl The matrix of local derivates.
    * @param cN The matrix of nodal coordinates.
    * @return dl * cN The jacobian matrix.
@@ -175,7 +172,6 @@ public abstract class Line extends AnalysisModel {
 
   /**
    * Returns the inverse of jacobian matrix.
-   * 
    * @param a The jacobian matrix.
    * @return the inverse of jacobian matrix.
    */
@@ -220,13 +216,12 @@ public abstract class Line extends AnalysisModel {
   @Override
   public double getJ2(IVector s) {
     IVector dev = this.getDeviatoricDualInternalVariable(s);
-    double j2 = (dev.getElement(0) * dev.getElement(0) + dev.getElement(1) * dev.getElement(1)
-        + dev.getElement(2) * dev.getElement(2)) / 2.0;
+    double j2 = (dev.getElement(0) * dev.getElement(0) + dev.getElement(1) * dev.getElement(1) + dev.getElement(2) * dev.getElement(2)) / 2.0;
     return j2;
   }
 
   @Override
-  public IVector getdJ2dSIG(IVector s) {
+  public IVector getdJ2dSig(IVector s) {
     IVector derivate = new IVector(1);
     derivate.setElement(0, (2.0 * s.getElement(0)) / 3.0);
     return derivate;

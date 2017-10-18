@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing a generalized Reissner Mindlin Plate.
- * 
  * @author Felicio Bruzzi, Roque Pitangueira
  * @since 10/28/2013, last modified October 2013
  */

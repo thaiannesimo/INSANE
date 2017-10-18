@@ -115,7 +115,7 @@ public class SettingDiscontinuityDialog extends JDialog implements ActionListene
     this.coordsLabel.add(" X ");
     this.coordsLabel.add(" Y ");
     this.coordsLabel.add(" Z ");
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
+    this.bundle = ResourceBundle.getBundle("UiRichPrep",
         intFrame.getOwner().getLocale());
     this.w = 500;
     init();

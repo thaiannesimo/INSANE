@@ -29,9 +29,7 @@ package br.ufmg.dees.insane.model.integralj;
 import java.util.ArrayList;
 
 /**
- * A class representing a J integral path calculation for LEFM crack propagation
- * process.
- * 
+ * A class representing a J integral path calculation for LEFM crack propagation process.
  * @author Mohammad Malekan, Samuel Penna, Felicio Barros, Roque Pitangueira
  * @since June 2016
  */
@@ -43,6 +41,7 @@ public class JIntegralPath {
   private double pathInnerRadius;
 
   /**
+   * Returns crackTipPoint.
    * @return crackTipPoint
    */
   public ArrayList<Double> getCrackTipPoint() {
@@ -50,27 +49,31 @@ public class JIntegralPath {
   }
 
   /**
-   * @param crackTipPoint points.
+   * Sets crackTipPoint.
+   * @param crackTipPoint points
    */
   public void setCrackTipPoint(ArrayList<Double> crackTipPoint) {
     this.crackTipPoint = crackTipPoint;
   }
 
   /**
-   * @return pathRadius
+   * Returns pathOuterRadius.
+   * @return pathOuterRadius
    */
   public double getPathOuterRadius() {
     return pathOuterRadius;
   }
 
   /**
-   * @param pathRadius
+   * Sets pathOuterRadius.
+   * @param pathOuterRadius pathOuterRadius
    */
   public void setPathOuterRadius(double pathOuterRadius) {
     this.pathOuterRadius = pathOuterRadius;
   }
 
   /**
+   * Returns pathInnerRadius.
    * @return pathInnerRadius
    */
   public double getpPathInnerRadius() {
@@ -78,23 +81,27 @@ public class JIntegralPath {
   }
 
   /**
-   * @param pathInnerRadius
+   * Sets pathInnerRadius.
+   * @param pathInnerRadius pathInnerRadius
    */
   public void setPathInnerRadius(double pathInnerRadius) {
     this.pathInnerRadius = pathInnerRadius;
   }
 
   /**
-   * @return crackTipPoint
+   * Returns pathStartingPoint.
+   * @return pathStartingPoint
    */
   public ArrayList<Double> getPathStartingPoint() {
     return pathStartingPoint;
   }
 
   /**
-   * @param crackTipPoint points.
+   * Sets pathStartingPoint.
+   * @param pathStartingPoint pathStartingPoint
    */
   public void setPathStartingPoint(ArrayList<Double> pathStartingPoint) {
     this.pathStartingPoint = pathStartingPoint;
   }
+
 }

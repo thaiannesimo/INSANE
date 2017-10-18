@@ -41,9 +41,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 
 /**
- * A class which is responsible for 2D weakly singular integrations of
- * triangular constant elements.
- * 
+ * A class which is responsible for 2D weakly singular integrations of triangular constant elements.
  * @author Rodrigo Peixoto
  * @since June 2013
  */
@@ -52,10 +50,8 @@ public class Weakly2DSemiAnalyticalTellesCe extends Weakly2DSemiAnalyticalTelles
   @Override
   public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
 
-    // (* Adapted from: J. C. F. Telles. The Boundary Element Method Applied to
-    // Inelastic Problems -
-    // Lecture Notes in Engineering. Edited by C. A. Brebbia and S. A. Orszag.
-    // Springer-Verlag, 1983.
+    // (* Adapted from: J. C. F. Telles. The Boundary Element Method Applied to Inelastic Problems -
+    // Lecture Notes in Engineering. Edited by C. A. Brebbia and S. A. Orszag. Springer-Verlag, 1983.
     // See Chapter 4, Section 4.7, pages 130-139. *)
 
     Shape shape = e.getShape();
@@ -78,8 +74,7 @@ public class Weakly2DSemiAnalyticalTellesCe extends Weakly2DSemiAnalyticalTelles
 
     if (e.getIncidence().get(0).getNode().equals(cp)) {
 
-      // (* If the collocation point is the element's incidence, generates local
-      // subelements for integration. *)
+      // (* If the collocation point is the element's incidence, generates local subelements for integration. *)
 
       BemConstantElement e1 = new BemConstantElement();
       e1.setShape(shape);
@@ -142,12 +137,11 @@ public class Weakly2DSemiAnalyticalTellesCe extends Weakly2DSemiAnalyticalTelles
       // (* Eqs. 4.7.4 *)
 
       IVector a = new IVector(3);
-      IVector b = new IVector(3);
-
       a.setElement(0, limitPoints.get("p2").getX() - limitPoints.get("p1").getX());
       a.setElement(1, limitPoints.get("p0").getX() - limitPoints.get("p2").getX());
       a.setElement(2, limitPoints.get("p1").getX() - limitPoints.get("p0").getX());
 
+      IVector b = new IVector(3);
       b.setElement(0, limitPoints.get("p1").getY() - limitPoints.get("p2").getY());
       b.setElement(1, limitPoints.get("p2").getY() - limitPoints.get("p0").getY());
       b.setElement(2, limitPoints.get("p0").getY() - limitPoints.get("p1").getY());
@@ -203,8 +197,7 @@ public class Weakly2DSemiAnalyticalTellesCe extends Weakly2DSemiAnalyticalTelles
 
       double jac = Math.abs(phi2 - phi1) / 2.0;
 
-      // (* Evaluation of Eqs. 4.7.14 and 4.7.15 for construction of
-      // coefficients IMatrix. *)
+      // (* Evaluation of Eqs. 4.7.14 and 4.7.15 for construction of coefficients IMatrix. *)
 
       for (int i = 0; i < gaussPoints.size(); i++) {
 
@@ -213,18 +206,13 @@ public class Weakly2DSemiAnalyticalTellesCe extends Weakly2DSemiAnalyticalTelles
 
         double phi = getPhi(phi1, phi2, gaussPoint[0]);
 
-        double bt = (-2.0 * elemArea) / (b.getElement(singularPointPosition) * Math.cos(phi)
-            + a.getElement(singularPointPosition) * Math.sin(phi));
+        double bt = (-2.0 * elemArea) / (b.getElement(singularPointPosition) * Math.cos(phi) + a.getElement(singularPointPosition) * Math.sin(phi));
 
         IVector vNormal = new IVector(2);
 
-        IMatrix kernel = fs.getKernel(key, cp.getPoint(),
-            getAuxiliarPointForFSEvaluation(phi1, phi2, gaussPoint[0], cp.getPoint()), vNormal, materialvalues);
+        IMatrix kernel = fs.getKernel(key, cp.getPoint(), getAuxiliarPointForFsEvaluation(phi1, phi2, gaussPoint[0], cp.getPoint()), vNormal, materialvalues);
 
-        // double dist =
-        // cp.getPoint().distance(getAuxiliarPointForFSEvaluation(phi1, phi2,
-        // gaussPoint[0], cp.getPoint()));
-        //
+        // double dist = cp.getPoint().distance(getAuxiliarPointForFSEvaluation(phi1, phi2, gaussPoint[0], cp.getPoint()));
         // kernel.scale(dist);
 
         for (int k = 0; k < iNodesPerElem; k++) {

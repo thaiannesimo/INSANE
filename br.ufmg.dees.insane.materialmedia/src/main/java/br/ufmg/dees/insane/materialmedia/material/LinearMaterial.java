@@ -35,7 +35,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing Linear Material.
- *
  * @author Jamile Fuina
  * @since 12/06/2008
  */
@@ -60,4 +59,5 @@ public class LinearMaterial extends Material {
     }
     return false;
   }
+
 }

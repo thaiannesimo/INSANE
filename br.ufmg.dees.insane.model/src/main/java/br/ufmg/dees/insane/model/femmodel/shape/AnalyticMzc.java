@@ -30,10 +30,8 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ThinPlateElementQuadrilateral;
 
 /**
- * A class representing shape referring to the rectangular plate-bending element
- * nonconforming of four node developed by Melosh, Zienkiewicz and Cheung,
- * called MZC. Analytic version.
- * 
+ * A class representing shape referring to the rectangular plate-bending element nonconforming of four node developed by
+ * Melosh, Zienkiewicz and Cheung, called MZC. Analytic version.
  * @author Roque Pitangueira, Samuel Silva Penna
  * @since 07/05/2008, last modified 24/08/2012
  */
@@ -45,4 +43,5 @@ public class AnalyticMzc extends Mzc {
   public Element getElement() {
     return new ThinPlateElementQuadrilateral();
   }
+
 }

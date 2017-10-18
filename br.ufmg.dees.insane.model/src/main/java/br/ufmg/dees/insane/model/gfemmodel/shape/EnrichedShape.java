@@ -34,14 +34,14 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.ElementVolume;
 import br.ufmg.dees.insane.model.femmodel.shape.Q4FlatTop;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeI;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeII;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.NearTipEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentModeI;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentModeII;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode1;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StablePolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
@@ -54,6 +54,7 @@ import java.util.ArrayList;
 
 /**
  * A class representing a general enriched shape.
+ * 
  * @author Felicio Barros, Phillipe Alves, Roque Pitangueira, Mohammad Malekan
  * @since October 2010, last modified April 2017
  */
@@ -65,7 +66,8 @@ public class EnrichedShape extends Shape implements Serializable {
 
 	/**
 	 * Returns the GFEM shape function (classic GFEM and GFEMgl).
-	 * @param g natural coordinate --> Gauss point where will be calculated discrete values
+	 * 
+	 * @param g natural coordinate --> gauss point where will be calculated discrete values
 	 * @param e element
 	 * @return GFEM shape function
 	 **/
@@ -139,22 +141,22 @@ public class EnrichedShape extends Shape implements Serializable {
 				if (enrichmentArray.get(contEnrich) instanceof PolynomialEnrichment) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode));
 					
-				} else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentModeI) {
+				} else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentMode1) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					
 				} else if (enrichmentArray.get(contEnrich) instanceof StablePolynomialEnrichment) {
 					((StablePolynomialEnrichment) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					
-				} else if (enrichmentArray.get(contEnrich) instanceof StableCrackEnrichmentModeI) {
-					((StableCrackEnrichmentModeI) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+				} else if (enrichmentArray.get(contEnrich) instanceof StableCrackEnrichmentMode1) {
+					((StableCrackEnrichmentMode1) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					
-				} else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentModeII) {
+				} else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentMode2) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					
-				} else if (enrichmentArray.get(contEnrich) instanceof StableCrackEnrichmentModeII) {
-					((StableCrackEnrichmentModeII) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+				} else if (enrichmentArray.get(contEnrich) instanceof StableCrackEnrichmentMode2) {
+					((StableCrackEnrichmentMode2) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					
 				} else if (enrichmentArray.get(contEnrich) instanceof TrigonometricEnrichment) {
@@ -312,7 +314,7 @@ public class EnrichedShape extends Shape implements Serializable {
 
 	/**
 	 * Returns the IMatrix containing the values of shape function derived and
-	 * evaluated in provided points (considering enrichment).
+	 * evalueted in provided points (considering enrichment).
 	 * @param e Element.
 	 * @param g The array containing the natural coordinates in which the shape
 	 *        function will be evaluated. 
@@ -463,7 +465,7 @@ public class EnrichedShape extends Shape implements Serializable {
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
 					
-				} else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentModeI) {
+				} else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentMode1) {
 					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
@@ -476,21 +478,21 @@ public class EnrichedShape extends Shape implements Serializable {
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					
-				} else if (enrichmentArray.get(contEnrich) instanceof StableCrackEnrichmentModeI) {
-					((StableCrackEnrichmentModeI) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+				} else if (enrichmentArray.get(contEnrich) instanceof StableCrackEnrichmentMode1) {
+					((StableCrackEnrichmentMode1) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
 					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					
-				} else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentModeII) {
+				} else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentMode2) {
 					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					
-				} else if (enrichmentArray.get(contEnrich) instanceof StableCrackEnrichmentModeII) {
-					((StableCrackEnrichmentModeII) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+				} else if (enrichmentArray.get(contEnrich) instanceof StableCrackEnrichmentMode2) {
+					((StableCrackEnrichmentMode2) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
 					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
@@ -765,7 +767,8 @@ public class EnrichedShape extends Shape implements Serializable {
 
 	/**
 	 * Returns the IMatrix containing the values of shape function derived and
-	 * evaluated in provided points.
+	 * evalueted in provided points.
+	 * 
 	 * @param g The array containing the natural coordinates in which the shape
 	 *        function will be evaluated.
 	 * @param cN The matrix containing nodal coordinates in cartesian system.
@@ -781,7 +784,9 @@ public class EnrichedShape extends Shape implements Serializable {
 //  }
 
 	/**
-	 * Return the IMatrix containing nodal coordinates of this shape in natural system.
+	 * Return the IMatrix containing nodal coordinates of this shape in natural
+	 * system.
+	 * 
 	 * @return The IMatrix with nodal coordinates of this shape in natural
 	 *         system.
 	 */
@@ -791,6 +796,7 @@ public class EnrichedShape extends Shape implements Serializable {
 
 	/**
 	 * Returns the type of this PU shape function.
+	 * 
 	 * @return The type of this PU shape function.
 	 */
 	public String getType() {
@@ -799,7 +805,9 @@ public class EnrichedShape extends Shape implements Serializable {
 
 	/**
 	 * Returns the number of points in one direction to exact integration of PU
-	 * shape function times itself (element with same iO in all coordinates is necessary).
+	 * shape function times itself (element with same iO in all coodinates is
+	 * necessary).
+	 * 
 	 * @param element The current element.
 	 * @return The number of points to exact integration
 	 */
@@ -811,6 +819,7 @@ public class EnrichedShape extends Shape implements Serializable {
 	/**
 	 * Returns the number of points in one direction to exact integration of PU
 	 * shape function times itself.
+	 * 
 	 * @return The number of points to exact integration
 	 */
 	public int getIntegrationOrder() {
@@ -820,6 +829,7 @@ public class EnrichedShape extends Shape implements Serializable {
 	/**
 	 * Returns the integration order to exact integration of the derived of PU
 	 * shape function times itself.
+	 * 
 	 * @return An array of 3 positions with the integration orders.
 	 */
 	public int[] getDerivedIntegrationOrder() {
@@ -828,6 +838,7 @@ public class EnrichedShape extends Shape implements Serializable {
 
 	/**
 	 * Returns the number of nodes of PU shape.
+	 * 
 	 * @return The number of nodes of PU shape.
 	 */
 	public int getNumberOfNodes() {
@@ -836,6 +847,7 @@ public class EnrichedShape extends Shape implements Serializable {
 
 	/**
 	 * Sets the PU shape (for GFem model).
+	 * 
 	 * @param originalShape The PU shape to be set.
 	 */
 	public void setOriginalShape(Shape originalShape) {
@@ -854,6 +866,7 @@ public class EnrichedShape extends Shape implements Serializable {
 
   /**
    * Returns the original shape (PU shape from original FEM shape).
+   * 
    * @return The OriginalShape (PU shape from original FEM shape).
    */
   public Shape getOriginalShape() {

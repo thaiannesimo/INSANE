@@ -30,8 +30,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
+ * AxisymmetricMfree.
  * @author ramon
- *
  */
 public class AxisymmetricMfree extends Axisymmetric {
 
@@ -39,7 +39,7 @@ public class AxisymmetricMfree extends Axisymmetric {
   private static final double ZERO = 1.0e-10;
 
   /**
-   * 
+   * Constructor.
    */
   public AxisymmetricMfree() {
     super();
@@ -51,17 +51,13 @@ public class AxisymmetricMfree extends Axisymmetric {
   }
 
   /**
-   * Returns the Internal Variable Operator matrix related to analysis model
-   * type (Ex: matrix B).
-   * 
+   * Returns the Internal Variable Operator matrix related to analysis model type (Ex: matrix B).
    * @param dG The matrix containing global derivatives of shape functions.
-   * @param dG2 The matrix containing global second derivatives of shape
-   *          functions.
+   * @param dG2 The matrix containing global second derivatives of shape functions.
    * @param nG The vector containing shape functions in global coordinates.
    * @param c The matrix containing nodal coordinates in Cartesian system.
    * @param u The matrix.
-   * @return The matrix representing the transformation between internal
-   *         variable and state variable (B).
+   * @return The matrix representing the transformation between internal variable and state variable (B).
    */
 
   @Override
@@ -105,4 +101,5 @@ public class AxisymmetricMfree extends Axisymmetric {
     }
     return b;
   }
+  
 }

@@ -336,7 +336,7 @@ public abstract class Combinable implements Serializable {
    * @return an array of the DOF labels of the analysis model
    */
   public StringPointValues getAnalysisModelDofLabels() {
-    return analysisModel.getDOFLabels();
+    return analysisModel.getDofLabels();
   }
 
   /**
@@ -344,10 +344,10 @@ public abstract class Combinable implements Serializable {
    * @return an array of the DOF labels of the analysis model, transformed to labels of forces.
    */
   public String[] getDualVariableLabels() {
-    String[] labels = new String[analysisModel.getDOFLabels().getSize()];
+    String[] labels = new String[analysisModel.getDofLabels().getSize()];
 
     for (int i = 0; i < labels.length; i++) {
-      String s = analysisModel.getDOFLabels().getPointValue(i);
+      String s = analysisModel.getDofLabels().getPointValue(i);
       labels[i] = "" + this.problemDriver.getDualVariableLabel() + "-" + s;
     }
     return labels;

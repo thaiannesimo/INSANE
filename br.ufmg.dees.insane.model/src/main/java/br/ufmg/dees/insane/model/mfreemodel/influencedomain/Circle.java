@@ -30,7 +30,6 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A class representing an Influence Domain geometry.
- *
  * @author Ramon Silva, Roque Pitangueira
  * @since September 2009, last modified September 2009
  */
@@ -49,7 +48,6 @@ public class Circle extends Radial {
 
   /**
    * Constructs a circle also setting its domain dimension.
-   * 
    * @param r radius.
    */
   public Circle(double r) {
@@ -61,10 +59,7 @@ public class Circle extends Radial {
   public boolean isInside(IPoint3d x, IPoint3d center) {
     double ax = x.getX() - center.getX();
     double ay = x.getY() - center.getY();
-    // double b = ((ax * ax) + (ay * ay) - (getRadius() * getRadius()));
-    // return (b <= ZERO);
     return (((ax * ax) + (ay * ay) - (getRadius() * getRadius())) <= ZERO);
-    // return ((x.distanceSquared(center) - (getRadius() * getRadius())) <=
-    // ZERO);
   }
+
 }

@@ -41,13 +41,13 @@ import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.BL3;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import junit.framework.TestCase;
 
 import java.util.HashMap;
 
+import junit.framework.TestCase;
+
 /**
  * A test of the integrations for ReissnerMindlin solutions.
- * 
  * @author Adimar Fernandes Maia.
  * @since September 2012.
  */
@@ -67,7 +67,6 @@ public class BemReissnerMindlinTest1 extends TestCase {
   private BemNode cp4 = new BemNode(new IPoint3d(21.5, 9.90));
   private BemNode cp5 = new BemNode(new IPoint3d(11.2, 3.10));
 
-  /**  */
   @Override
   public void setUp() {
 
@@ -153,29 +152,21 @@ public class BemReissnerMindlinTest1 extends TestCase {
 
   /**
    * Linear Element(n1,n3) Regular Integral (cp1).
-   * 
-   * @throws Exception
+   * @throws Exception exception
    */
   public void testGetCLinearElement1() throws Exception {
-
-    HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
-    IMatrix m;
-    BemElement e;
 
     HashMap<String, int[]> integrations = new HashMap<String, int[]>();
     integrations.put("T", new int[] { FundamentalSolution.T, BemRegularIntegrator.SHAPE_KERNEL });
     integrations.put("U", new int[] { FundamentalSolution.U, BemRegularIntegrator.SHAPE_KERNEL });
 
-    // --------------------------------------------------------
+    BemElement e = (BemElement) model.getElement("E2");
 
-    e = (BemElement) model.getElement("E2");
-
-    // --------------------------------------------------------
-
+    HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
     coefficients.clear();
     BemRegularIntegrator.integrate(coefficients, integrations, e, cp1, 10, fs);
 
-    m = coefficients.get("T");
+    IMatrix m = coefficients.get("T");
 
     assertEquals("error", 1.0, +0.00242357575227190132 / m.getElement(0, 0), 1e-4);
     assertEquals("error", 1.0, +0.02519405613095714383 / m.getElement(0, 1), 1e-5);
@@ -239,11 +230,7 @@ public class BemReissnerMindlinTest1 extends TestCase {
     assertEquals("error", 1.0, -7.26392702468836404250 / m.getElement(2, 7), 1e-5);
     assertEquals("error", 1.0, 32.74280385891064071302 / m.getElement(2, 8), 1e-5);
 
-    // --------------------------------------------------------
-
     e = (BemElement) model.getElement("E2");
-
-    // --------------------------------------------------------
 
     coefficients.clear();
     BemRegularIntegrator.integrate(coefficients, integrations, e, cp2, 10, fs);
@@ -312,11 +299,7 @@ public class BemReissnerMindlinTest1 extends TestCase {
     assertEquals("error", 1.0, +1.99854110638067616890 / m.getElement(2, 7), 1e-5);
     assertEquals("error", 1.0, 16.87013567945960446082 / m.getElement(2, 8), 1e-5);
 
-    // --------------------------------------------------------
-
     e = (BemElement) model.getElement("E3");
-
-    // --------------------------------------------------------
 
     coefficients.clear();
     BemRegularIntegrator.integrate(coefficients, integrations, e, cp3, 10, fs);
@@ -385,11 +368,7 @@ public class BemReissnerMindlinTest1 extends TestCase {
     assertEquals("error", 1.0, +6.32978208349666005006 / m.getElement(2, 7), 1e-5);
     assertEquals("error", 1.0, 139.0061671605501203430 / m.getElement(2, 8), 1e-5);
 
-    // --------------------------------------------------------
-
     e = (BemElement) model.getElement("E3");
-
-    // --------------------------------------------------------
 
     coefficients.clear();
     BemRegularIntegrator.integrate(coefficients, integrations, e, cp4, 10, fs);
@@ -458,11 +437,7 @@ public class BemReissnerMindlinTest1 extends TestCase {
     assertEquals("error", 1.0, -2.89171830372972804568 / m.getElement(2, 7), 1e-5);
     assertEquals("error", 1.0, 59.89128164784617780469 / m.getElement(2, 8), 1e-5);
 
-    // --------------------------------------------------------
-
     e = (BemElement) model.getElement("E4");
-
-    // --------------------------------------------------------
 
     coefficients.clear();
     BemRegularIntegrator.integrate(coefficients, integrations, e, cp5, 10, fs);

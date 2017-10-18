@@ -42,11 +42,9 @@ import java.util.ArrayList;
 
 /**
  * A class representing the shape functions of unidimensional C0 elements.
- * 
  * @author Samuel Penna & Roque Pitangueira
  * @version 1.0
  * @since September 2007
- *
  */
 public abstract class NcsUnidimensional extends NaturalCoordsShape implements Serializable {
 

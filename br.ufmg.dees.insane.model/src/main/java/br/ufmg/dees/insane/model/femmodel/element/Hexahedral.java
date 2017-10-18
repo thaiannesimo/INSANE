@@ -49,7 +49,6 @@ import java.util.List;
 
 /**
  * A class representing a hexahedral parametric element.
- * 
  * @author Marcelo Lucas, Roque Pitangueira, Anderson Renato Vobornik Wolenski
  * @since September 2004
  * @version 18/09/2012, last modified September 2012
@@ -133,15 +132,13 @@ public class Hexahedral extends ParametricElement {
     for (int i = 0; i < (this.getIntegrationOrder()[0]); i++) {
       for (int j = 0; j < (this.getIntegrationOrder()[1]); j++) {
         for (int m = 0; m < (this.getIntegrationOrder()[2]); m++) {
-          Representation representation = new Representation();
           INaturalCoords nc = new INaturalCoords();
           nc.setCsi1(ip.getCoord(this.getIntegrationOrder()[0] - 1, i));
           nc.setCsi2(ip.getCoord(this.getIntegrationOrder()[0] - 1, j));
           nc.setCsi3(ip.getCoord(this.getIntegrationOrder()[0] - 1, m));
+          Representation representation = new Representation();
           representation.setNaturalcoords(nc);
-          representation.setWeight(
-              ip.getWeight(this.getIntegrationOrder()[0] - 1, i) * ip.getWeight(this.getIntegrationOrder()[0] - 1, j)
-                  * ip.getWeight(this.getIntegrationOrder()[0] - 1, m));
+          representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0] - 1, i) * ip.getWeight(this.getIntegrationOrder()[0] - 1, j) * ip.getWeight(this.getIntegrationOrder()[0] - 1, m));
           representation.setAnalysisModel(this.getAnalysisModel());
           representation.setCm(this.getConstitutiveModel());
           (this.getDegenerations().get(k - 1)).setRepresentation(representation);
@@ -163,8 +160,7 @@ public class Hexahedral extends ParametricElement {
     IMatrix nodeNatCoords = this.getShape().getNaturalNodalCoords();
     IVector values = new IVector(nodeNatCoords.getNumCol());
     for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {
-      IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0, i), nodeNatCoords.getElement(1, i),
-          nodeNatCoords.getElement(2, i));
+      IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0, i), nodeNatCoords.getElement(1, i), nodeNatCoords.getElement(2, i));
       values.setElement(i, extra.extrapolateTo(p));
     }
     return values;
@@ -181,7 +177,6 @@ public class Hexahedral extends ParametricElement {
   @Override
   public void setListOfSegments(List<Segment> listOfSegments) {
     // TODO Auto-generated method stub
-
   }
 
 }

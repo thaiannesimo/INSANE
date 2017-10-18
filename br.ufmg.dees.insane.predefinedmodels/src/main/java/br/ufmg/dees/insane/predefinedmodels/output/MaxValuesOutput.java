@@ -69,9 +69,9 @@ public class MaxValuesOutput {
 
     ArrayList<String> sequencesList = new ArrayList<String>();
 
-    for (int i = 0; i < model.getGlobalAnalysisModel().getDOFLabels().getSize(); i++) {
-      sequencesList.add("Max." + model.getGlobalAnalysisModel().getDOFLabels().getStringPointValue(i));
-      sequencesList.add("Min." + model.getGlobalAnalysisModel().getDOFLabels().getStringPointValue(i));
+    for (int i = 0; i < model.getGlobalAnalysisModel().getDofLabels().getSize(); i++) {
+      sequencesList.add("Max." + model.getGlobalAnalysisModel().getDofLabels().getStringPointValue(i));
+      sequencesList.add("Min." + model.getGlobalAnalysisModel().getDofLabels().getStringPointValue(i));
     }
 
     if ((model.getProblemDriver() instanceof BemProblemDriver && ((BemProblemDriver) model.getProblemDriver()).getSecondBieKey() != BemProblemDriver.NONE)
@@ -252,9 +252,9 @@ public class MaxValuesOutput {
     String vL = "";
     boolean first = true;
 
-    for (int i = 0; i < model.getGlobalAnalysisModel().getDOFLabels().getSize(); i++) {
+    for (int i = 0; i < model.getGlobalAnalysisModel().getDofLabels().getSize(); i++) {
 
-      if (s1.equals(model.getGlobalAnalysisModel().getDOFLabels().getStringPointValue(i))) {
+      if (s1.equals(model.getGlobalAnalysisModel().getDofLabels().getStringPointValue(i))) {
         ListIterator<Node> list = model.getNodesList().listIterator();
         while (list.hasNext()) {
           Node n = list.next();

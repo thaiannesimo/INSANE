@@ -33,9 +33,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 
 /**
- * A class to obtain the equivalent nodal values associated with a temperature
- * variation dual value prescribed in an element.
- * 
+ * A class to obtain the equivalent nodal values associated with a temperature variation dual value prescribed in an
+ * element.
  * @author Guilherme Botelho, Roque Pitangueira
  * @since May 2015, last modified October 2015
  * @see Element
@@ -43,17 +42,16 @@ import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
  */
 public class TemperatureVariationEquivalentNodalValue extends InitialStrainEquivalentNodalValue {
 
-  private ElementLoad load; // A reference to the element load
+  // private ElementLoad load; // A reference to the element load
 
   /**
    * Constructor.
-   * 
    * @param element The element that contains the prescribed dual value
    * @param load The dual value prescribed in the element
    */
   public TemperatureVariationEquivalentNodalValue(Element element, ElementLoad load) {
     super(element, load);
-    this.load = load;
+    //this.load = load;
   }
 
   protected IVector getInitrialStrainAtLoadNaturalCoordinate(double[] loadNaturalCoords) {
@@ -69,9 +67,11 @@ public class TemperatureVariationEquivalentNodalValue extends InitialStrainEquiv
     double thermalExpansion = material.getMaterialValues(Material.THERMAL_COEFF);
     IVector temperatureVariationInitialStrainVector = new IVector(numInternalVariables);
     for (int i = 0; i < numInternalVariables; i++) {
-      if (bpv.getBooleanPointValue(i))
+      if (bpv.getBooleanPointValue(i)) {
         temperatureVariationInitialStrainVector.setElement(i, thermalExpansion * temperatureVariation.getElement(0));
+      }
     }
     return temperatureVariationInitialStrainVector;
   }
+
 }

@@ -33,7 +33,6 @@ import java.io.Serializable;
 
 /**
  * A class representing a PolarPlaneStrain.
- * 
  * @author Jamile Fuina
  * @since 17/11/2005
  */

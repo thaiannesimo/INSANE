@@ -71,7 +71,7 @@ public class SaveFileAsMeshCommand implements Command {
   public SaveFileAsMeshCommand(InternalInterface parent) {
     this.parent = parent;
     fileChooser.setFileFilter(filter);
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
+    this.bundle = ResourceBundle.getBundle("UiRichMeshJogl",
         parent.getLocale());
   }
 

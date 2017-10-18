@@ -32,7 +32,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a element Area.
- * 
  * @author Samuel Penna, Roque Pitangueira
  * @since October 2007, last modified October 2007
  */
@@ -43,7 +42,6 @@ public class ElementArea extends ElementGeometricEntity implements java.io.Seria
 
   /**
    * Constructs a ElementArea and sets its list of nodes.
-   * 
    * @param nodes The nodes of this ElementArea.
    */
   public ElementArea(ArrayList<ElementNode> nodes) {
@@ -52,7 +50,6 @@ public class ElementArea extends ElementGeometricEntity implements java.io.Seria
 
   /**
    * Constructs a ElementArea and sets its attributes.
-   * 
    * @param nodes The nodes of this Area
    * @param shape The shape function of this Area
    */

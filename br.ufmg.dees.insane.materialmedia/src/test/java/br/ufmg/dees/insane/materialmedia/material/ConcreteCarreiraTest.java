@@ -31,9 +31,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import junit.framework.TestCase;
 
 /**
- * 
+ * ConcreteCarreiraTest.
  * @author Roque Pitangueira
- *
  */
 public class ConcreteCarreiraTest extends TestCase {
 
@@ -136,7 +135,6 @@ public class ConcreteCarreiraTest extends TestCase {
 
   /**
    * Class under test for IMatrix getPs().
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testGetPs0() throws Exception {
@@ -164,7 +162,6 @@ public class ConcreteCarreiraTest extends TestCase {
 
   /**
    * Class under test for IMatrix getPt().
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testGetPt0() throws Exception {

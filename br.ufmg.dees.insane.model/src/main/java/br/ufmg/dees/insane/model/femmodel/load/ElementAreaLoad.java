@@ -36,9 +36,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.T6;
 
 /**
  * A class representing a distributed load.<br>
- * It may be a constant distributed load, a trapezoidal distributed load or a
- * triangular distributed load.
- * 
+ * It may be a constant distributed load, a trapezoidal distributed load or a triangular distributed load.
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2003, modified August 2007
  */
@@ -55,7 +53,6 @@ public class ElementAreaLoad extends ElementLoad implements java.io.Serializable
 
   /**
    * Constructs a new ElementLoad as a copy of the given one.
-   * 
    * @param el the ElementLoad to be copied
    */
   public ElementAreaLoad(ElementLoad el) {
@@ -68,29 +65,29 @@ public class ElementAreaLoad extends ElementLoad implements java.io.Serializable
    */
   public void initShape() {
     switch (this.getNumberOfLoads()) {
-    case 3:
-      this.setShape(new T3());
-      break;
-    case 4:
-      this.setShape(new Q4());
-      break;
-    case 6:
-      this.setShape(new T6());
-      break;
-    case 8:
-      this.setShape(new Q8());
-      break;
-    case 9:
-      this.setShape(new Q9());
-      break;
-    case 10:
-      this.setShape(new T10());
-      break;
-    case 11:
-      this.setShape(new Q16());
-      break;
-    default:
-      break;
+      case 3:
+        this.setShape(new T3());
+        break;
+      case 4:
+        this.setShape(new Q4());
+        break;
+      case 6:
+        this.setShape(new T6());
+        break;
+      case 8:
+        this.setShape(new Q8());
+        break;
+      case 9:
+        this.setShape(new Q9());
+        break;
+      case 10:
+        this.setShape(new T10());
+        break;
+      case 11:
+        this.setShape(new Q16());
+        break;
+      default:
+        break;
     }
   }
 

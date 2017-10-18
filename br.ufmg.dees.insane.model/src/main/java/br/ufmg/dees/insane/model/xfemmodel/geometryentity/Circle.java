@@ -34,8 +34,8 @@ import br.ufmg.dees.insane.util.xfem.Segment;
 import java.util.List;
 
 /**
+ * Circle.
  * @author Kelson Wolff
- *
  */
 public class Circle extends GeometryEntity {
 
@@ -45,7 +45,7 @@ public class Circle extends GeometryEntity {
   private static final long serialVersionUID = 1L;
 
   /**
-   * 
+   * Constructor.
    */
   public Circle() {
     super();

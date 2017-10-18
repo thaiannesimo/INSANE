@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMDeVree;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmDeVree;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -40,7 +40,6 @@ import java.util.HashMap;
 
 /**
  * A class representing a Volumetric degrading material.
- * 
  * @author Samuel Silva Penna
  * @since March 2011
  */
@@ -56,19 +55,20 @@ public class DeVreeMaterial extends Material implements Serializable, Damageable
    * Constructs a Concrete bilinear Material.
    */
   public DeVreeMaterial() {
-    this.setLabel("DeVreeMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4, 1));
   }
 
   /**
    * The Constructor method for this class.
-   * 
    * @param e0 e0
    * @param ni ni
    * @param kr kr
    */
   public DeVreeMaterial(double e0, double ni, double kr) {
-    this.setLabel("DeVreeMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4));
     this.setMaterialValues(Material.ELASTICITY, e0);
     this.setMaterialValues(Material.POISSON, ni);
@@ -111,6 +111,16 @@ public class DeVreeMaterial extends Material implements Serializable, Damageable
   }
 
   @Override
+  public IMatrix getPs(IMatrix e) {
+    return this.getPs();
+  }
+
+  protected double getPs(double e11) {
+    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    return e0;
+  }
+
+  @Override
   public IMatrix getPt() {
     return this.getPs();
   }
@@ -120,23 +130,12 @@ public class DeVreeMaterial extends Material implements Serializable, Damageable
     return this.getPt();
   }
 
-  @Override
-  public IMatrix getPs(IMatrix e) {
-    return this.getPs();
-  }
-
   protected double getPt(double e11) {
     return 0.0;
   }
 
-  protected double getPs(double e11) {
-    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-    return e0;
-  }
-
   /**
    * Return the Secant Damage.
-   * 
    * @param eps strain.
    * @return damage
    */
@@ -146,7 +145,6 @@ public class DeVreeMaterial extends Material implements Serializable, Damageable
 
   /**
    * Return the Tangent Damage.
-   * 
    * @param eps strain.
    * @return damage
    */
@@ -156,7 +154,6 @@ public class DeVreeMaterial extends Material implements Serializable, Damageable
 
   /**
    * Return the DamageLaw.
-   * 
    * @return the damageLaw the DamageLaw.
    */
   public InelasticLaw getDamageLaw() {
@@ -165,36 +162,22 @@ public class DeVreeMaterial extends Material implements Serializable, Damageable
 
   /**
    * Set the DamageLaw to damageLaw.
-   * 
    * @param damageLaw the damageLaw to set
    */
   public void setDamageLaw(InelasticLaw damageLaw) {
     this.damageLaw = damageLaw;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.Material#getConstitutiveModels()
-   * @return list.
-   */
+  @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.Material#isCombinable(br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel,
-   *      br.ufmg.dees.insane.analysismodel.AnalysisModel)
-   * @param constModel const model
-   * @param am am.
-   * @return true or false
-   */
+  @Override
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-    if (constModel instanceof UCMSingleLoadingFunction) {
-      if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFICMDeVree) {
+    if (constModel instanceof UcmSingleLoadingFunction) {
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmDeVree) {
         return true;
       }
     }

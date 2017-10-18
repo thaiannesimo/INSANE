@@ -125,7 +125,7 @@ public class AddGraphicDialog extends JDialog {
     stepLabels = this.intFrame.getStepLabels();
     this.ini = 0;
     this.fin = this.intFrame.getPostpModel().getModelList().size() - 1;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp",
+    this.bundle = ResourceBundle.getBundle("UiRichPostp",
         intFrame.getOwner().getLocale());
     this.setTitle(bundle.getString("dlgAddGraphicTitle"));
   }

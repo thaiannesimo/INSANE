@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMPseudoRankine;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmPseudoRankine;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
@@ -39,7 +39,6 @@ import java.util.HashMap;
 
 /**
  * A class representing Damage Material.
- * 
  * @author Samuel Silva Penna
  * @since May 2009
  */
@@ -73,14 +72,14 @@ public class PseudoRankineDamage extends Material implements Damageable, Seriali
    * Constructs a Concrete bilinear Material.
    */
   public PseudoRankineDamage() {
-    this.setLabel("PseudoRankineDamage");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
     variables = new HashMap<String, Object>();
   }
 
   /**
    * Constructs a Concrete bilinear Material and sets its keys.
-   * 
    * @param e0 e0
    * @param ni ni
    * @param ft ft
@@ -89,7 +88,8 @@ public class PseudoRankineDamage extends Material implements Damageable, Seriali
    * @param gf gf
    */
   public PseudoRankineDamage(double e0, double ni, double ft, double bth, double b, double gf) {
-    this.setLabel("PseudoRankineDamage");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(8, 1));
     this.setMaterialValues(Material.ELASTICITY, e0);
     this.setMaterialValues(FractureMechanicsBasedMaterials.F_T, ft);
@@ -170,7 +170,6 @@ public class PseudoRankineDamage extends Material implements Damageable, Seriali
 
   /**
    * Return an specified secant material properties.
-   * 
    * @param eps equivalente strain.
    * @return an secant material properties
    */
@@ -205,7 +204,6 @@ public class PseudoRankineDamage extends Material implements Damageable, Seriali
 
   /**
    * Return an specified tangent material properties.
-   * 
    * @param eps equivalente strain.
    * @return an tangent material properties
    */
@@ -253,10 +251,9 @@ public class PseudoRankineDamage extends Material implements Damageable, Seriali
 
   /**
    * The method return the getZERO.
-   * 
    * @return the zERO
    */
-  public static double getZERO() {
+  public static double getZero() {
     return ZERO;
   }
 
@@ -270,8 +267,8 @@ public class PseudoRankineDamage extends Material implements Damageable, Seriali
 
   @Override
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-    if (constModel instanceof UCMSingleLoadingFunction) {
-      if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFOCMPseudoRankine) {
+    if (constModel instanceof UcmSingleLoadingFunction) {
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfoCmPseudoRankine) {
         return true;
       }
     }

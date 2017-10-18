@@ -73,7 +73,7 @@ public class NewProcessorCommand implements Command {
   @Override
   public void execute() {
     this.intFrame = (InternalInterfaceAttributes) this.frame.getActiveInternalFrame();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
+    this.bundle = ResourceBundle.getBundle("UiRichPrep", frame.getLocale());
 
     String msg = intFrame.getCombinable()
         .verifyDataConsistency(((IView) intFrame.getView()).getController().getModel());

@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMMultipleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFOCMThemodynamicalForceDamageModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmMultipleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmThemodynamicalForceDamageModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -40,7 +40,6 @@ import java.util.HashMap;
 
 /**
  * A class representing a Volumetric/Deviatoric degrading material.
- * 
  * @author Samuel Silva Penna
  * @since March 2011
  */
@@ -54,18 +53,19 @@ public class ThermoForceMaterial extends Material implements Damageable, Seriali
    * Constructs a Concrete bilinear Material.
    */
   public ThermoForceMaterial() {
-    this.setLabel("ThermoForceMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
   }
 
   /**
    * The Constructor method for this class.
-   * 
    * @param e0 e0
    * @param ni ni
    */
   public ThermoForceMaterial(double e0, double ni) {
-    this.setLabel("ThermoForceMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
     this.setMaterialValues(Material.ELASTICITY, e0);
     this.setMaterialValues(Material.POISSON, ni);
@@ -76,7 +76,6 @@ public class ThermoForceMaterial extends Material implements Damageable, Seriali
     double elasticity = 0;
     double poisson = 0;
     double shearModulus = 0;
-    double shearFactor = 0;
     if (this.getMaterialValues().containsKey(Material.ELASTICITY)) {
       elasticity = this.getMaterialValues(Material.ELASTICITY);
     }
@@ -90,6 +89,8 @@ public class ThermoForceMaterial extends Material implements Damageable, Seriali
     } else {
       shearModulus = elasticity / (2.0 * (1.0 + poisson));
     }
+
+    double shearFactor = 0;
 
     IMatrix ps = new IMatrix(6, 6);
     ps.setElement(0, 0, elasticity);
@@ -114,22 +115,8 @@ public class ThermoForceMaterial extends Material implements Damageable, Seriali
   }
 
   @Override
-  public IMatrix getPt() {
-    return this.getPs();
-  }
-
-  @Override
-  public IMatrix getPt(IMatrix e) {
-    return this.getPt();
-  }
-
-  @Override
   public IMatrix getPs(IMatrix e) {
     return this.getPs();
-  }
-
-  protected double getPt(double e11) {
-    return 0.0;
   }
 
   protected double getPs(double e11) {
@@ -142,9 +129,22 @@ public class ThermoForceMaterial extends Material implements Damageable, Seriali
     return e0;
   }
 
+  @Override
+  public IMatrix getPt() {
+    return this.getPs();
+  }
+
+  @Override
+  public IMatrix getPt(IMatrix e) {
+    return this.getPt();
+  }
+
+  protected double getPt(double e11) {
+    return 0.0;
+  }
+
   /**
    * Return the Secant Damage.
-   * 
    * @param eps strain.
    * @return damage
    */
@@ -154,7 +154,6 @@ public class ThermoForceMaterial extends Material implements Damageable, Seriali
 
   /**
    * Return the Tangent Damage.
-   * 
    * @param eps strain.
    * @return damage
    */
@@ -164,7 +163,6 @@ public class ThermoForceMaterial extends Material implements Damageable, Seriali
 
   /**
    * Return the DamageLaw.
-   * 
    * @return the damageLaw the DamageLaw.
    */
   public InelasticLaw getDamageLaw() {
@@ -173,36 +171,22 @@ public class ThermoForceMaterial extends Material implements Damageable, Seriali
 
   /**
    * Set the DamageLaw to damageLaw.
-   * 
    * @param damageLaw the damageLaw to set
    */
   public void setDamageLaw(InelasticLaw damageLaw) {
     this.damageLaw = damageLaw;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.Material#getConstitutiveModels()
-   * @return list.
-   */
+  @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.Material#isCombinable(br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel,
-   *      br.ufmg.dees.insane.analysismodel.AnalysisModel)
-   * @param constModel const model
-   * @param am am.
-   * @return true or false
-   */
+  @Override
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-    if (constModel instanceof UCMMultipleLoadingFunction) {
-      if (((UCMMultipleLoadingFunction) constModel).getFilter() instanceof MLFOCMThemodynamicalForceDamageModelFilter) {
+    if (constModel instanceof UcmMultipleLoadingFunction) {
+      if (((UcmMultipleLoadingFunction) constModel).getFilter() instanceof MlfoCmThemodynamicalForceDamageModelFilter) {
         return true;
       }
     }

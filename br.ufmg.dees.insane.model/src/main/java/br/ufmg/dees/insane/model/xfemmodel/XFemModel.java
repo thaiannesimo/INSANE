@@ -47,8 +47,8 @@ import java.util.List;
 import java.util.ListIterator;
 
 /**
+ * XFemModel.
  * @author Kelson Wolff
- * 
  */
 public class XFemModel extends FemModel {
 
@@ -104,6 +104,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
+   * getEnrichmentFunctionLabel.
    * @param label label
    * @return EnrichmentFunction
    */
@@ -119,6 +120,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
+   * getGeoDescription.
    * @return Returns the geoDescription.
    */
   public GeometryDescription getGeoDescription() {
@@ -126,7 +128,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
-   * 
+   * getGeoDescriptionName.
    * @return description
    */
   public String getGeoDescriptionName() {
@@ -168,11 +170,6 @@ public class XFemModel extends FemModel {
     this.incrementLaw = incrementLaw;
   }
 
-  /*
-   * (non-Javadoc)
-   * 
-   * @see br.ufmg.dees.insane.model.femModel.Model#update()
-   */
   @Override
   public void update() throws Exception {
     if (this.nStep == 0) {
@@ -212,7 +209,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
-   * 
+   * setEnrichmentItem.
    * @param enrItem enrItem
    */
   public void setEnrichmentItem(EnrichmentItem enrItem) {
@@ -220,7 +217,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
-   * 
+   * getEnrichmentItem.
    * @param n n
    * @return EnrichmentItem
    */
@@ -229,7 +226,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
-   * 
+   * getEnrichmentItem.
    * @param label label
    * @return EnrichmentItem
    */
@@ -245,7 +242,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
-   * 
+   * getEnrichmentFunction.
    * @param n n
    * @return EnrichmentFunction
    */
@@ -254,7 +251,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
-   * 
+   * getGeoEntity.
    * @param n n
    * @return GeometryEntity
    */
@@ -263,7 +260,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
-   * 
+   * getGeoEntity.
    * @param label label
    * @return GeometryEntity
    */
@@ -279,7 +276,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
-   * 
+   * setGeoEntity.
    * @param geoEntity geoEntity
    */
   public void setGeoEntity(GeometryEntity geoEntity) {
@@ -287,13 +284,10 @@ public class XFemModel extends FemModel {
   }
 
   /**
-   * Key method for fracture problem computation. Shoots the methods for crack
-   * localization inside mesh, enrichment of elements splited by line crack and
-   * crack propagation control.
-   * 
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-   *           execution when runned by web Service - substitution of
-   *           system.exit)
+   * Key method for fracture problem computation. Shoots the methods for crack localization inside mesh, enrichment of
+   * elements splited by line crack and crack propagation control.
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
+   *           substitution of system.exit)
    */
   public void solveFractureMechanicsProblem() throws Exception {
     if (this.nStep == 1) {
@@ -307,9 +301,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
-   * This method find elements interacting with crack interiors, not with crack
-   * tips.
-   * 
+   * This method find elements interacting with crack interiors, not with crack tips.
    * @throws Exception e
    */
   public void treatMeshGeoInteractionPhase1() throws Exception {
@@ -346,16 +338,14 @@ public class XFemModel extends FemModel {
   }
 
   /**
-   * 
-   *
+   * resolveConflictsInEnrichment.
    */
   public void resolveConflictsInEnrichment() {
 
   }
 
   /**
-   * 
-   *
+   * resolveLinearDependencyForEnrichment.
    */
   public void resolveLinearDependencyForEnrichment() {
     // Remove node in H(x) enriched node list if this node is not satisfied
@@ -370,13 +360,10 @@ public class XFemModel extends FemModel {
   }
 
   /**
-   * Verifies the conditional test for crack propagation. If the result is true,
-   * crack is allowed to propagate and the enrichment item accomplish its
-   * enrichment update method.
-   * 
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-   *           execution when runned by web Service - substitution of
-   *           system.exit)
+   * Verifies the conditional test for crack propagation. If the result is true, crack is allowed to propagate and the
+   * enrichment item accomplish its enrichment update method.
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
+   *           substitution of system.exit)
    */
   public void terminate() throws Exception {
     ListIterator<Element> elements = this.getElementsList().listIterator();
@@ -529,9 +516,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
-   * Adds the provided XFEMElementNode enrichedNode to the enrichedNodesList
-   * member.
-   * 
+   * Adds the provided XFEMElementNode enrichedNode to the enrichedNodesList member.
    * @param enrichedNode The enriched node to set.
    */
   public void setEnrichedNodesList(XfemElementNode enrichedNode) {
@@ -549,7 +534,6 @@ public class XFemModel extends FemModel {
 
   /**
    * Removes the provided XFEMElementNode aNode from enrichedNodesList member.
-   * 
    * @param aNode The provided XFEMElementNode.
    */
   public void removeNodeFromEnrichedNodesList(XfemElementNode aNode) {
@@ -573,6 +557,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
+   * getNonLinearConstitutiveModel.
    * @return the nonLinearConstitutiveModel
    */
   public ConstitutiveModel getNonLinearConstitutiveModel() {
@@ -580,42 +565,11 @@ public class XFemModel extends FemModel {
   }
 
   /**
+   * setNonLinearConstitutiveModel.
    * @param nonLinearConstitutiveModel the nonLinearConstitutiveModel to set
    */
   public void setNonLinearConstitutiveModel(ConstitutiveModel nonLinearConstitutiveModel) {
     this.nonLinearConstitutiveModel = nonLinearConstitutiveModel;
   }
-
-  // @SuppressWarnings("unchecked")
-  // public void readExternal(ObjectInput arg0) throws IOException,
-  // ClassNotFoundException {
-  // // TODO Auto-generated method stub
-  // phd = (PhenomenaDetector) arg0.readObject();
-  // geoEntityList = (List<GeometryEntity>) arg0.readObject();
-  // geoDescription = (GeometryDescription) arg0.readObject();
-  // enrichmentitemList = (List<EnrichmentItem>) arg0.readObject();
-  // enrichmentfunctionList = (List<EnrichmentFunction>) arg0.readObject();
-  // enrichedNodesList = (List<XFEMElementNode>) arg0.readObject();
-  // directionLaw = (CrackGrowthDirectionLaw) arg0.readObject();
-  // incrementLaw = (CrackGrowthIncrementLaw) arg0.readObject();
-  // crackPropagation = (PhenomenaDetector) arg0.readObject();
-  // nonLinearConstitutiveModel = (ConstitutiveModel) arg0.readObject();
-  // nStep = arg0.readInt();
-  // }
-  //
-  // public void writeExternal(ObjectOutput arg0) throws IOException {
-  // // TODO Auto-generated method stub
-  // arg0.writeObject(phd);
-  // arg0.writeObject(geoEntityList);
-  // arg0.writeObject(geoDescription);
-  // arg0.writeObject(enrichmentitemList);
-  // arg0.writeObject(enrichmentfunctionList);
-  // arg0.writeObject(enrichedNodesList);
-  // arg0.writeObject(directionLaw);
-  // arg0.writeObject(incrementLaw);
-  // arg0.writeObject(crackPropagation);
-  // arg0.writeObject(nonLinearConstitutiveModel);
-  // arg0.writeInt(nStep);
-  // }
 
 }

@@ -28,9 +28,9 @@ package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMMicropolarMazarsA;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMMicropolarMazarsB;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarMazarsA;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarMazarsB;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
@@ -39,11 +39,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * A class representing the extention of the Mazars damage material (Mazars and
- * Cabot 1989) to a micro-polar continuum model (see Gori, L. 2015). This
- * implementation represents the damage evolution and the material properties
- * applied in the filter SLFICMMicropolarMazars.
- * 
+ * A class representing the extention of the Mazars damage material (Mazars and Cabot 1989) to a micro-polar continuum
+ * model (see Gori, L. 2015). This implementation represents the damage evolution and the material properties applied in
+ * the filter SLFICMMicropolarMazars.
  * @author Lapo Gori
  * @since September 2015
  */
@@ -56,7 +54,7 @@ public class MazarsMicropolarDamage extends Material implements MicromorphicMate
   /** The initial modulus of elasticity of this Material. */
   // public static final String E0 = "E0";
 
-  /** The secante damage value. */
+  /** The secant damage value. */
   public static final String W1 = "W1";
 
   /** The tangent damage value. */
@@ -93,34 +91,31 @@ public class MazarsMicropolarDamage extends Material implements MicromorphicMate
   private static final double ZERO = 0.000000001;
 
   /**
-   * Constructs a micro-polar Mazars material, defines its label to
-   * <tt>MazarsMicropolarDamage</tt> and initializes an empty map of material
-   * values.
+   * Constructs a micro-polar Mazars material, defines its label to <tt>MazarsMicropolarDamage</tt> and initializes an
+   * empty map of material values.
    */
   public MazarsMicropolarDamage() {
-    this.setLabel("MazarsMicropolarDamage");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
   }
 
   /**
-   * Constructs a micro-polar Mazars' material, defines its label to
-   * <tt>MazarsMicropolarDamage</tt> and initializes the map of material values
-   * with the informed values.
-   * 
+   * Constructs a micro-polar Mazars' material, defines its label to <tt>MazarsMicropolarDamage</tt> and initializes the
+   * map of material values with the informed values.
    * @param e0 the initial elasticity modulus
    * @param ni the Poisson's modulus
    * @param bendingLength the bending length
-   * @param alpha the proportionality coefficient among strain and stress
-   *          antisymmetric tensors
+   * @param alpha the proportionality coefficient among strain and stress antisymmetric tensors
    * @param aT the weighting coefficient in tension At
    * @param aC the weighting coefficient in compression Ac
    * @param bT the weighting coefficient in tension Bt
    * @param bC the weighting coefficient in compression Bt
    * @param ko the equivalent deformation threshold value
    */
-  public MazarsMicropolarDamage(double e0, double ni, double bendingLength, double alpha, double aT, double aC,
-      double bT, double bC, double ko) {
-    this.setLabel("MazarsMicropolarDamage");
+  public MazarsMicropolarDamage(double e0, double ni, double bendingLength, double alpha, double aT, double aC, double bT, double bC, double ko) {
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(9));
     this.setMaterialValues(Material.ELASTICITY, e0);
     this.setMaterialValues(Material.POISSON, ni);
@@ -147,10 +142,8 @@ public class MazarsMicropolarDamage extends Material implements MicromorphicMate
   public IMatrix getPs() {
 
     /*
-     * Returns the 6 x 6 matrix of material values
-     * 
-     * | E v v Lt eta eta | | v E v eta Lt eta | | v v E eta eta Lf | | Lf alpha
-     * alpha G 0 0 | | alpha Lf alpha 0 G 0 | | alpha alpha Lf 0 0 G |
+     * Returns the 6 x 6 matrix of material values | E v v Lt eta eta | | v E v eta Lt eta | | v v E eta eta Lf | | Lf
+     * alpha alpha G 0 0 | | alpha Lf alpha 0 G 0 | | alpha alpha Lf 0 0 G |
      */
 
     double elasticity = 0.0;
@@ -234,7 +227,6 @@ public class MazarsMicropolarDamage extends Material implements MicromorphicMate
 
   /**
    * Return an specified secant material properties.
-   * 
    * @param eps equivalente strain.
    * @return an secant material properties
    */
@@ -266,7 +258,6 @@ public class MazarsMicropolarDamage extends Material implements MicromorphicMate
 
   /**
    * Return an specified tangent material properties.
-   * 
    * @param eps equivalente strain.
    * @return an tangent material properties
    */
@@ -297,10 +288,8 @@ public class MazarsMicropolarDamage extends Material implements MicromorphicMate
   }
 
   /**
-   * Returns the value of the variable damage value, i.e., the damage value
-   * itself. Depending on the kind of input for alpha and betha, it can be the
-   * damage variable in tension or in compression.
-   * 
+   * Returns the value of the variable damage value, i.e., the damage value itself. Depending on the kind of input for
+   * alpha and betha, it can be the damage variable in tension or in compression.
    * @param eps the equivalent deformation
    * @param alpha the A weighting parameter (in tension or compression)
    * @param betha the B weighting parameter (in tension or compression)
@@ -330,10 +319,8 @@ public class MazarsMicropolarDamage extends Material implements MicromorphicMate
   }
 
   /**
-   * Returns the value of the tangent damage variable, e.i., the damage value
-   * itself. Depending on the kind of input for alpha and betha, it can be the
-   * damage variable in tension or in compression.
-   * 
+   * Returns the value of the tangent damage variable, e.i., the damage value itself. Depending on the kind of input for
+   * alpha and betha, it can be the damage variable in tension or in compression.
    * @param eps the equivalent deformation
    * @param alpha the A weighting parameter (in tension or compression)
    * @param betha the B weighting parameter (in tension or compression)
@@ -370,20 +357,19 @@ public class MazarsMicropolarDamage extends Material implements MicromorphicMate
 
   /**
    * The method return the getZERO.
-   * 
    * @return the zERO
    */
-  public static double getZERO() {
+  public static double getZero() {
     return ZERO;
   }
 
   @Override
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-    if (constModel instanceof UCMSingleLoadingFunction) {
-      if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFICMMicropolarMazarsA) {
+    if (constModel instanceof UcmSingleLoadingFunction) {
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmMicropolarMazarsA) {
         return true;
       }
-      if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFICMMicropolarMazarsB) {
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmMicropolarMazarsB) {
         return true;
       }
     }

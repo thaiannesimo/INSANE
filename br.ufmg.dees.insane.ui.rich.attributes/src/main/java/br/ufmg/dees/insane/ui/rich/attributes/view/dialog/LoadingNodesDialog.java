@@ -106,9 +106,9 @@ public class LoadingNodesDialog extends JDialog implements ActionListener, Chang
     this.combinable = intFrame.getCombinable();
     this.loadingsId = combinable.getLoadingsLabels();
     this.leftList = combinable.getAnalysisModelDofLabels().getPointValue();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
+    this.bundle = ResourceBundle.getBundle("UiRichPrep",
         intFrame.getOwner().getLocale());
-    this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
+    this.bundle2 = ResourceBundle.getBundle("UiRichMeshJogl",
         intFrame.getOwner().getLocale());
     this.w = 520;
     init();

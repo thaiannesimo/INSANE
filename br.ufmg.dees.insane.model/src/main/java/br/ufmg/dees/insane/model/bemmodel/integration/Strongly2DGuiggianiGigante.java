@@ -42,7 +42,6 @@ import java.util.HashMap;
 
 /**
  * A class which is responsible for 2D strongly singular integrations.
- * 
  * @author Filipe Emanuel
  * @since August 2012
  */
@@ -72,8 +71,7 @@ public class Strongly2DGuiggianiGigante extends BemIntegrator {
     int rhoIntegrationOrder = 6;
     int thetaIntegrationOrder = 4;
 
-    // check which node coincides with the collocation point and defining number
-    // of sub-regions;
+    // check which node coincides with the collocation point and defining number of sub-regions;
     int iNumSubregions = 2;
     if (iSingularNode > 3) {
       iNumSubregions = 3;
@@ -93,8 +91,7 @@ public class Strongly2DGuiggianiGigante extends BemIntegrator {
         // compute C.P.V. by the Guiggiani-Gigante procedure
         // -----------------------------------------------------
 
-        // intrinsic coordinate, mapping function derivatives and normal at
-        // singular point
+        // intrinsic coordinate, mapping function derivatives and normal at singular point
         double[] intrPt = new double[2];
         shape.getNaturalNodalCoords().getColumn(iSingularNode, intrPt);
         IMatrix singDerivedShapeFunction = shape.getDerivedShapeFunction(intrPt, cartesianNodalCoordsMatrix, lb);
@@ -120,7 +117,6 @@ public class Strongly2DGuiggianiGigante extends BemIntegrator {
           for (int t = 0; t < thetaIntegrationOrder; ++t) {
 
             double dTheta = dJacTheta * (1.0 + iGaussIntegrationPoints.getCoord(thetaIntegrationOrder - 1, t));
-            double thetaWeight = iGaussIntegrationPoints.getWeight(thetaIntegrationOrder - 1, t);
             double dGlobalTheta = triangle.getGlobalTheta(dTheta);
 
             vAngles.setElement(0, Math.cos(dGlobalTheta));
@@ -134,8 +130,7 @@ public class Strongly2DGuiggianiGigante extends BemIntegrator {
 
             for (int i = 0; i < 3; ++i) {
               for (int j = 0; j < 3; ++j) {
-                mfFunc.setElement(i, j,
-                    singNormal.getElement(j) * vA.getElement(i) - singNormal.getElement(i) * vA.getElement(j));
+                mfFunc.setElement(i, j, singNormal.getElement(j) * vA.getElement(i) - singNormal.getElement(i) * vA.getElement(j));
               }
             }
 
@@ -148,6 +143,7 @@ public class Strongly2DGuiggianiGigante extends BemIntegrator {
             double dRhoBar = triangle.getRhoBar(dTheta);
             double dJacRho = 0.5 * dRhoBar;
 
+            double thetaWeight = iGaussIntegrationPoints.getWeight(thetaIntegrationOrder - 1, t);
             mTmp.add(mfFunc.scale2(thetaWeight * Math.log(dRhoBar * vA.norm()) * dJacTheta));
 
             for (int r = 0; r < rhoIntegrationOrder; ++r) {
@@ -169,10 +165,10 @@ public class Strongly2DGuiggianiGigante extends BemIntegrator {
               IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
 
               double aux = dJacRho * dJacTheta * thetaWeight * rhoWeight;
-              IMatrix auxI = kernel.scale2(aux * shapeFunction.getElement(k) * jac * dRho);
-              IMatrix auxII = mfFunc.scale2(-aux / dRho);
-              auxI.add(auxII);
-              mTmp.add(auxI);
+              IMatrix aux1 = kernel.scale2(aux * shapeFunction.getElement(k) * jac * dRho);
+              IMatrix aux2 = mfFunc.scale2(-aux / dRho);
+              aux1.add(aux2);
+              mTmp.add(aux1);
 
             }
           }
@@ -195,21 +191,16 @@ public class Strongly2DGuiggianiGigante extends BemIntegrator {
               naturalGaussCoords[1] = iGaussIntegrationPoints.getCoord(etaIntegrationOrder - 1, j);
               double etaWeight = iGaussIntegrationPoints.getWeight(etaIntegrationOrder - 1, j);
 
-              // (* Evaluating the modified: natural coordinates, mapping
-              // function, derived shape functions, jacobian, normal and
-              // respective Cartesian coordinates values. *)
+              // (* Evaluating the modified: natural coordinates, mapping function, derived shape functions, jacobian, normal and respective Cartesian coordinates values. *)
               double[] modifiedNaturalCoords = triangle.getIntrPtByDegenTriangle(naturalGaussCoords);
               IVector shapeFunction = shape.getShapeFunction(modifiedNaturalCoords, cartesianNodalCoordsMatrix, lb);
-              IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(modifiedNaturalCoords,
-                  cartesianNodalCoordsMatrix, lb);
-              double dModifiedJacobian = analysisModel.getJacobianTransformation(derivedShapeFunction,
-                  cartesianNodalCoordsMatrix);
+              IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(modifiedNaturalCoords, cartesianNodalCoordsMatrix, lb);
+              double dModifiedJacobian = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
               double dJacobian = triangle.getJacobian(naturalGaussCoords);
               double jac = dModifiedJacobian * dJacobian;
               IVector vNormal = e.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
-              IPoint3d cartesianGaussPoint = new IPoint3d(
-                  e.getCartesianPointCoords(modifiedNaturalCoords).toDoubleArray());
+              IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(modifiedNaturalCoords).toDoubleArray());
 
               // (* Computing the fundamental solution. *)
               IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);

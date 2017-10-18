@@ -33,7 +33,6 @@ import junit.framework.TestCase;
 
 /**
  * Test class for ContactPlaneTest.
- * 
  * @author Saulo Silvestre de Castro
  * @since Agosto 2012
  */
@@ -105,8 +104,7 @@ public class ContactPlanePlaneTest extends TestCase {
   }
 
   /**
-   * Class under test for IMatrix getInternalVariablesOperator(IMatrix d,
-   * IMatrix d2, IVector n, IMatrix c).
+   * Class under test for IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c).
    */
   public void testGetInternalVariablesOperator() {
 
@@ -146,8 +144,7 @@ public class ContactPlanePlaneTest extends TestCase {
   }
 
   /**
-   * Class under test for double getIntegrationFactor(IVector n, IMatrix
-   * cN,GeometricProperties gps).
+   * Class under test for double getIntegrationFactor(IVector n, IMatrix cN,GeometricProperties gps).
    */
   public void testGetJacobianTransformation() {
     double j = 1;
@@ -156,8 +153,7 @@ public class ContactPlanePlaneTest extends TestCase {
   }
 
   /**
-   * Class under test for double getTransformationMatrix(IMatrix dl, IMatrix
-   * cN).
+   * Class under test for double getTransformationMatrix(IMatrix dl, IMatrix cN).
    */
   public void testGetTransformationMatrix() {
 
@@ -168,20 +164,19 @@ public class ContactPlanePlaneTest extends TestCase {
   }
 
   /**
-   * Class under test for double IMatrix getStateVariablesOperator(IMatrix d,
-   * IVector n, IMatrix c).
+   * Class under test for double IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c).
    */
   public void testGetStateVariablesOperator() {
-
-    double n1 = nL.getElement(0);
-    double n2 = nL.getElement(1);
-    double n3 = nL.getElement(2);
-    double n4 = nL.getElement(3);
 
     IMatrix matrixN = new IMatrix(4, 16);
     IMatrix aux = new IMatrix(2, 8);
     matrixN.setZero();
 
+    double n1 = nL.getElement(0);
+    double n2 = nL.getElement(1);
+    double n3 = nL.getElement(2);
+    double n4 = nL.getElement(3);
+    
     aux.setElement(0, 0, n1);
     aux.setElement(0, 2, n2);
     aux.setElement(0, 4, n3);
@@ -254,4 +249,5 @@ public class ContactPlanePlaneTest extends TestCase {
       }
     }
   }
+  
 }

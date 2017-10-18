@@ -33,7 +33,6 @@ import java.util.HashMap;
 
 /**
  * A class representing ConcreteIzzudin2002.
- * 
  * @author Marcos Fonseca, Flavio Fonseca, Jamile Fuina
  * @since 07/12/2005, last modified June 2008
  */
@@ -45,11 +44,11 @@ public class ConcreteIzzudin2002 extends Concrete implements Serializable {
   private static final double ZERO = 0.0001;
 
   /**
-   * Constructs a ConcreteIzzudin2002 Material and sets its poisson to 0.2 and
-   * its shear factor to 1.
+   * Constructs a ConcreteIzzudin2002 Material and sets its poisson to 0.2 and its shear factor to 1.
    */
   public ConcreteIzzudin2002() {
-    this.setLabel("ConcreteIzzudin2002");
+    String label = ConcreteIzzudin2002.class.getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4));
     this.setMaterialValues(Concrete.F_C, 0.0);
     this.setMaterialValues(Concrete.E_C0, 0.0);
@@ -59,7 +58,6 @@ public class ConcreteIzzudin2002 extends Concrete implements Serializable {
 
   /**
    * Constructs a ConcreteIzzudin2002 Material and sets its Keys.
-   * 
    * @param fc fc
    * @param ec0 ec0
    * @param ni ni
@@ -77,27 +75,18 @@ public class ConcreteIzzudin2002 extends Concrete implements Serializable {
   @Override
   public IMatrix getPt() {
     IMatrix pt = new IMatrix(6, 6);
-    pt.setElement(0, 0, 2.0 * (this.getMaterialValues(Concrete.F_C).doubleValue())
-        / (this.getMaterialValues(Concrete.E_C0).doubleValue()));
+    pt.setElement(0, 0, 2.0 * (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue()));
     pt.setElement(0, 1, this.getMaterialValues(Material.POISSON).doubleValue());
     pt.setElement(0, 2, this.getMaterialValues(Material.POISSON).doubleValue());
     pt.setElement(1, 0, this.getMaterialValues(Material.POISSON).doubleValue());
-    pt.setElement(1, 1, 2.0 * (this.getMaterialValues(Concrete.F_C).doubleValue())
-        / (this.getMaterialValues(Concrete.E_C0).doubleValue()));
+    pt.setElement(1, 1, 2.0 * (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue()));
     pt.setElement(1, 2, this.getMaterialValues(Material.POISSON).doubleValue());
     pt.setElement(2, 0, this.getMaterialValues(Material.POISSON).doubleValue());
     pt.setElement(2, 1, this.getMaterialValues(Material.POISSON).doubleValue());
-    pt.setElement(2, 2, 2.0 * (this.getMaterialValues(Concrete.F_C).doubleValue())
-        / (this.getMaterialValues(Concrete.E_C0).doubleValue()));
-    pt.setElement(3, 3,
-        (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue()
-            * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
-    pt.setElement(4, 4,
-        (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue()
-            * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
-    pt.setElement(5, 5,
-        (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue()
-            * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    pt.setElement(2, 2, 2.0 * (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue()));
+    pt.setElement(3, 3, (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue() * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    pt.setElement(4, 4, (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue() * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    pt.setElement(5, 5, (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue() * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
     pt.setElement(3, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
     pt.setElement(3, 5, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
     pt.setElement(4, 3, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
@@ -119,15 +108,9 @@ public class ConcreteIzzudin2002 extends Concrete implements Serializable {
     pt.setElement(2, 0, this.getMaterialValues(Material.POISSON).doubleValue());
     pt.setElement(2, 1, this.getMaterialValues(Material.POISSON).doubleValue());
     pt.setElement(2, 2, getPt(e.getElement(2, 2)));
-    pt.setElement(3, 3,
-        (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue()
-            * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
-    pt.setElement(4, 4,
-        (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue()
-            * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
-    pt.setElement(5, 5,
-        (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue()
-            * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    pt.setElement(3, 3, (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue() * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    pt.setElement(4, 4, (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue() * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    pt.setElement(5, 5, (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue() * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
     pt.setElement(3, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
     pt.setElement(3, 5, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
     pt.setElement(4, 3, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
@@ -138,7 +121,7 @@ public class ConcreteIzzudin2002 extends Concrete implements Serializable {
   }
 
   /**
-   * 
+   * getPt.
    * @param e11 e11
    * @return pt
    */
@@ -148,13 +131,10 @@ public class ConcreteIzzudin2002 extends Concrete implements Serializable {
       x = ZERO;
     }
     if (e11 == 0) {
-      x = (2.0 * (this.getMaterialValues(Concrete.F_C).doubleValue())
-          / (this.getMaterialValues(Concrete.E_C0).doubleValue()));
+      x = (2.0 * (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue()));
     }
     if (e11 < 0 & e11 > -this.getMaterialValues(Concrete.E_C0).doubleValue()) {
-      x = (2.0 * (this.getMaterialValues(Concrete.F_C).doubleValue())
-          / (this.getMaterialValues(Concrete.E_C0).doubleValue()))
-          * (1.0 + (e11 / (this.getMaterialValues(Concrete.E_C0).doubleValue())));
+      x = (2.0 * (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue())) * (1.0 + (e11 / (this.getMaterialValues(Concrete.E_C0).doubleValue())));
     }
     if (e11 <= -this.getMaterialValues(Concrete.E_C0).doubleValue()) {
       x = ZERO;
@@ -174,15 +154,9 @@ public class ConcreteIzzudin2002 extends Concrete implements Serializable {
     ps.setElement(2, 0, this.getMaterialValues(Material.POISSON).doubleValue());
     ps.setElement(2, 1, this.getMaterialValues(Material.POISSON).doubleValue());
     ps.setElement(2, 2, getPs(e.getElement(2, 2)));
-    ps.setElement(3, 3,
-        (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue()
-            * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
-    ps.setElement(4, 4,
-        (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue()
-            * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
-    ps.setElement(5, 5,
-        (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue()
-            * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    ps.setElement(3, 3, (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue() * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    ps.setElement(4, 4, (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue() * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    ps.setElement(5, 5, (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue() * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue())));
     ps.setElement(3, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
     ps.setElement(3, 5, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
     ps.setElement(4, 3, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
@@ -193,7 +167,7 @@ public class ConcreteIzzudin2002 extends Concrete implements Serializable {
   }
 
   /**
-   * 
+   * getPs.
    * @param e11 e11
    * @return ps
    */
@@ -203,14 +177,11 @@ public class ConcreteIzzudin2002 extends Concrete implements Serializable {
       x = ZERO;
     }
     if (e11 == 0) {
-      x = (2.0 * (this.getMaterialValues(Concrete.F_C).doubleValue())
-          / (this.getMaterialValues(Concrete.E_C0).doubleValue()));
+      x = (2.0 * (this.getMaterialValues(Concrete.F_C).doubleValue()) / (this.getMaterialValues(Concrete.E_C0).doubleValue()));
     }
     if (e11 < 0 & e11 >= -this.getMaterialValues(Concrete.E_C0).doubleValue()) {
       x = ((this.getMaterialValues(Concrete.F_C).doubleValue())
-          * (((2.0 * (e11)) / (this.getMaterialValues(Concrete.E_C0).doubleValue()))
-              + (Math.pow(e11 / this.getMaterialValues(Concrete.E_C0).doubleValue(), 2.0))))
-          / e11;
+          * (((2.0 * (e11)) / (this.getMaterialValues(Concrete.E_C0).doubleValue())) + (Math.pow(e11 / this.getMaterialValues(Concrete.E_C0).doubleValue(), 2.0)))) / e11;
     }
     if (e11 < -this.getMaterialValues(Concrete.E_C0).doubleValue()) {
       x = (this.getMaterialValues(Concrete.F_C).doubleValue()) / -e11;

@@ -26,51 +26,41 @@
 
 package br.ufmg.dees.insane.materialmedia.material;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmMicropolarOrthotropicDamageFilterA;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmMicropolarOrthotropicDamageFilterB;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMMicropolarLemaitreChaboche;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMMicropolarOrthotropicDamageFilterA;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMMicropolarOrthotropicDamageFilterB;
-import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
-import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-
 /**
- * A class representing a micropolar damageable material. It is used in 
- * combination with the filter SLFOCMMicropolarOrthotropicDamageFilter, 
- * representing an orthotropic damage model based on a single loading function.
+ * A class representing a micropolar damageable material. It is used in combination with the filter
+ * SLFOCMMicropolarOrthotropicDamageFilter, representing an orthotropic damage model based on a single loading function.
  * @author Lapo Gori
  * @since february 2017
- *
  */
-public class OrthotropicDamageMicropolarMaterial extends DamageableMaterial
-    implements Damageable, MicromorphicMaterial, Serializable {
+public class OrthotropicDamageMicropolarMaterial extends DamageableMaterial implements Damageable, MicromorphicMaterial, Serializable {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
 
   /**
-   * Constructs the material, defines 
-   * its label to <tt>OrthotropicDamageMicropolarMaterial</tt> and
-   * initializes an empty map of material values.
+   * Constructs the material, defines its label to <tt>OrthotropicDamageMicropolarMaterial</tt> and initializes an empty
+   * map of material values.
    */
   public OrthotropicDamageMicropolarMaterial() {
-    this.setLabel("OrthotropicDamageMicropolarMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6));
   }
 
   /**
-   * Constructs the material, defines
-   * its label to <tt>OrthotropicDamageMicropolarMaterial</tt> and
-   * initializes the map of material values with the informed 
-   * values.
+   * Constructs the material, defines its label to <tt>OrthotropicDamageMicropolarMaterial</tt> and initializes the map
+   * of material values with the informed values.
    * @param elasticity the elasticity coefficient
    * @param poisson the Poisson's modulus
    * @param bendingLength the bending length
@@ -78,10 +68,9 @@ public class OrthotropicDamageMicropolarMaterial extends DamageableMaterial
    * @param alpha the proportionality coefficient among strain and stress antisymmetric tensors
    * @param eta the proportionality coefficient among strain and couple-stress antisymmetric tensors
    */
-  public OrthotropicDamageMicropolarMaterial(double elasticity, double poisson, double bendingLength, 
-      double torsionLength, double alpha, double eta) {
-    
-    this.setLabel("OrthotropicDamageMicropolarMaterial");
+  public OrthotropicDamageMicropolarMaterial(double elasticity, double poisson, double bendingLength, double torsionLength, double alpha, double eta) {
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6));
     this.setMaterialValues(Material.ELASTICITY, elasticity);
     this.setMaterialValues(Material.POISSON, poisson);
@@ -89,42 +78,34 @@ public class OrthotropicDamageMicropolarMaterial extends DamageableMaterial
     this.setMaterialValues(MicromorphicMaterial.LENGTH_TORSION, torsionLength);
     this.setMaterialValues(MicromorphicMaterial.ALPHA, alpha);
     this.setMaterialValues(MicromorphicMaterial.ETA, eta);
-    
+
   }
-  
+
   /**
-   * Constructs the material, defines
-   * its label to <tt>OrthotropicDamageMicropolarMaterial</tt> and
-   * initializes the map of material values with the informed 
-   * values.
+   * Constructs the material, defines its label to <tt>OrthotropicDamageMicropolarMaterial</tt> and initializes the map
+   * of material values with the informed values.
    * @param elasticity the elasticity coefficient
    * @param poisson the Poisson's modulus
    * @param bendingLength the bending length
    * @param alpha the proportionality coefficient among strain and stress antisymmetric tensors
    */
   public OrthotropicDamageMicropolarMaterial(double elasticity, double poisson, double bendingLength, double alpha) {
-    
+
     this.setLabel("OrthotropicDamageMicropolarMaterial");
     this.setMaterialValues(new HashMap<String, Double>(6));
     this.setMaterialValues(Material.ELASTICITY, elasticity);
     this.setMaterialValues(Material.POISSON, poisson);
     this.setMaterialValues(MicromorphicMaterial.LENGTH_BENDING, bendingLength);
     this.setMaterialValues(MicromorphicMaterial.ALPHA, alpha);
-    
+
   }
-  
+
   @Override
   public IMatrix getPs() {
 
     /*
-     * Returns the 6 x 6 matrix of material values
-     * 
-     * | E v v Lt eta eta | 
-     * | v E v eta Lt eta | 
-     * | v v E eta eta Lf | 
-     * | Lf alpha alpha G 0 0 | 
-     * | alpha Lf alpha 0 G 0 | 
-     * | alpha alpha Lf 0 0 G |
+     * Returns the 6 x 6 matrix of material values | E v v Lt eta eta | | v E v eta Lt eta | | v v E eta eta Lf | | Lf
+     * alpha alpha G 0 0 | | alpha Lf alpha 0 G 0 | | alpha alpha Lf 0 0 G |
      */
 
     double elasticity = 0.0;
@@ -207,6 +188,16 @@ public class OrthotropicDamageMicropolarMaterial extends DamageableMaterial
   }
 
   @Override
+  public IMatrix getPs(IMatrix e) {
+    return this.getPs();
+  }
+
+  protected double getPs(double e11) {
+    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    return e0;
+  }
+
+  @Override
   public IMatrix getPt() {
     return this.getPs();
   }
@@ -216,47 +207,23 @@ public class OrthotropicDamageMicropolarMaterial extends DamageableMaterial
     return this.getPt();
   }
 
-  @Override
-  public IMatrix getPs(IMatrix e) {
-    return this.getPs();
-  }
-
   protected double getPt(double e11) {
     return 0.0;
   }
 
-  protected double getPs(double e11) {
-    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-    return e0;
-  }
-
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.Material#getConstitutiveModels()
-   * @return list.
-   */
+  @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     // TODO Auto-generated method stub
     return null;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.Material#isCombinable(br.ufmg.dees.insane.materialMedia.constitutivemodel.ConstitutiveModel,
-   *      br.ufmg.dees.insane.analysismodel.AnalysisModel)
-   * @param constModel const model
-   * @param am am.
-   * @return true or false
-   */
   @Override
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-    if (constModel instanceof UCMSingleLoadingFunction) {
-      if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFOCMMicropolarOrthotropicDamageFilterA) {
+    if (constModel instanceof UcmSingleLoadingFunction) {
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfoCmMicropolarOrthotropicDamageFilterA) {
         return true;
       }
-      if (((UCMSingleLoadingFunction) constModel).getFilter() instanceof SLFOCMMicropolarOrthotropicDamageFilterB) {
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfoCmMicropolarOrthotropicDamageFilterB) {
         return true;
       }
     }

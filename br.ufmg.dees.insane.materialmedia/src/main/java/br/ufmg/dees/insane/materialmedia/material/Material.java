@@ -38,16 +38,6 @@ import br.ufmg.dees.insane.materialmedia.material.DamageableMaterial;
 import br.ufmg.dees.insane.materialmedia.material.DeBorstMaterial;
 import br.ufmg.dees.insane.materialmedia.material.DruckerPrager;
 import br.ufmg.dees.insane.materialmedia.material.ExponentialSoftening;
-import br.ufmg.dees.insane.materialmedia.material.FMBMBilinear;
-import br.ufmg.dees.insane.materialmedia.material.FMBMBilinearCarreira;
-import br.ufmg.dees.insane.materialmedia.material.FMBMBilinearIngraffea;
-import br.ufmg.dees.insane.materialmedia.material.FMBMCarreira;
-import br.ufmg.dees.insane.materialmedia.material.FMBMCarreiraBilinear;
-import br.ufmg.dees.insane.materialmedia.material.FMBMCarreiraIngraffea;
-import br.ufmg.dees.insane.materialmedia.material.FMBMShearMaterial;
-import br.ufmg.dees.insane.materialmedia.material.FMBMStandardTrilinear;
-import br.ufmg.dees.insane.materialmedia.material.FMBMTrilinear;
-import br.ufmg.dees.insane.materialmedia.material.IFIMaterial;
 import br.ufmg.dees.insane.materialmedia.material.JuMaterial;
 import br.ufmg.dees.insane.materialmedia.material.JuMicropolarMaterial;
 import br.ufmg.dees.insane.materialmedia.material.LemaitreMaterial;
@@ -84,10 +74,8 @@ import java.util.HashMap;
 
 /**
  * A class representing Material.
- * 
  * @author Marcos Fonseca, Jamile Fuina, Flavio Fonseca, Samuel Silva Penna
  * @since 04/05/2005, last modified 27/11/2016
- * 
  */
 public abstract class Material implements Serializable, Documentable {
 
@@ -168,50 +156,47 @@ public abstract class Material implements Serializable, Documentable {
   public static final String FRACTURE_TOUGHNESS = "FRACTURE_TOUGHNESS";
 
   /**
-   * Returns a matrix with the tangent material properties at zero internal
-   * variable.
-   * 
-   * @return a matrix with the tangent material properties at zero internal
-   *         variable.
+   * Returns a matrix with the tangent material properties at zero internal variable.
+   * @return a matrix with the tangent material properties at zero internal variable.
    */
   public IMatrix getPt() {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
-   * Returns a matrix with the tangent material properties at the informed
-   * internal variable e.
-   * 
+   * Returns a matrix with the tangent material properties at the informed internal variable e.
    * @param e a matrix representing the material point internal variable.
-   * @return a matrix with the tangent material properties at the informed
-   *         internal variable e.
+   * @return a matrix with the tangent material properties at the informed internal variable e.
    */
   public IMatrix getPt(IMatrix e) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
-   * Returns a matrix with the secant material properties at the informed
-   * internal variable e.
-   * 
+   * Returns a matrix with the secant material properties at the informed internal variable e.
    * @param e a matrix representing the material point internal variable.
-   * @return a matrix with the secant material properties at the informed
-   *         internal variable e.
+   * @return a matrix with the secant material properties at the informed internal variable e.
    */
   public IMatrix getPs(IMatrix e) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
+   * Returns a matrix with the secant material properties at zero internal variable.
+   * @return a matrix with the secant material properties at zero internal variable.
+   */
+  public IMatrix getPs() {
+    return this.getPt();
+  }
+
+  /**
    * Returns an instance of Constitutive Model corresponding to this material.
-   * 
    * @return An instance of Constitutive Model corresponding to this material.
    */
   public abstract ArrayList<ConstitutiveModel> getConstitutiveModels();
 
   /**
    * Returns the material value.
-   * 
    * @param key The key of the material value.
    * @return The material value.
    */
@@ -220,8 +205,24 @@ public abstract class Material implements Serializable, Documentable {
   }
 
   /**
+   * Returns the material values.
+   * @return The material values.
+   */
+  public HashMap<String, Double> getMaterialValues() {
+    return materialValues;
+  }
+
+  /**
+   * Returns the material values applicable to a given analysis model.
+   * @param am The analysis model.
+   * @return The material values.
+   */
+  public HashMap<String, Double> getMaterialValues(AnalysisModel am) {
+    return materialValues;
+  }
+
+  /**
    * Returns true if the material has the material values for the key.
-   * 
    * @param key The key of the material values.
    * @return True if the material has the material values for the key.
    */
@@ -231,7 +232,6 @@ public abstract class Material implements Serializable, Documentable {
 
   /**
    * Sets a material value at a key of material Values.
-   * 
    * @param key The key to set the material values.
    * @param d The values to set.
    */
@@ -241,8 +241,15 @@ public abstract class Material implements Serializable, Documentable {
   }
 
   /**
+   * Sets MaterialValues.
+   * @param materialValues the materialValues to set
+   */
+  public void setMaterialValues(HashMap<String, Double> materialValues) {
+    this.materialValues = materialValues;
+  }
+
+  /**
    * Returns the label of this Material.
-   * 
    * @return a The label of this Material.
    */
   public String getLabel() {
@@ -251,7 +258,6 @@ public abstract class Material implements Serializable, Documentable {
 
   /**
    * Sets the label of this Material.
-   * 
    * @param m The label of this Material.
    */
   public void setLabel(String m) {
@@ -259,39 +265,7 @@ public abstract class Material implements Serializable, Documentable {
   }
 
   /**
-   * Returns the material values.
-   * 
-   * @return The material values.
-   */
-  public HashMap<String, Double> getMaterialValues() {
-    return materialValues;
-  }
-
-  /**
-   * Returns the material values applicable to a given analysis model.
-   * 
-   * @param am The analysis model.
-   * 
-   * @return The material values.
-   */
-  public HashMap<String, Double> getMaterialValues(AnalysisModel am) {
-    return materialValues;
-  }
-
-  /**
-   * Returns a matrix with the secant material properties at zero internal
-   * variable.
-   * 
-   * @return a matrix with the secant material properties at zero internal
-   *         variable.
-   */
-  public IMatrix getPs() {
-    return this.getPt();
-  }
-
-  /**
    * Returns the shear modulus of this Material.
-   * 
    * @return The shear modulus.
    */
   public double getShearModulus() {
@@ -306,22 +280,23 @@ public abstract class Material implements Serializable, Documentable {
 
   /**
    * Checks if an given analysisModel is combinable with this material.
-   * 
    * @param constModel The Constitutive model to be checked.
    * @param am am.
-   * @return Returns true if the analysis model is combinable with this
-   *         material.
+   * @return Returns true if the analysis model is combinable with this material.
    */
   public abstract boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am);
 
   /**
+<<<<<<< HEAD
    * Generates a list of the materials that combine with a given analysis
    * model.
    * 
+=======
+   * Generates a list of the materials that combine with a given analysis model.
+>>>>>>> refs/remotes/origin/master
    * @param constModel The given Constitutive model
    * @param am am.
-   * @return An array with the materials that combine with the given analysis
-   *         model
+   * @return An array with the materials that combine with the given analysis model
    */
   public static ArrayList<Material> getCombinables(ConstitutiveModel constModel, AnalysisModel am) {
     ArrayList<Material> materialList = new ArrayList<Material>();
@@ -337,7 +312,6 @@ public abstract class Material implements Serializable, Documentable {
 
   /**
    * Returns a list with all instanciable materials.
-   * 
    * @return A list with all instanciable materials.
    */
   public static ArrayList<Material> getInstanciables() {
@@ -350,69 +324,66 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new ConcreteSun1993());
     imats.add(new Leukart());
     imats.add(new LeukartRammMaterial());
-    imats.add(new LinearElasticIsotropic(2.0e8, 7.7e7, 0.3, 1.0, 1.2e-5, 7850.0)); // Parametros default do aco: E = 2.0e8 kN/m�; G = 7.7e7 kN/m�; ni = 0.3; shearFactor = 1.0; coef. de dilatacao termica = 1.2e-5 1/C�; densidade especifica = 7850.0 kg/m�
-    imats.add(new LinearElasticOrthotropic(2.0e8, 2.0e8, 2.0e8, 0.3, 0.3, 0.3, 7.7e7, 7.7e7, 7.7e7)); // double e1, double e2, double e3, double nu12, double nu13, double nu23, double g12, double g13, double g23
+    imats.add(new LinearElasticIsotropic(2.0e8, 7.7e7, 0.3, 1.0, 1.2e-5, 7850.0));
+    // Default parameters for steel:
+    // E = 2.0e8 kN/m2;
+    // G = 7.7e7 kN/m2;
+    // ni = 0.3;
+    // shearFactor = 1.0;
+    // thermal dilatation coeff. = 1.2e-5 1/C;
+    // density = 7850.0 kg/m3
+    imats.add(new LinearElasticOrthotropic(2.0e8, 2.0e8, 2.0e8, 0.3, 0.3, 0.3, 7.7e7, 7.7e7, 7.7e7));
     imats.add(new LinearPlasticIsotropic());
     imats.add(new Ozbolt());
     imats.add(new PolarLinearElasticIsotropic());
-    imats.add(new FMBMBilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.05, 0.00002, 0.05)); // double e0, double ni, double e2, double fc, double ft, double lc, double gf, double bth
-    imats.add(new FMBMBilinearCarreira(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.00028, 0.05)); // double e0, double ni, double e2, double fc, double ft, double et, double bth
-    imats.add(new FMBMBilinearIngraffea(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.05, 0.00002, 0.05)); // double e0, double ni, double e2, double fc, double ft, double h, double gf, double bth
-    imats.add(new FMBMCarreira(20000.0, 0.2, 20.0, 0.002, 2.0, 0.00028, 0.05)); // double e0, double ni, double fc, double ec, double ft, double et, double bth
-    imats.add(new FMBMCarreiraBilinear(20000.0, 2000.0, 20.0, 0.002, 2.0, 0.2, 0.05, 0.00002, 0.05)); // double e0, double e2, double fc, double ec, double ft, double ni, double lc, double gf, double bth
-    imats.add(new FMBMCarreiraIngraffea(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05)); // double e0, double ni, double lc, double gf, double fc, double ft, double ec, double bth
-    imats.add(new FMBMShearMaterial(20000.0, 0.2, 8333.33, 1.0, 0.00002, 0.05, 0.05, 20.0, 2.0)); // double e0, double ni, double d0II, double tu, double gfs, double lc, double bth, double fc, double ft
-    imats.add(new FMBMStandardTrilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.5, 2.0, 0.05, 0.00002, 0.05)); // double e0, double ni, double e2, double fc, double ft, double alpha, double sp1, double lc, double gf, double bth
-    imats.add(new FMBMTrilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 1.0, 0.001, 3.57, 0.05)); // double e0, double ni, double e2, double fc, double ft, double ftr1, double ftr3, double lcs, double bth
-    imats.add(new MazarsDamage(28000.0, 0.2, 0.995, 0.655, 8000.0, 1050.0, 0.00007)); // double e0, double ni, double aT, double aC, double bT, double bC, double ko
+    imats.add(new FmbmBilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.05, 0.00002, 0.05));
+    imats.add(new FmbmBilinearCarreira(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.00028, 0.05));
+    imats.add(new FmbmBilinearIngraffea(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.05, 0.00002, 0.05));
+    imats.add(new FmbmCarreira(20000.0, 0.2, 20.0, 0.002, 2.0, 0.00028, 0.05));
+    imats.add(new FmbmCarreiraBilinear(20000.0, 2000.0, 20.0, 0.002, 2.0, 0.2, 0.05, 0.00002, 0.05));
+    imats.add(new FmbmCarreiraIngraffea(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05));
+    imats.add(new FmbmShearMaterial(20000.0, 0.2, 8333.33, 1.0, 0.00002, 0.05, 0.05, 20.0, 2.0));
+    imats.add(new FmbmStandardTrilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.5, 2.0, 0.05, 0.00002, 0.05));
+    imats.add(new FmbmTrilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 1.0, 0.001, 3.57, 0.05));
+    imats.add(new MazarsDamage(28000.0, 0.2, 0.995, 0.655, 8000.0, 1050.0, 0.00007));
     imats.add(new MazarsMicropolarDamage());
     imats.add(new MazarsMicropolarMaterial());
-    imats.add(new DeBorstMaterial(20000.0, 0.2, 0.05)); // double e0, double ni, double bth
+    imats.add(new DeBorstMaterial(20000.0, 0.2, 0.05));
     imats.add(new OrthotropicDamageMicropolarMaterial());
-    imats.add(new DeVreeMaterial(20000.0, 0.2, 10.0)); // double e0, double ni, double kr
-    imats.add(new LemaitreChabocheMaterial(20000.0, 0.2)); // double e0, double ni
+    imats.add(new DeVreeMaterial(20000.0, 0.2, 10.0));
+    imats.add(new LemaitreChabocheMaterial(20000.0, 0.2));
     imats.add(new LemaitreChabocheMicropolarMaterial());
-    imats.add(new MazarsLemaitreMaterial(20000.0, 0.2)); // double e0, double ni
+    imats.add(new MazarsLemaitreMaterial(20000.0, 0.2));
     imats.add(new MazarsLemaitreMicropolarMaterial());
     imats.add(new GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial());
-    imats.add(new SimoJuMaterial(20000.0, 0.2)); // double e0, double ni
+    imats.add(new SimoJuMaterial(20000.0, 0.2));
     imats.add(new SimoJuMicropolarMaterial());
-    imats.add(new IFIMaterial(20000.0, 0.2)); // double e0, double ni
-    imats.add(new JuMaterial(20000.0, 0.2)); // double e0, double ni
+    imats.add(new IfiMaterial(20000.0, 0.2));
+    imats.add(new JuMaterial(20000.0, 0.2));
     imats.add(new JuMicropolarMaterial());
-    imats.add(new MazarsMaterial(20000.0, 0.2, 0.00007)); // double e0, double ni, double ko
-    imats.add(new LemaitreMaterial(20000.0, -2000.0, 0.2, 2.0, 0.00000025, 1.0)); // double elast, double hardening, double ni, double fy, double r, double s
-    imats.add(new VonMises(20000.0, -2000.0, 0.2, 2.0)); // double elast, double hardening, double ni, double fy
-    imats.add(new VonMises(20000.0, -2000.0, 200.0, 0.2, 2.0)); // double elast, double hardening, double kinematichardening, double ni, double fy
-    imats.add(new DruckerPrager(20000.0, -2000.0, 0.2, 2.0, 0.54, 0.54, 1)); // double elast, double hardening, double ni, double fy, double frictional, double dilatancy
-    imats.add(new PolarVonMises(20000.0, -2000.0, 0.2, 2.0, 2000.0, 0.1, 1.25, 0.1)); // double elast, double hardening, double ni, double fy, double alpha, double eta, double lf, double lt
-    imats.add(new ThermoForceMaterial(20000.0, 0.2)); // double e0, double ni
-    imats.add(new PseudoRankineDamage(20000.0, 0.2, 2.0, 0.05, 5.0, 0.00002)); // double e0, double ni, double ft, double bth, double b, double gf                                                          
-    imats.add(new BidissipativeMaterial(20000.0, 0.2, 3.6, 2.0, 0.1, 5.0, 0.75, 36.0, 20.0, 0.3, // double e0, double ni, double ft0, double fte, double dt0, double ct, double btht, double fc0, double fce, double dc0, double cc, double bthc, double a1, double p1, double a, double p, double b, double q, double a2, double p2, double at, double bt, double ac, double bc, double kt, double kc, double alpha
-        5.0, 0.75, 0.00007, 1.85, 0.0005, 0.75, 5.043, 2.0, 0.002, 2.25, 0.3333, 3.5, 0.0025, 3.0, 9.1, 370.0, 0.3));
-    imats.add(new VolumetricMaterial(20000.0, 0.2)); // double e0, double ni
-    imats.add(new VolumetricDeviatoricMaterial(20000.0, 0.2)); // double e0, double ni
-    imats.add(new ConcreteCohesiveCrack(20000.0, 0.2, 0.00002, 2.0, 416.67)); // double elast, double ni, double gf, double ft, double dint
+    imats.add(new MazarsMaterial(20000.0, 0.2, 0.00007));
+    imats.add(new LemaitreMaterial(20000.0, -2000.0, 0.2, 2.0, 0.00000025, 1.0));
+    imats.add(new VonMises(20000.0, -2000.0, 0.2, 2.0));
+    imats.add(new VonMises(20000.0, -2000.0, 200.0, 0.2, 2.0));
+    imats.add(new DruckerPrager(20000.0, -2000.0, 0.2, 2.0, 0.54, 0.54, 1));
+    imats.add(new PolarVonMises(20000.0, -2000.0, 0.2, 2.0, 2000.0, 0.1, 1.25, 0.1));
+    imats.add(new ThermoForceMaterial(20000.0, 0.2));
+    imats.add(new PseudoRankineDamage(20000.0, 0.2, 2.0, 0.05, 5.0, 0.00002));
+    imats.add(
+        new BidissipativeMaterial(20000.0, 0.2, 3.6, 2.0, 0.1, 5.0, 0.75, 36.0, 20.0, 0.3, 5.0, 0.75, 0.00007, 1.85, 0.0005, 0.75, 5.043, 2.0, 0.002, 2.25, 0.3333, 3.5, 0.0025, 3.0, 9.1, 370.0, 0.3));
+    imats.add(new VolumetricMaterial(20000.0, 0.2));
+    imats.add(new VolumetricDeviatoricMaterial(20000.0, 0.2));
+    imats.add(new ConcreteCohesiveCrack(20000.0, 0.2, 0.00002, 2.0, 416.67));
     return imats;
   }
 
   /**
-   * @param materialValues the materialValues to set
-   */
-  public void setMaterialValues(HashMap<String, Double> materialValues) {
-    this.materialValues = materialValues;
-  }
-
-  /**
-   * Returns a list with all documentable (that implements interface
-   * Documentable) materials.
-   * 
-   * @return A list with all instanciable (that implements interface
-   *         Documentable) materials.
+   * Returns a list with all documentable (that implements interface Documentable) materials.
+   * @return A list with all instanciable (that implements interface Documentable) materials.
    */
   public static ArrayList<Material> getDocumentables() {
     ArrayList<Material> dmats = new ArrayList<Material>();
-    dmats.add(new FMBMCarreiraIngraffea());
+    dmats.add(new FmbmCarreiraIngraffea());
     dmats.add(new LinearElasticIsotropic());
     return dmats;
   }
@@ -424,7 +395,6 @@ public abstract class Material implements Serializable, Documentable {
 
   /**
    * Creates a instance of Material according with its label.
-   * 
    * @param mat The string label of the material to be created
    * @return A instance of Material according with its label
    */
@@ -493,35 +463,35 @@ public abstract class Material implements Serializable, Documentable {
     if (PolarMicroplaneDamage.class.getSimpleName().equals(mat)) {
       material = new PolarMicroplaneDamage();
     }
-    if (FMBMBilinear.class.getSimpleName().equals(mat)) {
-      material = new FMBMBilinear();
+    if (FmbmBilinear.class.getSimpleName().equals(mat)) {
+      material = new FmbmBilinear();
     }
-    if (FMBMCarreiraIngraffea.class.getSimpleName().equals(mat)) {
-      material = new FMBMCarreiraIngraffea();
+    if (FmbmCarreiraIngraffea.class.getSimpleName().equals(mat)) {
+      material = new FmbmCarreiraIngraffea();
     }
-    if (FMBMCarreira.class.getSimpleName().equals(mat)) {
-      material = new FMBMCarreira();
+    if (FmbmCarreira.class.getSimpleName().equals(mat)) {
+      material = new FmbmCarreira();
     }
-    if (FMBMCarreiraBilinear.class.getSimpleName().equals(mat)) {
-      material = new FMBMCarreiraBilinear();
+    if (FmbmCarreiraBilinear.class.getSimpleName().equals(mat)) {
+      material = new FmbmCarreiraBilinear();
     }
-    if (FMBMBilinearIngraffea.class.getSimpleName().equals(mat)) {
-      material = new FMBMBilinearIngraffea();
+    if (FmbmBilinearIngraffea.class.getSimpleName().equals(mat)) {
+      material = new FmbmBilinearIngraffea();
     }
-    if (FMBMBilinearCarreira.class.getSimpleName().equals(mat)) {
-      material = new FMBMBilinearCarreira();
+    if (FmbmBilinearCarreira.class.getSimpleName().equals(mat)) {
+      material = new FmbmBilinearCarreira();
     }
     if (StretchPolarLinearElasticIsotropic.class.getSimpleName().equals(mat)) {
       material = new StretchPolarLinearElasticIsotropic();
     }
-    if (FMBMTrilinear.class.getSimpleName().equals(mat)) {
-      material = new FMBMTrilinear();
+    if (FmbmTrilinear.class.getSimpleName().equals(mat)) {
+      material = new FmbmTrilinear();
     }
-    if (FMBMStandardTrilinear.class.getSimpleName().equals(mat)) {
-      material = new FMBMStandardTrilinear();
+    if (FmbmStandardTrilinear.class.getSimpleName().equals(mat)) {
+      material = new FmbmStandardTrilinear();
     }
-    if (FMBMShearMaterial.class.getSimpleName().equals(mat)) {
-      material = new FMBMShearMaterial();
+    if (FmbmShearMaterial.class.getSimpleName().equals(mat)) {
+      material = new FmbmShearMaterial();
     }
     if (DamageableMaterial.class.getSimpleName().equals(mat)) {
       material = new DamageableMaterial();
@@ -547,7 +517,7 @@ public abstract class Material implements Serializable, Documentable {
     if (DeBorstMaterial.class.getSimpleName().equals(mat)) {
       material = new DeBorstMaterial();
     }
-    if (OrthotropicDamageMicropolarMaterial.class.getSimpleName().equals(mat)){
+    if (OrthotropicDamageMicropolarMaterial.class.getSimpleName().equals(mat)) {
       material = new OrthotropicDamageMicropolarMaterial();
     }
     if (SimoJuMaterial.class.getSimpleName().equals(mat)) {
@@ -559,8 +529,8 @@ public abstract class Material implements Serializable, Documentable {
     if (LemaitreMaterial.class.getSimpleName().equals(mat)) {
       material = new LemaitreMaterial();
     }
-    if (IFIMaterial.class.getSimpleName().equals(mat)) {
-      material = new IFIMaterial();
+    if (IfiMaterial.class.getSimpleName().equals(mat)) {
+      material = new IfiMaterial();
     }
     if (JuMaterial.class.getSimpleName().equals(mat)) {
       material = new JuMaterial();
@@ -618,9 +588,7 @@ public abstract class Material implements Serializable, Documentable {
 
   /**
    * Get the name of instance of the material.
-   * 
    * @param mat The material whose instance is required.
-   * 
    * @return The name of instance of the material
    */
   public static String getNameOfInstance(Material mat) {
@@ -687,35 +655,35 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof PolarMicroplaneDamage) {
       return PolarMicroplaneDamage.class.getSimpleName();
     }
-    if (mat instanceof FMBMBilinear) {
-      return FMBMBilinear.class.getSimpleName();
+    if (mat instanceof FmbmBilinear) {
+      return FmbmBilinear.class.getSimpleName();
     }
-    if (mat instanceof FMBMCarreiraIngraffea) {
-      return FMBMCarreiraIngraffea.class.getSimpleName();
+    if (mat instanceof FmbmCarreiraIngraffea) {
+      return FmbmCarreiraIngraffea.class.getSimpleName();
     }
-    if (mat instanceof FMBMCarreira) {
-      return FMBMCarreira.class.getSimpleName();
+    if (mat instanceof FmbmCarreira) {
+      return FmbmCarreira.class.getSimpleName();
     }
-    if (mat instanceof FMBMCarreiraBilinear) {
-      return FMBMCarreiraBilinear.class.getSimpleName();
+    if (mat instanceof FmbmCarreiraBilinear) {
+      return FmbmCarreiraBilinear.class.getSimpleName();
     }
-    if (mat instanceof FMBMBilinearIngraffea) {
-      return FMBMBilinearIngraffea.class.getSimpleName();
+    if (mat instanceof FmbmBilinearIngraffea) {
+      return FmbmBilinearIngraffea.class.getSimpleName();
     }
-    if (mat instanceof FMBMBilinearCarreira) {
-      return FMBMBilinearCarreira.class.getSimpleName();
+    if (mat instanceof FmbmBilinearCarreira) {
+      return FmbmBilinearCarreira.class.getSimpleName();
     }
     if (mat instanceof StretchPolarLinearElasticIsotropic) {
       return StretchPolarLinearElasticIsotropic.class.getSimpleName();
     }
-    if (mat instanceof FMBMTrilinear) {
-      return FMBMTrilinear.class.getSimpleName();
+    if (mat instanceof FmbmTrilinear) {
+      return FmbmTrilinear.class.getSimpleName();
     }
-    if (mat instanceof FMBMStandardTrilinear) {
-      return FMBMStandardTrilinear.class.getSimpleName();
+    if (mat instanceof FmbmStandardTrilinear) {
+      return FmbmStandardTrilinear.class.getSimpleName();
     }
-    if (mat instanceof FMBMShearMaterial) {
-      return FMBMShearMaterial.class.getSimpleName();
+    if (mat instanceof FmbmShearMaterial) {
+      return FmbmShearMaterial.class.getSimpleName();
     }
     if (mat instanceof ExponentialSoftening) {
       return ExponentialSoftening.class.getSimpleName();
@@ -747,8 +715,8 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof LemaitreMaterial) {
       return LemaitreMaterial.class.getSimpleName();
     }
-    if (mat instanceof IFIMaterial) {
-      return IFIMaterial.class.getSimpleName();
+    if (mat instanceof IfiMaterial) {
+      return IfiMaterial.class.getSimpleName();
     }
     if (mat instanceof JuMaterial) {
       return JuMaterial.class.getSimpleName();
@@ -806,10 +774,14 @@ public abstract class Material implements Serializable, Documentable {
 
   /**
    * Return if the material requires damage law.
+<<<<<<< HEAD
    * 
    * @param mat The material to which it is determined whether damage law is
    *            required.
    * 
+=======
+   * @param mat The material to which it is determined whether damage law is required.
+>>>>>>> refs/remotes/origin/master
    * @return If damage law is required
    */
   public static boolean requiresDamageLaw(Material mat) {
@@ -876,34 +848,34 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof PolarMicroplaneDamage) {
       return false;
     }
-    if (mat instanceof FMBMBilinear) {
+    if (mat instanceof FmbmBilinear) {
       return false;
     }
-    if (mat instanceof FMBMCarreiraIngraffea) {
+    if (mat instanceof FmbmCarreiraIngraffea) {
       return false;
     }
-    if (mat instanceof FMBMCarreira) {
+    if (mat instanceof FmbmCarreira) {
       return false;
     }
-    if (mat instanceof FMBMCarreiraBilinear) {
+    if (mat instanceof FmbmCarreiraBilinear) {
       return false;
     }
-    if (mat instanceof FMBMBilinearIngraffea) {
+    if (mat instanceof FmbmBilinearIngraffea) {
       return false;
     }
-    if (mat instanceof FMBMBilinearCarreira) {
+    if (mat instanceof FmbmBilinearCarreira) {
       return false;
     }
     if (mat instanceof StretchPolarLinearElasticIsotropic) {
       return false;
     }
-    if (mat instanceof FMBMTrilinear) {
+    if (mat instanceof FmbmTrilinear) {
       return false;
     }
-    if (mat instanceof FMBMStandardTrilinear) {
+    if (mat instanceof FmbmStandardTrilinear) {
       return false;
     }
-    if (mat instanceof FMBMShearMaterial) {
+    if (mat instanceof FmbmShearMaterial) {
       return false;
     }
     if (mat instanceof ExponentialSoftening) {
@@ -939,7 +911,7 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof LemaitreMaterial) {
       return true;
     }
-    if (mat instanceof IFIMaterial) {
+    if (mat instanceof IfiMaterial) {
       return true;
     }
     if (mat instanceof JuMaterial) {
@@ -1007,8 +979,12 @@ public abstract class Material implements Serializable, Documentable {
   }
   
   /**
+<<<<<<< HEAD
    * Return the bulk modulus of this material according to 
    * the analysis model.
+=======
+   * Return the bulk modulus of this material according to the analysis model.
+>>>>>>> refs/remotes/origin/master
    * @param am The analysis model
    * @return the bulk modulus
    */
@@ -1017,4 +993,5 @@ public abstract class Material implements Serializable, Documentable {
     double poisson = this.getMaterialValues(Material.POISSON);
     return am.getBulkModulus(elasticity, poisson);
   }
+
 }

@@ -91,7 +91,7 @@ public class ModelSelectionDialog extends JDialog {
     for (int i = 0; i < keysList.length; i++) {
       keysList[i] = (String) (ModelList.getModelList().keySet().toArray()[i]);
     }
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.postp.langpack.UiRichPostp", owner.getLocale());
+    this.bundle = ResourceBundle.getBundle("UiRichPostp", owner.getLocale());
     this.init();
   }
 

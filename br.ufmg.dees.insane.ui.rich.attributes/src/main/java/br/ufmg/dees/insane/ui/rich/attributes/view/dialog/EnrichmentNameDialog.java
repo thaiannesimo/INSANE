@@ -77,7 +77,7 @@ public class EnrichmentNameDialog extends JDialog implements ActionListener {
     super(dlg, null, true);
     this.enrichmentNames = enrichmentNames;
     this.currentEnrType = matType;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", frame.getLocale());
+    this.bundle = ResourceBundle.getBundle("UiRichPrep", frame.getLocale());
     this.setTitle("New Enrichment");
     initialize();
     this.setDimensionComponent(this, new Dimension(290, 100));
