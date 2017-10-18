@@ -22,7 +22,8 @@ public class StandaloneSolver2 {
   public static void main(String[] args) {
 
     // Getting input file
-    String path = "/home/users/insane/humberto/Documents/Insane/MesostrucureModel";
+    //String path = "/home/users/insane/humberto/Documents/Insane/MesostrucureModel";
+    String path = "C:\\Users\\humbe_000\\Documents\\01_Mestrado_Doutorado\\01_UFMG\\04_INSANE\\01_Testes\\Mesostructure";
     String name = "novoTeste";
     String fileName = path + File.separator + name + ".xml";
 
@@ -65,12 +66,10 @@ public class StandaloneSolver2 {
 
       p.getSolution().setAssembler(a);
       
-      // Setting up the numerical model
-      ((MesostructureModel) p.getModel()).setUpNumericalModel();
-
-      
       // chamar setuper aqui (após o
       // setAssembler->assembler.init->model.init->elem.init (cria degenearacoes)
+      // Setting up the numerical model
+      ((MesostructureModel) p.getModel()).setUpNumericalModel();
 
       // Setting loads
       Iterator<LoadCombination> it = p.getModel().getLoadCombinationsList().iterator();
