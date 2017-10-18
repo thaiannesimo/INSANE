@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.model.mesostructuremodel.setuper;
 
+import java.util.ArrayList;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
@@ -38,9 +41,7 @@ import br.ufmg.dees.insane.model.mesostructuremodel.particles.SphericalParticle;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IPolygon;
-
-import java.util.ArrayList;
-import java.util.ListIterator;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * The FEM is used to treat the random particle distribution. Four cases are
@@ -57,7 +58,7 @@ import java.util.ListIterator;
  * 
  * <p>(3) NON-CONFORM MESH 2 (MULTI-PHASE ELEMENT APPROACH): On the initial inputed
  * mesh, the particles geometries are superimposed and to each integration point
- * a specific material (deg) is appointed, depending on where this point lies (whether
+ * a specific material (dgn) is appointed, depending on where this point lies (whether
  * it is inside a particle or whether it lies outside the particles). //TODO
  * 
  * <p>(4) LATTICE FEM MODEL: //TODO
@@ -67,19 +68,21 @@ import java.util.ListIterator;
  */
 public class FemSetuper implements Setupable {
 
-  /** The default constructor. */
-  public FemSetuper() {
-
-  }
-
   @Override
   public void setUp(Model numericalModel, ParticleDataManager dataManager, 
       String numericalTreatType) {
 
-    // (3) NON-CONFORM MESH 2 (PIXEL/VOXEL APPROACH):
+    // (2) NON-CONFORM MESH 1 (PIXEL/VOXEL APPROACH):
     if (numericalTreatType.equals(MesoModelConstants.NON_CONFORM_MESH_PIXEL)) {
       setUpNonConformMeshPixelApproach(numericalModel, dataManager);
     }
+    
+    // (3) NON-CONFORM MESH 2 (MULTI-PHASE ELEMENT APPROACH):
+    if (numericalTreatType.equals(MesoModelConstants.NON_CONFOM_MESH_MULTIPHASE)) {
+      setUpNonConformMeshMultiphaseElementApproach(numericalModel, dataManager);
+    }
+    
+    
 
   }
 
@@ -102,6 +105,10 @@ public class FemSetuper implements Setupable {
    */
   private void setUpNonConformMeshPixelApproach(Model numericalModel, 
       ParticleDataManager dataManager) {
+    
+    //-- teste
+    //setParticleListTest(dataManager);
+    //--
 
     // Picking elements
     for (Element element : numericalModel.getElementsList()) {
@@ -119,65 +126,206 @@ public class FemSetuper implements Setupable {
        * is, replace the inputed degeneration by the one related to the particle
        */
       for (Particle particle : dataManager.getParticleList()) {
+        
         boolean isInsideParticle = false;
 
-        if (particle instanceof SphericalParticle) {
-          isInsideParticle = ComputationalGeometry.isPointInCircle(barycentre, 
-              particle.getPosition(), particle.getCharacteristicDimension());
-        }
-        if (particle instanceof IrregularParticle) {
-          isInsideParticle = ComputationalGeometry.isPointInPolygonByRayCast2(
-              ((IPolygon) particle.getShape()).getPointsList(), barycentre);
-        }
+        isInsideParticle = isInsideParticle(barycentre, particle);
 
         if (isInsideParticle) {
+          System.out.println("Passou aqui! setUpNonConformMeshPixelApproach");
 
           // Total number of element degenerations
           int dgNumber = element.getDegenerations().size();
 
           // Removing the inputed element degeneration
           element.getDegenerations().clear();
-
+          
           /* Getting the particle degeneration name from the 'dataManager'; 
            * it's the 2nd label from the list
            */
-          String partDeg = dataManager.getDegenerationLabels().get(1);
+          String partDgnLabel = dataManager.getDegenerationLabels().get(1);
 
           // Getting the particle degeneration object from 'numericalModel'
-          Degeneration dgn = numericalModel.getDegeneration(partDeg);
+          Degeneration partDgn = numericalModel.getDegeneration(partDgnLabel);
 
           // Replacing the inputed degeneration by the correct deg.
           for (int i = 0; i < dgNumber; i++) {
-            element.addDegeneration(dgn);
+            element.addDegeneration(partDgn);
           }
-
-          // Init element again
-          init(element);
-
-          // // Removing the inputed element degeneration
-          // element.getDegenerations().remove(0);
-          //
-          // /* Getting the particle degeneration name from the 'dataManager';
-          // * it's the 2nd label from the list
-          // */
-          // String partDeg = dataManager.getDegenerationLabels().get(1);
-          //
-          // // Getting the particle degeneration object from 'numericalModel'
-          // Degeneration deg = numericalModel.getDegeneration(partDeg);
-          //
-          // // Replacing the 'first' inputed degeneration by the correct deg.
-          // element.getDegenerations().add(0, deg);
 
         } // end if isInsideParticle
 
       } // end for each particle
+      
+      // Init element again
+      init(element);
 
     } // end for each element
 
-  } // end setUpNonConformMeshPixelApproach()
+  }
+  
+  /**
+   * NON-CONFORM MESH 3 (MULTI-PHASE ELEMENT APPROACH): On the initial inputed
+   * mesh, the particles geometries are superimposed and to each integration point
+   * a specific material (deg) is appointed, depending on where this point lies (whether
+   * it is inside a particle or whether it lies outside the particles).
+   * 
+   * <p>Checks whether a element integration point (degeneration) is inside a particle 
+   * or not; if it is, the method replaces the inputed degeneration by the one related 
+   * to the particle.
+   * 
+   * @param numericalModel
+   *          The numerical model used to solve the problem.
+   * @param dataManager
+   *          The particle data manager with the particles info.
+   * 
+   * @author Humberto Monteiro
+   */
+  private void setUpNonConformMeshMultiphaseElementApproach(Model numericalModel, 
+      ParticleDataManager dataManager) {
+    
+    //-- teste
+    setParticleListTest(dataManager);
+    //--
+    
+    // Picking elements
+    for (Element element : numericalModel.getElementsList()) {
+      
+      // Picking degenerations
+      ArrayList<Integer> partDgnIndexes = new ArrayList<Integer>();
+      int totalDgns = element.getDegenerations().size();   
+      for (int i = 0; i < totalDgns; i++) {
+               
+        // Getting degeneration coordinates
+        Degeneration dgn = element.getDegenerations().get(i);
+        double[] dgnNaturalCoords = dgn.getRepresentation().getNaturalcoords().toDouble();
+        IVector dgnCartesianCoordsVec = element.getCartesianPointCoords(dgnNaturalCoords);
+        IPoint3d dgnCartesianCoords = new IPoint3d(dgnCartesianCoordsVec.toDoubleArray());
+        //--
+        System.out.println(dgnCartesianCoordsVec);            
+        //--
+        dgn.getRepresentation().setCartesianCoords(dgnCartesianCoords);
+        
+        // Checking whether the degeneration is inside a particle 
+        for (Particle particle : dataManager.getParticleList()) {
+          
+          boolean isInsideParticle = false;
+
+          isInsideParticle = isInsideParticle(dgnCartesianCoords, particle);
+
+          if (isInsideParticle) {
+            System.out.println("Passou aqui! setUpNonConformMeshMultiphaseElementApproach");
+
+            /* Getting the particle degeneration name from the 'dataManager'; 
+             * it's the 2nd label from the list
+             */
+            String partDgnLabel = dataManager.getDegenerationLabels().get(1);
+
+            // Getting the particle degeneration object from 'numericalModel'
+            Degeneration partDgn = numericalModel.getDegeneration(partDgnLabel);
+
+            // Replacing the inputed degeneration by the correct dgn.
+            Integer dgnIndex = element.getDegenerations().indexOf(dgn);            
+            element.getDegenerations().remove(dgn);
+            element.getDegenerations().add(dgnIndex, partDgn);
+            partDgnIndexes.add(dgnIndex);
+            
+            break;
+            
+          } // end if isInsideParticle          
+
+        } // end for each particle
+        
+      } // end for degenerations list
+      
+      /* 'Reseting' the degenerations which were not modified by the particle.
+       * If the current elem dgn index is different from the index of a part dgn,
+       * 'reset' dgn (i.e., pick the dgn from the model degenerations list) 
+       */
+      for (int j = 0; j < totalDgns; j++) {
+        
+        for (int k = 0; k < partDgnIndexes.size(); k++) {
+                   
+          int partDgnIndex = partDgnIndexes.get(k);
+          if (j != partDgnIndex) {
+            
+            // Getting the matrix degeneration 
+            String matrixDgnLabel = dataManager.getDegenerationLabels().get(0);
+
+            // Getting the particle degeneration object from 'numericalModel'
+            Degeneration matrixDgn = numericalModel.getDegeneration(matrixDgnLabel);
+
+            // Replacing the degenerations ('reseting')           
+            element.getDegenerations().remove(j);
+            element.getDegenerations().add(j, matrixDgn);
+            
+            break;
+            
+          } // end if (j != partDgnIndex)
+          
+        } // end for k partDgnIndexes
+
+      } // end for j totalDgns
+                  
+      // Init element again (re-inits the degenerations, among other things)
+      init(element);
+      
+    } // end for each element
+    
+  }
 
   /**
-   * Inits this element.
+   * Teste.
+   * @param dataManager
+   */  
+  public void setParticleListTest(ParticleDataManager dataManager) {
+    dataManager.getParticleList().clear();   
+    ArrayList<Particle> partList = new ArrayList<Particle>();
+    partList.add(new SphericalParticle(new IPoint3d(10.0,5.0), 1.0));//cent
+    //partList.add(new SphericalParticle(new IPoint3d(1.5,1.5), 1.0));//ip1e1
+    partList.add(new SphericalParticle(new IPoint3d(1.5,7.5), 1.0));//ip2e1
+    partList.add(new SphericalParticle(new IPoint3d(7.5,1.5), 1.0));//ip3e1
+    //partList.add(new SphericalParticle(new IPoint3d(5.0,5.0), 0.5));//barye1
+    partList.add(new SphericalParticle(new IPoint3d(7.5,7.5), 1.0));//ip4e1
+    partList.add(new SphericalParticle(new IPoint3d(12.5,1.5), 1.0));//ip1e2
+    //partList.add(new SphericalParticle(new IPoint3d(12.5,7.5), 1.0));//ip2e2
+    partList.add(new SphericalParticle(new IPoint3d(17.5,1.5), 1.0));//ip3e2
+    partList.add(new SphericalParticle(new IPoint3d(17.5,7.5), 1.0));//ip4e4
+    partList.add(new SphericalParticle(new IPoint3d(15.0,5.0), 0.5));//barye2
+    dataManager.setParticleList(partList);
+    //--
+  } 
+  
+  /**
+   * Checks whether a point is inside a particle or not.
+   * 
+   * @param point A point. 
+   * @param particle A particle
+   * @return true, if it is or false, otherwise.
+   */
+  private boolean isInsideParticle(IPoint3d point, Particle particle) {
+    boolean isInsideParticle = false;
+    
+    if (particle instanceof SphericalParticle) {
+      isInsideParticle = ComputationalGeometry.isPointInCircle(point, 
+          particle.getPosition(), particle.getCharacteristicDimension());
+    }
+    
+    if (particle instanceof IrregularParticle) {
+      isInsideParticle = ComputationalGeometry.isPointInPolygonByRayCast2(
+          ((IPolygon) particle.getShape()).getPointsList(), point);
+    }
+    return isInsideParticle;
+  } 
+
+  /**
+   * 'Inits' an element. 
+   * 
+   * <p>This method is equivalent to the init() method of the 
+   * superclass Element. The Setuper needs the superclass routine, instead
+   * of the specializations.
+   *  
+   * @see Element
    * 
    * @param element An element
    */
@@ -193,4 +341,5 @@ public class FemSetuper implements Setupable {
     element.setProblemDriver();
   }
 
+  
 }
