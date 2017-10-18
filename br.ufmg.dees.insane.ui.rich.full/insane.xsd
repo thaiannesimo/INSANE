@@ -8,7 +8,8 @@
   <xs:element name="Insane">
     <xs:complexType>
       <xs:all>
-        <xs:element minOccurs="1" ref="Solution" />
+        <xs:element minOccurs="0" ref="AnalysisManager" />	  
+        <xs:element minOccurs="0" ref="Solution" />
         <xs:element minOccurs="1" ref="Model" />
         <xs:element minOccurs="0" ref="LoadingList" />
         <xs:element minOccurs="0" ref="RestraintsList" />
@@ -226,10 +227,10 @@
     <xs:complexType>
       <xs:all>
         <xs:element minOccurs="0" ref="NonLocalParameters" />
-        <xs:element ref="ProblemDriver" />
-        <xs:element ref="GlobalAnalysisModel" />
-        <xs:element ref="MaterialList" />
-        <xs:element ref="DegenerationList" />
+        <xs:element minOccurs="0" ref="ProblemDriver" />
+        <xs:element minOccurs="0" ref="GlobalAnalysisModel" />
+        <xs:element minOccurs="0" ref="MaterialList" />
+        <xs:element minOccurs="0" ref="DegenerationList" />
         <xs:element minOccurs="0" ref="EnrichmentList" />
         <xs:element minOccurs="0" ref="DiscontinuityList" />
         <xs:element minOccurs="0" ref="IsWithCrackPropagation" />
@@ -2452,5 +2453,22 @@
 
   <xs:element name="Internal" type="xs:boolean" />
   <!-- Bem Model end -->
+
+  <!-- ************************************************************************************************************************** -->
+  <!-- Analysis Manager begin -->
+  <!-- XML Schema for AnalysisManager -->
+  <!-- ************************************************************************************************************************** -->  
+    <xs:element name="AnalysisManager">
+    <xs:complexType>
+      <xs:all>
+	    <xs:element minOccurs="1" ref="Model" />
+		<xs:element minOccurs="1" ref="GlobalAnalysisModel" />
+        <xs:element minOccurs="1" ref="Solution" />
+        <xs:element minOccurs="1" ref="LoadCombinations" />
+        <xs:element minOccurs="1" ref="RestraintCombinations" />
+      </xs:all>
+    </xs:complexType>
+  </xs:element>
+  <!-- Analysis Manager end -->
 
 </xs:schema>
