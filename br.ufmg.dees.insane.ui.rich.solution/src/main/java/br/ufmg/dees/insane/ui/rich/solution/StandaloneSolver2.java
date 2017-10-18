@@ -20,10 +20,13 @@ public class StandaloneSolver2 {
    * @param args
    */
   public static void main(String[] args) {
-
+    
+    System.out.println("Start!");
+    long startTime = System.currentTimeMillis();
+   
     // Getting input file
-    //String path = "/home/users/insane/humberto/Documents/Insane/MesostrucureModel";
-    String path = "C:\\Users\\humbe_000\\Documents\\01_Mestrado_Doutorado\\01_UFMG\\04_INSANE\\01_Testes\\Mesostructure";
+    String path = "/home/users/insane/humberto/Documents/Insane/MesostrucureModel";
+    //String path = "C:\\Users\\humbe_000\\Documents\\01_Mestrado_Doutorado\\01_UFMG\\04_INSANE\\01_Testes\\Mesostructure";
     String name = "novoTeste";
     String fileName = path + File.separator + name + ".xml";
 
@@ -84,6 +87,10 @@ public class StandaloneSolver2 {
       } catch (Exception e) {
         e.printStackTrace();
       }
+      
+      long endTime = System.currentTimeMillis();
+      
+      System.out.println("Done! " + (endTime - startTime) + " ms");
 
     } catch (Exception e) {
       e.printStackTrace();
