@@ -270,6 +270,7 @@
       <xs:sequence>
         <!-- Both Continuous and Prescribed Type -->
         <xs:element minOccurs="0" name="NumericalModel" type="xs:string" />
+        <xs:element minOccurs="0" name="NumericalTreatType" type="xs:string" />
         <xs:element minOccurs="0" name="DistributionType" type="xs:string" />
         <xs:element minOccurs="0" name="ParticleFraction" type="xs:double" />
         <xs:element minOccurs="0" name="DistributionFactor" type="xs:double" />
