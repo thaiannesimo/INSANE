@@ -5077,97 +5077,97 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     //this.fillCsvLinearSystem();
 
     if (this.getPath().equals("")) {
-      File newdir0 = new File("RESULTS");
-      if (newdir0.mkdir()) {
-        //TODO
-      }
-      File newdir = new File(newdir0.getAbsolutePath() + File.separator + this.discreteModel.getLabel());
-      if (newdir.mkdir()) {
-        //TODO
-      }
+//      File newdir0 = new File("RESULTS");
+//      if (newdir0.mkdir()) {
+//        //TODO
+//      }
+//      File newdir = new File(newdir0.getAbsolutePath() + File.separator + this.discreteModel.getLabel());
+//      if (newdir.mkdir()) {
+//        //TODO
+//      }
+//
+//      DecimalFormat fmt = new DecimalFormat();
+//      fmt.applyPattern("000");
 
-      DecimalFormat fmt = new DecimalFormat();
-      fmt.applyPattern("000");
+      //this.fillFileFromOutputData();
 
-      this.fillFileFromOutputData();
-
-      if (this.getSolution() instanceof StaticEquilibriumPath) {
-        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() 
-            + File.separator + this.discreteModel.getLabel() + "-STEP-" 
-            + fmt.format(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel()) + ".xml");
-      } else if (this.getSolution() instanceof DynamicEquilibriumPath) {
-        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() 
-            + File.separator + this.discreteModel.getLabel() 
-            + "-STEP-" + fmt.format(((DynamicEquilibriumPath) this.getSolution()).getCurrentStep()) + ".xml");
-      } else if (this.getSolution() instanceof SteadyState) {
-        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() 
-            + File.separator + this.discreteModel.getLabel() 
-            + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
-        q++;
-      }
+//      if (this.getSolution() instanceof StaticEquilibriumPath) {
+//        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() 
+//            + File.separator + this.discreteModel.getLabel() + "-STEP-" 
+//            + fmt.format(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel()) + ".xml");
+//      } else if (this.getSolution() instanceof DynamicEquilibriumPath) {
+//        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() 
+//            + File.separator + this.discreteModel.getLabel() 
+//            + "-STEP-" + fmt.format(((DynamicEquilibriumPath) this.getSolution()).getCurrentStep()) + ".xml");
+//      } else if (this.getSolution() instanceof SteadyState) {
+//        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() 
+//            + File.separator + this.discreteModel.getLabel() 
+//            + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
+//        q++;
+//      }
     } else {
 
-      File newdirPath = new File(this.getPath());
-      if (newdirPath.mkdir()) {
-        //TODO
-      }
-      File newdir0 = new File(newdirPath.getAbsolutePath() + File.separator + "RESULTS");
-      if (newdir0.mkdir()) {
-        //TODO
-      }
-      File newdir1;
-      if (this.getSubPath() != null) {
-        newdir1 = new File(newdir0.getAbsolutePath() + File.separator + this.getSubPath());
-      } else {
-        newdir1 = new File(newdir0.getAbsolutePath() + File.separator);
-      }
-      if (newdir1.mkdir()) {
-        //TODO
-      }
-      DecimalFormat fmt = new DecimalFormat();
-      fmt.applyPattern("000");
-      File newdir2;
+//      File newdirPath = new File(this.getPath());
+//      if (newdirPath.mkdir()) {
+//        //TODO
+//      }
+//      File newdir0 = new File(newdirPath.getAbsolutePath() + File.separator + "RESULTS");
+//      if (newdir0.mkdir()) {
+//        //TODO
+//      }
+//      File newdir1;
+//      if (this.getSubPath() != null) {
+//        newdir1 = new File(newdir0.getAbsolutePath() + File.separator + this.getSubPath());
+//      } else {
+//        newdir1 = new File(newdir0.getAbsolutePath() + File.separator);
+//      }
+//      if (newdir1.mkdir()) {
+//        //TODO
+//      }
+//      DecimalFormat fmt = new DecimalFormat();
+//      fmt.applyPattern("000");
+//      File newdir2;
 
-      if (this.getSolution() instanceof DynamicEquilibriumPath) {
-        int loadCombNumber = Integer.parseInt(((DynamicEquilibriumPath) this.getSolution())
-            .getLoadCombination().getLabel());
-        newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "LoadCombination" + fmt.format(loadCombNumber));
-      } else {
-        newdir2 = newdir1;
-      }
-      if (newdir2.mkdir()) {
-        //TODO
-      }
-      this.fillFileFromOutputData();
-
-
-      if (this.getSolution() instanceof StaticEquilibriumPath) {
-        if (((StaticEquilibriumPath) this.getSolution()).getStep().getLabel() == cont) {
-          fmt = new DecimalFormat();
-          fmt.applyPattern("000");
-          this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + this.getFileName() 
-          + "-STEP-" + fmt.format(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel()) + ".xml");
-          cont += printSteps;
-        }
-      } else if (this.getSolution() instanceof DynamicEquilibriumPath) {
-        fmt = new DecimalFormat();
-        fmt.applyPattern("000");
-        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + this.getFileName() 
-        + "-STEP-" + fmt.format(((DynamicEquilibriumPath) this.getSolution()).getCurrentStep()) + ".xml");
-      } else if (this.getSolution() instanceof SteadyState || this.getSolution() instanceof BemSteadyState) {
-        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + this.getFileName() 
-        + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
-        q++;
-      } else if (this.getSolution() instanceof ModalVibration) {
-        fmt = new DecimalFormat();
-        fmt.applyPattern("000");
-        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + this.getFileName() 
-        + "-MODE-" + fmt.format(((ModalVibration) this.getSolution()).getCurrentMode()) + ".xml");
-      } else if (this.getSolution() instanceof GlobalLocal) {
-        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + this.getFileName() 
-        + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
-        this.setFileName(this.getFileName() + "-GlobalEnriched");
-      }
+//      if (this.getSolution() instanceof DynamicEquilibriumPath) {
+//        int loadCombNumber = Integer.parseInt(((DynamicEquilibriumPath) this.getSolution())
+//            .getLoadCombination().getLabel());
+//        newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "LoadCombination" + fmt.format(loadCombNumber));
+//      } else {
+//        newdir2 = newdir1;
+//      }
+//      if (newdir2.mkdir()) {
+//        //TODO
+//      }
+//      this.fillFileFromOutputData();
+//
+//
+//      if (this.getSolution() instanceof StaticEquilibriumPath) {
+//        if (((StaticEquilibriumPath) this.getSolution()).getStep().getLabel() == cont) {
+//          fmt = new DecimalFormat();
+//          fmt.applyPattern("000");
+//          this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + this.getFileName() 
+//          + "-STEP-" + fmt.format(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel()) + ".xml");
+//          cont += printSteps;
+//        }
+//      } else if (this.getSolution() instanceof DynamicEquilibriumPath) {
+//        fmt = new DecimalFormat();
+//        fmt.applyPattern("000");
+//        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + this.getFileName() 
+//        + "-STEP-" + fmt.format(((DynamicEquilibriumPath) this.getSolution()).getCurrentStep()) + ".xml");
+//      } else if (this.getSolution() instanceof SteadyState || this.getSolution() instanceof BemSteadyState) {
+//        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + this.getFileName() 
+//        + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
+//        q++;
+//      } else if (this.getSolution() instanceof ModalVibration) {
+//        fmt = new DecimalFormat();
+//        fmt.applyPattern("000");
+//        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + this.getFileName() 
+//        + "-MODE-" + fmt.format(((ModalVibration) this.getSolution()).getCurrentMode()) + ".xml");
+//      } else if (this.getSolution() instanceof GlobalLocal) {
+//        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + this.getFileName() 
+//        + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
+//        this.setFileName(this.getFileName() + "-GlobalEnriched");
+//      }
       this.setChanged();
       this.notifyObservers();
     } // end of else
