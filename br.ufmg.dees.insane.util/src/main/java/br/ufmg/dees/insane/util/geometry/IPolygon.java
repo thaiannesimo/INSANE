@@ -105,6 +105,8 @@ public class IPolygon implements Serializable {
    * 
    * <p>Adapted from: http://www.mathopenref.com/coordpolygonarea.html
    * 
+   * @author Humberto Monteiro
+   * 
    * @return The area of this polygon.
    */
   public double getArea() {
