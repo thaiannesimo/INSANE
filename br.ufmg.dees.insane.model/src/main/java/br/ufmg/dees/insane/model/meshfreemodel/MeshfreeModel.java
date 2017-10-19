@@ -28,6 +28,10 @@ package br.ufmg.dees.insane.model.meshfreemodel;
 
 import java.util.ArrayList;
 import java.util.ListIterator;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -638,38 +642,64 @@ public class MeshfreeModel extends Model {
     final long startTime = System.currentTimeMillis();
 
     //Loop over the integration domains
+    ExecutorService executor = Executors.newFixedThreadPool(5);
     ListIterator<IntegrationDomain> intDoms = this.integrationDomains.listIterator();
-    SupportDomain sd;
-    Degeneration dg;
     while (intDoms.hasNext()) {
       IntegrationDomain intDom = intDoms.next();
-      //Loop over the integration cells of each integration domain
-      ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
-      while (intCells.hasNext()) {
-        IntegrationCell intCell = intCells.next();
-        //Loop over the integration points of each integration cell
-        ListIterator<Degeneration> dgs = intCell.getDegenerations().listIterator();
-        while (dgs.hasNext()) {
-          //This degeneration
-          dg = dgs.next();
-          //Initialization of a new support domain
-          sd = new SupportDomain();
-          //Set the analysis model, problem driver and constitutive model
-          sd.setAnalysisModel(intCell.getAnalysisModel());
-          sd.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
-          sd.setProblemDriver(this.getProblemDriver());
-          sd.setConstitutiveModel(intCell.getConstitutiveModel());
-          //Set the degeneration
-          sd.setDegeneration(dg);
-          //Set the support node inside the degeneration
-          dg.addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, sd);
-          //Find the support nodes
-          this.supportNodesStrategy.findSupportDomain(sd, this.domainTopology);
-          //Initialization of the support domain
-          sd.init();
+      
+      Runnable runnable = new Runnable() {
+        
+        private IntegrationDomain integrationDomain;
+        private MeshfreeModel model;
+        
+        @Override
+        public void run() {
+          //Loop over the integration cells of each integration domain
+          ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
+          while (intCells.hasNext()) {
+            IntegrationCell intCell = intCells.next();
+            //Loop over the integration points of each integration cell
+            ListIterator<Degeneration> dgs = intCell.getDegenerations().listIterator();
+            while (dgs.hasNext()) {
+              //This degeneration
+              Degeneration dg = dgs.next();
+              //Initialization of a new support domain
+              SupportDomain sd = new SupportDomain();
+              //Set the analysis model, problem driver and constitutive model
+              sd.setAnalysisModel(intCell.getAnalysisModel());
+              sd.setGlobalAnalysisModel(this.model.getGlobalAnalysisModel());
+              sd.setProblemDriver(this.model.getProblemDriver());
+              sd.setConstitutiveModel(intCell.getConstitutiveModel());
+              //Set the degeneration
+              sd.setDegeneration(dg);
+              //Set the support node inside the degeneration
+              dg.addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, sd);
+              //Find the support nodes
+              this.model.supportNodesStrategy.findSupportDomain(sd, this.model.domainTopology);
+              //Initialization of the support domain
+              sd.init();
+            }
+          }
+          
         }
-      }
+        
+        private Runnable setAttributes(IntegrationDomain integrationDomain, MeshfreeModel model) {
+          this.integrationDomain = integrationDomain;
+          this.model = model;
+          return this;
+        }
+        
+      }.setAttributes(intDom, this);
+      executor.execute(runnable);
     }
+    executor.shutdown();
+    try {
+      executor.awaitTermination(20, TimeUnit.MINUTES);
+    } catch (InterruptedException e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
+    
 
     //Loop over the loadings
     ListIterator<DiscreteValues> loadings = this.meshfreeLoadings.listIterator();
@@ -684,9 +714,9 @@ public class MeshfreeModel extends Model {
         ListIterator<Degeneration> dgs = value.getIntegrationPoints().listIterator();
         while (dgs.hasNext()) {
           //The current degeneration
-          dg = dgs.next();
+          Degeneration dg = dgs.next();
           //Initialization of a new support domain
-          sd = new SupportDomain();
+          SupportDomain sd = new SupportDomain();
           //Set the analysis model, problem driver and constitutive model
           sd.setAnalysisModel(value.getBaseAnalysisModel());
           sd.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
