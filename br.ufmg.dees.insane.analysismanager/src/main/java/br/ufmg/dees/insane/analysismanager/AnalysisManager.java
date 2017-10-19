@@ -43,7 +43,7 @@ public class AnalysisManager {
   private String initialConditionId;
   private Model model;
   
-  public String getAnalysisType() {
+   public String getAnalysisType() {
     return analysisType;
   }
   
