@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.mesostructuremodel.setuper;
 
+import java.sql.Array;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
@@ -184,6 +185,11 @@ public class FemSetuper implements Setupable {
   private void setUpNonConformMeshMultiphaseElementApproach(Model numericalModel, 
       ParticleDataManager dataManager) {
     
+    ArrayList<Integer> dgnOriginalIndexes = new ArrayList<Integer>();
+    ArrayList<Integer> partDgnIndexes = new ArrayList<Integer>();
+    ArrayList<Integer> matrixDgnIndexes = new ArrayList<Integer>();
+    
+    
     //-- teste
     setParticleListTest(dataManager);
     //--
@@ -191,9 +197,18 @@ public class FemSetuper implements Setupable {
     // Picking elements
     for (Element element : numericalModel.getElementsList()) {
       
+      // Cloning the degenerations list of the element
+      ArrayList<Degeneration> elementDegenerations = 
+          new ArrayList<Degeneration>(element.getDegenerations());
+      
+//      // Original position (index) of the degeneration in the array
+//      for (Degeneration dgn : elementDegenerations) {
+//        int pos = element.getDegenerations().indexOf(dgn);
+//        dgnOriginalIndexes.add(pos);
+//      }
+      
       // Picking degenerations
-      ArrayList<Integer> partDgnIndexes = new ArrayList<Integer>();
-      int totalDgns = element.getDegenerations().size();   
+      int totalDgns = elementDegenerations.size();   
       for (int i = 0; i < totalDgns; i++) {
                
         // Getting degeneration coordinates
@@ -224,10 +239,11 @@ public class FemSetuper implements Setupable {
             // Getting the particle degeneration object from 'numericalModel'
             Degeneration partDgn = numericalModel.getDegeneration(partDgnLabel);
 
-            // Replacing the inputed degeneration by the correct dgn.
-            Integer dgnIndex = element.getDegenerations().indexOf(dgn);            
-            element.getDegenerations().remove(dgn);
-            element.getDegenerations().add(dgnIndex, partDgn);
+            // Replacing the inputed degeneration by the correct one
+            int dgnIndex = element.getDegenerations().indexOf(dgn);            
+            elementDegenerations.remove(dgn);
+            elementDegenerations.add(partDgn);
+            //element.getDegenerations().add(dgnIndex, partDgn);
             partDgnIndexes.add(dgnIndex);
             
             break;
@@ -252,12 +268,14 @@ public class FemSetuper implements Setupable {
             // Getting the matrix degeneration 
             String matrixDgnLabel = dataManager.getDegenerationLabels().get(0);
 
-            // Getting the particle degeneration object from 'numericalModel'
+            // Getting the matrix degeneration object from 'numericalModel'
             Degeneration matrixDgn = numericalModel.getDegeneration(matrixDgnLabel);
 
             // Replacing the degenerations ('reseting')           
             element.getDegenerations().remove(j);
-            element.getDegenerations().add(j, matrixDgn);
+            element.addDegeneration(matrixDgn);
+            //element.getDegenerations().add(j, matrixDgn);
+            partDgnIndexes.add(j);
             
             break;
             
@@ -281,16 +299,16 @@ public class FemSetuper implements Setupable {
   public void setParticleListTest(ParticleDataManager dataManager) {
     dataManager.getParticleList().clear();   
     ArrayList<Particle> partList = new ArrayList<Particle>();
-    partList.add(new SphericalParticle(new IPoint3d(10.0,5.0), 1.0));//cent
+    partList.add(new SphericalParticle(new IPoint3d(10.0,5.0), 0.25));//cent
     //partList.add(new SphericalParticle(new IPoint3d(1.5,1.5), 1.0));//ip1e1
     partList.add(new SphericalParticle(new IPoint3d(1.5,7.5), 1.0));//ip2e1
-    partList.add(new SphericalParticle(new IPoint3d(7.5,1.5), 1.0));//ip3e1
-    //partList.add(new SphericalParticle(new IPoint3d(5.0,5.0), 0.5));//barye1
+    //partList.add(new SphericalParticle(new IPoint3d(7.5,1.5), 1.0));//ip3e1
+    //partList.add(new SphericalParticle(new IPoint3d(5.0,5.0), 0.25));//barye1
     partList.add(new SphericalParticle(new IPoint3d(7.5,7.5), 1.0));//ip4e1
-    partList.add(new SphericalParticle(new IPoint3d(12.5,1.5), 1.0));//ip1e2
+    //partList.add(new SphericalParticle(new IPoint3d(12.5,1.5), 1.0));//ip1e2
     //partList.add(new SphericalParticle(new IPoint3d(12.5,7.5), 1.0));//ip2e2
     partList.add(new SphericalParticle(new IPoint3d(17.5,1.5), 1.0));//ip3e2
-    partList.add(new SphericalParticle(new IPoint3d(17.5,7.5), 1.0));//ip4e4
+    //partList.add(new SphericalParticle(new IPoint3d(17.5,7.5), 1.0));//ip4e4
     partList.add(new SphericalParticle(new IPoint3d(15.0,5.0), 0.5));//barye2
     dataManager.setParticleList(partList);
     //--
