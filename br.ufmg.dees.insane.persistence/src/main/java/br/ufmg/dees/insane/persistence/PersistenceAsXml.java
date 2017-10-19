@@ -57,6 +57,7 @@ import org.apache.axiom.om.OMFactory;
 import org.apache.axiom.om.OMNamespace;
 import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 
+import br.ufmg.dees.insane.analysismanager.AnalysisManager;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.CompositeAnalysisModel;
@@ -403,6 +404,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
   /** The Model of this persistence. */
   private Model model;
+  
+  /** The Analysis Manager of this persistence. */
+  private AnalysisManager analysisManager;
 
   private int q = 0;
 
@@ -540,7 +544,69 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fillDiscontinuityByGfemListFromFile(fileName);
       fillIsWithCrackPropagationFromFile(fileName);
     }
+    fillAnalysisManagerFromFile(fileName);
   }
+  
+  
+  ////
+  
+  /**
+   * This method fill the analysis manager.
+   * @param fileName the with data.
+   * @throws Exception The exception.
+   */
+  public void fillAnalysisManagerFromFile(String fileName) throws Exception {
+    try {
+      OMElement root = readXmlFile(fileName);
+      String ns = root.getNamespace().getNamespaceURI();
+
+      // Read "<AnalysisManager ...>"
+      OMElement analysisManagerElement = root.getFirstChildWithName(new QName(ns, "AnalysisManager"));
+      if (!(analysisManagerElement == null)) {
+        analysisManager = new AnalysisManager();
+        
+        //Set the reference to the model
+        analysisManager.setModel(model);
+        
+        //Set the discrete model type 
+        OMElement discreteModelTypeElement = root.getFirstChildWithName(new QName(ns, "Model"));
+        String discreteModelType = discreteModelTypeElement.getText().trim();
+        analysisManager.setDiscreteModelType(discreteModelType);
+        
+        //Set the analysis model
+        OMElement globalAnalysisModelElement = root.getFirstChildWithName(new QName(ns, "GlobalAnalysisModel"));        
+        String globalAnalysisModel = globalAnalysisModelElement.getText().trim();
+        analysisManager.setAnalysisType(globalAnalysisModel);
+        
+        //Set the solution
+        OMElement solutionElement = root.getFirstChildWithName(new QName(ns, "Solution"));        
+        String solutuionType = solutionElement.getText().trim();
+        analysisManager.setSolutionType(solutuionType);
+        
+        //Set the active state var boundary condition
+        OMElement activeStateVarBcElement = analysisManagerElement.getFirstChildWithName(new QName(ns, "RestraintCombination"));        
+        String activeStateVarBc = activeStateVarBcElement.getText().trim();
+        analysisManager.setStateVarBcId(activeStateVarBc);
+        
+        //Set the active dual var boundary condition
+        OMElement activeDualVarBcElement = analysisManagerElement.getFirstChildWithName(new QName(ns, "LoadCombination"));        
+        String activeDualVarBc = activeDualVarBcElement.getText().trim();
+        analysisManager.setStateVarBcId(activeDualVarBc);       
+
+        
+        
+      } // end of if (!(xmlElement==null))
+    } catch (Exception e) {
+      System.out.println("Error fill Global Analysis Model!");
+      System.out.println(e.getLocalizedMessage());
+      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+    }
+  }
+  
+  
+  
+  
+  /////
 
   /**
    * Fills the nodal distribution mode: True: Automatic Nodal Distribution; False: Manual Nodal Distribution.
@@ -6317,7 +6383,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         Iterator<OMElement> restraintsListIter = restraintsListElement.getChildElements();
         while (restraintsListIter.hasNext()) {
           OMElement restraintsNode = restraintsListIter.next();
-          // read each Restraints
+          // read each Restraint
           if (!(restraintsNode == null) && (restraintsNode.getLocalName().trim().equals("GeneralRestraints"))) {
             restraint = new FemValues();
             restraint.setLabel(restraintsNode.getAttributeValue(new QName(null, "label")).trim());
@@ -6336,6 +6402,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   dpv.addPointValue(Double.parseDouble(stk.nextToken()));
                 }
                 restraint.setNodalValues(node, dpv);
+                
+                //Code added for test
+                
+                
               } // end of Read each "<NodeRestraint ...>"
 
               // Read <InitialEquivalentNodalRestraint>
