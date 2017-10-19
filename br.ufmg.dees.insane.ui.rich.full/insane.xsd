@@ -2139,9 +2139,11 @@
   </xs:element>
 
   <xs:element name="NodeRestraint">
-    <xs:complexType mixed="true">
-      <xs:attribute name="node" type="xs:double" use="required" />
-    </xs:complexType>
+    <xs:complexType mixed="true">	  
+      <xs:attribute name="node" type="xs:string" use="required" />
+	  <xs:element ref="Restraints" />
+	  <xs:element ref="PreDisplacements" />
+	</xs:complexType>
   </xs:element>
 
   <xs:element name="InitialEquivalentNodalRestraint">
@@ -2464,8 +2466,8 @@
 	    <xs:element minOccurs="1" ref="Model" />
 		<xs:element minOccurs="1" ref="GlobalAnalysisModel" />
         <xs:element minOccurs="1" ref="Solution" />
-        <xs:element minOccurs="1" ref="LoadCombinations" />
-        <xs:element minOccurs="1" ref="RestraintCombinations" />
+        <xs:element minOccurs="1" maxOccurs="1" ref="LoadCombination" />
+        <xs:element minOccurs="1" maxOccurs="1" ref="RestraintCombination" />
       </xs:all>
     </xs:complexType>
   </xs:element>
