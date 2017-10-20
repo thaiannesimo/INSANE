@@ -24,12 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-
 package br.ufmg.dees.insane.assembler.meshfree;
-
-import java.util.ArrayList;
-import java.util.ListIterator;
-import java.util.TreeSet;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -40,10 +35,14 @@ import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
 
+import java.util.ArrayList;
+import java.util.ListIterator;
+import java.util.TreeSet;
+
 /**
  * The class {@link SmoothedMeshfreeAssembler} represents an assembler for 
- * smoothed meshfree methods that use a spare representation for the 
- * stiffness matrix.
+ * smoothed meshfree methods that uses a spare representation for the 
+ * matrices that compose the system.
  * 
  * @author Lapo Gori 
  * @since october 2017
