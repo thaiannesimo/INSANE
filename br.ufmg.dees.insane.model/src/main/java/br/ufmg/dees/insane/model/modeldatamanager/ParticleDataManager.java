@@ -90,6 +90,12 @@ public class ParticleDataManager extends ModelDataManager {
   private ArrayList<Double> prescribedPercentage;
   
   // Common parameters
+  /** The numerical model id. */
+  private String numericalModel;
+  
+  /** The numerical treatment type id. */
+  private String numericalTreatType;
+ 
   /** Particle's fraction (area or volume fraction of particles).
    * For coarse aggregates in concrete: ~0.4-0.5 (see Wang et al. (1999)). 
    */
@@ -224,7 +230,7 @@ public class ParticleDataManager extends ModelDataManager {
         // Computing the area of particles to be generated in the grading segment
         double segmentArea = 0.0;
         switch (distributionType) {
-          case "Continuous":
+          case MesoModelConstants.CONTINUOUS:
       
             double currentPassingPercentage = getPassingPercentage(currentSieveSize, 
                 this.maxSieveSize, this.minSieveSize, this.fullerExp);
@@ -239,7 +245,7 @@ public class ParticleDataManager extends ModelDataManager {
             segmentArea = segmentPercentage * this.particleFraction * domainArea;     
             break;
             
-          case "Prescribed":
+          case MesoModelConstants.PRESCRIBED:
      
             currentPassingPercentage = getPassingPercentage(currentSieveSize, this.prescribedSizes, 
                 this.prescribedPercentage);
@@ -469,7 +475,7 @@ public class ParticleDataManager extends ModelDataManager {
     ArrayList<Double> gradingInterval = new ArrayList<Double>();
     
     switch (this.distributionType) {
-      case "Continuous":
+      case MesoModelConstants.CONTINUOUS:
         ArrayList<Double> sievesList = Sieves.getCompleteSieveSerie();
         int maxSieveIndex = sievesList.indexOf(this.maxSieveSize);
         int minSieveIndex = sievesList.indexOf(this.minSieveSize);
@@ -477,7 +483,7 @@ public class ParticleDataManager extends ModelDataManager {
             minSieveIndex + 1));
         break;
         
-      case "Prescribed":
+      case MesoModelConstants.PRESCRIBED:
         gradingInterval = this.prescribedSizes;
         break;
         
@@ -769,6 +775,44 @@ public class ParticleDataManager extends ModelDataManager {
    */
   public void setMinSieveSize(double minSieveSize) {
     this.minSieveSize = minSieveSize;
+  }
+
+  /**
+   * Returns the numerical model id which would be used to 
+   * solve the problem 
+   * 
+   * @return The numerical model id.
+   */
+  public String getNumericalModelId() {
+    return numericalModel;
+  }
+
+  /**
+   * Sets the numerical model id which would be used to 
+   * solve the problem 
+   * 
+   * @param numericalModel A numerical model id.
+   */
+  public void setNumericalModelId(String numericalModel) {
+    this.numericalModel = numericalModel;
+  }
+
+  /**
+   * Returns the numerical treatment type of the particles.
+   * 
+   * @return The numerical treatment type id.
+   */
+  public String getNumericalTreatTypeId() {
+    return numericalTreatType;
+  }
+
+  /**
+   * Sets the numerical treatment type of the particles.
+   * 
+   * @param numericalTreatType The numerical treatment type id.
+   */
+  public void setNumericalTreatTypeId(String numericalTreatType) {
+    this.numericalTreatType = numericalTreatType;
   }
 
   /**
