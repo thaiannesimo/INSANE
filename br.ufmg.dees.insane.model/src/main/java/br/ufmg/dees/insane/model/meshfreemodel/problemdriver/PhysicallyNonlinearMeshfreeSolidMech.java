@@ -73,8 +73,8 @@ public class PhysicallyNonlinearMeshfreeSolidMech extends MeshfreeSolidMech {
      * should be obtained calling the proper method in the analysis model of the integration 
      * cell. 
      */
-    IMatrix matrixT = sd.getAnalysisModel().getTransformationMatrix(shapeFunctions, 
-        intCell.getGlobalCartesianVerticesCoordsMatrix());
+//    IMatrix matrixT = sd.getAnalysisModel().getTransformationMatrix(shapeFunctions, 
+//        intCell.getGlobalCartesianVerticesCoordsMatrix());
 
     //The internal variables operator
     IMatrix matrixB = sd.getAnalysisModel().getMeshfreeInternalVariablesOperator(shapeFunctions, 
@@ -82,7 +82,7 @@ public class PhysicallyNonlinearMeshfreeSolidMech extends MeshfreeSolidMech {
 
     //Modify the matrix B with proper material parameters, if necessary
     matrixB = sd.getDegeneration().internalVariableOperatorModifier(matrixB);
-    matrixB.mul(matrixT);
+//    matrixB.mul(matrixT);
 
     //The constitutive matrix
     IMatrix matrixC = sd.getDegeneration().mountCt();
@@ -140,8 +140,8 @@ public class PhysicallyNonlinearMeshfreeSolidMech extends MeshfreeSolidMech {
      * should be obtained calling the proper method in the analysis model of the integration 
      * cell. 
      */
-    IMatrix matrixT = sd.getAnalysisModel().getTransformationMatrix(shapeFunctions, 
-        intCell.getGlobalCartesianVerticesCoordsMatrix());
+//    IMatrix matrixT = sd.getAnalysisModel().getTransformationMatrix(shapeFunctions, 
+//        intCell.getGlobalCartesianVerticesCoordsMatrix());
 
     //The internal variables operator
     IMatrix matrixB = sd.getAnalysisModel().getMeshfreeInternalVariablesOperator(shapeFunctions, 
@@ -149,7 +149,7 @@ public class PhysicallyNonlinearMeshfreeSolidMech extends MeshfreeSolidMech {
 
     //Modify the matrix B with proper material parameters, if necessary
     matrixB = sd.getDegeneration().internalVariableOperatorModifier(matrixB);
-    matrixB.mul(matrixT);
+//    matrixB.mul(matrixT);
 
     //The constitutive matrix
     IMatrix matrixC = sd.getDegeneration().mountCs();

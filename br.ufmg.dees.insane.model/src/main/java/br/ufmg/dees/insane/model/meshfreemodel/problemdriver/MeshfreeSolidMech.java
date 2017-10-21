@@ -93,8 +93,8 @@ public class MeshfreeSolidMech extends SolidMech {
      * should be obtained calling the proper method in the analysis model of the integration 
      * cell. 
      */
-    IMatrix matrixT = sd.getAnalysisModel().getTransformationMatrix(shapeFunctions, 
-        intCell.getGlobalCartesianVerticesCoordsMatrix());
+//    IMatrix matrixT = sd.getAnalysisModel().getTransformationMatrix(shapeFunctions, 
+//        intCell.getGlobalCartesianVerticesCoordsMatrix());
 
     //The internal variables operator
     IMatrix matrixB = sd.getAnalysisModel().getMeshfreeInternalVariablesOperator(shapeFunctions, 
@@ -102,7 +102,7 @@ public class MeshfreeSolidMech extends SolidMech {
     
     //Modify the matrix B with proper material parameters, if necessary
     matrixB = sd.getDegeneration().internalVariableOperatorModifier(matrixB);
-    matrixB.mul(matrixT);
+//    matrixB.mul(matrixT);
 
     //The constitutive matrix
     IMatrix matrixC = sd.getDegeneration().mountC();
@@ -165,12 +165,12 @@ public class MeshfreeSolidMech extends SolidMech {
     IMatrix coords = sd.getLocalCartesianNodalCoordsMatrix();
     
     //The transformation matrix
-    IMatrix matrixT = sd.getAnalysisModel().getTransformationMatrix(shape, intCell.getGlobalCartesianVerticesCoordsMatrix());
+//    IMatrix matrixT = sd.getAnalysisModel().getTransformationMatrix(shape, intCell.getGlobalCartesianVerticesCoordsMatrix());
     
     //Mounting the internal variables operator
     IMatrix matrixB = sd.getAnalysisModel().getMeshfreeInternalVariablesOperator(shape, coords);
     matrixB = sd.getDegeneration().internalVariableOperatorModifier(matrixB);
-    matrixB.mul(matrixT);
+//    matrixB.mul(matrixT);
     matrixB.transpose();
     
     //An auxiliary vector
