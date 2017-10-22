@@ -27,6 +27,8 @@
 package br.ufmg.dees.insane.geometry.surface3d;
 
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
 import java.util.ListIterator;
 
@@ -132,6 +134,9 @@ public class Facet {
    * @param vertex The vertex to add.
    */
   public void addVertex(Vertex vertex) {
+    if (!vertex.getFacetsIbelongTo().contains(this)) {
+      vertex.getFacetsIbelongTo().add(this);
+    }
     this.myVertices.add(vertex);
   }
 
@@ -167,7 +172,21 @@ public class Facet {
    * @return the myNeighbors
    */
   public List<Facet> getMyNeighbors() {
-    return myNeighbors;
+    if (this.myNeighbors.isEmpty()) {
+      List<Facet> myNeighbors = new ArrayList<Facet>();
+      ListIterator<Vertex> myVertices = this.getMyVertices().listIterator();
+      while (myVertices.hasNext()) {
+        Vertex actualVertex = (Vertex) myVertices.next();
+        myNeighbors.addAll(((Vertex) actualVertex).getFacetsIbelongTo());
+      }
+      // eliminates the repeated objects inside myNeighbors List
+      Collection<Facet> neighbors = new HashSet<Facet>(myNeighbors);
+      // eliminates the receiver element
+      neighbors.remove(this);
+      this.setMyNeighbors(new ArrayList<Facet>(neighbors));
+    }
+    
+    return this.myNeighbors;
   }
 
   /**
@@ -218,11 +237,11 @@ public class Facet {
     double z = 0;
     while (vertices.hasNext()) {
       Vertex vertex = vertices.next();
-      x += (1/n) * vertex.getCoords().getX();
-      y += (1/n) * vertex.getCoords().getY();
-      z += (1/n) * vertex.getCoords().getZ();
+      x = x + vertex.getCoords().getX();
+      y = y + vertex.getCoords().getY();
+      z = z + vertex.getCoords().getZ();
     }
-    IPoint3d centroid = new IPoint3d(x, y, z);
+    IPoint3d centroid = new IPoint3d(x/n, y/n, z/n);
     
     return centroid;
   }
@@ -231,13 +250,13 @@ public class Facet {
    * Computes the normal vector of this facet. This method is implemented only for plane triangular facets which vertices are
    * defined in the CCW orientation.
    */
-  private void computeNormalVector() {
+  public void computeNormalVector() {
     if (this.getMyEdges().size() == 3) {
       IVector u = this.getFirstVector();
       IVector v = this.getSecondVector();
       IVector crossProduct = u.cross(v);
       double norm = crossProduct.norm();
-      IVector normal = crossProduct.scaleVector(norm);
+      IVector normal = crossProduct.scaleVector(1.0/norm);
       this.setNormalVector(normal);
     } else {
       System.out.println("The facet has to be a triangle");
@@ -271,8 +290,8 @@ public class Facet {
    */
   private IVector getSecondVector() {
     FacetEdge edge = this.getMyEdges().get(1);
-    Vertex b = edge.getMyVertices().get(1);
-    Vertex c = edge.getMyVertices().get(2);
+    Vertex b = edge.getMyVertices().get(0);
+    Vertex c = edge.getMyVertices().get(1);
     double x = c.getCoords().getX() - b.getCoords().getX();
     double y = c.getCoords().getY() - b.getCoords().getY();
     double z = c.getCoords().getZ() - b.getCoords().getZ();

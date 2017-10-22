@@ -29,6 +29,8 @@ package br.ufmg.dees.insane.geometry.surface3d;
 import java.util.ArrayList;
 import java.util.List;
 
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
 /**
  * A class that defines a straight facet edge for a 3D surface geometry.
  * @author Kelson Wolff & Roque Pitangueira
@@ -92,6 +94,28 @@ public class FacetEdge {
    */
   public void setTipFacetEdge(boolean isTipFacetEdge) {
     this.isTipFacetEdge = isTipFacetEdge;
+  }
+  
+  /**
+   * Returns the vector computed by the 2 vertices of this facet edge.
+   * @return The vector computed by the 2 vertices of this facet edge.
+   */
+  public IVector toVector() {
+    Vertex v0 = this.getMyVertices().get(0);
+    double x0 = v0.getCoords().getX();
+    double y0 = v0.getCoords().getY();
+    double z0 = v0.getCoords().getZ();
+    Vertex v1 = this.getMyVertices().get(1);
+    double x1 = v1.getCoords().getX();
+    double y1 = v1.getCoords().getY();
+    double z1 = v1.getCoords().getZ();
+   
+    IVector vector = new IVector(3);
+    vector.setElement(0, x1 - x0);
+    vector.setElement(1, y1 - y0);
+    vector.setElement(2, z1 - z0);
+    
+    return vector;
   }
 
 }

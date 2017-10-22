@@ -27,6 +27,10 @@
 package br.ufmg.dees.insane.model.gfemmodel.discontinuity;
 
 import CGAL.Kernel.Point_3;
+import CGAL.Kernel.Segment_3;
+import br.ufmg.dees.insane.geometry.surface3d.Facet;
+import br.ufmg.dees.insane.geometry.surface3d.Surface3d;
+import br.ufmg.dees.insane.geometry.surface3d.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -41,17 +45,28 @@ import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
-import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
 import java.util.ListIterator;
 import java.util.Vector;
 import jeigen.DenseMatrix;
+import vtk.vtkActor;
+import vtk.vtkAppendPolyData;
+import vtk.vtkArrowSource;
+import vtk.vtkMath;
+import vtk.vtkMatrix4x4;
+import vtk.vtkPolyDataMapper;
+import vtk.vtkPolyDataWriter;
+import vtk.vtkRenderWindow;
+import vtk.vtkRenderWindowInteractor;
+import vtk.vtkRenderer;
+import vtk.vtkTransform;
+import vtk.vtkTransformPolyDataFilter;
 
 import static jeigen.Shortcuts.eye;
-
-
 
 /**
  * A class that allows a surface discontinuity formed by triangles to cut a solid 3D mesh.
@@ -100,6 +115,16 @@ public class SurfaceDiscontinuityByGfem {
   private int numberOfIntegrationPoints;
   
   /**
+   * The 3D surface geometry of this surface discontinuity.
+   */
+  private Surface3d surfaceGeometry;
+  
+  /**
+   * The list of vertices located at the tip of this surface discontinuity.
+   */
+  private List<Vertex> surfaceTip;
+  
+  /**
    * The default constructor of class SurfaceDiscontinuityByGfem.
    */
   public SurfaceDiscontinuityByGfem() {
@@ -121,13 +146,15 @@ public class SurfaceDiscontinuityByGfem {
     this.numberOfIntegrationPoints = numIntPoint;
     this.geometryHandler = new DiscontinuityGeometryHandler3D();
     this.geometryHandler.init(this.solid, this.surface);
+    this.surfaceGeometry = this.geometryHandler.getSurface3d();
     this.signEnrichment.setDiscontinuity(this);
     this.branchEnrichment.setDiscontinuity(this);
     this.buildCrack();
+    this.buildSurfaceDiscontinuityTip();
   }
   
   /**
-   * Build a crack surface through the representation of an initial Discontinuity by the
+   * Builds a crack surface through the representation of an initial Discontinuity by the
    * nodal enrichment with discontinuous function.
    */
   private void buildCrack() {
@@ -208,6 +235,45 @@ public class SurfaceDiscontinuityByGfem {
       elm.getElementValues().put("IS_ENRICHED", isEnriched);
     } 
     this.update();
+  }
+  
+  /**
+   * Builds the tip border of this surface discontinuity. Computes the orthonormal basis vectors
+   * (normal, conormal and tangent vectors) for the vertices located at tip.
+   */
+  private void buildSurfaceDiscontinuityTip() {
+    this.surfaceTip = new ArrayList<Vertex>();
+    Vector<Segment_3> m_cutBoundary = this.geometryHandler.getM_cutBoundary();
+    Iterator<Segment_3> tipSegments = m_cutBoundary.iterator();
+    while (tipSegments.hasNext()) {
+      Segment_3 segment = tipSegments.next();
+      double x0 = segment.vertex(0).x();
+      double y0 = segment.vertex(0).y();
+      double z0 = segment.vertex(0).z();
+      double x1 = segment.vertex(1).x();
+      double y1 = segment.vertex(1).y();
+      double z1 = segment.vertex(1).z();
+      ListIterator<Vertex> vertices = this.surfaceGeometry.getMyVertices().listIterator();
+      while (vertices.hasNext()) {
+        Vertex vtx = vertices.next();
+        double x = vtx.getCoords().getX();
+        double y = vtx.getCoords().getY();
+        double z = vtx.getCoords().getZ();
+        if (x0 == x && y0 == y && z0 == z && !this.surfaceTip.contains(vtx)) {
+          this.surfaceTip.add(vtx);
+          vtx.setTipVertex(true);
+        } else if (x1 == x && y1 == y && z1 == z && !this.surfaceTip.contains(vtx)) {
+          this.surfaceTip.add(vtx);
+          vtx.setTipVertex(true);
+        }
+      }
+    }
+    // computes normal vector at vertices belonging to the surface tip
+    this.surfaceGeometry.computeOffsetQuadricNormalVectors(this.surfaceTip); 
+    // computes tangent vector at vertices belonging to the surface tip
+    this.surfaceGeometry.computeTangentVectors(this.surfaceTip);
+    // computes conormal vector at vertices belonging to the surface tip
+    this.surfaceGeometry.computeConormalVectors(this.surfaceTip);
   }
   
   private void informationAboutPointsOnTetrahedron(int tetrahedronId, Vector<Integer> pointIsAbove, Vector<Integer> signEnrichedVertexIds, 
@@ -1348,10 +1414,22 @@ public class SurfaceDiscontinuityByGfem {
     }
   }
 
+  /**
+   * Returns the geometryHandler.
+   * @return the geometryHandler
+   */
   public DiscontinuityGeometryHandler3D getGeometryHandler() {
     return geometryHandler;
   }
   
+  /**
+   * Sets the geometryHandler.
+   * @param geometryHandler the geometryHandler to set
+   */
+  public void setGeometryHandler(DiscontinuityGeometryHandler3D geometryHandler) {
+    this.geometryHandler = geometryHandler;
+  }
+
   /**
    * @return the label.
    */
@@ -1372,6 +1450,548 @@ public class SurfaceDiscontinuityByGfem {
     for (int cellId = 0; cellId < numberOfElements; cellId++) {
       cellIds.add(cellId);
     }
+  }
+  
+  public void writeVertexNormalVectorsToVtkFile(String filename, double scale) {
+    
+    vtkAppendPolyData appender = new vtkAppendPolyData();
+    vtkPolyDataWriter writer = new vtkPolyDataWriter();
+    writer.SetFileName(filename);
+    
+    // Create a renderer, render window, and interactor
+    vtkRenderer renderer = new vtkRenderer();
+    vtkRenderWindow renderWindow = new vtkRenderWindow();
+    vtkRenderWindowInteractor renderWindowInteractor  = new vtkRenderWindowInteractor();
+    
+    ListIterator<Vertex> tipVertices = this.surfaceTip.listIterator();
+    while(tipVertices.hasNext()) {
+      Vertex tipVertex = tipVertices.next();
+      double[] p = tipVertex.getCoords().toVector().toDoubleArray();
+      double[] n = tipVertex.getNormalVector().toDoubleArray();
+      double[] t = tipVertex.getTangentVector().toDoubleArray();
+      double[] c = tipVertex.getConormalVector().toDoubleArray();
+      
+      //Create an arrow.
+        vtkArrowSource normalVector = new vtkArrowSource();
+        
+        // Generate a start point
+        double[] startPoint = p;
+        
+        // Compute a basis
+        double[] normalizedX = n;
+        double[] normalizedY = t;
+        double[] normalizedZ = c;
+        
+        // Create the direction cosine matrix
+        vtkMatrix4x4 matrix = new vtkMatrix4x4();
+        matrix.Identity();
+        for (int i = 0; i < 3; i++) {
+          matrix.SetElement(i, 0, normalizedX[i]);
+          matrix.SetElement(i, 1, normalizedY[i]);
+          matrix.SetElement(i, 2, normalizedZ[i]);
+        }
+        
+        // Apply the transforms
+        vtkTransform transform = new vtkTransform();
+        transform.Translate(startPoint);
+        transform.Concatenate(matrix);
+        transform.Scale(scale, scale, scale);
+        
+        // Transform the polydata
+        vtkTransformPolyDataFilter transformPD = new vtkTransformPolyDataFilter();
+        transformPD.SetTransform(transform);
+        transformPD.SetInputConnection(normalVector.GetOutputPort());
+        transformPD.Update();
+        
+        //Create a mapper and actor for the arrow
+        vtkPolyDataMapper mapper = new vtkPolyDataMapper();
+        mapper.SetInputData(transformPD.GetOutput());
+        vtkActor actor = new vtkActor();
+        actor.SetMapper(mapper); 
+        
+        // Adds actor to renderer, render window, and interactor
+        renderer.AddActor(actor);
+        renderWindow.AddRenderer(renderer);
+        renderWindowInteractor.SetRenderWindow(renderWindow);
+        
+        // Join actors  
+        appender.AddInputData(transformPD.GetOutput());
+        appender.Update();
+        
+        // Add the actors to the scene
+        writer.SetInputData(appender.GetOutput());
+        writer.Update();
+        writer.Write();
+    }
+  }
+  
+  public void writeVertexTangentVectorsToVtkFile(String filename, double scale) {
+
+    vtkAppendPolyData appender = new vtkAppendPolyData();
+    vtkPolyDataWriter writer = new vtkPolyDataWriter();
+    writer.SetFileName(filename);
+
+    // Create a renderer, render window, and interactor
+    vtkRenderer renderer = new vtkRenderer();
+    vtkRenderWindow renderWindow = new vtkRenderWindow();
+    vtkRenderWindowInteractor renderWindowInteractor  = new vtkRenderWindowInteractor();
+
+    ListIterator<Vertex> tipVertices = this.surfaceTip.listIterator();
+    while(tipVertices.hasNext()) {
+      Vertex tipVertex = tipVertices.next();
+      double[] p = tipVertex.getCoords().toVector().toDoubleArray();
+      double[] n = tipVertex.getNormalVector().toDoubleArray();
+      double[] t = tipVertex.getTangentVector().toDoubleArray();
+      double[] c = tipVertex.getConormalVector().toDoubleArray();
+
+      //Create an arrow.
+      vtkArrowSource normalVector = new vtkArrowSource();
+
+      // Generate a start point
+      double[] startPoint = p;
+
+      // Compute a basis
+      double[] normalizedX = t;
+      double[] normalizedY = c;
+      double[] normalizedZ = n;
+
+      // Create the direction cosine matrix
+      vtkMatrix4x4 matrix = new vtkMatrix4x4();
+      matrix.Identity();
+      for (int i = 0; i < 3; i++) {
+        matrix.SetElement(i, 0, normalizedX[i]);
+        matrix.SetElement(i, 1, normalizedY[i]);
+        matrix.SetElement(i, 2, normalizedZ[i]);
+      }
+
+      // Apply the transforms
+      vtkTransform transform = new vtkTransform();
+      transform.Translate(startPoint);
+      transform.Concatenate(matrix);
+      transform.Scale(scale, scale, scale);
+
+      // Transform the polydata
+      vtkTransformPolyDataFilter transformPD = new vtkTransformPolyDataFilter();
+      transformPD.SetTransform(transform);
+      transformPD.SetInputConnection(normalVector.GetOutputPort());
+      transformPD.Update();
+
+      //Create a mapper and actor for the arrow
+      vtkPolyDataMapper mapper = new vtkPolyDataMapper();
+      mapper.SetInputData(transformPD.GetOutput());
+      vtkActor actor = new vtkActor();
+      actor.SetMapper(mapper); 
+
+      // Adds actor to renderer, render window, and interactor
+      renderer.AddActor(actor);
+      renderWindow.AddRenderer(renderer);
+      renderWindowInteractor.SetRenderWindow(renderWindow);
+
+      // Join actors  
+      appender.AddInputData(transformPD.GetOutput());
+      appender.Update();
+
+      // Add the actors to the scene
+      writer.SetInputData(appender.GetOutput());
+      writer.Update();
+      writer.Write();
+    }
+  }
+  
+  public void writeVertexConormalVectorsToVtkFile(String filename, double scale) {
+
+    vtkAppendPolyData appender = new vtkAppendPolyData();
+    vtkPolyDataWriter writer = new vtkPolyDataWriter();
+    writer.SetFileName(filename);
+
+    // Create a renderer, render window, and interactor
+    vtkRenderer renderer = new vtkRenderer();
+    vtkRenderWindow renderWindow = new vtkRenderWindow();
+    vtkRenderWindowInteractor renderWindowInteractor  = new vtkRenderWindowInteractor();
+
+    ListIterator<Vertex> tipVertices = this.surfaceTip.listIterator();
+    while(tipVertices.hasNext()) {
+      Vertex tipVertex = tipVertices.next();
+      double[] p = tipVertex.getCoords().toVector().toDoubleArray();
+      double[] n = tipVertex.getNormalVector().toDoubleArray();
+      double[] t = tipVertex.getTangentVector().toDoubleArray();
+      double[] c = tipVertex.getConormalVector().toDoubleArray();
+
+      //Create an arrow.
+      vtkArrowSource normalVector = new vtkArrowSource();
+
+      // Generate a start point
+      double[] startPoint = p;
+
+      // Compute a basis
+      double[] normalizedX = c;
+      double[] normalizedY = n;
+      double[] normalizedZ = t;
+
+      // Create the direction cosine matrix
+      vtkMatrix4x4 matrix = new vtkMatrix4x4();
+      matrix.Identity();
+      for (int i = 0; i < 3; i++) {
+        matrix.SetElement(i, 0, normalizedX[i]);
+        matrix.SetElement(i, 1, normalizedY[i]);
+        matrix.SetElement(i, 2, normalizedZ[i]);
+      }
+
+      // Apply the transforms
+      vtkTransform transform = new vtkTransform();
+      transform.Translate(startPoint);
+      transform.Concatenate(matrix);
+      transform.Scale(scale, scale, scale);
+
+      // Transform the polydata
+      vtkTransformPolyDataFilter transformPD = new vtkTransformPolyDataFilter();
+      transformPD.SetTransform(transform);
+      transformPD.SetInputConnection(normalVector.GetOutputPort());
+      transformPD.Update();
+
+      //Create a mapper and actor for the arrow
+      vtkPolyDataMapper mapper = new vtkPolyDataMapper();
+      mapper.SetInputData(transformPD.GetOutput());
+      vtkActor actor = new vtkActor();
+      actor.SetMapper(mapper); 
+
+      // Adds actor to renderer, render window, and interactor
+      renderer.AddActor(actor);
+      renderWindow.AddRenderer(renderer);
+      renderWindowInteractor.SetRenderWindow(renderWindow);
+
+      // Join actors  
+      appender.AddInputData(transformPD.GetOutput());
+      appender.Update();
+
+      // Add the actors to the scene
+      writer.SetInputData(appender.GetOutput());
+      writer.Update();
+      writer.Write();
+    }
+  }
+  
+  public void writeVertexNormalVectorsToVtkFile2(String filename, double scale) {
+
+    vtkAppendPolyData appender = new vtkAppendPolyData();
+    vtkPolyDataWriter writer = new vtkPolyDataWriter();
+    writer.SetFileName(filename);
+
+    // Create a renderer, render window, and interactor
+    vtkRenderer renderer = new vtkRenderer();
+    vtkRenderWindow renderWindow = new vtkRenderWindow();
+    vtkRenderWindowInteractor renderWindowInteractor  = new vtkRenderWindowInteractor();
+
+    ListIterator<Vertex> tipVertices = this.surfaceTip.listIterator();
+    while(tipVertices.hasNext()) {
+      Vertex tipVertex = tipVertices.next();
+      double[] p = tipVertex.getCoords().toVector().toDoubleArray();
+      double[] n = tipVertex.getNormalVector().toDoubleArray();
+
+      //Create an arrow.
+      vtkArrowSource normalVector = new vtkArrowSource();
+
+      // Generate a start point
+      double[] startPoint = p;
+
+      // Compute a basis
+      double[] normalizedX = n;
+      double[] normalizedY = new double[3];
+      double[] normalizedZ = new double[3];
+      
+      // The Z axis is an arbitrary vector cross X
+      vtkMath math = new vtkMath();
+      double[] arbitrary = new double[3];
+      arbitrary[0] = math.Random(-10,10);
+      arbitrary[1] = math.Random(-10,10);
+      arbitrary[2] = math.Random(-10,10);
+      math.Cross(normalizedX, arbitrary, normalizedZ);
+      math.Normalize(normalizedZ);
+      
+      // The Y axis is Z cross X
+      math.Cross(normalizedZ, normalizedX, normalizedY);
+
+      // Create the direction cosine matrix
+      vtkMatrix4x4 matrix = new vtkMatrix4x4();
+      matrix.Identity();
+      for (int i = 0; i < 3; i++) {
+        matrix.SetElement(i, 0, normalizedX[i]);
+        matrix.SetElement(i, 1, normalizedY[i]);
+        matrix.SetElement(i, 2, normalizedZ[i]);
+      }
+
+      // Apply the transforms
+      vtkTransform transform = new vtkTransform();
+      transform.Translate(startPoint);
+      transform.Concatenate(matrix);
+      transform.Scale(scale, scale, scale);
+
+      // Transform the polydata
+      vtkTransformPolyDataFilter transformPD = new vtkTransformPolyDataFilter();
+      transformPD.SetTransform(transform);
+      transformPD.SetInputConnection(normalVector.GetOutputPort());
+      transformPD.Update();
+
+      //Create a mapper and actor for the arrow
+      vtkPolyDataMapper mapper = new vtkPolyDataMapper();
+      mapper.SetInputData(transformPD.GetOutput());
+      vtkActor actor = new vtkActor();
+      actor.SetMapper(mapper); 
+
+      // Adds actor to renderer, render window, and interactor
+      renderer.AddActor(actor);
+      renderWindow.AddRenderer(renderer);
+      renderWindowInteractor.SetRenderWindow(renderWindow);
+
+      // Join actors  
+      appender.AddInputData(transformPD.GetOutput());
+      appender.Update();
+
+      // Add the actors to the scene
+      writer.SetInputData(appender.GetOutput());
+      writer.Update();
+      writer.Write();
+    }
+  }
+  
+  public void writeFacetsNormalVectorsToVtkFile(String filename, double scale) {
+
+    vtkAppendPolyData appender = new vtkAppendPolyData();
+    vtkPolyDataWriter writer = new vtkPolyDataWriter();
+    writer.SetFileName(filename);
+
+    // Create a renderer, render window, and interactor
+    vtkRenderer renderer = new vtkRenderer();
+    vtkRenderWindow renderWindow = new vtkRenderWindow();
+    vtkRenderWindowInteractor renderWindowInteractor  = new vtkRenderWindowInteractor();
+
+    ListIterator<Facet> facets = this.getSurfaceGeometry().getMyFacets().listIterator();
+    while(facets.hasNext()) {
+      Facet facet = facets.next();
+      double[] p = facet.getMyCentroid().getCoords();
+      double[] n = facet.getNormalVector().getVector();
+
+      //Create an arrow.
+      vtkArrowSource normalVector = new vtkArrowSource();
+
+      // Generate a start point
+      double[] startPoint = p;
+
+      // Compute a basis
+      double[] normalizedX = n;
+      double[] normalizedY = new double[3];
+      double[] normalizedZ = new double[3];
+      
+      // The Z axis is an arbitrary vector cross X
+      vtkMath math = new vtkMath();
+      double[] arbitrary = new double[3];
+      arbitrary[0] = math.Random(-10,10);
+      arbitrary[1] = math.Random(-10,10);
+      arbitrary[2] = math.Random(-10,10);
+      math.Cross(normalizedX, arbitrary, normalizedZ);
+      math.Normalize(normalizedZ);
+      
+      // The Y axis is Z cross X
+      math.Cross(normalizedZ, normalizedX, normalizedY);
+
+      // Create the direction cosine matrix
+      vtkMatrix4x4 matrix = new vtkMatrix4x4();
+      matrix.Identity();
+      for (int i = 0; i < 3; i++) {
+        matrix.SetElement(i, 0, normalizedX[i]);
+        matrix.SetElement(i, 1, normalizedY[i]);
+        matrix.SetElement(i, 2, normalizedZ[i]);
+      }
+
+      // Apply the transforms
+      vtkTransform transform = new vtkTransform();
+      transform.Translate(startPoint);
+      transform.Concatenate(matrix);
+      transform.Scale(scale, scale, scale);
+
+      // Transform the polydata
+      vtkTransformPolyDataFilter transformPD = new vtkTransformPolyDataFilter();
+      transformPD.SetTransform(transform);
+      transformPD.SetInputConnection(normalVector.GetOutputPort());
+      transformPD.Update();
+
+      //Create a mapper and actor for the arrow
+      vtkPolyDataMapper mapper = new vtkPolyDataMapper();
+      mapper.SetInputData(transformPD.GetOutput());
+      vtkActor actor = new vtkActor();
+      actor.SetMapper(mapper); 
+
+      // Adds actor to renderer, render window, and interactor
+      renderer.AddActor(actor);
+      renderWindow.AddRenderer(renderer);
+      renderWindowInteractor.SetRenderWindow(renderWindow);
+
+      // Join actors  
+      appender.AddInputData(transformPD.GetOutput());
+      appender.Update();
+
+      // Add the actors to the scene
+      writer.SetInputData(appender.GetOutput());
+      writer.Update();
+      writer.Write();
+    }
+  }
+  
+  public void writeVertexNormal3VectorsToVtkFile(String filename, double scale) {
+
+    vtkAppendPolyData appender = new vtkAppendPolyData();
+    vtkPolyDataWriter writer = new vtkPolyDataWriter();
+    writer.SetFileName(filename);
+
+    // Create a renderer, render window, and interactor
+    vtkRenderer renderer = new vtkRenderer();
+    vtkRenderWindow renderWindow = new vtkRenderWindow();
+    vtkRenderWindowInteractor renderWindowInteractor  = new vtkRenderWindowInteractor();
+
+    ListIterator<Vertex> tipVertices = this.surfaceTip.listIterator();
+    while(tipVertices.hasNext()) {
+      Vertex tipVertex = tipVertices.next();
+      double[] p = tipVertex.getCoords().toVector().toDoubleArray();
+      double[] n = tipVertex.getNormalVector().toDoubleArray();
+      double[] t = tipVertex.getTangentVector().toDoubleArray();
+      double[] c = tipVertex.getConormalVector().toDoubleArray();
+
+      //Create 3 arrows.
+      vtkArrowSource normalVector = new vtkArrowSource();
+      vtkArrowSource tangentVector = new vtkArrowSource();
+      vtkArrowSource conormalVector = new vtkArrowSource();
+
+      // Generate a start point
+      double[] startPoint = p;
+
+      // Compute a basis
+      double[] normalizedX = n;
+      double[] normalizedY = t;
+      double[] normalizedZ = c;
+
+      // Create the direction cosine matrix
+      vtkMatrix4x4 matrix1 = new vtkMatrix4x4();
+      matrix1.Identity();
+      for (int i = 0; i < 3; i++) {
+        matrix1.SetElement(i, 0, normalizedX[i]);
+        matrix1.SetElement(i, 1, normalizedY[i]);
+        matrix1.SetElement(i, 2, normalizedZ[i]);
+      }
+      vtkMatrix4x4 matrix2 = new vtkMatrix4x4();
+      matrix2.Identity();
+      for (int i = 0; i < 3; i++) {
+        matrix2.SetElement(i, 0, normalizedY[i]);
+        matrix2.SetElement(i, 1, normalizedZ[i]);
+        matrix2.SetElement(i, 2, normalizedX[i]);
+      }
+      vtkMatrix4x4 matrix3 = new vtkMatrix4x4();
+      matrix3.Identity();
+      for (int i = 0; i < 3; i++) {
+        matrix3.SetElement(i, 0, normalizedZ[i]);
+        matrix3.SetElement(i, 1, normalizedX[i]);
+        matrix3.SetElement(i, 2, normalizedY[i]);
+      }
+
+      // Apply the transforms
+      vtkTransform transform1 = new vtkTransform();
+      transform1.Translate(startPoint);
+      transform1.Concatenate(matrix1);
+      transform1.Scale(scale, scale, scale);
+      vtkTransform transform2 = new vtkTransform();
+      transform2.Translate(startPoint);
+      transform2.Concatenate(matrix2);
+      transform2.Scale(scale, scale, scale);
+      vtkTransform transform3 = new vtkTransform();
+      transform3.Translate(startPoint);
+      transform3.Concatenate(matrix3);
+      transform3.Scale(scale, scale, scale);
+
+      // Transform the polydata
+      vtkTransformPolyDataFilter transformPD1 = new vtkTransformPolyDataFilter();
+      transformPD1.SetTransform(transform1);
+      transformPD1.SetInputConnection(normalVector.GetOutputPort());
+      transformPD1.Update();
+      vtkTransformPolyDataFilter transformPD2 = new vtkTransformPolyDataFilter();
+      transformPD2.SetTransform(transform2);
+      transformPD2.SetInputConnection(tangentVector.GetOutputPort());
+      transformPD2.Update();
+      vtkTransformPolyDataFilter transformPD3 = new vtkTransformPolyDataFilter();
+      transformPD3.SetTransform(transform3);
+      transformPD3.SetInputConnection(conormalVector.GetOutputPort());
+      transformPD3.Update();
+
+      //Create a mapper and actor for the arrow
+      vtkPolyDataMapper mapper1 = new vtkPolyDataMapper();
+      mapper1.SetInputData(transformPD1.GetOutput());
+      vtkActor actor1 = new vtkActor();
+      actor1.SetMapper(mapper1); 
+      vtkPolyDataMapper mapper2 = new vtkPolyDataMapper();
+      mapper2.SetInputData(transformPD2.GetOutput());
+      vtkActor actor2 = new vtkActor();
+      actor2.SetMapper(mapper2);
+      vtkPolyDataMapper mapper3 = new vtkPolyDataMapper();
+      mapper3.SetInputData(transformPD3.GetOutput());
+      vtkActor actor3 = new vtkActor();
+      actor3.SetMapper(mapper3);
+
+      // Adds actor to renderer, render window, and interactor
+      renderer.AddActor(actor1);
+      renderer.AddActor(actor2);
+      renderer.AddActor(actor3);
+      renderWindow.AddRenderer(renderer);
+      renderWindowInteractor.SetRenderWindow(renderWindow);
+
+      // Join actors  
+      appender.AddInputData(transformPD1.GetOutput());
+      appender.AddInputData(transformPD2.GetOutput());
+      appender.AddInputData(transformPD3.GetOutput());
+      appender.Update();
+
+      // Add the actors to the scene
+      writer.SetInputData(appender.GetOutput());
+      writer.Update();
+      writer.Write();
+    }
+  }
+
+  /**
+   * Returns the list of vertices located at the tip of this surface discontinuity.
+   * @return the surfaceTip
+   */
+  public List<Vertex> getSurfaceTip() {
+    return surfaceTip;
+  }
+
+  /**
+   * Sets the list of vertices located at the tip of this surface discontinuity.
+   * @param surfaceTip the surfaceTip to set
+   */
+  public void setSurfaceTip(List<Vertex> surfaceTip) {
+    this.surfaceTip = surfaceTip;
+  }
+
+  /**
+   * Returns the 3D surface geometry of this surface discontinuity.
+   * @return the surfaceGeometry
+   */
+  public Surface3d getSurfaceGeometry() {
+    return surfaceGeometry;
+  }
+
+  /**
+   * Sets the 3D surface geometry of this surface discontinuity.
+   * @param surfaceGeometry the surfaceGeometry to set
+   */
+  public void setSurfaceGeometry(Surface3d surfaceGeometry) {
+    this.surfaceGeometry = surfaceGeometry;
+  }
+
+  /**
+   * Returns the path of the vtk file containing the surface discontinuity
+   * @return the surface discontinuity input file name
+   */
+  public String getSurface() {
+    return surface;
   }
   
 }

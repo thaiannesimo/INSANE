@@ -10,6 +10,11 @@ import CGAL.Kernel.Point_3;
 import CGAL.Kernel.Segment_3;
 import CGAL.Kernel.Triangle_3;
 import CGAL.Kernel.Vector_3;
+import br.ufmg.dees.insane.geometry.surface3d.Facet;
+import br.ufmg.dees.insane.geometry.surface3d.FacetEdge;
+import br.ufmg.dees.insane.geometry.surface3d.Surface3d;
+import br.ufmg.dees.insane.geometry.surface3d.Vertex;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.util.Collections;
@@ -73,6 +78,7 @@ public class DiscontinuityGeometryHandler3D {
   private Vector<Integer> m_TriangleOfTriangulationAbove;
   private Vector<Integer> m_TriangleOfTriangulationInObjectTriangleId;
   private Vector<Integer> m_TriangleOfTriangulationInObjectTetrahedronId;
+  private Surface3d surface3d;
  
   /* Load VTK shared libraries (.dll) on startup, print message if not found */
   static {        
@@ -217,6 +223,52 @@ public class DiscontinuityGeometryHandler3D {
     // write the triangle connect of the cut as segment connect
     int[][] cutConnectSegment = new int[numberOfCutTriangles * 3][2];
     getConnectSegmentOfConnectTriangle(numberOfCutTriangles, cutConnectTriangle, cutConnectSegment);
+    
+    // creates a surface3d geometry for computation of crack (cut) tip normal, conormal and tangent vectors at vertices of crack (cut) surface.
+    this.surface3d = new Surface3d();
+    this.surface3d.setLabel("crack surface");
+    for (int i = 0; i < numberOfCutPoints; i++) {
+      double x = cutGridPoints[i][0];
+      double y = cutGridPoints[i][1];
+      double z = cutGridPoints[i][2];
+      Vertex vertex = new Vertex();
+      vertex.setLabel(i);
+      vertex.setCoords(new IPoint3d(x, y, z));
+      this.surface3d.addVertex(vertex); 
+    }
+    
+    for(int i = 0; i < numberOfCutTriangles; i++) {
+      Facet facet = new Facet();
+      facet.setLabel(i);
+      Vertex a = this.surface3d.getMyVertices().get(cutConnectTriangle[i][0]);
+      Vertex b = this.surface3d.getMyVertices().get(cutConnectTriangle[i][1]);
+      Vertex c = this.surface3d.getMyVertices().get(cutConnectTriangle[i][2]);
+      facet.addVertex(a);
+      facet.addVertex(b);
+      facet.addVertex(c);
+      FacetEdge edge_ab = new FacetEdge();
+      edge_ab.addVertex(a);
+      edge_ab.addVertex(b);
+      FacetEdge edge_bc = new FacetEdge();
+      edge_bc.addVertex(b);
+      edge_bc.addVertex(c);
+      FacetEdge edge_ca = new FacetEdge();
+      edge_ca.addVertex(c);
+      edge_ca.addVertex(a);
+      facet.addEdge(edge_ab);
+      facet.addEdge(edge_bc);
+      facet.addEdge(edge_ca);
+      this.surface3d.addFacet(facet); 
+      if (!a.getFacetsIbelongTo().contains(facet)) {
+        a.addFacetIbelongTo(facet); 
+      }
+      if (!b.getFacetsIbelongTo().contains(facet)) {
+        b.addFacetIbelongTo(facet); 
+      }
+      if (!c.getFacetsIbelongTo().contains(facet)) {
+        c.addFacetIbelongTo(facet); 
+      }
+    }
 
     // write the cut as a vector of Triangle
     Vector<Triangle_3> cutTriangles = new Vector<Triangle_3>();
@@ -2259,6 +2311,95 @@ public class DiscontinuityGeometryHandler3D {
    */
   public Vector<IMatrix> getM_cutBoundaryTransformationMatrices() {
     return m_cutBoundaryTransformationMatrices;
+  }
+
+  /**
+   * Returns the 3D surface geometry.
+   * @return the surface3d
+   */
+  public Surface3d getSurface3d() {
+    return surface3d;
+  }
+  
+  /**
+   * Sets the 3D surface geometry.
+   * @param surface The vtk file containing the surface geometry
+   */
+  public void setSurface3d(String surface) {
+    // define the reader, the grid, the points and the array, to receive information read from the vtk file
+    vtkUnstructuredGridReader reader2 = new vtkUnstructuredGridReader();
+    reader2.SetFileName(surface);
+    reader2.Update();
+    vtkUnstructuredGrid myGrid = reader2.GetOutput();
+    vtkPoints myPoints = myGrid.GetPoints();
+    vtkCellArray myArray = myGrid.GetCells();
+
+    // get the connect of the cut in triangles
+    int numberOfNodesTriangle = 3;
+    int numberOfCells = myGrid.GetNumberOfCells();
+    int[][] cutConnectTriangle = new int[numberOfCells][3];
+    int ncutPoints = 0;
+    int numberOfCutPoints = getTriangleConnectFromVtkCellArray(myArray, numberOfNodesTriangle, cutConnectTriangle, numberOfCells, ncutPoints);
+    int numberOfCutTriangles = numberOfCells;
+
+    // get the points of the cut
+    Vector<Point_3> cutPoints = new Vector<Point_3>();
+    double[][] cutGridPoints = new double[numberOfCutPoints][3];
+    getPointsFromVtkCellArray(numberOfCutPoints, myPoints, 1, cutGridPoints, cutPoints); 
+
+    // clean up
+    reader2.Delete();
+
+    // write the triangle connect of the cut as segment connect
+    int[][] cutConnectSegment = new int[numberOfCutTriangles * 3][2];
+    getConnectSegmentOfConnectTriangle(numberOfCutTriangles, cutConnectTriangle, cutConnectSegment);
+    
+    // creates a surface3d geometry for computation of crack (cut) tip normal, conormal and tangent vectors at vertices of crack (cut) surface.
+    this.surface3d = new Surface3d();
+    this.surface3d.setLabel("crack surface");
+    for (int i = 0; i < numberOfCutPoints; i++) {
+      double x = cutGridPoints[i][0];
+      double y = cutGridPoints[i][1];
+      double z = cutGridPoints[i][2];
+      Vertex vertex = new Vertex();
+      vertex.setLabel(i);
+      vertex.setCoords(new IPoint3d(x, y, z));
+      this.surface3d.addVertex(vertex); 
+    }
+    
+    for(int i = 0; i < numberOfCutTriangles; i++) {
+      Facet facet = new Facet();
+      facet.setLabel(i);
+      Vertex a = this.surface3d.getMyVertices().get(cutConnectTriangle[i][0]);
+      Vertex b = this.surface3d.getMyVertices().get(cutConnectTriangle[i][1]);
+      Vertex c = this.surface3d.getMyVertices().get(cutConnectTriangle[i][2]);
+      facet.addVertex(a);
+      facet.addVertex(b);
+      facet.addVertex(c);
+      FacetEdge edge_ab = new FacetEdge();
+      edge_ab.addVertex(a);
+      edge_ab.addVertex(b);
+      FacetEdge edge_bc = new FacetEdge();
+      edge_bc.addVertex(b);
+      edge_bc.addVertex(c);
+      FacetEdge edge_ca = new FacetEdge();
+      edge_ca.addVertex(c);
+      edge_ca.addVertex(a);
+      facet.addEdge(edge_ab);
+      facet.addEdge(edge_bc);
+      facet.addEdge(edge_ca);
+      facet.computeNormalVector();
+      this.surface3d.addFacet(facet); 
+      if (!a.getFacetsIbelongTo().contains(facet)) {
+        a.addFacetIbelongTo(facet); 
+      }
+      if (!b.getFacetsIbelongTo().contains(facet)) {
+        b.addFacetIbelongTo(facet); 
+      }
+      if (!c.getFacetsIbelongTo().contains(facet)) {
+        c.addFacetIbelongTo(facet); 
+      }
+    }
   }
   
   

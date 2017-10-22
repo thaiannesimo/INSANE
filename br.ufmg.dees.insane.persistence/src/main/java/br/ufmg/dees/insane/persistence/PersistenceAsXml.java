@@ -53,6 +53,8 @@ import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.Voronoi;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.geometry.surface3d.Facet;
+import br.ufmg.dees.insane.geometry.surface3d.Surface3d;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackConstModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelLeukartSimo;
@@ -213,6 +215,7 @@ import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.CrackData;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressMethod;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityGeometryHandler3D;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.SurfaceDiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
@@ -7734,6 +7737,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         fillFileFromIsWithCrackPropagation();
       }
       fillVtkFilesFromDisplacedMesh();
+      fillVtkTipNormalVectorsFileFromSurfaceDiscontinuity();
+      fillVtkNormalVectorsFileFromSurfaceDiscontinuity();
     }
 
     fillFileFromLoadings();
@@ -13849,6 +13854,91 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         cellContainerVTK.InsertNextCell(currentCell);
       }
       currentCell.Initialize();
+    }
+  }
+  
+  public void fillVtkTipNormalVectorsFileFromSurfaceDiscontinuity() {
+    if (((GFemModel) model).getDiscontinuities2().size() != 0) {
+      // define output filename
+      StringBuilder sbBaseFileName = new StringBuilder();
+      sbBaseFileName.append(path).append(File.separator).append("RESULTS").append(File.separator).append("SURFACE_DISCONTINUITY").append(File.separator);
+      File directory = new File(String.valueOf(sbBaseFileName));
+      if (!directory.exists()) {
+        directory.mkdir();
+      }
+      DecimalFormat fmt = new DecimalFormat();
+      fmt.applyPattern("000");
+      StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
+      if (this.getSolution() instanceof StaticEquilibriumPath) {
+        completeFilename1.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
+      }
+      completeFilename1.append("Tip_Normal_Vectors");
+      completeFilename1.append(".vtk");
+      
+      StringBuilder completeFilename2 = new StringBuilder(sbBaseFileName);
+      if (this.getSolution() instanceof StaticEquilibriumPath) {
+        completeFilename2.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
+      }
+      completeFilename2.append("Tip_Tangent_Vectors");
+      completeFilename2.append(".vtk");
+      
+      StringBuilder completeFilename3 = new StringBuilder(sbBaseFileName);
+      if (this.getSolution() instanceof StaticEquilibriumPath) {
+        completeFilename3.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
+      }
+      completeFilename3.append("Tip_Conormal_Vectors");
+      completeFilename3.append(".vtk");
+      
+      SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) model).getDiscontinuities2().get(0);
+      Facet facet = surfaceDiscontinuity.getSurfaceGeometry().getMyFacets().get(0);
+      double sizeOfFacet = Math.sqrt(facet.getMyArea());
+      double scale = 0.5 * sizeOfFacet;
+      surfaceDiscontinuity.writeVertexNormalVectorsToVtkFile(completeFilename1.toString(), scale); 
+      surfaceDiscontinuity.writeVertexTangentVectorsToVtkFile(completeFilename2.toString(), scale);
+      surfaceDiscontinuity.writeVertexConormalVectorsToVtkFile(completeFilename3.toString(), scale);
+    }
+  }
+  
+  public void fillVtkNormalVectorsFileFromSurfaceDiscontinuity() {
+    if (((GFemModel) model).getDiscontinuities2().size() != 0) {
+      SurfaceDiscontinuityByGfem sd = ((GFemModel) model).getDiscontinuities2().get(0);
+      DiscontinuityGeometryHandler3D geoHand = sd.getGeometryHandler(); 
+      Surface3d surfaceGeometry = geoHand.getSurface3d();
+      
+      List<br.ufmg.dees.insane.geometry.surface3d.Vertex> vertices = surfaceGeometry.getMyVertices();
+      ListIterator<br.ufmg.dees.insane.geometry.surface3d.Vertex> vts = vertices.listIterator();
+      while (vts.hasNext()) {
+        br.ufmg.dees.insane.geometry.surface3d.Vertex vt = vts.next();
+        vt.setTipVertex(true);
+      }
+      sd.setSurfaceTip(vertices); 
+      // computes normal vector at vertices belonging to the surface tip
+      surfaceGeometry.computeOffsetQuadricNormalVectors(vertices); 
+      // computes tangent vector at vertices belonging to the surface tip
+      surfaceGeometry.computeTangentVectors(vertices);
+      // computes conormal vector at vertices belonging to the surface tip
+      surfaceGeometry.computeConormalVectors(vertices);
+      
+      // define output filename
+      StringBuilder sbBaseFileName = new StringBuilder();
+      sbBaseFileName.append(path).append(File.separator).append("RESULTS").append(File.separator).append("SURFACE_DISCONTINUITY").append(File.separator);
+      File directory = new File(String.valueOf(sbBaseFileName));
+      if (!directory.exists()) {
+        directory.mkdir();
+      }
+      DecimalFormat fmt = new DecimalFormat();
+      fmt.applyPattern("000");
+      StringBuilder completeFilename = new StringBuilder(sbBaseFileName);
+      if (this.getSolution() instanceof StaticEquilibriumPath) {
+        completeFilename.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
+      }
+      completeFilename.append("Normal_Vectors");
+      completeFilename.append(".vtk");
+      
+      Facet facet = surfaceGeometry.getMyFacets().get(0);
+      double sizeOfFacet = Math.sqrt(facet.getMyArea());
+      double scale = 0.5 * sizeOfFacet;
+      sd.writeVertexNormalVectorsToVtkFile(completeFilename.toString(), scale);
     }
   }
 
