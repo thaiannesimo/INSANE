@@ -19,6 +19,7 @@ public class TriangularInterfaceElement extends Triangular {
   private static final long serialVersionUID = 1L;
   /** The HEIGHT of this Element. */
   private static final String HEIGHT = "HEIGHT";
+  /** The BASE of this Element. */
   private static final String BASE = "BASE";
 
   /**
@@ -29,7 +30,9 @@ public class TriangularInterfaceElement extends Triangular {
    */
   public IVector getPointInternalVariables(Degeneration dg) {
 
-    // Estratégia para ordenar os nós de acordo com as distâncias entre eles./
+    // Strategy to order the nodes of the given triangle, according to the larger side of the triangle, 
+    // and the clockwise.
+    
     double dist1 = ((ElementNode) this.getNode(0)).getNode().getPoint()
         .distance(((ElementNode) this.getNode(1)).getNode().getPoint());
     double dist2 = ((ElementNode) this.getNode(1)).getNode().getPoint()
@@ -59,10 +62,9 @@ public class TriangularInterfaceElement extends Triangular {
       k = dist1;
     }
 
-    // Obtenção das variáveis de deslocamento locais da projeção do ponto 1 a
-    // partir dos valores de deslocamento locais dos outros nós do elemento de
-    // interface.
-
+    //Obtaining the rotating characteristics of the triangle relative 
+    //to the new local coordinate system s and n.
+    
     double cosTeta = (n3.getX() - n2.getX()) / k;
     double senTeta = (n3.getY() - n2.getY()) / k;
 
@@ -102,7 +104,6 @@ public class TriangularInterfaceElement extends Triangular {
     epsilonTilde.setElement(2, (un3 - un2) / (2 * k));
 
     double a = n1.getPoint().distance(n2.getPoint());
-
     double b2 = Math.sqrt(Math.pow(a, 2) - Math.pow(h, 2));
     double alfa = b2 / k;
 
@@ -135,7 +136,14 @@ public class TriangularInterfaceElement extends Triangular {
     return epsilonGlobal;
   }
 
-  // Retorna o vetor de deslocamentos na ordem dos nós passados de parâmetro.
+  /**
+   * Method that order the nodes of the given triangle according to the interface element, 
+   * and gives the displacements vector in that specific order.
+   * @param n1 node N1, after re-ordering the nodes.
+   * @param n2 node N2, after re-ordering the nodes.
+   * @param n3 node N3, after re-ordering the nodes.
+   * @return v the vector of displacements in the re-ordered.
+   */
 
   private IVector getStateVariables(Node n1, Node n2, Node n3) {
 
@@ -149,11 +157,16 @@ public class TriangularInterfaceElement extends Triangular {
     return v;
   }
 
-  // Cálculo da altura do triângulo.
-
+  /**
+   * Method that calculates the triangle area, and returns its height.
+   * @param n1 node N1, after re-ordering the nodes.
+   * @param n2 node N2, after re-ordering the nodes.
+   * @param n3 node N3, after re-ordering the nodes.
+   * @param b base of the triangle.
+   * @return h the height of the triangle.
+   */
   private double getH(Node n1, Node n2, Node n3, double b) {
 
-    // Cálculo da área do triângulo
     IMatrix coord = new IMatrix(3, 3);
 
     coord.setElement(0, 0, n1.getX());
