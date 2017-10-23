@@ -46,7 +46,7 @@ import java.util.LinkedList;
  * @author Humberto Monteiro
  * 
  */
-public class MesostructureModel extends Model {
+public class RandomParticleDistributionModel extends Model {
   
   /** The numerical model to be used to solve the problem. */
   private Model numericalModel;
@@ -60,12 +60,7 @@ public class MesostructureModel extends Model {
   
   /** The data manager. */
   private ParticleDataManager dataManager;
-  
-  /** The default constructor. */
-  public MesostructureModel() {
-
-  }
-    
+      
   /**
    * Boots up this model.
    */
