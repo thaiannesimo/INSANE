@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.model.mesostructuremodel.MesoModelConstants;
 import br.ufmg.dees.insane.model.mesostructuremodel.particles.IrregularParticle;
 import br.ufmg.dees.insane.model.mesostructuremodel.particles.Particle;
 import br.ufmg.dees.insane.model.mesostructuremodel.particles.SphericalParticle;
+import br.ufmg.dees.insane.model.modeldatamanager.ModelDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IPolygon;
@@ -66,30 +67,30 @@ import java.util.ListIterator;
  * @author Humberto Monteiro
  *  
  */
-public class FemSetuper implements Setupable {
+public class FemRandomParticleDistSetuper implements Setupable {
 
   @Override
-  public void setUp(Model numericalModel, ParticleDataManager dataManager, 
+  public void setUp(Model numericalModel, ModelDataManager dataManager, 
       String numericalTreatType) {
 
     //(1) CONFORM MESH:
     if (numericalTreatType.equals(MesoModelConstants.CONFORM_MESH)) {
-      setUpConformMeshApproach(numericalModel, dataManager);
+      setUpConformMeshApproach(numericalModel, (ParticleDataManager) dataManager);
     }
 
     // (2) NON-CONFORM MESH 1 (PIXEL/VOXEL APPROACH):
     if (numericalTreatType.equals(MesoModelConstants.NON_CONFORM_MESH_PIXEL)) {
-      setUpNonConformMeshPixelApproach(numericalModel, dataManager);
+      setUpNonConformMeshPixelApproach(numericalModel, (ParticleDataManager) dataManager);
     }
     
     // (3) NON-CONFORM MESH 2 (MULTI-PHASE ELEMENT APPROACH):
     if (numericalTreatType.equals(MesoModelConstants.NON_CONFOM_MESH_MULTIPHASE)) {
-      setUpNonConformMeshMultiphaseElementApproach(numericalModel, dataManager);
+      setUpNonConformMeshMultiphaseElementApproach(numericalModel, (ParticleDataManager) dataManager);
     }
     
     // (4) LATTICE FEM MODEL:
     if (numericalTreatType.equals(MesoModelConstants.LATTICE)) {
-      setUpLatticeModelApproach(numericalModel, dataManager);
+      setUpLatticeModelApproach(numericalModel, (ParticleDataManager) dataManager);
     }  
 
   }
