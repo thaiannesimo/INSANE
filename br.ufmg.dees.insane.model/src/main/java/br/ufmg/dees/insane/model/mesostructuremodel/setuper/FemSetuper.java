@@ -59,7 +59,7 @@ import java.util.ListIterator;
  * <p>(3) NON-CONFORM MESH 2 (MULTIPHASE ELEMENT APPROACH): On the initial inputed
  * mesh, the particles geometries are superimposed and to each integration point
  * a specific material (dgn) is appointed, depending on where this point lies (whether
- * it is inside a particle or whether it lies outside the particles). //TODO
+ * it is inside a particle or whether it lies outside the particles). 
  * 
  * <p>(4) LATTICE FEM MODEL: //TODO
  * 
@@ -100,7 +100,7 @@ public class FemSetuper implements Setupable {
   }
     
   /**
-   * NON-CONFORM MESH 2 (PIXEL/VOXEL APPROACH): On the initial inputed mesh, the
+   * NON-CONFORM MESH 1 (PIXEL/VOXEL APPROACH): On the initial inputed mesh, the
    * particles geometries are superimposed and to each element cut by the
    * particle boundary or inside of it, this routine assigns the properties of
    * the particle.
@@ -109,9 +109,10 @@ public class FemSetuper implements Setupable {
    * is, the method replaces the inputed degeneration by the one related to the
    * particle.
    * 
-   * <p>As the Setuper acts after the Model initialization (in order to maintain Insane
-   * data flow), the degeneration are already created and initialized (with its 
-   * Representation set, etc.). So it's necessary to 'reset' the degenerations to the 
+   * <p>The Setuper acts after the Model initialization (which creates all the 
+   * elements integration points - dgn). So in order to maintain Insane data flow 
+   * and as the degeneration are already created and initialized (with its 
+   * Representation set, etc.), it's necessary to 'reset' the degenerations to the 
    * Model ones and then initialize the elements again; (Assembler.init() -> 
    * Model.init() -> Element.init() -> Degeneration.init()). 
    * 
@@ -152,7 +153,7 @@ public class FemSetuper implements Setupable {
   } // end setUpNonConformMeshPixelApproach
   
   /**
-   * NON-CONFORM MESH 3 (MULTI-PHASE ELEMENT APPROACH): On the initial inputed
+   * NON-CONFORM MESH 2 (MULTI-PHASE ELEMENT APPROACH): On the initial inputed
    * mesh, the particles geometries are superimposed and to each integration point
    * a specific material (dgn) is appointed, depending on where this point lies (whether
    * it is inside a particle or whether it lies outside the particles).
@@ -161,9 +162,10 @@ public class FemSetuper implements Setupable {
    * or not; if it is, the method replaces the inputed degeneration by the one related 
    * to the particle.
    * 
-   * <p>As the Setuper acts after the Model initialization (in order to maintain Insane
-   * data flow), the degeneration are already created and initialized (with its 
-   * Representation set, etc.). So it's necessary to 'reset' the degenerations to the 
+   * <p>The Setuper acts after the Model initialization (which creates all the 
+   * elements integration points - dgn). So in order to maintain Insane data flow 
+   * and as the degeneration already are created and initialized (with its 
+   * Representation set, etc.), it's necessary to 'reset' the degenerations to the 
    * Model ones and then initialize the elements again; (Assembler.init() -> 
    * Model.init() -> Element.init() -> Degeneration.init()). 
    * 
@@ -375,6 +377,8 @@ public class FemSetuper implements Setupable {
    * @param point A point. 
    * @param particle A particle
    * @return true, if it is or false, otherwise.
+   * 
+   * @author Humberto Monteiro
    */
   private boolean isInsideParticle(IPoint3d point, Particle particle) {
     boolean isInsideParticle = false;
@@ -401,6 +405,8 @@ public class FemSetuper implements Setupable {
    * @see Element
    * 
    * @param element An element
+   * 
+   * @author Humberto Monteiro
    */
   private void init(Element element) {
     element.initDegenerations();
