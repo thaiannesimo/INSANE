@@ -7,7 +7,8 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.model.mesostructuremodel.MesostructureModel;
+import br.ufmg.dees.insane.model.mesostructuremodel.RandomDegenerationPitangueiraModel;
+import br.ufmg.dees.insane.model.mesostructuremodel.RandomParticleDistributionModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
@@ -27,7 +28,7 @@ public class StandaloneSolver2 {
     // Getting input file
     String path = "/home/users/insane/humberto/Documents/Insane/MesostrucureModel";
     //String path = "C:\\Users\\humbe_000\\Documents\\01_Mestrado_Doutorado\\01_UFMG\\04_INSANE\\01_Testes\\Mesostructure";
-    String name = "novoTeste";
+    String name = "pitangaTeste";
     String fileName = path + File.separator + name + ".xml";
 
     // Setting file to persistence
@@ -47,20 +48,20 @@ public class StandaloneSolver2 {
     // Solving
     try {
       Assembler a = null;
-      if (((MesostructureModel) p.getModel()).getNumericalModel() instanceof FemModel) {
+      if (p.getModel() instanceof FemModel || ((RandomParticleDistributionModel) p.getModel()).getNumericalModel() instanceof FemModel) {
         a = new FemAssembler();
       }
-
+      
       //Initializing persistence; conversation between assembler, model and solution
       p.setId("Main");
       p.init();
 
-      if (p.getModel() instanceof MesostructureModel) {
-        ((MesostructureModel) p.getModel()).initDataManager();
+      if (p.getModel() instanceof RandomParticleDistributionModel) {
+        ((RandomParticleDistributionModel) p.getModel()).initDataManager();
         //((MesostructureModel) p.getModel()).setupNumericalModel();
-        ((MesostructureModel) p.getModel()).mirror();
-        a.setModel(((MesostructureModel) p.getModel()).getNumericalModel());
-        ((MesostructureModel) p.getModel()).getNumericalModel().addObserver(p);
+        ((RandomParticleDistributionModel) p.getModel()).mirror();
+        a.setModel(((RandomParticleDistributionModel) p.getModel()).getNumericalModel());
+        ((RandomParticleDistributionModel) p.getModel()).getNumericalModel().addObserver(p);
 
       } else { // original
         a.setModel(p.getModel());
@@ -72,7 +73,13 @@ public class StandaloneSolver2 {
       // chamar setuper aqui (após o
       // setAssembler->assembler.init->model.init->elem.init (cria degenearacoes)
       // Setting up the numerical model
-      ((MesostructureModel) p.getModel()).setUpNumericalModel();
+      if (p.isRandomParticleModel) {
+        ((RandomParticleDistributionModel) p.getModel()).setUpNumericalModel();
+      }
+      
+      // RandomDegenerationModel
+      ((RandomDegenerationPitangueiraModel) p.getModel()).setUp(p.getModel(), null, null);
+
 
       // Setting loads
       Iterator<LoadCombination> it = p.getModel().getLoadCombinationsList().iterator();
