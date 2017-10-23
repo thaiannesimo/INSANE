@@ -26,20 +26,25 @@
 
 package br.ufmg.dees.insane.model.mesostructuremodel;
 
-import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femmodel.FemModel;
-import br.ufmg.dees.insane.model.mesostructuremodel.setuper.Setupable;
-import br.ufmg.dees.insane.model.modeldatamanager.ModelDataManager;
-
+import java.sql.Array;
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.mesostructuremodel.setuper.Setupable;
+import br.ufmg.dees.insane.model.modeldatamanager.ModelDataManager;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
 /**
- * This model comprises a FemModel with random properties degenerations (integration
- * points). It seeks to represent mesoscale material heterogeneity through a random
- * assignment of material properties within the set of integration points of the mesh,
- * respecting a prescribed mixture proportion. Besides that, it combines local 
- * (constitutive) and global (structural) properties by using a interpolation function
- * based on the so-called Heterogeneity Index (Indice de Heterogeneidade - IH).
+ * This model comprises a FemModel containing degenerations (integration points) with 
+ * material properties randomly chose from a list of materials. It seeks to represent 
+ * mesoscale material heterogeneity through a random assignment of material properties
+ * within the set of integration points of the mesh,respecting a prescribed mixture 
+ * proportion. Besides that, it combines local (constitutive) and global (structural) 
+ * properties by using a interpolation function based on the so-called 
+ * Heterogeneity Index (Indice de Heterogeneidade - IH).
  * This model was developed by Pitangueira (1998).
  *  
  * <p>Reference:
@@ -64,12 +69,21 @@ public class RandomDegenerationPitangueiraModel extends FemModel implements Setu
 
   @Override
   public void setUp(Model numericalModel, ModelDataManager dataManager, String numericalTreatType) {
-    // TODO Auto-generated method stub
+    for (Element element : this.getElementsList()) {
+      
+    }
     
   }
   
-  public void computeHetegoneneityIndex() {
+  public void computeHetegoneneityIndex(Element element) {
     
+
+    double ih = basicCellSize;
+  }
+  
+  public double getDegenerationVolume(Element element) {  
+    
+    return 0.0;
   }
 
   public ArrayList<String> getMixtureProportion() {

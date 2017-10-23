@@ -13,16 +13,12 @@ public class RandomDegeneration extends PrescribedDegeneration {
   
   private double degenerationVolume;
 
-  public double getDegenerationVolume() {
+  public double getDegenerationVolume() {   
     return degenerationVolume;
   }
 
   public void setDegenerationVolume(double degenerationVolume) {
     this.degenerationVolume = degenerationVolume;
   }
-  
-  
-  
-  
 
 }
