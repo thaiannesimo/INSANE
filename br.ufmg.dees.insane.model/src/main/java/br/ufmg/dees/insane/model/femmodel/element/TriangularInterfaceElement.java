@@ -42,40 +42,21 @@ public class TriangularInterfaceElement extends Triangular {
     Node n3 = new Node();
     double k = 0;
 
-    if (dist1 < dist2) {
-      if (dist2 < dist3) {
-        n1 = ((ElementNode) this.getNode(1)).getNode();
-        n2 = ((ElementNode) this.getNode(0)).getNode();
-        n3 = ((ElementNode) this.getNode(2)).getNode();
-        k = dist3;
-      } else if (dist3 < dist1) {
-        n1 = ((ElementNode) this.getNode(0)).getNode();
-        n2 = ((ElementNode) this.getNode(2)).getNode();
-        n3 = ((ElementNode) this.getNode(1)).getNode();
-        k = dist2;
-      } else if (dist3 > dist1) {
-        n1 = ((ElementNode) this.getNode(0)).getNode();
-        n2 = ((ElementNode) this.getNode(1)).getNode();
-        n3 = ((ElementNode) this.getNode(2)).getNode();
-        k = dist2;
-      }
-    } else if (dist2 < dist1) {
-      if (dist1 < dist3) {
-        n1 = ((ElementNode) this.getNode(1)).getNode();
-        n2 = ((ElementNode) this.getNode(2)).getNode();
-        n3 = ((ElementNode) this.getNode(0)).getNode();
-        k = dist3;
-      } else if (dist3 < dist2) {
-        k = dist1;
-        n1 = ((ElementNode) this.getNode(2)).getNode();
-        n2 = ((ElementNode) this.getNode(0)).getNode();
-        n3 = ((ElementNode) this.getNode(1)).getNode();
-      } else if (dist3 > dist2) {
-        n1 = ((ElementNode) this.getNode(2)).getNode();
-        n2 = ((ElementNode) this.getNode(1)).getNode();
-        n3 = ((ElementNode) this.getNode(0)).getNode();
-        k = dist1;
-      }
+    if (dist3 > dist1 & dist3 > dist2) {
+      n1 = ((ElementNode) this.getNode(1)).getNode();
+      n2 = ((ElementNode) this.getNode(2)).getNode();
+      n3 = ((ElementNode) this.getNode(0)).getNode();
+      k = dist3;
+    } else if (dist2 > dist1 & dist2 > dist3) {
+      n1 = ((ElementNode) this.getNode(0)).getNode();
+      n2 = ((ElementNode) this.getNode(1)).getNode();
+      n3 = ((ElementNode) this.getNode(2)).getNode();
+      k = dist2;
+    } else {
+      n1 = ((ElementNode) this.getNode(2)).getNode();
+      n2 = ((ElementNode) this.getNode(0)).getNode();
+      n3 = ((ElementNode) this.getNode(1)).getNode();
+      k = dist1;
     }
 
     // Obtenção das variáveis de deslocamento locais da projeção do ponto 1 a
@@ -109,12 +90,11 @@ public class TriangularInterfaceElement extends Triangular {
     this.setElementValues(TriangularInterfaceElement.HEIGHT, h);
     this.setElementValues(TriangularInterfaceElement.BASE, k);
 
-
     double us2 = u.getElement(2);
     double un2 = u.getElement(3);
     double us3 = u.getElement(4);
     double un3 = u.getElement(5);
-    
+
     IVector epsilonTilde = new IVector(3);
 
     epsilonTilde.setElement(0, (us3 - us2) / k);
@@ -122,26 +102,24 @@ public class TriangularInterfaceElement extends Triangular {
     epsilonTilde.setElement(2, (un3 - un2) / (2 * k));
 
     double a = n1.getPoint().distance(n2.getPoint());
-    
+
     double b2 = Math.sqrt(Math.pow(a, 2) - Math.pow(h, 2));
     double alfa = b2 / k;
-    alfa = 0.0;
-    
-    
-    double us1 = u.getElement(0);  
-    double un1 = u.getElement(1);   
+
+    double us1 = u.getElement(0);
+    double un1 = u.getElement(1);
     double un1proj = (alfa * un3) + ((1 - alfa) * un2);
     double us1proj = (alfa * us3) + ((1 - alfa) * us2);
-    
+
     IVector epsilonHat = new IVector(3);
     epsilonHat.setElement(0, 0);
-    epsilonHat.setElement(1, (un1 - un1proj) /  h);
+    epsilonHat.setElement(1, (un1 - un1proj) / h);
     epsilonHat.setElement(2, (us1 - us1proj) / (2 * h));
 
     IVector epsilonLocal = epsilonTilde.add2(epsilonHat);
-    
+
     IMatrix aux = new IMatrix(3, 3);
-    
+
     aux.setElement(0, 0, Math.pow(cosTeta, 2));
     aux.setElement(0, 1, Math.pow(senTeta, 2));
     aux.setElement(0, 2, 2 * senTeta * cosTeta);
@@ -151,7 +129,7 @@ public class TriangularInterfaceElement extends Triangular {
     aux.setElement(2, 0, -senTeta * cosTeta);
     aux.setElement(2, 1, senTeta * cosTeta);
     aux.setElement(2, 2, (Math.pow(cosTeta, 2) - Math.pow(senTeta, 2)));
-    
+
     IVector epsilonGlobal = aux.mul(epsilonLocal);
 
     return epsilonGlobal;
@@ -175,7 +153,7 @@ public class TriangularInterfaceElement extends Triangular {
 
   private double getH(Node n1, Node n2, Node n3, double b) {
 
-    //  Cálculo da área do triângulo
+    // Cálculo da área do triângulo
     IMatrix coord = new IMatrix(3, 3);
 
     coord.setElement(0, 0, n1.getX());
@@ -191,7 +169,6 @@ public class TriangularInterfaceElement extends Triangular {
     double area = coord.determinantLu();
     double h = (area) / b;
     h = Math.abs(h);
-    h = 0.0001;
     return h;
   }
 }
