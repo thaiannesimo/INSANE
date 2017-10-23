@@ -235,9 +235,10 @@ import br.ufmg.dees.insane.model.hpcloudmodel.hpquadrilateralcell.HpQuadrilatera
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametric;
 import br.ufmg.dees.insane.model.mesostructuremodel.MesoModelConstants;
-import br.ufmg.dees.insane.model.mesostructuremodel.MesostructureModel;
+import br.ufmg.dees.insane.model.mesostructuremodel.RandomDegenerationPitangueiraModel;
+import br.ufmg.dees.insane.model.mesostructuremodel.RandomParticleDistributionModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.particles.Sieves;
-import br.ufmg.dees.insane.model.mesostructuremodel.setuper.FemSetuper;
+import br.ufmg.dees.insane.model.mesostructuremodel.setuper.FemRandomParticleDistSetuper;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.model.mfreemodel.influencedomain.Brick;
 import br.ufmg.dees.insane.model.mfreemodel.influencedomain.Circle;
@@ -462,7 +463,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   private double lambda;
   
   /** Indicator of MesostructureModel */
-  public static boolean isMesostructural = false;
+  public static boolean isRandomParticleModel = false;
   
   /** A data manager which helps some models in the pre-processing stage */
   private ModelDataManager dataManager;
@@ -491,10 +492,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   public void fillInsaneFromFile(String fileName) throws Exception {
     fillModelFromFile(fileName);
     
-    if (model instanceof MesostructureModel) {
-      isMesostructural = true;
-      fillParticleParametersFromFile(fileName);
+    if (model instanceof RandomParticleDistributionModel) {
+      isRandomParticleModel = true;
+      fillRandomParticleParametersFromFile(fileName);
     }    
+    
+    if (model instanceof RandomDegenerationPitangueiraModel) {
+      fillRandomDegenerationModelParametersFromFile(fileName);
+    } 
     
     fillSolutionFromFile(fileName);
     
@@ -1215,7 +1220,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         } else if (this.model instanceof BemModel) {
           step.setSolverAdapter(new BemSolverAdapter());
         } else if (this.model instanceof FemModel 
-            || ((MesostructureModel) model).getNumericalModel() instanceof FemModel) {
+            || ((RandomParticleDistributionModel) model).getNumericalModel() instanceof FemModel) {
           step.setSolverAdapter(new FemSolverAdapter());
         }
 
@@ -1709,8 +1714,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           model = new GFemModel();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("BemModel")) {
           model = new BemModel();
-        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("MesostructureModel")) {
-          model = new MesostructureModel(); 
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals(MesoModelConstants.RANDOM_PARTICLE_DIST_MODEL)) {
+          model = new RandomParticleDistributionModel(); 
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals(MesoModelConstants.RANDOM_DEGENERATION_MODEL)) {
+          model = new RandomDegenerationPitangueiraModel(); 
           
         } else {
           Exception e = new Exception("Invalid Model Class");
@@ -7603,11 +7610,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    * @param fileName The data file.
    * @throws Exception An exception corresponding to a problem in reading the data.
    */
-  public void fillParticleParametersFromFile(String fileName) {
+  public void fillRandomParticleParametersFromFile(String fileName) {
 
     // Instantiating the data manager and setting it in the model
     ParticleDataManager dataManager = new ParticleDataManager();
-    ((MesostructureModel) this.getModel()).setDataManager(dataManager); 
+    ((RandomParticleDistributionModel) this.getModel()).setDataManager(dataManager); 
 
     try {
       OMElement root = readXmlFile(fileName);
@@ -7631,11 +7638,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         text = xmlElement.getText().trim();
         dataManager.setNumericalModelId(text);
         if (text.equals(FemModel.class.getSimpleName())) {
-          ((MesostructureModel) this.getModel()).setNumericalModel(new FemModel());
-          ((MesostructureModel) this.getModel()).setSetuper(new FemSetuper());
+          ((RandomParticleDistributionModel) this.getModel()).setNumericalModel(new FemModel());
+          ((RandomParticleDistributionModel) this.getModel()).setSetuper(new FemRandomParticleDistSetuper());
         }
         if (text.equals(GFemModel.class.getSimpleName())) {
-          ((MesostructureModel) this.getModel()).setNumericalModel(new GFemModel());
+          ((RandomParticleDistributionModel) this.getModel()).setNumericalModel(new GFemModel());
           fillEnrichmentListFromFile(fileName);
           fillPenaltyParameterFromFile(fileName);
           fillKappaCauchyFromFile(fileName);
@@ -7651,7 +7658,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.NUMERICAL_TREAT_TYPE));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        ((MesostructureModel) this.getModel()).setNumericalTreatType(text);
+        ((RandomParticleDistributionModel) this.getModel()).setNumericalTreatType(text);
         dataManager.setNumericalTreatTypeId(text);
       }
       
@@ -7796,6 +7803,77 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     }
     
   }
+  /**
+   * Fill the RandomDegenerationModel (Pitangueira 1998) with the necessary input 
+   * information
+   * 
+   * @param fileName The data file.
+   * @throws Exception An exception corresponding to a problem in reading the data.
+   */
+  public void fillRandomDegenerationModelParametersFromFile(String fileName) {
+    try {
+      OMElement root = readXmlFile(fileName);
+      String ns = root.getNamespace().getNamespaceURI();
+      OMElement xmlElement;
+      String text;
+
+      // Read "<Model ...>"
+      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      
+      // Read "<RandomDegenerationParameters>"
+      OMElement rdElement = modelElement.getFirstChildWithName(new QName(ns, MesoModelConstants.RANDOM_DEGENERATION_PARAMETERS));
+    
+      // Read "<MixtureProportions...>"
+      xmlElement = rdElement.getFirstChildWithName(new QName(ns, MesoModelConstants.MIXTURE_PROPORTIONS));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+        ArrayList<String> aux = new ArrayList<String>();
+        while (stk.hasMoreElements()) {
+          aux.add(stk.nextToken());                  
+        }
+        ((RandomDegenerationPitangueiraModel) model).setMixtureProportion(aux);
+      }
+      
+      // Read "<BasicCellSize...>"
+      xmlElement = rdElement.getFirstChildWithName(new QName(ns, MesoModelConstants.BASIC_CELL_SIZE));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((RandomDegenerationPitangueiraModel) model).setBasicCellSize(Double.parseDouble(text));
+      }
+      
+      /* Read "<MaterialLabelsList...>" 
+       * (the order indicates which material is matrix, which one is aggregate and which
+       * one is interface)
+       */
+      xmlElement = rdElement.getFirstChildWithName(new QName(ns, MesoModelConstants.MATERIAL_LABELS));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+        ArrayList<String> aux = new ArrayList<String>();
+        while (stk.hasMoreElements()) {
+          aux.add(stk.nextToken());                  
+        }
+        ((RandomDegenerationPitangueiraModel) model).setMaterialLabels(aux);
+      }
+      
+      /* Read "<DegenerationLabelsList...>" 
+       * (the order indicates which dgn is matrix and which one is aggregate)
+       */
+      xmlElement = rdElement.getFirstChildWithName(new QName(ns, MesoModelConstants.DEGENERATION_LABELS));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+        ArrayList<String> aux = new ArrayList<String>();
+        while (stk.hasMoreElements()) {
+          aux.add(stk.nextToken());                  
+        }
+        ((RandomDegenerationPitangueiraModel) model).setDegenerationLabels(aux);
+      }
+    } catch (Exception e) {
+      System.out.println("Error fill Random Degeneration (Pitangueira 1998) Parameters");
+    }
+  }
 
   // ***********************************************************************************************************
 
@@ -7846,7 +7924,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   public void fillFileFromModelOutputData() {
     fillFileFromSolution();
     fillFileFromModelTree();
-    if (isMesostructural) {
+    if (isRandomParticleModel) {
       fillFileFromParticleParametersInputData();  
     }
     if (model instanceof NonLocalFemModel) {
@@ -12207,7 +12285,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             // ***ELEMENTS' DEGENERATIONS TREE***
             // Creating element "ElmDegenerations"
             OMElement elmElmDegenerations = fac.createOMElement("ElmDegenerations", "http://www.dees.ufmg.br", null);
-            if (isMesostructural) {
+            if (isRandomParticleModel) {
               // If MesostructureModel it's possible to have different dgn inside an element - HM
               ListIterator<Degeneration> elmDgnIter = elm.getDegenerations().listIterator(); 
               while (elmDgnIter.hasNext()) {
