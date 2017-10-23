@@ -50,6 +50,7 @@ public interface Setupable {
    * model (FemModel, GfemModel, MfreeModel etc.) and the MesostructureModel, 
    * represented by a distribution of particles made by the dataManager.
    */
-  public abstract void setUp(Model numericalModel, ParticleDataManager dataManager, String numericalTreatType);
+  public abstract void setUp(Model numericalModel, ParticleDataManager dataManager, 
+      String numericalTreatType);
 
 }
