@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.model.mesostructuremodel.MesostructureModel;
+import br.ufmg.dees.insane.model.mesostructuremodel.RandomParticleDistributionModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.MesoModelConstants;
 import br.ufmg.dees.insane.model.mesostructuremodel.particles.IrregularParticle;
 import br.ufmg.dees.insane.model.mesostructuremodel.particles.Particle;
@@ -138,7 +138,7 @@ public class ParticleDataManager extends ModelDataManager {
   }
   
   /** A constructor for the particle data manager. */
-  public ParticleDataManager(MesostructureModel model) {
+  public ParticleDataManager(RandomParticleDistributionModel model) {
     this.setModel(model);
   }
   // # END CONSTRUCTORS #

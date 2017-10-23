@@ -244,7 +244,7 @@ public class ParticleDataManagerTest {
   @Test(timeout = 10000)
   public void testTakeAndPlace() throws InterruptedException {
     // Setting the data manager model
-    pdm.setModel(new MesostructureModel());
+    pdm.setModel(new RandomParticleDistributionModel());
     pdm.getModel().setGlobalAnalysisModel(new PlaneStress());
 
     // Triggering the PDM init

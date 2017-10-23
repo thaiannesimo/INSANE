@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
-import br.ufmg.dees.insane.model.mesostructuremodel.MesostructureModel;
+import br.ufmg.dees.insane.model.mesostructuremodel.RandomParticleDistributionModel;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
@@ -151,7 +151,7 @@ public class SolverClass implements Runnable {
         }
         // added || mesomodel check HM
       } else if (p.getModel() instanceof FemModel || 
-          ((MesostructureModel) p.getModel()).getNumericalModel() instanceof FemModel) {
+          ((RandomParticleDistributionModel) p.getModel()).getNumericalModel() instanceof FemModel) {
         if (p.getSolution().getSolverType() == 9) {
           a = new FemAssemblerSkyline();
         } else if (p.getSolution().getSolverType() == 100) {
@@ -167,11 +167,11 @@ public class SolverClass implements Runnable {
       p.init(); 
       // TODO tenho que passar o modelo ja configurado pro assembler
       // entao tenho que chamar o datamanager e o setupper fora do mesomodel
-      if (p.getModel() instanceof MesostructureModel) {
-        ((MesostructureModel) p.getModel()).initDataManager();
-        ((MesostructureModel) p.getModel()).setUpNumericalModel();
-        a.setModel(((MesostructureModel) p.getModel()).getNumericalModel());
-        ((MesostructureModel) p.getModel()).getNumericalModel().addObserver(p);
+      if (p.getModel() instanceof RandomParticleDistributionModel) {
+        ((RandomParticleDistributionModel) p.getModel()).initDataManager();
+        ((RandomParticleDistributionModel) p.getModel()).setUpNumericalModel();
+        a.setModel(((RandomParticleDistributionModel) p.getModel()).getNumericalModel());
+        ((RandomParticleDistributionModel) p.getModel()).getNumericalModel().addObserver(p);
         // p.getModel().addObserver(p);
         // a.setModel(p.getModel());
         
