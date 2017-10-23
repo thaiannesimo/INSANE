@@ -414,7 +414,7 @@ public class SupportDomain implements Serializable {
     IntegrationCell intCell = (IntegrationCell) this.degeneration.getMeshFreeValues().get(Degeneration.INTEGRATION_CELL);
     
     //The transformation matrix
-    IMatrix matrixT = this.getAnalysisModel().getTransformationMatrix(shape, intCell.getGlobalCartesianVerticesCoordsMatrix());
+//    IMatrix matrixT = this.getAnalysisModel().getTransformationMatrix(shape, intCell.getGlobalCartesianVerticesCoordsMatrix());
     
     //Mounting the internal variables operator
     IMatrix matrixB = this.getAnalysisModel().getMeshfreeInternalVariablesOperator(shape, coords);
@@ -422,8 +422,9 @@ public class SupportDomain implements Serializable {
     
     //The nodal displacements vector 
     IVector displacements = this.getStateVariables();
+    IVector res = matrixB.mul(displacements);
     
-    IVector res = (matrixB.mul(matrixT.mul(displacements)));
+//    IVector res = (matrixB.mul(matrixT.mul(displacements)));
     
     return res;
     
