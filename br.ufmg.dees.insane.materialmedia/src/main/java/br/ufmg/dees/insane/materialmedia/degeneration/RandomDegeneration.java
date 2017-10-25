@@ -12,6 +12,8 @@ public class RandomDegeneration extends PrescribedDegeneration {
   private static final long serialVersionUID = 1L;
   
   private double degenerationVolume;
+  
+  private String type;
 
   public double getDegenerationVolume() {   
     return degenerationVolume;
@@ -19,6 +21,14 @@ public class RandomDegeneration extends PrescribedDegeneration {
 
   public void setDegenerationVolume(double degenerationVolume) {
     this.degenerationVolume = degenerationVolume;
+  }
+
+  public String getType() {
+    return type;
+  }
+
+  public void setType(String type) {
+    this.type = type;
   }
 
 }
