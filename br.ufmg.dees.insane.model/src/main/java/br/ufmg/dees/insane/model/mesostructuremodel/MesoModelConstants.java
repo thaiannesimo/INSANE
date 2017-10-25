@@ -98,5 +98,13 @@ public final class MesoModelConstants {
   public static final String MIXTURE_PROPORTIONS = "MixtureProportions";  
   
   public static final String BASIC_CELL_SIZE = "BasicCellSize";
+  
+  // Degeneration types
+  public static final String MATRIX = "Matrix";
+  
+  public static final String AGGREGATE = "Aggregate";
+  
+  public static final String INTERFACE = "Interface";
+  
 
 }
