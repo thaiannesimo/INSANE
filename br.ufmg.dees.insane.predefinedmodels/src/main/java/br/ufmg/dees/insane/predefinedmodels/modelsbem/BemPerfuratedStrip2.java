@@ -26,7 +26,9 @@
 
 package br.ufmg.dees.insane.predefinedmodels.modelsbem;
 
+import br.ufmg.dees.insane.analysismodel.BemPlaneStrain;
 import br.ufmg.dees.insane.analysismodel.BemPlaneStress;
+import br.ufmg.dees.insane.fundamentalsolution.Kelvin2DPlaneStrain;
 import br.ufmg.dees.insane.fundamentalsolution.Kelvin2DPlaneStress;
 import br.ufmg.dees.insane.materialmedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -71,10 +73,10 @@ public abstract class BemPerfuratedStrip2 extends BemModelInstance {
   
   private static double[] matVonParams0 = new double[] { 243.0, +0.032 * dE };
 
-  private static int numberElementsSemiCircle = 3;
-  private static int numberElementsBase = 1;
+  private static int numberElementsSemiCircle = 25;
+  private static int numberElementsBase = 3;
   private static int numberElementsHeightRight = 3;
-  private static int numberElementsHalfHeightLeft = 1;
+  private static int numberElementsHalfHeightLeft = 3;
 
   @Override
   public void setModelIdentification(BemModel model) {
@@ -89,8 +91,8 @@ public abstract class BemPerfuratedStrip2 extends BemModelInstance {
   public void setUpModelParameters(BemModel model) {
 
     BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
-    pd.setFundamentalSolution(new Kelvin2DPlaneStress());
-    model.setGlobalAnalysisModel(new BemPlaneStress());
+    pd.setFundamentalSolution(new Kelvin2DPlaneStrain());
+    model.setGlobalAnalysisModel(new BemPlaneStrain());
     model.setCellGenCrit(new Cell2DGeneration(1.0));
 
     model.setLabel(this.getClass().getSimpleName());

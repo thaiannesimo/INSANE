@@ -2,7 +2,9 @@ package br.ufmg.dees.insane.predefinedmodels.modelsbem;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.analysismodel.BemPlaneStrain;
 import br.ufmg.dees.insane.analysismodel.BemPlaneStress;
+import br.ufmg.dees.insane.fundamentalsolution.Kelvin2DPlaneStrain;
 import br.ufmg.dees.insane.fundamentalsolution.Kelvin2DPlaneStress;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
@@ -38,20 +40,20 @@ public abstract class BemCircularNotchedSpecimen extends BemModelInstance{
   private static Double x2 = 4.5;
   private static Double y1 = 18.0;
   
-  private static double[] matVonParams0 = new double[] { 770, +0.032 * dE };
+  private static double[] matVonParams0 = new double[] { 770, +0.000001 * dE };
   
-  private static int numberElementsSemiCircle = 6;
+  private static int numberElementsSemiCircle = 12;
   private static int numberElementsBase = 2;
   private static int numberElementsHalfHeightRight = 2;
   private static int numberElementsHeightLeft = 6;
-  private static int numberElementsMiniBase = 2;
+  private static int numberElementsMiniBase = 8;
   
   @Override
   public void setModelIdentification(BemModel model) {
 
-    model.setLabel(model.getLabel() + "_" + "b" + x1.intValue() + "h" + y1.intValue() + "r" + getRadius().intValue());
+    model.setLabel(model.getLabel() + "_____" + "b" + x1.intValue() + "h" + y1.intValue() + "r" + getRadius().intValue());
 
-    setFactorLessCode("" + numberElementsSemiCircle + numberElementsBase + numberElementsHalfHeightRight + numberElementsHalfHeightRight);
+    setFactorLessCode("" + numberElementsSemiCircle + numberElementsBase + numberElementsHalfHeightRight + numberElementsHalfHeightRight + "Beta = ");
 
   }
   
@@ -59,9 +61,9 @@ public abstract class BemCircularNotchedSpecimen extends BemModelInstance{
   public void setUpModelParameters(BemModel model) {
 
     BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
-    pd.setFundamentalSolution(new Kelvin2DPlaneStress());
-    model.setGlobalAnalysisModel(new BemPlaneStress());
-    model.setCellGenCrit(new Cell2DGeneration(1.0));
+    pd.setFundamentalSolution(new Kelvin2DPlaneStrain());
+    model.setGlobalAnalysisModel(new BemPlaneStrain());
+    model.setCellGenCrit(new Cell2DGeneration(0.7));
 
     model.setLabel(this.getClass().getSimpleName());
 
@@ -94,15 +96,17 @@ public abstract class BemCircularNotchedSpecimen extends BemModelInstance{
 
     ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
     
-    GeometryCorner a = new GeometryCorner("a", Mesh.BPV_TF, new IPoint3d( 0.0            , getRadius() * 1));
+    GeometryCorner a = new GeometryCorner("a", Mesh.BPV_FF, new IPoint3d( 0.0            , getRadius() * 1));
     GeometryCorner b = new GeometryCorner("b", Mesh.BPV_FF, new IPoint3d( x1 * sizeFactor, getRadius() * 1));
     GeometryCorner c = new GeometryCorner("c", Mesh.BPV_FF, new IPoint3d( x1 * sizeFactor, y1 * sizeFactor));
     GeometryCorner d = new GeometryCorner("d", Mesh.BPV_TF, new IPoint3d(-x2 * sizeFactor, y1 * sizeFactor));
     
-    GeometryCorner e = new GeometryCorner("e", Mesh.BPV_TF, new IPoint3d(-x2 * sizeFactor, -y1 * sizeFactor));
-    GeometryCorner f = new GeometryCorner("f", Mesh.BPV_TF, new IPoint3d( x1 * sizeFactor, -y1 * sizeFactor));
-    GeometryCorner g = new GeometryCorner("g", Mesh.BPV_TF, new IPoint3d( x1 * sizeFactor, -1 * getRadius() * 1));
-    GeometryCorner h = new GeometryCorner("h", Mesh.BPV_TF, new IPoint3d( 0.0            , -getRadius() * 1));
+    GeometryCorner e = new GeometryCorner("e", Mesh.BPV_TT, new IPoint3d(-x2 * sizeFactor, -0.0));
+    
+    GeometryCorner f = new GeometryCorner("f", Mesh.BPV_TF, new IPoint3d(-x2 * sizeFactor, -y1 * sizeFactor));
+    GeometryCorner g = new GeometryCorner("g", Mesh.BPV_FF, new IPoint3d( x1 * sizeFactor, -y1 * sizeFactor));
+    GeometryCorner h = new GeometryCorner("h", Mesh.BPV_FF, new IPoint3d( x1 * sizeFactor, -1 * getRadius() * 1));
+    GeometryCorner i = new GeometryCorner("i", Mesh.BPV_FF, new IPoint3d( 0.0            , -getRadius() * 1));
     
     cornersGeometryI.add(a);
     cornersGeometryI.add(b);
@@ -112,6 +116,7 @@ public abstract class BemCircularNotchedSpecimen extends BemModelInstance{
     cornersGeometryI.add(f);
     cornersGeometryI.add(g);
     cornersGeometryI.add(h);
+    cornersGeometryI.add(i);
     
     ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
 
@@ -119,12 +124,14 @@ public abstract class BemCircularNotchedSpecimen extends BemModelInstance{
     
     edgesGeometryI.add(new GeometryLine("A", Mesh.BPV_FF, a, b, numberElementsMiniBase * sizeFactor, Shapes.LINEAR));
     edgesGeometryI.add(new GeometryLine("B", Mesh.BPV_FF, b, c, numberElementsHalfHeightRight * sizeFactor, Shapes.LINEAR));
-    edgesGeometryI.add(new GeometryLine("C", Mesh.BPV_TF, c, d, numberElementsBase * sizeFactor, Shapes.LINEAR));
-    edgesGeometryI.add(new GeometryLine("D", Mesh.BPV_FF, d, e, numberElementsHeightLeft * sizeFactor, Shapes.LINEAR));
-    edgesGeometryI.add(new GeometryLine("E", Mesh.BPV_TF, e, f, numberElementsBase * sizeFactor, Shapes.LINEAR));
-    edgesGeometryI.add(new GeometryLine("F", Mesh.BPV_FF, f, g, numberElementsHalfHeightRight * sizeFactor, Shapes.LINEAR));
-    edgesGeometryI.add(new GeometryLine("G", Mesh.BPV_FF, g, h, numberElementsMiniBase * sizeFactor, Shapes.LINEAR));
-    edgesGeometryI.add(new GeometryCircle("H", Mesh.BPV_FF, h, a, -1 * getRadius(), center, Math.PI / 2.0, -Math.PI / 2.0, numberElementsSemiCircle, Shapes.QUADRATIC));
+    edgesGeometryI.add(new GeometryLine("C", Mesh.BPV_FF, c, d, numberElementsBase * sizeFactor, Shapes.LINEAR));
+    edgesGeometryI.add(new GeometryLine("D", Mesh.BPV_TF, d, e, numberElementsHeightLeft * sizeFactor, Shapes.LINEAR));
+    edgesGeometryI.add(new GeometryLine("E", Mesh.BPV_TF, e, f, numberElementsHeightLeft * sizeFactor, Shapes.LINEAR));
+    edgesGeometryI.add(new GeometryLine("F", Mesh.BPV_FF, f, g, numberElementsBase * sizeFactor, Shapes.LINEAR));
+    edgesGeometryI.add(new GeometryLine("G", Mesh.BPV_FF, g, h, numberElementsHalfHeightRight * sizeFactor, Shapes.LINEAR));
+    edgesGeometryI.add(new GeometryLine("H", Mesh.BPV_FF, h, i, numberElementsMiniBase * sizeFactor, Shapes.LINEAR));
+    edgesGeometryI.add(new GeometryCircle("I", Mesh.BPV_FF, i, a, -1 * getRadius(), center, Math.PI / 2.0, -Math.PI / 2.0, numberElementsSemiCircle, Shapes.QUADRATIC));
+    
     
     BemMesh boundaryI = new BemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI);
 
@@ -146,7 +153,7 @@ public abstract class BemCircularNotchedSpecimen extends BemModelInstance{
     BemLoadings.applyConstantLoad(dLoad1, Geometry.getGeometryEdge("C", boundaryGeometry), model);
 
     double[] dLoad2 = new double[] { 0.0, -385.0 };
-    BemLoadings.applyConstantLoad(dLoad2, Geometry.getGeometryEdge("E", boundaryGeometry), model);
+    BemLoadings.applyConstantLoad(dLoad2, Geometry.getGeometryEdge("F", boundaryGeometry), model);
 
     // ------------------------------------
 
@@ -191,7 +198,7 @@ public abstract class BemCircularNotchedSpecimen extends BemModelInstance{
     Integer sizeFactor = getSizeFactor();
 
     IPoint3d p = new IPoint3d(-1 * x1 * sizeFactor, 0.0);
-    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, p, Mesh.BPV_FT);
+    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, p, Mesh.BPV_TT);
 
   }
   
