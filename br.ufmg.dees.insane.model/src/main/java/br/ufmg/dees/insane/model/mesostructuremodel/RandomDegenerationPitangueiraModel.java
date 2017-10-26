@@ -102,25 +102,29 @@ public class RandomDegenerationPitangueiraModel extends FemModel implements Setu
 //    ArrayList<Degeneration> interfDgns = (ArrayList<Degeneration>) dgnSampleSpace
 //        .subList(aggregDgns.size(), aggregDgns.size() + phasesSampleSizes[2]);
         
-    for (int i = 0; i < phasesSampleSizes[2]; i++) {
-      ((RandomDegeneration) dgnSampleSpace.get(random.nextInt())).setType(
-          MesoModelConstants.INTERFACE);  
-    }
-    for (int i = 0; i < phasesSampleSizes[1]; i++) {
-      if ((dgnSampleSpace.get(i).equals(null))) {
-        ((RandomDegeneration) dgnSampleSpace.get(random.nextInt())).setType(
-            MesoModelConstants.AGGREGATE); 
-      }
-    }
+
     for (int i = 0; i < phasesSampleSizes[0]; i++) {
-      if ((dgnSampleSpace.get(i).equals(null))) {
-        ((RandomDegeneration) dgnSampleSpace.get(random.nextInt())).setType(
-            MesoModelConstants.MATRIX); 
-      }
+      Degeneration dgn = dgnSampleSpace.get(random.nextInt(dgnSampleSpace.size()));
+      dgn.setPhaseOfThisDgn(MesoModelConstants.MATRIX);
+      dgnSampleSpace.remove(dgn);
     }
+    
+    for (int i = 0; i < phasesSampleSizes[1]; i++) {
+      Degeneration dgn = dgnSampleSpace.get(random.nextInt(dgnSampleSpace.size()));
+      dgn.setPhaseOfThisDgn(MesoModelConstants.AGGREGATE);
+      dgnSampleSpace.remove(dgn);
+    }
+    
+    for (int i = 0; i < phasesSampleSizes[2]; i++) {
+      Degeneration dgn = dgnSampleSpace.get(random.nextInt(dgnSampleSpace.size()));
+      dgn.setPhaseOfThisDgn(MesoModelConstants.INTERFACE);
+      dgnSampleSpace.remove(dgn);
+    }
+ 
     
     for (Element element : this.getElementsList()) {
       for (Degeneration dgn : element.getDegenerations()) {
+        
      
         
       }
@@ -179,9 +183,10 @@ public class RandomDegenerationPitangueiraModel extends FemModel implements Setu
   public ArrayList<Degeneration> computeDegenerationsSampleSpace() {
     ArrayList<Degeneration> sampleSpace = new ArrayList<Degeneration>();
     for (Element elm : this.getElementsList()) {
-      for (int i = 0; i < elm.getDegenerations().size(); i++) {
-        sampleSpace.add((RandomDegeneration) elm.getDegenerations().get(i));
-      }
+      sampleSpace.addAll(elm.getDegenerations());
+//      for (Degeneration dgn : elm.getDegenerations()) {
+//        sampleSpace.add(dgn);
+//      }
     }
     return sampleSpace;
   }
