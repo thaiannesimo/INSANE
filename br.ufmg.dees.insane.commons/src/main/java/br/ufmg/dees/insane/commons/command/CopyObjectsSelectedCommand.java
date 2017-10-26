@@ -216,6 +216,7 @@ public class CopyObjectsSelectedCommand implements Command {
    * @param id the id of the edge
    * @return the copied edge
    */
+  @SuppressWarnings("unlikely-arg-type")
   private Edge copyEdge(String id) {
     Edge e = dataStructure.getEdge(id);
     Curve curve = e.getShapeCurve();
@@ -358,6 +359,7 @@ public class CopyObjectsSelectedCommand implements Command {
    * 
    * @param f the face to copy
    */
+  @SuppressWarnings("unlikely-arg-type")
   private void copyFace(Face f) {
     for (int i = 0; i < f.getLoopList().size(); i++) {
       boolean isCircle = false;

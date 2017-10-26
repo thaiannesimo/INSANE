@@ -132,6 +132,7 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
     this.setDimensionComponent(btnOk, dimButtons);
     btnOk.addActionListener(new ActionListener() {
 
+      @SuppressWarnings("unlikely-arg-type")
       public void actionPerformed(ActionEvent event) {
         if (!nameExist()) {
           try {

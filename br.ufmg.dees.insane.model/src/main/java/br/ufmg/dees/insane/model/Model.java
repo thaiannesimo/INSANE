@@ -387,7 +387,7 @@ public abstract class Model extends Observable {
     while (sfs.hasNext()) {
       sf = sfs.next();
       if (sf.getLabel().equals(a.getLabel())) {
-        loadCombinations.remove(sf);
+        scalarFunctions.remove(sf);
       }
     }
   }
