@@ -319,6 +319,7 @@ import br.ufmg.dees.insane.util.geometry.IVolume;
 import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.PointLoad;
@@ -357,6 +358,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.FileWriter;
+import java.io.IOException;
 import java.io.OutputStream;
 import java.io.Serializable;
 import java.text.DecimalFormat;
@@ -447,6 +449,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    * Variable used to determine whether the data to be written in the XML document relate to the input data.
    */
   private boolean inputData = false;
+
+  /**
+   * The CSV file writer.
+   */
+  private FileWriter csvFileWriter;
+  
+  /**
+   * A csv file.
+   */
+  private File csvFile;
 
   /** Define the DiscontinuityType. */
   String DiscontinuityType = "";
@@ -1694,8 +1706,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           model = new GFemModel();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("BemModel")) {
           model = new BemModel();
-        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("MeshfreeModel")) {
-          
         } else {
           Exception e = new Exception("Invalid Model Class");
           IConsole.println(e.getMessage());
@@ -13495,6 +13505,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           fmt.applyPattern("000");
           this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
           cont += printSteps;
+          
+          //Writing the CSV file
+          this.writeCsvFile(newdir0.getAbsolutePath() + File.separator + fileName);
+          
         }
       } else if (solution instanceof DynamicEquilibriumPath) {
         fmt = new DecimalFormat();
@@ -13511,10 +13525,138 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
         fileName += "-GlobalEnriched";
       }
+
+      
+
       this.setChanged();
       this.notifyObservers();
     } // end of else
+
+
+
   } // end of update
+
+  /**
+   * Write a csv file.
+   */
+  private void writeCsvFile(String path) {
+
+    final String NEW_LINE_SEPARATOR = "\n";
+    final String COMMA_DELIMITER = ",";
+    
+    FileWriter fileWriter;
+    
+    if (this.csvFile == null) {
+      //If it doesn't exist, create the file
+      this.csvFile = new File(path + File.separator + "data.csv");
+      
+      try {
+        //Initialize the file writer
+        fileWriter = new FileWriter(this.csvFile);
+      
+        //Write the header
+        String header = "";
+        header += "step,";
+        header += "x,y,z,";
+        String[] spv = this.model.getGlobalAnalysisModel().getInternalVariablesLabels();
+        for (int i = 0; i < spv.length; i++) {
+          header += spv[i] + ",";
+        }
+        header += "D,";
+        header += "1/H,";
+        header += "eq_strain";
+      
+        fileWriter.append(header);
+        fileWriter.append(NEW_LINE_SEPARATOR);
+      
+        fileWriter.flush();
+        fileWriter.close();
+      
+      } catch (Exception e) {
+        // TODO: handle exception
+      }
+    }
+    
+    //Writing the model output data
+    
+    try {
+      
+      fileWriter = new FileWriter(this.csvFile, true);
+      
+      //Loop over the integration points
+      ListIterator<Element> elements = this.model.getElementsList().listIterator();
+      Element elm;
+      while (elements.hasNext()) {
+        elm = elements.next();
+        ListIterator<Degeneration> dgs = elm.getDegenerations().listIterator();
+        Degeneration dg;
+        while (dgs.hasNext()) {
+          dg = dgs.next();
+          
+          //Writing the step
+          fileWriter.append(String.valueOf(((StaticEquilibriumPath) this.solution).getStep().getLabel()));
+          fileWriter.append(COMMA_DELIMITER);
+          
+          //Writing the coordinates
+          IVector coordsVec = elm.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
+          
+          fileWriter.append(String.valueOf(coordsVec.getElement(0)));
+          fileWriter.append(COMMA_DELIMITER);
+          fileWriter.append(String.valueOf(coordsVec.getElement(1)));
+          fileWriter.append(COMMA_DELIMITER);
+          fileWriter.append(String.valueOf(coordsVec.getElement(2)));
+          fileWriter.append(COMMA_DELIMITER);
+          
+          //Writing the deformation components
+          
+          //Reading the deformation tensor
+          Tensor defTensor;
+          if (dg.getRepresentation().getConstitutiveVariables().containsKey("STRAIN_TENSOR")) {
+            defTensor = (Tensor) dg.getRepresentation().getConstitutiveVariables().get("STRAIN_TENSOR");
+          } else if (dg.getRepresentation().getConstitutiveVariables().containsKey("GENERALIZED_STRAIN_TENSOR")) {
+            defTensor = (Tensor) dg.getRepresentation().getConstitutiveVariables().get("GENERALIZED_STRAIN_TENSOR");
+          } else {
+            defTensor = null;
+            fileWriter.close();
+            throw new UnsupportedOperationException("Can't find a deformation tensor");
+          }
+          IVector defVector = dg.getRepresentation().getAnalysisModel().getActiveInternalVariablesVector(defTensor.getTensor());
+          
+          //Writing the components
+          for (int i = 0; i < defVector.getSize(); i++) {
+            fileWriter.append(String.valueOf(defVector.getElement(i)));
+            fileWriter.append(COMMA_DELIMITER);
+          }
+          
+          //Writing the damage variable and the hardening modulus
+          double damage = (double) dg.getRepresentation().getConstitutiveVariables().get("SDAMAGE");
+          double h = (double) dg.getRepresentation().getConstitutiveVariables().get("HARDENING_SOFTENING_POTENTIAL");
+          double eqStrain = (double) dg.getRepresentation().getConstitutiveVariables().get("EQUIVALENT_STRAIN");
+          
+          fileWriter.append(String.valueOf(damage));
+          fileWriter.append(COMMA_DELIMITER);
+          fileWriter.append(String.valueOf(h));
+          fileWriter.append(COMMA_DELIMITER);
+          fileWriter.append(String.valueOf(eqStrain));
+          fileWriter.append(NEW_LINE_SEPARATOR);
+          
+          
+          fileWriter.flush(); 
+        }       
+      }
+      
+      fileWriter.close();
+      
+      
+      //The 
+    } catch (IOException e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
+
+
+
+  }
 
   /**
    * Reads the root element from a xml file.
@@ -13684,7 +13826,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   public void setId(String id) {
     this.id = id;
   }
-  
+
   /**
    * Fill the csv file with the nodes output data.
    */
