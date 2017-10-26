@@ -42,7 +42,8 @@ public class FmbmCarreira extends FractureMechanicsBasedMaterials implements Ser
    * Constructs a FMBM Carreira Material. and its shear factor to 1.
    */
   public FmbmCarreira() {
-    this.setLabel("FMBMCarreira");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
   }
 
@@ -57,7 +58,8 @@ public class FmbmCarreira extends FractureMechanicsBasedMaterials implements Ser
    * @param bth bth
    */
   public FmbmCarreira(double e0, double ni, double fc, double ec, double ft, double et, double bth) {
-    this.setLabel("FMBMCarreira");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(7));
     this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
     this.setMaterialValues(FractureMechanicsBasedMaterials.F_C, fc);

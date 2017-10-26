@@ -42,7 +42,8 @@ public class FmbmBilinear extends FractureMechanicsBasedMaterials implements Ser
    * Constructs a Concrete bilinear Material.
    */
   public FmbmBilinear() {
-    this.setLabel("FMBMBilinear");
+    String label = FmbmBilinear.class.getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
   }
 
@@ -58,7 +59,8 @@ public class FmbmBilinear extends FractureMechanicsBasedMaterials implements Ser
    * @param bth bth
    */
   public FmbmBilinear(double e0, double ni, double e2, double fc, double ft, double lc, double gf, double bth) {
-    this.setLabel("FMBMBilinear");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(8));
     this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
     this.setMaterialValues(FractureMechanicsBasedMaterials.E2, e2);

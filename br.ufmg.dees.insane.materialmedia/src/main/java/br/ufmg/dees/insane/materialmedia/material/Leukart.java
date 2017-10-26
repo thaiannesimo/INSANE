@@ -49,7 +49,8 @@ public class Leukart extends MicroplaneMaterial {
    * Constructs a material used in the microplane constitutive model and sets its type to "Leukart".
    */
   public Leukart() {
-    this.setLabel("Leukart");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(13));
   }
 
@@ -63,7 +64,8 @@ public class Leukart extends MicroplaneMaterial {
    * @param ratio Parameter that represents the ratio between the uniaxial compressive and tensile strength.
    */
   public Leukart(double elast, double nu, double alfa, double beta, double ko, double ratio) {
-    this.setLabel("Leukart");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(13));
     this.setMaterialValues(Material.ELASTICITY, elast);
     this.setMaterialValues(Material.POISSON, nu);

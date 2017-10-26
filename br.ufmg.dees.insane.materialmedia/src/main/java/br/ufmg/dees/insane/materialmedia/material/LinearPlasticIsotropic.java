@@ -48,7 +48,8 @@ public class LinearPlasticIsotropic extends Steel implements Serializable {
    * to 1.
    */
   public LinearPlasticIsotropic() {
-    this.setLabel("LinearPlasticIsotropic");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4));
     this.setMaterialValues(Material.ELASTICITY, 0.0);
     this.setMaterialValues(Material.SHEAR_MODULUS, 0.0);
@@ -66,7 +67,8 @@ public class LinearPlasticIsotropic extends Steel implements Serializable {
    * @param fy fy
    */
   public LinearPlasticIsotropic(double elast, double shearmod, double ni, double fy) {
-    this.setLabel("LinearPlasticIsotropic");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4));
     this.setMaterialValues(Material.ELASTICITY, elast);
     this.setMaterialValues(Material.SHEAR_MODULUS, shearmod);

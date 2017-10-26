@@ -44,7 +44,8 @@ public class FmbmCarreiraIngraffea extends FractureMechanicsBasedMaterials imple
    * Constructs a Concrete Carreira Material in compression and Ingraffea Material in tension.
    */
   public FmbmCarreiraIngraffea() {
-    this.setLabel("FMBMCarreiraIngraffea");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
   }
 
@@ -60,7 +61,8 @@ public class FmbmCarreiraIngraffea extends FractureMechanicsBasedMaterials imple
    * @param bth bth
    */
   public FmbmCarreiraIngraffea(double e0, double ni, double lc, double gf, double fc, double ft, double ec, double bth) {
-    this.setLabel("FMBMCarreiraIngraffea");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(8));
     this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
     this.setMaterialValues(Material.POISSON, ni);

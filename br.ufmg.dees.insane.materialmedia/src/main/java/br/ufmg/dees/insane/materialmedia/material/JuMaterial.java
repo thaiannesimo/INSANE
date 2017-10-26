@@ -53,7 +53,8 @@ public class JuMaterial extends Material implements Damageable, Serializable {
    * Constructs a Concrete bilinear Material.
    */
   public JuMaterial() {
-    this.setLabel("JuMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4, 1));
   }
 
@@ -63,7 +64,8 @@ public class JuMaterial extends Material implements Damageable, Serializable {
    * @param ni ni
    */
   public JuMaterial(double e0, double ni) {
-    this.setLabel("JuMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(3));
     this.setMaterialValues(Material.ELASTICITY, e0);
     this.setMaterialValues(Material.POISSON, ni);

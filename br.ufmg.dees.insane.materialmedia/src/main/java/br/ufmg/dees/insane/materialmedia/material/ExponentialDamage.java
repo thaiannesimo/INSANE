@@ -98,7 +98,8 @@ public class ExponentialDamage extends DamageableMaterial implements Damageable,
    * Constructs a Concrete bilinear Material.
    */
   public ExponentialDamage() {
-    this.setLabel("ExponentialDamage");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
     variables = new HashMap<String, Object>();
   }
@@ -113,7 +114,8 @@ public class ExponentialDamage extends DamageableMaterial implements Damageable,
    * @param betha betha
    */
   public ExponentialDamage(double e0, double ni, double ko, double bth, double alpha, double betha) {
-    this.setLabel("ExponentialDamage");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(8, 1));
     this.setMaterialValues(ExponentialDamage.E0, e0);
     this.setMaterialValues(ExponentialDamage.KAPPA_0, ko);

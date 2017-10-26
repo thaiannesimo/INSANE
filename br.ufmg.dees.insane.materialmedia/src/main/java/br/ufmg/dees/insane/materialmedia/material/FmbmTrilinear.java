@@ -42,7 +42,8 @@ public class FmbmTrilinear extends FractureMechanicsBasedMaterials implements Se
    * Constructs a Concrete bilinear Material.
    */
   public FmbmTrilinear() {
-    this.setLabel("FMBMTrilinear");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
   }
 
@@ -60,7 +61,8 @@ public class FmbmTrilinear extends FractureMechanicsBasedMaterials implements Se
    * @param bth bth
    */
   public FmbmTrilinear(double e0, double ni, double e2, double fc, double ft, double ftr1, double ftr3, double lcs, double bth) {
-    this.setLabel("FMBMTrilinear");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(9));
     this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
     this.setMaterialValues(FractureMechanicsBasedMaterials.E2, e2);

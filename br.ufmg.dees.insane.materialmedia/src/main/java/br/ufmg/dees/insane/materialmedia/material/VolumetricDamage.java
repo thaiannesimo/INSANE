@@ -60,7 +60,8 @@ public class VolumetricDamage extends Material implements Damageable, Serializab
    * Constructs a Concrete bilinear Material.
    */
   public VolumetricDamage() {
-    this.setLabel("VolumetricDamage");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(18, 1));
   }
 
@@ -76,7 +77,8 @@ public class VolumetricDamage extends Material implements Damageable, Serializab
    * @param q q
    */
   public VolumetricDamage(double e0, double ni, double a1, double p1, double a, double p, double b, double q) {
-    this.setLabel("VolumetricDamage");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(18, 1));
     this.setMaterialValues(Material.ELASTICITY, e0);
     this.setMaterialValues(Material.POISSON, ni);

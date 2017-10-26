@@ -59,7 +59,8 @@ public class Ottosen extends ElastoPlasticMaterial {
    * Constructs a Ottosen Material and sets its type to "Ottosen".
    */
   public Ottosen() {
-    this.setLabel("Ottosen");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(7));
   }
 
@@ -75,7 +76,8 @@ public class Ottosen extends ElastoPlasticMaterial {
    * @param calibra calibra
    */
   public Ottosen(double elast, double hardening, double ni, double fy, double fcm, double fctm, double calibra) {
-    this.setLabel("Ottosen");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(7));
     this.setMaterialValues(Material.ELASTICITY, elast);
     this.setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, hardening);

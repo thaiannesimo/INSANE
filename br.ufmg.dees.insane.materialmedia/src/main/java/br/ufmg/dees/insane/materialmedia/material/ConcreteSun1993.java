@@ -47,7 +47,8 @@ public class ConcreteSun1993 extends Concrete implements Serializable {
    * Constructs a ConcreteSun1993 Material and sets its poisson to 0.2 and its shear factor to 1.
    */
   public ConcreteSun1993() {
-    this.setLabel("ConcreteSun1993");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4, 1));
     this.setMaterialValues(Concrete.F_C, 0.0);
     this.setMaterialValues(Material.POISSON, 0.2);
