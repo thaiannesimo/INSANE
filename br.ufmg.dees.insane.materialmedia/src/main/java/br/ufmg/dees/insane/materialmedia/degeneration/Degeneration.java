@@ -73,7 +73,7 @@ public abstract class Degeneration implements Serializable {
   public static final String W = "W";
 
   public static final String J = "J";
-
+  
   /* The keys for mesh free data */
 
   public static final String SUPPORT_DOMAIN = "SUPPORT_DOMAIN";
@@ -121,6 +121,8 @@ public abstract class Degeneration implements Serializable {
 
   /** The list of material points of this Degeneration. */
   private ArrayList<MaterialPoint> materialPoints = new ArrayList<MaterialPoint>();
+  
+  private String phaseOfThisDgn; // related to RandomDegenerationModel
 
   /**
    * Returns the label of this Degeneration.
@@ -533,5 +535,15 @@ public abstract class Degeneration implements Serializable {
     }
     return null;
   }
+
+  public String getPhaseOfThisDgn() {
+    return phaseOfThisDgn;
+  }
+
+  public void setPhaseOfThisDgn(String phaseOfThisDgn) {
+    this.phaseOfThisDgn = phaseOfThisDgn;
+  }
+  
+  
 
 }
