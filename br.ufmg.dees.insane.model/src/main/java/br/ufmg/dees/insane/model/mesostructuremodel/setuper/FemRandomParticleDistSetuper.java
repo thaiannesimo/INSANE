@@ -257,7 +257,7 @@ public class FemRandomParticleDistSetuper implements Setupable {
         // Getting the particle degeneration object from 'numericalModel'
         Degeneration partDgn = numericalModel.getDegeneration(partDgnLabel);
 
-        // Replacing the inputed degeneration by the correct dgn.
+        // Replacing the inputed default degeneration by the correct dgn.
         for (int i = 0; i < dgNumber; i++) {
           element.addDegeneration(partDgn);
         }
@@ -318,7 +318,7 @@ public class FemRandomParticleDistSetuper implements Setupable {
           // Getting the particle degeneration object from 'numericalModel'
           Degeneration partDgn = numericalModel.getDegeneration(partDgnLabel);
 
-          // Replacing the inputed and initiated degeneration by the correct one
+          // Replacing the inputed and initiated default degeneration by the correct one
           elementDegenerations.remove(dgn);
           elementDegenerations.add(i, partDgn);
 
