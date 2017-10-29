@@ -2584,7 +2584,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    @SuppressWarnings("unchecked")
   public void fillMfreeNodesListFromFile(String fileName) throws Exception {
     MfreeNode mfnode;
-    boolean cloud = false;
+    boolean cloud = true;
 
     try {
       OMElement root = readXmlFile(fileName);
@@ -11615,7 +11615,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             }
             IVector naturalCoordsInGlobalCoords = auxElement.getCartesianPointCoords(naturalCoords);
             IMatrix localDerivates = auxElement.getShape().getDerivedShapeFunction(naturalCoords, naturalCoordsInGlobalCoords, cN, auxElement.getIncidence());
-            IMatrix shape = ((EnrichedShape) auxElement.getShape()).getShapeFunction(naturalCoords, auxElement);
+            
+            IMatrix shape = null;
+            if (auxElement instanceof GFemElement){
+              shape = ((EnrichedShape) auxElement.getShape()).getShapeFunction(naturalCoords, auxElement);
+            } else if (auxElement instanceof QuadrilateralCell){
+//              IVector shapeV = ((QuadrilateralCell)auxElement).getMfreeShape().getShapeFunctionOnly(naturalCoords, node)
+                  //(naturalCoords, naturalCoordsInGlobalCoords, cN, auxElement.getIncidence());
+ //             shape = shapeV.toMatrix();
+            }
+            
             IMatrix n = auxElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
             if (((ParametricElement) auxElemGlobal).isStep3()) {
               auxElemGlobal.setElementValues(auxElemGlobal.STEP_GL, 3);
