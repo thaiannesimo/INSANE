@@ -61,7 +61,7 @@ public class TriangularInterfaceElement extends Triangular {
       n3 = ((ElementNode) this.getNode(1)).getNode();
       k = dist1;
     }
-
+    
     //Obtaining the rotating characteristics of the triangle relative 
     //to the new local coordinate system s and n.
     
@@ -100,36 +100,36 @@ public class TriangularInterfaceElement extends Triangular {
     IVector epsilonTilde = new IVector(3);
 
     epsilonTilde.setElement(0, (us3 - us2) / k);
-    epsilonTilde.setElement(1, 0);
-    epsilonTilde.setElement(2, (un3 - un2) / (2 * k));
+    epsilonTilde.setElement(1, 0.0);
+    epsilonTilde.setElement(2, (un3 - un2) / (2.0 * k));
 
     double a = n1.getPoint().distance(n2.getPoint());
-    double b2 = Math.sqrt(Math.pow(a, 2) - Math.pow(h, 2));
+    double b2 = Math.sqrt(Math.pow(a, 2.0) - Math.pow(h, 2.0));
     double alfa = b2 / k;
 
     double us1 = u.getElement(0);
     double un1 = u.getElement(1);
-    double un1proj = (alfa * un3) + ((1 - alfa) * un2);
-    double us1proj = (alfa * us3) + ((1 - alfa) * us2);
+    double un1proj = (alfa * un3) + ((1.0 - alfa) * un2);
+    double us1proj = (alfa * us3) + ((1.0 - alfa) * us2);
 
     IVector epsilonHat = new IVector(3);
-    epsilonHat.setElement(0, 0);
+    epsilonHat.setElement(0, 0.0);
     epsilonHat.setElement(1, (un1 - un1proj) / h);
-    epsilonHat.setElement(2, (us1 - us1proj) / (2 * h));
+    epsilonHat.setElement(2, (us1 - us1proj) / (2.0 * h));
 
     IVector epsilonLocal = epsilonTilde.add2(epsilonHat);
 
     IMatrix aux = new IMatrix(3, 3);
 
-    aux.setElement(0, 0, Math.pow(cosTeta, 2));
-    aux.setElement(0, 1, Math.pow(senTeta, 2));
-    aux.setElement(0, 2, 2 * senTeta * cosTeta);
-    aux.setElement(1, 0, Math.pow(senTeta, 2));
-    aux.setElement(1, 1, Math.pow(cosTeta, 2));
-    aux.setElement(1, 2, -2 * senTeta * cosTeta);
+    aux.setElement(0, 0, Math.pow(cosTeta, 2.0));
+    aux.setElement(0, 1, Math.pow(senTeta, 2.0));
+    aux.setElement(0, 2, 2.0 * senTeta * cosTeta);
+    aux.setElement(1, 0, Math.pow(senTeta, 2.0));
+    aux.setElement(1, 1, Math.pow(cosTeta, 2.0));
+    aux.setElement(1, 2, -2.0 * senTeta * cosTeta);
     aux.setElement(2, 0, -senTeta * cosTeta);
     aux.setElement(2, 1, senTeta * cosTeta);
-    aux.setElement(2, 2, (Math.pow(cosTeta, 2) - Math.pow(senTeta, 2)));
+    aux.setElement(2, 2, (Math.pow(cosTeta, 2.0) - Math.pow(senTeta, 2.0)));
 
     IVector epsilonGlobal = aux.mul(epsilonLocal);
 
@@ -171,13 +171,13 @@ public class TriangularInterfaceElement extends Triangular {
 
     coord.setElement(0, 0, n1.getX());
     coord.setElement(0, 1, n1.getY());
-    coord.setElement(0, 2, 1);
+    coord.setElement(0, 2, 1.0);
     coord.setElement(1, 0, n2.getX());
     coord.setElement(1, 1, n2.getY());
-    coord.setElement(1, 2, 1);
+    coord.setElement(1, 2, 1.0);
     coord.setElement(2, 0, n3.getX());
     coord.setElement(2, 1, n3.getY());
-    coord.setElement(2, 2, 1);
+    coord.setElement(2, 2, 1.0);
 
     double area = coord.determinantLu();
     double h = (area) / b;
