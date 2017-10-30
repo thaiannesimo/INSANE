@@ -4706,6 +4706,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         //Setting the header
         String header = "";
         header += "step" + this.COMMA_DELIMITER;
+        header += "load-factor" + this.COMMA_DELIMITER;
         if (this.discreteModel instanceof NsPimMeshfreeModel) {
           header += "SmoothingDomain" + this.COMMA_DELIMITER;
           header += "SmoothingArea" + this.COMMA_DELIMITER;
@@ -4755,12 +4756,15 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       String step = "0";
       String constVarLabels = "";
       String constVarValues = "";
+      String loadFactor = "";
 
       //Setting the step
       if (this.getSolution() instanceof SteadyState) {
         step = "0";
+        loadFactor = "1";
       } else if (this.getSolution() instanceof StaticEquilibriumPath) {
         step = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel());
+        loadFactor = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLoadFactorTotal());
       }
 
       //Loop over the integration domains
@@ -4786,6 +4790,10 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
               //Appending the step
               fileWriter.append(step);
               fileWriter.append(COMMA_DELIMITER);
+              
+              //Appending the load factor
+              fileWriter.append(loadFactor);
+              fileWriter.append(this.COMMA_DELIMITER);
 
               //Appending the coordinates
               fileWriter.append(String.valueOf(dg.getRepresentation().getCartesianCoords().getX()));
