@@ -11565,6 +11565,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 .listIterator();
             stop = false;
             ParametricElement auxElement = null;
+            int currentMfreeNode = 0; 
             do {
               auxElement = le.next();
               for (int i = 0; i < auxElement.getIncidence().size(); i++) {
@@ -11575,7 +11576,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                     && auxElement.getIncidence().get(i).getNode().getCoords()[1] == y
                     && auxElement.getIncidence().get(i).getNode().getCoords()[2] == z) {
                   stop = true;
+                  currentMfreeNode = i;
+                  System.out.println("i:" + i + " " + auxElement.getIncidence().get(i).getNode() );
                   break;
+                  
                 }
               }
             } while (le.hasNext() && !stop);
@@ -11614,18 +11618,24 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               auxElemGlobal.setElementValues(auxElemGlobal.STEP_GL, 2);
             }
             IVector naturalCoordsInGlobalCoords = auxElement.getCartesianPointCoords(naturalCoords);
-            IMatrix localDerivates = auxElement.getShape().getDerivedShapeFunction(naturalCoords, naturalCoordsInGlobalCoords, cN, auxElement.getIncidence());
-            
+            IMatrix localDerivates = null;
             IMatrix shape = null;
+            IMatrix n = null;
+            
             if (auxElement instanceof GFemElement){
+              localDerivates = auxElement.getShape().getDerivedShapeFunction(naturalCoords, naturalCoordsInGlobalCoords, cN, auxElement.getIncidence());
               shape = ((EnrichedShape) auxElement.getShape()).getShapeFunction(naturalCoords, auxElement);
+              n = auxElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
             } else if (auxElement instanceof QuadrilateralCell){
-//              IVector shapeV = ((QuadrilateralCell)auxElement).getMfreeShape().getShapeFunctionOnly(naturalCoords, node)
-                  //(naturalCoords, naturalCoordsInGlobalCoords, cN, auxElement.getIncidence());
- //             shape = shapeV.toMatrix();
+             MfreeNode mfreeNode = (MfreeNode) auxElement.getIncidence().get(currentMfreeNode).getNode();
+              IMatrix aux = ((QuadrilateralCell)auxElement).getMfreeShape().getShapeFunction(node.getPoint(), mfreeNode.getSupportDomain(), mfreeNode.getConnectedElement());
+              shape = aux.getMatrix(0, 0, 1, aux.getNumCol());
+              localDerivates = aux.getMatrix(1, 0, aux.getNumRow(), aux.getNumCol());
+              n = auxElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shape.toVector(), cN);
             }
             
-            IMatrix n = auxElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
+
+
             if (((ParametricElement) auxElemGlobal).isStep3()) {
               auxElemGlobal.setElementValues(auxElemGlobal.STEP_GL, 3);
             }
@@ -11634,6 +11644,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             int cont = 0;
             for (int i = 0; i < auxElement.getIncidence().size(); i++) {
               for (int j = 0; j < auxElement.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getSize(); j++) {
+               //está parando aqui agora 30-10-17
                 variables.addElement(cont, auxElement.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
                 cont++;
               }
