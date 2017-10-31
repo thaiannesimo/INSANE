@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.model.femmodel.restraints;
 
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+
 /**
  * A class representing a generic nodal restraint.<br>
  * @author Guilherme Botelho, Roque Pitangueira,
@@ -33,7 +36,30 @@ package br.ufmg.dees.insane.model.femmodel.restraints;
  */
 public class NodalRestraint {
 
-  //BooleanPointValue restraints;
-  //DoublePointValue restrainedValues;
+  BooleanPointValues restraints;
+  DoublePointValues restrainedValues;
+  
+  public NodalRestraint() {
+    restraints = new BooleanPointValues();
+    restrainedValues = new DoublePointValues();
+  }
+
+  public BooleanPointValues getRestraints() {
+    return restraints;
+  }
+
+  public void setRestraints(BooleanPointValues restraints) {
+    this.restraints = restraints;
+  }
+
+  public DoublePointValues getRestrainedValues() {
+    return restrainedValues;
+  }
+
+  public void setRestrainedValues(DoublePointValues restrainedValues) {
+    this.restrainedValues = restrainedValues;
+  }
+
+  
   
 }

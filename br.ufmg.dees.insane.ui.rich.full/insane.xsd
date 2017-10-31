@@ -9,12 +9,14 @@
     <xs:complexType>
       <xs:all>
         <xs:element minOccurs="0" ref="AnalysisManager" />	  
-        <xs:element minOccurs="0" ref="Solution" />
+        <xs:element minOccurs="1" ref="Solution" />
         <xs:element minOccurs="1" ref="Model" />
         <xs:element minOccurs="0" ref="LoadingList" />
         <xs:element minOccurs="0" ref="RestraintsList" />
+		<xs:element minOccurs="0" ref="StateVarBcList" />		
         <xs:element minOccurs="0" ref="ScalarFunctions" />
         <xs:element minOccurs="0" ref="LoadCombinations" />
+		<xs:element minOccurs="0" ref="StateVarBcCombinations" />		
         <xs:element minOccurs="0" ref="RestraintCombinations" />
       </xs:all>
     </xs:complexType>
@@ -227,10 +229,10 @@
     <xs:complexType>
       <xs:all>
         <xs:element minOccurs="0" ref="NonLocalParameters" />
-        <xs:element minOccurs="0" ref="ProblemDriver" />
-        <xs:element minOccurs="0" ref="GlobalAnalysisModel" />
-        <xs:element minOccurs="0" ref="MaterialList" />
-        <xs:element minOccurs="0" ref="DegenerationList" />
+        <xs:element minOccurs="1" ref="ProblemDriver" />
+        <xs:element minOccurs="1" ref="GlobalAnalysisModel" />
+        <xs:element minOccurs="1" ref="MaterialList" />
+        <xs:element minOccurs="1" ref="DegenerationList" />
         <xs:element minOccurs="0" ref="EnrichmentList" />
         <xs:element minOccurs="0" ref="DiscontinuityList" />
         <xs:element minOccurs="0" ref="IsWithCrackPropagation" />
@@ -2141,8 +2143,6 @@
   <xs:element name="NodeRestraint">
     <xs:complexType mixed="true">	  
       <xs:attribute name="node" type="xs:string" use="required" />
-	  <xs:element ref="Restraints" />
-	  <xs:element ref="PreDisplacements" />
 	</xs:complexType>
   </xs:element>
 
@@ -2456,21 +2456,108 @@
   <xs:element name="Internal" type="xs:boolean" />
   <!-- Bem Model end -->
 
+  
   <!-- ************************************************************************************************************************** -->
+  <!-- Nodal State Variable Boundary Condition begin -->
+  <!-- XML Schema for Nodal State Variable Boundary Condition -->
+  <!-- ************************************************************************************************************************** -->    
+  <xs:element name="NodeStateVarBc">
+    <xs:complexType mixed="true">
+	<xs:sequence>
+	   <xs:element ref="Nodes" />      
+	   <xs:element ref="Restraints" />
+	   <xs:element ref="PreDisplacements" />	   
+	</xs:sequence>
+	<xs:attribute name="label"/>
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="Nodes" type="xs:string" />  
+  
+  <xs:element name="StateVarBcList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="1" ref="NodeStateVarBc" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="StateVarBcCase">
+    <xs:complexType>
+      <xs:attribute name="NodeStateVarBc" type="xs:string" use="required" />
+      <xs:attribute name="inc" type="xs:boolean" use="required" />
+      <xs:attribute name="scalarFunction" type="xs:string"
+        use="required" />
+    </xs:complexType>
+  </xs:element>
+  
+    <!-- State Variable Boundary Condition end -->
+
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for STATE_VAR_BC_COMBINATION -->
+  <!-- ************************************************************************************************************************** -->  
+  
+  <xs:element name="StateVarBcCombination">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="StateVarBcCase" />
+      </xs:sequence>
+      <xs:attribute name="label" type="xs:string" use="required" />
+	  <xs:attribute name="confictSolutionStrategy" type="xs:string" use="required" />
+    </xs:complexType>
+  </xs:element>  
+  
+   <xs:element name="StateVarBcCombinations">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="0"
+          ref="StateVarBcCombination" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element> 
+
+  <!-- State Variable Boundary Condition Combintation end -->  
+    
+  
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for Conditions -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="Conditions">
+    <xs:complexType>
+      <xs:all>
+        <xs:element minOccurs="0" ref="StateVarBcList" />	  
+      </xs:all>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Conditions end -->    
+  
+    <!-- ************************************************************************************************************************** -->
   <!-- Analysis Manager begin -->
   <!-- XML Schema for AnalysisManager -->
   <!-- ************************************************************************************************************************** -->  
     <xs:element name="AnalysisManager">
     <xs:complexType>
       <xs:all>
-	    <xs:element minOccurs="1" ref="Model" />
-		<xs:element minOccurs="1" ref="GlobalAnalysisModel" />
-        <xs:element minOccurs="1" ref="Solution" />
-        <xs:element minOccurs="1" maxOccurs="1" ref="LoadCombination" />
-        <xs:element minOccurs="1" maxOccurs="1" ref="RestraintCombination" />
+	    <xs:element minOccurs="1" maxOccurs="1" ref="DiscreteModelType" />
+	    <xs:element minOccurs="1" maxOccurs="1" ref="GlobaAnalysisModelType" />
+		<xs:element minOccurs="1" maxOccurs="1" ref="SolutionType" />        
+        <xs:element minOccurs="1" maxOccurs="1" ref="ActiveStateVarBcCombination" />
+		<xs:element minOccurs="1" maxOccurs="1" ref="ActiveDualVarBcCombination" />
       </xs:all>
     </xs:complexType>
   </xs:element>
+
+  <xs:element name="DiscreteModelType" type="xs:string" />
+  <xs:element name="GlobaAnalysisModelType" type="xs:string" />
+  <xs:element name="SolutionType" type="xs:string" />  
+  <xs:element name="ActiveStateVarBcCombination" type="xs:string" />  
+  <xs:element name="ActiveDualVarBcCombination" type="xs:string" />
+  
+  
+  
   <!-- Analysis Manager end -->
+
+  
 
 </xs:schema>
