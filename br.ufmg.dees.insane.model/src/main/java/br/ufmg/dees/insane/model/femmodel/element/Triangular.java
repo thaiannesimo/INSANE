@@ -187,6 +187,8 @@ public class Triangular extends ParametricElement {
       nc.setCsi1(ip.getCoord(this.getIntegrationOrder()[0] - 1, (3 * i)));
       nc.setCsi2(ip.getCoord(this.getIntegrationOrder()[0] - 1, (3 * i + 1)));
       representation.setNaturalcoords(nc);
+      //Setting the cartesian coordinates of the integration point
+      representation.setCartesianCoords(new IPoint3d(this.getCartesianPointCoords(nc.toDouble()).getVector()));
       representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0] - 1, i));
       representation.setAnalysisModel(this.getAnalysisModel());
       representation.setCm(this.getConstitutiveModel());
