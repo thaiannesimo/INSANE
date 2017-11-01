@@ -332,6 +332,14 @@ public class SolverInterface extends JFrame {
       persistence.setPath(savePath);
       persistence.setSubPath(aux);
       persistence.setFileName(aux);
+      
+      //The csv path
+      File csvDirectoryPath = new File(persistence.getPath() + File.separator + "csv files");
+      csvDirectoryPath.mkdir();
+      persistence.setCsvPath(csvDirectoryPath.getAbsolutePath());
+      persistence.setCsvBaseFileName(aux);
+      persistence.fillCsvFilesFromInputData();
+      
       final ShowConsoleWriter console = new ShowConsoleWriter(parent, persistence);
       SolverClass solver = new SolverClass(this.parent, persistence);
       Thread t1 = new Thread(console);

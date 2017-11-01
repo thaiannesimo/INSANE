@@ -13451,7 +13451,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     this.init();
     
     //Fill csv files from output data
+  //Fill csv files from output data
     this.fillCsvNodesListFromOutputData();
+    this.fillCsvIntegrationPointsListFromOutputData();
     
     if (path.equals("")) {
       File newdir0 = new File("RESULTS");
@@ -13844,7 +13846,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   /**
    * Fill the csv file with the nodes output data.
    */
-  public void fillCsvNodesListFromOutputData() {
+  public void fillCsvNodesListFromOutputDataOLD() {
 
     FileWriter fileWriter;
 
@@ -14086,7 +14088,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   /**
    * Fill the csv file with the nodes output data.
    */
-  public void fillCsvNodesListFromOutputDataXXXXXX() {
+  public void fillCsvNodesListFromOutputData() {
 
     FileWriter fileWriter;
 
