@@ -645,9 +645,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = nodeListElement.getText().trim();
               StringTokenizer stk = new StringTokenizer(text, " ");              
               int cont = stk.countTokens();
-              ArrayList<String> nodes = new ArrayList<String>();
+              StringPointValues nodes = new StringPointValues();              
               for (int i = 0; i < cont; i++) {
-                nodes.add(stk.nextToken());
+                nodes.addPointValue(stk.nextToken());
               }
               nodalStateVarBc.setEntitiesList(nodes);             
             }
@@ -657,9 +657,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = restraintsElement.getText().trim();
               StringTokenizer stk = new StringTokenizer(text, " ");              
               int cont = stk.countTokens();
-              ArrayList<Boolean> affectedDofs = new ArrayList<Boolean>(cont);
+              BooleanPointValues affectedDofs = new BooleanPointValues();
               for (int i = 0; i < cont; i++) {
-                affectedDofs.add(Boolean.parseBoolean(stk.nextToken()));
+                affectedDofs.addPointValue(Boolean.parseBoolean(stk.nextToken()));
               }
               nodalStateVarBc.setAffectedDofs(affectedDofs);
             }
@@ -669,9 +669,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = preDisplacementsElement.getText().trim();
               StringTokenizer stk = new StringTokenizer(text, " ");              
               int cont = stk.countTokens();
-              ArrayList<Double> prescribedValues = new  ArrayList<Double>(cont);
+              DoublePointValues prescribedValues = new DoublePointValues();
               for (int i = 0; i < cont; i++) {
-                prescribedValues.add(Double.parseDouble(stk.nextToken()));
+                prescribedValues.addPointValue(Double.parseDouble(stk.nextToken()));
               }
               nodalStateVarBc.setPrescribedValues(prescribedValues);
             }
