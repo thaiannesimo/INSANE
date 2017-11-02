@@ -348,6 +348,7 @@ import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonMls;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.solution.step.ToleranceControl;
 import br.ufmg.dees.insane.statevarboundaryconditions.NodalStateVariableBoundaryCondition;
+import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryCondition;
 import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCase;
 import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCombination;
 import br.ufmg.dees.insane.util.eigenvaluesolver.InverseIteration;
@@ -553,19 +554,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fillIsWithCrackPropagationFromFile(fileName);
     }
     fillStateVarBcListFromFile(fileName);
-    fillAnalysisManagerFromFile(fileName);
-
+    fillSimulationManagerFromFile(fileName);
   }
   
   
   ////
   
   /**
-   * This method fill the analysis manager.
+   * This method fill the simulation manager.
    * @param fileName the with data.
    * @throws Exception The exception.
    */
-  public void fillAnalysisManagerFromFile(String fileName) throws Exception {
+  public void fillSimulationManagerFromFile(String fileName) throws Exception {
     try {
       OMElement root = readXmlFile(fileName);
       String ns = root.getNamespace().getNamespaceURI();
@@ -578,6 +578,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         //Set the reference to the model
         analysisManager.setModel(model);
         analysisManager.setSolution(solution);
+        analysisManager.setConditions(conditions);
         
         //Set the discrete model type 
        OMElement discreteModelTypeElement = analysisManagerElement.getFirstChildWithName(new QName(ns, "DiscreteModelType"));
@@ -616,11 +617,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   public void fillStateVarBcListFromFile(String fileName) throws Exception {
 
     StateVariableBoundaryConditionCombination stateVarBcComb;
-
-    ScalarFunction scalarFunction;
-
     StateVariableBoundaryConditionCase stateVarBcCase;
-
     NodalStateVariableBoundaryCondition nodalStateVarBc;
 
     try {
@@ -652,31 +649,31 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               for (int i = 0; i < cont; i++) {
                 nodes.add(stk.nextToken());
               }
-              nodalStateVarBc.setNodeList(nodes);             
+              nodalStateVarBc.setEntitiesList(nodes);             
             }
             // Read the "<Restraints ...>"
             OMElement restraintsElement = stateVarBcNode.getFirstChildWithName(new QName(ns, "Restraints"));
             if (!(restraintsElement == null)) {
               text = restraintsElement.getText().trim();
-              StringTokenizer stk = new StringTokenizer(text, " ");
-              BooleanPointValues bpv = new BooleanPointValues();
+              StringTokenizer stk = new StringTokenizer(text, " ");              
               int cont = stk.countTokens();
+              ArrayList<Boolean> affectedDofs = new ArrayList<Boolean>(cont);
               for (int i = 0; i < cont; i++) {
-                bpv.addPointValue(Boolean.parseBoolean(stk.nextToken()));
+                affectedDofs.add(Boolean.parseBoolean(stk.nextToken()));
               }
-              nodalStateVarBc.setGdlsConstrained(bpv);
+              nodalStateVarBc.setAffectedDofs(affectedDofs);
             }
             //Read the "<PreDisplacements ...>"
             OMElement preDisplacementsElement = stateVarBcNode.getFirstChildWithName(new QName(ns, "PreDisplacements"));
             if (!(preDisplacementsElement == null)) {
               text = preDisplacementsElement.getText().trim();
-              StringTokenizer stk = new StringTokenizer(text, " ");
-              DoublePointValues dpv = new DoublePointValues();
+              StringTokenizer stk = new StringTokenizer(text, " ");              
               int cont = stk.countTokens();
+              ArrayList<Double> prescribedValues = new  ArrayList<Double>(cont);
               for (int i = 0; i < cont; i++) {
-                dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+                prescribedValues.add(Double.parseDouble(stk.nextToken()));
               }
-              nodalStateVarBc.setValues(dpv);
+              nodalStateVarBc.setPrescribedValues(prescribedValues);
             }
             conditions.addStateVarBc(nodalStateVarBc);
           }
@@ -704,7 +701,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("StateVarBcCase"))) {
                 text = xmlElement.getText().trim();
                 stateVarBcCase = new StateVariableBoundaryConditionCase();
-                stateVarBcCase.setLabel(xmlElement.getAttributeValue(new QName(null, "NodeStateVarBc")).trim());
+                int stateVarBcId = Integer.parseInt(xmlElement.getAttributeValue(new QName(null, "NodeStateVarBc")).trim());                
+                ArrayList<StateVariableBoundaryCondition> bcs = conditions.getStateVarBcs();
+                StateVariableBoundaryCondition svbc = bcs.get(stateVarBcId - 1);
+                stateVarBcCase.setStateVariableBoundaryCondition(svbc);
                 stateVarBcCase.setIsIncremental(Boolean.parseBoolean(xmlElement.getAttributeValue(new QName(null, "inc")).trim()));
                 stateVarBcCase.setScalarFunction(model.getScalarFunction(xmlElement.getAttributeValue(new QName(null, "scalarFunction")).trim()));
                 stateVarBcComb.add(stateVarBcCase);

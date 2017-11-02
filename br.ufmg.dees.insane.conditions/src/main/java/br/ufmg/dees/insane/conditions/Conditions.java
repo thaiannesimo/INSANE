@@ -57,5 +57,15 @@ public class Conditions {
     this.stateVarBcs = stateVarBcs;
   }
 
+  public ArrayList<StateVariableBoundaryConditionCombination> getStateVarBcCombinations() {
+    return stateVarBcCombinations;
+  }
   
+  public StateVariableBoundaryConditionCombination getStateVarBcCombination(String id) {
+    return stateVarBcCombinations.get(Integer.parseInt(id) - 1);
+  }
+
+  public void setStateVarBcCombinations(ArrayList<StateVariableBoundaryConditionCombination> stateVarBcCombinations) {
+    this.stateVarBcCombinations = stateVarBcCombinations;
+  }  
 }

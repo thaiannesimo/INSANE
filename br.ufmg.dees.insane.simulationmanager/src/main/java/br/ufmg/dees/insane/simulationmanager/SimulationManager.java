@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.simulationmanager;
 
+import java.util.ArrayList;
+import java.util.Iterator;
+
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.BemExplicit;
 import br.ufmg.dees.insane.assembler.BemImplicit;
@@ -45,10 +48,12 @@ import br.ufmg.dees.insane.assembler.MfreeAssemblerSparse;
 import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
 import br.ufmg.dees.insane.assembler.NonLocalFemAssemblerSparce;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
+import br.ufmg.dees.insane.conditions.Conditions;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
@@ -56,7 +61,13 @@ import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryCondition;
+import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCase;
+import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCombination;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
 
 /**
  * Manage the solution of the referred model.
@@ -74,13 +85,14 @@ public abstract class SimulationManager {
   private Model model;
   private Solution solution;
   private Assembler assembler;
-  //private Combinations combinations;
+  private Conditions conditions;
   
-  public void solve(){
+  public void solve(){    
     initAssembler();
-    setAssemblerOnSolution();
-    applyBoundaryConditions();    
+    setAssemblerOnSolution(); 
+    applyBoundaryConditions();
     try {
+      solution.getAssembler().numberEquations();
       solution.execute();
     } catch (Exception e) {
       e.printStackTrace();
@@ -89,13 +101,80 @@ public abstract class SimulationManager {
   }
   
   protected void applyBoundaryConditions(){
-    //applyStateVarBoundaryCondition();
+    applyStateVarBoundaryCondition();
     applyDualVarBoundaryCondition();    
   }
   
   protected void applyStateVarBoundaryCondition(){
-    //this.model.init();
-    //implement...
+    //Check for compatibility with older versions of Insane
+    //where the restraints were directly applied to the nodes.
+    if(! conditions.getStateVarBcs().isEmpty()){
+      StateVariableBoundaryConditionCombination svbcc = conditions.getStateVarBcCombination(stateVarBcId);
+      Iterator<StateVariableBoundaryConditionCase> cases = svbcc.getStateVariableBoundaryConditionCases().iterator();
+      StateVariableBoundaryConditionCase bcCase;
+      while(cases.hasNext()){
+        //Apply the boundary conditions into the model
+        bcCase = cases.next();
+        StateVariableBoundaryCondition stateVarBc = bcCase.getStateVariableBoundaryCondition();
+        Iterator<String> nodeListIterator = stateVarBc.getEntitiesList().iterator();
+        while(nodeListIterator.hasNext()){
+          Node auxNode = model.getNode(nodeListIterator.next());
+          //check whether the node has been previously initialized.
+          if(auxNode.getNodeValues().containsKey(Node.RESTRAINTS) &&
+              auxNode.getNodeValues().containsKey(Node.PRE_STATE_VARIABLE)){
+            ArrayList<Boolean> rest = auxNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue();           
+            ArrayList<Double> preValues = auxNode.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue();
+            //check whether the actual restraint contains any dof restrained          
+            boolean containsRestrainedDof = false;
+            for(int i=0; i<rest.size();i++)
+              if(rest.get(i).booleanValue() == true)
+                containsRestrainedDof = true;
+            if(containsRestrainedDof == false){
+              PointValues bpv = new BooleanPointValues();
+              bpv.setPointValueAsBoolean(stateVarBc.getAffectedDofs());
+              auxNode.setNodeValues(Node.RESTRAINTS, bpv);
+              PointValues dpv = new DoublePointValues();
+              dpv.setPointValueAsDouble(stateVarBc.getPrescribedValues());
+              auxNode.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
+            }
+          //Manage the conflict
+            else{
+              if(svbcc.getConfictSolutionStrategy().equals(StateVariableBoundaryConditionCombination.REPLACE_STRATEGY)){
+                PointValues bpv = new BooleanPointValues();
+                bpv.setPointValueAsBoolean(stateVarBc.getAffectedDofs());
+                auxNode.setNodeValues(Node.RESTRAINTS, bpv);
+                PointValues dpv = new DoublePointValues();
+                dpv.setPointValueAsDouble(stateVarBc.getPrescribedValues());
+                auxNode.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
+              }
+              if(svbcc.getConfictSolutionStrategy().equals(StateVariableBoundaryConditionCombination.COMBINE_STRATEGY)){
+                ArrayList<Boolean> combined = stateVarBc.combineConditions(rest);
+                PointValues bpv = new BooleanPointValues();
+                bpv.setPointValueAsBoolean(combined);
+                auxNode.setNodeValues(Node.RESTRAINTS, bpv);
+                //Redefines the prescribed values based on the latest bc
+                for(int i = 0 ; i < combined.size() ; i++)
+                  if(combined.get(i).booleanValue() == true)
+                    preValues.set(i, stateVarBc.getPrescribedValues().get(i).doubleValue());
+                PointValues dpv = new DoublePointValues();
+                dpv.setPointValueAsDouble(preValues);
+                auxNode.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
+              }//End of solution of conflict by combine strategy
+            } //End of conflict management
+          }
+          else{
+            BooleanPointValues bpv = new BooleanPointValues();
+            for (int i = 0; i < stateVarBc.getAffectedDofs().size(); i++)
+              bpv.addPointValue(stateVarBc.getAffectedDofs().get(i));
+            auxNode.setNodeValues(Node.RESTRAINTS, bpv);
+            DoublePointValues dpv = new DoublePointValues();
+            for (int i = 0; i < stateVarBc.getPrescribedValues().size(); i++)
+              dpv.addPointValue(stateVarBc.getPrescribedValues().get(i));           
+            auxNode.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
+          }          
+        }// End of node list iterator
+      }//End of cases to be combined
+    }//End of the checking of list emptiness
   }
   
   protected void applyDualVarBoundaryCondition(){
@@ -257,4 +336,14 @@ public abstract class SimulationManager {
   public void setAssembler(Assembler assembler) {
     this.assembler = assembler;
   }
+
+  public Conditions getConditions() {
+    return conditions;
+  }
+
+  public void setConditions(Conditions conditions) {
+    this.conditions = conditions;
+  }
+  
+  
 }

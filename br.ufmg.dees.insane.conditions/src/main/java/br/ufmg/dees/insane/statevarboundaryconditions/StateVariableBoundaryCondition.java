@@ -26,11 +26,18 @@
 
 package br.ufmg.dees.insane.statevarboundaryconditions;
 
+import java.util.ArrayList;
+
 /**
  * A class representing an one-dimensional Heat Transfer analysis model of.
  * @author Guilherme Botelho, Roque Pitangueira
  * @since December 2010, last modified march 2011
  */
 public abstract class StateVariableBoundaryCondition {
+  
+  public abstract ArrayList<Boolean> getAffectedDofs();
+  public abstract ArrayList<String> getEntitiesList();
+  public abstract ArrayList<Double> getPrescribedValues();
+  public abstract ArrayList<Boolean> combineConditions(ArrayList<Boolean> originalDofs);
 
 }

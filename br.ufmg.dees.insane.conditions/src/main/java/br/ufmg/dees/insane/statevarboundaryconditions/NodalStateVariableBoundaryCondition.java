@@ -28,22 +28,19 @@ package br.ufmg.dees.insane.statevarboundaryconditions;
 
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
-import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
-
 public class NodalStateVariableBoundaryCondition extends StateVariableBoundaryCondition {
 
   /** The label of this State Variable Boundary Condition. */
   private String label;
   
-  private ArrayList<String> nodeList;
+  private ArrayList<String> entitiesList;
   
-  private BooleanPointValues gdlsRestrained;
+  private ArrayList<Boolean> affectedDofs;
   
-  private DoublePointValues values;
+  private ArrayList<Double> prescribedValues;
 
   public NodalStateVariableBoundaryCondition() {
-    this.nodeList = new ArrayList<String>();
+    this.entitiesList = new ArrayList<String>();
   }
   
   public String getLabel() {
@@ -54,28 +51,36 @@ public class NodalStateVariableBoundaryCondition extends StateVariableBoundaryCo
     this.label = label;
   }
 
-  public ArrayList<String> getNodeList() {
-    return nodeList;
+  public ArrayList<String> getEntitiesList() {
+    return entitiesList;
   }
 
-  public void setNodeList(ArrayList<String> nodeList) {
-    this.nodeList = nodeList;
+  public void setEntitiesList(ArrayList<String> entitiesList) {
+    this.entitiesList = entitiesList;
   }
 
-  public BooleanPointValues getGdlsConstrained() {
-    return gdlsRestrained;
+  public ArrayList<Boolean> getAffectedDofs() {
+    return affectedDofs;
   }
 
-  public void setGdlsConstrained(BooleanPointValues gdlsConstrained) {
-    this.gdlsRestrained = gdlsConstrained;
+  public void setAffectedDofs(ArrayList<Boolean> affectedDofs) {
+    this.affectedDofs = affectedDofs;
   }
 
-  public DoublePointValues getValues() {
-    return values;
+  public ArrayList<Double> getPrescribedValues() {
+    return prescribedValues;
   }
 
-  public void setValues(DoublePointValues values) {
-    this.values = values;
+  public void setPrescribedValues(ArrayList<Double> values) {
+    this.prescribedValues = values;
+  }
+  
+  public ArrayList<Boolean> combineConditions(ArrayList<Boolean> originalDofs) {
+    ArrayList<Boolean> result = new ArrayList<Boolean>();
+    for(int i=0; i<originalDofs.size(); i++){
+      result.set(i, originalDofs.get(i).booleanValue() | this.affectedDofs.get(i).booleanValue());
+    }
+    return result;
   }
  
 }
