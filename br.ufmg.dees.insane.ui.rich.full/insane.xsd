@@ -7,8 +7,7 @@
   <!-- ************************************************************************************************************************** -->
   <xs:element name="Insane">
     <xs:complexType>
-      <xs:all>
-        <xs:element minOccurs="0" ref="AnalysisManager" />	  
+      <xs:all>	  
         <xs:element minOccurs="1" ref="Solution" />
         <xs:element minOccurs="1" ref="Model" />
         <xs:element minOccurs="0" ref="LoadingList" />
@@ -18,6 +17,7 @@
         <xs:element minOccurs="0" ref="LoadCombinations" />
 		<xs:element minOccurs="0" ref="StateVarBcCombinations" />		
         <xs:element minOccurs="0" ref="RestraintCombinations" />
+		<xs:element minOccurs="0" ref="SimulationManager" />
       </xs:all>
     </xs:complexType>
   </xs:element>
@@ -2533,10 +2533,10 @@
   <!-- Conditions end -->    
   
     <!-- ************************************************************************************************************************** -->
-  <!-- Analysis Manager begin -->
+  <!-- Simulation Manager begin -->
   <!-- XML Schema for AnalysisManager -->
   <!-- ************************************************************************************************************************** -->  
-    <xs:element name="AnalysisManager">
+    <xs:element name="SimulationManager">
     <xs:complexType>
       <xs:all>
 	    <xs:element minOccurs="1" maxOccurs="1" ref="DiscreteModelType" />
@@ -2556,7 +2556,7 @@
   
   
   
-  <!-- Analysis Manager end -->
+  <!-- Simulation Manager end -->
 
   
 

@@ -412,7 +412,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   private Model model;
   
   /** The Analysis Manager of this persistence. */
-  private SimulationManager analysisManager;
+  private SimulationManager simulationManager;
   
   /** The Conditions of this persistence. */
   private Conditions conditions;
@@ -570,44 +570,44 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       OMElement root = readXmlFile(fileName);
       String ns = root.getNamespace().getNamespaceURI();
 
-      // Read "<AnalysisManager ...>"
-      OMElement analysisManagerElement = root.getFirstChildWithName(new QName(ns, "AnalysisManager"));
-      if (!(analysisManagerElement == null)) {
-        analysisManager = new SteadyStateSimulationManager();
+      // Read "<SimulationManager ...>"
+      OMElement simulationManagerElement = root.getFirstChildWithName(new QName(ns, "SimulationManager"));
+      if (!(simulationManagerElement == null)) {
+        simulationManager = new SteadyStateSimulationManager();
         
         //Set the reference to the model
-        analysisManager.setModel(model);
-        analysisManager.setSolution(solution);
-        analysisManager.setConditions(conditions);
+        simulationManager.setModel(model);
+        simulationManager.setSolution(solution);
+        simulationManager.setConditions(conditions);
         
         //Set the discrete model type 
-       OMElement discreteModelTypeElement = analysisManagerElement.getFirstChildWithName(new QName(ns, "DiscreteModelType"));
+       OMElement discreteModelTypeElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "DiscreteModelType"));
         String discreteModelType = discreteModelTypeElement.getText().trim();               
-        analysisManager.setDiscreteModelType(discreteModelType);
+        simulationManager.setDiscreteModelType(discreteModelType);
         
         //Set the analysis model
-        OMElement globalAnalysisModelElement = analysisManagerElement.getFirstChildWithName(new QName(ns, "GlobaAnalysisModelType"));        
+        OMElement globalAnalysisModelElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "GlobaAnalysisModelType"));        
         String globalAnalysisModel = globalAnalysisModelElement.getText().trim();
-        analysisManager.setAnalysisType(globalAnalysisModel);
+        simulationManager.setAnalysisType(globalAnalysisModel);
         
         //Set the solution
-        OMElement solutionElement = analysisManagerElement.getFirstChildWithName(new QName(ns, "SolutionType"));        
+        OMElement solutionElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "SolutionType"));        
         String solutuionType = solutionElement.getText().trim();
-        analysisManager.setSolutionType(solutuionType);
+        simulationManager.setSolutionType(solutuionType);
         
         //Set the active state var boundary condition
-        OMElement activeStateVarBcElement = analysisManagerElement.getFirstChildWithName(new QName(ns, "ActiveStateVarBcCombination"));        
+        OMElement activeStateVarBcElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "ActiveStateVarBcCombination"));        
         String activeStateVarBc = activeStateVarBcElement.getText().trim();
-        analysisManager.setStateVarBcId(activeStateVarBc);
+        simulationManager.setStateVarBcId(activeStateVarBc);
         
         //Set the active dual var boundary condition
-        OMElement activeDualVarBcElement = analysisManagerElement.getFirstChildWithName(new QName(ns, "ActiveDualVarBcCombination"));        
+        OMElement activeDualVarBcElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "ActiveDualVarBcCombination"));        
         String activeDualVarBc = activeDualVarBcElement.getText().trim();
-        analysisManager.setDualVarBcId(activeDualVarBc);    
+        simulationManager.setDualVarBcId(activeDualVarBc);    
  
       } // end of if (!(xmlElement==null))
     } catch (Exception e) {
-      System.out.println("Error fill Analysis Manager!");
+      System.out.println("Error fill Simulation Manager!");
       System.out.println(e.getLocalizedMessage());
       throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
     }
@@ -13954,11 +13954,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   public SimulationManager getAnalysisManager() {
-    return analysisManager;
+    return simulationManager;
   }
 
   public void setAnalysisManager(SimulationManager analysisManager) {
-    this.analysisManager = analysisManager;
+    this.simulationManager = analysisManager;
   }
   
 }
