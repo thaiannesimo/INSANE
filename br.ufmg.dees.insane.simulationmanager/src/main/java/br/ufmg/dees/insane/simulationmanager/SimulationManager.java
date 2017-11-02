@@ -116,61 +116,46 @@ public abstract class SimulationManager {
         //Apply the boundary conditions into the model
         bcCase = cases.next();
         StateVariableBoundaryCondition stateVarBc = bcCase.getStateVariableBoundaryCondition();
-        Iterator<String> nodeListIterator = stateVarBc.getEntitiesList().iterator();
+        BooleanPointValues affectedDofs = stateVarBc.getAffectedDofs();
+        DoublePointValues prescribedValues = stateVarBc.getPrescribedValues();
+        Iterator<String> nodeListIterator = stateVarBc.getEntitiesList().getStringPointValue().iterator();
         while(nodeListIterator.hasNext()){
           Node auxNode = model.getNode(nodeListIterator.next());
           //check whether the node has been previously initialized.
           if(auxNode.getNodeValues().containsKey(Node.RESTRAINTS) &&
               auxNode.getNodeValues().containsKey(Node.PRE_STATE_VARIABLE)){
-            ArrayList<Boolean> rest = auxNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue();           
-            ArrayList<Double> preValues = auxNode.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue();
+            
+            BooleanPointValues rest = (BooleanPointValues)auxNode.getNodeValues(Node.RESTRAINTS);           
+            DoublePointValues preValues = (DoublePointValues)auxNode.getNodeValues(Node.PRE_STATE_VARIABLE);
             //check whether the actual restraint contains any dof restrained          
             boolean containsRestrainedDof = false;
-            for(int i=0; i<rest.size();i++)
-              if(rest.get(i).booleanValue() == true)
+            for(int i=0; i<rest.getSize();i++)
+              if(rest.getBooleanPointValue(i) == true)
                 containsRestrainedDof = true;
             if(containsRestrainedDof == false){
-              PointValues bpv = new BooleanPointValues();
-              bpv.setPointValueAsBoolean(stateVarBc.getAffectedDofs());
-              auxNode.setNodeValues(Node.RESTRAINTS, bpv);
-              PointValues dpv = new DoublePointValues();
-              dpv.setPointValueAsDouble(stateVarBc.getPrescribedValues());
-              auxNode.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
+              auxNode.setNodeValues(Node.RESTRAINTS, affectedDofs);
+              auxNode.setNodeValues(Node.PRE_STATE_VARIABLE, prescribedValues);
             }
           //Manage the conflict
             else{
               if(svbcc.getConfictSolutionStrategy().equals(StateVariableBoundaryConditionCombination.REPLACE_STRATEGY)){
-                PointValues bpv = new BooleanPointValues();
-                bpv.setPointValueAsBoolean(stateVarBc.getAffectedDofs());
-                auxNode.setNodeValues(Node.RESTRAINTS, bpv);
-                PointValues dpv = new DoublePointValues();
-                dpv.setPointValueAsDouble(stateVarBc.getPrescribedValues());
-                auxNode.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
+                auxNode.setNodeValues(Node.RESTRAINTS, affectedDofs);
+                auxNode.setNodeValues(Node.PRE_STATE_VARIABLE, prescribedValues);
               }
               if(svbcc.getConfictSolutionStrategy().equals(StateVariableBoundaryConditionCombination.COMBINE_STRATEGY)){
-                ArrayList<Boolean> combined = stateVarBc.combineConditions(rest);
-                PointValues bpv = new BooleanPointValues();
-                bpv.setPointValueAsBoolean(combined);
-                auxNode.setNodeValues(Node.RESTRAINTS, bpv);
+                BooleanPointValues combined = stateVarBc.combineConditions(rest);
+                auxNode.setNodeValues(Node.RESTRAINTS, combined);
                 //Redefines the prescribed values based on the latest bc
-                for(int i = 0 ; i < combined.size() ; i++)
-                  if(combined.get(i).booleanValue() == true)
-                    preValues.set(i, stateVarBc.getPrescribedValues().get(i).doubleValue());
-                PointValues dpv = new DoublePointValues();
-                dpv.setPointValueAsDouble(preValues);
-                auxNode.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
+                for(int i = 0 ; i < combined.getSize() ; i++)
+                  if(combined.getBooleanPointValue(i) == true)
+                    preValues.setPointValueAsDouble(i, prescribedValues.getDoublePointValue(i));
+                auxNode.setNodeValues(Node.PRE_STATE_VARIABLE, preValues);
               }//End of solution of conflict by combine strategy
             } //End of conflict management
           }
           else{
-            BooleanPointValues bpv = new BooleanPointValues();
-            for (int i = 0; i < stateVarBc.getAffectedDofs().size(); i++)
-              bpv.addPointValue(stateVarBc.getAffectedDofs().get(i));
-            auxNode.setNodeValues(Node.RESTRAINTS, bpv);
-            DoublePointValues dpv = new DoublePointValues();
-            for (int i = 0; i < stateVarBc.getPrescribedValues().size(); i++)
-              dpv.addPointValue(stateVarBc.getPrescribedValues().get(i));           
-            auxNode.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
+            auxNode.setNodeValues(Node.RESTRAINTS, affectedDofs);
+            auxNode.setNodeValues(Node.PRE_STATE_VARIABLE, prescribedValues);
           }          
         }// End of node list iterator
       }//End of cases to be combined
