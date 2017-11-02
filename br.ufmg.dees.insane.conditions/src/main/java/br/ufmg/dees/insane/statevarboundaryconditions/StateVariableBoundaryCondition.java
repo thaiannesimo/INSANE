@@ -26,7 +26,9 @@
 
 package br.ufmg.dees.insane.statevarboundaryconditions;
 
-import java.util.ArrayList;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 /**
  * A class representing an one-dimensional Heat Transfer analysis model of.
@@ -35,9 +37,9 @@ import java.util.ArrayList;
  */
 public abstract class StateVariableBoundaryCondition {
   
-  public abstract ArrayList<Boolean> getAffectedDofs();
-  public abstract ArrayList<String> getEntitiesList();
-  public abstract ArrayList<Double> getPrescribedValues();
-  public abstract ArrayList<Boolean> combineConditions(ArrayList<Boolean> originalDofs);
+  public abstract BooleanPointValues getAffectedDofs();
+  public abstract StringPointValues getEntitiesList();
+  public abstract DoublePointValues getPrescribedValues();
+  public abstract BooleanPointValues combineConditions(BooleanPointValues originalDofs);
 
 }

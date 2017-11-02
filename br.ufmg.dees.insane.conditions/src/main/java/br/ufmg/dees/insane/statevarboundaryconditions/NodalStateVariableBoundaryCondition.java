@@ -28,19 +28,23 @@ package br.ufmg.dees.insane.statevarboundaryconditions;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+
 public class NodalStateVariableBoundaryCondition extends StateVariableBoundaryCondition {
 
   /** The label of this State Variable Boundary Condition. */
   private String label;
   
-  private ArrayList<String> entitiesList;
+  private StringPointValues entitiesList;
   
-  private ArrayList<Boolean> affectedDofs;
+  private BooleanPointValues affectedDofs;
   
-  private ArrayList<Double> prescribedValues;
+  private DoublePointValues prescribedValues;
 
   public NodalStateVariableBoundaryCondition() {
-    this.entitiesList = new ArrayList<String>();
+    this.entitiesList = new StringPointValues();
   }
   
   public String getLabel() {
@@ -51,34 +55,35 @@ public class NodalStateVariableBoundaryCondition extends StateVariableBoundaryCo
     this.label = label;
   }
 
-  public ArrayList<String> getEntitiesList() {
+  public StringPointValues getEntitiesList() {
     return entitiesList;
   }
 
-  public void setEntitiesList(ArrayList<String> entitiesList) {
+  public void setEntitiesList(StringPointValues entitiesList) {
     this.entitiesList = entitiesList;
   }
 
-  public ArrayList<Boolean> getAffectedDofs() {
+  public BooleanPointValues getAffectedDofs() {
     return affectedDofs;
   }
 
-  public void setAffectedDofs(ArrayList<Boolean> affectedDofs) {
+  public void setAffectedDofs(BooleanPointValues affectedDofs) {
     this.affectedDofs = affectedDofs;
   }
 
-  public ArrayList<Double> getPrescribedValues() {
+  public DoublePointValues getPrescribedValues() {
     return prescribedValues;
   }
 
-  public void setPrescribedValues(ArrayList<Double> values) {
+  public void setPrescribedValues(DoublePointValues values) {
     this.prescribedValues = values;
   }
   
-  public ArrayList<Boolean> combineConditions(ArrayList<Boolean> originalDofs) {
-    ArrayList<Boolean> result = new ArrayList<Boolean>();
-    for(int i=0; i<originalDofs.size(); i++){
-      result.set(i, originalDofs.get(i).booleanValue() | this.affectedDofs.get(i).booleanValue());
+  public BooleanPointValues combineConditions(BooleanPointValues originalDofs) {
+    BooleanPointValues result = new BooleanPointValues();
+    for(int i=0; i<originalDofs.getSize() ; i++){
+      result.setPointValueAsBoolean(i, originalDofs.getBooleanPointValue(i) | this.affectedDofs.getBooleanPointValue(i));
+      
     }
     return result;
   }

@@ -25,9 +25,6 @@
  */
 
 package br.ufmg.dees.insane.statevarboundaryconditions;
-
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
 public class StateVariableBoundaryConditionCase {
