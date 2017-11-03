@@ -68,6 +68,7 @@ import br.ufmg.dees.insane.analysismodel.PlaneFrame;
 import br.ufmg.dees.insane.analysismodel.PlaneTruss;
 import br.ufmg.dees.insane.analysismodel.SpaceFrame;
 import br.ufmg.dees.insane.analysismodel.SpaceTruss;
+import br.ufmg.dees.insane.conditions.BoundaryConditionsSet;
 import br.ufmg.dees.insane.conditions.Conditions;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuouspointmodel.EulerPoint;
@@ -595,15 +596,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         String solutuionType = solutionElement.getText().trim();
         simulationManager.setSolutionType(solutuionType);
         
-        //Set the active state var boundary condition
-        OMElement activeStateVarBcElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "ActiveStateVarBcCombination"));        
-        String activeStateVarBc = activeStateVarBcElement.getText().trim();
-        simulationManager.setStateVarBcId(activeStateVarBc);
-        
-        //Set the active dual var boundary condition
-        OMElement activeDualVarBcElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "ActiveDualVarBcCombination"));        
-        String activeDualVarBc = activeDualVarBcElement.getText().trim();
-        simulationManager.setDualVarBcId(activeDualVarBc);    
+        //Fill the combinations list
+        OMElement bcSetsList = simulationManagerElement.getFirstChildWithName(new QName(ns, "CombinationsList"));
+        Iterator<OMElement> bcSetsListIter = bcSetsList.getChildElements();
+        while (bcSetsListIter.hasNext()) {
+          // Read each "<BoundaryConditionSet ...>"
+          OMElement xmlElement = bcSetsListIter.next();
+          if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("BoundaryConditionSet"))) {                      
+            String label = xmlElement.getAttributeValue(new QName(null, "label")).trim();
+            String stateVarBcCombinationId = xmlElement.getAttributeValue(new QName(null, "StateVarBcCombinationId")).trim();
+            String dualVarBcCombinationId = xmlElement.getAttributeValue(new QName(null, "DualVarBcCombinationId")).trim();
+            BoundaryConditionsSet bcSet = new BoundaryConditionsSet(
+                label, stateVarBcCombinationId, dualVarBcCombinationId);
+            conditions.addBoundaryConditionsSet(bcSet);
+          } // end of Read each "<BoundaryConditionSet ...>"
+        } // end of while (bcSetsListIter.hasNext()) {
  
       } // end of if (!(xmlElement==null))
     } catch (Exception e) {
@@ -651,8 +658,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               }
               nodalStateVarBc.setEntitiesList(nodes);             
             }
-            // Read the "<Restraints ...>"
-            OMElement restraintsElement = stateVarBcNode.getFirstChildWithName(new QName(ns, "Restraints"));
+            // Read the "<AffectedDOFs ...>"
+            OMElement restraintsElement = stateVarBcNode.getFirstChildWithName(new QName(ns, "AffectedDOFs"));
             if (!(restraintsElement == null)) {
               text = restraintsElement.getText().trim();
               StringTokenizer stk = new StringTokenizer(text, " ");              
@@ -663,8 +670,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               }
               nodalStateVarBc.setAffectedDofs(affectedDofs);
             }
-            //Read the "<PreDisplacements ...>"
-            OMElement preDisplacementsElement = stateVarBcNode.getFirstChildWithName(new QName(ns, "PreDisplacements"));
+            //Read the "<PrescribedValues ...>"
+            OMElement preDisplacementsElement = stateVarBcNode.getFirstChildWithName(new QName(ns, "PrescribedValues"));
             if (!(preDisplacementsElement == null)) {
               text = preDisplacementsElement.getText().trim();
               StringTokenizer stk = new StringTokenizer(text, " ");              

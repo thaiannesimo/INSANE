@@ -31,11 +31,11 @@ import java.util.Iterator;
 
 public class StateVariableBoundaryConditionCombination {
   
-  public static final String COMBINE_STRATEGY = "COMBINE";
+  public static final String COMBINE_STRATEGY = "COMBINE_STRATEGY";
   
-  public static final String REPLACE_STRATEGY = "REPLACE";
+  public static final String REPLACE_STRATEGY = "REPLACE_STRATEGY";
   
-  public static final String IGNORE_LAST_STRATEGY = "INGNORE";
+  public static final String IGNORE_LAST_STRATEGY = "INGNORE_STRATEGY";
   
   private String confictSolutionStrategy;
 

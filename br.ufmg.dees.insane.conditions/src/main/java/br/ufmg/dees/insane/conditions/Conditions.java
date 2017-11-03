@@ -34,11 +34,13 @@ import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryCondi
 public class Conditions {  
   
   private ArrayList<StateVariableBoundaryCondition> stateVarBcs;
-  private ArrayList<StateVariableBoundaryConditionCombination> stateVarBcCombinations;  
+  private ArrayList<StateVariableBoundaryConditionCombination> stateVarBcCombinations;
+  private ArrayList<BoundaryConditionsSet> boundaryConditionsSetsList;
   
   public Conditions() {
     stateVarBcs = new ArrayList<StateVariableBoundaryCondition>();
     stateVarBcCombinations = new ArrayList<StateVariableBoundaryConditionCombination>();
+    boundaryConditionsSetsList = new ArrayList<BoundaryConditionsSet>();
   }
   
   public void addStateVarBc(StateVariableBoundaryCondition stateVarBc) {
@@ -67,5 +69,16 @@ public class Conditions {
 
   public void setStateVarBcCombinations(ArrayList<StateVariableBoundaryConditionCombination> stateVarBcCombinations) {
     this.stateVarBcCombinations = stateVarBcCombinations;
-  }  
+  }
+
+  public ArrayList<BoundaryConditionsSet> getBoundaryConditionsSetsList() {
+    return boundaryConditionsSetsList;
+  }
+
+  public void addBoundaryConditionsSet(BoundaryConditionsSet bcSet) {
+    boundaryConditionsSetsList.add(bcSet);
+  }
+  
+  
+  
 }

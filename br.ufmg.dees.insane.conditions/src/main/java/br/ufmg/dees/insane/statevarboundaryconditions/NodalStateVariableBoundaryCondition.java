@@ -82,8 +82,10 @@ public class NodalStateVariableBoundaryCondition extends StateVariableBoundaryCo
   public BooleanPointValues combineConditions(BooleanPointValues originalDofs) {
     BooleanPointValues result = new BooleanPointValues();
     for(int i=0; i<originalDofs.getSize() ; i++){
-      result.setPointValueAsBoolean(i, originalDofs.getBooleanPointValue(i) | this.affectedDofs.getBooleanPointValue(i));
-      
+      boolean original = originalDofs.getBooleanPointValue(i);
+      boolean actual = this.affectedDofs.getBooleanPointValue(i);
+      boolean combined = (original || actual);       
+      result.addPointValue(combined); 
     }
     return result;
   }
