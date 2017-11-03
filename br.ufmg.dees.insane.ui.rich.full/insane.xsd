@@ -2465,12 +2465,15 @@
     <xs:complexType mixed="true">
 	<xs:sequence>
 	   <xs:element ref="Nodes" />      
-	   <xs:element ref="Restraints" />
-	   <xs:element ref="PreDisplacements" />	   
+	   <xs:element ref="AffectedDOFs" />
+	   <xs:element ref="PrescribedValues" />	   
 	</xs:sequence>
 	<xs:attribute name="label"/>
     </xs:complexType>
   </xs:element>
+  
+  <xs:element name="AffectedDOFs" type="xs:string" />
+  <xs:element name="PrescribedValues" type="xs:string" />
   
   <xs:element name="Nodes" type="xs:string" />  
   
@@ -2532,18 +2535,42 @@
 
   <!-- Conditions end -->    
   
-    <!-- ************************************************************************************************************************** -->
+  <!-- ************************************************************************************************************************** -->
+  <!-- BoundaryConditionSet begin -->
+  <!-- XML Schema for BoundaryConditionSet -->
+  <!-- ************************************************************************************************************************** -->  	  
+    <xs:element name="BoundaryConditionSet">
+      <xs:complexType>
+	    <xs:attribute name="label" type="xs:string" use="required" />
+	    <xs:attribute name="StateVarBcCombinationId" type="xs:string" use="required" />
+	    <xs:attribute name="DualVarBcCombinationId" type="xs:string" use="required" />
+	  </xs:complexType>
+    </xs:element>
+	
+  <!-- ************************************************************************************************************************** -->
+  <!-- CombinationsList begin -->
+  <!-- XML Schema for CombinationsList -->
+  <!-- ************************************************************************************************************************** -->   
+    <xs:element name="CombinationsList">
+	  <xs:complexType>
+        <xs:sequence>
+	      <xs:element minOccurs="0" maxOccurs="unbounded" ref="BoundaryConditionSet" />
+        </xs:sequence>
+	  </xs:complexType>
+    </xs:element>	
+	<!-- CombinationsList end -->
+	
+	  <!-- ************************************************************************************************************************** -->
   <!-- Simulation Manager begin -->
-  <!-- XML Schema for AnalysisManager -->
+  <!-- XML Schema for SimulationManager -->
   <!-- ************************************************************************************************************************** -->  
     <xs:element name="SimulationManager">
     <xs:complexType>
       <xs:all>
 	    <xs:element minOccurs="1" maxOccurs="1" ref="DiscreteModelType" />
 	    <xs:element minOccurs="1" maxOccurs="1" ref="GlobaAnalysisModelType" />
-		<xs:element minOccurs="1" maxOccurs="1" ref="SolutionType" />        
-        <xs:element minOccurs="1" maxOccurs="1" ref="ActiveStateVarBcCombination" />
-		<xs:element minOccurs="1" maxOccurs="1" ref="ActiveDualVarBcCombination" />
+		<xs:element minOccurs="1" maxOccurs="1" ref="SolutionType" />
+		<xs:element minOccurs="1" maxOccurs="1" ref="CombinationsList" />
       </xs:all>
     </xs:complexType>
   </xs:element>
@@ -2551,13 +2578,7 @@
   <xs:element name="DiscreteModelType" type="xs:string" />
   <xs:element name="GlobaAnalysisModelType" type="xs:string" />
   <xs:element name="SolutionType" type="xs:string" />  
-  <xs:element name="ActiveStateVarBcCombination" type="xs:string" />  
-  <xs:element name="ActiveDualVarBcCombination" type="xs:string" />
   
-  
-  
-  <!-- Simulation Manager end -->
-
-  
+  <!-- Simulation Manager end -->  
 
 </xs:schema>
