@@ -17,10 +17,11 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 public class TriangularInterfaceElement extends Triangular {
 
   private static final long serialVersionUID = 1L;
-  /** The HEIGHT of this Element. */
-  private static final String HEIGHT = "HEIGHT";
-  /** The BASE of this Element. */
-  private static final String BASE = "BASE";
+
+  //  /** The HEIGHT of this Element. */
+//  private static final String HEIGHT = "HEIGHT";
+//  /** The BASE of this Element. */
+//  private static final String BASE = "BASE";
 
   /**
    * Return the Internal Variables in a provided Triangular Interface Element.
@@ -33,40 +34,56 @@ public class TriangularInterfaceElement extends Triangular {
     // Strategy to order the nodes of the given triangle, according to the larger side of the triangle, 
     // and the clockwise.
     
-    double dist1 = ((ElementNode) this.getNode(0)).getNode().getPoint()
-        .distance(((ElementNode) this.getNode(1)).getNode().getPoint());
-    double dist2 = ((ElementNode) this.getNode(1)).getNode().getPoint()
-        .distance(((ElementNode) this.getNode(2)).getNode().getPoint());
-    double dist3 = ((ElementNode) this.getNode(0)).getNode().getPoint()
-        .distance(((ElementNode) this.getNode(2)).getNode().getPoint());
+    double dist1 = ((ElementNode) this.getNode(0)).getNode().getPoint().distance(((ElementNode) this.getNode(1)).getNode().getPoint());
+    double dist2 = ((ElementNode) this.getNode(1)).getNode().getPoint().distance(((ElementNode) this.getNode(2)).getNode().getPoint());
+    double dist3 = ((ElementNode) this.getNode(0)).getNode().getPoint().distance(((ElementNode) this.getNode(2)).getNode().getPoint());
 
     Node n1 = new Node();
     Node n2 = new Node();
     Node n3 = new Node();
-    double k = 0;
+    double b = 0;
 
-    if (dist3 > dist1 & dist3 > dist2) {
-      n1 = ((ElementNode) this.getNode(1)).getNode();
-      n2 = ((ElementNode) this.getNode(2)).getNode();
-      n3 = ((ElementNode) this.getNode(0)).getNode();
-      k = dist3;
-    } else if (dist2 > dist1 & dist2 > dist3) {
-      n1 = ((ElementNode) this.getNode(0)).getNode();
-      n2 = ((ElementNode) this.getNode(1)).getNode();
-      n3 = ((ElementNode) this.getNode(2)).getNode();
-      k = dist2;
-    } else {
+    
+    if (dist1 >= dist2 && dist1 >= dist3) {
       n1 = ((ElementNode) this.getNode(2)).getNode();
       n2 = ((ElementNode) this.getNode(0)).getNode();
       n3 = ((ElementNode) this.getNode(1)).getNode();
-      k = dist1;
+      b = dist1;
+    } else if (dist2 >= dist1 && dist2 >= dist3) {
+      n1 = ((ElementNode) this.getNode(0)).getNode();
+      n2 = ((ElementNode) this.getNode(1)).getNode();
+      n3 = ((ElementNode) this.getNode(2)).getNode();
+      b = dist2;
+    } else if(dist3 >= dist1 && dist3 >= dist1){
+      n1 = ((ElementNode) this.getNode(1)).getNode();
+      n2 = ((ElementNode) this.getNode(2)).getNode();
+      n3 = ((ElementNode) this.getNode(0)).getNode();
+      b = dist3;
     }
+    
+    
+//    if (dist3 > dist1 & dist3 > dist2) {
+//      n1 = ((ElementNode) this.getNode(1)).getNode();
+//      n2 = ((ElementNode) this.getNode(2)).getNode();
+//      n3 = ((ElementNode) this.getNode(0)).getNode();
+//      b = dist3;
+//    } else if (dist2 > dist1 & dist2 > dist3) {
+//      n1 = ((ElementNode) this.getNode(0)).getNode();
+//      n2 = ((ElementNode) this.getNode(1)).getNode();
+//      n3 = ((ElementNode) this.getNode(2)).getNode();
+//      b = dist2;
+//    } else {
+//      n1 = ((ElementNode) this.getNode(2)).getNode();
+//      n2 = ((ElementNode) this.getNode(0)).getNode();
+//      n3 = ((ElementNode) this.getNode(1)).getNode();
+//      b = dist1;
+//    }
     
     //Obtaining the rotating characteristics of the triangle relative 
     //to the new local coordinate system s and n.
     
-    double cosTeta = (n3.getX() - n2.getX()) / k;
-    double senTeta = (n3.getY() - n2.getY()) / k;
+    double cosTeta = (n3.getX() - n2.getX()) / b;
+    double senTeta = (n3.getY() - n2.getY()) / b;
 
     IMatrix trans = new IMatrix(6, 6);
 
@@ -87,25 +104,28 @@ public class TriangularInterfaceElement extends Triangular {
     IVector u = new IVector(6);
     u = trans.mul(d);
 
-    double h = this.getH(n1, n2, n3, k);
+    double h = this.getH(n1, n2, n3, b);
 
-    this.setElementValues(TriangularInterfaceElement.HEIGHT, h);
-    this.setElementValues(TriangularInterfaceElement.BASE, k);
+//    this.setElementValues(TriangularInterfaceElement.HEIGHT, h);
+//    this.setElementValues(TriangularInterfaceElement.BASE, b);
 
     double us2 = u.getElement(2);
     double un2 = u.getElement(3);
     double us3 = u.getElement(4);
     double un3 = u.getElement(5);
-
+    
     IVector epsilonTilde = new IVector(3);
-
-    epsilonTilde.setElement(0, (us3 - us2) / k);
-    epsilonTilde.setElement(1, 0.0);
-    epsilonTilde.setElement(2, (un3 - un2) / (2.0 * k));
-
+    double ets = (us3 - us2) / b;
+    double etn = 0.0;
+    double etns = (un3 - un2) / (b);
+    epsilonTilde.setElement(0, ets);
+    epsilonTilde.setElement(1, etn);
+//    epsilonTilde.setElement(2, (un3 - un2) / (2.0* b));
+    epsilonTilde.setElement(2, etns);
+   
     double a = n1.getPoint().distance(n2.getPoint());
     double b2 = Math.sqrt(Math.pow(a, 2.0) - Math.pow(h, 2.0));
-    double alfa = b2 / k;
+    double alfa = b2 / b;
 
     double us1 = u.getElement(0);
     double un1 = u.getElement(1);
@@ -113,22 +133,51 @@ public class TriangularInterfaceElement extends Triangular {
     double us1proj = (alfa * us3) + ((1.0 - alfa) * us2);
 
     IVector epsilonHat = new IVector(3);
-    epsilonHat.setElement(0, 0.0);
-    epsilonHat.setElement(1, (un1 - un1proj) / h);
-    epsilonHat.setElement(2, (us1 - us1proj) / (2.0 * h));
+    double ehs = 0.0;
+    double ehn = (un1 - un1proj) / h;
+    double ehns = (us1 - us1proj) / (h);
+    epsilonHat.setElement(0, ehs);
+    epsilonHat.setElement(1, ehn);
+    // epsilonHat.setElement(2, (us1 - us1proj) / (2.0* h));
+    epsilonHat.setElement(2, ehns);
 
+    
     IVector epsilonLocal = epsilonTilde.add2(epsilonHat);
 
     IMatrix aux = new IMatrix(3, 3);
-
+   
+      //Tsigma transposto
+//    aux.setElement(0, 0, Math.pow(cosTeta, 2.0));
+//    aux.setElement(0, 1, Math.pow(senTeta, 2.0));
+//    aux.setElement(0, 2, 2.0 * senTeta * cosTeta);
+//    aux.setElement(1, 0, Math.pow(senTeta, 2.0));
+//    aux.setElement(1, 1, Math.pow(cosTeta, 2.0));
+//    aux.setElement(1, 2, -2.0 * senTeta * cosTeta);
+//    aux.setElement(2, 0, -senTeta * cosTeta);
+//    aux.setElement(2, 1, senTeta * cosTeta);
+//    aux.setElement(2, 2, (Math.pow(cosTeta, 2.0) - Math.pow(senTeta, 2.0)));
+    
+      //Tepsilon transposto
+//    aux.setElement(0, 0, Math.pow(cosTeta, 2.0));
+//    aux.setElement(0, 1, Math.pow(senTeta, 2.0));
+//    aux.setElement(0, 2,  senTeta * cosTeta);
+//    aux.setElement(1, 0, Math.pow(senTeta, 2.0));
+//    aux.setElement(1, 1, Math.pow(cosTeta, 2.0));
+//    aux.setElement(1, 2, - senTeta * cosTeta);
+//    aux.setElement(2, 0, -2.0*senTeta * cosTeta);
+//    aux.setElement(2, 1, 2.0*senTeta * cosTeta);
+//    aux.setElement(2, 2, (Math.pow(cosTeta, 2.0) - Math.pow(senTeta, 2.0)));
+//    aux.transpose();
+    
+    //Tepsilon inversa
     aux.setElement(0, 0, Math.pow(cosTeta, 2.0));
     aux.setElement(0, 1, Math.pow(senTeta, 2.0));
-    aux.setElement(0, 2, 2.0 * senTeta * cosTeta);
+    aux.setElement(0, 2,  -senTeta * cosTeta);
     aux.setElement(1, 0, Math.pow(senTeta, 2.0));
     aux.setElement(1, 1, Math.pow(cosTeta, 2.0));
-    aux.setElement(1, 2, -2.0 * senTeta * cosTeta);
-    aux.setElement(2, 0, -senTeta * cosTeta);
-    aux.setElement(2, 1, senTeta * cosTeta);
+    aux.setElement(1, 2,  senTeta * cosTeta);
+    aux.setElement(2, 0, 2.0*senTeta * cosTeta);
+    aux.setElement(2, 1, -2.0*senTeta * cosTeta);
     aux.setElement(2, 2, (Math.pow(cosTeta, 2.0) - Math.pow(senTeta, 2.0)));
 
     IVector epsilonGlobal = aux.mul(epsilonLocal);
@@ -179,8 +228,8 @@ public class TriangularInterfaceElement extends Triangular {
     coord.setElement(2, 1, n3.getY());
     coord.setElement(2, 2, 1.0);
 
-    double area = coord.determinantLu();
-    double h = (area) / b;
+    double area = 0.5*coord.determinantLu();
+    double h = (2.0*area) / b;
     h = Math.abs(h);
     return h;
   }
