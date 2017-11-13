@@ -133,9 +133,16 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   private boolean withCrackPropagation;
 
   private boolean onlyOneCrack;
-  
+
   private boolean isApproachStable;
-  
+
+  private boolean isHeavisideLinear;
+
+  private boolean isHeavisideStable;
+
+  private String heavisideApproach;
+
+  private String heavisideMethodApproach;
 
   /* The keys of the applicable constitutive models */
 
@@ -174,7 +181,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
    * Constructs a Plane Static Analysis By FEM or GFEM and assigns the chosen
    * analysis model.
    * 
-   * @param analysisModelLabel the label of the chosen analysis model
+   * @param analysisModelLabel
+   *          the label of the chosen analysis model
    */
   public PlaneStaticAnalysis(String analysisModelLabel) {
     this.setAnalysisModel(analysisModelLabel);
@@ -318,7 +326,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
    * (non-Javadoc).
    * 
    * @see br.ufmg.dees.insane.parser.combinations.Combinable#getStep(java.lang.String)
-   * @param key string
+   * @param key
+   *          string
    * @return step
    */
   protected Step getStep(String key) {
@@ -428,7 +437,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
    * This method returns a hash map with the necessary values for a given
    * instance.
    * 
-   * @param s the instance name
+   * @param s
+   *          the instance name
    * @return the material values
    */
   public Object getValidDegenerationMap(String s) {
@@ -457,9 +467,12 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   /**
    * Allows the degeneration creation.
    * 
-   * @param label the degeneration's label.
-   * @param instance the type.
-   * @param values the degeneration's value.
+   * @param label
+   *          the degeneration's label.
+   * @param instance
+   *          the type.
+   * @param values
+   *          the degeneration's value.
    */
   @SuppressWarnings("unchecked")
   @Override
@@ -475,7 +488,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   /**
    * This method returns an object with the existing degeneration values.
    * 
-   * @param key the material's name
+   * @param key
+   *          the material's name
    * @return the map with the materials values
    */
   public HashMap<String, Double> getDegenerationValues(String key) {
@@ -492,9 +506,12 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
    * This method sets a degeneration value by receiving the degeneration's
    * label, the value's key and the value itself.
    * 
-   * @param key the values's name
-   * @param label the degeneration's label
-   * @param value the value
+   * @param key
+   *          the values's name
+   * @param label
+   *          the degeneration's label
+   * @param value
+   *          the value
    */
   public void setDegenerationValues(String label, String key, double value) {
     if (this.getDegenerationsMap().get(label) instanceof PrescribedDegeneration) {
@@ -506,9 +523,12 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
    * This method sets a material value by receiving the material's label, the
    * value's key and the value itself.
    * 
-   * @param key the values's name
-   * @param label the degeneration's label
-   * @param value the value
+   * @param key
+   *          the values's name
+   * @param label
+   *          the degeneration's label
+   * @param value
+   *          the value
    */
   public void setMaterialValues(String label, String key, double value) {
     this.getMaterialsMap().get(label).setMaterialValues(key, value);
@@ -517,9 +537,12 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   /**
    * Sets a material at a prescribed degeneration.
    * 
-   * @param label the degeneration's label.
-   * @param instance the type.
-   * @param mat the degeneration's material.
+   * @param label
+   *          the degeneration's label.
+   * @param instance
+   *          the type.
+   * @param mat
+   *          the degeneration's material.
    */
   @Override
   public void setMaterialAtDegeneration(String label, String instance, String mat) {
@@ -546,7 +569,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   /**
    * Gets the material of a prescribed degeneration.
    * 
-   * @param deg the degeneration's label
+   * @param deg
+   *          the degeneration's label
    * @return mat the material's label
    */
   @Override
@@ -563,7 +587,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   /**
    * Builder of the finite element model.
    * 
-   * @param dataStructure the data structure
+   * @param dataStructure
+   *          the data structure
    * @return femModel
    */
   public FemModel buildFemModel(HalfEdgeDataStructure dataStructure) {
@@ -838,21 +863,21 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         // Scaling factor
         DoublePointValues dpv = new DoublePointValues();
         double h = 0.0;
-//        if (enrichment instanceof PolynomialEnrichment) {
-          for (int j = 0; j < dataStructure.getFacesList().size(); j++) {
-            Face face = dataStructure.getFacesList().get(j);
-            if (face.contains(vertex)) {
-              for (int k = 0; k < face.getLoopList().get(0).getHalfEdgeList().size(); k++) {
-                double dist = vertex.distanceTo(face.getLoopList().get(0).getHalfEdgeList().get(k).getVertex());
-                if (dist > h) {
-                  h = dist;
-                }
+        // if (enrichment instanceof PolynomialEnrichment) {
+        for (int j = 0; j < dataStructure.getFacesList().size(); j++) {
+          Face face = dataStructure.getFacesList().get(j);
+          if (face.contains(vertex)) {
+            for (int k = 0; k < face.getLoopList().get(0).getHalfEdgeList().size(); k++) {
+              double dist = vertex.distanceTo(face.getLoopList().get(0).getHalfEdgeList().get(k).getVertex());
+              if (dist > h) {
+                h = dist;
               }
             }
           }
-//        } else {
-//          h = 1.0;
-//        }
+        }
+        // } else {
+        // h = 1.0;
+        // }
         dpv.addPointValue(h);
         node.setNodeValues(Node.SCALING_FACTOR, dpv);
 
@@ -876,31 +901,33 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         ArrayList<String> enrichmentDOFLabels = new ArrayList<String>();
         enrichmentDOFLabels.addAll(dOFLabels);
 
-//        if (enrichment instanceof CrackEnrichmentMode1) {
-//          // ux_crackTip e uy_crackTip
-        if (!(enrichment==null)){
+        // if (enrichment instanceof CrackEnrichmentMode1) {
+        // // ux_crackTip e uy_crackTip
+        if (!(enrichment == null)) {
           for (int j = 0; j < enrichment.getAddedDofs(); j++) {
             enrichmentDOFLabels.add("e" + (j + 1));
           }
         }
-//        } else if (enrichment instanceof GlobalLocalEnrichment) {
-//          // u_local e v_local
-//          for (int j = 0; j < 2; j++) {
-//            enrichmentDOFLabels.add("e" + (j + 1));
-//          }
-//        } else if (enrichment instanceof PolynomialEnrichment) {
-//          // DOF_Originals * Monomials
-//          for (int j = 0; j < dOFLabels.size()
-//              * ((PolynomialEnrichment) enrichment).getEnrichmentParametersX().size(); j++) {
-//            enrichmentDOFLabels.add("e" + (j + 1));
-//          }
-//        } else if (enrichment instanceof TrigonometricEnrichment) {
-//          // DOF_Originals * Levels * 2 DOF_Additional
-//          for (int j = 0; j < dOFLabels.size() * ((TrigonometricEnrichment) enrichment).getAssociateFrequency().size()
-//              * 2; j++) {
-//            enrichmentDOFLabels.add("e" + (j + 1));
-//          }
-//        }
+        // } else if (enrichment instanceof GlobalLocalEnrichment) {
+        // // u_local e v_local
+        // for (int j = 0; j < 2; j++) {
+        // enrichmentDOFLabels.add("e" + (j + 1));
+        // }
+        // } else if (enrichment instanceof PolynomialEnrichment) {
+        // // DOF_Originals * Monomials
+        // for (int j = 0; j < dOFLabels.size()
+        // * ((PolynomialEnrichment)
+        // enrichment).getEnrichmentParametersX().size(); j++) {
+        // enrichmentDOFLabels.add("e" + (j + 1));
+        // }
+        // } else if (enrichment instanceof TrigonometricEnrichment) {
+        // // DOF_Originals * Levels * 2 DOF_Additional
+        // for (int j = 0; j < dOFLabels.size() * ((TrigonometricEnrichment)
+        // enrichment).getAssociateFrequency().size()
+        // * 2; j++) {
+        // enrichmentDOFLabels.add("e" + (j + 1));
+        // }
+        // }
 
         StringPointValues spvDOFLabels = new StringPointValues();
         for (int j = 0; j < enrichmentDOFLabels.size(); j++) {
@@ -1351,10 +1378,23 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
     if (isGFEM) {
       for (int i = 0; i < super.getDiscontinuitiesKeys().size(); i++) {
-        IPoint3d firstPoint = ((LinkedList<Vertex>) super.getDiscontinuityMap().get(super.getDiscontinuitiesKeys().get(i))).get(0).getCoords();
-        IPoint3d secondPoint = ((LinkedList<Vertex>) super.getDiscontinuityMap().get(super.getDiscontinuitiesKeys().get(i))).get(1).getCoords();
+        IPoint3d firstPoint = ((LinkedList<Vertex>) super.getDiscontinuityMap()
+            .get(super.getDiscontinuitiesKeys().get(i))).get(0).getCoords();
+        IPoint3d secondPoint = ((LinkedList<Vertex>) super.getDiscontinuityMap()
+            .get(super.getDiscontinuitiesKeys().get(i))).get(1).getCoords();
         String label = super.getDiscontinuitiesKeys().get(i);
-        ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint, label, model));     
+        if (isHeavisideLinear) {
+          heavisideApproach = "Linear";
+        } else {
+          heavisideApproach = "Standard";
+        }
+        if (isHeavisideStable) {
+          heavisideMethodApproach = "SGFEM";
+        } else {
+          heavisideMethodApproach = "GFEM";
+        }
+        ((GFemModel) model).getDiscontinuities().add(
+            new DiscontinuityByGfem(firstPoint, secondPoint, label, model, heavisideMethodApproach, heavisideApproach));
       }
     }
 
@@ -1375,7 +1415,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
    * but there is no load case incremental m) Checks whether the analysis is by
    * GFEM and the analysis model is Axisymmetric
    * 
-   * @param dataStructure the Half Edge Data Structure to verify
+   * @param dataStructure
+   *          the Half Edge Data Structure to verify
    * @return message The error message.
    */
   public String verifyDataConsistency(HalfEdgeDataStructure dataStructure) {
@@ -1537,7 +1578,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   }
 
   /**
-   * @param cN the matrix
+   * @param cN
+   *          the matrix
    * @return the matrix
    */
   public IMatrix getEdgeRotationMatrix(IMatrix cN) {
@@ -1886,7 +1928,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   }
 
   /**
-   * @param withCrackPropagation the withCrackPropagation to set
+   * @param withCrackPropagation
+   *          the withCrackPropagation to set
    */
   public void setWithCrackPropagation(boolean withCrackPropagation) {
     this.withCrackPropagation = withCrackPropagation;
@@ -1900,19 +1943,35 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   }
 
   /**
-   * @param onlyOneCrack the onlyOneCrack to set
+   * @param onlyOneCrack
+   *          the onlyOneCrack to set
    */
   public void setOnlyOneCrack(boolean onlyOneCrack) {
     this.onlyOneCrack = onlyOneCrack;
   }
-  
-   
+
   public boolean isApproachStable() {
     return isApproachStable;
   }
 
   public void setApproachStable(boolean isApproachStable) {
     this.isApproachStable = isApproachStable;
+  }
+
+  public boolean isHeavisideLinear() {
+    return isHeavisideLinear;
+  }
+
+  public void setHeavisideLinear(boolean isHeavisideLinear) {
+    this.isHeavisideLinear = isHeavisideLinear;
+  }
+
+  public boolean isHeavisideStable() {
+    return isHeavisideStable;
+  }
+
+  public void setHeavisideStable(boolean isHeavisideStable) {
+    this.isHeavisideStable = isHeavisideStable;
   }
 
   public HashMap<String, Double> getFunctionsMap() {
