@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -53,6 +54,7 @@ import java.util.ResourceBundle;
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JList;
@@ -79,7 +81,8 @@ public class SettingDiscontinuityDialog extends JDialog implements ActionListene
 
   private JPanel propertiesPanel;
   private JPanel sectionPanel;
-
+  private JCheckBox heavisideApproach;
+  private JCheckBox heavisideMethodApproach;
   private JList<String> listPanel;
   private GeneralPanelsTable table;
   private InternalInterface intFrame;
@@ -117,7 +120,7 @@ public class SettingDiscontinuityDialog extends JDialog implements ActionListene
     this.w = 500;
     init();
     this.setTitle("Set discontinuity");
-    this.setDimensionComponent(this, new Dimension(w, 355));
+    this.setDimensionComponent(this, new Dimension(w, 405));
     this.setLocationRelativeTo(frame);
     this.setResizable(false);
     this.setModal(true);
@@ -138,6 +141,7 @@ public class SettingDiscontinuityDialog extends JDialog implements ActionListene
 
     container = getContentPane();
     container.add(BorderLayout.NORTH, getDiscontinuityPanel());
+    container.add(BorderLayout.CENTER, getCheckApproach());
     container.add(BorderLayout.SOUTH, getButtonsPanel());
   }
 
@@ -278,6 +282,29 @@ public class SettingDiscontinuityDialog extends JDialog implements ActionListene
     }
 
     return propertiesPanel;
+  }
+  
+  private JPanel getCheckApproach() {
+    Dimension dimCheckApproachPanel = new Dimension(w, 50);
+
+    JPanel checkApproachPanel = new JPanel();
+    checkApproachPanel.setLayout(new BoxLayout(checkApproachPanel, BoxLayout.X_AXIS));
+    checkApproachPanel.setBorder(BorderFactory.createTitledBorder("Heaviside Approach Adopted"));
+    this.setDimensionComponent(checkApproachPanel, dimCheckApproachPanel);
+
+    heavisideApproach = new JCheckBox();
+    heavisideApproach.setText("Linear Heaviside On / Off");
+    heavisideApproach.setSelected(((PlaneStaticAnalysis) combinable).isHeavisideLinear());
+    
+    heavisideMethodApproach = new JCheckBox();
+    heavisideMethodApproach.setText("Stable Analysis On / Off");
+    heavisideMethodApproach.setSelected(((PlaneStaticAnalysis) combinable).isHeavisideStable());
+
+
+    checkApproachPanel.add(heavisideApproach);
+    checkApproachPanel.add(heavisideMethodApproach);
+
+    return checkApproachPanel;
   }
 
   /**
@@ -496,6 +523,23 @@ public class SettingDiscontinuityDialog extends JDialog implements ActionListene
 
     if (e.getSource() == btnApply) {
       try {
+        
+        boolean isHeavisideLinear = heavisideApproach.isSelected();
+
+        boolean hasChanged = false;
+        if (isHeavisideLinear != ((PlaneStaticAnalysis) combinable).isHeavisideLinear()) {
+          hasChanged = true;
+        }
+        ((PlaneStaticAnalysis) combinable).setHeavisideLinear(isHeavisideLinear);
+        
+        boolean isHeavisideStable = heavisideMethodApproach.isSelected();
+
+        boolean hasChangedAux = false;
+        if (isHeavisideStable != ((PlaneStaticAnalysis) combinable).isHeavisideStable()) {
+          hasChangedAux = true;
+        }
+        ((PlaneStaticAnalysis) combinable).setHeavisideStable(isHeavisideStable);
+        
         double xi = 0.0;
         double yi = 0.0;
         double zi = 0.0;
