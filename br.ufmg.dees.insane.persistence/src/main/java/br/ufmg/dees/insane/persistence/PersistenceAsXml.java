@@ -11520,7 +11520,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           }
           elmNodeValues.addChild(elmPreVelocities);
         }
-
+      //******************************************************************************************************************************************************
         // Creating elements "Displacements"
         if (node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
           OMElement elmDisplacements = fac.createOMElement(this.getModel().getProblemDriver().getStateVariableLabel(), "http://www.dees.ufmg.br", null);
@@ -11625,7 +11625,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             
             if (auxElement instanceof GFemElement){
               localDerivates = auxElement.getShape().getDerivedShapeFunction(naturalCoords, naturalCoordsInGlobalCoords, cN, auxElement.getIncidence());
-              shape = ((EnrichedShape) auxElement.getShape()).getShapeFunction(naturalCoords, auxElement);
+              EnrichedShape shapeAux = ((EnrichedShape) auxElement.getShape());
+              shape = shapeAux.getShapeFunction(naturalCoords, auxElement);
               n = auxElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
 
             } else if (auxElement instanceof QuadrilateralCell){
@@ -11676,7 +11677,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
           elmNodeValues.addChild(elmDisplacements);
         }
-
+//******************************************************************************************************************************************************
         // Creating elements "Velocities"
         if (node.nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE) && !(this.model.getIntegrationScheme().equals(Model.SCNI))) {
           OMElement elmVelocities = fac.createOMElement(this.getModel().getProblemDriver().getDerivedStateVariableLabel(), "http://www.dees.ufmg.br", null);
