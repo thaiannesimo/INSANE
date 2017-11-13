@@ -7523,30 +7523,30 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 ((StableLinearDiscontinuousEnrichment) enrich).setDiscontinuityLabel(discontinuityLabel);
               }
             }
-            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("DiscontinuousEnrichment")) {
-              enrich = new DiscontinuousEnrichment();
-              enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "DiscontinuityLabel"));
-              String discontinuityLabel = "";
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
-                discontinuityLabel = stk.nextToken();
-                ((DiscontinuousEnrichment) enrich).setDiscontinuityLabel(discontinuityLabel);
-              }
-            }
-            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("LinearDiscontinuousEnrichment")) {
-              enrich = new LinearDiscontinuousEnrichment();
-              enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
-              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "DiscontinuityLabel"));
-              String discontinuityLabel = "";
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
-                discontinuityLabel = stk.nextToken();
-                ((LinearDiscontinuousEnrichment) enrich).setDiscontinuityLabel(discontinuityLabel);
-              }
-            }
+//            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("DiscontinuousEnrichment")) {
+//              enrich = new DiscontinuousEnrichment();
+//              enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+//              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "DiscontinuityLabel"));
+//              String discontinuityLabel = "";
+//              if (!(xmlElement == null)) {
+//                text = xmlElement.getText().trim();
+//                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+//                discontinuityLabel = stk.nextToken();
+//                ((DiscontinuousEnrichment) enrich).setDiscontinuityLabel(discontinuityLabel);
+//              }
+//            }
+//            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("LinearDiscontinuousEnrichment")) {
+//              enrich = new LinearDiscontinuousEnrichment();
+//              enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+//              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "DiscontinuityLabel"));
+//              String discontinuityLabel = "";
+//              if (!(xmlElement == null)) {
+//                text = xmlElement.getText().trim();
+//                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+//                discontinuityLabel = stk.nextToken();
+//                ((LinearDiscontinuousEnrichment) enrich).setDiscontinuityLabel(discontinuityLabel);
+//              }
+//            }
             if (model instanceof HpCloudModel) {
               ((HpCloudModel) model).add(enrich);
             } else {
@@ -7637,34 +7637,54 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   secondPoint.setZ(Double.parseDouble(stk.nextToken()));
                 }
               } // end of Read "<SecondPoint ...>"
-
+              
+              // Read "<MethodApproach ... >"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "MethodApproach"));
+              String methodApproach = "";
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                methodApproach = stk.nextToken();
+              } // end of Read "<MethodApproach ... >
+              
+           // Read "<HeavisideApproach ... >"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "HeavisideApproach"));
+              String heavisideApproach = "";
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                heavisideApproach = stk.nextToken();
+              } // end of Read "<HeavisideApproach ... >
+              
+              
               if (discontinuityType.equals("DiscontinuityByGfem")) {
-                // ((GFemModel) model).getDiscontinuities().add(new
-                // DiscontinuityByGfem(firstPoint, secondPoint, label, model));
-                double contEnrich = ((GFemModel) model).getEnrichList().size();
-                for (int i = 0; i < contEnrich; i++) {
-                  enrich = ((GFemModel) model).getEnrichList().get(i);
-                  if (enrich instanceof DiscontinuousEnrichment) {
-                    if (((DiscontinuousEnrichment) enrich).getDiscontinuityLabel().trim().equals(label.trim())) {
-                      ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint,
-                          label, model, (DiscontinuousEnrichment) enrich));
-                    }
-                  } else if (enrich instanceof LinearDiscontinuousEnrichment) {
-                    if (((LinearDiscontinuousEnrichment) enrich).getDiscontinuityLabel().trim().equals(label.trim())) {
-                      ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint,
-                          label, model, (LinearDiscontinuousEnrichment) enrich));
-                    }
-                  } else if (enrich instanceof StableEnrichmentType) {
-                    EnrichmentType enrichAux = ((StableEnrichmentType) enrich).getEnrich();
-                    if ((enrichAux instanceof LinearDiscontinuousEnrichment
-                        && ((LinearDiscontinuousEnrichment) enrichAux).getDiscontinuityLabel().trim().equals(label.trim()))
-                        || (enrichAux instanceof DiscontinuousEnrichment && ((DiscontinuousEnrichment) enrichAux)
-                            .getDiscontinuityLabel().trim().equals(label.trim()))) {
-                      ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint,
-                          label, model, (StableEnrichmentType) enrich));
-                    }
-                  }
-                }
+                 ((GFemModel) model).getDiscontinuities().add(new
+                 DiscontinuityByGfem(firstPoint, secondPoint, label, model, methodApproach, heavisideApproach));
+//                double contEnrich = ((GFemModel) model).getEnrichList().size();
+//                for (int i = 0; i < contEnrich; i++) {
+//                  enrich = ((GFemModel) model).getEnrichList().get(i);
+////                  if (enrich instanceof DiscontinuousEnrichment) {
+////                    if (((DiscontinuousEnrichment) enrich).getDiscontinuityLabel().trim().equals(label.trim())) {
+////                      ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint,
+////                          label, model, (DiscontinuousEnrichment) enrich));
+////                    }
+////                  } else 
+//                  if (enrich instanceof LinearDiscontinuousEnrichment) {
+//                    if (((LinearDiscontinuousEnrichment) enrich).getDiscontinuityLabel().trim().equals(label.trim())) {
+//                      ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint,
+//                          label, model, (LinearDiscontinuousEnrichment) enrich));
+//                    }
+//                  } else if (enrich instanceof StableEnrichmentType) {
+//                    EnrichmentType enrichAux = ((StableEnrichmentType) enrich).getEnrich();
+//                    if ((enrichAux instanceof LinearDiscontinuousEnrichment
+//                        && ((LinearDiscontinuousEnrichment) enrichAux).getDiscontinuityLabel().trim().equals(label.trim()))
+//                        || (enrichAux instanceof DiscontinuousEnrichment && ((DiscontinuousEnrichment) enrichAux)
+//                            .getDiscontinuityLabel().trim().equals(label.trim()))) {
+//                      ((GFemModel) model).getDiscontinuities().add(new DiscontinuityByGfem(firstPoint, secondPoint,
+//                          label, model, (StableEnrichmentType) enrich));
+//                    }
+//                  }
+//                }
               } else if (discontinuityType.equals("crackGrowthByGfem")) {
                 ((GFemModel) model).getDiscontinuities1().add(new CrackGrowthByGfem(firstPoint, secondPoint, label,
                     model, this.qCrack, this.lambda, this.theta0));
@@ -10767,6 +10787,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getZ()))));
           elmDiscontinuity.addChild(elmSecondPoint);
         }
+        
+     // Writing discontinuities approach
+        OMElement approachMethodTitle = fac.createOMElement("MethodApproach", "http://www.dees.ufmg.br", null);
+        approachMethodTitle.addChild(fac.createOMText(discontinuity.getMethodApproach().trim()));
+        elmDiscontinuity.addChild(approachMethodTitle);
+        
+        OMElement heavisideApproachTitle = fac.createOMElement("HeavisideApproach", "http://www.dees.ufmg.br", null);
+        heavisideApproachTitle.addChild(fac.createOMText(discontinuity.getHeavisideApproach().trim()));
+        elmDiscontinuity.addChild(heavisideApproachTitle);
 
       }
 
@@ -10896,6 +10925,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getZ()))));
           elmDiscontinuity.addChild(elmSecondPoint);
         }
+        
+        OMElement approachMethodTitle = fac.createOMElement("MethodApproach", "http://www.dees.ufmg.br", null);
+        approachMethodTitle.addChild(fac.createOMText(discontinuity.getMethodApproach().trim()));
+        elmDiscontinuity.addChild(approachMethodTitle);
+        
+        OMElement heavisideApproachTitle = fac.createOMElement("HeavisideApproach", "http://www.dees.ufmg.br", null);
+        heavisideApproachTitle.addChild(fac.createOMText(discontinuity.getHeavisideApproach().trim()));
+        elmDiscontinuity.addChild(heavisideApproachTitle);
 
         // Creating elements "pathPoint"
         allPoints = discontinuity.getAllPoints();
