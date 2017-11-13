@@ -70,16 +70,16 @@ public class DiscontinuousEnrichment extends EnrichmentType {
     IPoint3d analysisPoint = null;
     if (this.discontinuityType.equals("DiscontinuityByGfem")) {
       if (this.discontinuity.getElemDiscontinuity().contains(element)) {
-        firstPoint = (IPoint3d) element.getElementValues(discontinuityLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
-        secondPoint = (IPoint3d) element.getElementValues(discontinuityLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+        firstPoint = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+        secondPoint = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
         analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
       } else {
         for (int i = 0; i < this.discontinuity.getElemDiscontinuity().size(); i++) {
           if (this.discontinuity.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
             firstPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
-                .getElementValues(discontinuityLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+                .getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
             secondPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
-                .getElementValues(discontinuityLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+                .getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
             break;
           }
         }

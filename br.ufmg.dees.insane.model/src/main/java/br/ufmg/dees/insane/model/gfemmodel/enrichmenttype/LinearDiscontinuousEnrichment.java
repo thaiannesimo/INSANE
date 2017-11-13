@@ -91,17 +91,17 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
     if (this.discontinuityType.equals("DiscontinuityByGfem")) {
       if (this.discontinuity.getElemDiscontinuity().contains(element)) {
         firstPoint = (IPoint3d) element
-            .getElementValues(discontinuityLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+            .getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
         secondPoint = (IPoint3d) element
-            .getElementValues(discontinuityLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+            .getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
         analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
       } else {
         for (int i = 0; i < this.discontinuity.getElemDiscontinuity().size(); i++) {
           if (this.discontinuity.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
             firstPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
-                .getElementValues(discontinuityLabel.trim() + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+                .getElementValues(label.trim() + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
             secondPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
-                .getElementValues(discontinuityLabel.trim() + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+                .getElementValues(label.trim() + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
             break;
           }
         }
@@ -119,11 +119,11 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
     if (abxac <= 0) { // On the right of the vector ab.
       multipliers.add(1.0);
       multipliers.add((x - xI) / h);
-      multipliers.add((y - yI) / h);
+//      multipliers.add((y - yI) / h);
     } else { // On the left or on the vector ab.
       multipliers.add(0.0);
       multipliers.add(0.0);
-      multipliers.add(0.0);
+//      multipliers.add(0.0);
     }
 
     // all nodal dofs have the same multiplier, then:
@@ -158,17 +158,17 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
     if (this.discontinuityType.equals("DiscontinuityByGfem")) {
       if (this.discontinuity.getElemDiscontinuity().contains(localElement)) {
         firstPoint = (IPoint3d) localElement
-            .getElementValues(discontinuityLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+            .getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
         secondPoint = (IPoint3d) localElement
-            .getElementValues(discontinuityLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+            .getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
         analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
       } else {
         for (int i = 0; i < this.discontinuity.getElemDiscontinuity().size(); i++) {
           if (this.discontinuity.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
             firstPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
-                .getElementValues(discontinuityLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+                .getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
             secondPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
-                .getElementValues(discontinuityLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+                .getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
             break;
           }
         }
@@ -186,11 +186,11 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
     if (abxac <= 0) { // On the right of the vector ab.
       xDerivedMult.add(0.0);
       xDerivedMult.add(1 / h);
-      xDerivedMult.add(0.0);
+//      xDerivedMult.add(0.0);
     } else { // On the left or on the vector ab.
       xDerivedMult.add(0.0);
       xDerivedMult.add(0.0);
-      xDerivedMult.add(0.0);
+//      xDerivedMult.add(0.0);
     }
 
     // all nodal dofs have the same multiplier, then:
@@ -223,17 +223,17 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
     if (this.discontinuityType.equals("DiscontinuityByGfem")) {
       if (this.discontinuity.getElemDiscontinuity().contains(localElement)) {
         firstPoint = (IPoint3d) localElement
-            .getElementValues(discontinuityLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+            .getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
         secondPoint = (IPoint3d) localElement
-            .getElementValues(discontinuityLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+            .getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
         analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
       } else {
         for (int i = 0; i < this.discontinuity.getElemDiscontinuity().size(); i++) {
           if (this.discontinuity.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
             firstPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
-                .getElementValues(discontinuityLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+                .getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
             secondPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
-                .getElementValues(discontinuityLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+                .getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
             break;
           }
         }
@@ -251,11 +251,11 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
     if (abxac <= 0) { // On the right of the vector ab.
       yDerivedMult.add(0.0);
       yDerivedMult.add(0.0);
-      yDerivedMult.add(1 / h);
+//      yDerivedMult.add(1 / h);
     } else { // On the left or on the vector ab.
       yDerivedMult.add(0.0);
       yDerivedMult.add(0.0);
-      yDerivedMult.add(0.0);
+//      yDerivedMult.add(0.0);
     }
 
     // all nodal dofs have the same multiplier, then:
@@ -481,7 +481,7 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
 
   @Override
   public int getAddedDofs() {
-    return 6;
+    return 4;
   }
   
   
