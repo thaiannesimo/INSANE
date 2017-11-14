@@ -27,12 +27,12 @@
 package br.ufmg.dees.insane.model.mesostructuremodel;
 
 /**
- * Class of constants used in MesostructureModel.
+ * Class of constants/tags used in MesostructureModel.
  * 
  * @author Humberto Monteiro
  *
  */
-public final class MesoModelConstants {
+public interface MesoModelConstants {
    
   // RandomParticleDistributionModel
   
