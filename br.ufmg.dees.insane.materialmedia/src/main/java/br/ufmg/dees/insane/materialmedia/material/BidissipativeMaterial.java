@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMMultipleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFICMBiDissipativeDamageModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmMultipleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmBiDissipativeDamageModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
@@ -39,7 +39,6 @@ import java.util.HashMap;
 
 /**
  * A class representing Damage Material.
- * 
  * @author Samuel Silva Penna
  * @since May 2009
  */
@@ -81,13 +80,13 @@ public class BidissipativeMaterial extends Material implements Damageable, Seria
    * Constructs a Concrete bilinear Material.
    */
   public BidissipativeMaterial() {
-    this.setLabel("BidissipativeMaterial");
+    String label = BidissipativeMaterial.class.getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(18, 1));
   }
 
   /**
    * Constructs a Bidissipative Material and sets its keys.
-   * 
    * @param e0 e0
    * @param ni ni
    * @param ft0 ft0
@@ -116,9 +115,8 @@ public class BidissipativeMaterial extends Material implements Damageable, Seria
    * @param kc kc
    * @param alpha alpha
    */
-  public BidissipativeMaterial(double e0, double ni, double ft0, double fte, double dt0, double ct, double btht,
-      double fc0, double fce, double dc0, double cc, double bthc, double a1, double p1, double a, double p, double b,
-      double q, double a2, double p2, double at, double bt, double ac, double bc, double kt, double kc, double alpha) {
+  public BidissipativeMaterial(double e0, double ni, double ft0, double fte, double dt0, double ct, double btht, double fc0, double fce, double dc0, double cc, double bthc, double a1, double p1,
+      double a, double p, double b, double q, double a2, double p2, double at, double bt, double ac, double bc, double kt, double kc, double alpha) {
     this.setLabel("BidissipativeMaterial");
     this.setMaterialValues(new HashMap<String, Double>(18, 1));
     this.setMaterialValues(Material.ELASTICITY, e0);
@@ -218,7 +216,6 @@ public class BidissipativeMaterial extends Material implements Damageable, Seria
 
   /**
    * Return the hardening/softening parameter.
-   * 
    * @param dt damage in tension.
    * @return the hardening/softening parameter
    */
@@ -240,7 +237,6 @@ public class BidissipativeMaterial extends Material implements Damageable, Seria
 
   /**
    * Return the tangent hardening/softening parameter.
-   * 
    * @param dt damage in tension.
    * @return the tangent hardening/softening parameter
    */
@@ -255,15 +251,13 @@ public class BidissipativeMaterial extends Material implements Damageable, Seria
     if (dt < dt0) {
       rt = 2.0 * (dt0 - dt) * ((1.0 - (fte / ft0)) / (dt0 * dt0));
     } else {
-      rt = btht * Math.pow(1.0 - Math.pow((dt - dt0) / (1.0 - dt0), ct), btht - 1.0)
-          * (ct * Math.pow((dt - dt0) / (1.0 - dt0), ct - 1.0)) * (1.0 / (1 - dt0));
+      rt = btht * Math.pow(1.0 - Math.pow((dt - dt0) / (1.0 - dt0), ct), btht - 1.0) * (ct * Math.pow((dt - dt0) / (1.0 - dt0), ct - 1.0)) * (1.0 / (1 - dt0));
     }
     return rt;
   }
 
   /**
    * Return the tangent hardening/softening parameter.
-   * 
    * @param dt damage in tension.
    * @return the tangent hardening/softening parameter
    */
@@ -278,17 +272,14 @@ public class BidissipativeMaterial extends Material implements Damageable, Seria
     if (dt < dt0) {
       rt = -2.0 * ((1.0 - (fte / ft0)) / (dt0 * dt0));
     } else {
-      rt = btht * (btht - 1.0) * Math.pow(1.0 - Math.pow((dt - dt0) / (1.0 - dt0), ct), btht - 2.0)
-          * Math.pow(ct * Math.pow((dt - dt0) / (1.0 - dt0), ct - 1.0), 2.0) * Math.pow(1.0 / (1 - dt0), 2.0)
-          + btht * Math.pow(1.0 - (dt - dt0) / (1.0 - dt0), btht - 1.0)
-              * (ct * (ct - 1.0) * Math.pow((dt - dt0) / (1.0 - dt0), ct - 2.0)) * Math.pow(1.0 / (1.0 - dt0), 2.0);
+      rt = btht * (btht - 1.0) * Math.pow(1.0 - Math.pow((dt - dt0) / (1.0 - dt0), ct), btht - 2.0) * Math.pow(ct * Math.pow((dt - dt0) / (1.0 - dt0), ct - 1.0), 2.0) * Math.pow(1.0 / (1 - dt0), 2.0)
+          + btht * Math.pow(1.0 - (dt - dt0) / (1.0 - dt0), btht - 1.0) * (ct * (ct - 1.0) * Math.pow((dt - dt0) / (1.0 - dt0), ct - 2.0)) * Math.pow(1.0 / (1.0 - dt0), 2.0);
     }
     return rt;
   }
 
   /**
    * Return the hardening/softening parameter.
-   * 
    * @param dc damage in compression.
    * @return the hardening/softening parameter
    */
@@ -311,7 +302,6 @@ public class BidissipativeMaterial extends Material implements Damageable, Seria
 
   /**
    * Return the tangent hardening/softening parameter.
-   * 
    * @param dc damage in compression.
    * @return the tangent hardening/softening parameter
    */
@@ -326,15 +316,13 @@ public class BidissipativeMaterial extends Material implements Damageable, Seria
     if (dc < dc0) {
       rc = 2.0 * (dc0 - dc) * ((1.0 - (fce / fc0)) / (dc0 * dc0));
     } else {
-      rc = bthc * Math.pow(1.0 - Math.pow((dc - dc0) / (1.0 - dc0), cc), bthc - 1.0)
-          * (cc * Math.pow((dc - dc0) / (1.0 - dc0), cc - 1.0)) * (1.0 / (1 - dc0));
+      rc = bthc * Math.pow(1.0 - Math.pow((dc - dc0) / (1.0 - dc0), cc), bthc - 1.0) * (cc * Math.pow((dc - dc0) / (1.0 - dc0), cc - 1.0)) * (1.0 / (1 - dc0));
     }
     return rc;
   }
 
   /**
    * Return the tangent hardening/softening parameter.
-   * 
    * @param dc damage in tension.
    * @return the tangent hardening/softening parameter
    */
@@ -349,17 +337,14 @@ public class BidissipativeMaterial extends Material implements Damageable, Seria
     if (dc < dc0) {
       rc = -2.0 * ((1.0 - (fce / fc0)) / (dc0 * dc0));
     } else {
-      rc = bthc * (bthc - 1.0) * Math.pow(1.0 - Math.pow((dc - dc0) / (1.0 - dc0), cc), bthc - 2.0)
-          * Math.pow(cc * Math.pow((dc - dc0) / (1.0 - dc0), cc - 1.0), 2.0) * Math.pow(1.0 / (1 - dc0), 2.0)
-          + bthc * Math.pow(1.0 - (dc - dc0) / (1.0 - dc0), bthc - 1.0)
-              * (cc * (cc - 1.0) * Math.pow((dc - dc0) / (1.0 - dc0), cc - 2.0)) * Math.pow(1.0 / (1.0 - dc0), 2.0);
+      rc = bthc * (bthc - 1.0) * Math.pow(1.0 - Math.pow((dc - dc0) / (1.0 - dc0), cc), bthc - 2.0) * Math.pow(cc * Math.pow((dc - dc0) / (1.0 - dc0), cc - 1.0), 2.0) * Math.pow(1.0 / (1 - dc0), 2.0)
+          + bthc * Math.pow(1.0 - (dc - dc0) / (1.0 - dc0), bthc - 1.0) * (cc * (cc - 1.0) * Math.pow((dc - dc0) / (1.0 - dc0), cc - 2.0)) * Math.pow(1.0 / (1.0 - dc0), 2.0);
     }
     return rc;
   }
 
   /**
    * Returns the volumetric damage.
-   * 
    * @param ev The volumtric strain.
    * @return The law volumetric damage.
    */
@@ -368,8 +353,7 @@ public class BidissipativeMaterial extends Material implements Damageable, Seria
     double tol = 700;
     // tension
     if (ev > 0.0) {
-      double a = Math.pow(Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A1),
-          this.getMaterialValues(MicroplaneMaterial.P1));
+      double a = Math.pow(Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A1), this.getMaterialValues(MicroplaneMaterial.P1));
       if (a > tol) {
         a = tol;
       }
@@ -377,10 +361,8 @@ public class BidissipativeMaterial extends Material implements Damageable, Seria
     }
     // compression
     if (ev <= 0.0) {
-      double a1 = Math.pow(1.0 + Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A),
-          -this.getMaterialValues(MicroplaneMaterial.P));
-      double b1 = Math.pow(Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.B),
-          this.getMaterialValues(MicroplaneMaterial.Q));
+      double a1 = Math.pow(1.0 + Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A), -this.getMaterialValues(MicroplaneMaterial.P));
+      double b1 = Math.pow(Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.B), this.getMaterialValues(MicroplaneMaterial.Q));
       law = (a1 + b1);
     }
     return law;
@@ -388,7 +370,6 @@ public class BidissipativeMaterial extends Material implements Damageable, Seria
 
   /**
    * Returns the deviatoric damage.
-   * 
    * @param ed The deviatoric strain.
    * @return The law deviatoric damage.
    */
@@ -397,8 +378,7 @@ public class BidissipativeMaterial extends Material implements Damageable, Seria
     double tol = 700;
     // tension
     if (ed >= 0.0) {
-      double a = Math.pow(Math.abs(ed) / this.getMaterialValues(MicroplaneMaterial.A1),
-          this.getMaterialValues(MicroplaneMaterial.P1));
+      double a = Math.pow(Math.abs(ed) / this.getMaterialValues(MicroplaneMaterial.A1), this.getMaterialValues(MicroplaneMaterial.P1));
       if (a > tol) {
         a = tol;
       }
@@ -406,8 +386,7 @@ public class BidissipativeMaterial extends Material implements Damageable, Seria
     }
     // compression
     if (ed < 0.0) {
-      double a = Math.pow(Math.abs(ed) / this.getMaterialValues(MicroplaneMaterial.A2),
-          this.getMaterialValues(MicroplaneMaterial.P2));
+      double a = Math.pow(Math.abs(ed) / this.getMaterialValues(MicroplaneMaterial.A2), this.getMaterialValues(MicroplaneMaterial.P2));
       if (a > tol) {
         a = tol;
       }
@@ -418,7 +397,6 @@ public class BidissipativeMaterial extends Material implements Damageable, Seria
 
   /**
    * Return an specified secant material properties.
-   * 
    * @param eps equivalente strain.
    * @return an secant material properties
    */
@@ -427,20 +405,16 @@ public class BidissipativeMaterial extends Material implements Damageable, Seria
   }
 
   /**
-   * Returns the partial derivative of the volumetric damage loading function
-   * w.r.t. their history parameters.
-   * 
+   * Returns the partial derivative of the volumetric damage loading function w.r.t. their history parameters.
    * @param ev The volumtric strain.
-   * @return The partial derivative of the volumetric damage loading function
-   *         w.r.t. their history parameters.
+   * @return The partial derivative of the volumetric damage loading function w.r.t. their history parameters.
    */
   public double volDamageGrad(double ev) {
     double volGrad = 0.0;
     double tol = 700;
     // tension
     if (ev > 0.0) {
-      double a = Math.pow(Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A1),
-          this.getMaterialValues(MicroplaneMaterial.P1));
+      double a = Math.pow(Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A1), this.getMaterialValues(MicroplaneMaterial.P1));
       if (a > tol) {
         a = tol;
       }
@@ -450,10 +424,8 @@ public class BidissipativeMaterial extends Material implements Damageable, Seria
     if (ev <= 0.0) {
       double a2 = 1.0 + Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A);
       double b2 = Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.B);
-      volGrad = Math.pow(a2, -this.getMaterialValues(MicroplaneMaterial.P))
-          + Math.pow(b2, this.getMaterialValues(MicroplaneMaterial.Q))
-          + ev * (this.getMaterialValues(MicroplaneMaterial.P) / this.getMaterialValues(MicroplaneMaterial.A))
-              * Math.pow(a2, -this.getMaterialValues(MicroplaneMaterial.P) - 1.0)
+      volGrad = Math.pow(a2, -this.getMaterialValues(MicroplaneMaterial.P)) + Math.pow(b2, this.getMaterialValues(MicroplaneMaterial.Q))
+          + ev * (this.getMaterialValues(MicroplaneMaterial.P) / this.getMaterialValues(MicroplaneMaterial.A)) * Math.pow(a2, -this.getMaterialValues(MicroplaneMaterial.P) - 1.0)
           + this.getMaterialValues(MicroplaneMaterial.Q) * Math.pow(b2, this.getMaterialValues(MicroplaneMaterial.Q));
     }
     return volGrad;
@@ -461,7 +433,6 @@ public class BidissipativeMaterial extends Material implements Damageable, Seria
 
   /**
    * Return an specified tangent material properties.
-   * 
    * @param eps equivalente strain.
    * @return an tangent material properties
    */
@@ -475,18 +446,17 @@ public class BidissipativeMaterial extends Material implements Damageable, Seria
   }
 
   /**
-   * The method return the getZERO.
-   * 
-   * @return the zERO
+   * The method return the getZero.
+   * @return the zero
    */
-  public static double getZERO() {
+  public static double getZero() {
     return ZERO;
   }
 
   @Override
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-    if (constModel instanceof UCMMultipleLoadingFunction) {
-      if (((UCMMultipleLoadingFunction) constModel).getFilter() instanceof MLFICMBiDissipativeDamageModelFilter) {
+    if (constModel instanceof UcmMultipleLoadingFunction) {
+      if (((UcmMultipleLoadingFunction) constModel).getFilter() instanceof MlfiCmBiDissipativeDamageModelFilter) {
         return true;
       }
     }

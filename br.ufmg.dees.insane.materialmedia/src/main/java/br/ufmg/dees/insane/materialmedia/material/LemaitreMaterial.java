@@ -28,9 +28,9 @@ package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UCMSingleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.VonMisesConstModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMLemaitre;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmLemaitre;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.util.ArrayList;
@@ -38,7 +38,6 @@ import java.util.HashMap;
 
 /**
  * A class representing the Lemaitre's material.
- * 
  * @author Anelize Borges Monteiro, Samuel Silva Penna, Roque Pitangueira
  * @since 03/07/2012
  * @version 16/01/2013
@@ -47,12 +46,9 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
 
   private static final long serialVersionUID = 1L;
 
-  // According to Neto (2008), the damage evolution constants r and s can be
-  // identified by integrating
-  // the damage evolution law for particular cases of (constant) stress
-  // triaxiality rate as described
-  // in section 7.4 of the book Mechanics of Solid Materials (Lemaitre and
-  // Chaboche, 1990).
+  // According to Neto (2008), the damage evolution constants r and s can be identified by integrating
+  // the damage evolution law for particular cases of (constant) stress triaxiality rate as described
+  // in section 7.4 of the book Mechanics of Solid Materials (Lemaitre and Chaboche, 1990).
   public static final String CONSTANT_R = "r";
   public static final String CONSTANT_S = "s";
 
@@ -60,23 +56,21 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
    * It constructs a Lemaitre's material and sets its type to "Lemaitre".
    */
   public LemaitreMaterial() {
-    this.setLabel("LemaitreMaterial");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(3));
   }
 
   @Override
   public double getBulkModulus() { // Bulk Modulus - M�dulo Volum�trico
-    double bulkModulus = this.getMaterialValues(Material.ELASTICITY)
-        / (3 * (1.0 - (2.0 * this.getMaterialValues(Material.POISSON))));
+    double bulkModulus = this.getMaterialValues(Material.ELASTICITY) / (3 * (1.0 - (2.0 * this.getMaterialValues(Material.POISSON))));
     return bulkModulus;
   }
 
   /**
-   * Constructs a Lemaitre's material and sets its type to "LemaitreMaterial";
-   * Its elasticity modulus to elasticity and its poisson ratio to ni; Its
-   * yielding stress to fy and its hardening modulus to hardening; Its parameter
-   * r; Its parameter s.
-   * 
+   * Constructs a Lemaitre's material and sets its type to "LemaitreMaterial"; Its elasticity modulus to elasticity and
+   * its poisson ratio to ni; Its yielding stress to fy and its hardening modulus to hardening; Its parameter r; Its
+   * parameter s.
    * @param elast elasticity
    * @param hardening hardening
    * @param ni ni
@@ -115,31 +109,27 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt11.
    * @param e11 e11
    * @return pt11
    */
   private double getPt11(double e11) {
     double x = 0;
-    if (e11 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
+    if (e11 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue();
     }
-    if (e11 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()
-        & e11 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-            / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
+    if (e11 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()
+        & e11 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue();
     }
-    if (e11 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
+    if (e11 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue();
     }
     return x;
   }
 
   /**
-   * 
+   * getPt12.
    * @param e12 e12
    * @return pt12
    */
@@ -148,7 +138,7 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt13.
    * @param e13 e13
    * @return pt13
    */
@@ -157,7 +147,7 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt21.
    * @param e21 e21
    * @return pt21
    */
@@ -166,31 +156,27 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt22.
    * @param e22 e22
    * @return pt22
    */
   private double getPt22(double e22) {
     double x = 0;
-    if (e22 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
+    if (e22 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue();
     }
-    if (e22 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()
-        & e22 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-            / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
+    if (e22 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()
+        & e22 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue();
     }
-    if (e22 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
+    if (e22 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue();
     }
     return x;
   }
 
   /**
-   * 
+   * getPt23.
    * @param e23 e23
    * @return pt23
    */
@@ -199,7 +185,7 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt31.
    * @param e31 e31
    * @return pt31
    */
@@ -208,7 +194,7 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt32.
    * @param e32 e32
    * @return pt32
    */
@@ -217,31 +203,27 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt33.
    * @param e33 e33
    * @return pt33
    */
   private double getPt33(double e33) {
     double x = 0;
-    if (e33 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
+    if (e33 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue();
     }
-    if (e33 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()
-        & e33 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-            / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
+    if (e33 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()
+        & e33 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue();
     }
-    if (e33 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
+    if (e33 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue();
     }
     return x;
   }
 
   /**
-   * 
+   * getPt44.
    * @param e44 e44
    * @return pt44
    */
@@ -250,7 +232,7 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt55.
    * @param e55 e55
    * @return pt55
    */
@@ -259,7 +241,7 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPt66.
    * @param e66 e66
    * @return pt66
    */
@@ -286,39 +268,29 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPs11.
    * @param e11 e11
    * @return ps11
    */
   private double getPs11(double e11) {
     double x = 0;
-    if (e11 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
-      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-          + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
-              * (e11 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-                  / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()))))
-          / e11;
+    if (e11 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
+      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
+          * (e11 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue())))) / e11;
     }
-    if (e11 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()
-        & e11 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-            / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
+    if (e11 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()
+        & e11 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue();
     }
-    if (e11 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
-      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-          + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
-              * (-e11 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-                  / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()))))
-          / -e11;
+    if (e11 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
+      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
+          * (-e11 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue())))) / -e11;
     }
     return x;
   }
 
   /**
-   * 
+   * getPs12.
    * @param e12 e12
    * @return ps12
    */
@@ -327,7 +299,7 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPs13.
    * @param e13 e13
    * @return ps13
    */
@@ -336,7 +308,7 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPs21.
    * @param e21 e21
    * @return ps21
    */
@@ -345,39 +317,29 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPs22.
    * @param e22 e22
    * @return ps22
    */
   private double getPs22(double e22) {
     double x = 0;
-    if (e22 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
-      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-          + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
-              * (e22 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-                  / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()))))
-          / e22;
+    if (e22 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
+      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
+          * (e22 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue())))) / e22;
     }
-    if (e22 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()
-        & e22 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-            / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
+    if (e22 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()
+        & e22 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue();
     }
-    if (e22 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
-      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-          + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
-              * (e22 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-                  / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()))))
-          / e22;
+    if (e22 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
+      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
+          * (e22 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue())))) / e22;
     }
     return x;
   }
 
   /**
-   * 
+   * getPs23.
    * @param e23 e23
    * @return ps23
    */
@@ -386,7 +348,7 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPs31.
    * @param e31 e31
    * @return ps31
    */
@@ -395,7 +357,7 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPs32.
    * @param e32 e32
    * @return ps32
    */
@@ -404,33 +366,23 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
   }
 
   /**
-   * 
+   * getPs33.
    * @param e33 e33
    * @return ps33
    */
   private double getPs33(double e33) {
     double x = 0;
-    if (e33 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
-      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-          + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
-              * (e33 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-                  / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()))))
-          / e33;
+    if (e33 > this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
+      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
+          * (e33 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue())))) / e33;
     }
-    if (e33 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()
-        & e33 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-            / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
+    if (e33 >= -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()
+        & e33 <= this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
       x = this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue();
     }
-    if (e33 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-        / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
-      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-          + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
-              * (e33 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue()
-                  / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()))))
-          / e33;
+    if (e33 < -this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue()) {
+      x = (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() + (this.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS).doubleValue()
+          * (e33 - (this.getMaterialValues(ElastoPlasticMaterial.YIELDING).doubleValue() / this.getMaterialValues(LemaitreMaterial.ELASTICITY).doubleValue())))) / e33;
     }
     return x;
   }
@@ -447,8 +399,8 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
   public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
     if (a instanceof VonMisesConstModel) {
       return true;
-    } else if (a instanceof UCMSingleLoadingFunction) {
-      if (((UCMSingleLoadingFunction) a).getFilter() instanceof SLFEPCMLemaitre) {
+    } else if (a instanceof UcmSingleLoadingFunction) {
+      if (((UcmSingleLoadingFunction) a).getFilter() instanceof SlfepCmLemaitre) {
         return true;
       }
     }

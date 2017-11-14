@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.materialmedia.material;
 
 /**
  * A class representing MicromorphicMaterial.
- *
  * @author Jamile Fuina
  * @since 12/06/2008
  * @version january 2015
@@ -42,8 +41,7 @@ public interface MicromorphicMaterial {
   public static final String ALPHA = "ALPHA";
 
   /**
-   * Proportionality coefficient among strain and couple-stress antisymmetric
-   * tensors.
+   * Proportionality coefficient among strain and couple-stress antisymmetric tensors.
    */
   public static final String ETA = "ETA";
 
@@ -54,8 +52,7 @@ public interface MicromorphicMaterial {
   public static final String LENGTH_TORSION = "LENGTH_TORSION";
 
   /**
-   * Proportionality coefficient among the microstress and the increment of
-   * microstretch.
+   * Proportionality coefficient among the microstress and the increment of microstretch.
    */
   public static final String H = "H";
 

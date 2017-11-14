@@ -33,7 +33,6 @@ import java.io.Serializable;
 
 /**
  * A class representing a shape function for quadrilateral element Q8QP.
- * 
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
  * @since May 2004, last modified September 2007
  */
@@ -50,13 +49,11 @@ public class Q8QP2 extends NcsQuadrilateral implements Serializable {
 
     double n0 = 0.25 * (a - 1) * (b - 1) - 0.5 * (a + 1) * (a - 1) * (b - 1) - 0.5 * (a - 1) * (b - 1) * (b + 1);
     double n1 = (2.0 / 3.0) * (a + 1) * (a - 1) * (b - 1);
-    double n2 = -0.25 * (a + 1) * (b - 1) + 0.25 * (a + 1) * (b - 1) * (b + 1)
-        - (1.0 / 6.0) * (a + 1) * (a - 1) * (b - 1);
+    double n2 = -0.25 * (a + 1) * (b - 1) + 0.25 * (a + 1) * (b - 1) * (b + 1) - (1.0 / 6.0) * (a + 1) * (a - 1) * (b - 1);
     double n3 = -0.5 * (a + 1) * (b - 1) * (b + 1);
     double n4 = 0.25 * (a + 1) * (b + 1) + 0.25 * (a + 1) * (b - 1) * (b + 1) + 0.25 * (a + 1) * (a - 1) * (b + 1);
     double n5 = -0.5 * (a - 1) * (a + 1) * (b + 1);
-    double n6 = -0.25 * (a - 1) * (b + 1) - (1.0 / 6.0) * (a - 1) * (b - 1) * (b + 1)
-        + 0.25 * (a - 1) * (a + 1) * (b + 1);
+    double n6 = -0.25 * (a - 1) * (b + 1) - (1.0 / 6.0) * (a - 1) * (b - 1) * (b + 1) + 0.25 * (a - 1) * (a + 1) * (b + 1);
     double n7 = (2.0 / 3.0) * (a - 1) * (b + 1) * (b - 1);
 
     n.setElement(0, n0);
@@ -81,25 +78,21 @@ public class Q8QP2 extends NcsQuadrilateral implements Serializable {
     // derivadas em relacao a xi (a = xi e b = eta)
     double dl0 = 0.25 * b - 0.25 - 0.5 * (b - 1) * (a - 1) - 0.5 * (a + 1) * (b - 1) - 0.5 * (b - 1) * (b + 1);
     double dl1 = (2.0 / 3.0) * (a - 1) * (b - 1) + (2.0 / 3.0) * (a + 1) * (b - 1);
-    double dl2 = -0.25 * b + 0.25 + 0.25 * (b - 1) * (b + 1) - (1.0 / 6.0) * (a - 1) * (b - 1)
-        - (1.0 / 6.0) * (a + 1) * (b - 1);
+    double dl2 = -0.25 * b + 0.25 + 0.25 * (b - 1) * (b + 1) - (1.0 / 6.0) * (a - 1) * (b - 1) - (1.0 / 6.0) * (a + 1) * (b - 1);
     double dl3 = -0.5 * (b - 1) * (b + 1);
     double dl4 = 0.25 * b + 0.25 + 0.25 * (b - 1) * (b + 1) + 0.25 * (a + 1) * (b + 1) + 0.25 * (a - 1) * (b + 1);
     double dl5 = -0.5 * (a + 1) * (b + 1) - 0.5 * (a - 1) * (b + 1);
-    double dl6 = -0.25 * b - 0.25 - (1.0 / 6.0) * (b - 1) * (b + 1) + 0.25 * (a + 1) * (b + 1)
-        + 0.25 * (a - 1) * (b + 1);
+    double dl6 = -0.25 * b - 0.25 - (1.0 / 6.0) * (b - 1) * (b + 1) + 0.25 * (a + 1) * (b + 1) + 0.25 * (a - 1) * (b + 1);
     double dl7 = (2.0 / 3.0) * (b - 1) * (b + 1);
 
     // derivadas em relacao a eta (a = xi e b = eta)
     double dl8 = 0.25 * a - 0.25 - 0.5 * (a + 1) * (a - 1) - 0.5 * (a - 1) * (b + 1) - 0.5 * (a - 1) * (b - 1);
     double dl9 = (2.0 / 3.0) * (a + 1) * (a - 1);
-    double dl10 = -0.25 * a - 0.25 + 0.25 * (a + 1) * (b + 1) + 0.25 * (a + 1) * (b - 1)
-        - (1.0 / 6.0) * (a + 1) * (a - 1);
+    double dl10 = -0.25 * a - 0.25 + 0.25 * (a + 1) * (b + 1) + 0.25 * (a + 1) * (b - 1) - (1.0 / 6.0) * (a + 1) * (a - 1);
     double dl11 = -0.5 * (a + 1) * (b - 1) - 0.5 * (a + 1) * (b + 1);
     double dl12 = 0.25 * a + 0.25 + 0.25 * (a + 1) * (b + 1) + 0.25 * (a + 1) * (b - 1) + 0.25 * (a - 1) * (a + 1);
     double dl13 = -0.5 * (a - 1) * (a + 1);
-    double dl14 = -0.25 * a + 0.25 - (1.0 / 6.0) * (a - 1) * (b + 1) - (1.0 / 6.0) * (a - 1) * (b - 1)
-        + 0.25 * (a - 1) * (a + 1);
+    double dl14 = -0.25 * a + 0.25 - (1.0 / 6.0) * (a - 1) * (b + 1) - (1.0 / 6.0) * (a - 1) * (b - 1) + 0.25 * (a - 1) * (a + 1);
     double dl15 = (2.0 / 3.0) * (a - 1) * (b + 1) + (2.0 / 3.0) * (a - 1) * (b - 1);
 
     // derivadas em relacao a xi na linha 0 da IMatrix

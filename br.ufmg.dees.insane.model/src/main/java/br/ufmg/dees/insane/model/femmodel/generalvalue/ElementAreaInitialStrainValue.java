@@ -37,7 +37,6 @@ import br.ufmg.dees.insane.model.femmodel.shape.T6;
 
 /**
  * A class representing a distributed value.<br>
- * 
  * @author Guilherme Botelho, Roque Pitangueira
  * @since July 2015
  */
@@ -54,7 +53,6 @@ public class ElementAreaInitialStrainValue extends ElementValue implements java.
 
   /**
    * Constructs a new ElementLoad as a copy of the given one.
-   * 
    * @param el the ElementLoad to be copied
    */
   public ElementAreaInitialStrainValue(ElementValue el) {
@@ -64,7 +62,6 @@ public class ElementAreaInitialStrainValue extends ElementValue implements java.
 
   /**
    * Constructs a new ElementValue from an ElementLoad.
-   * 
    * @param el the ElementLoad to be copied.
    */
   public ElementAreaInitialStrainValue(ElementLoad el) {
@@ -77,29 +74,29 @@ public class ElementAreaInitialStrainValue extends ElementValue implements java.
    */
   public void initShape() {
     switch (this.getNumberOfValues()) {
-    case 3:
-      this.setShape(new T3());
-      break;
-    case 4:
-      this.setShape(new Q4());
-      break;
-    case 6:
-      this.setShape(new T6());
-      break;
-    case 8:
-      this.setShape(new Q8());
-      break;
-    case 9:
-      this.setShape(new Q9());
-      break;
-    case 10:
-      this.setShape(new T10());
-      break;
-    case 11:
-      this.setShape(new Q16());
-      break;
-    default:
-      break;
+      case 3:
+        this.setShape(new T3());
+        break;
+      case 4:
+        this.setShape(new Q4());
+        break;
+      case 6:
+        this.setShape(new T6());
+        break;
+      case 8:
+        this.setShape(new Q8());
+        break;
+      case 9:
+        this.setShape(new Q9());
+        break;
+      case 10:
+        this.setShape(new T10());
+        break;
+      case 11:
+        this.setShape(new Q16());
+        break;
+      default:
+        break;
     }
   }
 
@@ -122,22 +119,23 @@ public class ElementAreaInitialStrainValue extends ElementValue implements java.
 
     if (modelLabel.equalsIgnoreCase("MfreeModel")) {
       switch (dominion) {
-      case 2:
-        elementRestAnalysisModelLabel = "PlaneStressMfree";
-        break;
-      default:
-        break;
+        case 2:
+          elementRestAnalysisModelLabel = "PlaneStressMfree";
+          break;
+        default:
+          break;
       }
     } else if (modelLabel.equalsIgnoreCase("HpCloudModel")) {
       switch (dominion) {
-      case 2:
-        elementRestAnalysisModelLabel = "HpCloudPlaneStress";
-        break;
-      default:
-        break;
+        case 2:
+          elementRestAnalysisModelLabel = "HpCloudPlaneStress";
+          break;
+        default:
+          break;
       }
     }
 
     return elementRestAnalysisModelLabel;
   }
+
 }

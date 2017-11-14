@@ -33,7 +33,6 @@ import java.io.Serializable;
 
 /**
  * A class representing a shape function for triangular constant elements.
- * 
  * @author Rodrigo Peixoto, Filipe Emanuel
  * @since May 2013
  */

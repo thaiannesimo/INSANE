@@ -37,7 +37,6 @@ import java.util.HashMap;
 
 /**
  * A class representing Leukart's material.
- * 
  * @author Jamile Fuina
  * @since 15/04/2008
  * @version 18/10/2012, last modified October 2012
@@ -47,28 +46,26 @@ public class Leukart extends MicroplaneMaterial {
   private static final long serialVersionUID = 1L;
 
   /**
-   * Constructs a material used in the microplane constitutive model and sets
-   * its type to "Leukart".
+   * Constructs a material used in the microplane constitutive model and sets its type to "Leukart".
    */
   public Leukart() {
-    this.setLabel("Leukart");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(13));
   }
 
   /**
-   * Constructs a material used in the microplane constitutive model and sets
-   * its type to "Leukart".
-   * 
+   * Constructs a material used in the microplane constitutive model and sets its type to "Leukart".
    * @param elast The modulus of elasticity of this Material.
    * @param nu The modulus of Poisson of this Material.
    * @param alfa Parameter that represents the maximum possible degradation.
    * @param beta Parameter that governs the shape of the softening branch.
    * @param ko Parameter that represents the damage threshold.
-   * @param ratio Parameter that represents the ratio between the uniaxial
-   *          compressive and tensile strength.
+   * @param ratio Parameter that represents the ratio between the uniaxial compressive and tensile strength.
    */
   public Leukart(double elast, double nu, double alfa, double beta, double ko, double ratio) {
-    this.setLabel("Leukart");
+    String label = this.getClass().getSimpleName();
+    this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(13));
     this.setMaterialValues(Material.ELASTICITY, elast);
     this.setMaterialValues(Material.POISSON, nu);
@@ -118,28 +115,20 @@ public class Leukart extends MicroplaneMaterial {
   }
 
   /**
-   * Returns one from the parameters that defines the equivalent strain
-   * described for modified von Mises.
-   * 
-   * @return One from the parameters that defines the equivalent strain
-   *         described for modified von Mises.
+   * Returns one from the parameters that defines the equivalent strain described for modified von Mises.
+   * @return One from the parameters that defines the equivalent strain described for modified von Mises.
    */
   public double getK0K1() {
-    double k0 = (this.getMaterialValues(MicroplaneMaterial.RATIO) - 1.0) / (2.0
-        * this.getMaterialValues(MicroplaneMaterial.RATIO) * (1.0 - 2.0 * this.getMaterialValues(Material.POISSON)));
+    double k0 = (this.getMaterialValues(MicroplaneMaterial.RATIO) - 1.0) / (2.0 * this.getMaterialValues(MicroplaneMaterial.RATIO) * (1.0 - 2.0 * this.getMaterialValues(Material.POISSON)));
     return k0;
   }
 
   /**
-   * Returns one from the parameters that defines the equivalent strain
-   * described for modified von Mises.
-   * 
-   * @return One from the parameters that defines the equivalent strain
-   *         described for modified von Mises.
+   * Returns one from the parameters that defines the equivalent strain described for modified von Mises.
+   * @return One from the parameters that defines the equivalent strain described for modified von Mises.
    */
   public double getK2() {
-    double k2 = (3.0) / (this.getMaterialValues(MicroplaneMaterial.RATIO)
-        * Math.pow(1.0 + this.getMaterialValues(Material.POISSON), 2));
+    double k2 = (3.0) / (this.getMaterialValues(MicroplaneMaterial.RATIO) * Math.pow(1.0 + this.getMaterialValues(Material.POISSON), 2));
     return k2;
   }
 
@@ -158,4 +147,5 @@ public class Leukart extends MicroplaneMaterial {
     }
     return false;
   }
+
 }

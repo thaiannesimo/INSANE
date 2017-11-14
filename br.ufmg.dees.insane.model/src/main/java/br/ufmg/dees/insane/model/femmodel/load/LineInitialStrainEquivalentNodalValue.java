@@ -34,17 +34,13 @@ import br.ufmg.dees.insane.util.loads.PointLoad;
 import java.util.ListIterator;
 
 /**
- * A class to obtain the equivalent nodal values associated with initial strain
- * prescribed in a line of an element.
- * 
+ * A class to obtain the equivalent nodal values associated with initial strain prescribed in a line of an element.
  * @author Guilherme Botelho, Roque Pitangueira
  * @since July 2015
- *
  */
 public class LineInitialStrainEquivalentNodalValue extends InitialStrainEquivalentNodalValue {
   /**
    * The constructor.
-   * 
    * @param element The element that contains the prescribed inital strain
    * @param load The load prescribed in a line of the element
    */
@@ -56,7 +52,6 @@ public class LineInitialStrainEquivalentNodalValue extends InitialStrainEquivale
   public double getTransformationFactor(double[] naturalCoords) {
 
     PointLoad pf;
-    double delX, delY, delZ;
     IMatrix aux;
     IVector n = new IVector(this.getElmLoad().getPointLoadsList().size());
     IVector x = new IVector(this.getElmLoad().getPointLoadsList().size());
@@ -75,10 +70,11 @@ public class LineInitialStrainEquivalentNodalValue extends InitialStrainEquivale
       z.setElement(i, ((pf.getCoord()).getZ()));
       i++;
     }
-    delX = n.dot(x); // n x x
-    delY = n.dot(y); // n x y
-    delZ = n.dot(z); // n x z
+    double delX = n.dot(x); // n x x
+    double delY = n.dot(y); // n x y
+    double delZ = n.dot(z); // n x z
 
     return (Math.sqrt((delX * delX) + (delY * delY) + (delZ * delZ)));
   }
+
 }

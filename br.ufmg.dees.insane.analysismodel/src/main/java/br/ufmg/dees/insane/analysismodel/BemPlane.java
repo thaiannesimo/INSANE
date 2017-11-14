@@ -30,7 +30,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
  * A abstract class for BemPlane analysis models.
- * 
  * @author Filipe Emanuel.
  * @since August 2011.
  */

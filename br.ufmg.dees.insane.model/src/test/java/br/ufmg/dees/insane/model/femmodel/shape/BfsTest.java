@@ -33,7 +33,6 @@ import junit.framework.TestCase;
 
 /**
  * A test of class BFS.
- * 
  * @author Samir
  * @since 16/10/2006
  */
@@ -197,4 +196,5 @@ public class BfsTest extends TestCase {
 
     assertEquals(natCoords, shp.getNaturalNodalCoords());
   }
+
 }

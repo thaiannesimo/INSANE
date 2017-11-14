@@ -27,25 +27,22 @@
 package br.ufmg.dees.insane.model.xfemmodel.crackgrowthincrementlaw;
 
 /**
+ * CrackGrowthIncrementLaw.
  * @author Kelson Wolff
- * 
  */
 public abstract class CrackGrowthIncrementLaw implements java.io.Serializable {
 
-  /**
-   * Comment for <code>serialVersionUID</code>.
-   */
   private static final long serialVersionUID = 1L;
 
   /**
-   * 
+   * Constructor.
    */
   public CrackGrowthIncrementLaw() {
     // TODO Auto-generated constructor stub
   }
 
   /**
-   * 
+   * computeIncrementLength.
    * @return double
    */
   public abstract double computeIncrementLength();

@@ -33,12 +33,9 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.values.PointValue;
 
 /**
- * A class to obtain the equivalent nodal values associated with a dual value
- * prescribed in point of an element.
- * 
+ * A class to obtain the equivalent nodal values associated with a dual value prescribed in point of an element.
  * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
  * @since May 2011
- *
  */
 public class PointEquivalentNodalGeneralValue extends EquivalentNodalGeneralValue {
 
@@ -46,7 +43,6 @@ public class PointEquivalentNodalGeneralValue extends EquivalentNodalGeneralValu
 
   /**
    * The Constructor.
-   * 
    * @param element The element that contains the prescribed dual value
    * @param value The dual value prescribed in a point of the element
    */
@@ -57,13 +53,7 @@ public class PointEquivalentNodalGeneralValue extends EquivalentNodalGeneralValu
 
   @Override
   public IVector getEquivalentNodalValues() {
-    double[] rst = this.getElement().getNaturalCoords(value.getCoord()).getCoords(); // natural
-                                                                                     // coordinates
-                                                                                     // in
-                                                                                     // the
-                                                                                     // parent
-                                                                                     // element
-                                                                                     // system
+    double[] rst = this.getElement().getNaturalCoords(value.getCoord()).getCoords(); // natural coordinates in the parent element system
     IMatrix n = this.getStateVariableFunctionMatrix(rst);
     IVector p = getValue();
     n.transpose();
@@ -72,7 +62,6 @@ public class PointEquivalentNodalGeneralValue extends EquivalentNodalGeneralValu
 
   /**
    * Putting the double values into a vector.
-   * 
    * @return vector
    */
   private IVector getValue() {

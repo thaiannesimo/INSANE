@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing GfemPlaneStress.
- * 
  * @author Felicio Bruzzi, Phillipe Alves, Roque Pitangueira
  * @since 12/2010
  */
@@ -51,21 +50,20 @@ public class GFemPlaneStress extends PlaneStress implements GFemAnalysisModel {
     return "GFemPlaneStress";
   }
 
-  /** MODIFICADO PARA GL */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
-    int nGL = dG.getNumCol();
-    IMatrix b = new IMatrix(3, nGL * 2);
+    int nGl = dG.getNumCol();
+    IMatrix b = new IMatrix(3, nGl * 2);
     int problemDimension = c.getNumCol();
     if (problemDimension == 2) {
-      for (int i = 0; i < nGL; i++) {
+      for (int i = 0; i < nGl; i++) {
         b.setElement(0, (2 * i), dG.getElement(0, i)); // du/dx
         b.setElement(1, ((2 * i) + 1), dG.getElement(3, i)); // dv/dy
         b.setElement(2, (2 * i), dG.getElement(2, i)); // du/dy
         b.setElement(2, ((2 * i) + 1), dG.getElement(1, i)); // dv/dx
       }
     } else {
-      for (int i = 0; i < nGL; i++) {
+      for (int i = 0; i < nGl; i++) {
         b.setElement(0, (2 * i), dG.getElement(0, i));
         b.setElement(1, ((2 * i) + 1), dG.getElement(1, i));
         b.setElement(2, (2 * i), dG.getElement(1, i));
@@ -77,9 +75,9 @@ public class GFemPlaneStress extends PlaneStress implements GFemAnalysisModel {
 
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector n, IMatrix c) {
-    int nGL = dG.getNumCol();
-    IMatrix b = new IMatrix(3, (2 * nGL));
-    for (int i = 0; i < nGL; i++) {
+    int nGl = dG.getNumCol();
+    IMatrix b = new IMatrix(3, (2 * nGl));
+    for (int i = 0; i < nGl; i++) {
       b.setElement(0, (2 * i), dG.getElement(0, i));
       b.setElement(1, ((2 * i) + 1), dG.getElement(1, i));
       b.setElement(2, (2 * i), dG.getElement(1, i));

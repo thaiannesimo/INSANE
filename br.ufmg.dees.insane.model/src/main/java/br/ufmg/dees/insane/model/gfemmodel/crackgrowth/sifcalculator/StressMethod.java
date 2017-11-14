@@ -43,8 +43,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * A class representing a stress method to calculate SIF for LEFM.
  * @author Mohammad Malekan, Felicio Barros
  * @since June 2016
- * @see A comparison of stress intensity factors obtained through crack closure integral
- *      and other approaches using eXtended EFGM, Muthu et al, Comput Mech (2013) 52:587-605
+ * @see A comparison of stress intensity factors obtained through crack closure integral and other approaches using
+ *      eXtended EFGM, Muthu et al, Comput Mech (2013) 52:587-605
  */
 public class StressMethod {
   private Model model;
@@ -81,7 +81,8 @@ public class StressMethod {
   }
 
   /**
-   * A method to obtain the element(s) around the crack tip, except those elements that intersected completely by the crack.
+   * A method to obtain the element(s) around the crack tip, except those elements that intersected completely by the
+   * crack.
    * @return list of element(s)
    */
   public ArrayList<Element> getCrackTipElements() {
@@ -111,9 +112,15 @@ public class StressMethod {
   }
   
   /**
+<<<<<<< HEAD
    * A method to obtain Sigma22(Sigma_yy) for each Gauss point of each element. 
    * @return list of doubles, first element of the inner array is the Sigma_yy, second one is r and third one is theta.
    * @throws Exception
+=======
+   * A method to obtain Sigma22(Sigma_yy) for each Gauss point of each element.
+   * @return list of doubles, first element of the inner array is the Sigma_yy, second one is r and third one is theta.
+   * @throws Exception exception
+>>>>>>> refs/remotes/origin/master
    */
   public ArrayList<ArrayList<Double>> getSigma22() throws Exception {
     ArrayList<ArrayList<Double>> sigma22 = new ArrayList<ArrayList<Double>>();
@@ -164,7 +171,7 @@ public class StressMethod {
   /**
    * A method to calculate modeI SIF from the Sigma_yy around the crack.
    * @return double KI
-   * @throws Exception
+   * @throws Exception exception
    */
   public double getK1() throws Exception {
     ArrayList<ArrayList<Double>> sigma22 = this.getSigma22();
@@ -179,6 +186,7 @@ public class StressMethod {
   }
   
   /**
+<<<<<<< HEAD
    * A method to calculate modeI SIF from the M_yy around the crack for Mindlin-Reissner plate.
    * @return double KI
    * @throws Exception
@@ -272,7 +280,7 @@ public class StressMethod {
   /**
    * A method to calculate modeII SIF from the Sigma_xy around the crack.
    * @return double KII
-   * @throws Exception
+   * @throws Exception exception
    */
   public double getK2() throws Exception {
     double K2temp = 0;
@@ -286,6 +294,7 @@ public class StressMethod {
   }
   
   /**
+<<<<<<< HEAD
    * A method to calculate modeII SIF from the M_xy around the crack for Mindlin-Reissner plate.
    * @return double KII
    * @throws Exception
@@ -406,7 +415,8 @@ public class StressMethod {
     double a = coordinates[0];
     double b = coordinates[1];
 
-    double lx, ly;
+    double lx;
+    double ly;
 
     double x0 = crackTip[0];
     double y0 = crackTip[1];

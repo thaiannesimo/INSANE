@@ -33,7 +33,6 @@ import java.io.Serializable;
 
 /**
  * A class representing a StretchPolarPlaneStrain.
- * 
  * @author Jamile Fuina
  * @since 28/08/2008
  */
@@ -135,25 +134,17 @@ public class StretchPolarPlaneStrain extends StretchPolarPlane implements Serial
 
   @Override
   public String[] getInternalVariablesLabels() {
-    // GAMMAxx, GAMMAxy, GAMMAyx, GAMMAyy, GAMMAzz, PHI, PHIx*La, PHIy*La,
-    // KAPPAxz*Lf, KAPPAyz*Lf
-    String[] dLabels = { "Strain_gxx", "Strain_gxy", "Strain_gyx", "Strain_gyy", "Strain_gzz", "Strain_Phi",
-        "Strain_Phi_x X La", "Strain_Phi_y X La", "Strain_kappa_xz X Lf", "Strain_kappa_yz x Lf" };
-    // String[] dLabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy",
-    // "\u03b3zz", "\u03c6", "\u03c6xLa", "\u03c6yLa", "\u03baxzLf",
-    // "\u03bayzLf"};
+    // GAMMAxx, GAMMAxy, GAMMAyx, GAMMAyy, GAMMAzz, PHI, PHIx*La, PHIy*La, KAPPAxz*Lf, KAPPAyz*Lf
+    String[] dLabels = { "Strain_gxx", "Strain_gxy", "Strain_gyx", "Strain_gyy", "Strain_gzz", "Strain_Phi", "Strain_Phi_x X La", "Strain_Phi_y X La", "Strain_kappa_xz X Lf", "Strain_kappa_yz x Lf" };
+    // String[] dLabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy", "\u03b3zz", "\u03c6", "\u03c6xLa", "\u03c6yLa", "\u03baxzLf", "\u03bayzLf"};
     return dLabels;
   }
 
   @Override
   public String[] getDualInternalVariablesLabels() {
-    // SIGMAxx, SIGMAxy, SIGMAyx, SIGMAyy, SIGMAzz, PSI, LAMBDAx/La, LAMBDAy/La,
-    // MUxz/Lf, MUyz/Lf
-    String[] dLabels = { "Stress_Sxx", "Stress_Sxy", "Stress_Syx", "Stress_Syy", "Stress_Szz", "Stress_Ps",
-        "Stress_Lb_x/La", "Stress_Lb_y/La", "Stress_MU_xz/Lf", "Stress_MU_yz/Lf" };
-    // String[] dLabels = {"\u03c3xx", "\u03c3xy", "\u03c3yx", "\u03c3yy",
-    // "\u03c3zz", "\u03c8", "\u03bbx/La", "\u03bby/La", "\u03bcxz/Lf",
-    // "\u03bcyz/Lf"};
+    // SIGMAxx, SIGMAxy, SIGMAyx, SIGMAyy, SIGMAzz, PSI, LAMBDAx/La, LAMBDAy/La, MUxz/Lf, MUyz/Lf
+    String[] dLabels = { "Stress_Sxx", "Stress_Sxy", "Stress_Syx", "Stress_Syy", "Stress_Szz", "Stress_Ps", "Stress_Lb_x/La", "Stress_Lb_y/La", "Stress_MU_xz/Lf", "Stress_MU_yz/Lf" };
+    // String[] dLabels = {"\u03c3xx", "\u03c3xy", "\u03c3yx", "\u03c3yy", "\u03c3zz", "\u03c8", "\u03bbx/La", "\u03bby/La", "\u03bcxz/Lf", "\u03bcyz/Lf"};
     return dLabels;
   }
 

@@ -126,9 +126,7 @@ public class StandaloneSolver {
       e.printStackTrace();
     }
 
-    // ResourceBundle bundle =
-    // ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.solution.langpack.UiRichSolution",
-    // parent.getCurrentLocale());
+    // ResourceBundle bundle = ResourceBundle.getBundle("UiRichSolution", parent.getCurrentLocale());
     // Tip: Keep this try block in sync with SolverClass.java --rps
     try {
       Assembler a = null;

@@ -29,15 +29,15 @@ package br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw;
 import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.CrackTip;
 
 /**
+ * MaxHoopStress.
  * @author Kelson Wolff
- *
  */
 public class MaxHoopStress extends CrackGrowthDirectionLaw {
 
   private static final long serialVersionUID = 1L;
 
   /**
-   * 
+   * Constructor.
    */
   public MaxHoopStress() {
     // TODO Auto-generated constructor stub

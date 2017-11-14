@@ -33,9 +33,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import java.io.Serializable;
 
 /**
- * A class representing a linear-cubic shape in one dimension and cartesian
- * coordinates.
- *
+ * A class representing a linear-cubic shape in one dimension and cartesian coordinates.
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2003, last modified August 2007
  * @see model.discrete.element.FrameElement
@@ -139,15 +137,12 @@ public class LinearCubic1DCart extends CcsUnidimensional implements Serializable
     double x2 = b.getX();
     IVector n = new IVector(6);
     double n0 = (x2 - x2 * x2 / (2 * l)) - (x1 - x1 * x1 / (2 * l));
-    double n1 = ((x2 * x2 * x2 * x2 / 2 - x2 * x2 * x2 * l + x2 * l * l * l)
-        - (x1 * x1 * x1 * x1 / 2 - x1 * x1 * x1 * l + x1 * l * l * l)) / (l * l * l);
-    double n2 = ((x2 * x2 * x2 * x2 * l / 4 - 2 * x2 * x2 * x2 * l * l / 3 + x2 * x2 * l * l * l / 2)
-        - (x1 * x1 * x1 * x1 * l / 4 - 2 * x1 * x1 * x1 * l * l / 3 + x1 * x1 * l * l * l / 2)) / (l * l * l);
-    double n3 = (x2 * x2 / (2 * l)) - (x1 * x1 / (2 * l));
-    double n4 = ((-x2 * x2 * x2 * x2 / 2 + x2 * x2 * x2 * l) - (-x1 * x1 * x1 * x1 / 2 + x1 * x1 * x1 * l))
+    double n1 = ((x2 * x2 * x2 * x2 / 2 - x2 * x2 * x2 * l + x2 * l * l * l) - (x1 * x1 * x1 * x1 / 2 - x1 * x1 * x1 * l + x1 * l * l * l)) / (l * l * l);
+    double n2 = ((x2 * x2 * x2 * x2 * l / 4 - 2 * x2 * x2 * x2 * l * l / 3 + x2 * x2 * l * l * l / 2) - (x1 * x1 * x1 * x1 * l / 4 - 2 * x1 * x1 * x1 * l * l / 3 + x1 * x1 * l * l * l / 2))
         / (l * l * l);
-    double n5 = ((x2 * x2 * x2 * x2 * l / 4 - x2 * x2 * x2 * l * l / 3)
-        - (x1 * x1 * x1 * x1 * l / 4 - x1 * x1 * x1 * l * l / 3)) / (l * l * l);
+    double n3 = (x2 * x2 / (2 * l)) - (x1 * x1 / (2 * l));
+    double n4 = ((-x2 * x2 * x2 * x2 / 2 + x2 * x2 * x2 * l) - (-x1 * x1 * x1 * x1 / 2 + x1 * x1 * x1 * l)) / (l * l * l);
+    double n5 = ((x2 * x2 * x2 * x2 * l / 4 - x2 * x2 * x2 * l * l / 3) - (x1 * x1 * x1 * x1 * l / 4 - x1 * x1 * x1 * l * l / 3)) / (l * l * l);
     n.setElement(0, n0);
     n.setElement(1, n1);
     n.setElement(2, n2);
@@ -167,13 +162,10 @@ public class LinearCubic1DCart extends CcsUnidimensional implements Serializable
     double n1 = ((2 * x2 * x2 * x2 * x2 * x2 / 5 - 3 * x2 * x2 * x2 * x2 * l / 4 + x2 * x2 * l * l * l / 2)
         - (2 * x1 * x1 * x1 * x1 * x1 / 5 - 3 * x1 * x1 * x1 * x1 * l / 4 + x1 * x1 * l * l * l / 2)) / (l * l * l);
     double n2 = ((x2 * x2 * x2 * x2 * x2 * l / 5 - x2 * x2 * x2 * x2 * l * l / 2 + x2 * x2 * x2 * l * l * l / 3)
-        - (x1 * x1 * x1 * x1 * x1 * l / 5 - x1 * x1 * x1 * x1 * l * l / 2 + x1 * x1 * x1 * l * l * l / 3))
-        / (l * l * l);
+        - (x1 * x1 * x1 * x1 * x1 * l / 5 - x1 * x1 * x1 * x1 * l * l / 2 + x1 * x1 * x1 * l * l * l / 3)) / (l * l * l);
     double n3 = (x2 * x2 * x2 / (3 * l)) - (x1 * x1 * x1 / (3 * l));
-    double n4 = ((-2 * x2 * x2 * x2 * x2 * x2 / 5 + 3 * x2 * x2 * x2 * x2 * l / 4)
-        - (-2 * x1 * x1 * x1 * x1 * x1 / 5 + 3 * x1 * x1 * x1 * x1 * l / 4)) / (l * l * l);
-    double n5 = ((x2 * x2 * x2 * x2 * x2 * l / 5 - x2 * x2 * x2 * x2 * l * l / 4)
-        - (x1 * x1 * x1 * x1 * x1 * l / 5 - x1 * x1 * x1 * x1 * l * l / 4)) / (l * l * l);
+    double n4 = ((-2 * x2 * x2 * x2 * x2 * x2 / 5 + 3 * x2 * x2 * x2 * x2 * l / 4) - (-2 * x1 * x1 * x1 * x1 * x1 / 5 + 3 * x1 * x1 * x1 * x1 * l / 4)) / (l * l * l);
+    double n5 = ((x2 * x2 * x2 * x2 * x2 * l / 5 - x2 * x2 * x2 * x2 * l * l / 4) - (x1 * x1 * x1 * x1 * x1 * l / 5 - x1 * x1 * x1 * x1 * l * l / 4)) / (l * l * l);
     n.setElement(0, n0);
     n.setElement(1, n1);
     n.setElement(2, n2);

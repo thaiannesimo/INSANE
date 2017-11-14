@@ -33,7 +33,6 @@ import java.io.Serializable;
 
 /**
  * A class representing a shape function for L1 constant elements.
- * 
  * @author Rodrigo Peixoto, Filipe Emanuel
  * @since April 2013
  */
@@ -58,17 +57,6 @@ public class BL1 extends L2 implements Serializable {
   }
 
   @Override
-  public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
-
-    double[] lb = new double[2];
-    lb[0] = 1.0;
-    lb[1] = 1.0;
-
-    return getDerivedShapeFunction(g, cN, lb);
-
-  }
-
-  @Override
   public IVector getShapeFunction(double[] g, IMatrix cN, double[] lb) {
 
     IVector n = new IVector(1);
@@ -76,6 +64,17 @@ public class BL1 extends L2 implements Serializable {
     n.setElement(0, 1.0);
 
     return (n);
+
+  }
+
+  @Override
+  public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
+
+    double[] lb = new double[2];
+    lb[0] = 1.0;
+    lb[1] = 1.0;
+
+    return getDerivedShapeFunction(g, cN, lb);
 
   }
 

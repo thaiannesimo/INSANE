@@ -41,9 +41,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 
 /**
- * A class which is responsible for 2D weakly singular integrations of
- * triangular constant elements.
- * 
+ * A class which is responsible for 2D weakly singular integrations of triangular constant elements.
  * @author Rodrigo Peixoto
  * @since June 2013
  */
@@ -100,8 +98,7 @@ public class Weakly2DSemiAnalyticalConstElem extends BemIntegrator {
         if (i == (limitPoints.size() - 1)) {
           point2 = "p0";
         }
-        if (!(cp.getPoint().distance(limitPoints.get(point1)) == 0.0
-            || cp.getPoint().distance(limitPoints.get(point2)) == 0.0)) {
+        if (!(cp.getPoint().distance(limitPoints.get(point1)) == 0.0 || cp.getPoint().distance(limitPoints.get(point2)) == 0.0)) {
           IPoint3d[] edgeLimits = new IPoint3d[2];
           edgeLimits[0] = limitPoints.get(point1);
           edgeLimits[1] = limitPoints.get(point2);
@@ -179,7 +176,6 @@ public class Weakly2DSemiAnalyticalConstElem extends BemIntegrator {
 
   /**
    * Evaluates the cartesian integration point from local natural coordinate.
-   * 
    * @param p1 The first point.
    * @param p2 The second point.
    * @param localNaturalCoord The natural coordinate.
@@ -200,7 +196,6 @@ public class Weakly2DSemiAnalyticalConstElem extends BemIntegrator {
 
   /**
    * Divide an edge in segments for numerical integration.
-   * 
    * @param cp The collocation point.
    * @param p1 The first point.
    * @param p2 The second point.

@@ -32,7 +32,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing an axisymmetric Heat Transfer analysis model of.
- * 
  * @author Guilherme Botelho, Roque Pitangueira
  * @since October 2015
  */

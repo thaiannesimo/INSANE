@@ -124,7 +124,7 @@ public class MfreeAssemblerFlameMatrix extends MfreeAssembler {
     }
 
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-      int kSize = this.getModel().getGlobalAnalysisModel().getNumberOfDOF(this.getModel().getNumberOfNodes());
+      int kSize = this.getModel().getGlobalAnalysisModel().getNumberOfDof(this.getModel().getNumberOfNodes());
       IMatrix glm = this.getGlm();
       kr.add(glm, 0, kSize);
       kr.add(glm.transpose3(), kSize, 0);
@@ -182,7 +182,7 @@ public class MfreeAssemblerFlameMatrix extends MfreeAssembler {
     }
 
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-      int kSize = this.getModel().getGlobalAnalysisModel().getNumberOfDOF(this.getModel().getNumberOfNodes());
+      int kSize = this.getModel().getGlobalAnalysisModel().getNumberOfDof(this.getModel().getNumberOfNodes());
       IMatrix glm = this.getGlm();
       kr.add(glm, 0, kSize);
       kr.add(glm.transpose3(), kSize, 0);
@@ -232,7 +232,7 @@ public class MfreeAssemblerFlameMatrix extends MfreeAssembler {
     }
 
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-      int kSize = this.getModel().getGlobalAnalysisModel().getNumberOfDOF(this.getModel().getNumberOfNodes());
+      int kSize = this.getModel().getGlobalAnalysisModel().getNumberOfDof(this.getModel().getNumberOfNodes());
       IMatrix glm = this.getGlm();
       kr.add(glm, 0, kSize);
       kr.add(glm.transpose3(), kSize, 0);

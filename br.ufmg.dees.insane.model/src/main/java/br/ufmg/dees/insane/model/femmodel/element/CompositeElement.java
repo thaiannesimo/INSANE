@@ -53,7 +53,6 @@ import java.util.ListIterator;
 
 /**
  * A class representing a Composite elemente with layers.
- * 
  * @author Saulo Silvestre, Roque Pitangueira
  * @since January 2013
  */
@@ -84,14 +83,14 @@ public abstract class CompositeElement extends ParametricElement {
 
   /**
    * Adiciona um elemento node na incidencia.
-   * 
    * @param n n
    */
   public void addNode(ElementNode n) {
     this.getIncidence().add(n);
-  };
+  }
 
   /**
+   * Returns the parentIncidence.
    * @return the parentIncidence
    */
   public ArrayList<ElementNode> getParentIncidence() {
@@ -99,6 +98,7 @@ public abstract class CompositeElement extends ParametricElement {
   }
 
   /**
+   * Sets the parentIncidence.
    * @param parentIncidence the parentIncidence to set
    */
   public void setParentIncidence(ArrayList<ElementNode> parentIncidence) {
@@ -107,7 +107,6 @@ public abstract class CompositeElement extends ParametricElement {
 
   /**
    * Adds the specified Node to the parentincidence.
-   * 
    * @param a The Node to be added to the incidence.
    */
   public void addParentNode(Node a) {
@@ -116,7 +115,6 @@ public abstract class CompositeElement extends ParametricElement {
 
   /**
    * Adds the specified Node to the parentincidence.
-   * 
    * @param a The Node to be added to the incidence.
    */
   public void addParentNode(ElementNode a) {
@@ -125,7 +123,6 @@ public abstract class CompositeElement extends ParametricElement {
 
   /**
    * Gets the integration order of this element.
-   * 
    * @return Returns the integration order of this element.
    */
   public int[] getIntegrationOrder() {
@@ -134,7 +131,6 @@ public abstract class CompositeElement extends ParametricElement {
 
   /**
    * Sets the integration order of this element.
-   * 
    * @param io The IntegrationOrder to set.
    */
   public void setIntegrationOrder(int[] io) {
@@ -143,16 +139,14 @@ public abstract class CompositeElement extends ParametricElement {
 
   /**
    * Add a new layer to this element.
-   * 
    * @param layer The Degeneration to clone.
    */
   public void addLayer(Layer layer) {
     layers.add(layer);
-  };
+  }
 
   /**
    * Add a degeneration to the Parent Element(cloned from model).
-   * 
    * @param dg The Degeneration to clone.
    */
   public void addDegeneration(Degeneration dg) {
@@ -253,6 +247,7 @@ public abstract class CompositeElement extends ParametricElement {
   }
 
   /**
+   * Returns the layers.
    * @return the layers
    */
   public ArrayList<Layer> getLayers() {
@@ -260,8 +255,9 @@ public abstract class CompositeElement extends ParametricElement {
   }
 
   /**
-   * @return the layer
+   * Returns the layers.
    * @param i index of layer
+   * @return the layer
    */
   public Layer getLayer(int i) {
     return layers.get(i);
@@ -269,7 +265,6 @@ public abstract class CompositeElement extends ParametricElement {
 
   /**
    * Returns the cartesian nodal coordinates matrix of the embedded layer.
-   * 
    * @param i index of layer
    * @return The cartesian nodal coordinates matrix.
    */
@@ -278,9 +273,7 @@ public abstract class CompositeElement extends ParametricElement {
   }
 
   /**
-   * Method responsible for returning a vector with the nodal coordinates of the
-   * reinforced layer.
-   * 
+   * Method responsible for returning a vector with the nodal coordinates of the reinforced layer.
    * @param i index of layer
    * @return layerCoor.
    */
@@ -290,31 +283,26 @@ public abstract class CompositeElement extends ParametricElement {
 
   /**
    * Return the number of degrees of freedom of this Layer "i".
-   * 
-   * @param i
+   * @param i i
    * @return The number of degrees of freedom.
    */
   public int getlayerNumberOfDegreesOfFreedom(int i) {
 
     Layer l = this.getLayer(i);
-    return (this.getAnalysisModel().getNumberOfDOF(l.getIncidence().size()));
+    return (this.getAnalysisModel().getNumberOfDof(l.getIncidence().size()));
   }
 
   /**
    * Return the number of degrees of freedom of this Layer "i".
-   * 
    * @return The number of degrees of freedom.
    */
   public int getParentNumberOfDegreesOfFreedom() {
 
-    return ((CompositeAnalysisModel) this.getAnalysisModel()).getParentAnalysisModel()
-        .getNumberOfDOF(this.getParentIncidence().size());
+    return ((CompositeAnalysisModel) this.getAnalysisModel()).getParentAnalysisModel().getNumberOfDof(this.getParentIncidence().size());
   }
 
   /**
-   * Method responsible for returning a vector with the directors cosines of any
-   * point of the embedded layer.
-   * 
+   * Method responsible for returning a vector with the directors cosines of any point of the embedded layer.
    * @param g g
    * @param i index of layer
    * @return cosines
@@ -326,7 +314,6 @@ public abstract class CompositeElement extends ParametricElement {
 
   /**
    * Returns the embedded layer transformation.
-   * 
    * @param g g
    * @param i index of layer
    * @return The incidence of this layer Element.
@@ -336,18 +323,17 @@ public abstract class CompositeElement extends ParametricElement {
   }
 
   /**
-   * Inits the integration order of this element with the default integration
-   * order informed by the shape. If another integration order was previously
-   * informed, as to reduce it, this method does nothing.
+   * Inits the integration order of this element with the default integration order informed by the shape. If another
+   * integration order was previously informed, as to reduce it, this method does nothing.
    */
   public void initIntegrationOrder() {
     if (integrationOrder == null) {
       integrationOrder = this.getShape().getDerivedIntegrationOrder();
     }
     if (integrationOrder[0] == 0) {
-      int[] defaultIO = this.getShape().getDerivedIntegrationOrder();
-      for (int i = 0; i < defaultIO.length; i++) {
-        integrationOrder[i] = defaultIO[i];
+      int[] defaultIo = this.getShape().getDerivedIntegrationOrder();
+      for (int i = 0; i < defaultIo.length; i++) {
+        integrationOrder[i] = defaultIo[i];
       }
     }
   }
@@ -361,23 +347,20 @@ public abstract class CompositeElement extends ParametricElement {
       l.init();
       l.setDominion(this.getAnalysisModel().getDominion());
     }
-  };
+  }
 
   /**
    * Returns the parent cartesian nodal coordinates matrix of this Element.
-   * 
    * @return The cartesian nodal coordinates matrix.
    */
   public IMatrix getParentCartesianNodalCoordsMatrix() {
 
-    IMatrix cN = new IMatrix(this.getParentIncidence().size(),
-        ((CompositeReinforcedConcrete) this.getAnalysisModel()).getParentAnalysisModel().getDominion());
+    IMatrix cN = new IMatrix(this.getParentIncidence().size(), ((CompositeReinforcedConcrete) this.getAnalysisModel()).getParentAnalysisModel().getDominion());
     ListIterator<ElementNode> nds = this.getParentIncidence().listIterator();
     int position = 0;
     while (nds.hasNext()) {
       Node node = nds.next();
-      for (int i = 0; i < ((CompositeReinforcedConcrete) this.getAnalysisModel()).getParentAnalysisModel()
-          .getDominion(); i++) {
+      for (int i = 0; i < ((CompositeReinforcedConcrete) this.getAnalysisModel()).getParentAnalysisModel().getDominion(); i++) {
         cN.setElement((position), i, node.getCoords()[i]);
       }
       position++;
@@ -387,7 +370,6 @@ public abstract class CompositeElement extends ParametricElement {
 
   /**
    * Returns the cartesian nodal coordinates vector of this Element.
-   * 
    * @return The cartesian nodal coordinates vector.
    */
   public IVector getParentCartesianNodalCoordsVector() {
@@ -406,22 +388,17 @@ public abstract class CompositeElement extends ParametricElement {
   }
 
   /**
-   * Return the IMatrix containing the Extrapolated Internal Variables in all
-   * element nodes. This method places all Extrapolated Internal Variables at
-   * each node in one column of output matrix.
-   * 
-   * @param key The key of the internal values of the element (ex: strains ->
-   *          Key = IVAR, stresses -> Key = DIVAR).
+   * Return the IMatrix containing the Extrapolated Internal Variables in all element nodes. This method places all
+   * Extrapolated Internal Variables at each node in one column of output matrix.
+   * @param key The key of the internal values of the element (ex: strains -> Key = IVAR, stresses -> Key = DIVAR).
    * @param nRow number of values
    * @param nCols number of integration points
    * @param isNormalized indicates if the extrapolated values are normalized
    * @param supValue superior value of normalization
    * @param infValue inferior value of normalization
-   * @return nodalInternalVar The Extrapolated Internal Variables in all element
-   *         nodes.
+   * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
    */
-  public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue,
-      double infValue) {
+  public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue) {
     ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
     IMatrix allValues = new IMatrix(nRow, nCols);
     for (int i = 0; i < nCols; i++) {
@@ -459,8 +436,7 @@ public abstract class CompositeElement extends ParametricElement {
 
   @Override
   public IVector getCartesianPointCoords(double[] point) {
-    IMatrix matrixN = ((CompositeAnalysisModel) this.getAnalysisModel()).getParentAnalysisModel()
-        .getGeometricOperator(this.getShape().getShapeFunction(point, this.getCartesianNodalCoordsMatrix()));
+    IMatrix matrixN = ((CompositeAnalysisModel) this.getAnalysisModel()).getParentAnalysisModel().getGeometricOperator(this.getShape().getShapeFunction(point, this.getCartesianNodalCoordsMatrix()));
     IVector pointCoords = new IVector(matrixN.getNumRow());
     this.getParentCartesianNodalCoordsMatrix();
     pointCoords.mul(matrixN, this.getParentCartesianNodalCoordsVector());
@@ -469,37 +445,33 @@ public abstract class CompositeElement extends ParametricElement {
 
   /**
    * Return the parent nodal state variable of this Element.
-   * 
    * @return state variables array
    */
   public double[] getParentStateVariables() {
 
-    double[] elmNodeStateVariables = new double[((CompositeReinforcedConcrete) this.getAnalysisModel())
-        .getParentAnalysisModel().getNumberOfDOF(this.getParentIncidence().size())];
+    double[] elmNodeStateVariables = new double[((CompositeReinforcedConcrete) this.getAnalysisModel()).getParentAnalysisModel().getNumberOfDof(this.getParentIncidence().size())];
     ListIterator<ElementNode> nodes = this.getParentIncidence().listIterator();
     int j = 0;
     while (nodes.hasNext()) {
       int k = 0;
       ElementNode node = nodes.next();
       StringPointValues dofLabels = node.getDofLables();
-      int nDOF = dofLabels.getSize();
-      for (int i = 0; i < nDOF; i++) {
-        if (nDOF == this.getGlobalAnalysisModel().getNumberOfDOF(1)) {
-          elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE)
-              .getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
+      int nDof = dofLabels.getSize();
+      for (int i = 0; i < nDof; i++) {
+        if (nDof == this.getGlobalAnalysisModel().getNumberOfDof(1)) {
+          elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(node.getGlobalDofIndexes().getIntPointValue(i));
         } else {
           elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
         }
         k++;
       }
-      j = (j + nDOF);
+      j = (j + nDof);
     }
     return (elmNodeStateVariables);
   }
 
   /**
    * Return the Internal Variables in a provided point.
-   * 
    * @param dg The Degeneration located in the point.
    * @return The IVector containing the Internal Variables in a provided point
    */
@@ -511,8 +483,7 @@ public abstract class CompositeElement extends ParametricElement {
     IMatrix b = this.getParentCartesianNodalCoordsMatrix();
     IVector displ = new IVector(this.getParentStateVariables());
     IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, b), b);
-    IMatrix matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, b),
-        shape.getSecondDerivedShapeFunction(a, b), shape.getShapeFunction(a, b), b);
+    IMatrix matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, b), shape.getSecondDerivedShapeFunction(a, b), shape.getShapeFunction(a, b), b);
     matrixB = dg.internalVariableOperatorModifier(matrixB);
     IVector res = (matrixB.mul(t.mul(displ)));
     return res;

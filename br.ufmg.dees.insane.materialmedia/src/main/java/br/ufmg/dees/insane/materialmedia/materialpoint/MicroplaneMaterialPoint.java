@@ -35,9 +35,7 @@ import java.util.HashMap;
 
 /**
  * A class representing a Microplane as a Material Point.
- * 
- * @author Jamile Fuina, Anderson Renato Vobornik Wolenski, Samuel Penna, Roque
- *         Pitangueira
+ * @author Jamile Fuina, Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 24/09/2007
  * @version 29/11/2012, last modified November 2012
  */
@@ -46,37 +44,30 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
   private static final long serialVersionUID = 1L;
 
   /**
-   * The components of normal vector to microplane and the weight to numeric
-   * integration.
+   * The components of normal vector to microplane and the weight to numeric integration.
    */
-  private double n1, n2, n3, wgt;
+  private double n1;
+  private double n2;
+  private double n3;
+  private double wgt;
 
   /** The normal vector of a microplane. */
   public static final String NORMAL = "NORMAL";
 
-  public static final double[][] MTRX21SIMETRIC = { { 1.000000000000, 0.000000000000, 0.000000000000, 0.0265214244093 },
-      { 0.000000000000, 1.000000000000, 0.000000000000, 0.0265214244093 },
-      { 0.000000000000, 0.000000000000, 1.000000000000, 0.0265214244093 },
-      { 0.707106781187, 0.707106781187, 0.000000000000, 0.0199301476312 },
-      { 0.707106781187, -0.707106781187, 0.000000000000, 0.0199301476312 },
-      { 0.707106781187, 0.000000000000, 0.707106781187, 0.0199301476312 },
-      { 0.707106781187, 0.000000000000, -0.707106781187, 0.0199301476312 },
-      { 0.000000000000, 0.707106781187, 0.707106781187, 0.0199301476312 },
-      { 0.000000000000, 0.707106781187, -0.707106781187, 0.0199301476312 },
-      { 0.387907304067, 0.387907304067, 0.836095596749, 0.0250712367487 },
-      { 0.387907304067, 0.387907304067, -0.836095596749, 0.0250712367487 },
-      { 0.387907304067, -0.387907304067, 0.836095596749, 0.0250712367487 },
-      { 0.387907304067, -0.387907304067, -0.836095596749, 0.0250712367487 },
-      { 0.387907304067, 0.836095596749, 0.387907304067, 0.0250712367487 },
-      { 0.387907304067, 0.836095596749, -0.387907304067, 0.0250712367487 },
-      { 0.387907304067, -0.836095596749, 0.387907304067, 0.0250712367487 },
-      { 0.387907304067, -0.836095596749, -0.387907304067, 0.0250712367487 },
-      { 0.836095596749, 0.387907304067, 0.387907304067, 0.0250712367487 },
-      { 0.836095596749, 0.387907304067, -0.387907304067, 0.0250712367487 },
-      { 0.836095596749, -0.387907304067, 0.387907304067, 0.0250712367487 },
+  public static final double[][] MTRX21SIMETRIC = { { 1.000000000000, 0.000000000000, 0.000000000000, 0.0265214244093 }, { 0.000000000000, 1.000000000000, 0.000000000000, 0.0265214244093 },
+      { 0.000000000000, 0.000000000000, 1.000000000000, 0.0265214244093 }, { 0.707106781187, 0.707106781187, 0.000000000000, 0.0199301476312 },
+      { 0.707106781187, -0.707106781187, 0.000000000000, 0.0199301476312 }, { 0.707106781187, 0.000000000000, 0.707106781187, 0.0199301476312 },
+      { 0.707106781187, 0.000000000000, -0.707106781187, 0.0199301476312 }, { 0.000000000000, 0.707106781187, 0.707106781187, 0.0199301476312 },
+      { 0.000000000000, 0.707106781187, -0.707106781187, 0.0199301476312 }, { 0.387907304067, 0.387907304067, 0.836095596749, 0.0250712367487 },
+      { 0.387907304067, 0.387907304067, -0.836095596749, 0.0250712367487 }, { 0.387907304067, -0.387907304067, 0.836095596749, 0.0250712367487 },
+      { 0.387907304067, -0.387907304067, -0.836095596749, 0.0250712367487 }, { 0.387907304067, 0.836095596749, 0.387907304067, 0.0250712367487 },
+      { 0.387907304067, 0.836095596749, -0.387907304067, 0.0250712367487 }, { 0.387907304067, -0.836095596749, 0.387907304067, 0.0250712367487 },
+      { 0.387907304067, -0.836095596749, -0.387907304067, 0.0250712367487 }, { 0.836095596749, 0.387907304067, 0.387907304067, 0.0250712367487 },
+      { 0.836095596749, 0.387907304067, -0.387907304067, 0.0250712367487 }, { 0.836095596749, -0.387907304067, 0.387907304067, 0.0250712367487 },
       { 0.836095596749, -0.387907304067, -0.387907304067, 0.0250712367487 }, };
 
   private static final double[][] MTRX21NONSIMETRIC = new double[21][4];
+  
   {
     MTRX21NONSIMETRIC[0][0] = 0.187592474085;
     MTRX21NONSIMETRIC[0][1] = 0.000000000000;
@@ -165,6 +156,7 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
   }
 
   private static final double[][] MTRX33 = new double[33][4];
+  
   {
     MTRX33[0][0] = 1.000000000000;
     MTRX33[0][1] = 0.000000000000;
@@ -305,9 +297,7 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
   }
 
   /**
-   * Sets the components of normal vector and the weight to numeric integration
-   * of this microplane.
-   * 
+   * Sets the components of normal vector and the weight to numeric integration of this microplane.
    * @param numMaxMicroplanes The maximum number of microplanes.
    * @param currentMicroplane The current microplane.
    * @param mat The material
@@ -315,8 +305,7 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
    * @param cm The constitutive model
    * @param cpm The continuous point model
    */
-  public MicroplaneMaterialPoint(int numMaxMicroplanes, boolean sym, int currentMicroplane, Material mat,
-      ConstitutiveModel cm, ContinuousPointModel cpm) {
+  public MicroplaneMaterialPoint(int numMaxMicroplanes, boolean sym, int currentMicroplane, Material mat, ConstitutiveModel cm, ContinuousPointModel cpm) {
     this.setLabel("MP-" + currentMicroplane);
     this.setMaterial(mat);
     this.setCm(cm);
@@ -346,8 +335,7 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
     this.setConstitutiveVariablesMap(new HashMap<Object, Object>(this.getCm().getNumberOfVariables()));
     this.setPreviousVariablesMap(new HashMap<Object, Object>(this.getCm().getNumberOfPreviousVariables()));
     this.setConstitutiveVariables(MicroplaneMaterialPoint.NORMAL, this.getNormal());
-    this.getCm().init(this.getPreviousVariablesMap(), this.getConstitutiveVariablesMap(),
-        this.getContinuousPointModel(), this.getMaterial());
+    this.getCm().init(this.getPreviousVariablesMap(), this.getConstitutiveVariablesMap(), this.getContinuousPointModel(), this.getMaterial());
   }
 
   @Override
@@ -366,7 +354,6 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
 
   /**
    * Returns The normal to the microplane.
-   * 
    * @return The normal to the microplane
    */
   public IVector getNormal() {
@@ -379,7 +366,6 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
 
   /**
    * Returns the weight for numeric integration this microplane.
-   * 
    * @return the wgt
    */
   public double getWgt() {
@@ -388,10 +374,10 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
 
   /**
    * Sets the weight for numeric integration this microplane.
-   * 
    * @param wgt the wgt to set
    */
   public void setWgt(double wgt) {
     this.wgt = wgt;
   }
+
 }

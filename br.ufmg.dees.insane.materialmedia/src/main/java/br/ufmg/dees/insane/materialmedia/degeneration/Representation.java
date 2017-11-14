@@ -36,7 +36,6 @@ import java.util.HashMap;
 
 /**
  * A class representing MaterialPoint.
- *
  * @author Marcos Fonseca
  * @since 04/05/2005
  */
@@ -65,14 +64,12 @@ public class Representation implements Serializable {
   private HashMap<Object, Object> constitutiveVariables;
 
   /**
-   * The map with previous variables of this Representation used in nonlinear
-   * analysis.
+   * The map with previous variables of this Representation used in nonlinear analysis.
    */
   private HashMap<Object, Object> previousVariables;
 
   /**
    * Constructs a Representation and sets its constitutiveModel.
-   * 
    * @param constm The constitutiveModel of this Representation.
    */
   public Representation(ConstitutiveModel constm) {
@@ -81,7 +78,6 @@ public class Representation implements Serializable {
 
   /**
    * Constructs a Representation and sets its constitutiveModel.
-   * 
    * @param constm The constitutiveModel of this Representation.
    * @param am The AnalysisModel of this Representation.
    */
@@ -98,7 +94,6 @@ public class Representation implements Serializable {
 
   /**
    * Returns the ConstitutiveModel of this Representation.
-   * 
    * @return The ConstitutiveModelof this Representation.
    */
   public ConstitutiveModel getCm() {
@@ -107,7 +102,6 @@ public class Representation implements Serializable {
 
   /**
    * Sets the ConstitutiveModel of this Representation.
-   * 
    * @param cm The ConstitutiveModel of this Representation.
    */
   public void setCm(ConstitutiveModel cm) {
@@ -130,7 +124,6 @@ public class Representation implements Serializable {
 
   /**
    * Returns the natural coords of this Representation.
-   * 
    * @return Returns the naturalcoords.
    */
   public INaturalCoords getNaturalcoords() {
@@ -139,7 +132,6 @@ public class Representation implements Serializable {
 
   /**
    * Sets the natural coords of this Representation.
-   * 
    * @param naturalcoords The naturalcoords to set.
    */
   public void setNaturalcoords(INaturalCoords naturalcoords) {
@@ -148,7 +140,6 @@ public class Representation implements Serializable {
 
   /**
    * Returns the cartesian coords of this Representation.
-   * 
    * @return Returns the cartesianCoords.
    */
   public IPoint3d getCartesianCoords() {
@@ -157,7 +148,6 @@ public class Representation implements Serializable {
 
   /**
    * Sets the natural coords of this Representation.
-   * 
    * @param cartesianCoords coords.
    */
   public void setCartesianCoords(IPoint3d cartesianCoords) {
@@ -166,7 +156,6 @@ public class Representation implements Serializable {
 
   /**
    * Returns the weight of this Representation.
-   * 
    * @return Returns the weight.
    */
   public double getWeight() {
@@ -175,7 +164,6 @@ public class Representation implements Serializable {
 
   /**
    * Sets the weight of this Representation.
-   * 
    * @param weight The weight to set.
    */
   public void setWeight(double weight) {
@@ -184,97 +172,11 @@ public class Representation implements Serializable {
 
   /**
    * Returns the previous variables object of this Representation.
-   * 
    * @param key The key of the previous variables object of this Representation.
    * @return The previous variables object of this Representation.
    */
   public Object getPreviousVariables(String key) {
     return previousVariables.get(key);
-  }
-
-  /**
-   * Returns true if the Representation has the previous variables object for
-   * the key.
-   * 
-   * @param key The key of the previous variables object.
-   * @return True if the Representation has the previous variables object for
-   *         the key.
-   */
-  public boolean previousVariablesContainsKey(String key) {
-    return previousVariables.containsKey(key);
-  }
-
-  /**
-   * Sets a variables object of this Representation at a key.
-   * 
-   * @param key The key to set the point object.
-   * @param obj The object to set.
-   */
-  public void setPreviousVariables(String key, Object obj) {
-    previousVariables.put(key, obj);
-  }
-
-  /**
-   * Returns the Constitutive variables object of this Representation.
-   * 
-   * @param key The key of the Constitutive variables object of this
-   *          Representation.
-   * @return The Constitutive variables object of this Representation.
-   */
-  public Object getConstitutiveVariables(String key) {
-    return constitutiveVariables.get(key);
-  }
-
-  /**
-   * Returns true if the Representation has the Constitutive variables object
-   * for the key.
-   * 
-   * @param key The key of the Constitutive variables object.
-   * @return True if the Representation has the Constitutive variables object
-   *         for the key.
-   */
-  public boolean constitutiveContainsKey(String key) {
-    return constitutiveVariables.containsKey(key);
-  }
-
-  /**
-   * Sets a Constitutive variables object of this Representation at a key.
-   * 
-   * @param key The key to set the object.
-   * @param obj The object to set.
-   */
-  public void setConstitutiveVariables(String key, Object obj) {
-    constitutiveVariables.put(key, obj);
-  }
-
-  /**
-   * Inits a Representation's HashMap.
-   */
-  public void init() {
-    this.constitutiveVariables = new HashMap<Object, Object>(this.cm.getNumberOfVariables());
-    this.previousVariables = new HashMap<Object, Object>(this.cm.getNumberOfPreviousVariables());
-  }
-
-  /**
-   * Asks to the constitutive model to update the internal variables of this
-   * material point.
-   */
-  public void update() {
-    this.cm.update(this.previousVariables, this.constitutiveVariables);
-  }
-
-  /**
-   * @return Returns the constitutiveVariables.
-   */
-  public HashMap<Object, Object> getConstitutiveVariables() {
-    return constitutiveVariables;
-  }
-
-  /**
-   * @param constitutiveVariables The constitutiveVariables to set.
-   */
-  public void setConstitutiveVariables(HashMap<Object, Object> constitutiveVariables) {
-    this.constitutiveVariables = constitutiveVariables;
   }
 
   /**
@@ -285,10 +187,84 @@ public class Representation implements Serializable {
   }
 
   /**
+   * Asks to the constitutive model to update the internal variables of this material point.
+   */
+  public void update() {
+    this.cm.update(this.previousVariables, this.constitutiveVariables);
+  }
+
+  /**
+   * Returns true if the Representation has the previous variables object for the key.
+   * @param key The key of the previous variables object.
+   * @return True if the Representation has the previous variables object for the key.
+   */
+  public boolean previousVariablesContainsKey(String key) {
+    return previousVariables.containsKey(key);
+  }
+
+  /**
+   * Sets a variables object of this Representation at a key.
+   * @param key The key to set the point object.
+   * @param obj The object to set.
+   */
+  public void setPreviousVariables(String key, Object obj) {
+    previousVariables.put(key, obj);
+  }
+
+  /**
    * @param previousVariables The previousVariables to set.
    */
   public void setPreviousVariables(HashMap<Object, Object> previousVariables) {
     this.previousVariables = previousVariables;
+  }
+
+  /**
+   * Returns the Constitutive variables object of this Representation.
+   * @param key The key of the Constitutive variables object of this Representation.
+   * @return The Constitutive variables object of this Representation.
+   */
+  public Object getConstitutiveVariables(String key) {
+    return constitutiveVariables.get(key);
+  }
+
+  /**
+   * @return Returns the constitutiveVariables.
+   */
+  public HashMap<Object, Object> getConstitutiveVariables() {
+    return constitutiveVariables;
+  }
+
+  /**
+   * Returns true if the Representation has the Constitutive variables object for the key.
+   * @param key The key of the Constitutive variables object.
+   * @return True if the Representation has the Constitutive variables object for the key.
+   */
+  public boolean constitutiveContainsKey(String key) {
+    return constitutiveVariables.containsKey(key);
+  }
+
+  /**
+   * Sets a Constitutive variables object of this Representation at a key.
+   * @param key The key to set the object.
+   * @param obj The object to set.
+   */
+  public void setConstitutiveVariables(String key, Object obj) {
+    constitutiveVariables.put(key, obj);
+  }
+
+  /**
+   * @param constitutiveVariables The constitutiveVariables to set.
+   */
+  public void setConstitutiveVariables(HashMap<Object, Object> constitutiveVariables) {
+    this.constitutiveVariables = constitutiveVariables;
+  }
+
+  /**
+   * Inits a Representation's HashMap.
+   */
+  public void init() {
+    this.constitutiveVariables = new HashMap<Object, Object>(this.cm.getNumberOfVariables());
+    this.previousVariables = new HashMap<Object, Object>(this.cm.getNumberOfPreviousVariables());
   }
 
 }

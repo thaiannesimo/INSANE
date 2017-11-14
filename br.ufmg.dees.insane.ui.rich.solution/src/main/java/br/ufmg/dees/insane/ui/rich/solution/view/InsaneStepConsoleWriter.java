@@ -110,11 +110,10 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
    */
   private void initComponents() {
 
-    bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.solution.langpack.UiRichSolution", parent.getCurrentLocale());
-
+    bundle = ResourceBundle.getBundle("UiRichSolution", parent.getCurrentLocale());
+    
     this.setTitle(bundle.getString("swConsoleWriter"));
-    Image ico = Toolkit.getDefaultToolkit()
-        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     this.setIconImage(ico);
     this.setSize(new Dimension(655, 340));
     this.setMaximumSize(new Dimension(655, 340));

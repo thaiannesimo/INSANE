@@ -32,10 +32,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import java.io.Serializable;
 
 /**
- * A class representing shape referring to the triangular plate-bending element
- * conforming of three nodes developed by Cowper, Kosko, Lindberg and Olson,
- * called Cowper triangle.
- * 
+ * A class representing shape referring to the triangular plate-bending element conforming of three nodes developed by
+ * Cowper, Kosko, Lindberg and Olson, called Cowper triangle.
  * @author Samir Silva
  * @since 08/11/2006
  */
@@ -66,9 +64,9 @@ public class Cowper extends NcsTriangular implements Serializable {
     double e = -b * a1 + a * a2;
     double n = c * a3;
 
-    IMatrix t2 = this.t2(this.t(a, b, c));
-    IMatrix r1 = this.r(x1, x2, y1, y2);
-    IMatrix fi = this.fi(e, n);
+    IMatrix t2 = this.matrixT2(this.matrixT(a, b, c));
+    IMatrix r1 = this.matrixR(x1, x2, y1, y2);
+    IMatrix fi = this.matrixFi(e, n);
 
     IMatrix aux = new IMatrix(1, 18);
     aux.mul(fi, t2);
@@ -131,24 +129,25 @@ public class Cowper extends NcsTriangular implements Serializable {
 
     IMatrix dll = new IMatrix(3, 18);
 
-    IMatrix fiee = this.fiee(e, n);
-    IMatrix finn = this.finn(e, n);
-    IMatrix fien = this.fien(e, n);
+    IMatrix fiee = this.matrixFiee(e, n);
+    IMatrix finn = this.matrixFinn(e, n);
+    IMatrix fien = this.matrixFien(e, n);
 
     IMatrix auxee = new IMatrix(1, 18);
     IMatrix auxnn = new IMatrix(1, 18);
     IMatrix auxen = new IMatrix(1, 18);
 
-    IMatrix wee = new IMatrix(1, 18);
-    IMatrix wnn = new IMatrix(1, 18);
-    IMatrix wen = new IMatrix(1, 18);
-
-    IMatrix t2 = this.t2(this.t(a, b, c));
-    IMatrix r1 = this.r(x1, x2, y1, y2);
+    IMatrix t2 = this.matrixT2(this.matrixT(a, b, c));
 
     auxee.mul(fiee, t2);
     auxnn.mul(finn, t2);
     auxen.mul(fien, t2);
+
+    IMatrix wee = new IMatrix(1, 18);
+    IMatrix wnn = new IMatrix(1, 18);
+    IMatrix wen = new IMatrix(1, 18);
+
+    IMatrix r1 = this.matrixR(x1, x2, y1, y2);
 
     wee.mul(auxee, r1);
     wnn.mul(auxnn, r1);
@@ -186,13 +185,13 @@ public class Cowper extends NcsTriangular implements Serializable {
   }
 
   /**
-   * 
+   * matrixT.
    * @param a a
    * @param b b
    * @param c c
    * @return t
    */
-  private IMatrix t(double a, double b, double c) {
+  private IMatrix matrixT(double a, double b, double c) {
     IMatrix t = new IMatrix(20, 20);
 
     t.setElement(0, 0, 1);
@@ -309,14 +308,14 @@ public class Cowper extends NcsTriangular implements Serializable {
   }
 
   /**
-   * 
+   * matrixR.
    * @param x1 x1
    * @param x2 x2
    * @param y1 y1
    * @param y2 y2
    * @return r
    */
-  private IMatrix r(double x1, double x2, double y1, double y2) {
+  private IMatrix matrixR(double x1, double x2, double y1, double y2) {
     IMatrix r1 = new IMatrix(18, 18);
 
     double r = Math.sqrt(Math.pow((x2 - x1), 2) + Math.pow((y2 - y1), 2));
@@ -372,11 +371,11 @@ public class Cowper extends NcsTriangular implements Serializable {
   }
 
   /**
-   * 
+   * matrixT2.
    * @param t t
    * @return t2
    */
-  private IMatrix t2(IMatrix t) {
+  private IMatrix matrixT2(IMatrix t) {
     IMatrix t2 = new IMatrix(20, 18);
 
     IMatrix invT = t.pseudoInverse();
@@ -391,12 +390,12 @@ public class Cowper extends NcsTriangular implements Serializable {
   }
 
   /**
-   * 
+   * matrixFi.
    * @param e e
    * @param n n
    * @return fi
    */
-  private IMatrix fi(double e, double n) {
+  private IMatrix matrixFi(double e, double n) {
     IMatrix fi = new IMatrix(1, 20);
 
     fi.setElement(0, 0, 1);
@@ -424,12 +423,12 @@ public class Cowper extends NcsTriangular implements Serializable {
   }
 
   /**
-   * 
+   * matrixFiee.
    * @param e e
    * @param n n
    * @return fiee
    */
-  private IMatrix fiee(double e, double n) {
+  private IMatrix matrixFiee(double e, double n) {
     IMatrix fi = new IMatrix(1, 20);
 
     fi.setElement(0, 3, 2);
@@ -446,12 +445,12 @@ public class Cowper extends NcsTriangular implements Serializable {
   }
 
   /**
-   * 
+   * matrixFinn.
    * @param e e
    * @param n n
    * @return finn
    */
-  private IMatrix finn(double e, double n) {
+  private IMatrix matrixFinn(double e, double n) {
     IMatrix fi = new IMatrix(1, 20);
 
     fi.setElement(0, 5, 2);
@@ -469,12 +468,12 @@ public class Cowper extends NcsTriangular implements Serializable {
   }
 
   /**
-   * 
+   * matrixFien.
    * @param e e
    * @param n n
    * @return fien
    */
-  private IMatrix fien(double e, double n) {
+  private IMatrix matrixFien(double e, double n) {
     IMatrix fi = new IMatrix(1, 20);
 
     fi.setElement(0, 4, 1);
@@ -491,7 +490,7 @@ public class Cowper extends NcsTriangular implements Serializable {
   }
 
   /**
-   * 
+   * reduceTensor.
    * @param a a
    * @return reduced tensor
    */

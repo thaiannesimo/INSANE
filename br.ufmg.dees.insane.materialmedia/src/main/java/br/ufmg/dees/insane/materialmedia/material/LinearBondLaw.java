@@ -29,9 +29,7 @@ package br.ufmg.dees.insane.materialmedia.material;
 import java.io.Serializable;
 
 /**
- * 
  * Class that represents the linear bond law.
- * 
  * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
  * @since September 2012
  */
@@ -52,7 +50,6 @@ public class LinearBondLaw implements BondLaw, Serializable {
 
   /**
    * Constructor with parameters.
-   * 
    * @param el el
    */
   public LinearBondLaw(double el) {
@@ -61,6 +58,7 @@ public class LinearBondLaw implements BondLaw, Serializable {
   }
 
   /**
+   * Returns E.
    * @return the e
    */
   public double getE() {
@@ -68,30 +66,25 @@ public class LinearBondLaw implements BondLaw, Serializable {
   }
 
   /**
+   * Sets E.
    * @param e e
-   * 
    */
   public void setE(double e) {
     this.e = e;
   }
 
-  /**
-   * @return label
-   */
+  @Override
   public String getLabel() {
     return label;
   }
 
-  /**
-   * @param label the label to set
-   */
+  @Override
   public void setLabel(String label) {
     this.label = label;
   }
 
   /**
    * Returns the value of tangent modulus for a given slip.
-   * 
    * @param slip slip
    * @return Tangent modulus
    */
@@ -101,7 +94,6 @@ public class LinearBondLaw implements BondLaw, Serializable {
 
   /**
    * Returns the value of secant modulus for a given slip.
-   * 
    * @param slip Slip
    * @return Secant modulus
    */
@@ -111,7 +103,6 @@ public class LinearBondLaw implements BondLaw, Serializable {
 
   /**
    * Returns the value of stress for a given slip.
-   * 
    * @param slip slip
    * @return stress
    */
@@ -120,4 +111,5 @@ public class LinearBondLaw implements BondLaw, Serializable {
     double stress = this.getE() * slip;
     return stress;
   }
+
 }

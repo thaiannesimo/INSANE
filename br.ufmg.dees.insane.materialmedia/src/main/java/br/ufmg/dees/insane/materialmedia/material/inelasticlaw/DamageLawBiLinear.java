@@ -30,9 +30,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing Damage law obtained from a material with bilinear
- * softening of stress-strains law.
- * 
+ * A class representing Damage law obtained from a material with bilinear softening of stress-strains law.
  * @author Samuel Silva Penna
  * @since March 2011
  */
@@ -59,7 +57,6 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
 
   /**
    * Constructs a DamageLaw BiLinear.
-   * 
    * @param parameters The parameters of the Inelastic Law
    */
   public DamageLawBiLinear(HashMap<String, Double> parameters) {
@@ -77,7 +74,6 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
 
   /**
    * Return the list of parameters default.
-   * 
    * @return the list of parameters default.
    */
   public static final HashMap<String, Double> getParametersDefault() {
@@ -99,8 +95,7 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
     if (e > k0 && e < kcr) {
       if (e > 0.0) {
         // w = 1.0 - (f0 / (eeq * e)) * ((kcr - e) / (kcr - k0));
-        w = 1.0 - ((fcr - f0) / (kcr - k0)) * (1.0 / eeq) - (f0 / (eeq * e))
-            + ((fcr - f0) / (kcr - k0)) * (k0 / (eeq * e));
+        w = 1.0 - ((fcr - f0) / (kcr - k0)) * (1.0 / eeq) - (f0 / (eeq * e)) + ((fcr - f0) / (kcr - k0)) * (k0 / (eeq * e));
       }
       if (e == 0.0) {
         w = 0.0;
@@ -110,8 +105,7 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
     if (e >= kcr) {
       if (e > 0.0) {
         // w = 1.0 - (fcr / (eeq * e)) * ((ku - e) / (ku - kcr));
-        w = 1.0 - ((fu - fcr) / (ku - kcr)) * (1.0 / eeq) - (fcr / (eeq * e))
-            + ((fu - fcr) / (ku - kcr)) * (kcr / (eeq * e));
+        w = 1.0 - ((fu - fcr) / (ku - kcr)) * (1.0 / eeq) - (fcr / (eeq * e)) + ((fu - fcr) / (ku - kcr)) * (kcr / (eeq * e));
       }
       if (e == 0.0) {
         w = 0.0;
@@ -137,9 +131,7 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
 
     if (e > k0 && e < kcr) {
       if (e > 0.0) {
-        // dw = (f0 / (eeq * e * e)) - ((fcr - f0) / (kcr - k0)) * (k0 / (eeq *
-        // e * e));
-
+        // dw = (f0 / (eeq * e * e)) - ((fcr - f0) / (kcr - k0)) * (k0 / (eeq * e * e));
         dw = ((fcr - f0) / (kcr - k0));
 
       }
@@ -153,9 +145,7 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
 
     if (e >= kcr) {
       if (e > 0.0) {
-        // dw = (fcr / (eeq * e * e)) - ((fu - fcr) / (ku - kcr)) * (kcr / (eeq
-        // * e * e));
-
+        // dw = (fcr / (eeq * e * e)) - ((fu - fcr) / (ku - kcr)) * (kcr / (eeq * e * e));
         dw = ((fu - fcr) / (ku - kcr));
 
       }
@@ -178,7 +168,6 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
 
   /**
    * Return the double.
-   * 
    * @return the k0 the double.
    */
   public double getK0() {
@@ -187,7 +176,6 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
 
   /**
    * Set the double to k0.
-   * 
    * @param k0 the k0 to set
    */
   public void setK0(double k0) {
@@ -196,7 +184,6 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
 
   /**
    * Return the double.
-   * 
    * @return the kcr the double.
    */
   public double getKcr() {
@@ -205,7 +192,6 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
 
   /**
    * Set the double to kcr.
-   * 
    * @param kcr the kcr to set
    */
   public void setKcr(double kcr) {
@@ -214,7 +200,6 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
 
   /**
    * Return the double.
-   * 
    * @return the ku the double.
    */
   public double getKu() {
@@ -223,7 +208,6 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
 
   /**
    * Set the double to ku.
-   * 
    * @param ku the ku to set
    */
   public void setKu(double ku) {
@@ -232,7 +216,6 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
 
   /**
    * Return the double.
-   * 
    * @return the f0 the double.
    */
   public double getF0() {
@@ -241,7 +224,6 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
 
   /**
    * Set the double to f0.
-   * 
    * @param f0 the f0 to set
    */
   public void setF0(double f0) {
@@ -250,7 +232,6 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
 
   /**
    * Return the double.
-   * 
    * @return the fcr the double.
    */
   public double getFcr() {
@@ -259,7 +240,6 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
 
   /**
    * Set the double to fcr.
-   * 
    * @param fcr the fcr to set
    */
   public void setFcr(double fcr) {
@@ -268,7 +248,6 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
 
   /**
    * Return the double.
-   * 
    * @return the fu the double.
    */
   public double getFu() {
@@ -277,7 +256,6 @@ public class DamageLawBiLinear extends InelasticLaw implements Serializable {
 
   /**
    * Set the double to fu.
-   * 
    * @param fu the fu to set
    */
   public void setFu(double fu) {

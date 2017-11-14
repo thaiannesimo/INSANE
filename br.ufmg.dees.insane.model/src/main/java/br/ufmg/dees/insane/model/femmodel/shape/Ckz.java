@@ -32,10 +32,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import java.io.Serializable;
 
 /**
- * A class representing shape referring to the triangular plate-bending element
- * nonconforming of three nodes developed by Cheung, King and Zienkiewicz called
- * CKZ triangle.
- * 
+ * A class representing shape referring to the triangular plate-bending element nonconforming of three nodes developed
+ * by Cheung, King and Zienkiewicz called CKZ triangle.
  * @author Samir Silva
  * @since 18/08/2006
  */
@@ -146,92 +144,56 @@ public class Ckz extends NcsTriangular implements Serializable {
 
     IMatrix dll = new IMatrix(3, 9);
 
-    double dll0 = 0.5 * (b1 * b1 * b + b1 * b1 * c + 2 * b1 * b2 * a - 2 * b1 * b2 * b + 2 * b1 * b3 * a
-        - 2 * b1 * b3 * c - b2 * b2 * a - b3 * b3 * a) / (aa * aa);
-    double dll1 = 0.5 * (a1 * a1 * b + a1 * a1 * c + 2 * a1 * a2 * a - 2 * a1 * a2 * b + 2 * a1 * a3 * a
-        - 2 * a1 * a3 * c - a2 * a2 * a - a3 * a3 * a) / (aa * aa);
-    double dll2 = 0.5 * (b1 * a1 * b + b1 * a1 * c + b1 * a2 * a - b1 * a2 * b + b1 * a3 * a - b1 * a3 * c + b2 * a1 * a
-        - b2 * a1 * b - b2 * a2 * a + b3 * a1 * a - b3 * a1 * c - b3 * a3 * a) / (aa * aa);
-
-    double dll3 = -0.25
-        * (-2 * b1 * b1 * a3 * b + 2 * b1 * b1 * a2 * c - 4 * b1 * b2 * a3 * a - b1 * b2 * a3 * c + b1 * b2 * a2 * c
-            - b1 * b3 * a3 * b + 4 * b1 * b3 * a2 * a + b1 * b3 * a2 * b - b2 * b3 * a3 * a + b2 * b3 * a2 * a)
+    double dll0 = 0.5 * (b1 * b1 * b + b1 * b1 * c + 2 * b1 * b2 * a - 2 * b1 * b2 * b + 2 * b1 * b3 * a - 2 * b1 * b3 * c - b2 * b2 * a - b3 * b3 * a) / (aa * aa);
+    double dll1 = 0.5 * (a1 * a1 * b + a1 * a1 * c + 2 * a1 * a2 * a - 2 * a1 * a2 * b + 2 * a1 * a3 * a - 2 * a1 * a3 * c - a2 * a2 * a - a3 * a3 * a) / (aa * aa);
+    double dll2 = 0.5 * (b1 * a1 * b + b1 * a1 * c + b1 * a2 * a - b1 * a2 * b + b1 * a3 * a - b1 * a3 * c + b2 * a1 * a - b2 * a1 * b - b2 * a2 * a + b3 * a1 * a - b3 * a1 * c - b3 * a3 * a)
         / (aa * aa);
-    double dll4 = -0.25 * (-2 * a1 * a1 * a3 * b + 2 * a1 * a1 * a2 * c - a1 * a2 * a3 * c + a1 * a2 * a2 * c
-        - a1 * a3 * a3 * b + a1 * a3 * a2 * b - a2 * a3 * a3 * a + a2 * a2 * a3 * a) / (aa * aa);
-    double dll5 = -0.125 * (-4 * a1 * a3 * b1 * b + 4 * a1 * a2 * b1 * c - a2 * b1 * a3 * c + a2 * a2 * b1 * c
-        - a3 * a3 * b1 * b + a2 * a3 * b1 * b - 4 * a1 * a3 * b2 * a - a1 * a3 * b2 * c + a1 * a2 * b2 * c
-        - a3 * a3 * b2 * a + a2 * a3 * b2 * a - a1 * a3 * b3 * b + 4 * a1 * a2 * b3 * a + a1 * a2 * b3 * b
-        - a2 * a3 * b3 * a + a2 * a2 * b3 * a) / (aa * aa);
 
-    double dll6 = -0.25 * (-2 * b1 * b1 * b3 * b + 2 * b1 * b1 * b2 * c - b1 * b2 * b3 * c + b1 * b2 * b2 * c
-        - b1 * b3 * b3 * b + b1 * b3 * b2 * b - b2 * b3 * b3 * a + b2 * b2 * b3 * a) / (aa * aa);
-    double dll7 = -0.25
-        * (-2 * a1 * a1 * b3 * b + 2 * a1 * a1 * b2 * c - 4 * a1 * a2 * b3 * a - a1 * a2 * b3 * c + a1 * a2 * b2 * c
-            - a1 * a3 * b3 * b + 4 * a1 * a3 * b2 * a + a1 * a3 * b2 * b - a2 * a3 * b3 * a + a2 * a3 * b2 * a)
+    double dll3 = -0.25 * (-2 * b1 * b1 * a3 * b + 2 * b1 * b1 * a2 * c - 4 * b1 * b2 * a3 * a - b1 * b2 * a3 * c + b1 * b2 * a2 * c - b1 * b3 * a3 * b + 4 * b1 * b3 * a2 * a + b1 * b3 * a2 * b
+        - b2 * b3 * a3 * a + b2 * b3 * a2 * a) / (aa * aa);
+    double dll4 = -0.25 * (-2 * a1 * a1 * a3 * b + 2 * a1 * a1 * a2 * c - a1 * a2 * a3 * c + a1 * a2 * a2 * c - a1 * a3 * a3 * b + a1 * a3 * a2 * b - a2 * a3 * a3 * a + a2 * a2 * a3 * a) / (aa * aa);
+    double dll5 = -0.125 * (-4 * a1 * a3 * b1 * b + 4 * a1 * a2 * b1 * c - a2 * b1 * a3 * c + a2 * a2 * b1 * c - a3 * a3 * b1 * b + a2 * a3 * b1 * b - 4 * a1 * a3 * b2 * a - a1 * a3 * b2 * c
+        + a1 * a2 * b2 * c - a3 * a3 * b2 * a + a2 * a3 * b2 * a - a1 * a3 * b3 * b + 4 * a1 * a2 * b3 * a + a1 * a2 * b3 * b - a2 * a3 * b3 * a + a2 * a2 * b3 * a) / (aa * aa);
+
+    double dll6 = -0.25 * (-2 * b1 * b1 * b3 * b + 2 * b1 * b1 * b2 * c - b1 * b2 * b3 * c + b1 * b2 * b2 * c - b1 * b3 * b3 * b + b1 * b3 * b2 * b - b2 * b3 * b3 * a + b2 * b2 * b3 * a) / (aa * aa);
+    double dll7 = -0.25 * (-2 * a1 * a1 * b3 * b + 2 * a1 * a1 * b2 * c - 4 * a1 * a2 * b3 * a - a1 * a2 * b3 * c + a1 * a2 * b2 * c - a1 * a3 * b3 * b + 4 * a1 * a3 * b2 * a + a1 * a3 * b2 * b
+        - a2 * a3 * b3 * a + a2 * a3 * b2 * a) / (aa * aa);
+    double dll8 = -0.125 * (-4 * b1 * b3 * a1 * b + 4 * b1 * b2 * a1 * c - 4 * b1 * b3 * a2 * a - b1 * b3 * a2 * c + b1 * b2 * a2 * c - b1 * b3 * a3 * b + 4 * b1 * b2 * a3 * a + b1 * b2 * a3 * b
+        - b2 * b3 * a1 * c + b2 * b2 * a1 * c - b2 * b3 * a3 * a + b2 * b2 * a3 * a - b3 * b3 * a1 * b + b2 * b3 * a1 * b - b3 * b3 * a2 * a + b2 * b3 * a2 * a) / (aa * aa);
+
+    double dll9 = -0.5 * (b1 * b1 * b - 2 * b1 * b2 * b + 2 * b1 * b2 * a - b2 * b2 * c - b2 * b2 * a - 2 * b2 * b3 * b + 2 * b2 * b3 * c + b3 * b3 * b) / (aa * aa);
+    double dll10 = -0.5 * (a1 * a1 * b - 2 * a1 * a2 * b + 2 * a1 * a2 * a - a2 * a2 * c - a2 * a2 * a - 2 * a2 * a3 * b + 2 * a2 * a3 * c + a3 * a3 * b) / (aa * aa);
+    double dll11 = -0.5 * (b1 * a1 * b - b1 * a2 * b + b1 * a2 * a - b2 * a1 * b + b2 * a1 * a - b2 * a2 * c - b2 * a2 * a - b2 * a3 * b + b2 * a3 * c - b3 * a2 * b + b3 * a2 * c + b3 * a3 * b)
         / (aa * aa);
-    double dll8 = -0.125 * (-4 * b1 * b3 * a1 * b + 4 * b1 * b2 * a1 * c - 4 * b1 * b3 * a2 * a - b1 * b3 * a2 * c
-        + b1 * b2 * a2 * c - b1 * b3 * a3 * b + 4 * b1 * b2 * a3 * a + b1 * b2 * a3 * b - b2 * b3 * a1 * c
-        + b2 * b2 * a1 * c - b2 * b3 * a3 * a + b2 * b2 * a3 * a - b3 * b3 * a1 * b + b2 * b3 * a1 * b
-        - b3 * b3 * a2 * a + b2 * b3 * a2 * a) / (aa * aa);
 
-    double dll9 = -0.5 * (b1 * b1 * b - 2 * b1 * b2 * b + 2 * b1 * b2 * a - b2 * b2 * c - b2 * b2 * a - 2 * b2 * b3 * b
-        + 2 * b2 * b3 * c + b3 * b3 * b) / (aa * aa);
-    double dll10 = -0.5 * (a1 * a1 * b - 2 * a1 * a2 * b + 2 * a1 * a2 * a - a2 * a2 * c - a2 * a2 * a - 2 * a2 * a3 * b
-        + 2 * a2 * a3 * c + a3 * a3 * b) / (aa * aa);
-    double dll11 = -0.5 * (b1 * a1 * b - b1 * a2 * b + b1 * a2 * a - b2 * a1 * b + b2 * a1 * a - b2 * a2 * c
-        - b2 * a2 * a - b2 * a3 * b + b2 * a3 * c - b3 * a2 * b + b3 * a2 * c + b3 * a3 * b) / (aa * aa);
+    double dll12 = 0.25 * (b1 * b2 * a1 * c - 4 * b1 * b2 * a3 * b - b1 * b2 * a3 * c + b1 * b3 * a1 * b - b1 * b3 * a3 * b + 2 * b2 * b2 * a1 * c - 2 * b2 * b2 * a3 * a + 4 * b2 * b3 * a1 * b
+        + b2 * b3 * a1 * a - b2 * b3 * a3 * a) / (aa * aa);
+    double dll13 = 0.25 * (a1 * a1 * a2 * c - a1 * a2 * a3 * c + a1 * a1 * a3 * b - a1 * a3 * a3 * b + 2 * a1 * a2 * a2 * c - 2 * a2 * a2 * a3 * a + a2 * a1 * a3 * a - a2 * a3 * a3 * a) / (aa * aa);
+    double dll14 = 0.125 * (a1 * a2 * b1 * c - 4 * a2 * a3 * b1 * b - a2 * b1 * a3 * c + a1 * a3 * b1 * b - a3 * a3 * b1 * b + a1 * a1 * b2 * c - a1 * a3 * b2 * c + 4 * a1 * a2 * b2 * c
+        - 4 * a2 * a3 * b2 * a + a1 * a3 * b2 * a - a3 * a3 * b2 * a + a1 * a1 * b3 * b - a1 * a3 * b3 * b + 4 * a1 * a2 * b3 * b + a1 * a2 * b3 * a - a2 * a3 * b3 * a) / (aa * aa);
 
-    double dll12 = 0.25
-        * (b1 * b2 * a1 * c - 4 * b1 * b2 * a3 * b - b1 * b2 * a3 * c + b1 * b3 * a1 * b - b1 * b3 * a3 * b
-            + 2 * b2 * b2 * a1 * c - 2 * b2 * b2 * a3 * a + 4 * b2 * b3 * a1 * b + b2 * b3 * a1 * a - b2 * b3 * a3 * a)
+    double dll15 = 0.25 * (b1 * b1 * b2 * c - b1 * b2 * b3 * c + b1 * b1 * b3 * b - b1 * b3 * b3 * b + 2 * b1 * b2 * b2 * c - 2 * b2 * b2 * b3 * a + b2 * b1 * b3 * a - b2 * b3 * b3 * a) / (aa * aa);
+    double dll16 = 0.25 * (a1 * a2 * b1 * c - 4 * a1 * a2 * b3 * b - a1 * a2 * b3 * c + a1 * a3 * b1 * b - a1 * a3 * b3 * b + 2 * a2 * a2 * b1 * c - 2 * a2 * a2 * b3 * a + 4 * a2 * a3 * b1 * b
+        + a2 * b1 * a3 * a - a2 * a3 * b3 * a) / (aa * aa);
+    double dll17 = 0.125 * (b1 * b1 * a2 * c - b1 * b3 * a2 * c + b1 * b1 * a3 * b - b1 * b3 * a3 * b + b1 * b2 * a1 * c - 4 * b2 * b3 * a1 * b - b2 * b3 * a1 * c + 4 * b1 * b2 * a2 * c
+        - 4 * b2 * b3 * a2 * a + 4 * b1 * b2 * a3 * b + b1 * b2 * a3 * a - b2 * b3 * a3 * a + b1 * b3 * a1 * b - b3 * b3 * a1 * b + b1 * b3 * a2 * a - b3 * b3 * a2 * a) / (aa * aa);
+
+    double dll18 = -0.5 * (b1 * b1 * c - 2 * b1 * b3 * c + 2 * b1 * b3 * a + b2 * b2 * c - 2 * b2 * b3 * c + 2 * b2 * b3 * b - b3 * b3 * a - b3 * b3 * b) / (aa * aa);
+    double dll19 = -0.5 * (a1 * a1 * c - 2 * a1 * a3 * c + 2 * a1 * a3 * a + a2 * a2 * c - 2 * a2 * a3 * c + 2 * a2 * a3 * b - a3 * a3 * a - a3 * a3 * b) / (aa * aa);
+    double dll20 = -0.5 * (b1 * a1 * c - b1 * a3 * c + b1 * a3 * a + b2 * a2 * c - b2 * a3 * c + b2 * a3 * b - b3 * a1 * c + b3 * a1 * a - b3 * a2 * c + b3 * a2 * b - b3 * a3 * a - b3 * a3 * b)
         / (aa * aa);
-    double dll13 = 0.25 * (a1 * a1 * a2 * c - a1 * a2 * a3 * c + a1 * a1 * a3 * b - a1 * a3 * a3 * b
-        + 2 * a1 * a2 * a2 * c - 2 * a2 * a2 * a3 * a + a2 * a1 * a3 * a - a2 * a3 * a3 * a) / (aa * aa);
-    double dll14 = 0.125 * (a1 * a2 * b1 * c - 4 * a2 * a3 * b1 * b - a2 * b1 * a3 * c + a1 * a3 * b1 * b
-        - a3 * a3 * b1 * b + a1 * a1 * b2 * c - a1 * a3 * b2 * c + 4 * a1 * a2 * b2 * c - 4 * a2 * a3 * b2 * a
-        + a1 * a3 * b2 * a - a3 * a3 * b2 * a + a1 * a1 * b3 * b - a1 * a3 * b3 * b + 4 * a1 * a2 * b3 * b
-        + a1 * a2 * b3 * a - a2 * a3 * b3 * a) / (aa * aa);
 
-    double dll15 = 0.25 * (b1 * b1 * b2 * c - b1 * b2 * b3 * c + b1 * b1 * b3 * b - b1 * b3 * b3 * b
-        + 2 * b1 * b2 * b2 * c - 2 * b2 * b2 * b3 * a + b2 * b1 * b3 * a - b2 * b3 * b3 * a) / (aa * aa);
-    double dll16 = 0.25
-        * (a1 * a2 * b1 * c - 4 * a1 * a2 * b3 * b - a1 * a2 * b3 * c + a1 * a3 * b1 * b - a1 * a3 * b3 * b
-            + 2 * a2 * a2 * b1 * c - 2 * a2 * a2 * b3 * a + 4 * a2 * a3 * b1 * b + a2 * b1 * a3 * a - a2 * a3 * b3 * a)
-        / (aa * aa);
-    double dll17 = 0.125 * (b1 * b1 * a2 * c - b1 * b3 * a2 * c + b1 * b1 * a3 * b - b1 * b3 * a3 * b + b1 * b2 * a1 * c
-        - 4 * b2 * b3 * a1 * b - b2 * b3 * a1 * c + 4 * b1 * b2 * a2 * c - 4 * b2 * b3 * a2 * a + 4 * b1 * b2 * a3 * b
-        + b1 * b2 * a3 * a - b2 * b3 * a3 * a + b1 * b3 * a1 * b - b3 * b3 * a1 * b + b1 * b3 * a2 * a
-        - b3 * b3 * a2 * a) / (aa * aa);
+    double dll21 = -0.25 * (-b1 * b2 * a2 * c + b1 * b2 * a1 * c - 4 * b1 * b3 * a2 * c - b1 * b3 * a2 * b + b1 * b3 * a1 * b - b2 * b3 * a2 * a + 4 * b2 * b3 * a1 * c + b2 * b3 * a1 * a
+        - 2 * b3 * b3 * a2 * a + 2 * b3 * b3 * a1 * b) / (aa * aa);
+    double dll22 = -0.25 * (-a1 * a2 * a2 * c + a1 * a1 * a2 * c - a1 * a3 * a2 * b + a1 * a1 * a3 * b - a2 * a2 * a3 * a + a2 * a1 * a3 * a - 2 * a2 * a3 * a3 * a + 2 * a1 * a3 * a3 * b) / (aa * aa);
+    double dll23 = -0.125 * (-a2 * a2 * b1 * c + a1 * a2 * b1 * c - 4 * a2 * b1 * a3 * c - a2 * a3 * b1 * b + a1 * a3 * b1 * b - a1 * a2 * b2 * c + a1 * a1 * b2 * c - a2 * a3 * b2 * a
+        + 4 * a1 * a3 * b2 * c + a1 * a3 * b2 * a - a1 * a2 * b3 * b + a1 * a1 * b3 * b - a2 * a2 * b3 * a + a1 * a2 * b3 * a - 4 * a2 * a3 * b3 * a + 4 * a1 * a3 * b3 * b) / (aa * aa);
 
-    double dll18 = -0.5 * (b1 * b1 * c - 2 * b1 * b3 * c + 2 * b1 * b3 * a + b2 * b2 * c - 2 * b2 * b3 * c
-        + 2 * b2 * b3 * b - b3 * b3 * a - b3 * b3 * b) / (aa * aa);
-    double dll19 = -0.5 * (a1 * a1 * c - 2 * a1 * a3 * c + 2 * a1 * a3 * a + a2 * a2 * c - 2 * a2 * a3 * c
-        + 2 * a2 * a3 * b - a3 * a3 * a - a3 * a3 * b) / (aa * aa);
-    double dll20 = -0.5 * (b1 * a1 * c - b1 * a3 * c + b1 * a3 * a + b2 * a2 * c - b2 * a3 * c + b2 * a3 * b
-        - b3 * a1 * c + b3 * a1 * a - b3 * a2 * c + b3 * a2 * b - b3 * a3 * a - b3 * a3 * b) / (aa * aa);
-
-    double dll21 = -0.25
-        * (-b1 * b2 * a2 * c + b1 * b2 * a1 * c - 4 * b1 * b3 * a2 * c - b1 * b3 * a2 * b + b1 * b3 * a1 * b
-            - b2 * b3 * a2 * a + 4 * b2 * b3 * a1 * c + b2 * b3 * a1 * a - 2 * b3 * b3 * a2 * a + 2 * b3 * b3 * a1 * b)
-        / (aa * aa);
-    double dll22 = -0.25 * (-a1 * a2 * a2 * c + a1 * a1 * a2 * c - a1 * a3 * a2 * b + a1 * a1 * a3 * b
-        - a2 * a2 * a3 * a + a2 * a1 * a3 * a - 2 * a2 * a3 * a3 * a + 2 * a1 * a3 * a3 * b) / (aa * aa);
-    double dll23 = -0.125 * (-a2 * a2 * b1 * c + a1 * a2 * b1 * c - 4 * a2 * b1 * a3 * c - a2 * a3 * b1 * b
-        + a1 * a3 * b1 * b - a1 * a2 * b2 * c + a1 * a1 * b2 * c - a2 * a3 * b2 * a + 4 * a1 * a3 * b2 * c
-        + a1 * a3 * b2 * a - a1 * a2 * b3 * b + a1 * a1 * b3 * b - a2 * a2 * b3 * a + a1 * a2 * b3 * a
-        - 4 * a2 * a3 * b3 * a + 4 * a1 * a3 * b3 * b) / (aa * aa);
-
-    double dll24 = -0.25 * (-b1 * b2 * b2 * c + b1 * b1 * b2 * c - b1 * b3 * b2 * b + b1 * b1 * b3 * b
-        - b2 * b2 * b3 * a + b2 * b1 * b3 * a - 2 * b2 * b3 * b3 * a + 2 * b1 * b3 * b3 * b) / (aa * aa);
-    double dll25 = -0.25
-        * (-a1 * a2 * b2 * c + a1 * a2 * b1 * c - 4 * a1 * a3 * b2 * c - a1 * a3 * b2 * b + a1 * a3 * b1 * b
-            - a2 * a3 * b2 * a + 4 * a2 * b1 * a3 * c + a2 * b1 * a3 * a - 2 * a3 * a3 * b2 * a + 2 * a3 * a3 * b1 * b)
-        / (aa * aa);
-    double dll26 = -0.125 * (-b1 * b2 * a2 * c + b1 * b1 * a2 * c - b1 * b2 * a3 * b + b1 * b1 * a3 * b
-        - b2 * b2 * a1 * c + b1 * b2 * a1 * c - b2 * b2 * a3 * a + b1 * b2 * a3 * a - 4 * b2 * b3 * a1 * c
-        - b2 * b3 * a1 * b + b1 * b3 * a1 * b - b2 * b3 * a2 * a + 4 * b1 * b3 * a2 * c + b1 * b3 * a2 * a
-        - 4 * b2 * b3 * a3 * a + 4 * b1 * b3 * a3 * b) / (aa * aa);
+    double dll24 = -0.25 * (-b1 * b2 * b2 * c + b1 * b1 * b2 * c - b1 * b3 * b2 * b + b1 * b1 * b3 * b - b2 * b2 * b3 * a + b2 * b1 * b3 * a - 2 * b2 * b3 * b3 * a + 2 * b1 * b3 * b3 * b) / (aa * aa);
+    double dll25 = -0.25 * (-a1 * a2 * b2 * c + a1 * a2 * b1 * c - 4 * a1 * a3 * b2 * c - a1 * a3 * b2 * b + a1 * a3 * b1 * b - a2 * a3 * b2 * a + 4 * a2 * b1 * a3 * c + a2 * b1 * a3 * a
+        - 2 * a3 * a3 * b2 * a + 2 * a3 * a3 * b1 * b) / (aa * aa);
+    double dll26 = -0.125 * (-b1 * b2 * a2 * c + b1 * b1 * a2 * c - b1 * b2 * a3 * b + b1 * b1 * a3 * b - b2 * b2 * a1 * c + b1 * b2 * a1 * c - b2 * b2 * a3 * a + b1 * b2 * a3 * a
+        - 4 * b2 * b3 * a1 * c - b2 * b3 * a1 * b + b1 * b3 * a1 * b - b2 * b3 * a2 * a + 4 * b1 * b3 * a2 * c + b1 * b3 * a2 * a - 4 * b2 * b3 * a3 * a + 4 * b1 * b3 * a3 * b) / (aa * aa);
 
     dll.setElement(0, 0, dll0);
     dll.setElement(0, 1, dll3);

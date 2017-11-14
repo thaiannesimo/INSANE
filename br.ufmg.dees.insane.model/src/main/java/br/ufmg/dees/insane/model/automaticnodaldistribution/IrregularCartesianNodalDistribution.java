@@ -35,7 +35,6 @@ import java.util.List;
 
 /**
  * A class to automatic cartesian (rectangular) irregular nodal distribution.
- * 
  * @author Breno Faria & Pitangueira, Roque
  * @since 04/2014
  */

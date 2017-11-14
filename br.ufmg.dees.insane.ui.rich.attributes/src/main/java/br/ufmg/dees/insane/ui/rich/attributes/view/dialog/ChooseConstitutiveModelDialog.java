@@ -87,7 +87,7 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
     this.intFrame = parent;
     this.frame = (InsaneInterface) intFrame.getOwner();
     this.combinable = intFrame.getCombinable();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
+    this.bundle = ResourceBundle.getBundle("UiRichPrep",
         intFrame.getOwner().getLocale());
     this.w = 450;
     this.init();
