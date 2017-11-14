@@ -257,6 +257,7 @@
         <xs:element minOccurs="0" ref="BemNodeList" />
         <!-- BEM end -->
         <xs:element minOccurs="0" ref="ParticleParameters" />
+        <xs:element minOccurs="0" ref="RandomDegenerationParameters" />
       </xs:all>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
@@ -288,7 +289,21 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-
+ 
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for RANDOM DEGENERATION MODEL PARAMETERS (PITANGUEIRA 1998) -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="RandomDegenerationParameters">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MixtureProportions" type="xs:string" />
+        <xs:element minOccurs="0" name="BasicCellSize" type="xs:double" />
+        <xs:element minOccurs="0" name="MaterialLabelsList" type="xs:string" />
+        <xs:element minOccurs="0" name="DegenerationLabelsList" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for AUTOMATIC_NODAL_DISTRIBUTION -->
   <!-- ************************************************************************************************************************** -->

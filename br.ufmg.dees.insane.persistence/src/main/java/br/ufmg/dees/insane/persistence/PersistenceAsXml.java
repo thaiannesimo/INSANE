@@ -239,7 +239,7 @@ import br.ufmg.dees.insane.model.mesostructuremodel.MesoModelConstants;
 import br.ufmg.dees.insane.model.mesostructuremodel.RandomDegenerationPitangueiraModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.RandomParticleDistributionModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.particles.Sieves;
-import br.ufmg.dees.insane.model.mesostructuremodel.setuper.FemRandomParticleDistSetuper;
+import br.ufmg.dees.insane.model.mesostructuremodel.setuper.FemRandomParticleDistributionSetuper;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.model.mfreemodel.influencedomain.Brick;
 import br.ufmg.dees.insane.model.mfreemodel.influencedomain.Circle;
@@ -4639,7 +4639,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               PrescribedDegeneration xFemPdg = new XfemPrescribedDegeneration();
               dg = xFemPdg;
             } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals(RandomDegeneration.class.getSimpleName())) {
-              PrescribedDegeneration randPdg = new RandomDegeneration();
+              RandomDegeneration randPdg = new RandomDegeneration();
               dg = randPdg;
             } else {
               throw new Exception("Invalid Degeneration Class");
@@ -7643,7 +7643,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         dataManager.setNumericalModelId(text);
         if (text.equals(FemModel.class.getSimpleName())) {
           ((RandomParticleDistributionModel) this.getModel()).setNumericalModel(new FemModel());
-          ((RandomParticleDistributionModel) this.getModel()).setSetuper(new FemRandomParticleDistSetuper());
+          ((RandomParticleDistributionModel) this.getModel()).setSetuper(new FemRandomParticleDistributionSetuper());
         }
         if (text.equals(GFemModel.class.getSimpleName())) {
           ((RandomParticleDistributionModel) this.getModel()).setNumericalModel(new GFemModel());
@@ -7930,6 +7930,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     fillFileFromModelTree();
     if (isRandomParticleModel) {
       fillFileFromParticleParametersInputData();  
+    }
+    if (model instanceof RandomDegenerationPitangueiraModel) {
+      fillFileFromRandomDegenerationModelParametersInputData();
     }
     if (model instanceof NonLocalFemModel) {
       fillFileFromNonLocalParameters();
@@ -12289,7 +12292,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             // ***ELEMENTS' DEGENERATIONS TREE***
             // Creating element "ElmDegenerations"
             OMElement elmElmDegenerations = fac.createOMElement("ElmDegenerations", "http://www.dees.ufmg.br", null);
-            if (isRandomParticleModel) {
+            if (isRandomParticleModel || model instanceof RandomDegenerationPitangueiraModel) {
               // If MesostructureModel it's possible to have different dgn inside an element - HM
               ListIterator<Degeneration> elmDgnIter = elm.getDegenerations().listIterator(); 
               while (elmDgnIter.hasNext()) {
@@ -13688,6 +13691,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     }
   }
   
+  /**
+   * Fills output file with the input particle distribution parameters
+   */
   public void fillFileFromParticleParametersInputData() {
     try {
       OMElement elmPartParam = fac.createOMElement("ParticleParameters", "http://www.dees.ufmg.br", null);     
@@ -13776,6 +13782,47 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       System.out.println("Error fill file from particles parameters");
     }
     
+  }
+  
+  /**
+   * Fills the output file with the input paramaters of the RandomDegenerationModel
+   */
+  public void fillFileFromRandomDegenerationModelParametersInputData() {
+    try {
+      OMElement elmRandDgnParam = fac.createOMElement(MesoModelConstants.RANDOM_DEGENERATION_PARAMETERS, "http://www.dees.ufmg.br", null);     
+      // Creating element "MixtureProportions"
+      OMElement elmMixProp = fac.createOMElement(MesoModelConstants.MIXTURE_PROPORTIONS, "http://www.dees.ufmg.br", null);
+      for (int i = 0; i < ((RandomDegenerationPitangueiraModel) model).getMixtureProportion().size(); i++) {
+        elmMixProp.addChild(fac.createOMText(((RandomDegenerationPitangueiraModel) model).getMixtureProportion().get(i).concat(" ")));
+      }
+      elmRandDgnParam.addChild(elmMixProp);
+      
+      // Creating element "BasicCellSize"
+      OMElement elmBcs = fac.createOMElement(MesoModelConstants.BASIC_CELL_SIZE, "http://www.dees.ufmg.br", null); 
+      elmBcs.addChild(fac.createOMText(((RandomDegenerationPitangueiraModel) model).getBasicCellSize() + ""));
+      elmRandDgnParam.addChild(elmBcs);
+      
+      // Creating element "MaterialLabelsList"
+      OMElement elmMatLabels = fac.createOMElement(MesoModelConstants.MATERIAL_LABELS, "http://www.dees.ufmg.br", null);
+      for (int i = 0; i < ((RandomDegenerationPitangueiraModel) model).getMaterialLabels().size(); i++) {
+        elmMatLabels.addChild(fac.createOMText(((RandomDegenerationPitangueiraModel) model).getMaterialLabels().get(i).concat(" ")));
+      }
+      elmRandDgnParam.addChild(elmMatLabels);
+      
+      // Creating element "DegenerationLabelsList"
+      OMElement elmDgnLabels = fac.createOMElement(MesoModelConstants.DEGENERATION_LABELS, "http://www.dees.ufmg.br", null);
+      for (int i = 0; i < ((RandomDegenerationPitangueiraModel) model).getMaterialLabels().size(); i++) {
+        elmDgnLabels.addChild(fac.createOMText(((RandomDegenerationPitangueiraModel) model).getDegenerationLabels().get(i).concat(" ")));
+      }
+      elmRandDgnParam.addChild(elmDgnLabels);
+            
+      elmModel.addChild(elmRandDgnParam);
+
+      docOutput = root;
+      
+    } catch (Exception e) {
+      System.out.println("Error fill file from random degeneration model parameters");
+    }
   }
 
   // END OF FILLFILEFROMMODEL
