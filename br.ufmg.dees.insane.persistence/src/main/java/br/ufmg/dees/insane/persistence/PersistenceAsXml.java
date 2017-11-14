@@ -82,6 +82,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationOzbo
 import br.ufmg.dees.insane.materialmedia.degeneration.NonLinearPrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PlaneShellThickness;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.RandomDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.XfemPrescribedDegeneration;
@@ -231,6 +232,11 @@ import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudNodalIntegrationCell;
 import br.ufmg.dees.insane.model.hpcloudmodel.hpquadrilateralcell.HpQuadrilateralCell;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametric;
+import br.ufmg.dees.insane.model.mesostructuremodel.MesoModelConstants;
+import br.ufmg.dees.insane.model.mesostructuremodel.RandomDegenerationPitangueiraModel;
+import br.ufmg.dees.insane.model.mesostructuremodel.RandomParticleDistributionModel;
+import br.ufmg.dees.insane.model.mesostructuremodel.particles.Sieves;
+import br.ufmg.dees.insane.model.mesostructuremodel.setuper.FemRandomParticleDistributionSetuper;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.model.mfreemodel.influencedomain.Brick;
 import br.ufmg.dees.insane.model.mfreemodel.influencedomain.Circle;
@@ -245,6 +251,8 @@ import br.ufmg.dees.insane.model.mfreemodel.shape.MfreeShape;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape2D;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape2DShifted;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape3DShifted;
+import br.ufmg.dees.insane.model.modeldatamanager.ModelDataManager;
+import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw.BellShapedFunctionDirection;
 import br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw.CrackGrowthDirectionLaw;
@@ -449,8 +457,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   /** Define the DiscontinuityType. */
   String DiscontinuityType = "";
   GFemElement element;
+
   //globl-local step counter, for crack propagation using GFEM
   private int step_GL_counter = 0;
+
+  /** Required parameters for crackEnrichment class for crackGrowthByGFEM. */
+  private double qCrack;
+  private double theta0;
+  private double lambda;
+  
+  /** Indicator of MesostructureModel */
+  public static boolean isRandomParticleModel = false;
+  
+  /** A data manager which helps some models in the pre-processing stage */
+  private ModelDataManager dataManager;
+
 
   /**
    * Initialize this persistence.
@@ -475,7 +496,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    */
   public void fillInsaneFromFile(String fileName) throws Exception {
     fillModelFromFile(fileName);
+    
+    if (model instanceof RandomParticleDistributionModel) {
+      isRandomParticleModel = true;
+      fillRandomParticleParametersFromFile(fileName);
+    }    
+    
+    if (model instanceof RandomDegenerationPitangueiraModel) {
+      fillRandomDegenerationModelParametersFromFile(fileName);
+    } 
+    
     fillSolutionFromFile(fileName);
+    
     if (model instanceof NonLocalFemModel) {
       fillNonLocalParametersFromFile(fileName);
     }
@@ -536,6 +568,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fillDiscontinuityByGfemListFromFile(fileName);
       fillIsWithCrackPropagationFromFile(fileName);
     }
+
   }
 
   /**
@@ -1158,7 +1191,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           step.setSolverAdapter(new GfemSolverAdapter());
         } else if (this.model instanceof BemModel) {
           step.setSolverAdapter(new BemSolverAdapter());
-        } else if (this.model instanceof FemModel) {
+        } else if (this.model instanceof FemModel 
+            || ((RandomParticleDistributionModel) model).getNumericalModel() instanceof FemModel) {
           step.setSolverAdapter(new FemSolverAdapter());
         }
 
@@ -1870,11 +1904,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           model = new GFemModel();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("BemModel")) {
           model = new BemModel();
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals(MesoModelConstants.RANDOM_PARTICLE_DIST_MODEL)) {
+          model = new RandomParticleDistributionModel(); 
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals(MesoModelConstants.RANDOM_DEGENERATION_MODEL)) {
+          model = new RandomDegenerationPitangueiraModel(); 
+          
         } else {
           Exception e = new Exception("Invalid Model Class");
           IConsole.println(e.getMessage());
         }
       }
+      
     } catch (Exception e) {
       IConsole.println("Error fill model: method fillModelFromFile(String fileName)");
       IConsole.println("Exception:\n" + e.getMessage());
@@ -4801,6 +4841,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMPrescribedDegeneration")) {
               PrescribedDegeneration xFemPdg = new XfemPrescribedDegeneration();
               dg = xFemPdg;
+            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals(RandomDegeneration.class.getSimpleName())) {
+              RandomDegeneration randPdg = new RandomDegeneration();
+              dg = randPdg;
             } else {
               throw new Exception("Invalid Degeneration Class");
             }
@@ -7094,6 +7137,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         if (model instanceof MfreeModel) {
           ((MfreeModel) model).setPenaltyParameter(penaltyParameter);
         }
+        
       }
     } catch (Exception e) {
       System.out.println("Error fill Penalty Parameter!");
@@ -7122,7 +7166,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         kappa = Double.parseDouble(text);
-        ((GFemModel) model).setKappaParameter(kappa);
+        ((GFemModel) model).setKappaParameter(kappa);     
       } // end of if (!(xmlElement==null))
     } catch (Exception e) {
       System.out.println("Error fill Kappa Parameter!");
@@ -7501,7 +7545,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               ((HpCloudModel) model).add(enrich);
             } else {
               ((GFemModel) model).add(enrich);
-            }
+            } 
           }
         }
       }
@@ -7915,6 +7959,279 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
     }
   }
+  
+  /**
+   * This method reads the parameters to handle the material mesostructure, i.e., 
+   * the data to generate a random particle distribution (stored in the Particle Data 
+   * Manager).   
+   *   
+   * @param fileName The data file.
+   * @throws Exception An exception corresponding to a problem in reading the data.
+   */
+  public void fillRandomParticleParametersFromFile(String fileName) {
+
+    // Instantiating the data manager and setting it in the model
+    ParticleDataManager dataManager = new ParticleDataManager();
+    ((RandomParticleDistributionModel) this.getModel()).setDataManager(dataManager); 
+
+    try {
+      OMElement root = readXmlFile(fileName);
+      String ns = root.getNamespace().getNamespaceURI();
+      OMElement xmlElement;
+      String text;
+
+      // Read "<Model ...>"
+      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+    
+      // Read "<ParticleParameters...>"
+      OMElement ppElement = modelElement.getFirstChildWithName(new QName(ns, MesoModelConstants.PARTICLE_PARAMETERS));
+      
+      /* Read "<NumericalModel...>"
+       * (if you want to use the random particle generator with your numerical method,
+       * insert here another conditional and instantiate the numericalModel and the
+       * setuper attributes of MesostructureModel using the (numerical) model you want.)
+       */
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.NUMERICAL_MODEL));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        dataManager.setNumericalModelId(text);
+        if (text.equals(FemModel.class.getSimpleName())) {
+          ((RandomParticleDistributionModel) this.getModel()).setNumericalModel(new FemModel());
+          ((RandomParticleDistributionModel) this.getModel()).setSetuper(new FemRandomParticleDistributionSetuper());
+        }
+        if (text.equals(GFemModel.class.getSimpleName())) {
+          ((RandomParticleDistributionModel) this.getModel()).setNumericalModel(new GFemModel());
+          fillEnrichmentListFromFile(fileName);
+          fillPenaltyParameterFromFile(fileName);
+          fillKappaCauchyFromFile(fileName);
+          //TODO GfemSetup
+        }
+        // etc.
+
+      }
+      
+      /* Read "<NumericalTreatType...>"
+       * (how to treat the particle information - conform mesh, non conform mesh etc.)
+       */
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.NUMERICAL_TREAT_TYPE));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((RandomParticleDistributionModel) this.getModel()).setNumericalTreatType(text);
+        dataManager.setNumericalTreatTypeId(text);
+      }
+      
+      // Read "<DistributionType...>" (continuous or prescribed)
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.DISTRIBUTION_TYPE));
+      if (!(xmlElement == null)) {
+        String distText = xmlElement.getText().trim();
+        dataManager.setDistributionType(distText);
+        if (distText.equals(MesoModelConstants.CONTINUOUS)) {
+          // Read sieve bounds "<MaxSieveSize...>"
+          xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.MAX_SIEVE_SIZE));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            if (Sieves.getCompleteSieveSerie().contains(Double.parseDouble(text))) {
+              dataManager.setMaxSieveSize(Double.parseDouble(text));
+            } else {
+              Exception e = new Exception("Invalid Sieve Size - Check ABNT NBR 7211:2005");
+              IConsole.println(e.getMessage());
+            }
+          } 
+          // "<MinSieveSize...>"
+          xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.MIN_SIEVE_SIZE));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            if (Sieves.getCompleteSieveSerie().contains(Double.parseDouble(text))) {
+              dataManager.setMinSieveSize(Double.parseDouble(text));
+            } else {
+              Exception e = new Exception("Invalid Sieve Size - Check ABNT NBR 7211:2005");
+              IConsole.println(e.getMessage());
+            }
+          }
+          
+          // Read "<FullerCurveExp...>"...
+          xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.FULLER_CURVE_EXP));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            dataManager.setFullerExp(Double.parseDouble(text));
+          }
+          
+        } // end 'Continuous'
+        
+        if (distText.equals(MesoModelConstants.PRESCRIBED)) {
+          // Read "<Sizes...>" (sieves sizes of some prescribed granulometric test (#))
+          xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.PRESCRIBED_SIEZES));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+            ArrayList<Double> aux = new ArrayList<Double>();
+            while (stk.hasMoreElements()) {
+              aux.add(Double.parseDouble(stk.nextToken()));                  
+            }
+            dataManager.setSizes(aux);
+          }
+          
+          /* Read "<Percentage...>"
+           * (the passing percentage (%) of each sieve size. In the same order
+           * as the <Sizes> array. The 1st % is equivalent to the quantity passing 
+           * to the 1st #, the 2nd % corresponds to the 2nd #, and so on.)
+           */
+          xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.PRESCRIBED_PERCENTAGES));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+            ArrayList<Double> aux = new ArrayList<Double>();
+            while (stk.hasMoreElements()) {
+              aux.add(Double.parseDouble(stk.nextToken()));                  
+            }
+            dataManager.setPrescribedPercentage(aux);
+          }        
+        } // end 'Prescribed'
+        
+      } // end DistributionType
+   
+      // Read "<ParticleFraction...>"(volume or area fraction of particles)
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.PARTICLE_FRACTION));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        dataManager.setParticleFraction(Double.parseDouble(text));
+      }
+      
+      // Read "<DistributionFactor...>" (minimum distance limiter)
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.DISTRIBUTION_FACTOR));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        dataManager.setDistributionFactor(Double.parseDouble(text));
+      }
+
+      // Read "<ParticleType...>" 
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.PARTICLE_TYPE));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        dataManager.setParticleType(text);
+      }
+      
+      /* Read "<MaterialLabelsList...>" 
+       * (the order indicates which material is matrix and which one is aggregate)
+       */
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.MATERIAL_LABELS));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+        ArrayList<String> aux = new ArrayList<String>();
+        while (stk.hasMoreElements()) {
+          aux.add(stk.nextToken());                  
+        }
+        dataManager.setMaterialLabels(aux);
+      }
+      
+      /* Read "<DegenerationLabelsList...>" 
+       * (the order indicates which dgn is matrix and which one is aggregate)
+       */
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.DEGENERATION_LABELS));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+        ArrayList<String> aux = new ArrayList<String>();
+        while (stk.hasMoreElements()) {
+          aux.add(stk.nextToken());                  
+        }
+        dataManager.setDegenerationLabels(aux);
+      }
+      
+      /* Read "<IrregularityParameters...>" 
+       * (angular and radial deviation for irregular particles)
+       */
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.IRREGULAR_PARAMETERS));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+        ArrayList<Double> aux = new ArrayList<Double>();
+        while (stk.hasMoreElements()) {
+          aux.add(Double.parseDouble(stk.nextToken()));                  
+        }
+        dataManager.setIrregularityParameters(aux);
+      }
+      
+      // Setting the persistence dataManager (to fill output file)
+      this.dataManager = dataManager;
+      
+    } catch (Exception e) {
+      System.out.println("Error fill Particle Parameters");
+    }
+    
+  }
+  /**
+   * Fill the RandomDegenerationModel (Pitangueira 1998) with the necessary input 
+   * information
+   * 
+   * @param fileName The data file.
+   * @throws Exception An exception corresponding to a problem in reading the data.
+   */
+  public void fillRandomDegenerationModelParametersFromFile(String fileName) {
+    try {
+      OMElement root = readXmlFile(fileName);
+      String ns = root.getNamespace().getNamespaceURI();
+      OMElement xmlElement;
+      String text;
+
+      // Read "<Model ...>"
+      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      
+      // Read "<RandomDegenerationParameters>"
+      OMElement rdElement = modelElement.getFirstChildWithName(new QName(ns, MesoModelConstants.RANDOM_DEGENERATION_PARAMETERS));
+    
+      // Read "<MixtureProportions...>"
+      xmlElement = rdElement.getFirstChildWithName(new QName(ns, MesoModelConstants.MIXTURE_PROPORTIONS));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+        ArrayList<String> aux = new ArrayList<String>();
+        while (stk.hasMoreElements()) {
+          aux.add(stk.nextToken());                  
+        }
+        ((RandomDegenerationPitangueiraModel) model).setMixtureProportion(aux);
+      }
+      
+      // Read "<BasicCellSize...>"
+      xmlElement = rdElement.getFirstChildWithName(new QName(ns, MesoModelConstants.BASIC_CELL_SIZE));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        ((RandomDegenerationPitangueiraModel) model).setBasicCellSize(Double.parseDouble(text));
+      }
+      
+      /* Read "<MaterialLabelsList...>" 
+       * (the order indicates which material is matrix, which one is aggregate and which
+       * one is interface)
+       */
+      xmlElement = rdElement.getFirstChildWithName(new QName(ns, MesoModelConstants.MATERIAL_LABELS));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+        ArrayList<String> aux = new ArrayList<String>();
+        while (stk.hasMoreElements()) {
+          aux.add(stk.nextToken());                  
+        }
+        ((RandomDegenerationPitangueiraModel) model).setMaterialLabels(aux);
+      }
+      
+      /* Read "<DegenerationLabelsList...>" 
+       * (the order indicates which dgn is matrix and which one is aggregate)
+       */
+      xmlElement = rdElement.getFirstChildWithName(new QName(ns, MesoModelConstants.DEGENERATION_LABELS));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+        ArrayList<String> aux = new ArrayList<String>();
+        while (stk.hasMoreElements()) {
+          aux.add(stk.nextToken());                  
+        }
+        ((RandomDegenerationPitangueiraModel) model).setDegenerationLabels(aux);
+      }
+    } catch (Exception e) {
+      System.out.println("Error fill Random Degeneration (Pitangueira 1998) Parameters");
+    }
+  }
 
   // ***********************************************************************************************************
 
@@ -7965,6 +8282,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   public void fillFileFromModelOutputData() {
     fillFileFromSolution();
     fillFileFromModelTree();
+    if (isRandomParticleModel) {
+      fillFileFromParticleParametersInputData();  
+    }
+    if (model instanceof RandomDegenerationPitangueiraModel) {
+      fillFileFromRandomDegenerationModelParametersInputData();
+    }
     if (model instanceof NonLocalFemModel) {
       fillFileFromNonLocalParameters();
     }
@@ -13667,8 +13990,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             // ***ELEMENTS' DEGENERATIONS TREE***
             // Creating element "ElmDegenerations"
             OMElement elmElmDegenerations = fac.createOMElement("ElmDegenerations", "http://www.dees.ufmg.br", null);
-            elmElmDegenerations.addChild(fac.createOMText(elm.getDegenerations().get(0).getOriginalLabel()));
-            elmElement.addChild(elmElmDegenerations);
+            if (isRandomParticleModel || model instanceof RandomDegenerationPitangueiraModel) {
+              // If MesostructureModel it's possible to have different dgn inside an element - HM
+              ListIterator<Degeneration> elmDgnIter = elm.getDegenerations().listIterator(); 
+              while (elmDgnIter.hasNext()) {
+                String dgnOrigLabel = elmDgnIter.next().getOriginalLabel().concat(" ");
+                elmElmDegenerations.addChild(fac.createOMText(dgnOrigLabel));
+                elmElement.addChild(elmElmDegenerations);
+              }              
+            } else {
+              elmElmDegenerations.addChild(fac.createOMText(elm.getDegenerations().get(0).getOriginalLabel()));
+              elmElement.addChild(elmElmDegenerations);
+            }
 
             if (!(solution instanceof ModalVibration)) {
               if (elm.getDegenerations().size() != 0) {
@@ -14754,6 +15087,140 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
     } catch (Exception e) {
       System.out.println("Fill file from Loadings");
+    }
+  }
+  
+  /**
+   * Fills output file with the input particle distribution parameters
+   */
+  public void fillFileFromParticleParametersInputData() {
+    try {
+      OMElement elmPartParam = fac.createOMElement("ParticleParameters", "http://www.dees.ufmg.br", null);     
+      // Creating element "NumericalModel"
+      OMElement elmNumModel = fac.createOMElement("NumericalModel", "http://www.dees.ufmg.br", null);
+      elmNumModel.addChild(fac.createOMText(((ParticleDataManager) dataManager).getNumericalModelId()));
+      elmPartParam.addChild(elmNumModel);
+
+      // Creating element "NumericalTreatType"
+      OMElement elmNumTreatType = fac.createOMElement("NumericalTreatType", "http://www.dees.ufmg.br", null);
+      elmNumTreatType.addChild(fac.createOMText(((ParticleDataManager) dataManager).getNumericalTreatTypeId()));
+      elmPartParam.addChild(elmNumTreatType);
+      
+      // Creating element "DistributionType"
+      OMElement elmDistType = fac.createOMElement("DistributionType", "http://www.dees.ufmg.br", null);
+      elmDistType.addChild(fac.createOMText(((ParticleDataManager) dataManager).getDistributionType()));
+      elmPartParam.addChild(elmDistType);
+      
+      // Creating element "ParticleType"
+      OMElement elmPartType = fac.createOMElement("ParticleType", "http://www.dees.ufmg.br", null);
+      elmPartType.addChild(fac.createOMText(((ParticleDataManager) dataManager).getParticleType()));
+      elmPartParam.addChild(elmPartType);
+      
+      // Creating element "MaterialLabelsList"
+      OMElement elmMatLabels = fac.createOMElement("MaterialLabelsList", "http://www.dees.ufmg.br", null);
+      for (int i = 0; i < ((ParticleDataManager) dataManager).getMaterialLabels().size(); i++) {
+        elmMatLabels.addChild(fac.createOMText(((ParticleDataManager) dataManager).getMaterialLabels().get(i).concat(" ")));
+      }
+      elmPartParam.addChild(elmMatLabels);
+      
+      // Creating element "DegenerationLabelsList"
+      OMElement elmDgnLabels = fac.createOMElement("DegenerationLabelsList", "http://www.dees.ufmg.br", null);
+      for (int i = 0; i < ((ParticleDataManager) dataManager).getMaterialLabels().size(); i++) {
+        elmDgnLabels.addChild(fac.createOMText(((ParticleDataManager) dataManager).getDegenerationLabels().get(i).concat(" ")));
+      }
+      elmPartParam.addChild(elmDgnLabels);
+      
+      if (elmPartType.getText().equals("IrregularityParameters")) {
+        // Creating element "IrregularityParameters"
+        OMElement elmIrregParam = fac.createOMElement("IrregularityParameters", "http://www.dees.ufmg.br", null);
+        for (int i = 0; i < ((ParticleDataManager) dataManager).getMaterialLabels().size(); i++) {
+          elmIrregParam.addChild(fac.createOMText(((ParticleDataManager) dataManager).getIrregularityParameters().get(i) + " "));
+        }
+        elmPartParam.addChild(elmIrregParam);
+        
+      }
+      
+      if (elmDistType.getText().equals("Continuous")) {
+        // Creating element "MaxSieveSize"
+        OMElement elmMaxSieve = fac.createOMElement("MaxSieveSize", "http://www.dees.ufmg.br", null);
+        elmMaxSieve.addChild(fac.createOMText(((ParticleDataManager) dataManager).getMaxSieveSize() + ""));
+        elmPartParam.addChild(elmMaxSieve);
+             
+        // Creating element "MinSieveSize"
+        OMElement elmMinSieve = fac.createOMElement("MinSieveSize", "http://www.dees.ufmg.br", null);
+        elmMinSieve.addChild(fac.createOMText(((ParticleDataManager) dataManager).getMinSieveSize() + ""));
+        elmPartParam.addChild(elmMaxSieve);
+        
+        // Creating element "FullerCurveExp"
+        OMElement elmFullerExp = fac.createOMElement("FullerCurveExp", "http://www.dees.ufmg.br", null);
+        elmFullerExp.addChild(fac.createOMText(((ParticleDataManager) dataManager).getFullerExp() + ""));
+        elmPartParam.addChild(elmFullerExp);
+      }
+      
+      if (elmDistType.getText().equals("Prescribed")) {
+        // Creating element "Sizes"
+        OMElement elmSizes = fac.createOMElement("Sizes", "http://www.dees.ufmg.br", null);
+        for (int i = 0; i < ((ParticleDataManager) dataManager).getMaterialLabels().size(); i++) {
+          elmDgnLabels.addChild(fac.createOMText(((ParticleDataManager) dataManager).getSizes().get(i) + ""));
+        }
+        elmPartParam.addChild(elmSizes);
+        
+        // Creating element "Percentage"
+        OMElement elmPerc = fac.createOMElement("Percentage", "http://www.dees.ufmg.br", null);
+        for (int i = 0; i < ((ParticleDataManager) dataManager).getMaterialLabels().size(); i++) {
+          elmDgnLabels.addChild(fac.createOMText(((ParticleDataManager) dataManager).getPrescribedPercentage().get(i) + ""));
+        }
+        elmPartParam.addChild(elmPerc);
+      }      
+
+      elmModel.addChild(elmPartParam);
+
+      docOutput = root;
+
+    } catch (Exception e) {
+      System.out.println("Error fill file from particles parameters");
+    }
+    
+  }
+  
+  /**
+   * Fills the output file with the input paramaters of the RandomDegenerationModel
+   */
+  public void fillFileFromRandomDegenerationModelParametersInputData() {
+    try {
+      OMElement elmRandDgnParam = fac.createOMElement(MesoModelConstants.RANDOM_DEGENERATION_PARAMETERS, "http://www.dees.ufmg.br", null);     
+      // Creating element "MixtureProportions"
+      OMElement elmMixProp = fac.createOMElement(MesoModelConstants.MIXTURE_PROPORTIONS, "http://www.dees.ufmg.br", null);
+      for (int i = 0; i < ((RandomDegenerationPitangueiraModel) model).getMixtureProportion().size(); i++) {
+        elmMixProp.addChild(fac.createOMText(((RandomDegenerationPitangueiraModel) model).getMixtureProportion().get(i).concat(" ")));
+      }
+      elmRandDgnParam.addChild(elmMixProp);
+      
+      // Creating element "BasicCellSize"
+      OMElement elmBcs = fac.createOMElement(MesoModelConstants.BASIC_CELL_SIZE, "http://www.dees.ufmg.br", null); 
+      elmBcs.addChild(fac.createOMText(((RandomDegenerationPitangueiraModel) model).getBasicCellSize() + ""));
+      elmRandDgnParam.addChild(elmBcs);
+      
+      // Creating element "MaterialLabelsList"
+      OMElement elmMatLabels = fac.createOMElement(MesoModelConstants.MATERIAL_LABELS, "http://www.dees.ufmg.br", null);
+      for (int i = 0; i < ((RandomDegenerationPitangueiraModel) model).getMaterialLabels().size(); i++) {
+        elmMatLabels.addChild(fac.createOMText(((RandomDegenerationPitangueiraModel) model).getMaterialLabels().get(i).concat(" ")));
+      }
+      elmRandDgnParam.addChild(elmMatLabels);
+      
+      // Creating element "DegenerationLabelsList"
+      OMElement elmDgnLabels = fac.createOMElement(MesoModelConstants.DEGENERATION_LABELS, "http://www.dees.ufmg.br", null);
+      for (int i = 0; i < ((RandomDegenerationPitangueiraModel) model).getMaterialLabels().size(); i++) {
+        elmDgnLabels.addChild(fac.createOMText(((RandomDegenerationPitangueiraModel) model).getDegenerationLabels().get(i).concat(" ")));
+      }
+      elmRandDgnParam.addChild(elmDgnLabels);
+            
+      elmModel.addChild(elmRandDgnParam);
+
+      docOutput = root;
+      
+    } catch (Exception e) {
+      System.out.println("Error fill file from random degeneration model parameters");
     }
   }
 

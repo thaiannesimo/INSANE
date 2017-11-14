@@ -278,48 +278,49 @@
 	<xs:element name="LocalEnrichedNodes" type="xs:string"/>
 	<xs:element name="SubLocalPath" type="xs:string"/>
 
-	<!-- ************************************************************************************************************************** -->	
-	<!-- XML Schema for Model -->
-	<!-- ************************************************************************************************************************** -->
-	<xs:element name="Model">
-		<xs:complexType>
-			<xs:all>
-				<xs:element minOccurs="0" ref="NonLocalParameters"/>
-				<xs:element ref="ProblemDriver"/>
-				<xs:element ref="GlobalAnalysisModel"/>
-				<xs:element ref="MaterialList"/>
-				<xs:element ref="DegenerationList"/>
-				<xs:element minOccurs="0" ref="EnrichmentList"/>
-				<xs:element minOccurs="0" ref="DiscontinuityList"/>
-				<xs:element minOccurs="0" ref="IsWithCrackPropagation"/>
-				<xs:element minOccurs="0" ref="PenaltyParameter"/>
-				<xs:element minOccurs="0" ref="IntegrationScheme"/>
-				<xs:element minOccurs="0" ref="VoronoiCellPostProcessor"/>
-				<xs:element minOccurs="0" ref="AutomaticNodalDistribution"/>
-				<xs:element minOccurs="0" ref="ConstraintImpositionMethod"/>
-				<xs:element minOccurs="0" ref="DomainLimitsCoords"/>
-				<xs:element minOccurs="0" ref="KappaParameter"/>
-				<xs:element minOccurs="0" ref="NodeList"/>
-				<xs:element minOccurs="0" ref="ElementList"/>
-				<xs:element minOccurs="0" ref="GeometryDescription"/>
-				<xs:element minOccurs="0" ref="GeometryEntityList"/>
-				<xs:element minOccurs="0" ref="EnrichmentFunctionList"/>
-				<xs:element minOccurs="0" ref="EnrichmentItemList"/>
-				<xs:element minOccurs="0" ref="CrackGrowthDirectionLaw"/>
-				<xs:element minOccurs="0" ref="CrackGrowthIncrementLaw"/>
-				<xs:element minOccurs="0" ref="CrackPropagation"/>
-				<xs:element minOccurs="0" ref="NonLinearConstitutiveModel"/>
-				<xs:element minOccurs="0" ref="MfreeNodeList"/>
-				<xs:element minOccurs="0" ref="InfluenceDomainList"/>
-				<xs:element minOccurs="0" ref="MeshFree"/>
-				<!-- BEM begin -->
-				<xs:element minOccurs="0" ref="BemNodeList"/>
-				<!-- BEM end -->
-			</xs:all>
-			<xs:attribute name="class" type="xs:NCName" use="required"/>
-		</xs:complexType>
-	</xs:element>
-
+    <!-- ************************************************************************************************************************** -->
+    <!-- XML Schema for Model -->
+    <!-- ************************************************************************************************************************** -->
+    <xs:element name="Model">
+      <xs:complexType>
+        <xs:all>
+          <xs:element minOccurs="0" ref="NonLocalParameters" />
+          <xs:element ref="ProblemDriver" />
+          <xs:element ref="GlobalAnalysisModel" />
+          <xs:element ref="MaterialList" />
+          <xs:element ref="DegenerationList" />
+          <xs:element minOccurs="0" ref="EnrichmentList" />
+          <xs:element minOccurs="0" ref="DiscontinuityList" />
+          <xs:element minOccurs="0" ref="IsWithCrackPropagation" />
+          <xs:element minOccurs="0" ref="PenaltyParameter" />
+          <xs:element minOccurs="0" ref="IntegrationScheme" />
+          <xs:element minOccurs="0" ref="VoronoiCellPostProcessor" />
+          <xs:element minOccurs="0" ref="AutomaticNodalDistribution" />
+          <xs:element minOccurs="0" ref="ConstraintImpositionMethod" />
+          <xs:element minOccurs="0" ref="DomainLimitsCoords" />
+          <xs:element minOccurs="0" ref="KappaParameter" />
+          <xs:element minOccurs="0" ref="NodeList" />
+          <xs:element minOccurs="0" ref="ElementList" />
+          <xs:element minOccurs="0" ref="GeometryDescription" />
+          <xs:element minOccurs="0" ref="GeometryEntityList" />
+          <xs:element minOccurs="0" ref="EnrichmentFunctionList" />
+          <xs:element minOccurs="0" ref="EnrichmentItemList" />
+          <xs:element minOccurs="0" ref="CrackGrowthDirectionLaw" />
+          <xs:element minOccurs="0" ref="CrackGrowthIncrementLaw" />
+          <xs:element minOccurs="0" ref="CrackPropagation" />
+          <xs:element minOccurs="0" ref="NonLinearConstitutiveModel" />
+          <xs:element minOccurs="0" ref="MfreeNodeList" />
+          <xs:element minOccurs="0" ref="InfluenceDomainList" />
+          <xs:element minOccurs="0" ref="MeshFree" />
+          <!-- BEM begin -->
+          <xs:element minOccurs="0" ref="BemNodeList" />
+          <!-- BEM end -->
+          <xs:element minOccurs="0" ref="ParticleParameters" />
+          <xs:element minOccurs="0" ref="RandomDegenerationParameters" />
+        </xs:all>
+        <xs:attribute name="class" type="xs:NCName" use="required" />
+      </xs:complexType>
+    </xs:element>
 
 	<!-- ************************************************************************************************************************** -->
 	<!-- XML Schema for AUTOMATIC_NODAL_DISTRIBUTION -->
@@ -349,6 +350,47 @@
 	<xs:element name="dy" type="xs:double"/>
 	<xs:element name="NumberOfNodesAtBorder" type="xs:string"/>
 	
+    <!-- ************************************************************************************************************************** -->
+    <!-- XML Schema for PARTICLE_PARAMETERS -->
+    <!-- ************************************************************************************************************************** -->
+  	<xs:element name="ParticleParameters">
+      <xs:complexType>
+        <xs:sequence>
+          <!-- Both Continuous and Prescribed Type -->
+          <xs:element minOccurs="0" name="NumericalModel" type="xs:string" />
+          <xs:element minOccurs="0" name="NumericalTreatType" type="xs:string" />
+          <xs:element minOccurs="0" name="DistributionType" type="xs:string" />
+          <xs:element minOccurs="0" name="ParticleFraction" type="xs:double" />
+          <xs:element minOccurs="0" name="DistributionFactor" type="xs:double" />
+          <xs:element minOccurs="0" name="ParticleType" type="xs:string" />
+          <xs:element minOccurs="0" name="MaterialLabelsList" type="xs:string" />
+          <xs:element minOccurs="0" name="DegenerationLabelsList" type="xs:string" />
+          <xs:element minOccurs="0" name="IrregularityParameters" type="xs:string" />
+          <!-- Continuous Curve -->
+          <xs:element minOccurs="0" name="MaxSieveSize" type="xs:double" />
+          <xs:element minOccurs="0" name="MinSieveSize" type="xs:double" />
+          <xs:element minOccurs="0" name="FullerCurveExp" type="xs:double" />
+          <!-- Prescribed Curve -->
+          <xs:element minOccurs="0" name="Sizes" type="xs:string" />
+          <xs:element minOccurs="0" name="Percentage" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+  	</xs:element>
+ 
+    <!-- ************************************************************************************************************************** -->
+    <!-- XML Schema for RANDOM DEGENERATION MODEL PARAMETERS (PITANGUEIRA 1998) -->
+    <!-- ************************************************************************************************************************** -->
+    <xs:element name="RandomDegenerationParameters">
+      <xs:complexType>
+        <xs:sequence>
+          <xs:element minOccurs="0" name="MixtureProportions" type="xs:string" />
+          <xs:element minOccurs="0" name="BasicCellSize" type="xs:double" />
+          <xs:element minOccurs="0" name="MaterialLabelsList" type="xs:string" />
+          <xs:element minOccurs="0" name="DegenerationLabelsList" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+    </xs:element>
+  	
 	<!-- ************************************************************************************************************************** -->
 	<!-- XML Schema for NONLOCAL_PARAMETERS -->
 	<!-- ************************************************************************************************************************** -->

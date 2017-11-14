@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.femmodel.element;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneShell;
+import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
@@ -1957,6 +1958,36 @@ public abstract class Element implements Serializable, Comparable<Element> {
    */
   public void setIntegrationPointType(int integrationPointType) {
     this.integrationPointType = integrationPointType;
+  }
+  
+  /**
+   * Returns the volume of the element.
+   * 
+   * @return The volume of the element.
+   * 
+   * @author Humberto Monteiro
+   */
+  public double getVolume() {
+    ArrayList<IPoint3d> elmPts = new ArrayList<IPoint3d>();
+    double volume = 0.0;
+    // Checking if element is 2D or 3D
+    int[] integrationOrder = this.getShape().getDerivedIntegrationOrder();
+    // 2D; intOrder = [x,x] 
+    if (integrationOrder.length == 2) { 
+      for (ElementNode elmNode : this.getIncidence()) {
+        elmPts.add(elmNode.getPoint());
+      }
+      // Picking thickness and computing the volume
+      double thick = this.getDegenerations().get(0).getDegenerationValues()
+          .get(Degeneration.THICKNESS);
+      volume = thick * ComputationalGeometry.getPolygonArea(elmPts);
+    
+    // 3D; intOrder = [x,x,x]
+    } else if (integrationOrder.length == 3) {
+      //TODO      
+    } 
+    
+    return volume;
   }
 
 }

@@ -49,6 +49,7 @@ public class HalfEdge implements Serializable {
    * The constructor of this class.
    */
   public HalfEdge() {
+    
   }
 
   /**

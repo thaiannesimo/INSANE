@@ -51,6 +51,7 @@ import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
+import br.ufmg.dees.insane.model.mesostructuremodel.RandomParticleDistributionModel;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
@@ -109,6 +110,7 @@ public class SolverClass implements Runnable {
         } else {
           a = new NonLocalFemAssembler();
         }
+       
       } else if (p.getModel() instanceof GFemModel) {
         if (p.getSolution() instanceof GlobalLocal) {
           if (((GlobalLocal) p.getSolution()).getGlobalSolverType() == 200 || ((GlobalLocal) p.getSolution()).getGlobalSolverType() == 201
@@ -148,7 +150,9 @@ public class SolverClass implements Runnable {
         } else {
           a = new BemImplicit();
         }
-      } else if (p.getModel() instanceof FemModel) {
+        // added || mesomodel check HM
+      } else if (p.getModel() instanceof FemModel || 
+          ((RandomParticleDistributionModel) p.getModel()).getNumericalModel() instanceof FemModel) {
         if (p.getSolution().getSolverType() == 9) {
           a = new FemAssemblerSkyline();
         } else if (p.getSolution().getSolverType() == 100) {
@@ -161,9 +165,21 @@ public class SolverClass implements Runnable {
       }
 
       p.setId("Main");
-      p.init();
-      a.setModel(p.getModel());
-      p.getModel().addObserver(p);
+      p.init(); 
+      // TODO tenho que passar o modelo ja configurado pro assembler
+      // entao tenho que chamar o datamanager e o setupper fora do mesomodel
+      if (p.getModel() instanceof RandomParticleDistributionModel) {
+        ((RandomParticleDistributionModel) p.getModel()).initDataManager();
+        ((RandomParticleDistributionModel) p.getModel()).setUpNumericalModel();
+        a.setModel(((RandomParticleDistributionModel) p.getModel()).getNumericalModel());
+        ((RandomParticleDistributionModel) p.getModel()).getNumericalModel().addObserver(p);
+        // p.getModel().addObserver(p);
+        // a.setModel(p.getModel());
+        
+      } else { // original
+        a.setModel(p.getModel());
+        p.getModel().addObserver(p);
+      }    
       if (isSynchSolver) {
         p.addObserver(syncSolverManager);
       }
