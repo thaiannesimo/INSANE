@@ -51,6 +51,7 @@ import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
+import br.ufmg.dees.insane.model.mesostructuremodel.RandomDegenerationPitangueiraModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.RandomParticleDistributionModel;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
@@ -169,11 +170,10 @@ public class SolverClass implements Runnable {
       // entao tenho que chamar o datamanager e o setupper fora do mesomodel
       if (p.getModel() instanceof RandomParticleDistributionModel) {
         ((RandomParticleDistributionModel) p.getModel()).initDataManager();
-        ((RandomParticleDistributionModel) p.getModel()).setUpNumericalModel();
+        // ((RandomParticleDistributionModel) p.getModel()).setupNumericalModel();
+        ((RandomParticleDistributionModel) p.getModel()).mirror();
         a.setModel(((RandomParticleDistributionModel) p.getModel()).getNumericalModel());
         ((RandomParticleDistributionModel) p.getModel()).getNumericalModel().addObserver(p);
-        // p.getModel().addObserver(p);
-        // a.setModel(p.getModel());
         
       } else { // original
         a.setModel(p.getModel());
@@ -183,6 +183,17 @@ public class SolverClass implements Runnable {
         p.addObserver(syncSolverManager);
       }
       p.getSolution().setAssembler(a);
+      
+      // chamar setuper aqui (após o setAssembler->assembler.init->model.init->elem.init (cria degenearacoes)
+      // Setting up the numerical model
+      // RandomParticleDistributionModel
+      if (p.isRandomParticleModel) {
+        ((RandomParticleDistributionModel) p.getModel()).setUpNumericalModel();
+      }
+      // RandomDegenerationModel
+      if (p.getModel() instanceof RandomDegenerationPitangueiraModel) {
+        ((RandomDegenerationPitangueiraModel) p.getModel()).setUp(p.getModel(), null, null);
+      }
 
       // Reading Local Models from file (local models files may be located at
       // the same folder where Global Model is located)
