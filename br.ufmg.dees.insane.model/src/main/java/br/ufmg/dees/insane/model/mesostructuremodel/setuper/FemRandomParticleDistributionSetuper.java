@@ -67,7 +67,7 @@ import java.util.ListIterator;
  * @author Humberto Monteiro
  *  
  */
-public class FemRandomParticleDistSetuper implements Setupable {
+public class FemRandomParticleDistributionSetuper implements Setupable {
 
   @Override
   public void setUp(Model numericalModel, ModelDataManager dataManager, 
