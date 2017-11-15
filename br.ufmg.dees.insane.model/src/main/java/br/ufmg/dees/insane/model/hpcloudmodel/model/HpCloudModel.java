@@ -371,11 +371,9 @@ public class HpCloudModel extends MfreeModel {
    //    cell.init();
       general.init();
       
-      // System.out.println();
-
       // Evaluates the cell's nodes shape functions
       HpCloudEnrichedShape enrichedShape = (HpCloudEnrichedShape) cell.getMfreeShape();
-      MfreeShape mfShape = this.getMfreeShape();
+      //MfreeShape mfShape = this.getMfreeShape();
       // HpCloudEnrichedShape enrichedShape = (HpCloudEnrichedShape)
       // this.getMfreeShape();
       // Find elements attached to each mesh free node
