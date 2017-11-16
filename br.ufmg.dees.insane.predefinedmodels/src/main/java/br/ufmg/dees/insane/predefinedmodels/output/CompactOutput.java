@@ -213,14 +213,16 @@ public class CompactOutput {
       for (Node n : model.getNodesList()) {
         s += printCompactNodeInfo(n, print);
       }
-
-      if (((BemModel) model).getGeometricNodesList().size() != 0) {
-        s += "\n\nGeometric Nodes:\n";
-        for (Node n : ((BemModel) model).getGeometricNodesList()) {
-          s += printCompactNodeInfo(n, print);
-        }
+      
+      if (model instanceof BemModel) {
+        if (((BemModel) model).getGeometricNodesList().size() != 0) {
+          s += "\n\nGeometric Nodes:\n";
+          for (Node n : ((BemModel) model).getGeometricNodesList()) {
+            s += printCompactNodeInfo(n, print);
+          }
+        }        
       }
-
+    
       s += "\n\n------------------------------------------------------------------------------------------------";
     }
     return s;
@@ -284,12 +286,14 @@ public class CompactOutput {
         }
       }
 
-      if (((BemModel) model).getGeometricNodesList().size() != 0) {
-        s += "\n\nGeometric Nodes extrapolated values:\n";
-        for (Node n : ((BemModel) model).getGeometricNodesList()) {
-          s += "\n" + n.getLabel() + "\t";
-          for (int i = 0; i < n.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().size(); i++) {
-            s += n.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().get(i) + "\t";
+      if (model instanceof BemModel) {
+        if (((BemModel) model).getGeometricNodesList().size() != 0) {
+          s += "\n\nGeometric Nodes extrapolated values:\n";
+          for (Node n : ((BemModel) model).getGeometricNodesList()) {
+            s += "\n" + n.getLabel() + "\t";
+            for (int i = 0; i < n.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().size(); i++) {
+              s += n.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue().get(i) + "\t";
+            }
           }
         }
       }
@@ -765,107 +769,110 @@ public class CompactOutput {
    */
   private static void writeDiscontElemFile(Model model, String path, int currentStep, double loadFactorTotal) {
 
-    DecimalFormat fmt = new DecimalFormat("0.0000000000E00");
-    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
-    fsym.setDecimalSeparator('.');
-    fmt.setDecimalFormatSymbols(fsym);
+    if (Solver.getMethod().equals(Solver.MethodSelector.BEM)) {
+      
+      DecimalFormat fmt = new DecimalFormat("0.0000000000E00");
+      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+      fsym.setDecimalSeparator('.');
+      fmt.setDecimalFormatSymbols(fsym);
 
-    try {
+      try {
 
-      (new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
-      File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\", "Discontinuity_track.txt");
+        (new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
+        File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\", "Discontinuity_track.txt");
 
-      if (file.exists() && currentStep == 0) {
-        file.delete();
-      }
+        if (file.exists() && currentStep == 0) {
+          file.delete();
+        }
 
-      FileWriter fstream = new FileWriter(file, true);
-      BufferedWriter out = new BufferedWriter(fstream);
+        FileWriter fstream = new FileWriter(file, true);
+        BufferedWriter out = new BufferedWriter(fstream);
 
-      out.write(" *** Step: " + currentStep + "; LF: " + fmt.format(loadFactorTotal) + " ***"
-          + "\n\n Active cells with embedded discontinuity:\n");
+        out.write(" *** Step: " + currentStep + "; LF: " + fmt.format(loadFactorTotal) + " ***"
+            + "\n\n Active cells with embedded discontinuity:\n");
 
-      for (int i = 0; i < model.getElementsList().size(); i++) {
+        for (int i = 0; i < model.getElementsList().size(); i++) {
 
-        Element elem = model.getElementsList().get(i);
+          Element elem = model.getElementsList().get(i);
 
-        if (((BemElement) elem).isActive() && elem instanceof BemElementWithEmbeddedDiscont) {
+          if (((BemElement) elem).isActive() && elem instanceof BemElementWithEmbeddedDiscont) {
 
-          out.write("\n  *** Element: " + elem.getLabel() + "\n\n  Incidence:\n");
+            out.write("\n  *** Element: " + elem.getLabel() + "\n\n  Incidence:\n");
 
-          for (int j = 0; j < elem.getIncidence().size(); j++) {
-            out.write("  " + elem.getIncidence().get(j).getLabel() + " (" + elem.getIncidence().get(j).getNode().getX()
-                + ", " + elem.getIncidence().get(j).getNode().getY() + ")\n");
-          }
+            for (int j = 0; j < elem.getIncidence().size(); j++) {
+              out.write("  " + elem.getIncidence().get(j).getLabel() + " (" + elem.getIncidence().get(j).getNode().getX()
+                  + ", " + elem.getIncidence().get(j).getNode().getY() + ")\n");
+            }
 
-          out.write("\n  Geometric Incidences:\n");
+            out.write("\n  Geometric Incidences:\n");
 
-          for (int j = 0; j < ((BemConstantElement) elem).getGeometricIncidences().size(); j++) {
-            out.write("  " + ((BemConstantElement) elem).getGeometricIncidences().get(j).getLabel() + " ("
-                + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getX() + ", "
-                + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getY() + ")\n");
-          }
+            for (int j = 0; j < ((BemConstantElement) elem).getGeometricIncidences().size(); j++) {
+              out.write("  " + ((BemConstantElement) elem).getGeometricIncidences().get(j).getLabel() + " ("
+                  + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getX() + ", "
+                  + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getY() + ")\n");
+            }
 
-          out.write("\n  Discontinuity activated = "
-              + ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getDiscontActiveStatus()
-              + "\n");
+            out.write("\n  Discontinuity activated = "
+                + ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                    .getDiscontActiveStatus()
+                + "\n");
 
-          out.write("\n  Discontinuity bandwidth = "
-              + ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getDiscontinuityBandwidth());
+            out.write("\n  Discontinuity bandwidth = "
+                + ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                    .getDiscontinuityBandwidth());
 
-          out.write("\n\n  Discontinuity normal dir = "
-              + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getDiscontinuityNormalVector().getElement(0))
-              + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getDiscontinuityNormalVector().getElement(1)));
+            out.write("\n\n  Discontinuity normal dir = "
+                + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                    .getDiscontinuityNormalVector().getElement(0))
+                + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                    .getDiscontinuityNormalVector().getElement(1)));
 
-          out.write("\n\n  Initial discont. edge =");
-          for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialEdge().size(); j++) {
+            out.write("\n\n  Initial discont. edge =");
+            for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialEdge().size(); j++) {
+              out.write(
+                  "   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialEdge().get(j).getLabel());
+            }
             out.write(
-                "   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialEdge().get(j).getLabel());
+                "\n  Relative Position = " + fmt.format(((BemElementWithEmbeddedDiscont) elem).getInitDiscontPos()));
+
+            out.write("\n\n  Final discont. edge =");
+            for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalEdge().size(); j++) {
+              out.write("   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalEdge().get(j).getLabel());
+            }
+            out.write(
+                "\n  Relative Position = " + fmt.format(((BemElementWithEmbeddedDiscont) elem).getFinalDiscontPos()));
+
+            out.write("\n\n  Affected incidences =");
+            for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().size(); j++) {
+              out.write("   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().get(j).getLabel());
+            }
+
+            out.write("\n\n  Geometric Grad vector = "
+                + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                    .getGeometricGradientVector().getElement(0))
+                + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                    .getGeometricGradientVector().getElement(1)));
+
+            out.write("\n\n  Displacement jump vector = "
+                + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                    .getDisplacementJumpVector().getElement(0))
+                + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                    .getDisplacementJumpVector().getElement(1))
+                + "\n");
+
           }
-          out.write(
-              "\n  Relative Position = " + fmt.format(((BemElementWithEmbeddedDiscont) elem).getInitDiscontPos()));
-
-          out.write("\n\n  Final discont. edge =");
-          for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalEdge().size(); j++) {
-            out.write("   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalEdge().get(j).getLabel());
-          }
-          out.write(
-              "\n  Relative Position = " + fmt.format(((BemElementWithEmbeddedDiscont) elem).getFinalDiscontPos()));
-
-          out.write("\n\n  Affected incidences =");
-          for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().size(); j++) {
-            out.write("   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().get(j).getLabel());
-          }
-
-          out.write("\n\n  Geometric Grad vector = "
-              + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getGeometricGradientVector().getElement(0))
-              + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getGeometricGradientVector().getElement(1)));
-
-          out.write("\n\n  Displacement jump vector = "
-              + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getDisplacementJumpVector().getElement(0))
-              + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getDisplacementJumpVector().getElement(1))
-              + "\n");
 
         }
 
+        out.write("\n----------------------------------------------------------------------------------------------\n\n");
+
+        out.close();
+
+      } catch (IOException e) {
+        throw new UnsupportedOperationException("Exception.");
       }
-
-      out.write("\n----------------------------------------------------------------------------------------------\n\n");
-
-      out.close();
-
-    } catch (IOException e) {
-      throw new UnsupportedOperationException("Exception.");
     }
-
+    
   }
 
   /**

@@ -42,7 +42,9 @@ import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
 import br.ufmg.dees.insane.predefinedmodels.meshingfem.FemMesh;
 import br.ufmg.dees.insane.predefinedmodels.meshingfem.FemMesh2D;
+import br.ufmg.dees.insane.predefinedmodels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.MaterialSelector;
+import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
@@ -169,5 +171,20 @@ public class FemDamagedBeam extends FemModelInstance {
     // ------------------------------------
 
   }
+  
+  @Override
+  public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
+
+    if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
+      double dispTotalFactor = -1.5;
+      String nodeControl = "15";
+      int directionControl = 2;
+      IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(dispTotalFactor, nodeControl, directionControl, solution);
+      return true;
+    }
+    
+    return false;
+  }
+
 
 }

@@ -57,13 +57,13 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_ARREAINGRAFFEA1982;
-  private static MethodSelector method = MethodSelector.AUTO;
+  private static ModelSelector problem = ModelSelector.FEM_DAMAGED_BEAM;
+  private static MethodSelector method = MethodSelector.FEM;
 
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
   private static int threadsToAssembly = 8;
 
-  private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;
+  private static String material = MaterialSelector.M_MAZARS_LEMAITRE;
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   
   private static ConstModelType cmt = ConstModelType.LOCAL;
@@ -71,7 +71,7 @@ public class Solver {
   private static double nonLocalDimL = 30.;
   private static double nonLocalConst = 0.5;
   
-  private static String analysis = AnalysisSelector.AUTO;
+  private static String analysis = AnalysisSelector.STATIC_EQUILIBRIUM_PATH;
 
   private static String solverType = AnalysisSelector.CROUT;
 
@@ -116,7 +116,7 @@ public class Solver {
   // same approximation.
 
   private static String shapeType1D = ShapeTypeSelector.LINEAR;
-  private static String shapeType2D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT;
+  private static String shapeType2D = ShapeTypeSelector.LINEAR;
   private static String shapeType3D = ShapeTypeSelector.NONE;
 
   private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
