@@ -117,8 +117,15 @@ public class DiscontinuityByGfem {
   /** The second point of discontinuity in the element. */
   public static final String ELM_SECOND_POINT = "ELM_SECOND_POINT";
 
+  /**
+   * Strings that define the approach method used in the Heaviside enrichment
+   * (GFEM or SGFEM) and the Heaviside Function used (standard or linear)
+   */
+
   private String methodApproach;
   private String heavisideApproach;
+
+  private boolean isCrackOnEdgeAndElementsOnRight = false;
 
   /**
    * The default constructor of this Discontinuity.
@@ -242,12 +249,6 @@ public class DiscontinuityByGfem {
     } else if (enrichAux instanceof DiscontinuousEnrichment) {
       ((DiscontinuousEnrichment) enrichAux).setDiscontinuity(this);
     }
-    // DiscontinuityBySGfem discAux = new DiscontinuityBySGfem();
-    // discAux.setFirstPoint(firstPoint);
-    // discAux.setLastPoint(lastPoint);
-    // discAux.setLabel(label);
-    // discAux.setElements(elements);
-    // discAux.buildNotch();
     this.buildNotch();
   }
 
@@ -547,7 +548,7 @@ public class DiscontinuityByGfem {
 
     if (onlyOneElement) {
       // // The single element.
-      
+
       firstElementEdges = elemDiscontinuity.get(0).getShape().getLines(elemDiscontinuity.get(0).getIncidence());
 
       if (isCrackOnEdgeOfOnlyOneElement) {
@@ -566,6 +567,30 @@ public class DiscontinuityByGfem {
           if (ComputationalGeometry.isSegmentOnStraightLine(firstPoint, lastPoint, pIni, pFin)
               || ComputationalGeometry.isSegmentOnStraightLine(pIni, pFin, firstPoint, lastPoint)) {
             edgeDiscontinuity = firstElementEdges.get(i);
+
+            // Verifying if the element is on right or left of crack
+
+            IPoint3d analysisPoint = new IPoint3d();
+
+            for (int l = 0; l < elemDiscontinuity.get(0).getIncidence().size(); l++) {
+              if (!edgeDiscontinuity.getNodes().contains(elemDiscontinuity.get(0).getIncidence().get(l))) {
+                analysisPoint = elemDiscontinuity.get(0).getIncidence().get(l).getNode().getPoint();
+                break;
+              }
+            }
+
+            IPoint3d ab = new IPoint3d(lastPoint.getX() - firstPoint.getX(), lastPoint.getY() - firstPoint.getY(),
+                lastPoint.getZ() - firstPoint.getZ());
+            IPoint3d ac = new IPoint3d(analysisPoint.getX() - firstPoint.getX(),
+                analysisPoint.getY() - firstPoint.getY(), analysisPoint.getZ() - firstPoint.getZ());
+
+            double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
+
+            if (abxac < 0) {
+              isCrackOnEdgeAndElementsOnRight = true;
+            }
+
+            // End of verification
 
             // Verifying if the firstPoint of crack isn't a nodal point of the
             // element
@@ -872,6 +897,30 @@ public class DiscontinuityByGfem {
                 pNotTouchedByFirstPoint = pFinLabel;
               }
             }
+
+            // Verifying if the element is on right or left of crack
+
+            IPoint3d analysisPoint = new IPoint3d();
+
+            for (int l = 0; l < elemDiscontinuity.get(0).getIncidence().size(); l++) {
+              if (!edgeDiscontinuity.getNodes().contains(elemDiscontinuity.get(0).getIncidence().get(l))) {
+                analysisPoint = elemDiscontinuity.get(0).getIncidence().get(l).getNode().getPoint();
+                break;
+              }
+            }
+
+            IPoint3d ab = new IPoint3d(firstElementSecondPoint.getX() - firstPoint.getX(),
+                firstElementSecondPoint.getY() - firstPoint.getY(), firstElementSecondPoint.getZ() - firstPoint.getZ());
+            IPoint3d ac = new IPoint3d(analysisPoint.getX() - firstPoint.getX(),
+                analysisPoint.getY() - firstPoint.getY(), analysisPoint.getZ() - firstPoint.getZ());
+
+            double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
+
+            if (abxac < 0) {
+              isCrackOnEdgeAndElementsOnRight = true;
+            }
+
+            // End of verification
 
             if ((this.methodApproach.trim().equals("GFEM")) && isFirstPointAnElementNode) {
               for (int j = 0; j < elemDiscontinuity.get(0).getIncidence().size(); j++) {
@@ -2661,6 +2710,14 @@ public class DiscontinuityByGfem {
 
   public void setHeavisideApproach(String heavisideApproach) {
     this.heavisideApproach = heavisideApproach;
+  }
+
+  public boolean isCrackOnEdgeAndElementsOnRight() {
+    return isCrackOnEdgeAndElementsOnRight;
+  }
+
+  public void setCrackOnEdgeAndElementsOnRight(boolean isCrackOnEdgeAndElementsOnRight) {
+    this.isCrackOnEdgeAndElementsOnRight = isCrackOnEdgeAndElementsOnRight;
   }
 
 }

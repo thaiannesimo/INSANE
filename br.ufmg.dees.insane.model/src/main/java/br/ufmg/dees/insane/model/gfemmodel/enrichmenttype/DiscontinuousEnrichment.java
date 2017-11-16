@@ -54,9 +54,10 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   private CrackGrowthByGfem discontinuityCrack;
   private DiscontinuityByGfem discontinuity;
   private String discontinuityType;
-  
+
   /**
-   * String that identifies the discontinuity that belongs to DiscontinuousEnrichment 
+   * String that identifies the discontinuity that belongs to
+   * DiscontinuousEnrichment
    */
   private String discontinuityLabel;
 
@@ -113,11 +114,18 @@ public class DiscontinuousEnrichment extends EnrichmentType {
         analysisPoint.getZ() - firstPoint.getZ());
 
     double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
-
-    if (abxac <= 0) { // On the right of the vector ab.
-      multipliers.add(1.0);
-    } else { // On the left or on the vector ab.
-      multipliers.add(0.0);
+    if (discontinuity.isCrackOnEdgeAndElementsOnRight()) {
+      if (abxac < 0) { // On the right of the vector ab.
+        multipliers.add(1.0);
+      } else { // On the left or on the vector ab.
+        multipliers.add(0.0);
+      }
+    } else {
+      if (abxac <= 0) { // On the right of the vector ab.
+        multipliers.add(1.0);
+      } else { // On the left or on the vector ab.
+        multipliers.add(0.0);
+      }
     }
 
     // all nodal dofs have the same multiplier, then:
@@ -226,7 +234,6 @@ public class DiscontinuousEnrichment extends EnrichmentType {
     // TODO Auto-generated method stub
     return 0;
   }
-
 
   @Override
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
@@ -344,7 +351,6 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 
   }
 
-
   /**
    * 
    * @return discontinuityLabel
@@ -353,9 +359,10 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   public String getDiscontinuityLabel() {
     return discontinuityLabel;
   }
-  
+
   /**
-   * @param discontinuityLabel Label of discontinuity used
+   * @param discontinuityLabel
+   *          Label of discontinuity used
    */
 
   public void setDiscontinuityLabel(String discontinuityLabel) {
@@ -363,7 +370,8 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   }
 
   /**
-   * @param discontinuity the discontinuity to set
+   * @param discontinuity
+   *          the discontinuity to set
    */
   public void setDiscontinuity(CrackGrowthByGfem discontinuity) {
     this.discontinuityCrack = discontinuity;
@@ -372,17 +380,17 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   }
 
   /**
-   * @param discontinuity the discontinuity to set
+   * @param discontinuity
+   *          the discontinuity to set
    */
   public void setDiscontinuity(DiscontinuityByGfem discontinuity) {
     this.discontinuity = discontinuity;
     this.discontinuityType = "DiscontinuityByGfem";
   }
-  
+
   @Override
   public int getAddedDofs() {
     return 2;
   }
-
 
 }
