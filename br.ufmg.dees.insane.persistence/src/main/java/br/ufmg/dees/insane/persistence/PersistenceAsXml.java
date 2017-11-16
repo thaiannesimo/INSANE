@@ -11637,7 +11637,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               n = auxElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shape.toVector(), cN);
             }
             
-           // System.out.println("local derivatives: " + "row " + localDerivates.getNumRow() + " col " + localDerivates.getNumCol()  + " " + localDerivates);
             System.out.println("shape: " + "row " + shape.getNumRow() + " col " + shape.getNumCol()  + " " + shape);
             System.out.println("n: "  + "row " + n.getNumRow() + " col " + n.getNumCol()  + " " + n);
 
