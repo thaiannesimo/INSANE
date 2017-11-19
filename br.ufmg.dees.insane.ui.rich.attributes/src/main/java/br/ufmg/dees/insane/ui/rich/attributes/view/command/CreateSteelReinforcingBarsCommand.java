@@ -125,17 +125,21 @@ public class CreateSteelReinforcingBarsCommand implements Command {
         Vertex vertexIntersectionBarEdge = null;
         ArrayList<IPoint3d> vertices = new ArrayList<IPoint3d>();
         ArrayList<IPoint3d> edgeInitialPoint = new ArrayList<IPoint3d>();
-        Face face;
+        Face faceClone;
+        Face faceModel;
+        String faceId;
 
         Vertex initialPoint = controller.getSelectedVerticesList().get(0);
         Vertex finalPoint = controller.getSelectedVerticesList().get(1);
         
+        ArrayList<Edge> embeddedBarList = new ArrayList<Edge>();
+        Edge embeddedBar;
         
         for (int i = 0; i < faceListClone.size(); i++) {
-          face = faceListClone.get(i);
+          faceClone = faceListClone.get(i);
           vertices.clear();
-          for (int j = 0; j < face.getLoopList().get(0).getHalfEdgeList().size(); j++) {
-            halfEdge = face.getLoopList().get(0).getHalfEdgeList().get(j); 
+          for (int j = 0; j < faceClone.getLoopList().get(0).getHalfEdgeList().size(); j++) {
+            halfEdge = faceClone.getLoopList().get(0).getHalfEdgeList().get(j); 
             vertices.add(halfEdge.getVertex().getCoords());
           }
           // verifies if the initial point interacts with the current face
@@ -213,8 +217,25 @@ public class CreateSteelReinforcingBarsCommand implements Command {
                 }
               } 
               
-              faceListClone.remove(face);
+              faceId = faceClone.getId();
+              
+              // stores the embedded bars in the map of the corresponding face
+              faceModel = dataStructureModel.getFace(faceId);
+              
+              if (faceModel.getValues().containsKey("embeddedBarList")) {
+                ((ArrayList<Edge>)(faceModel.getValues().get("embeddedBarList"))).add(dataStructureBars.getEdgesList().getLast());
+              } else {
+                embeddedBarList.add(dataStructureBars.getEdgesList().getLast());
+                faceModel.setValue("embeddedBarList", embeddedBarList);
+              }
+              
+              faceListClone.remove(faceClone);
               i = -1;
+              embeddedBarList.clear();
+              
+              // stores a key in the hashmap of the embedded bar to differentiate it
+              embeddedBar = dataStructureBars.getEdgesList().getLast();
+              embeddedBar.setValue("embeddedBar", "yes");
               
             } else {
               if (isInitialPointInOrOnPolygon && isFinalPointInOrOnPolygon) {
@@ -264,6 +285,25 @@ public class CreateSteelReinforcingBarsCommand implements Command {
                   Collections.reverse(internalVertices);
                   leftHalfEdge.getInternalVertices().addAll(internalVertices);
                 } 
+                
+                faceId = faceClone.getId();
+                
+                // stores the embedded bars in the map of the corresponding face
+                faceModel = dataStructureModel.getFace(faceId);
+                
+                if (faceModel.getValues().containsKey("embeddedBarList")) {
+                  ((ArrayList<Edge>)(faceModel.getValues().get("embeddedBarList"))).add(dataStructureBars.getEdgesList().getLast());
+                } else {
+                  embeddedBarList.add(dataStructureBars.getEdgesList().getLast());
+                  faceModel.setValue("embeddedBarList", embeddedBarList);
+                }
+                
+                embeddedBarList.clear();
+                
+                // stores a key in the hashmap of the embedded bar to differentiate it
+                embeddedBar = dataStructureBars.getEdgesList().getLast();
+                embeddedBar.setValue("embeddedBar", "yes");
+                
               }
             }
           }

@@ -587,13 +587,26 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   @SuppressWarnings("unchecked")
   public FemModel buildFemModel(HalfEdgeDataStructure dataStructureGraphicalEnvironment) {
     
+    
+    
     LinkedList<Edge> bars = barsDataStructure.getEdgesList();
     LinkedList<Edge> discreteBarsWithBondSlip = null;
+    LinkedList<Edge> discreteBars = new LinkedList<Edge>();
+    LinkedList<Edge> embeddedBars = new LinkedList<Edge>();
+    
     Edge bar;
     
-    withBondSlip = false;
     for (int i = 0; i < bars.size(); i++) {
-      bar = bars.get(i);
+      if (bars.get(i).getValues().containsKey("embeddedBar")) {
+        embeddedBars.add(bars.get(i));
+      } else {
+        discreteBars.add(bars.get(i));
+      }
+    }
+    
+    withBondSlip = false;
+    for (int i = 0; i < discreteBars.size(); i++) {
+      bar = discreteBars.get(i);
       if (((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial() instanceof LinearElasticIsotropicBondSlip) {
         withBondSlip = true;
         break;
@@ -608,8 +621,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       dataStructure = dataStructureGraphicalEnvironment.clone();
       
       // Clone the bars using vertices of new data structure
-      LinkedList<Edge> oldBars =  bars;
-      bars = new LinkedList<Edge>();
+      LinkedList<Edge> oldBars =  discreteBars;
+      discreteBars = new LinkedList<Edge>();
       Edge oldBar, newBar;
       LinkedList<Vertex> internalVertices = new LinkedList<Vertex>();
       for (int i = 0; i < oldBars.size(); i++) {
@@ -629,13 +642,13 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         
         newBar.getValues().putAll(oldBar.getValues());
         
-        bars.add(newBar);       
+        discreteBars.add(newBar);       
       }
       
-      // Identify bars with bond slip
+      // Identify discrete bars with bond slip
       discreteBarsWithBondSlip = new LinkedList<Edge>();
-      for (int i = 0; i < bars.size(); i++) {
-        bar = bars.get(i);
+      for (int i = 0; i < discreteBars.size(); i++) {
+        bar = discreteBars.get(i);
         if (((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial() instanceof LinearElasticIsotropicBondSlip && !bar.getValues().containsKey("embeddedBar")){
           discreteBarsWithBondSlip.add(bar);
         }
@@ -1644,7 +1657,28 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     
     // Steel Reinforcing Bars //
     
-    if (!bars.isEmpty()) {
+    // Creates embedded bars
+    if (!embeddedBars.isEmpty()) {
+      
+     LinkedList<Face> faceList = dataStructure.getFacesList();
+     LinkedList<Face> faceWithBarList = dataStructure.getFacesList();
+     Face face;
+     
+     for (int i = 0; i < faceList.size(); i++) {
+       face = faceList.get(i);
+       if (face.getValues().containsKey("embeddedBarList")) {
+         faceWithBarList.add(face);
+       }
+     }
+     for (int i = 0; i < faceWithBarList.size(); i++) {
+       
+     }
+     
+     
+    }
+    
+    // Creates discrete bars
+    if (!discreteBars.isEmpty()) {
       
       ArrayList<Vertex> barIncidence = new ArrayList<Vertex>();
      
@@ -1681,9 +1715,9 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       // Creating bar elements
       
       ParametricElement barElement;
-      for (int i = 0; i < bars.size(); i++) {
+      for (int i = 0; i < discreteBars.size(); i++) {
         
-        bar = bars.get(i);
+        bar = discreteBars.get(i);
         barElement = new Bar();
         barElement.setLabel("Bar" + bar.getId());
         barElement.setAnalysisModel(barsAnalysisModel);

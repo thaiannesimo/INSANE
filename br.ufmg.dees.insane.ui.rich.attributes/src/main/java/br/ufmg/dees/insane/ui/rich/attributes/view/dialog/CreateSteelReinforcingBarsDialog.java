@@ -1146,6 +1146,10 @@ public class CreateSteelReinforcingBarsDialog extends JDialog implements ActionL
                             
                             embeddedBarList.clear();
                             
+                            // stores a key in the hashmap of the embedded bar to differentiate it
+                            embeddedBar = dataStructureBars.getEdgesList().getLast();
+                            embeddedBar.setValue("embeddedBar", "yes");
+                            
                           }
                         }
                       }
