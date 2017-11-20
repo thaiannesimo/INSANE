@@ -26,6 +26,10 @@
 
 package br.ufmg.dees.insane.solution;
 
+import java.io.Serializable;
+import java.util.Observable;
+import java.util.Observer;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.Beam;
@@ -60,10 +64,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
-
-import java.io.Serializable;
-import java.util.Observable;
-import java.util.Observer;
 
 /**
  * A class representing a Thermo-Structural Solver.

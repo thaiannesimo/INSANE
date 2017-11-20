@@ -26,10 +26,10 @@
 
 package br.ufmg.dees.insane.solution.iterativestrategy;
 
-import br.ufmg.dees.insane.solution.step.Step;
-
 import java.io.Serializable;
 import java.util.HashMap;
+
+import br.ufmg.dees.insane.solution.step.Step;
 
 /**
  * A class defining a Load Control.

@@ -26,11 +26,11 @@
 
 package br.ufmg.dees.insane.solution.iterativestrategy;
 
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
-import java.util.HashMap;
 
 /**
  * A class defining a Generalized Displacement Control.

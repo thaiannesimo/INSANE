@@ -26,14 +26,14 @@
 
 package br.ufmg.dees.insane.solution;
 
+import java.util.ArrayList;
+import java.util.Observable;
+import java.util.Observer;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
-
-import java.util.ArrayList;
-import java.util.Observable;
-import java.util.Observer;
 
 /**
  * A class defining a solution for the discretized equation Ax" + Bx' + Cx = R -

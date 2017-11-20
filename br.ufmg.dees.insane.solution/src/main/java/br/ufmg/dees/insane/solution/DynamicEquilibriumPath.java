@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.solution;
 
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.Beam;
@@ -54,8 +56,6 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
-
-import java.util.HashMap;
 
 /**
  * A class defining a Dynamic Equilibrium Path.

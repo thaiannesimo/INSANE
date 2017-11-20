@@ -51,7 +51,7 @@ public class GeometricallyNonLinearTl extends Parametric {
 
   @Override
   public String getLabel() {
-    return "GeometricallyNonLinearTL";
+    return "GeometricallyNonLinearTl";
   }
 
   @Override

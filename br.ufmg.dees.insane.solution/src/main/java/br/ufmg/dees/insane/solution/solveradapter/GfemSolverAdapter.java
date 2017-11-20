@@ -44,7 +44,7 @@ public class GfemSolverAdapter extends SolverAdapter {
     // IVector res = sel.croutSolver(c, p);
     // IVector res = sel.babuskaSolverWithPCCGDiag(c, p);
     // IVector res = sel.babuskaSolverWithPCCGCholInc(c, p);
-    // IVector res = sel.babuskaSolverWithCholesky(c, p);
+   //  IVector res = sel.babuskaSolverWithCholesky(c, p);
     IVector res = sel.babuskaSolverWithCrout(c, p);
     // IVector res = sel.preconditionedConjugateGradientsSolver(c, p);
     return res;

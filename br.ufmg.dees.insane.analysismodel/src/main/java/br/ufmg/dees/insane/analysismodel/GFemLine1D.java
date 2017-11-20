@@ -82,6 +82,13 @@ public class GFemLine1D extends Line1D implements GFemAnalysisModel {
     
     return null;
   }
+  
+  //pra não linearidade geométrica matriz nao linear
+  @Override
+  public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IMatrix n, IMatrix c, IMatrix u) {
+    
+    return null;
+  }
 
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn) {

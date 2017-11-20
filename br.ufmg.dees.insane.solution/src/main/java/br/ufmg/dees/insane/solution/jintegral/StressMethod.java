@@ -26,14 +26,14 @@
 
 package br.ufmg.dees.insane.solution.jintegral;
 
+import java.util.ArrayList;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
-import java.util.ArrayList;
-import java.util.ListIterator;
 
 /**
  * A class representing a stress method to calculate SIF for LEFM. Ref. A

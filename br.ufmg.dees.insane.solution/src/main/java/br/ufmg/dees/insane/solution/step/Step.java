@@ -26,14 +26,14 @@
 
 package br.ufmg.dees.insane.solution.step;
 
+import java.util.Observer;
+
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.solveradapter.SolverAdapter;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
-
-import java.util.Observer;
 
 /**
  * A class defining a Step.

@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.solution.step;
 
+import java.io.Serializable;
+import java.util.Observable;
+
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.model.Model;
@@ -37,9 +40,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearalgebra.SkylineMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
-
-import java.io.Serializable;
-import java.util.Observable;
 
 /**
  * A class defining a Standard Newton-Rapson.

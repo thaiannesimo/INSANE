@@ -26,10 +26,10 @@
 
 package br.ufmg.dees.insane.solution.iterativestrategy;
 
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.Step;
-
-import java.util.HashMap;
 
 /**
  * A class defining a Orthogonal Residue Control.

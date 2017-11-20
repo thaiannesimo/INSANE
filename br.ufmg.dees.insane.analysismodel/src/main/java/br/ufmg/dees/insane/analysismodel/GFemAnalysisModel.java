@@ -127,4 +127,18 @@ public interface GFemAnalysisModel {
    */
   public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IMatrix n, IMatrix c, IMatrix u);
 
+
+  /**
+   * Returns the Almansi Internal Variables.
+   *  
+   * @param d The matrix containing derivates of the shape functions.
+   * @param d2 The matrix containing local second derivates of shape functions.
+   * @param n The vector containing shape functions.
+   * @param c The matrix containing nodal coordinates.
+   * @param u The vector containing the nodal state variables
+   * @return the Almansi Internal Variables
+   */
+  public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IMatrix n, IMatrix c, IMatrix u);
+  
 }
+

@@ -26,10 +26,10 @@
 
 package br.ufmg.dees.insane.solution.iterativestrategy;
 
+import java.io.Serializable;
+
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
-
-import java.io.Serializable;
 
 /**
  * A class defining a Displacement Control.

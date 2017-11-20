@@ -26,10 +26,10 @@
 
 package br.ufmg.dees.insane.solution;
 
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.values.ValueCombination;
-
-import java.util.HashMap;
 
 /**
  * A class representing a modal solution by displacement superposition.
