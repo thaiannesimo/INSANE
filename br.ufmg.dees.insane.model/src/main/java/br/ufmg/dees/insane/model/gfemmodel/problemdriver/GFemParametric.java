@@ -108,28 +108,34 @@ public class GFemParametric extends SolidMech {
 				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, aux);
 				IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 				IMatrix matrixB;
-		//		if(aux instanceof GFemElement){
-				  IMatrix shapeFunction = shape.getShapeFunction(naturalCoords, aux);
-				  matrixB = ((GFemAnalysisModel) analysisModel).getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-	//			}else{
-		//		  IVector shapeFunction = new IVector(1);
-		//		  matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-		//		}
+			  IMatrix shapeFunction = shape.getShapeFunction(naturalCoords, aux);
+
+			  matrixB = ((GFemAnalysisModel) analysisModel).getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
 				matrixB = degeneration.internalVariableOperatorModifier(matrixB);
+				
 				IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
+				
 				IMatrix matrixC = degeneration.mountC();
+				
 				IMatrix k1 = new IMatrix(matrixB.getNumCol(), matrixC.getNumCol());
 				k1.mulTransposeLeft(matrixB, matrixC);
+				
 				stiffnessMatrix.mul(k1, matrixB);
+				
 				double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
 				double weight = degeneration.getRepresentation().getWeight();
 				double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
 				double coeff = aux.getElmCoefficient();
+				
 				stiffnessMatrix.setScale(weight * jac * integrationFactor * coeff);
+				
 				IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
+				
 				stiffnessMatrix.mul(matrixT);
+				
 				matrixT.transpose();
 				matrixT.mul(stiffnessMatrix);
+				
 				finalStiffnessMatrix.add(matrixT);
 			}
 		}else{
