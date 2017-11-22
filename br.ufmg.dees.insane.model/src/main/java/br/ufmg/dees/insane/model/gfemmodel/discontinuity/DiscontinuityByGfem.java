@@ -146,9 +146,8 @@ public class DiscontinuityByGfem {
    *          Discontinuity's label.
    * @param model
    *          The Model.
-   * @param approach
-   *          The String that distinguishes the approach of GFEM used.
    */
+
   public DiscontinuityByGfem(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model) {
     this.firstPoint = firstPoint;
     this.lastPoint = lastPoint;
@@ -160,6 +159,26 @@ public class DiscontinuityByGfem {
 
     this.buildNotch();
   }
+
+  /**
+   * The constructor of a "linear" Discontinuity (Suitable to represent a notch
+   * in SGFEM and GFEM approaches, using standard Heaviside Function or Linear
+   * Heaviside Function).
+   * 
+   * @param firstPoint
+   *          The first point of this linear Discontinuity (notch).
+   * @param lastPoint
+   *          The last point of this linear Discontinuity (notch).
+   * @param label
+   *          Discontinuity's label.
+   * @param model
+   *          The Model.
+   * @param methodApproach
+   *          The String that distinguishes which method is used (GFEM or SGFEM).
+   * @param heavisideApproach
+   *          The String that distinguishes which heaviside function is used (Standard or Linear).
+   * 
+   **/
 
   public DiscontinuityByGfem(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model, String methodApproach,
       String heavisideApproach) {
