@@ -83,7 +83,7 @@ public class EnrichedShape extends Shape implements Serializable {
       GFemElement elementFather = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
       e = elementFather;
     }
-
+    
     IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
     IVector originalShapeFunction = originalShape.getShapeFunction(g, cN);
     IVector nCgC = e.getCartesianPointCoords(g);
@@ -340,8 +340,15 @@ public class EnrichedShape extends Shape implements Serializable {
       GFemElement elementFather = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
       e = elementFather;
     }
+    
+    IMatrix cN;
 
-    IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
+    if (e.getProblemDriver().getLabel().equals("GFemGeometricallyNonLinearUl")) {
+        cN = e.getUpdatedCartesianNodalCoordsMatrix();
+    } else {
+        cN = e.getLocalCartesianNodalCoordsMatrix();
+    }
+    
     IVector originalShapeFunction = originalShape.getShapeFunction(g, cN);
     IVector nCgC = e.getCartesianPointCoords(g);
     IMatrix puLocalDerivedShapeFunction = originalShape.getDerivedShapeFunction(g, cN);
