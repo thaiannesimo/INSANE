@@ -279,6 +279,7 @@
         <xs:element minOccurs="0" name="MaterialLabelsList" type="xs:string" />
         <xs:element minOccurs="0" name="DegenerationLabelsList" type="xs:string" />
         <xs:element minOccurs="0" name="IrregularityParameters" type="xs:string" />
+        <xs:element minOccurs="0" name="PrescribedMesoRegion" type="xs:string" />
         <!-- Continuous Curve -->
         <xs:element minOccurs="0" name="MaxSieveSize" type="xs:double" />
         <xs:element minOccurs="0" name="MinSieveSize" type="xs:double" />
@@ -300,6 +301,7 @@
         <xs:element minOccurs="0" name="BasicCellSize" type="xs:double" />
         <xs:element minOccurs="0" name="MaterialLabelsList" type="xs:string" />
         <xs:element minOccurs="0" name="DegenerationLabelsList" type="xs:string" />
+        <xs:element minOccurs="0" name="IsWithMaterialCombination" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
