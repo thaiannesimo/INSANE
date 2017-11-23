@@ -306,6 +306,12 @@ public final class LoadXmlFileDialog extends JDialog {
           } else if (checkStepFile(name).equals("LOAD_COMBINATION")) {
             loadCombinationApprovedPerform();
             close();
+          } else if (checkStepFile(name).equals("STRUCTURAL_COMBINATION")) {
+            loadCombinationApprovedPerform();
+            close();
+          } else if (checkStepFile(name).equals("THERMAL_COMBINATION")) {
+            loadCombinationApprovedPerform();
+            close();
           } else {
             String message = "";
             message += "Couldn't open file!\n";
@@ -350,6 +356,10 @@ public final class LoadXmlFileDialog extends JDialog {
       contains = "MODE";
     } else if (s.contains("-LOAD_COMBINATION-")) {
       contains = "LOAD_COMBINATION";
+    } else if (s.contains("-STRUCTURAL_COMBINATION-")) {
+      contains = "STRUCTURAL_COMBINATION";      
+    } else if (s.contains("-THERMAL_COMBINATION-")) {
+      contains = "THERMAL_COMBINATION";           
     } else {
       contains = null;
     }
