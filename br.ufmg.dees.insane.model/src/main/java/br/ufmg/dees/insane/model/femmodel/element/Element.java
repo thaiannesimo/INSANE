@@ -1956,5 +1956,15 @@ public abstract class Element implements Serializable, Comparable<Element> {
   public void setIntegrationPointType(int integrationPointType) {
     this.integrationPointType = integrationPointType;
   }
+  
+  /**
+   * Removes all entries inside the list of degenerations except the first.
+   */
+  public void resetDegenerationsList() {
+    for (int i = degenerations.size() - 1 ; i > 0; i--) {
+      degenerations.remove(i);
+    }
+
+  }
 
 }
