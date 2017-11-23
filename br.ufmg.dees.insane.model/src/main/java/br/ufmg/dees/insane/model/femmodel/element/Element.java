@@ -202,6 +202,9 @@ public abstract class Element implements Serializable, Comparable<Element> {
   private boolean isSplit = false;
 
   private int integrationPointType = 0;
+  
+  /** Tag that indicates whether any dgn of this element had changed or not. */
+  private boolean hasChangedDegeneration = false; //RandomParticleDistributionModel
 
   /**
    * Returns the label of this Element.
@@ -1986,6 +1989,14 @@ public abstract class Element implements Serializable, Comparable<Element> {
     } 
     
     return volume;
+  }
+
+  public boolean hasChangedDegeneration() {
+    return hasChangedDegeneration;
+  }
+
+  public void setHasChangedDegeneration(boolean hasChangedDegeneration) {
+    this.hasChangedDegeneration = hasChangedDegeneration;
   }
 
 }
