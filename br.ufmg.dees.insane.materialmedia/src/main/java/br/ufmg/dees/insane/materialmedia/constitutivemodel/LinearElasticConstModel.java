@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.material.LinearElasticOrthotropic;
+import br.ufmg.dees.insane.materialmedia.material.LinearThermoStructuralIsotropicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.PolarLinearElasticIsotropic;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -93,7 +94,10 @@ public class LinearElasticConstModel extends ConstitutiveModel implements Serial
 
   @Override
   public void check(Material mat) throws MaterialNotValid {
-    if (!(mat instanceof LinearElasticIsotropic || mat instanceof LinearElasticOrthotropic || mat instanceof PolarLinearElasticIsotropic)) {
+    if (!(mat instanceof LinearElasticIsotropic
+        || mat instanceof LinearElasticOrthotropic
+        || mat instanceof PolarLinearElasticIsotropic
+        || mat instanceof LinearThermoStructuralIsotropicMaterial)) {
       throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
     }
   }
