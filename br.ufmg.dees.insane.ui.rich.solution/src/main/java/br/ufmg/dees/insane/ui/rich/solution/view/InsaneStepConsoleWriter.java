@@ -49,8 +49,10 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.WindowConstants;
 
+import br.ufmg.dees.insane.analysismodel.ThermoStructuralAm;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
@@ -345,6 +347,19 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
       this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight() + 50);
       this.textArea.append(s);
       cont++;
+    } else if (o instanceof FemModel) {
+      FemModel model = (FemModel) o;
+      if (model.getGlobalAnalysisModel() instanceof ThermoStructuralAm) {
+        ThermoStructuralAm am = (ThermoStructuralAm)model.getGlobalAnalysisModel();
+        s = bundle.getString("swSteadyState") + " \n";
+        s += bundle.getString("swSolvingFor") + " " + bundle.getString("swLoadComb") + " ";
+        if (am.isActivePhysicsThermal()) {
+          s += bundle.getString("swThermal") + " \n";
+        } else {
+          s += bundle.getString("swStructural") + " \n";
+        }
+      }
+      
     } else {
       s = bundle.getString("swSteadyState") + " \n";
       s += bundle.getString("swSolvingFor") + " " + bundle.getString("swLoadComb") + " " + bundle.getString("swNo")
