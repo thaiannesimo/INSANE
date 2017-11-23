@@ -27,58 +27,139 @@
 package br.ufmg.dees.insane.conditions;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
 
 import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryCondition;
 import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCombination;
 
 public class Conditions {  
   
+  public static String singlePhysicsBcs = "SINGLE_PHYSICS";
+  public static String multiphysicsBcs = "MULTI_PHYSICS";    
+  
   private ArrayList<StateVariableBoundaryCondition> stateVarBcs;
   private ArrayList<StateVariableBoundaryConditionCombination> stateVarBcCombinations;
-  private ArrayList<BoundaryConditionsSet> boundaryConditionsSetsList;
+  private HashMap<String,ArrayList> boundaryConditionsSetsList;
   
+  
+  /**
+   * The constructor.
+   */
   public Conditions() {
     stateVarBcs = new ArrayList<StateVariableBoundaryCondition>();
     stateVarBcCombinations = new ArrayList<StateVariableBoundaryConditionCombination>();
-    boundaryConditionsSetsList = new ArrayList<BoundaryConditionsSet>();
+    boundaryConditionsSetsList = new HashMap<String,ArrayList>();
+    boundaryConditionsSetsList.put(singlePhysicsBcs, new ArrayList<BoundaryConditionsSet>());
+    boundaryConditionsSetsList.put(multiphysicsBcs, new ArrayList<MultiphysicsBcSet>());
   }
   
+  /**
+   * Add a boundary condition on the state variable into the list.
+   */
   public void addStateVarBc(StateVariableBoundaryCondition stateVarBc) {
     stateVarBcs.add(stateVarBc);
   }
   
+  /**
+   * Add a combination of boundary conditions on the state variable into the list o combinations.
+   */
   public void addStateVarBcCombination(StateVariableBoundaryConditionCombination stateVarBcComb) {
     stateVarBcCombinations.add(stateVarBcComb);
   }  
  
+  /**
+   * Get the list of boundary conditions on the state variable.
+   */
   public ArrayList<StateVariableBoundaryCondition> getStateVarBcs() {
     return stateVarBcs;
   }
 
+  /**
+   * Set the list of boundary conditions on the state variable.
+   */
   public void setStateVarBcs(ArrayList<StateVariableBoundaryCondition> stateVarBcs) {
     this.stateVarBcs = stateVarBcs;
   }
 
+  /**
+   * Get the list of combinations of boundary conditions on the state variable.
+   */
   public ArrayList<StateVariableBoundaryConditionCombination> getStateVarBcCombinations() {
     return stateVarBcCombinations;
   }
   
+  
+  /**
+   * Get the single-physics combination by the Id (or label).
+   */
   public StateVariableBoundaryConditionCombination getStateVarBcCombination(String id) {
-    return stateVarBcCombinations.get(Integer.parseInt(id) - 1);
+    StateVariableBoundaryConditionCombination aux;
+    Iterator<StateVariableBoundaryConditionCombination> iter = stateVarBcCombinations.iterator();
+    while (iter.hasNext()) {
+      aux = iter.next();
+      if (aux.getLabel().equals(id)) {
+        return aux;
+      }        
+    }
+    return null;
   }
-
-  public void setStateVarBcCombinations(ArrayList<StateVariableBoundaryConditionCombination> stateVarBcCombinations) {
+  
+  /**
+   * Return a set of boundary conditions. A set of boundary conditions contains:
+   * - One reference to a combination of boundary conditions on the state variable;
+   * - One reference to a combination of boundary conditions on the dual variable.
+   */
+  public BoundaryConditionsSet getBoundaryconditionSet(String id) {
+    BoundaryConditionsSet aux;
+    Iterator<BoundaryConditionsSet> iter = boundaryConditionsSetsList
+        .get(singlePhysicsBcs).iterator();
+    while (iter.hasNext()) {
+      aux = iter.next();
+      if (aux.getLabel().equals(id)) {
+        return aux;
+      }        
+    }
+    return null;
+  }
+  
+  /**
+   * Set the list of combinations of boundary conditions on the state variable.
+   */
+  public void setStateVarBcCombinations(
+      ArrayList<StateVariableBoundaryConditionCombination> stateVarBcCombinations) {
     this.stateVarBcCombinations = stateVarBcCombinations;
   }
 
-  public ArrayList<BoundaryConditionsSet> getBoundaryConditionsSetsList() {
-    return boundaryConditionsSetsList;
-  }
+  /**
+   * Get the list of sets of boundary conditions. A set of boundary conditions contains:
+   * - One reference to a combination of boundary conditions on the state variable;
+   * - One reference to a combination of boundary conditions on the dual variable.
+   */
+  public ArrayList getBoundaryConditionsSetsList(String key) {
+    return boundaryConditionsSetsList.get(key);
+  }  
 
+  /**
+   * Add a set of boundary conditions to the list. A set of boundary conditions contains:
+   * - One reference to a combination of boundary conditions on the state variable;
+   * - One reference to a combination of boundary conditions on the dual variable.
+   */
   public void addBoundaryConditionsSet(BoundaryConditionsSet bcSet) {
-    boundaryConditionsSetsList.add(bcSet);
+    boundaryConditionsSetsList.get(singlePhysicsBcs).add(bcSet);
   }
   
+  /**
+   * Add a thermo-structural set of boundary conditions to the list.
+   * A thermo-structural set contains:
+   * - One reference to a thermal set of boundary conditions;
+   * - One reference to a structural set of boundary conditions.
+   */
+  public void addMultiphysicsBcSet(MultiphysicsBcSet multiphysicsBcSet) {
+    boundaryConditionsSetsList.get(multiphysicsBcs).add(multiphysicsBcSet);
+  }
+  
+
   
   
 }
