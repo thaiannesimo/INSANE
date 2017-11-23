@@ -1470,6 +1470,10 @@
         <!-- BEM begin -->
         <xs:element minOccurs="0" ref="TractionPrescribed" />
         <!-- BEM end -->
+		<!-- Multiphysics begin -->
+		<xs:element minOccurs="0" ref="StructuralMultiphysicsAnalysisModel" />
+		<xs:element minOccurs="0" ref="ThermalMultiphysicsAnalysisModel" />
+		<!-- Multiphysics end -->		
         <xs:element minOccurs="0" ref="ElementCrackPropagation" />
       </xs:all>
       <xs:attribute name="class" use="required" />
@@ -1505,6 +1509,8 @@
   <xs:element name="ValuesInterpolationFrom" type="xs:string" />
   <xs:element name="GlobalElement" type="xs:string" />
   <xs:element name="BoundaryInformation" type="xs:string" />
+  <xs:element name="StructuralMultiphysicsAnalysisModel" type="xs:NCName" />
+  <xs:element name="ThermalMultiphysicsAnalysisModel" type="xs:NCName" />
 
   <xs:element name="ElementInternalValues">
     <xs:complexType>
@@ -2480,7 +2486,7 @@
   <xs:element name="StateVarBcList">
     <xs:complexType>
       <xs:sequence>
-        <xs:element maxOccurs="unbounded" minOccurs="1" ref="NodeStateVarBc" />
+        <xs:element maxOccurs="unbounded" minOccurs="0" ref="NodeStateVarBc" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -2503,7 +2509,7 @@
   <xs:element name="StateVarBcCombination">
     <xs:complexType>
       <xs:sequence>
-        <xs:element maxOccurs="unbounded" ref="StateVarBcCase" />
+        <xs:element minOccurs="0" maxOccurs="unbounded" ref="StateVarBcCase" />
       </xs:sequence>
       <xs:attribute name="label" type="xs:string" use="required" />
 	  <xs:attribute name="confictSolutionStrategy" type="xs:string" use="required" />
@@ -2542,42 +2548,109 @@
     <xs:element name="BoundaryConditionSet">
       <xs:complexType>
 	    <xs:attribute name="label" type="xs:string" use="required" />
-	    <xs:attribute name="StateVarBcCombinationId" type="xs:string" use="required" />
-	    <xs:attribute name="DualVarBcCombinationId" type="xs:string" use="required" />
+	    <xs:attribute name="StateVarBcCombinationId" type="xs:string" use="optional" />
+	    <xs:attribute name="DualVarBcCombinationId" type="xs:string" use="optional" />
 	  </xs:complexType>
-    </xs:element>
+    </xs:element> 
 	
+  <!-- ************************************************************************************************************************** -->
+  <!-- Simulation Manager begin -->
+  <!-- XML Schema for SimulationManager -->
+  <!-- ************************************************************************************************************************** -->  
+    <xs:element name="SimulationManager">
+      <xs:complexType>
+	    <xs:all>
+	      <xs:element minOccurs="1" ref="DiscreteModelType" />
+	      <xs:element minOccurs="0" ref="GlobaAnalysisModels" />
+		  <xs:element minOccurs="0" ref="ProblemDrivers" />		
+		  <xs:element minOccurs="1" ref="SolutionType" />
+		  <xs:element minOccurs="1" ref="CombinationsList" />
+		  <xs:element minOccurs="0" ref="MultiphysicsCombinationsList" />	            
+      </xs:all>	  
+      <xs:attribute name="class" type="xs:NCName"  use="required"/>
+	  </xs:complexType>    	  
+    </xs:element>
+
+  <xs:element name="DiscreteModelType" type="xs:string" />
+  <xs:element name="SolutionType" type="xs:string" /> 
+
   <!-- ************************************************************************************************************************** -->
   <!-- CombinationsList begin -->
   <!-- XML Schema for CombinationsList -->
   <!-- ************************************************************************************************************************** -->   
     <xs:element name="CombinationsList">
 	  <xs:complexType>
-        <xs:sequence>
+	    <xs:sequence>
 	      <xs:element minOccurs="0" maxOccurs="unbounded" ref="BoundaryConditionSet" />
-        </xs:sequence>
+		</xs:sequence>
 	  </xs:complexType>
     </xs:element>	
-	<!-- CombinationsList end -->
-	
-	  <!-- ************************************************************************************************************************** -->
-  <!-- Simulation Manager begin -->
-  <!-- XML Schema for SimulationManager -->
-  <!-- ************************************************************************************************************************** -->  
-    <xs:element name="SimulationManager">
+  <!-- CombinationsList end -->  
+
+  <!-- ************************************************************************************************************************** -->
+  <!-- GlobaAnalysisModels to be reffered by the simulation manager begin -->
+  <!-- XML Schema for GlobaAnalysisModels -->
+  <!-- ************************************************************************************************************************** -->    
+  
+  <xs:element name="GlobaAnalysisModels">
+  <xs:complexType>
+  <xs:all>
+    <xs:element minOccurs="0" ref="MainAnalysisModel" />
+	<xs:element minOccurs="0" ref="ThermalAnalysisModel" />
+	<xs:element minOccurs="0" ref="StructuralAnalysisModel" />
+  </xs:all>
+  </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="MainAnalysisModel" type="xs:string" />
+  <xs:element name="ThermalAnalysisModel" type="xs:string" />
+  <xs:element name="StructuralAnalysisModel" type="xs:string" />
+  
+  <!-- GlobaAnalysisModels end -->  
+  
+
+  <!-- ************************************************************************************************************************** -->
+  <!-- ProblemDrivers to be reffered by the simulation manager begin -->
+  <!-- XML Schema for ProblemDrivers -->
+  <!-- ************************************************************************************************************************** -->    
+  
+  <xs:element name="ProblemDrivers">
+  <xs:complexType>
+  <xs:all>
+	<xs:element minOccurs="0" ref="ThermalProblemDriver" />
+	<xs:element minOccurs="0" ref="StructuralProblemDriver" />
+  </xs:all>
+  </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="ThermalProblemDriver" type="xs:string" />
+  <xs:element name="StructuralProblemDriver" type="xs:string" />
+  
+  <!-- ProblemDrivers end -->
+  
+  <!-- ************************************************************************************************************************** -->
+  <!-- Multiphysics Boundary Conditions to be reffered by the simulation manager begin -->
+  <!-- XML Schema for MultiphysicsBcList -->
+  <!-- ************************************************************************************************************************** -->    
+  
+  <xs:element name="MultiphysicsCombinationsList">
     <xs:complexType>
-      <xs:all>
-	    <xs:element minOccurs="1" maxOccurs="1" ref="DiscreteModelType" />
-	    <xs:element minOccurs="1" maxOccurs="1" ref="GlobaAnalysisModelType" />
-		<xs:element minOccurs="1" maxOccurs="1" ref="SolutionType" />
-		<xs:element minOccurs="1" maxOccurs="1" ref="CombinationsList" />
-      </xs:all>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="1" ref="MultiphysicsBcSet" />
+      </xs:sequence>
     </xs:complexType>
   </xs:element>
+  
+  
+  <xs:element name="MultiphysicsBcSet">
+  <xs:complexType>
+	    <xs:attribute name="label" type="xs:string" use="required" />
+	    <xs:attribute name="ThermalBcSetId" type="xs:string" use="required" />
+	    <xs:attribute name="StructuralBcSetId" type="xs:string" use="required" />
+  </xs:complexType>
+  </xs:element>
 
-  <xs:element name="DiscreteModelType" type="xs:string" />
-  <xs:element name="GlobaAnalysisModelType" type="xs:string" />
-  <xs:element name="SolutionType" type="xs:string" />  
+  <!-- MultiphysicsBcList end -->  
   
   <!-- Simulation Manager end -->  
 
