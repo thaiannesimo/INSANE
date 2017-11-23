@@ -361,6 +361,9 @@ public abstract class Material implements Serializable, Documentable {
     if (LinearElasticIsotropic.class.getSimpleName().equals(mat)) {
       material = new LinearElasticIsotropic();
     }
+    if (LinearThermoStructuralIsotropicMaterial.class.getSimpleName().equals(mat)) {
+      material = new LinearThermoStructuralIsotropicMaterial();
+    }        
     if (PolarLinearElasticIsotropic.class.getSimpleName().equals(mat)) {
       material = new PolarLinearElasticIsotropic();
     }
@@ -552,6 +555,9 @@ public abstract class Material implements Serializable, Documentable {
     }
     if (mat instanceof LinearElasticIsotropic) {
       return LinearElasticIsotropic.class.getSimpleName();
+    }
+    if (mat instanceof LinearThermoStructuralIsotropicMaterial) {
+      return LinearThermoStructuralIsotropicMaterial.class.getSimpleName();
     }
     if (mat instanceof PolarLinearElasticIsotropic) {
       return PolarLinearElasticIsotropic.class.getSimpleName();
