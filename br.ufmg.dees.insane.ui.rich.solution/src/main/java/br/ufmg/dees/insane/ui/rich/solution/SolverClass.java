@@ -105,9 +105,9 @@ public class SolverClass implements Runnable {
       if (isSynchSolver) {
         p.addObserver(syncSolverManager);
       }
-      SimulationManager am = p.getAnalysisManager();
-      am.solve();
-
+      SimulationManager sm = p.getSimulationManager();
+      sm.solve();
+      
       //Iterator<LoadCombination> it = p.getModel().getLoadCombinationsList().iterator();
 
       //while (it.hasNext()) {
@@ -121,8 +121,6 @@ public class SolverClass implements Runnable {
 //          ValueCombination restraintCombination = ite.next();
 //          p.getSolution().setRestraintCombination(restraintCombination);
 //        }
-
-      //}
 
     } catch (Exception e) {
       Toolkit.getDefaultToolkit().beep();
