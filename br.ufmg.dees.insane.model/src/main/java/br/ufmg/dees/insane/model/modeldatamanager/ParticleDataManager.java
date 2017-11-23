@@ -146,6 +146,7 @@ public class ParticleDataManager extends ModelDataManager {
   // # BEGIN CLASS METHODS #
   @Override
   public void init() {
+    System.out.println("\nGenerating particles...");
     startTime = System.currentTimeMillis();
     takeAndPlace();
     endTime = System.currentTimeMillis();
