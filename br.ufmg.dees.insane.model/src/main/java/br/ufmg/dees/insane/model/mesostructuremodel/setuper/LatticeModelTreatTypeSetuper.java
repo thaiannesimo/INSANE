@@ -1,12 +1,12 @@
-package br.ufmg.dees.insane.model.mesostructuremodel.setuper.numericaltreatmenttype;
+package br.ufmg.dees.insane.model.mesostructuremodel.setuper;
 
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.modeldatamanager.ModelDataManager;
 
-public class LatticeModelTreatType implements NumericalTreatmentType{
+public class LatticeModelTreatTypeSetuper implements Setuper {
 
   @Override
-  public void setUpNumericalTreatmentType(Model model, ModelDataManager dataManager) {
+  public void setUp(Model model, ModelDataManager dataManager) {
     // TODO Auto-generated method stub
     
   }

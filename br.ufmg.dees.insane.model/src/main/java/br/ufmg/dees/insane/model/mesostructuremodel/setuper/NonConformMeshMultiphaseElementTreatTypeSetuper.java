@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.model.mesostructuremodel.setuper.numericaltreatmenttype;
+package br.ufmg.dees.insane.model.mesostructuremodel.setuper;
 
 import java.util.ArrayList;
 import java.util.ListIterator;
@@ -72,7 +72,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @author Humberto Monteiro
  *
  */
-public class NonConformMeshMultiphaseElementTreatType implements NumericalTreatmentType {
+public class NonConformMeshMultiphaseElementTreatTypeSetuper implements Setuper {
   
   /**
    * Checks whether a element integration point (degeneration) is inside a particle 
@@ -93,8 +93,7 @@ public class NonConformMeshMultiphaseElementTreatType implements NumericalTreatm
    * 
    * @author Humberto Monteiro
    */
-  public void setUpNumericalTreatmentType(Model numericalModel, 
-      ModelDataManager dataManager) {
+  public void setUp(Model numericalModel, ModelDataManager dataManager) {
   
     // Picking elements
     for (Element element : numericalModel.getElementsList()) {

@@ -1,4 +1,4 @@
-package br.ufmg.dees.insane.model.mesostructuremodel.setuper.numericaltreatmenttype;
+package br.ufmg.dees.insane.model.mesostructuremodel.setuper;
 
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.modeldatamanager.ModelDataManager;
@@ -14,10 +14,10 @@ import br.ufmg.dees.insane.model.modeldatamanager.ModelDataManager;
  * @author Humberto Monteiro
  *
  */
-public class ConformMeshTreatType implements NumericalTreatmentType {
+public class ConformMeshTreatTypeSetuper implements Setuper {
   
   @Override
-  public void setUpNumericalTreatmentType(Model model, ModelDataManager dataManager) {
+  public void setUp(Model model, ModelDataManager dataManager) {
     // TODO Auto-generated method stub
     
   }

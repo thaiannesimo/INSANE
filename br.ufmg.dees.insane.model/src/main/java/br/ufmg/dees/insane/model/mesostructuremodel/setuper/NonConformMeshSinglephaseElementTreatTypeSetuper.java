@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.model.mesostructuremodel.setuper.numericaltreatmenttype;
+package br.ufmg.dees.insane.model.mesostructuremodel.setuper;
 
 import java.util.ArrayList;
 import java.util.ListIterator;
@@ -70,7 +70,7 @@ import br.ufmg.dees.insane.util.geometry.IPolygon;
  * @author Humberto Monteiro
  *
  */
-public class NonConformMeshSinglephaseElementTreatType implements NumericalTreatmentType {
+public class NonConformMeshSinglephaseElementTreatTypeSetuper implements Setuper {
   
   /** 
    * Checks whether the element barycentre is inside a particle or not; if it
@@ -91,8 +91,7 @@ public class NonConformMeshSinglephaseElementTreatType implements NumericalTreat
    * 
    * @author Humberto Monteiro
    */
-  public void setUpNumericalTreatmentType(Model numericalModel, 
-      ModelDataManager dataManager) {
+  public void setUp(Model numericalModel, ModelDataManager dataManager) {
     
     // Picking elements
     for (Element element : numericalModel.getElementsList()) {

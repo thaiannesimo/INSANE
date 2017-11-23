@@ -1,6 +1,15 @@
-package br.ufmg.dees.insane.model.mesostructuremodel.setuper.numericaltreatmenttype;
+package br.ufmg.dees.insane.model.mesostructuremodel.setuper;
 
-public class LevelSetEnrichmentTreatType {
-  //TODO
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.modeldatamanager.ModelDataManager;
+
+public class LevelSetEnrichmentTreatType implements Setuper {
+
+  @Override
+  public void setUp(Model numericalModel, ModelDataManager dataManager) {
+    // TODO Auto-generated method stub
+    
+  }
+
 
 }

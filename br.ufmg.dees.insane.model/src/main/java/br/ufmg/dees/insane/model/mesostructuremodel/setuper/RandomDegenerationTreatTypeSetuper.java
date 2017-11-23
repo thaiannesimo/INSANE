@@ -1,4 +1,4 @@
-package br.ufmg.dees.insane.model.mesostructuremodel.setuper.numericaltreatmenttype;
+package br.ufmg.dees.insane.model.mesostructuremodel.setuper;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
@@ -15,10 +15,10 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 import java.util.Random;
 
-public class RandomDegenerationTreatType implements NumericalTreatmentType {
+public class RandomDegenerationTreatTypeSetuper implements Setuper {
    
   @Override
-  public void setUpNumericalTreatmentType(Model numericalModel, ModelDataManager dataManager) {
+  public void setUp(Model numericalModel, ModelDataManager dataManager) {
     
     // Picking degenerations sample sizes
     ArrayList<Degeneration> dgnSampleSpace = computeDegenerationsSampleSpace(numericalModel);
