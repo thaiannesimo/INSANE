@@ -25,13 +25,13 @@ public class DiscontinuityBySGfem extends DiscontinuityByGfem {
 
   public DiscontinuityBySGfem(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model,
       StableDiscontinuousEnrichment enrich) {
-    firstPoint = firstPoint;
-    lastPoint = lastPoint;
-    label = label;
-    model = model;
-    elements = model.getElementsList();
-    enrichment2 = (StableDiscontinuousEnrichment) enrich;
-    enrichment2.setDiscontinuity(this);
+    this.firstPoint = firstPoint;
+    this.lastPoint = lastPoint;
+    this.label = label;
+    this.model = model;
+    this.elements = model.getElementsList();
+    this.enrichment2 = (StableDiscontinuousEnrichment) enrich;
+    this.enrichment2.setDiscontinuity(this);
 
     this.buildNotchSGfem();
   }
@@ -42,9 +42,9 @@ public class DiscontinuityBySGfem extends DiscontinuityByGfem {
     this.lastPoint = lastPoint;
     this.label = label;
     this.model = model;
-    elements = model.getElementsList();
-    enrichment3 = (StableLinearDiscontinuousEnrichment) enrichment;
-    enrichment3.setDiscontinuity(this);
+    this.elements = model.getElementsList();
+   this.enrichment3 = (StableLinearDiscontinuousEnrichment) enrichment;
+    this.enrichment3.setDiscontinuity(this);
 
     this.buildNotchSGfem();
   }
