@@ -432,7 +432,21 @@ public class MlsShape2D extends MfreeShape {
     if (envMap.get("INSANE_DEBUG") != null && envMap.get("INSANE_DEBUG").toLowerCase().equals("true")) {
       debug = true;
     }
-
+    
+//    if(el.getElementValues().containsKey("GLOBAL_ELEMENT")){
+//      Element elementSon = el;
+//
+//      // verifying if is global-local step 3 analysis - if is step 3, now the
+//      // element is global - to verify if the element is in step 3, observe if
+//      // there is more than 1 element son
+//      if (((ParametricElement) elementSon).isStep3()) {
+//        ParametricElement elementFather = ((ParametricElement) el.getElementValues("GLOBAL_ELEMENT"));
+//        el = elementFather;
+//      }
+//      
+//      return new IMatrix();
+//    
+//    } else {
     // Setup element contribution
     // TODO Check dimensions of matrices
     int m = ((Polynomial) getBf()).getNumberOfBasisFunctions();
@@ -548,15 +562,6 @@ public class MlsShape2D extends MfreeShape {
       } // end if outOfBoundary
     } // end while
 
-    // if (!foundElement) {
-    // System.out.format("** Point xq [%e, %e] is inside element %s%n",
-    // xq.getX(), xq.getY(), el.getLabel());
-    // } else {
-    // System.out.format("** Point xq [%e, %e] is not inside any element %n",
-    // xq.getX(), xq.getY());
-    // }
-
-    // int m = ((Polynomial) getBf()).getNumberOfBasisFunctions();
     int nNodes = nodes.size();
 
     IMatrix a = new IMatrix(m, m); // moment matrix
@@ -737,9 +742,10 @@ public class MlsShape2D extends MfreeShape {
     // A quick fix, although not efficient, follows
     IMatrix dphiT = new IMatrix(dphi.getNumCol(), dphi.getNumRow());
     dphiT.transpose(dphi);
-
+    
     return dphiT;
-  }
+  //  }
+    }
 
   @Override
   public double getShapeFunctionOnly(IPoint3d xq, MfreeNode node) {
