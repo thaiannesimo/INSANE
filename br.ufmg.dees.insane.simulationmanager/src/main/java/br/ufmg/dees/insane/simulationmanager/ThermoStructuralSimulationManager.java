@@ -87,12 +87,6 @@ public class ThermoStructuralSimulationManager  extends SimulationManager {
   }
   
   @Override
-  public void solve() {    
-    init();
-    loopThroughCombinationsAndSolve();
-  }
-  
-  @Override
   protected void loopThroughCombinationsAndSolve() {    
     //Loop through the multiphysics combinations:
     MultiphysicsBcSet activeMultiphysicsBcSet;
