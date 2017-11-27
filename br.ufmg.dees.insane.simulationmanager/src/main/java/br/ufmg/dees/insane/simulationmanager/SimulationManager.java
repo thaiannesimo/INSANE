@@ -90,7 +90,7 @@ public abstract class SimulationManager {
    */
   public void solve() {    
     init();
-    loopThroughCombinationsAndSolve();
+    this.loopThroughCombinationsAndSolve();
   }
 
   /**
