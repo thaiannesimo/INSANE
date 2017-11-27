@@ -670,7 +670,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   
   private void createMfreeBoundaryElementFromBoundaryInfo(){
     
-    
+    //Débora - não sei se este método está sendo usado. 
     ArrayList<Element> mfreeElementsList = ((MfreeModel)localAssembler.getModel()).getMfreeElementsList();
     Iterator<Element> mfreeElementsListIterator = mfreeElementsList.listIterator();
         
