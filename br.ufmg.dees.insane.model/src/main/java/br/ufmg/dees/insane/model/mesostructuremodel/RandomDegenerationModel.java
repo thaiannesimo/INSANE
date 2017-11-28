@@ -26,14 +26,11 @@
 
 package br.ufmg.dees.insane.model.mesostructuremodel;
 
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.setuper.RandomDegenerationTreatTypeSetuper;
-import br.ufmg.dees.insane.model.mesostructuremodel.setuper.Setuper;
-import br.ufmg.dees.insane.model.modeldatamanager.ModelDataManager;
+
+import java.util.ArrayList;
 
 /**
  * This model comprises a FemModel containing degenerations (integration points) with 
@@ -62,7 +59,7 @@ import br.ufmg.dees.insane.model.modeldatamanager.ModelDataManager;
  * 
  * <p><b>If you want to use this model with another material type, you need to
  * implement the material parameters combination inside 
- * {@link RandomDegenerationModel#combineMaterialProperties()}</b>
+ * {@link RandomDegenerationTreatTypeSetuper#combineMaterialProperties()}</b>
  * 
  * @author Humberto Monteiro
  *
@@ -96,10 +93,12 @@ public class RandomDegenerationModel extends FemModel {
   /** The numerical treatment type of this model. */
   private RandomDegenerationTreatTypeSetuper rdtt = new RandomDegenerationTreatTypeSetuper();
   
-  // For this model we have: dataManager = null and numericalTreatType = null
+  /**
+   * Configures this model. 
+   */
   public void setUp() {
-    
-    rdtt.setUp(this, null); // (this, null)
+    // For this model we have: dataManager = null
+    rdtt.setUp(this, null);
    
   }
   
