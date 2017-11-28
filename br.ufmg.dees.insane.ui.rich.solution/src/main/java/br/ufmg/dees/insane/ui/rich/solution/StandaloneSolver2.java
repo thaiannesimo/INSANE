@@ -31,11 +31,15 @@ import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.RandomDegenerationModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.RandomParticleDistributionModel;
+import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
+import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileWriter;
 import java.io.FilenameFilter;
+import java.io.IOException;
 import java.util.Iterator;
 
 /**
@@ -90,7 +94,7 @@ public class StandaloneSolver2 {
           PersistenceAsXml p = new PersistenceAsXml();
           p.setPath(dir.getAbsolutePath());
           p.setSubPath(file.getName().replace(".xml", ""));
-          p.setFileName(file.getName());
+          p.setFileName(file.getName().replace(".xml", ""));
 
           // Filling Insane from file
           System.out.println("\nFilling INSANE from file...");
@@ -131,6 +135,7 @@ public class StandaloneSolver2 {
             // RandomParticleDistributionModel
             if (p.getModel() instanceof RandomParticleDistributionModel) {
               ((RandomParticleDistributionModel) p.getModel()).setUpNumericalModel();
+              printParticlesListInFile(dir, file.getName().replace(".xml", ""), p);         
             }
             // RandomDegenerationModel
             if (p.getModel() instanceof RandomDegenerationModel) {
@@ -154,7 +159,7 @@ public class StandaloneSolver2 {
             }
             long endTimeRun = System.currentTimeMillis();
             System.out.println("\nEnd Run No_" + (i + 1) + ": " + (endTimeRun - startTimeRun) + " ms");
-
+            
           } catch (Exception e) {
             e.printStackTrace();
           }
@@ -183,6 +188,39 @@ public class StandaloneSolver2 {
         return name.toLowerCase().endsWith(".xml");
       }
     });
+  }
+  
+  /**
+   * Create a .m file to be used to plot the particle distribution in MATLAB/OCTAVE.
+   *  
+   * @param dir The root directory of the Insane input file.
+   * @param name The Insane input file name.
+   * @param p The Persistence.
+   */
+  public static void printParticlesListInFile(File dir, String name, PersistenceAsXml p)  {
+    
+    try {
+      File outFile = new File(dir + File.separator + name + "_PARTICLES" + ".m");
+
+      // If file doesn't exists, then create it
+      if (!outFile.exists()) {
+        outFile.createNewFile();
+      }
+      // Writing output file
+      FileWriter fw = new FileWriter(outFile.getAbsoluteFile(), true);
+      BufferedWriter bw = new BufferedWriter(fw);
+      String print = ((ParticleDataManager) p.getDataManager()).getPlaceProcessSummary();
+      bw.write(print);
+      System.out.println("\nParticles list printed in " + outFile.getPath());
+
+      bw.close();
+
+    } catch (IOException e) {
+      System.out.println("Error printing particles list");
+      e.printStackTrace();
+    }
+    
+    
   }
 
 } // end class
