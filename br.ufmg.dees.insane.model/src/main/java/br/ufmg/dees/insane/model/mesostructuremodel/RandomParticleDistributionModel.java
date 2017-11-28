@@ -26,9 +26,6 @@
 
 package br.ufmg.dees.insane.model.mesostructuremodel;
 
-import java.util.ArrayList;
-import java.util.LinkedList;
-
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.model.Model;
@@ -36,6 +33,9 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.mesostructuremodel.setuper.Setuper;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import java.util.ArrayList;
+import java.util.LinkedList;
 
 /**
  * Model which encapsulates the information of some particle distribution 
