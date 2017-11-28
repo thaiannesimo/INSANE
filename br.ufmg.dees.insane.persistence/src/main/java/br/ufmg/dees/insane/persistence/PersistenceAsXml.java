@@ -14187,6 +14187,22 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     this.id = id;
   }
   
+  /**
+   * Returns the model data manager.
+   * @return The data manager.
+   */
+  public ModelDataManager getDataManager() {
+    return dataManager;
+  }
+  
+  /**
+   * Sets the data manager.
+   * @param dm A data manager.
+   */
+  public void setDataManager(ModelDataManager dm) {
+    this.dataManager = dm;
+  }
+  
   
   
 }
