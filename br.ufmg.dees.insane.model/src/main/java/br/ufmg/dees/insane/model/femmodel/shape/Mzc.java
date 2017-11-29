@@ -304,4 +304,9 @@ public class Mzc extends NcsQuadrilateral implements Serializable {
     return 4;
   }
 
+  @Override
+  public int getMaxPolynomialOrder() {
+    return 3;
+  }
+
 }

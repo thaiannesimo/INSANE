@@ -533,4 +533,9 @@ public class Cowper extends NcsTriangular implements Serializable {
     return 3;
   }
 
+  @Override
+  public int getMaxPolynomialOrder() {
+    return 10;
+  }
+
 }

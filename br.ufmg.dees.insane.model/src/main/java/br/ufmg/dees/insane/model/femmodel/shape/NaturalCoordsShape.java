@@ -63,5 +63,7 @@ public abstract class NaturalCoordsShape extends Shape {
    * @return The vector with the weights per column.
    */
   public abstract IVector getIntegrationPointsWeights(int integrationOrder);
+  
+  public abstract int getMaxPolynomialOrder();
 
 }

@@ -159,4 +159,9 @@ public class T6Qp extends NcsTriangular {
     return 6;
   }
 
+  @Override
+  public int getMaxPolynomialOrder() {
+    return 2;
+  }
+
 }

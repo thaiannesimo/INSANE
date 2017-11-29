@@ -158,4 +158,9 @@ public class HermiteL2 extends NcsUnidimensional implements Serializable {
     return 2;
   }
 
+  @Override
+  public int getMaxPolynomialOrder() {
+    return 3;
+  }
+
 }

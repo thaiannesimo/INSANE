@@ -595,4 +595,9 @@ public class BH20 extends NcsHexahedral implements SubElementable, Serializable 
     return null;
   }
 
+  @Override
+  public int getMaxPolynomialOrder() {
+    return 2;
+  }
+
 }

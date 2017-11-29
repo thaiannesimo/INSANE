@@ -613,4 +613,9 @@ public class BQ8 extends NcsQuadrilateral implements SubElementable, Serializabl
     return null;
   }
 
+  @Override
+  public int getMaxPolynomialOrder() {
+    return 2;
+  }
+
 }

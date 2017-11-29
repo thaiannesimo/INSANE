@@ -154,4 +154,9 @@ public class Q4 extends NcsQuadrilateral implements Serializable {
     return 2;
   }
 
+  @Override
+  public int getMaxPolynomialOrder() {
+    return 1;
+  }
+
 }

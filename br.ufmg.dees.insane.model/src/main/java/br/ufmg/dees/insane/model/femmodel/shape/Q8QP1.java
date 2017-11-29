@@ -180,4 +180,9 @@ public class Q8QP1 extends NcsQuadrilateral implements Serializable {
     return 8;
   }
 
+  @Override
+  public int getMaxPolynomialOrder() {
+    return 2;
+  }
+
 }

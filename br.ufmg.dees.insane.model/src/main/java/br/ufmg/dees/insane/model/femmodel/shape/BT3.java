@@ -306,4 +306,9 @@ public class BT3 extends NcsTriangular implements SubElementable, Serializable {
     return null;
   }
 
+  @Override
+  public int getMaxPolynomialOrder() {
+    return 1;
+  }
+
 }

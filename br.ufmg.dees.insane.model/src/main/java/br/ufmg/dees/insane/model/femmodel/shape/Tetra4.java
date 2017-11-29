@@ -250,4 +250,9 @@ public class Tetra4 extends NcsTetrahedral implements Serializable {
     return nodes;
   }
 
+  @Override
+  public int getMaxPolynomialOrder() {
+    return 1;
+  }
+
 }

@@ -131,4 +131,9 @@ public class L2 extends NcsUnidimensional implements Serializable {
     return weigths;
   }
 
+  @Override
+  public int getMaxPolynomialOrder() {
+    return 1;
+  }
+
 }

@@ -380,4 +380,9 @@ public class H8 extends NcsHexahedral implements Serializable {
     return nodes;
   }
 
+  @Override
+  public int getMaxPolynomialOrder() {
+    return 1;
+  }
+
 }
