@@ -56,6 +56,16 @@
       <artifactId>util</artifactId>
       <version>${project.version}</version>
     </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>simulationmanager</artifactId>
+      <version>${project.version}</version>
+    </dependency>	
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>conditions</artifactId>
+      <version>${project.version}</version>
+    </dependency>	
 
    <!-- Axis 2 dependencies -->
     <dependency>
