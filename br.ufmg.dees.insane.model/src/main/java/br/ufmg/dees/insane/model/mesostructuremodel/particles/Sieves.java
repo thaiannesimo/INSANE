@@ -39,35 +39,35 @@ public class Sieves {
   
 
   /**
-   * Returns the ABNT normal sieve serie (in centimeters). 
+   * Returns the ABNT normal sieve serie (in mm). 
    * 
    * @return normalSieveSerie List containing the sizes.
    */
   public static ArrayList<Double> getNormalSieveSerie() {
-    Double[] sieves = {7.50, 3.75, 1.90, 0.95, 0.475, 0.236, 0.118, 0.060, 0.030, 0.015};
+    Double[] sieves = {75.0, 37.5, 19.0, 9.5, 4.75, 2.36, 1.18, 0.60, 0.30, 0.15};
     ArrayList<Double> normalSieveSerie =  new ArrayList<>(Arrays.asList(sieves));
     return normalSieveSerie;
   }
   
   /**
-   * Returns the ABNT intermidiate sieve serie (in centimeters). 
+   * Returns the ABNT intermidiate sieve serie (in mm). 
    * 
    * @return intermidiateSieveSerie List containing the sizes.
    */
   public static ArrayList<Double> getIntermidiateSieveSerie() {
-    Double[] sieves = {6.30, 5.00, 3.15, 2.50, 1.25, 0.63};
+    Double[] sieves = {63.0, 50.0, 31.5, 25.0, 12.5, 6.3};
     ArrayList<Double> intermidiateSieveSerie =  new ArrayList<>(Arrays.asList(sieves));
     return intermidiateSieveSerie;
   }
 
   /**
-   * Returns the ABNT complete sieve serie (in centimeters). 
+   * Returns the ABNT complete sieve serie (in mm). 
    * 
    * @return completeSieveSerie List containing the sizes.
    */
   public static ArrayList<Double> getCompleteSieveSerie() {
-    Double[] sieves = {7.50, 6.30, 5.00, 3.75, 3.15, 2.50, 1.90, 1.25, 0.90, 0.63, 
-        0.475, 0.236, 0.118, 0.060, 0.030, 0.015};
+    Double[] sieves = {75.0, 63.0, 50.0, 37.5, 31.5, 25.0, 19.0, 12.5, 9.5, 6.3, 
+        4.75, 2.36, 1.18, 0.60, 0.30, 0.15};
     ArrayList<Double> completeSieveSerie =  new ArrayList<>(Arrays.asList(sieves));
     return completeSieveSerie;
   }
