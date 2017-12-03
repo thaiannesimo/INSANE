@@ -89,83 +89,77 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 		// --/--passing the coordinate of g from global to local
 		double[] natCoord = localElement.getNaturalCoords(new IPoint3d(a, b, c)).getCoords();
 		// --/--
-
-		IMatrix shapeFunction = ((EnrichedShape) localElement.getShape()).getShapeFunction(natCoord, localElement);
-
-		((Element) localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS", tempLocalElements);
-		father.setElementValues(father.STEP_GL, 3);
-		// end dissimulation
-
-		// IMatrix shapeFunction = ((EnrichedShape)
-		// localElement.getShape()).getShapeFunction(g, localElement);
-
-		IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();				
-		int problemDimension = cN.getNumCol();
-		double[] nodalDisplacementOnDouble = localElement.getStateVariables();
 		
-		// Storing different dimensions in one multidimensional array
-		ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
-		IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
-		IMatrix shapeFunc = localElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, cN);
-		
-		// Storing functionDisplacement in two Arrays (one array for each dimension)
-		ArrayList<Double> functionDisplacementX = new ArrayList<Double>();
-		ArrayList<Double> functionDisplacementY = new ArrayList<Double>();
-		ArrayList<Double> functionDisplacementZ = new ArrayList<Double>();
-		
-		IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
-		// Function displacement on prescribed naturalCoordinate
-		IVector functionDisplacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
-		
-		if (problemDimension == 2) {
-			if (father.getAnalysisModel() instanceof GFemReissnerMindlinPlate){
-				functionDisplacementX.add(functionDisplacement.getElement(0));
-				functionDisplacementY.add(functionDisplacement.getElement(1));
-				functionDisplacementZ.add(functionDisplacement.getElement(2));
-				//
-				multipliers.add(functionDisplacementX);
-				multipliers.add(functionDisplacementY);
-				multipliers.add(functionDisplacementZ);
-				//
-			} else {
-				IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-				for (int i = 0; i < nodalDisplacement.getNumRow(); i++) {
-					nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[2 * i]);
-					nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[2 * i + 1]);
-				}
-				functionDisplacement = shapeFunction.mulDiagonal(nodalDisplacement);
-				
-//				IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
-				// Function displacement on prescribed naturalCoordinate
-//				IVector functionDisplacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
-				
-				functionDisplacementX.add(functionDisplacement.getElement(0));
-				functionDisplacementY.add(functionDisplacement.getElement(1));
-				//
-				multipliers.add(functionDisplacementX);
-				multipliers.add(functionDisplacementY);
-				//
-			}
 
-		} else if (problemDimension == 3) {
-//			IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 3, 3);
-//			for (int i = 0; i < nodalDisplacement.getNumCol(); i++) {
-//				nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[3 * i]);
-//				nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[3 * i + 1]);
-//				nodalDisplacement.setElement(i, 2, nodalDisplacementOnDouble[3 * i + 2]);
-//			}
-//			IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
-//			// Function displacement on prescribed naturalCoordinate
-//			IVector functionDisplacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
+    ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
+    
+		if(localElement instanceof GFemElement){
+		  
+		  IMatrix shapeFunction = ((EnrichedShape) localElement.getShape()).getShapeFunction(natCoord, localElement);
 
-			functionDisplacementX.add(functionDisplacement.getElement(0));
-			functionDisplacementY.add(functionDisplacement.getElement(1));
-			functionDisplacementZ.add(functionDisplacement.getElement(2));
-			multipliers.add(functionDisplacementX);
-			multipliers.add(functionDisplacementY);
-			multipliers.add(functionDisplacementZ);
-			//
+	    ((Element) localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS", tempLocalElements);
+	    father.setElementValues(father.STEP_GL, 3);
+	    // end dissimulation
+
+	    IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();       
+	    int problemDimension = cN.getNumCol();
+	    double[] nodalDisplacementOnDouble = localElement.getStateVariables();
+	    
+	    // Storing different dimensions in one multidimensional array
+	    IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
+	    IMatrix shapeFunc = localElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, cN);
+	    
+	    // Storing functionDisplacement in two Arrays (one array for each dimension)
+	    ArrayList<Double> functionDisplacementX = new ArrayList<Double>();
+	    ArrayList<Double> functionDisplacementY = new ArrayList<Double>();
+	    ArrayList<Double> functionDisplacementZ = new ArrayList<Double>();
+	    
+	    IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
+	    // Function displacement on prescribed naturalCoordinate
+	    IVector functionDisplacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
+	    
+	    if (problemDimension == 2) {
+	      if (father.getAnalysisModel() instanceof GFemReissnerMindlinPlate){
+	        functionDisplacementX.add(functionDisplacement.getElement(0));
+	        functionDisplacementY.add(functionDisplacement.getElement(1));
+	        functionDisplacementZ.add(functionDisplacement.getElement(2));
+	        //
+	        multipliers.add(functionDisplacementX);
+	        multipliers.add(functionDisplacementY);
+	        multipliers.add(functionDisplacementZ);
+	        //
+	      } else {
+	        IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+	        for (int i = 0; i < nodalDisplacement.getNumRow(); i++) {
+	          nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[2 * i]);
+	          nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[2 * i + 1]);
+	        }
+
+	        functionDisplacement = shapeFunction.mulDiagonal(nodalDisplacement);
+	        
+	        functionDisplacementX.add(functionDisplacement.getElement(0));
+	        functionDisplacementY.add(functionDisplacement.getElement(1));
+	        
+	        multipliers.add(functionDisplacementX);
+	        multipliers.add(functionDisplacementY);
+	        
+	      }
+
+	    } else if (problemDimension == 3) {
+
+	      functionDisplacementX.add(functionDisplacement.getElement(0));
+	      functionDisplacementY.add(functionDisplacement.getElement(1));
+	      functionDisplacementZ.add(functionDisplacement.getElement(2));
+	      multipliers.add(functionDisplacementX);
+	      multipliers.add(functionDisplacementY);
+	      multipliers.add(functionDisplacementZ);
+	      
+		} else {
+		  
 		}
+		
+		}
+		
 		return multipliers;
 	}
 
