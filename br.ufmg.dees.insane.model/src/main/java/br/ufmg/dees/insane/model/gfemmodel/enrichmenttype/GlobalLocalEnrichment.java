@@ -79,12 +79,10 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 		// dissimulation for take shape with localElementPU
 	  // storing the original local elements
 		ArrayList<Element> tempLocalElements = ((ArrayList<Element>) ((Element) localElement.getElementValues("GLOBAL_ELEMENT")).getElementValues("LOCAL_ELEMENTS")); 
-		ArrayList<Element> tempLocalElements2 = new ArrayList<Element>(); // creating a ArrayList for
-																			// storing a global element
-		tempLocalElements2.add((Element) localElement.getElementValues("GLOBAL_ELEMENT")); // adding the
-																							// global element
-		((Element) localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS", tempLocalElements2); // setting the
-																															// global element
+		ArrayList<Element> tempLocalElements2 = new ArrayList<Element>(); // creating a ArrayList for storing a global element
+		tempLocalElements2.add((Element) localElement.getElementValues("GLOBAL_ELEMENT")); // adding the global element
+		
+		((Element) localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS", tempLocalElements2); // setting the global element
 		ParametricElement father = ((ParametricElement) localElement.getElementValues("GLOBAL_ELEMENT"));
 		father.setElementValues(ParametricElement.STEP_GL, 2);
 
