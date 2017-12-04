@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.model.gfemmodel.enrichmenttype;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemReissnerMindlinPlate;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -90,7 +91,6 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 		double[] natCoord = localElement.getNaturalCoords(new IPoint3d(a, b, c)).getCoords();
 		// --/--
 		
-
     ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
     
 		if(localElement instanceof GFemElement){
@@ -153,12 +153,35 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 	      multipliers.add(functionDisplacementX);
 	      multipliers.add(functionDisplacementY);
 	      multipliers.add(functionDisplacementZ);
+	    }
 	      
 		} else {
 		  
+		  ArrayList<Degeneration> degList = localElement.getDegenerations();
+		  
+		  //finding the current degeneration
+		  for(int i=0;i<degList.size();i++){
+		    if(degList.get(i).getRepresentation().getCartesianCoords().getX() == natCoord[0] &&
+		        degList.get(i).getRepresentation().getCartesianCoords().getY() == natCoord[1]){
+		       Degeneration dg = degList.get(i);		       
+		         
+		       //the support domain (a mfreenode arraylist) => get node's dual variables and add to a vector
+		       ArrayList<MfreeNode> sd = ( ArrayList<MfreeNode> ) degList.get(0).getMeshFreeValues().get("SUPPORT_DOMAIN"); 
+		       dg.getMeshFreeValues();
+		       
+		           
+		      //the shape functions => are stored at the 
+		      
+
+		    
+		    
+		    }
+		  }
+		 
+
 		}
 		
-		}
+		
 		
 		return multipliers;
 	}
