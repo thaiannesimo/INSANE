@@ -241,6 +241,7 @@ public class ParticleDataManagerTest {
    * @throws InterruptedException
    *           An exception.
    */
+  @Ignore("Tested! Ignore for now.")
   @Test(timeout = 10000)
   public void testTakeAndPlace() throws InterruptedException {
     // Setting the data manager model
