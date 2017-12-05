@@ -28,6 +28,9 @@ package br.ufmg.dees.insane.ui.rich.solution;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.FemAssembler;
+import br.ufmg.dees.insane.assembler.FemAssemblerFlameMatrix;
+import br.ufmg.dees.insane.assembler.FemAssemblerSkyline;
+import br.ufmg.dees.insane.assembler.FemAssemblerSparse;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.RandomDegenerationModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.RandomParticleDistributionModel;
@@ -77,7 +80,8 @@ public class StandaloneSolver2 {
     long startTime = System.currentTimeMillis();
      
     // Getting input file
-    File dir = new File(ROOT_PATH + SUB_PATH);
+    //File dir = new File(ROOT_PATH + SUB_PATH);
+    File dir = new File("/PastaLocal/Humberto/InsaneSimulations");
     
     if (dir.isDirectory()) {      
       File[] files = getInputFiles(dir);
@@ -109,7 +113,15 @@ public class StandaloneSolver2 {
             Assembler a = null;
             if (p.getModel() instanceof FemModel
                 || ((RandomParticleDistributionModel) p.getModel()).getNumericalModel() instanceof FemModel) {
-              a = new FemAssembler();
+              if (p.getSolution().getSolverType() == 9) {
+                a = new FemAssemblerSkyline();
+              } else if (p.getSolution().getSolverType() == 100) {
+                a = new FemAssemblerFlameMatrix();
+              } else if (p.getSolution().getSolverType() == 200) {
+                a = new FemAssemblerSparse();
+              } else {
+                a = new FemAssembler();
+              }
             }
 
             // Initializing persistence; conversation between assembler, model and solution
@@ -134,8 +146,9 @@ public class StandaloneSolver2 {
             // Setting up the numerical model
             // RandomParticleDistributionModel
             if (p.getModel() instanceof RandomParticleDistributionModel) {
+              System.out.println("Setuping numerical model with particles info...");
               ((RandomParticleDistributionModel) p.getModel()).setUpNumericalModel();
-              printParticlesListInFile(dir, file.getName().replace(".xml", ""), p);         
+              printParticlesListInFile(dir, file.getName().replace(".xml", ""), p);
             }
             // RandomDegenerationModel
             if (p.getModel() instanceof RandomDegenerationModel) {
