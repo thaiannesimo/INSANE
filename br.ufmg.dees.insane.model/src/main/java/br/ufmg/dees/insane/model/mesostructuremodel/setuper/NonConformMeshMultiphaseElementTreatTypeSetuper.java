@@ -157,7 +157,7 @@ public class NonConformMeshMultiphaseElementTreatTypeSetuper implements Setuper 
       IVector dgnCartesianCoordsVec = element.getCartesianPointCoords(dgnNaturalCoords);
       IPoint3d dgnCartesianCoords = new IPoint3d(dgnCartesianCoordsVec.toDoubleArray());
       // --
-      System.out.println(dgnCartesianCoordsVec);
+      //System.out.println(dgnCartesianCoordsVec);
       // --
       dgn.getRepresentation().setCartesianCoords(dgnCartesianCoords);
 
@@ -169,7 +169,7 @@ public class NonConformMeshMultiphaseElementTreatTypeSetuper implements Setuper 
         isInsideParticle = isInsideParticle(dgnCartesianCoords, particle);
 
         if (isInsideParticle) {
-          System.out.println("Passou aqui! setUpNonConformMeshMultiphaseElementApproach");
+          //System.out.println("Passou aqui! setUpNonConformMeshMultiphaseElementApproach");
           // A dgn will be changed, so...
           element.setHasChangedDegeneration(true);
 

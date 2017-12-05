@@ -145,7 +145,7 @@ public class NonConformMeshSinglephaseElementTreatTypeSetuper implements Setuper
       isInsideParticle = isInsideParticle(barycentre, particle);
 
       if (isInsideParticle) {
-        System.out.println("Passou aqui! setUpNonConformMeshPixelApproach");
+        //System.out.println("Passou aqui! setUpNonConformMeshPixelApproach");
         // The elm dgns will be changed, so...
         element.setHasChangedDegeneration(true);
 
