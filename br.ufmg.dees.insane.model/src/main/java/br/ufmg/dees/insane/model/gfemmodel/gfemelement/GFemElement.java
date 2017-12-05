@@ -376,13 +376,30 @@ public class GFemElement extends ParametricElement {
     IMatrix c = this.getCartesianNodalCoordsMatrix();
     IVector displ = new IVector(this.getStateVariables());
     boolean isStep3 = false;
+    
     if (this.elementValuesContainsKey("GLOBAL_ELEMENT")) {
-      if (((GFemElement) this).isStep3()) {
-        isStep3 = true;
-      } else {
-        isStep3 = false;
-      }
+    
+    // if (this.elementValuesContainsKey("LOCAL_ELEMENTS")) {
+    
+    if (this.elementValuesContainsKey("STEP_GL")) {
+    	
+    if (((GFemElement) this).isStep3()) {
+      isStep3 = true;
+    } else {
+      isStep3 = false;
     }
+    }
+  }
+    	
+/*     int step = ((Integer) ((GFemElement) this.getElementValues("GLOBAL_ELEMENT")).getElementValues("STEP_GL")); 
+     if(step == 3){
+    	 isStep3 = true;
+     } else {
+       isStep3 = false;
+     }
+     }*/
+     
+   
     if (!isStep3) {
       IMatrix t = new IMatrix(this.getNumberOfDegreesOfFreedom(), this.getNumberOfDegreesOfFreedom());
       t.setIdentity();
@@ -1618,10 +1635,11 @@ public class GFemElement extends ParametricElement {
    */
   public boolean isStep3() {
     boolean answer = false;
-    if ((this.elementValuesContainsKey("GLOBAL_ELEMENT"))) {
-      if (((GFemElement) this.getElementValues("GLOBAL_ELEMENT")).elementValuesContainsKey("STEP_GL")) {
+     if ((this.elementValuesContainsKey("GLOBAL_ELEMENT"))) {
+       if (((GFemElement) this.getElementValues("GLOBAL_ELEMENT")).elementValuesContainsKey("STEP_GL")) {
         int step = ((Integer) ((GFemElement) this.getElementValues("GLOBAL_ELEMENT")).getElementValues("STEP_GL"));
-        if (step == 3) {
+      
+        	if (step == 3) {
           answer = true;
         }
       }
