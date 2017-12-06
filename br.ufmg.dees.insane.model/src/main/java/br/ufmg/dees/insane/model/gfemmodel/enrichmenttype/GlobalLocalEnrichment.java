@@ -40,6 +40,8 @@ import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
+import br.ufmg.dees.insane.util.values.PointValue;
 
 import java.util.ArrayList;
 
@@ -161,13 +163,32 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 		  
 		  //finding the current degeneration
 		  for(int i=0;i<degList.size();i++){
-		    if(degList.get(i).getRepresentation().getCartesianCoords().getX() == natCoord[0] &&
-		        degList.get(i).getRepresentation().getCartesianCoords().getY() == natCoord[1]){
+		    if(degList.get(i).getRepresentation().getNaturalcoords().toDouble()[0] == natCoord[0] &&
+		        degList.get(i).getRepresentation().getNaturalcoords().toDouble()[1] == natCoord[1]){
 		       Degeneration dg = degList.get(i);		       
 		         
 		       //the support domain (a mfreenode arraylist) => get node's dual variables and add to a vector
+		       
+		       
 		       ArrayList<MfreeNode> sd = ( ArrayList<MfreeNode> ) degList.get(0).getMeshFreeValues().get("SUPPORT_DOMAIN"); 
-		       dg.getMeshFreeValues();
+		       IVector nodesDisplacements = new IVector(sd.size()*sd.get(0).getNodeValues("STATE_VARIABLE").getSize());; 
+		       
+		       int count = 0;
+		       for(int j=0; j < sd.size(); j++){
+		         
+		        PointValues pv = sd.get(j).getNodeValues("STATE_VARIABLE");
+		        
+		         for(int k=0; k < pv.getSize(); k++){
+		            nodesDisplacements.setElement(count, pv.getDoublePointValue(k)); 
+		            count++;
+		         }
+
+		         
+		       }
+		       
+		       
+		       IMatrix shapeFunction = (IMatrix) degList.get(0).getMeshFreeValues().get("SHAPE_FUNCTIONS");  
+		       
 		       
 		           
 		      //the shape functions => are stored at the 
