@@ -1248,9 +1248,9 @@ public class DiscontinuityByGfem {
     this.label = label;
     this.model = model;
     this.elements = model.getElementsList();
-
-    this.enrichment.setLabel(label);
-    this.enrichment.setDiscontinuity(this);
+    enrich = new DiscontinuousEnrichment();
+    ((DiscontinuousEnrichment) enrich).setLabel(label);
+    ((DiscontinuousEnrichment) enrich).setDiscontinuity(this);
     this.buildCrack(element);
   }
 
