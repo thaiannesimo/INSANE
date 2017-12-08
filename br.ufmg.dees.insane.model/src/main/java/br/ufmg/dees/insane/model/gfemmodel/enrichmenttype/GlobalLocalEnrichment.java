@@ -187,13 +187,16 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 		       }
 		       
 		       
-		       IMatrix shapeFunction = (IMatrix) degList.get(0).getMeshFreeValues().get("SHAPE_FUNCTIONS");  
+		       IMatrix shapeFunctionAux = (IMatrix) degList.get(0).getMeshFreeValues().get("SHAPE_FUNCTIONS");  
 		       
+		       IMatrix shapeFunction = shapeFunctionAux.getMatrix(0, 0, 1, shapeFunctionAux.getNumCol());
+		         
 		       
-		           
+		     
 		      //the shape functions => are stored at the 
-		      
-
+		       IMatrix shapeFunc = localElement.getAnalysisModel().getStateVariablesOperator(shapeFunction, shapeFunction, shapeFunction);
+		       
+		       IVector functionDisplacement = shapeFunc.mul(nodesDisplacements);
 		    
 		    
 		    }
