@@ -80,7 +80,7 @@ public class PlaneStressMfree extends PlaneStress {
     IMatrix matrixN = new IMatrix(2, 2 * (n.getNumCol()));
     for (int i = 0; i < (n.getNumCol()); i++) {
       matrixN.setElement(0, 2 * i, n.getElement(0, i));
-      matrixN.setElement(1, 2 * i + 1, n.getElement(1, i));
+      matrixN.setElement(1, 2 * i + 1, n.getElement(0, i));
     }
     return matrixN;
   }

@@ -145,7 +145,9 @@ public class GFemParametric extends SolidMech {
 				
 				finalStiffnessMatrix.add(matrixT);
 			}
-		}else{
+			
+		} else {
+		  
 		 // finalStiffnessMatrix = aux.getC();
 		
 		  EnrichedShape shape = (EnrichedShape) e.getShape();
