@@ -34,6 +34,7 @@ import java.util.LinkedList;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
+import br.ufmg.dees.insane.analysismodel.CompositeReinforcedConcrete;
 import br.ufmg.dees.insane.analysismodel.ContactLinePlane;
 import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
 import br.ufmg.dees.insane.analysismodel.GFemLine2D;
@@ -66,9 +67,13 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawLinea
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
+import br.ufmg.dees.insane.model.femmodel.element.CompositeElement;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.Layer;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
+import br.ufmg.dees.insane.model.femmodel.element.ReinforcedElement;
+import br.ufmg.dees.insane.model.femmodel.element.ReinforcedLayer;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.load.ElementAreaLoad;
 import br.ufmg.dees.insane.model.femmodel.load.ElementLineLoad;
@@ -77,8 +82,10 @@ import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.EmbeddedReinforcement;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.Parametric;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.PhysicallyNonLinear;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.ContactL2;
 import br.ufmg.dees.insane.model.femmodel.shape.ContactL3;
 import br.ufmg.dees.insane.model.femmodel.shape.ContactL4;
@@ -1660,20 +1667,151 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     // Creates embedded bars
     if (!embeddedBars.isEmpty()) {
       
-     LinkedList<Face> faceList = dataStructure.getFacesList();
-     LinkedList<Face> faceWithBarList = dataStructure.getFacesList();
-     Face face;
+      LinkedList<Face> faceList = dataStructure.getFacesList();
+      LinkedList<Face> faceWithBarList = new LinkedList<Face>();
+      ArrayList<Edge> embeddedBarsFace;
+      Face face;
+      ParametricElement oldElement;
+      CompositeElement newElement;
+      AnalysisModel analysisModel;
+      ProblemDriver problemDriver;
      
-     for (int i = 0; i < faceList.size(); i++) {
-       face = faceList.get(i);
-       if (face.getValues().containsKey("embeddedBarList")) {
-         faceWithBarList.add(face);
-       }
-     }
-     for (int i = 0; i < faceWithBarList.size(); i++) {
+      for (int i = 0; i < faceList.size(); i++) {
+        face = faceList.get(i);
+        if (face.getValues().containsKey("embeddedBarList")) {
+          faceWithBarList.add(face);
+        }
+      }
+      for (int i = 0; i < faceWithBarList.size(); i++) {
+        face = faceWithBarList.get(i);
+        embeddedBarsFace = (ArrayList<Edge>) face.getValue("embeddedBarList");
+        
+        // changes the face to a composite element
+        oldElement = (ParametricElement) model.getElement(face.getId());
+        
+        newElement = new ReinforcedElement();
+        
+        newElement.setLabel(oldElement.getLabel());
+        
+        analysisModel = new CompositeReinforcedConcrete();
+        newElement.setAnalysisModel(analysisModel);
+        
+        problemDriver = new EmbeddedReinforcement();
+        newElement.setProblemDriver(problemDriver);
+        
+        newElement.setShape(oldElement.getShape());
+        
+        newElement.setConstitutiveModel(oldElement.getConstitutiveModel());
+        newElement.addDegeneration((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));
+        
+        newElement.setIncidence(oldElement.getIncidence());
+        
+        model.remove(oldElement);
+        model.add(newElement);
+        
+        // creates the embedded bars related to the face
+        ArrayList<Vertex> barIncidence = new ArrayList<Vertex>();
+        
+        // Defining embedded bars constitutive model
+        ConstitutiveModel barsConstitutiveModel;
+        
+        if (super.getConstitutiveModel() instanceof LinearElasticConstModel) {
+          barsConstitutiveModel = super.getConstitutiveModel();
+        } else {
+          barsConstitutiveModel = new LinearElasticConstModel();
+        }
+          
+        if (!model.getConstitutiveModelsList().contains(barsConstitutiveModel)) {
+          model.add(barsConstitutiveModel);
+        }
+          
+        // Defining bars analysis model
+
+        AnalysisModel barsAnalysisModel;
+          
+        if (!isGFEM) {
+          barsAnalysisModel = new Line2D();
+        } else {
+          barsAnalysisModel = new GFemLine2D();
+        }
        
-     }
-     
+        // Defining bars shape
+        
+        Shape barsShapeL2 = new L2();
+        Shape barsShapeL3 = new L3();
+        Shape barsShapeL4 = new L4();
+        
+        // Creating bar elements
+        
+        Layer barElement;
+        
+        for (int j = 0; j < embeddedBars.size(); j++) {
+          bar = embeddedBars.get(j);
+          barElement = new ReinforcedLayer();
+          barElement.setLabel("Bar" + bar.getId());
+          barElement.setAnalysisModel(barsAnalysisModel);
+          if (bar.getRightHalfEdge().getInternalVertices().size() == 0) {
+            barElement.setShape(barsShapeL2);          
+          } else if (bar.getRightHalfEdge().getInternalVertices().size() == 1) {
+            barElement.setShape(barsShapeL3);          
+          } else if (bar.getRightHalfEdge().getInternalVertices().size() == 2) {
+            barElement.setShape(barsShapeL4);         
+          }
+          model.add(barElement.getShape());
+          barElement.setConstitutiveModel(barsConstitutiveModel);
+        
+          barElement.addDegeneration((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION")));
+
+          /*****************************************/
+          if (!model.getDegenerationsList().contains((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION")))) {
+            model.add((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION")));
+          }
+
+          if (!model.getMaterialsList().contains(((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial())) {
+            model.add(((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial());
+          }
+                 
+          /*****************************************/
+          
+          barIncidence.clear();
+          barIncidence.add(bar.getVStart());
+          barIncidence.addAll(bar.getRightHalfEdge().getInternalVertices());
+          barIncidence.add(bar.getVEnd());
+          
+          ArrayList<ElementNode> list = new ArrayList<ElementNode>();
+          for (int k = 0; k < barIncidence.size(); k++) {
+            ElementNode elementNode = new ElementNode();
+            elementNode.setNode(model.getNode(barIncidence.get(k).getId()));
+
+            DoublePointValues preDisplacements = new DoublePointValues();
+            preDisplacements.setPoint(barIncidence.get(k).getCoords());
+
+            for (int l = 0; l < dOFLabels.size(); l++) {
+              try {
+                preDisplacements.addPointValue((Double) barIncidence.get(l).getValue("PREDISPLACEMENT-" + dOFLabels.get(l)));
+              } catch (NullPointerException e) {
+                preDisplacements.addPointValue(0.0);
+              }
+            }
+
+            elementNode.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, preDisplacements);
+
+            /*****************************************/
+            elementNode.setAngle(0.0);
+            /*****************************************/
+
+            list.add(elementNode);
+          }
+          
+          barElement.setIncidence(list);
+          
+          if (!isGFEM) {
+            newElement.addLayer(barElement);
+              
+          } 
+          
+        }
+      }
      
     }
     

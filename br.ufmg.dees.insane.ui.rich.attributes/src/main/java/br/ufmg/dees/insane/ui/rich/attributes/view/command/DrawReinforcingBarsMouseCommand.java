@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.view.jogl.ViewState;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
@@ -241,16 +242,22 @@ public class DrawReinforcingBarsMouseCommand implements Command {
     Vertex vertexIntersectionBarEdge = null;
     ArrayList<IPoint3d> vertices = new ArrayList<IPoint3d>();
     ArrayList<IPoint3d> edgeInitialPoint = new ArrayList<IPoint3d>();
-    Face face;
+    Face faceClone;
     Vertex initialPoint = v1;
     Vertex finalPoint = v2;
     
+    Face faceModel;
+    String faceId;
+    
+    ArrayList<Edge> embeddedBarList;
+    Edge embeddedBar;
+    
     //verifies if the initial and the final point are contained in some edge
     for (int i = 0; i < faceListClone.size(); i++) {
-      face = faceListClone.get(i);
+      faceClone = faceListClone.get(i);
       vertices.clear();
-      for (int j = 0; j < face.getLoopList().get(0).getHalfEdgeList().size(); j++) {
-        halfEdge = face.getLoopList().get(0).getHalfEdgeList().get(j); 
+      for (int j = 0; j < faceClone.getLoopList().get(0).getHalfEdgeList().size(); j++) {
+        halfEdge = faceClone.getLoopList().get(0).getHalfEdgeList().get(j); 
         vertices.add(halfEdge.getVertex().getCoords());
       }
         
@@ -268,10 +275,10 @@ public class DrawReinforcingBarsMouseCommand implements Command {
     
     if (isInitialPointContainedInSomeEdge) {
       for (int i = 0; i < faceListClone.size(); i++) {
-        face = faceListClone.get(i);
+        faceClone = faceListClone.get(i);
         vertices.clear();
-        for (int j = 0; j < face.getLoopList().get(0).getHalfEdgeList().size(); j++) {
-          halfEdge = face.getLoopList().get(0).getHalfEdgeList().get(j); 
+        for (int j = 0; j < faceClone.getLoopList().get(0).getHalfEdgeList().size(); j++) {
+          halfEdge = faceClone.getLoopList().get(0).getHalfEdgeList().get(j); 
           vertices.add(halfEdge.getVertex().getCoords());
         }
         
@@ -290,10 +297,10 @@ public class DrawReinforcingBarsMouseCommand implements Command {
 
     if (isInitialPointContainedInSomeEdge && isFinalPointContainedInSomeEdge) {   
       for (int i = 0; i < faceListClone.size(); i++) {
-        face = faceListClone.get(i);
+        faceClone = faceListClone.get(i);
         vertices.clear();
-        for (int j = 0; j < face.getLoopList().get(0).getHalfEdgeList().size(); j++) {
-          halfEdge = face.getLoopList().get(0).getHalfEdgeList().get(j); 
+        for (int j = 0; j < faceClone.getLoopList().get(0).getHalfEdgeList().size(); j++) {
+          halfEdge = faceClone.getLoopList().get(0).getHalfEdgeList().get(j); 
           vertices.add(halfEdge.getVertex().getCoords());
         }
         // verifies if the initial point interacts with the current face
@@ -368,10 +375,28 @@ public class DrawReinforcingBarsMouseCommand implements Command {
                   Collections.reverse(internalVertices);
                   leftHalfEdge.getInternalVertices().addAll(internalVertices);
                 }
+                
+                faceId = faceClone.getId();
+                embeddedBarList = new ArrayList<Edge>();
+                
+                
+                // stores the embedded bars in the map of the corresponding face
+                faceModel = dataStructureModel.getFace(faceId);
+                
+                if (faceModel.getValues().containsKey("embeddedBarList")) {
+                  ((ArrayList<Edge>)(faceModel.getValues().get("embeddedBarList"))).add(dataStructureBars.getEdgesList().getLast());
+                } else {
+                  embeddedBarList.add(dataStructureBars.getEdgesList().getLast());
+                  faceModel.setValue("embeddedBarList", embeddedBarList);
+                }
+                
+                // stores a key in the hashmap of the embedded bar to differentiate it
+                embeddedBar = dataStructureBars.getEdgesList().getLast();
+                embeddedBar.setValue("embeddedBar", "yes");
               }
             } 
             
-            faceListClone.remove(face);
+            faceListClone.remove(faceClone);
             i = -1;
             
           } else {
@@ -422,6 +447,23 @@ public class DrawReinforcingBarsMouseCommand implements Command {
                 Collections.reverse(internalVertices);
                 leftHalfEdge.getInternalVertices().addAll(internalVertices);
               } 
+              
+              faceId = faceClone.getId();
+              embeddedBarList = new ArrayList<Edge>();
+              
+              // stores the embedded bars in the map of the corresponding face
+              faceModel = dataStructureModel.getFace(faceId);
+              
+              if (faceModel.getValues().containsKey("embeddedBarList")) {
+                ((ArrayList<Edge>)(faceModel.getValues().get("embeddedBarList"))).add(dataStructureBars.getEdgesList().getLast());
+              } else {
+                embeddedBarList.add(dataStructureBars.getEdgesList().getLast());
+                faceModel.setValue("embeddedBarList", embeddedBarList);
+              }
+              
+              // stores a key in the hashmap of the embedded bar to differentiate it
+              embeddedBar = dataStructureBars.getEdgesList().getLast();
+              embeddedBar.setValue("embeddedBar", "yes");
             }
           }
         }

@@ -923,7 +923,7 @@ public class CreateSteelReinforcingBarsDialog extends JDialog implements ActionL
               Vertex initialPoint = v1;
               Vertex finalPoint = v2;
               
-              ArrayList<Edge> embeddedBarList = new ArrayList<Edge>();
+              ArrayList<Edge> embeddedBarList;
               Edge embeddedBar;
                   
               //verifies if the initial and the final point are contained in some edge
@@ -1064,6 +1064,7 @@ public class CreateSteelReinforcingBarsDialog extends JDialog implements ActionL
                           } 
                           
                           faceId = faceClone.getId();
+                          embeddedBarList = new ArrayList<Edge>();
                               
                           // stores the embedded bars in the map of the corresponding face
                           faceModel = dataStructureModel.getFace(faceId);
@@ -1077,7 +1078,6 @@ public class CreateSteelReinforcingBarsDialog extends JDialog implements ActionL
                           
                           faceListClone.remove(faceClone);
                           i = -1;
-                          embeddedBarList.clear();
                           
                           // stores a key in the hashmap of the embedded bar to differentiate it
                           embeddedBar = dataStructureBars.getEdgesList().getLast();
@@ -1133,6 +1133,7 @@ public class CreateSteelReinforcingBarsDialog extends JDialog implements ActionL
                             }
                             
                             faceId = faceClone.getId();
+                            embeddedBarList = new ArrayList<Edge>();
                             
                             // stores the embedded bars in the map of the corresponding face
                             faceModel = dataStructureModel.getFace(faceId);
@@ -1143,9 +1144,7 @@ public class CreateSteelReinforcingBarsDialog extends JDialog implements ActionL
                               embeddedBarList.add(dataStructureBars.getEdgesList().getLast());
                               faceModel.setValue("embeddedBarList", embeddedBarList);
                             }
-                            
-                            embeddedBarList.clear();
-                            
+                                                        
                             // stores a key in the hashmap of the embedded bar to differentiate it
                             embeddedBar = dataStructureBars.getEdgesList().getLast();
                             embeddedBar.setValue("embeddedBar", "yes");
