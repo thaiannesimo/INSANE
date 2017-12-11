@@ -515,16 +515,7 @@ public class EnrichedShape extends Shape implements Serializable {
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 				} else {
-					// multipliers =
-					// enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
-					// incidence.get(contNode), elementSon);
-					// xDevMultipliers =
-					// enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC,
-					// incidence.get(contNode), elementSon);
-					// yDevMultipliers =
-					// enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC,
-					// incidence.get(contNode), elementSon);
-
+				
 					// Getting current node and verifying what is his
 					// localEnricher
 					ElementNode currentNode = incidence.get(contNode);

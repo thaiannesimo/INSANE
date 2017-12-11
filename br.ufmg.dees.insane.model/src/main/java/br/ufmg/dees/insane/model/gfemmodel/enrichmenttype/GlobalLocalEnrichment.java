@@ -173,13 +173,31 @@ public class GlobalLocalEnrichment extends EnrichmentType {
       }
 
     } else {
-
+      
+      ((Element) localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS", tempLocalElements);
+      father.setElementValues(father.STEP_GL, 3);
+      
       ArrayList<Degeneration> degList = localElement.getDegenerations();
 
       // finding the current degeneration
       for (int i = 0; i < degList.size(); i++) {
-        if (degList.get(i).getRepresentation().getNaturalcoords().toDouble()[0] == natCoord[0]
-            && degList.get(i).getRepresentation().getNaturalcoords().toDouble()[1] == natCoord[1]) {
+        
+        double degX = degList.get(i).getRepresentation().getNaturalcoords().toDouble()[0];
+        double degY = degList.get(i).getRepresentation().getNaturalcoords().toDouble()[1];        
+        System.out.println("degX: " + degX + " degY: " + degY); 
+        System.out.println("   X: " + natCoord[0] + "    Y: " + natCoord[1]); 
+        
+
+        double tol = 0.000001;
+          
+        //if (Math.abs(degX/natCoord[0]) <  tol
+        //    && Math.abs(degY/natCoord[1]) <  tol) {
+        
+        if (degX == natCoord[0]
+            && degY == natCoord[1]) {
+        
+          System.out.println("In"); 
+          
           Degeneration dg = degList.get(i);
 
           // the support domain (a mfreenode arraylist) => get node's dual
@@ -249,6 +267,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
             multipliers.add(functionDisplacementZ);
           }
 
+          break; 
         }
       }
 

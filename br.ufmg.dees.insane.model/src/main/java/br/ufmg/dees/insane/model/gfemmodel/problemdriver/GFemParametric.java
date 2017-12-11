@@ -100,11 +100,13 @@ public class GFemParametric extends SolidMech {
       IMatrix cartesianNodalCoordsMatrix;
       
       gns = aux.getDegenerations().listIterator();
-      analysisModel = aux.getAnalysisModel(); 
+    
       cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
       
 			if(aux instanceof GFemElement){
-
+			
+			analysisModel = aux.getAnalysisModel(); 
+			
 			EnrichedShape shape = (EnrichedShape) aux.getShape();
 			
 			while (gns.hasNext()) {
@@ -147,12 +149,10 @@ public class GFemParametric extends SolidMech {
 			}
 			
 		} else {
-		  
-		 // finalStiffnessMatrix = aux.getC();
 		
 		  EnrichedShape shape = (EnrichedShape) e.getShape();
-      //Shape shape = aux.getShape();
-      
+
+		  analysisModel = e.getAnalysisModel(); 
       while (gns.hasNext()) {
         Degeneration degeneration = gns.next();
         double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
@@ -164,7 +164,7 @@ public class GFemParametric extends SolidMech {
         IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
         IMatrix matrixB;
         IMatrix shapeFunction = shape.getShapeFunction(naturalCoords, aux);
-
+        
         matrixB = ((GFemAnalysisModel) analysisModel).getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
         matrixB = degeneration.internalVariableOperatorModifier(matrixB);
         
@@ -193,12 +193,13 @@ public class GFemParametric extends SolidMech {
         matrixT.mul(stiffnessMatrix);
         
         finalStiffnessMatrix.add(matrixT);
+        
+        System.out.println("GFemParametric - getC - Elem Local " + aux.getLabel() + "deg " + degeneration.getLabel() + matrixT);
 		}
 		}
 		}
-			
-//		}	
-		//System.out.println("gfemparametric - getC - stiff matrix (0;0) " + finalStiffnessMatrix.getElement(0, 0));
+				
+		System.out.println("GFemParametric - getC - Elem " + e.getLabel() + finalStiffnessMatrix);
 			
 		return (finalStiffnessMatrix);
 	}
