@@ -184,19 +184,16 @@ public class GlobalLocalEnrichment extends EnrichmentType {
         
         double degX = degList.get(i).getRepresentation().getNaturalcoords().toDouble()[0];
         double degY = degList.get(i).getRepresentation().getNaturalcoords().toDouble()[1];        
-        System.out.println("degX: " + degX + " degY: " + degY); 
-        System.out.println("   X: " + natCoord[0] + "    Y: " + natCoord[1]); 
+    //    System.out.println("degX: " + degX + " degY: " + degY); 
+    //    System.out.println("   X: " + natCoord[0] + "    Y: " + natCoord[1]); 
         
-
         double tol = 0.000001;
           
-        //if (Math.abs(degX/natCoord[0]) <  tol
-        //    && Math.abs(degY/natCoord[1]) <  tol) {
-        
-        if (degX == natCoord[0]
-            && degY == natCoord[1]) {
-        
-          System.out.println("In"); 
+        if (Math.abs(degX-natCoord[0]) <  tol  && degX/natCoord[0] > 0.0 
+            && Math.abs(degY-natCoord[1]) <  tol && degY/natCoord[1] > 0.0) {
+    
+       
+        //  System.out.println("In X " +  Math.abs(degX-natCoord[0]) + " Y " +  Math.abs(degY-natCoord[1])); 
           
           Degeneration dg = degList.get(i);
 
@@ -393,8 +390,13 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 
       // finding the current degeneration
       for (int i = 0; i < degList.size(); i++) {
-        if (degList.get(i).getRepresentation().getNaturalcoords().toDouble()[0] == natCoord[0]
-            && degList.get(i).getRepresentation().getNaturalcoords().toDouble()[1] == natCoord[1]) {
+        double degX = degList.get(i).getRepresentation().getNaturalcoords().toDouble()[0];
+        double degY = degList.get(i).getRepresentation().getNaturalcoords().toDouble()[1];        
+
+        double tol = 0.000001;
+        if (Math.abs(degX-natCoord[0]) <  tol  && degX/natCoord[0] > 0.0 
+            && Math.abs(degY-natCoord[1]) <  tol && degY/natCoord[1] > 0.0) {
+          
           Degeneration dg = degList.get(i);
 
           // the support domain (a mfreenode arraylist) => get node's dual
@@ -591,8 +593,17 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 
       // finding the current degeneration
       for (int i = 0; i < degList.size(); i++) {
-        if (degList.get(i).getRepresentation().getNaturalcoords().toDouble()[0] == natCoord[0]
-            && degList.get(i).getRepresentation().getNaturalcoords().toDouble()[1] == natCoord[1]) {
+      //  if (degList.get(i).getRepresentation().getNaturalcoords().toDouble()[0] == natCoord[0]
+      //      && degList.get(i).getRepresentation().getNaturalcoords().toDouble()[1] == natCoord[1]) {
+          
+          double degX = degList.get(i).getRepresentation().getNaturalcoords().toDouble()[0];
+          double degY = degList.get(i).getRepresentation().getNaturalcoords().toDouble()[1];        
+
+          double tol = 0.000001;
+          if (Math.abs(degX-natCoord[0]) <  tol  && degX/natCoord[0] > 0.0 
+              && Math.abs(degY-natCoord[1]) <  tol && degY/natCoord[1] > 0.0) {
+            
+               
           Degeneration dg = degList.get(i);
 
           // the support domain (a mfreenode arraylist) => get node's dual
