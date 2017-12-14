@@ -1342,7 +1342,7 @@
   <xs:element name="SecondPoint" type="xs:string" />
   <xs:element name="PathPoint" type="xs:string" />
   <xs:element name="MethodApproach" type="xs:string" />
-  <xs:element name="HeavisideApproach" type="xs:string" />
+  <xs:element name="HeavisideApproach" type="xs:string" /> 
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for IS_WITH_CRACK_PROPAGATION -->
