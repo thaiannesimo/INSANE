@@ -651,20 +651,23 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   private void loadGlobalResultsIntoLocalModel(){
     
     ArrayList<Element> bcElements = ((MfreeModel) localAssembler.getModel()).getMfreeBoundaryElementsList("ESSENTIAL_BOUNDARIES");  
+   
     Iterator<Element> bcElementsIterator = bcElements.listIterator();
     
     while(bcElementsIterator.hasNext()){
       Element bcElem = bcElementsIterator.next();
-        globalAssembler.getModel().getElement(bcElem.getLabel());
+      globalAssembler.getModel().getElement(bcElem.getLabel());
         
         for(int i=0;i<bcElem.getIncidence().size();i++){
+    
           Node n = globalAssembler.getModel().getNode(bcElem.getIncidence().get(i).getX(), bcElem.getIncidence().get(i).getY());
+          
           DoublePointValues displacement = (DoublePointValues) n.getNodeValues(Node.STATE_VARIABLE);
           bcElem.getIncidence().get(i).addNodeValues(Node.PRE_STATE_VARIABLE,displacement);
+        
         }
       
    }
-    
 
   }
   

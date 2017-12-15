@@ -2583,7 +2583,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    @SuppressWarnings("unchecked")
   public void fillMfreeNodesListFromFile(String fileName) throws Exception {
     MfreeNode mfnode;
-    boolean cloud = true;
+    boolean cloud = false;
 
     try {
       OMElement root = readXmlFile(fileName);
@@ -2687,10 +2687,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           int size = (((MfreeModel) model).getInfluenceDomainList().size());
 
           for (int j = 0; j < size; j++) {
-            // if((MfreeModel)
-            // model).getInfluenceDomainList().get(j).isInstanceOf(Polygonal)){
             ((Polygonal) ((MfreeModel) model).getInfluenceDomainList().get(j)).setNodesList(mFnList);
-            // }
           }
 
         }
