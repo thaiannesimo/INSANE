@@ -382,79 +382,81 @@ public class NsPimMeshfreeModelTest {
     //Compute the shape functions
     model.computeShapeFunctions();
     
+    double toll = 0.000000000001;
+    
     IMatrix shape1 = (IMatrix) ic1.getDegenerations().get(0).getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
-    assertEquals(shape1.getElement(0, 0), 0.500, 0.00001);
-    assertEquals(shape1.getElement(0, 1), 0.125, 0.00001);
-    assertEquals(shape1.getElement(0, 2), 0.375, 0.00001);
+    assertEquals(shape1.getElement(0, 0), 0.500, toll);
+    assertEquals(shape1.getElement(0, 1), 0.125, toll);
+    assertEquals(shape1.getElement(0, 2), 0.375, toll);
     
     IMatrix shape2 = (IMatrix) ic2.getDegenerations().get(0).getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
-    assertEquals(shape2.getElement(0, 0), 0.500, 0.00001);
-    assertEquals(shape2.getElement(0, 1), 0.375, 0.00001);
-    assertEquals(shape2.getElement(0, 2), 0.125, 0.00001);
+    assertEquals(shape2.getElement(0, 0), 0.500, toll);
+    assertEquals(shape2.getElement(0, 1), 0.375, toll);
+    assertEquals(shape2.getElement(0, 2), 0.125, toll);
     
     IMatrix shape3 = (IMatrix) ic3.getDegenerations().get(0).getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
-    assertEquals(shape3.getElement(0, 0), 0.500, 0.00001);
-    assertEquals(shape3.getElement(0, 1), 0.125, 0.00001);
-    assertEquals(shape3.getElement(0, 2), 0.375, 0.00001);
+    assertEquals(shape3.getElement(0, 0), 0.500, toll);
+    assertEquals(shape3.getElement(0, 1), 0.125, toll);
+    assertEquals(shape3.getElement(0, 2), 0.375, toll);
     
     IMatrix shape4 = (IMatrix) ic4.getDegenerations().get(0).getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
-    assertEquals(shape4.getElement(0, 0), 0.500, 0.00001);
-    assertEquals(shape4.getElement(0, 1), 0.375, 0.00001);
-    assertEquals(shape4.getElement(0, 2), 0.125, 0.00001);
+    assertEquals(shape4.getElement(0, 0), 0.500, toll);
+    assertEquals(shape4.getElement(0, 1), 0.375, toll);
+    assertEquals(shape4.getElement(0, 2), 0.125, toll);
     
     IMatrix shape5 = (IMatrix) ic5.getDegenerations().get(0).getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
-    assertEquals(shape5.getElement(0, 0), 0.500, 0.00001);
-    assertEquals(shape5.getElement(0, 1), 0.125, 0.00001);
-    assertEquals(shape5.getElement(0, 2), 0.375, 0.00001);
+    assertEquals(shape5.getElement(0, 0), 0.500, toll);
+    assertEquals(shape5.getElement(0, 1), 0.125, toll);
+    assertEquals(shape5.getElement(0, 2), 0.375, toll);
     
     IMatrix shape6 = (IMatrix) ic6.getDegenerations().get(0).getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
-    assertEquals(shape6.getElement(0, 0), 0.500, 0.00001);
-    assertEquals(shape6.getElement(0, 1), 0.375, 0.00001);
-    assertEquals(shape6.getElement(0, 2), 0.125, 0.00001);
+    assertEquals(shape6.getElement(0, 0), 0.500, toll);
+    assertEquals(shape6.getElement(0, 1), 0.375, toll);
+    assertEquals(shape6.getElement(0, 2), 0.125, toll);
     
     IMatrix shape7 = (IMatrix) ic7.getDegenerations().get(0).getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
-    assertEquals(shape7.getElement(0, 0), 0.500, 0.00001);
-    assertEquals(shape7.getElement(0, 1), 0.125, 0.00001);
-    assertEquals(shape7.getElement(0, 2), 0.375, 0.00001);
+    assertEquals(shape7.getElement(0, 0), 0.500, toll);
+    assertEquals(shape7.getElement(0, 1), 0.125, toll);
+    assertEquals(shape7.getElement(0, 2), 0.375, toll);
     
     IMatrix shape8 = (IMatrix) ic8.getDegenerations().get(0).getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
-    assertEquals(shape8.getElement(0, 0), 0.500, 0.00001);
-    assertEquals(shape8.getElement(0, 1), 0.375, 0.00001);
-    assertEquals(shape8.getElement(0, 2), 0.125, 0.00001);
+    assertEquals(shape8.getElement(0, 0), 0.500, toll);
+    assertEquals(shape8.getElement(0, 1), 0.375, toll);
+    assertEquals(shape8.getElement(0, 2), 0.125, toll);
     
     IMatrix smoothedB = (IMatrix) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SMOOTHED_INTVAR_OPERATOR);
-    assertEquals(smoothedB.getElement(0, 0), 0.0, 0.00001);
-    assertEquals(smoothedB.getElement(0, 1), 0.0, 0.00001);
-    assertEquals(smoothedB.getElement(0, 2), -0.50, 0.00001);
-    assertEquals(smoothedB.getElement(0, 3), 0.0, 0.00001);
-    assertEquals(smoothedB.getElement(0, 4), 0.50, 0.00001);
-    assertEquals(smoothedB.getElement(0, 5), 0.0, 0.00001);
-    assertEquals(smoothedB.getElement(0, 6), 0.50, 0.00001);
-    assertEquals(smoothedB.getElement(0, 7), 0.0, 0.00001);
-    assertEquals(smoothedB.getElement(0, 8), -0.50, 0.00001);
-    assertEquals(smoothedB.getElement(0, 9), 0.0, 0.00001);
+    assertEquals(smoothedB.getElement(0, 0), 0.0, toll);
+    assertEquals(smoothedB.getElement(0, 1), 0.0, toll);
+    assertEquals(smoothedB.getElement(0, 2), -0.50, toll);
+    assertEquals(smoothedB.getElement(0, 3), 0.0, toll);
+    assertEquals(smoothedB.getElement(0, 4), 0.50, toll);
+    assertEquals(smoothedB.getElement(0, 5), 0.0, toll);
+    assertEquals(smoothedB.getElement(0, 6), 0.50, toll);
+    assertEquals(smoothedB.getElement(0, 7), 0.0, toll);
+    assertEquals(smoothedB.getElement(0, 8), -0.50, toll);
+    assertEquals(smoothedB.getElement(0, 9), 0.0, toll);
     
-    assertEquals(smoothedB.getElement(1, 0), 0.0, 0.00001);
-    assertEquals(smoothedB.getElement(1, 1), 0.0, 0.00001);
-    assertEquals(smoothedB.getElement(1, 2), 0.0, 0.00001);
-    assertEquals(smoothedB.getElement(1, 3), -0.50, 0.00001);
-    assertEquals(smoothedB.getElement(1, 4), 0.0, 0.00001);
-    assertEquals(smoothedB.getElement(1, 5), -0.50, 0.00001);
-    assertEquals(smoothedB.getElement(1, 6), 0.0, 0.00001);
-    assertEquals(smoothedB.getElement(1, 7), 0.50, 0.00001);
-    assertEquals(smoothedB.getElement(1, 8), 0.0, 0.00001);
-    assertEquals(smoothedB.getElement(1, 9), 0.50, 0.00001);
+    assertEquals(smoothedB.getElement(1, 0), 0.0, toll);
+    assertEquals(smoothedB.getElement(1, 1), 0.0, toll);
+    assertEquals(smoothedB.getElement(1, 2), 0.0, toll);
+    assertEquals(smoothedB.getElement(1, 3), -0.50, toll);
+    assertEquals(smoothedB.getElement(1, 4), 0.0, toll);
+    assertEquals(smoothedB.getElement(1, 5), -0.50, toll);
+    assertEquals(smoothedB.getElement(1, 6), 0.0, toll);
+    assertEquals(smoothedB.getElement(1, 7), 0.50, toll);
+    assertEquals(smoothedB.getElement(1, 8), 0.0, toll);
+    assertEquals(smoothedB.getElement(1, 9), 0.50, toll);
     
-    assertEquals(smoothedB.getElement(2, 0), 0.0, 0.00001);
-    assertEquals(smoothedB.getElement(2, 1), 0.0, 0.00001);
-    assertEquals(smoothedB.getElement(2, 2), -0.50, 0.00001);
-    assertEquals(smoothedB.getElement(2, 3), -0.50, 0.00001);
-    assertEquals(smoothedB.getElement(2, 4), -0.50, 0.00001);
-    assertEquals(smoothedB.getElement(2, 5), 0.50, 0.00001);
-    assertEquals(smoothedB.getElement(2, 6), 0.50, 0.00001);
-    assertEquals(smoothedB.getElement(2, 7), 0.50, 0.00001);
-    assertEquals(smoothedB.getElement(2, 8), 0.50, 0.00001);
-    assertEquals(smoothedB.getElement(2, 9), -0.50, 0.00001);
+    assertEquals(smoothedB.getElement(2, 0), 0.0, toll);
+    assertEquals(smoothedB.getElement(2, 1), 0.0, toll);
+    assertEquals(smoothedB.getElement(2, 2), -0.50, toll);
+    assertEquals(smoothedB.getElement(2, 3), -0.50, toll);
+    assertEquals(smoothedB.getElement(2, 4), -0.50, toll);
+    assertEquals(smoothedB.getElement(2, 5), 0.50, toll);
+    assertEquals(smoothedB.getElement(2, 6), 0.50, toll);
+    assertEquals(smoothedB.getElement(2, 7), 0.50, toll);
+    assertEquals(smoothedB.getElement(2, 8), 0.50, toll);
+    assertEquals(smoothedB.getElement(2, 9), -0.50, toll);
     
   }
 
