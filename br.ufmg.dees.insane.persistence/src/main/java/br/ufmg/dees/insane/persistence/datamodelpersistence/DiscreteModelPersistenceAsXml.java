@@ -871,9 +871,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
                   //The <Degeneration>
                   xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "Degeneration"));
-                  if (!(xmlElement == null)) {
-                    text = xmlElement.getText().trim();
-                    intCell.addDegeneration(this.discreteModel.getDegeneration(text));
+                  if (intDom instanceof SmoothingDomain) {
+                    intCell.addDegeneration(this.discreteModel
+                        .getDegeneration(((SmoothingDomain) intDom).getDg().getOriginalLabel()));
+                  } else {
+                    if (!(xmlElement == null)) {
+                      text = xmlElement.getText().trim();
+                      intCell.addDegeneration(this.discreteModel.getDegeneration(text));
+                    } 
                   } //End of the <Degeneration>
 
                   //The <Face>
@@ -4881,6 +4886,10 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
           //Appending the step
           fileWriter.append(step);
+          fileWriter.append(this.COMMA_DELIMITER);
+          
+          //Appending the load factor
+          fileWriter.append(loadFactor);
           fileWriter.append(this.COMMA_DELIMITER);
 
           fileWriter.append(intDom.getLabel());
