@@ -76,7 +76,7 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
    * @return the condition number of matrix A.
    */
   protected native double flameSvdCond2Norm(double[] a, int m, int n);
-
+  
   /**
    * Matrix condition number (2 norm). Uses the SVD native method from libFlame.
    * 
