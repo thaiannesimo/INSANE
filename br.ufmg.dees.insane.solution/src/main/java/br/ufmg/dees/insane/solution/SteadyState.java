@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.solution;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.ListIterator;
 import java.util.Observable;
 import java.util.Observer;
 
@@ -38,6 +39,7 @@ import br.ufmg.dees.insane.analysismodel.BfsKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.CkzKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.CowperKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
+import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysismodel.Grid;
 import br.ufmg.dees.insane.analysismodel.Heterosis;
@@ -59,6 +61,7 @@ import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressIntensityFactors;
@@ -265,7 +268,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       // IVector forc = assembler.getE();
       // double strainEnergy = (desl.dot(forc)) / 2;
       // System.out.println("Strain Energy = " + strainEnergy);
-
+      
       if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
         IVector desl = null;
         IVector desl1 = null;
@@ -318,48 +321,85 @@ public class SteadyState extends Solution implements Observer, Serializable {
 //        System.out.println("Mode II SIF = " + stressMet.getK2());
 //        
         System.out.println("\n\nGlobal stresses\n================");
-        GFemElement eGlobal = ((GFemElement) assembler.getModel().getElement("E20"));
-        
-        double[] b = {7.955, 0, 0};
+        GFemElement eGlobal = ((GFemElement) assembler.getModel().getElement("E1"));
+        double[] b = {0, 0.3, 0};
         double[] a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
         IVector abc = eGlobal.getPointDualInternalVariables(a);
-        System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//        b[0] = 7.985;
-//        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//        abc = eGlobal.getPointDualInternalVariables(a);
-//        System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//        b[0] = 7.9869;
-//        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//        abc = eGlobal.getPointDualInternalVariables(a);
-//        System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//        b[0] =7.9888;
-//        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//        abc = eGlobal.getPointDualInternalVariables(a);
-//        System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//        b[0] = 7.9906;
-//        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//        abc = eGlobal.getPointDualInternalVariables(a);
-//        System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//        b[0] = 7.9925;
-//        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//        abc = eGlobal.getPointDualInternalVariables(a);
-//        System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//        b[0] = 7.9944;
-//        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//        abc = eGlobal.getPointDualInternalVariables(a);
-//        System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//        b[0] = 7.9962;
-//        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//        abc = eGlobal.getPointDualInternalVariables(a);
-//        System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-//        b[0] = 7.9981;
-//        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//        abc = eGlobal.getPointDualInternalVariables(a);
-//        System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
-        b[0] = 7.99944;
+        System.out.println("Stress, y = " + b[1] + " is:---> " + abc);
+        
+        eGlobal = ((GFemElement) assembler.getModel().getElement("E2"));
+        b[1] = 0.9;
         a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
         abc = eGlobal.getPointDualInternalVariables(a);
-        System.out.println("Stress, x = " + b[0] + " is:---> " + abc);
+        System.out.println("Stress, y = " + b[1] + " is:---> " + abc);
+        
+        eGlobal = ((GFemElement) assembler.getModel().getElement("E3"));
+        b[1] = 1.5;
+        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+        abc = eGlobal.getPointDualInternalVariables(a);
+        System.out.println("Stress, y = " + b[1] + " is:---> " + abc);
+        
+        eGlobal = ((GFemElement) assembler.getModel().getElement("E4"));
+        b[1] = 2.1;
+        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+        abc = eGlobal.getPointDualInternalVariables(a);
+        System.out.println("Stress, y = " + b[1] + " is:---> " + abc);
+        
+        eGlobal = ((GFemElement) assembler.getModel().getElement("E5"));
+        b[1] = 2.30;
+        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+        abc = eGlobal.getPointDualInternalVariables(a);
+        System.out.println("Stress, y = " + b[1] + " is:---> " + abc);
+        b[1] = 2.45;
+        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+        abc = eGlobal.getPointDualInternalVariables(a);
+        System.out.println("Stress, y = " + b[1] + " is:---> " + abc);
+        b[1] = 2.60;
+        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+        abc = eGlobal.getPointDualInternalVariables(a);
+        System.out.println("Stress, y = " + b[1] + " is:---> " + abc);
+        b[1] = 2.75;
+        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+        abc = eGlobal.getPointDualInternalVariables(a);
+        System.out.println("Stress, y = " + b[1] + " is:---> " + abc);
+        b[1] = 2.90;
+        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+        abc = eGlobal.getPointDualInternalVariables(a);
+        System.out.println("Stress, y = " + b[1] + " is:---> " + abc);
+        b[1] = 2.95;
+        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+        abc = eGlobal.getPointDualInternalVariables(a);
+        System.out.println("Stress, y = " + b[1] + " is:---> " + abc);
+        
+        
+        //To be erased:
+        
+        double strainEnergy2 = 0.0;
+        IMatrix originalDerivedShapeFunction = new IMatrix();
+        for (int i = 0; i < this.getAssembler().getModel().getElementsList().size(); i++){
+          Element aux = this.getAssembler().getModel().getElementsList().get(i);
+          ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
+          GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
+          IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
+          EnrichedShape shape = (EnrichedShape) aux.getShape();
+          while (gns.hasNext()) {
+            Degeneration degeneration = gns.next();
+            double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+            originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords,
+                cartesianNodalCoordsMatrix);
+            double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix,
+                degeneration.getGeometricProperties());
+            double weight = degeneration.getRepresentation().getWeight();
+            double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
+            double coeff = aux.getElmCoefficient();
+            IVector stresses = aux.getPointDualInternalVariables(naturalCoords);
+            IVector strains = aux.getPointInternalVariables(naturalCoords);
+            double u = stresses.getElement(0)*strains.getElement(0)+stresses.getElement(1)*strains.getElement(1)+stresses.getElement(2)*strains.getElement(2);
+            u = u * 0.5 * jac * weight * coeff * integrationFactor;
+            strainEnergy2 += u;
+          }
+        }
+        System.out.println("Strain Energy new = " + strainEnergy2);
 
         
       }
