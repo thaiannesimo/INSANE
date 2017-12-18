@@ -660,11 +660,20 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         
         for(int i=0;i<bcElem.getIncidence().size();i++){
     
+          //Debora - 18-12-17 - this will work only for the  example I'm currently working with, 
+          //where the global and local models share the same coordinate system. 
+          //It is necessary to transform coordinates.
           Node n = globalAssembler.getModel().getNode(bcElem.getIncidence().get(i).getX(), bcElem.getIncidence().get(i).getY());
           
-          DoublePointValues displacement = (DoublePointValues) n.getNodeValues(Node.STATE_VARIABLE);
-          bcElem.getIncidence().get(i).addNodeValues(Node.PRE_STATE_VARIABLE,displacement);
-        
+          //if the local node is not also a global node
+          if (n==(null)){
+            //I have to find a way to test if the node was found 
+          
+          } else {
+            DoublePointValues displacement = (DoublePointValues) n.getNodeValues(Node.STATE_VARIABLE);
+            bcElem.getIncidence().get(i).addNodeValues(Node.PRE_STATE_VARIABLE,displacement);
+          }
+          
         }
       
    }

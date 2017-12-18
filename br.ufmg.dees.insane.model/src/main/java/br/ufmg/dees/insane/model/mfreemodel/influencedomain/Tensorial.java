@@ -228,7 +228,7 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
     double[] c = center.getCoords();
     double[] b = x.getCoords();
     
-    System.out.println("X x: " + b[0] + " y: " + b[1]);
+    //System.out.println("X x: " + b[0] + " y: " + b[1]);
     
     boolean inside = true;
 

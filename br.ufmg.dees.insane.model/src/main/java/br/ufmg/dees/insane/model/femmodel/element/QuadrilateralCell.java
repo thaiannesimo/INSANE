@@ -126,6 +126,9 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
 
   @Override
   public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes, List<Segment> listOfSegments) {
+   
+   // System.out.println("Label cell: " + this.getLabel());
+   
     ArrayList<ElementNode> incidence = getIncidence(); // this cell's incidence
     TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making
                                                       // the cell's support
