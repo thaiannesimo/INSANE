@@ -2664,7 +2664,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             } // end of while (nodeValuesIter.hasNext())
 
             ((MfreeModel) model).add(mfnode);
-
+            
+           // System.out.println("Persistance Node: " + mfnode.getLabel());
+            
           } // end of each node
         } // end of node list
 
@@ -5782,10 +5784,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               }
             } else {
               model.add(elm);
+             
             }
           } // end of each Element
         } // end of while (ElementListIter.hasNext())
       this.element = (GFemElement) elm;
+      System.out.println("Persistance elm: " + elm.getLabel());
       } // end of ElementListElement
     } catch (Exception e) {
       System.out.println("Error fill Elements list.");
