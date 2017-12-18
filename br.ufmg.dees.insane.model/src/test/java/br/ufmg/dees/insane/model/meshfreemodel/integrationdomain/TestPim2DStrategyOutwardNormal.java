@@ -61,7 +61,7 @@ public class TestPim2DStrategyOutwardNormal {
 
   private IntegrationDomainStrategy intDomStrategy;
   
-  private final double toll = 0.0000000000001;
+  private final double toll = 1.0E-14;
 
   /**
    * @throws java.lang.Exception

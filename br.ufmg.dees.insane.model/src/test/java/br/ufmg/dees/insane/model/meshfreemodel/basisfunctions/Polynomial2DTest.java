@@ -50,7 +50,7 @@ public class Polynomial2DTest {
   //The order
   private int order;
   
-  final double toll = 0.0000000000001;
+  private final double toll = 1.0E-14;
 
   @Before
   public void setUp() throws Exception {
