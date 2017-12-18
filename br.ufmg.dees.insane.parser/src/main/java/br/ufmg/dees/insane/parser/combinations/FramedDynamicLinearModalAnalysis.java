@@ -265,6 +265,7 @@ public class FramedDynamicLinearModalAnalysis extends Combinable implements Seri
     }
   }
 
+  @SuppressWarnings("unlikely-arg-type")
   @Override
   public ArrayList<String> getUsedMaterialsList() {
     ArrayList<String> usedMat = new ArrayList<String>();
