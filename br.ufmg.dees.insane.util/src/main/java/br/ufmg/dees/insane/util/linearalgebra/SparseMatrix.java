@@ -304,6 +304,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
     // Normalized matrix
     SparseMatrix kn = new SparseMatrix(ke);
+    System.out.println("Condition number is: " + kn.cond2norm());
 
     // Perturbed matrix
     ke.addPerturbDiag(babuskaPerturb);
