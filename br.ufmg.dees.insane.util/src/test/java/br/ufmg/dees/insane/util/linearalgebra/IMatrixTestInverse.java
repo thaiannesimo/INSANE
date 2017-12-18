@@ -81,8 +81,8 @@ public class IMatrixTestInverse {
     System.out.println("Testing the pseudoInverse() method with the matrix: ");
     System.out.println(this.mat2);
     System.out.println("Inverse:");
-//    IMatrix pseudoInv2 = this.mat2.inverseTestc();
-    IMatrix pseudoInv2 = this.mat2.pseudoInverse();
+    IMatrix pseudoInv2 = this.mat2.inverseJama();
+//    IMatrix pseudoInv2 = this.mat2.pseudoInverse();
     System.out.println(pseudoInv2);
     
     assertEquals(-2.030303030303028, pseudoInv2.getElement(0, 0), toll);
