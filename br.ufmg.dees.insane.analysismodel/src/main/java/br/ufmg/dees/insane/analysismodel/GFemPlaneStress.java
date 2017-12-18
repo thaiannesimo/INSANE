@@ -180,8 +180,8 @@ public class GFemPlaneStress extends PlaneStress implements GFemAnalysisModel {
       }
     }
     
-   // IMatrix ucn = new IMatrix(u.getNumRow(), u.getNumCol());
-   // ucn.add(c, u);
+    //IMatrix ucn = new IMatrix(c.getNumRow(), c.getNumCol());
+    //ucn.add(c, u1);
     
     IMatrix ucn = c;
     

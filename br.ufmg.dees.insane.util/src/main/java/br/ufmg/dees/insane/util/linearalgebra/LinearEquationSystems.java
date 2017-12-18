@@ -757,6 +757,10 @@ public class LinearEquationSystems implements Serializable {
     tij.setAllElements(1);
 
     IMatrix kn = (IMatrix) k.clone();
+    if (kn.getElement(0, 0)<0.0) {
+    System.out.println(" kn00= " + kn.getElement(0, 0));
+    }
+    
     kn.sqrt();
 
     tij.divideBy(kn);

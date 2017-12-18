@@ -83,8 +83,15 @@ public class EnrichedShape extends Shape implements Serializable {
       GFemElement elementFather = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
       e = elementFather;
     }
+    IMatrix cN;
+
+    if (e.getProblemDriver().getLabel().equals("GFemGeometricallyNonLinearUl")) {
+        cN = e.getUpdatedCartesianNodalCoordsMatrix();
+    } else {
+        cN = e.getLocalCartesianNodalCoordsMatrix();
+    }
     
-    IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
+    //IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
     IVector originalShapeFunction = originalShape.getShapeFunction(g, cN);
     IVector nCgC = e.getCartesianPointCoords(g);
 
@@ -348,10 +355,11 @@ public class EnrichedShape extends Shape implements Serializable {
     } else {
         cN = e.getLocalCartesianNodalCoordsMatrix();
     }
-    
+        
     IVector originalShapeFunction = originalShape.getShapeFunction(g, cN);
     IVector nCgC = e.getCartesianPointCoords(g);
     IMatrix puLocalDerivedShapeFunction = originalShape.getDerivedShapeFunction(g, cN);
+    
 
     if (((GFemElement) elementSon).isStep3()) {
       nCgC = elementSon.getCartesianPointCoords(g);
@@ -371,7 +379,7 @@ public class EnrichedShape extends Shape implements Serializable {
     int jacobianNumCol = cN.getNumCol();
     IMatrix jacobian = new IMatrix(jacobianNumRows, jacobianNumCol);
     jacobian.mul(puLocalDerivedShapeFunction, cN);
-
+    
     IMatrix j1 = new IMatrix(jacobianNumRows, jacobianNumCol);
 
     // inverse of jacobian
@@ -414,7 +422,7 @@ public class EnrichedShape extends Shape implements Serializable {
           + Math.pow(jacobian.getElement(0, 1), 2.0) + Math.pow(jacobian.getElement(0, 2), 2.0))));
       problemDimension = 1;
     }
-
+        
     // calculing PUGlobalDerived
     IMatrix puGlobalDerivedShapeFunction = new IMatrix(problemDimension, puLocalDerivedShapeFunction.getNumCol());
     puGlobalDerivedShapeFunction.mul(j1, puLocalDerivedShapeFunction);

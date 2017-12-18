@@ -97,7 +97,7 @@ public class GFemGeometricallyNonLinearUl extends GFemParametric {
       k1.mulTransposeLeft(matrixB, matrixC);
       stiffnessMatrix.mul(k1, matrixB);
       double weight = degeneration.getRepresentation().getWeight();
-      double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
+      double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, updatedCartesianNodalCoordsMatrix);
       double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix,
           degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
@@ -145,7 +145,7 @@ public class GFemGeometricallyNonLinearUl extends GFemParametric {
       k1.mulTransposeLeft(matrixB, matrixC);
       stiffnessMatrix.mul(k1, matrixB);
       double weight = degeneration.getRepresentation().getWeight();
-      double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
+      double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, updatedCartesianNodalCoordsMatrix);
       double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix,
           degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
@@ -186,7 +186,7 @@ public class GFemGeometricallyNonLinearUl extends GFemParametric {
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
       matrixB.transpose();
       f.mul(matrixB, ((ParametricElement) e).getDegenerationCauchyDualInternalVariables(degeneration));
-      double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
+      double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, updatedCartesianNodalCoordsMatrix);
       double weight = degeneration.getRepresentation().getWeight();
       double integrationCoef = (weight * jac * intFactor * (e.getElmCoefficient()));
       f.scale(integrationCoef);

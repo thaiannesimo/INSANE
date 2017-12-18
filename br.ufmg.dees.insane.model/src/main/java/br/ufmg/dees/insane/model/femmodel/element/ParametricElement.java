@@ -159,8 +159,12 @@ public abstract class ParametricElement extends Element {
     IMatrix matrixN = this.getAnalysisModel()
         .getGeometricOperator(this.getShape().getShapeFunction(point, this.getCartesianNodalCoordsMatrix()));
     IVector pointCoords = new IVector(matrixN.getNumRow());
-
-    pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector());
+  
+   if (this.getMyProblemDriver().getLabel().equals("GFemGeometricallyNonLinearUl")) {
+     pointCoords.mul(matrixN, this.getUpdatedCartesianNodalCoordsVector());
+   }else {
+     pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector());
+   }
     return pointCoords;
   }
 
