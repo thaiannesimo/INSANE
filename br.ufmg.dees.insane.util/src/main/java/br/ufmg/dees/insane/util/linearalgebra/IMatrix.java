@@ -34,6 +34,7 @@ import java.io.Serializable;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Map;
+import Jama.*;
 
 /**
  * A double precision, general, dynamically re-sizable, two-dimensional matrix
@@ -1609,6 +1610,18 @@ public class IMatrix implements Serializable, Cloneable {
     IMatrix matU1 = matU.inverseTriangleUpper();
     IMatrix matL1 = matL.inverseTriangleLower();
     inverse.mul(matU1, matL1);
+    return inverse;
+  }
+  
+  public final IMatrix inverseJama() {
+    if (this.numRow != this.numCol) {
+      throw (new MismatchedSizeException("IMatrix.inverse() demands a square matrix."));
+    }
+    
+    Matrix jamaMatrix = new Matrix(this.matrix);
+    Matrix jamaInverse = jamaMatrix.inverse();
+    IMatrix inverse = new IMatrix(jamaInverse.getArray());
+    
     return inverse;
   }
   
