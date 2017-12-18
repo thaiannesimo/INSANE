@@ -200,9 +200,9 @@ public class GlobalLocalEnrichment extends EnrichmentType {
           // the support domain (a mfreenode arraylist) => get node's dual
           // variables and add to a vector
 
-          ArrayList<MfreeNode> sd = (ArrayList<MfreeNode>) degList.get(0).getMeshFreeValues().get("SUPPORT_DOMAIN");
+          ArrayList<MfreeNode> sd = (ArrayList<MfreeNode>) degList.get(i).getMeshFreeValues().get("SUPPORT_DOMAIN");
           IVector nodesDisplacements = new IVector(sd.size() * sd.get(0).getNodeValues("STATE_VARIABLE").getSize());
-          ;
+          
 
           int count = 0;
           for (int j = 0; j < sd.size(); j++) {
@@ -216,7 +216,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 
           }
 
-          IMatrix shapeFunctionAux = (IMatrix) degList.get(0).getMeshFreeValues().get("SHAPE_FUNCTIONS");
+          IMatrix shapeFunctionAux = (IMatrix) degList.get(i).getMeshFreeValues().get("SHAPE_FUNCTIONS");
 
           IMatrix shapeFunction = shapeFunctionAux.getMatrix(0, 0, 1, shapeFunctionAux.getNumCol());
 
@@ -402,7 +402,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
           // the support domain (a mfreenode arraylist) => get node's dual
           // variables and add to a vector
 
-          ArrayList<MfreeNode> sd = (ArrayList<MfreeNode>) degList.get(0).getMeshFreeValues().get("SUPPORT_DOMAIN");
+          ArrayList<MfreeNode> sd = (ArrayList<MfreeNode>) degList.get(i).getMeshFreeValues().get("SUPPORT_DOMAIN");
           IVector nodesDisplacements = new IVector(sd.size() * sd.get(0).getNodeValues("STATE_VARIABLE").getSize());
 
           int count = 0;
@@ -417,7 +417,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 
           }
 
-          IMatrix shapeFunctionAux = (IMatrix) degList.get(0).getMeshFreeValues().get("SHAPE_FUNCTIONS");
+          IMatrix shapeFunctionAux = (IMatrix) degList.get(i).getMeshFreeValues().get("SHAPE_FUNCTIONS");
 
           IMatrix derShapeFunction = shapeFunctionAux.getMatrix(1, 0, 2, shapeFunctionAux.getNumCol());
 
@@ -609,7 +609,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
           // the support domain (a mfreenode arraylist) => get node's dual
           // variables and add to a vector
 
-          ArrayList<MfreeNode> sd = (ArrayList<MfreeNode>) degList.get(0).getMeshFreeValues().get("SUPPORT_DOMAIN");
+          ArrayList<MfreeNode> sd = (ArrayList<MfreeNode>) degList.get(i).getMeshFreeValues().get("SUPPORT_DOMAIN");
           IVector nodesDisplacements = new IVector(sd.size() * sd.get(0).getNodeValues("STATE_VARIABLE").getSize());
 
           int count = 0;
@@ -624,7 +624,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 
           }
 
-          IMatrix shapeFunctionAux = (IMatrix) degList.get(0).getMeshFreeValues().get("SHAPE_FUNCTIONS");
+          IMatrix shapeFunctionAux = (IMatrix) degList.get(i).getMeshFreeValues().get("SHAPE_FUNCTIONS");
 
           IMatrix derShapeFunction = shapeFunctionAux.getMatrix(2, 0, 3, shapeFunctionAux.getNumCol());
 
@@ -633,7 +633,6 @@ public class GlobalLocalEnrichment extends EnrichmentType {
               derShapeFunction);
 
           IVector functionDisplacement = derShapeFunc.mul(nodesDisplacements);
-
 
           // Storing functionDisplacement in two Arrays (one array for each
           // dimension)

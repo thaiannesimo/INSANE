@@ -63,6 +63,7 @@ import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.HpCloudAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
+import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
@@ -656,19 +657,46 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     
     while(bcElementsIterator.hasNext()){
       Element bcElem = bcElementsIterator.next();
-      globalAssembler.getModel().getElement(bcElem.getLabel());
+      
+      //For now, the bcElem has the same name as the element that contains it as a border. 
+      //It will not work if a element has 2 bcElem or if the local element is not the same as the global element
+      //(ex. 1 global element with four local elements). 
+      //this is not used 
+      //globalAssembler.getModel().getElement(bcElem.getLabel());
         
         for(int i=0;i<bcElem.getIncidence().size();i++){
     
           //Debora - 18-12-17 - this will work only for the  example I'm currently working with, 
           //where the global and local models share the same coordinate system. 
           //It is necessary to transform coordinates.
+          
           Node n = globalAssembler.getModel().getNode(bcElem.getIncidence().get(i).getX(), bcElem.getIncidence().get(i).getY());
           
           //if the local node is not also a global node
           if (n==(null)){
-            //I have to find a way to test if the node was found 
+            //Existe um método que checa se um elemento contém um dado nó? 
+            //Acho que tenho que usar o método isPointInsinePolygon 
+            
+            
+            //Finding a global element that contains the Local Boundary Node 
+            ParametricElement globalElem;
+            
+            for(int j=0;j<globalAssembler.getModel().getElementsList().size();j++){ 
+              
+             ArrayList<IPoint3d> vertices = new   ArrayList<IPoint3d>();
+             ParametricElement currentElem = (ParametricElement) globalAssembler.getModel().getElementsList().get(j);
+              
+             for(int k=0;k< currentElem.getIncidence().size();j++){ 
+                vertices.add( currentElem.getIncidence().get(k).getPoint());
+              }
           
+            if (ComputationalGeometry.isPointInOrOnPolygon(bcElem.getIncidence().get(i), vertices)) {
+
+              globalElem = currentElem; 
+
+            } 
+            }
+            
           } else {
             DoublePointValues displacement = (DoublePointValues) n.getNodeValues(Node.STATE_VARIABLE);
             bcElem.getIncidence().get(i).addNodeValues(Node.PRE_STATE_VARIABLE,displacement);
