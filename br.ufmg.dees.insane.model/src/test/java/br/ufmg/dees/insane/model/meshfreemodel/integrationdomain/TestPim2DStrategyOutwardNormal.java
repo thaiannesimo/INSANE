@@ -60,6 +60,8 @@ public class TestPim2DStrategyOutwardNormal {
   private NsPimMeshfreeModel model;
 
   private IntegrationDomainStrategy intDomStrategy;
+  
+  private final double toll = 0.0000000000001;
 
   /**
    * @throws java.lang.Exception
@@ -174,10 +176,10 @@ public class TestPim2DStrategyOutwardNormal {
     System.out.println("nx: " + n2[0] + ", ny: " + n2[1]);
     System.out.println("----------------------------------------");
     
-    if ( ((n1[0] - 0.768221) > 0.00001) && ((n1[1] - 0.640184) > 0.00001) && ((n2[0] - 0.287347) > 0.00001) && ((n2[1] - 0.957826) > 0.00001)) {
+    if ( ((n1[0] - 0.768221279597376) > toll) && ((n1[1] - 0.64018439966448) > toll) && ((n2[0] - 0.287347885566345) > toll) && ((n2[1] - 0.957826285221151) > toll)) {
       fail("Test failed");
     } 
-    if ( ((n1[0] - 0.287347) > 0.00001) && ((n1[1] - 0.957826) > 0.00001) && ((n2[0] - 0.768221) > 0.00001) && ((n2[1] - 0.640184) > 0.00001)) {
+    if ( ((n1[0] - 0.287347885566345) > toll) && ((n1[1] - 0.957826285221151) > toll) && ((n2[0] - 0.768221279597376) > toll) && ((n2[1] - 0.64018439966448) > toll)) {
       fail("Test failed");
     } 
     assertTrue(true);

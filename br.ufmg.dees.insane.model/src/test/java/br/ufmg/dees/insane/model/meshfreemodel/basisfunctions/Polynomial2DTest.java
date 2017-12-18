@@ -49,6 +49,8 @@ public class Polynomial2DTest {
   
   //The order
   private int order;
+  
+  final double toll = 0.0000000000001;
 
   @Before
   public void setUp() throws Exception {
@@ -63,16 +65,16 @@ public class Polynomial2DTest {
     basisFunctions.setOrder(this.order);
     IVector functions = basisFunctions.getBasisFunctions(this.point);
 
-    assertEquals(1.0, functions.getElement(0), 0.0);
-    assertEquals(2.0, functions.getElement(1), 0.0);
-    assertEquals(4.0, functions.getElement(2), 0.0);
-    assertEquals(8.0, functions.getElement(3), 0.0);
-    assertEquals(3.0, functions.getElement(4), 0.0);
-    assertEquals(6.0, functions.getElement(5), 0.0);
-    assertEquals(12.0, functions.getElement(6), 0.0);
-    assertEquals(9.0, functions.getElement(7), 0.0);
-    assertEquals(18.0, functions.getElement(8), 0.0);
-    assertEquals(27.0, functions.getElement(9), 0.0);
+    assertEquals(1.0, functions.getElement(0), toll);
+    assertEquals(2.0, functions.getElement(1), toll);
+    assertEquals(4.0, functions.getElement(2), toll);
+    assertEquals(8.0, functions.getElement(3), toll);
+    assertEquals(3.0, functions.getElement(4), toll);
+    assertEquals(6.0, functions.getElement(5), toll);
+    assertEquals(12.0, functions.getElement(6), toll);
+    assertEquals(9.0, functions.getElement(7), toll);
+    assertEquals(18.0, functions.getElement(8), toll);
+    assertEquals(27.0, functions.getElement(9), toll);
     
     assertEquals(10, basisFunctions.getnBasisFunctions());   
   }
@@ -80,7 +82,7 @@ public class Polynomial2DTest {
   @Test
   public void testGetDerivedBasisFunctions() {
     
-    final double toll = 0.000001;
+    
     
     Polynomial2D basisFunctions = new Polynomial2D();
     basisFunctions.setOrder(this.order);
@@ -88,28 +90,28 @@ public class Polynomial2DTest {
     
     
     //First column - df/dx
-    assertEquals(0.0, functionsDer.getElement(0, 0), 0.0);
-    assertEquals(1.0, functionsDer.getElement(1, 0), 0.0);
-    assertEquals(4.0, functionsDer.getElement(2, 0), 0.0);
-    assertEquals(12.0, functionsDer.getElement(3, 0), 0.0);
-    assertEquals(0.0, functionsDer.getElement(4, 0), 0.0);
-    assertEquals(3.0, functionsDer.getElement(5, 0), 0.0);
-    assertEquals(12.0, functionsDer.getElement(6, 0), 0.0);
-    assertEquals(0.0, functionsDer.getElement(7, 0), 0.0);
-    assertEquals(9.0, functionsDer.getElement(8, 0), 0.0);
-    assertEquals(0.0, functionsDer.getElement(9, 0), 0.0);
+    assertEquals(0.0, functionsDer.getElement(0, 0), toll);
+    assertEquals(1.0, functionsDer.getElement(1, 0), toll);
+    assertEquals(4.0, functionsDer.getElement(2, 0), toll);
+    assertEquals(12.0, functionsDer.getElement(3, 0), toll);
+    assertEquals(0.0, functionsDer.getElement(4, 0), toll);
+    assertEquals(3.0, functionsDer.getElement(5, 0), toll);
+    assertEquals(12.0, functionsDer.getElement(6, 0), toll);
+    assertEquals(0.0, functionsDer.getElement(7, 0), toll);
+    assertEquals(9.0, functionsDer.getElement(8, 0), toll);
+    assertEquals(0.0, functionsDer.getElement(9, 0), toll);
     
     //Second column - df/dy
-    assertEquals(0.0, functionsDer.getElement(0, 1), 0.0);
-    assertEquals(0.0, functionsDer.getElement(1, 1), 0.0);
-    assertEquals(0.0, functionsDer.getElement(2, 1), 0.0);
-    assertEquals(0.0, functionsDer.getElement(3, 1), 0.0);
-    assertEquals(1.0, functionsDer.getElement(4, 1), 0.0);
-    assertEquals(2.0, functionsDer.getElement(5, 1), 0.0);
-    assertEquals(4.0, functionsDer.getElement(6, 1), 0.0);
-    assertEquals(6.0, functionsDer.getElement(7, 1), 0.0);
-    assertEquals(12.0, functionsDer.getElement(8, 1), 0.0);
-    assertEquals(27.0, functionsDer.getElement(9, 1), 0.0); 
+    assertEquals(0.0, functionsDer.getElement(0, 1), toll);
+    assertEquals(0.0, functionsDer.getElement(1, 1), toll);
+    assertEquals(0.0, functionsDer.getElement(2, 1), toll);
+    assertEquals(0.0, functionsDer.getElement(3, 1), toll);
+    assertEquals(1.0, functionsDer.getElement(4, 1), toll);
+    assertEquals(2.0, functionsDer.getElement(5, 1), toll);
+    assertEquals(4.0, functionsDer.getElement(6, 1), toll);
+    assertEquals(6.0, functionsDer.getElement(7, 1), toll);
+    assertEquals(12.0, functionsDer.getElement(8, 1), toll);
+    assertEquals(27.0, functionsDer.getElement(9, 1), toll); 
     
     basisFunctions.setnBasisFunctions(6);
     functionsDer = basisFunctions.getDerivedBasisFunctions(this.point);
