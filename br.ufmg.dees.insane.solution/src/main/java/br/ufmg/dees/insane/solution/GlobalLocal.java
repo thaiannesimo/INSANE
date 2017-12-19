@@ -673,31 +673,69 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           Node n = globalAssembler.getModel().getNode(bcElem.getIncidence().get(i).getX(), bcElem.getIncidence().get(i).getY());
           
           //if the local node is not also a global node
-          if (n==(null)){
+          if (n == (null)){
             //Existe um método que checa se um elemento contém um dado nó? 
             //Acho que tenho que usar o método isPointInsinePolygon 
-            
-            
+                        
             //Finding a global element that contains the Local Boundary Node 
             ParametricElement globalElem;
             
-            for(int j=0;j<globalAssembler.getModel().getElementsList().size();j++){ 
+            for(int j = 0; j < globalAssembler.getModel().getElementsList().size(); j++){ 
               
              ArrayList<IPoint3d> vertices = new   ArrayList<IPoint3d>();
              ParametricElement currentElem = (ParametricElement) globalAssembler.getModel().getElementsList().get(j);
               
-             for(int k=0;k< currentElem.getIncidence().size();j++){ 
+             System.out.println("Element label: " + currentElem.getLabel());
+             
+             for(int k = 0; k < currentElem.getIncidence().size(); k++){
+               
                 vertices.add( currentElem.getIncidence().get(k).getPoint());
-              }
+        //      System.out.println("Incidence: " + currentElem.getIncidence().get(k).getLabel());
+                
+             }
           
-            if (ComputationalGeometry.isPointInOrOnPolygon(bcElem.getIncidence().get(i), vertices)) {
-
-              globalElem = currentElem; 
-
-            } 
+          //  for(int k = 0; k < bcElem.getIncidence().size(); k++){
+              
+              if (ComputationalGeometry.isPointInOrOnPolygon(bcElem.getIncidence().get(i), vertices)) {
+               
+                //Global Element that contains the current point
+                globalElem = currentElem; 
+                
+                //Shape 
+                EnrichedShape shape = (EnrichedShape) globalElem.getShape();
+                
+                //I have a local real coordinate, I need a global natural coordinate 
+                
+                double[] natCoordFromMasterElem = globalElem.getNaturalCoords(bcElem.getIncidence().get(i)).getCoords();
+                IMatrix cartesianNodalCoordsMatrix = globalElem.getLocalCartesianNodalCoordsMatrix();
+                ;
+          
+                //Shape Functions
+                IMatrix shapeFunction = shape.getShapeFunction(natCoordFromMasterElem, globalElem);
+                
+                IMatrix shapeFunc = globalElem.getAnalysisModel().getStateVariablesOperator(shapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+                               
+                //Displacements 
+                double[] nodalDisplacementOnDouble = globalElem.getStateVariables();
+                IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
+                IVector functionDisplacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
+                
+                //Node displacements 
+                DoublePointValues displacement = new DoublePointValues();
+                for (int m = 0; m < functionDisplacement.getSize(); m++){
+                  displacement.addDoublePointValue(m,functionDisplacement.getElement(m));
+                }
+                
+                bcElem.getIncidence().get(i).addNodeValues(Node.PRE_STATE_VARIABLE, displacement);
+                
+              } 
+              
+           // }
+           
             }
             
           } else {
+            
             DoublePointValues displacement = (DoublePointValues) n.getNodeValues(Node.STATE_VARIABLE);
             bcElem.getIncidence().get(i).addNodeValues(Node.PRE_STATE_VARIABLE,displacement);
           }
@@ -1200,8 +1238,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 //          
 //        }
         
-
-
         boolean createLine = true;
         if (fatherInfo.size() != 0) {
           createLine = true;
