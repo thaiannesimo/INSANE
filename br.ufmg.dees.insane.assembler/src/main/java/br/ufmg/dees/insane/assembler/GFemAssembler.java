@@ -92,7 +92,8 @@ public class GFemAssembler extends FemAssembler {
       Node node = nodes.next();
       // Storing nodes' equivalent DualVariable vector to model's
       // prescribed X vector
-      for (int i = 0; i < (node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF()); i++) {
+//      for (int i = 0; i < (node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF()); i++) {
+        for (int i = 0; i < (node.getNumberOfDegreesOfFreedom()); i++) {
         int a = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
         if (a < 0) {
           if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
