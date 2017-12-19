@@ -293,8 +293,6 @@ public class SteadyState extends Solution implements Observer, Serializable {
         int nGL = forc.getSize();
         System.out.println("Strain Energy = " + strainEnergy);
         System.out.println("Degrees of freedom = " + nGL);
-        // System.out.println(" Strain Energy = " + strainEnergy);
-        // System.out.println("Degrees of freedom = " + nGL);
         
         // SIF by JIntegral
 //        double thetaCrack = 3.141592653589793; //0.0;
@@ -320,58 +318,19 @@ public class SteadyState extends Solution implements Observer, Serializable {
 //        System.out.println("Mode I SIF = " + stressMet.getK1());
 //        System.out.println("Mode II SIF = " + stressMet.getK2());
 //        
-        System.out.println("\n\nGlobal stresses\n================");
-        GFemElement eGlobal = ((GFemElement) assembler.getModel().getElement("E1"));
-        double[] b = {0, 0.3, 0};
-        double[] a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-        IVector abc = eGlobal.getPointDualInternalVariables(a);
-        System.out.println("Stress, y = " + b[1] + " is:---> " + abc);
-        
-        eGlobal = ((GFemElement) assembler.getModel().getElement("E2"));
-        b[1] = 0.9;
-        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-        abc = eGlobal.getPointDualInternalVariables(a);
-        System.out.println("Stress, y = " + b[1] + " is:---> " + abc);
-        
-        eGlobal = ((GFemElement) assembler.getModel().getElement("E3"));
-        b[1] = 1.5;
-        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-        abc = eGlobal.getPointDualInternalVariables(a);
-        System.out.println("Stress, y = " + b[1] + " is:---> " + abc);
-        
-        eGlobal = ((GFemElement) assembler.getModel().getElement("E4"));
-        b[1] = 2.1;
-        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-        abc = eGlobal.getPointDualInternalVariables(a);
-        System.out.println("Stress, y = " + b[1] + " is:---> " + abc);
-        
-        eGlobal = ((GFemElement) assembler.getModel().getElement("E5"));
-        b[1] = 2.30;
-        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-        abc = eGlobal.getPointDualInternalVariables(a);
-        System.out.println("Stress, y = " + b[1] + " is:---> " + abc);
-        b[1] = 2.45;
-        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-        abc = eGlobal.getPointDualInternalVariables(a);
-        System.out.println("Stress, y = " + b[1] + " is:---> " + abc);
-        b[1] = 2.60;
-        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-        abc = eGlobal.getPointDualInternalVariables(a);
-        System.out.println("Stress, y = " + b[1] + " is:---> " + abc);
-        b[1] = 2.75;
-        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-        abc = eGlobal.getPointDualInternalVariables(a);
-        System.out.println("Stress, y = " + b[1] + " is:---> " + abc);
-        b[1] = 2.90;
-        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-        abc = eGlobal.getPointDualInternalVariables(a);
-        System.out.println("Stress, y = " + b[1] + " is:---> " + abc);
-        b[1] = 2.95;
-        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-        abc = eGlobal.getPointDualInternalVariables(a);
-        System.out.println("Stress, y = " + b[1] + " is:---> " + abc);
-        
-        
+//        System.out.println("\n\nGlobal stresses\n================");
+//        GFemElement eGlobal = ((GFemElement) assembler.getModel().getElement("E1"));
+//        double[] b = {0, 0.3, 0};
+//        double[] a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//        IVector abc = eGlobal.getPointDualInternalVariables(a);
+//        System.out.println("Stress, y = " + b[1] + " is:---> " + abc);
+//        
+//        eGlobal = ((GFemElement) assembler.getModel().getElement("E2"));
+//        b[1] = 0.9;
+//        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//        abc = eGlobal.getPointDualInternalVariables(a);
+//        System.out.println("Stress, y = " + b[1] + " is:---> " + abc);
+    
         //To be erased:
         
         double strainEnergy2 = 0.0;
