@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -51,7 +51,7 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   private String label;
 
   /** The discontinuity represented by this discontinuous enrichment. */
-  private CrackGrowthByGfem discontinuityCrack;
+  private LEFMcrackGrowthByGfem discontinuityCrack;
   private DiscontinuityByGfem discontinuity;
   private String discontinuityType;
 
@@ -91,16 +91,16 @@ public class DiscontinuousEnrichment extends EnrichmentType {
       // discontinuity type
       String elemLabel = label.substring(0, label.length() - 8);
       if (this.discontinuityCrack.getElemDiscontinuity().contains(element)) {
-        firstPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + CrackGrowthByGfem.ELM_FIRST_POINT);
-        secondPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + CrackGrowthByGfem.ELM_SECOND_POINT);
+        firstPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT);
+        secondPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT);
         analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
       } else {
         for (int i = 0; i < this.discontinuityCrack.getElemDiscontinuity().size(); i++) {
           if (this.discontinuityCrack.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
             firstPoint = (IPoint3d) this.discontinuityCrack.getElemDiscontinuity().get(i)
-                .getElementValues(elemLabel + "-" + CrackGrowthByGfem.ELM_FIRST_POINT);
+                .getElementValues(elemLabel + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT);
             secondPoint = (IPoint3d) this.discontinuityCrack.getElemDiscontinuity().get(i)
-                .getElementValues(elemLabel + "-" + CrackGrowthByGfem.ELM_SECOND_POINT);
+                .getElementValues(elemLabel + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT);
             break;
           }
         }
@@ -373,7 +373,7 @@ public class DiscontinuousEnrichment extends EnrichmentType {
    * @param discontinuity
    *          the discontinuity to set
    */
-  public void setDiscontinuity(CrackGrowthByGfem discontinuity) {
+  public void setDiscontinuity(LEFMcrackGrowthByGfem discontinuity) {
     this.discontinuityCrack = discontinuity;
     this.discontinuityType = "crackgrowthByGFEM";
 

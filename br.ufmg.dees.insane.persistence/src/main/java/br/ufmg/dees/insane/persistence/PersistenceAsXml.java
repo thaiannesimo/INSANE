@@ -238,7 +238,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.Q8QP1;
 import br.ufmg.dees.insane.model.femmodel.shape.Q8QP2;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.T6QP;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityBySGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
@@ -7703,8 +7703,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 // }
                 // }
                 // }
-              } else if (discontinuityType.equals("crackGrowthByGfem")) {
-                ((GFemModel) model).getDiscontinuities1().add(new CrackGrowthByGfem(firstPoint, secondPoint, label,
+              } else if (discontinuityType.equals("LEFMcrackGrowthByGfem")) {
+                ((GFemModel) model).getDiscontinuities1().add(new LEFMcrackGrowthByGfem(firstPoint, secondPoint, label,
                     model, this.qCrack, this.lambda, this.theta0));
               } else if (discontinuityType.equals("DiscontinuityBySGfem")) {
                 double contEnrich = ((GFemModel) model).getEnrichList().size();
@@ -10837,7 +10837,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fmt.setDecimalFormatSymbols(fsym);
 
       // All the objects which will be serializes are referenced here
-      CrackGrowthByGfem discontinuity;
+      LEFMcrackGrowthByGfem discontinuity;
 
       // ***DISCONTINUITIES TREE***
 
@@ -10846,7 +10846,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       elmModel.addChild(elmDiscontinuityList);
 
       // Creating DOM elements "Discontinuity"
-      ListIterator<CrackGrowthByGfem> discontinuities = ((GFemModel) model).getDiscontinuities1().listIterator();
+      ListIterator<LEFMcrackGrowthByGfem> discontinuities = ((GFemModel) model).getDiscontinuities1().listIterator();
       while (discontinuities.hasNext()) {
         discontinuity = discontinuities.next();
         // Creating element "Discontinuity"
@@ -10993,7 +10993,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fmt.setDecimalFormatSymbols(fsym);
 
       // All the objects which will be serializes are referenced here
-      CrackGrowthByGfem discontinuity;
+      LEFMcrackGrowthByGfem discontinuity;
 
       // ***DISCONTINUITIES TREE***
 
@@ -11002,7 +11002,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       elmModel.addChild(elmDiscontinuityList);
 
       // Creating DOM elements "Discontinuity"
-      ListIterator<CrackGrowthByGfem> discontinuities = ((GFemModel) model).getDiscontinuities1().listIterator();
+      ListIterator<LEFMcrackGrowthByGfem> discontinuities = ((GFemModel) model).getDiscontinuities1().listIterator();
       ArrayList<IPoint3d> allPoints;
       while (discontinuities.hasNext()) {
         discontinuity = discontinuities.next();
