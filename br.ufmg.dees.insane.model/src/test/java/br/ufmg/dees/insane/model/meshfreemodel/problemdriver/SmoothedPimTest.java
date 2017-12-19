@@ -523,11 +523,7 @@ public class SmoothedPimTest {
       assertEquals(217.99824517440100, k.getElement(9, 7), toll);
       assertEquals(-212.99313944117000, k.getElement(9, 8), toll);
       assertEquals(452.06063480192400, k.getElement(9, 9), toll);
-      
-      
-      
-      System.out.println(k.toString());
-      
+            
     } catch (Exception e) {
       // TODO Auto-generated catch block
       e.printStackTrace();
