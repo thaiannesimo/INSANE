@@ -135,7 +135,7 @@ public class DiscontinuityByGfem {
   }
 
   /**
-   * The constructor of a "linear" Discontinuity (Suitable to represent a
+   * The original constructor of a "linear" Discontinuity (Suitable to represent a
    * notch).
    * 
    * @param firstPoint
@@ -245,29 +245,6 @@ public class DiscontinuityByGfem {
     this.enrichment4 = (LinearDiscontinuousEnrichment) enrich;
     this.enrichment4.setDiscontinuity(this);
 
-    this.buildNotch();
-  }
-
-  /**
-   * Provisory constructor to allow the choose of nodes to be enriched under the
-   * Stable approach
-   * 
-   */
-
-  public DiscontinuityByGfem(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model,
-      StableEnrichmentType enrich) {
-    this.firstPoint = firstPoint;
-    this.lastPoint = lastPoint;
-    this.label = label;
-    this.model = model;
-    this.elements = model.getElementsList();
-    this.stableEnrich = (StableEnrichmentType) enrich;
-    EnrichmentType enrichAux = this.stableEnrich.getEnrich();
-    if (enrichAux instanceof LinearDiscontinuousEnrichment) {
-      ((LinearDiscontinuousEnrichment) enrichAux).setDiscontinuity(this);
-    } else if (enrichAux instanceof DiscontinuousEnrichment) {
-      ((DiscontinuousEnrichment) enrichAux).setDiscontinuity(this);
-    }
     this.buildNotch();
   }
 
@@ -563,7 +540,6 @@ public class DiscontinuityByGfem {
 
     ArrayList<ElementLine> firstElementEdges;
     ArrayList<ElementLine> lastElementEdges;
-    double tolerance = 2.0E-6;
 
     if (onlyOneElement) {
       // // The single element.
@@ -617,16 +593,12 @@ public class DiscontinuityByGfem {
             pFinAux = new IPoint3d(pFin.getX(), pFin.getY(), pFin.getZ());
             if (firstPoint.distance(pIniAux) < lastPoint.distance(pIniAux)) {
               nodeSecondPointLabel = pFinLabel;
-              if (!((Math.abs(firstPoint.getX() - pIni.getX()) <= tolerance)
-                  && (Math.abs(firstPoint.getY() - pIni.getY()) <= tolerance)
-                  && (Math.abs(firstPoint.getZ() - pIni.getZ()) <= tolerance))) {
+              if (!(firstPoint.isTheSame(pIni))) {
                 isFirstPointAnElementNode = false;
               }
             } else if (firstPoint.distance(pFinAux) < lastPoint.distance(pFinAux)) {
               nodeSecondPointLabel = pIniLabel;
-              if (!((Math.abs(firstPoint.getX() - pFin.getX()) <= tolerance)
-                  && (Math.abs(firstPoint.getY() - pFin.getY()) <= tolerance)
-                  && (Math.abs(firstPoint.getZ() - pFin.getZ()) <= tolerance))) {
+              if (!(firstPoint.isTheSame(pFin))) {
                 isFirstPointAnElementNode = false;
               }
             }
@@ -892,26 +864,18 @@ public class DiscontinuityByGfem {
 
             firstElementSecondPoint = (IPoint3d) elemDiscontinuity.get(0)
                 .getElementValues(this.label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
-            if ((Math.abs(firstElementSecondPoint.getX() - pIni.getX()) <= tolerance)
-                && (Math.abs(firstElementSecondPoint.getY() - pIni.getY()) <= tolerance)
-                && (Math.abs(firstElementSecondPoint.getZ() - pIni.getZ()) <= tolerance)) {
+            if (firstElementSecondPoint.isTheSame(pIni)) {
               isSecondPointPIni = true;
-            } else if ((Math.abs(firstElementSecondPoint.getX() - pFin.getX()) <= tolerance)
-                && (Math.abs(firstElementSecondPoint.getY() - pFin.getY()) <= tolerance)
-                && (Math.abs(firstElementSecondPoint.getZ() - pFin.getZ()) <= tolerance)) {
+            } else if (firstElementSecondPoint.isTheSame(pFin)) {
               isSecondPointPFin = true;
             }
             if (isSecondPointPFin) {
-              if (!((Math.abs(firstPoint.getX() - pIni.getX()) <= tolerance)
-                  && (Math.abs(firstPoint.getY() - pIni.getY()) <= tolerance)
-                  && (Math.abs(firstPoint.getZ() - pIni.getZ()) <= tolerance))) {
+              if (!(firstPoint.isTheSame(pIni))) {
                 isFirstPointAnElementNode = false;
                 pNotTouchedByFirstPoint = pIniLabel;
               }
             } else if (isSecondPointPIni) {
-              if (!((Math.abs(firstPoint.getX() - pFin.getX()) <= tolerance)
-                  && (Math.abs(firstPoint.getY() - pFin.getY()) <= tolerance)
-                  && (Math.abs(firstPoint.getZ() - pFin.getZ()) <= tolerance))) {
+              if (!(firstPoint.isTheSame(pFin))) {
                 isFirstPointAnElementNode = false;
                 pNotTouchedByFirstPoint = pFinLabel;
               }
@@ -1086,13 +1050,9 @@ public class DiscontinuityByGfem {
 
             lastElementFirstPoint = (IPoint3d) elemDiscontinuity.get(1)
                 .getElementValues(this.label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
-            if ((Math.abs(lastElementFirstPoint.getX() - pIni.getX()) <= tolerance)
-                && (Math.abs(lastElementFirstPoint.getY() - pIni.getY()) <= tolerance)
-                && (Math.abs(lastElementFirstPoint.getZ() - pIni.getZ()) <= tolerance)) {
+            if (lastElementFirstPoint.isTheSame(pIni)) {
               isFirstPointPIni = true;
-            } else if ((Math.abs(lastElementFirstPoint.getX() - pFin.getX()) <= tolerance)
-                && (Math.abs(lastElementFirstPoint.getY() - pFin.getY()) <= tolerance)
-                && (Math.abs(lastElementFirstPoint.getZ() - pFin.getZ()) <= tolerance)) {
+            } else if (lastElementFirstPoint.isTheSame(pFin)) {
               isFirstPointPFin = true;
             }
 
