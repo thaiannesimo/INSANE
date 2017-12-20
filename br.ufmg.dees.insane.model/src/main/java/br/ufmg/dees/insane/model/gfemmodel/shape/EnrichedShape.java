@@ -338,7 +338,7 @@ public class EnrichedShape extends Shape implements Serializable {
 
 		return n;
 	}
-
+	
 	/**
 	 * Returns the IMatrix containing the values of shape function derived and
 	 * evalueted in provided points (considering enrichment).
