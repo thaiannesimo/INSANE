@@ -86,7 +86,7 @@ public class DiscontinuousEnrichment extends EnrichmentType {
         }
         analysisPoint = currentNode.getPoint();
       }
-    } else if (this.discontinuityType.equals("crackgrowthByGFEM")) {
+    } else if (this.discontinuityType.equals("LEFMcrackgrowthByGFEM")) {
       // To have Discontinuity label only, without additional expression due to
       // discontinuity type
       String elemLabel = label.substring(0, label.length() - 8);

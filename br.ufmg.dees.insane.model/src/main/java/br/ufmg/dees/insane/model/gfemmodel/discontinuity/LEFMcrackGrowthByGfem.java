@@ -137,6 +137,8 @@ public class LEFMcrackGrowthByGfem {
    * function.
    */
   private ArrayList<Node> enrichedNodesByPolyFunction = new ArrayList<Node>();
+  
+  private boolean isCrackOnEdgeAndElementsOnRight = false;
 
   /* The keys */
   /** The first point of discontinuity in the element. */
@@ -179,6 +181,9 @@ public class LEFMcrackGrowthByGfem {
   // Total Crack propagation length
   private double totalCrackLenghLast = 0;
   private double totalCrackLenghFirst = 0;
+  
+  private String methodApproach;
+  private String heavisideApproach;
 
   /**
    * Defines the fracture mode. 1: mode I 2: mode II 3: mode III 4: mode I & II
@@ -4429,5 +4434,27 @@ public class LEFMcrackGrowthByGfem {
   public void setCrackIncrement(double crackIncrement) {
     this.crackIncrement = crackIncrement;
   }
+  
+  public boolean isCrackOnEdgeAndElementsOnRight() {
+    return isCrackOnEdgeAndElementsOnRight;
+  }
+
+  public String getMethodApproach() {
+    return methodApproach;
+  }
+
+  public void setMethodApproach(String methodApproach) {
+    this.methodApproach = methodApproach;
+  }
+
+  public String getHeavisideApproach() {
+    return heavisideApproach;
+  }
+
+  public void setHeavisideApproach(String heavisideApproach) {
+    this.heavisideApproach = heavisideApproach;
+  }
+  
+  
 
 }

@@ -772,6 +772,21 @@ public class GFemElement extends ParametricElement {
     }
     return ndf;
   }
+  
+  /**
+   * Return the number of FEM degrees of freedom of this Element.
+   * 
+   * @return The number of FEM dofs.
+   */
+  public int getNumberOfFemDOFs() {
+    ListIterator<ElementNode> nds = this.getIncidence().listIterator();
+    int ndf = 0;
+    while (nds.hasNext()) {
+      ElementNode node = nds.next();
+      ndf += node.getNumberOfOnlyFemDOFs();
+    }
+    return ndf;
+  }
 
   /**
    * Return the number of enriched degrees of freedom of this Element.
@@ -1372,7 +1387,7 @@ public class GFemElement extends ParametricElement {
 //    if (discontinuityType.equals("DiscontinuityByGFEM")) {
 //      pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGFEM.ELM_FIRST_POINT);
 //      pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGFEM.ELM_SECOND_POINT);
-//    } else if (discontinuityType.equals("crackGrowthByGFEM")) {
+//    } else if (discontinuityType.equals("LEFMcrackGrowthByGFEM")) {
 //      pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + crackGrowthByGFEM.ELM_FIRST_POINT);
 //      pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + crackGrowthByGFEM.ELM_SECOND_POINT);
 //    }

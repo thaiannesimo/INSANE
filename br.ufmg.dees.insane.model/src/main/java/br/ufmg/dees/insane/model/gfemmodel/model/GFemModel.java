@@ -65,7 +65,10 @@ public class GFemModel extends FemModel {
 
   /** This FemModel's discontinuity by GFEM list. */
   private final ArrayList<DiscontinuityByGfem> discontinuities = new ArrayList<DiscontinuityByGfem>();
-  private final ArrayList<LEFMcrackGrowthByGfem> discontinuities1 = new ArrayList<LEFMcrackGrowthByGfem>();
+  private final ArrayList<LEFMcrackGrowthByGfem> discontinuitiesLEFMcrack = new ArrayList<LEFMcrackGrowthByGfem>();
+
+  /** DiscontinuityType */
+  private String discontinuityType;
 
   /**
    * Variable that sets if nucleation phenomena, introduction and propagation of
@@ -87,14 +90,16 @@ public class GFemModel extends FemModel {
   }
 
   /**
-   * @param enrich A kind of enrichment
+   * @param enrich
+   *          A kind of enrichment
    */
   public void add(EnrichmentType enrich) {
     this.enrich.add(enrich);
   }
 
   /**
-   * @param label A label
+   * @param label
+   *          A label
    * @return A enrichment type with label name
    */
   public EnrichmentType getEnrichmentType(String label) {
@@ -124,11 +129,15 @@ public class GFemModel extends FemModel {
   public void update() throws Exception {
     super.update();
     if (withCrackPropagation) {
-      this.evaluateCracksPropagation();
-      if (!onlyOneCrack) {
-        this.evaluateCracksNucleation();
-      } else if (this.discontinuities.size() == 0) {
-        this.evaluateCracksNucleation();
+      if (this.getDiscontinuityType().equals(DiscontinuityByGfem.class.getSimpleName())) {
+        this.evaluateCracksPropagation();
+        if (!onlyOneCrack) {
+          this.evaluateCracksNucleation();
+        } else if (this.discontinuities.size() == 0) {
+          this.evaluateCracksNucleation();
+        }
+      } else if (this.getDiscontinuityType().equals(LEFMcrackGrowthByGfem.class.getSimpleName())) {
+        this.evaluateCracksPropagationLEFM();
       }
     }
   }
@@ -154,7 +163,8 @@ public class GFemModel extends FemModel {
   /**
    * Returns the ValueCombination with the specified label.
    * 
-   * @param a The label of the desired ValueCombination.
+   * @param a
+   *          The label of the desired ValueCombination.
    * @return The ValueCombination with the specified label.
    */
   public ValueCombination getRestraintCombination(String a) {
@@ -172,7 +182,8 @@ public class GFemModel extends FemModel {
   /**
    * Adds the specified ValueCombination to the ValueCombinations list.
    * 
-   * @param a The ValueCombination to be added to the ValueCombinations list.
+   * @param a
+   *          The ValueCombination to be added to the ValueCombinations list.
    */
   public void add(ValueCombination a) {
     restraintCombinations.add(a);
@@ -181,7 +192,8 @@ public class GFemModel extends FemModel {
   /**
    * Removes the specified ValueCombination.
    * 
-   * @param a The ValueCombination to be removed.
+   * @param a
+   *          The ValueCombination to be removed.
    */
   public void remove(ValueCombination a) {
     ValueCombination lc;
@@ -215,7 +227,8 @@ public class GFemModel extends FemModel {
   /**
    * Returns the Values with the specified label.
    * 
-   * @param a The label of the desired Values.
+   * @param a
+   *          The label of the desired Values.
    * @return The Values with the specified label.
    */
   public FemValues getRestraints(String a) {
@@ -233,7 +246,8 @@ public class GFemModel extends FemModel {
   /**
    * Adds the specified ValueCase to the Values list.
    * 
-   * @param a The Values to be added to the Values list.
+   * @param a
+   *          The Values to be added to the Values list.
    */
   public void add(FemValues a) {
     if (restraints.isEmpty()) {
@@ -255,7 +269,8 @@ public class GFemModel extends FemModel {
   /**
    * Removes the specified Values.
    * 
-   * @param a The Values to be removed.
+   * @param a
+   *          The Values to be removed.
    */
   public void remove(FemValues a) {
     FemValues lc;
@@ -280,7 +295,8 @@ public class GFemModel extends FemModel {
   /**
    * Sets the current Value Combination.
    * 
-   * @param lc The current Value Combination to be set.
+   * @param lc
+   *          The current Value Combination to be set.
    */
   public void setCurrentRestraintCombination(String lc) {
     this.currentRestraintCombination = lc;
@@ -307,7 +323,8 @@ public class GFemModel extends FemModel {
   /**
    * Sets the kappa.
    * 
-   * @param kappa kappa
+   * @param kappa
+   *          kappa
    */
   public void setKappaParameter(double kappa) {
     this.kappaParameter = kappa;
@@ -316,7 +333,8 @@ public class GFemModel extends FemModel {
   /**
    * Sets the penalty parameter.
    * 
-   * @param penaltyParameter penalty parameter
+   * @param penaltyParameter
+   *          penalty parameter
    */
   public void setPenaltyParameter(double penaltyParameter) {
     this.penaltyParameter = penaltyParameter;
@@ -345,12 +363,13 @@ public class GFemModel extends FemModel {
   /**
    * @return the discontinuities
    */
-  public ArrayList<LEFMcrackGrowthByGfem> getDiscontinuities1() {
-    return discontinuities1;
+  public ArrayList<LEFMcrackGrowthByGfem> getDiscontinuitiesLEFMcrack() {
+    return discontinuitiesLEFMcrack;
   }
 
   /**
-   * @param withCrackPropagation the withCrackPropagation to set
+   * @param withCrackPropagation
+   *          the withCrackPropagation to set
    */
   public void setWithCrackPropagation(boolean withCrackPropagation) {
     this.withCrackPropagation = withCrackPropagation;
@@ -364,7 +383,8 @@ public class GFemModel extends FemModel {
   }
 
   /**
-   * @param onlyOneCrack the onlyOneCrack to set
+   * @param onlyOneCrack
+   *          the onlyOneCrack to set
    */
   public void setOnlyOneCrack(boolean onlyOneCrack) {
     this.onlyOneCrack = onlyOneCrack;
@@ -401,6 +421,26 @@ public class GFemModel extends FemModel {
           }
         }
       }
+    }
+  }
+  
+  public String getDiscontinuityType() {
+    return discontinuityType;
+  }
+
+  public void setDiscontinuityType(String discontinuityType) {
+    this.discontinuityType = discontinuityType;
+    for (int i = 0; i < this.getNumberOfElements(); i++) {
+      ((GFemElement) this.getElementsList().get(i)).setDiscontinuityType(discontinuityType);
+    }
+  }
+  
+  /**
+   * Method responsible for evaluating the cracks propagation for LEFMcrackGrowthByGfem
+   */
+  private void evaluateCracksPropagationLEFM() throws Exception {
+    for (int i = 0; i < discontinuitiesLEFMcrack.size(); i++) {
+      discontinuitiesLEFMcrack.get(i).update();
     }
   }
 
