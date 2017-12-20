@@ -160,6 +160,17 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 //			// Function displacement on prescribed naturalCoordinate
 //			IVector functionDisplacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
 
+			//Inicio Karla Novo
+			IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 3, 3);
+			for (int i = 0; i < nodalDisplacement.getNumRow(); i++) {
+				nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[3 * i]);
+				nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[3 * i + 1]);
+				nodalDisplacement.setElement(i, 2, nodalDisplacementOnDouble[3 * i + 2]);
+			}
+			functionDisplacement = shapeFunction.mulDiagonal(nodalDisplacement);
+			//Fim Karla Novo
+			
+			
 			functionDisplacementX.add(functionDisplacement.getElement(0));
 			functionDisplacementY.add(functionDisplacement.getElement(1));
 			functionDisplacementZ.add(functionDisplacement.getElement(2));
@@ -277,6 +288,23 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 //			devFunctionDisplacement.setElement(1, xdev2.getElement(0));
 //			devFunctionDisplacement.setElement(2, xdev3.getElement(0));
 			//
+			
+			//Inicio Karla Novo
+			IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 3, 3);
+			for (int i = 0; i < nodalDisplacement.getNumRow(); i++) {
+				nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[3 * i]);
+				nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[3 * i + 1]);
+				nodalDisplacement.setElement(i, 2, nodalDisplacementOnDouble[3 * i + 2]);
+			}
+	
+			IVector xdev1 = derivedShapeFunction.getRow2(0).mul(nodalDisplacement.getColumn(0));
+			IVector xdev2 = derivedShapeFunction.getRow2(1).mul(nodalDisplacement.getColumn(1));
+			IVector xdev3 = derivedShapeFunction.getRow2(2).mul(nodalDisplacement.getColumn(2));
+		
+			devFunctionDisplacement.setElement(0, xdev1.getElement(0));
+			devFunctionDisplacement.setElement(1, xdev2.getElement(0));
+			devFunctionDisplacement.setElement(2, xdev3.getElement(0));
+			//Fim Karla Novo
 
 			xDerivedMult1.add(devFunctionDisplacement.getElement(0));
 			xDerivedMult2.add(devFunctionDisplacement.getElement(1));
@@ -395,6 +423,24 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 //			devFunctionDisplacement.setElement(1, ydev2.getElement(0));
 //			devFunctionDisplacement.setElement(2, ydev3.getElement(0));
 			//
+			
+			//Inicio Karla Novo
+			IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 3, 3);
+			for (int i = 0; i < nodalDisplacement.getNumRow(); i++) {
+				nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[3 * i]);
+				nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[3 * i + 1]);
+				nodalDisplacement.setElement(i, 2, nodalDisplacementOnDouble[3 * i + 2]);
+			}
+	
+			// Function displacement on prescribed naturalCoordinate
+			IVector ydev1 = derivedShapeFunction.getRow2(3).mul(nodalDisplacement.getColumn(0));
+			IVector ydev2 = derivedShapeFunction.getRow2(4).mul(nodalDisplacement.getColumn(1));
+			IVector ydev3 = derivedShapeFunction.getRow2(5).mul(nodalDisplacement.getColumn(2));
+		
+			devFunctionDisplacement.setElement(0, ydev1.getElement(0));
+			devFunctionDisplacement.setElement(1, ydev2.getElement(0));
+			devFunctionDisplacement.setElement(2, ydev3.getElement(0));
+			//Fim Karla Novo
 
 			yDerivedMult1.add(devFunctionDisplacement.getElement(0));
 			yDerivedMult2.add(devFunctionDisplacement.getElement(1));
@@ -509,6 +555,24 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 //			devFunctionDisplacement.setElement(1, zdev2.getElement(0));
 //			devFunctionDisplacement.setElement(2, zdev3.getElement(0));
 			//
+			
+			//Inicio Karla Novo
+			IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 3, 3);
+			for (int i = 0; i < nodalDisplacement.getNumRow(); i++) {
+				nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[3 * i]);
+				nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[3 * i + 1]);
+				nodalDisplacement.setElement(i, 2, nodalDisplacementOnDouble[3 * i + 2]);
+			}
+	
+			// Function displacement on prescribed naturalCoordinate
+			IVector ydev1 = derivedShapeFunction.getRow2(6).mul(nodalDisplacement.getColumn(0));
+			IVector ydev2 = derivedShapeFunction.getRow2(7).mul(nodalDisplacement.getColumn(1));
+			IVector ydev3 = derivedShapeFunction.getRow2(8).mul(nodalDisplacement.getColumn(2));
+//			IVector devFunctionDisplacement = new IVector(2);
+			devFunctionDisplacement.setElement(0, ydev1.getElement(0));
+			devFunctionDisplacement.setElement(1, ydev2.getElement(0));
+			devFunctionDisplacement.setElement(2, ydev3.getElement(0));
+			//Fim Karla Novo
 
 			zDerivedMult1.add(devFunctionDisplacement.getElement(0));
 			zDerivedMult2.add(devFunctionDisplacement.getElement(1));
