@@ -671,6 +671,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           //It is necessary to transform coordinates.
           
           Node n = globalAssembler.getModel().getNode(bcElem.getIncidence().get(i).getX(), bcElem.getIncidence().get(i).getY());
+          System.out.println("bcElem node: " + bcElem.getIncidence().get(i).getX() + " " + bcElem.getIncidence().get(i).getY());
           
           //if the local node is not also a global node
           if (n == (null)){
@@ -685,7 +686,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
              ArrayList<IPoint3d> vertices = new   ArrayList<IPoint3d>();
              ParametricElement currentElem = (ParametricElement) globalAssembler.getModel().getElementsList().get(j);
               
-             System.out.println("Element label: " + currentElem.getLabel());
+          //   System.out.println("Element label: " + currentElem.getLabel());
              
              for(int k = 0; k < currentElem.getIncidence().size(); k++){
                
@@ -694,12 +695,11 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                 
              }
           
-          //  for(int k = 0; k < bcElem.getIncidence().size(); k++){
-              
               if (ComputationalGeometry.isPointInOrOnPolygon(bcElem.getIncidence().get(i), vertices)) {
                
                 //Global Element that contains the current point
                 globalElem = currentElem; 
+                System.out.println("Global Element label: " + globalElem.getLabel());
                 
                 //Shape 
                 EnrichedShape shape = (EnrichedShape) globalElem.getShape();
@@ -727,17 +727,16 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                 }
                 
                 bcElem.getIncidence().get(i).addNodeValues(Node.PRE_STATE_VARIABLE, displacement);
-                
+                System.out.println("displ: " + functionDisplacement.toString()); 
               } 
-              
-           // }
-           
+                        
             }
             
           } else {
             
             DoublePointValues displacement = (DoublePointValues) n.getNodeValues(Node.STATE_VARIABLE);
-            bcElem.getIncidence().get(i).addNodeValues(Node.PRE_STATE_VARIABLE,displacement);
+            bcElem.getIncidence().get(i).addNodeValues(Node.PRE_STATE_VARIABLE, displacement);
+            System.out.println("Global Node displ: " + displacement.getDoublePointValue(0) + " " + displacement.getDoublePointValue(1)); 
           }
           
         }
