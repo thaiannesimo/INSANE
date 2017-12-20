@@ -1152,9 +1152,9 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
     return null;
   }
 
-  public void setDiscontinuity(LEFMcrackGrowthByGfem crackGrowthByGFEM, IPoint3d initialPoint, double Q, double lambda,
-      double theta) {
-    this.crackGrowthByGFEM = crackGrowthByGFEM;
+  public void setDiscontinuity(LEFMcrackGrowthByGfem crackGrowthByGFEM, IPoint3d initialPoint, double Q, double lambda, double theta) {
+    
+    
     for (int i = 0; i < initialPoint.getCoords().length; i++) {
       this.initialPoint.add(i, initialPoint.getCoords()[i]);
     }

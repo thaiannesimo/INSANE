@@ -113,6 +113,12 @@ public class GFemElement extends ParametricElement {
    * something-->twins elements
    */
   public static final String LOCAL_TWINS = "LOCAL_TWINS";
+  
+  /** DiscontinuityType. */
+  private String discontinuityType;
+  
+  private String discontTypeLabel;
+
 
   /**
    * Return the Internal Variables in a provided point.
@@ -1391,6 +1397,22 @@ public class GFemElement extends ParametricElement {
     IVector localDisplacements = l.mul(globalDisplacements);
     
     return localDisplacements;
+  }
+  
+  public String getDiscontinuityType() {
+    return discontinuityType;
+  }
+
+  public void setDiscontinuityType(String discontinuityType) {
+    this.discontinuityType = discontinuityType;
+  }
+  
+  public String getDiscontTypeLabel() {
+    return discontTypeLabel;
+  }
+
+  public void setDiscontTypeLabel(String discontTypeLabel) {
+    this.discontTypeLabel = discontTypeLabel;
   }
 
 }

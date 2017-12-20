@@ -7703,9 +7703,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 // }
                 // }
                 // }
-              } else if (discontinuityType.equals("LEFMcrackGrowthByGfem")) {
-                ((GFemModel) model).getDiscontinuities1().add(new LEFMcrackGrowthByGfem(firstPoint, secondPoint, label,
-                    model, this.qCrack, this.lambda, this.theta0));
+                
+//              } else if (discontinuityType.equals("LEFMcrackGrowthByGfem")) {
+//                ((GFemModel) model).getDiscontinuities1().add(new LEFMcrackGrowthByGfem(firstPoint, secondPoint, label,
+//                    model, this.qCrack, this.lambda, this.theta0));
               } else if (discontinuityType.equals("DiscontinuityBySGfem")) {
                 double contEnrich = ((GFemModel) model).getEnrichList().size();
                 for (int i = 0; i < contEnrich; i++) {
