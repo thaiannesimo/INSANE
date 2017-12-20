@@ -7852,7 +7852,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
             ((GFemModel) model).getDiscontinuitiesLEFMcrack().add(new LEFMcrackGrowthByGfem(firstPoint, secondPoint, label, model, firstTheta0, firstQ,
                     firstLambda, lastTheta0, lastQ, lastLambda, fracModes, integRadiusMult, singleOrDoubleCrackTip,
-                    crackIncrement));
+                    crackIncrement, methodApproach, heavisideApproach));
             ((GFemModel) model).setDiscontinuityType(discontinuityType);
           }
         }  

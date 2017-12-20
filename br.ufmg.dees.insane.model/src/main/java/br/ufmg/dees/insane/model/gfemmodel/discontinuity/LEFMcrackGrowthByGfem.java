@@ -266,7 +266,7 @@ public class LEFMcrackGrowthByGfem {
 
   public LEFMcrackGrowthByGfem(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model, double firstTheta0,
       double firstQ, double firstLambda, double lastTheta0, double lastQ, double lastLambda, int fracModes,
-      double integRadiusMult, int singleOrDoubleCrackTip, double crackInc) {
+      double integRadiusMult, int singleOrDoubleCrackTip, double crackInc, String methodApproach, String heavsideApproach) {
 
     this.firstPoint = firstPoint;
     this.lastPoint = lastPoint;
@@ -283,7 +283,8 @@ public class LEFMcrackGrowthByGfem {
     this.integralRadiusMultiplier = integRadiusMult;
     this.SingleOrDoubleCrackTip = singleOrDoubleCrackTip;
     this.crackIncrement = crackInc;
-
+    this.methodApproach = methodApproach;
+    this.heavisideApproach = heavsideApproach;
     this.enrichmentDiscontinuous.setLabel(label + "-discEnr");
     this.enrichmentDiscontinuous.setDiscontinuity(this);
 
