@@ -7730,132 +7730,132 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
 
               }
-            }
-          } else if (discontinuityNode.getAttributeValue(new QName(null, "class")).trim()
-              .equals("LEFMcrackGrowthByGfem")) {
-            discontinuityType = discontinuityNode.getAttributeValue(new QName(null, "class")).trim();
-            String label = "";
-            IPoint3d firstPoint = null;
-            IPoint3d secondPoint = null;
+            } else if (discontinuityNode.getAttributeValue(new QName(null, "class")).trim()
+                .equals("LEFMcrackGrowthByGfem")) {
+              discontinuityType = discontinuityNode.getAttributeValue(new QName(null, "class")).trim();
+              String label = "";
+              IPoint3d firstPoint = null;
+              IPoint3d secondPoint = null;
 
-            double firstTheta0 = 0, firstQ = 0, firstLambda = 0, lastTheta0 = 0, lastQ = 0, lastLambda = 0,
-                integRadiusMult = 0, crackIncrement = 0;
-            int fracModes = 0, singleOrDoubleCrackTip = 0;
+              double firstTheta0 = 0, firstQ = 0, firstLambda = 0, lastTheta0 = 0, lastQ = 0, lastLambda = 0,
+                  integRadiusMult = 0, crackIncrement = 0;
+              int fracModes = 0, singleOrDoubleCrackTip = 0;
 
-            // Read "<label ...>"
-            label = discontinuityNode.getAttributeValue(new QName(null, "label")).trim();
+              // Read "<label ...>"
+              label = discontinuityNode.getAttributeValue(new QName(null, "label")).trim();
 
-            // Read "<FirstPoint ...>"
-            xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "FirstPoint"));
-            if (!(xmlElement == null)) {
-              OMElement xmlChild = xmlElement.getFirstChildWithName(new QName(ns, "coordinateFirst"));
-              if (!(xmlChild == null)) {
-                text = xmlChild.getText().trim();
-                firstPoint = new IPoint3d();
-                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
-                firstPoint.setX(Double.parseDouble(stk.nextToken()));
-                firstPoint.setY(Double.parseDouble(stk.nextToken()));
-                if (stk.hasMoreTokens()) {
-                  firstPoint.setZ(Double.parseDouble(stk.nextToken()));
+              // Read "<FirstPoint ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "FirstPoint"));
+              if (!(xmlElement == null)) {
+                OMElement xmlChild = xmlElement.getFirstChildWithName(new QName(ns, "coordinateFirst"));
+                if (!(xmlChild == null)) {
+                  text = xmlChild.getText().trim();
+                  firstPoint = new IPoint3d();
+                  StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                  firstPoint.setX(Double.parseDouble(stk.nextToken()));
+                  firstPoint.setY(Double.parseDouble(stk.nextToken()));
+                  if (stk.hasMoreTokens()) {
+                    firstPoint.setZ(Double.parseDouble(stk.nextToken()));
+                  }
                 }
-              }
-              xmlChild = xmlElement.getFirstChildWithName(new QName(ns, "firstTheta0"));
-              if (!(xmlChild == null)) {
-                text = xmlChild.getText().trim();
-                firstTheta0 = Double.parseDouble(text);
-              }
-              xmlChild = xmlElement.getFirstChildWithName(new QName(ns, "firstQ"));
-              if (!(xmlChild == null)) {
-                text = xmlChild.getText().trim();
-                firstQ = Double.parseDouble(text);
-              }
-              xmlChild = xmlElement.getFirstChildWithName(new QName(ns, "firstLambda"));
-              if (!(xmlChild == null)) {
-                text = xmlChild.getText().trim();
-                firstLambda = Double.parseDouble(text);
-              }
-            } // end of Read "<FirstPoint ...>"
-
-            // Read "<SecondPoint ...>"
-            xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "SecondPoint"));
-            if (!(xmlElement == null)) {
-              OMElement xmlChild = xmlElement.getFirstChildWithName(new QName(ns, "coordinateSecond"));
-              if (!(xmlChild == null)) {
-                text = xmlChild.getText().trim();
-                secondPoint = new IPoint3d();
-                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
-                secondPoint.setX(Double.parseDouble(stk.nextToken()));
-                secondPoint.setY(Double.parseDouble(stk.nextToken()));
-                if (stk.hasMoreTokens()) {
-                  secondPoint.setZ(Double.parseDouble(stk.nextToken()));
+                xmlChild = xmlElement.getFirstChildWithName(new QName(ns, "firstTheta0"));
+                if (!(xmlChild == null)) {
+                  text = xmlChild.getText().trim();
+                  firstTheta0 = Double.parseDouble(text);
                 }
+                xmlChild = xmlElement.getFirstChildWithName(new QName(ns, "firstQ"));
+                if (!(xmlChild == null)) {
+                  text = xmlChild.getText().trim();
+                  firstQ = Double.parseDouble(text);
+                }
+                xmlChild = xmlElement.getFirstChildWithName(new QName(ns, "firstLambda"));
+                if (!(xmlChild == null)) {
+                  text = xmlChild.getText().trim();
+                  firstLambda = Double.parseDouble(text);
+                }
+              } // end of Read "<FirstPoint ...>"
+
+              // Read "<SecondPoint ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "SecondPoint"));
+              if (!(xmlElement == null)) {
+                OMElement xmlChild = xmlElement.getFirstChildWithName(new QName(ns, "coordinateSecond"));
+                if (!(xmlChild == null)) {
+                  text = xmlChild.getText().trim();
+                  secondPoint = new IPoint3d();
+                  StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                  secondPoint.setX(Double.parseDouble(stk.nextToken()));
+                  secondPoint.setY(Double.parseDouble(stk.nextToken()));
+                  if (stk.hasMoreTokens()) {
+                    secondPoint.setZ(Double.parseDouble(stk.nextToken()));
+                  }
+                }
+                xmlChild = xmlElement.getFirstChildWithName(new QName(ns, "secondTheta0"));
+                if (!(xmlChild == null)) {
+                  text = xmlChild.getText().trim();
+                  lastTheta0 = Double.parseDouble(text);
+                }
+                xmlChild = xmlElement.getFirstChildWithName(new QName(ns, "secondQ"));
+                if (!(xmlChild == null)) {
+                  text = xmlChild.getText().trim();
+                  lastQ = Double.parseDouble(text);
+                }
+                xmlChild = xmlElement.getFirstChildWithName(new QName(ns, "secondLambda"));
+                if (!(xmlChild == null)) {
+                  text = xmlChild.getText().trim();
+                  lastLambda = Double.parseDouble(text);
+                }
+              } // end of Read "<SecondPoint ...>"
+
+              // Read "<fractureModes ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "fractureModes"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                fracModes = Integer.parseInt(text);
               }
-              xmlChild = xmlElement.getFirstChildWithName(new QName(ns, "secondTheta0"));
-              if (!(xmlChild == null)) {
-                text = xmlChild.getText().trim();
-                lastTheta0 = Double.parseDouble(text);
+
+              // Read "<integralRadiusMultiplier ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "InteractIntegRadiusMultiplier"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                integRadiusMult = Double.parseDouble(text);
               }
-              xmlChild = xmlElement.getFirstChildWithName(new QName(ns, "secondQ"));
-              if (!(xmlChild == null)) {
-                text = xmlChild.getText().trim();
-                lastQ = Double.parseDouble(text);
+              // Read "<SingleOrDoubleCrackTip ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "SingleOrDoubleCrackTip"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                singleOrDoubleCrackTip = Integer.parseInt(text);
               }
-              xmlChild = xmlElement.getFirstChildWithName(new QName(ns, "secondLambda"));
-              if (!(xmlChild == null)) {
-                text = xmlChild.getText().trim();
-                lastLambda = Double.parseDouble(text);
+              // Read "<crackIncrement ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "crackIncrement"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                crackIncrement = Double.parseDouble(text);
               }
-            } // end of Read "<SecondPoint ...>"
 
-            // Read "<fractureModes ...>"
-            xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "fractureModes"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              fracModes = Integer.parseInt(text);
+              // Read "<MethodApproach ... >"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "MethodApproach"));
+              String methodApproach = "";
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                methodApproach = stk.nextToken();
+              } // end of Read "<MethodApproach ... >
+
+              // Read "<HeavisideApproach ... >"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "HeavisideApproach"));
+              String heavisideApproach = "";
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                heavisideApproach = stk.nextToken();
+              } // end of Read "<HeavisideApproach ... >
+
+              ((GFemModel) model).getDiscontinuitiesLEFMcrack()
+                  .add(new LEFMcrackGrowthByGfem(firstPoint, secondPoint, label, model, firstTheta0, firstQ,
+                      firstLambda, lastTheta0, lastQ, lastLambda, fracModes, integRadiusMult, singleOrDoubleCrackTip,
+                      crackIncrement, methodApproach, heavisideApproach));
+              ((GFemModel) model).setDiscontinuityType(discontinuityType);
             }
-
-            // Read "<integralRadiusMultiplier ...>"
-            xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "InteractIntegRadiusMultiplier"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              integRadiusMult = Double.parseDouble(text);
-            }
-            // Read "<SingleOrDoubleCrackTip ...>"
-            xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "SingleOrDoubleCrackTip"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              singleOrDoubleCrackTip = Integer.parseInt(text);
-            }
-            // Read "<crackIncrement ...>"
-            xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "crackIncrement"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              crackIncrement = Double.parseDouble(text);
-            }
-
-            // Read "<MethodApproach ... >"
-            xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "MethodApproach"));
-            String methodApproach = "";
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
-              methodApproach = stk.nextToken();
-            } // end of Read "<MethodApproach ... >
-
-            // Read "<HeavisideApproach ... >"
-            xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "HeavisideApproach"));
-            String heavisideApproach = "";
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
-              heavisideApproach = stk.nextToken();
-            } // end of Read "<HeavisideApproach ... >
-
-            ((GFemModel) model).getDiscontinuitiesLEFMcrack()
-                .add(new LEFMcrackGrowthByGfem(firstPoint, secondPoint, label, model, firstTheta0, firstQ, firstLambda,
-                    lastTheta0, lastQ, lastLambda, fracModes, integRadiusMult, singleOrDoubleCrackTip, crackIncrement,
-                    methodApproach, heavisideApproach));
-            ((GFemModel) model).setDiscontinuityType(discontinuityType);
           }
         }
       }
@@ -11135,18 +11135,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             elmSecondPoint.addChild(fac.createOMText(String.valueOf(fmt.format(discontinuity.getLastPoint().getZ()))));
             elmDiscontinuity.addChild(elmSecondPoint);
           }
-
-          // OMElement approachMethodTitle =
-          // fac.createOMElement("MethodApproach",
-          // "http://www.dees.ufmg.br", null);
-          // approachMethodTitle.addChild(fac.createOMText(discontinuity.getMethodApproach().trim()));
-          // elmDiscontinuity.addChild(approachMethodTitle);
-          //
-          // OMElement heavisideApproachTitle =
-          // fac.createOMElement("HeavisideApproach", "http://www.dees.ufmg.br",
-          // null);
-          // heavisideApproachTitle.addChild(fac.createOMText(discontinuity.getHeavisideApproach().trim()));
-          // elmDiscontinuity.addChild(heavisideApproachTitle);
+          
+           OMElement approachMethodTitle =
+           fac.createOMElement("MethodApproach",
+           "http://www.dees.ufmg.br", null);
+           approachMethodTitle.addChild(fac.createOMText(discontinuity.getMethodApproach().trim()));
+           elmDiscontinuity.addChild(approachMethodTitle);
+          
+           OMElement heavisideApproachTitle =
+           fac.createOMElement("HeavisideApproach", "http://www.dees.ufmg.br",
+           null);
+           heavisideApproachTitle.addChild(fac.createOMText(discontinuity.getHeavisideApproach().trim()));
+           elmDiscontinuity.addChild(heavisideApproachTitle);
 
           // Creating elements "pathPoint"
           allPoints = discontinuity.getAllPoints();
@@ -11248,6 +11248,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             Lambda.addChild(fac.createOMText(String.valueOf(discontinuity.getLastLambda())));
             elmSecondPoint.addChild(Lambda);
           }
+          
+          OMElement approachMethodTitle =
+          fac.createOMElement("MethodApproach",
+          "http://www.dees.ufmg.br", null);
+          approachMethodTitle.addChild(fac.createOMText(discontinuity.getMethodApproach().trim()));
+          elmDiscontinuity.addChild(approachMethodTitle);
+         
+          OMElement heavisideApproachTitle =
+          fac.createOMElement("HeavisideApproach", "http://www.dees.ufmg.br",
+          null);
+          heavisideApproachTitle.addChild(fac.createOMText(discontinuity.getHeavisideApproach().trim()));
+          elmDiscontinuity.addChild(heavisideApproachTitle);
 
           // //creating fracModes
           // OMElement fracModes = fac.createOMElement("fractureModes",
