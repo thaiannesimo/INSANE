@@ -301,9 +301,9 @@ public class SlfiCmMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
    */
   public String[] getConstitutiveVariablesLabels() {
     String[] labels = new String[3];
-    labels[0] = "EquivalentStrain";
-    labels[1] = "Damage";
-    labels[2] = "HardeningSofteningPotential";
+    labels[0] = SlfiCmMicropolarDeVree.EQUIVALENT_STRAIN;
+    labels[1] = SlfiCmMicropolarDeVree.SDAMAGE;
+    labels[2] = SlfiCmMicropolarDeVree.HARDENING_SOFTENING_POTENTIAL;
     return labels;
   }
 
