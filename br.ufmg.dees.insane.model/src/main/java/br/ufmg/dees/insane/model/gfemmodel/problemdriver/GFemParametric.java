@@ -194,12 +194,12 @@ public class GFemParametric extends SolidMech {
         
         finalStiffnessMatrix.add(matrixT);
         
-        System.out.println("GFemParametric - getC - Elem Local " + aux.getLabel() + "deg " + degeneration.getLabel() + matrixT);
+      //  System.out.println("GFemParametric - getC - Elem Local " + aux.getLabel() + "deg " + degeneration.getLabel() + matrixT);
 		}
 		}
 		}
 				
-		System.out.println("GFemParametric - getC - Elem " + e.getLabel() + finalStiffnessMatrix);
+	//	System.out.println("GFemParametric - getC - Elem " + e.getLabel() + finalStiffnessMatrix);
 			
 		return (finalStiffnessMatrix);
 	}

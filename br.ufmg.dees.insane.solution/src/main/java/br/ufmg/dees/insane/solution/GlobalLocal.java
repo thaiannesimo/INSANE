@@ -671,7 +671,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           //It is necessary to transform coordinates.
           
           Node n = globalAssembler.getModel().getNode(bcElem.getIncidence().get(i).getX(), bcElem.getIncidence().get(i).getY());
-          System.out.println("bcElem node: " + bcElem.getIncidence().get(i).getX() + " " + bcElem.getIncidence().get(i).getY());
+          System.out.println("bcElem node: " + bcElem.getIncidence().get(i).getX() + " " + bcElem.getIncidence().get(i).getY() + "**************************************");
           
           //if the local node is not also a global node
           if (n == (null)){
