@@ -4381,6 +4381,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       //Setting the header of the file
       String header = "";
       header += "integrationdomain" + this.COMMA_DELIMITER;
+      if (this.discreteModel instanceof NsPimMeshfreeModel) {
+        header += "SmoothingArea" + this.COMMA_DELIMITER;
+      }
       header += "cellsnumber" + this.COMMA_DELIMITER;
       header += "integrationcell" + this.COMMA_DELIMITER;
       header += "pointsnumber" + this.COMMA_DELIMITER;
@@ -4447,6 +4450,12 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           //Appending the integration domain label
           fileWriter.append(intDomLabel);
           fileWriter.append(this.COMMA_DELIMITER);
+          
+          //The area of the smoothing domain
+          if (this.discreteModel instanceof NsPimMeshfreeModel) {
+            fileWriter.append(String.valueOf(((SmoothingDomain) intDom).getValues().get(SmoothingDomain.SMOOTHING_AREA)));
+            fileWriter.append(this.COMMA_DELIMITER);
+          }
 
           //Appending the number of integration cells of this integration domain
           fileWriter.append(String.valueOf(cellsNumber));
