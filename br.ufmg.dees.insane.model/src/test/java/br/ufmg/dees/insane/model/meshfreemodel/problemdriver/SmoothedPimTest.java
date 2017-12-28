@@ -414,30 +414,32 @@ public class SmoothedPimTest {
     try {
       IMatrix k = this.pd.getC(smoothingDomain);
       
-      assertEquals(0.00000000000000, k.getElement(0, 0), toll);
-      assertEquals(0.00000000000000, k.getElement(0, 1), toll);
-      assertEquals(0.00000000000000, k.getElement(0, 2), toll);
-      assertEquals(0.00000000000000, k.getElement(0, 3), toll);
-      assertEquals(0.00000000000000, k.getElement(0, 4), toll);
-      assertEquals(0.00000000000000, k.getElement(0, 5), toll);
-      assertEquals(0.00000000000000, k.getElement(0, 6), toll);
-      assertEquals(0.00000000000000, k.getElement(0, 7), toll);
-      assertEquals(0.00000000000000, k.getElement(0, 8), toll);
-      assertEquals(0.00000000000000, k.getElement(0, 9), toll);
+      System.out.println(k.toString());
       
-      assertEquals(0.00000000000000, k.getElement(1, 0), toll);
-      assertEquals(0.00000000000000, k.getElement(1, 1), toll);
-      assertEquals(0.00000000000000, k.getElement(1, 2), toll);
-      assertEquals(0.00000000000000, k.getElement(1, 3), toll);
-      assertEquals(0.00000000000000, k.getElement(1, 4), toll);
-      assertEquals(0.00000000000000, k.getElement(1, 5), toll);
-      assertEquals(0.00000000000000, k.getElement(1, 6), toll);
-      assertEquals(0.00000000000000, k.getElement(1, 7), toll);
-      assertEquals(0.00000000000000, k.getElement(1, 8), toll);
-      assertEquals(0.00000000000000, k.getElement(1, 9), toll);
+      assertEquals(9.0103E-27, k.getElement(0, 0), toll);
+      assertEquals(0.0000E+00, k.getElement(0, 1), toll);
+      assertEquals(9.7115E-13, k.getElement(0, 2), toll);
+      assertEquals(9.2337E-13, k.getElement(0, 3), toll);
+      assertEquals(1.0389E-12, k.getElement(0, 4), toll);
+      assertEquals(-9.9467E-13, k.getElement(0, 5), toll);
+      assertEquals(-9.7115E-13, k.getElement(0, 6), toll);
+      assertEquals(-9.2337E-13, k.getElement(0, 7), toll);
+      assertEquals(-1.0389E-12, k.getElement(0, 8), toll);
+      assertEquals(9.9467E-13, k.getElement(0, 9), toll);
       
-      assertEquals(000.00000000000000, k.getElement(2, 0), toll);
-      assertEquals(000.00000000000000, k.getElement(2, 1), toll);
+      assertEquals(0.0000E+00, k.getElement(1, 0), toll);
+      assertEquals(2.5744E-26, k.getElement(1, 1), toll);
+      assertEquals(7.9146E-13, k.getElement(1, 2), toll);
+      assertEquals(2.7747E-12, k.getElement(1, 3), toll);
+      assertEquals(-8.5258E-13, k.getElement(1, 4), toll);
+      assertEquals(2.9683E-12, k.getElement(1, 5), toll);
+      assertEquals(-7.9146E-13, k.getElement(1, 6), toll);
+      assertEquals(-2.7747E-12, k.getElement(1, 7), toll);
+      assertEquals(8.5258E-13, k.getElement(1, 8), toll);
+      assertEquals(-2.9683E-12, k.getElement(1, 9), toll);
+      
+      assertEquals(9.7115E-13, k.getElement(2, 0), toll);
+      assertEquals(7.9146E-13, k.getElement(2, 1), toll);
       assertEquals(375.03411942785300, k.getElement(2, 2), toll);
       assertEquals(184.82813981693800, k.getElement(2, 3), toll);
       assertEquals(-179.26280297389700, k.getElement(2, 4), toll);
@@ -447,8 +449,8 @@ public class SmoothedPimTest {
       assertEquals(179.26280297389700, k.getElement(2, 8), toll);
       assertEquals(15.95036315790910, k.getElement(2, 9), toll);
       
-      assertEquals(0.00000000000000, k.getElement(3, 0), toll);
-      assertEquals(0.00000000000000, k.getElement(3, 1), toll);
+      assertEquals(9.2337E-13, k.getElement(3, 0), toll);
+      assertEquals(2.7747E-12, k.getElement(3, 1), toll);
       assertEquals(184.82813981693800, k.getElement(3, 2), toll);
       assertEquals(393.69073437386400, k.getElement(3, 3), toll);
       assertEquals(14.57466736712140, k.getElement(3, 4), toll);
@@ -458,8 +460,8 @@ public class SmoothedPimTest {
       assertEquals(-14.57466736712140, k.getElement(3, 8), toll);
       assertEquals(-217.99824517440100, k.getElement(3, 9), toll);
       
-      assertEquals(0.00000000000000, k.getElement(4, 0), toll);
-      assertEquals(0.00000000000000, k.getElement(4, 1), toll);
+      assertEquals(1.0389E-12, k.getElement(4, 0), toll);
+      assertEquals(-8.5258E-13, k.getElement(4, 1), toll);
       assertEquals(-179.26280297389700, k.getElement(4, 2), toll);
       assertEquals(14.57466736712140, k.getElement(4, 3), toll);
       assertEquals(433.51789212048400, k.getElement(4, 4), toll);
@@ -469,8 +471,8 @@ public class SmoothedPimTest {
       assertEquals(-433.51789212048400, k.getElement(4, 8), toll);
       assertEquals(212.99313944117000, k.getElement(4, 9), toll);
       
-      assertEquals(0.00000000000000, k.getElement(5, 0), toll);
-      assertEquals(0.00000000000000, k.getElement(5, 1), toll);
+      assertEquals(-9.9467E-13, k.getElement(5, 0), toll);
+      assertEquals(2.9683E-12, k.getElement(5, 1), toll);
       assertEquals(-15.95036315790910, k.getElement(5, 2), toll);
       assertEquals(217.99824517440100, k.getElement(5, 3), toll);
       assertEquals(-212.99313944117000, k.getElement(5, 4), toll);
@@ -480,8 +482,8 @@ public class SmoothedPimTest {
       assertEquals(212.99313944117000, k.getElement(5, 8), toll);
       assertEquals(-452.06063480192300, k.getElement(5, 9), toll);
       
-      assertEquals(0.00000000000000, k.getElement(6, 0), toll);
-      assertEquals(0.00000000000000, k.getElement(6, 1), toll);
+      assertEquals(-9.7115E-13, k.getElement(6, 0), toll);
+      assertEquals(-7.9146E-13, k.getElement(6, 1), toll);
       assertEquals(-375.03411942785300, k.getElement(6, 2), toll);
       assertEquals(-184.82813981693800, k.getElement(6, 3), toll);
       assertEquals(179.26280297389700, k.getElement(6, 4), toll);
@@ -491,8 +493,8 @@ public class SmoothedPimTest {
       assertEquals(-179.26280297389700, k.getElement(6, 8), toll);
       assertEquals(-15.95036315790910, k.getElement(6, 9), toll);
       
-      assertEquals(0.00000000000000, k.getElement(7, 0), toll);
-      assertEquals(0.00000000000000, k.getElement(7, 1), toll);
+      assertEquals(-9.2337E-13, k.getElement(7, 0), toll);
+      assertEquals(-2.7747E-12, k.getElement(7, 1), toll);
       assertEquals(-184.82813981693800, k.getElement(7, 2), toll);
       assertEquals(-393.69073437386500, k.getElement(7, 3), toll);
       assertEquals(-14.57466736712140, k.getElement(7, 4), toll);
@@ -502,8 +504,8 @@ public class SmoothedPimTest {
       assertEquals(14.57466736712140, k.getElement(7, 8), toll);
       assertEquals(217.99824517440100, k.getElement(7, 9), toll);
       
-      assertEquals(0.00000000000000, k.getElement(8, 0), toll);
-      assertEquals(0.00000000000000, k.getElement(8, 1), toll);
+      assertEquals(-1.0389E-12, k.getElement(8, 0), toll);
+      assertEquals(8.5258E-13, k.getElement(8, 1), toll);
       assertEquals(179.26280297389700, k.getElement(8, 2), toll);
       assertEquals(-14.57466736712140, k.getElement(8, 3), toll);
       assertEquals(-433.51789212048400, k.getElement(8, 4), toll);
@@ -513,8 +515,8 @@ public class SmoothedPimTest {
       assertEquals(433.51789212048400, k.getElement(8, 8), toll);
       assertEquals(-212.99313944117000, k.getElement(8, 9), toll);
       
-      assertEquals(0.00000000000000, k.getElement(9, 0), toll);
-      assertEquals(0.00000000000000, k.getElement(9, 1), toll);
+      assertEquals(9.9467E-13, k.getElement(9, 0), toll);
+      assertEquals(-2.9683E-12, k.getElement(9, 1), toll);
       assertEquals(15.95036315790910, k.getElement(9, 2), toll);
       assertEquals(-217.99824517440100, k.getElement(9, 3), toll);
       assertEquals(212.99313944117000, k.getElement(9, 4), toll);
