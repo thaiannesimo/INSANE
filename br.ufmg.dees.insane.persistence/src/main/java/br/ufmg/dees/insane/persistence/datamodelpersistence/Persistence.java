@@ -3924,7 +3924,7 @@ public class Persistence extends Observable implements Observer {
     DecimalFormatSymbols fsym = new DecimalFormatSymbols();
     fsym.setDecimalSeparator('.');
     fmt.setDecimalFormatSymbols(fsym);
-    fmt.applyPattern("0.000E00");
+    fmt.applyPattern("0.00000000000000E00");
 
     OMElement elmGeometricModel = fac.createOMElement("GeometricModel", "http://www.dees.ufmg.br", null);
     root.addChild(elmGeometricModel);
