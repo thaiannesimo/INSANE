@@ -4328,7 +4328,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           hed = heds.get(i);
 
           //Reading the vertex of this half-edge
-          vertex = hed.getVertex().getCoords();
+          vertex = (IPoint3d) hed.getVertex().getValues().get(MeshfreeModel.NODE);
 
           //Persisting the vertex coordinates
           fileWriter.append(String.valueOf(vertex.getX()));
