@@ -4213,6 +4213,12 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   public void fillCsvNodesListFromInputData() {
 
     try { 
+      
+      DecimalFormat fmt = new DecimalFormat();
+      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+      fsym.setDecimalSeparator('.');
+      fmt.setDecimalFormatSymbols(fsym);
+      fmt.applyPattern("0.00000000000000E00");
 
       //Creates the nodes list file
       File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-nodeslist.csv");
@@ -4249,11 +4255,11 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         fileWriter.append(this.COMMA_DELIMITER);
 
         //Reading the coordinates
-        fileWriter.append(String.valueOf(node.getPoint().getX()));
+        fileWriter.append(String.valueOf(fmt.format(node.getPoint().getX())));
         fileWriter.append(this.COMMA_DELIMITER);
-        fileWriter.append(String.valueOf(node.getPoint().getY()));
+        fileWriter.append(String.valueOf(fmt.format(node.getPoint().getY())));
         fileWriter.append(this.COMMA_DELIMITER);
-        fileWriter.append(String.valueOf(node.getPoint().getZ()));
+        fileWriter.append(String.valueOf(fmt.format(node.getPoint().getZ())));
         fileWriter.append(this.COMMA_DELIMITER);
 
         //Reading the restraints
@@ -4282,6 +4288,12 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   public void fillCsvTriangulationFromInputData() {
 
     try {
+      
+      DecimalFormat fmt = new DecimalFormat();
+      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+      fsym.setDecimalSeparator('.');
+      fmt.setDecimalFormatSymbols(fsym);
+      fmt.applyPattern("0.00000000000000E00");
 
       //Creates the background cells list file
       File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-triangulation.csv");
@@ -4333,11 +4345,11 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           vertex = (IPoint3d) hed.getVertex().getValues().get(MeshfreeModel.NODE);
 
           //Persisting the vertex coordinates
-          fileWriter.append(String.valueOf(vertex.getX()));
+          fileWriter.append(String.valueOf(fmt.format(vertex.getX())));
           fileWriter.append(this.COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(vertex.getY()));
+          fileWriter.append(String.valueOf(fmt.format(vertex.getY())));
           fileWriter.append(this.COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(vertex.getZ()));
+          fileWriter.append(String.valueOf(fmt.format(vertex.getZ())));
           fileWriter.append(this.COMMA_DELIMITER);
 
         } //End loop over the half-edges/vertices
@@ -4349,11 +4361,11 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         vertex = hed.getVertex().getCoords();
 
         //Persisting the vertex coordinates
-        fileWriter.append(String.valueOf(vertex.getX()));
+        fileWriter.append(String.valueOf(fmt.format(vertex.getX())));
         fileWriter.append(this.COMMA_DELIMITER);
-        fileWriter.append(String.valueOf(vertex.getY()));
+        fileWriter.append(String.valueOf(fmt.format(vertex.getY())));
         fileWriter.append(this.COMMA_DELIMITER);
-        fileWriter.append(String.valueOf(vertex.getZ()));
+        fileWriter.append(String.valueOf(fmt.format(vertex.getZ())));
         fileWriter.append(this.NEW_LINE_SEPARATOR);
 
       } //End loop over the faces
@@ -4373,6 +4385,12 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   public void fillCsvIntegrationDomainsListFromInputData() {
 
     try {
+      
+      DecimalFormat fmt = new DecimalFormat();
+      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+      fsym.setDecimalSeparator('.');
+      fmt.setDecimalFormatSymbols(fsym);
+      fmt.applyPattern("0.00000000000000E00");
 
       //Creates the background cells list file
       File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-integrationdomains.csv");
@@ -4455,7 +4473,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           
           //The area of the smoothing domain
           if (this.discreteModel instanceof NsPimMeshfreeModel) {
-            fileWriter.append(String.valueOf(((SmoothingDomain) intDom).getValues().get(SmoothingDomain.SMOOTHING_AREA)));
+            fileWriter.append(String.valueOf(fmt.format(((SmoothingDomain) intDom).getValues().get(SmoothingDomain.SMOOTHING_AREA))));
             fileWriter.append(this.COMMA_DELIMITER);
           }
 
@@ -4480,11 +4498,11 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             point = incidence.get(i);
 
             //Appending the coordinates of the current point
-            fileWriter.append(String.valueOf(point.getX()));
+            fileWriter.append(String.valueOf(fmt.format(point.getX())));
             fileWriter.append(this.COMMA_DELIMITER);
-            fileWriter.append(String.valueOf(point.getY()));
+            fileWriter.append(String.valueOf(fmt.format(point.getY())));
             fileWriter.append(this.COMMA_DELIMITER);
-            fileWriter.append(String.valueOf(point.getZ()));
+            fileWriter.append(String.valueOf(fmt.format(point.getZ())));
             fileWriter.append(this.COMMA_DELIMITER);
 
           }
@@ -4493,11 +4511,11 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           point = incidence.get(pointsNumber - 1);
 
           //Appending the coordinates of the current point
-          fileWriter.append(String.valueOf(point.getX()));
+          fileWriter.append(String.valueOf(fmt.format(point.getX())));
           fileWriter.append(this.COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(point.getY()));
+          fileWriter.append(String.valueOf(fmt.format(point.getY())));
           fileWriter.append(this.COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(point.getZ()));
+          fileWriter.append(String.valueOf(fmt.format(point.getZ())));
 
 
           //Appending the outward normal
@@ -4505,9 +4523,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             if (this.discreteModel.getGlobalAnalysisModel().getDominion() == 2) {
               fileWriter.append(this.COMMA_DELIMITER);
               double[] outwardNormal = (double[]) intCell.getValues().get(IntegrationCell.OUTWARD_NORMAL);
-              fileWriter.append(String.valueOf(outwardNormal[0]));
+              fileWriter.append(String.valueOf(fmt.format(outwardNormal[0])));
               fileWriter.append(this.COMMA_DELIMITER);
-              fileWriter.append(String.valueOf(outwardNormal[1]));
+              fileWriter.append(String.valueOf(fmt.format(outwardNormal[1])));
               fileWriter.append(this.NEW_LINE_SEPARATOR);
             }
           } else {
@@ -4532,6 +4550,12 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   public void fillCsvBoundary() {
 
     try {
+      
+      DecimalFormat fmt = new DecimalFormat();
+      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+      fsym.setDecimalSeparator('.');
+      fmt.setDecimalFormatSymbols(fsym);
+      fmt.applyPattern("0.00000000000000E00");
 
       //Creates the boundary file
       File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-boundary.csv");
@@ -4569,18 +4593,18 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           p2 = edge.getVEnd().getCoords();
 
           //Appending the points coordinates
-          fileWriter.append(String.valueOf(p1.getX()));
+          fileWriter.append(String.valueOf(fmt.format(p1.getX())));
           fileWriter.append(this.COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(p1.getY()));
+          fileWriter.append(String.valueOf(fmt.format(p1.getY())));
           fileWriter.append(this.COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(p1.getZ()));
+          fileWriter.append(String.valueOf(fmt.format(p1.getZ())));
           fileWriter.append(this.COMMA_DELIMITER);
 
-          fileWriter.append(String.valueOf(p2.getX()));
+          fileWriter.append(String.valueOf(fmt.format(p2.getX())));
           fileWriter.append(this.COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(p2.getY()));
+          fileWriter.append(String.valueOf(fmt.format(p2.getY())));
           fileWriter.append(this.COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(p2.getZ()));
+          fileWriter.append(String.valueOf(fmt.format(p2.getZ())));
           fileWriter.append(this.NEW_LINE_SEPARATOR);
 
         }
@@ -4641,6 +4665,12 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     } //End of existence check
 
     try {
+      
+      DecimalFormat fmt = new DecimalFormat();
+      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+      fsym.setDecimalSeparator('.');
+      fmt.setDecimalFormatSymbols(fsym);
+      fmt.applyPattern("0.00000000000000E00");
 
       //Setting the file writer 
       fileWriter = new FileWriter(this.csvNodesOutputFile, true);
@@ -4656,7 +4686,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         loadFactor = "1";
       } else if (this.getSolution() instanceof StaticEquilibriumPath) {
         step = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel());
-        loadFactor = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLoadFactorTotal());
+        loadFactor = String.valueOf(fmt.format(((StaticEquilibriumPath) this.getSolution()).getStep().getLoadFactorTotal()));
       }
 
       //Loop over the nodes
@@ -4678,21 +4708,21 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         fileWriter.append(this.COMMA_DELIMITER);
 
         //Reading the coordinates
-        fileWriter.append(String.valueOf(node.getPoint().getX()));
+        fileWriter.append(String.valueOf(fmt.format(node.getPoint().getX())));
         fileWriter.append(this.COMMA_DELIMITER);
-        fileWriter.append(String.valueOf(node.getPoint().getY()));
+        fileWriter.append(String.valueOf(fmt.format(node.getPoint().getY())));
         fileWriter.append(this.COMMA_DELIMITER);
-        fileWriter.append(String.valueOf(node.getPoint().getZ()));
+        fileWriter.append(String.valueOf(fmt.format(node.getPoint().getZ())));
         fileWriter.append(this.COMMA_DELIMITER);
 
         //Reading the state variables
         ArrayList<Double> stateVariables = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();
         for (int i = 0; i < stateVariables.size() - 1; i++) {
-          fileWriter.append(String.valueOf(stateVariables.get(i)));
+          fileWriter.append(String.valueOf(fmt.format(stateVariables.get(i))));
           fileWriter.append(this.COMMA_DELIMITER);
         }
         //Appending the last value
-        fileWriter.append(String.valueOf(stateVariables.get(stateVariables.size() - 1)));
+        fileWriter.append(String.valueOf(fmt.format(stateVariables.get(stateVariables.size() - 1))));
         fileWriter.append(this.NEW_LINE_SEPARATOR);
 
       } //End loop over the nodes
@@ -4761,6 +4791,12 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     } //End of existence check
 
     try {
+      
+      DecimalFormat fmt = new DecimalFormat();
+      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+      fsym.setDecimalSeparator('.');
+      fmt.setDecimalFormatSymbols(fsym);
+      fmt.applyPattern("0.00000000000000E00");
 
       //Setting the file writer 
       fileWriter = new FileWriter(this.csvIntPointsOutputFile, true);
@@ -4780,7 +4816,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         loadFactor = "1";
       } else if (this.getSolution() instanceof StaticEquilibriumPath) {
         step = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel());
-        loadFactor = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLoadFactorTotal());
+        loadFactor = String.valueOf(fmt.format(((StaticEquilibriumPath) this.getSolution()).getStep().getLoadFactorTotal()));
       }
 
       //Loop over the integration domains
@@ -4812,11 +4848,11 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
               fileWriter.append(this.COMMA_DELIMITER);
 
               //Appending the coordinates
-              fileWriter.append(String.valueOf(dg.getRepresentation().getCartesianCoords().getX()));
+              fileWriter.append(String.valueOf(fmt.format(dg.getRepresentation().getCartesianCoords().getX())));
               fileWriter.append(this.COMMA_DELIMITER);
-              fileWriter.append(String.valueOf(dg.getRepresentation().getCartesianCoords().getY()));
+              fileWriter.append(String.valueOf(fmt.format(dg.getRepresentation().getCartesianCoords().getY())));
               fileWriter.append(this.COMMA_DELIMITER);
-              fileWriter.append(String.valueOf(dg.getRepresentation().getCartesianCoords().getZ()));
+              fileWriter.append(String.valueOf(fmt.format(dg.getRepresentation().getCartesianCoords().getZ())));
               fileWriter.append(this.COMMA_DELIMITER);
 
               //Appending the internal and dual-internal variables
@@ -4826,7 +4862,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
                 //Appending the components
                 for (int i = 0; i < defVector.getSize(); i++) {
-                  fileWriter.append(String.valueOf(defVector.getElement(i)));
+                  fileWriter.append(String.valueOf(fmt.format(defVector.getElement(i))));
                   fileWriter.append(COMMA_DELIMITER);
                 }
 
@@ -4834,7 +4870,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
                 //Appending the components
                 for (int i = 0; i < stressVector.getSize(); i++) {
-                  fileWriter.append(String.valueOf(stressVector.getElement(i)));
+                  fileWriter.append(String.valueOf(fmt.format(stressVector.getElement(i))));
                   fileWriter.append(COMMA_DELIMITER);
                 }
 
@@ -4843,7 +4879,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                 IVector intVar = intDom.getPointInternalVariables(dg, intCell);
                 //              IVector defVector = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.IVAR);
                 for (int i = 0; i < intVar.getSize(); i++) {
-                  fileWriter.append(String.valueOf(intVar.getElement(i)));
+                  fileWriter.append(String.valueOf(fmt.format(intVar.getElement(i))));
                   fileWriter.append(COMMA_DELIMITER);
                 }
 
@@ -4851,7 +4887,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                 IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
                 //              IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
                 for (int i = 0; i < dualIntVar.getSize(); i++) {
-                  fileWriter.append(String.valueOf(dualIntVar.getElement(i)));
+                  fileWriter.append(String.valueOf(fmt.format(dualIntVar.getElement(i))));
                   fileWriter.append(COMMA_DELIMITER);
                 }
 
@@ -4877,7 +4913,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                 constVarValues = "";
                 for (int i = 0; i < cvLabels.length; i++) {
                   double value = (double) dg.getRepresentation().getConstitutiveVariables().get(cvLabels[i]);
-                  constVarValues += value + " ";
+                  constVarValues += fmt.format(value) + " ";
                 }
                 fileWriter.append(constVarValues);
                 fileWriter.append(this.NEW_LINE_SEPARATOR);
@@ -4906,15 +4942,15 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           fileWriter.append(intDom.getLabel());
           fileWriter.append(this.COMMA_DELIMITER);
 
-          fileWriter.append(String.valueOf(intDom.getValues().get(SmoothingDomain.SMOOTHING_AREA)));
+          fileWriter.append(String.valueOf(fmt.format(intDom.getValues().get(SmoothingDomain.SMOOTHING_AREA))));
           fileWriter.append(this.COMMA_DELIMITER);
 
           //Appending the coordinates
-          fileWriter.append(String.valueOf(dg.getRepresentation().getCartesianCoords().getX()));
+          fileWriter.append(String.valueOf(fmt.format(dg.getRepresentation().getCartesianCoords().getX())));
           fileWriter.append(this.COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(dg.getRepresentation().getCartesianCoords().getY()));
+          fileWriter.append(String.valueOf(fmt.format(dg.getRepresentation().getCartesianCoords().getY())));
           fileWriter.append(this.COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(dg.getRepresentation().getCartesianCoords().getZ()));
+          fileWriter.append(String.valueOf(fmt.format(dg.getRepresentation().getCartesianCoords().getZ())));
           fileWriter.append(this.COMMA_DELIMITER);
 
           //Appending the internal and dual-internal variables
@@ -4923,7 +4959,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
             //Appending the components
             for (int i = 0; i < defVector.getSize(); i++) {
-              fileWriter.append(String.valueOf(defVector.getElement(i)));
+              fileWriter.append(String.valueOf(fmt.format(defVector.getElement(i))));
               fileWriter.append(COMMA_DELIMITER);
             }
 
@@ -4931,7 +4967,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
             //Appending the components
             for (int i = 0; i < stressVector.getSize(); i++) {
-              fileWriter.append(String.valueOf(stressVector.getElement(i)));
+              fileWriter.append(String.valueOf(fmt.format(stressVector.getElement(i))));
               fileWriter.append(COMMA_DELIMITER);
             }
 
@@ -4939,14 +4975,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             //Appending the internal variables
             IVector intVar = ((SmoothingDomain) intDom).getPointInternalVariables();
             for (int i = 0; i < intVar.getSize(); i++) {
-              fileWriter.append(String.valueOf(intVar.getElement(i)));
+              fileWriter.append(String.valueOf(fmt.format(intVar.getElement(i))));
               fileWriter.append(COMMA_DELIMITER);
             }
 
             //Appending the dual internal variables
             IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
             for (int i = 0; i < dualIntVar.getSize(); i++) {
-              fileWriter.append(String.valueOf(dualIntVar.getElement(i)));
+              fileWriter.append(String.valueOf(fmt.format(dualIntVar.getElement(i))));
               fileWriter.append(COMMA_DELIMITER);
             }
 
@@ -4972,7 +5008,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             constVarValues = "";
             for (int i = 0; i < cvLabels.length; i++) {
               double value = (double) dg.getRepresentation().getConstitutiveVariables().get(cvLabels[i]);
-              constVarValues += value + " ";
+              constVarValues += fmt.format(value) + " ";
             }
             fileWriter.append(constVarValues);
             fileWriter.append(this.NEW_LINE_SEPARATOR);
