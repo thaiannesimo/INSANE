@@ -440,7 +440,7 @@ public class MeshfreeSolverInterface extends JFrame {
       discreteModelPersistence.setFileName(aux);
       
       //The csv path
-      File csvDirectoryPath = new File(discreteModelPersistence.getPath() + File.separator + "csv files");
+      File csvDirectoryPath = new File(discreteModelPersistence.getPath() + File.separator + aux + "-csv-results");
       csvDirectoryPath.mkdir();
       discreteModelPersistence.setCsvPath(csvDirectoryPath.getAbsolutePath());
       discreteModelPersistence.setCsvBaseFileName(aux);
