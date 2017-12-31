@@ -220,7 +220,6 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 
           IMatrix shapeFunction = shapeFunctionAux.getMatrix(0, 0, 1, shapeFunctionAux.getNumCol());
 
-          // the shape functions => are stored at the
           IMatrix shapeFunc = localElement.getAnalysisModel().getStateVariablesOperator(shapeFunction, shapeFunction,
               shapeFunction);
 

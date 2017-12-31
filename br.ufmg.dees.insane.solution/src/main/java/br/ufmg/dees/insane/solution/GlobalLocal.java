@@ -708,7 +708,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                 
                 double[] natCoordFromMasterElem = globalElem.getNaturalCoords(bcElem.getIncidence().get(i)).getCoords();
                 IMatrix cartesianNodalCoordsMatrix = globalElem.getLocalCartesianNodalCoordsMatrix();
-                ;
+                
           
                 //Shape Functions
                 IMatrix shapeFunction = shape.getShapeFunction(natCoordFromMasterElem, globalElem);

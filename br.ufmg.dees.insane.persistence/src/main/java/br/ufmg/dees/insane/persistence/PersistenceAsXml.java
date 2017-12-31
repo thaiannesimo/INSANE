@@ -11625,19 +11625,25 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             
             System.out.println("auxElement: " + auxElement.getLabel());
             
-      //      if (auxElement instanceof GFemElement){
+            //PU do elemento Global (eu acho)
+            if (auxElement instanceof GFemElement){
               localDerivates = auxElement.getShape().getDerivedShapeFunction(naturalCoords, naturalCoordsInGlobalCoords, cN, auxElement.getIncidence());
               EnrichedShape shapeAux = ((EnrichedShape) auxElement.getShape());
               shape = shapeAux.getShapeFunction(naturalCoords, auxElement);
               n = auxElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
 
-      //      } else if (auxElement instanceof QuadrilateralCell){
-      //       MfreeNode mfreeNode = (MfreeNode) auxElement.getIncidence().get(currentMfreeNode).getNode();
-      //        IMatrix aux = ((QuadrilateralCell)auxElement).getMfreeShape().getShapeFunction(node.getPoint(), mfreeNode.getSupportDomain(), mfreeNode.getConnectedElement());
-      //        shape = aux.getMatrix(0, 0, 1, aux.getNumCol());
-      //        localDerivates = aux.getMatrix(1, 0, aux.getNumRow(), aux.getNumCol());
-      //        n = auxElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shape.toVector(), cN);
-      //      }
+            } else if (auxElement instanceof QuadrilateralCell){
+           //  MfreeNode mfreeNode = (MfreeNode) auxElement.getIncidence().get(currentMfreeNode).getNode();
+           //   IMatrix aux = mfreeNode.getShapeFunctions();
+           //   shape = aux.getMatrix(0, 0, 1, aux.getNumCol());
+           //   localDerivates = aux.getMatrix(1, 0, aux.getNumRow(), aux.getNumCol());
+             // n = auxElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shape.toVector(), cN);
+           //   auxElement.getAnalysisModel().getStateVariablesOperator(shape, shape, shape);
+              EnrichedShape shapeAux = ((EnrichedShape) auxElemGlobal.getShape());
+             //31-12-17 - alguma coisa nao estaa funcionando bem, o codigo para na linha abaixo. 
+              shape = shapeAux.getShapeFunction(naturalCoords, auxElement);
+              n = auxElemGlobal.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
+            }
             
             System.out.println("shape: " + "row " + shape.getNumRow() + " col " + shape.getNumCol()  + " " + shape);
             System.out.println("n: "  + "row " + n.getNumRow() + " col " + n.getNumCol()  + " " + n);
