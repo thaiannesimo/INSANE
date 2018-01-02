@@ -13975,6 +13975,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    */
   public void fillCsvNodesListFromInputData() {
 
+    DecimalFormat fmt = new DecimalFormat();
+    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+    fsym.setDecimalSeparator('.');
+    fmt.setDecimalFormatSymbols(fsym);
+    fmt.applyPattern("0.00000000000000E00");
+    
     try { 
 
       //Creates the nodes list file
@@ -14012,11 +14018,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         fileWriter.append(this.COMMA_DELIMITER);
 
         //Reading the coordinates
-        fileWriter.append(String.valueOf(node.getPoint().getX()));
+        fileWriter.append(String.valueOf(fmt.format(node.getPoint().getX())));
         fileWriter.append(this.COMMA_DELIMITER);
-        fileWriter.append(String.valueOf(node.getPoint().getY()));
+        fileWriter.append(String.valueOf(fmt.format(node.getPoint().getY())));
         fileWriter.append(this.COMMA_DELIMITER);
-        fileWriter.append(String.valueOf(node.getPoint().getZ()));
+        fileWriter.append(String.valueOf(fmt.format(node.getPoint().getZ())));
         fileWriter.append(this.COMMA_DELIMITER);
 
         //Reading the restraints
@@ -14090,6 +14096,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    */
   public void fillCsvNodesListFromOutputData() {
 
+    DecimalFormat fmt = new DecimalFormat();
+    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+    fsym.setDecimalSeparator('.');
+    fmt.setDecimalFormatSymbols(fsym);
+    fmt.applyPattern("0.00000000000000E00");
+    
     FileWriter fileWriter;
 
     if (this.csvNodesOutputFile == null) {
@@ -14168,21 +14180,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         fileWriter.append(this.COMMA_DELIMITER);
 
         //Reading the coordinates
-        fileWriter.append(String.valueOf(node.getPoint().getX()));
+        fileWriter.append(String.valueOf(fmt.format(node.getPoint().getX())));
         fileWriter.append(this.COMMA_DELIMITER);
-        fileWriter.append(String.valueOf(node.getPoint().getY()));
+        fileWriter.append(String.valueOf(fmt.format(node.getPoint().getY())));
         fileWriter.append(this.COMMA_DELIMITER);
-        fileWriter.append(String.valueOf(node.getPoint().getZ()));
+        fileWriter.append(String.valueOf(fmt.format(node.getPoint().getZ())));
         fileWriter.append(this.COMMA_DELIMITER);
 
         //Reading the state variables
         ArrayList<Double> stateVariables = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();
         for (int i = 0; i < stateVariables.size() - 1; i++) {
-          fileWriter.append(String.valueOf(stateVariables.get(i)));
+          fileWriter.append(String.valueOf(fmt.format(stateVariables.get(i))));
           fileWriter.append(this.COMMA_DELIMITER);
         }
         //Appending the last value
-        fileWriter.append(String.valueOf(stateVariables.get(stateVariables.size() - 1)));
+        fileWriter.append(String.valueOf(fmt.format(stateVariables.get(stateVariables.size() - 1))));
         fileWriter.append(this.NEW_LINE_SEPARATOR);
 
       } //End loop over the nodes
@@ -14198,6 +14210,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
   public void fillCsvIntegrationPointsListFromOutputData() {
 
+    DecimalFormat fmt = new DecimalFormat();
+    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+    fsym.setDecimalSeparator('.');
+    fmt.setDecimalFormatSymbols(fsym);
+    fmt.applyPattern("0.00000000000000E00");
+    
     FileWriter fileWriter;
 
     if (this.csvIntPointsOutputFile == null) {
@@ -14281,11 +14299,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           fileWriter.append(this.COMMA_DELIMITER);
 
           //Appending the coordinates
-          fileWriter.append(String.valueOf(dg.getRepresentation().getCartesianCoords().getX()));
+          fileWriter.append(String.valueOf(fmt.format(dg.getRepresentation().getCartesianCoords().getX())));
           fileWriter.append(this.COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(dg.getRepresentation().getCartesianCoords().getY()));
+          fileWriter.append(String.valueOf(fmt.format(dg.getRepresentation().getCartesianCoords().getY())));
           fileWriter.append(this.COMMA_DELIMITER);
-          fileWriter.append(String.valueOf(dg.getRepresentation().getCartesianCoords().getZ()));
+          fileWriter.append(String.valueOf(fmt.format(dg.getRepresentation().getCartesianCoords().getZ())));
           fileWriter.append(this.COMMA_DELIMITER);
 
           //Appending the internal and dual-internal variables
@@ -14295,7 +14313,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
             //Appending the components
             for (int i = 0; i < defVector.getSize(); i++) {
-              fileWriter.append(String.valueOf(defVector.getElement(i)));
+              fileWriter.append(String.valueOf(fmt.format(defVector.getElement(i))));
               fileWriter.append(COMMA_DELIMITER);
             }
 
@@ -14303,7 +14321,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
             //Appending the components
             for (int i = 0; i < stressVector.getSize(); i++) {
-              fileWriter.append(String.valueOf(stressVector.getElement(i)));
+              fileWriter.append(String.valueOf(fmt.format(stressVector.getElement(i))));
               fileWriter.append(COMMA_DELIMITER);
             }
 
@@ -14311,14 +14329,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             //Appending the internal variables
             IVector intVar = element.getPointInternalVariables(dg);
             for (int i = 0; i < intVar.getSize(); i++) {
-              fileWriter.append(String.valueOf(intVar.getElement(i)));
+              fileWriter.append(String.valueOf(fmt.format(intVar.getElement(i))));
               fileWriter.append(COMMA_DELIMITER);
             }
 
             //Appending the dual internal variables
             IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
             for (int i = 0; i < dualIntVar.getSize(); i++) {
-              fileWriter.append(String.valueOf(dualIntVar.getElement(i)));
+              fileWriter.append(String.valueOf(fmt.format(dualIntVar.getElement(i))));
               fileWriter.append(COMMA_DELIMITER);
             }
 
@@ -14344,7 +14362,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             constVarValues = "";
             for (int i = 0; i < cvLabels.length; i++) {
               double value = (double) dg.getRepresentation().getConstitutiveVariables().get(cvLabels[i]);
-              constVarValues += value + " ";
+              constVarValues += fmt.format(value) + " ";
             }
             fileWriter.append(constVarValues);
             fileWriter.append(this.NEW_LINE_SEPARATOR);
