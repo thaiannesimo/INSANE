@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
@@ -177,6 +178,10 @@ public class GlobalLocalEnrichment extends EnrichmentType {
       ((Element) localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS", tempLocalElements);
       father.setElementValues(father.STEP_GL, 3);
       
+      IVector functionDisplacement = new IVector(0);
+      IMatrix cN = new IMatrix();
+      int problemDimension = 0;
+            
       ArrayList<Degeneration> degList = localElement.getDegenerations();
 
       // finding the current degeneration
@@ -223,55 +228,114 @@ public class GlobalLocalEnrichment extends EnrichmentType {
           IMatrix shapeFunc = localElement.getAnalysisModel().getStateVariablesOperator(shapeFunction, shapeFunction,
               shapeFunction);
 
-          IVector functionDisplacement = shapeFunc.mul(nodesDisplacements);
-          IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
-          int problemDimension = cN.getNumCol();
+          functionDisplacement = shapeFunc.mul(nodesDisplacements);
+          cN = localElement.getLocalCartesianNodalCoordsMatrix();
+          problemDimension = cN.getNumCol();
 
-          // Storing functionDisplacement in two Arrays (one array for each
-          // dimension)
-          ArrayList<Double> functionDisplacementX = new ArrayList<Double>();
-          ArrayList<Double> functionDisplacementY = new ArrayList<Double>();
-          ArrayList<Double> functionDisplacementZ = new ArrayList<Double>();
-
-          if (problemDimension == 2) {
-            if (father.getAnalysisModel() instanceof GFemReissnerMindlinPlate) {
-              functionDisplacementX.add(functionDisplacement.getElement(0));
-              functionDisplacementY.add(functionDisplacement.getElement(1));
-              functionDisplacementZ.add(functionDisplacement.getElement(2));
-              //
-              multipliers.add(functionDisplacementX);
-              multipliers.add(functionDisplacementY);
-              multipliers.add(functionDisplacementZ);
-              //
-            } else {
-
-              functionDisplacementX.add(functionDisplacement.getElement(0));
-              functionDisplacementY.add(functionDisplacement.getElement(1));
-
-              multipliers.add(functionDisplacementX);
-              multipliers.add(functionDisplacementY);
-
-            }
-
-          } else if (problemDimension == 3) {
-
-            functionDisplacementX.add(functionDisplacement.getElement(0));
-            functionDisplacementY.add(functionDisplacement.getElement(1));
-            functionDisplacementZ.add(functionDisplacement.getElement(2));
-            multipliers.add(functionDisplacementX);
-            multipliers.add(functionDisplacementY);
-            multipliers.add(functionDisplacementZ);
-          }
-
-          break; 
+          break;
         }
       }
+      
+      //IPoint3d currentNodeNatCoords = ((ParametricElement) localElement.getElementValues("GLOBAL_ELEMENT")).getNaturalCoords(currentNode.getPoint());
+      
+      ArrayList<ElementNode> localIncidence = localElement.getIncidence();
+      
+      for(int i = 0; i< localIncidence.size();i++){
+      //  IPoint3d nodeNatCoords = ((ParametricElement) localElement.getElementValues("GLOBAL_ELEMENT")).getNaturalCoords(globalIncidence.get(i).getPoint());
+        IPoint3d nodeCoords = localIncidence.get(i).getPoint();
+        if (nodeCoords.getX() == naturalCoordsInGlobalCoords.getElement(0) &&
+            (nodeCoords.getY() == naturalCoordsInGlobalCoords.getElement(1))){
 
+            System.out.println("In " + naturalCoordsInGlobalCoords.toString()); 
+          
+            MfreeNode n = (MfreeNode) localIncidence.get(i).getNode();
+            
+          // the support domain (a mfreenode arraylist) => get node's dual
+          // variables and add to a vector
+
+          ArrayList<MfreeNode> sd = (ArrayList<MfreeNode>) n.getSupportDomain();
+          IVector nodesDisplacements = new IVector(sd.size() * sd.get(0).getNodeValues("STATE_VARIABLE").getSize());
+          
+
+          int count = 0;
+          for (int j = 0; j < sd.size(); j++) {
+
+            PointValues pv = sd.get(j).getNodeValues("STATE_VARIABLE");
+
+            for (int k = 0; k < pv.getSize(); k++) {
+              nodesDisplacements.setElement(count, pv.getDoublePointValue(k));
+              count++;
+            }
+
+          }
+
+          IMatrix shapeFunctionAux = (IMatrix) degList.get(i).getMeshFreeValues().get("SHAPE_FUNCTIONS");
+
+          IMatrix shapeFunction = shapeFunctionAux.getMatrix(0, 0, 1, shapeFunctionAux.getNumCol());
+
+          IMatrix shapeFunc = localElement.getAnalysisModel().getStateVariablesOperator(shapeFunction, shapeFunction,
+              shapeFunction);
+
+          functionDisplacement = shapeFunc.mul(nodesDisplacements);
+          cN = localElement.getLocalCartesianNodalCoordsMatrix();
+          problemDimension = cN.getNumCol();
+
+        }
+        
+      }
+ 
+        
+        multipliers = this.storeMultipliers(functionDisplacement, problemDimension, father);
+      
+      
     }
 
     return multipliers;
   }
 
+  private ArrayList<ArrayList<Double>> storeMultipliers(IVector functionDisplacement, int problemDimension, Element father){
+    
+    ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
+    // Storing functionDisplacement in two Arrays (one array for each
+    // dimension)
+    ArrayList<Double> functionDisplacementX = new ArrayList<Double>();
+    ArrayList<Double> functionDisplacementY = new ArrayList<Double>();
+    ArrayList<Double> functionDisplacementZ = new ArrayList<Double>();
+
+    if (problemDimension == 2) {
+      if (father.getAnalysisModel() instanceof GFemReissnerMindlinPlate) {
+        functionDisplacementX.add(functionDisplacement.getElement(0));
+        functionDisplacementY.add(functionDisplacement.getElement(1));
+        functionDisplacementZ.add(functionDisplacement.getElement(2));
+        //
+        multipliers.add(functionDisplacementX);
+        multipliers.add(functionDisplacementY);
+        multipliers.add(functionDisplacementZ);
+        //
+      } else {
+
+        functionDisplacementX.add(functionDisplacement.getElement(0));
+        functionDisplacementY.add(functionDisplacement.getElement(1));
+
+        multipliers.add(functionDisplacementX);
+        multipliers.add(functionDisplacementY);
+
+      }
+
+    } else if (problemDimension == 3) {
+
+      functionDisplacementX.add(functionDisplacement.getElement(0));
+      functionDisplacementY.add(functionDisplacement.getElement(1));
+      functionDisplacementZ.add(functionDisplacement.getElement(2));
+      multipliers.add(functionDisplacementX);
+      multipliers.add(functionDisplacementY);
+      multipliers.add(functionDisplacementZ);
+    }
+    
+    return multipliers;
+    
+   }
+ 
   @SuppressWarnings("unchecked")
   @Override
   public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,

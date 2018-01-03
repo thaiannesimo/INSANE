@@ -11577,7 +11577,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                     && auxElement.getIncidence().get(i).getNode().getCoords()[2] == z) {
                   stop = true;
                   currentMfreeNode = i;
-                  //System.out.println("i:" + i + " " + auxElement.getIncidence().get(i).getNode() );
+                  System.out.println("i:" + i + " " + auxElement.getIncidence().get(i).getNode() );
                   break;
                   
                 }
@@ -11624,6 +11624,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             IMatrix n = null;
             
             System.out.println("auxElement: " + auxElement.getLabel());
+            System.out.println("naturalCoords: " + naturalCoords[0] + " " + naturalCoords[1]);
             
             //PU do elemento Global (eu acho)
             if (auxElement instanceof GFemElement){
@@ -11639,6 +11640,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
            //   localDerivates = aux.getMatrix(1, 0, aux.getNumRow(), aux.getNumCol());
              // n = auxElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shape.toVector(), cN);
            //   auxElement.getAnalysisModel().getStateVariablesOperator(shape, shape, shape);
+           
+              
               EnrichedShape shapeAux = ((EnrichedShape) auxElemGlobal.getShape());
              //31-12-17 - alguma coisa nao estaa funcionando bem, o codigo para na linha abaixo. 
               shape = shapeAux.getShapeFunction(naturalCoords, auxElement);
