@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.analysismodel.BfsKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.CkzKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.CowperKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
+import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysismodel.Grid;
 import br.ufmg.dees.insane.analysismodel.Heterosis;
@@ -76,6 +77,7 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.ListIterator;
 import java.util.Observable;
 import java.util.Observer;
 
@@ -279,17 +281,211 @@ public class SteadyState extends Solution implements Observer, Serializable {
         // System.out.println(" Strain Energy = " + strainEnergy);
         // System.out.println("Degrees of freedom = " + nGL);
        
-        System.out.println("Deslocamentos:");
+/*        System.out.println("Deslocamentos:");
         for (int i=0;i<desl.getSize();i++)
         {
           System.out.println("Grau de liberdade " + (i+1) +": "+desl.getElement(i));
-        }
+        }*/
         
       }
       IVector desl = assembler.getX();
       IVector forc = assembler.getE();
       double strainEnergy = (desl.dot(forc)) / 2;
       System.out.println("Strain Energy = " + strainEnergy);
+      
+      System.out.println("Tensão:");
+      
+      ArrayList <double[]> a = new ArrayList <double[]>();
+      
+      double[] a1 = {3.9995,0,0};
+      double[] a2 = {3.999,0,0};
+      double[] a3 = {3.995,0,0};
+      double[] a4 = {3.99,0,0};
+      double[] a5 = {3.95,0,0};
+      
+      a.add(a1);
+      a.add(a2);
+      a.add(a3);
+      a.add(a4);
+      a.add(a5);
+      
+      for(int iteracao = 0; iteracao < 2; iteracao++)
+      {
+//      	GFemElement father = new GFemElement();
+      	GFemElement aux1 = new GFemElement();
+      	
+      	if(iteracao == 0)
+      	{
+      		aux1 = (GFemElement) assembler.getModel().getElementsList().get(26);
+      		/*ListIterator<Element> le = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
+          	while (le.hasNext()) {
+      			Element aux = le.next();
+      			
+      			if (aux.getIncidence().get(0).getX() >= 3 && aux.getIncidence().get(1).getX() <= 4)
+      			{
+      				if(aux.getIncidence().get(0).getY() >= -1 && aux.getIncidence().get(3).getY() <= 0)
+      				{
+      					if(aux.getIncidence().get(0).getZ() >= 0 && aux.getIncidence().get(4).getZ() <= 1)
+      					{
+      						aux1 = (GFemElement) aux;
+      					}
+      				}
+      			}
+          	}*/
+      	}
+      	else 
+      	{
+      		aux1 = (GFemElement) assembler.getModel().getElementsList().get(21);
+      		/*ListIterator<Element> le = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
+          	while (le.hasNext()) {
+      			Element aux = le.next();
+      			
+      			if (aux.getIncidence().get(0).getX() >= 3 && aux.getIncidence().get(1).getX() <= 4)
+      			{
+      				if(aux.getIncidence().get(0).getY() >= 0 && aux.getIncidence().get(3).getY() <= 1)
+      				{
+      					if(aux.getIncidence().get(0).getZ() >= 0 && aux.getIncidence().get(4).getZ() <= 1)
+      					{
+      						aux1 = (GFemElement) aux;
+      					}
+      				}
+      			}
+          	}*/
+      	}
+      	
+      	for(int i = 0; i < a.size(); i++)
+          {
+
+          	double[] natCoordInGlobalElement1 = aux1.getNaturalCoords(new IPoint3d(a.get(i)[0], a.get(i)[1], a.get(i)[2])).getCoords();
+          	
+          	IMatrix matrixFinalB = new IMatrix(6, aux1.getNumberOfDegreesOfFreedom());
+          	IMatrix t = new IMatrix(aux1.getNumberOfDegreesOfFreedom(), aux1.getNumberOfDegreesOfFreedom());
+              t.setIdentity();
+              IMatrix c = aux1.getCartesianNodalCoordsMatrix();
+          	IVector displ = new IVector(aux1.getStateVariables());
+
+              IMatrix matrixB;
+              IMatrix dG = ((EnrichedShape) aux1.getShape()).getDerivedShapeFunction(natCoordInGlobalElement1, aux1);
+              IMatrix d2 = aux1.getShape().getSecondDerivedShapeFunction(natCoordInGlobalElement1, c);
+              IMatrix n2 = ((EnrichedShape) aux1.getShape()).getShapeFunction(natCoordInGlobalElement1, aux1);
+              matrixB = ((GFemAnalysisModel) aux1.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n2, c);
+              matrixB = aux1.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+              
+              matrixFinalB.add(matrixB);
+          	
+              IMatrix matrixC = aux1.getDegenerations().get(0).mountC();
+
+              matrixFinalB = matrixC.mul2(matrixFinalB);
+              
+              IVector strain = matrixFinalB.mul(t.mul(displ));
+              
+              System.out.println((i +1) +": "+strain);
+          }
+      }      
+	    
+	    System.out.println("Deslocamentos");
+	    
+	    for(int i = 0; i < 2; i++)
+	    {
+	    	double[] b = {0,0,0};
+	    	
+	    	if(i == 0)
+	    	{
+	    		b[0] = 5;
+	    		b[1] = -0.001;
+	    		b[2] = 0;
+	    	}
+	    	else
+	    	{
+	    		b[0] = 5;
+	    		b[1] = 0.001;
+	    		b[2] = 0;
+	    	}
+		    
+		   // GFemElement father2 = new GFemElement(); 
+		    GFemElement aux = new GFemElement();
+		    
+		    if(i == 0)
+		    {
+		    	aux = (GFemElement) assembler.getModel().getElementsList().get(25); 
+		    	
+			   /* ListIterator<Element> novoLe = ((ArrayList<Element>) father2.getElementValues("LOCAL_ELEMENTS")).listIterator();
+		    	while (novoLe.hasNext()) {
+					Element aux3 = novoLe.next();
+					
+					if (aux3.getIncidence().get(0).getX() >= 4 && aux3.getIncidence().get(1).getX() <= 5)
+					{
+						if(aux3.getIncidence().get(0).getY() >= -1 && aux3.getIncidence().get(3).getY() <= 0)
+						{
+							if(aux3.getIncidence().get(0).getZ() >= 0 && aux3.getIncidence().get(4).getZ() <= 1)
+							{
+								aux = (GFemElement) aux3;
+							}
+						}
+					}
+		    	}*/
+		    }
+		    else
+		    {
+		    	aux = (GFemElement) assembler.getModel().getElementsList().get(20); 
+		    	
+		       /* ListIterator<Element> novoLe = ((ArrayList<Element>) father2.getElementValues("LOCAL_ELEMENTS")).listIterator();
+		    	while (novoLe.hasNext()) {
+					Element aux3 = novoLe.next();
+					
+					if (aux3.getIncidence().get(0).getX() >= 4 && aux3.getIncidence().get(1).getX() <= 5)
+					{
+						if(aux3.getIncidence().get(0).getY() >= 0 && aux3.getIncidence().get(3).getY() <= 1)
+						{
+							if(aux3.getIncidence().get(0).getZ() >= 0 && aux3.getIncidence().get(4).getZ() <= 1)
+							{
+								aux = (GFemElement) aux3;
+							}
+						}
+					}
+		    	}*/
+		    }
+		    	    
+		    IMatrix nFinal = new IMatrix(3,aux.getNumberOfDegreesOfFreedom()/3);
+
+		    double[] natCoordInGlobalElement = aux.getNaturalCoords(new IPoint3d(b[0], b[1], b[2])).getCoords();
+		    
+		    nFinal = ((EnrichedShape) aux.getShape()).getShapeFunction(natCoordInGlobalElement, aux);
+		    
+		    IVector dis = new IVector(aux.getStateVariables());
+		    
+		    int tamanho = dis.getSize()/3;
+		    
+		    IMatrix dis2 = new IMatrix(3,tamanho);
+		    for(int k =0; k< tamanho; k++)
+		    {
+
+		    			dis2.setElement(0, k, dis.getElement(3*k));
+		    			dis2.setElement(1, k, dis.getElement(3*k+1));
+		    			dis2.setElement(2, k, dis.getElement(3*k+2));
+
+		    }
+		    
+		    IVector nEmX = nFinal.getRowInVectorForm(0);
+		    IVector deslocU = dis2.getRowInVectorForm(0);
+		    double nXdU = nEmX.dot(deslocU);
+		    
+		    IVector nEmY = nFinal.getRowInVectorForm(1);
+		    IVector deslocV = dis2.getRowInVectorForm(1);
+		    double nYdV = nEmY.dot(deslocV);
+		    
+		    IVector nEmZ = nFinal.getRowInVectorForm(2);
+		    IVector deslocW = dis2.getRowInVectorForm(2);
+		    double nZdW = nEmZ.dot(deslocW);
+
+		    IVector result = new IVector(3);
+		    
+		    result.setElement(0, nXdU);
+		    result.setElement(1, nYdV);
+		    result.setElement(2, nZdW);
+		    
+		    System.out.println((i +1) +": "+result);
+	    }
       
        
 //      computeInteractionIntegral interacIntegral;

@@ -241,7 +241,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
       globalAssembler.setNu(sel.getBVector());
       globalAssembler.setXp();
-      globalAssembler.update();
+      //globalAssembler.update();
 
       IVector desl = globalAssembler.getXu();
       IVector forc = globalAssembler.getFp();
@@ -312,10 +312,10 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         
         // LOCAL PROBLEM
         
-        //Karla inicio
+       /* //Karla inicio
         localAssembler.numberEquations(localAssembler.getModel().getNodesList());
         //Karla Fim
-        
+*/        
         if (localAssembler.getSizeOfXu() != 0) {
           // begin - init local elements in GFemElement
           for (int i = 0; i < localAssembler.getModel().getNumberOfElements(); i++) {
@@ -562,51 +562,78 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         a.add(a4);
         a.add(a5);
         
-        for(int i = 0; i < a.size(); i++)
+        for(int iteracao = 0; iteracao < 2; iteracao++)
         {
-        	GFemElement father = (GFemElement) globalAssembler.getModel().getElementsList().get(25);
+        	GFemElement father = new GFemElement();
         	GFemElement aux1 = new GFemElement();
         	
-        	ListIterator<Element> le = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
-        	while (le.hasNext()) {
-    			Element aux = le.next();
-    			
-    			if (aux.getIncidence().get(0).getX() >= 3.75 && aux.getIncidence().get(1).getX() <= 4)
-    			{
-    				if(aux.getIncidence().get(0).getY() >= 4.75 && aux.getIncidence().get(3).getY() <= 5)
-    				{
-    					if(aux.getIncidence().get(0).getZ() >= 0 && aux.getIncidence().get(4).getZ() <= 0.25)
-    					{
-    						aux1 = (GFemElement) aux;
-    					}
-    				}
-    			}
+        	if(iteracao == 0)
+        	{
+        		father = (GFemElement) globalAssembler.getModel().getElementsList().get(26);
+        		ListIterator<Element> le = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
+            	while (le.hasNext()) {
+        			Element aux = le.next();
+        			
+        			if (aux.getIncidence().get(0).getX() >= 3.875 && aux.getIncidence().get(1).getX() <= 4)
+        			{
+        				if(aux.getIncidence().get(0).getY() >= 4.875 && aux.getIncidence().get(3).getY() <= 5)
+        				{
+        					if(aux.getIncidence().get(0).getZ() >= 0 && aux.getIncidence().get(4).getZ() <= 0.125)
+        					{
+        						aux1 = (GFemElement) aux;
+        					}
+        				}
+        			}
+            	}
+        	}
+        	else 
+        	{
+        		father = (GFemElement) globalAssembler.getModel().getElementsList().get(21);
+        		ListIterator<Element> le = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
+            	while (le.hasNext()) {
+        			Element aux = le.next();
+        			
+        			if (aux.getIncidence().get(0).getX() >= 3.875 && aux.getIncidence().get(1).getX() <= 4)
+        			{
+        				if(aux.getIncidence().get(0).getY() >= 5 && aux.getIncidence().get(3).getY() <= 5.125)
+        				{
+        					if(aux.getIncidence().get(0).getZ() >= 0 && aux.getIncidence().get(4).getZ() <= 0.125)
+        					{
+        						aux1 = (GFemElement) aux;
+        					}
+        				}
+        			}
+            	}
         	}
         	
-        	double[] natCoordInGlobalElement1 = aux1.getNaturalCoords(new IPoint3d(a.get(i)[0], a.get(i)[1], a.get(i)[2])).getCoords();
-        	
-        	IMatrix matrixFinalB = new IMatrix(6,father.getNumberOfDegreesOfFreedom());
-        	IMatrix t = new IMatrix(father.getNumberOfDegreesOfFreedom(), father.getNumberOfDegreesOfFreedom());
-            t.setIdentity();
-            IMatrix c = father.getCartesianNodalCoordsMatrix();
-        	IVector displ = new IVector(father.getStateVariables());
+        	for(int i = 0; i < a.size(); i++)
+            {
 
-            IMatrix matrixB;
-            IMatrix dG = ((EnrichedShape) aux1.getShape()).getDerivedShapeFunction(natCoordInGlobalElement1, aux1);
-            IMatrix d2 = aux1.getShape().getSecondDerivedShapeFunction(natCoordInGlobalElement1, c);
-            IMatrix n2 = ((EnrichedShape) aux1.getShape()).getShapeFunction(natCoordInGlobalElement1, aux1);
-            matrixB = ((GFemAnalysisModel) aux1.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n2, c);
-            matrixB = father.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
-            
-            matrixFinalB.add(matrixB);
-        	
-            IMatrix matrixC = father.getDegenerations().get(0).mountC();
+            	double[] natCoordInGlobalElement1 = aux1.getNaturalCoords(new IPoint3d(a.get(i)[0], a.get(i)[1], a.get(i)[2])).getCoords();
+            	
+            	IMatrix matrixFinalB = new IMatrix(6,father.getNumberOfDegreesOfFreedom());
+            	IMatrix t = new IMatrix(father.getNumberOfDegreesOfFreedom(), father.getNumberOfDegreesOfFreedom());
+                t.setIdentity();
+                IMatrix c = father.getCartesianNodalCoordsMatrix();
+            	IVector displ = new IVector(father.getStateVariables());
 
-            matrixFinalB = matrixC.mul2(matrixFinalB);
-            
-            IVector strain = matrixFinalB.mul(t.mul(displ));
-            
-            System.out.println((i +1) +": "+strain);
+                IMatrix matrixB;
+                IMatrix dG = ((EnrichedShape) aux1.getShape()).getDerivedShapeFunction(natCoordInGlobalElement1, aux1);
+                IMatrix d2 = aux1.getShape().getSecondDerivedShapeFunction(natCoordInGlobalElement1, c);
+                IMatrix n2 = ((EnrichedShape) aux1.getShape()).getShapeFunction(natCoordInGlobalElement1, aux1);
+                matrixB = ((GFemAnalysisModel) aux1.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n2, c);
+                matrixB = father.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+                
+                matrixFinalB.add(matrixB);
+            	
+                IMatrix matrixC = father.getDegenerations().get(0).mountC();
+
+                matrixFinalB = matrixC.mul2(matrixFinalB);
+                
+                IVector strain = matrixFinalB.mul(t.mul(displ));
+                
+                System.out.println((i +1) +": "+strain);
+            }
         }      
 	    
 	    System.out.println("Deslocamentos");
@@ -639,11 +666,11 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 		    	while (novoLe.hasNext()) {
 					Element aux3 = novoLe.next();
 					
-					if (aux3.getIncidence().get(0).getX() >= 4.75 && aux3.getIncidence().get(1).getX() <= 5)
+					if (aux3.getIncidence().get(0).getX() >= 4.875 && aux3.getIncidence().get(1).getX() <= 5)
 					{
-						if(aux3.getIncidence().get(0).getY() >= 4.75 && aux3.getIncidence().get(3).getY() <= 5)
+						if(aux3.getIncidence().get(0).getY() >= 4.875 && aux3.getIncidence().get(3).getY() <= 5)
 						{
-							if(aux3.getIncidence().get(0).getZ() >= 0 && aux3.getIncidence().get(4).getZ() <= 0.25)
+							if(aux3.getIncidence().get(0).getZ() >= 0 && aux3.getIncidence().get(4).getZ() <= 0.125)
 							{
 								aux = (GFemElement) aux3;
 							}
@@ -653,17 +680,17 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 		    }
 		    else
 		    {
-		    	father2 = (GFemElement) globalAssembler.getModel().getElementsList().get(25); 
+		    	father2 = (GFemElement) globalAssembler.getModel().getElementsList().get(20); 
 		    	
 		        ListIterator<Element> novoLe = ((ArrayList<Element>) father2.getElementValues("LOCAL_ELEMENTS")).listIterator();
 		    	while (novoLe.hasNext()) {
 					Element aux3 = novoLe.next();
 					
-					if (aux3.getIncidence().get(0).getX() >= 4.75 && aux3.getIncidence().get(1).getX() <= 5)
+					if (aux3.getIncidence().get(0).getX() >= 4.875 && aux3.getIncidence().get(1).getX() <= 5)
 					{
-						if(aux3.getIncidence().get(0).getY() >= 5 && aux3.getIncidence().get(3).getY() <= 5.25)
+						if(aux3.getIncidence().get(0).getY() >= 5 && aux3.getIncidence().get(3).getY() <= 5.125)
 						{
-							if(aux3.getIncidence().get(0).getZ() >= 0 && aux3.getIncidence().get(4).getZ() <= 0.25)
+							if(aux3.getIncidence().get(0).getZ() >= 0 && aux3.getIncidence().get(4).getZ() <= 0.125)
 							{
 								aux = (GFemElement) aux3;
 							}
