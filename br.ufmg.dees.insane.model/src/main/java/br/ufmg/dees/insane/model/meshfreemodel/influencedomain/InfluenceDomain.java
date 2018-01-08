@@ -104,4 +104,11 @@ public abstract class InfluenceDomain {
   public void setWeightFunction(WeightFunction weightFunction) {
     this.weightFunction = weightFunction;
   }
+  
+  public static InfluenceDomain createInstance(String st) {
+    if (st.equals(Radial.class.getSimpleName())) {
+      return new Radial();
+    }
+    return null;
+  }
 }

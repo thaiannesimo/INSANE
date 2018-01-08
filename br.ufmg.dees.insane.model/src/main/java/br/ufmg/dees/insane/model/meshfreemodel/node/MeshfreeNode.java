@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 public class MeshfreeNode extends Node {
 
   private static final long serialVersionUID = 1L;
+  public static final String INFLUENCE_DOMAIN = "INFLUENCE_DOMAIN";
   
   /** 
    * The DOF Labels. 

@@ -40,11 +40,14 @@ import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.meshfreemodel.NsPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions;
+import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.InfluenceDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.Radial;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.TriangularCellBased2D;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimPolyReproductionShape;
+import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.InfluenceDomainsStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistributionStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.RandomDistribution;
@@ -354,8 +357,30 @@ public class DataModelPersistenceAsXml extends Persistence {
       OMElement supportNodesSchemeElement = discreteModelParametersElement
           .getFirstChildWithName(new QName(ns, "SupportNodesSelection"));
       if (!(supportNodesSchemeElement == null)) {
-        this.dataModel.addDiscreteModelParameters(DataModel.SUPPORT_NODES_SCHEME, SupportNodesStrategy
-            .createInstance(supportNodesSchemeElement.getAttributeValue(new QName(null, "type")).trim()));
+        
+        SupportNodesStrategy supportNodesStrategy = SupportNodesStrategy.createInstance(supportNodesSchemeElement.getAttributeValue(new QName(null, "type")).trim());
+        this.dataModel.addDiscreteModelParameters(DataModel.SUPPORT_NODES_SCHEME, supportNodesStrategy);
+        
+        if (supportNodesStrategy instanceof InfluenceDomainsStrategy) {
+          
+          HashMap<String, InfluenceDomain> influenceDomainsList = new HashMap<>();
+          OMElement elmInfluenceDomainsList = supportNodesSchemeElement.getFirstChildWithName(new QName(ns, "InfluenceDomainsList"));
+          Iterator<OMElement> iterator = elmInfluenceDomainsList.getChildElements();
+          while (iterator.hasNext()) {
+            OMElement elmInfluenceDomain = iterator.next();
+            InfluenceDomain influenceDomain = InfluenceDomain.createInstance(elmInfluenceDomain.getAttributeValue(new QName(null, "type")));
+            influenceDomain.setLabel(elmInfluenceDomain.getAttributeValue(new QName(null, "label")));
+            if (influenceDomain instanceof Radial) {
+              double radius = Double.parseDouble(elmInfluenceDomain.getFirstChildWithName(new QName(ns, "Radius")).getText().trim());
+              ((Radial) influenceDomain).setRadius(radius);
+            }
+            influenceDomainsList.put(influenceDomain.getLabel(), influenceDomain);
+          }
+          
+          this.dataModel.addDiscreteModelParameters(DataModel.INFLUENCE_DOMAINS_LIST, influenceDomainsList);
+          
+        }
+        
       } else {
         throw new Exception("Invalid Support Nodes Selecion Scheme");
       }

@@ -45,6 +45,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.NsPimMeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.InfluenceDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
@@ -109,6 +110,8 @@ public abstract class MeshfreeModelGenerator {
 
     //Setting the support nodes strategy
     this.discreteModel.setSupportNodesStrategy((SupportNodesStrategy) this.dataModel.getDiscreteModelParameters().get(DataModel.SUPPORT_NODES_SCHEME));
+    
+    this.discreteModel.setInfluenceDomainsList((HashMap<String, InfluenceDomain>) this.dataModel.getDiscreteModelParameters().get(DataModel.INFLUENCE_DOMAINS_LIST));
 
     //Setting the shape function
     // TODO see how to treat different shape functions

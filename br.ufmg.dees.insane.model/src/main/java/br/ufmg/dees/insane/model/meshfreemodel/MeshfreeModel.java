@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.meshfreemodel;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.ListIterator;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -39,6 +40,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteValues;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.InfluenceDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
@@ -103,6 +105,11 @@ public class MeshfreeModel extends Model {
    * The selection strategy for the support nodes selection.
    */
   private SupportNodesStrategy supportNodesStrategy;
+  
+  /**
+   * The list of influence domains.
+   */
+  private HashMap<String, InfluenceDomain> influenceDomainsList = new HashMap<>();
 
   /**
    * The meshfree shape function type associated to this model.
@@ -359,6 +366,20 @@ public class MeshfreeModel extends Model {
    */
   public void setSupportNodesStrategy(SupportNodesStrategy supportNodesSelectionScheme) {
     this.supportNodesStrategy = supportNodesSelectionScheme;
+  }
+
+  /**
+   * @return the influenceDomainsList
+   */
+  public HashMap<String, InfluenceDomain> getInfluenceDomainsList() {
+    return influenceDomainsList;
+  }
+
+  /**
+   * @param influenceDomainsList the influenceDomainsList to set
+   */
+  public void setInfluenceDomainsList(HashMap<String, InfluenceDomain> influenceDomainsList) {
+    this.influenceDomainsList = influenceDomainsList;
   }
 
   /**

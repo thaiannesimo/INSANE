@@ -120,12 +120,15 @@ import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.NsPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions;
+import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.InfluenceDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.Radial;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimPolyReproductionShape;
+import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.InfluenceDomainsStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
@@ -419,6 +422,22 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
         //Adding the selection strategy to the discrete model
         this.discreteModel.setSupportNodesStrategy(supportNodesStrategy);
+        
+        if (supportNodesStrategy instanceof InfluenceDomainsStrategy) {
+          OMElement elmInfluenceDomainsList = elmSuppNodes.getFirstChildWithName(new QName(ns, "InfluenceDomainsList"));
+          Iterator<OMElement> influenceDomainsIterator = elmInfluenceDomainsList.getChildElements();
+          while (influenceDomainsIterator.hasNext()) {
+            OMElement elmInfluenceDomain = influenceDomainsIterator.next();
+            InfluenceDomain influenceDomain = InfluenceDomain.createInstance(elmInfluenceDomain.getAttributeValue(new QName(null, "type")));
+            influenceDomain.setLabel(elmInfluenceDomain.getAttributeValue(new QName(null, "label")));
+            if (influenceDomain instanceof Radial) {
+              double radius = Double.parseDouble(elmInfluenceDomain.getFirstChildWithName(new QName(ns, "Radius")).getText().trim());
+              ((Radial) influenceDomain).setRadius(radius);
+            }
+            this.discreteModel.getInfluenceDomainsList().put(influenceDomain.getLabel(), influenceDomain);
+          }
+        }
+        
       } //End <SupportNodesSelection>
 
       //Read the <ProblemDriver>
@@ -1342,6 +1361,27 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     OMElement elmSuppNodes = Persistence.getFac().createOMElement("SupportNodesSelection", "http://www.dees.ufmg.br", null);
     elmSuppNodes.addAttribute("type", this.discreteModel.getSupportNodesStrategy().getClass().getSimpleName(), null);
     this.elmDiscreteModelParameters.addChild(elmSuppNodes);
+    
+    if (this.discreteModel.getSupportNodesStrategy() instanceof InfluenceDomainsStrategy) {
+      OMElement elmInfluenceDomainsList = Persistence.getFac().createOMElement("InfluenceDomainsList", "http://www.dees.ufmg.br", null);
+      Iterator<String> influenceDomainsKeys = this.discreteModel.getInfluenceDomainsList().keySet().iterator();
+      while (influenceDomainsKeys.hasNext()) {
+        String label = influenceDomainsKeys.next();
+        InfluenceDomain influenceDomain = this.getDiscreteModel().getInfluenceDomainsList().get(label);
+        
+        OMElement elmInfluenceDomain = Persistence.getFac().createOMElement("InfluenceDomain", "http://www.dees.ufmg.br", null);
+        elmInfluenceDomain.addAttribute("type", influenceDomain.getClass().getSimpleName(), null);
+        elmInfluenceDomain.addAttribute("label", label, null);
+        
+        if (influenceDomain instanceof Radial) {
+          OMElement elmRadius = Persistence.getFac().createOMElement("Radius", "http://www.dees.ufmg.br", null);
+          elmRadius.addChild(Persistence.getFac().createOMText(String.valueOf(fmt.format(((Radial) influenceDomain).getRadius()))));
+          elmInfluenceDomain.addChild(elmRadius);
+        }
+        elmInfluenceDomainsList.addChild(elmInfluenceDomain);
+      }
+      elmSuppNodes.addChild(elmInfluenceDomainsList);
+    }
 
     this.elmDiscreteModel.addChild(this.elmDiscreteModelParameters);
 

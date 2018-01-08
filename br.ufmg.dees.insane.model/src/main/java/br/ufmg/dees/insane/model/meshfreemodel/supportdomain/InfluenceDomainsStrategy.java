@@ -26,8 +26,15 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.supportdomain;
 
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.InfluenceDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A class representing a strategy for support nodes selection 
@@ -40,7 +47,20 @@ public class InfluenceDomainsStrategy extends SupportNodesStrategy {
 
   @Override
   public void findSupportDomain(SupportDomain sd, HalfEdgeDataStructure domainTopology) {
-    // TODO Auto-generated method stub
+    
+    Degeneration dg = sd.getDegeneration();
+    IPoint3d point = dg.getRepresentation().getCartesianCoords();
+    
+    ListIterator<Vertex> verticesList = domainTopology.getVerticesList().listIterator();
+    while (verticesList.hasNext()) {
+      Vertex vertex = verticesList.next();
+      MeshfreeNode node = (MeshfreeNode) vertex.getValue(MeshfreeModel.NODE);
+      InfluenceDomain influenceDomain = (InfluenceDomain) node.getNodeValues()
+          .get(MeshfreeNode.INFLUENCE_DOMAIN);
+      if (influenceDomain.isInside(point, node.getPoint())) {
+        sd.addNode(node);
+      }
+    }
     
   }
 

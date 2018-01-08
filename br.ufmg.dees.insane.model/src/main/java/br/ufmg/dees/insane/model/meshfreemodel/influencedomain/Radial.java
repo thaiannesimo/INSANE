@@ -67,7 +67,10 @@ public class Radial extends InfluenceDomain {
 
   @Override
   public boolean isInside(IPoint3d point, IPoint3d centre) {
-    // TODO Auto-generated method stub
+    double distance = point.distance(centre);
+    if (distance < this.radius) {
+      return true;
+    }
     return false;
   }
 
