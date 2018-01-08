@@ -606,6 +606,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
               //Set the node into the vertex
               vertex.setValue(MeshfreeModel.NODE, node);
             }
+            
+            //The <InfluenceDomain>
+            xmlElement = elmNode.getFirstChildWithName(new QName(ns, "InfluenceDomain"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              InfluenceDomain influenceDomain = this.discreteModel.getInfluenceDomainsList().get(text);
+              node.getNodeValues().put(MeshfreeNode.INFLUENCE_DOMAIN, influenceDomain);
+            }
 
             //The <NodeValues>
             OMElement nodeValuesElement = elmNode.getFirstChildWithName(new QName(ns, "NodeValues"));
