@@ -90,7 +90,8 @@ public class NsPimMeshfreeModel extends MeshfreeModel {
       IntegrationDomain intDom = integrationDomains.next();
       ListIterator<IntegrationCell> intCells = intDom.getIntegrationCells().listIterator();
       while (intCells.hasNext()) {
-        ListIterator<Degeneration> dgs = intCells.next().getDegenerations().listIterator();
+        IntegrationCell intCell = intCells.next();
+        ListIterator<Degeneration> dgs = intCell.getDegenerations().listIterator();
         while (dgs.hasNext()) {
           dg = dgs.next();
           //Evaluates the shape functions at this integration point
