@@ -107,7 +107,7 @@ public class NsPim2dStrategy extends IntegrationDomainStrategy {
       int labelIndex = 1; 
       
       //Construction of the integration domain
-      SmoothingDomain domain = new SmoothingDomain("SD-" + vertex.getId());
+      NodeBasedSmoothingDomain domain = new NodeBasedSmoothingDomain("SD-" + vertex.getId());
       
       //Set the nodes associated to the smoothing domain
       domain.setNode((MeshfreeNode) vertex.getValues().get(MeshfreeModel.NODE));
