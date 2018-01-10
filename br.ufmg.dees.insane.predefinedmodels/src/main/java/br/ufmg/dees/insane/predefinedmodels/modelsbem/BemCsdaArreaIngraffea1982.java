@@ -409,7 +409,7 @@ public class BemCsdaArreaIngraffea1982 extends BemModelInstance {
   @Override
   public void setUpLoadings(ArrayList<BemMesh> mesh) {
 
-    BemModel model = mesh.get(0).getModel();
+    BemModel model = mesh.get(0).getModel(); 
 
     double q1 = (1.0) * (p / (p1 * t));
     double[] dload1 = new double[] {0.0, -1.0 * q1};

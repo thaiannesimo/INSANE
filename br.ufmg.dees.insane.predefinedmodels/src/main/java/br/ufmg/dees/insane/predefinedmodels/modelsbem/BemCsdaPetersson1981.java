@@ -225,7 +225,7 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
     
     GeometryEdge edgeC16C17 = new GeometryLine("edgeC16C17", Mesh.BPV_FF, c16, c17, neL01, 
         Shapes.LINEAR); 
-    edgesGeometryI.add(edgeC16C17);
+    edgesGeometryI.add(edgeC16C17); 
     
     GeometryEdge edgeC17C01 = new GeometryLine("edgeC17C01", Mesh.BPV_FF, c17, c01, neH, 
         Shapes.LINEAR); 
