@@ -250,4 +250,13 @@ public class Face implements Serializable {
     }
     return edges;
   }
+
+  /**
+   * Returns the vertices associated to this face. 
+   * @return an {@link ArrayList} of instances of the class {@link Vertex}
+   */
+  public ArrayList<Vertex> getVertices() {
+    // TODO Auto-generated method stub
+    return null;
+  }
 }
