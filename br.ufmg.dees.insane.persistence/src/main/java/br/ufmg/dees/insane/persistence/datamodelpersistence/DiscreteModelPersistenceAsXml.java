@@ -378,7 +378,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                     .getFirstChildWithName(new QName(ns, "ShapeParameter")).getText().trim()));
               }
             } //End of ExponentialRf
-            
+
             //Adding the radial function to the basis functions
             ((RadialBasisFunctions) bf).setRf(rf);
 
@@ -774,15 +774,15 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             intDom.setLabel(text);
 
             if (intDom instanceof SmoothingDomain) {
-              
+
               if (intDom instanceof NodeBasedSmoothingDomain) {
-              //The <Node>
-              xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "Node"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                ((NodeBasedSmoothingDomain) intDom).setNode((MeshfreeNode) this.discreteModel.getNode(text));
-              }
-              
+                //The <Node>
+                xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "Node"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  ((NodeBasedSmoothingDomain) intDom).setNode((MeshfreeNode) this.discreteModel.getNode(text));
+                }
+
               } else if (intDom instanceof EdgeBasedSmoothingDomain) {
                 //The <Edge>
                 xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "Edge"));
@@ -791,7 +791,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                   ((EdgeBasedSmoothingDomain) intDom).setEdge(this.discreteModel.getDomainTopology().getEdge(text));
                 }
               }
-              
+
               //The <Degeneration>
               xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "Degeneration"));
               if (!(xmlElement == null)) {
@@ -885,7 +885,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
                   //The <Degeneration>
                   xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "Degeneration"));
-                  if (intDom instanceof NodeBasedSmoothingDomain) {
+                  if (intDom instanceof SmoothingDomain) {
                     intCell.addDegeneration(this.discreteModel
                         .getDegeneration(((SmoothingDomain) intDom).getDg().getOriginalLabel()));
                   } else {
@@ -1320,7 +1320,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         elmExponential.addChild(Persistence.getFac().createOMText(String.valueOf(fmt.format(((MultiquadricRf) rf).getExp()))));
         elmRadialFunction.addChild(elmExponential);
       }
-      
+
       //Fill the parameters of the ExponentialRf
       if (rf instanceof ExponentialRf) {
         //Fill the <ShapeParameter>
@@ -1406,7 +1406,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       DecimalFormatSymbols fsym = new DecimalFormatSymbols();
       fsym.setDecimalSeparator('.');
       fmt.setDecimalFormatSymbols(fsym);
-      
+
 
       //The axiom factory
       OMFactory fac = Persistence.getFac();
@@ -3489,11 +3489,21 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         elmIntDom.addAttribute("label", intDom.getLabel(), null);
         elmIntegrationDomList.addChild(elmIntDom);
 
-        if (intDom instanceof NodeBasedSmoothingDomain) {
-          //Create the <Node>
-          OMElement elmNode = fac.createOMElement("Node", "http://www.dees.ufmg.br", null);
-          elmNode.addChild(fac.createOMText(((NodeBasedSmoothingDomain) intDom).getNode().getLabel()));
-          elmIntDom.addChild(elmNode);
+        if (intDom instanceof SmoothingDomain) {
+
+          if (intDom instanceof NodeBasedSmoothingDomain) {
+            //Create the <Node>
+            OMElement elmNode = fac.createOMElement("Node", "http://www.dees.ufmg.br", null);
+            elmNode.addChild(fac.createOMText(((NodeBasedSmoothingDomain) intDom).getNode().getLabel()));
+            elmIntDom.addChild(elmNode);
+          } 
+
+          if (intDom instanceof EdgeBasedSmoothingDomain) {
+            //Create the <Edge>
+            OMElement elmNode = fac.createOMElement("Edge", "http://www.dees.ufmg.br", null);
+            elmNode.addChild(fac.createOMText(((EdgeBasedSmoothingDomain) intDom).getEdge().getId()));
+            elmIntDom.addChild(elmNode);
+          } 
 
           //Create the <Degeneration>
           OMElement elmDegeneration = fac.createOMElement("Degeneration", "http://www.dees.ufmg.br", null);
@@ -4227,7 +4237,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   public void fillCsvNodesListFromInputData() {
 
     try { 
-      
+
       DecimalFormat fmt = new DecimalFormat();
       DecimalFormatSymbols fsym = new DecimalFormatSymbols();
       fsym.setDecimalSeparator('.');
@@ -4302,7 +4312,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   public void fillCsvTriangulationFromInputData() {
 
     try {
-      
+
       DecimalFormat fmt = new DecimalFormat();
       DecimalFormatSymbols fsym = new DecimalFormatSymbols();
       fsym.setDecimalSeparator('.');
@@ -4399,7 +4409,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   public void fillCsvIntegrationDomainsListFromInputData() {
 
     try {
-      
+
       DecimalFormat fmt = new DecimalFormat();
       DecimalFormatSymbols fsym = new DecimalFormatSymbols();
       fsym.setDecimalSeparator('.');
@@ -4484,7 +4494,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           //Appending the integration domain label
           fileWriter.append(intDomLabel);
           fileWriter.append(this.COMMA_DELIMITER);
-          
+
           //The area of the smoothing domain
           if (this.discreteModel instanceof SmoothedPimMeshfreeModel) {
             fileWriter.append(String.valueOf(fmt.format(((SmoothingDomain) intDom).getValues().get(SmoothingDomain.SMOOTHING_AREA))));
@@ -4564,7 +4574,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   public void fillCsvBoundary() {
 
     try {
-      
+
       DecimalFormat fmt = new DecimalFormat();
       DecimalFormatSymbols fsym = new DecimalFormatSymbols();
       fsym.setDecimalSeparator('.');
@@ -4679,7 +4689,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     } //End of existence check
 
     try {
-      
+
       DecimalFormat fmt = new DecimalFormat();
       DecimalFormatSymbols fsym = new DecimalFormatSymbols();
       fsym.setDecimalSeparator('.');
@@ -4805,7 +4815,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     } //End of existence check
 
     try {
-      
+
       DecimalFormat fmt = new DecimalFormat();
       DecimalFormatSymbols fsym = new DecimalFormatSymbols();
       fsym.setDecimalSeparator('.');
@@ -4856,7 +4866,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
               //Appending the step
               fileWriter.append(step);
               fileWriter.append(COMMA_DELIMITER);
-              
+
               //Appending the load factor
               fileWriter.append(loadFactor);
               fileWriter.append(this.COMMA_DELIMITER);
@@ -4948,7 +4958,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           //Appending the step
           fileWriter.append(step);
           fileWriter.append(this.COMMA_DELIMITER);
-          
+
           //Appending the load factor
           fileWriter.append(loadFactor);
           fileWriter.append(this.COMMA_DELIMITER);
@@ -5155,97 +5165,97 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     //this.fillCsvLinearSystem();
 
     if (this.getPath().equals("")) {
-//      File newdir0 = new File("RESULTS");
-//      if (newdir0.mkdir()) {
-//        //TODO
-//      }
-//      File newdir = new File(newdir0.getAbsolutePath() + File.separator + this.discreteModel.getLabel());
-//      if (newdir.mkdir()) {
-//        //TODO
-//      }
-//
-//      DecimalFormat fmt = new DecimalFormat();
-//      fmt.applyPattern("000");
+      //      File newdir0 = new File("RESULTS");
+      //      if (newdir0.mkdir()) {
+      //        //TODO
+      //      }
+      //      File newdir = new File(newdir0.getAbsolutePath() + File.separator + this.discreteModel.getLabel());
+      //      if (newdir.mkdir()) {
+      //        //TODO
+      //      }
+      //
+      //      DecimalFormat fmt = new DecimalFormat();
+      //      fmt.applyPattern("000");
 
       //this.fillFileFromOutputData();
 
-//      if (this.getSolution() instanceof StaticEquilibriumPath) {
-//        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() 
-//            + File.separator + this.discreteModel.getLabel() + "-STEP-" 
-//            + fmt.format(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel()) + ".xml");
-//      } else if (this.getSolution() instanceof DynamicEquilibriumPath) {
-//        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() 
-//            + File.separator + this.discreteModel.getLabel() 
-//            + "-STEP-" + fmt.format(((DynamicEquilibriumPath) this.getSolution()).getCurrentStep()) + ".xml");
-//      } else if (this.getSolution() instanceof SteadyState) {
-//        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() 
-//            + File.separator + this.discreteModel.getLabel() 
-//            + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
-//        q++;
-//      }
+      //      if (this.getSolution() instanceof StaticEquilibriumPath) {
+      //        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() 
+      //            + File.separator + this.discreteModel.getLabel() + "-STEP-" 
+      //            + fmt.format(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel()) + ".xml");
+      //      } else if (this.getSolution() instanceof DynamicEquilibriumPath) {
+      //        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() 
+      //            + File.separator + this.discreteModel.getLabel() 
+      //            + "-STEP-" + fmt.format(((DynamicEquilibriumPath) this.getSolution()).getCurrentStep()) + ".xml");
+      //      } else if (this.getSolution() instanceof SteadyState) {
+      //        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() 
+      //            + File.separator + this.discreteModel.getLabel() 
+      //            + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
+      //        q++;
+      //      }
     } else {
 
-//      File newdirPath = new File(this.getPath());
-//      if (newdirPath.mkdir()) {
-//        //TODO
-//      }
-//      File newdir0 = new File(newdirPath.getAbsolutePath() + File.separator + "RESULTS");
-//      if (newdir0.mkdir()) {
-//        //TODO
-//      }
-//      File newdir1;
-//      if (this.getSubPath() != null) {
-//        newdir1 = new File(newdir0.getAbsolutePath() + File.separator + this.getSubPath());
-//      } else {
-//        newdir1 = new File(newdir0.getAbsolutePath() + File.separator);
-//      }
-//      if (newdir1.mkdir()) {
-//        //TODO
-//      }
-//      DecimalFormat fmt = new DecimalFormat();
-//      fmt.applyPattern("000");
-//      File newdir2;
+      //      File newdirPath = new File(this.getPath());
+      //      if (newdirPath.mkdir()) {
+      //        //TODO
+      //      }
+      //      File newdir0 = new File(newdirPath.getAbsolutePath() + File.separator + "RESULTS");
+      //      if (newdir0.mkdir()) {
+      //        //TODO
+      //      }
+      //      File newdir1;
+      //      if (this.getSubPath() != null) {
+      //        newdir1 = new File(newdir0.getAbsolutePath() + File.separator + this.getSubPath());
+      //      } else {
+      //        newdir1 = new File(newdir0.getAbsolutePath() + File.separator);
+      //      }
+      //      if (newdir1.mkdir()) {
+      //        //TODO
+      //      }
+      //      DecimalFormat fmt = new DecimalFormat();
+      //      fmt.applyPattern("000");
+      //      File newdir2;
 
-//      if (this.getSolution() instanceof DynamicEquilibriumPath) {
-//        int loadCombNumber = Integer.parseInt(((DynamicEquilibriumPath) this.getSolution())
-//            .getLoadCombination().getLabel());
-//        newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "LoadCombination" + fmt.format(loadCombNumber));
-//      } else {
-//        newdir2 = newdir1;
-//      }
-//      if (newdir2.mkdir()) {
-//        //TODO
-//      }
-//      this.fillFileFromOutputData();
-//
-//
-//      if (this.getSolution() instanceof StaticEquilibriumPath) {
-//        if (((StaticEquilibriumPath) this.getSolution()).getStep().getLabel() == cont) {
-//          fmt = new DecimalFormat();
-//          fmt.applyPattern("000");
-//          this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + this.getFileName() 
-//          + "-STEP-" + fmt.format(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel()) + ".xml");
-//          cont += printSteps;
-//        }
-//      } else if (this.getSolution() instanceof DynamicEquilibriumPath) {
-//        fmt = new DecimalFormat();
-//        fmt.applyPattern("000");
-//        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + this.getFileName() 
-//        + "-STEP-" + fmt.format(((DynamicEquilibriumPath) this.getSolution()).getCurrentStep()) + ".xml");
-//      } else if (this.getSolution() instanceof SteadyState || this.getSolution() instanceof BemSteadyState) {
-//        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + this.getFileName() 
-//        + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
-//        q++;
-//      } else if (this.getSolution() instanceof ModalVibration) {
-//        fmt = new DecimalFormat();
-//        fmt.applyPattern("000");
-//        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + this.getFileName() 
-//        + "-MODE-" + fmt.format(((ModalVibration) this.getSolution()).getCurrentMode()) + ".xml");
-//      } else if (this.getSolution() instanceof GlobalLocal) {
-//        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + this.getFileName() 
-//        + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
-//        this.setFileName(this.getFileName() + "-GlobalEnriched");
-//      }
+      //      if (this.getSolution() instanceof DynamicEquilibriumPath) {
+      //        int loadCombNumber = Integer.parseInt(((DynamicEquilibriumPath) this.getSolution())
+      //            .getLoadCombination().getLabel());
+      //        newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "LoadCombination" + fmt.format(loadCombNumber));
+      //      } else {
+      //        newdir2 = newdir1;
+      //      }
+      //      if (newdir2.mkdir()) {
+      //        //TODO
+      //      }
+      //      this.fillFileFromOutputData();
+      //
+      //
+      //      if (this.getSolution() instanceof StaticEquilibriumPath) {
+      //        if (((StaticEquilibriumPath) this.getSolution()).getStep().getLabel() == cont) {
+      //          fmt = new DecimalFormat();
+      //          fmt.applyPattern("000");
+      //          this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + this.getFileName() 
+      //          + "-STEP-" + fmt.format(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel()) + ".xml");
+      //          cont += printSteps;
+      //        }
+      //      } else if (this.getSolution() instanceof DynamicEquilibriumPath) {
+      //        fmt = new DecimalFormat();
+      //        fmt.applyPattern("000");
+      //        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + this.getFileName() 
+      //        + "-STEP-" + fmt.format(((DynamicEquilibriumPath) this.getSolution()).getCurrentStep()) + ".xml");
+      //      } else if (this.getSolution() instanceof SteadyState || this.getSolution() instanceof BemSteadyState) {
+      //        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + this.getFileName() 
+      //        + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
+      //        q++;
+      //      } else if (this.getSolution() instanceof ModalVibration) {
+      //        fmt = new DecimalFormat();
+      //        fmt.applyPattern("000");
+      //        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + this.getFileName() 
+      //        + "-MODE-" + fmt.format(((ModalVibration) this.getSolution()).getCurrentMode()) + ".xml");
+      //      } else if (this.getSolution() instanceof GlobalLocal) {
+      //        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + this.getFileName() 
+      //        + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
+      //        this.setFileName(this.getFileName() + "-GlobalEnriched");
+      //      }
       this.setChanged();
       this.notifyObservers();
     } // end of else

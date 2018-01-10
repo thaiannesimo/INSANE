@@ -59,7 +59,7 @@ public class EdgeBasedSmoothingDomain extends SmoothingDomain {
   protected void initDegeneration() {
 
     Representation representation = new Representation();
-    IPoint3d point = this.edge.getCenter().getCoords();
+    IPoint3d point = this.edge.getMidPoint().getCoords();
     representation.setCartesianCoords(point);
     representation.setAnalysisModel(this.getAnalysisModel());
     representation.setCm(this.getConstitutiveModel());
