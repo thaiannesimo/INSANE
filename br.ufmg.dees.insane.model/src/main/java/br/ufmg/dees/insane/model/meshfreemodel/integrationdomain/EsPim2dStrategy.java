@@ -119,7 +119,7 @@ public class EsPim2dStrategy extends Smoothed2dStrategy {
         
         //Setting the outward normal of the cells
         cell1.addValue(IntegrationCell.OUTWARD_NORMAL, this.computeOutwardNormal(edge.getVEnd().getCoords(), centroid, edgeMidpoint, area, face));
-        cell2.addValue(IntegrationCell.OUTWARD_NORMAL, this.computeOutwardNormal(edge.getVEnd().getCoords(), centroid, edgeMidpoint, area, face));
+        cell2.addValue(IntegrationCell.OUTWARD_NORMAL, this.computeOutwardNormal(centroid, edge.getVStart().getCoords(), edgeMidpoint, area, face));
         
         //Adding the cells to the domain
         domain.addIntegrationCell(cell1);
