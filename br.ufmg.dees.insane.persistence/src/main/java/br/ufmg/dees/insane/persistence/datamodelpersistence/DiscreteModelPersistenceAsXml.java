@@ -120,8 +120,10 @@ import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.NsPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EdgeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
@@ -772,12 +774,24 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             intDom.setLabel(text);
 
             if (intDom instanceof SmoothingDomain) {
+              
+              if (intDom instanceof NodeBasedSmoothingDomain) {
               //The <Node>
               xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "Node"));
               if (!(xmlElement == null)) {
                 text = xmlElement.getText().trim();
-                ((SmoothingDomain) intDom).setNode((MeshfreeNode) this.discreteModel.getNode(text));
+                ((NodeBasedSmoothingDomain) intDom).setNode((MeshfreeNode) this.discreteModel.getNode(text));
               }
+              
+              } else if (intDom instanceof EdgeBasedSmoothingDomain) {
+                //The <Edge>
+                xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "Edge"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  ((EdgeBasedSmoothingDomain) intDom).setEdge(this.discreteModel.getDomainTopology().getEdge(text));
+                }
+              }
+              
               //The <Degeneration>
               xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "Degeneration"));
               if (!(xmlElement == null)) {
@@ -871,7 +885,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
                   //The <Degeneration>
                   xmlElement = elmIntCell.getFirstChildWithName(new QName(ns, "Degeneration"));
-                  if (intDom instanceof SmoothingDomain) {
+                  if (intDom instanceof NodeBasedSmoothingDomain) {
                     intCell.addDegeneration(this.discreteModel
                         .getDegeneration(((SmoothingDomain) intDom).getDg().getOriginalLabel()));
                   } else {
@@ -3475,10 +3489,10 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         elmIntDom.addAttribute("label", intDom.getLabel(), null);
         elmIntegrationDomList.addChild(elmIntDom);
 
-        if (intDom instanceof SmoothingDomain) {
+        if (intDom instanceof NodeBasedSmoothingDomain) {
           //Create the <Node>
           OMElement elmNode = fac.createOMElement("Node", "http://www.dees.ufmg.br", null);
-          elmNode.addChild(fac.createOMText(((SmoothingDomain) intDom).getNode().getLabel()));
+          elmNode.addChild(fac.createOMText(((NodeBasedSmoothingDomain) intDom).getNode().getLabel()));
           elmIntDom.addChild(elmNode);
 
           //Create the <Degeneration>
