@@ -256,7 +256,21 @@ public class Face implements Serializable {
    * @return an {@link ArrayList} of instances of the class {@link Vertex}
    */
   public ArrayList<Vertex> getVertices() {
-    // TODO Auto-generated method stub
-    return null;
+    
+    ArrayList<Vertex> vertices = new ArrayList<>();
+    
+    ListIterator<Loop> loops = this.loopList.listIterator();
+    while (loops.hasNext()) {
+      Loop loop = loops.next();
+      ListIterator<HalfEdge> halfEdges = loop.getHalfEdgeList().listIterator();
+      while (halfEdges.hasNext()) {
+        HalfEdge halfEdge = halfEdges.next();
+        Vertex vertex = halfEdge.getVertex();
+        vertices.add(vertex);
+      }
+    }
+    
+    return vertices;
+    
   }
 }

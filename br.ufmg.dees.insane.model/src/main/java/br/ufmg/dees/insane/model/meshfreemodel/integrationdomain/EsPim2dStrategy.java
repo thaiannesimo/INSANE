@@ -73,8 +73,9 @@ public class EsPim2dStrategy extends Smoothed2dStrategy {
       domain.setAnalysisModel((AnalysisModel) aux.getValue(DataModel.ANALYSIS_MODEL));
       domain.setConstitutiveModel((ConstitutiveModel) aux.getValue(DataModel.CONSTITUTIVE_MODEL));
       
-      Vertex edgeMidpoint = edge.getCenter();
+      Vertex edgeMidpoint = edge.getMidPoint();
       double area = 0.0;
+      boolean isOuter = edge.isOuter();
       
       ListIterator<Face> facesIterator = faces.listIterator();
       while (facesIterator.hasNext()) {
@@ -125,7 +126,7 @@ public class EsPim2dStrategy extends Smoothed2dStrategy {
         domain.addIntegrationCell(cell2);
         
         //Set the cell on the eventual outer edges
-        if (faces.size() == 1) {
+        if (isOuter) {
           UnidimensionalIntCell cell3 = new UnidimensionalIntCell();
           cell3.setLabel("IC-" + String.valueOf(labelIndex));
           labelIndex++;
