@@ -46,7 +46,7 @@ import java.util.ListIterator;
  * @since march 2017
  *
  */
-public class NsPimMeshfreeModel extends MeshfreeModel {
+public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 
   /**
    * The list of background integration domains used in a PIM 
@@ -58,7 +58,7 @@ public class NsPimMeshfreeModel extends MeshfreeModel {
   /**
    * Construct a PIM meshfree model.
    */
-  public NsPimMeshfreeModel() {
+  public SmoothedPimMeshfreeModel() {
     super();
   }
 

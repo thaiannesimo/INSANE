@@ -36,7 +36,7 @@ import org.junit.Test;
  */
 public class NsPimMeshfreeModelTest {
 
-  private NsPimMeshfreeModel model;
+  private SmoothedPimMeshfreeModel model;
   
   private AnalysisModel am;
   private ConstitutiveModel cm;
@@ -88,7 +88,7 @@ public class NsPimMeshfreeModelTest {
   
   @Before
   public void setUp() throws Exception {
-    model = new NsPimMeshfreeModel();
+    model = new SmoothedPimMeshfreeModel();
     
     pd = new SmoothedPim();
     model.setProblemDriver(pd);

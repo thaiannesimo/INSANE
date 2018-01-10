@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
-import br.ufmg.dees.insane.model.meshfreemodel.NsPimMeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.Polynomial2D;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
@@ -64,7 +64,7 @@ import org.junit.Test;
  */
 public class SmoothedPimTest {
 
-  private NsPimMeshfreeModel model;
+  private SmoothedPimMeshfreeModel model;
 
   private AnalysisModel am;
   private ConstitutiveModel cm;
@@ -119,7 +119,7 @@ public class SmoothedPimTest {
   @Before
   public void setUp() throws Exception {
     
-    model = new NsPimMeshfreeModel();
+    model = new SmoothedPimMeshfreeModel();
     
     pd = new SmoothedPim();
     model.setProblemDriver(pd);

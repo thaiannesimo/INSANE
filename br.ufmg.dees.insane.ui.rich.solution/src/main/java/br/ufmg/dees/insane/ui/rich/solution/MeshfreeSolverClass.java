@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.assembler.meshfree.SmoothedMeshfreeAssembler;
 import br.ufmg.dees.insane.assembler.meshfree.SmoothedMeshfreeAssemblerSparse;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
-import br.ufmg.dees.insane.model.meshfreemodel.NsPimMeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DiscreteModelPersistenceAsXml;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
@@ -68,7 +68,7 @@ public class MeshfreeSolverClass implements Runnable {
 
       //Initialization of the assembler
       MeshfreeAssembler a = null;
-      if (this.dmP.getDiscreteModel() instanceof NsPimMeshfreeModel) {
+      if (this.dmP.getDiscreteModel() instanceof SmoothedPimMeshfreeModel) {
         if (dmP.getSolution().getSolverType() == 200) {
           a = new SmoothedMeshfreeAssemblerSparse();
         } else {

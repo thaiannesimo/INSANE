@@ -34,11 +34,10 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
-import br.ufmg.dees.insane.model.meshfreemodel.NsPimMeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -573,7 +572,7 @@ public class NsPim2dStrategy extends IntegrationDomainStrategy {
       intDom.setIntegrationOrder(this.backgroundCellsIntegrationOrder);
       
       //Adding the domain to the list in the model
-      ((NsPimMeshfreeModel) this.getModel()).getBackgroundIntegrationDomains().add(intDom);
+      ((SmoothedPimMeshfreeModel) this.getModel()).getBackgroundIntegrationDomains().add(intDom);
         
     } //End of the cycle over the faces
   }

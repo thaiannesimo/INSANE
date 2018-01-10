@@ -117,7 +117,7 @@ import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
-import br.ufmg.dees.insane.model.meshfreemodel.NsPimMeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EdgeBasedSmoothingDomain;
@@ -4415,7 +4415,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       //Setting the header of the file
       String header = "";
       header += "integrationdomain" + this.COMMA_DELIMITER;
-      if (this.discreteModel instanceof NsPimMeshfreeModel) {
+      if (this.discreteModel instanceof SmoothedPimMeshfreeModel) {
         header += "SmoothingArea" + this.COMMA_DELIMITER;
       }
       header += "cellsnumber" + this.COMMA_DELIMITER;
@@ -4423,7 +4423,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       header += "pointsnumber" + this.COMMA_DELIMITER;
 
       //Set the number of cells and number of points depending on the model
-      if (this.discreteModel instanceof NsPimMeshfreeModel) {
+      if (this.discreteModel instanceof SmoothedPimMeshfreeModel) {
         if (this.discreteModel.getGlobalAnalysisModel().getDominion() == 2) {
           //Set two points for each cell
           header += "x1" + this.COMMA_DELIMITER;
@@ -4486,7 +4486,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           fileWriter.append(this.COMMA_DELIMITER);
           
           //The area of the smoothing domain
-          if (this.discreteModel instanceof NsPimMeshfreeModel) {
+          if (this.discreteModel instanceof SmoothedPimMeshfreeModel) {
             fileWriter.append(String.valueOf(fmt.format(((SmoothingDomain) intDom).getValues().get(SmoothingDomain.SMOOTHING_AREA))));
             fileWriter.append(this.COMMA_DELIMITER);
           }
@@ -4533,7 +4533,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
 
           //Appending the outward normal
-          if (this.discreteModel instanceof NsPimMeshfreeModel) {
+          if (this.discreteModel instanceof SmoothedPimMeshfreeModel) {
             if (this.discreteModel.getGlobalAnalysisModel().getDominion() == 2) {
               fileWriter.append(this.COMMA_DELIMITER);
               double[] outwardNormal = (double[]) intCell.getValues().get(IntegrationCell.OUTWARD_NORMAL);
@@ -4767,7 +4767,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         String header = "";
         header += "step" + this.COMMA_DELIMITER;
         header += "load-factor" + this.COMMA_DELIMITER;
-        if (this.discreteModel instanceof NsPimMeshfreeModel) {
+        if (this.discreteModel instanceof SmoothedPimMeshfreeModel) {
           header += "SmoothingDomain" + this.COMMA_DELIMITER;
           header += "SmoothingArea" + this.COMMA_DELIMITER;
         }
