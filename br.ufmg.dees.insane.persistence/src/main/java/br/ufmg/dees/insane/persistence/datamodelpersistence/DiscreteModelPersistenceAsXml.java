@@ -3468,7 +3468,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       DecimalFormatSymbols fsym = new DecimalFormatSymbols();
       fsym.setDecimalSeparator('.');
       fmt.setDecimalFormatSymbols(fsym);
-      fmt.applyPattern("0.00000000000000E00");
+      fmt.applyPattern("0.000000000000000000E00");
 
       // All the objects which will be serializes are referenced here
       OMFactory fac = Persistence.getFac();
@@ -3588,7 +3588,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             //Create each <Point>
             OMElement elmPoint = fac.createOMElement("Point", "http://www.dees.ufmg.br", null);
             elmIncidence.addChild(elmPoint);
-            fmt.applyPattern("0.00000000000000E00");
+            fmt.applyPattern("0.000000000000000000E00");
             elmPoint.addChild(fac.createOMText(String.valueOf(fmt.format(point.getX()))));
             elmPoint.addChild(fac.createOMText(" "));
             elmPoint.addChild(fac.createOMText(String.valueOf(fmt.format(point.getY()))));
@@ -3602,7 +3602,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             elmIntCell.addChild(elmCellValues);
             //The <OutwardNormal>
             if (intCell.getValues().containsKey(IntegrationCell.OUTWARD_NORMAL)) {
-              fmt.applyPattern("0.00000000000000E00");
+              fmt.applyPattern("0.000000000000000000E00");
               OMElement elmOutwardNormal = fac.createOMElement("OutwardNormal", "http://www.dees.ufmg.br", null);
               double[] outwardNormal = (double[]) intCell.getValues().get(IntegrationCell.OUTWARD_NORMAL);
               for (int i = 0; i < outwardNormal.length; i++) {
