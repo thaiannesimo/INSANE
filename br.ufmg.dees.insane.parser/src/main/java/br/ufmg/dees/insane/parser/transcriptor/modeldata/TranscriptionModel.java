@@ -30,7 +30,7 @@ package br.ufmg.dees.insane.parser.transcriptor.modeldata;
  * A class that represents the data model of ANSYS.
  * @author Igor Silva & Samuel Penna
  * @since 14/12/2011
- * @version last modified July 2017
+ * @version last modified November 2017
  */
 
 public class TranscriptionModel {

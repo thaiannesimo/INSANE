@@ -166,6 +166,9 @@ public class XmlWritterVtkToFemModel {
       text.println("        <SolidFileName>" + surfaceDiscontinuity.getSolidFile() + "</SolidFileName>");
       text.println("        <NumberOfIntegrationPoints>" + surfaceDiscontinuity.getNumberOfIntegrationPoints() + "</NumberOfIntegrationPoints>");
       text.println("        <SurfaceDiscontinuityFileName>" + surfaceDiscontinuity.getSurfaceDiscontinuityFile() + "</SurfaceDiscontinuityFileName>");
+      if (!crackPropagation.getCrackTipVerticesLabels().isEmpty()) {
+        text.println("        <CrackTipVertices>" + crackPropagation.printCrackTipVerticesLabels() + "</CrackTipVertices>");
+      }
       text.println("      </Discontinuity>");
       text.println("    </DiscontinuityList>");
     }

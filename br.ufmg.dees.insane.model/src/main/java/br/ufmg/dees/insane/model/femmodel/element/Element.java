@@ -78,7 +78,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
 import java.util.TreeSet;
-import java.util.Vector;
 
 /**
  * A class representing an element.

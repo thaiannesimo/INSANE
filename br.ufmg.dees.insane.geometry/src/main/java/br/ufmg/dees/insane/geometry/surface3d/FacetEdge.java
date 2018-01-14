@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.geometry.surface3d;
 import java.util.ArrayList;
 import java.util.List;
 
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
@@ -116,6 +117,86 @@ public class FacetEdge {
     vector.setElement(2, z1 - z0);
     
     return vector;
+  }
+  
+  /**
+   * Returns the midpoint between the vertices of this facet edge.
+   * @return The midpoint between the vertices of this facet edge.
+   */
+  public IPoint3d getMyMidPoint() {
+    double x = (myVertices.get(0).getCoords().getX() + myVertices.get(1).getCoords().getX()) / 2;
+    double y = (myVertices.get(0).getCoords().getY() + myVertices.get(1).getCoords().getY()) / 2;
+    double z = (myVertices.get(0).getCoords().getZ() + myVertices.get(1).getCoords().getZ()) / 2;
+    IPoint3d midPoint = new IPoint3d(x, y, z);
+    return midPoint;
+  }
+  
+  /**
+   * Returns the required number of points located on this facet edge alignment. This method gets the vertices of this facet edge
+   * and finds several aligned points between them, as much points as the required number of points (nPoints).
+   * @param nPoints The required number of points to be created on this facet edge between the vertices.
+   * @return The required number of points located on this facet edge alignment.
+   */
+  public List<IPoint3d> getAlignedPointsOnMe(int nPoints) {
+    List<IPoint3d> alignedPoints = new ArrayList<IPoint3d>();
+    IPoint3d p0 = myVertices.get(0).getCoords();
+    IVector u = this.getMyNormalizedVector();
+    double distBetweenAlignedPoints = this.getMyLength() / (nPoints + 1);
+    for (int i = 1; i < nPoints; i++) {
+      double l = distBetweenAlignedPoints * i;
+      IVector vi = new IVector(3);
+      vi.set(u.scaleVector(l)); 
+      IVector pi = p0.toVector().add2(vi);
+      IPoint3d p = new IPoint3d(pi.getElement(0), pi.getElement(1), pi.getElement(2));
+      alignedPoints.add(p);
+    }
+    return alignedPoints;
+  }
+  
+  /**
+   * Returns the length of this facet edge.
+   * @return The length of this facet edge.
+   */
+  public double getMyLength() {
+    IPoint3d v0 = myVertices.get(0).getCoords();
+    IPoint3d v1 = myVertices.get(1).getCoords();
+    double myLength = v0.distance(v1);
+    return myLength;
+  }
+  
+  /**
+   * Returns the normalized vector at this facet edge direction computed from the initial to final vertex.
+   * @return The normalized vector at this facet edge direction computed from the initial to final vertex.
+   */
+  public IVector getMyNormalizedVector() {
+    IPoint3d p0 = myVertices.get(0).getCoords();
+    IPoint3d p1 = myVertices.get(1).getCoords();
+    IVector u = p1.toVector().sub2(p0.toVector());
+    u.normalize();
+    return u;
+  }
+  
+  /**
+   * Returns true if the provided point lies inside this facet's edge line and false otherwise.
+   * This method verifies if the vertices of this facet edge and the provided point are collinear.
+   * @param point The provided point
+   * @return True if the provided point lies inside this facet's edge line and false otherwise.
+   */
+  public boolean pointLiesInsideMe(double[] point) {
+    IVector A = this.getMyVertices().get(0).getCoords().toVector();
+    IVector B = this.getMyVertices().get(1).getCoords().toVector();
+    IVector C = new IVector(3);
+    C.set(point);
+    
+    IVector AB = B.sub2(A);
+    IVector AC = C.sub2(A);
+    
+    double tolerance = 2.0e-012;
+    
+    IVector crossProduct = AB.cross(AC);
+    boolean result = Math.abs(crossProduct.norm()) <= tolerance; 
+    
+    return result;
   }
 
 }

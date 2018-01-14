@@ -1332,6 +1332,7 @@
 	<xs:element maxOccurs="1" minOccurs="0" ref="SolidFileName" />
 	<xs:element maxOccurs="1" minOccurs="0" ref="NumberOfIntegrationPoints" />
 	<xs:element maxOccurs="1" minOccurs="0" ref="SurfaceDiscontinuityFileName" />
+	<xs:element maxOccurs="1" minOccurs="0" ref="CrackTipVertices" />
       </xs:sequence>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:string" use="required" />
@@ -1344,6 +1345,7 @@
   <xs:element name="SolidFileName" type="xs:string" />
   <xs:element name="NumberOfIntegrationPoints" type="xs:string" />
   <xs:element name="SurfaceDiscontinuityFileName" type="xs:string" />
+  <xs:element name="CrackTipVertices" type="xs:string" />
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for IS_WITH_CRACK_PROPAGATION -->

@@ -1,4 +1,39 @@
+/**
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package br.ufmg.dees.insane.model.gfemmodel.discontinuity;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Map;
+import java.util.Vector;
 
 import CGAL.AABB_tree.AABB_tree_Segment_3_soup;
 import CGAL.AABB_tree.AABB_tree_Triangle_3_soup;
@@ -16,14 +51,6 @@ import br.ufmg.dees.insane.geometry.surface3d.Surface3d;
 import br.ufmg.dees.insane.geometry.surface3d.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.ListIterator;
-import java.util.Map;
-import java.util.Vector;
-
 import vtk.vtkCellArray;
 import vtk.vtkIdList;
 import vtk.vtkNativeLibrary;
@@ -39,7 +66,7 @@ import vtk.vtkUnstructuredGridWriter;
  * The purpose of this class is handling the geometric computation of an 
  * explicit surface discontinuity which cuts a solid 3D mesh. The cut surface 
  * is composed by plane triangular elements.
- * @author Kelson Wolff
+ * @author Kelson Wolff & Roque Pitangueira
  * @since April, 2017
  * @see http://journals.ub.uni-heidelberg.de/index.php/emcl-pp/article/view/17635
  * @see http://nbn-resolving.de/urn:nbn:de:bsz:16-emclpp-176351
@@ -79,6 +106,12 @@ public class DiscontinuityGeometryHandler3D {
   private Vector<Integer> m_TriangleOfTriangulationInObjectTriangleId;
   private Vector<Integer> m_TriangleOfTriangulationInObjectTetrahedronId;
   private Surface3d surface3d;
+  
+  /**
+   * The CGAL AABB_Tree tool for geometric computations of the
+   * Surface Discontinuity.
+   */
+  private AABB_tree_Triangle_3_soup aabbTree;
  
   /* Load VTK shared libraries (.dll) on startup, print message if not found */
   static {        
@@ -300,6 +333,7 @@ public class DiscontinuityGeometryHandler3D {
 
     // construct AABB tree for the cut
     AABB_tree_Triangle_3_soup cutAaBbTree = new AABB_tree_Triangle_3_soup(cutTriangles.iterator());
+    this.setAabbTree(cutAaBbTree); 
 
     /*CHECK WHICH NODES ARE ABOVE*/
     int[] pointsAbove = new int[numberOfObjectPoints];
@@ -328,7 +362,113 @@ public class DiscontinuityGeometryHandler3D {
         objectSegmentIsSplit, this.m_objectSplitSegmentIds,
         objectTriangleIsSeparated, objectTrianglePartiallySeparated, this.m_objectTriangleIdsThatIntersectWithCut,
         objectTetrahedronIsSeparated, objectTetrahedronPartiallySeparated, this.m_objectTetrahedraIdsThatIntersectWithCut);
-
+    
+    /*Get the object tetrahedron neighbors for each object tetrahedron*/
+    List<List<Integer>> m_objectPointsTetrahedraIBelongToList = new ArrayList<List<Integer>>();
+    for (int k = 0; k < m_objectPoints.size(); k++) {
+      List<Integer> m_objectTetrahedraIBelongTo = new ArrayList<Integer>();
+      for (int i = 0; i < m_objectConnectTetrahedra.size(); i++) {
+        Vector<Integer> m_objectConnectTetrahedron = m_objectConnectTetrahedra.get(i);
+        for (int j = 0; j < m_objectConnectTetrahedron.size(); j++) {
+          if (!m_objectTetrahedraIBelongTo.contains(i) && m_objectConnectTetrahedron.get(j) == k) {
+            m_objectTetrahedraIBelongTo.add(i);
+          }
+        }
+      }
+      m_objectPointsTetrahedraIBelongToList.add(m_objectTetrahedraIBelongTo);
+    }
+    List<List<Integer>> m_objectTetrahedraNeighbors1 = new ArrayList<List<Integer>>();
+    for (int i = 0; i < numberOfObjectTetrahedra; i++) {
+      List<Integer> neighbors = new ArrayList<Integer>();
+      Vector<Integer> m_objectConnectTetrahedron = m_objectConnectTetrahedra.get(i);
+      for (int j = 0; j < m_objectConnectTetrahedron.size(); j++) {
+        int tetrahedronPointId = m_objectConnectTetrahedron.get(j);
+        ListIterator<Integer> tetrahedraList = m_objectPointsTetrahedraIBelongToList.get(tetrahedronPointId).listIterator();
+        while (tetrahedraList.hasNext()) {
+          int neighborId = tetrahedraList.next();
+          if (!neighbors.contains(neighborId)) {
+            neighbors.add(neighborId);
+          }
+        }
+      }
+      if (neighbors.contains(i)) {
+        neighbors.remove((Integer)i);
+      }
+      m_objectTetrahedraNeighbors1.add(neighbors);
+    }
+    /////////////////////////////////////////////////////////////////////////////////// 13/01/2018
+    List<List<Integer>> m_objectTetrahedraNeighbors2 = new ArrayList<List<Integer>>();
+    for (int i = 0; i < numberOfObjectTetrahedra; i++) {
+      List<Integer> neighbors = new ArrayList<Integer>();
+      ListIterator<Integer> layer1NeighborsIds = m_objectTetrahedraNeighbors1.get(i).listIterator();
+      while (layer1NeighborsIds.hasNext()) {
+        int layer1NeighborId = layer1NeighborsIds.next();
+        Vector<Integer> m_objectConnectTetrahedron = m_objectConnectTetrahedra.get(layer1NeighborId);
+        for (int j = 0; j < m_objectConnectTetrahedron.size(); j++) {
+          int tetrahedronPointId = m_objectConnectTetrahedron.get(j);
+          ListIterator<Integer> tetrahedraList = m_objectPointsTetrahedraIBelongToList.get(tetrahedronPointId).listIterator();
+          while (tetrahedraList.hasNext()) {
+            int neighborId = tetrahedraList.next();
+            if (!neighbors.contains(neighborId)) {
+              neighbors.add(neighborId);
+            }
+          }
+        }
+        if (neighbors.contains(i)) {
+          neighbors.remove((Integer)i);
+        }
+      }
+      m_objectTetrahedraNeighbors2.add(neighbors);
+    }
+    
+    List<List<Integer>> m_objectTetrahedraNeighbors3 = new ArrayList<List<Integer>>();
+    for (int i = 0; i < numberOfObjectTetrahedra; i++) {
+      List<Integer> neighbors = new ArrayList<Integer>();
+      ListIterator<Integer> layer2NeighborsIds = m_objectTetrahedraNeighbors2.get(i).listIterator();
+      while (layer2NeighborsIds.hasNext()) {
+        int layer2NeighborId = layer2NeighborsIds.next();
+        Vector<Integer> m_objectConnectTetrahedron = m_objectConnectTetrahedra.get(layer2NeighborId);
+        for (int j = 0; j < m_objectConnectTetrahedron.size(); j++) {
+          int tetrahedronPointId = m_objectConnectTetrahedron.get(j);
+          ListIterator<Integer> tetrahedraList = m_objectPointsTetrahedraIBelongToList.get(tetrahedronPointId).listIterator();
+          while (tetrahedraList.hasNext()) {
+            int neighborId = tetrahedraList.next();
+            if (!neighbors.contains(neighborId)) {
+              neighbors.add(neighborId);
+            }
+          }
+        }
+        if (neighbors.contains(i)) {
+          neighbors.remove((Integer)i);
+        }
+      }
+      m_objectTetrahedraNeighbors3.add(neighbors);
+    }
+    
+    List<List<Integer>> m_objectTetrahedraNeighbors4 = new ArrayList<List<Integer>>();
+    for (int i = 0; i < numberOfObjectTetrahedra; i++) {
+      List<Integer> neighbors = new ArrayList<Integer>();
+      ListIterator<Integer> layer3NeighborsIds = m_objectTetrahedraNeighbors3.get(i).listIterator();
+      while (layer3NeighborsIds.hasNext()) {
+        int layer3NeighborId = layer3NeighborsIds.next();
+        Vector<Integer> m_objectConnectTetrahedron = m_objectConnectTetrahedra.get(layer3NeighborId);
+        for (int j = 0; j < m_objectConnectTetrahedron.size(); j++) {
+          int tetrahedronPointId = m_objectConnectTetrahedron.get(j);
+          ListIterator<Integer> tetrahedraList = m_objectPointsTetrahedraIBelongToList.get(tetrahedronPointId).listIterator();
+          while (tetrahedraList.hasNext()) {
+            int neighborId = tetrahedraList.next();
+            if (!neighbors.contains(neighborId)) {
+              neighbors.add(neighborId);
+            }
+          }
+        }
+        if (neighbors.contains(i)) {
+          neighbors.remove((Integer)i);
+        }
+      }
+      m_objectTetrahedraNeighbors4.add(neighbors);
+    }
+    /////////////////////////////////////////////////////////////////////////////////// 13/01/2018
     /*CHECK HOW THE OBJECT POINTS ARE ENRICHED*/
     Boolean[] objectPointIsSignEnriched = new Boolean[numberOfObjectPoints];
     Boolean[] objectPointIsBranchEnriched = new Boolean[numberOfObjectPoints];
@@ -348,6 +488,14 @@ public class DiscontinuityGeometryHandler3D {
       } else if (objectTetrahedronPartiallySeparated[objectTetrahedronId] != 0) {
         for (int pointId = 0; pointId < 4; pointId++) {
           objectPointIsBranchEnriched[objectConnectTetrahedra[objectTetrahedronId][pointId]] = true;
+        }
+        /* Applies 4 new layers of branch enrichment to objectPointIsBranchEnriched */
+        ListIterator<Integer> neighbors = m_objectTetrahedraNeighbors4.get(objectTetrahedronId).listIterator();
+        while (neighbors.hasNext()) {
+          int objectTetrahedronNeighborId = neighbors.next();
+          for (int pointId = 0; pointId < 4; pointId++) {
+            objectPointIsBranchEnriched[objectConnectTetrahedra[objectTetrahedronNeighborId][pointId]] = true;
+          }
         }
       }
     }
@@ -1626,13 +1774,13 @@ public class DiscontinuityGeometryHandler3D {
 
       Vector_3 connectionVectorBetweenPointAndReferencePoint = currentPoint.minus(closestPointOnCut); //currentPoint-closestPointOnCut;
       int result = 0;
-      if (currentNormal.times(connectionVectorBetweenPointAndReferencePoint) > 0) {
+      double tolerance = 2e-008;
+      if (currentNormal.times(connectionVectorBetweenPointAndReferencePoint) >= 0) {
+        result = 1;
+      } else if (Math.abs(currentNormal.times(connectionVectorBetweenPointAndReferencePoint)) < tolerance) {
         result = 1;
       }
       pointsAbove.add(result);
-      //pointsAbove.push_back(((currentNormal*connectionVectorBetweenPointAndReferencePoint)>0));
-      //        -((currentNormalWithLengthOne*connectionVectorBetweenPointAndReferencePoint<2e-008)*
-      //            (currentNormalWithLengthOne*connectionVectorBetweenPointAndReferencePoint>-2e-008)*5));
       currentPointId = currentPointId + 1;
     }
   }
@@ -1817,11 +1965,13 @@ public class DiscontinuityGeometryHandler3D {
 
     Vector_3 connectionVectorBetweenPointAndReferencePoint = point.minus(closestPointOnCut);
     int result = 0;
-    if (currentNormal.times(connectionVectorBetweenPointAndReferencePoint) > 0) {
+    double tolerance = 2e-008;
+    if (currentNormal.times(connectionVectorBetweenPointAndReferencePoint) >= 0) {
+      result = 1;
+    } else if (Math.abs(currentNormal.times(connectionVectorBetweenPointAndReferencePoint)) < tolerance) {
       result = 1;
     }
     return (result);
-    //-(currentNormal*connectionVectorBetweenPointAndReferencePoint)==0);
   }
 
   private void deleteMultipleInts(Vector<Integer> ids) {
@@ -2402,8 +2552,24 @@ public class DiscontinuityGeometryHandler3D {
     }
   }
   
-  
+  /**
+   * Returns the CGAL AABB_Tree tool for geometric computations of the
+   * Surface Discontinuity.
+   * @return the aabbTree
+   */
+  public AABB_tree_Triangle_3_soup getAabbTree() {
+    return aabbTree;
+  }
 
+  /**
+   * Sets the CGAL AABB_Tree tool for geometric computations of the
+   * Surface Discontinuity.
+   * @param aabbTree the aabbTree to set
+   */
+  public void setAabbTree(AABB_tree_Triangle_3_soup aabbTree) {
+    this.aabbTree = aabbTree;
+  }
+  
 }
 
 

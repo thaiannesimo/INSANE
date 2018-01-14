@@ -243,6 +243,23 @@ public class TranscriptionVtkToModelData {
       System.out.println(msg);
     }
     
+    // Crack Tip Boundary Conditions
+    FileReader fiCrackTipBc = null;
+    try {
+      fiCrackTipBc = new FileReader(femDataFile);
+      
+      UnstructuredGrid grid = null;
+      if (crack2DFile != null) {
+        grid = (UnstructuredGrid) this.getVtkTopology2D();
+      }
+
+      FillingModelDataFromVtkFiles.readCrackTipBoundaryConditions(fiCrackTipBc, model, grid);
+
+    } catch (Exception e) {
+      String msg = "DATA READING ERROR!!!\n" + e.getMessage();
+      System.out.println(msg);
+    }
+    
   }
 
   /**

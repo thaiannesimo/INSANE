@@ -26,6 +26,10 @@
 
 package br.ufmg.dees.insane.parser.transcriptor.modeldata;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.ListIterator;
+
 /**
  * A class that represents the model's GFEM crack information to be used when importing VTK files.
  * @author Kelson Wolff & Roque Pitangueira
@@ -35,12 +39,14 @@ public class CrackTranscription {
   
   private boolean withCrackPropagation;
   private boolean onlyOneCrack;
+  private List<Integer> crackTipVerticesLabels;
 
   /**
   * The constructor of this class.
   */
   public CrackTranscription() {
     // TODO Auto-generated constructor stub
+    this.crackTipVerticesLabels = new ArrayList<Integer>();
   }
 
   /**
@@ -73,6 +79,44 @@ public class CrackTranscription {
    */
   public void setOnlyOneCrack(boolean onlyOneCrack) {
     this.onlyOneCrack = onlyOneCrack;
+  }
+
+  /**
+   * Returns the labels of vertices that belongs to the tip of the crack (a discontinuous surface in 3D).
+   * @return The labels of vertices that belongs to the tip of the crack.
+   */
+  public List<Integer> getCrackTipVerticesLabels() {
+    return crackTipVerticesLabels;
+  }
+
+  /**
+   * Sets the labels of vertices that belongs to the tip of the crack (a discontinuous surface in 3D).
+   * @param crackTipVerticesLabels the crackTipVerticesLabels to set
+   */
+  public void setCrackTipVerticesLabels(List<Integer> crackTipVerticesLabels) {
+    this.crackTipVerticesLabels = crackTipVerticesLabels;
+  }
+  
+  /**
+   * Adds the provided vertex label to the list of vertices that belongs to the tip of the crack (a discontinuous surface in 3D).
+   * @param vtxLabel The provided vertex label to add.
+   */
+  public void addCrackTipVertexLabel(int vtxLabel) {
+    this.crackTipVerticesLabels.add(vtxLabel);
+  }
+  
+  /**
+   * Returns the String containing the list of vertices that belongs to the tip of the crack.
+   * @return The String containing the list of vertices that belongs to the tip of the crack.
+   */
+  public String printCrackTipVerticesLabels() {
+    String s = "";
+    ListIterator<Integer> verticesLabels = this.getCrackTipVerticesLabels().listIterator();
+    while (verticesLabels.hasNext()) {
+      int vtxLbl = verticesLabels.next();
+      s += " " + vtxLbl;
+    } 
+    return s;
   }
 
 }

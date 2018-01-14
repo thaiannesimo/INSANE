@@ -303,5 +303,74 @@ public class Facet {
     return secondVector;
   }
   
+  /**
+   * Returns true if the provided point lies inside this facet's plane triangle and false otherwise.
+   * @param point The provided point
+   * @return True if the provided point lies inside this facet's plane triangle and false otherwise.
+   */
+  public boolean pointLiesInsideMe(double[] point) {
+    
+    IVector query_point = new IVector(3);
+    query_point.set(point);
+    
+    // u=P2−P1
+    IVector u = this.getMyVertices().get(1).getCoords().toVector().sub2(this.getMyVertices().get(0).getCoords().toVector());
+    // v=P3−P1
+    IVector v = this.getMyVertices().get(2).getCoords().toVector().sub2(this.getMyVertices().get(0).getCoords().toVector());
+    // n=u×v
+    IVector n = u.cross(v);
+    // w=P−P1
+    IVector w = query_point.sub2(this.getMyVertices().get(0).getCoords().toVector());
+    // Barycentric coordinates of the projection P′of P onto T:
+    // γ=[(u×w)⋅n]/n²
+    IVector uCrossW = u.cross(w);
+    double gamma = uCrossW.dot(n) / n.dot(n);
+    // β=[(w×v)⋅n]/n²
+    IVector wCrossv = w.cross(v);
+    double beta = wCrossv.dot(n) / n.dot(n);
+    double alpha = 1 - gamma - beta;
+    
+    float Alpha = (float) alpha;
+    float Beta = (float) beta;
+    float Gamma = (float) gamma;
+    // The point P′ lies inside T if:
+    boolean inFacet = ((0 <= Alpha) && (Alpha <= 1) &&
+                       (0 <= Beta)  && (Beta  <= 1) &&
+                       (0 <= Gamma) && (Gamma <= 1));
+    
+    double tolerance = 2.0e-012;
+    
+    //Verifies if the point is on facet plane
+    IVector A = new IVector(3);
+    A.set(point);
+    
+    IVector B = this.getMyCentroid().toVector();
+    IVector C = this.getNormalVector();
+    
+    IVector AB = A.sub2(B);
+    double dotProduct = AB.dot(C);
+    boolean pointIsOnPlane = Math.abs(dotProduct) <= tolerance;
+
+    boolean result = false;
+    
+    // Check if point is inside triangle and on triangle's plane
+    if (inFacet && pointIsOnPlane) {
+      result = true;
+    } else {
+      ListIterator<FacetEdge> myEdges = this.getMyEdges().listIterator();
+      boolean stop = false;
+      while (myEdges.hasNext() && !stop) {
+        FacetEdge edge = myEdges.next();
+        if (edge.pointLiesInsideMe(point)) {
+          result = true;
+          stop = true;
+        }
+      }
+    }
+    return result;
+  }
+  
+  
+  
 
 }

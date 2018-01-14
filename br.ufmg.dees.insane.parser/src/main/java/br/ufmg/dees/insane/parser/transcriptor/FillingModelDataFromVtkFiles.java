@@ -993,6 +993,103 @@ public class FillingModelDataFromVtkFiles {
 
   }
   
+  /**
+  * readCrackTipBoundaryConditions method.
+  * @param fi file reader
+  * @param md model
+  * @param grid grid
+  */
+ public static void readCrackTipBoundaryConditions(FileReader fi, TranscriptionModel md, UnstructuredGrid grid) {
+   
+   Vector<Bc> crackTipBCs = new Vector<Bc>();
+
+   String line = "";
+   
+   Bc crackTipBc = null;
+   Plane crackTipPlane = null;
+   int numberOfCrackTipBcs = 0;
+   int numberOfCrackTipRestrictingPlanes = 0;
+   boolean beginOfCrackTipBCs = false;
+   boolean endOfCrackTipBCs = false;
+   
+   do {
+     try {
+       line = readLine(fi);
+       if (line.startsWith("NUMBER OF CRACK TIP BCs:")) {
+         beginOfCrackTipBCs = true;
+         StringTokenizer str = new StringTokenizer(line);
+         int nTokensIgnoredInThisLine = 5;
+         for (int i = 0; i < nTokensIgnoredInThisLine; i++) {
+           str.nextToken();
+         }
+         numberOfCrackTipBcs = Integer.parseInt(str.nextToken().trim());
+       }
+       
+       if (beginOfCrackTipBCs && !endOfCrackTipBCs) {
+         for (int i = 0; i < numberOfCrackTipBcs; i++) {
+           crackTipBc = new FillingModelDataFromVtkFiles().new Bc();
+           
+           line = readLine(fi);
+           if (line.startsWith("NUMBER OF CRACK TIP RESTRICTING PLANES:")) {
+             StringTokenizer str = new StringTokenizer(line);
+             int nTokensIgnoredInThisLine = 6;
+             for (int j = 0; j < nTokensIgnoredInThisLine; j++) {
+               str.nextToken();
+             }
+             numberOfCrackTipRestrictingPlanes = Integer.parseInt(str.nextToken().trim());
+           }
+           
+           crackTipBc.restrictingPlanes = new Vector<Plane>();
+           for (int j = 0; j < numberOfCrackTipRestrictingPlanes; j++) {
+             crackTipPlane = new FillingModelDataFromVtkFiles().new Plane();
+             crackTipPlane.pointOfPlane = new IPoint3d();
+             crackTipPlane.normal = new IPoint3d();
+             line = readLine(fi);
+             if (line.startsWith("CRACK TIP RESTRICTING PLANE POINT:")) {
+               StringTokenizer str = new StringTokenizer(line);
+               int nTokensIgnoredInThisLine = 5;
+               for (int k = 0; k < nTokensIgnoredInThisLine; k++) {
+                 str.nextToken();
+               }
+               double x = Double.parseDouble(str.nextToken().trim());
+               double y = Double.parseDouble(str.nextToken().trim());
+               double z = Double.parseDouble(str.nextToken().trim());
+               crackTipPlane.pointOfPlane.setX(x);
+               crackTipPlane.pointOfPlane.setY(y);
+               crackTipPlane.pointOfPlane.setZ(z);
+             }
+             
+             line = readLine(fi);
+             if (line.startsWith("CRACK TIP RESTRICTING PLANE NORMAL:")) {
+               StringTokenizer str = new StringTokenizer(line);
+               int nTokensIgnoredInThisLine = 5;
+               for (int k = 0; k < nTokensIgnoredInThisLine; k++) {
+                 str.nextToken();
+               }
+               double x = Double.parseDouble(str.nextToken().trim());
+               double y = Double.parseDouble(str.nextToken().trim());
+               double z = Double.parseDouble(str.nextToken().trim());
+               crackTipPlane.normal.setX(x);
+               crackTipPlane.normal.setY(y);
+               crackTipPlane.normal.setZ(z);
+             }
+             crackTipBc.restrictingPlanes.addElement(crackTipPlane);
+           }
+           crackTipBCs.add(crackTipBc);
+         }
+         endOfCrackTipBCs = true;
+       }
+       
+     } catch (Exception e) {
+       e.printStackTrace();
+     }
+
+   } while (!line.equalsIgnoreCase(""));
+   
+   setCrackTipBcAtModel(md, crackTipBCs, grid);
+
+ }
+  
   class Plane {
     IPoint3d normal;
     IPoint3d pointOfPlane;
@@ -1179,6 +1276,33 @@ public class FillingModelDataFromVtkFiles {
         }
       } else {
         System.out.println("The predisplacement and restraint boudary conditions points wasn't found");
+      }
+    }  
+  }
+  
+  private static void setCrackTipBcAtModel(TranscriptionModel md, Vector<Bc> crackTipBCs, UnstructuredGrid grid) {
+    Vector<IPoint3d> points = new Vector<IPoint3d>();
+    ListIterator<ArrayList<Double>> vertices = grid.getPoints().listIterator();
+    while (vertices.hasNext()) {
+      ArrayList<Double> vtx = vertices.next();
+      IPoint3d point = new IPoint3d();
+      point.setX(vtx.get(0));
+      point.setY(vtx.get(1));
+      point.setZ(vtx.get(2));
+      points.add(point);
+    }
+    
+    for (int i = 0; i < crackTipBCs.size(); i++) {
+      Bc curCrackTipBc = crackTipBCs.get(i);
+      Vector<Integer> curAffectedPoints = getPtIdsInRegionRestrictedByPlanes(points, curCrackTipBc.restrictingPlanes);
+      if (!curAffectedPoints.isEmpty()) {
+        List<Integer> crackTipVerticesLabels = md.getCrack().getCrackTipVerticesLabels();
+        for (int j = 0; j < curAffectedPoints.size(); j++) {
+          crackTipVerticesLabels.add(curAffectedPoints.get(j));
+        }
+        md.getCrack().setCrackTipVerticesLabels(crackTipVerticesLabels); 
+      } else {
+        System.out.println("The crack tip boudary conditions points wasn't found");
       }
     }  
   }

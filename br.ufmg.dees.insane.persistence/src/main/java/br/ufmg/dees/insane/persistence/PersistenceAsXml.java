@@ -7441,6 +7441,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               String label = "";
               String solid = "";
               String surface = "";
+              int[] crackTipVertices = null;
               int numIntPoints = 100;
 
               // Read "<label ...>"
@@ -7465,10 +7466,29 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               if (!(xmlElement == null)) {
                 surface = xmlElement.getText().trim();
               } // end of Read "<SurfaceDiscontinuityFileName ...>"
+              
+              // Read "<CrackTipVertices ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "CrackTipVertices"));
+              if (!(xmlElement == null)) {
+                String ctv = xmlElement.getText().trim();
+                StringTokenizer stk = new StringTokenizer(ctv, " ");
+                crackTipVertices = new int[stk.countTokens()];
+                int i = 0;
+                while (stk.hasMoreTokens()) {
+                  crackTipVertices[i] = Integer.parseInt(stk.nextToken());
+                  i++;
+                } 
+              } // end of Read "<CrackTipVertices ...>"
 
               if (DiscontinuityType.equals("SurfaceDiscontinuityByGfem")) {
-                ((GFemModel) model).getDiscontinuities2()
-                    .add(new SurfaceDiscontinuityByGfem(label, solid, surface, model, numIntPoints));
+                if (crackTipVertices == null) {
+                  ((GFemModel) model).getDiscontinuities2()
+                  .add(new SurfaceDiscontinuityByGfem(label, solid, surface, model, numIntPoints));
+                } else {
+                  ((GFemModel) model).getDiscontinuities2()
+                  .add(new SurfaceDiscontinuityByGfem(label, solid, surface, model, numIntPoints, crackTipVertices));
+                }
+                
                 ((GFemModel) model).setDiscontinuityType(DiscontinuityType);
                 ListIterator<Element> elms = ((GFemModel) model).getElementsList().listIterator();
                 while (elms.hasNext()) {
@@ -7738,7 +7758,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       }
       fillVtkFilesFromDisplacedMesh();
       fillVtkTipNormalVectorsFileFromSurfaceDiscontinuity();
-      fillVtkNormalVectorsFileFromSurfaceDiscontinuity();
+      fillVtkEnrichedNodesFileFromSurfaceDiscontinuity();
+      //fillVtkNormalVectorsFileFromSurfaceDiscontinuity();
     }
 
     fillFileFromLoadings();
@@ -13893,9 +13914,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       Facet facet = surfaceDiscontinuity.getSurfaceGeometry().getMyFacets().get(0);
       double sizeOfFacet = Math.sqrt(facet.getMyArea());
       double scale = 0.5 * sizeOfFacet;
-      surfaceDiscontinuity.writeVertexNormalVectorsToVtkFile(completeFilename1.toString(), scale); 
-      surfaceDiscontinuity.writeVertexTangentVectorsToVtkFile(completeFilename2.toString(), scale);
-      surfaceDiscontinuity.writeVertexConormalVectorsToVtkFile(completeFilename3.toString(), scale);
+      surfaceDiscontinuity.writeVertexTipNormalVectorsToVtkFile(completeFilename1.toString(), scale); 
+      surfaceDiscontinuity.writeVertexTipTangentVectorsToVtkFile(completeFilename2.toString(), scale);
+      surfaceDiscontinuity.writeVertexTipConormalVectorsToVtkFile(completeFilename3.toString(), scale);
     }
   }
   
@@ -13906,18 +13927,29 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       Surface3d surfaceGeometry = geoHand.getSurface3d();
       
       List<br.ufmg.dees.insane.geometry.surface3d.Vertex> vertices = surfaceGeometry.getMyVertices();
-      ListIterator<br.ufmg.dees.insane.geometry.surface3d.Vertex> vts = vertices.listIterator();
+      List<br.ufmg.dees.insane.geometry.surface3d.Vertex> nonTipVertices = new ArrayList<br.ufmg.dees.insane.geometry.surface3d.Vertex>();
+      nonTipVertices.addAll(vertices);
+      List<br.ufmg.dees.insane.geometry.surface3d.Vertex> tipVertices = sd.getSurfaceTip();
+      if (!tipVertices.isEmpty()) {
+        nonTipVertices.removeAll(tipVertices);
+      }
+      ListIterator<br.ufmg.dees.insane.geometry.surface3d.Vertex> vts = nonTipVertices.listIterator();
       while (vts.hasNext()) {
         br.ufmg.dees.insane.geometry.surface3d.Vertex vt = vts.next();
         vt.setTipVertex(true);
       }
-      sd.setSurfaceTip(vertices); 
-      // computes normal vector at vertices belonging to the surface tip
-      surfaceGeometry.computeOffsetQuadricNormalVectors(vertices); 
+      
+      surfaceGeometry.computeOffsetQuadricNormalVectors(nonTipVertices); 
       // computes tangent vector at vertices belonging to the surface tip
-      surfaceGeometry.computeTangentVectors(vertices);
+      surfaceGeometry.computeTangentVectors(nonTipVertices);
       // computes conormal vector at vertices belonging to the surface tip
-      surfaceGeometry.computeConormalVectors(vertices);
+      surfaceGeometry.computeConormalVectors(nonTipVertices);
+      
+      vts = nonTipVertices.listIterator();
+      while (vts.hasNext()) {
+        br.ufmg.dees.insane.geometry.surface3d.Vertex vt = vts.next();
+        vt.setTipVertex(false);
+      }
       
       // define output filename
       StringBuilder sbBaseFileName = new StringBuilder();
@@ -13939,6 +13971,60 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       double sizeOfFacet = Math.sqrt(facet.getMyArea());
       double scale = 0.5 * sizeOfFacet;
       sd.writeVertexNormalVectorsToVtkFile(completeFilename.toString(), scale);
+    }
+  }
+  
+  public void fillVtkEnrichedNodesFileFromSurfaceDiscontinuity() {
+    if (((GFemModel) model).getDiscontinuities2().size() != 0) {
+      // define output filename
+      StringBuilder sbBaseFileName = new StringBuilder();
+      sbBaseFileName.append(path).append(File.separator).append("RESULTS").append(File.separator).append("SURFACE_DISCONTINUITY").append(File.separator);
+      File directory = new File(String.valueOf(sbBaseFileName));
+      if (!directory.exists()) {
+        directory.mkdir();
+      }
+      DecimalFormat fmt = new DecimalFormat();
+      fmt.applyPattern("000");
+      StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
+      if (this.getSolution() instanceof StaticEquilibriumPath) {
+        completeFilename1.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
+      }
+      completeFilename1.append("Branch_Enriched_Nodes");
+      completeFilename1.append(".vtk");
+      
+      StringBuilder completeFilename2 = new StringBuilder(sbBaseFileName);
+      if (this.getSolution() instanceof StaticEquilibriumPath) {
+        completeFilename2.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
+      }
+      completeFilename2.append("Sign_Enriched_Nodes");
+      completeFilename2.append(".vtk");
+      
+      SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) model).getDiscontinuities2().get(0);
+      
+      List<double[]> branchNodesCoords = new ArrayList<double[]>();
+      ListIterator<Node> branchFunctionEnrichedNodes = surfaceDiscontinuity.getBranchFunctionEnrichedNodes().listIterator();
+      while (branchFunctionEnrichedNodes.hasNext()) {
+        Node branchEnrichedNode = branchFunctionEnrichedNodes.next();
+        double[] nodeCoords = new double[3];
+        nodeCoords[0] = branchEnrichedNode.getX();
+        nodeCoords[1] = branchEnrichedNode.getY();
+        nodeCoords[2] = branchEnrichedNode.getZ();
+        branchNodesCoords.add(nodeCoords);
+      }
+      
+      List<double[]> signNodesCoords = new ArrayList<double[]>();
+      ListIterator<Node> signFunctionEnrichedNodes = surfaceDiscontinuity.getSignFunctionEnrichedNodes().listIterator();
+      while (signFunctionEnrichedNodes.hasNext()) {
+        Node branchEnrichedNode = signFunctionEnrichedNodes.next();
+        double[] nodeCoords = new double[3];
+        nodeCoords[0] = branchEnrichedNode.getX();
+        nodeCoords[1] = branchEnrichedNode.getY();
+        nodeCoords[2] = branchEnrichedNode.getZ();
+        signNodesCoords.add(nodeCoords);
+      }
+      
+      surfaceDiscontinuity.writeVertexPointToVtkFile(completeFilename1.toString(), branchNodesCoords);
+      surfaceDiscontinuity.writeVertexPointToVtkFile(completeFilename2.toString(), signNodesCoords);
     }
   }
 

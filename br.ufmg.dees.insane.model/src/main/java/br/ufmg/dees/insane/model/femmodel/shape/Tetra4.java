@@ -266,5 +266,80 @@ public class Tetra4 extends NcsTetrahedral implements Serializable {
     nodes.add(incidence.get(1));
     return nodes;
   }
+  
+  /**
+   * Transforms the coordinates of a provided Cartesian point to natural coordinates. This method is valid only for
+   * Cartesian points that belong to linear tetrahedral elements.
+   * @param cartesianPoint The provided point in Cartesian coordinates.
+   * @param nodesCoords The Cartesian nodal coordinates matrix of the tetrahedral element
+   * @return The local coordinates for provided point that belongs to a linear tetrahedral element.
+   */
+  public double[] cartesianCoordsToNaturalCoords(double[] cartesianPoint, IMatrix nodesCoords) {
+    double x = cartesianPoint[0];
+    double y = cartesianPoint[1];
+    double z = cartesianPoint[2];
+    
+    double x1 = nodesCoords.getElement(0, 0);
+    double y1 = nodesCoords.getElement(0, 1);
+    double z1 = nodesCoords.getElement(0, 2);
+    double x2 = nodesCoords.getElement(1, 0);
+    double y2 = nodesCoords.getElement(1, 1);
+    double z2 = nodesCoords.getElement(1, 2);
+    double x3 = nodesCoords.getElement(2, 0);
+    double y3 = nodesCoords.getElement(2, 1);
+    double z3 = nodesCoords.getElement(2, 2);
+    double x4 = nodesCoords.getElement(3, 0);
+    double y4 = nodesCoords.getElement(3, 1);
+    double z4 = nodesCoords.getElement(3, 2);
+    
+    double v01 = (x2 * ((y3 * z4) - (y4 * z3)) + x3 * ((y4 * z2) - (y2 * z4)) + (x4 * ((y2 * z3) - (y3 * z2))));
+    double v02 = (x1 * ((y4 * z3) - (y3 * z4)) + x3 * ((y1 * z4) - (y4 * z1)) + (x4 * ((y3 * z1) - (y1 * z3))));
+    double v03 = (x1 * ((y2 * z4) - (y4 * z2)) + x2 * ((y4 * z1) - (y1 * z4)) + (x4 * ((y1 * z2) - (y2 * z1))));
+    double v04 = (x1 * ((y3 * z2) - (y2 * z3)) + x2 * ((y1 * z3) - (y3 * z1)) + (x3 * ((y2 * z1) - (y1 * z2))));
+    
+    double v = (x2 - x1) * ((y2 - y3) * (z3 - z4) - (y3 - y4) * (z2 - z3)) + 
+        (x3 - x2) * ((y3 - y4) * (z1 - z2) - (y1 - y2) * (z3 - z4)) +
+        (x4 - x3) * ((y1 - y2) * (z2 - z3) - (y2 - y3) * (z1 - z2));
+    
+    IMatrix m = new IMatrix(4, 4);
+    m.setZero();
+    m.setElement(0, 0, v01);
+    m.setElement(1, 0, v02);
+    m.setElement(2, 0, v03);
+    m.setElement(3, 0, v04);
+    
+    m.setElement(0, 1, ((y4 - y2) * (z3 - z2)) - ((y3 - y2) * (z4 - z2)));
+    m.setElement(1, 1, ((y3 - y1) * (z4 - z3)) - ((y3 - y4) * (z1 - z3)));
+    m.setElement(2, 1, ((y2 - y4) * (z1 - z4)) - ((y1 - y4) * (z2 - z4)));
+    m.setElement(3, 1, ((y1 - y3) * (z2 - z1)) - ((y1 - y2) * (z3 - z1)));
+    
+    m.setElement(0, 2, ((x3 - x2) * (z4 - z2)) - ((x4 - x2) * (z3 - z2)));
+    m.setElement(1, 2, ((x4 - x3) * (z3 - z1)) - ((x1 - x3) * (z3 - z4)));
+    m.setElement(2, 2, ((x1 - x4) * (z2 - z4)) - ((x2 - x4) * (z1 - z4)));
+    m.setElement(3, 2, ((x2 - x1) * (z1 - z3)) - ((x3 - x1) * (z1 - z2)));
+    
+    m.setElement(0, 3, ((x4 - x2) * (y3 - y2)) - ((x3 - x2) * (y4 - y2)));
+    m.setElement(1, 3, ((x3 - x1) * (y4 - y3)) - ((x3 - x4) * (y1 - y3)));
+    m.setElement(2, 3, ((x2 - x4) * (y1 - y4)) - ((x1 - x4) * (y2 - y4)));
+    m.setElement(3, 3, ((x1 - x3) * (y2 - y1)) - ((x1 - x2) * (y3 - y1)));
+    
+    m.scale(1.0 / v);
+    
+    IVector p = new IVector(4);
+    p.zero();
+    p.setElement(0, 1.0);
+    p.setElement(1, x);
+    p.setElement(2, y);
+    p.setElement(3, z);
+    
+    IVector result = m.mul(p);
+    double[] r = new double[4];
+    r[0] = result.getElement(0);
+    r[1] = result.getElement(1);
+    r[2] = result.getElement(3);
+    r[3] = result.getElement(2);
+    
+    return r;
+  }
 
 }

@@ -157,7 +157,7 @@ public class Surface3d {
   public void setMyTip(List<FacetEdge> myTip) {
     this.myTip = myTip;
   }
-  
+
   /**
    * Adds a facet edge to the list of straight facet edges that belongs to the tip of this 3D surface.
    * @param edge The facet edge to add.
