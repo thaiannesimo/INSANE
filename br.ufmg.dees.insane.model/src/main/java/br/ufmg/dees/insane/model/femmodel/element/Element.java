@@ -53,6 +53,7 @@ import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.FlatShellShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
+import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape3D;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudHexahedralCell;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudNodalIntegrationCell;
 import br.ufmg.dees.insane.model.hpcloudmodel.hpquadrilateralcell.HpBarCell;
@@ -1378,10 +1379,15 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * Method must be called after the method init() of the element.
    */
   public void setProblemDriver() {
-    if (this.problemDriver.getLabel().equals("GFemParametric") || this.problemDriver.getLabel().equals("GFEMPhysicallyNonLinear")) {
+    if (this.problemDriver.getLabel().equals("GFemParametric") || this.problemDriver.getLabel().equals("GFemPhysicallyNonLinear") || this.problemDriver.getLabel().equals("GxFemPhysicallyNonLinear")) {
       // changing simple shape to enriched shape
       Shape oldShape = this.getShape(); // store the old shape
-      Shape newShape = new EnrichedShape(); // make the new shape (now the shape is enriched)
+      Shape newShape; // make the new shape (now the shape is enriched)
+      if (this.getElementValues("mBranchEnrichedVertexIds") != null || this.getElementValues("mSignEnrichedVertexIds") != null) {
+        newShape = new EnrichedShape3D();
+      } else {
+        newShape = new EnrichedShape();
+      }
       newShape.setOriginalShape(oldShape); // store the old shape into the enrichedShape (will be important to construct the shapeFuction)
       this.shape = newShape; // now the shape is enriched too
     } else if (this.problemDriver.getLabel().equals("HpCloudParametric") || this.problemDriver.getLabel().equals("HpCloudParametricSCNI")

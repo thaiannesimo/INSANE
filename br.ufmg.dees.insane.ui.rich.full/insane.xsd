@@ -1325,10 +1325,14 @@
   <xs:element name="Discontinuity">
     <xs:complexType>
       <xs:sequence>
-        <xs:element maxOccurs="1" minOccurs="1" ref="FirstPoint" />
-        <xs:element maxOccurs="1" minOccurs="1" ref="SecondPoint" />
+        <xs:element maxOccurs="1" minOccurs="0" ref="FirstPoint" />
+        <xs:element maxOccurs="1" minOccurs="0" ref="SecondPoint" />
         <xs:element maxOccurs="unbounded" minOccurs="0"
           ref="PathPoint" />
+	<xs:element maxOccurs="1" minOccurs="0" ref="SolidFileName" />
+	<xs:element maxOccurs="1" minOccurs="0" ref="NumberOfIntegrationPoints" />
+	<xs:element maxOccurs="1" minOccurs="0" ref="SurfaceDiscontinuityFileName" />
+	<xs:element maxOccurs="1" minOccurs="0" ref="CrackTipVertices" />
       </xs:sequence>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:string" use="required" />
@@ -1338,6 +1342,10 @@
   <xs:element name="FirstPoint" type="xs:string" />
   <xs:element name="SecondPoint" type="xs:string" />
   <xs:element name="PathPoint" type="xs:string" />
+  <xs:element name="SolidFileName" type="xs:string" />
+  <xs:element name="NumberOfIntegrationPoints" type="xs:string" />
+  <xs:element name="SurfaceDiscontinuityFileName" type="xs:string" />
+  <xs:element name="CrackTipVertices" type="xs:string" />
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for IS_WITH_CRACK_PROPAGATION -->
