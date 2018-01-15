@@ -54,6 +54,7 @@ import org.apache.axiom.om.OMElement;
 public class FillHedsFromElementLayersData {
 
   /**
+   * fillElementsLayersListFromFile.
    * @param heModel the half edge data structure of mesh
    * @param verticesMap auxiliary map.
    * @param elementListElement element list

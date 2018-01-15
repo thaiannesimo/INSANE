@@ -30,9 +30,8 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IVolume;
 
 /**
- * A class representing IGeometricPoint A Geometric Point that is represented by
- * its IPoint3d and its infinitesimal Volume (sides dx,dy,dz).
- * 
+ * A class representing IGeometricPoint A Geometric Point that is represented by its IPoint3d and its infinitesimal
+ * Volume (sides dx,dy,dz).
  * @author Marcos Fonseca
  * @since 20/11/2005
  */
@@ -48,11 +47,8 @@ public class IGeometricPoint extends IPoint3d {
 
   /**
    * Constructor.
-   * 
-   * @param p
-   *          point
-   * @param v
-   *          volume
+   * @param p point
+   * @param v volume
    */
   public IGeometricPoint(IPoint3d p, IVolume v) {
     this.point = p;
@@ -60,6 +56,7 @@ public class IGeometricPoint extends IPoint3d {
   }
 
   /**
+   * getPoint.
    * @return Returns the point.
    */
   public IPoint3d getPoint() {
@@ -67,14 +64,15 @@ public class IGeometricPoint extends IPoint3d {
   }
 
   /**
-   * @param point
-   *          The point to set.
+   * setPoint.
+   * @param point The point to set.
    */
   public void setPoint(IPoint3d point) {
     this.point = point;
   }
 
   /**
+   * getVolume.
    * @return Returns the volume.
    */
   public IVolume getVolume() {
@@ -82,8 +80,8 @@ public class IGeometricPoint extends IPoint3d {
   }
 
   /**
-   * @param volume
-   *          The volume to set.
+   * setVolume.
+   * @param volume The volume to set.
    */
   public void setVolume(IVolume volume) {
     this.volume = volume;

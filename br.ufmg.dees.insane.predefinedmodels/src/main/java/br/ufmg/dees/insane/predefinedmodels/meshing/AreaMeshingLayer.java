@@ -52,6 +52,7 @@ public class AreaMeshingLayer {
   public static final String CUT_ONE_EIGHTH = "CUT_ONE_EIGHTH";
 
   /**
+   * getNodesList.
    * @return The nodesList.
    **/
   public ArrayList<Node> getNodesList() {
@@ -59,6 +60,7 @@ public class AreaMeshingLayer {
   }
 
   /**
+   * getElementsList.
    * @return The elementsList.
    **/
   public ArrayList<Element> getElementsList() {
@@ -66,6 +68,7 @@ public class AreaMeshingLayer {
   }
 
   /**
+   * add.
    * @param a A BemNode to be added.
    **/
   public void add(Node a) {
@@ -73,6 +76,7 @@ public class AreaMeshingLayer {
   }
 
   /**
+   * add.
    * @param a A BemElement to be added.
    **/
   public void add(Element a) {
@@ -88,6 +92,7 @@ public class AreaMeshingLayer {
   }
 
   /**
+   * setOpenSides.
    * @param openSides the openSides to set.
    **/
   public void setOpenSides(boolean openSides) {
@@ -103,6 +108,7 @@ public class AreaMeshingLayer {
   }
 
   /**
+   * Constructor.
    * @param eList A ArrayList with BemElements.
    **/
   public AreaMeshingLayer(ArrayList<Element> eList) {
@@ -112,6 +118,7 @@ public class AreaMeshingLayer {
   }
 
   /**
+   * Constructor.
    * @param f1 A String.
    * @param eList A ArrayList with BemElements.
    * @param f2 A String.
@@ -123,6 +130,7 @@ public class AreaMeshingLayer {
   }
 
   /**
+   * getCutOut.
    * @param fraction A String.
    * @param eList A ArrayList with BemElements.
    * @return A int.
@@ -163,6 +171,7 @@ public class AreaMeshingLayer {
   }
 
   /**
+   * addNodesFromAnElement.
    * @param e A BemElement.
    **/
   public void addNodesFromAnElement(Element e) {
@@ -185,6 +194,7 @@ public class AreaMeshingLayer {
   }
 
   /**
+   * addNodesFromElements.
    * @param f1 A String.
    * @param eList A ArrayList with BemElements.
    * @param f2 A String.
@@ -198,6 +208,7 @@ public class AreaMeshingLayer {
   }
 
   /**
+   * addNodesFromElements.
    * @param boundaryGeometry A ArrayList with GeometryElement.
    **/
   public void addNodesFromElements(ArrayList<GeometryEdge> boundaryGeometry) {

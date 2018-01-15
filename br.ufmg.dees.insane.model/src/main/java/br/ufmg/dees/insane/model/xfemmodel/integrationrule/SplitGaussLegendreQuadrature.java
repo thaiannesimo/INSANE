@@ -113,6 +113,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
   }
 
   /**
+   * setUpPointsOn1dDomainFor1dComputations.
    * @param e element
    * @param nPoints n points.
    */
@@ -121,6 +122,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
   }
 
   /**
+   * setUpPointsOn1dDomainFor2dComputations.
    * @param e element
    * @param nPoints n points.
    */
@@ -204,6 +206,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
   }
 
   /**
+   * setUpPointsOn1dDomain.
    * @param e element
    * @param nPoints n points.
    */
@@ -487,6 +490,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
   }
 
   /**
+   * setUpPointsOn3dDomain.
    * @param e element
    * @param nPoints n points.
    */
@@ -495,6 +499,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
   }
 
   /**
+   * getIntegrationPointsListOn2dDomain.
    * @return map.
    */
   public Map<String, List<IPoint3d>> getIntegrationPointsListOn2dDomain() {
@@ -502,6 +507,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
   }
 
   /**
+   * getWeightListOn2dDomain.
    * @return map.
    */
   public Map<String, List<Double>> getWeightListOn2dDomain() {

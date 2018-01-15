@@ -58,6 +58,7 @@ public class CaptionVisualizable implements Serializable {
   }
 
   /**
+   * isTitleOn.
    * @return Returns the isTitleOn.
    */
   public boolean isTitleOn() {
@@ -65,6 +66,7 @@ public class CaptionVisualizable implements Serializable {
   }
 
   /**
+   * setTitleOn.
    * @param isTitleOn The isTitleOn to set.
    */
   public void setTitleOn(boolean isTitleOn) {
@@ -72,6 +74,7 @@ public class CaptionVisualizable implements Serializable {
   }
 
   /**
+   * getTitleColor.
    * @return Returns the titleColor.
    */
   public Color getTitleColor() {
@@ -79,6 +82,7 @@ public class CaptionVisualizable implements Serializable {
   }
 
   /**
+   * setTitleColor.
    * @param titleColor The titleColor to set.
    */
   public void setTitleColor(Color titleColor) {
@@ -86,6 +90,7 @@ public class CaptionVisualizable implements Serializable {
   }
 
   /**
+   * getTitleFont.
    * @return Returns the titleFont.
    */
   public String getTitleFont() {
@@ -93,6 +98,7 @@ public class CaptionVisualizable implements Serializable {
   }
 
   /**
+   * setTitleFont.
    * @param titleFont The titleFont to set.
    */
   public void setTitleFont(String titleFont) {
@@ -100,6 +106,7 @@ public class CaptionVisualizable implements Serializable {
   }
 
   /**
+   * getTitleSize.
    * @return Returns the titleSize.
    */
   public int getTitleSize() {
@@ -107,6 +114,7 @@ public class CaptionVisualizable implements Serializable {
   }
 
   /**
+   * setTitleSize.
    * @param titleSize The titleSize to set.
    */
   public void setTitleSize(int titleSize) {
@@ -114,6 +122,7 @@ public class CaptionVisualizable implements Serializable {
   }
 
   /**
+   * getTitleStyle.
    * @return Returns the titleStyle.
    */
   public byte getTitleStyle() {
@@ -121,6 +130,7 @@ public class CaptionVisualizable implements Serializable {
   }
 
   /**
+   * setTitleStyle.
    * @param titleStyle The titleStyle to set.
    */
   public void setTitleStyle(byte titleStyle) {
@@ -128,6 +138,7 @@ public class CaptionVisualizable implements Serializable {
   }
 
   /**
+   * getXPosition.
    * @return Returns the xPosition.
    */
   public double getXPosition() {
@@ -135,6 +146,7 @@ public class CaptionVisualizable implements Serializable {
   }
 
   /**
+   * setXPosition.
    * @param position The xPosition to set.
    */
   public void setXPosition(double position) {
@@ -142,6 +154,7 @@ public class CaptionVisualizable implements Serializable {
   }
 
   /**
+   * getYPosition.
    * @return Returns the yPosition.
    */
   public double getYPosition() {
@@ -149,6 +162,7 @@ public class CaptionVisualizable implements Serializable {
   }
 
   /**
+   * setYPosition.
    * @param position The yPosition to set.
    */
   public void setYPosition(double position) {
@@ -156,6 +170,7 @@ public class CaptionVisualizable implements Serializable {
   }
 
   /**
+   * isCaptionOn.
    * @return Returns the isCaptionOn.
    */
   public boolean isCaptionOn() {
@@ -163,6 +178,7 @@ public class CaptionVisualizable implements Serializable {
   }
 
   /**
+   * setCaptionOn.
    * @param isCaptionOn The isCaptionOn to set.
    */
   public void setCaptionOn(boolean isCaptionOn) {
@@ -170,6 +186,7 @@ public class CaptionVisualizable implements Serializable {
   }
 
   /**
+   * getTitle.
    * @return Returns the tiltle.
    */
   public String getTitle() {
@@ -177,6 +194,7 @@ public class CaptionVisualizable implements Serializable {
   }
 
   /**
+   * setTitle.
    * @param title The title to set.
    */
   public void setTitle(String title) {

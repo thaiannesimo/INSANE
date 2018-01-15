@@ -52,6 +52,7 @@ public class SemiGrid {
   private boolean hex;
 
   /**
+   * Constructor.
    * @param d The desired average distance between nodes.
    * @param boundary The boundary
    * @param hex Defines the grid.

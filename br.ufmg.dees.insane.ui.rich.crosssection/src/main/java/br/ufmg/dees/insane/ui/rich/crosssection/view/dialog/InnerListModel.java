@@ -31,6 +31,7 @@ class InnerListModel extends AbstractListModel<String> {
   }
 
   /**
+   * Add.
    * @param addList addList.
    */
   public void add(String[] addList) {
@@ -45,6 +46,7 @@ class InnerListModel extends AbstractListModel<String> {
   }
 
   /**
+   * Remove.
    * @param removeList removeList.
    */
   public void remove(String[] removeList) {
@@ -62,6 +64,7 @@ class InnerListModel extends AbstractListModel<String> {
   }
 
   /**
+   * toList.
    * @param temp temp.
    * @return a list.
    */
@@ -74,6 +77,7 @@ class InnerListModel extends AbstractListModel<String> {
   }
 
   /**
+   * toArray.
    * @param temp temp.
    * @return an array.
    */
@@ -86,6 +90,7 @@ class InnerListModel extends AbstractListModel<String> {
   }
 
   /**
+   * Returns element at index.
    * @param index index.
    * @return length.
    */
@@ -94,6 +99,7 @@ class InnerListModel extends AbstractListModel<String> {
   }
 
   /**
+   * Returns length.
    * @return length.
    */
   public int getSize() {

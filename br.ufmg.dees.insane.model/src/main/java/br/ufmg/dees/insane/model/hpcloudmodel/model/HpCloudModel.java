@@ -130,6 +130,7 @@ public class HpCloudModel extends MfreeModel {
   private boolean voronoiPostProcessor = false;
 
   /**
+   * getListOfSegments.
    * @return A list of inner boundaries.
    */
   public List<Segment> getListOfSegments() {
@@ -145,6 +146,7 @@ public class HpCloudModel extends MfreeModel {
   }
 
   /**
+   * getMfreeBoundaryNodesList.
    * @param key The type of Boundary Condition.
    * @return A list of Boundary Nodes with the specified key.
    */
@@ -163,6 +165,7 @@ public class HpCloudModel extends MfreeModel {
   }
 
   /**
+   * getMfreeBoundaryElementsList.
    * @param key The type of Boundary Condition.
    * @return A list of Boundary Elements with the specified key.
    */
@@ -195,6 +198,7 @@ public class HpCloudModel extends MfreeModel {
   // private final ArrayList<FEMValues> restraints = new ArrayList<FEMValues>();
 
   /**
+   * getEnrichList.
    * @return Enrichment's list.
    */
   public ArrayList<EnrichmentType> getEnrichList() {
@@ -977,6 +981,7 @@ public class HpCloudModel extends MfreeModel {
   }
 
   /**
+   * getVoronoiPostProcessor.
    * @return true to show voronoi cells. False to show triangular elements.
    */
   public boolean getVoronoiPostProcessor() {

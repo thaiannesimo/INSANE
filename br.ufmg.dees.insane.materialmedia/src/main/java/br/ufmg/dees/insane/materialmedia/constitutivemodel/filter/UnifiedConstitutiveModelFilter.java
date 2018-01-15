@@ -57,6 +57,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
   }
 
   /**
+   * getElasticTensor.
    * @param am The analysis model.
    * @param mat The material model.
    * @param cv The constitutives variables.
@@ -68,6 +69,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
   }
 
   /**
+   * getElasticTensor.
    * @param cpm The Continuous Point Model.
    * @param mat The material model.
    * @param cv The constitutives variables.
@@ -81,6 +83,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
   }
 
   /**
+   * getSecantTensor.
    * @param am The analysis model.
    * @param mat The material model.
    * @param cv The constitutives variables.
@@ -91,6 +94,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
   }
 
   /**
+   * getSecantTensor.
    * Mounts the secant constitutive tensor for the informed internal variable.
    * @param cpm The ContinuousPointModel.
    * @param mat The material model.
@@ -102,6 +106,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
   }
 
   /**
+   * getInelasticPotential.
    * @param am The analysis model.
    * @param mat The material model.
    * @param cv The constitutives variables.
@@ -112,6 +117,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
   }
 
   /**
+   * getInelasticPotential.
    * @param cpm The analysis model.
    * @param mat The material model.
    * @param cv The constitutives variables.
@@ -122,6 +128,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
   }
 
   /**
+   * getP.
    * @param am The analysis model.
    * @param mat The material model.
    * @param cv The constitutives variables.
@@ -132,6 +139,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
   }
 
   /**
+   * getInelasticGrad.
    * @param am The analysis model.
    * @param mat The material model.
    * @param cv The constitutives variables.
@@ -142,6 +150,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
   }
 
   /**
+   * getLoadingFunctionPotential.
    * @param am The analysis model.
    * @param mat The material model.
    * @param cv The constitutives variables.
@@ -174,6 +183,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
   }
 
   /**
+   * getHardeningSofteningPotential.
    * @param am The analysis model.
    * @param mat The material model.
    * @param cv The constitutives variables.
@@ -226,6 +236,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
   }
 
   /**
+   * init.
    * @param previous The previous constitutives variables.
    * @param cv The constitutives variables.
    * @param am The analysis model.
@@ -236,6 +247,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
   }
 
   /**
+   * init.
    * @param previous The previous constitutives variables.
    * @param cv The constitutives variables.
    * @param cpm the continuous point model.
@@ -246,6 +258,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
   }
 
   /**
+   * update.
    * @param previous The previous constitutives variables.
    * @param cv The constitutives variables.
    */

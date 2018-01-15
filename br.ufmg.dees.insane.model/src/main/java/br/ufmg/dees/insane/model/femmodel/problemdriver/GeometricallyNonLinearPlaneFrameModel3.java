@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
+ * GeometricallyNonLinearPlaneFrameModel3.
  * @author Jonatas.
  */
 public class GeometricallyNonLinearPlaneFrameModel3 extends GeometricallyNonLinearPlaneFrame {

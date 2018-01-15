@@ -108,6 +108,7 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
   }
 
   /**
+   * getI1.
    * @param cv cv.
    * @return I1.
    */
@@ -136,6 +137,7 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
   }
 
   /**
+   * getJ2.
    * @param cv cv.
    * @return j2.
    */
@@ -187,6 +189,7 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
   }
 
   /**
+   * getJ3.
    * @param cv cv.
    * @return j3.
    */
@@ -206,6 +209,7 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
   }
 
   /**
+   * getDJ3ds.
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -230,6 +234,7 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
   }
 
   /**
+   * getDfdJ3.
    * @param cv cv.
    * @return dfdj3.
    */
@@ -242,6 +247,7 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
   }
 
   /**
+   * getTheta.
    * @param cv cv.
    * @return Theta.
    */
@@ -750,6 +756,7 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
   }
 
   /**
+   * getNumHardeningInternalVariables.
    * @return Return the number of hardening internal variables.
    */
   public int getNumHardeningInternalVariables() {

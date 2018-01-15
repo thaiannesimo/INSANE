@@ -44,6 +44,7 @@ import java.util.List;
 public class InsaneXyzPlot {
 
   /**
+   * Main method.
    * @param args args.
    */
   public static void main(String[] args) {

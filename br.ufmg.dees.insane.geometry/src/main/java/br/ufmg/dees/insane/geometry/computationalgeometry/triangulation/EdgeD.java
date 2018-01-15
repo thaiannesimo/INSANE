@@ -129,6 +129,7 @@ class EdgeD extends Object {
   }
 
   /**
+   * makeSymm.
    * @return The edge.
    */
   public EdgeD makeSymm() {
@@ -138,6 +139,7 @@ class EdgeD extends Object {
   }
 
   /**
+   * linkSymm.
    * @param e The edge to link.
    */
   public void linkSymm(EdgeD e) {

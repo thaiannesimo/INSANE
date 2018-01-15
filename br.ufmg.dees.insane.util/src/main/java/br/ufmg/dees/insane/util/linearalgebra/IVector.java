@@ -214,6 +214,7 @@ public class IVector implements Serializable, Cloneable {
   }
   
   /**
+   * add2.
    * @param vector vector.
    * @return result vector.
    */

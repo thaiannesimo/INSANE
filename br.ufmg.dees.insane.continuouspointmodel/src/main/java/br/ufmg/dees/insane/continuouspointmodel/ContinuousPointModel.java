@@ -104,6 +104,7 @@ public abstract class ContinuousPointModel {
   }
 
   /**
+   * Returns the transformation matrix.
    * @param angle material direction.
    * @return the transformation matrix
    */
@@ -225,6 +226,7 @@ public abstract class ContinuousPointModel {
   }
 
   /**
+   * Returns the active internal variable.
    * @param a The internal variable vector.
    * @return The active internal variable
    */
@@ -233,6 +235,7 @@ public abstract class ContinuousPointModel {
   }
 
   /**
+   * Returns the active internal variable.
    * @param a The internal variable vector.
    * @return The active internal variable
    */
@@ -241,6 +244,7 @@ public abstract class ContinuousPointModel {
   }
 
   /**
+   * Returns the strain transformation matrix.
    * @param eigenVectors vectors
    * @return The strain transformation matrix.
    */
@@ -249,6 +253,7 @@ public abstract class ContinuousPointModel {
   }
 
   /**
+   * Returns the vector with the current variables.
    * @param v The vector with all variables.
    * @return The vector with the current variables.
    */

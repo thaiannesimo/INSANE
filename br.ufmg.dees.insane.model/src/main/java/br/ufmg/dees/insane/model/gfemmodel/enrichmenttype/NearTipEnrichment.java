@@ -469,6 +469,7 @@ public class NearTipEnrichment extends EnrichmentType {
   }
 
   /**
+   * geometricProperties.
    * @param coordinates coordinates.
    * @return list.
    */

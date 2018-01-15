@@ -226,6 +226,7 @@ public class ContoursElementResultsComposer implements Composable {
   }
 
   /**
+   * drawDiscontinuousContours.
    * @param gl jogl Graphic library.
    */
   private void drawDiscontinuousContours(GL2 gl) {

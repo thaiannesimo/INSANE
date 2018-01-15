@@ -168,6 +168,7 @@ public abstract class XfemElement extends ParametricElement {
   public abstract void initDegenerations();
 
   /**
+   * getNbNodes.
    * @return Returns the number of nodes that belongs to this element.
    */
   public int getNbNodes() {
@@ -349,6 +350,7 @@ public abstract class XfemElement extends ParametricElement {
   }
 
   /**
+   * getEnrichmentItemList.
    * @return Returns the enrichmentitemList.
    */
   public List<EnrichmentItem> getEnrichmentItemList() {
@@ -356,6 +358,7 @@ public abstract class XfemElement extends ParametricElement {
   }
 
   /**
+   * getEnrichmentItem.
    * @param i The position of the enrichment item.
    * @return Returns the enrichment item at position i.
    */
@@ -364,6 +367,7 @@ public abstract class XfemElement extends ParametricElement {
   }
 
   /**
+   * setEnrichmentItemList.
    * @param enrichmentitemList The enrichmentitemList to set.
    */
   public void setEnrichmentItemList(List<EnrichmentItem> enrichmentitemList) {
@@ -371,6 +375,7 @@ public abstract class XfemElement extends ParametricElement {
   }
 
   /**
+   * setEnrichmentItemList.
    * @param enrichItem The enrichment item to set.
    */
   public void setEnrichmentItem(EnrichmentItem enrichItem) {
@@ -378,6 +383,7 @@ public abstract class XfemElement extends ParametricElement {
   }
 
   /**
+   * isUpdated.
    * @return Returns the isUpdated.
    */
   public boolean isUpdated() {
@@ -385,6 +391,7 @@ public abstract class XfemElement extends ParametricElement {
   }
 
   /**
+   * setUpdated.
    * @param isUpdated The isUpdated to set.
    */
   public void setUpdated(boolean isUpdated) {

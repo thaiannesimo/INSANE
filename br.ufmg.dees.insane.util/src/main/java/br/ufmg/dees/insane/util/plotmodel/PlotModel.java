@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
+ * PlotModel.
  * @author Samuel Silva Penna.
  */
 public class PlotModel implements Serializable {

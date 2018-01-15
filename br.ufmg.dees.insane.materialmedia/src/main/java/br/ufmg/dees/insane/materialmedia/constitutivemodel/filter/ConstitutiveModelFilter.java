@@ -50,6 +50,7 @@ public abstract class ConstitutiveModelFilter implements Serializable {
   }
 
   /**
+   * getConstitutiveMatrix.
    * @param am the analysis model.
    * @param mat the material.
    * @param cv the constitutive variables.
@@ -60,6 +61,7 @@ public abstract class ConstitutiveModelFilter implements Serializable {
   }
 
   /**
+   * getTangetOperatorMatrix.
    * @param am the analysis model.
    * @param mat the material.
    * @param cv the constitutive variables.

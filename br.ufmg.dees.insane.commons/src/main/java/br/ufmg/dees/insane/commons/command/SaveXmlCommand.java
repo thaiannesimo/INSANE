@@ -52,8 +52,7 @@ public class SaveXmlCommand implements Command, Runnable {
   private int returnVal;
 
   /**
-   * the {@link Constructor#}.
-   * 
+   * Constructor.
    * @param parent the internal interface
    * @param extension the interface corresponding extension
    */
@@ -180,8 +179,8 @@ public class SaveXmlCommand implements Command, Runnable {
   }
 
   /**
-   * @return returnVal The value corresponding to the button chose by the user
-   *         on the FileChooser on the SaveAsCommand.
+   * Returns the value corresponding to the button chose by the user on the FileChooser on the SaveAsCommand.
+   * @return The value corresponding to the button chose by the user on the FileChooser on the SaveAsCommand.
    */
   public int getReturnVal() {
     return returnVal;

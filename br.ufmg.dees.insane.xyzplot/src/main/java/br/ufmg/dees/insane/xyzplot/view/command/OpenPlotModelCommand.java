@@ -40,16 +40,17 @@ import java.io.FileReader;
 import javax.swing.JFileChooser;
 
 /**
+ * OpenPlotModelCommand.
  * @author Samuel Silva Penna.
  */
 public class OpenPlotModelCommand implements Command {
 
   private InsaneInternalInterface parent;
   private JFileChooser fileChooser = new JFileChooser();
-  private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "iplot" },
-      "TXT Files");
+  private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "iplot" }, "TXT Files");
 
   /**
+   * Constructor.
    * @param parent parent interface.
    */
   public OpenPlotModelCommand(InsaneInternalInterface parent) {

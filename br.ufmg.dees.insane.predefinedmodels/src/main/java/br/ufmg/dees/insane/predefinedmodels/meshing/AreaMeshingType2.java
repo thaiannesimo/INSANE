@@ -44,6 +44,7 @@ public class AreaMeshingType2 extends AreaMeshing {
   private AreaMeshingLayer finalLayer;
 
   /**
+   * Constructor.
    * @param initialLayer A AreaMeshLayer.
    * @param finalLayer A AreaMeshLayer.
    * @param lambdaFactor A double.
@@ -87,6 +88,7 @@ public class AreaMeshingType2 extends AreaMeshing {
   }
 
   /**
+   * createInternalNodesForGivenRow.
    * @param model A BemModel.
    * @param surfaceGeometry An ArrayList of GeometrySurface.
    * @param layersForCells An ArrayList of AreaMeshLayer.
@@ -147,6 +149,7 @@ public class AreaMeshingType2 extends AreaMeshing {
   }
 
   /**
+   * evaluateNumberofRows.
    * @param layersForCells An ArrayList of AreaMeshLayer.
    * @param finalLayer A AreaMeshLayer.
    * @param lambdaFactor A double.
@@ -170,6 +173,7 @@ public class AreaMeshingType2 extends AreaMeshing {
   }
 
   /**
+   * consistencyChecks.
    * @param s A GeometrySurface.
    * @param layersForCells An ArrayList of AreaMeshLayer.
    * @param finalLayer A AreaMeshLayer.

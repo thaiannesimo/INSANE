@@ -41,11 +41,8 @@ import java.util.StringTokenizer;
 import javax.swing.JFileChooser;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to
- * undo or redo.
- * 
- * @author Procopio, Carlos & Amorim, Maria & Sales, Gabriel & Dolabela, Mateus
- *         & Bernis, Anna.
+ * This class is an implementation of the interface Command. It's unabled to undo or redo.
+ * @author Procopio, Carlos & Amorim, Maria & Sales, Gabriel & Dolabela, Mateus & Bernis, Anna.
  * @since 2015
  */
 public class LoadXmlCommand implements Command {
@@ -63,8 +60,7 @@ public class LoadXmlCommand implements Command {
   // String[] { "iframe" }, "Frame Files");
 
   /**
-   * the {@link Constructor#}.
-   * 
+   * Constructor.
    * @param parent the internal interface
    * @param extension the interface corresponding extension
    */

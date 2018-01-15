@@ -193,6 +193,7 @@ public class PopUpCommand implements Command {
       }
 
       /**
+       * maybeShowPopup.
        * @param e Mouse event.
        */
       private void maybeShowPopup(MouseEvent e) {

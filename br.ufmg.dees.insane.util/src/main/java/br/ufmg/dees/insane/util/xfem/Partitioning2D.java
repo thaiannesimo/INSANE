@@ -690,6 +690,7 @@ public class Partitioning2D implements java.io.Serializable {
   }
 
   /**
+   * getSubElementsConnectAboveCrack.
    * @return Returns the subElementsConnectAboveCrack.
    */
   public List<List<String>> getSubElementsConnectAboveCrack() {
@@ -697,6 +698,7 @@ public class Partitioning2D implements java.io.Serializable {
   }
 
   /**
+   * getSubElementsConnectBelowCrack.
    * @return Returns the subElementsConnectBelowCrack.
    */
   public List<List<String>> getSubElementsConnectBelowCrack() {
@@ -704,6 +706,7 @@ public class Partitioning2D implements java.io.Serializable {
   }
 
   /**
+   * getSubElementsCoordsAboveCrack.
    * @return Returns the subElementsCoordsAboveCrack.
    */
   public List<List<double[]>> getSubElementsCoordsAboveCrack() {
@@ -711,6 +714,7 @@ public class Partitioning2D implements java.io.Serializable {
   }
 
   /**
+   * getSubElementsCoordsBelowCrack.
    * @return Returns the subElementsCoordsBelowCrack.
    */
   public List<List<double[]>> getSubElementsCoordsBelowCrack() {

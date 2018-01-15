@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.xyzplot.view.InternalInterfaceXyzPlot;
  * 
  * @author Samuel Penna, Filipe Emanuel.
  * @since October 2012.
- * @see gui.command.Command.
+ * @see gui.command.Command
  */
 public class LoadXyzPlotCommand implements Command {
 

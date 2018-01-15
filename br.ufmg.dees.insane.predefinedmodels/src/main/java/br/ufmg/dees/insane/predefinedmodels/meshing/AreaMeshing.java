@@ -62,6 +62,7 @@ public abstract class AreaMeshing {
   private ArrayList<AreaMeshingLayer> layersForElements;
 
   /**
+   * getLayersForElements.
    * @return The layersForElements.
    **/
   public ArrayList<AreaMeshingLayer> getLayersForElements() {
@@ -69,6 +70,7 @@ public abstract class AreaMeshing {
   }
 
   /**
+   * setLayersForElements.
    * @param layersForElements The layersForElements to be set.
    **/
   public void setLayersForElements(ArrayList<AreaMeshingLayer> layersForElements) {
@@ -76,6 +78,7 @@ public abstract class AreaMeshing {
   }
 
   /**
+   * createSurfaceMesh.
    * @param model A BemModel.
    * @param surfaceGeometry An ArrayList of GeometrySurface.
    * @param nodesinternal A boolean.
@@ -93,6 +96,7 @@ public abstract class AreaMeshing {
   }
 
   /**
+   * createSurfaceMesh.
    * @param model A BemModel.
    * @param surfaceGeometry An ArrayList of GeometrySurface.
    * @param nodesinternal A boolean.
@@ -103,6 +107,7 @@ public abstract class AreaMeshing {
   public abstract void createSurfaceMesh(Model model, GeometrySurface surfaceGeometry, boolean nodesinternal, boolean nodesactive, boolean elementsinternal, boolean elementsactive);
 
   /**
+   * createElementsForGivenRow.
    * @param model A BemModel.
    * @param surfaceGeometry An ArrayList of GeometrySurface.
    * @param internal A boolean.
@@ -384,6 +389,7 @@ public abstract class AreaMeshing {
   }
 
   /**
+   * getCoordsByline.
    * @param initialLayer A CellMeshLayer.
    * @param finalLayer A CellMeshLayer.
    * @param nodeIndex A Integer.
@@ -414,6 +420,7 @@ public abstract class AreaMeshing {
   }
 
   /**
+   * getAvgSideLengthOfARow.
    * @param row A CellMeshingLayer.
    * @return The sideLength.
    */
@@ -435,6 +442,7 @@ public abstract class AreaMeshing {
   }
 
   /**
+   * setImposedElementDiscontinuities.
    * @param model A BemModel.
    **/
   public static void setImposedElementDiscontinuities(BemModel model) {
@@ -499,6 +507,7 @@ public abstract class AreaMeshing {
   }
 
   /**
+   * checkForBoundaryAndDefineLambdasT2.
    * @param model A BemModel.
    * @param be A BemElement.
    * @return A double[].
@@ -552,6 +561,7 @@ public abstract class AreaMeshing {
   }
 
   /**
+   * checkForBoundaryAndDefineLambdasT1.
    * @param model A BemModel.
    * @param be A BemElement.
    * @return A double[].
@@ -639,6 +649,7 @@ public abstract class AreaMeshing {
   }
 
   /**
+   * createCentroidNode.
    * @param model The Model.
    * @param p1 A point.
    * @param p2 A point.

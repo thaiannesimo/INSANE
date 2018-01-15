@@ -47,7 +47,6 @@ import javax.swing.border.EmptyBorder;
 /**
  * InfluenceLineTextValues class.
  * @author spenna
- *
  */
 public class InfluenceLineTextValues extends JFrame {
 
@@ -62,6 +61,7 @@ public class InfluenceLineTextValues extends JFrame {
   private final JList<Object> sectionList = new JList<Object>();
 
   /**
+   * Constructor.
    * @param sectionsMap sections.
    */
   public InfluenceLineTextValues(HashMap<String, String[]> sectionsMap) {
@@ -182,15 +182,8 @@ public class InfluenceLineTextValues extends JFrame {
     selectedSectionsList.setModel(selectedListModel);
   }
 
-  // public String[] getSectionsEffortsList() {
-  // return sectionsEffortsList;
-  // }
-  //
-  // public void setSectionsEffortsList(String[] keysEffortsList) {
-  // this.sectionsEffortsList = keysEffortsList;
-  // }
-
   /**
+   * getSectionsMap.
    * @return sections.
    */
   public HashMap<String, String[]> getSectionsMap() {
@@ -198,6 +191,7 @@ public class InfluenceLineTextValues extends JFrame {
   }
 
   /**
+   * setSectionsMap.
    * @param sectionsMap sections.
    */
   public void setSectionsMap(HashMap<String, String[]> sectionsMap) {
@@ -206,7 +200,6 @@ public class InfluenceLineTextValues extends JFrame {
 
   /**
    * A class to specialize a abstract list.
-   * 
    * @author Samuel Silva Penna
    */
   class InnerListInfluenceLineModel extends AbstractListModel<Object> {
@@ -217,7 +210,6 @@ public class InfluenceLineTextValues extends JFrame {
 
     /**
      * The constructor of this class.
-     * 
      * @param strings strings.
      */
     public InnerListInfluenceLineModel(String[] strings) {
@@ -232,6 +224,7 @@ public class InfluenceLineTextValues extends JFrame {
     }
 
     /**
+     * add.
      * @param addList addList.
      */
     public void add(String[] addList) {
@@ -246,6 +239,7 @@ public class InfluenceLineTextValues extends JFrame {
     }
 
     /**
+     * remove.
      * @param removeList removeList.
      */
     public void remove(String[] removeList) {
@@ -263,6 +257,7 @@ public class InfluenceLineTextValues extends JFrame {
     }
 
     /**
+     * toList.
      * @param temp temp.
      * @return a list.
      */
@@ -275,6 +270,7 @@ public class InfluenceLineTextValues extends JFrame {
     }
 
     /**
+     * toArray.
      * @param temp temp.
      * @return an array.
      */
@@ -287,6 +283,7 @@ public class InfluenceLineTextValues extends JFrame {
     }
 
     /**
+     * getElementAt.
      * @param index index.
      * @return length.
      */
@@ -295,6 +292,7 @@ public class InfluenceLineTextValues extends JFrame {
     }
 
     /**
+     * getSize.
      * @return length.
      */
     public int getSize() {
@@ -303,7 +301,6 @@ public class InfluenceLineTextValues extends JFrame {
 
     /**
      * The method return the strings.
-     * 
      * @return the strings.
      */
     public String[] getStrings() {
@@ -312,7 +309,6 @@ public class InfluenceLineTextValues extends JFrame {
 
     /**
      * Set the strings to strings.
-     * 
      * @param strings the strings to set
      */
     public void setStrings(String[] strings) {

@@ -98,6 +98,7 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   private List<Degeneration> boundariesIntegrationPoints = new ArrayList<Degeneration>();
 
   /**
+   * getBoundariesIntegrationPoints.
    * @return The list of boundaries integration points.
    */
   public List<Degeneration> getBoundariesIntegrationPoints() {
@@ -105,6 +106,7 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   }
 
   /**
+   * setBoundariesIntegrationPoints.
    * @param boundariesIntegrationPoints The boundaries integration points to set.
    */
   public void setBoundariesIntegrationPoints(List<Degeneration> boundariesIntegrationPoints) {
@@ -117,6 +119,7 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   }
 
   /**
+   * getElm.
    * @return element.
    */
   public ParametricElement getElm() {
@@ -134,6 +137,7 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   }
 
   /**
+   * addBoundaryIntegrationPoint.
    * @param dg The Degeneration point to be added to the boundaries integration points list.
    */
   public void addBoundaryIntegrationPoint(Degeneration dg) {
@@ -278,6 +282,7 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   }
 
   /**
+   * getListOfSegments.
    * @return A list of inner boundaries.
    */
   public List<Segment> getListOfSegments() {
@@ -394,6 +399,7 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   }
 
   /**
+   * findPointSupportDomain.
    * @param x point 3d
    * @param domainNodes domain nodes
    * @param listOfSegments segments
@@ -629,6 +635,7 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   }
 
   /**
+   * getArea.
    * @return The area of this integration cell.
    */
   public double getArea() {

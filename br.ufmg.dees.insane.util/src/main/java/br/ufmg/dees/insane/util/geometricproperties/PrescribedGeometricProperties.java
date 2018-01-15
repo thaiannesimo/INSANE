@@ -30,7 +30,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing GeometricProperties.
- * 
  * @author Marcos Fonseca, Pitangueira, Fuina
  * @since 20/11/2005
  */
@@ -46,15 +45,14 @@ public class PrescribedGeometricProperties implements GeometricProperties {
 
   /**
    * Constructor.
-   * 
-   * @param a
-   *          properties
+   * @param a properties
    */
   public PrescribedGeometricProperties(ArrayList<Double> a) {
     this.properties = a;
   }
 
   /**
+   * getProperties.
    * @return Returns the properties.
    */
   public ArrayList<Double> getProperties() {
@@ -62,8 +60,8 @@ public class PrescribedGeometricProperties implements GeometricProperties {
   }
 
   /**
-   * @param properties
-   *          The properties to set.
+   * setProperties.
+   * @param properties The properties to set.
    */
   public void setProperties(ArrayList<Double> properties) {
     this.properties = properties;

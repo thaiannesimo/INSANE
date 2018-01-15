@@ -31,7 +31,6 @@ import java.util.ListIterator;
 
 /**
  * A class representing DomainDiscretizedGeometricProperties.
- * 
  * @author Marcos Fonseca, Roque Pitangueira, Jamile Fuina
  * @since 22/11/2006
  */
@@ -48,15 +47,14 @@ public class DomainDiscretizedGeometricProperties implements GeometricProperties
 
   /**
    * Constructor.
-   * 
-   * @param a
-   *          geometric point list
+   * @param a geometric point list
    */
   public DomainDiscretizedGeometricProperties(ArrayList<IGeometricPoint> a) {
     this.setGeomPoints(a);
   }
 
   /**
+   * getGeomPointsList.
    * @return Returns the geomPoints.
    */
   public ArrayList<IGeometricPoint> getGeomPointsList() {
@@ -64,8 +62,8 @@ public class DomainDiscretizedGeometricProperties implements GeometricProperties
   }
 
   /**
-   * @param geomPoints
-   *          The geomPoints to set.
+   * setGeomPoints.
+   * @param geomPoints The geomPoints to set.
    */
   public void setGeomPoints(ArrayList<IGeometricPoint> geomPoints) {
     this.geomPoints = geomPoints;
@@ -73,7 +71,6 @@ public class DomainDiscretizedGeometricProperties implements GeometricProperties
 
   /**
    * Returns number of geometric points.
-   * 
    * @return number of geometric points
    */
   public int getNumberOfGeometricPoints() {
@@ -82,11 +79,8 @@ public class DomainDiscretizedGeometricProperties implements GeometricProperties
 
   /**
    * Returns geometric point.
-   * 
-   * @param y
-   *          y coord
-   * @param z
-   *          z coord
+   * @param y y coord
+   * @param z z coord
    * @return geometric point
    */
   public IGeometricPoint getGeometricPoint(double y, double z) {
@@ -103,13 +97,9 @@ public class DomainDiscretizedGeometricProperties implements GeometricProperties
 
   /**
    * Returns geometric point.
-   * 
-   * @param x
-   *          x coord
-   * @param y
-   *          y coord
-   * @param z
-   *          z coord
+   * @param x x coord
+   * @param y y coord
+   * @param z z coord
    * @return geometric point
    */
   public IGeometricPoint getGeometricPoint(double x, double y, double z) {
@@ -126,9 +116,7 @@ public class DomainDiscretizedGeometricProperties implements GeometricProperties
 
   /**
    * Adds a geometric point.
-   * 
-   * @param a
-   *          a geometric point
+   * @param a a geometric point
    */
   public void add(IGeometricPoint a) {
     geomPoints.add(a);
@@ -136,9 +124,7 @@ public class DomainDiscretizedGeometricProperties implements GeometricProperties
 
   /**
    * Removes a geometric point.
-   * 
-   * @param a
-   *          a geometric point
+   * @param a a geometric point
    */
   public void remove(IGeometricPoint a) {
     geomPoints.remove(a);
@@ -165,8 +151,7 @@ public class DomainDiscretizedGeometricProperties implements GeometricProperties
     ListIterator<IGeometricPoint> gs = this.geomPoints.listIterator();
     while (gs.hasNext()) {
       g = gs.next();
-      inertiaY += g.getVolume().getDy() * g.getVolume().getDz() * g.getVolume().getDz() * g.getVolume().getDz() / 12.0
-          + g.getVolume().volume() * g.getPoint().getZ() * g.getPoint().getZ();
+      inertiaY += g.getVolume().getDy() * g.getVolume().getDz() * g.getVolume().getDz() * g.getVolume().getDz() / 12.0 + g.getVolume().volume() * g.getPoint().getZ() * g.getPoint().getZ();
     }
     return (inertiaY);
   }
@@ -179,8 +164,7 @@ public class DomainDiscretizedGeometricProperties implements GeometricProperties
     ListIterator<IGeometricPoint> gs = this.geomPoints.listIterator();
     while (gs.hasNext()) {
       g = gs.next();
-      inertiaZ += g.getVolume().getDz() * g.getVolume().getDy() * g.getVolume().getDy() * g.getVolume().getDy() / 12.0
-          + g.getVolume().volume() * g.getPoint().getY() * g.getPoint().getY();
+      inertiaZ += g.getVolume().getDz() * g.getVolume().getDy() * g.getVolume().getDy() * g.getVolume().getDy() / 12.0 + g.getVolume().volume() * g.getPoint().getY() * g.getPoint().getY();
     }
     return (inertiaZ);
   }

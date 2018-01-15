@@ -58,7 +58,6 @@ import java.util.Calendar;
 
 /**
  * An abstract class that represents the top level of the Report Hierarchy.
- * 
  * @author Carlos Henrique Belem Vilela
  * @since 15/03/2010
  */
@@ -120,8 +119,7 @@ public abstract class Report {
   private static Font fontTable = new Font(FontFamily.HELVETICA, 10.0f, Font.BOLD);
 
   /**
-   * A method to initialize the document and add the first page of the report
-   * (header).
+   * A method to initialize the document and add the first page of the report (header).
    */
   public void init() {
     try {
@@ -267,7 +265,7 @@ public abstract class Report {
 
       bottomInfoPh.add(Chunk.NEWLINE);
 
-      Chunk infoCSs1 = new Chunk("   Número de Seções Transversais: "); 
+      Chunk infoCSs1 = new Chunk("   Número de Seções Transversais: ");
 
       infoCSs1.setFont(fontBold);
       bottomInfoPh.add(infoCSs1);
@@ -315,14 +313,12 @@ public abstract class Report {
 
   /**
    * An abstract method that composes the report.
-   * 
    * @return True if the report was correctly generated
    */
   public abstract boolean composeReport();
 
   /**
    * A method to get the Document instance.
-   * 
    * @return The Document instance
    */
   public Document getDocument() {
@@ -331,9 +327,7 @@ public abstract class Report {
 
   /**
    * A method to set the file.
-   * 
-   * @param file
-   *          The File to set
+   * @param file The File to set
    */
   public void setFile(File file) {
     this.file = file;
@@ -341,7 +335,6 @@ public abstract class Report {
 
   /**
    * A method to get the file.
-   * 
    * @return The File
    */
   public File getFile() {
@@ -350,9 +343,7 @@ public abstract class Report {
 
   /**
    * A method to set the path.
-   * 
-   * @param path
-   *          The path to set
+   * @param path The path to set
    */
   public void setPath(String path) {
     this.path = path;
@@ -360,7 +351,6 @@ public abstract class Report {
 
   /**
    * A method to get the path.
-   * 
    * @return The path
    */
   public String getPath() {
@@ -369,7 +359,6 @@ public abstract class Report {
 
   /**
    * A method to get the PdfWriter.
-   * 
    * @return The PdfWriter
    */
   public PdfWriter getPdfWriter() {
@@ -378,9 +367,7 @@ public abstract class Report {
 
   /**
    * A method to set the Half Edge Data Structure.
-   * 
-   * @param dataStructure
-   *          The Half Edge Data Structure
+   * @param dataStructure The Half Edge Data Structure
    */
   public void setDataStructure(Model dataStructure) {
     this.dataStructure = dataStructure;
@@ -388,7 +375,6 @@ public abstract class Report {
 
   /**
    * A method to get the Half Edge Data Structure.
-   * 
    * @return The Half Edge Data Structure
    */
   public Model getDataStructure() {
@@ -397,9 +383,7 @@ public abstract class Report {
 
   /**
    * A method to set the Combinable.
-   * 
-   * @param combinable
-   *          The Combinable
+   * @param combinable The Combinable
    */
   public void setCombinable(Combinable combinable) {
     this.combinable = combinable;
@@ -407,7 +391,6 @@ public abstract class Report {
 
   /**
    * A method to get the Combinable.
-   * 
    * @return The Combinable
    */
   public Combinable getCombinable() {
@@ -416,7 +399,6 @@ public abstract class Report {
 
   /**
    * A method to get the active Load Combination label.
-   * 
    * @return The active Load Combination label
    */
   public String getLoadComb() {
@@ -425,9 +407,7 @@ public abstract class Report {
 
   /**
    * A method to set the active Load Combination label.
-   * 
-   * @param loadComb
-   *          the active Load Combination label
+   * @param loadComb the active Load Combination label
    */
   public void setLoadComb(String loadComb) {
     this.loadComb = loadComb;
@@ -435,7 +415,6 @@ public abstract class Report {
 
   /**
    * A method to get the font.
-   * 
    * @param s The font type
    * @return The font
    */
@@ -456,9 +435,7 @@ public abstract class Report {
   }
 
   /**
-   * A method to get the Analysis Model label (considering the Portuguese
-   * language).
-   * 
+   * A method to get the Analysis Model label (considering the Portuguese language).
    * @return label The Analysis Model label
    */
   public String getAnalysisModelLabel() {
@@ -482,12 +459,10 @@ public abstract class Report {
   }
 
   /**
-   * @param file
-   *          file
-   * @param path
-   *          path
-   * @param model
-   *          model
+   * getReport.
+   * @param file file
+   * @param path path
+   * @param model model
    * @return true or false.
    */
   public static boolean getReport(File file, String path, Model model) {
@@ -499,18 +474,14 @@ public abstract class Report {
   }
 
   /**
-   * Inner class "DateUtils" to get the current date and time. "stolen from
-   * www.rgagnon.com/javadetails/java-0106.html"
-   * 
+   * Inner class "DateUtils" to get the current date and time. "stolen from www.rgagnon.com/javadetails/java-0106.html"
    * @author Carlos Henrique Belem Vilela
    * @since 17/03/2010
    */
   private static class DateUtils {
     /**
      * A method to get the current date or time.
-     * 
-     * @param dateFormat
-     *          the dateFormat (String)
+     * @param dateFormat the dateFormat (String)
      * @return the current date or time
      */
     public static String now(String dateFormat) {

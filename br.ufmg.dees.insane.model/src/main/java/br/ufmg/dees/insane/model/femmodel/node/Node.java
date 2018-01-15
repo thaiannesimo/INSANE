@@ -548,6 +548,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
   }
 
   /**
+   * readObject.
    * @param stream stream.
    * @throws IOException exception
    * @throws ClassNotFoundException exception

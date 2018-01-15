@@ -713,6 +713,7 @@ public class GeneralInternalInterfaceGeoJogl extends InternalInterfaceGeoJogl im
   }
 
   /**
+   * Returns model.
    * @return model.
    */
   public HalfEdgeDataStructure getModel() {

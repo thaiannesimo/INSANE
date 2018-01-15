@@ -360,6 +360,7 @@ public class BemElement extends ParametricElement {
   }
 
   /**
+   * getFirstBieKernelsForIntegration.
    * @param cp The collocation node.
    * @param bieKernels A HashMap of String, int[] with the kernels to be integrated.
    * @param bieKernelsSingularIntegrators A HashMap of String, BemSingularIntegrator with the singular integration
@@ -407,6 +408,7 @@ public class BemElement extends ParametricElement {
   }
 
   /**
+   * getSecondBieKernelsForIntegration.
    * @param cp The collocation node.
    * @param bieKernels A HashMap of String, int[] with the kernels to be integrated.
    * @param bieKernelsSingularIntegrators A HashMap of String, BemSingularIntegrator with the singular integration

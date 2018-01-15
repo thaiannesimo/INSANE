@@ -398,6 +398,7 @@ public class ThermoStructural extends Solution implements Observer, Serializable
   }
 
   /**
+   * giveMeDisplacement.
    * @param b global coordinate
    * @param e1 is the element that b lies on it
    * @return Ivector.

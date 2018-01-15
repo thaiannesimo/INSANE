@@ -38,6 +38,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
+ * IDiagrams.
  * @author Samuel Silva Penna & Roque Pitangueira.
  * @since 18/06/2010
  */
@@ -119,6 +120,7 @@ public class IDiagrams implements Serializable {
   }
 
   /**
+   * getForceLabels.
    * @return Force labels.
    */
   public String[] getForceLabels() {
@@ -126,6 +128,7 @@ public class IDiagrams implements Serializable {
   }
 
   /**
+   * setForceLabels.
    * @param forceLabels labels.
    */
   public void setForceLabels(String[] forceLabels) {
@@ -133,6 +136,7 @@ public class IDiagrams implements Serializable {
   }
 
   /**
+   * StringPointValues.
    * @return displacements.
    */
   public StringPointValues getDisplacementLabels() {
@@ -148,6 +152,7 @@ public class IDiagrams implements Serializable {
   }
 
   /**
+   * getGlobalDisp.
    * @return IVector.
    */
   public IVector getGlobalDisp() {

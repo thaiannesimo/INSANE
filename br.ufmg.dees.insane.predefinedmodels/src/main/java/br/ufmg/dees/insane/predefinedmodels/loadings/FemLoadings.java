@@ -55,6 +55,7 @@ import java.util.HashMap;
 public class FemLoadings {
 
   /**
+   * applyConstantLoadOnEdge.
    * @param dT A double[].
    * @param g A GeometryElement.
    * @param model A Model.
@@ -131,6 +132,7 @@ public class FemLoadings {
   }
 
   /**
+   * applyConstantLoadOnEdgeLocalSystem.
    * @param dT A double[].
    * @param g A GeometryElement.
    * @param model A Model.
@@ -211,6 +213,7 @@ public class FemLoadings {
   }
 
   /**
+   * applyLinearVaryingLoadOnEdge.
    * @param dTi A double[].
    * @param dTf A double[].
    * @param g A GeometryElement.
@@ -293,6 +296,7 @@ public class FemLoadings {
   }
 
   /**
+   * consistencyTestForDefiningTractionLoad.
    * @param bpv A BooleanPointValues.
    */
   private static void consistencyTestForDefiningTractionLoad(BooleanPointValues bpv) {
@@ -308,6 +312,7 @@ public class FemLoadings {
   }
 
   /**
+   * setUpLoadingObjects.
    * @param model A BemModel.
    **/
   public static void setUpLoadingObjects(Model model) {
@@ -334,6 +339,7 @@ public class FemLoadings {
   }
 
   /**
+   * addToModelLabel.
    * @param model A BemModel.
    * @param s A String.
    */

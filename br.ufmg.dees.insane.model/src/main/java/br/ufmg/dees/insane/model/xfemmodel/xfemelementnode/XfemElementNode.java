@@ -75,6 +75,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
+   * getElementsThatIbelongTo.
    * @return Returns the elementsThatIbelongTo.
    */
   @SuppressWarnings({ "unchecked", "rawtypes" })
@@ -86,6 +87,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
+   * setElementsThatIbelongTo.
    * @param element elementsThatIbelongTo The elementsThatIbelongTo to set.
    */
   @SuppressWarnings({ "rawtypes", "unchecked" })
@@ -97,6 +99,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
+   * isUpdated.
    * @return Returns the isUpdated.
    */
   @SuppressWarnings("unchecked")
@@ -108,6 +111,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
+   * setUpdated.
    * @param isUpdated The isUpdated to set.
    */
   @SuppressWarnings({ "unchecked", "rawtypes" })
@@ -127,6 +131,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
+   * getIsEnriched.
    * @return Returns the isEnriched.
    */
   @SuppressWarnings("unchecked")
@@ -138,6 +143,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
+   * setIsEnriched.
    * @param isEnriched The isEnriched to set.
    */
   @SuppressWarnings({ "unchecked", "rawtypes" })
@@ -149,6 +155,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
+   * getEnrichmentItemListOfNode.
    * @return Returns the enrichmentitemListOfNode.
    */
   @SuppressWarnings({ "unchecked", "rawtypes" })
@@ -160,6 +167,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
+   * setEnrichmentItemListOfNode.
    * @param enrichmentitemListOfNode The enrichmentitemListOfNode to set.
    */
   @SuppressWarnings({ "unchecked", "rawtypes" })
@@ -255,6 +263,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
+   * resolveLinearDependency.
    * @param enrItem The provided Enrichment Item.
    * @param model model
    */
@@ -566,6 +575,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
+   * getPosition.
    * @return Returns the Position in regard of crack.
    */
   @SuppressWarnings("unchecked")
@@ -577,6 +587,7 @@ public class XfemElementNode extends ElementNode {
   }
 
   /**
+   * setPosition.
    * @param position Sets the Position in regard of crack.
    */
   @SuppressWarnings({ "unchecked", "rawtypes" })

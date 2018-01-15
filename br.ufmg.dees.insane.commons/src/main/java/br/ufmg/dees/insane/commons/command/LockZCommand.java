@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * LockZ Command.
- * @author
  * @since April 2009
  */
 public class LockZCommand implements Command {

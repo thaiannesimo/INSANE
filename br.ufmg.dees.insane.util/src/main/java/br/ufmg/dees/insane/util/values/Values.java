@@ -102,6 +102,7 @@ public class Values implements Serializable {
   }
 
   /**
+   * getDomainLoad.
    * @param edgeLabel label
    * @param valueLabel label.
    * @return domain value.

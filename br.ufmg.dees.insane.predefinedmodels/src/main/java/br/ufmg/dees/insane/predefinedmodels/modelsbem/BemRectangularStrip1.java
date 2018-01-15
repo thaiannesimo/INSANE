@@ -381,6 +381,7 @@ public class BemRectangularStrip1 extends BemModelInstance {
   }
 
   /**
+   * setModelMaterialParameters.
    * @param pdE A double.
    * @param pdNu A double.
    * @param pmatvonParameters A double.
@@ -395,6 +396,7 @@ public class BemRectangularStrip1 extends BemModelInstance {
   }
 
   /**
+   * setModelDimensionsParameters.
    * @param plength A double.
    * @param pheight A double.
    */
@@ -407,6 +409,7 @@ public class BemRectangularStrip1 extends BemModelInstance {
   }
 
   /**
+   * setModelDircretizationParameters.
    * @param pnunFactorlessElementsL A int.
    * @param pnunFactorlessElementsH A int.
    */
@@ -419,6 +422,7 @@ public class BemRectangularStrip1 extends BemModelInstance {
   }
 
   /**
+   * setModelDispCtrlParameters.
    * @param node A double.
    * @param direction A double.
    * @param value A double.
@@ -430,6 +434,7 @@ public class BemRectangularStrip1 extends BemModelInstance {
   }
 
   /**
+   * setModelLoadParameters.
    * @param pload A Load.
    * @param pq A double.
    */

@@ -109,6 +109,7 @@ public class SlfiCmOliver extends IsotropicConstitutiveModelFilter implements Se
   }
 
   /**
+   * getEquivalentStrain.
    * @param strainTensor strain.
    * @param am analysis model.
    * @param mat material.
@@ -129,6 +130,7 @@ public class SlfiCmOliver extends IsotropicConstitutiveModelFilter implements Se
   }
 
   /**
+   * getPositiveStrainsEigenvalues.
    * @param strainEigenvalues strain.
    * @return tensor.
    */

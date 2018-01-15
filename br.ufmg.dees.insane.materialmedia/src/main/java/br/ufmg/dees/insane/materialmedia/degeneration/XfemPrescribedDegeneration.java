@@ -72,6 +72,7 @@ public class XfemPrescribedDegeneration extends PrescribedDegeneration {
   }
 
   /**
+   * isPickedForCrackDirectionComputation.
    * @return true or false.
    */
   public boolean isPickedForCrackDirectionComputation() {
@@ -79,6 +80,7 @@ public class XfemPrescribedDegeneration extends PrescribedDegeneration {
   }
 
   /**
+   * setPickedForCrackDirectionComputation.
    * @param isPickedForCrackDirectionComputation true or false.
    */
   public void setPickedForCrackDirectionComputation(boolean isPickedForCrackDirectionComputation) {

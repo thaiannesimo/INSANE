@@ -27,12 +27,10 @@
 package br.ufmg.dees.insane.commons.view.jogl;
 
 /**
+ * Adapted from: Created by IntelliJ IDEA. User: pepijn Date: Aug 7, 2005 Time: 6:01:31 PM To
+ *        change this template use File | Settings | File Templates.
  * @author Samuel Silva Penna
- * @since October 2008.
- * 
- *        Adapted from: Created by IntelliJ IDEA. User: pepijn Date: Aug 7, 2005
- *        Time: 6:01:31 PM To change this template use File | Settings | File
- *        Templates.
+ * @since October 2008. 
  */
 public class Quat4f {
 

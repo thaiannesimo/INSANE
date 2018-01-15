@@ -102,6 +102,7 @@ public class Loading implements Serializable {
   }
 
   /**
+   * getDomainLoad.
    * @param edgeLabel label
    * @param loadLabel label.
    * @return domain load.

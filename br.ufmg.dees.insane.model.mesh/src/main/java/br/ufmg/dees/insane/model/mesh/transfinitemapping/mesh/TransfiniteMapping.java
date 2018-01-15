@@ -48,6 +48,7 @@ import java.util.Date;
 import java.util.LinkedList;
 
 /**
+ * TransfiniteMapping class.
  * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
  * @since September, 2014.
  */

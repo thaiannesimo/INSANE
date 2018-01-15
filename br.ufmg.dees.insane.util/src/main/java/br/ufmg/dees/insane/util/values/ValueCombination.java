@@ -60,6 +60,7 @@ public class ValueCombination implements Serializable {
   }
 
   /**
+   * getLabel.
    * @return Returns the label.
    */
   public String getLabel() {
@@ -67,6 +68,7 @@ public class ValueCombination implements Serializable {
   }
 
   /**
+   * setLabel.
    * @param label The label to set.
    */
   public void setLabel(String label) {

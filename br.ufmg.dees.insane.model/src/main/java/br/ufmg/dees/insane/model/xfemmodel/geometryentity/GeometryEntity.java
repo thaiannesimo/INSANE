@@ -55,6 +55,7 @@ public abstract class GeometryEntity implements java.io.Serializable {
   }
 
   /**
+   * getLabel.
    * @return Returns the label.
    */
   public String getLabel() {
@@ -62,6 +63,7 @@ public abstract class GeometryEntity implements java.io.Serializable {
   }
 
   /**
+   * setLabel.
    * @param label The label to set.
    */
   public void setLabel(String label) {
@@ -69,6 +71,7 @@ public abstract class GeometryEntity implements java.io.Serializable {
   }
 
   /**
+   * getMyGeoDescription.
    * @return Returns the myGeoDescription.
    */
   public GeometryDescription getMyGeoDescription() {
@@ -76,6 +79,7 @@ public abstract class GeometryEntity implements java.io.Serializable {
   }
 
   /**
+   * setMyGeoDescription.
    * @param myGeoDescription The myGeoDescription to set.
    */
   public void setMyGeoDescription(GeometryDescription myGeoDescription) {

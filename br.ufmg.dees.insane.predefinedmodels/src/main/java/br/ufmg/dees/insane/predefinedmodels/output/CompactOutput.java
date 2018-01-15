@@ -71,6 +71,7 @@ public class CompactOutput {
   private static ArrayList<String> compactOutputFilesInformation = new ArrayList<String>();
 
   /**
+   * writeTestSolution.
    * @param model A BemModel.
    * @param solution A Solution.
    * @param subPath A String.
@@ -131,6 +132,7 @@ public class CompactOutput {
   }
 
   /**
+   * printDateAndExectutionTime.
    * @param seconds A BemModel.
    * @param print A boolean.
    * @return A string to be printed.
@@ -150,6 +152,7 @@ public class CompactOutput {
   }
 
   /**
+   * printModelInfo.
    * @param model A BemModel.
    * @param subPath A String.
    * @param print A boolean.
@@ -189,6 +192,7 @@ public class CompactOutput {
   }
 
   /**
+   * printSolutionInfo.
    * @param solution A Solution.
    * @param print A boolean.
    * @return A string to be printed.
@@ -202,6 +206,7 @@ public class CompactOutput {
   }
 
   /**
+   * printCoordinates.
    * @param model A BemModel.
    * @param print A boolean.
    * @return A string to be printed.
@@ -227,6 +232,7 @@ public class CompactOutput {
   }
 
   /**
+   * printElementsNodesNumbers.
    * @param model A BemModel.
    * @param print A boolean.
    * @return A string to be printed.
@@ -244,6 +250,7 @@ public class CompactOutput {
   }
 
   /**
+   * printNodalLoads.
    * @param model A BemModel.
    * @param print A boolean.
    * @return A string to be printed.
@@ -269,6 +276,7 @@ public class CompactOutput {
   }
 
   /**
+   * printStateVariables.
    * @param model A BemModel.
    * @param print A boolean.
    * @return A string to be printed.
@@ -300,6 +308,7 @@ public class CompactOutput {
   }
 
   /**
+   * printPreviousVariable.
    * @param model A BemModel.
    * @param key A string.
    * @param print A boolean.
@@ -448,6 +457,7 @@ public class CompactOutput {
   }
 
   /**
+   * setFileInformation.
    * @param file A File.
    * @param subPath A String.
    */
@@ -494,6 +504,7 @@ public class CompactOutput {
   }
 
   /**
+   * printCompactNodeInfo.
    * @param node A BemNode.
    * @param print A boolean.
    * @return A string to be printed.
@@ -543,6 +554,7 @@ public class CompactOutput {
   }
 
   /**
+   * printCompactElementInfo.
    * @param element A BemElement.
    * @param print A boolean.
    * @return A string to be printed.
@@ -621,6 +633,7 @@ public class CompactOutput {
   }
 
   /**
+   * writeNodalResults.
    * @param model A Model.
    * @param solution A Solution.
    * @param path A String.
@@ -988,6 +1001,7 @@ public class CompactOutput {
   }
 
   /**
+   * writeMaxMinMeanResults.
    * @param model A Model.
    * @param solution A Solution.
    * @param path A String.

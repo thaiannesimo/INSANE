@@ -234,6 +234,7 @@ public class BemExplicit extends BemAssembler {
   }
 
   /**
+   * evaluateInternalDisplacements.
    * @param ccp A node.
    * @return A vector with the requested variable evaluated.
    */

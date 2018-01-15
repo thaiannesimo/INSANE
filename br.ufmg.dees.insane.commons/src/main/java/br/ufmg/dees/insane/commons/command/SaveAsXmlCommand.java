@@ -41,11 +41,8 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to
- * undo or redo.
- * 
- * @author Procopio, Carlos & Amorim, Maria & Sales, Gabriel & Dolabela, Mateus
- *         & Bernis, Anna.
+ * This class is an implementation of the interface Command. It's unabled to undo or redo.
+ * @author Procopio, Carlos & Amorim, Maria & Sales, Gabriel & Dolabela, Mateus & Bernis, Anna.
  * @since 2015
  */
 
@@ -66,8 +63,7 @@ public class SaveAsXmlCommand implements Command, Runnable {
   private final ExtensionFileFilter filterMesh = new ExtensionFileFilter(new String[] { "imesh" }, "Mesh Files");
 
   /**
-   * the {@link Constructor#}.
-   * 
+   * Constructor.
    * @param parent the internal interface
    * @param extension the interface corresponding extension
    */
@@ -77,8 +73,7 @@ public class SaveAsXmlCommand implements Command, Runnable {
   }
 
   /**
-   * the {@link Constructor#}.
-   * 
+   * Constructor.
    * @param parent the internal interface
    * @param extension the interface corresponding extension
    * @param p the HEDSPersistence for this file
@@ -129,8 +124,7 @@ public class SaveAsXmlCommand implements Command, Runnable {
         }
 
         newdirPath = new File(parentPath + File.separator + fileName);
-        this.p = new HedsPersistence(parent.getView().getController().getModel(),
-            parentPath + File.separator + fileName);
+        this.p = new HedsPersistence(parent.getView().getController().getModel(), parentPath + File.separator + fileName);
         this.p.setName(fileName);
         p.setExtension("." + extension);
 
@@ -142,9 +136,8 @@ public class SaveAsXmlCommand implements Command, Runnable {
           aux = true;
         } else {
           Object[] options = { "Yes", "No" };
-          int answer = JOptionPane.showOptionDialog(null, "The file already exists, do you wish to overwrite it?",
-              "Warning Message - File already exists", JOptionPane.YES_NO_OPTION, JOptionPane.PLAIN_MESSAGE, null,
-              options, null);
+          int answer = JOptionPane.showOptionDialog(null, "The file already exists, do you wish to overwrite it?", "Warning Message - File already exists", JOptionPane.YES_NO_OPTION,
+              JOptionPane.PLAIN_MESSAGE, null, options, null);
 
           if (answer == 0) {
             saveFile();
@@ -176,8 +169,8 @@ public class SaveAsXmlCommand implements Command, Runnable {
   }
 
   /**
-   * @return returnVal The value corresponding to the button chose by the user
-   *         on the FileChooser.
+   * Returns the value corresponding to the button chose by the user on the FileChooser.
+   * @return The value corresponding to the button chose by the user on the FileChooser.
    */
   public int getReturnVal() {
     return returnVal;

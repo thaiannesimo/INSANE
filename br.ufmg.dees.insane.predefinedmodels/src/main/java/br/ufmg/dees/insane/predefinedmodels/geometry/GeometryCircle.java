@@ -44,6 +44,7 @@ public class GeometryCircle extends GeometryEdge {
   private double thetaf = 0.0;
 
   /**
+   * Constructor.
    * @param label A String.
    * @param pi A IPoint3d.
    * @param pf A IPoint3d.
@@ -65,6 +66,7 @@ public class GeometryCircle extends GeometryEdge {
   }
 
   /**
+   * Constructor.
    * @param label A String.
    * @param bpv A BooleanPointValues.
    * @param pi A IPoint3d.
@@ -94,6 +96,7 @@ public class GeometryCircle extends GeometryEdge {
   }
 
   /**
+   * Constructor.
    * @param label A String.
    * @param pi A IPoint3d.
    * @param pf A IPoint3d.
@@ -179,6 +182,7 @@ public class GeometryCircle extends GeometryEdge {
   }
 
   /**
+   * checkAngles.
    * @param thetai A double.
    * @param thetaf A double.
    */

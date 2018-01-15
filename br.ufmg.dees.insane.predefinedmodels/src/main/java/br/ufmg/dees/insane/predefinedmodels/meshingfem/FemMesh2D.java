@@ -42,6 +42,7 @@ import java.util.ArrayList;
 public class FemMesh2D extends FemMesh {
 
   /**
+   * Constructor.
    * @param model A BemModel.
    * @param overallDiscretizationFactor A Integer.
    * @param cornersGeometry An ArrayList of GeometryCorner.

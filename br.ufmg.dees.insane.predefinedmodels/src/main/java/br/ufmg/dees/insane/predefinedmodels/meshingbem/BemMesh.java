@@ -58,6 +58,7 @@ public abstract class BemMesh {
   private int overallDiscretizationFactor;
 
   /**
+   * setOverallFactor.
    * @param overallFactor The overallFactor to be set.
    **/
   public void setOverallFactor(int overallFactor) {
@@ -65,6 +66,7 @@ public abstract class BemMesh {
   }
 
   /**
+   * setCornersGeometry.
    * @param cornersGeometry The cornersGeometry to be set.
    **/
   public void setCornersGeometry(ArrayList<GeometryCorner> cornersGeometry) {
@@ -72,6 +74,7 @@ public abstract class BemMesh {
   }
 
   /**
+   * setEdgesGeometry.
    * @param edgesGeometry The edgesGeometry to be set.
    **/
   public void setEdgesGeometry(ArrayList<GeometryEdge> edgesGeometry) {
@@ -79,6 +82,7 @@ public abstract class BemMesh {
   }
 
   /**
+   * setSurfaceGeometry.
    * @param surfaceGeometry The surfaceGeometry to be set.
    **/
   public void setSurfaceGeometry(ArrayList<GeometrySurface> surfaceGeometry) {
@@ -86,6 +90,7 @@ public abstract class BemMesh {
   }
 
   /**
+   * setModel.
    * @param model A BemModel.
    **/
   public void setModel(BemModel model) {
@@ -93,6 +98,7 @@ public abstract class BemMesh {
   }
 
   /**
+   * getOverallFactor.
    * @return The overallFactor.
    **/
   public int getOverallFactor() {
@@ -100,6 +106,7 @@ public abstract class BemMesh {
   }
 
   /**
+   * getCornersGeometry.
    * @return The cornersGeometry.
    **/
   public ArrayList<GeometryCorner> getCornersGeometry() {
@@ -107,6 +114,7 @@ public abstract class BemMesh {
   }
 
   /**
+   * getEdgesGeometry.
    * @return The edgesGeometry.
    **/
   public ArrayList<GeometryEdge> getEdgesGeometry() {
@@ -114,6 +122,7 @@ public abstract class BemMesh {
   }
 
   /**
+   * getSurfaceGeometry.
    * @return The surfaceGeometry.
    **/
   public ArrayList<GeometrySurface> getSurfaceGeometry() {
@@ -121,6 +130,7 @@ public abstract class BemMesh {
   }
 
   /**
+   * getModel.
    * @return The model.
    **/
   public BemModel getModel() {
@@ -143,12 +153,14 @@ public abstract class BemMesh {
   public abstract void setImposedElementDiscontinuities();
 
   /**
+   * locateAllNodesOnPerimeter.
    * @param accumlatedPerimeter A double.
    * @return A double.
    */
   public abstract double locateAllNodesOnPerimeter(double accumlatedPerimeter);
 
   /**
+   * setParticularNodeBoundaryConditionAtArbitraryPoint.
    * @param model A BemModel.
    * @param p A IPoint3d.
    * @param bpv A BooleanPointValues.
@@ -170,6 +182,7 @@ public abstract class BemMesh {
   }
 
   /**
+   * setParticularNodeBoundaryConditionAlongArbitraryLine.
    * @param model A BemModel.
    * @param pi A IPoint3d.
    * @param pf A IPoint3d.
@@ -196,6 +209,7 @@ public abstract class BemMesh {
   }
 
   /**
+   * changeNodeElementsBoundaryCondition.
    * @param model A BemModel.
    * @param n A BemNode.
    * @param bpv A BooleanPointValues.
@@ -215,6 +229,7 @@ public abstract class BemMesh {
   }
 
   /**
+   * doesPointBelongsToArbitraryLine.
    * @param p A IPoint3d.
    * @param a A IPoint3d.
    * @param b A IPoint3d.
@@ -231,6 +246,7 @@ public abstract class BemMesh {
   }
 
   /**
+   * setParticularNodeBoundaryConditionAlongGivenGeometry.
    * @param g A Geometry.
    * @param bpv A BooleanPointValues.
    */

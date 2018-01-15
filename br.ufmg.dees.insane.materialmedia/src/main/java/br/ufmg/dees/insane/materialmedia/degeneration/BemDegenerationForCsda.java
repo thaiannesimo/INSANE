@@ -263,7 +263,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
   /**
    * Initialization defining the parameters:<br>
    * dPhi: Grad Phi components,<br>
-   * k: localization bandwidth
+   * k: localization bandwidth.
    * @param dPhi An IVector.
    * @param k a double.
    */
@@ -278,7 +278,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
   /**
    * Initialization defining the parameter:<br>
-   * k: localization bandwidths
+   * k: localization bandwidths.
    * @param k a double.
    */
   public void init(double k) {

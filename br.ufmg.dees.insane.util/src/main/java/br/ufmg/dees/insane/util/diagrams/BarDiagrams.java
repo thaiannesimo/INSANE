@@ -46,7 +46,6 @@ import java.util.Iterator;
  * @author Pitangueira, Roque
  * @since 15.05.2011
  * @version 1.0
- * @see IVector, PointValues, PointValueArray
  */
 public abstract class BarDiagrams {
 

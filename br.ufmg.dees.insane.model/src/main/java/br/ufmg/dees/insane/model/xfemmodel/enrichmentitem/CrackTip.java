@@ -109,6 +109,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * isStillInTipElement.
    * @return Returns the stillInTipElement.
    */
   public boolean isStillInTipElement() {
@@ -116,6 +117,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * setStillInTipElement.
    * @param stillInTipElement The stillInTipElement to set.
    */
   public void setStillInTipElement(boolean stillInTipElement) {
@@ -189,6 +191,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * isActive.
    * @return Returns the isActive.
    */
   public boolean isActive() {
@@ -196,6 +199,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * getMyCrackInterior.
    * @return Returns the myCrackInterior.
    */
   public CrackInterior getMyCrackInterior() {
@@ -210,6 +214,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * getTipSegment.
    * @return Returns the tipSegment.
    */
   public Segment getTipSegment() {
@@ -222,6 +227,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * setTipSegment.
    * @param tipSegment The tipSegment to set.
    */
   public void setTipSegment(Segment tipSegment) {
@@ -229,6 +235,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * setActive.
    * @param isActive The isActive to set.
    */
   public void setActive(boolean isActive) {
@@ -236,6 +243,7 @@ public class CrackTip extends EnrichmentItem {
   }
 
   /**
+   * setMyCrackInterior.
    * @param myCrackInterior The myCrackInterior to set.
    */
   public void setMyCrackInterior(CrackInterior myCrackInterior) {

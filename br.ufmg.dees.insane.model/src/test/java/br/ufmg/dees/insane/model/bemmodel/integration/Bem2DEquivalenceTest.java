@@ -717,6 +717,7 @@ public class Bem2DEquivalenceTest extends TestCase {
   }
 
   /**
+   * auxTestEquivalenceUniformField.
    * @param cp A BemNode.
    * @param e A BemElement.
    * @param es A BemElement[].
@@ -740,6 +741,7 @@ public class Bem2DEquivalenceTest extends TestCase {
   }
 
   /**
+   * auxTestEquivalenceDeterminedField.
    * @param cp A BemNode.
    * @param e A BemElement.
    * @param es A BemElement[].
@@ -763,6 +765,7 @@ public class Bem2DEquivalenceTest extends TestCase {
   }
 
   /**
+   * auxTestDomainWeaklyStronglyIntegration.
    * @param cp A BemNode.
    * @param e A BemElement.
    * @param m1 A IMatrix.
@@ -778,6 +781,7 @@ public class Bem2DEquivalenceTest extends TestCase {
   }
 
   /**
+   * auxTestDomainWeaklyStronglyIntegration.
    * @param cp A BemNode.
    * @param e A BemElement.
    * @param v1 A IVector.
@@ -806,6 +810,7 @@ public class Bem2DEquivalenceTest extends TestCase {
   }
 
   /**
+   * multipleCoefficientAndFieldValueMatrices.
    * @param res A IVector.
    * @param m A IMatrix.
    * @param f A IMatrix.
@@ -885,6 +890,7 @@ public class Bem2DEquivalenceTest extends TestCase {
   }
 
   /**
+   * getInternalElementFieldNodalValues.
    * @param be A BemElement.
    * @return A IMatrix.
    */

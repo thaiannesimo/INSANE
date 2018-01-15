@@ -154,6 +154,7 @@ public class SlfiCmMicropolarMazarsB extends IsotropicConstitutiveModelFilter im
   }
 
   /**
+   * getEquivalentStrain.
    * @param t generalized tensor containing the eigenvalues strain tensor in the first sub-tensor, and the
    *          micro-curvature tensor in the second sub-tensor
    * @param am The analysis model
@@ -181,6 +182,7 @@ public class SlfiCmMicropolarMazarsB extends IsotropicConstitutiveModelFilter im
   }
 
   /**
+   * getPositiveStrainsEigenvalues.
    * @param strainEigenvalues strain tensor gamma in the local principal system
    * @return tensor.
    */
@@ -198,6 +200,7 @@ public class SlfiCmMicropolarMazarsB extends IsotropicConstitutiveModelFilter im
   }
 
   /**
+   * getDecomposedStress.
    * @param stress the stress tensor in the local principal system
    * @param sign 1 or -1.
    * @return tensor
@@ -309,6 +312,7 @@ public class SlfiCmMicropolarMazarsB extends IsotropicConstitutiveModelFilter im
   }
 
   /**
+   * getActivationVector.
    * @param tStrains tension strains
    * @param cStrains copmpression strains
    * @return vector.

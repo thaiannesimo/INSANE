@@ -52,6 +52,7 @@ public class Cavendish {
   private int initialNodeNumber;
 
   /**
+   * Constructor.
    * @param d The desired average distance between nodes.
    * @param boundary The boundary
    */

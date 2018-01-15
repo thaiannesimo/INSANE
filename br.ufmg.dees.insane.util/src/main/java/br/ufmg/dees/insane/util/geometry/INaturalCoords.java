@@ -30,7 +30,6 @@ import java.io.Serializable;
 
 /**
  * Class representing INaturalCoords.
- * 
  * @author Roque Pitangueira
  * @since Jul 25, 2005
  */
@@ -51,6 +50,7 @@ public class INaturalCoords implements Serializable {
   private double csi4 = 0.0;
 
   /**
+   * getCsi1.
    * @return Returns the csi1.
    */
   public double getCsi1() {
@@ -58,14 +58,15 @@ public class INaturalCoords implements Serializable {
   }
 
   /**
-   * @param csi1
-   *          The csi1 to set.
+   * setCsi1.
+   * @param csi1 The csi1 to set.
    */
   public void setCsi1(double csi1) {
     this.csi1 = csi1;
   }
 
   /**
+   * getCsi2.
    * @return Returns the csi2.
    */
   public double getCsi2() {
@@ -73,14 +74,15 @@ public class INaturalCoords implements Serializable {
   }
 
   /**
-   * @param csi2
-   *          The csi2 to set.
+   * setCsi2.
+   * @param csi2 The csi2 to set.
    */
   public void setCsi2(double csi2) {
     this.csi2 = csi2;
   }
 
   /**
+   * getCsi3.
    * @return Returns the csi3.
    */
   public double getCsi3() {
@@ -88,14 +90,15 @@ public class INaturalCoords implements Serializable {
   }
 
   /**
-   * @param csi3
-   *          The csi3 to set.
+   * setCsi3.
+   * @param csi3 The csi3 to set.
    */
   public void setCsi3(double csi3) {
     this.csi3 = csi3;
   }
 
   /**
+   * getCsi4.
    * @return Returns the csi4.
    */
   public double getCsi4() {
@@ -103,8 +106,8 @@ public class INaturalCoords implements Serializable {
   }
 
   /**
-   * @param csi4
-   *          The csi4 to set.
+   * setCsi4.
+   * @param csi4 The csi4 to set.
    */
   public void setCsi4(double csi4) {
     this.csi4 = csi4;
@@ -112,7 +115,6 @@ public class INaturalCoords implements Serializable {
 
   /**
    * Returns the natural coords in a double array.
-   * 
    * @return corresponding double
    */
   public double[] toDouble() {

@@ -495,6 +495,7 @@ public abstract class Degeneration implements Serializable {
   }
 
   /**
+   * setMeshFreeValues.
    * @param map the map.
    */
   public void setMeshFreeValues(HashMap<String, Object> map) {

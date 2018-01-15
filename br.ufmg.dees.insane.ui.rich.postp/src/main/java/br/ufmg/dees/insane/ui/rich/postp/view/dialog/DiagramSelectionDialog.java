@@ -561,6 +561,7 @@ public class DiagramSelectionDialog extends JDialog {
     }
   
     /**
+     * add.
      * @param addList addList.
      */
     public void add(String[] addList) {
@@ -575,6 +576,7 @@ public class DiagramSelectionDialog extends JDialog {
     }
   
     /**
+     * remove.
      * @param removeList removeList.
      */
     public void remove(String[] removeList) {
@@ -592,6 +594,7 @@ public class DiagramSelectionDialog extends JDialog {
     }
   
     /**
+     * toList.
      * @param temp temp.
      * @return a list.
      */
@@ -604,6 +607,7 @@ public class DiagramSelectionDialog extends JDialog {
     }
   
     /**
+     * toArray.
      * @param temp temp.
      * @return an array.
      */
@@ -616,6 +620,7 @@ public class DiagramSelectionDialog extends JDialog {
     }
   
     /**
+     * getElementAt.
      * @param index index.
      * @return length.
      */
@@ -624,6 +629,7 @@ public class DiagramSelectionDialog extends JDialog {
     }
   
     /**
+     * getSize.
      * @return length.
      */
     public int getSize() {

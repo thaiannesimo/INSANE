@@ -76,6 +76,7 @@ public class FemValues implements Serializable {
   }
 
   /**
+   * getLabel.
    * @return Returns the label.
    */
   public String getLabel() {
@@ -83,6 +84,7 @@ public class FemValues implements Serializable {
   }
 
   /**
+   * setLabel.
    * @param label The label to set.
    */
   public void setLabel(String label) {

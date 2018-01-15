@@ -48,6 +48,7 @@ public class OrthotropicConstitutiveModelFilter extends MlfConstitutiveModelFilt
   }
 
   /**
+   * getElasticTensor.
    * @param am The analysis model.
    * @param mat The material model.
    * @param cv The constitutives variables.

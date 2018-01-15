@@ -67,6 +67,7 @@ public class TriangularCell extends Triangular {
   private List<Segment> listOfSegments = new ArrayList<Segment>();
 
   /**
+   * getListOfSegments.
    * @return A list of inner boundaries.
    */
   public List<Segment> getListOfSegments() {
@@ -187,6 +188,7 @@ public class TriangularCell extends Triangular {
   }
 
   /**
+   * findPointSupportDomain.
    * @param x point 3d
    * @param cellSupportNodes support cells
    * @param listOfSegments segments

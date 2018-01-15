@@ -36,8 +36,8 @@ import java.beans.PropertyVetoException;
 import javax.swing.JInternalFrame;
 
 /**
- * @author Vilela, Carlos Henrique Belem & Fonseca, Flavio & Pitangueira, Roque
- *         & Penna, Samuel.
+ * TileViewCommand.
+ * @author Vilela, Carlos Henrique Belem & Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel.
  * @since 2009
  */
 

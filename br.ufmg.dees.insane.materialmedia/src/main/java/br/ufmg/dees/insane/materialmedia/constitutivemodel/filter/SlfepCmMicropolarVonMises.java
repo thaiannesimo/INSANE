@@ -147,6 +147,7 @@ public class SlfepCmMicropolarVonMises extends MicromorphicElastoPlasticConstitu
   }
 
   /**
+   * getJ2.
    * @param cv cv.
    * @param mat the material
    * @return j2.
@@ -562,6 +563,7 @@ public class SlfepCmMicropolarVonMises extends MicromorphicElastoPlasticConstitu
   }
 
   /**
+   * getNumHardeningInternalVariables.
    * @return Return the number of hardening internal variables.
    */
   public int getNumHardeningInternalVariables() {

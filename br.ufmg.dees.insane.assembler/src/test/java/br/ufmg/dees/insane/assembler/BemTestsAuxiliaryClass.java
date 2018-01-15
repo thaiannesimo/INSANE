@@ -219,6 +219,7 @@ public class BemTestsAuxiliaryClass {
   }
 
   /**
+   * applySetInitialField.
    * @param set temp.
    */
   private static void applySetInitialField(Object[] set) {
@@ -560,6 +561,7 @@ public class BemTestsAuxiliaryClass {
   }
 
   /**
+   * Compares two matrices.
    * @param m1 reference matrix.
    * @param m2 test matrix.
    * @param e tolerance.

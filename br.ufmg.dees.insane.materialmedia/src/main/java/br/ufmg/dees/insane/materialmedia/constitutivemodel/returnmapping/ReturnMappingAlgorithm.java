@@ -107,6 +107,7 @@ public abstract class ReturnMappingAlgorithm {
   }
 
   /**
+   * ReturnNotAchieved.
    * @author Samuel Silva Penna A class for a exception.
    */
   final class ReturnNotAchieved extends Exception {

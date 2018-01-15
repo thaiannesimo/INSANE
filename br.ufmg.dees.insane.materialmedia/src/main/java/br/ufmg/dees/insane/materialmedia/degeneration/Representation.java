@@ -109,6 +109,7 @@ public class Representation implements Serializable {
   }
 
   /**
+   * getAnalysisModel.
    * @return Returns the Analysis Model.
    */
   public AnalysisModel getAnalysisModel() {
@@ -116,6 +117,7 @@ public class Representation implements Serializable {
   }
 
   /**
+   * setAnalysisModel.
    * @param am The Analysis Model to set.
    */
   public void setAnalysisModel(AnalysisModel am) {
@@ -180,6 +182,7 @@ public class Representation implements Serializable {
   }
 
   /**
+   * getPreviousVariables.
    * @return Returns the previousVariables.
    */
   public HashMap<Object, Object> getPreviousVariables() {
@@ -212,6 +215,7 @@ public class Representation implements Serializable {
   }
 
   /**
+   * setPreviousVariables.
    * @param previousVariables The previousVariables to set.
    */
   public void setPreviousVariables(HashMap<Object, Object> previousVariables) {
@@ -228,6 +232,7 @@ public class Representation implements Serializable {
   }
 
   /**
+   * getConstitutiveVariables.
    * @return Returns the constitutiveVariables.
    */
   public HashMap<Object, Object> getConstitutiveVariables() {
@@ -253,6 +258,7 @@ public class Representation implements Serializable {
   }
 
   /**
+   * setConstitutiveVariables.
    * @param constitutiveVariables The constitutiveVariables to set.
    */
   public void setConstitutiveVariables(HashMap<Object, Object> constitutiveVariables) {

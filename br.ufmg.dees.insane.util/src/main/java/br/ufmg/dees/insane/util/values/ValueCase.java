@@ -62,6 +62,7 @@ public class ValueCase implements Serializable {
   }
 
   /**
+   * getScalarFunction.
    * @return Returns the factor.
    */
   public ScalarFunction getScalarFunction() {
@@ -69,6 +70,7 @@ public class ValueCase implements Serializable {
   }
 
   /**
+   * setScalarFunction.
    * @param function The function to set.
    */
   public void setScalarFunction(ScalarFunction function) {
@@ -76,6 +78,7 @@ public class ValueCase implements Serializable {
   }
 
   /**
+   * isIncremental.
    * @return Returns the isIncremental.
    */
   public boolean isIncremental() {
@@ -83,6 +86,7 @@ public class ValueCase implements Serializable {
   }
 
   /**
+   * setIsIncremental.
    * @param isIncremental The isIncremental to set.
    */
   public void setIsIncremental(boolean isIncremental) {
@@ -90,6 +94,7 @@ public class ValueCase implements Serializable {
   }
 
   /**
+   * getLabel.
    * @return Returns the label.
    */
   public String getLabel() {
@@ -97,6 +102,7 @@ public class ValueCase implements Serializable {
   }
 
   /**
+   * setLabel.
    * @param label The label to set.
    */
   public void setLabel(String label) {

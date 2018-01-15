@@ -355,7 +355,6 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
   /**
    * Mounts the matrix of the material properties for the analysis model the Parent Element.
    * @param e The matrix of material properties.
-   * @param bondAnalysisModel;
    * @param bondAnalysisModel bondAnalysisModel;
    * @return The matrix representing the transformation between dual internal variable and the internal variable (D)
    */

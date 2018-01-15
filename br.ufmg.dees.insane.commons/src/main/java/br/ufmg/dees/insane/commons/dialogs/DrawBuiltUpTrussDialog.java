@@ -1239,6 +1239,7 @@ public class DrawBuiltUpTrussDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * isAccepted.
    * @return true or false.
    */
   public boolean isAccepted() {
@@ -1246,6 +1247,7 @@ public class DrawBuiltUpTrussDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * getvWidthList.
    * @return array.
    */
   public ArrayList<Vertex> getvWidthList() {
@@ -1253,6 +1255,7 @@ public class DrawBuiltUpTrussDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * setvWidthList.
    * @param vWidthList array.
    */
   public void setvWidthList(ArrayList<Vertex> vWidthList) {

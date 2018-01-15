@@ -116,6 +116,7 @@ public class MaterialsPdfReport {
   }
 
   /**
+   * setXmlFile.
    * @param xmlFile The xmlFile to set.
    */
   public void setXmlFile(String xmlFile) {

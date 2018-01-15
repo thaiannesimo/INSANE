@@ -63,6 +63,7 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
   }
 
   /**
+   * getElasticTensor.
    * @param cpm The analysis model.
    * @param mat The material model.
    * @param cv The constitutives variables.
@@ -159,6 +160,7 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
   }
 
   /**
+   * getJ2.
    * @param cv cv.
    * @return j2.
    */
@@ -604,6 +606,7 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
   }
 
   /**
+   * getNumHardeningInternalVariables.
    * @return Return the number of hardening internal variables.
    */
   public int getNumHardeningInternalVariables() {

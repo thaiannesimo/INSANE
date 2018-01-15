@@ -33,7 +33,6 @@ import java.io.Serializable;
 
 /**
  * A class representing the state of the model.
- * 
  * @author Samuel Penna, Roque Pitangueira, Flavio Fonseca
  * @since April 2005, last modified October 2007
  */
@@ -76,6 +75,7 @@ public class SequenceVisualizable implements Serializable {
   }
 
   /**
+   * getLineColor.
    * @return Returns the lineColor.
    */
   public Color getLineColor() {
@@ -83,6 +83,7 @@ public class SequenceVisualizable implements Serializable {
   }
 
   /**
+   * setLineColor.
    * @param color The lineColor to set.
    */
   public void setLineColor(Color color) {
@@ -91,7 +92,6 @@ public class SequenceVisualizable implements Serializable {
 
   /**
    * Returns if maks is on.
-   * 
    * @return if maks is on
    */
   public boolean isMarksOn() {
@@ -100,7 +100,6 @@ public class SequenceVisualizable implements Serializable {
 
   /**
    * Sets if maks is on.
-   * 
    * @param marksOnOff if maks is on
    */
   public void setMarksOn(boolean marksOnOff) {
@@ -108,6 +107,7 @@ public class SequenceVisualizable implements Serializable {
   }
 
   /**
+   * isMarkTextOn.
    * @return if mark text is on.
    */
   public boolean isMarkTextOn() {
@@ -115,6 +115,7 @@ public class SequenceVisualizable implements Serializable {
   }
 
   /**
+   * setMarkTextOn.
    * @param marksOnOff The isMarkTextOn to set.
    */
   public void setMarkTextOn(boolean marksOnOff) {
@@ -122,6 +123,7 @@ public class SequenceVisualizable implements Serializable {
   }
 
   /**
+   * getMarkNumber.
    * @return The markNumber.
    */
   public int getMarkNumber() {
@@ -129,6 +131,7 @@ public class SequenceVisualizable implements Serializable {
   }
 
   /**
+   * setMarkNumber.
    * @param mn The markNumber to set.
    */
   public void setMarkNumber(int mn) {
@@ -137,7 +140,6 @@ public class SequenceVisualizable implements Serializable {
 
   /**
    * the mark Size.
-   * 
    * @return the mark Size.
    */
   public int getMarkSize() {
@@ -145,6 +147,7 @@ public class SequenceVisualizable implements Serializable {
   }
 
   /**
+   * setMarkSize.
    * @param ms The markSize to set.
    */
   public void setMarkSize(int ms) {
@@ -153,7 +156,6 @@ public class SequenceVisualizable implements Serializable {
 
   /**
    * the markTextSize.
-   * 
    * @return the markTextSize.
    */
   public int getMarkTextSize() {
@@ -161,6 +163,7 @@ public class SequenceVisualizable implements Serializable {
   }
 
   /**
+   * setMarkTextSize.
    * @param mts The markTextSize to set.
    */
   public void setMarkTextSize(int mts) {
@@ -169,7 +172,6 @@ public class SequenceVisualizable implements Serializable {
 
   /**
    * the markTextFont.
-   * 
    * @return the markTextFont.
    */
   public String getMarkTextFont() {
@@ -177,6 +179,7 @@ public class SequenceVisualizable implements Serializable {
   }
 
   /**
+   * setMarkTextFont.
    * @param mtf The markTextFont to set.
    */
   public void setMarkTextFont(String mtf) {
@@ -185,7 +188,6 @@ public class SequenceVisualizable implements Serializable {
 
   /**
    * the markTextStyle.
-   * 
    * @return the markTextStyle.
    */
   public byte getMarkTextStyle() {
@@ -193,6 +195,7 @@ public class SequenceVisualizable implements Serializable {
   }
 
   /**
+   * setMarkTextStyle.
    * @param mts The markTextStyle to set.
    */
   public void setMarkTextStyle(byte mts) {
@@ -201,7 +204,6 @@ public class SequenceVisualizable implements Serializable {
 
   /**
    * the markColor.
-   * 
    * @return the markColor.
    */
   public Color getMarkColor() {
@@ -209,6 +211,7 @@ public class SequenceVisualizable implements Serializable {
   }
 
   /**
+   * setMarkColor.
    * @param markColor The markColor to set.
    */
   public void setMarkColor(Color markColor) {
@@ -217,7 +220,6 @@ public class SequenceVisualizable implements Serializable {
 
   /**
    * the titleFontSize.
-   * 
    * @return the titleFontSize.
    */
   public int getTitleFontSize() {
@@ -225,6 +227,7 @@ public class SequenceVisualizable implements Serializable {
   }
 
   /**
+   * setTitleFontSize.
    * @param titleFontSize The titleFontSize to set.
    */
   public void setTitleFontSize(int titleFontSize) {
@@ -240,6 +243,7 @@ public class SequenceVisualizable implements Serializable {
   }
 
   /**
+   * setTitleFont.
    * @param titleFont The titleFont to set.
    */
   public void setTitleFont(String titleFont) {
@@ -255,6 +259,7 @@ public class SequenceVisualizable implements Serializable {
   }
 
   /**
+   * setTitleStyle.
    * @param titleStyle The titleStyle to set.
    */
   public void setTitleStyle(byte titleStyle) {
@@ -262,6 +267,7 @@ public class SequenceVisualizable implements Serializable {
   }
 
   /**
+   * getDash.
    * @param lineType line type
    * @return the lineType.
    */
@@ -333,6 +339,7 @@ public class SequenceVisualizable implements Serializable {
   }
 
   /**
+   * setLineType.
    * @param type The lineType to set.
    */
   public void setLineType(byte type) {
@@ -340,6 +347,7 @@ public class SequenceVisualizable implements Serializable {
   }
 
   /**
+   * getLineWidth.
    * @return Returns the lineWidth.
    */
   public double getLineWidth() {
@@ -347,6 +355,7 @@ public class SequenceVisualizable implements Serializable {
   }
 
   /**
+   * setLineWidth.
    * @param lineWidth The lineWidth to set.
    */
   public void setLineWidth(double lineWidth) {
@@ -354,6 +363,7 @@ public class SequenceVisualizable implements Serializable {
   }
 
   /**
+   * isLineOn.
    * @return Returns the isLineOn.
    */
   public boolean isLineOn() {
@@ -361,6 +371,7 @@ public class SequenceVisualizable implements Serializable {
   }
 
   /**
+   * setLineOn.
    * @param isLineOn The isLineOn to set.
    */
   public void setLineOn(boolean isLineOn) {
@@ -368,6 +379,7 @@ public class SequenceVisualizable implements Serializable {
   }
 
   /**
+   * getTitleColor.
    * @return Returns the titleColor.
    */
   public Color getTitleColor() {
@@ -375,6 +387,7 @@ public class SequenceVisualizable implements Serializable {
   }
 
   /**
+   * setTitleColor.
    * @param titleColor The titleColor to set.
    */
   public void setTitleColor(Color titleColor) {
@@ -382,6 +395,7 @@ public class SequenceVisualizable implements Serializable {
   }
 
   /**
+   * getJointStyle.
    * @return Returns the jointStyle.
    */
   public int getJointStyle() {
@@ -389,6 +403,7 @@ public class SequenceVisualizable implements Serializable {
   }
 
   /**
+   * setJointStyle.
    * @param jointStyle The jointStyle to set.
    */
   public void setJointStyle(int jointStyle) {
@@ -396,6 +411,7 @@ public class SequenceVisualizable implements Serializable {
   }
 
   /**
+   * getLabel.
    * @return Returns the label.
    */
   public String getLabel() {
@@ -403,6 +419,7 @@ public class SequenceVisualizable implements Serializable {
   }
 
   /**
+   * setLabel.
    * @param label The label to set.
    */
   public void setLabel(String label) {
@@ -411,7 +428,6 @@ public class SequenceVisualizable implements Serializable {
 
   /**
    * Returns line type.
-   * 
    * @return line type
    */
   public byte getLineType() {
@@ -420,7 +436,6 @@ public class SequenceVisualizable implements Serializable {
 
   /**
    * The method return the isXDelimiterOn.
-   * 
    * @return the isXDelimiterOn
    */
   public boolean isXDelimiterOn() {
@@ -429,7 +444,6 @@ public class SequenceVisualizable implements Serializable {
 
   /**
    * The method sets the boolean.
-   * 
    * @param isOn the isOn to set
    */
   public void setXDelimiterOn(boolean isOn) {
@@ -438,7 +452,6 @@ public class SequenceVisualizable implements Serializable {
 
   /**
    * The method return the isYDelimiterOn.
-   * 
    * @return the isYDelimiterOn
    */
   public boolean isYDelimiterOn() {
@@ -447,7 +460,6 @@ public class SequenceVisualizable implements Serializable {
 
   /**
    * The method sets the boolean.
-   * 
    * @param isOn the isOn to set
    */
   public void setYDelimiterOn(boolean isOn) {

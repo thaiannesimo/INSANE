@@ -70,6 +70,7 @@ public class Vertice extends GeometryEntity {
   }
 
   /**
+   * getCoordinates.
    * @return Returns the coordinates.
    */
   public double[] getCoordinates() {
@@ -77,6 +78,7 @@ public class Vertice extends GeometryEntity {
   }
 
   /**
+   * getCoordinates.
    * @param i The position of the coordinate.
    * @return Returns the coordinates at position i.
    */
@@ -85,6 +87,7 @@ public class Vertice extends GeometryEntity {
   }
 
   /**
+   * setCoordinates.
    * @param coordinates The coordinates to set.
    */
   public void setCoordinates(double[] coordinates) {
@@ -92,6 +95,7 @@ public class Vertice extends GeometryEntity {
   }
 
   /**
+   * setCoordinates.
    * @param x The coordinate x to set.
    * @param y The coordinate y to set.
    */
@@ -101,6 +105,7 @@ public class Vertice extends GeometryEntity {
   }
 
   /**
+   * getMyParent.
    * @return Returns the myParent.
    */
   public PiecewiseLinear getMyParent() {
@@ -108,6 +113,7 @@ public class Vertice extends GeometryEntity {
   }
 
   /**
+   * setMyParent.
    * @param myParent The myParent to set.
    */
   public void setMyParent(PiecewiseLinear myParent) {

@@ -37,6 +37,7 @@ import org.apache.axiom.om.OMElement;
 public class FillHedsFromAnalysisModelData {
 
   /**
+   * fillGlobalAnalysisModelFromFile.
    * @param xmlElement xmlElement
    * @param ns namespace
    * @param heModel data structure.

@@ -294,6 +294,7 @@ public abstract class MlfBiDissipativeConstitutiveModelFilter extends MlfConstit
   }
 
   /**
+   * getInelasticStrainsIncrements.
    * @param vector vector.
    * @param am am
    * @return tensor.
@@ -301,6 +302,7 @@ public abstract class MlfBiDissipativeConstitutiveModelFilter extends MlfConstit
   protected abstract Tensor getInelasticStrainsIncrements(IVector vector, AnalysisModel am);
 
   /**
+   * getInternalVariblesIncrements.
    * @param vector vector.
    * @param am am
    * @return vector.
@@ -308,6 +310,7 @@ public abstract class MlfBiDissipativeConstitutiveModelFilter extends MlfConstit
   protected abstract IVector getInternalVariblesIncrements(IVector vector, AnalysisModel am);
 
   /**
+   * getTensionLoadingFunctionStress.
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -317,6 +320,7 @@ public abstract class MlfBiDissipativeConstitutiveModelFilter extends MlfConstit
   protected abstract double getTensionLoadingFunctionStress(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
   /**
+   * getTensionLoadingFunction.
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -326,6 +330,7 @@ public abstract class MlfBiDissipativeConstitutiveModelFilter extends MlfConstit
   protected abstract double getTensionLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
   /**
+   * getCompressionLoadingFunction.
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -335,6 +340,7 @@ public abstract class MlfBiDissipativeConstitutiveModelFilter extends MlfConstit
   protected abstract double getCompressionLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
   /**
+   * getInelasticProcess.
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -344,6 +350,7 @@ public abstract class MlfBiDissipativeConstitutiveModelFilter extends MlfConstit
   protected abstract int getInelasticProcess(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
   /**
+   * getDualInternalVariables.
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -353,6 +360,7 @@ public abstract class MlfBiDissipativeConstitutiveModelFilter extends MlfConstit
   protected abstract IVector getDualInternalVariables(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
   /**
+   * getResidualFlow.
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -362,6 +370,7 @@ public abstract class MlfBiDissipativeConstitutiveModelFilter extends MlfConstit
   protected abstract IVector getResidualFlow(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
   /**
+   * getConsistentTangentModulus.
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -382,6 +391,7 @@ public abstract class MlfBiDissipativeConstitutiveModelFilter extends MlfConstit
   protected abstract IMatrix getConsistencyParameterOperator(IMatrix a, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
   /**
+   * getConsistencyParameterIncrement.
    * @param invG matrix
    * @param a matrix
    * @param am am
@@ -393,6 +403,7 @@ public abstract class MlfBiDissipativeConstitutiveModelFilter extends MlfConstit
   protected abstract IVector getConsistencyParameterIncrement(IMatrix invG, IMatrix a, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
   /**
+   * getConsistentModulus.
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -402,6 +413,7 @@ public abstract class MlfBiDissipativeConstitutiveModelFilter extends MlfConstit
   protected abstract IMatrix getConsistentModulus(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
   /**
+   * getFirstDerivatives.
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -417,6 +429,7 @@ public abstract class MlfBiDissipativeConstitutiveModelFilter extends MlfConstit
   protected abstract int getNumberOfInternalVariables();
 
   /**
+   * computeStressTensor.
    * @param am am
    * @param mat mat
    * @param cv cv

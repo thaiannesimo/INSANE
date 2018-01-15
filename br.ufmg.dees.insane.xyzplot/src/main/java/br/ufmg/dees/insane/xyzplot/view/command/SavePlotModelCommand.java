@@ -43,6 +43,7 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 /**
+ * SavePlotModelCommand.
  * @author Samuel Silva Penna.
  */
 public class SavePlotModelCommand implements Command {
@@ -50,8 +51,7 @@ public class SavePlotModelCommand implements Command {
   private InsaneInternalInterface parent;
 
   private JFileChooser chooser = new JFileChooser();
-  private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "iplot" },
-      "TXT Files");
+  private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "iplot" }, "TXT Files");
   private String fileName;
   private String parentPath;
   private String extension = ".iplot";
@@ -59,7 +59,6 @@ public class SavePlotModelCommand implements Command {
 
   /**
    * The constructor of this class.
-   * 
    * @param parent parent interface.
    */
   public SavePlotModelCommand(InsaneInternalInterface parent) {
@@ -94,9 +93,7 @@ public class SavePlotModelCommand implements Command {
 
             if (chooser.getSelectedFile().exists()) {
               Object[] options = { "Yes", "No" };
-              int answer = JOptionPane.showOptionDialog(null,
-                  "The file already exists, do you wish to overwrite it?",
-                  "Warning Message - File already exists", JOptionPane.YES_NO_OPTION,
+              int answer = JOptionPane.showOptionDialog(null, "The file already exists, do you wish to overwrite it?", "Warning Message - File already exists", JOptionPane.YES_NO_OPTION,
                   JOptionPane.PLAIN_MESSAGE, null, options, null);
               if (answer == 0) {
                 XyzPlotFile.fillFileFromModel(printer, xyPlot);

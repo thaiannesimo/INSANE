@@ -67,6 +67,7 @@ public class XFemModel extends FemModel {
   private int nStep;
 
   /**
+   * getDirectionLaw.
    * @return Returns the directionLaw.
    */
   public CrackGrowthDirectionLaw getDirectionLaw() {
@@ -74,6 +75,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
+   * setDirectionLaw.
    * @param directionLaw The directionLaw to set.
    */
   public void setDirectionLaw(CrackGrowthDirectionLaw directionLaw) {
@@ -81,6 +83,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
+   * getEnrichmentFunctionList.
    * @return Returns the enrichmentfunctionList.
    */
   public List<EnrichmentFunction> getEnrichmentFunctionList() {
@@ -88,6 +91,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
+   * setEnrichmentFunctionList.
    * @param enrichmentfunctionList The enrichmentfunctionList to set.
    */
   public void setEnrichmentFunctionList(List<EnrichmentFunction> enrichmentfunctionList) {
@@ -95,6 +99,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
+   * setEnrichmentFunction.
    * @param enrichFunction The EnrichmentFunction to set.
    */
   public void setEnrichmentFunction(EnrichmentFunction enrichFunction) {
@@ -136,6 +141,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
+   * setGeoDescription.
    * @param geoDescription The geoDescription to set.
    */
   public void setGeoDescription(GeometryDescription geoDescription) {
@@ -143,6 +149,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
+   * getGeoEntityList.
    * @return Returns the geoEntityList.
    */
   public List<GeometryEntity> getGeoEntityList() {
@@ -150,6 +157,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
+   * setGeoEntityList.
    * @param geoEntityList The geoEntityList to set.
    */
   public void setGeoEntityList(List<GeometryEntity> geoEntityList) {
@@ -157,6 +165,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
+   * getIncrementLaw.
    * @return Returns the incrementLaw.
    */
   public CrackGrowthIncrementLaw getIncrementLaw() {
@@ -164,6 +173,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
+   * setIncrementLaw.
    * @param incrementLaw The incrementLaw to set.
    */
   public void setIncrementLaw(CrackGrowthIncrementLaw incrementLaw) {
@@ -181,6 +191,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
+   * getPhd.
    * @return Returns the phd.
    */
   public PhenomenaDetector getPhd() {
@@ -188,6 +199,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
+   * setPhd.
    * @param phd The phd to set.
    */
   public void setPhd(PhenomenaDetector phd) {
@@ -195,6 +207,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
+   * getEnrichmentItemList.
    * @return Returns the enrichmentitemList.
    */
   public List<EnrichmentItem> getEnrichmentItemList() {
@@ -202,6 +215,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
+   * setEnrichmentItemList.
    * @param enrichmentitemList The enrichmentitemList to set.
    */
   public void setEnrichmentItemList(List<EnrichmentItem> enrichmentitemList) {
@@ -504,11 +518,11 @@ public class XFemModel extends FemModel {
 
       System.out.println();
     }
-    // /////////////////////////////////////////////////////////////////////////////////////////////////
     super.update();
   }
 
   /**
+   * setEnrichedNodesList.
    * @param enrichedNodesList The enrichedNodesList to set.
    */
   public void setEnrichedNodesList(List<XfemElementNode> enrichedNodesList) {
@@ -526,6 +540,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
+   * getEnrichedNodesList.
    * @return Returns the enrichedNodesList.
    */
   public List<XfemElementNode> getEnrichedNodesList() {
@@ -543,6 +558,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
+   * getCrackPropagation.
    * @return Returns the crackPropagation.
    */
   public PhenomenaDetector getCrackPropagation() {
@@ -550,6 +566,7 @@ public class XFemModel extends FemModel {
   }
 
   /**
+   * setCrackPropagation.
    * @param crackPropagation The crackPropagation to set.
    */
   public void setCrackPropagation(PhenomenaDetector crackPropagation) {

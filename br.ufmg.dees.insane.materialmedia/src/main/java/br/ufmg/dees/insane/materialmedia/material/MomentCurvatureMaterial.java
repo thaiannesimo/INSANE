@@ -181,6 +181,7 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
   }
 
   /**
+   * getLawGj.
    * @return GJ coefficient.
    */
   public MomentCurvatureLaw getLawGj() {
@@ -188,6 +189,7 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
   }
 
   /**
+   * setLawGj.
    * @param lawGj law.
    */
   public void setLawGj(MomentCurvatureLaw lawGj) {
@@ -195,6 +197,7 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
   }
 
   /**
+   * getLawGAy.
    * @return GAy coefficient.
    */
   public MomentCurvatureLaw getLawGAy() {
@@ -202,6 +205,7 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
   }
 
   /**
+   * setLawGAy.
    * @param lawGAy law.
    */
   public void setLawGAy(MomentCurvatureLaw lawGAy) {
@@ -209,6 +213,7 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
   }
 
   /**
+   * getLawGAz.
    * @return GAz coefficient.
    */
   public MomentCurvatureLaw getLawGAz() {
@@ -216,6 +221,7 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
   }
 
   /**
+   * setLawGAz.
    * @param lawGAz law.
    */
   public void setLawGAz(MomentCurvatureLaw lawGAz) {
@@ -223,6 +229,7 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
   }
 
   /**
+   * getLawEIy.
    * @return EIy coefficient.
    */
   public MomentCurvatureLaw getLawEIy() {
@@ -230,6 +237,7 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
   }
 
   /**
+   * setLawEIy.
    * @param lawEIy law.
    */
   public void setLawEIy(MomentCurvatureLaw lawEIy) {
@@ -237,6 +245,7 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
   }
 
   /**
+   * getLawEIz.
    * @return EIz coefficient.
    */
   public MomentCurvatureLaw getLawEIz() {
@@ -244,6 +253,7 @@ public class MomentCurvatureMaterial extends Material implements Serializable {
   }
 
   /**
+   * setLawEIz.
    * @param lawEIz law.
    */
   public void setLawEIz(MomentCurvatureLaw lawEIz) {

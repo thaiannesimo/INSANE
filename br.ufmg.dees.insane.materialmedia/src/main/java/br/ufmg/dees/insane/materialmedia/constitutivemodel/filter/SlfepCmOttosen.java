@@ -97,6 +97,7 @@ public class SlfepCmOttosen extends ElastoPlasticConstitutiveModelFilter impleme
   }
 
   /**
+   * getI1.
    * @param cv cv.
    * @return I1.
    */
@@ -107,6 +108,7 @@ public class SlfepCmOttosen extends ElastoPlasticConstitutiveModelFilter impleme
   }
 
   /**
+   * getDfdI1.
    * @param cv cv.
    * @return dfdI1.
    */
@@ -143,6 +145,7 @@ public class SlfepCmOttosen extends ElastoPlasticConstitutiveModelFilter impleme
   }
 
   /**
+   * getJ2.
    * @param cv cv.
    * @return j2.
    */
@@ -221,6 +224,7 @@ public class SlfepCmOttosen extends ElastoPlasticConstitutiveModelFilter impleme
   }
 
   /**
+   * getdJ3ds.
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -245,6 +249,7 @@ public class SlfepCmOttosen extends ElastoPlasticConstitutiveModelFilter impleme
   }
 
   /**
+   * getdfdJ3.
    * @param cv cv.
    * @return dfdj3.
    */
@@ -264,6 +269,7 @@ public class SlfepCmOttosen extends ElastoPlasticConstitutiveModelFilter impleme
   }
 
   /**
+   * gettheta.
    * @param cv cv.
    * @return Theta.
    */
@@ -287,6 +293,7 @@ public class SlfepCmOttosen extends ElastoPlasticConstitutiveModelFilter impleme
   }
 
   /**
+   * getLambda.
    * @param cv cv.
    * @return lamda.
    */
@@ -306,6 +313,7 @@ public class SlfepCmOttosen extends ElastoPlasticConstitutiveModelFilter impleme
   }
 
   /**
+   * getdLambdadTheta.
    * @param cv cv.
    * @return dlamdadthetha.
    */
@@ -323,6 +331,7 @@ public class SlfepCmOttosen extends ElastoPlasticConstitutiveModelFilter impleme
   }
 
   /**
+   * getdLambdadsigma.
    * @param cv cv.
    * @return dlamdadthetha.
    */
@@ -820,6 +829,7 @@ public class SlfepCmOttosen extends ElastoPlasticConstitutiveModelFilter impleme
   }
 
   /**
+   * getNumHardeningInternalVariables.
    * @return Return the number of hardening internal variables.
    */
   public int getNumHardeningInternalVariables() {

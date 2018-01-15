@@ -133,6 +133,7 @@ public class SlfepCmVMisesMixHardening extends ElastoPlasticConstitutiveModelFil
   }
 
   /**
+   * getJ2.
    * @param cv cv.
    * @return j2.
    */
@@ -501,6 +502,7 @@ public class SlfepCmVMisesMixHardening extends ElastoPlasticConstitutiveModelFil
   }
 
   /**
+   * getNumHardeningInternalVariables.
    * @return Return the number of hardening internal variables.
    */
   public int getNumHardeningInternalVariables() {

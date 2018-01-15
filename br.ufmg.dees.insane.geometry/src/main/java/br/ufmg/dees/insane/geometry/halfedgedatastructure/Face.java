@@ -70,6 +70,7 @@ public class Face implements Serializable {
   }
 
   /**
+   * getPlanarSubdivision.
    * @return Returns the planarSubdivision.
    */
   public Solid getPlanarSubdivision() {
@@ -77,6 +78,7 @@ public class Face implements Serializable {
   }
 
   /**
+   * setPlanarSubdivision.
    * @param planarSubdivision The planarSubdivision to set.
    */
   public void setPlanarSubdivision(Solid planarSubdivision) {
@@ -84,6 +86,7 @@ public class Face implements Serializable {
   }
 
   /**
+   * getId.
    * @return Returns the index.
    */
   public String getId() {
@@ -91,6 +94,7 @@ public class Face implements Serializable {
   }
 
   /**
+   * setIndex.
    * @param id The index to set.
    */
   public void setIndex(String id) {
@@ -98,6 +102,7 @@ public class Face implements Serializable {
   }
 
   /**
+   * getLoopList.
    * @return Returns the loopList.
    */
   public LinkedList<Loop> getLoopList() {
@@ -105,6 +110,7 @@ public class Face implements Serializable {
   }
 
   /**
+   * setLoopList.
    * @param loopList The loopList to set.
    */
   public void setLoopList(LinkedList<Loop> loopList) {
@@ -163,6 +169,7 @@ public class Face implements Serializable {
   }
 
   /**
+   * setKeys.
    * @param keys The keys to set.
    */
   public void setKeys(ArrayList<String> keys) {

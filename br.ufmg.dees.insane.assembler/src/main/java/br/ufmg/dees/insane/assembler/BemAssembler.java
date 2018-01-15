@@ -178,6 +178,7 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
+   * getiSizeEqBoundaryDoF.
    * @return The matrix iSizeEqBoundaryDoF.
    */
   public int getiSizeEqBoundaryDoF() {
@@ -185,6 +186,7 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
+   * getiSizeEqInternalDoF.
    * @return The matrix iSizeEqInternalDoF.
    */
   public int getiSizeEqInternalDoF() {
@@ -192,6 +194,7 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
+   * getiSizeExpEqElementNodesDoF.
    * @return The matrix iSizeExpEqBoundaryElementNodesDoF.
    */
   public int getiSizeExpEqElementNodesDoF() {
@@ -199,6 +202,7 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
+   * setiSizeEqBoundaryDoF.
    * @param iSizeEqBoundaryDoF The number of equations.
    */
   public void setiSizeEqBoundaryDoF(int iSizeEqBoundaryDoF) {
@@ -206,6 +210,7 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
+   * setiSizeEqInternalDoF.
    * @param iSizeEqInternalDoF The number of equations.
    */
   public void setiSizeEqInternalDoF(int iSizeEqInternalDoF) {
@@ -213,6 +218,7 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
+   * setiSizeExpEqElementNodesDoF.
    * @param iSizeExpEqBoundaryElementNodesDoF The number of equations.
    */
   public void setiSizeExpEqElementNodesDoF(int iSizeExpEqBoundaryElementNodesDoF) {
@@ -335,22 +341,26 @@ public abstract class BemAssembler implements Assembler {
   public abstract HashMap<String, IMatrix> initMatrices();
 
   /**
+   * prepareMatrices.
    * @param matrices A map with the system matrices.
    */
   public abstract void prepareMatrices(HashMap<String, IMatrix> matrices);
 
   /**
+   * getNumberOfCollocationNodes.
    * @return The number of collocation nodes.
    */
   public abstract int getNumberOfCollocationNodes();
 
   /**
+   * getCollocationPointCondition.
    * @param ccp A BemNode.
    * @return A boolean.
    */
   public abstract boolean getCollocationPointCondition(BemNode ccp);
 
   /**
+   * assembleMatricesRowsForGivenNode.
    * @param matrices A map with the system matrices.
    * @param ccp Current collocation point.
    */
@@ -565,6 +575,7 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
+   * getFirstBieFormulation.
    * @param n A BemNode.
    * @return The firstBIEformulationBoundary attribute.
    */
@@ -577,6 +588,7 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
+   * setFirstBieFormulationBoundary.
    * @param firstBieFormulationBoundary The firstBIEformulationBoundary to be set as attribute.
    */
   public void setFirstBieFormulationBoundary(DiagonalTerms firstBieFormulationBoundary) {
@@ -584,6 +596,7 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
+   * setFirstBieFormulationDomain.
    * @param firstBieFormulationDomain The firstBIEformulationDomain to be set as attribute.
    */
   public void setFirstBieFormulationDomain(DiagonalTerms firstBieFormulationDomain) {
@@ -591,6 +604,7 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
+   * getPrintStatus.
    * @return The print variable current value.
    */
   public boolean getPrintStatus() {
@@ -598,6 +612,7 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
+   * getNumberOfThreads.
    * @return The numberOfThreads.
    */
   public int getNumberOfThreads() {
@@ -605,6 +620,7 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
+   * setPrint.
    * @param print The boolean to be set as attribute.
    */
   public void setPrint(boolean print) {
@@ -612,6 +628,7 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
+   * setNumberOfThreads.
    * @param numberOfThreads The int to be set as attribute.
    */
   public void setNumberOfThreads(int numberOfThreads) {
@@ -619,6 +636,7 @@ public abstract class BemAssembler implements Assembler {
   }
 
   /**
+   * evaluateVariables.
    * @param f1 A double.
    * @param f2 A double.
    */

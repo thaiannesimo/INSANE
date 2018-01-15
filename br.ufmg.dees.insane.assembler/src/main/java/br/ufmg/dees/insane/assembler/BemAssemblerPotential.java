@@ -504,6 +504,7 @@ public class BemAssemblerPotential extends BemAssembler {
   }
   
   /**
+   * evaluateInternalPotential.
    * @param ccp A node.
    * @return A vector with the requested variable evaluated.
    */

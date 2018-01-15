@@ -68,6 +68,7 @@ public class PiecewiseLinear extends GeometryEntity {
   }
 
   /**
+   * getSegmentList.
    * @return Returns the segmentList.
    */
   public List<Segment> getSegmentList() {
@@ -78,6 +79,7 @@ public class PiecewiseLinear extends GeometryEntity {
   }
 
   /**
+   * setSegmentList.
    * @param segmentList The segmentList to set.
    */
   public void setSegmentList(List<Segment> segmentList) {
@@ -108,6 +110,7 @@ public class PiecewiseLinear extends GeometryEntity {
   }
 
   /**
+   * getVertexList.
    * @return Returns the vertexList.
    */
   public List<Vertice> getVertexList() {
@@ -115,6 +118,7 @@ public class PiecewiseLinear extends GeometryEntity {
   }
 
   /**
+   * setVertexList.
    * @param vertexList The vertexList to set.
    */
   public void setVertexList(List<Vertice> vertexList) {

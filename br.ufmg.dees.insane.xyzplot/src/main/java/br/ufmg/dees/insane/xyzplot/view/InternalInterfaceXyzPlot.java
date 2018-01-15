@@ -508,6 +508,7 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface
   }
 
   /**
+   * setCurrentLocale.
    * @param currentLocale the currentLocale to set.
    */
   public void setCurrentLocale(Locale currentLocale) {

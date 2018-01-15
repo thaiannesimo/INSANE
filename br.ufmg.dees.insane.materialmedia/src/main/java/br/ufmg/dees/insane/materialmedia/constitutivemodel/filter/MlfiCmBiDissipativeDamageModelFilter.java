@@ -698,6 +698,7 @@ public class MlfiCmBiDissipativeDamageModelFilter extends MlfBiDissipativeConsti
   }
 
   /**
+   * getGeneralizedInelasticModulus.
    * @param am am.
    * @param mat mat
    * @param cv cv

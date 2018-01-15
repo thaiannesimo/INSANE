@@ -570,6 +570,7 @@ public class Bem2DElasticTestLoading2 extends TestCase {
   }
 
   /**
+   * getBoundarySolutionReference.
    * @return A vector.
    */
   private IVector getBoundarySolutionReference() {

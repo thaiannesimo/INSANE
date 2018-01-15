@@ -74,6 +74,7 @@ public class ListDataCommand implements Command {
   }
 
   /**
+   * getData.
    * @param xyPlot the model.
    * @return data.
    */

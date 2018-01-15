@@ -39,6 +39,7 @@ import java.util.ArrayList;
 public class StrayNodes {
 
   /**
+   * meshGeometricElementsForInternalControlPoints.
    * @param takes A integer.
    * @param numberPerTake A integer.
    * @param model A BemModel.
@@ -79,6 +80,7 @@ public class StrayNodes {
   }
 
   /**
+   * meshGeometricElementsForInternalControlPointsEvenly.
    * @param number A integer.
    * @param model A BemModel.
    * @param internalNodesGeometricElements A ArrayList with GeometryElements.

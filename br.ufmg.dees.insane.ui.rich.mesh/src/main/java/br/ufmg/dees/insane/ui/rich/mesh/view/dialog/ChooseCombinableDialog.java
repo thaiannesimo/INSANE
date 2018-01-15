@@ -251,6 +251,7 @@ public class ChooseCombinableDialog extends JDialog {
     }
   
     /**
+     * add.
      * @param addList addList.
      */
     public void add(String[] addList) {
@@ -265,6 +266,7 @@ public class ChooseCombinableDialog extends JDialog {
     }
   
     /**
+     * remove.
      * @param removeList removeList.
      */
     public void remove(String[] removeList) {
@@ -282,6 +284,7 @@ public class ChooseCombinableDialog extends JDialog {
     }
   
     /**
+     * toList.
      * @param temp temp.
      * @return a list.
      */
@@ -294,6 +297,7 @@ public class ChooseCombinableDialog extends JDialog {
     }
   
     /**
+     * toArray.
      * @param temp temp.
      * @return an array.
      */
@@ -306,6 +310,7 @@ public class ChooseCombinableDialog extends JDialog {
     }
   
     /**
+     * getElementAt.
      * @param index index.
      * @return length.
      */
@@ -314,6 +319,7 @@ public class ChooseCombinableDialog extends JDialog {
     }
   
     /**
+     * getSize.
      * @return length.
      */
     public int getSize() {

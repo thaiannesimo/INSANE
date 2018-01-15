@@ -93,6 +93,7 @@ public class BemTestsAuxiliaryClass {
   }
 
   /**
+   * assembleUniformVector.
    * @param v A IVector.
    * @param n A int.
    * @return A vector.

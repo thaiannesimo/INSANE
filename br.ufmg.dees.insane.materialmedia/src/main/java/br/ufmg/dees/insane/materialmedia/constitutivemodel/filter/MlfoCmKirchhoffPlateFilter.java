@@ -82,6 +82,7 @@ public class MlfoCmKirchhoffPlateFilter extends MlfConstitutiveModelFilter imple
   }
 
   /**
+   * getElasticTensor.
    * @param cpm The analysis model.
    * @param mat The material model.
    * @param cv The constitutives variables.

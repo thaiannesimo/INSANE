@@ -2511,6 +2511,7 @@ public abstract class EquivalentNodalGeneralValue {
   }
 
   /**
+   * getStateVariableFunctionMatrix.
    * @param naturalCoords natural coords
    * @param incidence incidence.
    * @return state variables.

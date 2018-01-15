@@ -99,6 +99,7 @@ public class SlfepCmTresca extends ElastoPlasticConstitutiveModelFilter implemen
   }
 
   /**
+   * getJ2.
    * @param cv cv.
    * @return j2.
    */
@@ -115,6 +116,7 @@ public class SlfepCmTresca extends ElastoPlasticConstitutiveModelFilter implemen
   }
 
   /**
+   * getDfdJ2.
    * @param cv cv.
    * @return dfdj2.
    */
@@ -157,6 +159,7 @@ public class SlfepCmTresca extends ElastoPlasticConstitutiveModelFilter implemen
   }
 
   /**
+   * getJ3.
    * @param cv cv.
    * @return j3.
    */
@@ -174,6 +177,7 @@ public class SlfepCmTresca extends ElastoPlasticConstitutiveModelFilter implemen
   }
 
   /**
+   * getDJ3ds.
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -197,6 +201,7 @@ public class SlfepCmTresca extends ElastoPlasticConstitutiveModelFilter implemen
   }
 
   /**
+   * getDfdJ3.
    * @param cv cv.
    * @return dfdj3.
    */
@@ -216,6 +221,7 @@ public class SlfepCmTresca extends ElastoPlasticConstitutiveModelFilter implemen
   }
 
   /**
+   * getTheta.
    * @param cv cv.
    * @return Theta.
    */
@@ -647,6 +653,7 @@ public class SlfepCmTresca extends ElastoPlasticConstitutiveModelFilter implemen
   }
 
   /**
+   * getNumHardeningInternalVariables.
    * @return Return the number of hardening internal variables.
    */
   public int getNumHardeningInternalVariables() {

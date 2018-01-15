@@ -988,6 +988,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * updateSolutionTypeCombo.
    * @param solCase The String that represents the solution case.
    */
   private void updateSolutionTypeCombo(String solCase) {
@@ -1231,6 +1232,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * enableSolutionParameters.
    * @param solType The String that represents the solution type.
    */
   private void enableSolutionParameters(String solType) {

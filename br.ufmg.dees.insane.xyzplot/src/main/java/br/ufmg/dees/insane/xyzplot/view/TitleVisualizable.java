@@ -51,6 +51,7 @@ public class TitleVisualizable implements Serializable {
   private final double titleAngle = 0.0;
 
   /**
+   * getColor.
    * @return Returns the color.
    */
   public Color getColor() {
@@ -66,6 +67,7 @@ public class TitleVisualizable implements Serializable {
   }
 
   /**
+   * getTitleSize.
    * @return Returns the titleSize.
    */
   public int getTitleSize() {
@@ -73,6 +75,7 @@ public class TitleVisualizable implements Serializable {
   }
 
   /**
+   * getTitleFont.
    * @return Returns the titleFont.
    */
   public String getTitleFont() {
@@ -80,6 +83,7 @@ public class TitleVisualizable implements Serializable {
   }
 
   /**
+   * getTitleStyle.
    * @return Returns the titleStyle.
    */
   public byte getTitleStyle() {
@@ -87,6 +91,7 @@ public class TitleVisualizable implements Serializable {
   }
 
   /**
+   * getXCenterPosition.
    * @return Returns the xCenterPosition.
    */
   public double getXCenterPosition() {
@@ -94,6 +99,7 @@ public class TitleVisualizable implements Serializable {
   }
 
   /**
+   * getYCenterPosition.
    * @return Returns the yCenterPosition.
    */
   public double getYCenterPosition() {
@@ -109,6 +115,7 @@ public class TitleVisualizable implements Serializable {
   }
 
   /**
+   * setColor.
    * @param color The color to set.
    */
   public void setColor(Color color) {
@@ -116,6 +123,7 @@ public class TitleVisualizable implements Serializable {
   }
 
   /**
+   * setTitleOn.
    * @param titleOnOff The isTitleOn to set.
    */
   public void setTitleOn(boolean titleOnOff) {
@@ -123,6 +131,7 @@ public class TitleVisualizable implements Serializable {
   }
 
   /**
+   * setTitleSize.
    * @param ts The titleSize to set.
    */
   public void setTitleSize(int ts) {
@@ -130,6 +139,7 @@ public class TitleVisualizable implements Serializable {
   }
 
   /**
+   * setTitleFont.
    * @param tf The titleFont to set.
    */
   public void setTitleFont(String tf) {
@@ -137,6 +147,7 @@ public class TitleVisualizable implements Serializable {
   }
 
   /**
+   * setTitleStyle.
    * @param ts The titleStyle to set.
    */
   public void setTitleStyle(byte ts) {
@@ -144,6 +155,7 @@ public class TitleVisualizable implements Serializable {
   }
 
   /**
+   * setXCenterPosition.
    * @param xpos The xCenterPosition to set.
    */
   public void setXCenterPosition(double xpos) {
@@ -151,6 +163,7 @@ public class TitleVisualizable implements Serializable {
   }
 
   /**
+   * setYCenterPosition.
    * @param ypos The yCenterPosition to set.
    */
   public void setYCenterPosition(double ypos) {

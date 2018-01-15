@@ -834,6 +834,7 @@ public class StableCrackEnrichmentMode2 extends EnrichmentType {
   }
 
   /**
+   * geometricProperties.
    * @param coordinates coordinates.
    * @return list.
    */
@@ -898,6 +899,7 @@ public class StableCrackEnrichmentMode2 extends EnrichmentType {
   }
 
   /**
+   * getQ.
    * @return q.
    */
   public double getQ() {
@@ -905,6 +907,7 @@ public class StableCrackEnrichmentMode2 extends EnrichmentType {
   }
 
   /**
+   * setQ.
    * @param q q.
    */
   public void setQ(double q) {

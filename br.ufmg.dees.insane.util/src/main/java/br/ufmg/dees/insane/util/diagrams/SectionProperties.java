@@ -68,21 +68,13 @@ public class SectionProperties {
   private double elasticTransverseModulus;
 
   /**
-   * @param area
-   *          The cross section area.
-   * @param inertiaIx
-   *          The cross section 2th moment related do the local axis X of the
-   *          bar
-   * @param inertiaIy
-   *          The cross section 2th moment related do the local axis Y of the
-   *          bar
-   * @param inertiaIz
-   *          The cross section 2th moment related do the local axis Z of the
-   *          bar
-   * @param elasticLongitudinalModulus
-   *          The longitudinal elastic modulus of the material
-   * @param elasticTransverseModulus
-   *          The transverse elastic modulus of the material
+   * Constructor.
+   * @param area The cross section area.
+   * @param inertiaIx The cross section 2th moment related do the local axis X of the bar
+   * @param inertiaIy The cross section 2th moment related do the local axis Y of the bar
+   * @param inertiaIz The cross section 2th moment related do the local axis Z of the bar
+   * @param elasticLongitudinalModulus The longitudinal elastic modulus of the material
+   * @param elasticTransverseModulus The transverse elastic modulus of the material
    */
   public SectionProperties(double area, double inertiaIx, double inertiaIy, double inertiaIz,
       double elasticLongitudinalModulus, double elasticTransverseModulus) {

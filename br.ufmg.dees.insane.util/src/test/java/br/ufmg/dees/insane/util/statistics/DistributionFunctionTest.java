@@ -42,17 +42,13 @@ import junit.framework.TestCase;
  */
 public class DistributionFunctionTest extends TestCase {
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see junit.framework.TestCase#setUp()
-   * @throws Exception exception
-   */
+  @Override
   protected void setUp() throws Exception {
     super.setUp();
   }
 
   /**
+   * testGaussianDistribution.
    * @throws Exception exception.
    */
   public void testGaussianDistribution() throws Exception {

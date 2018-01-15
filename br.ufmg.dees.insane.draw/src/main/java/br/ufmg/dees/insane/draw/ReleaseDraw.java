@@ -43,6 +43,7 @@ import java.awt.Shape;
 import java.util.ArrayList;
 
 /**
+ * ReleaseDraw class.
  * @author Debora Cordeiro, Carlos Belem, Tulio Antunes
  * @since September 2009 Last Update: December 2012.
  */

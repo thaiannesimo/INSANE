@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.commons.view.jogl;
 import br.ufmg.dees.insane.commons.controller.Controller;
 
 /**
+ * IView class.
  * @author Samuel Silva Penna.
  * @since October 2008.
  */
@@ -56,6 +57,7 @@ public abstract class IView {
   }
 
   /**
+   * setDrawingArea.
    * @param drawingArea set the da.
    */
   public void setDrawingArea(DrawingArea drawingArea) {
@@ -71,6 +73,7 @@ public abstract class IView {
   }
 
   /**
+   * setViewState.
    * @param viewState set the state.
    */
   public void setViewState(ViewState viewState) {
@@ -86,6 +89,7 @@ public abstract class IView {
   }
 
   /**
+   * setController.
    * @param controller set the controller.
    */
   public void setController(Controller controller) {

@@ -56,6 +56,7 @@ public class Shapes {
   public static final String SURFACE = "SURFACE";
 
   /**
+   * getShapeForMeshGeneration.
    * @param loc A String.
    * @param elemType A String.
    * @param model A BemModel.
@@ -153,6 +154,7 @@ public class Shapes {
   }
 
   /**
+   * get1DElementType.
    * @param elemType A String.
    * @return A String
    */
@@ -177,6 +179,7 @@ public class Shapes {
   }
 
   /**
+   * get2DElementType.
    * @param elemType A String.
    * @return A String
    */
@@ -204,6 +207,7 @@ public class Shapes {
   }
 
   /**
+   * get3DElementType.
    * @param elemType A String.
    * @return A String
    */
@@ -228,6 +232,7 @@ public class Shapes {
   }
 
   /**
+   * get2DElementGeometry.
    * @param elemGeometry A String.
    * @return A String
    */

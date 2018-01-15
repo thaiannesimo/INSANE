@@ -30,17 +30,15 @@ import java.util.HashMap;
 
 /**
  * An interface for the documentation of a Class in the INSANE system.
- * 
  * @author Pitangueira, Roque Luiz
  * @since 21.05.2011
- *
  */
 public interface Documentable {
 
   /**
-   * @return a map of strings with the description of each input parameter of
-   *         the class, as in file insane.dtd. The key DESCRIPTION refers to the
-   *         description of the class itself.
+   * getDocument.
+   * @return a map of strings with the description of each input parameter of the class, as in file insane.dtd. The key
+   *         DESCRIPTION refers to the description of the class itself.
    */
   HashMap<String, String> getDocument();
 }

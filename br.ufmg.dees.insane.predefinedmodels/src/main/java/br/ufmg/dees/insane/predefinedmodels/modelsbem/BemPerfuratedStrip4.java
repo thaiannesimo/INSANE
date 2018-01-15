@@ -254,6 +254,7 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
   }
 
   /**
+   * setModelMaterialParameters.
    * @param pdE A double.
    * @param pdNu A double.
    * @param pmatvonParameters A double.
@@ -270,6 +271,7 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
   }
 
   /**
+   * setModelDimensionsParameters.
    * @param phalfbase A double.
    * @param phalfheight A double.
    * @param pradius A double.
@@ -283,6 +285,7 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
   }
 
   /**
+   * setModelDircretizationParameters.
    * @param pnumberElementsSemiCircle A int.
    * @param pnumberElementsBase A int.
    * @param pnumberElementsHalfHeightRight A int.
@@ -299,6 +302,7 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
   }
 
   /**
+   * setModelDispCtrlParameters.
    * @param node A double.
    * @param direction A double.
    * @param value A double.
@@ -310,6 +314,7 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
   }
 
   /**
+   * setModelLoadParameters.
    * @param pq A double.
    */
   public static void setModelLoadParameters(double pq) {

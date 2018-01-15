@@ -67,6 +67,7 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
   private List<Segment> listOfSegments = new ArrayList<Segment>();
 
   /**
+   * getListOfSegments.
    * @return A list of inner boundaries.
    */
   public List<Segment> getListOfSegments() {

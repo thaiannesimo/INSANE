@@ -254,6 +254,7 @@ public abstract class BemPerfuratedStrip2 extends BemModelInstance {
   }
 
   /**
+   * setRadius.
    * @param radius the radius to set.
    **/
   public static void setRadius(Double radius) {

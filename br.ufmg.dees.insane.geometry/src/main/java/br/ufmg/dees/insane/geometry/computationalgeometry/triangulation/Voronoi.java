@@ -556,7 +556,7 @@ public class Voronoi extends Delaunay {
   }
 
   /**
-   * 
+   * getVoronoiVertice.
    * @param id the label of the requested vertex.
    * @return the vertex which the specified id
    */

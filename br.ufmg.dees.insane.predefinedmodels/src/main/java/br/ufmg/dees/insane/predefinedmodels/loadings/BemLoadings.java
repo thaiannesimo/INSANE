@@ -66,6 +66,7 @@ import java.util.ArrayList;
 public class BemLoadings {
 
   /**
+   * applyConstantLoadOnDomain.
    * @param load A double [].
    * @param model A BemModel.
    * @param fieldLabel A String.
@@ -112,6 +113,7 @@ public class BemLoadings {
   }
 
   /**
+   * applyLinearVaryingLoadOnDomain.
    * @param xvc A double[], x coordinate varying coefficient.
    * @param yvc A double[], y coordinate varying coefficient. *
    * @param zvc A double[], z coordinate varying coefficient.
@@ -153,6 +155,7 @@ public class BemLoadings {
   }
 
   /**
+   * intLoad.
    * @param loads A double [][].
    * @param coords A IPoint3d[].
    * @param model A BemModel.
@@ -195,6 +198,7 @@ public class BemLoadings {
   }
 
   /**
+   * intLoad.
    * @param loads A double [][].
    * @param c A BemElement.
    * @param model A BemModel.
@@ -229,6 +233,7 @@ public class BemLoadings {
   }
 
   /**
+   * getLoadCellShape.
    * @param model A BemModel.
    * @param i An int.
    * @return A shape.
@@ -280,6 +285,7 @@ public class BemLoadings {
   }
 
   /**
+   * applyConstantDisp.
    * @param dU A double[].
    * @param g A GeometryElement.
    * @param model A BemModel.
@@ -316,6 +322,7 @@ public class BemLoadings {
   }
 
   /**
+   * applyConstantLoad.
    * @param dT A double[].
    * @param g A GeometryElement.
    * @param model A BemModel.
@@ -362,6 +369,7 @@ public class BemLoadings {
   }
 
   /**
+   * applyConstantLoadOnEdgeLocalSystem.
    * @param dT A double[].
    * @param g A GeometryElement.
    * @param model A BemModel.
@@ -440,6 +448,7 @@ public class BemLoadings {
   }
 
   /**
+   * applyLinearVaryingLoadOnEdge.
    * @param dTi A double[].
    * @param dTf A double[].
    * @param g A GeometryElement.
@@ -478,6 +487,7 @@ public class BemLoadings {
   }
 
   /**
+   * applyLinearVaryingDisplacementOnEdge.
    * @param dUi A double[].
    * @param dUf A double[].
    * @param g A GeometryElement.
@@ -507,6 +517,7 @@ public class BemLoadings {
   }
   
   /**
+   * dtractionStress.
    * @param dS A IMatrix.
    * @param elmGeo A String.
    * @param boundaryGeometry A ArrayList of GeometryElements.
@@ -579,6 +590,7 @@ public class BemLoadings {
   }
 
   /**
+   * dtractionStress.
    * @param dS A IMatrix.
    * @param boundaryGeometry A ArrayList of GeometryElements.
    * @param model A BemModel.
@@ -606,6 +618,7 @@ public class BemLoadings {
   }
 
   /**
+   * consistencyTestForDefiningTractionLoad.
    * @param bpv A BooleanPointValues.
    */
   private static void consistencyTestForDefiningTractionLoad(BooleanPointValues bpv) {
@@ -621,6 +634,7 @@ public class BemLoadings {
   }
 
   /**
+   * consistencyTestForDefiningDisplacementLoad.
    * @param n A Node.
    * @param k A int.
    * @param dU A double.
@@ -636,6 +650,7 @@ public class BemLoadings {
   }
 
   /**
+   * setUpLoadingObjects.
    * @param model A BemModel.
    **/
   public static void setUpLoadingObjects(BemModel model) {
@@ -662,6 +677,7 @@ public class BemLoadings {
   }
 
   /**
+   * addToModelLabel.
    * @param model A BemModel.
    * @param s A String.
    */

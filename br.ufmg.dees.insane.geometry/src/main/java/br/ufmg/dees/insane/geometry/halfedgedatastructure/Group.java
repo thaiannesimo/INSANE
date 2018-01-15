@@ -215,6 +215,7 @@ public class Group extends Curve implements Serializable {
   }
 
   /**
+   * setpEnd.
    * @param pEnd The initial point to be set.
    */
   public void setpEnd(IPoint3d pEnd) {
@@ -222,6 +223,7 @@ public class Group extends Curve implements Serializable {
   }
 
   /**
+   * getId.
    * @return Returns the id.
    */
   public String getId() {
@@ -229,6 +231,7 @@ public class Group extends Curve implements Serializable {
   }
 
   /**
+   * setId.
    * @param id The id to set.
    */
   public void setId(String id) {
@@ -236,6 +239,7 @@ public class Group extends Curve implements Serializable {
   }
 
   /**
+   * getEdgeList.
    * @return Returns the edgeList.
    */
   public LinkedList<Edge> getEdgeList() {
@@ -243,6 +247,7 @@ public class Group extends Curve implements Serializable {
   }
 
   /**
+   * setEdgeList.
    * @param edgeList The edgeList to set.
    */
   public void setEdgeList(LinkedList<Edge> edgeList) {

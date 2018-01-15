@@ -59,6 +59,7 @@ import org.apache.axiom.om.OMElement;
 public class FillHedsFromElementsData {
 
   /**
+   * fillElementsListFromFile.
    * @param elementListElement xmlElement
    * @param ns namespace
    * @param heModel data structure.

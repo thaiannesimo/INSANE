@@ -93,10 +93,7 @@ public class ReissnerMindlinPlaneShellPoint extends ReissnerMindlinPlatePoint im
     return te;
   }
 
-  /**
-   * @param v The vector with all variables.
-   * @return The vector with the current variables.
-   */
+  @Override
   public IVector getCurrentVariables(IVector v) {
     IVector aux = new IVector(5);
     aux.setElement(0, v.getElement(3));

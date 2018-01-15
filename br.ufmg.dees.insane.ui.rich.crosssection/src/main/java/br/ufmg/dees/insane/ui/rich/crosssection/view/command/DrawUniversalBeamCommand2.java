@@ -44,8 +44,7 @@ public class DrawUniversalBeamCommand2 implements Command {
   private InternalInterfaceDegeneration parent;
 
   /**
-   * the {@link Constructor#}.
-   * 
+   * Constructor.
    * @param parent the internal interface
    */
   public DrawUniversalBeamCommand2(InternalInterfaceDegeneration parent) {

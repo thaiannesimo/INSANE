@@ -51,6 +51,7 @@ public class SequenceOutput {
   private static ArrayList<String> sequenceOutputFilesInformation = new ArrayList<String>();
 
   /**
+   * getSequences.
    * @param model A BemModel.
    * @return A ArrayList of Strings.
    */
@@ -73,6 +74,7 @@ public class SequenceOutput {
   }
 
   /**
+   * printBoundarySequences.
    * @param model A BemModel.
    * @param subPath A String.
    */
@@ -110,6 +112,7 @@ public class SequenceOutput {
   }
 
   /**
+   * writeBoundarySequencesXvalues.
    * @param model A BemModel.
    * @return A String.
    */
@@ -130,6 +133,7 @@ public class SequenceOutput {
   }
 
   /**
+   * writeBoundarySequencesYvalues.
    * @param label A String.
    * @param model A BemModel.
    * @return A String.
@@ -177,6 +181,7 @@ public class SequenceOutput {
   }
 
   /**
+   * setFileInformation.
    * @param file A File.
    * @param subPath A String.
    */

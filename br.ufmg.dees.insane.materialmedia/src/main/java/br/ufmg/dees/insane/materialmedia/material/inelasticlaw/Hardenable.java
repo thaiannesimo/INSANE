@@ -47,6 +47,7 @@ public interface Hardenable {
   public InelasticLaw getInelasticLaw();
 
   /**
+   * setInelasticLaw.
    * @param inelasticLaw the hardening/softening law to set.
    */
   public void setInelasticLaw(InelasticLaw inelasticLaw);

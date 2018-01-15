@@ -111,6 +111,7 @@ public class SlfiCmMazars extends IsotropicConstitutiveModelFilter implements Se
   }
 
   /**
+   * getEquivalentStrain.
    * @param strainTensor strain.
    * @return eqv strain.
    */
@@ -130,6 +131,7 @@ public class SlfiCmMazars extends IsotropicConstitutiveModelFilter implements Se
   }
 
   /**
+   * getPositiveStrainsEigenvalues.
    * @param strainEigenvalues strain.
    * @return tensor.
    */
@@ -147,6 +149,7 @@ public class SlfiCmMazars extends IsotropicConstitutiveModelFilter implements Se
   }
 
   /**
+   * getDecomposedStress.
    * @param stress stress.
    * @param sign 1 or -1.
    * @return tensor
@@ -264,6 +267,7 @@ public class SlfiCmMazars extends IsotropicConstitutiveModelFilter implements Se
   }
 
   /**
+   * getActivationVector.
    * @param tStrains tension strains
    * @param cStrains copmpression strains
    * @return vector.

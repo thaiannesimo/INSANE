@@ -2627,6 +2627,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
   }
 
   /**
+   * getStepLabels.
    * @return labels.
    */
   public String[] getStepLabels() {
@@ -2634,6 +2635,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
   }
 
   /**
+   * setStepLabels.
    * @param stepLabels labels.
    */
   public void setStepLabels(String[] stepLabels) {

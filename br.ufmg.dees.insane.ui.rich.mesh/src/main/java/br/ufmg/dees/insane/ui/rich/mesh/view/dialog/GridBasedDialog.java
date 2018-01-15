@@ -45,6 +45,7 @@ import javax.swing.JLabel;
 import javax.swing.WindowConstants;
 
 /**
+ * GridBasedDialog.
  * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since April, 2015.
  */

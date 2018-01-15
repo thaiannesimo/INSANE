@@ -80,6 +80,7 @@ public class ScaleColorsVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * getColorsPalette.
    * @return The colors palette.
    */
   public LinkedList<Color> getColorsPalette() {

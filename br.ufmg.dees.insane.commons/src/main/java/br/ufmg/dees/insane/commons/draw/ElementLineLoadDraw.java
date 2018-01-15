@@ -446,6 +446,7 @@ public abstract class ElementLineLoadDraw extends Draw {
   }
 
   /**
+   * getHeightInDrawUnits.
    * @param x x
    * @return value.
    */

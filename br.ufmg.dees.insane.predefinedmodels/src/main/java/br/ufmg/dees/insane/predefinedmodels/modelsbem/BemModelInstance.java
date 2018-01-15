@@ -61,6 +61,7 @@ public abstract class BemModelInstance {
   private static ArrayList<BemMesh> bemMesh;
 
   /**
+   * create.
    * @param model A BemModel.
    * @param solution A Solution.
    * @param discretizationFactor An integer defining the overall discretization factor.
@@ -165,22 +166,26 @@ public abstract class BemModelInstance {
   // --------------------------------------------------------------------------------------------
 
   /**
+   * setModelIdentification.
    * @param model A BemModel.
    */
   public abstract void setModelIdentification(BemModel model);
 
   /**
+   * setUpModelParameters.
    * @param model A BemModel.
    */
   public abstract void setUpModelParameters(BemModel model);
 
   /**
+   * setUpMaterialParameters.
    * @param model A BemModel.
    * @return A boolean.
    */
   public abstract boolean setUpMaterialParameters(BemModel model);
 
   /**
+   * setUpGeometryAndDiscretizationParameters.
    * @param model A BemModel.
    * @param bemMesh An ArrayList.
    * @param discretizationFactor An integer defining an overall discretization factor.
@@ -188,6 +193,7 @@ public abstract class BemModelInstance {
   public abstract void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor);
 
   /**
+   * setUpLoadings.
    * @param bemMesh An ArrayList.
    */
   public abstract void setUpLoadings(ArrayList<BemMesh> bemMesh);
@@ -197,48 +203,56 @@ public abstract class BemModelInstance {
   // --------------------------------------------------------------------------------------------
 
   /**
+   * setParticularBoundaryConditions.
    * @param bemMesh An ArrayList.
    */
   public void setParticularBoundaryConditions(ArrayList<BemMesh> bemMesh) {
   }
 
   /**
+   * setUpDomainGeometryAndDiscretizationParameters.
    * @param bemMesh An ArrayList.
    */
   public void setUpDomainGeometryAndDiscretizationParameters(ArrayList<BemMesh> bemMesh) {
   }
 
   /**
+   * setUpInternalControlNodesForTests.
    * @param model A BemModel.
    */
   public void setUpInternalControlNodesForTests(BemModel model) {
   }
   
   /**
+   * setUpInternalPoints.
    * @param model A BemModel.
    */
   public void setUpInternalPoints(BemModel model) {   
   }
 
   /**
+   * setDifferentMaterialOnNodesDgn.
    * @param model A BemModel.
    */
   public void setDifferentMaterialOnNodesDgn(BemModel model) {
   }
 
   /**
+   * setModelParticularBoundaryDiscontinuity.
    * @param bemMesh An ArrayList<.
    */
   public void setModelParticularBoundaryDiscontinuity(ArrayList<BemMesh> bemMesh) {
   }
 
   /**
+   * setModelParticularDomainDiscontinuity.
    * @param bemMesh An ArrayList.
    */
   public void setModelParticularDomainDiscontinuity(ArrayList<BemMesh> bemMesh) {
   }
 
   /**
+   * setIterativeStrategyParameters.
    * @param solution A Solution.
    * @return A boolean.
    */
@@ -247,6 +261,7 @@ public abstract class BemModelInstance {
   }
 
   /**
+   * setIterativeStrategyElasticJumpStartParameters.
    * @param solution A Solution.
    * @return A boolean.
    */
@@ -266,6 +281,7 @@ public abstract class BemModelInstance {
   // --------------------------------------------------------------------------------------------
 
   /**
+   * getSizeFactor.
    * @return The sizeFactor model code.
    */
   public Integer getSizeFactor() {
@@ -293,6 +309,7 @@ public abstract class BemModelInstance {
   // --------------------------------------------------------------------------------------------
 
   /**
+   * setIterativeStrategy.
    * @param solution A Solution.
    */
   public void setIterativeStrategy(Solution solution) {
@@ -316,6 +333,7 @@ public abstract class BemModelInstance {
   }
 
   /**
+   * setIterativeStrategyElasticJumpStart.
    * @param solution A Solution.
    */
   public void setIterativeStrategyElasticJumpStart(Solution solution) {
@@ -344,6 +362,7 @@ public abstract class BemModelInstance {
   // --------------------------------------------------------------------------------------------
 
   /**
+   * getModelLabel.
    * @param model A BemModel.
    * @return A String.
    */
@@ -451,6 +470,7 @@ public abstract class BemModelInstance {
   }
 
   /**
+   * boundaryNodesReorganization.
    * @param model A BemModel.
    */
   private static void boundaryNodesReorganization(BemModel model) {
@@ -491,6 +511,7 @@ public abstract class BemModelInstance {
   }
 
   /**
+   * getFisrtActiveNode.
    * @param model A BemModel.
    * @return A BemNode.
    */

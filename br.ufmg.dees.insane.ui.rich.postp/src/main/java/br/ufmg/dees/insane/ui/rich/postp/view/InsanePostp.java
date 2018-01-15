@@ -84,6 +84,7 @@ public class InsanePostp {
   }
 
   /**
+   * initMenuFileCommands.
    * @param frame The new frame.
    */
   private void initMenuFileCommands(InsaneInterface frame) {

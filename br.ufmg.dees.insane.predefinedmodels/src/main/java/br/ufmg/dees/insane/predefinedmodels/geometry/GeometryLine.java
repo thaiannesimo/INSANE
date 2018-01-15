@@ -39,6 +39,7 @@ import java.util.ArrayList;
 public class GeometryLine extends GeometryEdge {
 
   /**
+   * Constructor.
    * @param label A String.
    * @param pi A IPoint3d.
    * @param pf A IPoint3d.
@@ -51,6 +52,7 @@ public class GeometryLine extends GeometryEdge {
   }
 
   /**
+   * Constructor.
    * @param label A String.
    * @param pi A IPoint3d.
    * @param pf A IPoint3d.
@@ -63,6 +65,7 @@ public class GeometryLine extends GeometryEdge {
   }
 
   /**
+   * Constructor.
    * @param label A String.
    * @param bpv A BooleanPointValues.
    * @param pi A IPoint3d.
@@ -82,6 +85,7 @@ public class GeometryLine extends GeometryEdge {
   }
 
   /**
+   * Constructor.
    * @param label A String.
    * @param pi A IPoint3d.
    * @param pf A IPoint3d.

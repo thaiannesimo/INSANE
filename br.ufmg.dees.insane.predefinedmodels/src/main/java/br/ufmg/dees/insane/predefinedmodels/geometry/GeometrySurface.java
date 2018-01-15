@@ -48,6 +48,7 @@ public class GeometrySurface extends Geometry {
   private AreaMeshing areaMeshing;
 
   /**
+   * getSurfaceBoundaries.
    * @return The surfaceBoundaries.
    **/
   public ArrayList<GeometryEdge> getSurfaceBoundaries() {
@@ -55,6 +56,7 @@ public class GeometrySurface extends Geometry {
   }
 
   /**
+   * setSurfaceBoundaries.
    * @param surfaceBoundaries The surfaceBoundaries to be set.
    **/
   public void setSurfaceBoundaries(ArrayList<GeometryEdge> surfaceBoundaries) {
@@ -62,6 +64,7 @@ public class GeometrySurface extends Geometry {
   }
 
   /**
+   * getSurfaceBoundariesDirectionSign.
    * @return The surfaceBoundariesDirectionSign.
    **/
   public ArrayList<Integer> getSurfaceBoundariesDirectionSign() {
@@ -69,6 +72,7 @@ public class GeometrySurface extends Geometry {
   }
 
   /**
+   * setSurfaceBoundariesDirectionSign.
    * @param surfaceBoundariesDirectionSign The surfaceBoundariesDirectionSign to be set.
    */
   public void setSurfaceBoundariesDirectionSign(ArrayList<Integer> surfaceBoundariesDirectionSign) {
@@ -76,6 +80,7 @@ public class GeometrySurface extends Geometry {
   }
 
   /**
+   * getSurfaceAreaMeshing.
    * @return The areaMeshing.
    **/
   public AreaMeshing getSurfaceAreaMeshing() {
@@ -83,6 +88,7 @@ public class GeometrySurface extends Geometry {
   }
 
   /**
+   * setSurfaceAreaMeshing.
    * @param areaMeshing The areaMeshing to be set.
    **/
   public void setSurfaceAreaMeshing(AreaMeshing areaMeshing) {
@@ -90,6 +96,7 @@ public class GeometrySurface extends Geometry {
   }
 
   /**
+   * initInternalArea.
    * @param label A String.
    * @param elementType A String.
    */
@@ -106,6 +113,7 @@ public class GeometrySurface extends Geometry {
   }
 
   /**
+   * Constructor.
    * @param label A String.
    * @param initialI An AreaMeshLayer.
    * @param domainDiscretizationLength A Double.
@@ -120,6 +128,7 @@ public class GeometrySurface extends Geometry {
   }
 
   /**
+   * Constructor.
    * @param label A String.
    * @param initialI An AreaMeshLayer.
    * @param domainDiscretizationLength A Double.
@@ -135,6 +144,7 @@ public class GeometrySurface extends Geometry {
   }
 
   /**
+   * Constructor.
    * @param label A String.
    * @param initialI An AreaMeshLayer.
    * @param finalI An AreaMeshLayer.
@@ -149,6 +159,7 @@ public class GeometrySurface extends Geometry {
   }
 
   /**
+   * Constructor.
    * @param label A String.
    * @param initialLayer A AreaMeshingLayer.
    * @param rightLayer A AreaMeshingLayer.
@@ -164,6 +175,7 @@ public class GeometrySurface extends Geometry {
   }
   
   /**
+   * Constructor.
    * @param label A String.
    * @param bpv A BooleanPointValues
    * @param e1 A GeometryElement.
@@ -200,6 +212,7 @@ public class GeometrySurface extends Geometry {
   }
 
   /**
+   * Constructor.
    * @param label A String.
    * @param e1 A GeometryElement.
    * @param e2 A GeometryElement.

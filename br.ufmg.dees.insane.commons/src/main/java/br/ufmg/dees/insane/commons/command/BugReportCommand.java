@@ -34,7 +34,7 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
 /**
- *
+ * BugReportCommand.
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @version 1.0
  * @since July 2004
