@@ -99,5 +99,50 @@ public class IPolygon implements Serializable {
   public void setLabel(String label) {
     this.label = label;
   }
+  
+  /**
+   * This method returns the centroid of a polygon in the plane x-y. 
+   * @return an instance of the class {@link IPoint3d}
+   */
+  public IPoint3d getCentroid() {
+    ArrayList<IPoint3d> points = this.pointsList;
+    double cx = 0.0;
+    double cy = 0.0;
+    for (int i = 0; i < points.size() - 1; i++) {
+      IPoint3d p1 = points.get(i);
+      IPoint3d p2 = points.get(i + 1);
+      double aux = p1.getX() * p2.getY() - p2.getX() * p1.getY();
+      cx = cx + (p1.getX() + p2.getX()) * aux;
+      cy = cy + (p1.getY() + p2.getY()) * aux;
+    }
+    IPoint3d p1 = points.get(points.size() - 1);
+    IPoint3d p2 = points.get(0);
+    double aux = p1.getX() * p2.getY() - p2.getX() * p1.getY();
+    cx = cx + (p1.getX() + p2.getX()) * aux;
+    cy = cy + (p1.getY() + p2.getY()) * aux;
+    
+    double area = this.getArea();
+    cx = cx / (6.0 * area);
+    cy = cy / (6.0 * area);
+    return new IPoint3d(cx, cy);
+  }
+  
+  /**
+   * This method returns the area of a polygon in the plane x-y.
+   * @return a {@link Double} value
+   */
+  public double getArea() {
+    ArrayList<IPoint3d> points = this.pointsList;
+    double area = 0.0;
+    for (int i = 0; i < points.size() - 1; i++) {
+      IPoint3d p1 = points.get(i);
+      IPoint3d p2 = points.get(i + 1);
+      area = area + p1.getX() * p2.getY() - p2.getX() * p1.getY();
+    }
+    IPoint3d p1 = points.get(points.size() - 1);
+    IPoint3d p2 = points.get(0);
+    area = area + p1.getX() * p2.getY() - p2.getX() * p1.getY();
+    return 0.5 * area;
+  }
 
 }
