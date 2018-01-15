@@ -45,7 +45,8 @@ import java.util.ListIterator;
 
 /**
  * A class representing the strategy for integration domains 
- * generation in a two-dimensional NS-PIM/NS-RPIM model.
+ * generation in a two-dimensional NS-PIM/NS-RPIM model, based 7
+ * on a background triangulation.
  * 
  * @author Lapo Gori
  * @since march 2017
@@ -108,7 +109,7 @@ public class NsPim2dStrategy extends Smoothed2dStrategy {
       //Construction of the integration domain
       NodeBasedSmoothingDomain domain = new NodeBasedSmoothingDomain("SD-" + vertex.getId());
       
-      //Set the nodes associated to the smoothing domain
+      //Set the node associated to the smoothing domain
       domain.setNode((MeshfreeNode) vertex.getValues().get(MeshfreeModel.NODE));
       
       /*
