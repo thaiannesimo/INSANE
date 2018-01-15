@@ -32,6 +32,9 @@ import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPolygon;
+
 /**
  * This class represents a face of a half-edge data structure.
  * 
@@ -273,4 +276,21 @@ public class Face implements Serializable {
     return vertices;
     
   }
+  
+  /**
+   * This method returns an instance of the class {@link IPolygon} constructed 
+   * using the vertices of this face.
+   * @return an instance of the class {@link IPolygon}
+   */
+  public IPolygon faceToPolygon() {
+    ArrayList<IPoint3d> points = new ArrayList<>();
+    ListIterator<Vertex> vertices = this.getVertices().listIterator();
+    while (vertices.hasNext()) {
+      Vertex vertex = vertices.next();
+      points.add(vertex.getCoords());
+    }
+    return new IPolygon(points);
+  }
+  
+  
 }
