@@ -1395,6 +1395,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         }
         ((GFemModel) model).getDiscontinuities().add(
             new DiscontinuityByGfem(firstPoint, secondPoint, label, model, heavisideMethodApproach, heavisideApproach));
+        ((GFemModel) model).setDiscontinuityType("DiscontinuityByGfem");
       }
     }
 
