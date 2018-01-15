@@ -772,8 +772,8 @@ public class GFemParametric extends SolidMech {
     internalForce.zero();
     ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
     GFemAnalysisModel analysisModel = (GFemAnalysisModel) e.getAnalysisModel();
-//    Shape shape = e.getShape();
-    EnrichedShape shape = (EnrichedShape) e.getShape();
+    Shape shape = e.getShape();
+//    EnrichedShape shape = (EnrichedShape) e.getShape();
     IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
