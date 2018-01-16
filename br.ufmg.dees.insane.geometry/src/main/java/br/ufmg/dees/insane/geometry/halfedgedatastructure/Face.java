@@ -32,6 +32,9 @@ import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPolygon;
+
 /**
  * This class represents a face of a half-edge data structure.
  * 
@@ -71,6 +74,7 @@ public class Face implements Serializable {
   }
 
   /**
+   * getPlanarSubdivision.
    * @return Returns the planarSubdivision.
    */
   public Solid getPlanarSubdivision() {
@@ -78,6 +82,7 @@ public class Face implements Serializable {
   }
 
   /**
+   * setPlanarSubdivision.
    * @param planarSubdivision The planarSubdivision to set.
    */
   public void setPlanarSubdivision(Solid planarSubdivision) {
@@ -85,6 +90,7 @@ public class Face implements Serializable {
   }
 
   /**
+   * getId.
    * @return Returns the index.
    */
   public String getId() {
@@ -100,6 +106,7 @@ public class Face implements Serializable {
   }
 
   /**
+   * setIndex.
    * @param id The index to set.
    */
   public void setIndex(String id) {
@@ -107,6 +114,7 @@ public class Face implements Serializable {
   }
 
   /**
+   * getLoopList.
    * @return Returns the loopList.
    */
   public LinkedList<Loop> getLoopList() {
@@ -114,6 +122,7 @@ public class Face implements Serializable {
   }
 
   /**
+   * setLoopList.
    * @param loopList The loopList to set.
    */
   public void setLoopList(LinkedList<Loop> loopList) {
@@ -172,6 +181,7 @@ public class Face implements Serializable {
   }
 
   /**
+   * setKeys.
    * @param keys The keys to set.
    */
   public void setKeys(ArrayList<String> keys) {
@@ -250,4 +260,44 @@ public class Face implements Serializable {
     }
     return edges;
   }
+
+  /**
+   * Returns the vertices associated to this face. 
+   * @return an {@link ArrayList} of instances of the class {@link Vertex}
+   */
+  public ArrayList<Vertex> getVertices() {
+    
+    ArrayList<Vertex> vertices = new ArrayList<>();
+    
+    ListIterator<Loop> loops = this.loopList.listIterator();
+    while (loops.hasNext()) {
+      Loop loop = loops.next();
+      ListIterator<HalfEdge> halfEdges = loop.getHalfEdgeList().listIterator();
+      while (halfEdges.hasNext()) {
+        HalfEdge halfEdge = halfEdges.next();
+        Vertex vertex = halfEdge.getVertex();
+        vertices.add(vertex);
+      }
+    }
+    
+    return vertices;
+    
+  }
+  
+  /**
+   * This method returns an instance of the class {@link IPolygon} constructed 
+   * using the vertices of this face.
+   * @return an instance of the class {@link IPolygon}
+   */
+  public IPolygon faceToPolygon() {
+    ArrayList<IPoint3d> points = new ArrayList<>();
+    ListIterator<Vertex> vertices = this.getVertices().listIterator();
+    while (vertices.hasNext()) {
+      Vertex vertex = vertices.next();
+      points.add(vertex.getCoords());
+    }
+    return new IPolygon(points);
+  }
+  
+  
 }

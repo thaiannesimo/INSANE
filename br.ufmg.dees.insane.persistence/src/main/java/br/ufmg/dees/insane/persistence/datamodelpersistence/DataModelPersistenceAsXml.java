@@ -37,13 +37,15 @@ import br.ufmg.dees.insane.model.datamodel.PimModelGenerator;
 import br.ufmg.dees.insane.model.datamodel.physicalmodel.PhysicalModel;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
-import br.ufmg.dees.insane.model.meshfreemodel.NsPimMeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.InfluenceDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.Radial;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EsPim2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPimQuadrilateral2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.TriangularCellBased2D;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimPolyReproductionShape;
@@ -245,6 +247,14 @@ public class DataModelPersistenceAsXml extends Persistence {
             intOrder[0] = Integer.parseInt(intDomStrategyElement.getAttributeValue(new QName(null, "intOrd")).trim());
           }
           intDomStrategy.setIntegrationOrder(intOrder);
+        } else if (intDomStrategyType.equals(EsPim2dStrategy.class.getSimpleName())) {
+          intDomStrategy = new EsPim2dStrategy();
+          //The integration order
+          int[] intOrder = {0, 0, 0};
+          if (!(intDomStrategyElement.getAttributeValue(new QName(null, "intOrd")) == null)) {
+            intOrder[0] = Integer.parseInt(intDomStrategyElement.getAttributeValue(new QName(null, "intOrd")).trim());
+          }
+          intDomStrategy.setIntegrationOrder(intOrder);
         } else if (intDomStrategyType.equals(TriangularCellBased2D.class.getSimpleName())) {
           intDomStrategy = new TriangularCellBased2D();
           //The integration order
@@ -257,6 +267,14 @@ public class DataModelPersistenceAsXml extends Persistence {
           //The number of cells for each integration domain
           int cellsNumb = Integer.parseInt(intDomStrategyElement.getAttributeValue(new QName(null, "cells")).trim());
           ((TriangularCellBased2D) intDomStrategy).setNumberOfCells(cellsNumb);
+        } else if (intDomStrategyType.equals(NsPimQuadrilateral2dStrategy.class.getSimpleName())) {
+          intDomStrategy = new NsPimQuadrilateral2dStrategy();
+          //The integration order
+          int[] intOrder = {0, 0, 0};
+          if (!(intDomStrategyElement.getAttributeValue(new QName(null, "intOrd")) == null)) {
+            intOrder[0] = Integer.parseInt(intDomStrategyElement.getAttributeValue(new QName(null, "intOrd")).trim());
+          }
+          intDomStrategy.setIntegrationOrder(intOrder);
         } else {
           throw new Exception("Invalid IntegrationDomainsStrategy Class");
         }

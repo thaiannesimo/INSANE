@@ -60,10 +60,7 @@ public class KirchhoffPlaneShellPoint extends KirchhoffPlatePoint implements Ser
     return l;
   }
 
-  /**
-   * @param v The vector with all variables.
-   * @return The vector with the current variables.
-   */
+  @Override
   public IVector getCurrentVariables(IVector v) {
     IVector aux = new IVector(3);
     aux.setElement(0, v.getElement(3));

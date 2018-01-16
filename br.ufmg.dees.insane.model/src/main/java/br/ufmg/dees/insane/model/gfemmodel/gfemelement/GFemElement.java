@@ -1128,6 +1128,7 @@ public class GFemElement extends ParametricElement {
   }
 
   /**
+   * getElm.
    * @return element.
    */
   public ParametricElement getElm() {
@@ -1135,6 +1136,7 @@ public class GFemElement extends ParametricElement {
   }
 
   /**
+   * setElm.
    * @param elm element.
    */
   public void setElm(ParametricElement elm) {

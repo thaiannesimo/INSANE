@@ -16,8 +16,7 @@ import junit.framework.TestCase;
 public class TensorTestDotProducts extends TestCase {
 
   /**
-   * (non-Javadoc)
-   * 
+   * setUp.
    * @see junit.framework.TestCase#setUp()
    */
   protected void setUp() throws Exception {

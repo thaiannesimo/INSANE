@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
-import br.ufmg.dees.insane.model.meshfreemodel.NsPimMeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
@@ -976,8 +976,8 @@ public abstract class Model extends Observable {
     if (st.equals(MeshfreeModel.class.getSimpleName())) {
       return new MeshfreeModel();
     } 
-    if (st.equals(NsPimMeshfreeModel.class.getSimpleName())) {
-      return new NsPimMeshfreeModel();
+    if (st.equals(SmoothedPimMeshfreeModel.class.getSimpleName())) {
+      return new SmoothedPimMeshfreeModel();
     }
     
     return null;

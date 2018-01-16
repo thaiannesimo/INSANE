@@ -54,6 +54,7 @@ public class IterativeStrategySelector {
   public static final String STRAIN_CONTROL = "SC";
 
   /**
+   * setUplIterativeStrategy.
    * @param loadFactor A double.
    * @param solution A StaticEquilibriumPath.
    */
@@ -82,6 +83,7 @@ public class IterativeStrategySelector {
   }
 
   /**
+   * setUpDisplacementControlIterativeStrategy.
    * @param dispTotalFactor A double.
    * @param nodeControl A String.
    * @param directionControl An int.
@@ -96,6 +98,7 @@ public class IterativeStrategySelector {
   }
 
   /**
+   * setUpDisplacementControlIterativeStrategy.
    * @param solution A StaticEquilibriumPath.
    * @param params A Double[].
    */
@@ -109,6 +112,7 @@ public class IterativeStrategySelector {
   }
 
   /**
+   * setUpStrainControlIterativeStrategy.
    * @param strainTotalFactor A double.
    * @param nodeControl A String.
    * @param mC An IVector.
@@ -123,6 +127,7 @@ public class IterativeStrategySelector {
   }
 
   /**
+   * setUpStrainControlIterativeStrategy.
    * @param solution A StaticEquilibriumPath.
    * @param params A Double[].
    */
@@ -139,6 +144,7 @@ public class IterativeStrategySelector {
   }
 
   /**
+   * setUpJumpStartValue.
    * @param elasticFactor A double.
    * @param solution A StaticEquilibriumPath.
    */

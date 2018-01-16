@@ -126,6 +126,7 @@ public class Edge implements Serializable, Comparable<Edge> {
   }
 
   /**
+   * getLeftHalfEdge.
    * @return Returns the leftHalfEdge.
    */
   public HalfEdge getLeftHalfEdge() {
@@ -133,6 +134,7 @@ public class Edge implements Serializable, Comparable<Edge> {
   }
 
   /**
+   * setLeftHalfEdge.
    * @param leftHalfEdge The leftHalfEdge to set.
    */
   public void setLeftHalfEdge(HalfEdge leftHalfEdge) {
@@ -140,6 +142,7 @@ public class Edge implements Serializable, Comparable<Edge> {
   }
 
   /**
+   * getRightHalfEdge.
    * @return Returns the rightHalfEdge.
    */
   public HalfEdge getRightHalfEdge() {
@@ -147,6 +150,7 @@ public class Edge implements Serializable, Comparable<Edge> {
   }
 
   /**
+   * setRightHalfEdge.
    * @param rightHalfEdge The rightHalfEdge to set.
    */
   public void setRightHalfEdge(HalfEdge rightHalfEdge) {
@@ -154,6 +158,7 @@ public class Edge implements Serializable, Comparable<Edge> {
   }
 
   /**
+   * getVEnd.
    * @return Returns the vEnd.
    */
   public Vertex getVEnd() {
@@ -161,6 +166,7 @@ public class Edge implements Serializable, Comparable<Edge> {
   }
 
   /**
+   * setVEnd.
    * @param end The vEnd to set.
    */
   public void setVEnd(Vertex end) {
@@ -168,6 +174,7 @@ public class Edge implements Serializable, Comparable<Edge> {
   }
 
   /**
+   * getVStart.
    * @return Returns the vStart.
    */
   public Vertex getVStart() {
@@ -175,6 +182,7 @@ public class Edge implements Serializable, Comparable<Edge> {
   }
 
   /**
+   * setVStart.
    * @param start The vStart to set.
    */
   public void setVStart(Vertex start) {
@@ -182,6 +190,7 @@ public class Edge implements Serializable, Comparable<Edge> {
   }
 
   /**
+   * getCenter.
    * @return Returns the center of control.
    */
   public Vertex getCenter() {
@@ -189,6 +198,7 @@ public class Edge implements Serializable, Comparable<Edge> {
   }
 
   /**
+   * setCenter.
    * @param v The center to set.
    */
   public void setCenter(Vertex v) {
@@ -196,6 +206,7 @@ public class Edge implements Serializable, Comparable<Edge> {
   }
 
   /**
+   * getControl1.
    * @return Returns the vertex of control.
    */
   public Vertex getControl1() {
@@ -203,6 +214,7 @@ public class Edge implements Serializable, Comparable<Edge> {
   }
 
   /**
+   * setControl1.
    * @param control The control to set.
    */
   public void setControl1(Vertex control) {
@@ -210,6 +222,7 @@ public class Edge implements Serializable, Comparable<Edge> {
   }
 
   /**
+   * getControl2.
    * @return Returns the vertex of control 2.
    */
   public Vertex getControl2() {
@@ -217,6 +230,7 @@ public class Edge implements Serializable, Comparable<Edge> {
   }
 
   /**
+   * setControl2.
    * @param control The vertex of control 2 to set.
    */
   public void setControl2(Vertex control) {
@@ -224,6 +238,7 @@ public class Edge implements Serializable, Comparable<Edge> {
   }
 
   /**
+   * getId.
    * @return Returns the id.
    */
   public String getId() {
@@ -231,6 +246,7 @@ public class Edge implements Serializable, Comparable<Edge> {
   }
 
   /**
+   * setId.
    * @param id The id to set.
    */
   public void setId(String id) {

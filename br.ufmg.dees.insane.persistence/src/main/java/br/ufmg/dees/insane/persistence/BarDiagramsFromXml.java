@@ -53,7 +53,6 @@ import org.apache.axiom.om.OMElement;
  * @author Pitangueira, Roque
  * @since 15.05.2011
  * @version 1.0
- * @see IVector, PointValues, PointValueArray, OMElement
  */
 public class BarDiagramsFromXml {
 

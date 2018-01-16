@@ -56,6 +56,7 @@ public class OpenMeshCommand implements Command {
   private HalfEdgeDataStructure heds;
 
   /**
+   * OpenMeshCommand.
    * @param parent parent interface.
    */
   public OpenMeshCommand(InsaneInternalInterface parent) {

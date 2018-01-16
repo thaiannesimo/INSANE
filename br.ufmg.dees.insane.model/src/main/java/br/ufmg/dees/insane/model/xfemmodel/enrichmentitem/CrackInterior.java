@@ -74,6 +74,7 @@ public class CrackInterior extends EnrichmentItem {
   }
 
   /**
+   * getMyTips.
    * @return Returns the myTips.
    */
   public List<CrackTip> getMyTips() {
@@ -81,6 +82,7 @@ public class CrackInterior extends EnrichmentItem {
   }
 
   /**
+   * setMyTips.
    * @param myTips The myTips to set.
    */
   public void setMyTips(List<CrackTip> myTips) {

@@ -123,6 +123,7 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
   }
 
   /**
+   * getJ2.
    * @param cv cv.
    * @return j2.
    */
@@ -530,6 +531,7 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
   }
 
   /**
+   * getNumHardeningInternalVariables.
    * @return Return the number of hardening internal variables.
    */
   public int getNumHardeningInternalVariables() {

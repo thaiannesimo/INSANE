@@ -130,6 +130,7 @@ public class Mesh {
   }
 
   /**
+   * getElementNodeTractionPrescriptonStatus.
    * @param restrains A BooleanPointValues.
    * @return A BooleanPointValues.
    */

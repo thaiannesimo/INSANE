@@ -16,6 +16,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.Polynomial2D;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.UnidimensionalIntCell;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
@@ -35,7 +36,7 @@ import org.junit.Test;
  */
 public class NsPimMeshfreeModelTest {
 
-  private NsPimMeshfreeModel model;
+  private SmoothedPimMeshfreeModel model;
   
   private AnalysisModel am;
   private ConstitutiveModel cm;
@@ -83,11 +84,11 @@ public class NsPimMeshfreeModelTest {
   
   private int[] intOrd;
   
-  private SmoothingDomain smoothingDomain;
+  private NodeBasedSmoothingDomain smoothingDomain;
   
   @Before
   public void setUp() throws Exception {
-    model = new NsPimMeshfreeModel();
+    model = new SmoothedPimMeshfreeModel();
     
     pd = new SmoothedPim();
     model.setProblemDriver(pd);
@@ -128,7 +129,7 @@ public class NsPimMeshfreeModelTest {
     node5 = new MeshfreeNode(new IPoint3d(0.0, 4.0));
     model.add(node5);
     
-    smoothingDomain = new SmoothingDomain();
+    smoothingDomain = new NodeBasedSmoothingDomain();
     intOrd = new int[3];
     intOrd[0] = 1;
     smoothingDomain.setIntegrationOrder(intOrd);

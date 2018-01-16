@@ -27,9 +27,7 @@
 package br.ufmg.dees.insane.util.linearalgebra;
 
 /**
- * A class representing a Singular Value Decomposition for obtaining Matrix
- * condition number and nomrs.
- *
+ * A class representing a Singular Value Decomposition for obtaining Matrix condition number and nomrs.
  * @author Felicio Barros, Mohammad Malekan
  * @since March 2015
  */
@@ -39,42 +37,36 @@ public class SingularValueDecomposition implements java.io.Serializable {
 
   /**
    * Arrays for internal storage of U.
-   * 
    * @serial internal storage of U.
    */
   private double[][] U;
 
   /**
    * Arrays for internal storage of V.
-   * 
    * @serial internal storage of V.
    */
   private double[][] V;
-  
+
   /**
    * Array for internal storage of singular values.
-   * 
    * @serial internal storage of singular values.
    */
   private double[] s;
 
   /**
    * Row dimension.
-   * 
    * @serial row dimension.
    */
   private int m;
-  
+
   /**
    * Column dimension.
-   * 
    * @serial column dimension.
    */
   private int n;
 
   /**
    * Constructs the singular value decomposition.
-   * 
    * @param arg Rectangular matrix
    */
   public SingularValueDecomposition(IMatrix arg) {
@@ -341,7 +333,7 @@ public class SingularValueDecomposition implements java.io.Serializable {
             }
           }
         }
-        break;
+          break;
 
         // Split at negligible s(k).
         case 2: {
@@ -363,15 +355,13 @@ public class SingularValueDecomposition implements java.io.Serializable {
             }
           }
         }
-        break;
+          break;
 
         // Perform one qr step.
         case 3: {
 
           // Calculate the shift.
-          double scale = Math.max(
-              Math.max(Math.max(Math.max(Math.abs(s[p - 1]), Math.abs(s[p - 2])), Math.abs(e[p - 2])), Math.abs(s[k])),
-              Math.abs(e[k]));
+          double scale = Math.max(Math.max(Math.max(Math.max(Math.abs(s[p - 1]), Math.abs(s[p - 2])), Math.abs(e[p - 2])), Math.abs(s[k])), Math.abs(e[k]));
           double sp = s[p - 1] / scale;
           double spm1 = s[p - 2] / scale;
           double epm1 = e[p - 2] / scale;
@@ -428,7 +418,7 @@ public class SingularValueDecomposition implements java.io.Serializable {
           e[p - 2] = f;
           iter = iter + 1;
         }
-        break;
+          break;
 
         // Convergence.
         case 4: {
@@ -470,7 +460,7 @@ public class SingularValueDecomposition implements java.io.Serializable {
           iter = 0;
           p--;
         }
-        break;
+          break;
         default:
           break;
       }
@@ -479,7 +469,6 @@ public class SingularValueDecomposition implements java.io.Serializable {
 
   /**
    * Returns the left singular vectors.
-   * 
    * @return U
    */
   public IMatrix getU() {
@@ -488,7 +477,6 @@ public class SingularValueDecomposition implements java.io.Serializable {
 
   /**
    * Returns the right singular vectors.
-   * 
    * @return V
    */
   public IMatrix getV() {
@@ -496,8 +484,7 @@ public class SingularValueDecomposition implements java.io.Serializable {
   }
 
   /**
-   * Return the one-dimensional array of singular values
-   * 
+   * Return the one-dimensional array of singular values.
    * @return diagonal of S.
    */
   public double[] getSingularValues() {
@@ -506,12 +493,11 @@ public class SingularValueDecomposition implements java.io.Serializable {
 
   /**
    * Returns the diagonal matrix of singular values.
-   * 
    * @return S
    */
   public IMatrix getS() {
     IMatrix x = new IMatrix(n, n);
-    double[][]  s = x.toDoubleArray();
+    double[][] s = x.toDoubleArray();
     for (int i = 0; i < n; i++) {
       for (int j = 0; j < n; j++) {
         s[i][j] = 0.0;
@@ -522,7 +508,7 @@ public class SingularValueDecomposition implements java.io.Serializable {
   }
 
   /**
-   * Two norm.   * 
+   * Two norm. *
    * @return max(S)
    */
   public double norm2() {
@@ -538,9 +524,8 @@ public class SingularValueDecomposition implements java.io.Serializable {
   }
 
   /**
-   * Effective numerical matrix rank
-   * 
-   * @return Number of nonnegligible singular values.
+   * Effective numerical matrix rank.
+   * @return Number of non-egligible singular values.
    */
   public int rank() {
     double eps = Math.pow(2.0, -52.0);

@@ -118,6 +118,7 @@ public class SectionsPdfReport {
   }
 
   /**
+   * setXmlFile.
    * @param xmlFile The xmlFile to set.
    */
   public void setXmlFile(String xmlFile) {

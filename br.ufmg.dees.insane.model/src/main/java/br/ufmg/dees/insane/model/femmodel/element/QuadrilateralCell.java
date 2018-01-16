@@ -71,6 +71,7 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
   private int crackTreatment;
 
   /**
+   * getListOfSegments.
    * @return A list of inner boundaries.
    */
   public List<Segment> getListOfSegments() {
@@ -227,6 +228,7 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
   }
 
   /**
+   * findPointSupportDomain.
    * @param x point 3d
    * @param cellSupportNodes support cells
    * @param listOfSegments segments

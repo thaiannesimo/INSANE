@@ -131,6 +131,7 @@ public class MfreeModel extends FemModel {
   private boolean automaticNodalDistribution = false;
 
   /**
+   * getListOfSegments.
    * @return A list of inner boundaries.
    */
   public List<Segment> getListOfSegments() {
@@ -146,6 +147,7 @@ public class MfreeModel extends FemModel {
   }
 
   /**
+   * getMfreeBoundaryNodesList.
    * @param key The type of Boundary Condition.
    * @return A list of Boundary Nodes with the specified key.
    */
@@ -164,6 +166,7 @@ public class MfreeModel extends FemModel {
   }
 
   /**
+   * getMfreeBoundaryElementsList.
    * @param key The type of Boundary Condition.
    * @return A list of Boundary Elements with the specified key.
    */
@@ -810,6 +813,7 @@ public class MfreeModel extends FemModel {
   }
 
   /**
+   * getVoronoiPostProcessor.
    * @return true to show voronoi cells. False to show triangular elements.
    */
   public boolean getVoronoiPostProcessor() {
@@ -841,6 +845,7 @@ public class MfreeModel extends FemModel {
   }
 
   /**
+   * getAutomaticNodalDistribution.
    * @return true to automatic nodal distribution. False to manually nodal distribution.
    */
   public boolean getAutomaticNodalDistribution() {

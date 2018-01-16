@@ -1455,6 +1455,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * getLayerVisualizable.
    * @return layer visualizable.
    */
   public LayerVisualizable getLayerVisualizable() {
@@ -1462,6 +1463,7 @@ public class ViewState implements Serializable {
   }
 
   /**
+   * setLayerVisualizable.
    * @param layerVisualizable the layer visualizable.
    */
   public void setLayerVisualizable(LayerVisualizable layerVisualizable) {

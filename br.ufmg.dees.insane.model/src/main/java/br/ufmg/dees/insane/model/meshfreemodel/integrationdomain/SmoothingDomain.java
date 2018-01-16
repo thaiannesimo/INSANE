@@ -24,71 +24,53 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-
 package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
-import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
- * A class representing a smoothing domain for smoothed PIM/RPIM 
- * methods. 
+ * A class representing a generic smoothing domain.
+ * 
  * @author Lapo Gori
- * @since september 2017
+ * @since january 2018
  *
  */
-public class SmoothingDomain extends IntegrationDomain {
+
+public abstract class SmoothingDomain extends IntegrationDomain {
 
   /**
    * The degeneration associated to this smoothing domain.
    */
   private Degeneration dg;
-
-  /**
-   * The node associated to this smoothing domain.
-   */
-  private MeshfreeNode node;
-
   /**
    * The analysis model associated to this smoothing domain.
    */
   private AnalysisModel analysisModel;
-
   /**
    * The constitutive model associated to this smoothing domain.
    */
   private ConstitutiveModel constitutiveModel;
-
   /**
    * The string for the map values associated to the area of the 
    * integration cell.
    */
   public static final String SMOOTHING_AREA = "SMOOTHING_AREA";
-
   /**
    * The string for the map values associated to the volume of the 
    * integration cell.
    */
   public static final String SMOOTHING_VOLUME = "SMOOTHING_VOLUME";
 
-  /**
-   * Default constructor.
-   */
   public SmoothingDomain() {
     super();
   }
 
-  /**
-   * Creates a smoothing domain and set its label.
-   * @param id the label of the smoothing domain
-   */
   public SmoothingDomain(String id) {
     super(id);
   }
@@ -129,41 +111,32 @@ public class SmoothingDomain extends IntegrationDomain {
     IVector f = ((SupportDomain) this.dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN)).getProblemDriver().getF(this);
     return f;
   }
-  
+
   @Override
   public void init() {
     super.init();
     this.initDegeneration();
   }
-
+  
   /**
    * Initializes the degeneration of this smoothing domain. 
    */
-  private void initDegeneration() {
-
-    Representation representation = new Representation();
-    representation.setCartesianCoords(this.node.getPoint());
-    representation.setAnalysisModel(this.getAnalysisModel());
-    representation.setCm(this.getConstitutiveModel());
-    this.dg.setRepresentation(representation);
-    this.dg.init();
-
-  }
+  protected abstract void initDegeneration();
 
   /**
    * Returns the vector of internal variables at the smoothing domain degeneration.
    * @return the vector of internal variables of the smoothing domain
    */
   public IVector getPointInternalVariables() {
-
+  
     SupportDomain sd = (SupportDomain) this.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
     IMatrix smoothedIntVarMatrix = (IMatrix) this.getDg().getMeshFreeValues().get(Degeneration.MESHFREE_SMOOTHED_INTVAR_OPERATOR);
     IVector stateVar = sd.getStateVariables();
     IVector intVar = smoothedIntVarMatrix.mul(stateVar);
     return intVar;
-
-  }
   
+  }
+
   /**
    * Returns a vector containing the dual internal variables evaluated at the 
    * degeneration associated to this smoothing domain.
@@ -198,22 +171,6 @@ public class SmoothingDomain extends IntegrationDomain {
   }
 
   /**
-   * Returns the node associated to this smoothing domain.
-   * @return the node associated to this smoothing domain
-   */
-  public MeshfreeNode getNode() {
-    return node;
-  }
-
-  /**
-   * Set the node associated to this smoothing domain.
-   * @param node the node to set
-   */
-  public void setNode(MeshfreeNode node) {
-    this.node = node;
-  }
-
-  /**
    * Returns the analysis model.
    * @return the analysis model
    */
@@ -244,7 +201,5 @@ public class SmoothingDomain extends IntegrationDomain {
   public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
     this.constitutiveModel = constitutiveModel;
   }
-
-
 
 }

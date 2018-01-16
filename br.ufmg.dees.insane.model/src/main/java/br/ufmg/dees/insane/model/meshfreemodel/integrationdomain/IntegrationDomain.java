@@ -394,8 +394,11 @@ public class IntegrationDomain {
     if (st.equals(IntegrationDomain.class.getSimpleName())) {
       return new IntegrationDomain();
     }
-    if (st.equals(SmoothingDomain.class.getSimpleName())) {
-      return new SmoothingDomain();
+    if (st.equals(NodeBasedSmoothingDomain.class.getSimpleName())) {
+      return new NodeBasedSmoothingDomain();
+    }
+    if (st.equals(EdgeBasedSmoothingDomain.class.getSimpleName())) {
+      return new EdgeBasedSmoothingDomain();
     }
     return null;
   }

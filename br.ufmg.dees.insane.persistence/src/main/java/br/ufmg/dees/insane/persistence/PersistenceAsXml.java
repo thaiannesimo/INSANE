@@ -237,10 +237,10 @@ import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudNodalIntegrationCell;
 import br.ufmg.dees.insane.model.hpcloudmodel.hpquadrilateralcell.HpQuadrilateralCell;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametric;
-import br.ufmg.dees.insane.model.meshfreemodel.NsPimMeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
-import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.model.mfreemodel.influencedomain.Brick;
 import br.ufmg.dees.insane.model.mfreemodel.influencedomain.Circle;
@@ -3775,6 +3775,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
+   * fillMomentCurvatureLaw.
    * @param ns name space.
    * @param xmlElement omeElemet
    * @param mat material.
@@ -4341,6 +4342,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
+   * getBondLaw.
    * @param ns name space.
    * @param xmlElement omeElement.
    * @return damage law.
@@ -4372,6 +4374,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
+   * fillBondLaw.
    * @param ns name space.
    * @param xmlElement omeElemet
    * @param mat material.
@@ -6218,6 +6221,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
+   * addMovingLoading.
    * @param e Element which belongs to loading path.
    * @param pL loading coordinates.
    * @param cont inner cont.
@@ -9147,6 +9151,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
+   * fillFileFromInelasticDamageLaw.
    * @param elmTagILaw Tags for inelastic law.
    * @param material material
    * @param inelasticLaw inelastic law.
@@ -9368,6 +9373,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
+   * fillFileFromBondLaw.
    * @param elmTagBondLaw omelement.
    * @param bondLaw damage law
    */

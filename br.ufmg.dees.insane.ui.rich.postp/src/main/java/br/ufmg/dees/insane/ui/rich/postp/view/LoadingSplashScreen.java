@@ -75,6 +75,7 @@ public final class LoadingSplashScreen extends JProgressBar {
   }
 
   /**
+   * LoadingSplashScreen.
    * @return The instance splash.
    */
   public static LoadingSplashScreen getInstance() {

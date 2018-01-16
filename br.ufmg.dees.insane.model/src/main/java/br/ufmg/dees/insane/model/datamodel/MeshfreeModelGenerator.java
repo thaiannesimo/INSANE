@@ -44,8 +44,8 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
-import br.ufmg.dees.insane.model.meshfreemodel.NsPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.InfluenceDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
@@ -88,8 +88,8 @@ public abstract class MeshfreeModelGenerator {
 
     //The discrete model
     String method = (String) this.dataModel.getDiscreteModelParameters().get(DataModel.MODEL);
-    if (method.equals(NsPimMeshfreeModel.class.getSimpleName())) {
-      this.discreteModel = new NsPimMeshfreeModel();
+    if (method.equals(SmoothedPimMeshfreeModel.class.getSimpleName())) {
+      this.discreteModel = new SmoothedPimMeshfreeModel();
     } else if (method.equals(MeshfreeModel.class.getSimpleName())) { 
       this.discreteModel = new MeshfreeModel();
     } else {
