@@ -916,6 +916,7 @@ public class DrawBuiltUpFrameDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * isAccepted.
    * @return true or false.
    */
   public boolean isAccepted() {
@@ -923,6 +924,7 @@ public class DrawBuiltUpFrameDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * getIntFrame.
    * @return intFrame.
    */
   public InternalInterface getIntFrame() {
@@ -930,6 +932,7 @@ public class DrawBuiltUpFrameDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * setIntFrame.
    * @param intFrame intFrame.
    */
   public void setIntFrame(InternalInterface intFrame) {

@@ -31,9 +31,7 @@ import br.ufmg.dees.insane.ui.rich.crosssection.InternalInterfaceCrossSection;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.dialog.DrawUniversalBeamDialog;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to
- * undo or redo.
- * 
+ * This class is an implementation of the interface Command. It's unabled to undo or redo.
  * @author Carlos Henrique Belem Vilela & Debora Coelho cordeiro
  * @since 2008
  */
@@ -42,8 +40,7 @@ public class DrawUniversalBeamCommand implements Command {
   private InternalInterfaceCrossSection parent;
 
   /**
-   * the {@link Constructor#}.
-   * 
+   * Constructor.
    * @param parent the internal interface
    */
   public DrawUniversalBeamCommand(InternalInterfaceCrossSection parent) {

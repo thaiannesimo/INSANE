@@ -39,6 +39,7 @@ public abstract class GeometryEdge extends Geometry {
   public static final String ETA = "ETA";
 
   /**
+   * getPi.
    * @return The initial GeometryCorner.
    **/
   public GeometryCorner getPi() {
@@ -46,6 +47,7 @@ public abstract class GeometryEdge extends Geometry {
   }
 
   /**
+   * getPf.
    * @return The final GeometryCorner.
    **/
   public GeometryCorner getPf() {
@@ -53,6 +55,7 @@ public abstract class GeometryEdge extends Geometry {
   }
 
   /**
+   * setPi.
    * @param pi The initial GeometryCorner.
    **/
   public void setPi(GeometryCorner pi) {
@@ -60,6 +63,7 @@ public abstract class GeometryEdge extends Geometry {
   }
 
   /**
+   * setPf.
    * @param pf The final GeometryCorner.
    **/
   public void setPf(GeometryCorner pf) {
@@ -67,30 +71,35 @@ public abstract class GeometryEdge extends Geometry {
   }
 
   /**
+   * getXCoordAt.
    * @param eta The natural coordinate eta (0 <= eta <= 1. ).
    * @return The x Cartesian coordinate.
    */
   public abstract double getXCoordAt(double eta);
 
   /**
+   * getYCoordAt.
    * @param eta The natural coordinate eta (0 <= eta <= 1. ).
    * @return The y Cartesian coordinate.
    */
   public abstract double getYCoordAt(double eta);
 
   /**
+   * getZCoordAt.
    * @param eta The natural coordinate eta (0 <= eta <= 1. ).
    * @return The z Cartesian coordinate.
    */
   public abstract double getZCoordAt(double eta);
 
   /**
+   * getPointLocation.
    * @param p A Point.
    * @return The eta natural coordinate (0 <= eta <= 1. ).
    */
   public abstract double getPointLocation(IPoint3d p);
 
   /**
+   * getPerimeterPart.
    * @return The length.
    **/
   public abstract double getPerimeterPart();

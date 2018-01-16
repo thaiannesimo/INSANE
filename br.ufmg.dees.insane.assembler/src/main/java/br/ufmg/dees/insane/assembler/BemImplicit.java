@@ -194,6 +194,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getSizeOfS.
    * @return The sizeOfS.
    */
   public int getSizeOfS() {
@@ -201,6 +202,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getiAddsizeOfS.
    * @return The iAddsizeOfS.
    */
   public int getiAddsizeOfS() {
@@ -208,6 +210,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getiAddNumOfEqInternalDoF.
    * @return The iAddNumOfEqInternalDoF.
    */
   public int getiAddNumOfEqInternalDoF() {
@@ -215,6 +218,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getiAddNumExpEqElementNodesDoF.
    * @return The iAddNumExpEqElementNodesDoF.
    */
   public int getiAddNumExpEqElementNodesDoF() {
@@ -222,6 +226,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getvInitialStress.
    * @return The vector vInitStress.
    */
   public IVector getvInitialStress() {
@@ -229,6 +234,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getmCinv.
    * @return The matrix mCinv.
    */
   public IMatrix getmCinv() {
@@ -236,6 +242,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getmNx.
    * @return The matrix mNx.
    */
   public IMatrix getmNx() {
@@ -243,6 +250,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getmMx.
    * @return The matrix mMx.
    */
   public IMatrix getmMx() {
@@ -250,6 +258,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getmNui.
    * @return The matrix mNui.
    */
   public IMatrix getmNui() {
@@ -257,6 +266,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getmMui.
    * @return The matrix mMui.
    */
   public IMatrix getmMui() {
@@ -264,6 +274,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getmNs.
    * @return The matrix mNs.
    */
   public IMatrix getmNs() {
@@ -271,6 +282,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getmMs.
    * @return The matrix mMs.
    */
   public IMatrix getmMs() {
@@ -278,6 +290,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getmAinv.
    * @return The matrix mAinv.
    */
   public IMatrix getmAinv() {
@@ -285,6 +298,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getmB.
    * @return The matrix mB.
    */
   public IMatrix getmB() {
@@ -292,6 +306,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getmQ.
    * @return The matrix mQ.
    */
   public IMatrix getmQ() {
@@ -299,6 +314,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getmAu.
    * @return The matrix mAu.
    */
   public IMatrix getmAu() {
@@ -306,6 +322,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getmBu.
    * @return The matrix mBu.
    */
   public IMatrix getmBu() {
@@ -313,6 +330,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getmQu.
    * @return The matrix mQu.
    */
   public IMatrix getmQu() {
@@ -320,6 +338,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getmAif.
    * @return The matrix mAif.
    */
   public IMatrix getmAif() {
@@ -327,6 +346,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getmBif.
    * @return The matrix mBif.
    */
   public IMatrix getmBif() {
@@ -334,6 +354,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getmQif.
    * @return The matrix mQif.
    */
   public IMatrix getmQif() {
@@ -341,6 +362,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * setSizeOfS.
    * @param sizeOfS A int.
    */
   public void setSizeOfS(int sizeOfS) {
@@ -348,6 +370,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * iAddsizeOfS.
    * @param iAddsizeOfS A int.
    */
   public void setiAddsizeOfS(int iAddsizeOfS) {
@@ -355,6 +378,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * setiAddNumOfEqInternalDoF.
    * @param iAddNumOfEqInternalDoF A int.
    */
   public void setiAddNumOfEqInternalDoF(int iAddNumOfEqInternalDoF) {
@@ -362,6 +386,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * setiAddNumExpEqElementNodesDoF.
    * @param iAddNumExpEqElementNodesDoF A int.
    */
   public void setiAddNumExpEqElementNodesDoF(int iAddNumExpEqElementNodesDoF) {
@@ -369,6 +394,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * setvInitialstress.
    * @param vInitialStress A vector.
    */
   public void setvInitialstress(IVector vInitialStress) {
@@ -376,6 +402,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * setmCinv.
    * @param mCinv A matrix.
    */
   public void setmCinv(IMatrix mCinv) {
@@ -383,6 +410,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * setmNx.
    * @param mNx A matrix.
    */
   public void setmNx(IMatrix mNx) {
@@ -390,6 +418,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * setmMx.
    * @param mMx A matrix.
    */
   public void setmMx(IMatrix mMx) {
@@ -397,6 +426,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * setmNui.
    * @param mNui A matrix.
    */
   public void setmNui(IMatrix mNui) {
@@ -404,6 +434,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * setmMui.
    * @param mMui A matrix.
    */
   public void setmMui(IMatrix mMui) {
@@ -411,6 +442,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * setmNs.
    * @param mNs A matrix.
    */
   public void setmNs(IMatrix mNs) {
@@ -418,6 +450,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * setmMs.
    * @param mMs A matrix.
    */
   public void setmMs(IMatrix mMs) {
@@ -425,6 +458,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * setmAinv.
    * @param mAinv A matrix.
    */
   public void setmAinv(IMatrix mAinv) {
@@ -432,6 +466,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * setmB.
    * @param mB A matrix.
    */
   public void setmB(IMatrix mB) {
@@ -439,6 +474,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * setmQ.
    * @param mQ A matrix.
    */
   public void setmQ(IMatrix mQ) {
@@ -446,6 +482,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * setmAu.
    * @param mAu A matrix.
    */
   public void setmAu(IMatrix mAu) {
@@ -453,6 +490,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * setmBu.
    * @param mBu A matrix.
    */
   public void setmBu(IMatrix mBu) {
@@ -460,6 +498,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * setmQu.
    * @param mQu A matrix.
    */
   public void setmQu(IMatrix mQu) {
@@ -467,6 +506,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * setmAif.
    * @param mAif A matrix.
    */
   public void setmAif(IMatrix mAif) {
@@ -474,6 +514,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * setmBif.
    * @param mBif A matrix.
    */
   public void setmBif(IMatrix mBif) {
@@ -481,6 +522,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * setmQif.
    * @param mQif A matrix.
    */
   public void setmQif(IMatrix mQif) {
@@ -568,6 +610,7 @@ public class BemImplicit extends BemAssembler {
   // -------------------------------------------------------------------------------
 
   /**
+   * setBemImplicitAdapter.
    * @param a A BemImplicitAdapter.
    */
   public void setBemImplicitAdapter(BemImplicitAdapter a) {
@@ -575,6 +618,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * BemImplicitAdapter.
    * @return A BemImplicitAdapter.
    */
   public BemImplicitAdapter getBemImplicitAdapter() {
@@ -582,6 +626,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * setBoundarySolutionOnNodes.
    * @param x A IVector.
    */
   public void setBoundarySolutionOnNodes(IVector x) {
@@ -589,6 +634,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * setInternalDisplacementSolutionOnNodes.
    * @param u A IVector.
    */
   public void setInternalDisplacementSolutionOnNodes(IVector u) {
@@ -596,6 +642,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * setStrainSolutionOnNodes.
    * @param e A IVector.
    */
   public void setStrainSolutionOnNodes(IVector e) {
@@ -603,6 +650,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getBoundarySolutionVector.
    * @return A IVector.
    */
   public IVector getBoundarySolutionVector() {
@@ -610,6 +658,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getInternalDisplacementSolutionVector.
    * @return A IVector.
    */
   public IVector getInternalDisplacementSolutionVector() {
@@ -617,6 +666,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getBoundaryDisplacementSolutionVector.
    * @return A IVector.
    */
   public IVector getBoundaryDisplacementSolutionVector() {
@@ -624,6 +674,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getDisplacementSolutionVector.
    * @return A IVector.
    */
   public IVector getDisplacementSolutionVector() {
@@ -631,6 +682,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getStrainSolutionVector.
    * @return A IVector.
    */
   public IVector getStrainSolutionVector() {
@@ -638,6 +690,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * collectBoundaryDisplacementSolutionVector.
    * @param boundarySolution A IVector.
    * @return A IVector.
    */
@@ -646,6 +699,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * collectDisplacementSolutionVector.
    * @param boundarySolution A IVector.
    * @param internalSolution A IVector.
    * @return A IVector.
@@ -681,6 +735,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * evaluateSolutionVector.
    * @param m A coefficient matrix.
    * @param v A vector with field values.
    * @return A vector with the solution.
@@ -690,6 +745,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * normalizeSecondVariable.
    * @param var String.
    * @param tol A double.
    */
@@ -818,6 +874,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getSo.
    * @return vSo A IVector.
    */
   public IVector getSo() {
@@ -873,6 +930,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getmCdSde.
    * @return The matrix (mC - mdSde). The elastic matrix minus the tangent operator matrix.
    */
   public IMatrix getmCdSde() {
@@ -903,6 +961,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getmC.
    * @return mC Matrix.
    */
   public IMatrix getmC() {
@@ -930,6 +989,7 @@ public class BemImplicit extends BemAssembler {
   // -------------------------------------------------------------------------------
 
   /**
+   * evaluateBoundarySolutionVectorDueToQ.
    * @param deq A IVector.
    * @return A IVector.
    */
@@ -941,6 +1001,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * evaluateInternalDisplacementSolutionVectorDueToQ.
    * @param deq A IVector.
    * @return A IVector.
    */
@@ -952,6 +1013,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * evaluateBoundarySolutionVectorDueToP.
    * @param iCuu A IMatrix.
    * @param ep A IVector.
    * @return A IVector.
@@ -963,6 +1025,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * evaluateInternalDisplacementSolutionVectorDueToP.
    * @param iCuu A IMatrix.
    * @param ep A IVector.
    * @return A IVector.
@@ -974,6 +1037,7 @@ public class BemImplicit extends BemAssembler {
   }
 
   /**
+   * getInitalStressDueToP.
    * @param iCuu A IMatrix.
    * @param ep A IVector.
    * @return A IVector.

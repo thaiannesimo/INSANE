@@ -727,6 +727,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJogl implemen
   }
 
   /**
+   * Returns model.
    * @return model.
    */
   public HalfEdgeDataStructure getModel() {
@@ -2394,6 +2395,7 @@ public class PlaneInternalInterfaceGeo extends InternalInterfaceGeoJogl implemen
   } // end of this class
 
   /**
+   * Returns extension.
    * @return extension.
    */
   public String setExtension() {

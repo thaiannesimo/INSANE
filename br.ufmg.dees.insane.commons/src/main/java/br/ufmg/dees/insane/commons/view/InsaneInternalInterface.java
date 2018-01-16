@@ -93,6 +93,7 @@ public abstract class InsaneInternalInterface extends InternalInterface {
   }
 
   /**
+   * setModel.
    * @param model half edge data structure.
    */
   public abstract void setModel(HalfEdgeDataStructure model);

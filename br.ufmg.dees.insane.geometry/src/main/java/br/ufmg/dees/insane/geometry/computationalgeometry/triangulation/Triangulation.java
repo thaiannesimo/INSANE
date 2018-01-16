@@ -38,6 +38,7 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 
 /**
+ * Triangulation.
  * @author Penna,S.S. & Pitangueira, Roque
  * @since 19/10/2006
  */

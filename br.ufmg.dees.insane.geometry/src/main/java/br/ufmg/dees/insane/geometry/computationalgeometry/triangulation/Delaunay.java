@@ -35,15 +35,11 @@ import java.util.LinkedList;
 import java.util.Vector;
 
 /**
- * 
- * @author Penna,S.S. & Pitangueira, Roque
- * @since 19/10/2006
- * 
- *        Delaunay.java
- *
- *        Adapted from: 2D Delaunay Triangulation Java Applet Author: Luke
+ * Delaunay.java.
+ * Adapted from: 2D Delaunay Triangulation Java Applet Author: Luke
  *        Sunder Parige E-Mail: parige@ews.uiuc.edu Date : August 10, 1999
- * 
+ * @author Penna,S.S. & Pitangueira, Roque
+ * @since 19/10/2006 
  */
 public class Delaunay extends Triangulation {
 
@@ -98,6 +94,7 @@ public class Delaunay extends Triangulation {
   }
 
   /**
+   * setTolerance.
    * @param tolerance The tolerance to be set.
    */
   public void setTolerance(double tolerance) {

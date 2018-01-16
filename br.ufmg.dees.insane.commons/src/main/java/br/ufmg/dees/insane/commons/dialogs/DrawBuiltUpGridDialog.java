@@ -63,7 +63,7 @@ import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
 /**
- * 
+ * DrawBuiltUpGridDialog.
  * @author Nassrrlh, Jale Peterson.
  * @since 03/03/2011
  */
@@ -834,6 +834,7 @@ public class DrawBuiltUpGridDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * isAccepted.
    * @return true or false.
    */
   public boolean isAccepted() {

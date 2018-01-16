@@ -148,6 +148,7 @@ public class SlfiCmSiDamageMicropolarMazarsB extends IsotropicConstitutiveModelF
   }
 
   /**
+   * getEquivalentStrain.
    * @param t generalized tensor containing the eigenvalues strain tensor in the first sub-tensor, and the
    *          micro-curvature tensor in the second sub-tensor
    * @param am The analysis model

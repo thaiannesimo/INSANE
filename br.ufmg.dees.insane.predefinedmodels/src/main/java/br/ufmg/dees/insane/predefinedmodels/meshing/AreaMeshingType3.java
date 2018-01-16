@@ -53,6 +53,7 @@ public class AreaMeshingType3 extends AreaMeshing {
   }
 
   /**
+   * Constructor.
    * @param initialLayer A AreaMeshLayer.
    * @param rightLayer A AreaMeshLayer.
    * @param finalLayer A AreaMeshLayer.
@@ -70,6 +71,7 @@ public class AreaMeshingType3 extends AreaMeshing {
   }
 
   /**
+   * init.
    * @param surfaceGeometry An ArrayList of GeometrySurface.
    **/
   private void init(GeometrySurface surfaceGeometry) {
@@ -132,6 +134,7 @@ public class AreaMeshingType3 extends AreaMeshing {
   }
 
   /**
+   * createNodesForGivenRow.
    * @param model A BemModel.
    * @param surfaceGeometry An ArrayList of GeometrySurface.
    * @param layersForCells An ArrayList of AreaMeshLayer.
@@ -259,6 +262,7 @@ public class AreaMeshingType3 extends AreaMeshing {
   }
 
   /**
+   * consistencyChecks.
    * @param layersForCells An ArrayList of AreaMeshLayer.
    * @param rightLayer A AreaMeshLayer.
    * @param finalLayer A AreaMeshLayer.
