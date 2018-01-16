@@ -121,17 +121,17 @@ public class IPolygon implements Serializable {
     cx = cx + (p1.getX() + p2.getX()) * aux;
     cy = cy + (p1.getY() + p2.getY()) * aux;
     
-    double area = this.getArea();
+    double area = this.getSignedArea();
     cx = cx / (6.0 * area);
     cy = cy / (6.0 * area);
     return new IPoint3d(cx, cy);
   }
   
   /**
-   * This method returns the area of a polygon in the plane x-y.
+   * This method returns the signed area of a polygon in the plane x-y.
    * @return a {@link Double} value
    */
-  public double getArea() {
+  public double getSignedArea() {
     ArrayList<IPoint3d> points = this.pointsList;
     double area = 0.0;
     for (int i = 0; i < points.size() - 1; i++) {
@@ -143,6 +143,24 @@ public class IPolygon implements Serializable {
     IPoint3d p2 = points.get(0);
     area = area + p1.getX() * p2.getY() - p2.getX() * p1.getY();
     return 0.5 * area;
+  }
+
+  /**
+   * This method returns the area of a polygon in the plane x-y, 
+   * calculated with the Shoelace Formula.
+   * @return a {@link Double} value
+   */
+  public double getArea() {
+    ArrayList<IPoint3d> points = this.pointsList;
+    double area = 0.0;
+    int j = points.size() - 1;
+    for (int i = 0; i < points.size(); i++) {
+      IPoint3d pointJ = points.get(j);
+      IPoint3d pointI = points.get(i);
+      area += (pointJ.getX() + pointI.getX()) * (pointJ.getY() - pointI.getY());
+      j = i;
+    }
+    return Math.abs(0.5 * area);
   }
 
 }
