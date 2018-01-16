@@ -65,6 +65,12 @@ public abstract class RadialFunction {
     if (st.equals(ExponentialRf.class.getSimpleName())) {
       return new ExponentialRf();
     }
+    if (st.equals(Wendland2d3dC0.class.getSimpleName())) {
+      return new Wendland2d3dC0();
+    }
+    if (st.equals(Wendland2d3dC2.class.getSimpleName())) {
+      return new Wendland2d3dC2();
+    }
     return null;
 
   }
