@@ -235,10 +235,10 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
     edgesGeometryI.add(edgeC06C18);
     
     GeometryEdge edgeC18C19 = new GeometryLine("edgeC18C19", c18, c19, 1, Shapes.LINEAR); 
-    edgesGeometryI.add(edgeC18C19);
+    edgesGeometryI.add(edgeC18C19); 
     
     GeometryEdge edgeC19C05 = new GeometryLine("edgeC19C05", c19, c05, 1, Shapes.LINEAR); 
-    edgesGeometryI.add(edgeC19C05);
+    edgesGeometryI.add(edgeC19C05); 
 
     // Instantiating geometry surfaces:
 

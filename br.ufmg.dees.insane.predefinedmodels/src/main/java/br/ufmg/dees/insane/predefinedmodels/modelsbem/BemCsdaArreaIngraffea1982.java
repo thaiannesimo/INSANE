@@ -70,7 +70,7 @@ public class BemCsdaArreaIngraffea1982 extends BemModelInstance {
 
   private static double w = 5.0;
   private static double a = 82.0;
-  private static double h = 306.0;
+  private static double h = 306.0; 
   private static double ls = 60.0;
   private static double hs = 30.0;
   private static double p1 = 5.0;
@@ -120,7 +120,7 @@ public class BemCsdaArreaIngraffea1982 extends BemModelInstance {
     GeometryCorner c01 = new GeometryCorner("c01", Mesh.BPV_FF, 
         new IPoint3d(0.0, 0.0));
     cornersGeometryI.add(c01);
-    
+     
     GeometryCorner c02 = new GeometryCorner("c02", Mesh.BPV_FF, 
         new IPoint3d(l1, 0.0)); 
     cornersGeometryI.add(c02);

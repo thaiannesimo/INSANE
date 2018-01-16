@@ -55,9 +55,9 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_ARREAINGRAFFEA1982;
-  private static MethodSelector method = MethodSelector.AUTO;
-
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_GARCIAALVAREZETAL2012; 
+  private static MethodSelector method = MethodSelector.AUTO; 
+ 
   // -------------------------------------------------------------------------------
 
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
@@ -67,7 +67,7 @@ public class Solver {
 
   private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
-  private static String analysis = AnalysisSelector.AUTO;
+  private static String analysis = AnalysisSelector.AUTO; 
 
   private static String solverType = AnalysisSelector.CROUT;
 
@@ -104,8 +104,8 @@ public class Solver {
   private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 160;
-  private static Integer numberOfStepsFinal = 160;
+  private static Integer numberOfStepsInitial = 170;
+  private static Integer numberOfStepsFinal = 170;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
@@ -140,9 +140,9 @@ public class Solver {
   private static boolean allowStrayNodes = false;
 
   // -------------------------------------------------------------------------------
-
+ 
   private static BoundaryContinuity boundaryElementsContinuity = 
-      BoundaryContinuity.IMPOSE_CONTINUITY;
+      BoundaryContinuity.IMPOSE_CONTINUITY; 
   private static Double boundaryLambda = 0.7;
   private static Double boundaryDeltaTheta = Math.PI / 8.0;
 
@@ -1315,7 +1315,8 @@ public class Solver {
     
     BEM_CSDA_PETERSSON1981,
     BEM_CSDA_ARREAINGRAFFEA1982,
-    BEM_CSDA_SHI2000
+    BEM_CSDA_SHI2000,
+    BEM_CSDA_GARCIAALVAREZETAL2012
 
   }
 
