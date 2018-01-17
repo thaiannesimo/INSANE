@@ -33,16 +33,31 @@ package br.ufmg.dees.insane.util.radialfunction;
  * @since january 2018
  *
  */
-public class Wendland2d3dC2 extends RadialFunction {
+public class Wendland2d3dC2 extends UnitaryRadius {
 
   @Override
   public double getRadialFunction(double radius) {
-    return Math.pow(1.0 - radius, 4.0) * (4.0 * radius + 1.0);
+    //The scaled radius
+    double scaledRadius = radius / this.getSupportSize();
+    
+    if (scaledRadius <= 1) {
+      return Math.pow(1.0 - scaledRadius, 4.0) * (4.0 * scaledRadius + 1.0);
+    } else {
+      return 0;
+    }
   }
 
   @Override
   public double getDerivedRadialFunction(double radius) {
-    return -4.0 * Math.pow(1.0 - radius, 3.0) * (4.0 * radius + 1.0) + 4.0 * Math.pow(1.0 - radius, 4.0);
+    //The scaled radius
+    double scaledRadius = radius / this.getSupportSize();
+    
+    if (scaledRadius <= 1) {
+      return (-4.0 * Math.pow(1.0 - scaledRadius, 3.0) * (4.0 * scaledRadius + 1.0) 
+          + 4.0 * Math.pow(1.0 - scaledRadius, 4.0)) / this.getSupportSize();
+    } else {
+      return 0;
+    }
   }
 
 }

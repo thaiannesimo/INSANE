@@ -40,24 +40,25 @@ import org.junit.Test;
  */
 public class TestWendland2d3dC0 {
 
-  private RadialFunction radialFunction;
+  private UnitaryRadius radialFunction;
   private double radius;
   private final double toll = 1E-14;
   
   @Before
   public void setUp() throws Exception {
     this.radialFunction = new Wendland2d3dC0();
+    this.radialFunction.setSupportSize(2.5);
     this.radius = 2.14253625895456E+00;
   }
 
   @Test
   public void testGetRadialFunction() {
-    assertEquals(1.30538910302588E+00, this.radialFunction.getRadialFunction(this.radius), toll);
+    assertEquals(2.0444852185952200E-02, this.radialFunction.getRadialFunction(this.radius), toll);
   }
 
   @Test
   public void testGetDerivedRadialFunction() {
-    assertEquals(2.28507251790912E+00, this.radialFunction.getDerivedRadialFunction(this.radius), toll);
+    assertEquals(-1.1438839713454100E-01, this.radialFunction.getDerivedRadialFunction(this.radius), toll);
   }
 
 }

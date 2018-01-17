@@ -47,17 +47,18 @@ public class TestWendland2d3dC2 {
   @Before
   public void setUp() throws Exception {
     this.radialFunction = new Wendland2d3dC2();
+    ((UnitaryRadius) this.radialFunction).setSupportSize(2.5);
     this.radius = 1.42536258954560E-01;
   }
 
   @Test
   public void testGetRadialFunction() {
-    assertEquals(8.4879503025085900E-01, this.radialFunction.getRadialFunction(this.radius), toll);
+    assertEquals(9.7104406045844700E-01, this.radialFunction.getRadialFunction(this.radius), toll);
   }
 
   @Test
   public void testGetDerivedRadialFunction() {
-    assertEquals(-1.79722580170589E+00, this.radialFunction.getDerivedRadialFunction(this.radius), toll);
+    assertEquals(-3.8246383347189400E-01, this.radialFunction.getDerivedRadialFunction(this.radius), toll);
   }
 
 }

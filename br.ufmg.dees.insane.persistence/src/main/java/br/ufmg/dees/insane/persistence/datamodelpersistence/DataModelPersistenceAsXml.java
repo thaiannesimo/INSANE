@@ -60,6 +60,7 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.radialfunction.ExponentialRf;
 import br.ufmg.dees.insane.util.radialfunction.MultiquadricRf;
 import br.ufmg.dees.insane.util.radialfunction.RadialFunction;
+import br.ufmg.dees.insane.util.radialfunction.UnitaryRadius;
 import br.ufmg.dees.insane.util.values.DomainAreaValue;
 import br.ufmg.dees.insane.util.values.DomainLineValue;
 import br.ufmg.dees.insane.util.values.DomainPointValue;
@@ -341,6 +342,14 @@ public class DataModelPersistenceAsXml extends Persistence {
                       .getFirstChildWithName(new QName(ns, "ShapeParameter")).getText().trim()));
                 }
               } //End of ExponentialRf
+              
+              if (rf instanceof UnitaryRadius) {
+                //Reading the <SupportSize>
+                if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "SupportSize")) == null)) {
+                  ((UnitaryRadius) rf).setSupportSize(Double.parseDouble(elmRadialFunction
+                      .getFirstChildWithName(new QName(ns, "SupportSize")).getText().trim()));
+                }
+              }
 
               //Adding the radial function to the basis functions
               ((RadialBasisFunctions) bf).setRf(rf);
