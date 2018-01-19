@@ -26,12 +26,12 @@
 
 package br.ufmg.dees.insane.analysismodel.meshfree;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
 
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import org.junit.Before;
 import org.junit.Test;
 
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
  * A JUnit test case for the class PlaneStressMeshfree.
@@ -43,11 +43,9 @@ public class PlaneStressMeshfreeTest {
   
   private PlaneStressMeshfree planeStressAm;
   private IMatrix shape;
+  private IMatrix smoothShape;
   private double[] normal;
 
-  /**
-   * @throws java.lang.Exception
-   */
   @Before
   public void setUp() throws Exception {
     
@@ -69,10 +67,16 @@ public class PlaneStressMeshfreeTest {
     this.shape.setElement(2, 1, 11.0);
     this.shape.setElement(2, 2, 12.0);
     
-    //The outward normal
-    this.normal = new double[2];
-    this.normal[0] = 0.6;
-    this.normal[1] = 0.8;
+    this.smoothShape = new IMatrix(2, 3);
+    
+    this.smoothShape.setElement(0, 0, 1.0);
+    this.smoothShape.setElement(1, 0, 4.0);
+    this.smoothShape.setElement(0, 1, 2.0);
+    this.smoothShape.setElement(1, 1, 5.0);
+    this.smoothShape.setElement(0, 2, 3.0);
+    this.smoothShape.setElement(1, 2, 6.0);
+    
+    
     
   }
 
@@ -83,11 +87,6 @@ public class PlaneStressMeshfreeTest {
   public void testGetMeshfreeInternalVariablesOperator() {
     
     IMatrix b = this.planeStressAm.getMeshfreeInternalVariablesOperator(shape, null);
-    
-    System.out.println("----------------------------------------");
-    System.out.println("Testing the method getMeshfreeInternalVariablesOperator of the class PlaneStressMeshfree");
-    System.out.println(b.toString());
-    System.out.println("----------------------------------------");
     
     assertEquals(7.0, b.getElement(0, 0), 0.0);
     assertEquals(0.0, b.getElement(0, 1), 0.0);
@@ -117,33 +116,28 @@ public class PlaneStressMeshfreeTest {
   @Test
   public void testGetSmoothedInternalVariablesOperator() {
     
-    IMatrix b = this.planeStressAm.getSmoothedInternalVariablesOperator(shape, null, normal, 1.0);
+    IMatrix b = this.planeStressAm.getSmoothedInternalVariablesOperator(null, this.smoothShape, null);
     
-    System.out.println("----------------------------------------");
-    System.out.println("Testing the method getSmoothedInternalVariablesOperator of the class PlaneStressMeshfree");
-    System.out.println(b.toString());
-    System.out.println("----------------------------------------");
-    
-    assertEquals(3.0, b.getElement(0, 0), 0.0001);
+    assertEquals(1.0, b.getElement(0, 0), 0.0001);
     assertEquals(0.0, b.getElement(0, 1), 0.0001);
     assertEquals(0.0, b.getElement(1, 0), 0.0001);
     assertEquals(4.0, b.getElement(1, 1), 0.0001);
     assertEquals(4.0, b.getElement(2, 0), 0.0001);
-    assertEquals(3.0, b.getElement(2, 1), 0.0001);
+    assertEquals(1.0, b.getElement(2, 1), 0.0001);
     
-    assertEquals(1.2, b.getElement(0, 2), 0.0001);
+    assertEquals(2.0, b.getElement(0, 2), 0.0001);
     assertEquals(0.0, b.getElement(0, 3), 0.0001);
     assertEquals(0.0, b.getElement(1, 2), 0.0001);
-    assertEquals(1.6, b.getElement(1, 3), 0.0001);
-    assertEquals(1.6, b.getElement(2, 2), 0.0001);
-    assertEquals(1.2, b.getElement(2, 3), 0.0001);
+    assertEquals(5.0, b.getElement(1, 3), 0.0001);
+    assertEquals(5.0, b.getElement(2, 2), 0.0001);
+    assertEquals(2.0, b.getElement(2, 3), 0.0001);
     
-    assertEquals(1.8, b.getElement(0, 4), 0.0001);
+    assertEquals(3.0, b.getElement(0, 4), 0.0001);
     assertEquals(0.0, b.getElement(0, 5), 0.0001);
     assertEquals(0.0, b.getElement(1, 4), 0.0001);
-    assertEquals(2.4, b.getElement(1, 5), 0.0001);
-    assertEquals(2.4, b.getElement(2, 4), 0.0001);
-    assertEquals(1.8, b.getElement(2, 5), 0.0001);
+    assertEquals(6.0, b.getElement(1, 5), 0.0001);
+    assertEquals(6.0, b.getElement(2, 4), 0.0001);
+    assertEquals(3.0, b.getElement(2, 5), 0.0001);
     
   }
 

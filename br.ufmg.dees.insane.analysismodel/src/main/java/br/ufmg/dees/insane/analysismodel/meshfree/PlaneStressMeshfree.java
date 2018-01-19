@@ -98,9 +98,9 @@ public class PlaneStressMeshfree extends PlaneStress {
   @Override
   public IMatrix getSmoothedInternalVariablesOperator(IMatrix shapes, IMatrix smoothedShapes,
       IMatrix coords) {
-    IMatrix b = new IMatrix(3, 2 * shapes.getNumCol());
+    IMatrix b = new IMatrix(3, 2 * smoothedShapes.getNumCol());
     
-    for (int i = 0; i < shapes.getNumCol(); i++) {
+    for (int i = 0; i < smoothedShapes.getNumCol(); i++) {
       b.setElement(0, (2 * i), smoothedShapes.getElement(0, i));
       b.setElement(1, ((2 * i) + 1), smoothedShapes.getElement(1, i));
       b.setElement(2, (2 * i), smoothedShapes.getElement(1, i));
