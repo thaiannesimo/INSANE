@@ -98,6 +98,21 @@ public abstract class AnalysisModel implements Serializable {
   public IMatrix getSmoothedInternalVariablesOperator(IMatrix shape, IMatrix coords, double[] outwardNormal, double smoothingArea) {
     throw new UnsupportedOperationException("Operation not supported");
   }
+  
+  /**
+   * Returns the matrix representing the smoothed internal variables operator of 
+   * a smoothing domain. This method receives as input three matrices, containing 
+   * the shape functions, the smoothed shape functions, and the coordinates 
+   * associated to the support nodes of the smoothing domain.
+   * @param shapes an instance of the class {@link IMatrix} containing the shape functions of the nodes of the smoothing domain
+   * @param smoothedShapes an instance of the class {@link IMatrix} containing the smoothed shape functions of the nodes of the smoothing domain
+   * @param coords an instance of the class {@link IMatrix} containing the coordinates of the support nodes of the smoothing domain
+   * @return an instance of the class {@link IMatrix}
+   */
+  public IMatrix getSmoothedInternalVariablesOperator(IMatrix shapes, IMatrix smoothedShapes,
+      IMatrix coords) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Returns the Internal Variable operator matrix related to analysis model type.

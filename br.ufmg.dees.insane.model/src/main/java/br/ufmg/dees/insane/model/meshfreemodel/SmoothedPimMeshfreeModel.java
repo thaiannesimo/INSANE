@@ -140,12 +140,11 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 
       //The number of DOFs of the support domain, defining the size of the stiffness matrix
       int dofs = generalSd.getAnalysisModel().getDofLabels().getSize();
-
-      //Initialization of the general internal variables operator
-      IMatrix smoothedB = new IMatrix(generalSd.getAnalysisModel().getNumberOfInternalVariables(), dofs * generalSd.getNodesList().size());
-
-      //The smoothing area
-      double smoothingArea = (double) smoothDom.getValues().get(SmoothingDomain.SMOOTHING_AREA);
+      
+      //Initialization of the general matrices of shape functions and smoothed shape functions
+      IMatrix generalShapes = new IMatrix(1, generalSd.getNodesList().size());
+      IMatrix generalSmoothedShapes = new IMatrix(generalSd.getAnalysisModel().getDominion(), generalSd.getNodesList().size());
+      IMatrix generalCoords = new IMatrix(generalSd.getNodesList().size(), generalSd.getAnalysisModel().getDominion());
 
       //Loop over the cells of the smoothing domain
       ListIterator<IntegrationCell> cells = smoothDom.getIntegrationCells().listIterator();
@@ -172,19 +171,6 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
 
           //The components of the outward normal of this integration cell for the smoothing operation.
           double[] outwardNormal = (double[]) cell.getValues().get(IntegrationCell.OUTWARD_NORMAL);
-
-          //The internal variables operator
-          IMatrix matrixB = cellSd.getAnalysisModel().getSmoothedInternalVariablesOperator(shape, coords, outwardNormal, smoothingArea);
-
-          //Modify the matrix B with proper material parameters, if necessary
-          matrixB = cellSd.getDegeneration().internalVariableOperatorModifier(matrixB);
-
-          /*
-           * The integration factor, depending on the geometrical properties of the degeneration 
-           * and on the analysis model (e.g., the thickness of a plane model).
-           */
-//          double intFactor = cellSd.getAnalysisModel().getMeshfreeIntegrationFactor(shape, coords, cellSd.getDegeneration().getGeometricProperties());
-          double intFactor = 1.0;
           
           //The integration weight of the degeneration associated to the support domain
           double weight = cellSd.getDegeneration().getRepresentation().getWeight();
@@ -198,15 +184,24 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
            * cells (i.e., the ones that use area or volume coordinates)?
            */
           double coeff = cell.getCoordIntegrationFactor();
-
-          //Multiplication of the matrix with the integration factors
-          matrixB.scale(intFactor * weight * jac * coeff);
-
+          
+          //Evaluation of the matrix of smoothed shape functions
+          IMatrix smoothedShapes = new IMatrix(outwardNormal.length, shape.getNumCol());
+          for (int i = 0; i < outwardNormal.length; i++) {
+            for (int j = 0; j < smoothedShapes.getNumCol(); j++) {
+              smoothedShapes.setElement(i, j, outwardNormal[i] * shape.getElement(0, j));
+            }
+          }
+          smoothedShapes.scale(weight * jac * coeff);
+          
           /*
-           * Expanding matrixB to a matrix with the same dimension as the general one
+           * Expanding the matrix containing the smoothed functions to a matrix 
+           * with a number of columns equal to the number of support nodes of the 
+           * whole smoothing domain. 
            */
-          //Auxiliary matrix with the same size as the general one
-          IMatrix aux = new IMatrix(generalSd.getAnalysisModel().getNumberOfInternalVariables(), dofs * generalSd.getNodesList().size());
+          IMatrix aux = new IMatrix(smoothedShapes.getNumRow(), generalSd.getNodesList().size());
+          IMatrix aux2 = new IMatrix(1, generalSd.getNodesList().size());
+          IMatrix aux3 = new IMatrix(generalSd.getNodesList().size(), generalSd.getAnalysisModel().getDominion());
           //Loop over the nodes of the support domain
           ListIterator<MeshfreeNode> nodes = cellSd.getNodesList().listIterator();
           int counter = 0;
@@ -215,15 +210,25 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
             MeshfreeNode node = nodes.next();
             //The position of this node in the general support domain
             int pos = generalSd.getNodesList().indexOf(node);
-            //Mapping the submatrix associated to the curent node
-            matrixB.copySubMatrix(0, counter * dofs, cellSd.getAnalysisModel().getNumberOfInternalVariables(), dofs, 0, pos * dofs, aux);
+            //Mapping the submatrices associated to the current node
+            shape.copySubMatrix(0, counter, 1, 0, 0, pos, aux2);
+            smoothedShapes.copySubMatrix(0, counter, smoothedShapes.getNumRow(), 1, 0, pos, aux);
+            coords.copySubMatrix(counter, 0, 1, coords.getNumCol(), pos, 0, aux3);
             counter++;
           }
-          //Add the auxiliary matrix to the smoothed matrix
-          smoothedB.add(aux);
+          //Add the auxiliary matrix to the smoothed shapes matrix
+          generalShapes.add(aux2);
+          generalSmoothedShapes.add(aux);
+          generalCoords.add(aux3);
         } //End loop over the degenerations 
       } //End loop over the cells
-
+      
+      double smoothingArea = (double) smoothDom.getValues().get(SmoothingDomain.SMOOTHING_AREA);
+      generalSmoothedShapes.scale(1.0 / smoothingArea);
+      
+      IMatrix smoothedB = generalSd.getAnalysisModel().getSmoothedInternalVariablesOperator(generalShapes, generalSmoothedShapes, generalCoords);
+      generalSd.getDegeneration().internalVariableOperatorModifier(smoothedB);
+      
       //Persisting the smoothed internal variables operator in the degeneration
       smoothDom.getDg().addMeshFreeValue(Degeneration.MESHFREE_SMOOTHED_INTVAR_OPERATOR, smoothedB);
     }

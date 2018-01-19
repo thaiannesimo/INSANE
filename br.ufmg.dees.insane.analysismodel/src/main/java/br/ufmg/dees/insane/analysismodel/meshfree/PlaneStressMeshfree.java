@@ -69,37 +69,55 @@ public class PlaneStressMeshfree extends PlaneStress {
     return b;
   }
 
+//  @Override
+//  public IMatrix getSmoothedInternalVariablesOperator(IMatrix shape, IMatrix coords, double[] outwardNormal, double smoothingArea) {
+//
+//    //Size
+//    int columns = shape.getNumCol();
+//
+//    //Shape functions
+//    IVector phi = new IVector(columns);
+//    shape.getRow(0, phi);
+//
+//    //Initialization of the internal variables operator
+//    IMatrix b = new IMatrix(3, (2 * columns));
+//
+//    //Outward normal
+//    double nx = outwardNormal[0];
+//    double ny = outwardNormal[1];
+//
+//    for (int i = 0; i < columns; i++) {
+//      b.setElement(0, (2 * i), phi.getElement(i) * nx / smoothingArea);
+//      b.setElement(1, ((2 * i) + 1), phi.getElement(i) * ny / smoothingArea);
+//      b.setElement(2, (2 * i), phi.getElement(i) * ny / smoothingArea);
+//      b.setElement(2, ((2 * i) + 1), phi.getElement(i) * nx / smoothingArea);
+//    }
+//    return b;
+//  }
+
   @Override
-  public IMatrix getSmoothedInternalVariablesOperator(IMatrix shape, IMatrix coords, double[] outwardNormal, double smoothingArea) {
-
-    //Size
-    int columns = shape.getNumCol();
-
-    //Shape functions
-    IVector phi = new IVector(columns);
-    shape.getRow(0, phi);
-
-    //Initialization of the internal variables operator
-    IMatrix b = new IMatrix(3, (2 * columns));
-
-    //Outward normal
-    double nx = outwardNormal[0];
-    double ny = outwardNormal[1];
-
-    for (int i = 0; i < columns; i++) {
-      b.setElement(0, (2 * i), phi.getElement(i) * nx / smoothingArea);
-      b.setElement(1, ((2 * i) + 1), phi.getElement(i) * ny / smoothingArea);
-      b.setElement(2, (2 * i), phi.getElement(i) * ny / smoothingArea);
-      b.setElement(2, ((2 * i) + 1), phi.getElement(i) * nx / smoothingArea);
+  public IMatrix getSmoothedInternalVariablesOperator(IMatrix shapes, IMatrix smoothedShapes,
+      IMatrix coords) {
+    IMatrix b = new IMatrix(3, 2 * shapes.getNumCol());
+    
+    for (int i = 0; i < shapes.getNumCol(); i++) {
+      b.setElement(0, (2 * i), smoothedShapes.getElement(0, i));
+      b.setElement(1, ((2 * i) + 1), smoothedShapes.getElement(1, i));
+      b.setElement(2, (2 * i), smoothedShapes.getElement(1, i));
+      b.setElement(2, ((2 * i) + 1), smoothedShapes.getElement(0, i));
     }
+    
     return b;
   }
-
+  
+  
   @Override
   public double getMeshfreeIntegrationFactor(IMatrix shape, IMatrix cartesianNodalCoordsMatrix,
       GeometricProperties gps) {
     return (gps.getThickness());
   }
+
+  
 
 
 
