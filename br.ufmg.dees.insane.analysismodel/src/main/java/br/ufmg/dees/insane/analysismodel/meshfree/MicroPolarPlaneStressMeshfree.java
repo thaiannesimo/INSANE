@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.analysismodel.meshfree;
 
 import br.ufmg.dees.insane.analysismodel.MicroPolarPlaneStress;
+import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -41,6 +42,11 @@ public class MicroPolarPlaneStressMeshfree extends MicroPolarPlaneStress {
 
   private static final long serialVersionUID = 1L;
 
+  @Override
+  public String getLabel() {
+    return "MicroPolarPlaneStressMeshfree";
+  }
+  
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     IMatrix b = new IMatrix(6, (3 * n.getSize()));
@@ -77,6 +83,12 @@ public class MicroPolarPlaneStressMeshfree extends MicroPolarPlaneStress {
     }
     
     return b;
+  }
+  
+  @Override
+  public double getMeshfreeIntegrationFactor(IMatrix shape, IMatrix cartesianNodalCoordsMatrix,
+      GeometricProperties gps) {
+    return (gps.getThickness());
   }
   
   
