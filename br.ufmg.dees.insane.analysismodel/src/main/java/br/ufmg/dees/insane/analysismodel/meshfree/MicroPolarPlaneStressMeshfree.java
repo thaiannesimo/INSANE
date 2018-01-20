@@ -48,20 +48,26 @@ public class MicroPolarPlaneStressMeshfree extends MicroPolarPlaneStress {
   }
   
   @Override
-  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-    IMatrix b = new IMatrix(6, (3 * n.getSize()));
-    for (int i = 0; i < n.getSize(); i++) {
-      b.setElement(0, (3 * i), d.getElement(0, i));
-      b.setElement(1, ((3 * i) + 1), d.getElement(0, i));
-      b.setElement(1, ((3 * i) + 2), -n.getElement(i));
-      b.setElement(2, (3 * i), d.getElement(1, i));
-      b.setElement(2, ((3 * i) + 2), n.getElement(i));
-      b.setElement(3, ((3 * i) + 1), d.getElement(1, i));
-      b.setElement(4, ((3 * i) + 2), d.getElement(0, i));
-      b.setElement(5, ((3 * i) + 2), d.getElement(1, i));
+  public IMatrix getMeshfreeInternalVariablesOperator(IMatrix shape, IMatrix coords) {
+    
+    IMatrix b = new IMatrix(6, (3 * shape.getNumCol()));
+    for (int i = 0; i < shape.getNumCol(); i++) {
+      double sf = shape.getElement(0, i);
+      double sfX = shape.getElement(1, i);
+      double sfY = shape.getElement(2, i);
+      
+      b.setElement(0, (3 * i), sfX);
+      b.setElement(1, ((3 * i) + 1), sfX);
+      b.setElement(1, ((3 * i) + 2), -sf);
+      b.setElement(2, (3 * i), sfY);
+      b.setElement(2, ((3 * i) + 2), sf);
+      b.setElement(3, ((3 * i) + 1), sfY);
+      b.setElement(4, ((3 * i) + 2), sfX);
+      b.setElement(5, ((3 * i) + 2), sfY);
     }
     return b;
   }
+  
 
   @Override
   public IMatrix getSmoothedInternalVariablesOperator(IMatrix shapes, IMatrix smoothedShapes, IMatrix coords) {
@@ -90,7 +96,4 @@ public class MicroPolarPlaneStressMeshfree extends MicroPolarPlaneStress {
       GeometricProperties gps) {
     return (gps.getThickness());
   }
-  
-  
-
 }
