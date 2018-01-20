@@ -211,7 +211,7 @@ public class SmoothedPimMeshfreeModel extends MeshfreeModel {
             //The position of this node in the general support domain
             int pos = generalSd.getNodesList().indexOf(node);
             //Mapping the submatrices associated to the current node
-            shape.copySubMatrix(0, counter, 1, 0, 0, pos, aux2);
+            shape.copySubMatrix(0, counter, 1, 1, 0, pos, aux2);
             smoothedShapes.copySubMatrix(0, counter, smoothedShapes.getNumRow(), 1, 0, pos, aux);
             coords.copySubMatrix(counter, 0, 1, coords.getNumCol(), pos, 0, aux3);
             counter++;
