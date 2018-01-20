@@ -4938,40 +4938,55 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
               //Appending the internal and dual-internal variables
 
-              if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
-                IVector defVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
+//              if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
+//                IVector defVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
+//
+//                //Appending the components
+//                for (int i = 0; i < defVector.getSize(); i++) {
+//                  fileWriter.append(String.valueOf(fmt.format(defVector.getElement(i))));
+//                  fileWriter.append(COMMA_DELIMITER);
+//                }
+//
+//                IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
+//
+//                //Appending the components
+//                for (int i = 0; i < stressVector.getSize(); i++) {
+//                  fileWriter.append(String.valueOf(fmt.format(stressVector.getElement(i))));
+//                  fileWriter.append(COMMA_DELIMITER);
+//                }
+//
+//              } else {
+//                //Appending the internal variables
+//                IVector intVar = intDom.getPointInternalVariables(dg, intCell);
+//                //              IVector defVector = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.IVAR);
+//                for (int i = 0; i < intVar.getSize(); i++) {
+//                  fileWriter.append(String.valueOf(fmt.format(intVar.getElement(i))));
+//                  fileWriter.append(COMMA_DELIMITER);
+//                }
+//
+//                //Appending the dual internal variables
+//                IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
+//                //              IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+//                for (int i = 0; i < dualIntVar.getSize(); i++) {
+//                  fileWriter.append(String.valueOf(fmt.format(dualIntVar.getElement(i))));
+//                  fileWriter.append(COMMA_DELIMITER);
+//                }
+//
+//              }
+              //Appending the internal variables
+              IVector intVar = intDom.getPointInternalVariables(dg, intCell);
+              //              IVector defVector = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.IVAR);
+              for (int i = 0; i < intVar.getSize(); i++) {
+                fileWriter.append(String.valueOf(fmt.format(intVar.getElement(i))));
+                fileWriter.append(COMMA_DELIMITER);
+              }
 
-                //Appending the components
-                for (int i = 0; i < defVector.getSize(); i++) {
-                  fileWriter.append(String.valueOf(fmt.format(defVector.getElement(i))));
-                  fileWriter.append(COMMA_DELIMITER);
-                }
-
-                IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
-
-                //Appending the components
-                for (int i = 0; i < stressVector.getSize(); i++) {
-                  fileWriter.append(String.valueOf(fmt.format(stressVector.getElement(i))));
-                  fileWriter.append(COMMA_DELIMITER);
-                }
-
-              } else {
-                //Appending the internal variables
-                IVector intVar = intDom.getPointInternalVariables(dg, intCell);
-                //              IVector defVector = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.IVAR);
-                for (int i = 0; i < intVar.getSize(); i++) {
-                  fileWriter.append(String.valueOf(fmt.format(intVar.getElement(i))));
-                  fileWriter.append(COMMA_DELIMITER);
-                }
-
-                //Appending the dual internal variables
-                IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
-                //              IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
-                for (int i = 0; i < dualIntVar.getSize(); i++) {
-                  fileWriter.append(String.valueOf(fmt.format(dualIntVar.getElement(i))));
-                  fileWriter.append(COMMA_DELIMITER);
-                }
-
+              //Appending the dual internal variables
+              IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
+              //              IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+              for (int i = 0; i < dualIntVar.getSize(); i++) {
+                fileWriter.append(String.valueOf(fmt.format(dualIntVar.getElement(i))));
+                fileWriter.append(COMMA_DELIMITER);
               }
 
               //Appending the constitutive variables
@@ -5035,38 +5050,52 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           fileWriter.append(this.COMMA_DELIMITER);
 
           //Appending the internal and dual-internal variables
-          if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
-            IVector defVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
+//          if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
+//            IVector defVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
+//
+//            //Appending the components
+//            for (int i = 0; i < defVector.getSize(); i++) {
+//              fileWriter.append(String.valueOf(fmt.format(defVector.getElement(i))));
+//              fileWriter.append(COMMA_DELIMITER);
+//            }
+//
+//            IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
+//
+//            //Appending the components
+//            for (int i = 0; i < stressVector.getSize(); i++) {
+//              fileWriter.append(String.valueOf(fmt.format(stressVector.getElement(i))));
+//              fileWriter.append(COMMA_DELIMITER);
+//            }
+//
+//          } else {
+//            //Appending the internal variables
+//            IVector intVar = ((SmoothingDomain) intDom).getPointInternalVariables();
+//            for (int i = 0; i < intVar.getSize(); i++) {
+//              fileWriter.append(String.valueOf(fmt.format(intVar.getElement(i))));
+//              fileWriter.append(COMMA_DELIMITER);
+//            }
+//
+//            //Appending the dual internal variables
+//            IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
+//            for (int i = 0; i < dualIntVar.getSize(); i++) {
+//              fileWriter.append(String.valueOf(fmt.format(dualIntVar.getElement(i))));
+//              fileWriter.append(COMMA_DELIMITER);
+//            }
+//
+//          }
+          
+          //Appending the internal variables
+          IVector intVar = ((SmoothingDomain) intDom).getPointInternalVariables();
+          for (int i = 0; i < intVar.getSize(); i++) {
+            fileWriter.append(String.valueOf(fmt.format(intVar.getElement(i))));
+            fileWriter.append(COMMA_DELIMITER);
+          }
 
-            //Appending the components
-            for (int i = 0; i < defVector.getSize(); i++) {
-              fileWriter.append(String.valueOf(fmt.format(defVector.getElement(i))));
-              fileWriter.append(COMMA_DELIMITER);
-            }
-
-            IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
-
-            //Appending the components
-            for (int i = 0; i < stressVector.getSize(); i++) {
-              fileWriter.append(String.valueOf(fmt.format(stressVector.getElement(i))));
-              fileWriter.append(COMMA_DELIMITER);
-            }
-
-          } else {
-            //Appending the internal variables
-            IVector intVar = ((SmoothingDomain) intDom).getPointInternalVariables();
-            for (int i = 0; i < intVar.getSize(); i++) {
-              fileWriter.append(String.valueOf(fmt.format(intVar.getElement(i))));
-              fileWriter.append(COMMA_DELIMITER);
-            }
-
-            //Appending the dual internal variables
-            IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
-            for (int i = 0; i < dualIntVar.getSize(); i++) {
-              fileWriter.append(String.valueOf(fmt.format(dualIntVar.getElement(i))));
-              fileWriter.append(COMMA_DELIMITER);
-            }
-
+          //Appending the dual internal variables
+          IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
+          for (int i = 0; i < dualIntVar.getSize(); i++) {
+            fileWriter.append(String.valueOf(fmt.format(dualIntVar.getElement(i))));
+            fileWriter.append(COMMA_DELIMITER);
           }
 
           //Appending the constitutive variables
