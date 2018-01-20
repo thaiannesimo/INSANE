@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.analysismodel;
 
+import br.ufmg.dees.insane.analysismodel.meshfree.MicroPolarPlaneStressMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressMeshfree;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -1255,6 +1256,9 @@ public abstract class AnalysisModel implements Serializable {
     }
     if (s.equals(MicroPolarPlaneStressMfree.class.getSimpleName())) {
       return new MicroPolarPlaneStressMfree();
+    }
+    if (s.equals(MicroPolarPlaneStressMeshfree.class.getSimpleName())) {
+      return new MicroPolarPlaneStressMeshfree();
     }
     if (s.equals(PlaneFrame.class.getSimpleName())) {
       return new PlaneFrame();
