@@ -326,7 +326,13 @@ public class GFemElement extends ParametricElement {
     IMatrix dG = ((EnrichedShape) e.getShape()).getDerivedShapeFunction(b, e);
     IMatrix d2 = e.getShape().getSecondDerivedShapeFunction(b, c);
     IMatrix n = ((EnrichedShape) e.getShape()).getShapeFunction(b, e);
-    matrixB = ((GFemAnalysisModel) e.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
+    
+    if (e instanceof GFemElement){
+      matrixB = ((GFemAnalysisModel) e.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
+    } else {
+      matrixB = ((GFemAnalysisModel) ((GFemElement) e.getElementValues("GLOBAL_ELEMENT")).getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
+    }
+    
     matrixB = e.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
 
     return (matrixB.mul(t.mul(displ)));

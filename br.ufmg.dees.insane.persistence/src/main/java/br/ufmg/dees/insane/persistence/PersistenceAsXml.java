@@ -11648,8 +11648,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               n = auxElemGlobal.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
             }
             
-            System.out.println("shape: " + "row " + shape.getNumRow() + " col " + shape.getNumCol()  + " " + shape);
-            System.out.println("n: "  + "row " + n.getNumRow() + " col " + n.getNumCol()  + " " + n);
+      //      System.out.println("shape: " + "row " + shape.getNumRow() + " col " + shape.getNumCol()  + " " + shape);
+      //      System.out.println("n: "  + "row " + n.getNumRow() + " col " + n.getNumCol()  + " " + n);
 
             if (((ParametricElement) auxElemGlobal).isStep3()) {
               auxElemGlobal.setElementValues(auxElemGlobal.STEP_GL, 3);
