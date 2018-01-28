@@ -314,23 +314,42 @@ public class GFemElement extends ParametricElement {
     IMatrix cN = this.getLocalCartesianNodalCoordsMatrix();
     Shape originalShape = ((EnrichedShape) this.getShape()).getOriginalShape();
     IVector originalShapeFunction = originalShape.getShapeFunction(a, cN);
+  
     IVector locFatherInGlobal = new IVector(cN.getNumCol());
     locFatherInGlobal.mult(originalShapeFunction, cN);
 
-    // --/--passndo a coordenada g do global para o local
+    // --/--passando a coordenada g do global para o local
     double[] b = e.getNaturalCoords(new IPoint3d(locFatherInGlobal.getElement(0), locFatherInGlobal.getElement(1)))
         .getCoords();
     // --/--
 
     IMatrix matrixB;
-    IMatrix dG = ((EnrichedShape) e.getShape()).getDerivedShapeFunction(b, e);
-    IMatrix d2 = e.getShape().getSecondDerivedShapeFunction(b, c);
-    IMatrix n = ((EnrichedShape) e.getShape()).getShapeFunction(b, e);
+       
+    IMatrix dG;
+    IMatrix d2;
+    IMatrix n;
     
     if (e instanceof GFemElement){
+  
+      dG = ((EnrichedShape) e.getShape()).getDerivedShapeFunction(b, e);
+      d2 = e.getShape().getSecondDerivedShapeFunction(b, c);
+      n = ((EnrichedShape) e.getShape()).getShapeFunction(b, e);
+      
       matrixB = ((GFemAnalysisModel) e.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
+      
     } else {
-      matrixB = ((GFemAnalysisModel) ((GFemElement) e.getElementValues("GLOBAL_ELEMENT")).getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
+      
+      //Global Shape
+      EnrichedShape shape = (EnrichedShape)((GFemElement) e.getElementValues("GLOBAL_ELEMENT")).getShape();
+      
+      //Global Analysis Model
+      GFemAnalysisModel analysisModel = ((GFemAnalysisModel) ((GFemElement) e.getElementValues("GLOBAL_ELEMENT")).getAnalysisModel()); 
+      
+      dG = shape.getDerivedShapeFunction(b, e);
+      d2 = shape.getSecondDerivedShapeFunction(b, c);
+      n = shape.getShapeFunction(b, e);
+      
+      matrixB = analysisModel.getInternalVariablesOperator(dG, d2, n, c);
     }
     
     matrixB = e.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
