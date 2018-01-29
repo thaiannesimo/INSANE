@@ -11643,7 +11643,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
            
               
               EnrichedShape shapeAux = ((EnrichedShape) auxElemGlobal.getShape());
-             //31-12-17 - alguma coisa nao estaa funcionando bem, o codigo para na linha abaixo. 
+             
               shape = shapeAux.getShapeFunction(naturalCoords, auxElement);
               n = auxElemGlobal.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
             }

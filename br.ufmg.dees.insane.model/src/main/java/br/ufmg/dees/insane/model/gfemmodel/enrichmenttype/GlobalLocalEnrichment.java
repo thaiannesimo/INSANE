@@ -236,12 +236,12 @@ public class GlobalLocalEnrichment extends EnrichmentType {
         }
       }
       
-      //IPoint3d currentNodeNatCoords = ((ParametricElement) localElement.getElementValues("GLOBAL_ELEMENT")).getNaturalCoords(currentNode.getPoint());
+    
       
       ArrayList<ElementNode> localIncidence = localElement.getIncidence();
       
       for(int i = 0; i< localIncidence.size();i++){
-      //  IPoint3d nodeNatCoords = ((ParametricElement) localElement.getElementValues("GLOBAL_ELEMENT")).getNaturalCoords(globalIncidence.get(i).getPoint());
+      
         IPoint3d nodeCoords = localIncidence.get(i).getPoint();
         if (nodeCoords.getX() == naturalCoordsInGlobalCoords.getElement(0) &&
             (nodeCoords.getY() == naturalCoordsInGlobalCoords.getElement(1))){
@@ -269,7 +269,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 
           }
 
-          IMatrix shapeFunctionAux = (IMatrix) degList.get(i).getMeshFreeValues().get("SHAPE_FUNCTIONS");
+          IMatrix shapeFunctionAux = (IMatrix) n.getShapeFunctions();
 
           IMatrix shapeFunction = shapeFunctionAux.getMatrix(0, 0, 1, shapeFunctionAux.getNumCol());
 
@@ -530,6 +530,90 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 
         }
       }
+      
+      ArrayList<ElementNode> localIncidence = localElement.getIncidence();
+      
+      for(int i = 0; i< localIncidence.size();i++){
+      
+        IPoint3d nodeCoords = localIncidence.get(i).getPoint();
+        if (nodeCoords.getX() == naturalCoordsInGlobalCoords.getElement(0) &&
+            (nodeCoords.getY() == naturalCoordsInGlobalCoords.getElement(1))){
+
+            System.out.println("In " + naturalCoordsInGlobalCoords.toString()); 
+          
+            MfreeNode n = (MfreeNode) localIncidence.get(i).getNode();
+            
+          // the support domain (a mfreenode arraylist) => get node's dual
+          // variables and add to a vector
+
+          ArrayList<MfreeNode> sd = (ArrayList<MfreeNode>) n.getSupportDomain();
+          IVector nodesDisplacements = new IVector(sd.size() * sd.get(0).getNodeValues("STATE_VARIABLE").getSize());
+          
+
+          int count = 0;
+          for (int j = 0; j < sd.size(); j++) {
+
+            PointValues pv = sd.get(j).getNodeValues("STATE_VARIABLE");
+
+            for (int k = 0; k < pv.getSize(); k++) {
+              nodesDisplacements.setElement(count, pv.getDoublePointValue(k));
+              count++;
+            }
+
+          }
+
+
+          IMatrix shapeFunctionAux = (IMatrix) n.getShapeFunctions();
+
+
+          IMatrix derShapeFunction = shapeFunctionAux.getMatrix(1, 0, 2, shapeFunctionAux.getNumCol());
+
+          IMatrix derShapeFunc = localElement.getAnalysisModel().getStateVariablesOperator(derShapeFunction, derShapeFunction,
+              derShapeFunction);
+
+          IVector functionDisplacement = derShapeFunc.mul(nodesDisplacements);
+
+          // Storing functionDisplacement in two Arrays (one array for each
+          // dimension)
+          ArrayList<Double> xDerivedMult1 = new ArrayList<Double>();
+          ArrayList<Double> xDerivedMult2 = new ArrayList<Double>();
+          ArrayList<Double> xDerivedMult3 = new ArrayList<Double>();
+
+          if (problemDimension == 2) {
+            if (father.getAnalysisModel() instanceof GFemReissnerMindlinPlate) {
+              xDerivedMult1.add(functionDisplacement.getElement(0));
+              xDerivedMult2.add(functionDisplacement.getElement(1));
+              xDerivedMult3.add(functionDisplacement.getElement(2));
+              //
+              xDerivedMult.add(xDerivedMult1);
+              xDerivedMult.add(xDerivedMult2);
+              xDerivedMult.add(xDerivedMult3);
+              //
+            } else {
+
+              xDerivedMult1.add(functionDisplacement.getElement(0));
+              xDerivedMult2.add(functionDisplacement.getElement(1));
+
+              xDerivedMult.add(xDerivedMult1);
+              xDerivedMult.add(xDerivedMult2);
+
+            }
+
+          } else if (problemDimension == 3) {
+
+            xDerivedMult1.add(functionDisplacement.getElement(0));
+            xDerivedMult2.add(functionDisplacement.getElement(1));
+            xDerivedMult3.add(functionDisplacement.getElement(2));
+            //
+            xDerivedMult.add(xDerivedMult1);
+            xDerivedMult.add(xDerivedMult2);
+            xDerivedMult.add(xDerivedMult3);
+          }
+        }
+        
+      }
+      
+      
     }
 
     return xDerivedMult;
@@ -656,9 +740,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 
       // finding the current degeneration
       for (int i = 0; i < degList.size(); i++) {
-      //  if (degList.get(i).getRepresentation().getNaturalcoords().toDouble()[0] == natCoord[0]
-      //      && degList.get(i).getRepresentation().getNaturalcoords().toDouble()[1] == natCoord[1]) {
-          
+               
           double degX = degList.get(i).getRepresentation().getNaturalcoords().toDouble()[0];
           double degY = degList.get(i).getRepresentation().getNaturalcoords().toDouble()[1];        
 
@@ -736,6 +818,94 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 
         }
       }
+      
+      
+      ArrayList<ElementNode> localIncidence = localElement.getIncidence();
+      
+      for(int i = 0; i< localIncidence.size();i++){
+      
+        IPoint3d nodeCoords = localIncidence.get(i).getPoint();
+        if (nodeCoords.getX() == naturalCoordsInGlobalCoords.getElement(0) &&
+            (nodeCoords.getY() == naturalCoordsInGlobalCoords.getElement(1))){
+
+            System.out.println("In " + naturalCoordsInGlobalCoords.toString()); 
+          
+            MfreeNode n = (MfreeNode) localIncidence.get(i).getNode();
+            
+          // the support domain (a mfreenode arraylist) => get node's dual
+          // variables and add to a vector
+
+          ArrayList<MfreeNode> sd = (ArrayList<MfreeNode>) n.getSupportDomain();
+          IVector nodesDisplacements = new IVector(sd.size() * sd.get(0).getNodeValues("STATE_VARIABLE").getSize());
+          
+
+          int count = 0;
+          for (int j = 0; j < sd.size(); j++) {
+
+            PointValues pv = sd.get(j).getNodeValues("STATE_VARIABLE");
+
+            for (int k = 0; k < pv.getSize(); k++) {
+              nodesDisplacements.setElement(count, pv.getDoublePointValue(k));
+              count++;
+            }
+
+          }
+
+
+          IMatrix shapeFunctionAux = (IMatrix) n.getShapeFunctions();
+
+
+          IMatrix derShapeFunction = shapeFunctionAux.getMatrix(2, 0, 3, shapeFunctionAux.getNumCol());
+
+          // the shape functions => are stored at the
+          IMatrix derShapeFunc = localElement.getAnalysisModel().getStateVariablesOperator(derShapeFunction, derShapeFunction,
+              derShapeFunction);
+
+          IVector functionDisplacement = derShapeFunc.mul(nodesDisplacements);
+
+          // Storing functionDisplacement in two Arrays (one array for each
+          // dimension)
+          ArrayList<Double> yDerivedMult1 = new ArrayList<Double>();
+          ArrayList<Double> yDerivedMult2 = new ArrayList<Double>();
+          ArrayList<Double> yDerivedMult3 = new ArrayList<Double>();
+
+          if (problemDimension == 2) {
+            if (father.getAnalysisModel() instanceof GFemReissnerMindlinPlate) {
+              yDerivedMult1.add(functionDisplacement.getElement(0));
+              yDerivedMult2.add(functionDisplacement.getElement(1));
+              yDerivedMult3.add(functionDisplacement.getElement(2));
+              //
+              yDerivedMult.add(yDerivedMult1);
+              yDerivedMult.add(yDerivedMult2);
+              yDerivedMult.add(yDerivedMult3);
+              //
+            } else {
+
+              yDerivedMult1.add(functionDisplacement.getElement(0));
+              yDerivedMult2.add(functionDisplacement.getElement(1));
+
+              yDerivedMult.add(yDerivedMult1);
+              yDerivedMult.add(yDerivedMult2);
+
+            }
+
+          } else if (problemDimension == 3) {
+
+            yDerivedMult1.add(functionDisplacement.getElement(0));
+            yDerivedMult2.add(functionDisplacement.getElement(1));
+            yDerivedMult3.add(functionDisplacement.getElement(2));
+            //
+            yDerivedMult.add(yDerivedMult1);
+            yDerivedMult.add(yDerivedMult2);
+            yDerivedMult.add(yDerivedMult3);
+          }
+
+        }
+      }
+      
+      
+      
+      
     }
     return yDerivedMult;
   }
