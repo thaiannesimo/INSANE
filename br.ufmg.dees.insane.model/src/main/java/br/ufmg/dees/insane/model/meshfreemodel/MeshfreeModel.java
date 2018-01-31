@@ -48,6 +48,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.xfem.Segment;
 
 /**
  * A class representing a generic model for a meshfree method.

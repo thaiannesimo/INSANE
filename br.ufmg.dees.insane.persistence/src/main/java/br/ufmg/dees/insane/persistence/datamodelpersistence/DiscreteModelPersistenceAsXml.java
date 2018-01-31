@@ -155,6 +155,7 @@ import br.ufmg.dees.insane.util.radialfunction.RadialFunction;
 import br.ufmg.dees.insane.util.radialfunction.UnitaryRadius;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 import br.ufmg.dees.insane.util.values.PointValue;
+import br.ufmg.dees.insane.util.xfem.Segment;
 
 import java.io.File;
 import java.io.FileWriter;
@@ -435,6 +436,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         this.discreteModel.setSupportNodesStrategy(supportNodesStrategy);
         
         if (supportNodesStrategy instanceof InfluenceDomainsStrategy) {
+          
+          //Read <InfluenceDomainsList>
           OMElement elmInfluenceDomainsList = elmSuppNodes.getFirstChildWithName(new QName(ns, "InfluenceDomainsList"));
           Iterator<OMElement> influenceDomainsIterator = elmInfluenceDomainsList.getChildElements();
           while (influenceDomainsIterator.hasNext()) {
@@ -446,7 +449,31 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
               ((Radial) influenceDomain).setRadius(radius);
             }
             this.discreteModel.getInfluenceDomainsList().put(influenceDomain.getLabel(), influenceDomain);
+          } //End <InfluenceDomainsList>
+          
+          OMElement elmProtectedSegmentsList = elmSuppNodes.getFirstChildWithName(new QName(ns, "ProtectedSegmentsList"));
+          Iterator<OMElement> protectedSegmentsIterator = elmProtectedSegmentsList.getChildElements();
+          while (protectedSegmentsIterator.hasNext()) {
+            OMElement elmProtectedSegment = protectedSegmentsIterator.next();
+            text = elmProtectedSegment.getFirstChildWithName(new QName(ns, "FirstPoint")).getText().trim();
+            StringTokenizer stk = new StringTokenizer(text);
+            IPoint3d point = new IPoint3d();
+            point.setX(Double.parseDouble(stk.nextToken().trim()));
+            point.setY(Double.parseDouble(stk.nextToken().trim()));
+            point.setZ(Double.parseDouble(stk.nextToken().trim()));
+            Segment segment = new Segment();
+            segment.setFirstPoint(point);
+            
+            text = elmProtectedSegment.getFirstChildWithName(new QName(ns, "SecondPoint")).getText().trim();
+            stk = new StringTokenizer(text);
+            point = new IPoint3d();
+            point.setX(Double.parseDouble(stk.nextToken().trim()));
+            point.setY(Double.parseDouble(stk.nextToken().trim()));
+            point.setZ(Double.parseDouble(stk.nextToken().trim()));
+            segment = new Segment();
+            segment.setFirstPoint(point);
           }
+          
         }
         
       } //End <SupportNodesSelection>

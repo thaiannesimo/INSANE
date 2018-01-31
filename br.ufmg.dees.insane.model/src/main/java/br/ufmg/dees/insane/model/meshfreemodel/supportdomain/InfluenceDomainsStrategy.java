@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.supportdomain;
 
+import java.util.ArrayList;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
@@ -35,6 +36,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.InfluenceDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.xfem.Segment;
 
 /**
  * A class representing a strategy for support nodes selection 
@@ -44,6 +46,11 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  *
  */
 public class InfluenceDomainsStrategy extends SupportNodesStrategy {
+  
+  /**
+   * An {@link ArrayList} containing the protected segments of the model.
+   */
+  private ArrayList<Segment> protectedSegments = new ArrayList<>();
 
   @Override
   public void findSupportDomain(SupportDomain sd, HalfEdgeDataStructure domainTopology) {
@@ -58,10 +65,35 @@ public class InfluenceDomainsStrategy extends SupportNodesStrategy {
       InfluenceDomain influenceDomain = (InfluenceDomain) node.getNodeValues()
           .get(MeshfreeNode.INFLUENCE_DOMAIN);
       if (influenceDomain.isInside(point, node.getPoint())) {
-        sd.addNode(node);
+        Segment segment = new Segment(point, node.getPoint());
+        ListIterator<Segment> segmentsIterator = this.protectedSegments.listIterator();
+        while (segmentsIterator.hasNext()) {
+          Segment protectedSegment = segmentsIterator.next();
+          if (!(segment.properIntersection(protectedSegment))) {
+            sd.addNode(node);
+          }
+        }
       }
     }
     
+  }
+
+  /**
+   * @return the protectedSegments
+   */
+  public ArrayList<Segment> getProtectedSegments() {
+    return protectedSegments;
+  }
+
+  /**
+   * @param protectedSegments the protectedSegments to set
+   */
+  public void setProtectedSegments(ArrayList<Segment> protectedSegments) {
+    this.protectedSegments = protectedSegments;
+  }
+  
+  public void addProtectedSegment(Segment segment) {
+    this.protectedSegments.add(segment);
   }
 
 
