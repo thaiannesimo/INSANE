@@ -383,7 +383,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                     .getFirstChildWithName(new QName(ns, "ShapeParameter")).getText().trim()));
               }
             } //End of ExponentialRf
-            
+
             if (rf instanceof UnitaryRadius) {
               //Reading the <SupportSize>
               if (!(elmRadialFunction.getFirstChildWithName(new QName(ns, "SupportSize")) == null)) {
@@ -434,9 +434,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
         //Adding the selection strategy to the discrete model
         this.discreteModel.setSupportNodesStrategy(supportNodesStrategy);
-        
+
         if (supportNodesStrategy instanceof InfluenceDomainsStrategy) {
-          
+
           //Read <InfluenceDomainsList>
           OMElement elmInfluenceDomainsList = elmSuppNodes.getFirstChildWithName(new QName(ns, "InfluenceDomainsList"));
           Iterator<OMElement> influenceDomainsIterator = elmInfluenceDomainsList.getChildElements();
@@ -450,32 +450,36 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             }
             this.discreteModel.getInfluenceDomainsList().put(influenceDomain.getLabel(), influenceDomain);
           } //End <InfluenceDomainsList>
-          
-          OMElement elmProtectedSegmentsList = elmSuppNodes.getFirstChildWithName(new QName(ns, "ProtectedSegmentsList"));
-          Iterator<OMElement> protectedSegmentsIterator = elmProtectedSegmentsList.getChildElements();
-          while (protectedSegmentsIterator.hasNext()) {
-            OMElement elmProtectedSegment = protectedSegmentsIterator.next();
-            text = elmProtectedSegment.getFirstChildWithName(new QName(ns, "FirstPoint")).getText().trim();
-            StringTokenizer stk = new StringTokenizer(text);
-            IPoint3d point = new IPoint3d();
-            point.setX(Double.parseDouble(stk.nextToken().trim()));
-            point.setY(Double.parseDouble(stk.nextToken().trim()));
-            point.setZ(Double.parseDouble(stk.nextToken().trim()));
-            Segment segment = new Segment();
-            segment.setFirstPoint(point);
-            
-            text = elmProtectedSegment.getFirstChildWithName(new QName(ns, "SecondPoint")).getText().trim();
-            stk = new StringTokenizer(text);
-            point = new IPoint3d();
-            point.setX(Double.parseDouble(stk.nextToken().trim()));
-            point.setY(Double.parseDouble(stk.nextToken().trim()));
-            point.setZ(Double.parseDouble(stk.nextToken().trim()));
-            segment = new Segment();
-            segment.setFirstPoint(point);
+
+          if (elmSuppNodes.getFirstChildWithName(new QName(ns, "ProtectedSegmentsList")) != null) {
+            OMElement elmProtectedSegmentsList = elmSuppNodes.getFirstChildWithName(new QName(ns, "ProtectedSegmentsList"));
+            Iterator<OMElement> protectedSegmentsIterator = elmProtectedSegmentsList.getChildElements();
+            while (protectedSegmentsIterator.hasNext()) {
+              OMElement elmProtectedSegment = protectedSegmentsIterator.next();
+              text = elmProtectedSegment.getFirstChildWithName(new QName(ns, "FirstPoint")).getText().trim();
+              StringTokenizer stk = new StringTokenizer(text);
+              IPoint3d point = new IPoint3d();
+              point.setX(Double.parseDouble(stk.nextToken().trim()));
+              point.setY(Double.parseDouble(stk.nextToken().trim()));
+              point.setZ(Double.parseDouble(stk.nextToken().trim()));
+              Segment segment = new Segment();
+              segment.setFirstPoint(point);
+
+              text = elmProtectedSegment.getFirstChildWithName(new QName(ns, "SecondPoint")).getText().trim();
+              stk = new StringTokenizer(text);
+              point = new IPoint3d();
+              point.setX(Double.parseDouble(stk.nextToken().trim()));
+              point.setY(Double.parseDouble(stk.nextToken().trim()));
+              point.setZ(Double.parseDouble(stk.nextToken().trim()));
+              segment = new Segment();
+              segment.setSecondPoint(point);
+
+              ((InfluenceDomainsStrategy) supportNodesStrategy).addProtectedSegment(segment);
+            }
+
           }
-          
         }
-        
+
       } //End <SupportNodesSelection>
 
       //Read the <ProblemDriver>
@@ -644,7 +648,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
               //Set the node into the vertex
               vertex.setValue(MeshfreeModel.NODE, node);
             }
-            
+
             //The <InfluenceDomain>
             xmlElement = elmNode.getFirstChildWithName(new QName(ns, "InfluenceDomain"));
             if (!(xmlElement == null)) {
@@ -1419,18 +1423,18 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     OMElement elmSuppNodes = Persistence.getFac().createOMElement("SupportNodesSelection", "http://www.dees.ufmg.br", null);
     elmSuppNodes.addAttribute("type", this.discreteModel.getSupportNodesStrategy().getClass().getSimpleName(), null);
     this.elmDiscreteModelParameters.addChild(elmSuppNodes);
-    
+
     if (this.discreteModel.getSupportNodesStrategy() instanceof InfluenceDomainsStrategy) {
       OMElement elmInfluenceDomainsList = Persistence.getFac().createOMElement("InfluenceDomainsList", "http://www.dees.ufmg.br", null);
       Iterator<String> influenceDomainsKeys = this.discreteModel.getInfluenceDomainsList().keySet().iterator();
       while (influenceDomainsKeys.hasNext()) {
         String label = influenceDomainsKeys.next();
         InfluenceDomain influenceDomain = this.getDiscreteModel().getInfluenceDomainsList().get(label);
-        
+
         OMElement elmInfluenceDomain = Persistence.getFac().createOMElement("InfluenceDomain", "http://www.dees.ufmg.br", null);
         elmInfluenceDomain.addAttribute("type", influenceDomain.getClass().getSimpleName(), null);
         elmInfluenceDomain.addAttribute("label", label, null);
-        
+
         if (influenceDomain instanceof Radial) {
           OMElement elmRadius = Persistence.getFac().createOMElement("Radius", "http://www.dees.ufmg.br", null);
           elmRadius.addChild(Persistence.getFac().createOMText(String.valueOf(fmt.format(((Radial) influenceDomain).getRadius()))));
@@ -4965,41 +4969,41 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
               //Appending the internal and dual-internal variables
 
-//              if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
-//                IVector defVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
-//
-//                //Appending the components
-//                for (int i = 0; i < defVector.getSize(); i++) {
-//                  fileWriter.append(String.valueOf(fmt.format(defVector.getElement(i))));
-//                  fileWriter.append(COMMA_DELIMITER);
-//                }
-//
-//                IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
-//
-//                //Appending the components
-//                for (int i = 0; i < stressVector.getSize(); i++) {
-//                  fileWriter.append(String.valueOf(fmt.format(stressVector.getElement(i))));
-//                  fileWriter.append(COMMA_DELIMITER);
-//                }
-//
-//              } else {
-//                //Appending the internal variables
-//                IVector intVar = intDom.getPointInternalVariables(dg, intCell);
-//                //              IVector defVector = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.IVAR);
-//                for (int i = 0; i < intVar.getSize(); i++) {
-//                  fileWriter.append(String.valueOf(fmt.format(intVar.getElement(i))));
-//                  fileWriter.append(COMMA_DELIMITER);
-//                }
-//
-//                //Appending the dual internal variables
-//                IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
-//                //              IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
-//                for (int i = 0; i < dualIntVar.getSize(); i++) {
-//                  fileWriter.append(String.valueOf(fmt.format(dualIntVar.getElement(i))));
-//                  fileWriter.append(COMMA_DELIMITER);
-//                }
-//
-//              }
+              //              if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
+              //                IVector defVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
+              //
+              //                //Appending the components
+              //                for (int i = 0; i < defVector.getSize(); i++) {
+              //                  fileWriter.append(String.valueOf(fmt.format(defVector.getElement(i))));
+              //                  fileWriter.append(COMMA_DELIMITER);
+              //                }
+              //
+              //                IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
+              //
+              //                //Appending the components
+              //                for (int i = 0; i < stressVector.getSize(); i++) {
+              //                  fileWriter.append(String.valueOf(fmt.format(stressVector.getElement(i))));
+              //                  fileWriter.append(COMMA_DELIMITER);
+              //                }
+              //
+              //              } else {
+              //                //Appending the internal variables
+              //                IVector intVar = intDom.getPointInternalVariables(dg, intCell);
+              //                //              IVector defVector = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.IVAR);
+              //                for (int i = 0; i < intVar.getSize(); i++) {
+              //                  fileWriter.append(String.valueOf(fmt.format(intVar.getElement(i))));
+              //                  fileWriter.append(COMMA_DELIMITER);
+              //                }
+              //
+              //                //Appending the dual internal variables
+              //                IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
+              //                //              IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.DIVAR);
+              //                for (int i = 0; i < dualIntVar.getSize(); i++) {
+              //                  fileWriter.append(String.valueOf(fmt.format(dualIntVar.getElement(i))));
+              //                  fileWriter.append(COMMA_DELIMITER);
+              //                }
+              //
+              //              }
               //Appending the internal variables
               IVector intVar = intDom.getPointInternalVariables(dg, intCell);
               //              IVector defVector = (IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.IVAR);
@@ -5077,40 +5081,40 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
           fileWriter.append(this.COMMA_DELIMITER);
 
           //Appending the internal and dual-internal variables
-//          if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
-//            IVector defVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
-//
-//            //Appending the components
-//            for (int i = 0; i < defVector.getSize(); i++) {
-//              fileWriter.append(String.valueOf(fmt.format(defVector.getElement(i))));
-//              fileWriter.append(COMMA_DELIMITER);
-//            }
-//
-//            IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
-//
-//            //Appending the components
-//            for (int i = 0; i < stressVector.getSize(); i++) {
-//              fileWriter.append(String.valueOf(fmt.format(stressVector.getElement(i))));
-//              fileWriter.append(COMMA_DELIMITER);
-//            }
-//
-//          } else {
-//            //Appending the internal variables
-//            IVector intVar = ((SmoothingDomain) intDom).getPointInternalVariables();
-//            for (int i = 0; i < intVar.getSize(); i++) {
-//              fileWriter.append(String.valueOf(fmt.format(intVar.getElement(i))));
-//              fileWriter.append(COMMA_DELIMITER);
-//            }
-//
-//            //Appending the dual internal variables
-//            IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
-//            for (int i = 0; i < dualIntVar.getSize(); i++) {
-//              fileWriter.append(String.valueOf(fmt.format(dualIntVar.getElement(i))));
-//              fileWriter.append(COMMA_DELIMITER);
-//            }
-//
-//          }
-          
+          //          if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
+          //            IVector defVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
+          //
+          //            //Appending the components
+          //            for (int i = 0; i < defVector.getSize(); i++) {
+          //              fileWriter.append(String.valueOf(fmt.format(defVector.getElement(i))));
+          //              fileWriter.append(COMMA_DELIMITER);
+          //            }
+          //
+          //            IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
+          //
+          //            //Appending the components
+          //            for (int i = 0; i < stressVector.getSize(); i++) {
+          //              fileWriter.append(String.valueOf(fmt.format(stressVector.getElement(i))));
+          //              fileWriter.append(COMMA_DELIMITER);
+          //            }
+          //
+          //          } else {
+          //            //Appending the internal variables
+          //            IVector intVar = ((SmoothingDomain) intDom).getPointInternalVariables();
+          //            for (int i = 0; i < intVar.getSize(); i++) {
+          //              fileWriter.append(String.valueOf(fmt.format(intVar.getElement(i))));
+          //              fileWriter.append(COMMA_DELIMITER);
+          //            }
+          //
+          //            //Appending the dual internal variables
+          //            IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
+          //            for (int i = 0; i < dualIntVar.getSize(); i++) {
+          //              fileWriter.append(String.valueOf(fmt.format(dualIntVar.getElement(i))));
+          //              fileWriter.append(COMMA_DELIMITER);
+          //            }
+          //
+          //          }
+
           //Appending the internal variables
           IVector intVar = ((SmoothingDomain) intDom).getPointInternalVariables();
           for (int i = 0; i < intVar.getSize(); i++) {

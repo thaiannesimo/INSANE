@@ -46,7 +46,7 @@ import br.ufmg.dees.insane.util.xfem.Segment;
  *
  */
 public class InfluenceDomainsStrategy extends SupportNodesStrategy {
-  
+
   /**
    * An {@link ArrayList} containing the protected segments of the model.
    */
@@ -54,10 +54,10 @@ public class InfluenceDomainsStrategy extends SupportNodesStrategy {
 
   @Override
   public void findSupportDomain(SupportDomain sd, HalfEdgeDataStructure domainTopology) {
-    
+
     Degeneration dg = sd.getDegeneration();
     IPoint3d point = dg.getRepresentation().getCartesianCoords();
-    
+
     ListIterator<Vertex> verticesList = domainTopology.getVerticesList().listIterator();
     while (verticesList.hasNext()) {
       Vertex vertex = verticesList.next();
@@ -65,17 +65,26 @@ public class InfluenceDomainsStrategy extends SupportNodesStrategy {
       InfluenceDomain influenceDomain = (InfluenceDomain) node.getNodeValues()
           .get(MeshfreeNode.INFLUENCE_DOMAIN);
       if (influenceDomain.isInside(point, node.getPoint())) {
-        Segment segment = new Segment(point, node.getPoint());
-        ListIterator<Segment> segmentsIterator = this.protectedSegments.listIterator();
-        while (segmentsIterator.hasNext()) {
-          Segment protectedSegment = segmentsIterator.next();
-          if (!(segment.properIntersection(protectedSegment))) {
+        if (this.protectedSegments.isEmpty()) {
+          sd.addNode(node);
+        } else {
+          Segment segment = new Segment(point, node.getPoint());
+          boolean intersect = false;
+          ListIterator<Segment> segmentsIterator = this.protectedSegments.listIterator();
+          while (segmentsIterator.hasNext()) {
+            Segment protectedSegment = segmentsIterator.next();
+            if (segment.properIntersection(protectedSegment)) {
+              intersect = true;
+              break;
+            }
+          } //End loop segments
+          if (!intersect) {
             sd.addNode(node);
           }
         }
       }
     }
-    
+
   }
 
   /**
@@ -91,7 +100,7 @@ public class InfluenceDomainsStrategy extends SupportNodesStrategy {
   public void setProtectedSegments(ArrayList<Segment> protectedSegments) {
     this.protectedSegments = protectedSegments;
   }
-  
+
   public void addProtectedSegment(Segment segment) {
     this.protectedSegments.add(segment);
   }
