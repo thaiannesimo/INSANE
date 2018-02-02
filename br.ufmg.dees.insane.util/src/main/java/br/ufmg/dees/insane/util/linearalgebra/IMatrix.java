@@ -235,6 +235,7 @@ public class IMatrix implements Serializable, Cloneable {
           throw new Exception();
         }
         this.getMatrix()[i][i] = Math.sqrt(this.getMatrix()[i][i]);
+   //     this.getMatrix()[i][i] = Math.abs(this.getMatrix()[i][i]);
       }
     } catch (Exception e) {
       System.out.println("IMatrix.sqrt(): element " + i + "," + i + " is negative");

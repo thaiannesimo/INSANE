@@ -93,7 +93,7 @@ public class GeometricallyNonLinearUl extends Parametric {
       k1.mulTransposeLeft(matrixB, matrixC);
       stiffnessMatrix.mul(k1, matrixB);
       double weight = degeneration.getRepresentation().getWeight();
-      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, updatedCartesianNodalCoordsMatrix);
       double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
           degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
@@ -139,7 +139,7 @@ public class GeometricallyNonLinearUl extends Parametric {
       k1.mulTransposeLeft(matrixB, matrixC);
       stiffnessMatrix.mul(k1, matrixB);
       double weight = degeneration.getRepresentation().getWeight();
-      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, updatedCartesianNodalCoordsMatrix);
       double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,
           degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
@@ -178,7 +178,7 @@ public class GeometricallyNonLinearUl extends Parametric {
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
       matrixB.transpose();
       f.mul(matrixB, ((ParametricElement) e).getDegenerationCauchyDualInternalVariables(degeneration));
-      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, updatedCartesianNodalCoordsMatrix);
       double weight = degeneration.getRepresentation().getWeight();
       double integrationCoef = (weight * jac * intFactor * (e.getElmCoefficient()));
       f.scale(integrationCoef);

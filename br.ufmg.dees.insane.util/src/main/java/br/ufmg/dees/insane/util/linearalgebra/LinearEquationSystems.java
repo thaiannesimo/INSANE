@@ -754,7 +754,7 @@ public class LinearEquationSystems implements Serializable {
 
     IMatrix ke = new IMatrix(k.getNumRow(), k.getNumCol());
     IVector tij = new IVector(k.getNumRow());
-    tij.setAllElements(1);
+    tij.setAllElements(1.0);
 
     IMatrix kn = (IMatrix) k.clone();
     if (kn.getElement(0, 0)<0.0) {
@@ -791,7 +791,7 @@ public class LinearEquationSystems implements Serializable {
     IVector ri = (IVector) r0.clone();
     IVector ui = (IVector) u0.clone();
     IVector ei = (IVector) e0.clone();
-    babuskaTol = 1e-10;
+    babuskaTol = 1e-9;
 
     double var = kn.mul(e0).dot(e0) / kn.mul(u0).dot(u0);
 

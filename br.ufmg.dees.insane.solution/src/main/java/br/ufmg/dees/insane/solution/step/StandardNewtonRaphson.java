@@ -30,6 +30,7 @@ import java.io.Serializable;
 import java.util.Observable;
 
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
@@ -265,12 +266,13 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
     } else if (assembler instanceof GFemAssembler) { // Babuska Method with Crout
     //   dxp = new IVector(this.cuu.getNumRow());
     //   dxq = new IVector(this.cuu.getNumRow());
-    //   dxp = this.getLES().babuskaSolverWithCrout(cuu, p);
-    //   dxq = this.getLES().babuskaSolverWithCrout(cuu, q);
+      // dxp = this.getLES().babuskaSolverWithCrout(cuu, p);
+      // dxq = this.getLES().babuskaSolverWithCrout(cuu, q);
       dxp = this.solverAdapter.getXP(this.cuu, this.p);
       dxq = this.solverAdapter.getXQ(this.cuu, this.q);
 
-    } else { // LU with pivoting : the LU decomposition overwrites cuu
+    } 
+    else { // LU with pivoting : the LU decomposition overwrites cuu
       IVector permutation = new IVector(this.cuu.getNumRow());
       this.cuu.ludOwr(permutation);
       dxp = new IVector(this.cuu.getNumRow());

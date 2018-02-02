@@ -41,11 +41,11 @@ public class GfemSolverAdapter extends SolverAdapter {
   @Override
   public IVector getXP(IMatrix c, IVector p) {
     LinearEquationSystems sel = new LinearEquationSystems();
-    // IVector res = sel.croutSolver(c, p);
+     IVector res = sel.croutSolver(c, p);
     // IVector res = sel.babuskaSolverWithPCCGDiag(c, p);
     // IVector res = sel.babuskaSolverWithPCCGCholInc(c, p);
     // IVector res = sel.babuskaSolverWithCholesky(c, p);
-    IVector res = sel.babuskaSolverWithCrout(c, p);
+ //   IVector res = sel.babuskaSolverWithCrout(c, p);
     // IVector res = sel.preconditionedConjugateGradientsSolver(c, p);
     return res;
   }
@@ -53,11 +53,11 @@ public class GfemSolverAdapter extends SolverAdapter {
   @Override
   public IVector getXQ(IMatrix c, IVector q) {
     LinearEquationSystems sel = new LinearEquationSystems();
-    // IVector res = sel.croutSolver(c, q);
+     IVector res = sel.croutSolver(c, q);
     // IVector res = sel.babuskaSolverWithPCCGDiag(c, q);
     // IVector res = sel.babuskaSolverWithPCCGCholInc(c, q);
    //  IVector res = sel.babuskaSolverWithCholesky(c, q);
-    IVector res = sel.babuskaSolverWithCrout(c, q);
+ //   IVector res = sel.babuskaSolverWithCrout(c, q);
     // IVector res = sel.preconditionedConjugateGradientsSolver(c, q);
     return res;
   }

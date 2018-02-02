@@ -789,12 +789,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
       ElementNode node = nodes.next();
       // for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
       for (int i = 0; i < 3; i++) {
-        if (i==2) {
-          elmNodeCoords.setElement(i + j,node.getCoords()[i] +0.0);
-        }else {
           elmNodeCoords.setElement(i + j,
             node.getCoords()[i] + node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
-         }
         }
       // j = j + this.getAnalysisModel().getDominion();
       j = j + 3;

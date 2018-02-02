@@ -824,14 +824,39 @@ public class GFemElement extends ParametricElement {
     return this.elm.getUpdatedCartesianNodalCoordsMatrix();
   }
 
+  //modificado geometricamente nao linear
+  
   /**
    * Returns the cartesian nodal coordinates vector of this Element.
    * 
    * @return The cartesian nodal coordinates vector.
    */
   public IVector getUpdatedCartesianNodalCoordsVector() {
-    return this.elm.getUpdatedCartesianNodalCoordsVector();
+     // IVector elmNodeCoords = new
+    // IVector(this.getAnalysisModel().getDominion() *
+    // this.getIncidence().size());
+    IVector elmNodeCoords = new IVector(3 * this.getIncidence().size());
+    ListIterator<ElementNode> nodes = elm.getIncidence().listIterator();
+    int j = 0;
+    while (nodes.hasNext()) {
+      ElementNode node = nodes.next();
+      // for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
+      for (int i = 0; i < 3; i++) {
+        if (i==2) {
+          elmNodeCoords.setElement(i + j,node.getCoords()[i] +0.0);
+        }else {
+          elmNodeCoords.setElement(i + j,
+            node.getCoords()[i] + node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+         }
+        }
+      // j = j + this.getAnalysisModel().getDominion();
+      j = j + 3;
+    }
+    return (elmNodeCoords);
   }
+  
+  
+  //modificado geometricamente nao linear
   
   /**
    * Returns the cartesian nodal displacements matrix of this Element.
@@ -896,6 +921,8 @@ public class GFemElement extends ParametricElement {
       i++;
     }
   }
+  
+  //modificado geometricamente nao linear
 
   /**
    * Return the IVector containing the cartesian coordinates of a point.
@@ -904,9 +931,21 @@ public class GFemElement extends ParametricElement {
    * @return The IVector containing the cartesian coordinates of a point.
    */
   public IVector getCartesianPointCoords(double[] point) {
-    return this.elm.getCartesianPointCoords(point);
+    
+    IMatrix matrixN = this.getAnalysisModel()
+        .getGeometricOperator(this.getShape().getShapeFunction(point, this.getCartesianNodalCoordsMatrix()));
+    IVector pointCoords = new IVector(matrixN.getNumRow());
+  
+   if (this.getMyProblemDriver().getLabel().equals("GFemGeometricallyNonLinearUl")) {
+     pointCoords.mul(matrixN, this.getUpdatedCartesianNodalCoordsVector());
+   }else {
+     pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector());
+   }
+    return pointCoords;
   }
 
+  //modificado geometricamente nao linear
+  
   /**
    * Return the Almansi Internal Variables in a provided point.
    * 
