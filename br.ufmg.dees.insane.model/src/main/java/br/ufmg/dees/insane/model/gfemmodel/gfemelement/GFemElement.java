@@ -411,6 +411,8 @@ public class GFemElement extends ParametricElement {
 
     } else {
       GFemElement father = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
+     
+      //Débora 30-01-18 need to undertend why the step is set back to 2
       father.setElementValues(father.STEP_GL, 2);
       displ = new IVector(e.getStateVariables());
       IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(), e.getNumberOfDegreesOfFreedom());
