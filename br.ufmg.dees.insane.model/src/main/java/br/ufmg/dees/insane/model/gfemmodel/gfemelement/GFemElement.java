@@ -356,118 +356,195 @@ public class GFemElement extends ParametricElement {
 
     return (matrixB.mul(t.mul(displ)));
   }
-
+  
   /**
    * Return the Internal Variables in a provided point.
    * 
    * @param a
-   *          The array containing the tree natural coordinates of the point.
+   *          The array containing the tree natural coordinates of the point
+   *          (GlobalElement).
+   * @param e
+   *          ElementSon where parameter a can be found.
    * @return iv The IVector containing the internal variables in a provided
    *         point
-   * @param e
-   *          element.
-   * @throws Exception
-   *           e.
+   * @throws Exception 
    */
   public IVector getPointDualInternalVariables(double[] a, Element e) throws Exception {
     IMatrix c = this.getCartesianNodalCoordsMatrix();
     IVector displ = new IVector(this.getStateVariables());
-    IVector dualVariable = null;
-    boolean isStep3 = false;
-    if (e.elementValuesContainsKey("GLOBAL_ELEMENT")) {
-      if (((ParametricElement) e).isStep3()) {
-        isStep3 = true;
-      } else {
-        isStep3 = false;
-      }
-    }
-    if (!isStep3) {
 
-      IMatrix t = new IMatrix(this.getNumberOfDegreesOfFreedom(), this.getNumberOfDegreesOfFreedom());
-      t.setIdentity();
+    IMatrix t = new IMatrix(this.getNumberOfDegreesOfFreedom(), this.getNumberOfDegreesOfFreedom());
+    t.setIdentity();
 
-      // a no elemento filho
-      // a em coord global
-      IMatrix cN = this.getLocalCartesianNodalCoordsMatrix();
-      Shape originalShape = ((EnrichedShape) this.getShape()).getOriginalShape();
-      IVector originalShapeFunction = originalShape.getShapeFunction(a, cN);
-      IVector locFatherInGlobal = new IVector(cN.getNumCol());
-      locFatherInGlobal.mult(originalShapeFunction, cN);
+    // a no elemento filho
+    // a em coord global
+    IMatrix cN = this.getLocalCartesianNodalCoordsMatrix();
+    Shape originalShape = ((EnrichedShape) this.getShape()).getOriginalShape();
+    IVector originalShapeFunction = originalShape.getShapeFunction(a, cN);
+  
+    IVector locFatherInGlobal = new IVector(cN.getNumCol());
+    locFatherInGlobal.mult(originalShapeFunction, cN);
 
-      // --/--passndo a coordenada g do global para o local
-      double[] b = e.getNaturalCoords(new IPoint3d(locFatherInGlobal.getElement(0), locFatherInGlobal.getElement(1)))
-          .getCoords();
-      // --/--
+    // --/--passando a coordenada g do global para o local
+    double[] b = e.getNaturalCoords(new IPoint3d(locFatherInGlobal.getElement(0), locFatherInGlobal.getElement(1)))
+        .getCoords();
+    // --/--
 
-      IMatrix matrixB;
-      IMatrix dG = ((EnrichedShape) e.getShape()).getDerivedShapeFunction(b, e);
-      IMatrix d2 = e.getShape().getSecondDerivedShapeFunction(b, c);
-      IMatrix n = ((EnrichedShape) e.getShape()).getShapeFunction(b, e);
-      matrixB = ((GFemAnalysisModel) e.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
-      matrixB = e.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
-
-      IVector strain = matrixB.mul(t.mul(displ));
-      dualVariable = e.getDegenerations().get(0).mountDualInternalVariableVector(strain);
-
-    } else {
-      GFemElement father = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
-     
-      //Débora 30-01-18 need to undertend why the step is set back to 2
-      father.setElementValues(father.STEP_GL, 2);
-      displ = new IVector(e.getStateVariables());
-      IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(), e.getNumberOfDegreesOfFreedom());
-      t.setIdentity();
-
-      // a no elemento filho
-      // a em coord global
-      IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
-      IMatrix matrixB;
-      
-      IMatrix dG;
-      IMatrix d2;
-      IMatrix n;
-     
-      Shape originalShape = ((EnrichedShape) this.getShape()).getOriginalShape();
-      IVector originalShapeFunction = originalShape.getShapeFunction(a, cN);
-      IVector locFatherInGlobal = new IVector(cN.getNumCol());
-      locFatherInGlobal.mult(originalShapeFunction, cN);
-
-      // --/--passando a coordenada g do global para o local
-      double[] b = e.getNaturalCoords(new IPoint3d(locFatherInGlobal.getElement(0), locFatherInGlobal.getElement(1)))
-          .getCoords();
-      // --/--
-      
-      if (e instanceof GFemElement){
+    IMatrix matrixB;
+    IVector strain;
+    IVector dualVariable;
        
-        dG = ((EnrichedShape) e.getShape()).getDerivedShapeFunction(b, e);
-        d2 = e.getShape().getSecondDerivedShapeFunction(b, c);
-        n = ((EnrichedShape) e.getShape()).getShapeFunction(b, e);
-        matrixB = ((GFemAnalysisModel) e.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
-        
-      } else{
-        
-       //Global Shape
-        EnrichedShape shape = (EnrichedShape)((GFemElement) e.getElementValues("GLOBAL_ELEMENT")).getShape();
-        
-        //Global Analysis Model
-        GFemAnalysisModel analysisModel = ((GFemAnalysisModel) ((GFemElement) e.getElementValues("GLOBAL_ELEMENT")).getAnalysisModel()); 
-        
-        dG = shape.getDerivedShapeFunction(b, e);
-        d2 = shape.getSecondDerivedShapeFunction(b, c);
-        n = shape.getShapeFunction(b, e);
-        
-        matrixB = analysisModel.getInternalVariablesOperator(dG, d2, n, c);
-      }
+    IMatrix dG;
+    IMatrix d2;
+    IMatrix n;
+    
+    if (e instanceof GFemElement){
+  
+      dG = ((EnrichedShape) e.getShape()).getDerivedShapeFunction(b, e);
+      d2 = e.getShape().getSecondDerivedShapeFunction(b, c);
+      n = ((EnrichedShape) e.getShape()).getShapeFunction(b, e);
+      
+      matrixB = ((GFemAnalysisModel) e.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
       
       matrixB = e.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
-
-      IVector strain = matrixB.mul(t.mul(displ));
+      strain = matrixB.mul(t.mul(displ));
       dualVariable = e.getDegenerations().get(0).mountDualInternalVariableVector(strain);
-      father.setElementValues(father.STEP_GL, 3);
+      
+    } else {
+      
+      //Global Shape
+      EnrichedShape shape = (EnrichedShape)((GFemElement) e.getElementValues("GLOBAL_ELEMENT")).getShape();
+      
+      //Global Analysis Model
+      GFemAnalysisModel analysisModel = ((GFemAnalysisModel) ((GFemElement) e.getElementValues("GLOBAL_ELEMENT")).getAnalysisModel()); 
+      
+      dG = shape.getDerivedShapeFunction(b, e);
+      d2 = shape.getSecondDerivedShapeFunction(b, c);
+      n = shape.getShapeFunction(b, e);
+      
+      matrixB = analysisModel.getInternalVariablesOperator(dG, d2, n, c);
+      
+      matrixB = e.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+      strain = matrixB.mul(t.mul(displ));
+      dualVariable = e.getDegenerations().get(0).mountDualInternalVariableVector(strain);
     }
+    
 
+    
     return dualVariable;
   }
+
+//  /**
+//   * Return the Internal Variables in a provided point.
+//   * 
+//   * @param a
+//   *          The array containing the tree natural coordinates of the point.
+//   * @return iv The IVector containing the internal variables in a provided
+//   *         point
+//   * @param e
+//   *          element.
+//   * @throws Exception
+//   *           e.
+//   */
+//  public IVector getPointDualInternalVariables(double[] a, Element e) throws Exception {
+//    IMatrix c = this.getCartesianNodalCoordsMatrix();
+//    IVector displ = new IVector(this.getStateVariables());
+//    IVector dualVariable = null;
+//    boolean isStep3 = false;
+//    if (e.elementValuesContainsKey("GLOBAL_ELEMENT")) {
+//      if (((ParametricElement) e).isStep3()) {
+//        isStep3 = true;
+//      } else {
+//        isStep3 = false;
+//      }
+//    }
+//    if (!isStep3) {
+//
+//      IMatrix t = new IMatrix(this.getNumberOfDegreesOfFreedom(), this.getNumberOfDegreesOfFreedom());
+//      t.setIdentity();
+//
+//      // a no elemento filho
+//      // a em coord global
+//      IMatrix cN = this.getLocalCartesianNodalCoordsMatrix();
+//      Shape originalShape = ((EnrichedShape) this.getShape()).getOriginalShape();
+//      IVector originalShapeFunction = originalShape.getShapeFunction(a, cN);
+//      IVector locFatherInGlobal = new IVector(cN.getNumCol());
+//      locFatherInGlobal.mult(originalShapeFunction, cN);
+//
+//      // --/--passndo a coordenada g do global para o local
+//      double[] b = e.getNaturalCoords(new IPoint3d(locFatherInGlobal.getElement(0), locFatherInGlobal.getElement(1)))
+//          .getCoords();
+//      // --/--
+//
+//      IMatrix matrixB;
+//      IMatrix dG = ((EnrichedShape) e.getShape()).getDerivedShapeFunction(b, e);
+//      IMatrix d2 = e.getShape().getSecondDerivedShapeFunction(b, c);
+//      IMatrix n = ((EnrichedShape) e.getShape()).getShapeFunction(b, e);
+//      matrixB = ((GFemAnalysisModel) e.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
+//      matrixB = e.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+//
+//      IVector strain = matrixB.mul(t.mul(displ));
+//      dualVariable = e.getDegenerations().get(0).mountDualInternalVariableVector(strain);
+//
+//    } else {
+//      GFemElement father = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
+//     
+//      //Débora 30-01-18 need to understand why the step is set back to 2
+//      father.setElementValues(father.STEP_GL, 2);
+//      displ = new IVector(e.getStateVariables());
+//      IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(), e.getNumberOfDegreesOfFreedom());
+//      t.setIdentity();
+//
+//      // a no elemento filho
+//      // a em coord global
+//      IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
+//      IMatrix matrixB;
+//      
+//      IMatrix dG;
+//      IMatrix d2;
+//      IMatrix n;
+//     
+//      Shape originalShape = ((EnrichedShape) this.getShape()).getOriginalShape();
+//      IVector originalShapeFunction = originalShape.getShapeFunction(a, cN);
+//      IVector locFatherInGlobal = new IVector(cN.getNumCol());
+//      locFatherInGlobal.mult(originalShapeFunction, cN);
+//
+//      // --/--passando a coordenada g do global para o local
+//      double[] b = e.getNaturalCoords(new IPoint3d(locFatherInGlobal.getElement(0), locFatherInGlobal.getElement(1)))
+//          .getCoords();
+//      // --/--
+//      
+//      if (e instanceof GFemElement){
+//       
+//        dG = ((EnrichedShape) e.getShape()).getDerivedShapeFunction(b, e);
+//        d2 = e.getShape().getSecondDerivedShapeFunction(b, c);
+//        n = ((EnrichedShape) e.getShape()).getShapeFunction(b, e);
+//        matrixB = ((GFemAnalysisModel) e.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
+//        
+//      } else{
+//        
+//       //Global Shape
+//        EnrichedShape shape = (EnrichedShape)((GFemElement) e.getElementValues("GLOBAL_ELEMENT")).getShape();
+//        
+//        //Global Analysis Model
+//        GFemAnalysisModel analysisModel = ((GFemAnalysisModel) ((GFemElement) e.getElementValues("GLOBAL_ELEMENT")).getAnalysisModel()); 
+//        
+//        dG = shape.getDerivedShapeFunction(b, e);
+//        d2 = shape.getSecondDerivedShapeFunction(b, c);
+//        n = shape.getShapeFunction(b, e);
+//        
+//        matrixB = analysisModel.getInternalVariablesOperator(dG, d2, n, c);
+//      }
+//      
+//      matrixB = e.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+//
+//      IVector strain = matrixB.mul(t.mul(displ));
+//      dualVariable = e.getDegenerations().get(0).mountDualInternalVariableVector(strain);
+//      father.setElementValues(father.STEP_GL, 3);
+//    }
+//
+//    return dualVariable;
+//  }
 
   /**
    * Return the traction in a provided point.
