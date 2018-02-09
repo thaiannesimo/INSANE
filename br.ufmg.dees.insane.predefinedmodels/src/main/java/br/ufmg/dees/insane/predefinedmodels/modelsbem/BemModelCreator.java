@@ -103,6 +103,9 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_NOTCHED_RECTANGULAR_STRIP_4)) {
       modI = new BemNotchedRectangularStrip4();
     }
+    if (Solver.getProblem().equals(ModelSelector.BEM_NOTCHED_BEAM)) {
+      modI = new BemNotchedBeam();
+    }
     if (Solver.getProblem().equals(ModelSelector.BEM_PRESSURIZED_CYLINDER_4)) {
       modI = new BemPressurizedCylinder4();
     }
@@ -124,6 +127,9 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_DAMAGED_BEAM)) {
       modI = new BemDamagedBeam();
     }
+    if (Solver.getProblem().equals(ModelSelector.BEM_2D_BEAM)) {
+      modI = new Bem2DBeam();
+    }
     if (Solver.getProblem().equals(ModelSelector.BEM_2D_BEAM1)) {
       modI = new Bem2DBeam1();
     }
@@ -132,6 +138,9 @@ public class BemModelCreator {
     }
     if (Solver.getProblem().equals(ModelSelector.BEM_L_PANEL)) {
       modI = new BemLPanel();
+    }
+    if (Solver.getProblem().equals(ModelSelector.BEM_NOTCHED_STRIP)) {
+      modI = new BemNotchedStrip();
     }
 
     // ----------------------------------------------------------------

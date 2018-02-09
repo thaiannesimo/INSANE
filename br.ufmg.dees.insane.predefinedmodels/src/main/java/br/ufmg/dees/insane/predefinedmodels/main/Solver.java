@@ -51,12 +51,12 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  public static final String MAIN_FOLDER = "C:\\insane\\files\\";
+  public static final String MAIN_FOLDER = "D:\\insane\\files\\";
 
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_L_PANEL;
+  private static ModelSelector problem = ModelSelector.BEM_NOTCHED_RECTANGULAR_STRIP_4;
   private static MethodSelector method = MethodSelector.AUTO;
 
   // -------------------------------------------------------------------------------
@@ -71,7 +71,7 @@ public class Solver {
   
   private static ConstModelType cmt = ConstModelType.NON_LOCAL;
   private static DistributionFunction df = DistributionFunction.GAUSSIAN;
-  private static double nonLocalDimL = 100.;
+  private static double nonLocalDimL = 30.;
   private static double nonLocalConst = 1.0 / Math.sqrt(2.0);
   
   private static String analysis = AnalysisSelector.AUTO;
@@ -107,8 +107,8 @@ public class Solver {
   // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------
 
-  private static Integer discretizationFactorInitial = 1;
-  private static Integer discretizationFactorFinal = 5;
+  private static Integer discretizationFactorInitial = 0;
+  private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
   private static Integer numberOfStepsInitial = 100;
@@ -1373,10 +1373,13 @@ public class Solver {
     BEM_TWO_NOTCHED_STRIP_2,
     BEM_CRACK_OPENING_TYPE_I,
     BEM_RECTANGULAR_NOTCHED_STRIP,
+    BEM_NOTCHED_BEAM,
     BEM_3_POINT_BENDING_NOTCHED_BEAM,
+    BEM_2D_BEAM,
     BEM_2D_BEAM1,
     BEM_2D_BEAM2,
     BEM_L_PANEL,
+    BEM_NOTCHED_STRIP,
 
     // - 2D Elasticity Infinite Domain
 

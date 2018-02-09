@@ -67,9 +67,9 @@ public class BemNotchedRectangularStrip4 extends BemModelInstance {
   
   private static double notchRatio = 0.33;
   
-  private static int neL = 30;
-  private static int neNotch = 5;
-  private static int neComp = 10;
+  private static int neL = 24;
+  private static int neNotch = 4;
+  private static int neComp = 8;
 
   private static Double[] dispCtrlParameters = new Double[] { 2., 1., +0.8};
 
