@@ -189,8 +189,8 @@ public class GlobalLocalEnrichment extends EnrichmentType {
         
         double degX = degList.get(i).getRepresentation().getNaturalcoords().toDouble()[0];
         double degY = degList.get(i).getRepresentation().getNaturalcoords().toDouble()[1];        
-    //    System.out.println("degX: " + degX + " degY: " + degY); 
-    //    System.out.println("   X: " + natCoord[0] + "    Y: " + natCoord[1]); 
+  //      System.out.println("degX: " + degX + " degY: " + degY); 
+  //      System.out.println("   X: " + natCoord[0] + "    Y: " + natCoord[1]); 
         
         double tol = 0.000001;
           
@@ -246,7 +246,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
         if (nodeCoords.getX() == naturalCoordsInGlobalCoords.getElement(0) &&
             (nodeCoords.getY() == naturalCoordsInGlobalCoords.getElement(1))){
 
-            System.out.println("In " + naturalCoordsInGlobalCoords.toString()); 
+        //    System.out.println("In " + naturalCoordsInGlobalCoords.toString()); 
           
             MfreeNode n = (MfreeNode) localIncidence.get(i).getNode();
             
@@ -539,7 +539,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
         if (nodeCoords.getX() == naturalCoordsInGlobalCoords.getElement(0) &&
             (nodeCoords.getY() == naturalCoordsInGlobalCoords.getElement(1))){
 
-            System.out.println("In " + naturalCoordsInGlobalCoords.toString()); 
+          //  System.out.println("In " + naturalCoordsInGlobalCoords.toString()); 
           
             MfreeNode n = (MfreeNode) localIncidence.get(i).getNode();
             
@@ -828,7 +828,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
         if (nodeCoords.getX() == naturalCoordsInGlobalCoords.getElement(0) &&
             (nodeCoords.getY() == naturalCoordsInGlobalCoords.getElement(1))){
 
-            System.out.println("In " + naturalCoordsInGlobalCoords.toString()); 
+          //  System.out.println("In " + naturalCoordsInGlobalCoords.toString()); 
           
             MfreeNode n = (MfreeNode) localIncidence.get(i).getNode();
             

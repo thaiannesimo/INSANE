@@ -1275,7 +1275,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
                 } else {
                   ArrayList<Element> createMainTwin = new ArrayList<Element>();
-                  createMainTwin.add(localAssembler.getModel().getElementsList().get(j));
+                  createMainTwin.add(elemList.get(j));
                   elemList.get(j).setElementValues("LOCAL_TWINS", createMainTwin);
                 }
 
@@ -2029,7 +2029,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         for (int k = 0; k < this.localAssemblerList.get(j).getModel().getElementsList().size(); k++) {
          if (sonListString.get(i) == this.localAssemblerList.get(j).getModel().getElementsList().get(k).getLabel()) {
               sonListElement.add(this.localAssemblerList.get(j).getModel().getElementsList().get(k));
-              System.out.println("GlobalLocal StringToElement:" + this.localAssemblerList.get(j).getModel().getElementsList().get(k).getGlobalAnalysisModel());
+          //    System.out.println("GlobalLocal StringToElement:" + this.localAssemblerList.get(j).getModel().getElementsList().get(k).getGlobalAnalysisModel());
           }
         }
         } 

@@ -13986,7 +13986,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                       
                       //Débora 28/01/18 - Teste para corrigir escritura dos resultados do global enriquecido com local sem malha 
                       double[] natCoords = dg.getRepresentation().getNaturalcoords().toDouble();
-                    //  double[] a = ((GFemElement) elm).getNaturalCoords(new IPoint3d(natCoords[0], natCoords[1])).getCoords();
+                      double[] a = ((GFemElement) elm).getNaturalCoords(new IPoint3d(natCoords[0], natCoords[1])).getCoords();
+                      
+                   //   System.out.println("Persistence**************************************************************************");
                       IVector intvar = ((GFemElement) elm).getPointInternalVariables(natCoords, elemLoc);
 
                       // if (elemLoc instanceof CompositeElement) {
@@ -14206,8 +14208,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
                 IVector intVarLoc = ((GFemElement) elm).getPointInternalVariables(a, locElement);
                 IVector intDualVarLoc = ((GFemElement) elm).getPointDualInternalVariables(a, locElement);
-
-
                 
                 int nCols = elm.getIncidence().size();
        

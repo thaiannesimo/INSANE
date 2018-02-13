@@ -309,20 +309,21 @@ public class GFemElement extends ParametricElement {
     IMatrix t = new IMatrix(this.getNumberOfDegreesOfFreedom(), this.getNumberOfDegreesOfFreedom());
     t.setIdentity();
 
-    // a no elemento filho
-    // a em coord global
-    IMatrix cN = this.getLocalCartesianNodalCoordsMatrix();
-    Shape originalShape = ((EnrichedShape) this.getShape()).getOriginalShape();
-    IVector originalShapeFunction = originalShape.getShapeFunction(a, cN);
-  
-    IVector locFatherInGlobal = new IVector(cN.getNumCol());
-    locFatherInGlobal.mult(originalShapeFunction, cN);
-
-    // --/--passando a coordenada g do global para o local
-    double[] b = e.getNaturalCoords(new IPoint3d(locFatherInGlobal.getElement(0), locFatherInGlobal.getElement(1)))
-        .getCoords();
+//    // a no elemento filho
+//    // a em coord global
+//    IMatrix cN = this.getLocalCartesianNodalCoordsMatrix();
+//    Shape originalShape = ((EnrichedShape) this.getShape()).getOriginalShape();
+//    IVector originalShapeFunction = originalShape.getShapeFunction(a, cN);
+//  
+//    IVector locFatherInGlobal = new IVector(cN.getNumCol());
+//    locFatherInGlobal.mult(originalShapeFunction, cN);
+//
+//    // --/--passando a coordenada g do global para o local
+//    double[] b = e.getNaturalCoords(new IPoint3d(locFatherInGlobal.getElement(0), locFatherInGlobal.getElement(1)))
+//        .getCoords();
     // --/--
-
+    double[] b = a; 
+    
     IMatrix matrixB;
        
     IMatrix dG;
