@@ -1,5 +1,17 @@
 /*
- * INSANE - Interactive Structural Analysis Environment
+
+
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+
+
+ * 
+ * -INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
