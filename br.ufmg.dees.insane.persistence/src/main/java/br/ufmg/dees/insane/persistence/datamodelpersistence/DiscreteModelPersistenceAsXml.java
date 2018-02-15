@@ -425,7 +425,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         text = elmSuppNodes.getAttributeValue(new QName(null, "type")).trim();
         //Instance of the selection strategy
         SupportNodesStrategy supportNodesStrategy = SupportNodesStrategy.createInstance(text);
-        supportNodesStrategy.setLabel("Support nodes strategy");
+        supportNodesStrategy.setLabel("default");
 
         //Adding the selection strategy to the discrete model
         this.discreteModel.addSupportNodesStrategy(supportNodesStrategy);
@@ -963,6 +963,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
               intDom.setSupportNodesStrategy(text);
+            } else {
+              intDom.setSupportNodesStrategy("default");
             } //End of <IntegrationOrder>
 
             //The <Values>
