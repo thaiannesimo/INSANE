@@ -957,6 +957,13 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
               }
               intDom.setIntegrationOrder(intOrder);
             } //End of <IntegrationOrder>
+            
+            //The <SupportNodesStrategy>
+            xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "SupportNodesStrategy"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              intDom.setSupportNodesStrategy(text);
+            } //End of <IntegrationOrder>
 
             //The <Values>
             xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "Values"));
