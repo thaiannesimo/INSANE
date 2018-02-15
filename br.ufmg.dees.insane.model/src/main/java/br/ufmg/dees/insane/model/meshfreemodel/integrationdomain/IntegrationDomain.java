@@ -62,6 +62,11 @@ public class IntegrationDomain {
    * The label of this integration domain.
    */
   private String label;
+  
+  /**
+   * The support nodes strategy associated to this integration domain. 
+   */
+  private String supportNodesStrategy;
 
   /**
    * The values of this integration domain.
@@ -122,6 +127,23 @@ public class IntegrationDomain {
    */
   public void setLabel(String label) {
     this.label = label;
+  }
+
+  /**
+   * Returns a {@link String} indicating the label of the support nodes strategy 
+   * associated to this integration domain.
+   * @return a {@link String} indicating the label of the support nodes strategy associated to this integration domain.
+   */
+  public String getSupportNodesStrategy() {
+    return supportNodesStrategy;
+  }
+
+  /**
+   * Set the label of the support nodes strategy associated to this integration domain.
+   * @param supportNodesStrategy a {@link String} indicating the label of the support nodes strategy associated to this integration domain
+   */
+  public void setSupportNodesStrategy(String supportNodesStrategy) {
+    this.supportNodesStrategy = supportNodesStrategy;
   }
 
   /**Returns the values of the integration domain.

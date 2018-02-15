@@ -27,7 +27,6 @@
 package br.ufmg.dees.insane.model.meshfreemodel.supportdomain;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 
 /**
  * A class representing a selection strategy for the support nodes.
@@ -37,6 +36,25 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
  */
 public abstract class SupportNodesStrategy {
   
+  private String label;
+  
+  /**
+   * Returns a {@link String} representing the label of this 
+   * support nodes strategy.
+   * @return a {@link String} representing the label of this support nodes strategy
+   */
+  public String getLabel() {
+    return label;
+  }
+
+  /**
+   * Set the label of this support nodes strategy.
+   * @param label a {@link String}
+   */
+  public void setLabel(String label) {
+    this.label = label;
+  }
+
   /**
    * Find the support domain of the informed degeneration using the 
    * informed half-edge data structure.

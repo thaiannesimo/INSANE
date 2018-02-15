@@ -132,17 +132,12 @@ import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimPolyReproductionShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.InfluenceDomainsStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
-import br.ufmg.dees.insane.solution.BemSteadyState;
-import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
-import br.ufmg.dees.insane.solution.GlobalLocal;
-import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
@@ -172,7 +167,6 @@ import javax.xml.namespace.QName;
 import org.apache.axiom.om.OMAbstractFactory;
 import org.apache.axiom.om.OMElement;
 import org.apache.axiom.om.OMFactory;
-import org.apache.log4j.lf5.viewer.LogFactor5LoadingDialog;
 
 /**
  * A class for the persistence of a discrete model.
@@ -431,9 +425,11 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         text = elmSuppNodes.getAttributeValue(new QName(null, "type")).trim();
         //Instance of the selection strategy
         SupportNodesStrategy supportNodesStrategy = SupportNodesStrategy.createInstance(text);
+        supportNodesStrategy.setLabel("Support nodes strategy");
 
         //Adding the selection strategy to the discrete model
-        this.discreteModel.setSupportNodesStrategy(supportNodesStrategy);
+        this.discreteModel.addSupportNodesStrategy(supportNodesStrategy);
+//        this.discreteModel.setSupportNodesStrategy(supportNodesStrategy);
 
         if (supportNodesStrategy instanceof InfluenceDomainsStrategy) {
 
@@ -481,6 +477,71 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
         }
 
       } //End <SupportNodesSelection>
+      
+      //Read <SupportNodesStrategiesList>
+      OMElement elmSuppNodesStrategiesList = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "SupportNodesStrategiesList"));
+      if (!(elmSuppNodesStrategiesList == null)) {
+        Iterator<OMElement> supportNodesStrategiesIterator = elmSuppNodesStrategiesList.getChildElements();
+        while (supportNodesStrategiesIterator.hasNext()) {
+          
+          OMElement elmSupportNodesStrategy = supportNodesStrategiesIterator.next();
+          
+          text = elmSupportNodesStrategy.getAttributeValue(new QName(null, "type")).trim();
+          //Instance of the selection strategy
+          SupportNodesStrategy supportNodesStrategy = SupportNodesStrategy.createInstance(text);
+          supportNodesStrategy.setLabel(elmSupportNodesStrategy.getAttributeValue(new QName(null, "label")).trim());
+
+          //Adding the selection strategy to the discrete model
+          this.discreteModel.addSupportNodesStrategy(supportNodesStrategy);
+//          this.discreteModel.setSupportNodesStrategy(supportNodesStrategy);
+
+          if (supportNodesStrategy instanceof InfluenceDomainsStrategy) {
+
+            //Read <InfluenceDomainsList>
+            OMElement elmInfluenceDomainsList = elmSupportNodesStrategy.getFirstChildWithName(new QName(ns, "InfluenceDomainsList"));
+            Iterator<OMElement> influenceDomainsIterator = elmInfluenceDomainsList.getChildElements();
+            while (influenceDomainsIterator.hasNext()) {
+              OMElement elmInfluenceDomain = influenceDomainsIterator.next();
+              InfluenceDomain influenceDomain = InfluenceDomain.createInstance(elmInfluenceDomain.getAttributeValue(new QName(null, "type")));
+              influenceDomain.setLabel(elmInfluenceDomain.getAttributeValue(new QName(null, "label")));
+              if (influenceDomain instanceof Radial) {
+                double radius = Double.parseDouble(elmInfluenceDomain.getFirstChildWithName(new QName(ns, "Radius")).getText().trim());
+                ((Radial) influenceDomain).setRadius(radius);
+              }
+              this.discreteModel.getInfluenceDomainsList().put(influenceDomain.getLabel(), influenceDomain);
+            } //End <InfluenceDomainsList>
+
+            if (elmSupportNodesStrategy.getFirstChildWithName(new QName(ns, "ProtectedSegmentsList")) != null) {
+              OMElement elmProtectedSegmentsList = elmSupportNodesStrategy.getFirstChildWithName(new QName(ns, "ProtectedSegmentsList"));
+              Iterator<OMElement> protectedSegmentsIterator = elmProtectedSegmentsList.getChildElements();
+              while (protectedSegmentsIterator.hasNext()) {
+                OMElement elmProtectedSegment = protectedSegmentsIterator.next();
+                text = elmProtectedSegment.getFirstChildWithName(new QName(ns, "FirstPoint")).getText().trim();
+                StringTokenizer stk = new StringTokenizer(text);
+                IPoint3d point = new IPoint3d();
+                point.setX(Double.parseDouble(stk.nextToken().trim()));
+                point.setY(Double.parseDouble(stk.nextToken().trim()));
+                point.setZ(Double.parseDouble(stk.nextToken().trim()));
+                Segment segment = new Segment();
+                segment.setFirstPoint(point);
+
+                text = elmProtectedSegment.getFirstChildWithName(new QName(ns, "SecondPoint")).getText().trim();
+                stk = new StringTokenizer(text);
+                point = new IPoint3d();
+                point.setX(Double.parseDouble(stk.nextToken().trim()));
+                point.setY(Double.parseDouble(stk.nextToken().trim()));
+                point.setZ(Double.parseDouble(stk.nextToken().trim()));
+                segment = new Segment();
+                segment.setSecondPoint(point);
+
+                ((InfluenceDomainsStrategy) supportNodesStrategy).addProtectedSegment(segment);
+              }
+
+            }
+          }
+          
+        }
+      } //End of <SupportNodesStrategiesList>
 
       //Read the <ProblemDriver>
       if (!(elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ProblemDriver")) == null)) {

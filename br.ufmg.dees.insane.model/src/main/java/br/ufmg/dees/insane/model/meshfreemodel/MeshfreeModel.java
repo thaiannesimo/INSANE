@@ -106,7 +106,14 @@ public class MeshfreeModel extends Model {
    * The selection strategy for the support nodes selection.
    */
   private SupportNodesStrategy supportNodesStrategy;
-  
+
+  /**
+   * An {@link HashMap} containing the list of support nodes 
+   * strategies associated to this meshfree model, each one identified 
+   * by its label as a key.
+   */
+  private HashMap<String, SupportNodesStrategy> supportNodesStrategiesList = new HashMap<>();
+
   /**
    * The list of influence domains.
    */
@@ -360,6 +367,15 @@ public class MeshfreeModel extends Model {
   public SupportNodesStrategy getSupportNodesStrategy() {
     return supportNodesStrategy;
   }
+  
+  /**
+   * Returns an instance of the class {@link SupportNodesStrategy}.
+   * @param label a {@link String} representing the label of a support nodes strategy
+   * @return an instance of the class {@link SupportNodesStrategy}
+   */
+  public SupportNodesStrategy getSupportNodesStrategy(String label) {
+    return this.supportNodesStrategiesList.get(label);
+  }
 
   /**
    * Set the scheme adopted for the support nodes selection.
@@ -370,7 +386,34 @@ public class MeshfreeModel extends Model {
   }
 
   /**
-   * @return the influenceDomainsList
+   * Returns an {@link HashMap} containing the list of support nodes 
+   * strategies associated to this meshfree model.
+   * @return an instance of the class {@link HashMap}
+   */
+  public HashMap<String, SupportNodesStrategy> getSupportNodesStrategiesList() {
+    return supportNodesStrategiesList;
+  }
+
+  /**
+   * Set the list of support nodes strategies of this meshfree model.
+   * @param supportNodesStrategiesList an {@link HashMap}
+   */
+  public void setSupportNodesStrategiesList(HashMap<String, SupportNodesStrategy> supportNodesStrategiesList) {
+    this.supportNodesStrategiesList = supportNodesStrategiesList;
+  }
+
+  /**
+   * Add an instance of the class {@link SupportNodesStrategy} to the {@link HashMap} 
+   * containing the list of support nodes strategies of this meshfree model. 
+   * @param supportNodesStrategy an instance of the class {@link SupportNodesStrategy}
+   */
+  public void addSupportNodesStrategy(SupportNodesStrategy supportNodesStrategy) {
+    this.supportNodesStrategiesList.put(supportNodesStrategy.getLabel(), supportNodesStrategy);
+  }
+
+  /**
+   * Returns the list of influence domains of this meshfree model.
+   * @return an instance of the class {@link HashMap}
    */
   public HashMap<String, InfluenceDomain> getInfluenceDomainsList() {
     return influenceDomainsList;
@@ -668,12 +711,12 @@ public class MeshfreeModel extends Model {
     ListIterator<IntegrationDomain> intDoms = this.integrationDomains.listIterator();
     while (intDoms.hasNext()) {
       IntegrationDomain intDom = intDoms.next();
-      
+
       Runnable runnable = new Runnable() {
-        
+
         private IntegrationDomain integrationDomain;
         private MeshfreeModel model;
-        
+
         @Override
         public void run() {
           //Loop over the integration cells of each integration domain
@@ -697,20 +740,21 @@ public class MeshfreeModel extends Model {
               //Set the support node inside the degeneration
               dg.addMeshFreeValue(Degeneration.SUPPORT_DOMAIN, sd);
               //Find the support nodes
-              this.model.supportNodesStrategy.findSupportDomain(sd, this.model.domainTopology);
+              this.model.getSupportNodesStrategy(intDom.getSupportNodesStrategy()).findSupportDomain(sd, this.model.domainTopology);
+//              this.model.supportNodesStrategy.findSupportDomain(sd, this.model.domainTopology);
               //Initialization of the support domain
               sd.init();
             }
           }
-          
+
         }
-        
+
         private Runnable setAttributes(IntegrationDomain integrationDomain, MeshfreeModel model) {
           this.integrationDomain = integrationDomain;
           this.model = model;
           return this;
         }
-        
+
       }.setAttributes(intDom, this);
       executor.execute(runnable);
     }
@@ -721,7 +765,7 @@ public class MeshfreeModel extends Model {
       // TODO Auto-generated catch block
       e.printStackTrace();
     }
-    
+
 
     //Loop over the loadings
     ListIterator<DiscreteValues> loadings = this.meshfreeLoadings.listIterator();
