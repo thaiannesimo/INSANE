@@ -399,10 +399,10 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           }
           //
 
-          //Call method to create a mfreeBoudaryElement for each boundary that has a boundary info different from 0
-         if (localAssembler instanceof MfreeAssembler){
-//              this.createMfreeBoundaryElementFromBoundaryInfo();
+            if (localAssembler instanceof MfreeAssembler){
+//             
                 this.loadGlobalResultsIntoLocalModel();
+                
          }
 
           
