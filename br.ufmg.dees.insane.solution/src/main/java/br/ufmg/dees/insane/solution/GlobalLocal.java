@@ -726,7 +726,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                   displacement.addDoublePointValue(m,functionDisplacement.getElement(m));
                 }
                 
-                bcElem.getIncidence().get(i).addNodeValues(Node.PRE_STATE_VARIABLE, displacement);
+                bcElem.getIncidence().get(i).setNodeValues(Node.PRE_STATE_VARIABLE, displacement);
                 System.out.println("displ: " + functionDisplacement.toString()); 
               } 
                         
@@ -735,7 +735,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           } else {
             
             DoublePointValues displacement = (DoublePointValues) n.getNodeValues(Node.STATE_VARIABLE);
-            bcElem.getIncidence().get(i).addNodeValues(Node.PRE_STATE_VARIABLE, displacement);
+            bcElem.getIncidence().get(i).setNodeValues(Node.PRE_STATE_VARIABLE, displacement);
             System.out.println("Global Node displ: " + displacement.getDoublePointValue(0) + " " + displacement.getDoublePointValue(1)); 
           }
           
