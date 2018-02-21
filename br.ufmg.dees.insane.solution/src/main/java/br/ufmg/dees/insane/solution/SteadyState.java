@@ -386,6 +386,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
       assembler.setNu(sel.getBVector());
       assembler.setXp();
       assembler.update();
+      
+      
       // }
     }
   }

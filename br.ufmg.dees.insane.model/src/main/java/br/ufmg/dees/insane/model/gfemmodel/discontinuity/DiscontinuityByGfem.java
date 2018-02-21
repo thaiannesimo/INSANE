@@ -364,7 +364,7 @@ public class DiscontinuityByGfem {
             pFin = elements.get(i).getVertices().get(0);
           }
           if (ComputationalGeometry.intersects(firstPoint, lastPoint, pIni, pFin)) {
-            if (!elemDiscontinuity.contains(elements.get(i))) {
+            if (!elemDiscontinuity.contains(elements.get(i)) && !isCrackOnEdgeOfFirstElement && !isCrackOnEdgeOfLastElement) {
               elemDiscontinuity.add(elements.get(i));
               break;
             }
