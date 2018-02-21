@@ -123,7 +123,7 @@ public class TestPim2DStrategyOutwardNormal2 {
     this.model = new SmoothedPimMeshfreeModel();
     
     //Creating the integration domain strategy
-    this.intDomStrategy = new NsPim2dStrategy();
+    this.intDomStrategy = new NsPimTriangular2dStrategy();
     intDomStrategy.setModel(this.model);
     
     //Setting the integration order
@@ -136,7 +136,7 @@ public class TestPim2DStrategyOutwardNormal2 {
   }
 
   /**
-   * Test method for {@link br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dStrategy#generateIntegrationDomains()}.
+   * Test method for {@link br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPimTriangular2dStrategy#generateIntegrationDomains()}.
    */
   @Test
   public void testGenerateIntegrationDomains() {

@@ -128,7 +128,7 @@ public class TestPim2DStrategy {
     this.model = new SmoothedPimMeshfreeModel();
     
     //Creating the integration domain strategy
-    this.intDomStrategy = new NsPim2dStrategy();
+    this.intDomStrategy = new NsPimTriangular2dStrategy();
     intDomStrategy.setModel(this.model);
     
     //Setting the integration order

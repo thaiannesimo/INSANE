@@ -42,10 +42,10 @@ import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.InfluenceDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.Radial;
-import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EsPim2dStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EsPimTriangular2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EsPimQuadrilateral2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
-import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPim2dStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPimTriangular2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NsPimQuadrilateral2dStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.TriangularCellBased2D;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
@@ -241,16 +241,16 @@ public class DataModelPersistenceAsXml extends Persistence {
         //Reading the integration domains strategy
         OMElement intDomStrategyElement = discretizationStrategyElement.getFirstChildWithName(new QName(ns, Persistence.INTEGRATION_DOMAINS_STRATEGY));
         String intDomStrategyType = intDomStrategyElement.getAttributeValue(new QName(null, "type")).trim();
-        if (intDomStrategyType.equals(NsPim2dStrategy.class.getSimpleName())) {
-          intDomStrategy = new NsPim2dStrategy();
+        if (intDomStrategyType.equals(NsPimTriangular2dStrategy.class.getSimpleName())) {
+          intDomStrategy = new NsPimTriangular2dStrategy();
           //The integration order
           int[] intOrder = {0, 0, 0};
           if (!(intDomStrategyElement.getAttributeValue(new QName(null, "intOrd")) == null)) {
             intOrder[0] = Integer.parseInt(intDomStrategyElement.getAttributeValue(new QName(null, "intOrd")).trim());
           }
           intDomStrategy.setIntegrationOrder(intOrder);
-        } else if (intDomStrategyType.equals(EsPim2dStrategy.class.getSimpleName())) {
-          intDomStrategy = new EsPim2dStrategy();
+        } else if (intDomStrategyType.equals(EsPimTriangular2dStrategy.class.getSimpleName())) {
+          intDomStrategy = new EsPimTriangular2dStrategy();
           //The integration order
           int[] intOrder = {0, 0, 0};
           if (!(intDomStrategyElement.getAttributeValue(new QName(null, "intOrd")) == null)) {

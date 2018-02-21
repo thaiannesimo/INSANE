@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * The class {@link TestEsPim2dStrategy} represents a unit test for the 
- * class {@link EsPim2dStrategy}, responsible for the generation of smoothing 
+ * class {@link EsPimTriangular2dStrategy}, responsible for the generation of smoothing 
  * domains of the edge-based smoothing point interpolation method. 
  * 
  * @author Lapo Gori
@@ -64,7 +64,7 @@ public class TestEsPim2dStrategy {
 
   private SmoothedPimMeshfreeModel model;
 
-  private EsPim2dStrategy intDomStrategy;
+  private EsPimTriangular2dStrategy intDomStrategy;
   
   private final double toll = 1.0E-14;
   
@@ -155,7 +155,7 @@ public class TestEsPim2dStrategy {
     this.model = new SmoothedPimMeshfreeModel();
     
     //Creating the integration domain strategy
-    this.intDomStrategy = new EsPim2dStrategy();
+    this.intDomStrategy = new EsPimTriangular2dStrategy();
     intDomStrategy.setModel(this.model);
     
     //Setting the integration order

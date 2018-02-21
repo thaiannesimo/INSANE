@@ -45,14 +45,14 @@ import java.util.ListIterator;
 
 /**
  * A class representing the strategy for integration domains 
- * generation in a two-dimensional NS-PIM/NS-RPIM model, based 7
+ * generation in a two-dimensional NS-PIM/NS-RPIM model, based 
  * on a background triangulation.
  * 
  * @author Lapo Gori
  * @since march 2017
  *
  */
-public class NsPim2dStrategy extends Smoothed2dStrategy {
+public class NsPimTriangular2dStrategy extends Smoothed2dStrategy {
   
   /**
    * The integration order for the triangular background integration cells.

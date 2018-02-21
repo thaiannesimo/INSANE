@@ -40,17 +40,18 @@ import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * The class {@link EsPim2dStrategy} represents a strategy for the 
+ * The class {@link EsPimTriangular2dStrategy} represents a strategy for the 
  * generation of two-dimensional smoothing domains of the edge-based 
- * smoothed point interpolation method (ES-PIM/ES/RPIM).
+ * smoothed point interpolation method (ES-PIM/ES/RPIM), using background 
+ * triangular cells. 
  * 
  * @author Lapo Gori
  * @since january 2018
  *
  */
-public class EsPim2dStrategy extends Smoothed2dStrategy {
+public class EsPimTriangular2dStrategy extends Smoothed2dStrategy {
 
-  public EsPim2dStrategy() {
+  public EsPimTriangular2dStrategy() {
   }
 
   @Override
