@@ -50,7 +50,7 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  public static final String MAIN_FOLDER = "C:\\INSANE\\files\\";
+  public static final String MAIN_FOLDER = "C:\\INSANE\\ARQUIVOS\\";
 
   // -------------------------------------------------------------------------------
 
