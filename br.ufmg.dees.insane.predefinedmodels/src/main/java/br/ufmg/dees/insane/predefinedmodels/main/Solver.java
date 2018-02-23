@@ -52,7 +52,6 @@ public class Solver {
 
   public static final String MAIN_FOLDER = "C:\\INSANE\\ARQUIVOS\\";
   
-
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
