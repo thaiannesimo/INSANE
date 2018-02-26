@@ -5787,9 +5787,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
              
             }
           } // end of each Element
+       //  System.out.println("Persistance elm: " + elm.getLabel());
         } // end of while (ElementListIter.hasNext())
       this.element = (GFemElement) elm;
-      System.out.println("Persistance elm: " + elm.getLabel());
+
       } // end of ElementListElement
     } catch (Exception e) {
       System.out.println("Error fill Elements list.");

@@ -400,7 +400,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           //
 
             if (localAssembler instanceof MfreeAssembler){
-//             
+             
                 this.loadGlobalResultsIntoLocalModel();
                 
          }
