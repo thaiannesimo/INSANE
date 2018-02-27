@@ -1468,6 +1468,10 @@ public class FemAssembler implements Assembler, Serializable {
     }
     return efv;
   }
+  
+  public IVector getCupXpVector() throws Exception {
+    return this.getCupXp();
+  }
 
   @Override
   public IVector setConstantLoad() throws Exception {
