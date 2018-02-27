@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmBiDissipativeDamageModelFilter;
@@ -106,9 +109,6 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
-
-import java.util.ArrayList;
-import java.util.HashMap;
 
 /**
  * A class representing a Constitutive Model.
@@ -388,6 +388,9 @@ public abstract class ConstitutiveModel {
     }
     if (LinearHeatTransferConstitutiveModel.class.getSimpleName().equals(constModel)) {
       cm = new LinearHeatTransferConstitutiveModel();
+    }
+    if (NonLinearHeatTransferCm.class.getSimpleName().equals(constModel)) {
+      cm = new NonLinearHeatTransferCm();
     }
     if (LinearThermoStructConstModel.class.getSimpleName().equals(constModel)) {
       cm = new LinearThermoStructConstModel();
