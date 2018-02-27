@@ -799,7 +799,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         
         
         
-        System.out.println("Tensão:");
+       /* System.out.println("Tensão:");
         
         ArrayList <double[]> a = new ArrayList <double[]>();
         
@@ -995,7 +995,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 		    result.setElement(2, nZdW);
 		    
 		    System.out.println((i +1) +": "+result);
-	    }
+	    }*/
 	    
 	    
         
