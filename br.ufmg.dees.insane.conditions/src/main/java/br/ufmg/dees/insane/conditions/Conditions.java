@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 
+import br.ufmg.dees.insane.initialconditions.InitialConditionSet;
 import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryCondition;
 import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCombination;
 
@@ -39,21 +40,25 @@ public class Conditions {
   public static String multiphysicsBcs = "MULTI_PHYSICS";    
   
   private ArrayList<StateVariableBoundaryCondition> stateVarBcs;
+  private ArrayList<InitialConditionSet> stateVarIcs;
   private ArrayList<StateVariableBoundaryConditionCombination> stateVarBcCombinations;
   private HashMap<String,ArrayList> boundaryConditionsSetsList;
-  
+  private ArrayList<CombinationSet> combinationsSets;
   
   /**
    * The constructor.
    */
   public Conditions() {
     stateVarBcs = new ArrayList<StateVariableBoundaryCondition>();
+    stateVarIcs = new ArrayList<InitialConditionSet>();
     stateVarBcCombinations = new ArrayList<StateVariableBoundaryConditionCombination>();
+    combinationsSets = new ArrayList<CombinationSet>();
     boundaryConditionsSetsList = new HashMap<String,ArrayList>();
     boundaryConditionsSetsList.put(singlePhysicsBcs, new ArrayList<BoundaryConditionsSet>());
     boundaryConditionsSetsList.put(multiphysicsBcs, new ArrayList<MultiphysicsBcSet>());
   }
   
+
   /**
    * Add a boundary condition on the state variable into the list.
    */
@@ -149,6 +154,7 @@ public class Conditions {
     boundaryConditionsSetsList.get(singlePhysicsBcs).add(bcSet);
   }
   
+  
   /**
    * Add a thermo-structural set of boundary conditions to the list.
    * A thermo-structural set contains:
@@ -158,8 +164,53 @@ public class Conditions {
   public void addMultiphysicsBcSet(MultiphysicsBcSet multiphysicsBcSet) {
     boundaryConditionsSetsList.get(multiphysicsBcs).add(multiphysicsBcSet);
   }
+
+  public void addInitialConditionsSet(InitialConditionSet icSet) {
+    stateVarIcs.add(icSet);
+    
+  }
   
+  /**
+   * Get the state variable intitial condition set
+   */
+  public InitialConditionSet getInitialConditionSet(String id) {
+    InitialConditionSet aux;
+    Iterator<InitialConditionSet> iter = stateVarIcs.iterator();
+    while (iter.hasNext()) {
+      aux = iter.next();
+      if (aux.getLabel().equals(id)) {
+        return aux;
+      }        
+    }
+    return null;
+  }
 
   
+  /**
+   * Add a boundary+initial conditions set on the state variable into the list.
+   */
+  public void addCombinationSet(CombinationSet combinationSet) {
+    combinationsSets.add(combinationSet);
+  }
+  
+  
+  /**
+   * Get the combination set
+   */
+  public CombinationSet getCombination(String id) {
+    CombinationSet aux;
+    Iterator<CombinationSet> iter = combinationsSets.iterator();
+    while (iter.hasNext()) {
+      aux = iter.next();
+      if (aux.getLabel().equals(id)) {
+        return aux;
+      }        
+    }
+    return null;
+  }
+  
+  public ArrayList<CombinationSet> getCombinationsSetsList() {
+    return this.combinationsSets;
+  }
   
 }
