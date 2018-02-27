@@ -58,7 +58,7 @@ public class ThermalIsotropicMaterial extends Material implements Serializable {
 
     this.setMaterialValues(Material.CONDUCTIVITY, conductivity);
     this.setMaterialValues(Material.DENSITY, density);
-    this.setMaterialValues(Material.SPECIFC_HEAT, specificHeat);
+    this.setMaterialValues(Material.SPECIFIC_HEAT, specificHeat);
     this.setMaterialValues(Material.EMISSIVITY, emissivity);
   }
 
@@ -71,7 +71,7 @@ public class ThermalIsotropicMaterial extends Material implements Serializable {
     this.setMaterialValues(new HashMap<String, Double>(4));
     this.setMaterialValues(Material.CONDUCTIVITY, conductivity);
     this.setMaterialValues(Material.DENSITY, density);
-    this.setMaterialValues(Material.SPECIFC_HEAT, specificHeat);
+    this.setMaterialValues(Material.SPECIFIC_HEAT, specificHeat);
     this.setMaterialValues(Material.EMISSIVITY, emissivity);
   }
 
