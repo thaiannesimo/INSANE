@@ -102,7 +102,7 @@ public class ThermoStructuralSimulationManager  extends SimulationManager {
       //Solve the thermal problem:
       String thermalBcSetId = activeMultiphysicsBcSet.getThermalBcSetId();
       BoundaryConditionsSet activeThermalBcSet = conditions.getBoundaryconditionSet(thermalBcSetId);
-      solveforBcsCombinationsSet(activeThermalBcSet);      
+      //solveforBcsCombinationsSet(activeThermalBcSet);      
       
       //Create the temperature variation loads for the thermo-structural analysis:
       FemLoading loading = createElementTempVariationLoads();
@@ -134,7 +134,7 @@ public class ThermoStructuralSimulationManager  extends SimulationManager {
       lc.add(lcase);
       
       //Solve the thermo-mechanical problem:
-      solveforBcsCombinationsSet(activeStructuralBcSet);
+      //solveforBcsCombinationsSet(activeStructuralBcSet);
       
       //Remove the temperature variation from the loading combination
       ArrayList<LoadCase> lcasesList =  lc.getLoadCasesList();
