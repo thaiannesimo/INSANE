@@ -111,7 +111,7 @@ public abstract class Material implements Serializable, Documentable {
   public static final String CONDUCTIVITY = "CONDUCTIVITY";
 
   /** The specific heat of this Material. */
-  public static final String SPECIFC_HEAT = "SPECIFC_HEAT";
+  public static final String SPECIFIC_HEAT = "SPECIFC_HEAT";
 
   /** The emissivity of this Material. */
   public static final String EMISSIVITY = "EMISSIVITY";
@@ -534,6 +534,9 @@ public abstract class Material implements Serializable, Documentable {
     }
     if (ThermalIsotropicMaterial.class.getSimpleName().equals(mat)) {
       material = new ThermalIsotropicMaterial();
+    }
+    if (NonLinearThermalIsotropicMaterial.class.getSimpleName().equals(mat)) {
+      material = new NonLinearThermalIsotropicMaterial();
     }
     if (BondMaterial.class.getSimpleName().equals(mat)) {
       material = new BondMaterial();
