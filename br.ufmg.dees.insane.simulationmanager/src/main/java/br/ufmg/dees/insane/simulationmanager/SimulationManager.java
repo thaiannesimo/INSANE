@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.simulationmanager;
 
+import java.util.Iterator;
+
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.BemExplicit;
 import br.ufmg.dees.insane.assembler.BemImplicit;
@@ -46,7 +48,10 @@ import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
 import br.ufmg.dees.insane.assembler.NonLocalFemAssemblerSparce;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.conditions.BoundaryConditionsSet;
+import br.ufmg.dees.insane.conditions.CombinationSet;
 import br.ufmg.dees.insane.conditions.Conditions;
+import br.ufmg.dees.insane.initialconditions.InitialConditionSet;
+import br.ufmg.dees.insane.initialconditions.StateVariableInitialCondition;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
@@ -66,7 +71,7 @@ import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryCondi
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
-import java.util.Iterator;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 /**
  * Manage the solution of the referred model.
@@ -97,15 +102,28 @@ public abstract class SimulationManager {
    * Auxiliary method for looping through the combinations solving each one.
    */
   protected void loopThroughCombinationsAndSolve() {
-    Iterator<BoundaryConditionsSet> bcSetsListIterator = conditions
-        .getBoundaryConditionsSetsList(Conditions.singlePhysicsBcs).iterator();
-    while (bcSetsListIterator.hasNext()) {
-      BoundaryConditionsSet activeBcSet = bcSetsListIterator.next();
-      solveforBcsCombinationsSet(activeBcSet);
-      if (bcSetsListIterator.hasNext()) {
+    Iterator<CombinationSet> combSetsListIterator = conditions
+        .getCombinationsSetsList().iterator();
+    while (combSetsListIterator.hasNext()) {
+      CombinationSet activeCombSet = combSetsListIterator.next();
+      solveforBcsCombinationsSet(activeCombSet);
+      if (combSetsListIterator.hasNext()) {
         resetNodes();
       }
-    }
+    }    
+    
+    
+    
+    
+//    Iterator<BoundaryConditionsSet> bcSetsListIterator = conditions
+//        .getBoundaryConditionsSetsList(Conditions.singlePhysicsBcs).iterator();
+//    while (bcSetsListIterator.hasNext()) {
+//      BoundaryConditionsSet activeBcSet = bcSetsListIterator.next();
+//      solveforBcsCombinationsSet(activeBcSet);
+//      if (bcSetsListIterator.hasNext()) {
+//        resetNodes();
+//      }
+//    }
   }
 
   /**
@@ -120,16 +138,76 @@ public abstract class SimulationManager {
    * Solves the model for a specific set of boundary conditions 
    * @param bcSet The Boundary conditions set.
    */
-  protected void solveforBcsCombinationsSet(BoundaryConditionsSet bcSet) {
+  protected void solveforBcsCombinationsSet(CombinationSet combSet) {
+    
+    String bcSetId = combSet.getBoundaryConditionSetId();
+    initialConditionId = combSet.getInitialConditionSetId();
+    
+    BoundaryConditionsSet bcSet = conditions.getBoundaryconditionSet(bcSetId);    
     stateVarBcId = bcSet.getStateVarBcId();
     dualVarBcId = bcSet.getDualVarBcId();
-    applyBoundaryConditions();
+    
+    applyBoundaryConditions();    
     try {
       solution.getAssembler().numberEquations();
+      applyInitialCondition();
       solution.execute();        
     } catch (Exception e) {
       e.printStackTrace();
     }
+    
+//    stateVarBcId = bcSet.getStateVarBcId();
+//    dualVarBcId = bcSet.getDualVarBcId();
+//    applyBoundaryConditions();
+//    try {
+//      solution.getAssembler().numberEquations();
+//      solution.execute();        
+//    } catch (Exception e) {
+//      e.printStackTrace();
+//    }
+  }
+  
+  private void clearPrevousIc() {
+    Node aux;
+    Iterator<Node> nodes = model.getNodesList().iterator();
+    while (nodes.hasNext()) {
+      aux = nodes.next();
+      aux.setNodeValues(Node.STATE_VARIABLE, this.emptyStateVarValues());
+    } 
+  }
+  
+  public DoublePointValues emptyStateVarValues() {
+    DoublePointValues dpv = new DoublePointValues();
+    int numberOfDof = model.getNodesList().get(0).getNumberOfDegreesOfFreedom();
+    for (int i = 0 ;i < numberOfDof; i++) {
+      dpv.addPointValue(0.0);    
+    }      
+    return dpv;
+  }
+  
+
+  
+  
+  private void applyInitialCondition() {
+    this.clearPrevousIc();
+    try {
+      //Get the initial condition set
+      InitialConditionSet icSet = conditions.getInitialConditionSet(initialConditionId);
+      //Apply the condition to the nodes:
+      Iterator<StateVariableInitialCondition> icIterator = icSet.getInitialConditions().iterator();
+      while (icIterator.hasNext()) {
+        StateVariableInitialCondition iniCond = icIterator.next();
+        StringPointValues entities = iniCond.getEntitiesList();
+        DoublePointValues values = iniCond.getValues();
+        for (int i = 0; i < entities.getSize() ; i++) {
+          String nodeAux = entities.getStringPointValue(i);
+          model.getNode(nodeAux).setNodeValues(Node.STATE_VARIABLE, new DoublePointValues(values));
+        }
+      }      
+    } catch (NullPointerException e) {
+      
+    }
+    
   }
 
   /**
@@ -451,6 +529,9 @@ public abstract class SimulationManager {
     }
     if (s.equals(SteadyStateSimulationManager.class.getSimpleName())) {
       return new SteadyStateSimulationManager();
+    }
+    if (s.equals(PhysicallyNonLinearSimulationManager.class.getSimpleName())) {
+      return new PhysicallyNonLinearSimulationManager();
     }
     return null;
   }
