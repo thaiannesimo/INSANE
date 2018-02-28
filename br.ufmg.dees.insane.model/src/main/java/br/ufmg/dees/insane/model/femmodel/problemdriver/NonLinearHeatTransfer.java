@@ -26,8 +26,18 @@
 
 package br.ufmg.dees.insane.model.femmodel.problemdriver;
 
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
+import br.ufmg.dees.insane.analysismodel.HeatTransfer;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.material.NonLinearThermalIsotropicMaterial;
+import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.shape.NaturalCoordsShape;
+import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -36,241 +46,148 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @author Luciana Camara, Roque Pitangueira
  * @since May 2005
  */
-public class NonLinearHeatTransfer extends ProblemDriver {
+public class NonLinearHeatTransfer extends HeatTransferPD {
 
   private static final long serialVersionUID = 1L;
 
   @Override
   public String getLabel() {
-    return "NonLinearHeatTransfer";
-  }
-
-  @Override
-  public IMatrix getA(Element e) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getB(Element e) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getC(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public String getDerivedStateVariableLabel() {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public String getDualVariableLabel() {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IVector getE(Element e) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IVector getF(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getIncrementalA(Element e) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getIncrementalB(Element e) {
-    // TODO Auto-generated method stub
-    return null;
-  }
+    return "PhysicallyNonLinear";
+  } 
 
   @Override
   public IMatrix getIncrementalC(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+    int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
+    IMatrix secantStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+    IMatrix tangentStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+    IMatrix finalSecantStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+    IMatrix finalTangentStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
+    AnalysisModel analysisModel = e.getAnalysisModel();
+    Shape shape = e.getShape();
+    IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+    while (gns.hasNext()) {
+      Degeneration degeneration = gns.next();
+      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+      IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IVector stateVariables = new IVector(e.getStateVariables());
+      double tempAtGaussPoint = shapeFunction.dot(stateVariables);
+      degeneration.getRepresentation().getConstitutiveVariables().put("TEMPERATURE", tempAtGaussPoint);
+      IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix transformationMatrix;
+      transformationMatrix = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+      matrixB = degeneration.internalVariableOperatorModifier(matrixB);
+      matrixB.mul(transformationMatrix);
+      IMatrix matrixCs = degeneration.mountCs();
+      IMatrix matrixCt = degeneration.mountCt();
+      IMatrix secantk1 = new IMatrix(numberOfDegreesOfFreedom, matrixCs.getNumCol());
+      IMatrix tangentk1 = new IMatrix(numberOfDegreesOfFreedom, matrixCt.getNumCol());
+      secantk1.mulTransposeLeft(matrixB, matrixCs);
+      tangentk1.mulTransposeLeft(matrixB, matrixCt);
+      secantStiffnessMatrix.mul(secantk1, matrixB);
+      tangentStiffnessMatrix.mul(tangentk1, matrixB);
+      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      double weight = degeneration.getRepresentation().getWeight();
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      double coeff = e.getElmCoefficient();
+      secantStiffnessMatrix.setScale(weight * jac * intFactor * coeff);
+      tangentStiffnessMatrix.setScale(weight * jac * intFactor * coeff);      
+      IMatrix stateVarTimesN = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+      stateVarTimesN.mul(stateVariables, shapeFunction);
+      tangentStiffnessMatrix.mul(stateVarTimesN);
+      finalSecantStiffnessMatrix.add(secantStiffnessMatrix);
+      finalTangentStiffnessMatrix.add(tangentStiffnessMatrix);
+    }   
+    IMatrix iterativeMatrix = new IMatrix(finalSecantStiffnessMatrix);
+    iterativeMatrix.add(finalTangentStiffnessMatrix);    
+    return iterativeMatrix;
+  }
+  
+  @Override
+  public IMatrix getC(Element e) throws Exception {
+    int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
+    IMatrix secantStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);    
+    IMatrix finalSecantStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);    
+    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
+    AnalysisModel analysisModel = e.getAnalysisModel();
+    Shape shape = e.getShape();
+    IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+    while (gns.hasNext()) {
+      Degeneration degeneration = gns.next();
+      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+      IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IVector stateVariables = new IVector(e.getStateVariables());
+      double tempAtGaussPoint = shapeFunction.dot(stateVariables);
+      degeneration.getRepresentation().getConstitutiveVariables().put("TEMPERATURE", tempAtGaussPoint);
+      IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix transformationMatrix;
+      transformationMatrix = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+      matrixB = degeneration.internalVariableOperatorModifier(matrixB);
+      matrixB.mul(transformationMatrix);
+      IMatrix matrixCs = degeneration.mountCs();
+      IMatrix secantk1 = new IMatrix(numberOfDegreesOfFreedom, matrixCs.getNumCol());
+      secantk1.mulTransposeLeft(matrixB, matrixCs);
+      secantStiffnessMatrix.mul(secantk1, matrixB);
+      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      double weight = degeneration.getRepresentation().getWeight();
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      double coeff = e.getElmCoefficient();
+      secantStiffnessMatrix.setScale(weight * jac * intFactor * coeff);     
+      finalSecantStiffnessMatrix.add(secantStiffnessMatrix);      
+    }
+    return finalSecantStiffnessMatrix;
   }
 
   @Override
-  public IVector getRpm(Element e) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IVector getRpmCauchy(Element e) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getCpm(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getCpmCauchy(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public String getInternalDualVariableLabel() {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public String getInternalVariableLabel() {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public String getMpInternalDualVariableLabel() {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public String getMpInternalVariableLabel() {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public String getSecondDerivedStateVariableLabel() {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public String getStateVariableLabel() {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getTotalA(Element e) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getTotalB(Element e) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
+  //TODO: check method
   public IMatrix getTotalC(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public String getUnknownDualVariableLabel() {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public String getCoefficientALabel() {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public String getCoefficientBLabel() {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public String getCoefficientCLabel() {
-    // TODO Auto-generated method stub
-    return null;
+    int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
+    IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+    IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
+    AnalysisModel analysisModel = e.getAnalysisModel();
+    Shape shape = e.getShape();
+    IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+    while (gns.hasNext()) {
+      Degeneration degeneration = gns.next();
+      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+      IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix matrixT;
+      if (analysisModel instanceof ContactPointPlane) {
+        double angle = ((Bar) e).getOrientation();
+        matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle, cartesianNodalCoordsMatrix);
+      } else {
+        matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      }
+      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+      matrixB = degeneration.internalVariableOperatorModifier(matrixB);
+      matrixB.mul(matrixT);
+      IMatrix matrixC = degeneration.mountCs();
+      IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
+      k1.mulTransposeLeft(matrixB, matrixC);
+      stiffnessMatrix.mul(k1, matrixB);
+      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      double weight = degeneration.getRepresentation().getWeight();
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      double coeff = e.getElmCoefficient();
+      stiffnessMatrix.setScale(weight * jac * intFactor * coeff);
+      finalStiffnessMatrix.add(stiffnessMatrix);
+    }
+    return (finalStiffnessMatrix);
   }
 
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    // TODO Auto-generated method stub
+    if (am instanceof HeatTransfer) {
+      return true;
+    }
     return false;
-  }
-
-  @Override
-  public IMatrix getGlm(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IVector getQlm(Element e) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getCnm(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getCpn(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IVector getRNm(Element e) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IVector getRNmComplementary(Element e) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getIncrementalCnm(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getTotalCnm(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IVector getIncrementalRNmComplementary(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IVector getTotalRNmComplementary(Element e) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
   }
 
 }

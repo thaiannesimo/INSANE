@@ -88,7 +88,7 @@ public class HeatTransferPD extends Parametric {
       double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, e.getDegenerations().get(0).getGeometricProperties());
       double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
       double rho = degeneration.getMaterial().getMaterialValues(Material.DENSITY);
-      double cp = degeneration.getMaterial().getMaterialValues(Material.SPECIFC_HEAT);
+      double cp = degeneration.getMaterial().getMaterialValues(Material.SPECIFIC_HEAT);
       double weight = degeneration.getRepresentation().getWeight();
       matrixT.scale(intFactor * jac * rho * cp * weight);
       // adding to element's matrix
