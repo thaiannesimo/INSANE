@@ -206,7 +206,7 @@ public class LinearThermoStructuralIsotropicMaterial extends MultiphysicsMateria
       return;  
     } 
     if (key.equalsIgnoreCase(Material.CONDUCTIVITY) 
-        || key.equalsIgnoreCase(Material.SPECIFC_HEAT) 
+        || key.equalsIgnoreCase(Material.SPECIFIC_HEAT) 
         || key.equalsIgnoreCase(Material.EMISSIVITY)) {      
       thermalMaterial.setMaterialValues(key, d);
       return;
