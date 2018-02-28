@@ -46,6 +46,9 @@ public class PhysicallyNonLinearSimulationManager extends SimulationManager {
     this.updateIntegrationOrderOnElements();
   }
   
+  /**
+   * Calculate the integration order for the elements and reinitialize them.
+   */
   private void updateIntegrationOrderOnElements() {
     Iterator<Element> elementListIterator = this.model.getElementsList().iterator();
     while (elementListIterator.hasNext()) {
@@ -58,6 +61,9 @@ public class PhysicallyNonLinearSimulationManager extends SimulationManager {
     }
   }
   
+  /**
+   * Initialize the constitutive variables into the elements' degenerations.
+   */
   private void initConstitutiveVariables(ParametricElement e) {
     ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
     Shape shape = e.getShape();
@@ -74,13 +80,14 @@ public class PhysicallyNonLinearSimulationManager extends SimulationManager {
     
   }
   
+  /**
+   * Reset the integration order vector into the element.
+   * @param e A parametric element.
+   * @param integrationOrder The number of Gauss points to be used.
+   */
   private void setIntegrationOrderOnElement(ParametricElement e, int integrationOrder) {
     // Get the integration order vector    
     int[] actualIntegrationOrder = e.getIntegrationOrder();
-    // Check the necessity of the step below
-//    if(actualIntegrationOrder == null) {
-//      e.init();
-//    }
     // Modify the integration order vector
     for (int i=0; i < actualIntegrationOrder.length ; i++) {
       if(actualIntegrationOrder[i] != 0){
@@ -89,6 +96,11 @@ public class PhysicallyNonLinearSimulationManager extends SimulationManager {
     }
   }
   
+  /**
+   * Calculates the minimum number of points integrate the stiffness matrix exactly.
+   * @param e A parametric element.
+   * @return The minimum number of Gauss points.
+   */
   private int calculateIntegrationOrder(ParametricElement e) {
     //e.init();
     int shapeOrder = ((NaturalCoordsShape)(e.getShape())).getMaxPolynomialOrder();
