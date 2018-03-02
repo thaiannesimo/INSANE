@@ -194,7 +194,7 @@ public class MicroPolarPlaneStrain extends MicroPolarPlane {
 
   @Override
   public Tensor getDualInternalVariablesOperatorTensor(IMatrix e, int n) {
-
+    throw new UnsupportedOperationException("Operation not supported");
   }
 
   @Override
@@ -244,7 +244,7 @@ public class MicroPolarPlaneStrain extends MicroPolarPlane {
 
   @Override
   public IMatrix getCompliance(IMatrix e, int n) {
-
+    throw new UnsupportedOperationException("Operation not supported");
   }
 
   @Override
@@ -448,7 +448,7 @@ public class MicroPolarPlaneStrain extends MicroPolarPlane {
 
   @Override
   public IMatrix getInternalVariablesTensor(IVector a, IMatrix b, int n) {
-
+    throw new UnsupportedOperationException("Operation not supported");
   }
 
   @Override
@@ -546,41 +546,24 @@ public class MicroPolarPlaneStrain extends MicroPolarPlane {
    */
   //////////////////////////////////////////////////////////////////////////////////////
 
-
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.analysismodel.GeneralizedContinuum#getGeneralizedStressTransformationMatrix(br.ufmg.dees.insane.util.linearalgebra.IMatrix)
-   */
   @Override
   public IMatrix getGeneralizedStressTransformationMatrix(IMatrix rotationVectors) {
-    // TODO Auto-generated method stub
-    return null;
+    throw new UnsupportedOperationException("Operation not supported");
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.analysismodel.GeneralizedContinuum#getGeneralizedStressTransformationMatrix(br.ufmg.dees.insane.util.linearalgebra.IMatrix, int)
-   */
   @Override
   public IMatrix getGeneralizedStressTransformationMatrix(IMatrix rotationVectors, int n) {
-    // TODO Auto-generated method stub
-    return null;
+    throw new UnsupportedOperationException("Operation not supported");
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.analysismodel.GeneralizedContinuum#getGeneralizedStrainTransformationMatrix(br.ufmg.dees.insane.util.linearalgebra.IMatrix)
-   */
   @Override
   public IMatrix getGeneralizedStrainTransformationMatrix(IMatrix rotationVectors) {
-    // TODO Auto-generated method stub
-    return null;
+    throw new UnsupportedOperationException("Operation not supported");
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.analysismodel.GeneralizedContinuum#getGeneralizedStrainTransformationMatrix(br.ufmg.dees.insane.util.linearalgebra.IMatrix, int)
-   */
   @Override
   public IMatrix getGeneralizedStrainTransformationMatrix(IMatrix rotationVectors, int n) {
-    // TODO Auto-generated method stub
-    return null;
+    throw new UnsupportedOperationException("Operation not supported");
   }
 
 
