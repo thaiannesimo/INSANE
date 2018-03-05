@@ -236,17 +236,30 @@ public class GlobalLocalEnrichment extends EnrichmentType {
         }
       }
       
+//      double degX = degList.get(i).getRepresentation().getNaturalcoords().toDouble()[0];
+//      double degY = degList.get(i).getRepresentation().getNaturalcoords().toDouble()[1];        
+////      System.out.println("degX: " + degX + " degY: " + degY); 
+////      System.out.println("   X: " + natCoord[0] + "    Y: " + natCoord[1]); 
+//      
+//      double tol = 0.000001;
+//        
+//      if (Math.abs(degX-natCoord[0]) <  tol  && degX/natCoord[0] > 0.0 
+//          && Math.abs(degY-natCoord[1]) <  tol && degY/natCoord[1] > 0.0) {
     
+      double tol = 0.000001;
       
       ArrayList<ElementNode> localIncidence = localElement.getIncidence();
       
       for(int i = 0; i< localIncidence.size();i++){
       
         IPoint3d nodeCoords = localIncidence.get(i).getPoint();
-        if (nodeCoords.getX() == naturalCoordsInGlobalCoords.getElement(0) &&
-            (nodeCoords.getY() == naturalCoordsInGlobalCoords.getElement(1))){
+        
+        if (Math.abs(nodeCoords.getX() - naturalCoordsInGlobalCoords.getElement(0)) < tol &&
+            (nodeCoords.getX()/naturalCoordsInGlobalCoords.getElement(0)) > 0.0 && 
+           (Math.abs(nodeCoords.getY() - naturalCoordsInGlobalCoords.getElement(1)) < tol &&
+            (nodeCoords.getY()/naturalCoordsInGlobalCoords.getElement(1)) > 0.0)) {
 
-        //    System.out.println("In " + naturalCoordsInGlobalCoords.toString()); 
+            System.out.println("In " + naturalCoordsInGlobalCoords.toString()); 
           
             MfreeNode n = (MfreeNode) localIncidence.get(i).getNode();
             
