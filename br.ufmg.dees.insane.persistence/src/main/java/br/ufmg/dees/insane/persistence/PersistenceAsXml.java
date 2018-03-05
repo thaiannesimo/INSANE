@@ -14207,7 +14207,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 } else {
                   a = elm.getNaturalCoords(new IPoint3d(nodeCoords[0], nodeCoords[1])).getCoords();
                 }
-                System.out.println("Persist 14240 Elem: " + elm.getLabel());
+                System.out.println("Persist 14240 Elem: " + elm.getLabel() + "*************************************************************");
                 IVector intVarLoc = ((GFemElement) elm).getPointInternalVariables(a, locElement);
                 IVector intDualVarLoc = ((GFemElement) elm).getPointDualInternalVariables(a, locElement);
                 

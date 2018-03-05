@@ -181,7 +181,8 @@ public class GlobalLocalEnrichment extends EnrichmentType {
       IVector functionDisplacement = new IVector(0);
       IMatrix cN = new IMatrix();
       int problemDimension = 0;
-            
+      boolean deg = false; 
+      
       ArrayList<Degeneration> degList = localElement.getDegenerations();
 
       // finding the current degeneration
@@ -231,7 +232,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
           functionDisplacement = shapeFunc.mul(nodesDisplacements);
           cN = localElement.getLocalCartesianNodalCoordsMatrix();
           problemDimension = cN.getNumCol();
-
+           deg = true; 
           break;
         }
       }
@@ -245,57 +246,62 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 //        
 //      if (Math.abs(degX-natCoord[0]) <  tol  && degX/natCoord[0] > 0.0 
 //          && Math.abs(degY-natCoord[1]) <  tol && degY/natCoord[1] > 0.0) {
-    
-      double tol = 0.000001;
-      
-      ArrayList<ElementNode> localIncidence = localElement.getIncidence();
-      
-      for(int i = 0; i< localIncidence.size();i++){
-      
-        IPoint3d nodeCoords = localIncidence.get(i).getPoint();
+      if (!deg) {
+        double tol = 0.000001;
         
-        if (Math.abs(nodeCoords.getX() - naturalCoordsInGlobalCoords.getElement(0)) < tol &&
-            (nodeCoords.getX()/naturalCoordsInGlobalCoords.getElement(0)) > 0.0 && 
-           (Math.abs(nodeCoords.getY() - naturalCoordsInGlobalCoords.getElement(1)) < tol &&
-            (nodeCoords.getY()/naturalCoordsInGlobalCoords.getElement(1)) > 0.0)) {
-
-            System.out.println("In " + naturalCoordsInGlobalCoords.toString()); 
+        ArrayList<ElementNode> localIncidence = localElement.getIncidence();
+      //  System.out.println("naturalCoordsInGlobalCoords: " + naturalCoordsInGlobalCoords.toString());      
+        
+        for(int i = 0; i< localIncidence.size();i++){
+        
+          IPoint3d nodeCoords = localIncidence.get(i).getPoint();
+        
+         // System.out.println("nodeCoords: " + nodeCoords.getX() + " " + nodeCoords.getY()); 
           
-            MfreeNode n = (MfreeNode) localIncidence.get(i).getNode();
+          if (Math.abs(nodeCoords.getX() - naturalCoordsInGlobalCoords.getElement(0)) < tol &&
+              (nodeCoords.getX()/naturalCoordsInGlobalCoords.getElement(0)) > 0.0 && 
+             (Math.abs(nodeCoords.getY() - naturalCoordsInGlobalCoords.getElement(1)) < tol &&
+              (nodeCoords.getY()/naturalCoordsInGlobalCoords.getElement(1)) > 0.0)) {
+
+              System.out.println("In " + naturalCoordsInGlobalCoords.toString()); 
             
-          // the support domain (a mfreenode arraylist) => get node's dual
-          // variables and add to a vector
+              MfreeNode n = (MfreeNode) localIncidence.get(i).getNode();
+              
+            // the support domain (a mfreenode arraylist) => get node's dual
+            // variables and add to a vector
 
-          ArrayList<MfreeNode> sd = (ArrayList<MfreeNode>) n.getSupportDomain();
-          IVector nodesDisplacements = new IVector(sd.size() * sd.get(0).getNodeValues("STATE_VARIABLE").getSize());
-          
+            ArrayList<MfreeNode> sd = (ArrayList<MfreeNode>) n.getSupportDomain();
+            IVector nodesDisplacements = new IVector(sd.size() * sd.get(0).getNodeValues("STATE_VARIABLE").getSize());
+            
 
-          int count = 0;
-          for (int j = 0; j < sd.size(); j++) {
+            int count = 0;
+            for (int j = 0; j < sd.size(); j++) {
 
-            PointValues pv = sd.get(j).getNodeValues("STATE_VARIABLE");
+              PointValues pv = sd.get(j).getNodeValues("STATE_VARIABLE");
 
-            for (int k = 0; k < pv.getSize(); k++) {
-              nodesDisplacements.setElement(count, pv.getDoublePointValue(k));
-              count++;
+              for (int k = 0; k < pv.getSize(); k++) {
+                nodesDisplacements.setElement(count, pv.getDoublePointValue(k));
+                count++;
+              }
+
             }
 
+            IMatrix shapeFunctionAux = (IMatrix) n.getShapeFunctions();
+
+            IMatrix shapeFunction = shapeFunctionAux.getMatrix(0, 0, 1, shapeFunctionAux.getNumCol());
+
+            IMatrix shapeFunc = localElement.getAnalysisModel().getStateVariablesOperator(shapeFunction, shapeFunction,
+                shapeFunction);
+
+            functionDisplacement = shapeFunc.mul(nodesDisplacements);
+            cN = localElement.getLocalCartesianNodalCoordsMatrix();
+            problemDimension = cN.getNumCol();
+
           }
-
-          IMatrix shapeFunctionAux = (IMatrix) n.getShapeFunctions();
-
-          IMatrix shapeFunction = shapeFunctionAux.getMatrix(0, 0, 1, shapeFunctionAux.getNumCol());
-
-          IMatrix shapeFunc = localElement.getAnalysisModel().getStateVariablesOperator(shapeFunction, shapeFunction,
-              shapeFunction);
-
-          functionDisplacement = shapeFunc.mul(nodesDisplacements);
-          cN = localElement.getLocalCartesianNodalCoordsMatrix();
-          problemDimension = cN.getNumCol();
-
+          
         }
-        
       }
+
  
         
         multipliers = this.storeMultipliers(functionDisplacement, problemDimension, father);
@@ -303,6 +309,8 @@ public class GlobalLocalEnrichment extends EnrichmentType {
       
     }
 
+  //  System.out.println("multipliers: " + multipliers.toString());     
+    
     return multipliers;
   }
 
@@ -463,7 +471,8 @@ public class GlobalLocalEnrichment extends EnrichmentType {
       father.setElementValues(father.STEP_GL, 3);
       
       ArrayList<Degeneration> degList = localElement.getDegenerations();
-
+      boolean deg = false; 
+      
       // finding the current degeneration
       for (int i = 0; i < degList.size(); i++) {
         double degX = degList.get(i).getRepresentation().getNaturalcoords().toDouble()[0];
@@ -472,6 +481,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
         double tol = 0.000001;
         if (Math.abs(degX-natCoord[0]) <  tol  && degX/natCoord[0] > 0.0 
             && Math.abs(degY-natCoord[1]) <  tol && degY/natCoord[1] > 0.0) {
+          deg =true; 
           
           Degeneration dg = degList.get(i);
 
@@ -544,13 +554,26 @@ public class GlobalLocalEnrichment extends EnrichmentType {
         }
       }
       
-      ArrayList<ElementNode> localIncidence = localElement.getIncidence();
+
       
-      for(int i = 0; i< localIncidence.size();i++){
-      
-        IPoint3d nodeCoords = localIncidence.get(i).getPoint();
-        if (nodeCoords.getX() == naturalCoordsInGlobalCoords.getElement(0) &&
-            (nodeCoords.getY() == naturalCoordsInGlobalCoords.getElement(1))){
+        if (!deg) {
+          double tol = 0.000001;
+          
+          ArrayList<ElementNode> localIncidence = localElement.getIncidence();
+        //  System.out.println("naturalCoordsInGlobalCoords: " + naturalCoordsInGlobalCoords.toString());      
+          
+          for(int i = 0; i< localIncidence.size();i++){
+          
+            IPoint3d nodeCoords = localIncidence.get(i).getPoint();
+          
+           // System.out.println("nodeCoords: " + nodeCoords.getX() + " " + nodeCoords.getY()); 
+            
+            if (Math.abs(nodeCoords.getX() - naturalCoordsInGlobalCoords.getElement(0)) < tol &&
+                (nodeCoords.getX()/naturalCoordsInGlobalCoords.getElement(0)) > 0.0 && 
+               (Math.abs(nodeCoords.getY() - naturalCoordsInGlobalCoords.getElement(1)) < tol &&
+                (nodeCoords.getY()/naturalCoordsInGlobalCoords.getElement(1)) > 0.0)) {
+
+   //             System.out.println("In " + naturalCoordsInGlobalCoords.toString()); 
 
           //  System.out.println("In " + naturalCoordsInGlobalCoords.toString()); 
           
@@ -623,6 +646,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
             xDerivedMult.add(xDerivedMult3);
           }
         }
+          }
         
       }
       
@@ -750,7 +774,8 @@ public class GlobalLocalEnrichment extends EnrichmentType {
       father.setElementValues(father.STEP_GL, 3);
       
       ArrayList<Degeneration> degList = localElement.getDegenerations();
-
+      boolean deg = false; 
+      
       // finding the current degeneration
       for (int i = 0; i < degList.size(); i++) {
                
@@ -761,7 +786,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
           if (Math.abs(degX-natCoord[0]) <  tol  && degX/natCoord[0] > 0.0 
               && Math.abs(degY-natCoord[1]) <  tol && degY/natCoord[1] > 0.0) {
             
-               
+            deg =true;   
           Degeneration dg = degList.get(i);
 
           // the support domain (a mfreenode arraylist) => get node's dual
@@ -833,15 +858,24 @@ public class GlobalLocalEnrichment extends EnrichmentType {
       }
       
       
-      ArrayList<ElementNode> localIncidence = localElement.getIncidence();
-      
-      for(int i = 0; i< localIncidence.size();i++){
-      
-        IPoint3d nodeCoords = localIncidence.get(i).getPoint();
-        if (nodeCoords.getX() == naturalCoordsInGlobalCoords.getElement(0) &&
-            (nodeCoords.getY() == naturalCoordsInGlobalCoords.getElement(1))){
+      if (!deg) {
+        double tol = 0.000001;
+        
+        ArrayList<ElementNode> localIncidence = localElement.getIncidence();
+      //  System.out.println("naturalCoordsInGlobalCoords: " + naturalCoordsInGlobalCoords.toString());      
+        
+        for(int i = 0; i< localIncidence.size();i++){
+        
+          IPoint3d nodeCoords = localIncidence.get(i).getPoint();
+        
+         // System.out.println("nodeCoords: " + nodeCoords.getX() + " " + nodeCoords.getY()); 
+          
+          if (Math.abs(nodeCoords.getX() - naturalCoordsInGlobalCoords.getElement(0)) < tol &&
+              (nodeCoords.getX()/naturalCoordsInGlobalCoords.getElement(0)) > 0.0 && 
+             (Math.abs(nodeCoords.getY() - naturalCoordsInGlobalCoords.getElement(1)) < tol &&
+              (nodeCoords.getY()/naturalCoordsInGlobalCoords.getElement(1)) > 0.0)) {
 
-          //  System.out.println("In " + naturalCoordsInGlobalCoords.toString()); 
+           //   System.out.println("In " + naturalCoordsInGlobalCoords.toString()); 
           
             MfreeNode n = (MfreeNode) localIncidence.get(i).getNode();
             
@@ -914,6 +948,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
           }
 
         }
+      }
       }
       
       
