@@ -13524,7 +13524,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         if (((StaticEquilibriumPath) solution).getStep().getLabel() == cont) {
           fmt = new DecimalFormat();
           fmt.applyPattern("000");
-//          this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
+          //Comment the following line to suppress the XML output
+          this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
           cont += printSteps;
           
           //Writing the CSV file

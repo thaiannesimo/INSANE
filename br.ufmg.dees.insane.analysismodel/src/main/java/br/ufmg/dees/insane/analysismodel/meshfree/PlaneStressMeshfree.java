@@ -29,7 +29,6 @@ package br.ufmg.dees.insane.analysismodel.meshfree;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing a plane stress analysis model for meshfree methods.
