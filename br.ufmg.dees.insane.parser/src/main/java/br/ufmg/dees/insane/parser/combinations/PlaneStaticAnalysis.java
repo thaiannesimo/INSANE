@@ -34,9 +34,11 @@ import java.util.LinkedList;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
+import br.ufmg.dees.insane.analysismodel.CompositeAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.CompositeReinforcedConcrete;
 import br.ufmg.dees.insane.analysismodel.ContactLinePlane;
 import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
+import br.ufmg.dees.insane.analysismodel.EmbeddedBond;
 import br.ufmg.dees.insane.analysismodel.GFemLine2D;
 import br.ufmg.dees.insane.analysismodel.GFemPlaneStrain;
 import br.ufmg.dees.insane.analysismodel.GFemPlaneStress;
@@ -1673,7 +1675,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       Face face;
       ParametricElement oldElement;
       CompositeElement newElement;
-      AnalysisModel analysisModel;
+      CompositeAnalysisModel analysisModel;
       ProblemDriver problemDriver;
      
       for (int i = 0; i < faceList.size(); i++) {
@@ -1694,6 +1696,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         newElement.setLabel(oldElement.getLabel());
         
         analysisModel = new CompositeReinforcedConcrete();
+        analysisModel.setParentAnalysisModel(this.getAnalysisModel());
         newElement.setAnalysisModel(analysisModel);
         
         problemDriver = new EmbeddedReinforcement();
@@ -1706,7 +1709,10 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         
         newElement.setIncidence(oldElement.getIncidence());
         
-        model.remove(oldElement);
+        if (model.getElement(oldElement.getLabel()) != null) {
+        	model.remove(oldElement);
+        }
+        
         model.add(newElement);
         
         // creates the embedded bars related to the face
@@ -1743,7 +1749,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         
         // Creating bar elements
         
-        Layer barElement;
+        ReinforcedLayer barElement;
         
         for (int j = 0; j < embeddedBars.size(); j++) {
           bar = embeddedBars.get(j);
@@ -1804,6 +1810,41 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
           }
           
           barElement.setIncidence(list);
+          
+          // associates the bond slip degeneration to the reinforced layer
+          
+          AnalysisModel bondAnalysisModel = new EmbeddedBond();
+          ConstitutiveModel bondConstitutiveModel = new ContactConstitutiveModelDI();
+          
+          PrescribedDegeneration bondDeg = new PrescribedDegeneration();
+          bondDeg.setOriginalLabel("Section" + "Bar" + bar.getId() + "Embedded");
+          bondDeg.setLabel(bondDeg.getOriginalLabel());
+          
+          BondMaterial bondMaterial = new BondMaterial();
+          bondMaterial.setLabel("Material" + "Bar" + bar.getId() + "Embedded");
+          
+          LinearElasticIsotropicBondSlip material = (LinearElasticIsotropicBondSlip) (super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial();
+          bondMaterial.setLawX(material.getBondLawX());
+          bondMaterial.setLawY(material.getBondLawY());
+          bondMaterial.setLawZ(new LinearBondLaw(1.0E21)); // Does not influence, but gives error if set as null.
+                    
+          bondDeg.setMaterial(bondMaterial);
+          bondDeg.setArea(material.getMaterialValues(LinearElasticIsotropicBondSlip.AREA));
+          bondDeg.setHeight(0.0);
+          bondDeg.setThickness(0.0);
+
+          if (!model.getDegenerationsList().contains(bondDeg)) {
+            model.add(bondDeg);
+          }
+          
+          if (!model.getMaterialsList().contains(bondMaterial)) {
+            model.add(bondMaterial);
+          }
+          
+          
+          barElement.setBondAnalysisModel(bondAnalysisModel);
+          barElement.setBondConstitutiveModel(bondConstitutiveModel);
+          barElement.addBondDegeneration(bondDeg);
           
           if (!isGFEM) {
             newElement.addLayer(barElement);
