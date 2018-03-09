@@ -123,6 +123,8 @@ public class MeshfreeModel extends Model {
    * The meshfree shape function type associated to this model.
    */
   private MeshfreeShape shape;
+  
+  private HashMap<String, MeshfreeShape> shapeFunctions = new HashMap<>();
 
   /**
    * The list of loadings of this meshfree model, as provided 
@@ -440,6 +442,20 @@ public class MeshfreeModel extends Model {
    */
   public void setShape(MeshfreeShape shape) {
     this.shape = shape;
+  }
+
+  /**
+   * @return the shapeFunctions
+   */
+  public HashMap<String, MeshfreeShape> getShapeFunctions() {
+    return shapeFunctions;
+  }
+
+  /**
+   * @param shapeFunctions the shapeFunctions to set
+   */
+  public void setShapeFunctions(HashMap<String, MeshfreeShape> shapeFunctions) {
+    this.shapeFunctions = shapeFunctions;
   }
 
   /**
