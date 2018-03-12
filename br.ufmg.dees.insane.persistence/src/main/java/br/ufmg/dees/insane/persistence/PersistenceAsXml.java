@@ -11624,8 +11624,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             IMatrix shape = null;
             IMatrix n = null;
             
-            System.out.println("auxElement: " + auxElement.getLabel());
-            System.out.println("naturalCoords: " + naturalCoords[0] + " " + naturalCoords[1]);
+  //          System.out.println("auxElement: " + auxElement.getLabel());
+  //          System.out.println("naturalCoords: " + naturalCoords[0] + " " + naturalCoords[1]);
             
             //PU do elemento Global (eu acho)
             if (auxElement instanceof GFemElement){
@@ -14207,7 +14207,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 } else {
                   a = elm.getNaturalCoords(new IPoint3d(nodeCoords[0], nodeCoords[1])).getCoords();
                 }
-                System.out.println("Persist 14240 Elem: " + elm.getLabel() + "*************************************************************");
+              //  System.out.println("Persist 14240 Elem: " + elm.getLabel() + "*************************************************************");
                 IVector intVarLoc = ((GFemElement) elm).getPointInternalVariables(a, locElement);
                 IVector intDualVarLoc = ((GFemElement) elm).getPointDualInternalVariables(a, locElement);
                 

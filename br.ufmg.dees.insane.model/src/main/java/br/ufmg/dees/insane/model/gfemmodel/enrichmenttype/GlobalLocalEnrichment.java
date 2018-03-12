@@ -263,7 +263,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
              (Math.abs(nodeCoords.getY() - naturalCoordsInGlobalCoords.getElement(1)) < tol &&
               (nodeCoords.getY()/naturalCoordsInGlobalCoords.getElement(1)) > 0.0)) {
 
-              System.out.println("In " + naturalCoordsInGlobalCoords.toString()); 
+           //   System.out.println("In " + naturalCoordsInGlobalCoords.toString()); 
             
               MfreeNode n = (MfreeNode) localIncidence.get(i).getNode();
               
