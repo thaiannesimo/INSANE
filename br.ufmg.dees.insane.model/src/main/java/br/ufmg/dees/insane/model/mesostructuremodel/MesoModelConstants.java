@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.model.mesostructuremodel;
 
 /**
- * Class of constants/tags used in MesostructureModel.
+ * Class of constants/tags used in mesostructuremodel package.
  * 
  * @author Humberto Monteiro
  *
@@ -69,6 +69,8 @@ public interface MesoModelConstants {
   
   public static final String PRESCRIBED_PERCENTAGES = "Percentage";
   
+  public static final String PRESCRIBED_MESO_REGION = "PrescribedMesoRegion";
+  
   // Particle types
   public static final String SPHERICAL = "SphericalParticle";
   
@@ -82,22 +84,26 @@ public interface MesoModelConstants {
   // Numerical treatment types
   public static final String CONFORM_MESH = "1";
   
-  public static final String NON_CONFORM_MESH_PIXEL = "2";
+  public static final String NON_CONFORM_MESH_SINGLEPHASE = "2";
   
   public static final String NON_CONFOM_MESH_MULTIPHASE = "3";
   
   public static final String LATTICE = "4";
   
+  public static final String LEVEL_SET = "5";
+  
   // RandomDegenerationModel
   
   // Input tags of persistence
-  public static final String RANDOM_DEGENERATION_MODEL = "RandomDegenerationPitangueiraModel";
+  public static final String RANDOM_DEGENERATION_MODEL = "RandomDegenerationModel";
   
   public static final String RANDOM_DEGENERATION_PARAMETERS = "RandomDegenerationParameters";
   
   public static final String MIXTURE_PROPORTIONS = "MixtureProportions";  
   
   public static final String BASIC_CELL_SIZE = "BasicCellSize";
+  
+  public static final String IS_WITH_MATERIAL_COMBINATION = "IsWithMaterialCombination";
   
   // Degeneration types
   public static final String MATRIX = "Matrix";

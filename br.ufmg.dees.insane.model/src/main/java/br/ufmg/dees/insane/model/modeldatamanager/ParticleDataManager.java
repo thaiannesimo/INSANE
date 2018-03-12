@@ -146,10 +146,11 @@ public class ParticleDataManager extends ModelDataManager {
   // # BEGIN CLASS METHODS #
   @Override
   public void init() {
+    System.out.println("\nGenerating particles...");
     startTime = System.currentTimeMillis();
     takeAndPlace();
     endTime = System.currentTimeMillis();
-    getPlaceProcessSummary();
+    System.out.println(getPlaceProcessSummary());
 
   }
   
@@ -620,7 +621,7 @@ public class ParticleDataManager extends ModelDataManager {
    * The print format was constructed to plot the particles in OCTAVE/MATLAB for
    * test. 
    */
-  public void getPlaceProcessSummary() {
+  public String getPlaceProcessSummary() {
     
     // Number format (0.000)
     NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
@@ -704,7 +705,7 @@ public class ParticleDataManager extends ModelDataManager {
           point += numberFormat.format(pt.getX()) + " " 
               + numberFormat.format(pt.getY()) + "\n"; 
         }
-        summary += name + point + first + "]\n";  
+        summary += name + point + first + "];\n";  
         
         aux += "mmb" + (i + 1) + ";";
       }
@@ -714,7 +715,9 @@ public class ParticleDataManager extends ModelDataManager {
       
     }
         
-    System.out.println(summary);
+    //System.out.println(summary);
+    
+    return summary;
        
   }
   

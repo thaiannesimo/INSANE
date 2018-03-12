@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
-import br.ufmg.dees.insane.model.mesostructuremodel.RandomDegenerationPitangueiraModel;
+import br.ufmg.dees.insane.model.mesostructuremodel.RandomDegenerationModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.RandomParticleDistributionModel;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
@@ -192,8 +192,8 @@ public class SolverClass implements Runnable {
         ((RandomParticleDistributionModel) p.getModel()).setUpNumericalModel();
       }
       // RandomDegenerationModel
-      if (p.getModel() instanceof RandomDegenerationPitangueiraModel) {
-        ((RandomDegenerationPitangueiraModel) p.getModel()).setUp(p.getModel(), null, null);
+      if (p.getModel() instanceof RandomDegenerationModel) {
+        ((RandomDegenerationModel) p.getModel()).setUp();
       }
 
       // Reading Local Models from file (local models files may be located at

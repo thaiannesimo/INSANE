@@ -54,10 +54,10 @@ public abstract class Particle {
   private IPoint3d position;
   
   /** The particle's material. */
-  private Material material;
+  private Material material; // desnecessario; rever
   
   /** The particle's constitutive model. */
-  private ConstitutiveModel constitutiveModel;
+  private ConstitutiveModel constitutiveModel; // desnecessario; rever
 
   /**
    * Returns the particle label.

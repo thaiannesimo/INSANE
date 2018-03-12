@@ -30,8 +30,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
-import br.ufmg.dees.insane.model.mesostructuremodel.MesoModelConstants;
-import br.ufmg.dees.insane.model.mesostructuremodel.setuper.Setupable;
+import br.ufmg.dees.insane.model.mesostructuremodel.setuper.Setuper;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -52,14 +51,14 @@ public class RandomParticleDistributionModel extends Model {
   private Model numericalModel;
   
   /** The class responsible to setup numericalModel with the particle information. */
-  private Setupable setuper;
-  
-  /** The numerical treatment type (conform mesh, non-conform mesh, muliphase element...)
-   *  to be used to solve the problem. */
-  private String numericalTreatType;
-  
+  private Setuper setuper;
+    
   /** The data manager. */
   private ParticleDataManager dataManager;
+  
+  /** A list of labels of nodes which represent the corners of the region in which the  
+   * particles will be generated. */
+  private ArrayList<String> prescribedMesoRegion;
       
   /**
    * Boots up this model.
@@ -82,7 +81,7 @@ public class RandomParticleDistributionModel extends Model {
    */
   public void setUpNumericalModel() {
     //this.mirror(); 
-    this.setuper.setUp(numericalModel, (ParticleDataManager) dataManager, numericalTreatType);    
+    this.setuper.setUp(numericalModel, (ParticleDataManager) dataManager);    
   }
   
   
@@ -98,29 +97,47 @@ public class RandomParticleDistributionModel extends Model {
   public HalfEdgeDataStructure getMyHalfEdgeDataStructure() {
     HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
     
-    //Fill vertices list
-    int numNodes = this.getNodesList().size();
-    for (int i = 0; i < numNodes; i++) {
-      String id = this.getNodesList().get(i).getLabel();
-      double[] coordsVector = this.getNodesList().get(i).getCoords();
-      IPoint3d coordsIpoint = new IPoint3d(coordsVector); 
-      Vertex vertex = new Vertex(id, coordsIpoint);
-      heds.getVerticesList().add(i, vertex);
-    }
-    
-    // Fill edge, loop and face lists 
-    int numElem = this.getElementsList().size();
-    for (int i = 0; i < numElem; i++) {
-      LinkedList<Vertex> vertices = new LinkedList<Vertex>();
-      ArrayList<ElementNode> incidence = this.getElementsList().get(i).getIncidence();
-      for (int j = 0; j < incidence.size(); j++) {
-        Vertex vertex = heds.getVerticesList()
-            .get(Integer.parseInt(incidence.get(j).getLabel()) - 1);
-        vertices.add(vertex);        
+    // If the region to generate particles is predefined, pick up the corner and fill the HEDS
+    if (prescribedMesoRegion != null) {
+      // Fill vertices list
+      int numNodes = this.prescribedMesoRegion.size();
+      for (int i = 0; i < numNodes; i++) {
+        String id = this.prescribedMesoRegion.get(i);
+        double[] coordsVector = this.getNode(id).getCoords();
+        IPoint3d coordsIpoint = new IPoint3d(coordsVector); 
+        Vertex vertex = new Vertex(id, coordsIpoint);
+        heds.getVerticesList().add(i, vertex);
       }
-      heds.fillHalfEdgeDataStructureFromFace(vertices, Integer.toString(i + 1));
-    }  
-//    System.out.println(heds.getSummary());
+      heds.fillHalfEdgeDataStructureFromFace(heds.getVerticesList(), "MesoRegion");
+     
+    // Else, generate particles all over the model domain (fill the HEDS of the inputed mesh)  
+    } else {
+      // Fill vertices list
+      int numNodes = this.getNodesList().size();
+      for (int i = 0; i < numNodes; i++) {
+        String id = this.getNodesList().get(i).getLabel();
+        double[] coordsVector = this.getNodesList().get(i).getCoords();
+        IPoint3d coordsIpoint = new IPoint3d(coordsVector); 
+        Vertex vertex = new Vertex(id, coordsIpoint);
+        heds.getVerticesList().add(i, vertex);
+      }
+      
+      // Fill edge, loop and face lists 
+      int numElem = this.getElementsList().size();
+      for (int i = 0; i < numElem; i++) {
+        LinkedList<Vertex> vertices = new LinkedList<Vertex>();
+        ArrayList<ElementNode> incidence = this.getElementsList().get(i).getIncidence();
+        for (int j = 0; j < incidence.size(); j++) {
+          Vertex vertex = heds.getVerticesList()
+              .get(Integer.parseInt(incidence.get(j).getLabel()) - 1);
+          vertices.add(vertex);        
+        }
+        heds.fillHalfEdgeDataStructureFromFace(vertices, Integer.toString(i + 1));
+      }  
+      
+    } // end else  
+    
+    //System.out.println(heds.getSummary());
     
     return heds;
   }
@@ -196,7 +213,7 @@ public class RandomParticleDistributionModel extends Model {
    * 
    * @return The setuper of this model.
    */
-  public Setupable getSetupper() {
+  public Setuper getSetuper() {
     return setuper;
   }
   
@@ -205,18 +222,30 @@ public class RandomParticleDistributionModel extends Model {
    * 
    * @param setup A setuper to this model.
    */
-  public void setSetuper(Setupable setup) {
+  public void setSetuper(Setuper setup) {
     this.setuper = setup;
+  }
+    
+  /**
+   * Returns the predefined meso region.
+   * 
+   * @return A list of labels of nodes which represent the corners of the 
+   * region in which the particles will be generated.
+   */
+  public ArrayList<String> getPrescribedMesoRegion() {
+    return prescribedMesoRegion;
   }
   
   /**
-   * Sets the numerical treatment type to be performed on the numerical model.
+   * Sets the predefined region to be filled with particles.
    * 
-   * @param ntt The type of numerical treatment of the particle info.
+   * @param pmr A list of labels of nodes which represent the corners of the 
+   * region in which the particles will be generated.
    */
-  public void setNumericalTreatType(String ntt) {
-    this.numericalTreatType = ntt;
+  public void setPrescribedMesoRegion(ArrayList<String> pmr) {
+    this.prescribedMesoRegion = new ArrayList<String>(pmr);
   }
+  
 
   @Override
   public void clean() {

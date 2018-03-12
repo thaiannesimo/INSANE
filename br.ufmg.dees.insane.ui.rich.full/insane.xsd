@@ -315,8 +315,6 @@
 				<!-- BEM begin -->
 				<xs:element minOccurs="0" ref="BemNodeList"/>
 				<!-- BEM end -->
-				<xs:element minOccurs="0" ref="ParticleParameters" />
-				<xs:element minOccurs="0" ref="RandomDegenerationParameters" />
 			</xs:all>
 			<xs:attribute name="class" type="xs:NCName" use="required"/>
 		</xs:complexType>
@@ -2502,10 +2500,9 @@
 	</xs:element>
 
 	<xs:element name="Internal" type="xs:boolean"/>
-  <!-- Bem Model end -->
-  
-  <!-- Mesostructure models begin -->  
-  <!-- ************************************************************************************************************************** -->
+    <!-- Bem Model end -->
+    
+   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for PARTICLE_PARAMETERS -->
   <!-- ************************************************************************************************************************** -->
   <xs:element name="ParticleParameters">
@@ -2521,6 +2518,7 @@
         <xs:element minOccurs="0" name="MaterialLabelsList" type="xs:string" />
         <xs:element minOccurs="0" name="DegenerationLabelsList" type="xs:string" />
         <xs:element minOccurs="0" name="IrregularityParameters" type="xs:string" />
+        <xs:element minOccurs="0" name="PrescribedMesoRegion" type="xs:string" />
         <!-- Continuous Curve -->
         <xs:element minOccurs="0" name="MaxSieveSize" type="xs:double" />
         <xs:element minOccurs="0" name="MinSieveSize" type="xs:double" />
@@ -2531,7 +2529,7 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  
+ 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for RANDOM DEGENERATION MODEL PARAMETERS (PITANGUEIRA 1998) -->
   <!-- ************************************************************************************************************************** -->
@@ -2542,9 +2540,9 @@
         <xs:element minOccurs="0" name="BasicCellSize" type="xs:double" />
         <xs:element minOccurs="0" name="MaterialLabelsList" type="xs:string" />
         <xs:element minOccurs="0" name="DegenerationLabelsList" type="xs:string" />
+        <xs:element minOccurs="0" name="IsWithMaterialCombination" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
-  </xs:element>   
-  <!-- Mesostructure models end -->  
-  
+  </xs:element>       
+
 </xs:schema>

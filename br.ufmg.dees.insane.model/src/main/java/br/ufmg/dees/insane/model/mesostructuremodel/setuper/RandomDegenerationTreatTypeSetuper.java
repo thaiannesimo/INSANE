@@ -1,124 +1,47 @@
-/*
- * INSANE - Interactive Structural Analysis Environment
- *
- * Copyright (C) 2003-2007
- * Universidade Federal de Minas Gerais
- * Escola de Engenharia
- * Departamento de Engenharia de Estruturas
- * 
- * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.insane.dees.ufmg.br
- * 
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version 2
- * of the License, or any later version.
- * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- * 
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- */
-
-package br.ufmg.dees.insane.model.mesostructuremodel;
+package br.ufmg.dees.insane.model.mesostructuremodel.setuper;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.RandomDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Concrete;
 import br.ufmg.dees.insane.materialmedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.mesostructuremodel.setuper.Setupable;
+import br.ufmg.dees.insane.model.mesostructuremodel.MesoModelConstants;
+import br.ufmg.dees.insane.model.mesostructuremodel.RandomDegenerationModel;
 import br.ufmg.dees.insane.model.modeldatamanager.ModelDataManager;
 
 import java.util.ArrayList;
+import java.util.ListIterator;
 import java.util.Random;
 
-/**
- * This model comprises a FemModel containing degenerations (integration points) with 
- * material properties randomly chose from a list of materials. It seeks to represent 
- * mesoscale material heterogeneity through a random assignment of material properties
- * within the set of integration points of the mesh,respecting a prescribed mixture 
- * proportion. Besides that, it combines local (constitutive) and global (structural/mixture) 
- * properties by using a interpolation function based on the so-called 
- * Heterogeneity Index (Indice de Heterogeneidade - IH).
- * 
- * <p>This model was developed by Pitangueira (1998).
- *  
- * <p>Reference:
- * 
- * <p>Pitangueira, R. L. S. Mecanica computacional do concreto com inclusao dos
- * efeitos de tamanho e heterogeneidade. PUC-RJ. 1998. 
- * 
- * <p><b>OBSERVATION:</b> THIS MODEL JUST WORKS WITH THE FOLLOWING MATERIALS:
- * 
- * <p>LinearMaterial;
- * 
- * <p>Concrete;
- * 
- * <p>FractureMechanicsBasedMaterials;
- * 
- * <p>If you want to use this model with another material type, you need to
- * implement the material parameters combination inside this.combineMaterialProperties()
- * 
- * @author Humberto Monteiro
- *
- */
-public class RandomDegenerationPitangueiraModel extends FemModel implements Setupable {
-
-  private static final long serialVersionUID = 1L;
-  
-  /** The mixture proportion of the phases (between 0 ... 1):
-   * [matrix; aggregate; interface] */
-  private ArrayList<String> mixtureProportion;
-  
-  /** An array which identifies the materials of the phases and mixture:
-   * [matrix; aggregate; interface; mixture]. */
-  private ArrayList<String> materialLabels;
-  
-  /** An array which identifies the degenerations of the phases and mixture:
-   * [matrix; aggregate; interface; mixture]. */
-  private ArrayList<String> degenerationLabels; 
-  
-  /** The basic cell size ('a material parameter'; prescribed). */
-  private double basicCellSize;
-  
-  /** The equivalent homogeneous material of a mixture. */
-  private Material mixtureMaterial;
-  
+public class RandomDegenerationTreatTypeSetuper implements Setuper {
+   
   @Override
-  // For this model we have: dataManager = null and numericalTreatType = null
-  public void setUp(Model numericalModel, ModelDataManager dataManager, 
-      String numericalTreatType) {
+  public void setUp(Model numericalModel, ModelDataManager dataManager) {
     
     // Picking degenerations sample sizes
-    ArrayList<Degeneration> dgnSampleSpace = computeDegenerationsSampleSpace();
-    int[] phasesSampleSizes = computePhasesSampleSizes(dgnSampleSpace);
+    ArrayList<Degeneration> dgnSampleSpace = computeDegenerationsSampleSpace(numericalModel);
+    int[] phasesSampleSizes = computePhasesSampleSizes(numericalModel, dgnSampleSpace);
     
     // Random assignment of phases
     randomAssignPhasesToDegenerations(dgnSampleSpace, phasesSampleSizes);
     
     // Modifying materials
-    for (Element element : this.getElementsList()) {
-      modifyElementDegenerationsAccordingToPhase(element);
+    for (Element element : numericalModel.getElementsList()) {
+      modifyElementDegenerationsAccordingToPhase(numericalModel, element);
     } 
     
   }
-
+  
   /**
    * Modifies the degenerations (integ. pts) of an element, according to the phase type
-   * of the degeneration. It alters the material of a dgn, based on some prerogatives.
+   * of the degeneration. It alters the material properties of a dgn, based on 
+   * some prerogatives.
    *  
    * @param element An element.
    */
-  private void modifyElementDegenerationsAccordingToPhase(Element element) {
+  private void modifyElementDegenerationsAccordingToPhase(Model model, Element element) {
     
     for (int i = 0; i < element.getDegenerations().size(); i++) {           
       // Changing degenerations according to phase type
@@ -126,28 +49,35 @@ public class RandomDegenerationPitangueiraModel extends FemModel implements Setu
       String phaseDgnLabel = "";
       if (elmDgn.getPhaseOfThisDgn().equals(MesoModelConstants.MATRIX)) {
         // Getting the matrix dgn name from the model; 1st label
-        phaseDgnLabel = this.degenerationLabels.get(0);
+        phaseDgnLabel = ((RandomDegenerationModel) model).getDegenerationLabels().get(0);
  
       } else if (elmDgn.getPhaseOfThisDgn().equals(MesoModelConstants.AGGREGATE)) {
         // Getting the aggregate dgn name from the model; 2nd label
-        phaseDgnLabel = this.degenerationLabels.get(1);
+        phaseDgnLabel = ((RandomDegenerationModel) model).getDegenerationLabels().get(1);
         
       } else if (elmDgn.getPhaseOfThisDgn().equals(MesoModelConstants.INTERFACE)) {
         // Getting the interface dgn name from the model; 3rd label
-        phaseDgnLabel = this.degenerationLabels.get(2);
+        phaseDgnLabel = ((RandomDegenerationModel) model).getDegenerationLabels().get(2);
       } else {
         // Use the mixture dgn; 4th label
-        phaseDgnLabel = this.degenerationLabels.get(3);
+        phaseDgnLabel = ((RandomDegenerationModel) model).getDegenerationLabels().get(3);
       }
       
       // Getting the phase degeneration object from this 'numericalModel'
-      Degeneration phaseDgn = this.getDegeneration(phaseDgnLabel);
+      Degeneration phaseDgn = model.getDegeneration(phaseDgnLabel);
       elmDgn.setOriginalLabel(phaseDgnLabel);
       
-      // Applying IH
-      double ih = computeHeteroneneityIndex(element);
-      combineMaterialProperties(elmDgn, phaseDgn, ih);      
-      
+      if (((RandomDegenerationModel) model).isWithMaterialCombination()) {
+        // Applying IH
+        double ih = computeHeteroneneityIndex(model, element);
+        combineMaterialProperties(model, elmDgn, phaseDgn, ih);   
+      } else {
+        // Just change the entire elmDgn and re-init element
+        element.getDegenerations().remove(elmDgn);
+        element.getDegenerations().add(i, phaseDgn);
+        initElement(element);
+      }
+         
     } // end for elementDegenerations list
     
   }
@@ -187,9 +117,8 @@ public class RandomDegenerationPitangueiraModel extends FemModel implements Setu
     }
   }
   
-  // Provavelmente, sera necessario fazer um condicional para cada um dos tipos de materiais
-  // Pensando em fazer somente para FMBM 
-
+  
+  // sera necessario fazer um condicional para cada um dos tipos de materiais
   /**
    * Combines the material properties of each element degeneration using 
    * a interpolation based on the heterogeneity index (IH) - Pitangueira 1998. 
@@ -216,8 +145,8 @@ public class RandomDegenerationPitangueiraModel extends FemModel implements Setu
    *                 the current degeneration (it's a dgn in model.DegenerationsList)
    * @param ih The Heterogeneity Index of the current element.
    */
-  public void combineMaterialProperties(Degeneration elmDgn, Degeneration phaseDgn, double ih) {
-    Material mixtureMaterial = this.getMaterialsList().get(this.getMaterialsList().size() - 1);
+  private void combineMaterialProperties(Model model, Degeneration elmDgn, Degeneration phaseDgn, double ih) {
+    Material mixtureMaterial = model.getMaterialsList().get(model.getMaterialsList().size() - 1);
     String dgnMaterialLabel = elmDgn.getMaterial().getClass().getSimpleName();
     Material dgnMaterial = Material.createInstance(dgnMaterialLabel);
     double p = 0.0;
@@ -507,11 +436,11 @@ public class RandomDegenerationPitangueiraModel extends FemModel implements Setu
    * @param dgnSampleSpace All the degenerations of the model.
    * @return How many dgn of each phase type there is in the model. 
    */
-  private int[] computePhasesSampleSizes(ArrayList<Degeneration> dgnSampleSpace) {
+  private int[] computePhasesSampleSizes(Model model, ArrayList<Degeneration> dgnSampleSpace) {
     int[] phasesSampleSizes = new int[3];
-    int interf = (int) Math.round(Double.parseDouble(mixtureProportion.get(2)) 
+    int interf = (int) Math.round(Double.parseDouble(((RandomDegenerationModel) model).getMixtureProportion().get(2)) 
         * dgnSampleSpace.size());
-    int aggreg = (int) Math.round(Double.parseDouble(mixtureProportion.get(1)) 
+    int aggreg = (int) Math.round(Double.parseDouble(((RandomDegenerationModel) model).getMixtureProportion().get(1)) 
         * dgnSampleSpace.size());
     int matrix = dgnSampleSpace.size() - interf - aggreg;
     phasesSampleSizes[0] = matrix;
@@ -526,9 +455,9 @@ public class RandomDegenerationPitangueiraModel extends FemModel implements Setu
    * 
    * @return A list with all the model degenerations.
    */
-  private ArrayList<Degeneration> computeDegenerationsSampleSpace() {
+  private ArrayList<Degeneration> computeDegenerationsSampleSpace(Model model) {
     ArrayList<Degeneration> sampleSpace = new ArrayList<Degeneration>();
-    for (Element elm : this.getElementsList()) {
+    for (Element elm : model.getElementsList()) {
       sampleSpace.addAll(elm.getDegenerations());
     }
     return sampleSpace;
@@ -539,8 +468,8 @@ public class RandomDegenerationPitangueiraModel extends FemModel implements Setu
    * 
    * @param element An element.
    */
-  private double computeHeteroneneityIndex(Element element) {
-    return (basicCellSize / getDegenerationVolume(element));
+  private double computeHeteroneneityIndex(Model model, Element element) {
+    return (((RandomDegenerationModel) model).getBasicCellSize() / getDegenerationVolume(element));
   }
   
   /**
@@ -560,56 +489,28 @@ public class RandomDegenerationPitangueiraModel extends FemModel implements Setu
   }
   
   /**
-   * Short summary.
-   * @param element an element.
+   * 'Inits' an element. 
+   * 
+   * <p>This method is equivalent to the init() method of the 
+   * superclass Element. The Setuper needs the superclass routine, 
+   * instead of the specializations.
+   *  
+   * @see Element
+   * 
+   * @param element An element
+   * 
+   * @author Humberto Monteiro
    */
-  private void printDgnShortSummary(Element element) {
-    System.out.println("");
-    for (Degeneration d : element.getDegenerations()) {
-      System.out.println(d.getOriginalLabel() + " " + d.getPhaseOfThisDgn() + " " 
-          + d.getMaterial().getMaterialValues(Material.ELASTICITY));
+  private void initElement(Element element) {
+    element.initDegenerations();
+    ListIterator<Degeneration> dgs = element.getDegenerations().listIterator();
+    while (dgs.hasNext()) {
+      Degeneration dgn = dgs.next();
+      dgn.init();
     }
-  }
-  
-  public ArrayList<String> getMixtureProportion() {
-    return mixtureProportion;
-  }
-
-  public void setMixtureProportion(ArrayList<String> mixtureProportion) {
-    this.mixtureProportion = mixtureProportion;
+    element.setDofLabels();
+    element.setElementGlobalIndexes();
+    element.setProblemDriver();
   }
 
-  public ArrayList<String> getMaterialLabels() {
-    return materialLabels;
-  }
-
-  public void setMaterialLabels(ArrayList<String> materialLabels) {
-    this.materialLabels = materialLabels;
-  }
-
-  public ArrayList<String> getDegenerationLabels() {
-    return degenerationLabels;
-  }
-
-  public void setDegenerationLabels(ArrayList<String> degenerationLabels) {
-    this.degenerationLabels = degenerationLabels;
-  }
-
-  public double getBasicCellSize() {
-    return basicCellSize;
-  }
-
-  public void setBasicCellSize(double basicCellSize) {
-    this.basicCellSize = basicCellSize;
-  }
-
-  public Material getMixtureMaterial() {
-    return mixtureMaterial;
-  }
-
-  public void setMixtureMaterial(Material mixtureMaterial) {
-    this.mixtureMaterial = mixtureMaterial;
-  }
-  
-
-}
+} // end class

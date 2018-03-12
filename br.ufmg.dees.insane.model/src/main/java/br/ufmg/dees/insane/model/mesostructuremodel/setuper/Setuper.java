@@ -34,9 +34,10 @@ import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 /**
  * This interface should be implemented by any class whose instances are intended
  * to configure a given numerical model before its solution. The pre-processing data
- * (when it exist) generation is designed to happen inside a data manager. 
+ * (when it exist) generation is designed to happen inside a data manager, but not
+ * restricted to this statement. 
  * 
- * <p>For example, the treatment of the information of a random distribution 
+ * <p>Example: the treatment of the information of a random distribution 
  * of particles. Each numerical method has its own numerical model (FemModel, 
  * GfemModel etc.) and demands a specific way to treat the mesostructure data; 
  * so for each numerical method/model, a new class should be created and ought 
@@ -46,15 +47,15 @@ import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
  * @author Humberto Monteiro
  *
  */
-public interface Setupable {
+public interface Setuper {
   
   /**
-   * This method setups the numerical model with the information of a random 
-   * distribution of particles. It performs the communication between a numerical 
-   * model (FemModel, GfemModel, MfreeModel etc.) and the MesostructureModel, 
-   * represented by a distribution of particles made by the dataManager.
+   * This method setups the numerical model with some pre-process information 
+   * (ex: the geometrical info. of a random distribution of particles. It performs 
+   * the communication between a numerical  model (FemModel, GfemModel, MfreeModel etc.)
+   * and the mesostructureModel, represented by a distribution of particles made 
+   * by its dataManager)
    */
-  public abstract void setUp(Model numericalModel, ModelDataManager dataManager, 
-      String numericalTreatType);
+  public void setUp(Model numericalModel, ModelDataManager dataManager);
 
 }
