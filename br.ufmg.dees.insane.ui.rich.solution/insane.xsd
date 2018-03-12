@@ -315,6 +315,8 @@
 				<!-- BEM begin -->
 				<xs:element minOccurs="0" ref="BemNodeList"/>
 				<!-- BEM end -->
+				<xs:element minOccurs="0" ref="ParticleParameters"/>
+				<xs:element minOccurs="0" ref="RandomDegenerationParameters"/>
 			</xs:all>
 			<xs:attribute name="class" type="xs:NCName" use="required"/>
 		</xs:complexType>
