@@ -146,7 +146,7 @@ public class StandaloneSolver2 {
             // Setting up the numerical model
             // RandomParticleDistributionModel
             if (p.getModel() instanceof RandomParticleDistributionModel) {
-              System.out.println("Setuping numerical model with particles info...");
+              System.out.println("\nSetuping numerical model with particles info...");
               ((RandomParticleDistributionModel) p.getModel()).setUpNumericalModel();
               printParticlesListInFile(dir, file.getName().replace(".xml", ""), p);
             }

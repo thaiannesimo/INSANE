@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.mesostructuremodel.particles.IrregularParticle;
 import br.ufmg.dees.insane.model.mesostructuremodel.particles.Particle;
 import br.ufmg.dees.insane.model.mesostructuremodel.particles.SphericalParticle;
@@ -93,6 +94,10 @@ public class NonConformMeshSinglephaseElementTreatTypeSetuper implements Setuper
    */
   public void setUp(Model numericalModel, ModelDataManager dataManager) {
     
+    //--- teste
+    //setParticleListTest(numericalModel, (ParticleDataManager) dataManager);
+    //--- teste
+    
     // Picking elements
     for (Element element : numericalModel.getElementsList()) {
       ArrayList<ElementNode> elementNodes = element.getIncidence();
@@ -145,7 +150,7 @@ public class NonConformMeshSinglephaseElementTreatTypeSetuper implements Setuper
       isInsideParticle = isInsideParticle(barycentre, particle);
 
       if (isInsideParticle) {
-        //System.out.println("Passou aqui! setUpNonConformMeshPixelApproach");
+        System.out.println("Passou aqui! setUpNonConformMeshSinglePhaseElementApproach");
         // The elm dgns will be changed, so...
         element.setHasChangedDegeneration(true);
 
@@ -220,5 +225,35 @@ public class NonConformMeshSinglephaseElementTreatTypeSetuper implements Setuper
     element.setElementGlobalIndexes();
     element.setProblemDriver();
   }
+  
+  // !!!TESTE!!!
+  /**
+   * Teste.
+   */  
+  public void setParticleListTest(Model numericalModel, ParticleDataManager dataManager) {
+    dataManager.getParticleList().clear();   
+    ArrayList<Particle> partList = new ArrayList<Particle>();
+    //partList.add(new SphericalParticle(new IPoint3d(10.0,5.0), 0.25));//cent
+    //partList.add(new SphericalParticle(new IPoint3d(1.5,1.5), 1.0));//ip1e1
+    //partList.add(new SphericalParticle(new IPoint3d(1.5,7.5), 1.0));//ip2e1
+    //partList.add(new SphericalParticle(new IPoint3d(7.5,1.5), 1.0));//ip3e1
+    //partList.add(new SphericalParticle(new IPoint3d(5.0,5.0), 0.25));//barye1
+    //partList.add(new SphericalParticle(new IPoint3d(7.5,7.5), 1.0));//ip4e1
+    //partList.add(new SphericalParticle(new IPoint3d(12.5,1.5), 1.0));//ip1e2
+    //partList.add(new SphericalParticle(new IPoint3d(12.5,7.5), 1.0));//ip2e2
+    //partList.add(new SphericalParticle(new IPoint3d(17.5,1.5), 1.0));//ip3e2
+    //partList.add(new SphericalParticle(new IPoint3d(17.5,7.5), 1.0));//ip4e4
+    //partList.add(new SphericalParticle(new IPoint3d(15.0,5.0), 0.5));//barye2
+    
+    // Setting "virtual" particles all over the model to change every single dgn
+    for (Node node : numericalModel.getNodesList()) {
+      IPoint3d position = node.getPoint();
+      SphericalParticle part = new SphericalParticle(position, 10);
+      partList.add(part);
+    }
+    dataManager.setParticleList(partList);
+    //--
+  }
+  
 
 } // end class
