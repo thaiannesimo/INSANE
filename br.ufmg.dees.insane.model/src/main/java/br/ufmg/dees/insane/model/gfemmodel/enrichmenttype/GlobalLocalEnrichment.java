@@ -49,7 +49,7 @@ import java.util.ArrayList;
 /**
  * A class representing a polynomial enriched.
  * 
- * @author Felicio Barros, Phillipe Alves, Roque Pitangueira, Mohammad Malekan
+ * @author Felicio Barros, Phillipe Alves, Roque Pitangueira, Mohammad Malekan, Débora Cordeiro
  * @since October 2010, last modified July 2016
  */
 public class GlobalLocalEnrichment extends EnrichmentType {
@@ -234,8 +234,8 @@ public class GlobalLocalEnrichment extends EnrichmentType {
           problemDimension = cN.getNumCol();
            deg = true; 
           break;
-        }
-      }
+        } //end if
+      } //end for
       
 //      double degX = degList.get(i).getRepresentation().getNaturalcoords().toDouble()[0];
 //      double degY = degList.get(i).getRepresentation().getNaturalcoords().toDouble()[1];        
