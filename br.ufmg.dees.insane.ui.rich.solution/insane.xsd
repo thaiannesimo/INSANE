@@ -262,49 +262,6 @@
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
-
-  <!-- ************************************************************************************************************************** -->
-  <!-- XML Schema for PARTICLE_PARAMETERS -->
-  <!-- ************************************************************************************************************************** -->
-  <xs:element name="ParticleParameters">
-    <xs:complexType>
-      <xs:sequence>
-        <!-- Both Continuous and Prescribed Type -->
-        <xs:element minOccurs="0" name="NumericalModel" type="xs:string" />
-        <xs:element minOccurs="0" name="NumericalTreatType" type="xs:string" />
-        <xs:element minOccurs="0" name="DistributionType" type="xs:string" />
-        <xs:element minOccurs="0" name="ParticleFraction" type="xs:double" />
-        <xs:element minOccurs="0" name="DistributionFactor" type="xs:double" />
-        <xs:element minOccurs="0" name="ParticleType" type="xs:string" />
-        <xs:element minOccurs="0" name="MaterialLabelsList" type="xs:string" />
-        <xs:element minOccurs="0" name="DegenerationLabelsList" type="xs:string" />
-        <xs:element minOccurs="0" name="IrregularityParameters" type="xs:string" />
-        <xs:element minOccurs="0" name="PrescribedMesoRegion" type="xs:string" />
-        <!-- Continuous Curve -->
-        <xs:element minOccurs="0" name="MaxSieveSize" type="xs:double" />
-        <xs:element minOccurs="0" name="MinSieveSize" type="xs:double" />
-        <xs:element minOccurs="0" name="FullerCurveExp" type="xs:double" />
-        <!-- Prescribed Curve -->
-        <xs:element minOccurs="0" name="Sizes" type="xs:string" />
-        <xs:element minOccurs="0" name="Percentage" type="xs:string" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
- 
-  <!-- ************************************************************************************************************************** -->
-  <!-- XML Schema for RANDOM DEGENERATION MODEL PARAMETERS (PITANGUEIRA 1998) -->
-  <!-- ************************************************************************************************************************** -->
-  <xs:element name="RandomDegenerationParameters">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="MixtureProportions" type="xs:string" />
-        <xs:element minOccurs="0" name="BasicCellSize" type="xs:double" />
-        <xs:element minOccurs="0" name="MaterialLabelsList" type="xs:string" />
-        <xs:element minOccurs="0" name="DegenerationLabelsList" type="xs:string" />
-        <xs:element minOccurs="0" name="IsWithMaterialCombination" type="xs:string" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
   
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for AUTOMATIC_NODAL_DISTRIBUTION -->
@@ -2496,5 +2453,48 @@
 
   <xs:element name="Internal" type="xs:boolean" />
   <!-- Bem Model end -->
+  
+   <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for PARTICLE_PARAMETERS -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="ParticleParameters">
+    <xs:complexType>
+      <xs:sequence>
+        <!-- Both Continuous and Prescribed Type -->
+        <xs:element minOccurs="0" name="NumericalModel" type="xs:string" />
+        <xs:element minOccurs="0" name="NumericalTreatType" type="xs:string" />
+        <xs:element minOccurs="0" name="DistributionType" type="xs:string" />
+        <xs:element minOccurs="0" name="ParticleFraction" type="xs:double" />
+        <xs:element minOccurs="0" name="DistributionFactor" type="xs:double" />
+        <xs:element minOccurs="0" name="ParticleType" type="xs:string" />
+        <xs:element minOccurs="0" name="MaterialLabelsList" type="xs:string" />
+        <xs:element minOccurs="0" name="DegenerationLabelsList" type="xs:string" />
+        <xs:element minOccurs="0" name="IrregularityParameters" type="xs:string" />
+        <xs:element minOccurs="0" name="PrescribedMesoRegion" type="xs:string" />
+        <!-- Continuous Curve -->
+        <xs:element minOccurs="0" name="MaxSieveSize" type="xs:double" />
+        <xs:element minOccurs="0" name="MinSieveSize" type="xs:double" />
+        <xs:element minOccurs="0" name="FullerCurveExp" type="xs:double" />
+        <!-- Prescribed Curve -->
+        <xs:element minOccurs="0" name="Sizes" type="xs:string" />
+        <xs:element minOccurs="0" name="Percentage" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+ 
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for RANDOM DEGENERATION MODEL PARAMETERS (PITANGUEIRA 1998) -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="RandomDegenerationParameters">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MixtureProportions" type="xs:string" />
+        <xs:element minOccurs="0" name="BasicCellSize" type="xs:double" />
+        <xs:element minOccurs="0" name="MaterialLabelsList" type="xs:string" />
+        <xs:element minOccurs="0" name="DegenerationLabelsList" type="xs:string" />
+        <xs:element minOccurs="0" name="IsWithMaterialCombination" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
 
 </xs:schema>
