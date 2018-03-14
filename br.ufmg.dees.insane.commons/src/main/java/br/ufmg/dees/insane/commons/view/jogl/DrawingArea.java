@@ -943,7 +943,7 @@ public class DrawingArea extends PrintableGridCanvas {
     drawGrid(gl);
 
     this.view.getController().display(dr);
-    
+
     // preview 2D box
     if (this.getBox() != null) {
       gl.glBegin(GL.GL_LINE_LOOP);
@@ -973,7 +973,7 @@ public class DrawingArea extends PrintableGridCanvas {
     IPoint3d po = this.getWorldPoint();
     gl.glVertex3d(po.getX(), po.getY(), po.getZ());
     gl.glEnd();
-
+    
     capturing(gl, glu);
     if (pick) {
       picking(gl, glu, dr);
