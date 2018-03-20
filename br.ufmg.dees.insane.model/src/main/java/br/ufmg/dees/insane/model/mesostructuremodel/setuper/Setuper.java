@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.model.mesostructuremodel.setuper;
 
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.mesostructuremodel.MesoModelConstants;
+import br.ufmg.dees.insane.model.mesostructuremodel.MesoModelTags;
 import br.ufmg.dees.insane.model.modeldatamanager.ModelDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 

@@ -26,25 +26,25 @@
 
 package br.ufmg.dees.insane.model.modeldatamanager;
 
-import java.text.NumberFormat;
-import java.util.ArrayList;
-import java.util.ListIterator;
-import java.util.Locale;
-import java.util.Random;
-
 import br.ufmg.dees.insane.analysismodel.Plane;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.model.mesostructuremodel.MesoModelTags;
 import br.ufmg.dees.insane.model.mesostructuremodel.RandomParticleDistributionModel;
-import br.ufmg.dees.insane.model.mesostructuremodel.MesoModelConstants;
 import br.ufmg.dees.insane.model.mesostructuremodel.particles.IrregularParticle;
 import br.ufmg.dees.insane.model.mesostructuremodel.particles.Particle;
 import br.ufmg.dees.insane.model.mesostructuremodel.particles.Sieves;
 import br.ufmg.dees.insane.model.mesostructuremodel.particles.SphericalParticle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IPolygon;
+
+import java.text.NumberFormat;
+import java.util.ArrayList;
+import java.util.ListIterator;
+import java.util.Locale;
+import java.util.Random;
 
 /**
  * This class represents a data manager for random particle distributions. 
@@ -231,7 +231,7 @@ public class ParticleDataManager extends ModelDataManager {
         // Computing the area of particles to be generated in the grading segment
         double segmentArea = 0.0;
         switch (distributionType) {
-          case MesoModelConstants.CONTINUOUS:
+          case MesoModelTags.CONTINUOUS:
       
             double currentPassingPercentage = getPassingPercentage(currentSieveSize, 
                 this.maxSieveSize, this.minSieveSize, this.fullerExp);
@@ -246,7 +246,7 @@ public class ParticleDataManager extends ModelDataManager {
             segmentArea = segmentPercentage * this.particleFraction * domainArea;     
             break;
             
-          case MesoModelConstants.PRESCRIBED:
+          case MesoModelTags.PRESCRIBED:
      
             currentPassingPercentage = getPassingPercentage(currentSieveSize, this.prescribedSizes, 
                 this.prescribedPercentage);
@@ -268,7 +268,7 @@ public class ParticleDataManager extends ModelDataManager {
         /* For simplicity, the inferior bound area is equivalent to the area of 
          * a SphericalParticle, regardless the particleType. 
          */
-        Particle inferiorBound = this.createParticle(MesoModelConstants.SPHERICAL, 
+        Particle inferiorBound = this.createParticle(MesoModelTags.SPHERICAL, 
             nextSieveSize / 2);
         double inferiorBoundArea = inferiorBound.getArea();
         
@@ -476,7 +476,7 @@ public class ParticleDataManager extends ModelDataManager {
     ArrayList<Double> gradingInterval = new ArrayList<Double>();
     
     switch (this.distributionType) {
-      case MesoModelConstants.CONTINUOUS:
+      case MesoModelTags.CONTINUOUS:
         ArrayList<Double> sievesList = Sieves.getCompleteSieveSerie();
         int maxSieveIndex = sievesList.indexOf(this.maxSieveSize);
         int minSieveIndex = sievesList.indexOf(this.minSieveSize);
@@ -484,7 +484,7 @@ public class ParticleDataManager extends ModelDataManager {
             minSieveIndex + 1));
         break;
         
-      case MesoModelConstants.PRESCRIBED:
+      case MesoModelTags.PRESCRIBED:
         gradingInterval = this.prescribedSizes;
         break;
         
@@ -644,7 +644,7 @@ public class ParticleDataManager extends ModelDataManager {
     summary += "\n% Take-and-place duration: " + numberFormat.format(time) + "ms \n";
     
     // Preparing the string
-    if (this.particleType.equals(MesoModelConstants.SPHERICAL)) {
+    if (this.particleType.equals(MesoModelTags.SPHERICAL)) {
       summary += "\n% Particle type: 'SphericalParticle' \n";
       summary += "\n% ---- PARTICLE PROPERTIES <X,Y,R> ---- \n";
       summary += "\np=[";
@@ -657,7 +657,7 @@ public class ParticleDataManager extends ModelDataManager {
       summary += "];";      
     } 
     
-    if (this.particleType.equals(MesoModelConstants.IRREGULAR)) {
+    if (this.particleType.equals(MesoModelTags.IRREGULAR)) {
       /* The first point of a particle is placed in the end of the particle list to
        * plot the particles in OCTAVE/MATLAB more easily.
        */

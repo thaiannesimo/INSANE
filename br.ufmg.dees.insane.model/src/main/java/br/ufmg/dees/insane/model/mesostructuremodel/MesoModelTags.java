@@ -32,7 +32,7 @@ package br.ufmg.dees.insane.model.mesostructuremodel;
  * @author Humberto Monteiro
  *
  */
-public interface MesoModelConstants {
+public interface MesoModelTags {
    
   // RandomParticleDistributionModel
   

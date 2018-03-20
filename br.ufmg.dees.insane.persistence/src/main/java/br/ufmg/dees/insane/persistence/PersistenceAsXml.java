@@ -266,7 +266,7 @@ import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudNodalIntegrationCell;
 import br.ufmg.dees.insane.model.hpcloudmodel.hpquadrilateralcell.HpQuadrilateralCell;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametric;
-import br.ufmg.dees.insane.model.mesostructuremodel.MesoModelConstants;
+import br.ufmg.dees.insane.model.mesostructuremodel.MesoModelTags;
 import br.ufmg.dees.insane.model.mesostructuremodel.RandomDegenerationModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.RandomParticleDistributionModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.particles.Sieves;
@@ -1718,9 +1718,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           model = new GFemModel();
         } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("BemModel")) {
           model = new BemModel();
-        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals(MesoModelConstants.RANDOM_PARTICLE_DIST_MODEL)) {
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals(MesoModelTags.RANDOM_PARTICLE_DIST_MODEL)) {
           model = new RandomParticleDistributionModel(); 
-        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals(MesoModelConstants.RANDOM_DEGENERATION_MODEL)) {
+        } else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals(MesoModelTags.RANDOM_DEGENERATION_MODEL)) {
           model = new RandomDegenerationModel(); 
           
         } else {
@@ -7633,14 +7633,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
     
       // Read "<ParticleParameters...>"
-      OMElement ppElement = modelElement.getFirstChildWithName(new QName(ns, MesoModelConstants.PARTICLE_PARAMETERS));
+      OMElement ppElement = modelElement.getFirstChildWithName(new QName(ns, MesoModelTags.PARTICLE_PARAMETERS));
       
       /* Read "<NumericalModel...>"
        * (if you want to use the random particle generator with your numerical method,
        * insert here another conditional and instantiate the numericalModel and the
        * setuper attributes of MesostructureModel using the (numerical) model you want.)
        */
-      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.NUMERICAL_MODEL));
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelTags.NUMERICAL_MODEL));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         dataManager.setNumericalModelId(text);
@@ -7661,21 +7661,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       /* Read "<NumericalTreatType...>"
        * (how to treat the particle information - conform mesh, non conform mesh etc.)
        */
-      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.NUMERICAL_TREAT_TYPE));
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelTags.NUMERICAL_TREAT_TYPE));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         
         Setuper ntt = null;
-        if (text.equals(MesoModelConstants.CONFORM_MESH)) {
+        if (text.equals(MesoModelTags.CONFORM_MESH)) {
           ntt = new ConformMeshTreatTypeSetuper();      
         }
-        if (text.equals(MesoModelConstants.NON_CONFORM_MESH_SINGLEPHASE)) {
+        if (text.equals(MesoModelTags.NON_CONFORM_MESH_SINGLEPHASE)) {
           ntt = new NonConformMeshSinglephaseElementTreatTypeSetuper();      
         }
-        if (text.equals(MesoModelConstants.NON_CONFOM_MESH_MULTIPHASE)) {
+        if (text.equals(MesoModelTags.NON_CONFOM_MESH_MULTIPHASE)) {
           ntt = new NonConformMeshMultiphaseElementTreatTypeSetuper();      
         }
-        if (text.equals(MesoModelConstants.LATTICE)) {
+        if (text.equals(MesoModelTags.LATTICE)) {
           ntt = new LatticeModelTreatTypeSetuper();      
         }
         // if etc. (other numerical treatment types setupers...)        
@@ -7685,13 +7685,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       }
       
       // Read "<DistributionType...>" (continuous or prescribed)
-      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.DISTRIBUTION_TYPE));
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelTags.DISTRIBUTION_TYPE));
       if (!(xmlElement == null)) {
         String distText = xmlElement.getText().trim();
         dataManager.setDistributionType(distText);
-        if (distText.equals(MesoModelConstants.CONTINUOUS)) {
+        if (distText.equals(MesoModelTags.CONTINUOUS)) {
           // Read sieve bounds "<MaxSieveSize...>"
-          xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.MAX_SIEVE_SIZE));
+          xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelTags.MAX_SIEVE_SIZE));
           if (!(xmlElement == null)) {
             text = xmlElement.getText().trim();
             if (Sieves.getCompleteSieveSerie().contains(Double.parseDouble(text))) {
@@ -7702,7 +7702,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             }
           } 
           // "<MinSieveSize...>"
-          xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.MIN_SIEVE_SIZE));
+          xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelTags.MIN_SIEVE_SIZE));
           if (!(xmlElement == null)) {
             text = xmlElement.getText().trim();
             if (Sieves.getCompleteSieveSerie().contains(Double.parseDouble(text))) {
@@ -7714,7 +7714,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           }
           
           // Read "<FullerCurveExp...>"...
-          xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.FULLER_CURVE_EXP));
+          xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelTags.FULLER_CURVE_EXP));
           if (!(xmlElement == null)) {
             text = xmlElement.getText().trim();
             dataManager.setFullerExp(Double.parseDouble(text));
@@ -7722,9 +7722,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           
         } // end 'Continuous'
         
-        if (distText.equals(MesoModelConstants.PRESCRIBED)) {
+        if (distText.equals(MesoModelTags.PRESCRIBED)) {
           // Read "<Sizes...>" (sieves sizes of some prescribed granulometric test (#))
-          xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.PRESCRIBED_SIEZES));
+          xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelTags.PRESCRIBED_SIEZES));
           if (!(xmlElement == null)) {
             text = xmlElement.getText().trim();
             StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
@@ -7740,7 +7740,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
            * as the <Sizes> array. The 1st % is equivalent to the quantity passing 
            * to the 1st #, the 2nd % corresponds to the 2nd #, and so on.)
            */
-          xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.PRESCRIBED_PERCENTAGES));
+          xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelTags.PRESCRIBED_PERCENTAGES));
           if (!(xmlElement == null)) {
             text = xmlElement.getText().trim();
             StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
@@ -7755,21 +7755,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       } // end DistributionType
    
       // Read "<ParticleFraction...>"(volume or area fraction of particles)
-      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.PARTICLE_FRACTION));
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelTags.PARTICLE_FRACTION));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         dataManager.setParticleFraction(Double.parseDouble(text));
       }
       
       // Read "<DistributionFactor...>" (minimum distance limiter)
-      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.DISTRIBUTION_FACTOR));
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelTags.DISTRIBUTION_FACTOR));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         dataManager.setDistributionFactor(Double.parseDouble(text));
       }
 
       // Read "<ParticleType...>" 
-      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.PARTICLE_TYPE));
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelTags.PARTICLE_TYPE));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         dataManager.setParticleType(text);
@@ -7778,7 +7778,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       /* Read "<MaterialLabelsList...>" 
        * (the order indicates which material is matrix and which one is aggregate)
        */
-      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.MATERIAL_LABELS));
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelTags.MATERIAL_LABELS));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
@@ -7792,7 +7792,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       /* Read "<DegenerationLabelsList...>" 
        * (the order indicates which dgn is matrix and which one is aggregate)
        */
-      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.DEGENERATION_LABELS));
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelTags.DEGENERATION_LABELS));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
@@ -7806,7 +7806,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       /* Read "<IrregularityParameters...>" 
        * (angular and radial deviation for irregular particles)
        */
-      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.IRREGULAR_PARAMETERS));
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelTags.IRREGULAR_PARAMETERS));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
@@ -7821,7 +7821,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
        * (list with node labels that represent the corners of the region in which the
        * particles will be generated)
        */
-      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelConstants.PRESCRIBED_MESO_REGION));
+      xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelTags.PRESCRIBED_MESO_REGION));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
@@ -7858,10 +7858,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
       
       // Read "<RandomDegenerationParameters>"
-      OMElement rdElement = modelElement.getFirstChildWithName(new QName(ns, MesoModelConstants.RANDOM_DEGENERATION_PARAMETERS));
+      OMElement rdElement = modelElement.getFirstChildWithName(new QName(ns, MesoModelTags.RANDOM_DEGENERATION_PARAMETERS));
     
       // Read "<MixtureProportions...>"
-      xmlElement = rdElement.getFirstChildWithName(new QName(ns, MesoModelConstants.MIXTURE_PROPORTIONS));
+      xmlElement = rdElement.getFirstChildWithName(new QName(ns, MesoModelTags.MIXTURE_PROPORTIONS));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
@@ -7873,7 +7873,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       }
       
       // Read "<BasicCellSize...>"
-      xmlElement = rdElement.getFirstChildWithName(new QName(ns, MesoModelConstants.BASIC_CELL_SIZE));
+      xmlElement = rdElement.getFirstChildWithName(new QName(ns, MesoModelTags.BASIC_CELL_SIZE));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         ((RandomDegenerationModel) model).setBasicCellSize(Double.parseDouble(text));
@@ -7883,7 +7883,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
        * (the order indicates which material is matrix, which one is aggregate and which
        * one is interface)
        */
-      xmlElement = rdElement.getFirstChildWithName(new QName(ns, MesoModelConstants.MATERIAL_LABELS));
+      xmlElement = rdElement.getFirstChildWithName(new QName(ns, MesoModelTags.MATERIAL_LABELS));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
@@ -7897,7 +7897,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       /* Read "<DegenerationLabelsList...>" 
        * (the order indicates which dgn is matrix and which one is aggregate)
        */
-      xmlElement = rdElement.getFirstChildWithName(new QName(ns, MesoModelConstants.DEGENERATION_LABELS));
+      xmlElement = rdElement.getFirstChildWithName(new QName(ns, MesoModelTags.DEGENERATION_LABELS));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
@@ -7909,7 +7909,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       }
       
       // Read "<IsWithMaterialCombination...>"
-      xmlElement = rdElement.getFirstChildWithName(new QName(ns, MesoModelConstants.IS_WITH_MATERIAL_COMBINATION));
+      xmlElement = rdElement.getFirstChildWithName(new QName(ns, MesoModelTags.IS_WITH_MATERIAL_COMBINATION));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         ((RandomDegenerationModel) model).setWithMaterialCombination(Boolean.parseBoolean(text));
@@ -13736,44 +13736,44 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    */
   public void fillFileFromParticleParametersInputData() {
     try {
-      OMElement elmPartParam = fac.createOMElement(MesoModelConstants.PARTICLE_PARAMETERS, "http://www.dees.ufmg.br", null);     
+      OMElement elmPartParam = fac.createOMElement(MesoModelTags.PARTICLE_PARAMETERS, "http://www.dees.ufmg.br", null);     
       // Creating element "NumericalModel"
-      OMElement elmNumModel = fac.createOMElement(MesoModelConstants.NUMERICAL_MODEL, "http://www.dees.ufmg.br", null);
+      OMElement elmNumModel = fac.createOMElement(MesoModelTags.NUMERICAL_MODEL, "http://www.dees.ufmg.br", null);
       elmNumModel.addChild(fac.createOMText(((ParticleDataManager) dataManager).getNumericalModelId()));
       elmPartParam.addChild(elmNumModel);
 
       // Creating element "NumericalTreatType"
-      OMElement elmNumTreatType = fac.createOMElement(MesoModelConstants.NUMERICAL_TREAT_TYPE, "http://www.dees.ufmg.br", null);
+      OMElement elmNumTreatType = fac.createOMElement(MesoModelTags.NUMERICAL_TREAT_TYPE, "http://www.dees.ufmg.br", null);
       elmNumTreatType.addChild(fac.createOMText(((ParticleDataManager) dataManager).getNumericalTreatTypeId()));
       elmPartParam.addChild(elmNumTreatType);
       
       // Creating element "DistributionType"
-      OMElement elmDistType = fac.createOMElement(MesoModelConstants.DISTRIBUTION_TYPE, "http://www.dees.ufmg.br", null);
+      OMElement elmDistType = fac.createOMElement(MesoModelTags.DISTRIBUTION_TYPE, "http://www.dees.ufmg.br", null);
       elmDistType.addChild(fac.createOMText(((ParticleDataManager) dataManager).getDistributionType()));
       elmPartParam.addChild(elmDistType);
       
       // Creating element "ParticleType"
-      OMElement elmPartType = fac.createOMElement(MesoModelConstants.PARTICLE_TYPE, "http://www.dees.ufmg.br", null);
+      OMElement elmPartType = fac.createOMElement(MesoModelTags.PARTICLE_TYPE, "http://www.dees.ufmg.br", null);
       elmPartType.addChild(fac.createOMText(((ParticleDataManager) dataManager).getParticleType()));
       elmPartParam.addChild(elmPartType);
       
       // Creating element "MaterialLabelsList"
-      OMElement elmMatLabels = fac.createOMElement(MesoModelConstants.MATERIAL_LABELS, "http://www.dees.ufmg.br", null);
+      OMElement elmMatLabels = fac.createOMElement(MesoModelTags.MATERIAL_LABELS, "http://www.dees.ufmg.br", null);
       for (int i = 0; i < ((ParticleDataManager) dataManager).getMaterialLabels().size(); i++) {
         elmMatLabels.addChild(fac.createOMText(((ParticleDataManager) dataManager).getMaterialLabels().get(i).concat(" ")));
       }
       elmPartParam.addChild(elmMatLabels);
       
       // Creating element "DegenerationLabelsList"
-      OMElement elmDgnLabels = fac.createOMElement(MesoModelConstants.DEGENERATION_LABELS, "http://www.dees.ufmg.br", null);
+      OMElement elmDgnLabels = fac.createOMElement(MesoModelTags.DEGENERATION_LABELS, "http://www.dees.ufmg.br", null);
       for (int i = 0; i < ((ParticleDataManager) dataManager).getMaterialLabels().size(); i++) {
         elmDgnLabels.addChild(fac.createOMText(((ParticleDataManager) dataManager).getDegenerationLabels().get(i).concat(" ")));
       }
       elmPartParam.addChild(elmDgnLabels);
       
-      if (elmPartType.getText().equals(MesoModelConstants.IRREGULAR_PARAMETERS)) {
+      if (elmPartType.getText().equals(MesoModelTags.IRREGULAR_PARAMETERS)) {
         // Creating element "IrregularityParameters"
-        OMElement elmIrregParam = fac.createOMElement(MesoModelConstants.IRREGULAR_PARAMETERS, "http://www.dees.ufmg.br", null);
+        OMElement elmIrregParam = fac.createOMElement(MesoModelTags.IRREGULAR_PARAMETERS, "http://www.dees.ufmg.br", null);
         for (int i = 0; i < ((ParticleDataManager) dataManager).getMaterialLabels().size(); i++) {
           elmIrregParam.addChild(fac.createOMText(((ParticleDataManager) dataManager).getIrregularityParameters().get(i) + " "));
         }
@@ -13782,40 +13782,40 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
      
       // Creating element "PrescribedMesoRegion"
       if (((RandomParticleDistributionModel) ((ParticleDataManager) dataManager).getModel()).getPrescribedMesoRegion() != null) {
-        OMElement elmPmr = fac.createOMElement(MesoModelConstants.PRESCRIBED_MESO_REGION, "http://www.dees.ufmg.br", null);
+        OMElement elmPmr = fac.createOMElement(MesoModelTags.PRESCRIBED_MESO_REGION, "http://www.dees.ufmg.br", null);
         for (int i = 0; i < ((RandomParticleDistributionModel) ((ParticleDataManager) dataManager).getModel()).getPrescribedMesoRegion().size(); i++) {
           elmPmr.addChild(fac.createOMText(((RandomParticleDistributionModel) ((ParticleDataManager) dataManager).getModel()).getPrescribedMesoRegion().get(i).concat(" ")));
         }
         elmPartParam.addChild(elmPmr);
       }
       
-      if (elmDistType.getText().equals(MesoModelConstants.CONTINUOUS)) {
+      if (elmDistType.getText().equals(MesoModelTags.CONTINUOUS)) {
         // Creating element "MaxSieveSize"
-        OMElement elmMaxSieve = fac.createOMElement(MesoModelConstants.MAX_SIEVE_SIZE, "http://www.dees.ufmg.br", null);
+        OMElement elmMaxSieve = fac.createOMElement(MesoModelTags.MAX_SIEVE_SIZE, "http://www.dees.ufmg.br", null);
         elmMaxSieve.addChild(fac.createOMText(((ParticleDataManager) dataManager).getMaxSieveSize() + ""));
         elmPartParam.addChild(elmMaxSieve);
              
         // Creating element "MinSieveSize"
-        OMElement elmMinSieve = fac.createOMElement(MesoModelConstants.MIN_SIEVE_SIZE, "http://www.dees.ufmg.br", null);
+        OMElement elmMinSieve = fac.createOMElement(MesoModelTags.MIN_SIEVE_SIZE, "http://www.dees.ufmg.br", null);
         elmMinSieve.addChild(fac.createOMText(((ParticleDataManager) dataManager).getMinSieveSize() + ""));
         elmPartParam.addChild(elmMinSieve);
         
         // Creating element "FullerCurveExp"
-        OMElement elmFullerExp = fac.createOMElement(MesoModelConstants.FULLER_CURVE_EXP, "http://www.dees.ufmg.br", null);
+        OMElement elmFullerExp = fac.createOMElement(MesoModelTags.FULLER_CURVE_EXP, "http://www.dees.ufmg.br", null);
         elmFullerExp.addChild(fac.createOMText(((ParticleDataManager) dataManager).getFullerExp() + ""));
         elmPartParam.addChild(elmFullerExp);
       }
       
-      if (elmDistType.getText().equals(MesoModelConstants.PRESCRIBED)) {
+      if (elmDistType.getText().equals(MesoModelTags.PRESCRIBED)) {
         // Creating element "Sizes"
-        OMElement elmSizes = fac.createOMElement(MesoModelConstants.PRESCRIBED_SIEZES, "http://www.dees.ufmg.br", null);
+        OMElement elmSizes = fac.createOMElement(MesoModelTags.PRESCRIBED_SIEZES, "http://www.dees.ufmg.br", null);
         for (int i = 0; i < ((ParticleDataManager) dataManager).getMaterialLabels().size(); i++) {
           elmDgnLabels.addChild(fac.createOMText(((ParticleDataManager) dataManager).getSizes().get(i) + ""));
         }
         elmPartParam.addChild(elmSizes);
         
         // Creating element "Percentage"
-        OMElement elmPerc = fac.createOMElement(MesoModelConstants.PRESCRIBED_PERCENTAGES, "http://www.dees.ufmg.br", null);
+        OMElement elmPerc = fac.createOMElement(MesoModelTags.PRESCRIBED_PERCENTAGES, "http://www.dees.ufmg.br", null);
         for (int i = 0; i < ((ParticleDataManager) dataManager).getMaterialLabels().size(); i++) {
           elmDgnLabels.addChild(fac.createOMText(((ParticleDataManager) dataManager).getPrescribedPercentage().get(i) + ""));
         }
@@ -13837,35 +13837,35 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    */
   public void fillFileFromRandomDegenerationModelParametersInputData() {
     try {
-      OMElement elmRandDgnParam = fac.createOMElement(MesoModelConstants.RANDOM_DEGENERATION_PARAMETERS, "http://www.dees.ufmg.br", null);     
+      OMElement elmRandDgnParam = fac.createOMElement(MesoModelTags.RANDOM_DEGENERATION_PARAMETERS, "http://www.dees.ufmg.br", null);     
       // Creating element "MixtureProportions"
-      OMElement elmMixProp = fac.createOMElement(MesoModelConstants.MIXTURE_PROPORTIONS, "http://www.dees.ufmg.br", null);
+      OMElement elmMixProp = fac.createOMElement(MesoModelTags.MIXTURE_PROPORTIONS, "http://www.dees.ufmg.br", null);
       for (int i = 0; i < ((RandomDegenerationModel) model).getMixtureProportion().size(); i++) {
         elmMixProp.addChild(fac.createOMText(((RandomDegenerationModel) model).getMixtureProportion().get(i).concat(" ")));
       }
       elmRandDgnParam.addChild(elmMixProp);
       
       // Creating element "BasicCellSize"
-      OMElement elmBcs = fac.createOMElement(MesoModelConstants.BASIC_CELL_SIZE, "http://www.dees.ufmg.br", null); 
+      OMElement elmBcs = fac.createOMElement(MesoModelTags.BASIC_CELL_SIZE, "http://www.dees.ufmg.br", null); 
       elmBcs.addChild(fac.createOMText(((RandomDegenerationModel) model).getBasicCellSize() + ""));
       elmRandDgnParam.addChild(elmBcs);
       
       // Creating element "MaterialLabelsList"
-      OMElement elmMatLabels = fac.createOMElement(MesoModelConstants.MATERIAL_LABELS, "http://www.dees.ufmg.br", null);
+      OMElement elmMatLabels = fac.createOMElement(MesoModelTags.MATERIAL_LABELS, "http://www.dees.ufmg.br", null);
       for (int i = 0; i < ((RandomDegenerationModel) model).getMaterialLabels().size(); i++) {
         elmMatLabels.addChild(fac.createOMText(((RandomDegenerationModel) model).getMaterialLabels().get(i).concat(" ")));
       }
       elmRandDgnParam.addChild(elmMatLabels);
       
       // Creating element "DegenerationLabelsList"
-      OMElement elmDgnLabels = fac.createOMElement(MesoModelConstants.DEGENERATION_LABELS, "http://www.dees.ufmg.br", null);
+      OMElement elmDgnLabels = fac.createOMElement(MesoModelTags.DEGENERATION_LABELS, "http://www.dees.ufmg.br", null);
       for (int i = 0; i < ((RandomDegenerationModel) model).getMaterialLabels().size(); i++) {
         elmDgnLabels.addChild(fac.createOMText(((RandomDegenerationModel) model).getDegenerationLabels().get(i).concat(" ")));
       }
       elmRandDgnParam.addChild(elmDgnLabels);
       
       // Creating element "IsWithMaterialCombination"
-      OMElement elmIwmc = fac.createOMElement(MesoModelConstants.IS_WITH_MATERIAL_COMBINATION, "http://www.dees.ufmg.br", null); 
+      OMElement elmIwmc = fac.createOMElement(MesoModelTags.IS_WITH_MATERIAL_COMBINATION, "http://www.dees.ufmg.br", null); 
       elmIwmc.addChild(fac.createOMText(((RandomDegenerationModel) model).isWithMaterialCombination() + ""));
       elmRandDgnParam.addChild(elmIwmc);
            

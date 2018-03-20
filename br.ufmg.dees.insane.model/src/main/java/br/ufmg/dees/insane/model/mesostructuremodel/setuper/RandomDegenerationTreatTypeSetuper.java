@@ -7,7 +7,7 @@ import br.ufmg.dees.insane.materialmedia.material.FractureMechanicsBasedMaterial
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.mesostructuremodel.MesoModelConstants;
+import br.ufmg.dees.insane.model.mesostructuremodel.MesoModelTags;
 import br.ufmg.dees.insane.model.mesostructuremodel.RandomDegenerationModel;
 import br.ufmg.dees.insane.model.modeldatamanager.ModelDataManager;
 
@@ -47,15 +47,15 @@ public class RandomDegenerationTreatTypeSetuper implements Setuper {
       // Changing degenerations according to phase type
       Degeneration elmDgn = element.getDegenerations().get(i);
       String phaseDgnLabel = "";
-      if (elmDgn.getPhaseOfThisDgn().equals(MesoModelConstants.MATRIX)) {
+      if (elmDgn.getPhaseOfThisDgn().equals(MesoModelTags.MATRIX)) {
         // Getting the matrix dgn name from the model; 1st label
         phaseDgnLabel = ((RandomDegenerationModel) model).getDegenerationLabels().get(0);
  
-      } else if (elmDgn.getPhaseOfThisDgn().equals(MesoModelConstants.AGGREGATE)) {
+      } else if (elmDgn.getPhaseOfThisDgn().equals(MesoModelTags.AGGREGATE)) {
         // Getting the aggregate dgn name from the model; 2nd label
         phaseDgnLabel = ((RandomDegenerationModel) model).getDegenerationLabels().get(1);
         
-      } else if (elmDgn.getPhaseOfThisDgn().equals(MesoModelConstants.INTERFACE)) {
+      } else if (elmDgn.getPhaseOfThisDgn().equals(MesoModelTags.INTERFACE)) {
         // Getting the interface dgn name from the model; 3rd label
         phaseDgnLabel = ((RandomDegenerationModel) model).getDegenerationLabels().get(2);
       } else {
@@ -100,19 +100,19 @@ public class RandomDegenerationTreatTypeSetuper implements Setuper {
 
     for (int i = 0; i < phasesSampleSizes[0]; i++) {
       Degeneration dgn = dgnSampleSpace.get(random.nextInt(dgnSampleSpace.size()));
-      dgn.setPhaseOfThisDgn(MesoModelConstants.MATRIX);
+      dgn.setPhaseOfThisDgn(MesoModelTags.MATRIX);
       dgnSampleSpace.remove(dgn);
     }
     
     for (int i = 0; i < phasesSampleSizes[1]; i++) {
       Degeneration dgn = dgnSampleSpace.get(random.nextInt(dgnSampleSpace.size()));
-      dgn.setPhaseOfThisDgn(MesoModelConstants.AGGREGATE);
+      dgn.setPhaseOfThisDgn(MesoModelTags.AGGREGATE);
       dgnSampleSpace.remove(dgn);
     }
     
     for (int i = 0; i < phasesSampleSizes[2]; i++) {
       Degeneration dgn = dgnSampleSpace.get(random.nextInt(dgnSampleSpace.size()));
-      dgn.setPhaseOfThisDgn(MesoModelConstants.INTERFACE);
+      dgn.setPhaseOfThisDgn(MesoModelTags.INTERFACE);
       dgnSampleSpace.remove(dgn);
     }
   }
