@@ -405,7 +405,7 @@ public class GFemAssembler extends FemAssembler {
    
     while (elements.hasNext()) {
       Element element = elements.next();
-      System.out.println("elementLabel:" + element.getLabel());
+    //  System.out.println("elementLabel:" + element.getLabel());
       
       int[] redEquations = this.getElementEquations(element);
       IVector e = element.getE();
