@@ -342,7 +342,9 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new BidissipativeMaterial(20000.0, 0.2, 3.6, 2.0, 0.1, 5.0, 0.75, 36.0, 20.0, 0.3, 5.0, 0.75, 0.00007, 1.85, 0.0005, 0.75, 5.043, 2.0, 0.002, 2.25, 0.3333, 3.5, 0.0025, 3.0, 9.1, 370.0, 0.3)); // double e0, double ni, double ft0, double fte, double dt0, double ct, double btht, double fc0, double fce, double dc0, double cc, double bthc, double a1, double p1, double a, double p, double b, double q, double a2, double p2, double at, double bt, double ac, double bc, double kt, double kc, double alpha
     imats.add(new VolumetricMaterial(20000.0, 0.2)); // double e0, double ni
     imats.add(new VolumetricDeviatoricMaterial(20000.0, 0.2)); // double e0, double ni
-    imats.add(new LinearElasticIsotropicBondSlip(2.0e8, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)); // Parametro default do aco: E = 2.0e8 kN/m2, springs influence area and angle
+    imats.add(new BondSlipBySpring(2.0e8, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)); // Parametro default do aco: E = 2.0e8 kN/m2, springs influence area and angle
+    imats.add(new BondSlipByContact(2.0e8, 0.0)); // Parametro default do aco: E = 2.0e8 kN/m2, contact area
+    imats.add(new BondSlipByEmbeddedBar(2.0e8, 0.0)); // Parametro default do aco: E = 2.0e8 kN/m2, embedded bar area
     imats.add(new ConcreteCohesiveCrack(20000.0, 0.2, 0.00002, 2.0, 416.67)); // double elast, double ni, double gf, double ft, double dint
     return imats;
   }
@@ -384,8 +386,14 @@ public abstract class Material implements Serializable, Documentable {
     if (ConcreteCohesiveCrack.class.getSimpleName().equals(mat)) {
       material = new ConcreteCohesiveCrack();
     }
-    if (LinearElasticIsotropicBondSlip.class.getSimpleName().equals(mat)) {
-      material = new LinearElasticIsotropicBondSlip();
+    if (BondSlipBySpring.class.getSimpleName().equals(mat)) {
+      material = new BondSlipBySpring();
+    }
+    if (BondSlipByContact.class.getSimpleName().equals(mat)) {
+      material = new BondSlipByContact();
+    } 
+    if (BondSlipByEmbeddedBar.class.getSimpleName().equals(mat)) {
+      material = new BondSlipByEmbeddedBar();
     } 
     if (LinearElasticIsotropic.class.getSimpleName().equals(mat)) {
       material = new LinearElasticIsotropic();
@@ -578,8 +586,14 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof ConcreteCohesiveCrack) {
       return ConcreteCohesiveCrack.class.getSimpleName();
     }
-    if (mat instanceof LinearElasticIsotropicBondSlip) {
-      return LinearElasticIsotropicBondSlip.class.getSimpleName();
+    if (mat instanceof BondSlipBySpring) {
+      return BondSlipBySpring.class.getSimpleName();
+    }
+    if (mat instanceof BondSlipByContact) {
+      return BondSlipByContact.class.getSimpleName();
+    }
+    if (mat instanceof BondSlipByEmbeddedBar) {
+      return BondSlipByEmbeddedBar.class.getSimpleName();
     }
     if (mat instanceof LinearElasticIsotropic) {
       return LinearElasticIsotropic.class.getSimpleName();
