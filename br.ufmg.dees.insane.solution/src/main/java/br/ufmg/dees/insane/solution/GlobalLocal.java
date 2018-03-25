@@ -622,8 +622,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         globalAssembler.setXp();
         globalAssembler.update();
 
-        IVector desl = globalAssembler.getX();
-        IVector forc = globalAssembler.getE();
+        IVector desl = globalAssembler.getXu();
+        IVector forc = globalAssembler.getFp();
         double strainEnergy = (desl.dot(forc)) / 2;
         System.out.println("\nStrain Energy, 3rd step = " + strainEnergy + "\n");
         
