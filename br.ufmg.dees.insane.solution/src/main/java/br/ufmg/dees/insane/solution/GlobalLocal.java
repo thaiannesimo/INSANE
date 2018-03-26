@@ -1474,7 +1474,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
           ListIterator<GFemElement> le = ((ArrayList<GFemElement>) auxElemGlobal.getElementValues("LOCAL_ELEMENTS")).listIterator();
           stop = false;
-          GFemElement auxElement = null;
+          ParametricElement auxElement = null;
           do {
             auxElement = le.next();
             for (int k = 0; k < auxElement.getIncidence().size(); k++) {
@@ -2040,21 +2040,46 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   // b is global coordinate and e1 is the element where global coordinate lies on that
   @SuppressWarnings("static-access")
-  public IVector giveMeDisplacement(double[] b, GFemElement e1) {
-    GFemElement e2 = e1;
-    if (((GFemElement) e1).isStep3()) {
-      e2 = ((GFemElement) e1.getElementValues("GLOBAL_ELEMENT"));
+  public IVector giveMeDisplacement(double[] b, ParametricElement e1) {
+    ParametricElement e2 = e1;
+    if (((ParametricElement) e1).isStep3()) {
+      e2 = ((ParametricElement) e1.getElementValues("GLOBAL_ELEMENT"));
       e2.setElementValues(e2.STEP_GL, 2);
     }
+    
+    
+    
     double[] g = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
     double[] nodalDisplacementOnDouble = e1.getStateVariables();
     IVector displacement = null;
-    IMatrix shapeFunction = ((EnrichedShape) e1.getShape()).getShapeFunction(g, e1);
-    IMatrix cN = e1.getLocalCartesianNodalCoordsMatrix();
-    IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
-    IMatrix shapeFunc = e1.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, cN);
-    int problemDimension = cN.getNumCol();
-    //
+    IMatrix shapeFunc = new IMatrix();
+    int problemDimension = 0;
+    AnalysisModel analysisModel;
+    
+    if(e1 instanceof GFemElement){
+          
+      EnrichedShape shape = (EnrichedShape) e1.getShape();
+      analysisModel = e1.getAnalysisModel(); 
+      
+      IMatrix  shapeFunction = shape.getShapeFunction(g, e1);
+      IMatrix cN = e1.getLocalCartesianNodalCoordsMatrix();
+      IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
+      shapeFunc = analysisModel.getStateVariablesOperator(localDerivates, shapeFunction, cN);
+      problemDimension = cN.getNumCol();
+    
+    } else {
+      
+      EnrichedShape shape = (EnrichedShape) e2.getShape();
+      analysisModel = e2.getAnalysisModel(); 
+      
+      IMatrix  shapeFunction = shape.getShapeFunction(g, e1);
+      IMatrix cN = e1.getLocalCartesianNodalCoordsMatrix();
+      IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
+      shapeFunc = analysisModel.getStateVariablesOperator(localDerivates, shapeFunction, cN);
+      problemDimension = cN.getNumCol();
+      
+    }
+    
     if (problemDimension == 2) {
       if (e1.getAnalysisModel() instanceof GFemReissnerMindlinPlate) {
         IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
@@ -2073,7 +2098,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
       displacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
     }
-    if (((GFemElement) e1).isStep3()) {
+    if (((ParametricElement) e1).isStep3()) {
       e2.setElementValues(e2.STEP_GL, 3);
     }
     return displacement;
