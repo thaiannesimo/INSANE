@@ -79,7 +79,7 @@ public abstract class ParametricElement extends Element {
    * @throws Exception An Exception can be thrown
    */
   public IVector getDegenerationDualInternalVariables(Degeneration dg) throws Exception {
-   IVector aux = this.getPointInternalVariables(dg);
+    IVector aux = this.getPointInternalVariables(dg);
     return dg.mountDualInternalVariableVector(aux);
   }
 

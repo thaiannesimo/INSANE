@@ -115,7 +115,10 @@ public abstract class Material implements Serializable, Documentable {
 
   /** The emissivity of this Material. */
   public static final String EMISSIVITY = "EMISSIVITY";
-
+  
+  /** The height of the Element for InterfaceElements. */
+  public static final String HIE = "HIE";
+  
   /**
    * Returns a matrix with the tangent material properties at zero internal variable.
    * @return a matrix with the tangent material properties at zero internal variable.
@@ -424,6 +427,9 @@ public abstract class Material implements Serializable, Documentable {
     if (FmbmCarreiraIngraffea.class.getSimpleName().equals(mat)) {
       material = new FmbmCarreiraIngraffea();
     }
+    if (FmbmCarreiraIngraffeaForCsda.class.getSimpleName().equals(mat)) {
+      material = new FmbmCarreiraIngraffeaForCsda();
+    }
     if (FmbmCarreira.class.getSimpleName().equals(mat)) {
       material = new FmbmCarreira();
     }
@@ -616,6 +622,9 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof FmbmCarreiraIngraffea) {
       return FmbmCarreiraIngraffea.class.getSimpleName();
     }
+    if (mat instanceof FmbmCarreiraIngraffeaForCsda) {
+      return FmbmCarreiraIngraffeaForCsda.class.getSimpleName();
+    }
     if (mat instanceof FmbmCarreira) {
       return FmbmCarreira.class.getSimpleName();
     }
@@ -800,6 +809,9 @@ public abstract class Material implements Serializable, Documentable {
       return false;
     }
     if (mat instanceof FmbmCarreiraIngraffea) {
+      return false;
+    }
+    if (mat instanceof FmbmCarreiraIngraffeaForCsda) {
       return false;
     }
     if (mat instanceof FmbmCarreira) {

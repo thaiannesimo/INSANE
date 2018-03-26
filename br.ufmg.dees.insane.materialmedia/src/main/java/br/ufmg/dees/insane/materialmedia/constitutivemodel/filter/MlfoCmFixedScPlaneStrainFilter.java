@@ -354,7 +354,7 @@ public class MlfoCmFixedScPlaneStrainFilter extends MlfConstitutiveModelFilter i
       IMatrix eigenvectors = new IMatrix(ievd.getV());
       eigenvectors.transpose();
       IMatrix transMatrix = am.getStrainTransformationMatrix(eigenvectors);
-      transMatrix.setIdentity();
+     // transMatrix.setIdentity();
       cv.put(MlfoCmFixedScAxisymmetricFilter.TRANSFORMATION_MATRIX, transMatrix);
 
       // Computing the crack limit
