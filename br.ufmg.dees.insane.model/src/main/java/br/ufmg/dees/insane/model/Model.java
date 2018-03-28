@@ -456,6 +456,7 @@ public abstract class Model extends Observable {
       elm = elms.next();
       if (elm.getLabel().equals(a.getLabel())) {
         elements.remove(elm);
+        break;
       }
     }
   }

@@ -614,16 +614,29 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     }
     
     withBondSlip = false;
-    for (int i = 0; i < discreteBars.size(); i++) {
-      bar = discreteBars.get(i);
-      if (((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial() instanceof LinearElasticIsotropicBondSlip) {
-        withBondSlip = true;
-        break;
-      }     
+    if (embeddedBars.size() != 0) {
+    	withBondSlip = true;
+    } else {
+        for (int i = 0; i < discreteBars.size(); i++) {
+            bar = discreteBars.get(i);
+            if (((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial() instanceof LinearElasticIsotropicBondSlip) {
+              withBondSlip = true;
+              break;
+            }     
+          }
     }
     
+    boolean discreteWithBondSlip = false;    
+    for (int i = 0; i < discreteBars.size(); i++) {
+        bar = discreteBars.get(i);
+        if (((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial() instanceof LinearElasticIsotropicBondSlip) {
+          discreteWithBondSlip = true;
+          break;
+        }     
+     }
+    
     HalfEdgeDataStructure dataStructure;
-    if (!withBondSlip) {
+    if (!discreteWithBondSlip) {
       dataStructure = dataStructureGraphicalEnvironment;
     } else {
       // Clone the data structure of graphical environment
@@ -1667,6 +1680,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     // Steel Reinforcing Bars //
     
     // Creates embedded bars
+    
     if (!embeddedBars.isEmpty()) {
       
       LinkedList<Face> faceList = dataStructure.getFacesList();
@@ -1709,9 +1723,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         
         newElement.setIncidence(oldElement.getIncidence());
         
-        if (model.getElement(oldElement.getLabel()) != null) {
-        	model.remove(oldElement);
-        }
+        
+        model.remove(oldElement);
         
         model.add(newElement);
         
@@ -1751,8 +1764,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         
         ReinforcedLayer barElement;
         
-        for (int j = 0; j < embeddedBars.size(); j++) {
-          bar = embeddedBars.get(j);
+        for (int j = 0; j < embeddedBarsFace.size(); j++) {
+          bar = embeddedBarsFace.get(j);
           barElement = new ReinforcedLayer();
           barElement.setLabel("Bar" + bar.getId());
           barElement.setAnalysisModel(barsAnalysisModel);
@@ -1853,9 +1866,10 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
           
         }
       }
-     
+      
     }
     
+     
     // Creates discrete bars
     if (!discreteBars.isEmpty()) {
       
@@ -1986,7 +2000,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     
     LinkedList<Edge> barsWithSpring = new LinkedList<Edge>();
     
-    if (withBondSlip) {
+    if (discreteWithBondSlip) {
       for (int i = 0; i < discreteBarsWithBondSlip.size(); i++) {
         bar = discreteBarsWithBondSlip.get(i);
         if (((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial().getMaterialValues().get(LinearElasticIsotropicBondSlip.AREA) == 0) {
@@ -2175,7 +2189,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     
     LinkedList<Edge> barsWithContactElements = new LinkedList<Edge>();
     
-    if (withBondSlip) {
+    if (discreteWithBondSlip) {
       for (int i = 0; i < discreteBarsWithBondSlip.size(); i++) {
         bar = discreteBarsWithBondSlip.get(i);
         if (((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial().getMaterialValues().get(LinearElasticIsotropicBondSlip.AREA) != 0) {
@@ -2516,28 +2530,31 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       }
       
       // Identify bars with bond slip
-      LinkedList<Edge> barsWithBondSlip = new LinkedList<Edge>();
-      for (int i = 0; i < this.barsDataStructure.getEdgesList().size(); i++) {
-        bar = this.barsDataStructure.getEdgesList().get(i);
-        if (((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial() instanceof LinearElasticIsotropicBondSlip) {
-          barsWithBondSlip.add(bar);
-        }
-      }
-      
-      Edge barWithBondSlip;
-      outerloop: for (int i = 0; i < barsWithBondSlip.size(); i++) {
-        barWithBondSlip = barsWithBondSlip.get(i);        
-        for (int j = 0; j < barsWithBondSlip.size(); j++) {
-          if (!barWithBondSlip.equals(barsWithBondSlip.get(j))
-              && (barWithBondSlip.getVStart().equals(barsWithBondSlip.get(j).getVStart())
-                  || barWithBondSlip.getVStart().equals(barsWithBondSlip.get(j).getVEnd()))
-              && (barWithBondSlip.getVEnd().equals(barsWithBondSlip.get(j).getVEnd())
-                  || barWithBondSlip.getVEnd().equals(barsWithBondSlip.get(j).getVStart()))) {
-            r++;
-            break outerloop;
+      if (o == 0) {
+    	  LinkedList<Edge> barsWithBondSlip = new LinkedList<Edge>();
+          for (int i = 0; i < this.barsDataStructure.getEdgesList().size(); i++) {
+            bar = this.barsDataStructure.getEdgesList().get(i);
+            if (((Degeneration) super.getDegenerationsMap().get(bar.getValue("DEGENERATION"))).getMaterial() instanceof LinearElasticIsotropicBondSlip) {
+              barsWithBondSlip.add(bar);
+            }
           }
-        }   
-      }     
+          
+          Edge barWithBondSlip;
+          outerloop: for (int i = 0; i < barsWithBondSlip.size(); i++) {
+            barWithBondSlip = barsWithBondSlip.get(i);        
+            for (int j = 0; j < barsWithBondSlip.size(); j++) {
+              if (!barWithBondSlip.equals(barsWithBondSlip.get(j))
+                  && (barWithBondSlip.getVStart().equals(barsWithBondSlip.get(j).getVStart())
+                      || barWithBondSlip.getVStart().equals(barsWithBondSlip.get(j).getVEnd()))
+                  && (barWithBondSlip.getVEnd().equals(barsWithBondSlip.get(j).getVEnd())
+                      || barWithBondSlip.getVEnd().equals(barsWithBondSlip.get(j).getVStart()))) {
+                r++;
+                break outerloop;
+              }
+            }   
+          }  
+      }
+         
     }
 
     String msg = "";

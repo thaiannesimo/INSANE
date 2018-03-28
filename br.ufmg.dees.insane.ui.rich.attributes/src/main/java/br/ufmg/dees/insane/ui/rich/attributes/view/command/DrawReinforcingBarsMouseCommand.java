@@ -229,7 +229,8 @@ public class DrawReinforcingBarsMouseCommand implements Command {
     
     // construction of the embedded reinforcing bar
 
-    LinkedList<Face> faceListClone = (LinkedList<Face>) dataStructureModel.getFacesList().clone();
+    LinkedList<Face> faceListClone = new LinkedList<Face>();
+    faceListClone.addAll(dataStructureModel.getFacesList());
 
     HalfEdge halfEdge;
     Boolean isInitialPointContainedInThisEdge = false;
@@ -243,14 +244,25 @@ public class DrawReinforcingBarsMouseCommand implements Command {
     ArrayList<IPoint3d> vertices = new ArrayList<IPoint3d>();
     ArrayList<IPoint3d> edgeInitialPoint = new ArrayList<IPoint3d>();
     Face faceClone;
-    Vertex initialPoint = v1;
-    Vertex finalPoint = v2;
+    Vertex initialPoint;
+    Vertex finalPoint;
     
     Face faceModel;
     String faceId;
     
     ArrayList<Edge> embeddedBarList;
     Edge embeddedBar;
+    
+    IPoint3d initialCoords = v1.getCoords();
+    IPoint3d finalCoords = v2.getCoords();
+    
+    ConstructVertex opMV = new ConstructVertex(dataStructureModel);
+    opMV.addVertex(initialCoords);
+    initialPoint = dataStructureModel.getVerticesList().getLast();
+    
+    opMV = new ConstructVertex(dataStructureModel);
+    opMV.addVertex(finalCoords);
+    finalPoint = dataStructureModel.getVerticesList().getLast();
     
     //verifies if the initial and the final point are contained in some edge
     for (int i = 0; i < faceListClone.size(); i++) {
@@ -294,7 +306,8 @@ public class DrawReinforcingBarsMouseCommand implements Command {
         } 
       }
     }
-
+    
+    
     if (isInitialPointContainedInSomeEdge && isFinalPointContainedInSomeEdge) {   
       for (int i = 0; i < faceListClone.size(); i++) {
         faceClone = faceListClone.get(i);
@@ -324,7 +337,7 @@ public class DrawReinforcingBarsMouseCommand implements Command {
               isEdgeIntersectedByBar = ComputationalGeometry.intersects(initialPoint.getCoords(), finalPoint.getCoords(), vertices.get(j), vertices.get(j + 1));
               if (isEdgeIntersectedByBar && vertices.get(j) != edgeInitialPoint.get(0) && vertices.get(j + 1) != edgeInitialPoint.get(1)) {
                 intersectionBarEdge = ComputationalGeometry.intersection(initialPoint.getCoords(), finalPoint.getCoords(), vertices.get(j), vertices.get(j + 1));
-                ConstructVertex opMV = new ConstructVertex(dataStructureModel);
+                opMV = new ConstructVertex(dataStructureModel);
                 opMV.addVertex(intersectionBarEdge);
                 vertexIntersectionBarEdge = dataStructureModel.getVerticesList().getLast();
                     
@@ -407,8 +420,7 @@ public class DrawReinforcingBarsMouseCommand implements Command {
               lineShape = (NcsUnidimensional) intFrame.getCombinable().getNCSQuadrilateralShape().getLineShape();
               
               if (!(lineShape instanceof L2)) {
-            	  
-              	ConstructVertex opMV;
+            	    	
                 double[] g = new double[2];
                 IVector n;
                 IPoint3d coords;
