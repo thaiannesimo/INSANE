@@ -74,8 +74,7 @@ public class LinearElasticIsotropicBondSlip extends LinearElasticIsotropic {
   public static final String SP4_ANGLE = "SP4_ANGLE"; 
 
   /**
-   * Constructs a Linear Elastic Isotropic Material with bond-slip and sets its label to
-   * "LinearElasticIsotropicBondSlip" and its shear factor to 1.
+   * Constructs a Linear Elastic Isotropic Material with bond-slip and sets its label to "LinearElasticIsotropicBondSlip".
    */
   public LinearElasticIsotropicBondSlip() {
     this.setLabel("LinearElasticIsotropicBondSlip");
