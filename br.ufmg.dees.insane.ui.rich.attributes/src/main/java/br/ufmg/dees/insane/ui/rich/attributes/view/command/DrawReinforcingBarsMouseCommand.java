@@ -77,6 +77,7 @@ public class DrawReinforcingBarsMouseCommand implements Command {
   private NcsUnidimensional lineAux = new L2();
   private boolean auxV1 = false;
   private boolean auxV2 = false;
+  private int auxV1V2 = 0;
 
   /**
    * Default constructor.
@@ -149,6 +150,7 @@ public class DrawReinforcingBarsMouseCommand implements Command {
       if (!aux) {
         ConstructVertex opMV = new ConstructVertex(dataStructureModel);
         opMV.addVertex(point);
+        auxV1V2++;
 
         if (clicks == 1) {
           v1 = dataStructureModel.getVerticesList().getLast();
@@ -181,6 +183,8 @@ public class DrawReinforcingBarsMouseCommand implements Command {
 
         ConstructVertex opMV = new ConstructVertex(dataStructureModel);
         opMV.addVertex(point);
+        auxV1V2++;
+        
         if (clicks == 1) {
           v1 = dataStructureModel.getVerticesList().getLast();
         } else {
@@ -244,8 +248,8 @@ public class DrawReinforcingBarsMouseCommand implements Command {
     ArrayList<IPoint3d> vertices = new ArrayList<IPoint3d>();
     ArrayList<IPoint3d> edgeInitialPoint = new ArrayList<IPoint3d>();
     Face faceClone;
-    Vertex initialPoint;
-    Vertex finalPoint;
+    Vertex initialPoint = null;
+    Vertex finalPoint = null;
     
     Face faceModel;
     String faceId;
@@ -253,16 +257,24 @@ public class DrawReinforcingBarsMouseCommand implements Command {
     ArrayList<Edge> embeddedBarList;
     Edge embeddedBar;
     
-    IPoint3d initialCoords = v1.getCoords();
-    IPoint3d finalCoords = v2.getCoords();
+    if (auxV1V2 == 0) {
+    	IPoint3d initialCoords = v1.getCoords();
+        IPoint3d finalCoords = v2.getCoords();
+        
+        ConstructVertex opMV = new ConstructVertex(dataStructureModel);
+        opMV.addVertex(initialCoords);
+        initialPoint = dataStructureModel.getVerticesList().getLast();
+        
+        opMV = new ConstructVertex(dataStructureModel);
+        opMV.addVertex(finalCoords);
+        finalPoint = dataStructureModel.getVerticesList().getLast();
+    }
     
-    ConstructVertex opMV = new ConstructVertex(dataStructureModel);
-    opMV.addVertex(initialCoords);
-    initialPoint = dataStructureModel.getVerticesList().getLast();
+    if (auxV1V2 != 0) {
+    	initialPoint = v1;
+    	finalPoint = v2;
+    }
     
-    opMV = new ConstructVertex(dataStructureModel);
-    opMV.addVertex(finalCoords);
-    finalPoint = dataStructureModel.getVerticesList().getLast();
     
     //verifies if the initial and the final point are contained in some edge
     for (int i = 0; i < faceListClone.size(); i++) {
@@ -337,7 +349,7 @@ public class DrawReinforcingBarsMouseCommand implements Command {
               isEdgeIntersectedByBar = ComputationalGeometry.intersects(initialPoint.getCoords(), finalPoint.getCoords(), vertices.get(j), vertices.get(j + 1));
               if (isEdgeIntersectedByBar && vertices.get(j) != edgeInitialPoint.get(0) && vertices.get(j + 1) != edgeInitialPoint.get(1)) {
                 intersectionBarEdge = ComputationalGeometry.intersection(initialPoint.getCoords(), finalPoint.getCoords(), vertices.get(j), vertices.get(j + 1));
-                opMV = new ConstructVertex(dataStructureModel);
+                ConstructVertex opMV = new ConstructVertex(dataStructureModel);
                 opMV.addVertex(intersectionBarEdge);
                 vertexIntersectionBarEdge = dataStructureModel.getVerticesList().getLast();
                     
@@ -439,7 +451,7 @@ public class DrawReinforcingBarsMouseCommand implements Command {
                 internalVertices.clear();
                   
                 for (int k = 1; k < (lineShape.getNumberOfNodes() - 1); k++) {
-                  opMV = new ConstructVertex(dataStructureModel);
+                  ConstructVertex opMV = new ConstructVertex(dataStructureModel);
 
                   g[0] = lineShape.getNaturalNodalCoords().getElement(0, k);
 

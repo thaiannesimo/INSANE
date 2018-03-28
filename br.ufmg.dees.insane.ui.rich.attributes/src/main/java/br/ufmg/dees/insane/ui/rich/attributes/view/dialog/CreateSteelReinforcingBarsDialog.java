@@ -927,16 +927,8 @@ public class CreateSteelReinforcingBarsDialog extends JDialog implements ActionL
               ArrayList<Edge> embeddedBarList;
               Edge embeddedBar;
               
-              IPoint3d initialCoords = v1.getCoords();
-              IPoint3d finalCoords = v2.getCoords();
-              
-              ConstructVertex opMV = new ConstructVertex(dataStructureModel);
-              opMV.addVertex(initialCoords);
-              initialPoint = dataStructureModel.getVerticesList().getLast();
-              
-              opMV = new ConstructVertex(dataStructureModel);
-              opMV.addVertex(finalCoords);
-              finalPoint = dataStructureModel.getVerticesList().getLast();
+              initialPoint = v1;
+              finalPoint = v2;
                   
               //verifies if the initial and the final point are contained in some edge
               for (int i = 0; i < faceListClone.size(); i++) {
@@ -1019,6 +1011,7 @@ public class CreateSteelReinforcingBarsDialog extends JDialog implements ActionL
                             isEdgeIntersectedByBar = ComputationalGeometry.intersects(initialPoint.getCoords(), finalPoint.getCoords(), vertices.get(j), vertices.get(j + 1));
                             if (isEdgeIntersectedByBar && vertices.get(j) != edgeInitialPoint.get(0) && vertices.get(j + 1) != edgeInitialPoint.get(1)) {
                               intersectionBarEdge = ComputationalGeometry.intersection(initialPoint.getCoords(), finalPoint.getCoords(), vertices.get(j), vertices.get(j + 1));
+                              ConstructVertex opMV = new ConstructVertex(dataStructureModel);
                               opMV = new ConstructVertex(dataStructureModel);
                               opMV.addVertex(intersectionBarEdge);
                               vertexIntersectionBarEdge = dataStructureModel.getVerticesList().getLast();
@@ -1122,6 +1115,7 @@ public class CreateSteelReinforcingBarsDialog extends JDialog implements ActionL
                               internalVertices.clear();
                                 
                               for (int k = 1; k < (lineShape.getNumberOfNodes() - 1); k++) {
+                            	ConstructVertex opMV = new ConstructVertex(dataStructureModel);
                                 opMV = new ConstructVertex(dataStructureModel);
 
                                 g[0] = lineShape.getNaturalNodalCoords().getElement(0, k);
