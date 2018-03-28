@@ -71,7 +71,6 @@ import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.CompositeElement;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.element.Layer;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
 import br.ufmg.dees.insane.model.femmodel.element.ReinforcedElement;
@@ -595,9 +594,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
    */
   @SuppressWarnings("unchecked")
   public FemModel buildFemModel(HalfEdgeDataStructure dataStructureGraphicalEnvironment) {
-    
-    
-    
+     
     LinkedList<Edge> bars = barsDataStructure.getEdgesList();
     LinkedList<Edge> discreteBarsWithBondSlip = null;
     LinkedList<Edge> discreteBars = new LinkedList<Edge>();
@@ -1723,9 +1720,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         
         newElement.setIncidence(oldElement.getIncidence());
         
-        
         model.remove(oldElement);
-        
+
         model.add(newElement);
         
         // creates the embedded bars related to the face
@@ -2374,11 +2370,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         model.add(leftContactElement);
       }
       
-      
-    
-                   
     }
-      
+    
     return model;
   }
 
