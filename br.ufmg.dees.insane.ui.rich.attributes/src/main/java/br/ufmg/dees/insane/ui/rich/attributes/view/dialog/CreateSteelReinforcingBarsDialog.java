@@ -904,7 +904,8 @@ public class CreateSteelReinforcingBarsDialog extends JDialog implements ActionL
             
               // construction of the embedded reinforcing bar
 
-              LinkedList<Face> faceListClone = (LinkedList<Face>) dataStructureModel.getFacesList().clone();
+              LinkedList<Face> faceListClone = new LinkedList<Face>();
+              faceListClone.addAll(dataStructureModel.getFacesList());
               
               HalfEdge halfEdge;
               Boolean isInitialPointContainedInThisEdge = false;
@@ -920,11 +921,14 @@ public class CreateSteelReinforcingBarsDialog extends JDialog implements ActionL
               Face faceClone;
               Face faceModel;
               String faceId;
-              Vertex initialPoint = v1;
-              Vertex finalPoint = v2;
+              Vertex initialPoint;
+              Vertex finalPoint;
               
               ArrayList<Edge> embeddedBarList;
               Edge embeddedBar;
+              
+              initialPoint = v1;
+              finalPoint = v2;
                   
               //verifies if the initial and the final point are contained in some edge
               for (int i = 0; i < faceListClone.size(); i++) {
@@ -1008,6 +1012,7 @@ public class CreateSteelReinforcingBarsDialog extends JDialog implements ActionL
                             if (isEdgeIntersectedByBar && vertices.get(j) != edgeInitialPoint.get(0) && vertices.get(j + 1) != edgeInitialPoint.get(1)) {
                               intersectionBarEdge = ComputationalGeometry.intersection(initialPoint.getCoords(), finalPoint.getCoords(), vertices.get(j), vertices.get(j + 1));
                               ConstructVertex opMV = new ConstructVertex(dataStructureModel);
+                              opMV = new ConstructVertex(dataStructureModel);
                               opMV.addVertex(intersectionBarEdge);
                               vertexIntersectionBarEdge = dataStructureModel.getVerticesList().getLast();
                                   
@@ -1092,7 +1097,6 @@ public class CreateSteelReinforcingBarsDialog extends JDialog implements ActionL
                             
                             if (!(lineShape instanceof L2)) {
                            
-                              ConstructVertex opMV;
                               double[] g = new double[2];
                               IVector n;
                               IPoint3d coords;
@@ -1111,6 +1115,7 @@ public class CreateSteelReinforcingBarsDialog extends JDialog implements ActionL
                               internalVertices.clear();
                                 
                               for (int k = 1; k < (lineShape.getNumberOfNodes() - 1); k++) {
+                            	ConstructVertex opMV = new ConstructVertex(dataStructureModel);
                                 opMV = new ConstructVertex(dataStructureModel);
 
                                 g[0] = lineShape.getNaturalNodalCoords().getElement(0, k);
