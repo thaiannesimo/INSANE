@@ -11578,7 +11578,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                     && auxElement.getIncidence().get(i).getNode().getCoords()[2] == z) {
                   stop = true;
                   currentMfreeNode = i;
-                  System.out.println("i:" + i + " " + auxElement.getIncidence().get(i).getNode() );
+              //    System.out.println("i:" + i + " " + auxElement.getIncidence().get(i).getNode() );
                   break;
                   
                 }
@@ -11662,10 +11662,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             
             for (int i = 0; i < auxElement.getIncidence().size(); i++) {
 
-              System.out.println("i: " + i + " " + auxElement.getIncidence().get(i).getNode().getLabel() + " " + auxElement.getIncidence().get(i).getNode());
+         //     System.out.println("i: " + i + " " + auxElement.getIncidence().get(i).getNode().getLabel() + " " + auxElement.getIncidence().get(i).getNode());
               for (int j = 0; j < auxElement.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getSize(); j++) {
                //está parando aqui agora 30-10-17 (problema no tamanho de n
-                System.out.println("j: " + j + " " + auxElement.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
+         //       System.out.println("j: " + j + " " + auxElement.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
                 variables.addElement(cont, auxElement.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
                 cont++;
               }

@@ -1549,6 +1549,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                 for (int k = 0; k < numberOfNodalDofLabels - 2; k++) {
                   newRestraints.addPointValue(currentNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
                 }
+                
                 currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
                 
                 ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
@@ -2077,6 +2078,15 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
       shapeFunc = analysisModel.getStateVariablesOperator(localDerivates, shapeFunction, cN);
       problemDimension = cN.getNumCol();
+      
+      
+//      analysisModel = e1.getAnalysisModel(); 
+//      
+//      IMatrix  shapeFunction = e1.getShape().getShapeFunction(g, e1);
+//      IMatrix cN = e1.getLocalCartesianNodalCoordsMatrix();
+//      IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
+//      shapeFunc = analysisModel.getStateVariablesOperator(localDerivates, shapeFunction, cN);
+//      problemDimension = cN.getNumCol();
       
     }
     
