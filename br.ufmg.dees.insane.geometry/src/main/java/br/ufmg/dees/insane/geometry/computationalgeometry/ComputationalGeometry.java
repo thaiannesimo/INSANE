@@ -742,7 +742,7 @@ public final class ComputationalGeometry {
           pFinal.getZ() - pInitial.getZ() };
       double[] v2 = { point.getX() - pInitial.getX(), point.getY() - pInitial.getY(), point.getZ() - pInitial.getZ() };
 
-      double tolerance = 1.0e-2;
+      double tolerance = 1.0e-6;
 
       // Checks whether the straight line formed by "pInitial" and "pFinal"
       // belongs to one of the planes formed by basis vectors and, if so,
