@@ -122,8 +122,8 @@ public class DiscontinuityByGfem {
    * (GFEM or SGFEM) and the Heaviside Function used (standard or linear)
    */
 
-  private String methodApproach;
-  private String heavisideApproach;
+  private String methodApproach = "GFEM";
+  private String heavisideApproach = "Standard";
 
   private boolean isCrackOnEdgeAndElementsOnRight = false;
 
