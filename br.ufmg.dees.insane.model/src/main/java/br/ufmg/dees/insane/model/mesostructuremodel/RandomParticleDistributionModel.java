@@ -89,10 +89,11 @@ public class RandomParticleDistributionModel extends Model {
   // pro setuper, pois o prenchimento do HEDS do BEM seria diferente. Acho que esse
   // metodo funciona pra FEM, GFEM e MFREE.
   /**
-   * Fill the Half Edge Data Structure of the model. The HEDS will be used to 
-   * perform geometric operations inside the data manager.
+   * Fill the Half Edge Data Structure of the region of the model in which some
+   * particle distribution will be done. The HEDS will be used to perform geometric 
+   * operations inside the data manager.
    * 
-   * @return The model geometry given by a Half Edge Data Structure.
+   * @return The model (or prescribed region) geometry given by a Half Edge Data Structure.
    */
   public HalfEdgeDataStructure getMyHalfEdgeDataStructure() {
     HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
