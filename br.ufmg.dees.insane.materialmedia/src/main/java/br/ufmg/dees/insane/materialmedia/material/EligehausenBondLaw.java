@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.material;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 /**
  * 
@@ -37,9 +38,11 @@ import java.io.Serializable;
  * @since August 2012,last modified July 2012
  */
 
-public class EligehausenBondLaw implements BondLaw, Serializable {
+public class EligehausenBondLaw extends BondLaw implements Serializable {
 
   private static final long serialVersionUID = 1L;
+  
+  public static final String DESCRIPTION = "Eligehausen Bond Law";
 
   private double s1 = 0.001;
 
@@ -52,7 +55,7 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
   private double tmax = 13500;
 
   private double tf = 5000;
-  private String label = "";
+  private String label = "Eligehausen Bond Law";
 
   /**
    * Constructor without parameters.
@@ -81,6 +84,39 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
     this.tmax = tmax;
   }
 
+  /**
+   * Constructor with map.
+   * 
+   * @param parameters The parameters of the Bond Law
+   */
+  public EligehausenBondLaw(HashMap<String, Double> parameters) {
+    this.setLabel("Eligehausen Bond Law");
+    super.setBondLawValues(parameters);
+    
+    this.s1 = parameters.get(BondLaw.s1);
+    this.s2 = parameters.get(BondLaw.s2);
+    this.s3 = parameters.get(BondLaw.s3);
+    this.alfa = parameters.get(BondLaw.alfa);
+    this.tf = parameters.get(BondLaw.tf);
+    this.tmax = parameters.get(BondLaw.tmax);
+  } 
+  
+  /**
+   * Return the list of parameters default.
+   * 
+   * @return the list of parameters default.
+   */
+  public static final HashMap<String, Double> getParametersDefault() {
+    HashMap<String, Double> parametersDefault = new HashMap<String, Double>(6);
+    parametersDefault.put(BondLaw.s1, 0.0);
+    parametersDefault.put(BondLaw.s2, 0.0);
+    parametersDefault.put(BondLaw.s3, 0.0);
+    parametersDefault.put(BondLaw.alfa, 0.0);
+    parametersDefault.put(BondLaw.tf, 0.0);
+    parametersDefault.put(BondLaw.tmax, 0.0);
+    return parametersDefault;   
+  }
+  
   /**
    * @return the s1
    */

@@ -60,6 +60,7 @@ public class ObjectsInfoSelectedCommand implements Command {
   private ArrayList<Vertex> vList;
   private ArrayList<Edge> eList;
   private ArrayList<Face> fList;
+  private ArrayList<Edge> bList; 
   private String info;
   private boolean hasFaces;
 
@@ -86,12 +87,13 @@ public class ObjectsInfoSelectedCommand implements Command {
     fList = controller.getSelectedFacesList();
     eList = controller.getSelectedEdgesList();
     vList = controller.getSelectedVerticesList();
+    bList = controller.getSelectedBarsList();
 
     NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
     numberFormat.setMaximumFractionDigits(3);
     numberFormat.setMinimumFractionDigits(3);
 
-    int size = fList.size() + eList.size() + vList.size();
+    int size = fList.size() + eList.size() + vList.size() + bList.size();
 
     info = "";
     info += bundle.getString("cmdOIS1");
@@ -112,6 +114,11 @@ public class ObjectsInfoSelectedCommand implements Command {
     } else {
       info += eList.size() + bundle.getString("cmdOIS7");
     }
+    if (bList.size() == 1) {
+        info += ", 1 selected bar";
+      } else {
+        info += ", selected bars";
+      }
     if (hasFaces) {
       if (fList.size() == 1) {
         info += bundle.getString("cmdOIS8");
@@ -141,6 +148,14 @@ public class ObjectsInfoSelectedCommand implements Command {
       }
       info += "\n";
     }
+    
+    if (bList.size() != 0) {
+        for (int e = 0; e < bList.size(); e++) {
+          info += "Bar" + bList.get(e).getId() + bundle.getString("cmdOIS13")
+              + bList.get(e).getVStart().getId() + bundle.getString("cmdOIS14") + bList.get(e).getVEnd().getId() + ").\n";
+        }
+        info += "\n";
+      }
 
     if (hasFaces) {
       if (fList.size() != 0) {

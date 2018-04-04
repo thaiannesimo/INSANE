@@ -1,0 +1,93 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.analysismodel;
+
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+/**
+ * A class representing GfemLine2D.
+ * 
+ * @author Felicio Bruzzi, Phillipe Alves, Roque Pitangueira, Leandro Lopes
+ * @since 2/2011
+ * @version 5/2017
+ */
+public class GFemLine2D extends Line2D implements GFemAnalysisModel {
+
+  private static final long serialVersionUID = 1L;
+
+  /**
+   * Constructs a GFemLine2D Analysis Model.
+   */
+  public GFemLine2D() {
+    super();
+  }
+
+  @Override
+  public String getLabel() {
+    return "GFemLine2D";
+  }
+
+  @Override
+  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+    IMatrix b = new IMatrix(1, 2 * d.getNumCol());
+    for (int i = 0; i < d.getNumCol(); i++) {
+      b.setElement(0, 2 * i, d.getElement(0, i));
+    }
+
+    return b;
+  }
+
+  @Override
+  public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn) {
+    IMatrix t = new IMatrix(dl.getNumCol(), dl.getNumCol());
+    t.setIdentity();
+    return t;
+  }
+
+  @Override
+  public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
+    IMatrix b = new IMatrix(1, 2 * dG.getNumCol());
+    for (int i = 0; i < dG.getNumCol(); i++) {
+      b.setElement(0, 2 * i, dG.getElement(0, i));
+    }
+
+    return b;
+  }
+
+  @Override
+  public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
+    return n;
+  }
+
+  @Override
+  public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+}

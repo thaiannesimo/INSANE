@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.material;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 /**
  * 
@@ -36,9 +37,11 @@ import java.io.Serializable;
  * @since September 2012
  */
 
-public class LinearBondLaw implements BondLaw, Serializable {
+public class LinearBondLaw extends BondLaw implements Serializable {
 
   private static final long serialVersionUID = 1L;
+  
+  public static final String DESCRIPTION = "Linear Bond Law";
 
   private double e = 1;
   private String label = "LinearBondLaw";
@@ -58,6 +61,29 @@ public class LinearBondLaw implements BondLaw, Serializable {
   public LinearBondLaw(double el) {
     this.setLabel("LinearBondLaw");
     this.e = el;
+  }
+  
+  /**
+   * Constructor with map.
+   * 
+   * @param parameters The parameters of the Bond Law
+   */
+  public LinearBondLaw(HashMap<String, Double> parameters) {
+    this.setLabel("LinearBondLaw");
+    super.setBondLawValues(parameters);
+    
+    this.e = parameters.get(BondLaw.e);
+  } 
+  
+  /**
+   * Return the list of parameters default.
+   * 
+   * @return the list of parameters default.
+   */
+  public static final HashMap<String, Double> getParametersDefault() {
+    HashMap<String, Double> parametersDefault = new HashMap<String, Double>(1);
+    parametersDefault.put(BondLaw.e, 0.0);
+    return parametersDefault;   
   }
 
   /**

@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.ui.rich.attributes.view.dialog;
 
+import br.ufmg.dees.insane.analysismodel.FrameElmAnalysis;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ThreePanelsTableLrr;
@@ -133,21 +134,18 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
    * @param faceList LinkedList of Faces
    */
   @SuppressWarnings("unchecked")
-  public ElementAttributesDialog(InternalInterfaceAttributes parent, LinkedList<Edge> edgeList,
-      LinkedList<Face> faceList) {
+  public ElementAttributesDialog(InternalInterfaceAttributes parent, LinkedList<Edge> edgeList, LinkedList<Face> faceList) {
     this.intFrame = parent;
     this.edgeList = edgeList;
     this.faceList = faceList;
     this.combinable = intFrame.getCombinable();
     this.dataStructure = ((IView) intFrame.getView()).getController().getModel();
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
-        intFrame.getOwner().getLocale());
-    this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
-        intFrame.getOwner().getLocale());
+    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", intFrame.getOwner().getLocale());
+    this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl", intFrame.getOwner().getLocale());
     this.loadingsID = combinable.getLoadingsLabels();
     this.w = 600;
     this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
-    if (faceList == null) {
+    if (combinable.getAnalysisModel() instanceof FrameElmAnalysis) {
       this.loadingsArray = new JComboBox[3];
     } else {
       this.loadingsArray = new JComboBox[0];
@@ -164,14 +162,13 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 
   /** Initializes the components of the dialog. */
   public void init() {
-    Image ico = Toolkit.getDefaultToolkit()
-        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     this.setIconImage(ico);
 
     tabbedPane = new JTabbedPane();
     this.setDimensionComponent(tabbedPane, new Dimension(480, 340));
     tabbedPane.add(bundle2.getString("dlgElementAttDegeneration"), getTabCS());
-    if (faceList == null) {
+    if (combinable.getAnalysisModel() instanceof FrameElmAnalysis) {
       tabbedPane.add(bundle2.getString("dlgElementAttTemperature"), getTabTempChanges());
       tabbedPane.add(bundle2.getString("dlgElementAttReleases"), getTabReleases());
       tabbedPane.add(bundle2.getString("dlgElementAttPreStrains"), getTabPreStrains());
@@ -320,8 +317,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
     panelTempChanges.setLayout(new BoxLayout(panelTempChanges, BoxLayout.X_AXIS));
     this.setDimensionComponent(panelTempChanges, new Dimension(w, 200));
 
-    ImageIcon img = new ImageIcon(
-        ClassLoader.getSystemResource("br/ufmg/dees/insane/images/TempChange100_pt-NOVOpeq.gif"));
+    ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/TempChange100_pt-NOVOpeq.gif"));
     panelTempChanges.add(getImagePanel(img));
 
     leftListTemp = new ArrayList<String>();
@@ -335,12 +331,8 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
     tableTemperature.enable();
 
     try {
-      // tableTemperature.setComponentValue(0, ((HashMap<String, Double>)
-      // dataStructure.getEdge(edgeList.get(0).getId()).getValue("TEMPERATURE-"
-      // + loadingsTemp.getSelectedItem())).get("Ts"));
       if (dataStructure.getEdge(edgeList.get(0).getId()).getValue("Temperature-" + leftListTemp.get(0)) != null) {
-        tableTemperature.setComponentValue(0,
-            (Double) dataStructure.getEdge(edgeList.get(0).getId()).getValue("Temperature-" + leftListTemp.get(0)));
+        tableTemperature.setComponentValue(0, (Double) dataStructure.getEdge(edgeList.get(0).getId()).getValue("Temperature-" + leftListTemp.get(0)));
       } else {
         tableTemperature.setComponentValue(0, "0.0");
       }
@@ -349,12 +341,8 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
     }
 
     try {
-      // tableTemperature.setComponentValue(1, ((HashMap<String, Double>)
-      // dataStructure.getEdge(edgeList.get(0).getId()).getValue("TEMPERATURE-"
-      // + loadingsTemp.getSelectedItem())).get("Tm"));
       if (dataStructure.getEdge(edgeList.get(0).getId()).getValue("Temperature-" + leftListTemp.get(1)) != null) {
-        tableTemperature.setComponentValue(1,
-            (Double) dataStructure.getEdge(edgeList.get(0).getId()).getValue("Temperature-" + leftListTemp.get(1)));
+        tableTemperature.setComponentValue(1, (Double) dataStructure.getEdge(edgeList.get(0).getId()).getValue("Temperature-" + leftListTemp.get(1)));
       } else {
         tableTemperature.setComponentValue(1, "0.0");
       }
@@ -363,12 +351,8 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
     }
 
     try {
-      // tableTemperature.setComponentValue(2, ((HashMap<String, Double>)
-      // dataStructure.getEdge(edgeList.get(0).getId()).getValue("TEMPERATURE-"
-      // + loadingsTemp.getSelectedItem())).get("Ti"));
       if (dataStructure.getEdge(edgeList.get(0).getId()).getValue("Temperature-" + leftListTemp.get(2)) != null) {
-        tableTemperature.setComponentValue(2,
-            (Double) dataStructure.getEdge(edgeList.get(0).getId()).getValue("Temperature-" + leftListTemp.get(2)));
+        tableTemperature.setComponentValue(2, (Double) dataStructure.getEdge(edgeList.get(0).getId()).getValue("Temperature-" + leftListTemp.get(2)));
       } else {
         tableTemperature.setComponentValue(2, "0.0");
       }
@@ -423,8 +407,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
     panelReleases.add(getImagePanel(img));
 
     tableReleases = new ThreePanelsTableLrr(panelReleases, leftList, ThreePanelsTableLrr.COMPONENT_JCHECKBOX, 133);
-    tableReleases.setHeader(bundle2.getString("dlgElementAttReleaseDirection"), bundle2.getString("valueI"),
-        bundle2.getString("valueF"));
+    tableReleases.setHeader(bundle2.getString("dlgElementAttReleaseDirection"), bundle2.getString("valueI"), bundle2.getString("valueF"));
     tableReleases.setColors(Color.BLACK, Color.GREEN);
     tableReleases.enable();
 
@@ -502,19 +485,14 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
     panelPreStrains.add(getImagePanel(img));
 
     tablePreStrains = new ThreePanelsTableLrr(panelPreStrains, leftList, ThreePanelsTableLrr.COMPONENT_JTEXTFIELD, 133);
-    tablePreStrains.setHeader(bundle2.getString("dlgElementAttPreStrainDirection"), bundle2.getString("valueI"),
-        bundle2.getString("valueF"));
+    tablePreStrains.setHeader(bundle2.getString("dlgElementAttPreStrainDirection"), bundle2.getString("valueI"), bundle2.getString("valueF"));
     tablePreStrains.setColors(Color.BLACK, Color.GREEN);
     tablePreStrains.enable();
 
     for (int i = 0; i < leftList.size(); i++) {
       try {
-        // tablePreStrains.setComponentValue(i, 1, ((HashMap<String, Double>)
-        // dataStructure.getEdge(edgeList.get(0).getId()).getValue("PRE_STRAINS-"
-        // + loadingsPS.getSelectedItem() + "-I")).get(leftList.get(i)));
         if (dataStructure.getEdge(edgeList.get(0).getId()).getValue("PreStrain-" + leftList.get(i) + "-I") != null) {
-          tablePreStrains.setComponentValue(i, 1,
-              (Double) dataStructure.getEdge(edgeList.get(0).getId()).getValue("PreStrain-" + leftList.get(i) + "-I"));
+          tablePreStrains.setComponentValue(i, 1, (Double) dataStructure.getEdge(edgeList.get(0).getId()).getValue("PreStrain-" + leftList.get(i) + "-I"));
         } else {
           tablePreStrains.setComponentValue(i, 1, "0.0");
         }
@@ -525,12 +503,8 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 
     for (int i = 0; i < leftList.size(); i++) {
       try {
-        // tablePreStrains.setComponentValue(i, 2, ((HashMap<String, Double>)
-        // dataStructure.getEdge(edgeList.get(0).getId()).getValue("PRE_STRAINS-"
-        // + loadingsPS.getSelectedItem() + "-F")).get(leftList.get(i)));
         if (dataStructure.getEdge(edgeList.get(0).getId()).getValue("PreStrain-" + leftList.get(i) + "-F") != null) {
-          tablePreStrains.setComponentValue(i, 2,
-              (Double) dataStructure.getEdge(edgeList.get(0).getId()).getValue("PreStrain-" + leftList.get(i) + "-F"));
+          tablePreStrains.setComponentValue(i, 2, (Double) dataStructure.getEdge(edgeList.get(0).getId()).getValue("PreStrain-" + leftList.get(i) + "-F"));
         } else {
           tablePreStrains.setComponentValue(i, 2, "0.0");
         }
@@ -587,20 +561,14 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
     panelIniEq.add(getImagePanel(img));
 
     tableIniEq = new ThreePanelsTableLrr(panelIniEq, leftList, ThreePanelsTableLrr.COMPONENT_JTEXTFIELD, 133);
-    tableIniEq.setHeader(bundle2.getString("dlgElementAttInitialEquivalentLoads"), bundle2.getString("valueI"),
-        bundle2.getString("valueF"));
+    tableIniEq.setHeader(bundle2.getString("dlgElementAttInitialEquivalentLoads"), bundle2.getString("valueI"), bundle2.getString("valueF"));
     tableIniEq.setColors(Color.BLACK, Color.GREEN);
     tableIniEq.enable();
 
     for (int i = 0; i < leftList.size(); i++) {
       try {
-        // tableIniEq.setComponentValue(i, 1,
-        // this.combinable.getLoading((String)
-        // loadingsEN.getSelectedItem()).getInitialEquivalentNodalLoads().get(edgeList.get(0).getId()
-        // + "-I").getDoublePointValue(i));
         if (dataStructure.getEdge(edgeList.get(0).getId()).getVStart().getValue("Force-" + leftList.get(i)) != null) {
-          tableIniEq.setComponentValue(i, 1,
-              (Double) dataStructure.getEdge(edgeList.get(0).getId()).getVStart().getValue("Force-" + leftList.get(i)));
+          tableIniEq.setComponentValue(i, 1, (Double) dataStructure.getEdge(edgeList.get(0).getId()).getVStart().getValue("Force-" + leftList.get(i)));
         } else {
           tableIniEq.setComponentValue(i, 1, "0.0");
         }
@@ -611,13 +579,8 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 
     for (int i = 0; i < leftList.size(); i++) {
       try {
-        // tableIniEq.setComponentValue(i, 2,
-        // this.combinable.getLoading((String)
-        // loadingsEN.getSelectedItem()).getInitialEquivalentNodalLoads().get(edgeList.get(0).getId()
-        // + "-F").getDoublePointValue(i));
         if (dataStructure.getEdge(edgeList.get(0).getId()).getVEnd().getValue("Force-" + leftList.get(i)) != null) {
-          tableIniEq.setComponentValue(i, 2,
-              (Double) dataStructure.getEdge(edgeList.get(0).getId()).getVEnd().getValue("Force-" + leftList.get(i)));
+          tableIniEq.setComponentValue(i, 2, (Double) dataStructure.getEdge(edgeList.get(0).getId()).getVEnd().getValue("Force-" + leftList.get(i)));
         } else {
           tableIniEq.setComponentValue(i, 2, "0.0");
         }
@@ -863,8 +826,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
         if (faceList == null) {
           String crossSectionName = (String) this.comboCS.getSelectedItem();
           for (int i = 0; i < edgeList.size(); i++) {
-            if (!crossSectionName.equals("")
-                && !crossSectionName.equals(bundle2.getString("dlgElementAttNoDegenerationsToSelect"))) {
+            if (!crossSectionName.equals("") && !crossSectionName.equals(bundle2.getString("dlgElementAttNoDegenerationsToSelect"))) {
               this.edgeList.get(i).setValue("DEGENERATION", crossSectionName);
             } else {
               // throw new NullPointerException();
@@ -873,8 +835,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
         } else {
           String crossSectionName = (String) this.comboCS.getSelectedItem();
           for (int i = 0; i < faceList.size(); i++) {
-            if (!crossSectionName.equals("")
-                && !crossSectionName.equals(bundle2.getString("dlgElementAttNoDegenerationsToSelect"))) {
+            if (!crossSectionName.equals("") && !crossSectionName.equals(bundle2.getString("dlgElementAttNoDegenerationsToSelect"))) {
               this.faceList.get(i).setValue("DEGENERATION", crossSectionName);
             } else {
               // throw new NullPointerException();
@@ -889,14 +850,8 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 
         this.intFrame.getView().getController().deSelectAll();
 
-        // } catch (NullPointerException exc) {
-        // JOptionPane.showMessageDialog(this,
-        // bundle2.getString("dlgElementAttWarning2")
-        // ----> "The cross section wasn't selected.", "Error Message",
-        // JOptionPane.ERROR_MESSAGE);
       } catch (NumberFormatException exc2) {
-        JOptionPane.showMessageDialog(this, bundle2.getString("dlgElementAttWarning"),
-            bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(this, bundle2.getString("dlgElementAttWarning"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
       }
 
     } else if (e.getSource() == btnCancel) {
@@ -927,8 +882,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
           valuesT.addPointValue((Double) tableTemperature.getComponentValue(k));
           this.edgeList.get(c).setValue("Temperature-" + leftListTemp.get(k), valuesT.getDoublePointValue(k));
         }
-        this.combinable.getLoading((String) loadingsTemp.getSelectedItem()).getTemperature()
-            .put(edgeList.get(c).getId(), valuesT);
+        this.combinable.getLoading((String) loadingsTemp.getSelectedItem()).getTemperature().put(edgeList.get(c).getId(), valuesT);
       }
 
     } else if (e.getSource() == btnAcceptRelease) {
@@ -991,10 +945,8 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
           valuesF.addPointValue((Double) tablePreStrains.getComponentValue(k, 2));
           this.edgeList.get(c).setValue("PreStrain-" + leftList.get(k) + "-F", valuesF.getDoublePointValue(k));
         }
-        this.combinable.getLoading((String) loadingsPS.getSelectedItem()).getPreStrains()
-            .put(edgeList.get(c).getId() + "-I", valuesI);
-        this.combinable.getLoading((String) loadingsPS.getSelectedItem()).getPreStrains()
-            .put(edgeList.get(c).getId() + "-F", valuesF);
+        this.combinable.getLoading((String) loadingsPS.getSelectedItem()).getPreStrains().put(edgeList.get(c).getId() + "-I", valuesI);
+        this.combinable.getLoading((String) loadingsPS.getSelectedItem()).getPreStrains().put(edgeList.get(c).getId() + "-F", valuesF);
       }
 
     } else if (e.getSource() == btnAcceptEN) {
@@ -1023,10 +975,8 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
           edgeList.get(c).getVStart().setValue("Force-" + leftList.get(k), valuesI.getDoublePointValue(k));
           edgeList.get(c).getVEnd().setValue("Force-" + leftList.get(k), valuesF.getDoublePointValue(k));
         }
-        this.combinable.getLoading((String) loadingsEN.getSelectedItem()).getInitialEquivalentNodalLoads()
-            .put(edgeList.get(c).getId() + "-I", valuesI);
-        this.combinable.getLoading((String) loadingsEN.getSelectedItem()).getInitialEquivalentNodalLoads()
-            .put(edgeList.get(c).getId() + "-F", valuesF);
+        this.combinable.getLoading((String) loadingsEN.getSelectedItem()).getInitialEquivalentNodalLoads().put(edgeList.get(c).getId() + "-I", valuesI);
+        this.combinable.getLoading((String) loadingsEN.getSelectedItem()).getInitialEquivalentNodalLoads().put(edgeList.get(c).getId() + "-F", valuesF);
       }
 
     } else if (e.getSource() == btnModifyTemp) {
@@ -1041,31 +991,19 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
       btnNewLoadingTemp.setEnabled(false);
 
       try {
-        // tableTemperature.setComponentValue(0, ((HashMap<String, Double>)
-        // dataStructure.getEdge(edgeList.get(0).getId()).getValue("TEMPERATURE-"
-        // + loadingsTemp.getSelectedItem())).get("Ts"));
-        tableTemperature.setComponentValue(0, this.combinable.getLoading((String) loadingsTemp.getSelectedItem())
-            .getTemperature().get(edgeList.get(0).getId()).getDoublePointValue(0));
+        tableTemperature.setComponentValue(0, this.combinable.getLoading((String) loadingsTemp.getSelectedItem()).getTemperature().get(edgeList.get(0).getId()).getDoublePointValue(0));
       } catch (NullPointerException e2) {
         tableTemperature.setComponentValue(0, "0.0");
       }
 
       try {
-        // tableTemperature.setComponentValue(1, ((HashMap<String, Double>)
-        // dataStructure.getEdge(edgeList.get(0).getId()).getValue("TEMPERATURE-"
-        // + loadingsTemp.getSelectedItem())).get("Tm"));
-        tableTemperature.setComponentValue(1, this.combinable.getLoading((String) loadingsTemp.getSelectedItem())
-            .getTemperature().get(edgeList.get(0).getId()).getDoublePointValue(1));
+        tableTemperature.setComponentValue(1, this.combinable.getLoading((String) loadingsTemp.getSelectedItem()).getTemperature().get(edgeList.get(0).getId()).getDoublePointValue(1));
       } catch (NullPointerException e2) {
         tableTemperature.setComponentValue(1, "0.0");
       }
 
       try {
-        // tableTemperature.setComponentValue(2, ((HashMap<String, Double>)
-        // dataStructure.getEdge(edgeList.get(0).getId()).getValue("TEMPERATURE-"
-        // + loadingsTemp.getSelectedItem())).get("Ti"));
-        tableTemperature.setComponentValue(2, this.combinable.getLoading((String) loadingsTemp.getSelectedItem())
-            .getTemperature().get(edgeList.get(0).getId()).getDoublePointValue(2));
+        tableTemperature.setComponentValue(2, this.combinable.getLoading((String) loadingsTemp.getSelectedItem()).getTemperature().get(edgeList.get(0).getId()).getDoublePointValue(2));
       } catch (NullPointerException e2) {
         tableTemperature.setComponentValue(2, "0.0");
       }
@@ -1116,11 +1054,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 
       for (int i = 0; i < leftList.size(); i++) {
         try {
-          // tablePreStrains.setComponentValue(i, 1, ((HashMap<String, Double>)
-          // dataStructure.getEdge(edgeList.get(0).getId()).getValue("PRE_STRAINS-"
-          // + loadingsPS.getSelectedItem() + "-I")).get(leftList.get(i)));
-          tablePreStrains.setComponentValue(i, 1, this.combinable.getLoading((String) loadingsPS.getSelectedItem())
-              .getPreStrains().get(edgeList.get(0).getId() + "-I").getDoublePointValue(i));
+          tablePreStrains.setComponentValue(i, 1, this.combinable.getLoading((String) loadingsPS.getSelectedItem()).getPreStrains().get(edgeList.get(0).getId() + "-I").getDoublePointValue(i));
         } catch (NullPointerException e2) {
           tablePreStrains.setComponentValue(i, 1, "0.0");
         }
@@ -1128,11 +1062,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 
       for (int i = 0; i < leftList.size(); i++) {
         try {
-          // tablePreStrains.setComponentValue(i, 2, ((HashMap<String, Double>)
-          // dataStructure.getEdge(edgeList.get(0).getId()).getValue("PRE_STRAINS-"
-          // + loadingsPS.getSelectedItem() + "-F")).get(leftList.get(i)));
-          tablePreStrains.setComponentValue(i, 2, this.combinable.getLoading((String) loadingsPS.getSelectedItem())
-              .getPreStrains().get(edgeList.get(0).getId() + "-F").getDoublePointValue(i));
+          tablePreStrains.setComponentValue(i, 2, this.combinable.getLoading((String) loadingsPS.getSelectedItem()).getPreStrains().get(edgeList.get(0).getId() + "-F").getDoublePointValue(i));
         } catch (NullPointerException e2) {
           tablePreStrains.setComponentValue(i, 2, "0.0");
         }
@@ -1151,8 +1081,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 
       for (int i = 0; i < leftList.size(); i++) {
         try {
-          tableIniEq.setComponentValue(i, 1, this.combinable.getLoading((String) loadingsEN.getSelectedItem())
-              .getInitialEquivalentNodalLoads().get(edgeList.get(0).getId() + "-I").getDoublePointValue(i));
+          tableIniEq.setComponentValue(i, 1, this.combinable.getLoading((String) loadingsEN.getSelectedItem()).getInitialEquivalentNodalLoads().get(edgeList.get(0).getId() + "-I").getDoublePointValue(i));
         } catch (NullPointerException e2) {
           tableIniEq.setComponentValue(i, 1, "0.0");
         }
@@ -1160,8 +1089,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 
       for (int i = 0; i < leftList.size(); i++) {
         try {
-          tableIniEq.setComponentValue(i, 2, this.combinable.getLoading((String) loadingsEN.getSelectedItem())
-              .getInitialEquivalentNodalLoads().get(edgeList.get(0).getId() + "-F").getDoublePointValue(i));
+          tableIniEq.setComponentValue(i, 2, this.combinable.getLoading((String) loadingsEN.getSelectedItem()).getInitialEquivalentNodalLoads().get(edgeList.get(0).getId() + "-F").getDoublePointValue(i));
         } catch (NullPointerException e2) {
           tableIniEq.setComponentValue(i, 2, "0.0");
         }

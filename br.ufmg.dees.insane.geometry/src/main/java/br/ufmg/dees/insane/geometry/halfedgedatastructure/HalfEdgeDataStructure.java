@@ -43,6 +43,7 @@ import java.awt.geom.GeneralPath;
 import java.io.Serializable;
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedList;
@@ -1990,6 +1991,7 @@ public class HalfEdgeDataStructure implements Serializable {
       opMV.addVertex(coords);
       newV = opMV.getVertex();
       newV.setId(v.getId());
+      newV.getValues().putAll(v.getValues());
     } else {
       newV = newDataStructure.getVertex(coords);
     }
@@ -2137,8 +2139,19 @@ public class HalfEdgeDataStructure implements Serializable {
         opME.addEdge(p1, p4, e.getShapeCurve());
         edge = opME.getEdge();
       }
+      
+      // copy internal vertices
+      LinkedList<Vertex> internalVertices = new LinkedList<Vertex>();
+      for (int i = 0; i < e.getRightHalfEdge().getInternalVertices().size(); i++) {
+        internalVertices.add(this.copyVertex(e.getRightHalfEdge().getInternalVertices().get(i)));
+        newVerticesList.remove(e.getRightHalfEdge().getInternalVertices().get(i));
+      }
+      edge.getRightHalfEdge().getInternalVertices().addAll(internalVertices);
+      Collections.reverse(internalVertices);
+      edge.getLeftHalfEdge().getInternalVertices().addAll(internalVertices);
 
       edge.setId(e.getId());
+      edge.getValues().putAll(e.getValues());
     } else {
       edge = newDataStructure.getEdge(e.getId());
     }
@@ -2153,15 +2166,14 @@ public class HalfEdgeDataStructure implements Serializable {
    * @param f the face to copy
    */
   private void copyFace(Face f) {
+    Face face = new Face();
+    
     for (int i = 0; i < f.getLoopList().size(); i++) {
       boolean isCircle = false;
       Edge e = new Edge();
       ArrayList<Edge> copiedEdgesForFaceList = new ArrayList<Edge>();
       // coping the edges (and vertices) of the face
-      if (f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge().getShapeCurve() instanceof Circle) { // if
-                                                                                                         // it's
-                                                                                                         // a
-                                                                                                         // circle
+      if (f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge().getShapeCurve() instanceof Circle) { // if it's a circle
         isCircle = true;
         e = this.copyEdge(f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge());
         newEdgesList.remove((Edge) f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge());
@@ -2196,7 +2208,7 @@ public class HalfEdgeDataStructure implements Serializable {
           newEdgesList.remove((Edge) edgesOfFaceList.get(j));
         }
       }
-      Face face = new Face();
+
       // composing the face
       LinkedList<HalfEdge> heList = newDataStructure.getHalfEdgesToFace(copiedEdgesForFaceList);
       if (i == 0) { // if external loop, create new face
@@ -2208,8 +2220,19 @@ public class HalfEdgeDataStructure implements Serializable {
               .setVertex(e.getVStart());
           newDataStructure.getFacesList().getLast().getLoopList().get(i).setHalfEdgeList(heList);
         }
-        face = this.getFacesList().getLast();
+        
+        face = opMF.getFace();
+        
+        // copy internal vertices
+        LinkedList<Vertex> internalVertices = new LinkedList<Vertex>();
+        for (int j = 0; j < f.getInternalVertices().size(); j++) {
+          internalVertices.add(this.copyVertex(f.getInternalVertices().get(j)));
+          newVerticesList.remove(f.getInternalVertices().get(j));
+        }
+        face.getInternalVertices().addAll(internalVertices);
+        
         face.setIndex(f.getId());
+        face.getValues().putAll(f.getValues());
       } else { // if internal loop, add hole to the face
         Loop loop = new Loop();
         loop.setHalfEdgeList(heList);

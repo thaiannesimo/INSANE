@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.material;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 /**
  * 
@@ -36,9 +37,11 @@ import java.io.Serializable;
  * @since September 2012
  */
 
-public class HawkinsBondLaw implements BondLaw, Serializable {
+public class HawkinsBondLaw extends BondLaw implements Serializable {
 
   private static final long serialVersionUID = 1L;
+  
+  public static final String DESCRIPTION = "Hawkins Bond Law";
 
   private double s1 = 0.001;
   private double s2 = 0.003;
@@ -66,7 +69,7 @@ public class HawkinsBondLaw implements BondLaw, Serializable {
    * @param tf tf
    */
   public HawkinsBondLaw(double s1, double s2, double s3, double t1, double tmax, double tf) {
-    this.setLabel("Eligehausen Bond Law");
+    this.setLabel("HawkinsBondLaw");
     this.s1 = s1;
     this.s2 = s2;
     this.s3 = s3;
@@ -74,7 +77,40 @@ public class HawkinsBondLaw implements BondLaw, Serializable {
     this.tf = tf;
     this.tmax = tmax;
   }
-
+  
+  /**
+   * Constructor with map.
+   * 
+   * @param parameters The parameters of the Bond Law
+   */
+  public HawkinsBondLaw(HashMap<String, Double> parameters) {
+    this.setLabel("HawkinsBondLaw");
+    super.setBondLawValues(parameters);
+    
+    this.s1 = parameters.get(BondLaw.s1);
+    this.s2 = parameters.get(BondLaw.s2);
+    this.s3 = parameters.get(BondLaw.s3);
+    this.t1 = parameters.get(BondLaw.t1);
+    this.tf = parameters.get(BondLaw.tf);
+    this.tmax = parameters.get(BondLaw.tmax);
+  } 
+  
+  /**
+   * Return the list of parameters default.
+   * 
+   * @return the list of parameters default.
+   */
+  public static final HashMap<String, Double> getParametersDefault() {
+    HashMap<String, Double> parametersDefault = new HashMap<String, Double>(6);
+    parametersDefault.put(BondLaw.s1, 0.0);
+    parametersDefault.put(BondLaw.s2, 0.0);
+    parametersDefault.put(BondLaw.s3, 0.0);
+    parametersDefault.put(BondLaw.t1, 0.0);
+    parametersDefault.put(BondLaw.tf, 0.0);
+    parametersDefault.put(BondLaw.tmax, 0.0);
+    return parametersDefault;   
+  }
+  
   /**
    * @return the s1
    */

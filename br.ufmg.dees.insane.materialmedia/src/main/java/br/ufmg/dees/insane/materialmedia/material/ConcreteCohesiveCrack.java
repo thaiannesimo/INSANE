@@ -26,11 +26,15 @@
 
 package br.ufmg.dees.insane.materialmedia.material;
 
-import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.Plane;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.OnePointConstModel;
 
 /**
  * @author Kelson Wolff
@@ -173,6 +177,14 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
   @Override
   public HashMap<String, Double> getMaterialValues(AnalysisModel am) {
     return super.getMaterialValues();
+  }
+  
+  @Override
+  public boolean isCombinable(ConstitutiveModel cm, AnalysisModel am) {
+    if (cm instanceof LinearElasticConstModel && am instanceof Plane) {
+      return true;
+    }
+    return false;
   }
 
 }

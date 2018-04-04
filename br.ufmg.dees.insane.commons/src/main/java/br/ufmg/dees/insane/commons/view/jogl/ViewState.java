@@ -45,6 +45,7 @@ import br.ufmg.dees.insane.commons.visualizable.ReleasesVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.RestraintsStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.RestraintsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.SelectionVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.SteelReinforcingBarsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.SpringsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
@@ -72,6 +73,7 @@ public class ViewState implements Serializable {
   private VertexStateVisualizable vertexStateVisualizable = new VertexStateVisualizable();
   private EdgeVisualizable edgeVisualizable = new EdgeVisualizable();
   private EdgeStateVisualizable edgeStateVisualizable = new EdgeStateVisualizable();
+  private SteelReinforcingBarsVisualizable steelReinforcingBarsVisualizable = new SteelReinforcingBarsVisualizable();
   private FaceVisualizable faceVisualizable = new FaceVisualizable();
   private LayerVisualizable layerVisualizable = new LayerVisualizable();
   private FaceStateVisualizable faceStateVisualizable = new FaceStateVisualizable();
@@ -612,6 +614,20 @@ public class ViewState implements Serializable {
     this.edgeStateVisualizable = edgeStateVisualizable;
   }
 
+  /**
+   * @return the steelReinforcingBarsVisualizable
+   */
+  public SteelReinforcingBarsVisualizable getSteelReinforcingBarsVisualizable() {
+    return steelReinforcingBarsVisualizable;
+  }
+  
+  /**
+   * @param steelReinforcingBarsVisualizable the steelReinforcingBarsVisualizable to set
+   */
+  public void setSteelReinforcingBarsVisualizable(SteelReinforcingBarsVisualizable steelReinforcingBarsVisualizable) {
+    this.steelReinforcingBarsVisualizable = steelReinforcingBarsVisualizable;
+  }
+  
   /**
    * @return the faceVisualizable
    */
