@@ -158,6 +158,9 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /** The nodal cloud. */
   public static final String CLOUD = "CLOUD";
+  
+  /** The local problem of this node (Global-Local Analysis) - HM*/
+  public static final String MY_LOCAL_MODEL = "MY_LOCAL_MODEL";
 
   /**
    * The key for possible master-slave restraints of this Node. False indicates the there is no master-slave relation
