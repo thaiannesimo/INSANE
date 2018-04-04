@@ -1964,9 +1964,9 @@ public abstract class Element implements Serializable, Comparable<Element> {
   /**
    * Returns the volume of the element.
    * 
-   * @return The volume of the element.
-   * 
    * @author Humberto Monteiro
+   * 
+   * @return The volume of the element.
    */
   public double getVolume() {
     ArrayList<IPoint3d> elmPts = new ArrayList<IPoint3d>();
@@ -1990,6 +1990,31 @@ public abstract class Element implements Serializable, Comparable<Element> {
     
     return volume;
   }
+  
+  /**
+   * Returns the vertices of this Element in a IPoint3d list
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @return The vertices of this Element (IPoint3d).
+   */
+  public ArrayList<IPoint3d> getVertices2() {
+    // Same as this.getVertices()
+    ArrayList<ElementNode> verticesElementNode = new ArrayList<ElementNode>();
+    ArrayList<ElementLine> edges = this.getShape().getLines(this.getIncidence());
+    for (int i = 0; i < edges.size(); i++) {
+      verticesElementNode.add(edges.get(i).getNodes().get(0));
+    }
+    
+    // Changing ElmentNode to IPoint3d
+    ArrayList<IPoint3d> verticesIPoint = new ArrayList<IPoint3d>();
+    for (int i = 0; i < verticesElementNode.size(); i++) {
+      verticesIPoint.add(verticesElementNode.get(i).getPoint());
+    }
+    
+    return verticesIPoint;
+  }
+
 
   public boolean hasChangedDegeneration() {
     return hasChangedDegeneration;
