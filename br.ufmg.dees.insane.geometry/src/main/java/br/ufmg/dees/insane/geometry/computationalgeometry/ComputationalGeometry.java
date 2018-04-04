@@ -1329,8 +1329,26 @@ public final class ComputationalGeometry {
     return (intersectionCount % 2 != 0);    
   }
   
+  /**
+   * Assuming that the passed edges form a closed polygon, this method
+   * tells whether the given point lies inside or outside the polygon
+   * using the Ray Casting Method. 2D only (XY).
+   * 
+   * <p>ADAPTED FROM: Achin Kumar 
+   * 
+   * <p>http://vinsol.com/blog/2016/08/04/ray-casting-algorithm/
+   * 
+   * <p>https://github.com/Infernus666/RayCast-android 
+   * 
+   * @author Humberto Monteiro
+   *
+   * @param polygon List with the polygon vertices in IPoint3d.
+   * @param point The point which one would like to check
+   * @return <code>true</code> if the point is inside the polygon.
+   *         <code>false</code> otherwise.
+   */
   public static boolean isPointInPolygonByRayCast2(ArrayList<IPoint3d> polygon, IPoint3d point) {
-    
+
     // Shooting a horizontal ray from the given point to +infinity
     IPoint3d pointInInfinity = new IPoint3d(Double.MAX_VALUE, point.getY());
     int intersectionCount = 0;
@@ -1340,7 +1358,7 @@ public final class ComputationalGeometry {
       int nextIndex = i + 1;
       IPoint3d initialPoint1 = polygon.get(i);
       IPoint3d finalPoint1 = polygon.get((nextIndex % polygon.size()));
-      
+            
       if (intersects2(initialPoint1, finalPoint1, point, pointInInfinity)) {
         intersectionCount++;   
       }
@@ -1354,6 +1372,135 @@ public final class ComputationalGeometry {
     return (intersectionCount % 2 != 0);    
   }
   
+  // TODO CHANGE isPointInPolygonByRayCast with the fail treatment
+  // TODO PUT isPointInPolygonByRayCast in isPointInOrOnPolygonByRayCast
+  /**
+   * Assuming that the passed edges form a closed polygon, this method
+   * tells whether the given point lies inside the polygon, outside the
+   * polygon or on a polygon edge using the Ray Casting Method and a 
+   * "Point on a line" method. 2D only (XY).
+   * 
+   * @see #isPointInPolygonByRayCast(ArrayList, IPoint3d)
+   * @see #isPointOnStraightLine(IPoint3d, IPoint3d, IPoint3d)
+   * 
+   * @author Humberto Monteiro
+   *
+   * @param polygon List with the polygon edges.
+   * @param point The point which one would like to check.
+   * @return <code>true</code> if the point is in or on the polygon.
+   *         <code>false</code> otherwise.
+   */
+  public static boolean isPointInOrOnPolygonByRayCast(ArrayList<Edge> polygon, 
+      IPoint3d point) {
+    
+    // Checking if point is on an edge of the polygon
+    for (Edge edge : polygon) {
+      IPoint3d initialPoint1 = edge.getVStart().getCoords();
+      IPoint3d finalPoint1 = edge.getVEnd().getCoords();
+      //boolean isOn = isPointOnStraightLine(point, initialPoint1, finalPoint1);
+      if (isPointOnStraightLine(point, initialPoint1, finalPoint1)) {
+        return true;             
+      }
+    }
+    
+    // TODO CHANGE THIS PART (CALL isPointInPolygonByRayCast)
+    
+    // Shooting a horizontal ray from the given point to +infinity
+    IPoint3d pointInInfinity = new IPoint3d(Double.MAX_VALUE, point.getY());
+    int intersectionCount = 0;
+    
+    // Picking an edge and checking the intersection between the ray and the edge.
+    for (Edge edge : polygon) {
+      IPoint3d initialPoint1 = edge.getVStart().getCoords();
+      IPoint3d finalPoint1 = edge.getVEnd().getCoords();
+      
+      /* If Ycoord. of 'point' is the same of some 'polygon' vertex Ycoord., the method
+       * potentially fails. So 'point' is slightly moved (on y) to perform the check.
+       */
+      IPoint3d newPoint = new IPoint3d(point);
+      if (point.getY() == initialPoint1.getY() || point.getY() == finalPoint1.getY()) {
+        double delta = 1.0e-6;
+        newPoint.setY(point.getY() - delta);
+      }
+
+      // Checking the intersection between the ray and the edge
+      if (intersects2(initialPoint1, finalPoint1, newPoint, pointInInfinity)) {
+        intersectionCount++;   
+      }
+    }
+    
+    // System.out.println("Intersections: " + intersectionCount);
+    
+    /* If intersectionCount is even (including 0) the point is outside the polygon;
+     * if it is odd, the point lies inside the polygon.
+     */
+    return (intersectionCount % 2 != 0);      
+  }
+  
+  /**
+   * Assuming that the passed edges form a closed polygon, this method
+   * tells whether the given point lies inside the polygon, outside the
+   * polygon or on a polygon edge using the Ray Casting Method and a 
+   * "Point on a line" method. 2D only (XY).
+   * 
+   * @see #isPointInPolygonByRayCast2(ArrayList, IPoint3d)
+   * @see #isPointOnStraightLine(IPoint3d, IPoint3d, IPoint3d)
+   * 
+   * @author Humberto Monteiro
+   *
+   * @param polygon List with the polygon vertices in IPoint3d.
+   * @param point The point which one would like to check
+   * @return <code>true</code> if the point is in or on the polygon.
+   *         <code>false</code> otherwise.
+   */
+  public static boolean isPointInOrOnPolygonByRayCast2(ArrayList<IPoint3d> polygon, 
+      IPoint3d point) {
+    
+    // Checking if point is on an edge of the polygon
+    for (int i = 0; i < polygon.size(); i++) {
+      int nextIndex = i + 1;
+      IPoint3d initialPoint1 = polygon.get(i);
+      IPoint3d finalPoint1 = polygon.get((nextIndex % polygon.size()));
+      //boolean isOn = isPointOnStraightLine(point, initialPoint1, finalPoint1);
+      if (isPointOnStraightLine(point, initialPoint1, finalPoint1)) {
+        return true;             
+      }
+    }
+    
+    // TODO CHANGE THIS PART (CALL isPointInPolygonByRayCast)
+    
+    // Shooting a horizontal ray from the given point to +infinity
+    IPoint3d pointInInfinity = new IPoint3d(Double.MAX_VALUE, point.getY());
+    int intersectionCount = 0;
+    
+    // Picking an edge and checking the intersection between the ray and the edge.
+    for (int i = 0; i < polygon.size(); i++) {
+      int nextIndex = i + 1;
+      IPoint3d initialPoint1 = polygon.get(i);
+      IPoint3d finalPoint1 = polygon.get((nextIndex % polygon.size()));
+      
+      /* If Ycoord. of 'point' is the same of some 'polygon' vertex Ycoord., the method
+       * potentially fails. So 'point' is slightly moved (on y) to perform the check.
+       */
+      IPoint3d newPoint = new IPoint3d(point);
+      if (point.getY() == initialPoint1.getY() || point.getY() == finalPoint1.getY()) {
+        double delta = 1.0e-6;
+        newPoint.setY(point.getY() - delta);
+      }
+
+      // Checking the intersection between the ray and the edge
+      if (intersects2(initialPoint1, finalPoint1, newPoint, pointInInfinity)) {
+        intersectionCount++;   
+      }
+    }
+    
+    // System.out.println("Intersections: " + intersectionCount);
+    
+    /* If intersectionCount is even (including 0) the point is outside the polygon;
+     * if it is odd, the point lies inside the polygon.
+     */
+    return (intersectionCount % 2 != 0);      
+  }
   
   /**
    * Checks whether a given point is inside a circle or not.
@@ -1674,10 +1821,10 @@ public final class ComputationalGeometry {
   }
   
   /**
-   * Returns the closest point to inputPoint on the segment 
-   * linePoint1-to-linePoint2. 2D only (XY).
+   * Returns the closest point to 'inputPoint' on the segment 
+   * 'linePoint1-to-linePoint2'. 2D only (XY).
    * 
-   * ADAPTED FROM:
+   * <p>ADAPTED FROM:
    * 
    * @author Humberto Monteiro
    *  
@@ -1800,6 +1947,10 @@ public final class ComputationalGeometry {
    * where minDistLimiter is a input parameter, and characteristicDimension is taken as a 
    * average radius of a circumscribed circle used to generate the polygon.
    * 
+   * <p>*NOTE*: TODO TO BE IMPROVED - as stated above, the method do not check the intersection 
+   * between two edges, but the distance from a vertex to an edge. It would be better to check 
+   * the intersection, but for the original application of the method, this was not a problem.   *  
+   * 
    * @author Humberto Monteiro
    * 
    * @param poly1 The list of vertices of the first polygon.
@@ -1818,11 +1969,13 @@ public final class ComputationalGeometry {
     // Transforming 'poly1' to ArrayList<Edge> to use in the check
     ArrayList<Vertex> polyVert1 = new ArrayList<Vertex>();
     ArrayList<Edge> polyEdges1 = new ArrayList<Edge>();
+    
     // IPoint3d to Vertex
     for (int i = 0; i < poly1.size(); i++) {
       Vertex v = new Vertex(("" + i), poly1.get(i));
       polyVert1.add(i, v);
     }
+    
     // Creating edges
     for (int i = 0; i < polyVert1.size(); i++) {
       int nextIndex = i + 1;
@@ -1835,11 +1988,13 @@ public final class ComputationalGeometry {
     // Transforming 'poly2' to ArrayList<Edge> to use in the check
     ArrayList<Vertex> polyVert2 = new ArrayList<Vertex>();
     ArrayList<Edge> polyEdges2 = new ArrayList<Edge>();
+    
     // IPoint3d to Vertex
     for (int i = 0; i < poly2.size(); i++) {
       Vertex v = new Vertex(("" + i), poly2.get(i));
       polyVert2.add(i, v);
     }
+    
     // Creating edges
     for (int i = 0; i < polyVert2.size(); i++) {
       int nextIndex = i + 1;
@@ -1853,7 +2008,7 @@ public final class ComputationalGeometry {
     boolean pt1Inside2 = false;
     
     // Checking if any point of 'poly1' is inside 'poly2'
-    // isso é suficiente para mim, desde que a particula nao seja mto distorcida
+    // (this was enough for me, as long as the polygons weren't too distorted - HM)
     for (IPoint3d pt1 : poly1) {
       pt1Inside2 = isPointInPolygonByRayCast(polyEdges2, pt1);
       if (pt1Inside2) {
@@ -1861,7 +2016,7 @@ public final class ComputationalGeometry {
       }
     }
     
-    //TODO alterar para checagem de intersecao de arestas
+    //TODO CHANGE TO EDGE INTERSECTION 
 //    boolean intersect = false;
 //    // Checking if there are intersections between 'poly1' and 'poly2' edges
 //    for (int i = 0; i < poly1.size(); i++) {
@@ -1930,4 +2085,36 @@ public final class ComputationalGeometry {
     return overlap;
   }
      
+  public static void main(String[] args) {
+    IPoint3d p1 = new IPoint3d(0, 0);
+    IPoint3d p2 = new IPoint3d(2, 1);
+    IPoint3d p3 = new IPoint3d(2, 2);
+    IPoint3d p4 = new IPoint3d(0, 1);
+    IPoint3d p5 = new IPoint3d(0.5, 0.25);
+    IPoint3d p6 = new IPoint3d(2.5, 2.5);
+    IPoint3d p7 = new IPoint3d(2, 1.5);
+    ArrayList<IPoint3d> poly = new ArrayList<IPoint3d>();
+    poly.add(p1);
+    poly.add(p2);
+    poly.add(p3);
+    //poly.add(p4);
+    boolean isP1In = isPointInOrOnPolygonByRayCast2(poly, p1);//true
+    boolean isP2In = isPointInOrOnPolygonByRayCast2(poly, p2);//true
+    boolean isP3In = isPointInOrOnPolygonByRayCast2(poly, p3);//true
+    boolean isP4 = isPointInPolygonByRayCast2(poly, p4);//false
+    boolean isP4In = isPointInOrOnPolygonByRayCast2(poly, p4);//false
+    boolean isP5In = isPointInOrOnPolygonByRayCast2(poly, p5);//true
+    boolean isP6In = isPointInOrOnPolygonByRayCast2(poly, p6);//false
+    boolean isP7In = isPointInOrOnPolygonByRayCast2(poly, p7);//true
+    System.out.println("P1: " + isP1In);
+    System.out.println("P2: " + isP2In);
+    System.out.println("P3: " +isP3In);
+    System.out.println("P4 (pointIn): " + isP4);
+    System.out.println("P4: " +isP4In);
+    System.out.println("P5: " +isP5In);
+    System.out.println("P6: " +isP6In);
+    System.out.println("P7: " +isP7In);
+    
+    
+  }
 } // end of this class
