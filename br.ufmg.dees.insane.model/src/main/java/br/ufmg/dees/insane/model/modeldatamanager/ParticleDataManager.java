@@ -212,6 +212,7 @@ public class ParticleDataManager extends ModelDataManager {
       // Getting the domain area
       ArrayList<IPoint3d> boundaryPoints = new ArrayList<IPoint3d>(); 
       for (Vertex boundVert : boundaryVertices) {
+        // Changing Vertex to IPoint3d
         IPoint3d boundPoint = boundVert.getCoords();
         boundaryPoints.add(boundPoint);
       }
@@ -350,12 +351,7 @@ public class ParticleDataManager extends ModelDataManager {
                * area from the remaining area
                */
               remainingArea -= particleArea;
-              this.particleList.add(particle);
-              
-//              String summary = numberFormat.format(particle.getPosition().getX()) 
-//              + " " + numberFormat.format(particle.getPosition().getY()) + " "  
-//              + numberFormat.format(particle.getCharacteristicDimension()) + ",";  
-//              System.out.println(summary);       
+              this.particleList.add(particle);     
            
             } else {
               continue placeLoop;
@@ -373,9 +369,7 @@ public class ParticleDataManager extends ModelDataManager {
       
       // For the summary
       leftArea = remainingArea;
-      area = domainArea;
-      
-      
+      area = domainArea; 
       
       // Three dimensional problem
       // TODO 3D case
