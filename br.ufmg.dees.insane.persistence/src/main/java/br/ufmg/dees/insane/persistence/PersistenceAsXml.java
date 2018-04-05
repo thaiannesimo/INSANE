@@ -11624,7 +11624,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             IMatrix shape = null;
             IMatrix n = null;
             
-  //          System.out.println("auxElement: " + auxElement.getLabel());
+            System.out.println("Persistence auxElement: " + auxElement.getLabel());
   //          System.out.println("naturalCoords: " + naturalCoords[0] + " " + naturalCoords[1]);
             
             //PU do elemento Global (eu acho)
@@ -11635,14 +11635,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               n = auxElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
 
             } else if (auxElement instanceof QuadrilateralCell){
-           //  MfreeNode mfreeNode = (MfreeNode) auxElement.getIncidence().get(currentMfreeNode).getNode();
-           //   IMatrix aux = mfreeNode.getShapeFunctions();
-           //   shape = aux.getMatrix(0, 0, 1, aux.getNumCol());
-           //   localDerivates = aux.getMatrix(1, 0, aux.getNumRow(), aux.getNumCol());
-             // n = auxElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shape.toVector(), cN);
-           //   auxElement.getAnalysisModel().getStateVariablesOperator(shape, shape, shape);
-           
-              
+ 
               EnrichedShape shapeAux = ((EnrichedShape) auxElemGlobal.getShape());
              
               shape = shapeAux.getShapeFunction(naturalCoords, auxElement);
@@ -11664,15 +11657,19 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
          //     System.out.println("i: " + i + " " + auxElement.getIncidence().get(i).getNode().getLabel() + " " + auxElement.getIncidence().get(i).getNode());
               for (int j = 0; j < auxElement.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getSize(); j++) {
-               //está parando aqui agora 30-10-17 (problema no tamanho de n
-         //       System.out.println("j: " + j + " " + auxElement.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
+         //     System.out.println("j: " + j + " " + auxElement.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
                 variables.addElement(cont, auxElement.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
                 cont++;
               }
             }
 
             IVector stateVariable = n.mul(variables);
-
+            System.out.println("Persistence node: " + node.getLabel()); 
+            System.out.println("Persistence n: " + n.toString()); 
+            System.out.println("Persistence variables: " + variables.toString()); 
+            System.out.println("Persistence stateVariable: " + stateVariable.toString()); 
+            
+            
             for (int i = 0; i < stateVariable.getSize(); i++) {
               elmDisplacements.addChild(fac.createOMText(String.valueOf(fmt.format(stateVariable.getElement(i)))));
               if (i != stateVariable.getSize() - 1) {

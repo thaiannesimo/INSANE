@@ -1559,6 +1559,12 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                 // nodal enriched displacement
                 double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 2);
                 double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
+              
+                System.out.println("GlobalLocal currentNode: " + currentNode.getLabel()); 
+                System.out.println("GlobalLocal stateVar x: " + stateVar); 
+                System.out.println("GlobalLocal glStateVariable x: " + glStateVariable); 
+                System.out.println("GlobalLocal finalNodalDisp x: " + finalNodalDisp); 
+                
                 stateVariable.addDoublePointValue(0, finalNodalDisp);
 
                 // 2nd dof
@@ -1566,7 +1572,12 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                 glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 1);
                 finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(1);
                 stateVariable.addDoublePointValue(1, finalNodalDisp);
-
+                
+                System.out.println("GlobalLocal currentNode: " + currentNode.getLabel()); 
+                System.out.println("GlobalLocal stateVar y: " + stateVar); 
+                System.out.println("GlobalLocal glStateVariable y: " + glStateVariable); 
+                System.out.println("GlobalLocal finalNodalDisp y: " + finalNodalDisp); 
+                
                 currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
 
 //                for (int k = 2; k < numberOfNodalDofLabels - 2; k++) {
