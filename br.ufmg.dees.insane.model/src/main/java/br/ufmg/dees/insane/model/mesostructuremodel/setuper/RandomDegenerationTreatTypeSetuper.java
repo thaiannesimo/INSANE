@@ -73,6 +73,7 @@ public class RandomDegenerationTreatTypeSetuper implements Setuper {
         combineMaterialProperties(model, elmDgn, phaseDgn, ih);   
       } else {
         // Just change the entire elmDgn and re-init element
+        // TODO NAO PRECISA DISSO AQUI! CHAMAR combineMaterialProperties com ih = 1 
         element.getDegenerations().remove(elmDgn);
         element.getDegenerations().add(i, phaseDgn);
         initElement(element);
