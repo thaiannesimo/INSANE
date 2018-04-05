@@ -53,7 +53,7 @@ public class RandomParticleDistributionModel extends Model {
   /** The class responsible to setup numericalModel with the particle information. */
   private Setuper setuper;
     
-  /** The data manager. */
+  /** The data manager, the class who generates the particles. */
   private ParticleDataManager dataManager;
   
   /** A list of labels of nodes which represent the corners of the region in which the  
