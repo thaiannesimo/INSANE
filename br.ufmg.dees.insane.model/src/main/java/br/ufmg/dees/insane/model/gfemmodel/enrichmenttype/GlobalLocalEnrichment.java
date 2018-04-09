@@ -181,7 +181,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
       IVector functionDisplacement = new IVector(0);
       IMatrix cN = new IMatrix();
       int problemDimension = 0;
-      boolean deg = false; 
+     // boolean deg = false; 
       
       ArrayList<Degeneration> degList = localElement.getDegenerations();
 
@@ -193,7 +193,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
   //      System.out.println("degX: " + degX + " degY: " + degY); 
   //      System.out.println("   X: " + natCoord[0] + "    Y: " + natCoord[1]); 
         
-        double tol = 0.000001;
+        double tol = 0.0001;
           
         if (Math.abs(degX-natCoord[0]) <  tol  && degX/natCoord[0] > 0.0 
             && Math.abs(degY-natCoord[1]) <  tol && degY/natCoord[1] > 0.0) {
@@ -232,7 +232,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
           functionDisplacement = shapeFunc.mul(nodesDisplacements);
           cN = localElement.getLocalCartesianNodalCoordsMatrix();
           problemDimension = cN.getNumCol();
-           deg = true; 
+     //     deg = true; 
           break;
         } //end if
       } //end for
@@ -246,8 +246,8 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 //        
 //      if (Math.abs(degX-natCoord[0]) <  tol  && degX/natCoord[0] > 0.0 
 //          && Math.abs(degY-natCoord[1]) <  tol && degY/natCoord[1] > 0.0) {
-      if (!deg) {
-        double tol = 0.000001;
+//      if (!deg) {
+        double tol = 0.0001;
         
         ArrayList<ElementNode> localIncidence = localElement.getIncidence();
       //  System.out.println("naturalCoordsInGlobalCoords: " + naturalCoordsInGlobalCoords.toString());      
@@ -300,7 +300,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
           }
           
         }
-      }
+      //}
 
  
         
@@ -471,17 +471,17 @@ public class GlobalLocalEnrichment extends EnrichmentType {
       father.setElementValues(father.STEP_GL, 3);
       
       ArrayList<Degeneration> degList = localElement.getDegenerations();
-      boolean deg = false; 
+     // boolean deg = false; 
       
       // finding the current degeneration
       for (int i = 0; i < degList.size(); i++) {
         double degX = degList.get(i).getRepresentation().getNaturalcoords().toDouble()[0];
         double degY = degList.get(i).getRepresentation().getNaturalcoords().toDouble()[1];        
 
-        double tol = 0.000001;
+        double tol = 0.0001;
         if (Math.abs(degX-natCoord[0]) <  tol  && degX/natCoord[0] > 0.0 
             && Math.abs(degY-natCoord[1]) <  tol && degY/natCoord[1] > 0.0) {
-          deg =true; 
+     //     deg =true; 
           
           Degeneration dg = degList.get(i);
 
@@ -556,8 +556,8 @@ public class GlobalLocalEnrichment extends EnrichmentType {
       
 
       
-        if (!deg) {
-          double tol = 0.000001;
+      //  if (!deg) {
+          double tol = 0.0001;
           
           ArrayList<ElementNode> localIncidence = localElement.getIncidence();
         //  System.out.println("naturalCoordsInGlobalCoords: " + naturalCoordsInGlobalCoords.toString());      
@@ -648,7 +648,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
         }
           }
         
-      }
+      //}
       
       
     }
@@ -774,7 +774,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
       father.setElementValues(father.STEP_GL, 3);
       
       ArrayList<Degeneration> degList = localElement.getDegenerations();
-      boolean deg = false; 
+    //  boolean deg = false; 
       
       // finding the current degeneration
       for (int i = 0; i < degList.size(); i++) {
@@ -782,11 +782,11 @@ public class GlobalLocalEnrichment extends EnrichmentType {
           double degX = degList.get(i).getRepresentation().getNaturalcoords().toDouble()[0];
           double degY = degList.get(i).getRepresentation().getNaturalcoords().toDouble()[1];        
 
-          double tol = 0.000001;
+          double tol = 0.0001;
           if (Math.abs(degX-natCoord[0]) <  tol  && degX/natCoord[0] > 0.0 
               && Math.abs(degY-natCoord[1]) <  tol && degY/natCoord[1] > 0.0) {
             
-            deg =true;   
+     //       deg =true;   
           Degeneration dg = degList.get(i);
 
           // the support domain (a mfreenode arraylist) => get node's dual
@@ -858,8 +858,8 @@ public class GlobalLocalEnrichment extends EnrichmentType {
       }
       
       
-      if (!deg) {
-        double tol = 0.000001;
+ //     if (!deg) {
+        double tol = 0.0001;
         
         ArrayList<ElementNode> localIncidence = localElement.getIncidence();
       //  System.out.println("naturalCoordsInGlobalCoords: " + naturalCoordsInGlobalCoords.toString());      
@@ -949,7 +949,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 
         }
       }
-      }
+   //   }
       
       
       
