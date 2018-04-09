@@ -2058,8 +2058,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       e2 = ((ParametricElement) e1.getElementValues("GLOBAL_ELEMENT"));
       e2.setElementValues(e2.STEP_GL, 2);
     }
-    
-    
+     
     
     double[] g = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
     double[] nodalDisplacementOnDouble = e1.getStateVariables();

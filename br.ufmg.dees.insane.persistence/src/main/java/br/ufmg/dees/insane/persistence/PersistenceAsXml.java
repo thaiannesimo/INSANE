@@ -11653,17 +11653,19 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             int cont = 0;
               
             
-            for (int i = 0; i < auxElement.getIncidence().size(); i++) {
+            //Esta parte do código está errada **** Estão sendo pegos os resultados do problema LOCAL
+            for (int i = 0; i < auxElemGlobal.getIncidence().size(); i++) {
 
          //     System.out.println("i: " + i + " " + auxElement.getIncidence().get(i).getNode().getLabel() + " " + auxElement.getIncidence().get(i).getNode());
-              for (int j = 0; j < auxElement.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getSize(); j++) {
+              for (int j = 0; j < auxElemGlobal.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getSize(); j++) {
          //     System.out.println("j: " + j + " " + auxElement.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
-                variables.addElement(cont, auxElement.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
+                variables.addElement(cont, auxElemGlobal.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
                 cont++;
               }
             }
 
             IVector stateVariable = n.mul(variables);
+            
             System.out.println("Persistence node: " + node.getLabel()); 
             System.out.println("Persistence n: " + n.toString()); 
             System.out.println("Persistence variables: " + variables.toString()); 
