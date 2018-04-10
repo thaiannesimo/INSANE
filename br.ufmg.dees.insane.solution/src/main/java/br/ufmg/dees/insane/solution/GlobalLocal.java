@@ -69,6 +69,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementLineValue;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.FemValues;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressIntensityFactors;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressMethod;
@@ -2078,46 +2079,93 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       shapeFunc = analysisModel.getStateVariablesOperator(localDerivates, shapeFunction, cN);
       problemDimension = cN.getNumCol();
     
+      
+      if (problemDimension == 2) {
+        if (e1.getAnalysisModel() instanceof GFemReissnerMindlinPlate) {
+          IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
+          displacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
+          //
+        } else {
+          IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+          for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+            nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+            nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+          }
+          IMatrix shapeF = ((EnrichedShape) e1.getShape()).getShapeFunction(g, e1);
+          displacement = shapeF.mulDiagonal(nodalDisplacement);
+        }
+      } else if (problemDimension == 3) {
+        IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
+        displacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
+      }
+      
     } else {
       
-      EnrichedShape shape = (EnrichedShape) e2.getShape();
-      analysisModel = e2.getAnalysisModel(); 
+      double tol = 0.0001;
       
-      IMatrix  shapeFunction = shape.getShapeFunction(g, e1);
-      IMatrix cN = e1.getLocalCartesianNodalCoordsMatrix();
-      IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
-      shapeFunc = analysisModel.getStateVariablesOperator(localDerivates, shapeFunction, cN);
-      problemDimension = cN.getNumCol();
+      ArrayList<ElementNode> localIncidence = e1.getIncidence();
+    //  System.out.println("naturalCoordsInGlobalCoords: " + naturalCoordsInGlobalCoords.toString());      
       
+      for(int i = 0; i< localIncidence.size();i++){
       
-//      analysisModel = e1.getAnalysisModel(); 
+        IPoint3d nodeCoords = localIncidence.get(i).getPoint();
+      
+       // System.out.println("nodeCoords: " + nodeCoords.getX() + " " + nodeCoords.getY()); 
+        
+        if (Math.abs(nodeCoords.getX() - b[0]) < tol &&
+            (nodeCoords.getX()/b[0]) > 0.0 && 
+           (Math.abs(nodeCoords.getY() - b[1]) < tol &&
+            (nodeCoords.getY()/b[1]) > 0.0)) {
+
+         //   System.out.println("In " + naturalCoordsInGlobalCoords.toString()); 
+          
+            MfreeNode n = (MfreeNode) localIncidence.get(i).getNode();
+            
+          // the support domain (a mfreenode arraylist) => get node's dual
+          // variables and add to a vector
+
+          ArrayList<MfreeNode> sd = (ArrayList<MfreeNode>) n.getSupportDomain();
+          IVector nodesDisplacements = new IVector(sd.size() * sd.get(0).getNodeValues("STATE_VARIABLE").getSize());
+          
+
+          int count = 0;
+          for (int j = 0; j < sd.size(); j++) {
+
+            PointValues pv = sd.get(j).getNodeValues("STATE_VARIABLE");
+
+            for (int k = 0; k < pv.getSize(); k++) {
+              nodesDisplacements.setElement(count, pv.getDoublePointValue(k));
+              count++;
+            }
+
+          }
+
+          IMatrix shapeFunctionAux = (IMatrix) n.getShapeFunctions();
+
+          IMatrix shapeFunction = shapeFunctionAux.getMatrix(0, 0, 1, shapeFunctionAux.getNumCol());
+
+          shapeFunc = e1.getAnalysisModel().getStateVariablesOperator(shapeFunction, shapeFunction,
+              shapeFunction);
+
+          displacement = shapeFunc.mul(nodesDisplacements);
+         
+
+        }
+        
+      }
+//      EnrichedShape shape = (EnrichedShape) e2.getShape();
+//      analysisModel = e2.getAnalysisModel(); 
 //      
-//      IMatrix  shapeFunction = e1.getShape().getShapeFunction(g, e1);
+//      IMatrix  shapeFunction = shape.getShapeFunction(g, e1);
 //      IMatrix cN = e1.getLocalCartesianNodalCoordsMatrix();
 //      IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
 //      shapeFunc = analysisModel.getStateVariablesOperator(localDerivates, shapeFunction, cN);
 //      problemDimension = cN.getNumCol();
       
+     
     }
     
-    if (problemDimension == 2) {
-      if (e1.getAnalysisModel() instanceof GFemReissnerMindlinPlate) {
-        IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
-        displacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
-        //
-      } else {
-        IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-        for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
-          nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
-          nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
-        }
-        IMatrix shapeF = ((EnrichedShape) e1.getShape()).getShapeFunction(g, e1);
-        displacement = shapeF.mulDiagonal(nodalDisplacement);
-      }
-    } else if (problemDimension == 3) {
-      IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
-      displacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
-    }
+ 
     if (((ParametricElement) e1).isStep3()) {
       e2.setElementValues(e2.STEP_GL, 3);
     }
