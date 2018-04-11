@@ -7623,6 +7623,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     ParticleDataManager dataManager = new ParticleDataManager();
     ((RandomParticleDistributionModel) this.getModel()).setDataManager(dataManager); 
 
+    // TODO CREATE IF-ELSE [if generate particles in processing -> all the code beneath
+    //                      else -> read a particle list]
+    
     try {
       OMElement root = readXmlFile(fileName);
       String ns = root.getNamespace().getNamespaceURI();
@@ -13820,7 +13823,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmDgnLabels.addChild(fac.createOMText(((ParticleDataManager) dataManager).getPrescribedPercentage().get(i) + ""));
         }
         elmPartParam.addChild(elmPerc);
-      }      
+      } 
+      
+      //TODO CREATE PARTICLE LIST!
 
       elmModel.addChild(elmPartParam);
 
