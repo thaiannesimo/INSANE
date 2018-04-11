@@ -120,6 +120,9 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_PLANE_STRESS_BEAM)) {
       modI = new BemPlaneStressBeam();
     }
+    if (Solver.getProblem().equals(ModelSelector.BEM_SIMPLE_TRACTION)) {
+      modI = new BemSimpleTraction();
+    }
 
     // ----------------------------------------------------------------
 
