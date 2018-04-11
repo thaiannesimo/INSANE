@@ -8,13 +8,26 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukart;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukartSimo;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukartVree;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicropolar;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicrostretch;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationOzbolt;
+import br.ufmg.dees.insane.materialmedia.degeneration.PlaneShellThickness;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Thickness;
+import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegeneration;
+import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
+import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * This class manages all the model-type data (nodes, elements, degenerations etc.)
@@ -151,7 +164,7 @@ public class GlobalLocalDataManager extends ModelDataManager {
    * 
    * @return A list with the boundary edges of the inputed model.
    */
-  public ArrayList<Edge> geModelBoundaryEdges(Model model) {
+  public ArrayList<Edge> getModelBoundaryEdges(Model model) {
     HalfEdgeDataStructure heds = getModelHalfEdgeDataStructure(model);
     ArrayList<Edge> boundaryEdges = heds.getBoundaryEdges(); 
     return boundaryEdges;
@@ -381,11 +394,10 @@ public class GlobalLocalDataManager extends ModelDataManager {
   public ArrayList<Node> getEnrichedGlobalNodes() {
     ArrayList<Node> enrichedNodes = new ArrayList<Node>();
     for (Node node : this.globalModel.getNodesList()) {
-      
+      // Considering that the 'key' has been set when the nodal local model had been created  
       if (node.getNodeValues().get(Node.MY_LOCAL_MODEL) != null) { 
         enrichedNodes.add(node);       
-      }
-      
+      }     
     }    
     return enrichedNodes;
   }
@@ -535,8 +547,154 @@ public class GlobalLocalDataManager extends ModelDataManager {
     
     return globalCloudsList;
   }
-
   
+  /**
+   * Maps all the integration points (degenerations) of a model to other one.
+   * 
+   * <p>It maps the natural coordinates of all 'model1'-integration points
+   * to natural coordinates within 'model2' domain.  
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param modelOne The model containing the integration points to be mapped.
+   * @param modelTwo The other model in which the integration points will be mapped.
+   * @return A list with the mapped degenerations (whose representation have been 
+   *         changed to different natural coordinates).
+   */
+  public ArrayList<Degeneration> mapIntegrationPointsBetweenModels(Model modelOne, Model modelTwo) {
+    ArrayList<Degeneration> mappedDegenerations = new ArrayList<Degeneration>();
+    
+    // Getting a degeneration (integration point) of model1
+    for (Element elemInOne : modelOne.getElementsList() ) {
+      
+      for (Degeneration dgnInOne : elemInOne.getDegenerations()) {
+        
+        // Getting the cartesian coords. of the degeneration
+        double[] dgnNaturalCoordsInOne = dgnInOne.getRepresentation().getNaturalcoords().toDouble();
+        IVector dgnCartesianCoordsVec = elemInOne.getCartesianPointCoords(dgnNaturalCoordsInOne);
+        IPoint3d dgnCartesianCoords = new IPoint3d(dgnCartesianCoordsVec.toDoubleArray());
+        
+        // Looping the elements of model2 to check where the degeneration lies
+        for (Element elemInTwo : modelTwo.getElementsList()) {
+          
+          // Checking if the degeneration is inside the current element of model2
+          boolean dgnBelongsToElemInTwo = ComputationalGeometry
+              .isPointInOrOnPolygonByRayCast2(elemInTwo.getVertices2(), dgnCartesianCoords);
+          if (dgnBelongsToElemInTwo) {
+            /* Get the nat. coords. of the dgn. and then clone the dgn. and change its 
+             * Representation nat. coords. Then break! (so 'dgn' will be mapped to the first 
+             * looped element in model2 elements list - 'dgn' could fall inside or on the edge 
+             * of 'elemInTwo') 
+             * "When the constitutive models (CM) are different it would be necessary to change the CM" - HM
+             */
+            INaturalCoords dgnNaturalCoordsInTwo = elemInTwo.getNaturalCoords2(dgnCartesianCoords);
+            Degeneration dgnInTwo = cloneDegeneration(dgnInOne);
+            dgnInTwo.getRepresentation().setNaturalcoords(dgnNaturalCoordsInTwo);
+            mappedDegenerations.add(dgnInTwo);
+            break;
+          }
+        }
+      }
+    }
+    return mappedDegenerations;
+  }
+  
+  private Degeneration cloneDegeneration(Degeneration dg) {
+    Degeneration dgn = null;
+    if (dg instanceof PrescribedDegeneration) {
+      try {
+        dgn = (PrescribedDegeneration) ((PrescribedDegeneration) dg).clone();
+      } catch (CloneNotSupportedException e) {
+        e.printStackTrace();
+      }
+    } else if (dg instanceof UnifiedMicroplaneDegeneration) {
+      try {
+        dgn = (UnifiedMicroplaneDegeneration) ((UnifiedMicroplaneDegeneration) dg).clone();
+        for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+          try {
+            dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+          } catch (CloneNotSupportedException e) {
+            e.printStackTrace();
+          }
+        }
+      } catch (CloneNotSupportedException e1) {
+        e1.printStackTrace();
+      }
+    } else if (dg instanceof MicroplaneDegenerationOzbolt) {
+      try {
+        dgn = (MicroplaneDegenerationOzbolt) ((MicroplaneDegenerationOzbolt) dg).clone();
+        for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+          try {
+            dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+          } catch (CloneNotSupportedException e) {
+            e.printStackTrace();
+          }
+        }
+      } catch (CloneNotSupportedException e1) {
+        e1.printStackTrace();
+      }
+    } else if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
+      try {
+        dgn = (MicroplaneDegenerationLeukart) ((MicroplaneDegenerationLeukart) dg).clone();
+        for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+          try {
+            dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+          } catch (CloneNotSupportedException e) {
+            e.printStackTrace();
+          }
+        }
+      } catch (CloneNotSupportedException e1) {
+        e1.printStackTrace();
+      }
+    } else if (dg instanceof MicroplaneDegenerationMicrostretch) {
+      try {
+        dgn = (MicroplaneDegenerationMicrostretch) ((MicroplaneDegenerationMicrostretch) dg).clone();
+        for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+          try {
+            dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+          } catch (CloneNotSupportedException e) {
+            e.printStackTrace();
+          }
+        }
+      } catch (CloneNotSupportedException e1) {
+        e1.printStackTrace();
+      }
+    } else if (dg instanceof MicroplaneDegenerationMicropolar) {
+      try {
+        dgn = (MicroplaneDegenerationMicropolar) ((MicroplaneDegenerationMicropolar) dg).clone();
+        for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+          try {
+            dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+          } catch (CloneNotSupportedException e) {
+            e.printStackTrace();
+          }
+        }
+      } catch (CloneNotSupportedException e1) {
+        e1.printStackTrace();
+      }
+    } else if (dg instanceof Thickness) {
+      dgn = new Thickness();
+      dgn.setOriginalLabel(dg.getOriginalLabel());
+      for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+        try {
+          (dgn).add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+        } catch (CloneNotSupportedException e) {
+          e.printStackTrace();
+        }
+      }
+    } else if (dg instanceof PlaneShellThickness) {
+      dgn = new PlaneShellThickness();
+      dgn.setOriginalLabel(dg.getOriginalLabel());
+      for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+        try {
+          (dgn).add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+        } catch (CloneNotSupportedException e) {
+          e.printStackTrace();
+        }
+      }
+    }
+    return dgn;
+  }
   
  
   
