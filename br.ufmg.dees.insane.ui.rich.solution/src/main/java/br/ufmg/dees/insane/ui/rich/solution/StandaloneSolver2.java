@@ -80,8 +80,8 @@ public class StandaloneSolver2 {
     long startTime = System.currentTimeMillis();
      
     // Getting input file
-    //File dir = new File(ROOT_PATH + SUB_PATH);
-    File dir = new File("/PastaLocal/Humberto/InsaneSimulations");
+    File dir = new File(ROOT_PATH + SUB_PATH);
+    //File dir = new File("/PastaLocal/Humberto/InsaneSimulations");
     
     if (dir.isDirectory()) {      
       File[] files = getInputFiles(dir);
