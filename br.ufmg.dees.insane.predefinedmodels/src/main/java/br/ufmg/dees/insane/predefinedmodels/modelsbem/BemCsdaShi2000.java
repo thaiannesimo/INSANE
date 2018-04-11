@@ -81,12 +81,12 @@ public class BemCsdaShi2000 extends BemModelInstance {
   
   private static double d = s + w + (n * w);
 
-  private static double bigElemSize = 5.0;
+  private static double largeElemSize = 5.0;
   private static double smallElemSize = 1.0;
   
-  private static int neBsup = (int) (0.5 * b / bigElemSize);
+  private static int neBsup = (int) (0.5 * b / largeElemSize);
   private static int neA = (int) (a / smallElemSize);
-  private static int neHcoarse = (int) (0.5 * (h - d) / bigElemSize);
+  private static int neHcoarse = (int) (0.5 * (h - d) / largeElemSize);
   private static int neHref1 = (int) (0.5 * (d + s - w) / smallElemSize);
   private static int neHref2 = (int) (0.5 * (d - s - w) / smallElemSize);
   
@@ -133,13 +133,13 @@ public class BemCsdaShi2000 extends BemModelInstance {
     GeometryCorner c08 = new GeometryCorner("c08", Mesh.BPV_FF, new IPoint3d(b, 0.5 * (h + d))); 
     cornersGeometryI.add(c08);
     
-    GeometryCorner c09 = new GeometryCorner("c09", Mesh.BPV_TT, new IPoint3d(b, h)); 
+    GeometryCorner c09 = new GeometryCorner("c09", Mesh.BPV_FT, new IPoint3d(b, h)); 
     cornersGeometryI.add(c09);
     
-    GeometryCorner c10 = new GeometryCorner("c10", Mesh.BPV_TT, new IPoint3d(0.5 * b, h)); 
+    GeometryCorner c10 = new GeometryCorner("c10", Mesh.BPV_FT, new IPoint3d(0.5 * b, h)); 
     cornersGeometryI.add(c10);
     
-    GeometryCorner c11 = new GeometryCorner("c11", Mesh.BPV_TT, new IPoint3d(0.0, h)); 
+    GeometryCorner c11 = new GeometryCorner("c11", Mesh.BPV_FT, new IPoint3d(0.0, h)); 
     cornersGeometryI.add(c11);
     
     GeometryCorner c12 = new GeometryCorner("c12", Mesh.BPV_FF, new IPoint3d(0.0, 0.5 * (h + d))); 
@@ -200,10 +200,10 @@ public class BemCsdaShi2000 extends BemModelInstance {
     GeometryEdge edgeC08C09 = new GeometryLine("edgeC08C09", Mesh.BPV_FF, c08, c09, neHcoarse, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC08C09);
     
-    GeometryEdge edgeC09C10 = new GeometryLine("edgeC09C10", Mesh.BPV_TT, c09, c10, neBsup, Shapes.LINEAR); 
+    GeometryEdge edgeC09C10 = new GeometryLine("edgeC09C10", Mesh.BPV_FT, c09, c10, neBsup, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC09C10);
     
-    GeometryEdge edgeC10C11 = new GeometryLine("edgeC10C11", Mesh.BPV_TT, c10, c11, neBsup, Shapes.LINEAR); 
+    GeometryEdge edgeC10C11 = new GeometryLine("edgeC10C11", Mesh.BPV_FT, c10, c11, neBsup, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC10C11);
     
     GeometryEdge edgeC11C12 = new GeometryLine("edgeC11C12", Mesh.BPV_FF, c11, c12, neHcoarse, Shapes.LINEAR); 
@@ -427,7 +427,7 @@ public class BemCsdaShi2000 extends BemModelInstance {
       // params[0] = Gf, params[1] = ro, params[2] = k, params[3] = beta.
       // If sd = true, strong discontinuity regime directly begins after
       // the elastic regime and no bifurcation analysis is performed.
-      boolean sd = true;
+      boolean sd = false;
       double[] param = new double[] {gf, (ft / Math.sqrt(dE)), 0.01, 0.9};
       MaterialSelector.setExponentialForCsdaSimoJu(model, 0, dE, dNu, param, sd);
       return true;
