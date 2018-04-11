@@ -1961,6 +1961,15 @@ public abstract class Element implements Serializable, Comparable<Element> {
     this.integrationPointType = integrationPointType;
   }
   
+
+  public boolean hasChangedDegeneration() {
+    return hasChangedDegeneration;
+  }
+
+  public void setHasChangedDegeneration(boolean hasChangedDegeneration) {
+    this.hasChangedDegeneration = hasChangedDegeneration;
+  }
+  
   /**
    * Returns the volume of the element.
    * 
@@ -2014,14 +2023,25 @@ public abstract class Element implements Serializable, Comparable<Element> {
     
     return verticesIPoint;
   }
-
-
-  public boolean hasChangedDegeneration() {
-    return hasChangedDegeneration;
-  }
-
-  public void setHasChangedDegeneration(boolean hasChangedDegeneration) {
-    this.hasChangedDegeneration = hasChangedDegeneration;
+  
+  /**
+   * Returns the natural coordinates of a given point
+   * 
+   * <p>*NOTE*: This method equal to {@link #getNaturalCoords(IPoint3d)},
+   * but returns a INaturalCoords object.
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param point The XYZ coordinates of the point.
+   * @return naturalCoords The natural coordinates of the point.
+   */
+  public INaturalCoords getNaturalCoords2(IPoint3d point) {
+    IPoint3d naturalCoordsInPoint3d = getNaturalCoords(point);
+    INaturalCoords naturalCoords = new INaturalCoords();
+    naturalCoords.setCsi1(naturalCoordsInPoint3d.getX());
+    naturalCoords.setCsi2(naturalCoordsInPoint3d.getY());
+    naturalCoords.setCsi3(naturalCoordsInPoint3d.getZ());
+    return naturalCoords;
   }
 
 }
