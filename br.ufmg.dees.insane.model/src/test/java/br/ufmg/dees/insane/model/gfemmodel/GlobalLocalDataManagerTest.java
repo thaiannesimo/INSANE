@@ -2,17 +2,15 @@ package br.ufmg.dees.insane.model.gfemmodel;
 
 import java.util.ArrayList;
 
-import org.junit.Before;
-import org.junit.Test;
-
-import static org.junit.Assert.assertEquals;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
 import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
@@ -32,8 +30,63 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
+/**
+ * This class test some methods of the GlobalLocalDataManager.
+ * 
+ * <p>It fills two models and performs simples tests using them. Each
+ * test method has the same name of the original method, with the prefix
+ * test-. A main method is used to run the test class as a java application.
+ * 
+ * <p>The models are constructed inside {@link #fillGlobalModel()} and
+ * {@link #fillLocalModel()}.
+ * 
+ * @author Humberto Monteiro
+ *
+ */
 public class GlobalLocalDataManagerTest {
-
+  
+  // # MAIN TO CALL THE TESTS #
+  
+  /**
+   * Main method to run the tests.
+   * 
+   * <p>ATTENTION! Take a look at each method to see what they're doing. 
+   * 
+   * <p>*NOTE 1*: If you change the models, take a look at each test method and see
+   * if they are checking what needs to be checked. 
+   * 
+   * <p>*NOTE 2*: If you want to check if a node is inside a local model, go to the 
+   * method that test this feature and change the node! 
+   * 
+   * <p>etc.
+   * 
+   * @param args string
+   */
+  public static void main(String[] args) {
+    GlobalLocalDataManagerTest gldmTest = new GlobalLocalDataManagerTest();
+    gldmTest.setUp();
+    gldmTest.testGetGlobalModel();
+    gldmTest.testGetLocalModels();
+    gldmTest.testGetIntegrationPointsFromModel();
+    gldmTest.testGetNodeCloud();
+    gldmTest.testGetModelHalfEdgeDataStructure();
+    gldmTest.testGetModelBoundaryEdges();
+    gldmTest.testGetModelBoundaryVertices();
+    gldmTest.testGetAllGlobalElements();
+    gldmTest.testIsGlobalNodeInAnyLocalModel();
+    gldmTest.testIsGlobalNodeInLocalModel();
+    
+    
+    
+    //gldmTest.testGetAllLocalModelsHalfEdgeDataStructures();
+    //gldmTest.testGetAllLocalModelsBoundaryEdges();
+    //gldmTest.testGetAllLocalElements();
+  }
+  
+  // ------------------------------------------------------------------------
+  
+  // # TEST CLASS ATTRIBUTES AND METHODS #
+  
   /** The global model. */
   Model global;
 
@@ -46,29 +99,130 @@ public class GlobalLocalDataManagerTest {
   /**
    * Sets up the Insane models for tests.
    */
-  @Before
   public void setUp() {
     fillGlobalModel();
     fillLocalModel();   
   }
   
-  @Test
   public void testGetGlobalModel() {
-    gldm.setGlobalModel(global);
-    assertEquals("Error: GLDM Global is different!", global, gldm.getGlobalModel());
-    System.out.println(global);
-    System.out.println(gldm.getGlobalModel());
+    System.out.println("\n### testGetGlobalModel");
+    System.out.println("Global Model: " + gldm.getGlobalModel());
   }
   
-  @Test
   public void testGetLocalModels() {
-    ArrayList<Model> localModels = new ArrayList<Model>();
-    localModels.add(local);
-    gldm.setLocalModelsList(localModels);
-    assertEquals("Error: GLDM Local is different!", local, gldm.getLocalModelsList().get(0));    
-    System.out.println(local);
-    System.out.println(gldm.getLocalModelsList().get(0));
+    System.out.println("\n### testGetLocalModels");
+    for (int i = 0; i < gldm.getLocalModelsList().size(); i++) {
+      System.out.println("Local Model " + (i + 1) + ": " + gldm.getLocalModelsList().get(i));
+    }
   }
+  
+  public void testGetIntegrationPointsFromModel() {
+    System.out.println("\n### testGetIntegrationPointsFromModel");
+    System.out.println("*Test Model: " + global);
+    for (int i = 0; i < gldm.getIntegrationPointsFromModel(global).size(); i++) {
+      System.out.println("PG" + (i + 1) + ": " + gldm.getIntegrationPointsFromModel(global).get(i));
+    }
+  }
+  
+  public void testGetNodeCloud() {
+    System.out.println("\n### testGetNodeCloud");
+    Node node = global.getNodesList().get(0);
+    System.out.println("*Test Model: " + global);
+    for (int i = 0; i < gldm.getNodeCloud(node, global).size(); i++) {
+      Element elem = gldm.getNodeCloud(node, global).get(i);
+      System.out.println("Element " + elem.getLabel() + " belongs to node " 
+          + node.getLabel() + " cloud");
+    }
+  }
+  
+  public void testGetModelHalfEdgeDataStructure() {
+    System.out.println("\n### testGetModelHalfEdgeDataStructure");
+    System.out.println("*Test Model: " + global);
+    System.out.println(gldm.getModelHalfEdgeDataStructure(global).getSummary());
+  }
+  
+  public void testGetAllLocalModelsHalfEdgeDataStructures() {
+    // adding two more models - erase them from GLDM later!
+    gldm.getLocalModelsList().add(1, local);
+    gldm.getLocalModelsList().add(2, local);
+    System.out.println("\n### testGetAllLocalModelsHalfEdgeDataStructures");
+    for (int i = 0; i < gldm.getAllLocalModelsHalfEdgeDataStructures().size(); i++) {
+      System.out.println("*Local Model " + (i + 1) + ": " + gldm.getLocalModelsList().get(i));
+      System.out.println(gldm.getAllLocalModelsHalfEdgeDataStructures()
+          .get(i).getSummary());
+    }
+  }
+  
+  public void testGetModelBoundaryEdges() {
+    System.out.println("\n### testGetModelBoundaryEdges");
+    System.out.println("*Test Model: " + global);
+    for (int i = 0; i < gldm.getModelBoundaryEdges(global).size(); i++) {
+      Edge edge = gldm.getModelBoundaryEdges(global).get(i);
+      System.out.println("Edge (" + (i + 1) + "): " + edge.getVStart().getId() + "-" 
+          + edge.getVEnd().getId());
+    }
+  }
+  
+  public void testGetModelBoundaryVertices() {
+    System.out.println("\n### testGetModelBoundaryVertices");
+    System.out.println("*Test Model: " + global);
+    for (Vertex vertex : gldm.getModelBoundaryVertices(global)) {
+      System.out.print(vertex.getId() + "; ");
+    }
+    System.out.println("");
+  }
+  
+  public void testGetAllLocalModelsBoundaryEdges() {
+    System.out.println("\n### testGetAllLocalModelsBoundaryEdges");
+    for (int i = 0; i < gldm.getAllLocalModelsBoundaryEdges().size(); i++) {
+      System.out.println("\n*Local Model " + (i + 1) + ": " + gldm.getLocalModelsList().get(i));
+      for (int j = 0; j < gldm.getAllLocalModelsBoundaryEdges().get(i).size(); j++) {
+        System.out.println("Edge (" + (j + 1) + "): " + gldm.getAllLocalModelsBoundaryEdges().
+            get(i).get(j).getVStart().getId() + "-" + gldm.getAllLocalModelsBoundaryEdges().
+            get(i).get(j).getVEnd().getId());
+      }
+    }
+  }
+  
+  public void testGetAllGlobalElements() {
+    System.out.println("\n### testGetAllGlobalElements");
+    System.out.println("*Test Model: " + global);
+    for (Element element : gldm.getAllGlobalElements()) {
+      System.out.println("Element " + element.getLabel() + " (" + element + ")" );
+    }
+  }
+  
+  public void testGetAllLocalElements() {
+    System.out.println("\n### testGetAllGlobalElements");
+    for (Element element : gldm.getAllLocalElements()) {
+      System.out.println("Element " + element.getLabel() + " (" + element + ")" );
+    }
+  }
+  
+  public void testIsGlobalNodeInAnyLocalModel() {
+    System.out.println("\n### testIsGlobalNodeInAnyLocalModel");
+    Node node = global.getNodesList().get(0);
+    if (gldm.isGlobalNodeInAnyLocalModel(node)) {
+      System.out.println(gldm.isGlobalNodeInAnyLocalModel(node) + ": Global Node (" + node.getLabel() + ") IS IN some Local Model");
+    } else {
+      System.out.println(gldm.isGlobalNodeInAnyLocalModel(node) + ": Global Node (" + node.getLabel() + ") IS NOT IN any Local Model");
+    }
+  }
+  
+  public void testIsGlobalNodeInLocalModel() {
+    System.out.println("\n### testIsGlobalNodeInLocalModel");
+    Node node = global.getNodesList().get(0);
+    if (gldm.isGlobalNodeInLocalModel(node, local)) {
+      System.out.println(gldm.isGlobalNodeInLocalModel(node, local) + ": Global Node (" + node.getLabel() + ") IS IN some Local Model");
+    } else {
+      System.out.println(gldm.isGlobalNodeInLocalModel(node, local) + ": Global Node (" + node.getLabel() + ") IS NOT IN any Local Model");
+    }
+  }
+  
+  
+  
+  
+
 
   // ### GLOBAL ###
   
@@ -91,7 +245,7 @@ public class GlobalLocalDataManagerTest {
    *  |         |         |
    *  |   e1    |   e2    |
    *  |         |         |
-   * >1---------2---------4 ---> ____x 
+   * >1---------2---------3 ---> ____x 
    *  ^
    * </pre> 
    * 
@@ -130,7 +284,7 @@ public class GlobalLocalDataManagerTest {
     Node n8 = new Node(new IPoint3d(1, 2, 0));
     n8.setLabel("8");
     Node n9 = new Node(new IPoint3d(2, 2, 0));
-    n8.setLabel("9");
+    n9.setLabel("9");
     
     // dof's
     StringPointValues spv = new StringPointValues();
@@ -298,6 +452,8 @@ public class GlobalLocalDataManagerTest {
     
     this.global.getLoadingList().add(load);
     this.global.getLoadCombinationsList().add(lcomb);
+    
+    this.gldm.setGlobalModel(this.global);
   
   } //end fillGlobalModel
 
@@ -322,7 +478,7 @@ public class GlobalLocalDataManagerTest {
    *  |         |         |
    *  |   e1    |   e2    |
    *  |         |         |
-   * >1---------2---------4 ---> ____x 
+   * >1---------2---------3 ---> ____x 
    *  ^
    * </pre> 
    * 
@@ -361,7 +517,7 @@ public class GlobalLocalDataManagerTest {
     Node n8 = new Node(new IPoint3d(1, 2, 0));
     n8.setLabel("8");
     Node n9 = new Node(new IPoint3d(2, 2, 0));
-    n8.setLabel("9");
+    n9.setLabel("9");
     
     // dof's
     StringPointValues spv = new StringPointValues();
@@ -503,9 +659,12 @@ public class GlobalLocalDataManagerTest {
     this.local.getElementsList().add(e2);
     this.local.getElementsList().add(e3);
     this.local.getElementsList().add(e4);
+    
+    ArrayList<Model> lmList = new ArrayList<Model>();
+    lmList.add(this.local);
+    
+    this.gldm.setLocalModelsList(lmList);
       
   } //end fillLocalModel
   
- 
-
 } // end class
