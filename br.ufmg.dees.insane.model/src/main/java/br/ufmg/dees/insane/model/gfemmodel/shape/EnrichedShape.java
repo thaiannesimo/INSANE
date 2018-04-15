@@ -602,6 +602,10 @@ public class EnrichedShape extends Shape implements Serializable {
 						nodalTotalYDevMultipliers.add(0, tempDevY1);
 						nodalTotalYDevMultipliers.add(1, tempDevY2);
 					} else {
+					  
+					  
+		//			  System.out.println("Enriched Shape -- g: " + g[0] + " " + g[1]);
+	//				   System.out.println("Enriched Shape -- element: " + e.getLabel());
 						nodalTotalMultipliers.add(0, multipliers.get(0));
 						nodalTotalMultipliers.add(1, multipliers.get(1));
 						nodalTotalXDevMultipliers.add(0, xDevMultipliers.get(0));

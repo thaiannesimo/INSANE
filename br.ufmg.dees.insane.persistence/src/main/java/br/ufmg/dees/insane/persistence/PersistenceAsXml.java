@@ -11624,8 +11624,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             IMatrix shape = null;
             IMatrix n = null;
             
-            System.out.println("Persistence auxElement: " + auxElement.getLabel());
-            System.out.println("naturalCoords: " + naturalCoords[0] + " " + naturalCoords[1]);
+     //       System.out.println("Persistence auxElement: " + auxElement.getLabel());
+     //       System.out.println("naturalCoords: " + naturalCoords[0] + " " + naturalCoords[1]);
             
             //PU do elemento Global (eu acho)
             if (auxElement instanceof GFemElement){
@@ -11642,8 +11642,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               n = auxElemGlobal.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
             }
             
-            System.out.println("shape: " + "row " + shape.getNumRow() + " col " + shape.getNumCol()  + " " + shape);
-            System.out.println("n: "  + "row " + n.getNumRow() + " col " + n.getNumCol()  + " " + n);
+     //       System.out.println("shape: " + "row " + shape.getNumRow() + " col " + shape.getNumCol()  + " " + shape);
+     //       System.out.println("n: "  + "row " + n.getNumRow() + " col " + n.getNumCol()  + " " + n);
 
             if (((ParametricElement) auxElemGlobal).isStep3()) {
               auxElemGlobal.setElementValues(auxElemGlobal.STEP_GL, 3);
@@ -11666,10 +11666,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
             IVector stateVariable = n.mul(variables);
             
-            System.out.println("Persistence node: " + node.getLabel()); 
-            System.out.println("Persistence n: " + n.toString()); 
-            System.out.println("Persistence variables: " + variables.toString()); 
-            System.out.println("Persistence stateVariable: " + stateVariable.toString()); 
+      //      System.out.println("Persistence node: " + node.getLabel()); 
+      //      System.out.println("Persistence n: " + n.toString()); 
+      //      System.out.println("Persistence variables: " + variables.toString()); 
+      //      System.out.println("Persistence stateVariable: " + stateVariable.toString()); 
             
             
             for (int i = 0; i < stateVariable.getSize(); i++) {
