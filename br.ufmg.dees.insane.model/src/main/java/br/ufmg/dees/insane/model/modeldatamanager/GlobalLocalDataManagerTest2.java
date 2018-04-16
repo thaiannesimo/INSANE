@@ -29,13 +29,13 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
-public class GlobalLocalDataManagerTest {
+public class GlobalLocalDataManagerTest2 {
   
   public static void main(String[] args) {
 
-    Model global = GlobalLocalDataManagerTest.fillGlobalModel();
+    Model global = GlobalLocalDataManagerTest2.fillGlobalModel();
 
-    Model local = GlobalLocalDataManagerTest.fillLocalModel();
+    Model local = GlobalLocalDataManagerTest2.fillLocalModel();
     
     
 
@@ -118,7 +118,7 @@ public class GlobalLocalDataManagerTest {
    * Desenho do modelo global dividindo cada aresta em duas (4x4 elementos).
    * 
    */
-/*
+
   public static Model fillLocalModel() {
 
 
@@ -359,7 +359,7 @@ public class GlobalLocalDataManagerTest {
     return local;
 
   } // end filllocalModel
-   */
+   
 
   /**
    * This method builds a simple local numerical model, i.e., fills the essential
@@ -386,7 +386,7 @@ public class GlobalLocalDataManagerTest {
    * 
    */
   
- /*
+ 
   
   public static Model fillGlobalModel() {
 
@@ -486,6 +486,7 @@ public class GlobalLocalDataManagerTest {
     PrescribedDegeneration deg = new PrescribedDegeneration();
     deg.setThickness(1.0);
     deg.setMaterial(mat);
+    deg.setOriginalLabel("DEG_MODEL");
     global.getDegenerationsList().add(deg);
 
     // Elements
@@ -569,487 +570,487 @@ public class GlobalLocalDataManagerTest {
     return global;
 
   } // end fillGlobalModel
-  */
   
   
   
   
-  public static Model fillGlobalModel() {
-
-    // Model
-    Model global = new GFemModel();
-
-    // Label
-    global.setLabel("Global");
-
-    // Analysis Model
-    AnalysisModel am = new PlaneStress();
-    global.setGlobalAnalysisModel(am);
-    
-    
-
-    // Problem Driver
-    ProblemDriver pd = new GFemParametric();
-    global.setProblemDriver(pd);
-
-    Node n1 = new Node(new IPoint3d(-10.000000, 10.000000, 0.000000));
-    n1.setLabel("1");
-    Node n2 = new Node(new IPoint3d(-10.000000, 0.00000, 0.000000));
-    n2.setLabel("2");
-    Node n3 = new Node(new IPoint3d(10.000000, 0.000000, 0.000000));
-    n3.setLabel("3");
-    Node n4 = new Node(new IPoint3d(0.000000 ,10.00000, 0.000000));
-    n4.setLabel("4");
-    Node n5 = new Node(new IPoint3d(10.000000, 10.000000, 0.000000));
-    n5.setLabel("5");
-    Node n6 = new Node(new IPoint3d(-10.000000, -10.000000, 0.000000));
-    n6.setLabel("6");
-    Node n7 = new Node(new IPoint3d(10.000000 ,-10.000000 ,0.000000));
-    n7.setLabel("7");
-    
-
-    // dof's
-    StringPointValues spv = new StringPointValues();
-    spv.addPointValue("Dx");
-    spv.addPointValue("Dy");
-    n1.setNodeValues(Node.DOF_LABELS, spv);
-    n2.setNodeValues(Node.DOF_LABELS, spv);
-    n3.setNodeValues(Node.DOF_LABELS, spv);
-    n4.setNodeValues(Node.DOF_LABELS, spv);
-    n5.setNodeValues(Node.DOF_LABELS, spv);
-    n6.setNodeValues(Node.DOF_LABELS, spv);
-    n7.setNodeValues(Node.DOF_LABELS, spv);
-   
-
-    global.getNodesList().add(n1);
-    global.getNodesList().add(n2);
-    global.getNodesList().add(n3);
-    global.getNodesList().add(n4);
-    global.getNodesList().add(n5);
-    global.getNodesList().add(n6);
-    global.getNodesList().add(n7);
-    
-   
-
-    // Restraints
-    BooleanPointValues tt = new BooleanPointValues();
-    tt.addPointValue(true);
-    tt.addPointValue(true);
-    BooleanPointValues ff = new BooleanPointValues();
-    ff.addPointValue(false);
-    ff.addPointValue(false);
-    BooleanPointValues tf = new BooleanPointValues();
-    tf.addPointValue(true);
-    tf.addPointValue(false);
-
   
-    n1.setNodeValues(Node.RESTRAINTS, tt);
-    n2.setNodeValues(Node.RESTRAINTS, ff);
-    n3.setNodeValues(Node.RESTRAINTS, ff);
-    n4.setNodeValues(Node.RESTRAINTS, tf);
-    n5.setNodeValues(Node.RESTRAINTS, ff);
-    n6.setNodeValues(Node.RESTRAINTS, ff);
-    n7.setNodeValues(Node.RESTRAINTS, tf);
-    
-   
-
-    // 'Enrichments'
-    // enriched node
-    String enrichNode = "n5";
-
-    // Materials
-    Material mat = Material.createInstance("LinearElasticIsotropic");
-    mat.setLabel("mat");
-    mat.setMaterialValues(Material.ELASTICITY, 20000);
-    mat.setMaterialValues(Material.POISSON, 0.2);
-    global.getMaterialsList().add(mat);
-
-    // Degenerations
-    PrescribedDegeneration deg = new PrescribedDegeneration();
-    deg.setThickness(1.0);
-    deg.setMaterial(mat);
-    global.getDegenerationsList().add(deg);
-
-    // Elements
-    ParametricElement e1 = new Quadrilateral();
-    ArrayList<ElementNode> inc1 = new ArrayList<ElementNode>();
-    inc1.add(new ElementNode(n1));
-    inc1.add(new ElementNode(n2));
-    inc1.add(new ElementNode(n3));
-    inc1.add(new ElementNode(n4));
-    int[] io1 = { 2, 2, 0 };
-    e1.setLabel("e1");
-    e1.setIntegrationOrder(io1);
-    e1.setIncidence(inc1);
-    e1.setAnalysisModel(am);
-    e1.setGlobalAnalysisModel(am);
-    e1.setShape(new Q4());
-    e1.setProblemDriver(pd);
-    e1.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
-    e1.addDegeneration(deg); // clones the degeneration of Model
-    e1.init(); // creates the other integration points of the element
-
-    ParametricElement e2 = new Quadrilateral();
-    ArrayList<ElementNode> inc2 = new ArrayList<ElementNode>();
-    inc2.add(new ElementNode(n4));
-    inc2.add(new ElementNode(n3));
-    inc2.add(new ElementNode(n5));
-    int[] io2 = { 2, 2, 0 };
-    e2.setLabel("e2");
-    e2.setIntegrationOrder(io2);
-    e2.setIncidence(inc2);
-    e2.setAnalysisModel(am);
-    e2.setGlobalAnalysisModel(am);
-    e2.setShape(new Q4());
-    e2.setProblemDriver(pd);
-    e2.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
-    e2.addDegeneration(deg);
-    e2.init();
-
-    ParametricElement e3 = new Quadrilateral();
-    ArrayList<ElementNode> inc3 = new ArrayList<ElementNode>();
-    inc3.add(new ElementNode(n6));
-    inc3.add(new ElementNode(n7));
-    inc3.add(new ElementNode(n3));
-    inc3.add(new ElementNode(n2));
-    int[] io3 = { 2, 2, 0 };
-    e3.setLabel("e3");
-    e3.setIntegrationOrder(io3);
-    e3.setIncidence(inc3);
-    e3.setAnalysisModel(am);
-    e3.setGlobalAnalysisModel(am);
-    e3.setShape(new Q4());
-    e3.setProblemDriver(pd);
-    e3.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
-    e3.addDegeneration(deg);
-    e3.init();
-
-    
-
-    global.getElementsList().add(e1);
-    global.getElementsList().add(e2);
-    global.getElementsList().add(e3);
-    
-    return global;
-
-  } // end fillGlobalModel
+//  public static Model fillGlobalModel() {
+//
+//    // Model
+//    Model global = new GFemModel();
+//
+//    // Label
+//    global.setLabel("Global");
+//
+//    // Analysis Model
+//    AnalysisModel am = new PlaneStress();
+//    global.setGlobalAnalysisModel(am);
+//    
+//    
+//
+//    // Problem Driver
+//    ProblemDriver pd = new GFemParametric();
+//    global.setProblemDriver(pd);
+//
+//    Node n1 = new Node(new IPoint3d(-10.000000, 10.000000, 0.000000));
+//    n1.setLabel("1");
+//    Node n2 = new Node(new IPoint3d(-10.000000, 0.00000, 0.000000));
+//    n2.setLabel("2");
+//    Node n3 = new Node(new IPoint3d(10.000000, 0.000000, 0.000000));
+//    n3.setLabel("3");
+//    Node n4 = new Node(new IPoint3d(0.000000 ,10.00000, 0.000000));
+//    n4.setLabel("4");
+//    Node n5 = new Node(new IPoint3d(10.000000, 10.000000, 0.000000));
+//    n5.setLabel("5");
+//    Node n6 = new Node(new IPoint3d(-10.000000, -10.000000, 0.000000));
+//    n6.setLabel("6");
+//    Node n7 = new Node(new IPoint3d(10.000000 ,-10.000000 ,0.000000));
+//    n7.setLabel("7");
+//    
+//
+//    // dof's
+//    StringPointValues spv = new StringPointValues();
+//    spv.addPointValue("Dx");
+//    spv.addPointValue("Dy");
+//    n1.setNodeValues(Node.DOF_LABELS, spv);
+//    n2.setNodeValues(Node.DOF_LABELS, spv);
+//    n3.setNodeValues(Node.DOF_LABELS, spv);
+//    n4.setNodeValues(Node.DOF_LABELS, spv);
+//    n5.setNodeValues(Node.DOF_LABELS, spv);
+//    n6.setNodeValues(Node.DOF_LABELS, spv);
+//    n7.setNodeValues(Node.DOF_LABELS, spv);
+//   
+//
+//    global.getNodesList().add(n1);
+//    global.getNodesList().add(n2);
+//    global.getNodesList().add(n3);
+//    global.getNodesList().add(n4);
+//    global.getNodesList().add(n5);
+//    global.getNodesList().add(n6);
+//    global.getNodesList().add(n7);
+//    
+//   
+//
+//    // Restraints
+//    BooleanPointValues tt = new BooleanPointValues();
+//    tt.addPointValue(true);
+//    tt.addPointValue(true);
+//    BooleanPointValues ff = new BooleanPointValues();
+//    ff.addPointValue(false);
+//    ff.addPointValue(false);
+//    BooleanPointValues tf = new BooleanPointValues();
+//    tf.addPointValue(true);
+//    tf.addPointValue(false);
+//
+//  
+//    n1.setNodeValues(Node.RESTRAINTS, tt);
+//    n2.setNodeValues(Node.RESTRAINTS, ff);
+//    n3.setNodeValues(Node.RESTRAINTS, ff);
+//    n4.setNodeValues(Node.RESTRAINTS, tf);
+//    n5.setNodeValues(Node.RESTRAINTS, ff);
+//    n6.setNodeValues(Node.RESTRAINTS, ff);
+//    n7.setNodeValues(Node.RESTRAINTS, tf);
+//    
+//   
+//
+//    // 'Enrichments'
+//    // enriched node
+//    String enrichNode = "n5";
+//
+//    // Materials
+//    Material mat = Material.createInstance("LinearElasticIsotropic");
+//    mat.setLabel("mat");
+//    mat.setMaterialValues(Material.ELASTICITY, 20000);
+//    mat.setMaterialValues(Material.POISSON, 0.2);
+//    global.getMaterialsList().add(mat);
+//
+//    // Degenerations
+//    PrescribedDegeneration deg = new PrescribedDegeneration();
+//    deg.setThickness(1.0);
+//    deg.setMaterial(mat);
+//    global.getDegenerationsList().add(deg);
+//
+//    // Elements
+//    ParametricElement e1 = new Quadrilateral();
+//    ArrayList<ElementNode> inc1 = new ArrayList<ElementNode>();
+//    inc1.add(new ElementNode(n1));
+//    inc1.add(new ElementNode(n2));
+//    inc1.add(new ElementNode(n3));
+//    inc1.add(new ElementNode(n4));
+//    int[] io1 = { 2, 2, 0 };
+//    e1.setLabel("e1");
+//    e1.setIntegrationOrder(io1);
+//    e1.setIncidence(inc1);
+//    e1.setAnalysisModel(am);
+//    e1.setGlobalAnalysisModel(am);
+//    e1.setShape(new Q4());
+//    e1.setProblemDriver(pd);
+//    e1.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
+//    e1.addDegeneration(deg); // clones the degeneration of Model
+//    e1.init(); // creates the other integration points of the element
+//
+//    ParametricElement e2 = new Quadrilateral();
+//    ArrayList<ElementNode> inc2 = new ArrayList<ElementNode>();
+//    inc2.add(new ElementNode(n4));
+//    inc2.add(new ElementNode(n3));
+//    inc2.add(new ElementNode(n5));
+//    int[] io2 = { 2, 2, 0 };
+//    e2.setLabel("e2");
+//    e2.setIntegrationOrder(io2);
+//    e2.setIncidence(inc2);
+//    e2.setAnalysisModel(am);
+//    e2.setGlobalAnalysisModel(am);
+//    e2.setShape(new Q4());
+//    e2.setProblemDriver(pd);
+//    e2.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
+//    e2.addDegeneration(deg);
+//    e2.init();
+//
+//    ParametricElement e3 = new Quadrilateral();
+//    ArrayList<ElementNode> inc3 = new ArrayList<ElementNode>();
+//    inc3.add(new ElementNode(n6));
+//    inc3.add(new ElementNode(n7));
+//    inc3.add(new ElementNode(n3));
+//    inc3.add(new ElementNode(n2));
+//    int[] io3 = { 2, 2, 0 };
+//    e3.setLabel("e3");
+//    e3.setIntegrationOrder(io3);
+//    e3.setIncidence(inc3);
+//    e3.setAnalysisModel(am);
+//    e3.setGlobalAnalysisModel(am);
+//    e3.setShape(new Q4());
+//    e3.setProblemDriver(pd);
+//    e3.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
+//    e3.addDegeneration(deg);
+//    e3.init();
+//
+//    
+//
+//    global.getElementsList().add(e1);
+//    global.getElementsList().add(e2);
+//    global.getElementsList().add(e3);
+//    
+//    return global;
+//
+//  } // end fillGlobalModel
   
   
-  /**
-   * Local T3.
-   * Divisions = 2
-   * @return
-   */
-  public static Model fillLocalModel() {
-
-
-    // Model
-    Model local = new GFemModel();
-
-    // Label
-    local.setLabel("local");
-
-    // Analysis Model
-    AnalysisModel am = new PlaneStress();
-    local.setGlobalAnalysisModel(am);
-
-    // Problem Driver
-    ProblemDriver pd = new GFemParametric();
-    local.setProblemDriver(pd);
-
-    // Nodes
-   
-
-    Node n1 = new Node(new IPoint3d(0.000000, 10.000000, 0.000000));
-    n1.setLabel("1");
-    Node n2 = new Node(new IPoint3d(-5.000000, 10.00000, 0.000000));
-    n2.setLabel("2");
-    Node n3 = new Node(new IPoint3d(-2.500000 ,5.00000, 0.000000));
-    n3.setLabel("3");
-    Node n4 = new Node(new IPoint3d(5.00000 ,5.00000, 0.000000));
-    n4.setLabel("4");
-    Node n5 = new Node(new IPoint3d(-10.000000, 10.000000, 0.000000));
-    n5.setLabel("5");
-    Node n6 = new Node(new IPoint3d(-10.000000, 5.000000, 0.000000));
-    n6.setLabel("6");
-    Node n7 = new Node(new IPoint3d(0.000000 ,0.000000 ,0.000000));
-    n7.setLabel("7");
-    Node n8 = new Node(new IPoint3d(10.000000 ,0.00000, 0.000000));
-    n8.setLabel("8");
-    Node n9 = new Node(new IPoint3d(-10.000000 ,0.00000, 0.000000));
-    n9.setLabel("9");
-    Node n10 = new Node(new IPoint3d(10.000000 ,5.00000, 0.000000));
-    n10.setLabel("10");
-    Node n11 = new Node(new IPoint3d(5.000000 ,10.0000, 0.000000));
-    n11.setLabel("11");
-    Node n12 = new Node(new IPoint3d(10.000000 ,10.00000, 0.000000));
-    n12.setLabel("12");
-    
-
-    // dof's
-    StringPointValues spv = new StringPointValues();
-    spv.addPointValue("Dx");
-    spv.addPointValue("Dy");
-    n1.setNodeValues(Node.DOF_LABELS, spv);
-    n2.setNodeValues(Node.DOF_LABELS, spv);
-    n3.setNodeValues(Node.DOF_LABELS, spv);
-    n4.setNodeValues(Node.DOF_LABELS, spv);
-    n5.setNodeValues(Node.DOF_LABELS, spv);
-    n6.setNodeValues(Node.DOF_LABELS, spv);
-    n7.setNodeValues(Node.DOF_LABELS, spv);
-    n8.setNodeValues(Node.DOF_LABELS, spv);
-    n9.setNodeValues(Node.DOF_LABELS, spv);
-    n10.setNodeValues(Node.DOF_LABELS, spv);
-    n11.setNodeValues(Node.DOF_LABELS, spv);
-    n12.setNodeValues(Node.DOF_LABELS, spv);
-
-
-    local.getNodesList().add(n1);
-    local.getNodesList().add(n2);
-    local.getNodesList().add(n3);
-    local.getNodesList().add(n4);
-    local.getNodesList().add(n5);
-    local.getNodesList().add(n6);
-    local.getNodesList().add(n7);
-    local.getNodesList().add(n8);
-    local.getNodesList().add(n9);
-    local.getNodesList().add(n10);
-    local.getNodesList().add(n11);
-    local.getNodesList().add(n12);
-   
-
-    // Restraints
-    BooleanPointValues tt = new BooleanPointValues();
-    tt.addPointValue(true);
-    tt.addPointValue(true);
-    BooleanPointValues ff = new BooleanPointValues();
-    ff.addPointValue(false);
-    ff.addPointValue(false);
-    BooleanPointValues tf = new BooleanPointValues();
-    tf.addPointValue(true);
-    tf.addPointValue(false);
-
-  
-    n1.setNodeValues(Node.RESTRAINTS, tt);
-    n2.setNodeValues(Node.RESTRAINTS, ff);
-    n3.setNodeValues(Node.RESTRAINTS, ff);
-    n4.setNodeValues(Node.RESTRAINTS, tf);
-    n5.setNodeValues(Node.RESTRAINTS, ff);
-    n6.setNodeValues(Node.RESTRAINTS, ff);
-    n7.setNodeValues(Node.RESTRAINTS, tf);
-    n8.setNodeValues(Node.RESTRAINTS, ff);
-    n9.setNodeValues(Node.RESTRAINTS, ff);
-    n10.setNodeValues(Node.RESTRAINTS, ff);
-    n11.setNodeValues(Node.RESTRAINTS, ff);
-    n12.setNodeValues(Node.RESTRAINTS, ff);
-    
-
-    // 'Enrichments'
-    // enriched node
-    // String enrichNode = "n5";
-
-    // Materials
-    Material mat = Material.createInstance("LinearElasticIsotropic");
-    mat.setLabel("mat");
-    mat.setMaterialValues(Material.ELASTICITY, 20000);
-    mat.setMaterialValues(Material.POISSON, 0.2);
-    local.getMaterialsList().add(mat);
-
-    // Degenerations
-    PrescribedDegeneration deg = new PrescribedDegeneration();
-    deg.setThickness(1.0);
-    deg.setMaterial(mat);
-    local.getDegenerationsList().add(deg);
-
-    // Elements
-   
-
-    ParametricElement e1 = new Quadrilateral();
-    ArrayList<ElementNode> inc1 = new ArrayList<ElementNode>();
-    inc1.add(new ElementNode(n1));
-    inc1.add(new ElementNode(n2));
-    inc1.add(new ElementNode(n3));
-    inc1.add(new ElementNode(n4));
-    int[] io1 = { 2, 2, 0 };
-    e1.setLabel("e1");
-    e1.setIntegrationOrder(io1);
-    e1.setIncidence(inc1);
-    e1.setAnalysisModel(am);
-    e1.setGlobalAnalysisModel(am);
-    e1.setShape(new Q4());
-    e1.setProblemDriver(pd);
-    e1.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
-    e1.addDegeneration(deg);
-    e1.init();
-
-    ParametricElement e2 = new Quadrilateral();
-    ArrayList<ElementNode> inc2 = new ArrayList<ElementNode>();
-    inc2.add(new ElementNode(n2));
-    inc2.add(new ElementNode(n5));
-    inc2.add(new ElementNode(n6));
-    inc2.add(new ElementNode(n3));
-    int[] io2 = { 2, 2, 0 };
-    e2.setLabel("e2");
-    e2.setIntegrationOrder(io2);
-    e2.setIncidence(inc2);
-    e2.setAnalysisModel(am);
-    e2.setGlobalAnalysisModel(am);
-    e2.setShape(new Q4());
-    e2.setProblemDriver(pd);
-    e2.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
-    e2.addDegeneration(deg);
-    e2.init();
-
-    ParametricElement e3 = new Quadrilateral();
-    ArrayList<ElementNode> inc3 = new ArrayList<ElementNode>();
-    inc3.add(new ElementNode(n3));
-    inc3.add(new ElementNode(n7));
-    inc3.add(new ElementNode(n8));
-    inc1.add(new ElementNode(n4));
-    int[] io3 = { 2, 2, 0 };
-    e3.setLabel("e3");
-    e3.setIntegrationOrder(io3);
-    e3.setIncidence(inc3);
-    e3.setAnalysisModel(am);
-    e3.setGlobalAnalysisModel(am);
-    e3.setShape(new Q4());
-    e3.setProblemDriver(pd);
-    e3.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
-    e3.addDegeneration(deg);
-    e3.init();
-  
-    ParametricElement e4 = new Quadrilateral();
-    ArrayList<ElementNode> inc4 = new ArrayList<ElementNode>();
-    inc4.add(new ElementNode(n6));
-    inc4.add(new ElementNode(n9));
-    inc4.add(new ElementNode(n7));
-    inc1.add(new ElementNode(n3));
-    int[] io4 = { 2, 2, 0 };
-    e4.setLabel("e4");
-    e4.setIntegrationOrder(io4);
-    e4.setIncidence(inc4);
-    e4.setAnalysisModel(am);
-    e4.setGlobalAnalysisModel(am);
-    e4.setShape(new Q4());
-    e4.setProblemDriver(pd);
-    e4.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
-    e4.addDegeneration(deg);
-    e4.init();
-
-    
-    ParametricElement e5 = new Quadrilateral();
-    ArrayList<ElementNode> inc5 = new ArrayList<ElementNode>();
-    inc5.add(new ElementNode(n8));
-    inc5.add(new ElementNode(n10));
-    inc5.add(new ElementNode(n4));
-    int[] io5 = { 2, 2, 0 };
-    e5.setLabel("e5");
-    e5.setIntegrationOrder(io5);
-    e5.setIncidence(inc5);
-    e5.setAnalysisModel(am);
-    e5.setGlobalAnalysisModel(am);
-    e5.setShape(new Q4());
-    e5.setProblemDriver(pd);
-    e5.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
-    e5.addDegeneration(deg);
-    e5.init();
-    
-    
-    ParametricElement e6 = new Quadrilateral();
-    ArrayList<ElementNode> inc6 = new ArrayList<ElementNode>();
-    inc6.add(new ElementNode(n10));
-    inc6.add(new ElementNode(n11));
-    inc6.add(new ElementNode(n4));
-    int[] io6 = { 2, 2, 0 };
-    e6.setLabel("e6");
-    e6.setIntegrationOrder(io6);
-    e6.setIncidence(inc6);
-    e6.setAnalysisModel(am);
-    e6.setGlobalAnalysisModel(am);
-    e6.setShape(new Q4());
-    e6.setProblemDriver(pd);
-    e6.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
-    e6.addDegeneration(deg);
-    e6.init();
-    
-    
-    ParametricElement e7 = new Quadrilateral();
-    ArrayList<ElementNode> inc7 = new ArrayList<ElementNode>();
-    inc7.add(new ElementNode(n10));
-    inc7.add(new ElementNode(n12));
-    inc7.add(new ElementNode(n11));
-    int[] io7 = { 2, 2, 0 };
-    e7.setLabel("e7");
-    e7.setIntegrationOrder(io7);
-    e7.setIncidence(inc7);
-    e7.setAnalysisModel(am);
-    e7.setGlobalAnalysisModel(am);
-    e7.setShape(new Q4());
-    e7.setProblemDriver(pd);
-    e7.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
-    e7.addDegeneration(deg);
-    e7.init();
-    
-    
-    ParametricElement e8 = new Quadrilateral();
-    ArrayList<ElementNode> inc8 = new ArrayList<ElementNode>();
-    inc8.add(new ElementNode(n11));
-    inc8.add(new ElementNode(n1));
-    inc8.add(new ElementNode(n4));
-    int[] io8 = { 2, 2, 0 };
-    e8.setLabel("e8");
-    e8.setIntegrationOrder(io8);
-    e8.setIncidence(inc8);
-    e8.setAnalysisModel(am);
-    e8.setGlobalAnalysisModel(am);
-    e8.setShape(new Q4());
-    e8.setProblemDriver(pd);
-    e8.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
-    e8.addDegeneration(deg);
-    e8.init();
-    
-    
-    
-    local.getElementsList().add(e1);
-    local.getElementsList().add(e2);
-    local.getElementsList().add(e3);
-    local.getElementsList().add(e4);
-    local.getElementsList().add(e5);
-    local.getElementsList().add(e6);
-    local.getElementsList().add(e7);
-    local.getElementsList().add(e8);
-    
- 
-
-    // Loadings
-    FemLoading load = new FemLoading();
-    load.setLabel("load");
-    DoublePointValues dpv = new DoublePointValues();
-    dpv.addPointValue(1.0);
-    dpv.addPointValue(0.0);
-    load.setNodalValues(n2, dpv);
-    load.setNodalValues(n7, dpv);
-   
-    load.setNodalValues(n2, dpv);
-
-    ScalarFunction sf = new ConstantFunction();
-    sf.setLabel("sf");
-    sf.setAmplitude(1.0);
-
-    LoadCase lcase = new LoadCase();
-    lcase.setLabel(load.getLabel());
-    lcase.setScalarFunction(sf);
-    lcase.setIsIncremental(false);
-
-    LoadCombination lcomb = new LoadCombination();
-    lcomb.setLabel("lcomb");
-    lcomb.add(lcase);
-
-    local.getLoadingList().add(load);
-    local.getLoadCombinationsList().add(lcomb);
-
-    return local;
-
-  } // end filllocalModel
+//  /**
+//   * Local T3.
+//   * Divisions = 2
+//   * @return
+//   */
+//  public static Model fillLocalModel() {
+//
+//
+//    // Model
+//    Model local = new GFemModel();
+//
+//    // Label
+//    local.setLabel("local");
+//
+//    // Analysis Model
+//    AnalysisModel am = new PlaneStress();
+//    local.setGlobalAnalysisModel(am);
+//
+//    // Problem Driver
+//    ProblemDriver pd = new GFemParametric();
+//    local.setProblemDriver(pd);
+//
+//    // Nodes
+//   
+//
+//    Node n1 = new Node(new IPoint3d(0.000000, 10.000000, 0.000000));
+//    n1.setLabel("1");
+//    Node n2 = new Node(new IPoint3d(-5.000000, 10.00000, 0.000000));
+//    n2.setLabel("2");
+//    Node n3 = new Node(new IPoint3d(-2.500000 ,5.00000, 0.000000));
+//    n3.setLabel("3");
+//    Node n4 = new Node(new IPoint3d(5.00000 ,5.00000, 0.000000));
+//    n4.setLabel("4");
+//    Node n5 = new Node(new IPoint3d(-10.000000, 10.000000, 0.000000));
+//    n5.setLabel("5");
+//    Node n6 = new Node(new IPoint3d(-10.000000, 5.000000, 0.000000));
+//    n6.setLabel("6");
+//    Node n7 = new Node(new IPoint3d(0.000000 ,0.000000 ,0.000000));
+//    n7.setLabel("7");
+//    Node n8 = new Node(new IPoint3d(10.000000 ,0.00000, 0.000000));
+//    n8.setLabel("8");
+//    Node n9 = new Node(new IPoint3d(-10.000000 ,0.00000, 0.000000));
+//    n9.setLabel("9");
+//    Node n10 = new Node(new IPoint3d(10.000000 ,5.00000, 0.000000));
+//    n10.setLabel("10");
+//    Node n11 = new Node(new IPoint3d(5.000000 ,10.0000, 0.000000));
+//    n11.setLabel("11");
+//    Node n12 = new Node(new IPoint3d(10.000000 ,10.00000, 0.000000));
+//    n12.setLabel("12");
+//    
+//
+//    // dof's
+//    StringPointValues spv = new StringPointValues();
+//    spv.addPointValue("Dx");
+//    spv.addPointValue("Dy");
+//    n1.setNodeValues(Node.DOF_LABELS, spv);
+//    n2.setNodeValues(Node.DOF_LABELS, spv);
+//    n3.setNodeValues(Node.DOF_LABELS, spv);
+//    n4.setNodeValues(Node.DOF_LABELS, spv);
+//    n5.setNodeValues(Node.DOF_LABELS, spv);
+//    n6.setNodeValues(Node.DOF_LABELS, spv);
+//    n7.setNodeValues(Node.DOF_LABELS, spv);
+//    n8.setNodeValues(Node.DOF_LABELS, spv);
+//    n9.setNodeValues(Node.DOF_LABELS, spv);
+//    n10.setNodeValues(Node.DOF_LABELS, spv);
+//    n11.setNodeValues(Node.DOF_LABELS, spv);
+//    n12.setNodeValues(Node.DOF_LABELS, spv);
+//
+//
+//    local.getNodesList().add(n1);
+//    local.getNodesList().add(n2);
+//    local.getNodesList().add(n3);
+//    local.getNodesList().add(n4);
+//    local.getNodesList().add(n5);
+//    local.getNodesList().add(n6);
+//    local.getNodesList().add(n7);
+//    local.getNodesList().add(n8);
+//    local.getNodesList().add(n9);
+//    local.getNodesList().add(n10);
+//    local.getNodesList().add(n11);
+//    local.getNodesList().add(n12);
+//   
+//
+//    // Restraints
+//    BooleanPointValues tt = new BooleanPointValues();
+//    tt.addPointValue(true);
+//    tt.addPointValue(true);
+//    BooleanPointValues ff = new BooleanPointValues();
+//    ff.addPointValue(false);
+//    ff.addPointValue(false);
+//    BooleanPointValues tf = new BooleanPointValues();
+//    tf.addPointValue(true);
+//    tf.addPointValue(false);
+//
+//  
+//    n1.setNodeValues(Node.RESTRAINTS, tt);
+//    n2.setNodeValues(Node.RESTRAINTS, ff);
+//    n3.setNodeValues(Node.RESTRAINTS, ff);
+//    n4.setNodeValues(Node.RESTRAINTS, tf);
+//    n5.setNodeValues(Node.RESTRAINTS, ff);
+//    n6.setNodeValues(Node.RESTRAINTS, ff);
+//    n7.setNodeValues(Node.RESTRAINTS, tf);
+//    n8.setNodeValues(Node.RESTRAINTS, ff);
+//    n9.setNodeValues(Node.RESTRAINTS, ff);
+//    n10.setNodeValues(Node.RESTRAINTS, ff);
+//    n11.setNodeValues(Node.RESTRAINTS, ff);
+//    n12.setNodeValues(Node.RESTRAINTS, ff);
+//    
+//
+//    // 'Enrichments'
+//    // enriched node
+//    // String enrichNode = "n5";
+//
+//    // Materials
+//    Material mat = Material.createInstance("LinearElasticIsotropic");
+//    mat.setLabel("mat");
+//    mat.setMaterialValues(Material.ELASTICITY, 20000);
+//    mat.setMaterialValues(Material.POISSON, 0.2);
+//    local.getMaterialsList().add(mat);
+//
+//    // Degenerations
+//    PrescribedDegeneration deg = new PrescribedDegeneration();
+//    deg.setThickness(1.0);
+//    deg.setMaterial(mat);
+//    local.getDegenerationsList().add(deg);
+//
+//    // Elements
+//   
+//
+//    ParametricElement e1 = new Quadrilateral();
+//    ArrayList<ElementNode> inc1 = new ArrayList<ElementNode>();
+//    inc1.add(new ElementNode(n1));
+//    inc1.add(new ElementNode(n2));
+//    inc1.add(new ElementNode(n3));
+//    inc1.add(new ElementNode(n4));
+//    int[] io1 = { 2, 2, 0 };
+//    e1.setLabel("e1");
+//    e1.setIntegrationOrder(io1);
+//    e1.setIncidence(inc1);
+//    e1.setAnalysisModel(am);
+//    e1.setGlobalAnalysisModel(am);
+//    e1.setShape(new Q4());
+//    e1.setProblemDriver(pd);
+//    e1.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
+//    e1.addDegeneration(deg);
+//    e1.init();
+//
+//    ParametricElement e2 = new Quadrilateral();
+//    ArrayList<ElementNode> inc2 = new ArrayList<ElementNode>();
+//    inc2.add(new ElementNode(n2));
+//    inc2.add(new ElementNode(n5));
+//    inc2.add(new ElementNode(n6));
+//    inc2.add(new ElementNode(n3));
+//    int[] io2 = { 2, 2, 0 };
+//    e2.setLabel("e2");
+//    e2.setIntegrationOrder(io2);
+//    e2.setIncidence(inc2);
+//    e2.setAnalysisModel(am);
+//    e2.setGlobalAnalysisModel(am);
+//    e2.setShape(new Q4());
+//    e2.setProblemDriver(pd);
+//    e2.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
+//    e2.addDegeneration(deg);
+//    e2.init();
+//
+//    ParametricElement e3 = new Quadrilateral();
+//    ArrayList<ElementNode> inc3 = new ArrayList<ElementNode>();
+//    inc3.add(new ElementNode(n3));
+//    inc3.add(new ElementNode(n7));
+//    inc3.add(new ElementNode(n8));
+//    inc1.add(new ElementNode(n4));
+//    int[] io3 = { 2, 2, 0 };
+//    e3.setLabel("e3");
+//    e3.setIntegrationOrder(io3);
+//    e3.setIncidence(inc3);
+//    e3.setAnalysisModel(am);
+//    e3.setGlobalAnalysisModel(am);
+//    e3.setShape(new Q4());
+//    e3.setProblemDriver(pd);
+//    e3.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
+//    e3.addDegeneration(deg);
+//    e3.init();
+//  
+//    ParametricElement e4 = new Quadrilateral();
+//    ArrayList<ElementNode> inc4 = new ArrayList<ElementNode>();
+//    inc4.add(new ElementNode(n6));
+//    inc4.add(new ElementNode(n9));
+//    inc4.add(new ElementNode(n7));
+//    inc1.add(new ElementNode(n3));
+//    int[] io4 = { 2, 2, 0 };
+//    e4.setLabel("e4");
+//    e4.setIntegrationOrder(io4);
+//    e4.setIncidence(inc4);
+//    e4.setAnalysisModel(am);
+//    e4.setGlobalAnalysisModel(am);
+//    e4.setShape(new Q4());
+//    e4.setProblemDriver(pd);
+//    e4.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
+//    e4.addDegeneration(deg);
+//    e4.init();
+//
+//    
+//    ParametricElement e5 = new Quadrilateral();
+//    ArrayList<ElementNode> inc5 = new ArrayList<ElementNode>();
+//    inc5.add(new ElementNode(n8));
+//    inc5.add(new ElementNode(n10));
+//    inc5.add(new ElementNode(n4));
+//    int[] io5 = { 2, 2, 0 };
+//    e5.setLabel("e5");
+//    e5.setIntegrationOrder(io5);
+//    e5.setIncidence(inc5);
+//    e5.setAnalysisModel(am);
+//    e5.setGlobalAnalysisModel(am);
+//    e5.setShape(new Q4());
+//    e5.setProblemDriver(pd);
+//    e5.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
+//    e5.addDegeneration(deg);
+//    e5.init();
+//    
+//    
+//    ParametricElement e6 = new Quadrilateral();
+//    ArrayList<ElementNode> inc6 = new ArrayList<ElementNode>();
+//    inc6.add(new ElementNode(n10));
+//    inc6.add(new ElementNode(n11));
+//    inc6.add(new ElementNode(n4));
+//    int[] io6 = { 2, 2, 0 };
+//    e6.setLabel("e6");
+//    e6.setIntegrationOrder(io6);
+//    e6.setIncidence(inc6);
+//    e6.setAnalysisModel(am);
+//    e6.setGlobalAnalysisModel(am);
+//    e6.setShape(new Q4());
+//    e6.setProblemDriver(pd);
+//    e6.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
+//    e6.addDegeneration(deg);
+//    e6.init();
+//    
+//    
+//    ParametricElement e7 = new Quadrilateral();
+//    ArrayList<ElementNode> inc7 = new ArrayList<ElementNode>();
+//    inc7.add(new ElementNode(n10));
+//    inc7.add(new ElementNode(n12));
+//    inc7.add(new ElementNode(n11));
+//    int[] io7 = { 2, 2, 0 };
+//    e7.setLabel("e7");
+//    e7.setIntegrationOrder(io7);
+//    e7.setIncidence(inc7);
+//    e7.setAnalysisModel(am);
+//    e7.setGlobalAnalysisModel(am);
+//    e7.setShape(new Q4());
+//    e7.setProblemDriver(pd);
+//    e7.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
+//    e7.addDegeneration(deg);
+//    e7.init();
+//    
+//    
+//    ParametricElement e8 = new Quadrilateral();
+//    ArrayList<ElementNode> inc8 = new ArrayList<ElementNode>();
+//    inc8.add(new ElementNode(n11));
+//    inc8.add(new ElementNode(n1));
+//    inc8.add(new ElementNode(n4));
+//    int[] io8 = { 2, 2, 0 };
+//    e8.setLabel("e8");
+//    e8.setIntegrationOrder(io8);
+//    e8.setIncidence(inc8);
+//    e8.setAnalysisModel(am);
+//    e8.setGlobalAnalysisModel(am);
+//    e8.setShape(new Q4());
+//    e8.setProblemDriver(pd);
+//    e8.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
+//    e8.addDegeneration(deg);
+//    e8.init();
+//    
+//    
+//    
+//    local.getElementsList().add(e1);
+//    local.getElementsList().add(e2);
+//    local.getElementsList().add(e3);
+//    local.getElementsList().add(e4);
+//    local.getElementsList().add(e5);
+//    local.getElementsList().add(e6);
+//    local.getElementsList().add(e7);
+//    local.getElementsList().add(e8);
+//    
+// 
+//
+//    // Loadings
+//    FemLoading load = new FemLoading();
+//    load.setLabel("load");
+//    DoublePointValues dpv = new DoublePointValues();
+//    dpv.addPointValue(1.0);
+//    dpv.addPointValue(0.0);
+//    load.setNodalValues(n2, dpv);
+//    load.setNodalValues(n7, dpv);
+//   
+//    load.setNodalValues(n2, dpv);
+//
+//    ScalarFunction sf = new ConstantFunction();
+//    sf.setLabel("sf");
+//    sf.setAmplitude(1.0);
+//
+//    LoadCase lcase = new LoadCase();
+//    lcase.setLabel(load.getLabel());
+//    lcase.setScalarFunction(sf);
+//    lcase.setIsIncremental(false);
+//
+//    LoadCombination lcomb = new LoadCombination();
+//    lcomb.setLabel("lcomb");
+//    lcomb.add(lcase);
+//
+//    local.getLoadingList().add(load);
+//    local.getLoadCombinationsList().add(lcomb);
+//
+//    return local;
+//
+//  } // end filllocalModel
 
 }
