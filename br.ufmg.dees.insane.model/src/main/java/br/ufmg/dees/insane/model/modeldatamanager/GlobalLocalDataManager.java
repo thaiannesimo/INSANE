@@ -199,10 +199,6 @@ public class GlobalLocalDataManager extends ModelDataManager {
   }
 
   /**
-<<<<<<< HEAD
-   * Returns a Half Edge Data Structure of the global model, which can be used in
-   * some geometric operations, e.g., get the boundary of the domain.
-=======
    * Returns the boundary vertices of a inputed model.
    * 
    * @author Humberto Monteiro
@@ -221,7 +217,6 @@ public class GlobalLocalDataManager extends ModelDataManager {
    * Returns a Half Edge Data Structure of the global model, which can be
    * used in some geometric operations, e.g., get the boundary of the
    * domain.
->>>>>>> branch 'Humberto' of https://git.insane.dees.ufmg.br/insane/insane.git
    * 
    * @author Humberto Monteiro
    * 
@@ -993,13 +988,16 @@ public class GlobalLocalDataManager extends ModelDataManager {
 
     ArrayList<Element> globalElements = this.getGlobalElementsForLocalModel();
     HalfEdgeDataStructure globalElementsHeds = this.getElementsListHalfEdgeDataStructure(globalElements);
-
+    System.out.println(globalElementsHeds.getSummary());
+    
     // Divide as arestas
     for (int i = 0; i < globalElementsHeds.getEdgesList().size(); i++) {
       Edge auxEdge = globalElementsHeds.getEdgesList().get(i);
       Divisions.setNumberOfDivisions(auxEdge, this.getDivisions());
 
     }
+    
+    System.out.println(globalElementsHeds.getSummary());
 
     // Gera a malha via TFM
     TransfiniteMapping tfm = new TransfiniteMapping(globalElementsHeds);
@@ -1007,20 +1005,23 @@ public class GlobalLocalDataManager extends ModelDataManager {
 
     HalfEdgeDataStructure localProblemHeds = tfm.getNewDataStructure();
     
+    System.out.println(localProblemHeds.getSummary());
+    
     for(int i = 0; i < localProblemHeds.getFacesList().size(); i++) {
       Face face = localProblemHeds.getFacesList().get(i);
       
-      ArrayList<String> auxString = new ArrayList<String>();
-      auxString.add(0, new String("DEGENERATION"));
-      
-      face.setKeys(auxString);
-      
-      PrescribedDegeneration deg = new PrescribedDegeneration();
-      LinearElasticIsotropic mat = new LinearElasticIsotropic();
-      deg.setMaterial(mat);
+//      ArrayList<String> auxString = new ArrayList<String>();
+//      auxString.add(0, new String("DEGENERATION"));
+//      face.setKeys(auxString);
+//      
+//      PrescribedDegeneration deg = new PrescribedDegeneration();
+//      deg.setOriginalLabel("DEGENERACAO_DA_FACE");
+//      LinearElasticIsotropic mat = new LinearElasticIsotropic();
+//      deg.setMaterial(mat);
      
+      Degeneration deg = this.globalModel.getDegenerationsList().get(0);
       
-      face.setValue("DEGENERATION",  deg);
+      face.setValue("DEGENERATION", deg.getOriginalLabel());
       
   
       
