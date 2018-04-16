@@ -199,8 +199,29 @@ public class GlobalLocalDataManager extends ModelDataManager {
   }
 
   /**
+<<<<<<< HEAD
    * Returns a Half Edge Data Structure of the global model, which can be used in
    * some geometric operations, e.g., get the boundary of the domain.
+=======
+   * Returns the boundary vertices of a inputed model.
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @return A list with the boundary vertices of the model.
+   */
+  public ArrayList<Vertex> getModelBoundaryVertices(Model model) {
+    HalfEdgeDataStructure heds = getModelHalfEdgeDataStructure(model);
+    ArrayList<Edge> boundaryEdges = heds.getBoundaryEdges();
+    ArrayList<Vertex> boundaryVertices = new ArrayList<>(heds
+        .getVerticesList(boundaryEdges));    
+    return boundaryVertices;
+  }
+  
+  /**
+   * Returns a Half Edge Data Structure of the global model, which can be
+   * used in some geometric operations, e.g., get the boundary of the
+   * domain.
+>>>>>>> branch 'Humberto' of https://git.insane.dees.ufmg.br/insane/insane.git
    * 
    * @author Humberto Monteiro
    * 
@@ -384,7 +405,7 @@ public class GlobalLocalDataManager extends ModelDataManager {
     }
     return localDegenerations;
   }
-
+  // "UNNECESSARY METHOD" - HM
   /**
    * Returns the cloud of some global node (all the elements that contain this
    * node).
@@ -569,7 +590,8 @@ public class GlobalLocalDataManager extends ModelDataManager {
         ArrayList<IPoint3d> elemVertices = element.getVertices2();
 
         // If the global node is inside an element of the cloud, it is inside the cloud
-        if (ComputationalGeometry.isPointInOrOnPolygonByRayCast2(elemVertices, globalNode.getPoint())) {
+        if (ComputationalGeometry.isPointInOrOnPolygonByRayCast2(elemVertices, 
+            localNode.getPoint())) {
           globalCloudsList.add(globalCloud);
         }
 
@@ -583,9 +605,9 @@ public class GlobalLocalDataManager extends ModelDataManager {
   /**
    * Maps all the integration points (degenerations) of a model to other one.
    * 
-   * <p>
-   * It maps the natural coordinates of all 'model1'-integration points to natural
-   * coordinates within 'model2' domain.
+   * <p>It maps the natural coordinates of all 'model1'-integration points
+   * to natural coordinates within 'model2' domain and return a list of new
+   * degenerations (which have a mapped Representation).
    * 
    * @author Humberto Monteiro
    * 
@@ -635,7 +657,13 @@ public class GlobalLocalDataManager extends ModelDataManager {
     }
     return mappedDegenerations;
   }
-
+  
+  /**
+   * This method clones a degeneration.
+   *   
+   * @param dg A degeneration.
+   * @return The clone.
+   */
   private Degeneration cloneDegeneration(Degeneration dg) {
     Degeneration dgn = null;
     if (dg instanceof PrescribedDegeneration) {
@@ -670,7 +698,8 @@ public class GlobalLocalDataManager extends ModelDataManager {
       } catch (CloneNotSupportedException e1) {
         e1.printStackTrace();
       }
-    } else if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
+    } else if (dg instanceof MicroplaneDegenerationLeukartVree 
+        || dg instanceof MicroplaneDegenerationLeukartSimo) {
       try {
         dgn = (MicroplaneDegenerationLeukart) ((MicroplaneDegenerationLeukart) dg).clone();
         for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
@@ -685,7 +714,8 @@ public class GlobalLocalDataManager extends ModelDataManager {
       }
     } else if (dg instanceof MicroplaneDegenerationMicrostretch) {
       try {
-        dgn = (MicroplaneDegenerationMicrostretch) ((MicroplaneDegenerationMicrostretch) dg).clone();
+        dgn = (MicroplaneDegenerationMicrostretch) 
+            ((MicroplaneDegenerationMicrostretch) dg).clone();
         for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
           try {
             dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
