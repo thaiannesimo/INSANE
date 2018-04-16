@@ -7,6 +7,7 @@ import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
@@ -55,7 +56,7 @@ public class GlobalLocalDataManagerTest {
    * <p>*NOTE 1*: If you change the models, take a look at each test method and see
    * if they are checking what needs to be checked. 
    * 
-   * <p>*NOTE 2*: If you want to check if a node is inside a local model, go to the 
+   * <p>*NOTE 2*: If you want to check whether a node is inside a local model, go to the 
    * method that test this feature and change the node! 
    * 
    * <p>etc.
@@ -75,7 +76,7 @@ public class GlobalLocalDataManagerTest {
     gldmTest.testGetAllGlobalElements();
     gldmTest.testIsGlobalNodeInAnyLocalModel();
     gldmTest.testIsGlobalNodeInLocalModel();
-    
+    gldmTest.testMapIntegrationPointsBetweenModels();
     
     
     //gldmTest.testGetAllLocalModelsHalfEdgeDataStructures();
@@ -213,13 +214,26 @@ public class GlobalLocalDataManagerTest {
     System.out.println("\n### testIsGlobalNodeInLocalModel");
     Node node = global.getNodesList().get(0);
     if (gldm.isGlobalNodeInLocalModel(node, local)) {
-      System.out.println(gldm.isGlobalNodeInLocalModel(node, local) + ": Global Node (" + node.getLabel() + ") IS IN some Local Model");
+      System.out.println(gldm.isGlobalNodeInLocalModel(node, local) + ": Global Node (" + node.getLabel() + ") IS IN Local Model (" + local +")");
     } else {
-      System.out.println(gldm.isGlobalNodeInLocalModel(node, local) + ": Global Node (" + node.getLabel() + ") IS NOT IN any Local Model");
+      System.out.println(gldm.isGlobalNodeInLocalModel(node, local) + ": Global Node (" + node.getLabel() + ") IS NOT IN Local Model (" + local +")");
     }
   }
   
-  
+  public void testMapIntegrationPointsBetweenModels() {
+    System.out.println("\n### testMapIntegrationPointsBetweenModels");
+    ArrayList<Degeneration> mappedDgn = gldm.mapIntegrationPointsBetweenModels(global, local);
+    System.out.println("Model 1: " + global);
+    System.out.println("Model 2: " + local);
+    System.out.println("");
+    for (int i = 0; i < mappedDgn.size(); i++) {
+      System.out.println("Mapped Degeneration (" + (i + 1) + "): " + mappedDgn.get(i));
+      System.out.println("Representation: " + mappedDgn.get(i).getRepresentation());
+      //System.out.println("Mapped Representation (" + (i + 1) + "): " + mappedDgn.get(i).getRepresentation().getCartesianCoords().toVector().toDoubleArray());
+      System.out.println("Natural Coord.: " + mappedDgn.get(i).getRepresentation().getNaturalcoords().toDouble().toString());
+      System.out.println("");
+    }
+  }
   
   
 
@@ -346,6 +360,7 @@ public class GlobalLocalDataManagerTest {
     PrescribedDegeneration deg = new PrescribedDegeneration();
     deg.setThickness(1.0);
     deg.setMaterial(mat);
+    deg.setOriginalLabel("DEG_MODEL");
     this.global.getDegenerationsList().add(deg);
     
     // Elements   
