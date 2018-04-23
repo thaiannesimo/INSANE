@@ -466,14 +466,11 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
   }
 
   /**
-   * @param xr
-   *          xr.
-   * @param xi
-   *          xi.
-   * @param yr
-   *          yr.
-   * @param yi
-   *          yi.
+   * cdiv.
+   * @param xr xr.
+   * @param xi xi.
+   * @param yr yr.
+   * @param yi yi.
    */
   private void cdiv(double xr, double xi, double yr, double yi) {
     double r;
@@ -1064,10 +1061,9 @@ public class IEigenvalueDecomposition implements java.io.Serializable {
   }
 
   /**
-   * @param a
-   *          a.
-   * @param b
-   *          b.
+   * hypot.
+   * @param a a.
+   * @param b b.
    * @return value.
    */
   private double hypot(double a, double b) {

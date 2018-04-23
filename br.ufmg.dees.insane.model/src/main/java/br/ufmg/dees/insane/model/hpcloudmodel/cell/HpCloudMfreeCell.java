@@ -393,10 +393,7 @@ public class HpCloudMfreeCell extends ParametricElement {
   }
 
   /**
-   * Inits the integration order of this element with the default integration order informed by the shape. If another
-   * integration order was previously informed, as to reduce it, this method does nothing.
-   */
-  /**
+   * getListOfSegments.
    * @return A list of inner boundaries.
    */
   public List<Segment> getListOfSegments() {
@@ -476,11 +473,7 @@ public class HpCloudMfreeCell extends ParametricElement {
   }
 
   /**
-   * Geting penalty factor part from C Matrix.
-   * @return penalty factor part from C Matrix
-   * @throws Exception An Exception can be thrown
-   */
-  /**
+   * getElm.
    * @return element.
    */
   public ParametricElement getElm() {
@@ -539,6 +532,7 @@ public class HpCloudMfreeCell extends ParametricElement {
   }
 
   /**
+   * setElm.
    * @param parametricElement element.
    */
   public void setElm(ParametricElement parametricElement) {

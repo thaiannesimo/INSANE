@@ -145,6 +145,7 @@ public class ElementsPdfReport {
   }
 
   /**
+   * setXmlFile.
    * @param xmlFile The xmlFile to set.
    */
   public void setXmlFile(String xmlFile) {

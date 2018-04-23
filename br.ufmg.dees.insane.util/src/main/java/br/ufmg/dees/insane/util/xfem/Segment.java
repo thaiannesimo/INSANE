@@ -84,6 +84,7 @@ public class Segment implements java.io.Serializable {
   }
 
   /**
+   * getFirstPoint.
    * @return Returns the firstPoint.
    */
   public IPoint3d getFirstPoint() {
@@ -91,6 +92,7 @@ public class Segment implements java.io.Serializable {
   }
 
   /**
+   * setFirstPoint.
    * @param firstPoint The firstPoint to set.
    */
   public void setFirstPoint(IPoint3d firstPoint) {
@@ -98,6 +100,7 @@ public class Segment implements java.io.Serializable {
   }
 
   /**
+   * getSecondPoint.
    * @return Returns the secondPoint.
    */
   public IPoint3d getSecondPoint() {
@@ -105,6 +108,7 @@ public class Segment implements java.io.Serializable {
   }
 
   /**
+   * setSecondPoint.
    * @param secondPoint The secondPoint to set.
    */
   public void setSecondPoint(IPoint3d secondPoint) {
@@ -112,6 +116,7 @@ public class Segment implements java.io.Serializable {
   }
 
   /**
+   * getVector.
    * @return Returns the vector.
    */
   public IPoint3d getVector() {
@@ -119,6 +124,7 @@ public class Segment implements java.io.Serializable {
   }
 
   /**
+   * setVector.
    * @param vector The vector to set.
    */
   public void setVector(IPoint3d vector) {

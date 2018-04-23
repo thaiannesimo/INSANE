@@ -929,6 +929,7 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
   }
 
   /**
+   * geometricProperties.
    * @param coordinates coordinates.
    * @return list.
    */
@@ -993,6 +994,7 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
   }
 
   /**
+   * getQ.
    * @return q.
    */
   public double getQ() {
@@ -1000,6 +1002,7 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
   }
 
   /**
+   * setQ.
    * @param q q.
    */
   public void setQ(double q) {

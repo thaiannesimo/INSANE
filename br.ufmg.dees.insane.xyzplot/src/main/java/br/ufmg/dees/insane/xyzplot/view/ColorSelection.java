@@ -30,13 +30,12 @@ import java.awt.Color;
 
 /**
  * Color selection class.
- * 
  * @author Samuel Silva Penna
- *
  */
 public class ColorSelection {
 
   /**
+   * colorList.
    * @return color list.
    */
   public static Color[] colorList() {

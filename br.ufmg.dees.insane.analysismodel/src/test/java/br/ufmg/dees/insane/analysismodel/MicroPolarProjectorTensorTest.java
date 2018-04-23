@@ -40,6 +40,7 @@ import org.junit.Test;
 public class MicroPolarProjectorTensorTest extends TestCase {
 
   /**
+   * setUp.
    * @throws java.lang.Exception .
    */
   @Before

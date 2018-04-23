@@ -88,6 +88,7 @@ public class DrawBuiltUpGridCommand implements Command {
   }
 
   /**
+   * DrawBuiltUpGridDialog.
    * @return dlg.
    */
   public DrawBuiltUpGridDialog getDlg() {

@@ -55,6 +55,7 @@ public class SlfiCmIfiDamage extends IsotropicConstitutiveModelFilter implements
   }
 
   /**
+   * getElasticTensor.
    * @param am The analysis model.
    * @param mat The material model.
    * @param cv The constitutives variables.

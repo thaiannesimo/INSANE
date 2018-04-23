@@ -77,6 +77,7 @@ public class HalfEdge implements Serializable {
   }
 
   /**
+   * getEdge.
    * @return Returns the edge.
    */
   public Edge getEdge() {
@@ -84,6 +85,7 @@ public class HalfEdge implements Serializable {
   }
 
   /**
+   * setEdge.
    * @param edge The edge to set.
    */
   public void setEdge(Edge edge) {
@@ -91,6 +93,7 @@ public class HalfEdge implements Serializable {
   }
 
   /**
+   * getVertex.
    * @return Returns the vertex.
    */
   public Vertex getVertex() {
@@ -98,6 +101,7 @@ public class HalfEdge implements Serializable {
   }
 
   /**
+   * setVertex.
    * @param vertex The vertex to set.
    */
   public void setVertex(Vertex vertex) {
@@ -105,6 +109,7 @@ public class HalfEdge implements Serializable {
   }
 
   /**
+   * getLoop.
    * @return Returns the loop.
    */
   public Loop getLoop() {
@@ -112,6 +117,7 @@ public class HalfEdge implements Serializable {
   }
 
   /**
+   * setLoop.
    * @param loop The loop to set.
    */
   public void setLoop(Loop loop) {
@@ -119,6 +125,7 @@ public class HalfEdge implements Serializable {
   }
 
   /**
+   * getId.
    * @return Returns the id.
    */
   public String getId() {
@@ -126,6 +133,7 @@ public class HalfEdge implements Serializable {
   }
 
   /**
+   * setId.
    * @param id The id to set.
    */
   public void setId(String id) {

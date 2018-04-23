@@ -43,6 +43,7 @@ public class ViewLocalAxisCommand implements Command {
   private GeneralInternalInterfacePostp intFrame;
 
   /**
+   * ViewLocalAxisCommand.
    * @see gui.command.Command#execute()
    * @param parent The JFrame parent.
    */

@@ -39,6 +39,7 @@ import java.awt.Rectangle;
 import java.awt.Shape;
 
 /**
+ * LoadDraw.
  * @author Debora Cordeiro, Fernanda Mello, Tulio Antunes
  * @since March 2010 Last Update: December 2012.
  */

@@ -201,6 +201,7 @@ public class Bar extends ParametricElement {
   }
 
   /**
+   * getPointInternalVariables.
    * @see br.ufmg.dees.insane.model.femmodel.element.Element#getPointInternalVariables(br.ufmg.dees.insane.materialMedia.degeneration.Degeneration)
    * @param dg degeneration
    * @return internal variable vector.

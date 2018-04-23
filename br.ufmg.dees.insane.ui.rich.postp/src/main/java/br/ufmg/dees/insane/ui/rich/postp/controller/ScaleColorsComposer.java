@@ -145,6 +145,7 @@ public class ScaleColorsComposer implements Composable {
   }
 
   /**
+   * drawScaleLeft.
    * @param dr GLAutoDrawable.
    */
   private void drawScaleLeft(GLAutoDrawable dr) {
