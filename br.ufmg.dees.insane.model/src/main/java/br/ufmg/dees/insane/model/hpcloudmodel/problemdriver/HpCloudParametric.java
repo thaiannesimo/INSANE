@@ -1542,7 +1542,7 @@ public class HpCloudParametric extends SolidMech {
     ArrayList<MfreeNode> sd = e.getSupportDomain();
 
     int nod = e.getShape().getNumberOfNodes();
-    System.out.println("hpcloudparametric getN e " + e);
+   // System.out.println("hpcloudparametric getN e " + e);
     
     int d = globalAnalysisModel.getDominion();
     IMatrix prescribedT = new IMatrix(nod, d);
@@ -1551,7 +1551,7 @@ public class HpCloudParametric extends SolidMech {
 
         Node n = e.getNode(node).getNode();
      
-         System.out.println("hpcloudparametric getN getnodevalues " + n.getNodeValues(Node.PRE_DUAL_VARIABLE));
+     //    System.out.println("hpcloudparametric getN getnodevalues " + n.getNodeValues(Node.PRE_DUAL_VARIABLE));
          
          prescribedT.addElement(node, dir, n.getNodeValues(Node.PRE_DUAL_VARIABLE).getDoublePointValue(dir));
       }

@@ -472,7 +472,7 @@ public class HpCloudAssembler extends MfreeAssembler {
    * @throws Exception An exception can be trown.
    */
   public IVector getRpm() throws Exception {
-    System.out.println("getRpm() penalty hpCloudAssembler");
+ //   System.out.println("getRpm() penalty hpCloudAssembler");
     IVector rpm = new IVector(this.getSizeOfXu());
     rpm.zero();
     ListIterator<Element> restElements = ((HpCloudModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();

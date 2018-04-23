@@ -213,16 +213,16 @@ public class SteadyState extends Solution implements Observer, Serializable {
       IVector xuEn = sel.getXVector();
       assembler.setXu(sel.getXVector());
 
-      // TEMPORARY. It will be discarded after October 2016. // rps
-      if (assembler instanceof MfreeAssembler) {
-        ((MfreeAssembler) assembler).setXuMd();
-        ((MfreeAssembler) assembler).setXuMb();
-        // ((MfreeAssembler) assembler).setXu1(sel.getXVector()); // put into
-        // the velocity field the mls parameters
-      }
-      // TEMPORARY. It will be discarded after October 2016. // rps
-
-//       System.out.println("Condition number is:\n" + sel.getAMatrix().cond2norm());
+//      // TEMPORARY. It will be discarded after October 2016. // rps
+//      if (assembler instanceof MfreeAssembler) {
+//        ((MfreeAssembler) assembler).setXuMd();
+//        ((MfreeAssembler) assembler).setXuMb();
+//        // ((MfreeAssembler) assembler).setXu1(sel.getXVector()); // put into
+//        // the velocity field the mls parameters
+//      }
+//      // TEMPORARY. It will be discarded after October 2016. // rps
+//
+////       System.out.println("Condition number is:\n" + sel.getAMatrix().cond2norm());
 
       sel.setAMatrix(assembler.getCpu());
       sel.setXVector(assembler.getXu());
