@@ -1,7 +1,5 @@
 package br.ufmg.dees.insane.model.gfemmodel;
 
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
@@ -30,6 +28,8 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
+
+import java.util.ArrayList;
 
 /**
  * This class test some methods of the GlobalLocalDataManager.
@@ -178,9 +178,9 @@ public class GlobalLocalDataManagerTest {
     for (int i = 0; i < gldm.getAllLocalModelsBoundaryEdges().size(); i++) {
       System.out.println("\n*Local Model " + (i + 1) + ": " + gldm.getLocalModelsList().get(i));
       for (int j = 0; j < gldm.getAllLocalModelsBoundaryEdges().get(i).size(); j++) {
-        System.out.println("Edge (" + (j + 1) + "): " + gldm.getAllLocalModelsBoundaryEdges().
-            get(i).get(j).getVStart().getId() + "-" + gldm.getAllLocalModelsBoundaryEdges().
-            get(i).get(j).getVEnd().getId());
+        System.out.println("Edge (" + (j + 1) + "): " + gldm.getAllLocalModelsBoundaryEdges()
+            .get(i).get(j).getVStart().getId() + "-" + gldm.getAllLocalModelsBoundaryEdges()
+            .get(i).get(j).getVEnd().getId());
       }
     }
   }

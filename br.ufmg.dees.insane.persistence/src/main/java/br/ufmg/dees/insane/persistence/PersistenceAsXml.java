@@ -7847,6 +7847,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     }
     
   }
+  
   /**
    * Fill the RandomDegenerationModel (Pitangueira 1998) with the necessary input 
    * information

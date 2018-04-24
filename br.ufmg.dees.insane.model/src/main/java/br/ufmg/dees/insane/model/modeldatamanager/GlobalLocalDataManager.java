@@ -1,8 +1,5 @@
 package br.ufmg.dees.insane.model.modeldatamanager;
 
-import java.util.ArrayList;
-import java.util.LinkedList;
-
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
@@ -30,6 +27,9 @@ import br.ufmg.dees.insane.model.mesh.transfinitemapping.mesh.TransfiniteMapping
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import java.util.ArrayList;
+import java.util.LinkedList;
 
 /**
  * This class manages all the model-type data (nodes, elements, degenerations
@@ -142,12 +142,11 @@ public class GlobalLocalDataManager extends ModelDataManager {
 
   /**
    * Returns a Half Edge Data Structure (HEDS) of a model. This HEDS can be used
-   * to perform geometric operations more easily. For example: get the boundary of
-   * the domain.
+   * to perform geometric operations more easily. For example: get the boundary
+   * of the domain.
    * 
-   * <p>
-   * *NOTE*: Works for FEM based Insane models. The filling of the HEDS here might
-   * fail for other models (not sure).
+   * <p>*NOTE*: Works for FEM based Insane models. The filling of the HEDS here
+   * might fail for other models (not sure).
    * 
    * @author Humberto Monteiro
    * 
@@ -400,6 +399,7 @@ public class GlobalLocalDataManager extends ModelDataManager {
     }
     return localDegenerations;
   }
+  
   // "UNNECESSARY METHOD" - HM
   /**
    * Returns the cloud of some global node (all the elements that contain this
@@ -510,8 +510,7 @@ public class GlobalLocalDataManager extends ModelDataManager {
    * Returns the global elements in which a local node falls when mapped to the
    * global model.
    * 
-   * <p>
-   * The node could potentially be 'inside' an element or 'on' the perimeter. So,
+   * <p>The node could potentially be 'inside' an element or 'on' the perimeter. So,
    * it could be related to just one element, or more than one.
    * 
    * @author Humberto Monteiro
@@ -536,8 +535,7 @@ public class GlobalLocalDataManager extends ModelDataManager {
    * Returns the local elements in which a (enriched) global node falls when
    * mapped to the local model.
    * 
-   * <p>
-   * The node could potentially be 'inside' an element or 'on' the perimeter. So,
+   * <p>The node could potentially be 'inside' an element or 'on' the perimeter. So,
    * it could be related to just one element, or more than one.
    * 
    * @author Humberto Monteiro
@@ -562,8 +560,7 @@ public class GlobalLocalDataManager extends ModelDataManager {
    * Returns the global clouds in which a local node falls when mapped to the
    * global model.
    * 
-   * <p>
-   * The mapped point could be 'inside' an element or 'on' the perimeter. As a
+   * <p>The mapped point could be 'inside' an element or 'on' the perimeter. As a
    * element belongs to more than one cloud, the return is a set of clouds
    * (element lists).
    * 
@@ -892,8 +889,7 @@ public class GlobalLocalDataManager extends ModelDataManager {
    * to perform geometric operations more easily. For example: get the boundary of
    * the domain.
    * 
-   * <p>
-   * *NOTE*: Works for FEM based Insane models. The filling of the HEDS here might
+   * <p>*NOTE*: Works for FEM based Insane models. The filling of the HEDS here might
    * fail for other models (not sure).
    * 
    * @author Humberto Monteiro e Gabriela Fonseca 
@@ -934,8 +930,7 @@ public class GlobalLocalDataManager extends ModelDataManager {
    * can be used to perform geometric operations more easily. For example: get the
    * boundary of the domain.
    * 
-   * <p>
-   * *NOTE*: Works for FEM based Insane models. The filling of the HEDS here might
+   * <p>*NOTE*: Works for FEM based Insane models. The filling of the HEDS here might
    * fail for other models (not sure).
    * 
    * @author Humberto Monteiro e Gabriela Fonseca 
