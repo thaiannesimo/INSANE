@@ -225,5 +225,20 @@ public class Triangular extends ParametricElement {
   public void setListOfSegments(List<Segment> listOfSegments) {
     // TODO Auto-generated method stub
   }
+  
+  @Override
+  public INaturalCoords getNaturalCoords2(IPoint3d point) {
+    /* Likewise super.getNaturalCoords2(IPoint3d), this is a workaround to 
+     * translate IPoint3d to INaturalCoords and to get the natural coordinates
+     * of the point (following Insane order), which are not fully determined by the 
+     * nonlinear algorithm of super.getNaturalCoords(IPoint3d) .
+     */
+    INaturalCoords naturalCoords = new INaturalCoords();
+    IPoint3d naturalCoordsInPoint3d = super.getNaturalCoords(point);
+    naturalCoords.setCsi1(1 - naturalCoordsInPoint3d.getX() - naturalCoordsInPoint3d.getY());
+    naturalCoords.setCsi2(naturalCoordsInPoint3d.getX());
+    naturalCoords.setCsi3(naturalCoordsInPoint3d.getY());
+    return naturalCoords;
+  }
 
 }
