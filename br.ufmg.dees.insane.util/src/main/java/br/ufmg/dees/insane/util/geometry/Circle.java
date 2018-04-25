@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.util.geometry;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 
 /**
  * A class representing a circle.
@@ -68,6 +69,7 @@ public class Circle extends Curve implements Serializable {
   public Circle(IPoint3d center, double radius) {
     this.pCenter = center;
     this.radius = radius;
+    pStart = new IPoint3d();
     this.pStart.setX(this.pCenter.getX() - this.radius);
     this.pStart.setY(this.pCenter.getY());
     this.pStart.setZ(this.pCenter.getZ());
@@ -86,6 +88,9 @@ public class Circle extends Curve implements Serializable {
     this.drawPlane = dp;
     this.makeAuxiliarPoints();
   }
+  
+  
+
 
   /**
    * Returns the center.
@@ -447,4 +452,26 @@ public class Circle extends Curve implements Serializable {
     this.drawPlane = drawPlane;
   }
 
+  /**
+   * Divide a Circle in nDiv points.
+   * 
+   * @author Marcella 
+   * 
+   * @param numberDiv number of divisions to slice a circle. 
+   * @return an ArrayList filled with IPoint3d points in a circle.
+   */
+  public ArrayList<IPoint3d> divideCircle(int numberDiv) {
+    ArrayList<IPoint3d> extraPoints = new ArrayList<IPoint3d>(numberDiv);
+    double angle = 0;
+    for (int i = 0; i < numberDiv; i++) {
+      double coordX = Math.cos(angle) * this.getRadius() + this.pCenter.getX();
+      double coordY = Math.sin(angle) * this.getRadius() + this.pCenter.getY();
+      IPoint3d point = new IPoint3d(coordX, coordY, 0.0);
+      System.out.println("Angle: " + angle * 180 / Math.PI);
+      System.out.println("Circle points: " + coordX + "; " + coordY);
+      extraPoints.add(i, point);
+      angle += 2 * Math.PI / numberDiv;
+    }
+    return  extraPoints;
+  }
 }

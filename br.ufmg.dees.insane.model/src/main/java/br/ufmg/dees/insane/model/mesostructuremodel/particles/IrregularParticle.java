@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.mesostructuremodel.particles;
 
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IPolygon;
 
@@ -143,6 +144,16 @@ public class IrregularParticle extends Particle {
    */
   public void setShape(IPolygon polygon) {
     this.shape = polygon;
+  }
+  
+ /**
+  * Returns the points that discribe the polygon vertex/ corners. 
+  * NOTE: This methos isn´t dividing yet.
+  * @author Marcella
+  */
+  @Override
+  public ArrayList<IPoint3d> getDiscretizedShape(int div) {
+    return ((IPolygon) this.getShape()).getPointsList();
   }
 
 }
