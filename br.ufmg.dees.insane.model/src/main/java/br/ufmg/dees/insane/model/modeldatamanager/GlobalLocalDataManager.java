@@ -123,8 +123,7 @@ public class GlobalLocalDataManager extends ModelDataManager {
    * to perform geometric operations more easily. For example: get the boundary of
    * the domain.
    * 
-   * <p>
-   * *NOTE*: Works for FEM based Insane models. The filling of the HEDS here might
+   * <p>*NOTE*: Works for FEM based Insane models. The filling of the HEDS here might
    * fail for other models (not sure).
    * 
    * @author Humberto Monteiro
@@ -178,9 +177,9 @@ public class GlobalLocalDataManager extends ModelDataManager {
   }
 
   /**
-   * <<<<<<< HEAD Returns a Half Edge Data Structure of the global model, which
+   * Returns a Half Edge Data Structure of the global model, which
    * can be used in some geometric operations, e.g., get the boundary of the
-   * domain. ======= Returns the boundary vertices of a inputed model.
+   * domain. Returns the boundary vertices of a inputed model.
    * 
    * @author Humberto Monteiro
    * 
