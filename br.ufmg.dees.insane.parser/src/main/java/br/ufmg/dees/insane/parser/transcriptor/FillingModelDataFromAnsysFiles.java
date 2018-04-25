@@ -45,6 +45,7 @@ import java.util.StringTokenizer;
 public class FillingModelDataFromAnsysFiles {
 
   /**
+   * readLine.
    * @param fi file reader
    * @return string.
    * @throws Exception e

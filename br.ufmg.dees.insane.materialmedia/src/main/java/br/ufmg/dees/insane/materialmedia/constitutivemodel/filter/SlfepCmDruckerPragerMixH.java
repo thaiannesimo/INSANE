@@ -182,6 +182,7 @@ public class SlfepCmDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
   }
 
   /**
+   * getJ2.
    * @param cv cv.
    * @return j2.
    */
@@ -205,6 +206,7 @@ public class SlfepCmDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
   }
 
   /**
+   * getEta.
    * @param mat mat.
    * @return eta.
    */
@@ -227,6 +229,7 @@ public class SlfepCmDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
   }
 
   /**
+   * getEtat.
    * @param mat mat
    * @param cv cv.
    * @return eta.
@@ -284,6 +287,7 @@ public class SlfepCmDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
   }
 
   /**
+   * getInternalVariables.
    * @param am am
    * @param mat mat
    * @param alpha alpha
@@ -612,6 +616,7 @@ public class SlfepCmDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
   }
 
   /**
+   * getNumHardeningInternalVariables.
    * @return Return the number of hardening internal variables.
    */
   public int getNumHardeningInternalVariables() {

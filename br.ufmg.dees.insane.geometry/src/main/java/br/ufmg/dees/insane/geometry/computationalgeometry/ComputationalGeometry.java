@@ -2085,36 +2085,4 @@ public final class ComputationalGeometry {
     return overlap;
   }
      
-  public static void main(String[] args) {
-    IPoint3d p1 = new IPoint3d(0, 0);
-    IPoint3d p2 = new IPoint3d(2, 1);
-    IPoint3d p3 = new IPoint3d(2, 2);
-    IPoint3d p4 = new IPoint3d(0, 1);
-    IPoint3d p5 = new IPoint3d(0.5, 0.25);
-    IPoint3d p6 = new IPoint3d(2.5, 2.5);
-    IPoint3d p7 = new IPoint3d(2, 1.5);
-    ArrayList<IPoint3d> poly = new ArrayList<IPoint3d>();
-    poly.add(p1);
-    poly.add(p2);
-    poly.add(p3);
-    //poly.add(p4);
-    boolean isP1In = isPointInOrOnPolygonByRayCast2(poly, p1);//true
-    boolean isP2In = isPointInOrOnPolygonByRayCast2(poly, p2);//true
-    boolean isP3In = isPointInOrOnPolygonByRayCast2(poly, p3);//true
-    boolean isP4 = isPointInPolygonByRayCast2(poly, p4);//false
-    boolean isP4In = isPointInOrOnPolygonByRayCast2(poly, p4);//false
-    boolean isP5In = isPointInOrOnPolygonByRayCast2(poly, p5);//true
-    boolean isP6In = isPointInOrOnPolygonByRayCast2(poly, p6);//false
-    boolean isP7In = isPointInOrOnPolygonByRayCast2(poly, p7);//true
-    System.out.println("P1: " + isP1In);
-    System.out.println("P2: " + isP2In);
-    System.out.println("P3: " +isP3In);
-    System.out.println("P4 (pointIn): " + isP4);
-    System.out.println("P4: " +isP4In);
-    System.out.println("P5: " +isP5In);
-    System.out.println("P6: " +isP6In);
-    System.out.println("P7: " +isP7In);
-    
-    
-  }
 } // end of this class

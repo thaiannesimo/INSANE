@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.commons.command;
 
 /**
+ * DoesNothingCommand.
  * @author Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel
  * @since January 2005
  * @see gui.command.Command

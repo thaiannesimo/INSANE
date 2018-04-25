@@ -80,6 +80,7 @@ public class FemLoading implements Serializable {
   }
 
   /**
+   * getLabel.
    * @return Returns the label.
    */
   public String getLabel() {
@@ -87,6 +88,7 @@ public class FemLoading implements Serializable {
   }
 
   /**
+   * setLabel.
    * @param label The label to set.
    */
   public void setLabel(String label) {

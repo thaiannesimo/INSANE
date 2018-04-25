@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
+ * ZoomInCommand.
  * @author Samuel Silva Penna, Debora Cordeiro
  * @since 12/04/2009.
  */

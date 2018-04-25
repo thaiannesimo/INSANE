@@ -74,6 +74,7 @@ public class Contour {
   }
 
   /**
+   * getContoursVertices.
    * @return The vertices of the contour.
    */
   public LinkedList<IPoint3d> getContoursVertices() {
@@ -81,6 +82,7 @@ public class Contour {
   }
 
   /**
+   * setContoursVertices.
    * @param contoursVertices The vertices to be set.
    */
   public void setContoursVertices(LinkedList<IPoint3d> contoursVertices) {
@@ -88,6 +90,7 @@ public class Contour {
   }
 
   /**
+   * getLevel.
    * @return The level of the range.
    */
   public int getLevel() {
@@ -95,6 +98,7 @@ public class Contour {
   }
 
   /**
+   * setLevel.
    * @param level The level to be set.
    */
   public void setLevel(int level) {

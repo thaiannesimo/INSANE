@@ -82,6 +82,7 @@ public final class DegenerationPostp {
   }
 
   /**
+   * stressAtPoint.
    * @param v vertex.
    */
   public void stressAtPoint(Vertex v) {

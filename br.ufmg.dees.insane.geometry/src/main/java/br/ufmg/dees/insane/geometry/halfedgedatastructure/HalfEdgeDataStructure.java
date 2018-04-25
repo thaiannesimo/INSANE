@@ -507,6 +507,7 @@ public class HalfEdgeDataStructure implements Serializable {
   }
 
   /**
+   * getVertices.
    * @param p3dn A point to be search.
    * @return Returns the list of the vertex that have p3dn as coordinates.
    */
@@ -712,6 +713,7 @@ public class HalfEdgeDataStructure implements Serializable {
   }
 
   /**
+   * setFace.
    * @param id The face identification.
    * @param face The face.
    */
@@ -1865,6 +1867,7 @@ public class HalfEdgeDataStructure implements Serializable {
   }
 
   /**
+   * setKeys.
    * @param keys The keys to set.
    */
   public void setKeys(ArrayList<String> keys) {

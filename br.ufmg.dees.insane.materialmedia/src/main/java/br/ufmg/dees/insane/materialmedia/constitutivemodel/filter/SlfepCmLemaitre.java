@@ -80,6 +80,7 @@ public class SlfepCmLemaitre extends ElastoPlasticConstitutiveModelFilter implem
   // .....................................................
   // Box 1. Stress update algorithm for damaged materials
   /**
+   * returnMapping.
    * @param e Strain
    * @param am Analysis Model
    * @param mat Material
@@ -365,6 +366,7 @@ public class SlfepCmLemaitre extends ElastoPlasticConstitutiveModelFilter implem
   // (3.143) (Penna, 2011) and the equation (2.71) (Monteiro, 2012)
   // 09/01/2013
   /**
+   * getStressBasedInelasticPotential.
    * @param am Analysis model
    * @param mat Material
    * @param cv Constitutive variables
@@ -418,6 +420,7 @@ public class SlfepCmLemaitre extends ElastoPlasticConstitutiveModelFilter implem
   // Inelastic potential strain based mb. See the equation (3.69a) (Penna, 2011)
   // 20/07/2012
   /**
+   * getInelasticPotential.
    * @param am Analysis model
    * @param mat Material
    * @param cv Constitutive variables
@@ -435,6 +438,7 @@ public class SlfepCmLemaitre extends ElastoPlasticConstitutiveModelFilter implem
   // (Monteiro, 2012)
   // 09/01/2013
   /**
+   * getStressBasedLoadingFunctionPotential.
    * @param am Analysis model
    * @param mat Material
    * @param cv Constitutive variables
@@ -458,6 +462,7 @@ public class SlfepCmLemaitre extends ElastoPlasticConstitutiveModelFilter implem
   // (Penna, 2011)
   // 09/01/2013
   /**
+   * getLoadingFunctionPotential.
    * @param am Analysis model
    * @param mat Material
    * @param cv Constitutive variables
@@ -525,6 +530,7 @@ public class SlfepCmLemaitre extends ElastoPlasticConstitutiveModelFilter implem
   }
 
   /**
+   * getNumHardeningInternalVariables.
    * @return Return the number of hardening internal variables.
    */
   public int getNumHardeningInternalVariables() {
@@ -592,6 +598,7 @@ public class SlfepCmLemaitre extends ElastoPlasticConstitutiveModelFilter implem
   }
 
   /**
+   * getInternalVariables.
    * @param am am
    * @param mat mat
    * @param alpha alpha

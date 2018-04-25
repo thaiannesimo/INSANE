@@ -80,6 +80,7 @@ public class ConcentratedAsymmetricMeshConstructor implements Runnable {
   }
 
   /**
+   * setDlg.
    * @param dlg The associated dialog to be set.
    */
   public void setDlg(GeneratingMeshDialog dlg) {

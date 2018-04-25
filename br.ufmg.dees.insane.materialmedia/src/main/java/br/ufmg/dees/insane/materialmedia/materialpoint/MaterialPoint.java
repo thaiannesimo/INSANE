@@ -227,6 +227,7 @@ public class MaterialPoint implements Cloneable, Serializable {
   }
 
   /**
+   * getContinuousPointModel.
    * @return Returns the ContinuousPointModel.
    */
   public ContinuousPointModel getContinuousPointModel() {
@@ -234,6 +235,7 @@ public class MaterialPoint implements Cloneable, Serializable {
   }
 
   /**
+   * setContinuousPointModel.
    * @param continuousPointModel The continuousPointModel to set.
    */
   public void setContinuousPointModel(ContinuousPointModel continuousPointModel) {
@@ -351,6 +353,7 @@ public class MaterialPoint implements Cloneable, Serializable {
   }
 
   /**
+   * getPreviousVariables.
    * @return Returns the previousVariables.
    */
   public HashMap<Object, Object> getPreviousVariables() {
@@ -401,6 +404,7 @@ public class MaterialPoint implements Cloneable, Serializable {
   }
 
   /**
+   * getConstitutiveVariables.
    * @return Returns the constitutiveVariables.
    */
   public HashMap<Object, Object> getConstitutiveVariables() {

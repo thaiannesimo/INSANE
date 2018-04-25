@@ -18,6 +18,7 @@ import org.junit.Test;
 public class MicroPolarSubTensorsTest extends TestCase {
 
   /**
+   * setUp.
    * @throws java.lang.Exception exception
    */
   @Before

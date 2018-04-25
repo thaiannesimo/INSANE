@@ -186,108 +186,126 @@ public abstract class NcsHexahedral extends NaturalCoordsShape implements Serial
   }
 
   /**
+   * getNodesOfA1.
    * @param incidence The incidence of the element.
    * @return nodes of A1
    */
   protected abstract ArrayList<ElementNode> getNodesOfA1(ArrayList<ElementNode> incidence);
 
   /**
+   * getNodesOfA2.
    * @param incidence The incidence of the element.
    * @return nodes of A2
    */
   protected abstract ArrayList<ElementNode> getNodesOfA2(ArrayList<ElementNode> incidence);
 
   /**
+   * getNodesOfA3.
    * @param incidence The incidence of the element.
    * @return nodes of A3
    */
   protected abstract ArrayList<ElementNode> getNodesOfA3(ArrayList<ElementNode> incidence);
 
   /**
+   * getNodesOfA4.
    * @param incidence The incidence of the element.
    * @return nodes of A4
    */
   protected abstract ArrayList<ElementNode> getNodesOfA4(ArrayList<ElementNode> incidence);
 
   /**
+   * getNodesOfA5.
    * @param incidence The incidence of the element.
    * @return nodes of A5
    */
   protected abstract ArrayList<ElementNode> getNodesOfA5(ArrayList<ElementNode> incidence);
 
   /**
+   * getNodesOfA6.
    * @param incidence The incidence of the element.
    * @return nodes of A6
    */
   protected abstract ArrayList<ElementNode> getNodesOfA6(ArrayList<ElementNode> incidence);
 
   /**
+   * getNodesOfL1.
    * @param incidence The incidence of the element.
    * @return nodes of L1
    */
   protected abstract ArrayList<ElementNode> getNodesOfL1(ArrayList<ElementNode> incidence);
 
   /**
+   * getNodesOfL2.
    * @param incidence The incidence of the element.
    * @return nodes of L2
    */
   protected abstract ArrayList<ElementNode> getNodesOfL2(ArrayList<ElementNode> incidence);
 
   /**
+   * getNodesOfL3.
    * @param incidence The incidence of the element.
    * @return nodes of L3
    */
   protected abstract ArrayList<ElementNode> getNodesOfL3(ArrayList<ElementNode> incidence);
 
   /**
+   * getNodesOfL4.
    * @param incidence The incidence of the element.
    * @return nodes of L4
    */
   protected abstract ArrayList<ElementNode> getNodesOfL4(ArrayList<ElementNode> incidence);
 
   /**
+   * getNodesOfL5.
    * @param incidence The incidence of the element.
    * @return nodes of L5
    */
   protected abstract ArrayList<ElementNode> getNodesOfL5(ArrayList<ElementNode> incidence);
 
   /**
+   * getNodesOfL6.
    * @param incidence The incidence of the element.
    * @return nodes of L6
    */
   protected abstract ArrayList<ElementNode> getNodesOfL6(ArrayList<ElementNode> incidence);
 
   /**
+   * getNodesOfL7.
    * @param incidence The incidence of the element.
    * @return nodes of L7
    */
   protected abstract ArrayList<ElementNode> getNodesOfL7(ArrayList<ElementNode> incidence);
 
   /**
+   * getNodesOfL8.
    * @param incidence The incidence of the element.
    * @return nodes of L8
    */
   protected abstract ArrayList<ElementNode> getNodesOfL8(ArrayList<ElementNode> incidence);
 
   /**
+   * getNodesOfL9.
    * @param incidence The incidence of the element.
    * @return nodes of L9
    */
   protected abstract ArrayList<ElementNode> getNodesOfL9(ArrayList<ElementNode> incidence);
 
   /**
+   * getNodesOfL10.
    * @param incidence The incidence of the element.
    * @return nodes of L10
    */
   protected abstract ArrayList<ElementNode> getNodesOfL10(ArrayList<ElementNode> incidence);
 
   /**
+   * getNodesOfL11.
    * @param incidence The incidence of the element.
    * @return nodes of L11
    */
   protected abstract ArrayList<ElementNode> getNodesOfL11(ArrayList<ElementNode> incidence);
 
   /**
+   * getNodesOfL12.
    * @param incidence The incidence of the element.
    * @return nodes of L12
    */

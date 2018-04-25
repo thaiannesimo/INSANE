@@ -72,6 +72,7 @@ public class SlfiCmRmPlateSiDamageMazars extends SlfiCmReissnerMindlinPlate impl
   }
 
   /**
+   * getEquivalentStrain.
    * @param strainTensor strain
    * @return eqv strain.
    */

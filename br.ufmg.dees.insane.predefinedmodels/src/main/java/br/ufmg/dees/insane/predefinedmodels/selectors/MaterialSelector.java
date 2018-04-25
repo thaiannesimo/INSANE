@@ -65,6 +65,7 @@ public class MaterialSelector {
   public static final String M_OLIVER = "OLIVER";
 
   /**
+   * set.
    * @param model A BemModel.
    * @param solution A Solution.
    */
@@ -130,6 +131,7 @@ public class MaterialSelector {
   }
 
   /**
+   * setLinearElastic.
    * @param model A model.
    * @param pos An int.
    * @param de A double.
@@ -143,6 +145,7 @@ public class MaterialSelector {
   }
 
   /**
+   * setLinearVonMises.
    * @param model A model.
    * @param pos An int.
    * @param de A double.
@@ -159,6 +162,7 @@ public class MaterialSelector {
   }
 
   /**
+   * setExponentialVonMises.
    * @param model A model.
    * @param pos An int.
    * @param de A double.
@@ -179,6 +183,7 @@ public class MaterialSelector {
   }
 
   /**
+   * setExponentialMazarsLemaitre.
    * @param model A model.
    * @param pos An int.
    * @param de A double.
@@ -194,6 +199,7 @@ public class MaterialSelector {
   }
 
   /**
+   * setExponentialJu.
    * @param model A model.
    * @param pos An int.
    * @param de A double.
@@ -209,6 +215,7 @@ public class MaterialSelector {
   }
 
   /**
+   * setExponentialSimoJu.
    * @param model A model.
    * @param pos An int.
    * @param de A double.
@@ -224,6 +231,7 @@ public class MaterialSelector {
   }
 
   /**
+   * setExponentialForCsdaSimoJu.
    * @param model A model.
    * @param pos An int.
    * @param de A double.
@@ -244,6 +252,7 @@ public class MaterialSelector {
   }
 
   /**
+   * setExponentialLemaitreChaboche.
    * @param model A model.
    * @param pos An int.
    * @param de A double.
@@ -259,6 +268,7 @@ public class MaterialSelector {
   }
 
   /**
+   * setMazars.
    * @param model A model.
    * @param pos An int.
    * @param de A double.
@@ -279,6 +289,7 @@ public class MaterialSelector {
   }
 
   /**
+   * setCarreiaIngraffea.
    * @param model A model.
    * @param pos An int.
    * @param de A double.
