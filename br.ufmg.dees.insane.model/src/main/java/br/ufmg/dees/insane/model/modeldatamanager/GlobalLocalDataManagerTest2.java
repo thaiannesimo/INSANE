@@ -1,5 +1,7 @@
 package br.ufmg.dees.insane.model.modeldatamanager;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
@@ -20,16 +22,16 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
-import java.util.ArrayList;
-
 /**
  * This class test some methods of the GlobalLocalDataManager
  * 
- *<p>It fills two models and performs simples tests using them. Each test method
+ * <p>
+ * It fills two models and performs simples tests using them. Each test method
  * has the same name of the original method, with the prefix test-. A main
  * method is used to run the test class as a java application.
  * 
- * <p>The models are constructed inside {@link #fillGlobalModel()} and
+ * <p>
+ * The models are constructed inside {@link #fillGlobalModel()} and
  * {@link #fillLocalModel()}.
  * 
  * @author Humberto Monteiro e Gabriela Fonseca
@@ -54,14 +56,18 @@ public class GlobalLocalDataManagerTest2 {
   /**
    * Main method to run the tests.
    * 
-   * <p>ATTENTION! Take a look at each method to see what they're doing.
+   * <p>
+   * ATTENTION! Take a look at each method to see what they're doing.
    * 
-   * <p>*NOTE 1*: If you change the models, take a look at each test method and see
+   * <p>
+   * *NOTE 1*: If you change the models, take a look at each test method and see
    * if they are checking what needs to be checked.
    * 
-   * <p>etc.
+   * <p>
+   * etc.
    * 
-   * @param args string
+   * @param args
+   *          string
    */
   public static void main(String[] args) {
     GlobalLocalDataManagerTest2 gldmTest2 = new GlobalLocalDataManagerTest2();
@@ -508,7 +514,5 @@ public class GlobalLocalDataManagerTest2 {
     return local;
 
   } // end filllocalModel
-
-   
 
 }

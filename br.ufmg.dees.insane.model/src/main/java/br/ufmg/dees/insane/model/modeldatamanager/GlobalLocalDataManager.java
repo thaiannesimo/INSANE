@@ -24,6 +24,8 @@ import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
+
+
 import java.util.ArrayList;
 import java.util.LinkedList;
 
@@ -47,7 +49,6 @@ public class GlobalLocalDataManager extends ModelDataManager {
 
   /** Variável provisória. */
   private int iterNumber;
-
 
   // # END ATTRIBUTES #
 
@@ -121,11 +122,11 @@ public class GlobalLocalDataManager extends ModelDataManager {
 
   /**
    * Returns a Half Edge Data Structure (HEDS) of a model. This HEDS can be used
-   * to perform geometric operations more easily. For example: get the boundary
-   * of the domain.
+   * to perform geometric operations more easily. For example: get the boundary of
+   * the domain.
    * 
-   * <p>*NOTE*: Works for FEM based Insane models. The filling of the HEDS here
-   * might fail for other models (not sure).
+   * <p> *NOTE*: Works for FEM based Insane models. The filling of the HEDS here might
+   * fail for other models (not sure).
    * 
    * @author Humberto Monteiro
    * 
@@ -150,9 +151,11 @@ public class GlobalLocalDataManager extends ModelDataManager {
       ArrayList<ElementNode> incidence = model.getElementsList().get(i).getIncidence();
 
       for (int j = 0; j < incidence.size(); j++) {
+
         // Vertex vertex =
         // heds.getVerticesList().get(Integer.parseInt(incidence.get(j).getNode().getLabel())
-        // - 1); - GM
+        // - 1);
+
         Vertex vertex = heds.getVertex(incidence.get(j).getLabel());
         vertices.add(vertex);
       }
@@ -176,13 +179,9 @@ public class GlobalLocalDataManager extends ModelDataManager {
   }
 
   /**
-<<<<<<< HEAD
    * <<<<<<< HEAD Returns a Half Edge Data Structure of the global model, which
    * can be used in some geometric operations, e.g., get the boundary of the
    * domain. ======= Returns the boundary vertices of a inputed model.
-=======
-   * Returns the boundary vertices of a inputed model.
->>>>>>> branch 'Humberto' of https://git.insane.dees.ufmg.br/insane/insane.git
    * 
    * @author Humberto Monteiro
    * 
@@ -196,14 +195,9 @@ public class GlobalLocalDataManager extends ModelDataManager {
   }
 
   /**
-<<<<<<< HEAD
    * Returns a Half Edge Data Structure of the global model, which can be used in
    * some geometric operations, e.g., get the boundary of the domain. >>>>>>>
    * branch 'Humberto' of https://git.insane.dees.ufmg.br/insane/insane.git
-=======
-   * Returns a Half Edge Data Structure of the global model, which can be used
-   * in some geometric operations, e.g., get the boundary of the domain.
->>>>>>> branch 'Humberto' of https://git.insane.dees.ufmg.br/insane/insane.git
    * 
    * @author Humberto Monteiro
    * 
@@ -338,7 +332,8 @@ public class GlobalLocalDataManager extends ModelDataManager {
    * 
    * @author Humberto Monteiro
    * 
-   * @param model A model.
+   * @param model
+   *          A model.
    * @return A list with all the degenerations of the inputed model.
    */
   public ArrayList<Degeneration> getModelIntegrationPoints(Model model) {
@@ -394,15 +389,15 @@ public class GlobalLocalDataManager extends ModelDataManager {
    * 
    * @author Humberto Monteiro
    * 
-   * @param globalNode A global node.
+   * @param globalNode
+   *          A global node.
    * @return The nodal cloud (a list of elements).
    */
   public ArrayList<Element> getGlobalNodeCloud(Node globalNode) {
     ArrayList<Element> cloud = new ArrayList<Element>();
     for (Element element : this.globalModel.getElementsList()) {
       for (ElementNode elementNode : element.getIncidence()) {
-        // Comparing only node labels; it would be better comparing the entire
-        // object
+        // Comparing only node labels; it would be better comparing the entire object
         if (elementNode.getNode().getLabel().equals(globalNode.getLabel())) {
           cloud.add(element);
         }
@@ -412,19 +407,18 @@ public class GlobalLocalDataManager extends ModelDataManager {
   }
 
   /**
-   * Returns a list with all the global nodes enriched by Global Local
-   * Enrichment, i.e, which have a local model associated.
+   * Returns a list with all the global nodes enriched by Global Local Enrichment,
+   * i.e, which have a local model associated.
    * 
    * @author Humberto Monteiro
    * 
-   * @return A list with all the global nodes enriched by the solution of a
-   *         local problem.
+   * @return A list with all the global nodes enriched by the solution of a local
+   *         problem.
    */
   public ArrayList<Node> getEnrichedGlobalNodes() {
     ArrayList<Node> enrichedNodes = new ArrayList<Node>();
     for (Node node : this.globalModel.getNodesList()) {
-      // Considering that the 'key' has been set when the nodal local model had
-      // been
+      // Considering that the 'key' has been set when the nodal local model had been
       // created
       if (node.getNodeValues().get(Node.MY_LOCAL_MODEL) != null) {
         enrichedNodes.add(node);
@@ -438,7 +432,8 @@ public class GlobalLocalDataManager extends ModelDataManager {
    * 
    * @author Humberto Monteiro
    * 
-   * @param globalNode A global node.
+   * @param globalNode
+   *          A global node.
    * @return <code>true</code> if it is or <code>false</code> otherwise.
    */
   public boolean isGlobalNodeInAnyLocalModel(Node globalNode) {
@@ -460,8 +455,10 @@ public class GlobalLocalDataManager extends ModelDataManager {
    * 
    * @author Humberto Monteiro
    * 
-   * @param globalNode A global node.
-   * @param localModel A local model.
+   * @param globalNode
+   *          A global node.
+   * @param localModel
+   *          A local model.
    * @return <code>true</code> if it is or <code>false</code> otherwise.
    */
   public boolean isGlobalNodeInLocalModel(Node globalNode, Model localModel) {
@@ -480,7 +477,8 @@ public class GlobalLocalDataManager extends ModelDataManager {
    * 
    * @author Humberto Monteiro
    * 
-   * @param globalNode A enriched global node.
+   * @param globalNode
+   *          A enriched global node.
    * @return The local model associated to the globalNode
    */
   public Model getLocalModelOfGlobalNode(Node globalNode) {
@@ -494,12 +492,14 @@ public class GlobalLocalDataManager extends ModelDataManager {
    * Returns the global elements in which a local node falls when mapped to the
    * global model.
    * 
-   * <p>The node could potentially be 'inside' an element or 'on' the perimeter.
-   * So, it could be related to just one element, or more than one.
+   * <p>
+   * The node could potentially be 'inside' an element or 'on' the perimeter. So,
+   * it could be related to just one element, or more than one.
    * 
    * @author Humberto Monteiro
    * 
-   * @param localNode A local node.
+   * @param localNode
+   *          A local node.
    * @return The global elements associated to the local node.
    */
   public ArrayList<Element> getGlobalElementsOfLocalNode(Node localNode) {
@@ -518,12 +518,14 @@ public class GlobalLocalDataManager extends ModelDataManager {
    * Returns the local elements in which a (enriched) global node falls when
    * mapped to the local model.
    * 
-   * <p>The node could potentially be 'inside' an element or 'on' the perimeter.
-   * So, it could be related to just one element, or more than one.
+   * <p>
+   * The node could potentially be 'inside' an element or 'on' the perimeter. So,
+   * it could be related to just one element, or more than one.
    * 
    * @author Humberto Monteiro
    * 
-   * @param globalNode A enriched global node.
+   * @param globalNode
+   *          A enriched global node.
    * @return The local element(s) associated to the globalNode.
    */
   public ArrayList<Element> getLocalElementsOfGlobalNode(Node globalNode) {
@@ -542,13 +544,15 @@ public class GlobalLocalDataManager extends ModelDataManager {
    * Returns the global clouds in which a local node falls when mapped to the
    * global model.
    * 
-   * <p>The mapped point could be 'inside' an element or 'on' the perimeter. As
-   * a element belongs to more than one cloud, the return is a set of clouds
+   * <p>
+   * The mapped point could be 'inside' an element or 'on' the perimeter. As a
+   * element belongs to more than one cloud, the return is a set of clouds
    * (element lists).
    * 
    * @author Humberto Monteiro
    * 
-   * @param localNode A local node.
+   * @param localNode
+   *          A local node.
    * @return A set of clouds.
    */
   public ArrayList<ArrayList<Element>> getGlobalCloudOfLocalNode(Node localNode) {
@@ -562,8 +566,7 @@ public class GlobalLocalDataManager extends ModelDataManager {
       for (Element element : globalCloud) {
         ArrayList<IPoint3d> elemVertices = element.getVertices2();
 
-        // If the global node is inside an element of the cloud, it is inside
-        // the cloud
+        // If the global node is inside an element of the cloud, it is inside the cloud
         if (ComputationalGeometry.isPointInOrOnPolygonByRayCast2(elemVertices, localNode.getPoint())) {
           globalCloudsList.add(globalCloud);
         }
@@ -576,26 +579,21 @@ public class GlobalLocalDataManager extends ModelDataManager {
   }
 
   /**
-   * Maps all the integration points (degenerations) of a model to other model.
+   * Maps all the integration points (degenerations) of a model to other one.
    * 
-<<<<<<< HEAD
    * <p>
    * It maps the natural coordinates of all 'model1'-integration points to natural
    * coordinates within 'model2' domain and return a list of new degenerations
    * (which have a mapped Representation).
-=======
-   * <p>It maps the natural coordinates of all 'model1'-integration points to
-   * natural coordinates within 'model2' domain and return a list of new
-   * degenerations (which have a mapped Representation).
->>>>>>> branch 'Humberto' of https://git.insane.dees.ufmg.br/insane/insane.git
    * 
    * @author Humberto Monteiro
    * 
-   * @param modelOne The model containing the integration points to be mapped.
-   * @param modelTwo The other model in which the integration points will be
-   *          mapped.
-   * @return A list with the mapped degenerations (whose representation have
-   *         been changed to different natural coordinates).
+   * @param modelOne
+   *          The model containing the integration points to be mapped.
+   * @param modelTwo
+   *          The other model in which the integration points will be mapped.
+   * @return A list with the mapped degenerations (whose representation have been
+   *         changed to different natural coordinates).
    */
   public ArrayList<Degeneration> mapIntegrationPointsBetweenModels(Model modelOne, Model modelTwo) {
     ArrayList<Degeneration> mappedDegenerations = new ArrayList<Degeneration>();
@@ -610,46 +608,22 @@ public class GlobalLocalDataManager extends ModelDataManager {
         IVector dgnCartesianCoordsVec = elemInOne.getCartesianPointCoords(dgnNaturalCoordsInOne);
         IPoint3d dgnCartesianCoords = new IPoint3d(dgnCartesianCoordsVec.toDoubleArray());
 
-        // =====================
-        // String natPrint1 = "\nNat. Coord. [I]: ";
-        // for (int i = 0; i < dgnNaturalCoordsInOne.length; i++) {
-        // natPrint1 += dgnNaturalCoordsInOne[i] + "; ";
-        // }
-        // System.out.println(natPrint1);
-        //
-        // System.out.println("Phys. Coord.: " + dgnCartesianCoords.getX() + ";
-        // " + dgnCartesianCoords.getY() + "; "
-        // + dgnCartesianCoords.getZ());
-        // =====================
         // Looping the elements of model2 to check where the degeneration lies
         for (Element elemInTwo : modelTwo.getElementsList()) {
 
-          // Checking if the degeneration is inside the current element of
-          // model2
+          // Checking if the degeneration is inside the current element of model2
           boolean dgnBelongsToElemInTwo = ComputationalGeometry.isPointInOrOnPolygonByRayCast2(elemInTwo.getVertices2(),
               dgnCartesianCoords);
           if (dgnBelongsToElemInTwo) {
-            // =====================
-            // System.out.println("Fell in elem.: (" + elemInTwo.getLabel() +
-            // ")");
-            // =====================
             /*
-             * Get the nat. coords. of the dgn. and then clone the dgn. and
-             * change its Representation nat. coords. Then break! (so 'dgn' will
-             * be mapped to the first looped element in model2 elements list -
-             * 'dgn' could fall inside or on the edge of 'elemInTwo')
+             * Get the nat. coords. of the dgn. and then clone the dgn. and change its
+             * Representation nat. coords. Then break! (so 'dgn' will be mapped to the first
+             * looped element in model2 elements list - 'dgn' could fall inside or on the
+             * edge of 'elemInTwo')
              * "When the constitutive models (CM) are different it would be necessary to change the CM"
              * - HM
              */
             INaturalCoords dgnNaturalCoordsInTwo = elemInTwo.getNaturalCoords2(dgnCartesianCoords);
-            // =====================
-            // String natPrint2 = "Nat. Coord. [II]: ";
-            // for (int i = 0; i < dgnNaturalCoordsInTwo.toDouble().length; i++)
-            // {
-            // natPrint2 += dgnNaturalCoordsInTwo.toDouble()[i] + "; ";
-            // }
-            // System.out.println(natPrint2);
-            // =====================
             Degeneration dgnInTwo = cloneDegeneration(dgnInOne);
             dgnInTwo.getRepresentation().setNaturalcoords(dgnNaturalCoordsInTwo);
             mappedDegenerations.add(dgnInTwo);
@@ -664,12 +638,8 @@ public class GlobalLocalDataManager extends ModelDataManager {
   /**
    * This method clones a degeneration.
    * 
-<<<<<<< HEAD
    * @param dg
    *          A degeneration.
-=======
-   * @param dg A degeneration.
->>>>>>> branch 'Humberto' of https://git.insane.dees.ufmg.br/insane/insane.git
    * @return The clone.
    */
   private Degeneration cloneDegeneration(Degeneration dg) {
@@ -774,7 +744,8 @@ public class GlobalLocalDataManager extends ModelDataManager {
    * 
    * @author Humberto Monteiro
    * 
-   * @param localModel A local model.
+   * @param localModel
+   *          A local model.
    */
   public void addLocalModel(Model localModel) {
     this.localModelsList.add(localModel);
@@ -784,12 +755,13 @@ public class GlobalLocalDataManager extends ModelDataManager {
   // Os métodos a seguir deverão movidos para a classe LocalSetuper.
 
   /**
-   * Returns a Half Edge Data Structure (HEDS) of an Elment. This HEDS can be
-   * used to perform geometric operations more easily. For example: get the
-   * boundary of the domain.
+   * Returns a Half Edge Data Structure (HEDS) of an Elment. This HEDS can be used
+   * to perform geometric operations more easily. For example: get the boundary of
+   * the domain.
    * 
-   * <p>*NOTE*: Works for FEM based Insane models. The filling of the HEDS here
-   * might fail for other models (not sure).
+   * <p>
+   * *NOTE*: Works for FEM based Insane models. The filling of the HEDS here might
+   * fail for other models (not sure).
    * 
    * @author Humberto Monteiro e Gabriela Fonseca
    * 
@@ -826,11 +798,12 @@ public class GlobalLocalDataManager extends ModelDataManager {
 
   /**
    * Returns a Half Edge Data Structure (HEDS) of a list of Elements. This HEDS
-   * can be used to perform geometric operations more easily. For example: get
-   * the boundary of the domain.
+   * can be used to perform geometric operations more easily. For example: get the
+   * boundary of the domain.
    * 
-   * <p>*NOTE*: Works for FEM based Insane models. The filling of the HEDS here
-   * might fail for other models (not sure).
+   * <p>
+   * *NOTE*: Works for FEM based Insane models. The filling of the HEDS here might
+   * fail for other models (not sure).
    * 
    * @author Humberto Monteiro e Gabriela Fonseca
    * 
@@ -870,7 +843,6 @@ public class GlobalLocalDataManager extends ModelDataManager {
     return heds;
   }
 
-
   // # END DATA MANAGEMENT METHODS #
 
   // # BEGIN GETTERS AND SETTERS #
@@ -886,7 +858,8 @@ public class GlobalLocalDataManager extends ModelDataManager {
   /**
    * Sets the global model.
    * 
-   * @param globalModel The global model.
+   * @param globalModel
+   *          The global model.
    */
   public void setGlobalModel(Model globalModel) {
     this.globalModel = globalModel;
@@ -904,7 +877,8 @@ public class GlobalLocalDataManager extends ModelDataManager {
   /**
    * Sets the entire list of local models.
    * 
-   * @param localModelsList A list with local models.
+   * @param localModelsList
+   *          A list with local models.
    */
   public void setLocalModelsList(ArrayList<Model> localModelsList) {
     this.localModelsList = localModelsList;
@@ -913,12 +887,10 @@ public class GlobalLocalDataManager extends ModelDataManager {
 
   public int getIterNumber() {
     return iterNumber;
-  // --------------------GABRIELA---------------------------------
   }
 
   public void setIterNumber(int iterNumber) {
     this.iterNumber = iterNumber;
-
   }
 
 } // end class
