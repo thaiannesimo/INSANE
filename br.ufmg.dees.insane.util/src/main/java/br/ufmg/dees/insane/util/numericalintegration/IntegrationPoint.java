@@ -114,8 +114,8 @@ public class IntegrationPoint {
   }
 
   /**
-   * @param type
-   *          The type instance to create.
+   * createInstance.
+   * @param type The type instance to create.
    * @return The instance asked.
    */
   public static IntegrationPoint createInstance(int type) {

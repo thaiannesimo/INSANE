@@ -151,8 +151,8 @@ public class SolverClass implements Runnable {
           a = new BemImplicit();
         }
         // added || mesomodel check HM
-      } else if (p.getModel() instanceof FemModel || 
-          ((RandomParticleDistributionModel) p.getModel()).getNumericalModel() instanceof FemModel) {
+      } else if (p.getModel() instanceof FemModel 
+          || ((RandomParticleDistributionModel) p.getModel()).getNumericalModel() instanceof FemModel) {
         if (p.getSolution().getSolverType() == 9) {
           a = new FemAssemblerSkyline();
         } else if (p.getSolution().getSolverType() == 100) {

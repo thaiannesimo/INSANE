@@ -54,6 +54,7 @@ public abstract class FemMesh {
   private int overallDiscretizationFactor;
 
   /**
+   * setOverallFactor.
    * @param overallFactor The overallFactor to be set.
    **/
   public void setOverallFactor(int overallFactor) {
@@ -61,6 +62,7 @@ public abstract class FemMesh {
   }
 
   /**
+   * setCornersGeometry.
    * @param cornersGeometry The cornersGeometry to be set.
    **/
   public void setCornersGeometry(ArrayList<GeometryCorner> cornersGeometry) {
@@ -68,6 +70,7 @@ public abstract class FemMesh {
   }
 
   /**
+   * setEdgesGeometry.
    * @param edgesGeometry The edgesGeometry to be set.
    **/
   public void setEdgesGeometry(ArrayList<GeometryEdge> edgesGeometry) {
@@ -75,6 +78,7 @@ public abstract class FemMesh {
   }
 
   /**
+   * setSurfaceGeometry.
    * @param surfaceGeometry The surfaceGeometry to be set.
    **/
   public void setSurfaceGeometry(ArrayList<GeometrySurface> surfaceGeometry) {
@@ -82,6 +86,7 @@ public abstract class FemMesh {
   }
 
   /**
+   * setModel.
    * @param model A BemModel.
    **/
   public void setModel(Model model) {
@@ -89,6 +94,7 @@ public abstract class FemMesh {
   }
 
   /**
+   * getOverallFactor.
    * @return The overallFactor.
    **/
   public int getOverallFactor() {
@@ -96,6 +102,7 @@ public abstract class FemMesh {
   }
 
   /**
+   * getCornersGeometry.
    * @return The cornersGeometry.
    **/
   public ArrayList<GeometryCorner> getCornersGeometry() {
@@ -103,6 +110,7 @@ public abstract class FemMesh {
   }
 
   /**
+   * getEdgesGeometry.
    * @return The edgesGeometry.
    **/
   public ArrayList<GeometryEdge> getEdgesGeometry() {
@@ -110,6 +118,7 @@ public abstract class FemMesh {
   }
 
   /**
+   * getSurfaceGeometry.
    * @return The surfaceGeometry.
    **/
   public ArrayList<GeometrySurface> getSurfaceGeometry() {
@@ -117,6 +126,7 @@ public abstract class FemMesh {
   }
 
   /**
+   * getModel.
    * @return The model.
    **/
   public Model getModel() {
@@ -129,6 +139,7 @@ public abstract class FemMesh {
   public abstract void createDomainNodesAndElements();
 
   /**
+   * setParticularNodeBoundaryConditionAtArbitraryPoint.
    * @param model A Model.
    * @param p A IPoint3d.
    * @param bpv A BooleanPointValues.
@@ -149,6 +160,7 @@ public abstract class FemMesh {
   }
 
   /**
+   * setParticularNodeBoundaryConditionAlongArbitraryLine.
    * @param model A BemModel.
    * @param pi A IPoint3d.
    * @param pf A IPoint3d.
@@ -174,6 +186,7 @@ public abstract class FemMesh {
   }
 
   /**
+   * doesPointBelongsToArbitraryLine.
    * @param p A IPoint3d.
    * @param a A IPoint3d.
    * @param b A IPoint3d.
@@ -190,6 +203,7 @@ public abstract class FemMesh {
   }
 
   /**
+   * getNodeElements.
    * @param model model
    * @param node node
    * @return The elements which share the given node.

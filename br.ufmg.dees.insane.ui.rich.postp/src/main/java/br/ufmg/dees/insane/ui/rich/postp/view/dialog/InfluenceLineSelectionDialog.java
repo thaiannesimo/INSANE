@@ -63,8 +63,8 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
 /**
+ * InfluenceLineSelectionDialog.
  * @author Samuel Silva Penna.
- * 
  */
 public class InfluenceLineSelectionDialog extends JFrame {
 
@@ -93,7 +93,6 @@ public class InfluenceLineSelectionDialog extends JFrame {
 
   /**
    * The constructor of this class.
-   * 
    * @param parent The parent interface.
    * @param keys The keys.
    */
@@ -197,8 +196,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
     panel.add(btnView);
 
     JPanel panel1 = new JPanel();
-    panel1.setBorder(new TitledBorder(new LineBorder(new Color(184, 207, 229)), "Values", TitledBorder.LEADING,
-        TitledBorder.TOP, null, null));
+    panel1.setBorder(new TitledBorder(new LineBorder(new Color(184, 207, 229)), "Values", TitledBorder.LEADING, TitledBorder.TOP, null, null));
     panel1.setBounds(8, 12, 180, 195);
     panel.add(panel1);
     panel1.setLayout(new BorderLayout(0, 0));
@@ -211,8 +209,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
     panel1.add(valueListScrollPane, BorderLayout.CENTER);
 
     JPanel panel2 = new JPanel();
-    panel2.setBorder(new TitledBorder(new LineBorder(new Color(184, 207, 229)), "Selected", TitledBorder.LEADING,
-        TitledBorder.TOP, null, null));
+    panel2.setBorder(new TitledBorder(new LineBorder(new Color(184, 207, 229)), "Selected", TitledBorder.LEADING, TitledBorder.TOP, null, null));
     panel2.setBounds(327, 12, 180, 195);
     panel.add(panel2);
     panel2.setLayout(new GridLayout(1, 0, 0, 0));
@@ -413,8 +410,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
       InfluenceLineVisualizable visualizable = this.state.getInfluenceLineViewState();
 
       visualizable.setIsOn(true);
-      visualizable.setKeyValues(((InnerListInfluenceLineModel) selectedValuesList.getModel())
-          .toList(((InnerListInfluenceLineModel) selectedValuesList.getModel()).getStrings()));
+      visualizable.setKeyValues(((InnerListInfluenceLineModel) selectedValuesList.getModel()).toList(((InnerListInfluenceLineModel) selectedValuesList.getModel()).getStrings()));
       visualizable.setDiagramSize(pixelSize);
       visualizable.setDiagramOnOff(true);
       ((IView) intFrame.getView()).getDrawingArea().recompose();
@@ -426,8 +422,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
       visualizable.setSectionCoord(Double.parseDouble((String) comboBox3.getSelectedItem()));
 
       visualizable.setIsOn(true);
-      visualizable.setKeyValues(((InnerListInfluenceLineModel) selectedValuesList.getModel())
-          .toList(((InnerListInfluenceLineModel) selectedValuesList.getModel()).getStrings()));
+      visualizable.setKeyValues(((InnerListInfluenceLineModel) selectedValuesList.getModel()).toList(((InnerListInfluenceLineModel) selectedValuesList.getModel()).getStrings()));
       visualizable.setDiagramSize(pixelSize);
       visualizable.setDiagramOnOff(true);
       ((IView) intFrame.getView()).getDrawingArea().recompose();
@@ -436,7 +431,6 @@ public class InfluenceLineSelectionDialog extends JFrame {
 
   /**
    * The method return the postpModel.
-   * 
    * @return the postpModel.
    */
   public PostpModel getPostpModel() {
@@ -445,7 +439,6 @@ public class InfluenceLineSelectionDialog extends JFrame {
 
   /**
    * Set the postpModel to postpModel.
-   * 
    * @param postpModel the postpModel to set
    */
   public void setPostpModel(PostpModel postpModel) {
@@ -453,8 +446,8 @@ public class InfluenceLineSelectionDialog extends JFrame {
   }
 
   /**
-   * @return Labels of elements which contains at least one sections of
-   *         interest.
+   * getKeysElmLabelsList.
+   * @return Labels of elements which contains at least one sections of interest.
    */
   public String[] getKeysElmLabelsList() {
     return keysElmLabelsList;
@@ -462,7 +455,6 @@ public class InfluenceLineSelectionDialog extends JFrame {
 
   /**
    * Sets labels of elements which contains at least one sections of interest.
-   * 
    * @param keysElmLabelsList labels list.
    */
   public void setKeysElmLabelsList(String[] keysElmLabelsList) {
@@ -470,6 +462,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
   }
 
   /**
+   * getKeysNodesList.
    * @return Nodes labels list.
    */
   public String[] getKeysNodesList() {
@@ -493,6 +486,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
   }
 
   /**
+   * setKeysSectionsList.
    * @param keysSectionsList sections.
    */
   public void setKeysSectionsList(String[] keysSectionsList) {
@@ -500,6 +494,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
   }
 
   /**
+   * getSectionsMap.
    * @return sections map.
    */
   public HashMap<String, String[]> getSectionsMap() {
@@ -507,6 +502,7 @@ public class InfluenceLineSelectionDialog extends JFrame {
   }
 
   /**
+   * setSectionsMap.
    * @param sectionMap sections map.
    */
   public void setSectionsMap(HashMap<String, String[]> sectionMap) {
@@ -515,32 +511,31 @@ public class InfluenceLineSelectionDialog extends JFrame {
 
   /**
    * A class to specialize a abstract list.
-   * 
    * @author Samuel Silva Penna
    */
   class InnerListInfluenceLineModel extends AbstractListModel<Object> {
-  
+
     private static final long serialVersionUID = 0L;
-  
+
     private String[] strings = {};
-  
+
     /**
      * The constructor of this class.
-     * 
      * @param strings strings.
      */
     public InnerListInfluenceLineModel(String[] strings) {
       this.strings = strings;
     }
-  
+
     /**
      * The constructor of this class.
      */
     public InnerListInfluenceLineModel() {
-  
+
     }
-  
+
     /**
+     * add.
      * @param addList addList.
      */
     public void add(String[] addList) {
@@ -553,8 +548,9 @@ public class InfluenceLineSelectionDialog extends JFrame {
       }
       this.strings = toArray(temp);
     }
-  
+
     /**
+     * remove.
      * @param removeList removeList.
      */
     public void remove(String[] removeList) {
@@ -570,8 +566,9 @@ public class InfluenceLineSelectionDialog extends JFrame {
       }
       this.strings = toArray(temp);
     }
-  
+
     /**
+     * toList.
      * @param temp temp.
      * @return a list.
      */
@@ -582,8 +579,9 @@ public class InfluenceLineSelectionDialog extends JFrame {
       }
       return strings;
     }
-  
+
     /**
+     * toArray.
      * @param temp temp.
      * @return an array.
      */
@@ -594,40 +592,40 @@ public class InfluenceLineSelectionDialog extends JFrame {
       }
       return strings;
     }
-  
+
     /**
+     * getElementAt.
      * @param index index.
      * @return length.
      */
     public Object getElementAt(int index) {
       return strings[index];
     }
-  
+
     /**
+     * getSize.
      * @return length.
      */
     public int getSize() {
       return strings.length;
     }
-  
+
     /**
      * The method return the strings.
-     * 
      * @return the strings.
      */
     public String[] getStrings() {
       return strings;
     }
-  
+
     /**
      * Set the strings to strings.
-     * 
      * @param strings the strings to set
      */
     public void setStrings(String[] strings) {
       this.strings = strings;
     }
-  
+
   }
 
 }

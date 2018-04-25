@@ -79,6 +79,7 @@ public class ControlSequencesDialog extends JFrame {
   }
 
   /**
+   * getSequence.
    * @param seqlabel A String.
    * @return A ISequence.
    */

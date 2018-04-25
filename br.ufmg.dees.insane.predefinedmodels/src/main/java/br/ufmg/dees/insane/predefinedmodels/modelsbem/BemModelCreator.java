@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.solution.Solution;
 public class BemModelCreator {
 
   /**
+   * create.
    * @param solution A Solution.
    * @param discretizationFactor An integer defining the overall discretization factor.
    * @param sfactor An integer defining an overall size factor.

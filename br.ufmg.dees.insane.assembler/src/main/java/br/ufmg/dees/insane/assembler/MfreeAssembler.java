@@ -1752,6 +1752,7 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
+   * getSizeOfLambdaVector.
    * @return The size of the Lagrange Multipliers Vector (Lambda).
    */
   public int getSizeOfLambdaVector() {
@@ -1766,6 +1767,7 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
+   * getSizeOfXuMinusLambda.
    * @return The size of Xu minus Lambda.
    */
   public int getSizeOfXuMinusLambda() {
@@ -1851,6 +1853,7 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
+   * getCpenalty.
    * @return The discrete "stiffness" penalty matrix beta Mt.M.
    */
   public IMatrix getCpenalty() {
@@ -1867,6 +1870,7 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
+   * getConstraintMatrix.
    * @param bn the list of restrained nodes.
    * @return M the constraint matrix.
    */

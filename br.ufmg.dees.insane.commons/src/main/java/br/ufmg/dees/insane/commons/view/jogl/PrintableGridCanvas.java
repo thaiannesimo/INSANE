@@ -43,6 +43,7 @@ import java.awt.event.MouseMotionListener;
 import java.awt.event.MouseWheelListener;
 
 /**
+ * PrintableGridCanvas.
  * @author Samuel Penna, Roque Pitangueira.
  * @since October 2008.
  */
@@ -149,6 +150,7 @@ public abstract class PrintableGridCanvas extends GLCanvas
   }
 
   /**
+   * drawGrid.
    * @param gl graphic library.
    */
   protected void drawGrid(GL2 gl) {
@@ -224,6 +226,7 @@ public abstract class PrintableGridCanvas extends GLCanvas
   }
 
   /**
+   * drawGrid3D.
    * @param gl graphic library.
    */
   protected void drawGrid3D(GL2 gl) {
@@ -430,6 +433,7 @@ public abstract class PrintableGridCanvas extends GLCanvas
   }
 
   /**
+   * setLimits.
    * @param oX x origin.
    * @param oY y origin.
    * @param oZ z origin.
@@ -454,6 +458,7 @@ public abstract class PrintableGridCanvas extends GLCanvas
   }
 
   /**
+   * setLimits.
    * @param limits the limits origin and dimensions.
    */
   public void setLimits(double[] limits) {
@@ -466,6 +471,7 @@ public abstract class PrintableGridCanvas extends GLCanvas
   }
 
   /**
+   * setLimits.
    * @param xDim x limits.
    * @param yDim y limits
    * @param zDim z limits

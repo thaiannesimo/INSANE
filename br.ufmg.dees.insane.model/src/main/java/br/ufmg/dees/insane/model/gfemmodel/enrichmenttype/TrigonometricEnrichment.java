@@ -51,6 +51,7 @@ public class TrigonometricEnrichment extends EnrichmentType {
   private String label;
 
   /**
+   * getAssociateFrequency.
    * @return associateFrequency.
    **/
   public ArrayList<Double> getAssociateFrequency() {

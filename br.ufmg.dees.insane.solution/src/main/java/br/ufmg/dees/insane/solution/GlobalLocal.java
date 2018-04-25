@@ -731,6 +731,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   }
 
   /**
+   * getLocalPath.
    * @return path of the global file.
    */
   public ArrayList<String> getLocalPath() {
@@ -738,6 +739,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   }
 
   /**
+   * setLocalPath.
    * @param localPath path of global file.
    */
   public void setLocalPath(ArrayList<String> localPath) {
@@ -745,6 +747,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   }
 
   /**
+   * getGlobalEnrichedNodes.
    * @return globalEnrichedNodes.
    */
   public ArrayList<String> getGlobalEnrichedNodes() {
@@ -752,6 +755,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   }
 
   /**
+   * setGlobalEnrichedNodes.
    * @param globalEnrichedNodes globalEnrichedNodes.
    */
   public void setGlobalEnrichedNodes(ArrayList<String> globalEnrichedNodes) {
@@ -759,6 +763,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   }
 
   /**
+   * setLocalEnricher.
    * @param localEnricherList localEnricherList.
    */
   public void setLocalEnricher(ArrayList<String> localEnricherList) {
@@ -806,6 +811,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   }
 
   /**
+   * getLoadCombinationList.
    * @return list.
    */
   public ArrayList<LoadCombination> getLoadCombinationList() {
@@ -813,6 +819,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   }
 
   /**
+   * setLoadCombinationList.
    * @param loadCombinationList loading.
    */
   public void setLoadCombinationList(ArrayList<LoadCombination> loadCombinationList) {
@@ -820,6 +827,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   }
 
   /**
+   * addLoadCombinationList.
    * @param loadCombination loading.
    */
   public void addLoadCombinationList(LoadCombination loadCombination) {
@@ -827,6 +835,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   }
 
   /**
+   * getRestraintCombinationList.
    * @return values list.
    */
   public ArrayList<ValueCombination> getRestraintCombinationList() {
@@ -834,6 +843,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   }
 
   /**
+   * setRestraintCombinationList.
    * @param restraintCombinationList list.
    */
   public void setRestraintCombinationList(ArrayList<ValueCombination> restraintCombinationList) {
@@ -841,6 +851,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   }
 
   /**
+   * addRestraintCombinationList.
    * @param restraintCombination restraints.
    */
   public void addRestraintCombinationList(ValueCombination restraintCombination) {
@@ -848,6 +859,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   }
 
   /**
+   * getFatherInfo.
    * @param localAssembler assembler.
    * @param fatherInfo info.
    * @return list.
@@ -916,6 +928,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   }
 
   /**
+   * getFatherInfo.
    * @return info.
    */
   @SuppressWarnings("unchecked")
@@ -1699,6 +1712,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   }
 
   /**
+   * setLocalInGlobal.
    * @param fatherInfo info.
    */
   @SuppressWarnings("unchecked")
@@ -1773,6 +1787,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   }
 
   /**
+   * stringToElement.
    * @param sonListString list.
    * @return elements.
    */
@@ -1792,6 +1807,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   // b is global coordinate and e1 is the element that b lies on it.
   /**
+   * giveMeDisplacement.
    * @param b global coordinate
    * @param e1 is the element that b lies on it
    * @return Ivector.

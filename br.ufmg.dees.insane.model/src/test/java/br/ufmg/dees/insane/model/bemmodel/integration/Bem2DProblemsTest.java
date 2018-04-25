@@ -1860,6 +1860,7 @@ public class Bem2DProblemsTest extends TestCase {
   }
 
   /**
+   * compareTwoVectors.
    * @param v1 reference vector.
    * @param v2 test vector.
    * @param e tolerance.

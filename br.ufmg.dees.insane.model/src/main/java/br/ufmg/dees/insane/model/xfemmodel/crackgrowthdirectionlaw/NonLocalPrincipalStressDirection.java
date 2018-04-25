@@ -59,6 +59,7 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
   }
 
   /**
+   * getDeclineL.
    * @return Returns the declineL.
    */
   public double getDeclineL() {
@@ -66,6 +67,7 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
   }
 
   /**
+   * setDeclineL.
    * @param declineL The declineL to set.
    */
   public void setDeclineL(double declineL) {

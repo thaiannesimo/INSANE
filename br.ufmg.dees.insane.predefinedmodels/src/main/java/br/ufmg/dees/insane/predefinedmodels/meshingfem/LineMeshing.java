@@ -49,6 +49,7 @@ import java.util.HashMap;
 public abstract class LineMeshing {
 
   /**
+   * createCornersNodes.
    * @param model A BemModel.
    * @param corners An ArrayList of IPoint3d.
    * @param edges An ArrayList of GeometryElement.
@@ -80,6 +81,7 @@ public abstract class LineMeshing {
   }
 
   /**
+   * referenceCornerNodeToEdges.
    * @param c A GeometryCorner.
    * @param edges An ArrayList of GeometryElement.
    */
@@ -101,6 +103,7 @@ public abstract class LineMeshing {
   }
 
   /**
+   * createEdgesNodes.
    * @param model A BemModel.
    * @param edges An ArrayList of GeometryElement.
    * @param overallFactor An Integer.
@@ -139,6 +142,7 @@ public abstract class LineMeshing {
   }
 
   /**
+   * createEdgesElements.
    * @param model A BemModel.
    * @param edges An ArrayList of GeometryElement.
    * @param overallFactor An Integer.

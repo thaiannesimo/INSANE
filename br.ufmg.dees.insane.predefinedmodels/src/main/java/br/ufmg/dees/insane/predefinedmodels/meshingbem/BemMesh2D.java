@@ -48,6 +48,7 @@ import java.util.ArrayList;
 public class BemMesh2D extends BemMesh {
 
   /**
+   * Constructor.
    * @param model A BemModel.
    * @param overallDiscretizationFactor A Integer.
    * @param cornersGeometry An ArrayList of GeometryCorner.
@@ -63,6 +64,7 @@ public class BemMesh2D extends BemMesh {
   }
 
   /**
+   * Constructor.
    * @param model A BemModel.
    * @param overallDiscretizationFactor A Integer.
    * @param cornersGeometry An ArrayList of GeometryCorner.
@@ -123,6 +125,7 @@ public class BemMesh2D extends BemMesh {
   }
 
   /**
+   * createSquareBoundary.
    * @param model temp.
    * @param bemMesh temp.
    * @param center temp.
@@ -159,6 +162,7 @@ public class BemMesh2D extends BemMesh {
   }
 
   /**
+   * createCircularBoundary.
    * @param model temp.
    * @param bemMesh temp.
    * @param center temp.

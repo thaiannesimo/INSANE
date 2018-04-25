@@ -402,6 +402,7 @@ public class LineBasedRefinement {
   }
 
   /**
+   * addFace3.
    * @param face the face to be added.
    */
   private void addFace3(Face face) {
@@ -527,6 +528,7 @@ public class LineBasedRefinement {
   }
 
   /**
+   * addFace4.
    * @param face the face to be added.
    */
   private void addFace4(Face face) {
@@ -684,6 +686,7 @@ public class LineBasedRefinement {
   }
 
   /**
+   * Returns the distance between the candidate and the reference line.
    * @param candidate The point to be evaluated.
    * @return the distance between the candidate and the reference line.
    */

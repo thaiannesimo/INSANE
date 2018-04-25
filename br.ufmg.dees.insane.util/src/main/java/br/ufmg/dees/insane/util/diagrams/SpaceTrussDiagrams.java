@@ -45,7 +45,6 @@ import java.util.HashMap;
  * @author Pitangueira, Roque
  * @since 15.05.2011
  * @version 1.0
- * @see IVector, PointValues, PointValueArray
  *
  */
 public class SpaceTrussDiagrams extends BarDiagrams {

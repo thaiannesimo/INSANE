@@ -42,8 +42,7 @@ public class DrawLBeamCommand implements Command {
   private InternalInterfaceCrossSection parent;
 
   /**
-   * the {@link Constructor#}.
-   * 
+   * Constructor. 
    * @param parent the internal interface
    */
   public DrawLBeamCommand(InternalInterfaceCrossSection parent) {

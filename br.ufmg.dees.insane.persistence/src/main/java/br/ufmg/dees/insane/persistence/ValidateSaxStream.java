@@ -161,6 +161,7 @@ public class ValidateSaxStream {
     }
 
     /**
+     * error.
      * @param saxParseException sAXParseException
      * @throws org.xml.sax.SAXException org.xml.sax.SAXException
      */
@@ -169,6 +170,7 @@ public class ValidateSaxStream {
     }
 
     /**
+     * fatalError.
      * @param saxParseException sAXParseException
      * @throws org.xml.sax.SAXException org.xml.sax.SAXException
      */
@@ -177,6 +179,7 @@ public class ValidateSaxStream {
     }
 
     /**
+     * warning.
      * @param saxParseException sAXParseException
      * @throws org.xml.sax.SAXException org.xml.sax.SAXException
      */
