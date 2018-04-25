@@ -5,7 +5,6 @@ import java.util.LinkedList;
 
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -19,14 +18,11 @@ import br.ufmg.dees.insane.materialmedia.degeneration.PlaneShellThickness;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegeneration;
-import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
-import br.ufmg.dees.insane.model.mesh.transfinitemapping.mesh.TransfiniteMapping;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -49,23 +45,8 @@ public class GlobalLocalDataManager extends ModelDataManager {
   /** A list of local models of a Global-Local analysis. */
   private ArrayList<Model> localModelsList;
 
-  /** Altura do retângulo indicador do problema local, fornecida pelo usuário. */
-  private double height;
-
-  /** Largura do retângulo indicador do problema local, fornecida pelo usuário. */
-  private double width;
-
-  /**
-   * Ponto que centraliza o problema local, fornecido pelo usuário ou calculado internamente.*/
-  private IPoint3d LocalCenterPoint;
-
-  /**
-   * Número de divisões imposto em cada aresta de um elemento global que constitui o modelo local. */
-  private int divisions;
-
-  /**
-   * Inteiro que identifica o tipo de c.c. a ser transferido ao problema local: 3 = Dirichlet, 5 = Cauchy, 0 = nenhuma. */
-  private int boundaryInformationNumber;
+  /** Variável provisória. */
+  private int iterNumber;
 
   // # END ATTRIBUTES #
 
@@ -173,9 +154,10 @@ public class GlobalLocalDataManager extends ModelDataManager {
 
       for (int j = 0; j < incidence.size(); j++) {
 
-        // Vertex vertex = heds.getVerticesList().get(Integer.parseInt(incidence.get(j).getNode().getLabel()) - 1); 
-        
-        
+        // Vertex vertex =
+        // heds.getVerticesList().get(Integer.parseInt(incidence.get(j).getNode().getLabel())
+        // - 1);
+
         Vertex vertex = heds.getVertex(incidence.get(j).getLabel());
         vertices.add(vertex);
       }
@@ -199,11 +181,9 @@ public class GlobalLocalDataManager extends ModelDataManager {
   }
 
   /**
-<<<<<<< HEAD
-   * Returns a Half Edge Data Structure of the global model, which can be used in
-   * some geometric operations, e.g., get the boundary of the domain.
-=======
-   * Returns the boundary vertices of a inputed model.
+   * <<<<<<< HEAD Returns a Half Edge Data Structure of the global model, which
+   * can be used in some geometric operations, e.g., get the boundary of the
+   * domain. ======= Returns the boundary vertices of a inputed model.
    * 
    * @author Humberto Monteiro
    * 
@@ -212,16 +192,14 @@ public class GlobalLocalDataManager extends ModelDataManager {
   public ArrayList<Vertex> getModelBoundaryVertices(Model model) {
     HalfEdgeDataStructure heds = getModelHalfEdgeDataStructure(model);
     ArrayList<Edge> boundaryEdges = heds.getBoundaryEdges();
-    ArrayList<Vertex> boundaryVertices = new ArrayList<>(heds
-        .getVerticesList(boundaryEdges));    
+    ArrayList<Vertex> boundaryVertices = new ArrayList<>(heds.getVerticesList(boundaryEdges));
     return boundaryVertices;
   }
-  
+
   /**
-   * Returns a Half Edge Data Structure of the global model, which can be
-   * used in some geometric operations, e.g., get the boundary of the
-   * domain.
->>>>>>> branch 'Humberto' of https://git.insane.dees.ufmg.br/insane/insane.git
+   * Returns a Half Edge Data Structure of the global model, which can be used in
+   * some geometric operations, e.g., get the boundary of the domain. >>>>>>>
+   * branch 'Humberto' of https://git.insane.dees.ufmg.br/insane/insane.git
    * 
    * @author Humberto Monteiro
    * 
@@ -405,6 +383,7 @@ public class GlobalLocalDataManager extends ModelDataManager {
     }
     return localDegenerations;
   }
+
   // "UNNECESSARY METHOD" - HM
   /**
    * Returns the cloud of some global node (all the elements that contain this
@@ -590,8 +569,7 @@ public class GlobalLocalDataManager extends ModelDataManager {
         ArrayList<IPoint3d> elemVertices = element.getVertices2();
 
         // If the global node is inside an element of the cloud, it is inside the cloud
-        if (ComputationalGeometry.isPointInOrOnPolygonByRayCast2(elemVertices, 
-            localNode.getPoint())) {
+        if (ComputationalGeometry.isPointInOrOnPolygonByRayCast2(elemVertices, localNode.getPoint())) {
           globalCloudsList.add(globalCloud);
         }
 
@@ -605,9 +583,10 @@ public class GlobalLocalDataManager extends ModelDataManager {
   /**
    * Maps all the integration points (degenerations) of a model to other one.
    * 
-   * <p>It maps the natural coordinates of all 'model1'-integration points
-   * to natural coordinates within 'model2' domain and return a list of new
-   * degenerations (which have a mapped Representation).
+   * <p>
+   * It maps the natural coordinates of all 'model1'-integration points to natural
+   * coordinates within 'model2' domain and return a list of new degenerations
+   * (which have a mapped Representation).
    * 
    * @author Humberto Monteiro
    * 
@@ -657,11 +636,12 @@ public class GlobalLocalDataManager extends ModelDataManager {
     }
     return mappedDegenerations;
   }
-  
+
   /**
    * This method clones a degeneration.
-   *   
-   * @param dg A degeneration.
+   * 
+   * @param dg
+   *          A degeneration.
    * @return The clone.
    */
   private Degeneration cloneDegeneration(Degeneration dg) {
@@ -698,8 +678,7 @@ public class GlobalLocalDataManager extends ModelDataManager {
       } catch (CloneNotSupportedException e1) {
         e1.printStackTrace();
       }
-    } else if (dg instanceof MicroplaneDegenerationLeukartVree 
-        || dg instanceof MicroplaneDegenerationLeukartSimo) {
+    } else if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
       try {
         dgn = (MicroplaneDegenerationLeukart) ((MicroplaneDegenerationLeukart) dg).clone();
         for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
@@ -714,8 +693,7 @@ public class GlobalLocalDataManager extends ModelDataManager {
       }
     } else if (dg instanceof MicroplaneDegenerationMicrostretch) {
       try {
-        dgn = (MicroplaneDegenerationMicrostretch) 
-            ((MicroplaneDegenerationMicrostretch) dg).clone();
+        dgn = (MicroplaneDegenerationMicrostretch) ((MicroplaneDegenerationMicrostretch) dg).clone();
         for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
           try {
             dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
@@ -777,120 +755,6 @@ public class GlobalLocalDataManager extends ModelDataManager {
 
   // -------------------------------GABRIELA----------------------------------
   // Os métodos a seguir deverão movidos para a classe LocalSetuper.
-  
-
-  /**
-   * Retorna a lista de vértices do polígono indicador do problema local, a partir
-   * da altura, largura e ponto central fornecidos pelo usuário.
-   * 
-   * Será modificado para raio e quadrilátero circunscrito.
-   * 
-   * @author Gabriela Fonseca
-   * 
-   * @param height
-   *          Altura do retângulo indicador do problema local
-   * 
-   * @param width
-   *          Largura do retângulo indicador do problema local
-   * 
-   * @param centerPoint
-   *          Ponto que centraliza o problema local
-   * 
-   * @return Lista de vértices
-   * 
-   */
-  public ArrayList<IPoint3d> getLocalProblemPolygon() {
-
-    ArrayList<IPoint3d> polygonVertices = new ArrayList<IPoint3d>();
-
-    IPoint3d v1 = new IPoint3d(this.getLocalCenterPoint().getX() - this.getWidth() / 2.0,
-        this.getLocalCenterPoint().getY() - this.getHeigth() / 2.0, 0.0);
-    IPoint3d v2 = new IPoint3d(this.getLocalCenterPoint().getX() + this.getWidth() / 2.0,
-        this.getLocalCenterPoint().getY() - this.getHeigth() / 2.0, 0.0);
-    IPoint3d v3 = new IPoint3d(this.getLocalCenterPoint().getX() + this.getWidth() / 2.0,
-        this.getLocalCenterPoint().getY() + this.getHeigth() / 2.0, 0.0);
-    IPoint3d v4 = new IPoint3d(this.getLocalCenterPoint().getX() - this.getWidth() / 2.0,
-        this.getLocalCenterPoint().getY() + this.getHeigth() / 2.0, 0.0);
-
-    polygonVertices.add(v1);
-    polygonVertices.add(v2);
-    polygonVertices.add(v3);
-    polygonVertices.add(v4);
-
-    return polygonVertices;
-
-  }
-
-  /**
-   * Retorna os elementos globais que constituem o modelo local, a ser
-   * posteriormente refinado.
-   * 
-   * @author Gabriela Fonseca
-   * 
-   * @return Lista de elementos globais
-   */
-  public ArrayList<Element> getGlobalElementsForLocalModel() {
-
-    ArrayList<Element> globalElementsForLocalModel = new ArrayList<Element>();
-
-    ArrayList<IPoint3d> polygonVertices = this.getLocalProblemPolygon();
-
-    ArrayList<Element> globalElements = this.getAllGlobalElements();
-
-    for (Element globalElement : globalElements) {
-
-      for (int i = 0; i < globalElement.getIncidence().size(); i++) {
-
-        // Se o elemento global possui - pelo menos - 1 nó dentro do polígono, adicionar em globalElementsForLocalModel
-        if (ComputationalGeometry.isPointInPolygonByRayCast2(polygonVertices, globalElement.getNode(i))) {
-          globalElementsForLocalModel.add(globalElement);
-          break;
-        }
-
-      }
-    }
-
-    return globalElementsForLocalModel;
-
-  }
-
-  /**
-   * Retorna a lista de nós globais a serem enriquecidos com a solução do problema
-   * global. São selecionados todos os nós contidos no interior do polígono
-   * indicador do problema local.
-   * 
-   * @author Gabriela Fonseca
-   * 
-   * @return lista de nós
-   * 
-   */
-  public ArrayList<Node> getAllEnrichedGlobalNodes() {
-
-    ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
-
-    ArrayList<IPoint3d> polygonVertices = this.getLocalProblemPolygon();
-
-    ArrayList<Element> globalElementsForLocalModel = this.getGlobalElementsForLocalModel();
-
-    for (Element globalElement : globalElementsForLocalModel) {
-
-      for (int i = 0; i < globalElement.getIncidence().size(); i++) {
-
-        // Selecionar todos os nós de globalElementsForGlobalModel localizados dentro do polígono - nuvens inteiramente dentro do domínio local.
-        if (ComputationalGeometry.isPointInPolygonByRayCast2(polygonVertices, globalElement.getNode(i))) {
-
-          if (!globalEnrichedNodes.contains(globalElement.getNode(i))) {
-            globalEnrichedNodes.add(globalElement.getNode(i));
-          }
-
-        }
-
-      }
-    }
-
-    return globalEnrichedNodes;
-
-  }
 
   /**
    * Returns a Half Edge Data Structure (HEDS) of an Elment. This HEDS can be used
@@ -901,7 +765,7 @@ public class GlobalLocalDataManager extends ModelDataManager {
    * *NOTE*: Works for FEM based Insane models. The filling of the HEDS here might
    * fail for other models (not sure).
    * 
-   * @author Humberto Monteiro e Gabriela Fonseca 
+   * @author Humberto Monteiro e Gabriela Fonseca
    * 
    * @return A Half Edge Data Structure of the inputed Element.
    * 
@@ -943,7 +807,7 @@ public class GlobalLocalDataManager extends ModelDataManager {
    * *NOTE*: Works for FEM based Insane models. The filling of the HEDS here might
    * fail for other models (not sure).
    * 
-   * @author Humberto Monteiro e Gabriela Fonseca 
+   * @author Humberto Monteiro e Gabriela Fonseca
    * 
    * @return A Half Edge Data Structure of the inputed list of Elements.
    * 
@@ -979,134 +843,6 @@ public class GlobalLocalDataManager extends ModelDataManager {
     }
 
     return heds;
-  }
-
-  /**
-   * Retorna a HEDS da geometria do modelo local, após refinamento via TFM.
-   * 
-   * @author Gabriela Fonseca
-   * 
-   * @return HalfEdgeDataStructure
-   *
-   */
-  public HalfEdgeDataStructure getLocalModelTFMHeds() {
-
-    ArrayList<Element> globalElements = this.getGlobalElementsForLocalModel();
-    HalfEdgeDataStructure globalElementsHeds = this.getElementsListHalfEdgeDataStructure(globalElements);
-
-    // Divide as arestas
-    for (int i = 0; i < globalElementsHeds.getEdgesList().size(); i++) {
-      Edge auxEdge = globalElementsHeds.getEdgesList().get(i);
-      Divisions.setNumberOfDivisions(auxEdge, this.getDivisions());
-
-    }
-
-    // Gera a malha via TFM
-    TransfiniteMapping tfm = new TransfiniteMapping(globalElementsHeds);
-    tfm.generateMesh();
-
-    HalfEdgeDataStructure localProblemHeds = tfm.getNewDataStructure();
-    
-    for(int i = 0; i < localProblemHeds.getFacesList().size(); i++) {
-      Face face = localProblemHeds.getFacesList().get(i);
-      
-      ArrayList<String> auxString = new ArrayList<String>();
-      auxString.add(0, new String("DEGENERATION"));
-      
-      face.setKeys(auxString);
-      
-      PrescribedDegeneration deg = new PrescribedDegeneration();
-      LinearElasticIsotropic mat = new LinearElasticIsotropic();
-      deg.setMaterial(mat);
-     
-      
-      face.setValue("DEGENERATION",  deg);
-      
-  
-      
-    }
-    
-    return localProblemHeds;
-
-  }
-
-  /**
-   * Retorna o ArrayList<Integer> que determina o tipo de condições de contorno a ser transferido às arestas de um 
-   * elemento local. A numeração segue a ordem da incidência do elemento.
-   * 
-   * @author Gabriela Fonseca
-   * 
-   * @param localElement Elemento de um modelo local
-   * 
-   * @return ArrayList<Integer> "BoundaryInformation"
-   * 
-   */
-  public ArrayList<Integer> getBoundaryInformation(Element localElement) {
-
-    ArrayList<Integer> boundaryInformation = new ArrayList<Integer>();
-
-    // Heds do elemento local
-    HalfEdgeDataStructure localElementHeds = this.getElementHalfEdgeDataStructure(localElement);
-
-    // Todas as arestas do elemento local
-    LinkedList<Edge> localElementEdges = localElementHeds.getEdgesList();
-
-    // Todas as arestas de contorno dos modelos locais
-    ArrayList<ArrayList<Edge>> allLocalModelBoundaryEdges = this.getAllLocalModelsBoundaryEdges();
-
-    // Todas as arestas de contorno do modelo global
-    ArrayList<Edge> allGlobalModelBoundaryEdges = this.getGlobalModelBoundaryEdges();
-
-    // Percorre as arestas do elemento local
-    for (Edge localEdge : localElementEdges) { 
-
-      // Percorre o ArrayList<Edge> de arestas de contorno de cada modelo local
-      for (ArrayList<Edge> localModelBoundaryEdges : allLocalModelBoundaryEdges) {
-
-        // Se a aresta corrente não pertencer ao conjunto de arestas de contorno dos modelos locais, não recebe as
-        // c.c. do problema global.
-        if (!this.isLocalBoundaryEdge(localEdge, localModelBoundaryEdges)) {
-          boundaryInformation.add(0);
-
-        }
-
-        // Se a aresta pertencer ao contorno local, verificar se pertence também ao contorno global.
-        else {
-
-          // Vértices da aresta local corrente
-          IPoint3d localPIni = localEdge.getVerticesList().get(0).getCoords();
-          IPoint3d localPFin = localEdge.getVerticesList().get(1).getCoords();
-
-          boolean isOuterEdge = false;
-          // Percorre as arestas de contorno do modelo global
-          for (Edge globalBoundaryEdge : allGlobalModelBoundaryEdges) {
-
-            // Vértices da aresta global corrente
-            IPoint3d globalPIni = globalBoundaryEdge.getVerticesList().get(0).getCoords();
-            IPoint3d globalPFin = globalBoundaryEdge.getVerticesList().get(1).getCoords();
-
-            // Retorna true se a aresta local pertencer à aresta global de contorno
-            if (ComputationalGeometry.isPointOnStraightLine(localPIni, globalPIni, globalPFin)
-                && ComputationalGeometry.isPointOnStraightLine(localPFin, globalPIni, globalPFin)) {
-              isOuterEdge = true;
-              break;
-            }
-          }
-          // Se a aresta local pertence ao contorno global, não recebe as c.c.
-          if (isOuterEdge) {
-            boundaryInformation.add(0);
-            // Se a aresta local não pertence ao contorno global, recebe as c.c.
-          } else if (!isOuterEdge) {
-            boundaryInformation.add(this.getBoundaryInformationNumber());
-          }
-        }
-
-      }
-
-    }
-
-    return boundaryInformation; // mudar p/ setar em uma variável ou chave do elemento.
-
   }
 
   // # END DATA MANAGEMENT METHODS #
@@ -1151,72 +887,12 @@ public class GlobalLocalDataManager extends ModelDataManager {
   }
   // # END GETTERS AND SETTERS #
 
-  
-  // --------------------GABRIELA---------------------------------
-  public double getHeigth() {
-    return height;
+  public int getIterNumber() {
+    return iterNumber;
   }
 
-  public void setHeigth(double heigth) {
-    this.height = heigth;
-  }
-
-  public double getWidth() {
-    return width;
-  }
-
-  public void setWidth(double width) {
-    this.width = width;
-  }
-
-  public IPoint3d getLocalCenterPoint() {
-    return LocalCenterPoint;
-  }
-
-  public void setLocalCenterPoint(IPoint3d localCenterPoint) {
-    LocalCenterPoint = localCenterPoint;
-  }
-
-  public int getDivisions() {
-    return divisions;
-  }
-
-  public void setDivisions(int divisions) {
-    this.divisions = divisions;
-  }
-
-  public int getBoundaryInformationNumber() {
-    return boundaryInformationNumber;
-  }
-
-  public void setBoundaryInformationNumber(int boundaryInformationNumber) {
-    this.boundaryInformationNumber = boundaryInformationNumber;
-  }
-
-  
-
-  /**
-   * Retorna "true" se localEdge for uma aresta de contorno de um dos modelos Locais.
-   * 
-   * @author Gabriela Fonseca
-   * 
-   * @param localEdge Aresta local a ser verificada
-   * 
-   * @param localModelBoundaryEdgesList Lista de arestas de contorno de um modelo local
-   * 
-   */
-  public boolean isLocalBoundaryEdge(Edge localEdge, ArrayList<Edge> localModelBoundaryEdgesList) {
-    boolean a = false;
-    String idLocalEdge = localEdge.getId();
-    for (int i = 0; i < localModelBoundaryEdgesList.size(); i++) {
-      Edge auxEdge = localModelBoundaryEdgesList.get(i);
-
-      if (idLocalEdge.equals(auxEdge.getId())) {
-        a = true;
-        break;
-      }
-    }
-    return a;
+  public void setIterNumber(int iterNumber) {
+    this.iterNumber = iterNumber;
   }
 
 } // end class
