@@ -1,7 +1,5 @@
 package br.ufmg.dees.insane.solution.globallocal;
 
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -13,13 +11,15 @@ import br.ufmg.dees.insane.solution.globallocal.globalsetuper.GlobalProblemSetup
 import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
+import java.util.ArrayList;
+
 /**
- * This class test some methods of the GlobalLocalDataManager, LocalGfemSetuper e GlobalGfemSetuper. 
+ * This class test some methods of the GlobalLocalDataManager, LocalGfemSetuper
+ * e GlobalGfemSetuper.
  * 
- * <p>
- * The two models used are filled in the class GlobalLocalDataManagerTest2. Each test method
- * has the same name of the original method, with the prefix test-. A main
- * method is used to run the test class as a java application.
+ * <p>The two models used are filled in the class GlobalLocalDataManagerTest2. Each
+ * test method has the same name of the original method, with the prefix test-.
+ * A main method is used to run the test class as a java application.
  * 
  * 
  * @author Gabriela Fonseca
@@ -41,40 +41,38 @@ public class SetuperTest {
   /** GlobalLocalDataManagerTest2 - classe com modelos preenchidos manualmente. */
   GlobalLocalDataManagerTest2 gldmTest2 = new GlobalLocalDataManagerTest2();
 
-  /** Ponto que centraliza o modelo local */
+  /** Ponto que centraliza o modelo local. */
   IPoint3d localCenterPoint = new IPoint3d(0, 10, 0);
 
-  /** Altura do polígono do modelo local */
+  /** Altura do polígono do modelo local. */
   double heigth = 5.0;
 
-  /** Largura do polígono do modelo local */
+  /** Largura do polígono do modelo local. */
   double width = 5.0;
 
-  /** Número de divisões de cada aresta dos elementos globais que irão formar o modelo local. */
+  /**
+   * Número de divisões de cada aresta dos elementos globais que irão formar o
+   * modelo local.
+   */
   int divisions = 2;
 
-  /**BoundaryInformationNumber.*/
+  /** BoundaryInformationNumber. */
   int boundaryInformationNumber = 5;
 
   // # END TEST CLASS ATTRIBUTES #
 
-  
   // # MAIN TO CALL THE TESTS #
   /**
    * Main method to run the tests.
    * 
-   * <p>
-   * ATTENTION! Take a look at each method to see what they're doing.
+   * <p>ATTENTION! Take a look at each method to see what they're doing.
    * 
-   * <p>
-   * *NOTE 1*: If you change the models, take a look at each test method and see
+   * <p>*NOTE 1*: If you change the models, take a look at each test method and see
    * if they are checking what needs to be checked.
    * 
-   * <p>
-   * etc.
+   * <p>etc.
    * 
-   * @param args
-   *          string
+   * @param args string
    */
   public static void main(String[] args) {
     SetuperTest setuperTest = new SetuperTest();
@@ -87,7 +85,7 @@ public class SetuperTest {
 
     setuperTest.testSetBoundaryInformation();
 
-    setuperTest.testGetLocalModelTFMHeds();
+    setuperTest.testGetLocalModelTfmHeds();
 
     setuperTest.testSetLocalElementsStage1();
 
@@ -97,14 +95,12 @@ public class SetuperTest {
 
     setuperTest.testCreateGlDofs();
 
-    //setuperTest.testEraseGfemGlobalDofs(); 
+    // setuperTest.testEraseGfemGlobalDofs();
 
   }
 
-  
   // # TEST CLASS METHODS #
 
-  
   /**
    * Sets up the Insane models for tests.
    */
@@ -130,6 +126,9 @@ public class SetuperTest {
 
   }
 
+  /**
+   * testGetGlobalElementsForLocalModel.
+   */
   public void testGetGlobalElementsForLocalModel() {
     System.out.println("\n### testGetGlobalElementsForLocalModel");
     ArrayList<Element> globalElements = this.localSetuperGfem.getGlobalElementsForLocalModel();
@@ -138,6 +137,9 @@ public class SetuperTest {
     }
   }
 
+  /**
+   * testGetGlobalEnrichedNodes.
+   */
   public void testGetGlobalEnrichedNodes() {
     System.out.println("\n### testGetGlobalEnrichedNodes");
     ArrayList<Node> globalEnriched = this.globalSetuperGfem.getAllEnrichedGlobalNodes();
@@ -147,31 +149,41 @@ public class SetuperTest {
     }
   }
 
+  /**
+   * testSetBoundaryInformation.
+   */
   public void testSetBoundaryInformation() {
     System.out.println("\n### testGetBoundaryInformation");
 
     this.localSetuperGfem.setBoundaryInformation();
-    
-    for(Model localModel : this.gldm.getLocalModelsList()) {
-      
-      for(Element localElement : localModel.getElementsList()) {
-        
-        ArrayList<Integer> boundaryInformation = (ArrayList<Integer>) localElement.getElementValues(GFemElement.BOUNDARY_INFORMATION);
+
+    for (Model localModel : this.gldm.getLocalModelsList()) {
+
+      for (Element localElement : localModel.getElementsList()) {
+
+        ArrayList<Integer> boundaryInformation = (ArrayList<Integer>) localElement
+            .getElementValues(GFemElement.BOUNDARY_INFORMATION);
         System.out.println("Elemento local " + localElement.getLabel() + " : " + boundaryInformation);
-        
+
       }
     }
-    
+
   }
 
-  public void testGetLocalModelTFMHeds() {
+  /**
+   * testGetLocalModelTFMHeds.
+   */
+  public void testGetLocalModelTfmHeds() {
     System.out.println("\n### testGetLocalModelTFMHeds");
     System.out.println("Heds gerada a partir da divisão das arestas do modelo global preenchido nesta classe teste");
 
-    HalfEdgeDataStructure localMesh = this.localSetuperGfem.getLocalModelTFMHeds();
+    HalfEdgeDataStructure localMesh = this.localSetuperGfem.getLocalModelTfmHeds();
 
   }
 
+  /**
+   * testSetLocalElementsStage1.
+   */
   public void testSetLocalElementsStage1() {
 
     System.out.println("\n### testSetLocalElementsStage1");
@@ -190,6 +202,9 @@ public class SetuperTest {
 
   }
 
+  /**
+   * testSetLocalElementsStage2.
+   */
   public void testSetLocalElementsStage2() {
 
     System.out.println("\n### testSetLocalElementsStage2");
@@ -208,6 +223,9 @@ public class SetuperTest {
     }
   }
 
+  /**
+   * testSetLocalElementsStage3.
+   */
   public void testSetLocalElementsStage3() {
 
     System.out.println("\n### testSet2LocalElementsStage3");
@@ -226,6 +244,9 @@ public class SetuperTest {
 
   }
 
+  /**
+   * testCreateGlDofs.
+   */
   public void testCreateGlDofs() {
     System.out.println("\n### testCreateGlDofs");
 
@@ -245,6 +266,9 @@ public class SetuperTest {
     }
   }
 
+  /**
+   * testEraseGfemGlobalDofs.
+   */
   public void testEraseGfemGlobalDofs() { // Não funciona sem state variables nos nós!
     System.out.println("\n### testEraseGfemGlobalDofs");
 

@@ -25,6 +25,11 @@ public class BuildFemModelTest {
 
   public static GlobalLocalDataManagerTest2 gldmT = new GlobalLocalDataManagerTest2();
 
+  /**
+   * Main to call the tests.
+   * 
+   * @param args string
+   */
   public static void main(String[] args) {
     // Global local data manager
     GlobalLocalDataManager gldm = new GlobalLocalDataManager();
@@ -41,9 +46,6 @@ public class BuildFemModelTest {
     localSetuperGfem.setHeight(3.0);
     localSetuperGfem.setWidth(3.0);
     localSetuperGfem.setDivisionsNumber(2);
-
-    // Building refined local mesh
-    HalfEdgeDataStructure localTFMheds = localSetuperGfem.getLocalModelTFMHeds();
 
     /*
      * Creating a parser (Combinable) to translate the heds to model - and setting
@@ -62,9 +64,12 @@ public class BuildFemModelTest {
     degMap.put(global.getDegenerationsList().get(0).getOriginalLabel(), global.getDegenerationsList().get(0));
     planeStatic.setDegenerationsMap(degMap);
 
+    // Building refined local mesh
+    HalfEdgeDataStructure localTfmheds = localSetuperGfem.getLocalModelTfmHeds();
+
     // Parsing the mesh to Insane Model object (attention: the output model is
     // incomplete)
-    Model local = planeStatic.buildFemModel(localTFMheds);
+    Model local = planeStatic.buildFemModel(localTfmheds);
 
     // Printing the local problem mesh
     for (Element element : local.getElementsList()) {

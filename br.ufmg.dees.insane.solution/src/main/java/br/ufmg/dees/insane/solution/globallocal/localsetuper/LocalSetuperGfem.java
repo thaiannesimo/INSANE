@@ -1,8 +1,5 @@
 package br.ufmg.dees.insane.solution.globallocal.localsetuper;
 
-import java.util.ArrayList;
-import java.util.LinkedList;
-
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
@@ -18,12 +15,13 @@ import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.solution.globallocal.solutionmanager.GlobalLocalStrategy;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
+import java.util.ArrayList;
+import java.util.LinkedList;
+
 /**
  * This class prepares (sets-up) a GFEM Model, known as local model, in the
- * so-called Global-Local Analysis.
- * 
- * Basically, it builds the local model (when needed) and configures it with any
- * further specific properties (for GFEM).
+ * so-called Global-Local Analysis. Basically, it builds the local model (when
+ * needed) and configures it with any further specific properties (for GFEM).
  * 
  * @see LocalProblemSetuper
  * 
@@ -74,7 +72,7 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
 
     this.getLocalProblemPolygon();
     this.getGlobalElementsForLocalModel();
-    this.getLocalModelTFMHeds();
+    this.getLocalModelTfmHeds();
 
     // + método da classe "Parser" p/ transformar em modelo.
 
@@ -96,21 +94,11 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
   }
 
   /**
-   * 
    * Return the vertices of the adaptive local problem polygon, based on the
    * height, width and center point. These properties are initially informed by
    * the user.
    * 
    * @author Gabriela Fonseca
-   * 
-   * @param localProblemHeight
-   *          Height of the local problem polygon
-   * 
-   * @param localProblemWidth
-   *          Width of the local problem polygon
-   * 
-   * @param centerPoint
-   *          Center point of the local problem
    * 
    * @return A list with the boundary vertices of the local problem polygon.
    * 
@@ -175,14 +163,14 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
 
   /**
    * Returns a Half Edge Data Structure (HEDS) of the adaptive local problem,
-   * after mesh refinement using Transfinite Mapping (TFM)
+   * after mesh refinement using Transfinite Mapping (TFM).
    * 
    * @author Gabriela Fonseca
    * 
    * @return localProblemHeds HalfEdgeDataStructure of the local problem.
    *
    */
-  public HalfEdgeDataStructure getLocalModelTFMHeds() {
+  public HalfEdgeDataStructure getLocalModelTfmHeds() {
 
     ArrayList<Element> globalElements = this.getGlobalElementsForLocalModel();
     HalfEdgeDataStructure globalElementsHeds = this.getGlobalLocalDataManager()
@@ -217,19 +205,10 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
   }
 
   /**
-   * 
-   * Returns ArrayList<Integer> which determines the type of boundary conditions
-   * to be transferred to the edges of a local element. The numbering follows the
+   * Sets the field which determines the type of boundary conditions to be transferred to the edges of a local element. The numbering follows the
    * order of the element's incidence.
    * 
    * @author Gabriela Fonseca
-   * 
-   * @param localElement
-   *          Element from a local model
-   * 
-   * @return ArrayList<Integer> "BoundaryInformation". See "Estrategia
-   *         Global-Local Aplicada ao Metodo dos Elementos Finitos Generalizados"
-   *         - Phillipe Daniel Alves, 2012 - p. 98.
    * 
    */
   public void setBoundaryInformation() {
@@ -265,11 +244,9 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
             if (!this.isLocalBoundaryEdge(localEdge, localModelBoundaryEdges)) {
               boundaryInformation.add(0);
 
-            }
-
-            // Se a aresta pertencer ao contorno local, verificar se pertence também ao
-            // contorno global.
-            else {
+              // Se a aresta pertencer ao contorno local, verificar se pertence também ao
+              // contorno global.
+            } else {
 
               // Vértices da aresta local corrente
               IPoint3d localPIni = localEdge.getVerticesList().get(0).getCoords();
@@ -309,7 +286,6 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
   }
 
   /**
-   * 
    * Checks whether an edge belongs to the boundary edges set of a local model.
    * 
    * @author Gabriela Fonseca

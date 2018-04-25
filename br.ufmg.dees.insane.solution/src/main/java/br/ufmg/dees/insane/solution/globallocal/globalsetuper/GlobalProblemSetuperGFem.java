@@ -1,8 +1,5 @@
 package br.ufmg.dees.insane.solution.globallocal.globalsetuper;
 
-import java.util.ArrayList;
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -20,11 +17,14 @@ import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
+import java.util.ArrayList;
+import java.util.ListIterator;
+
 /**
- * 
  * This class prepares (sets-up) a particularly GFEM model, known as global
  * model, in the so-called Global-Local Analysis.
  * 
+ * <p>
  * Different methods are called for the first and third stages of Global-Local
  * Analysis.
  * 
@@ -102,6 +102,7 @@ public class GlobalProblemSetuperGFem {
    * associated with it, the global element is no longer defined as his own local
    * element.
    * 
+   * <p>
    * *NOTE*: This method does not consider the possibility of overlapping local
    * problems.
    * 
@@ -138,8 +139,10 @@ public class GlobalProblemSetuperGFem {
    * Returns the global nodes to be enriched with the Global-Local enrichement
    * function.
    * 
+   * <p>
    * *NOTE*: All nodes inside the adaptive local problem polygon are selected.
    * 
+   * <p>
    * This method also adds the Global-Local enrichment to the field
    * "ENRICHMENT_TYPE" of the global enriched nodes.
    * 
@@ -243,6 +246,7 @@ public class GlobalProblemSetuperGFem {
    * vector for the global nodes enriched with the Global-Local enrichment
    * function.
    * 
+   * <p>
    * This method must be called before the start of a new Global-Local cycle.
    * 
    * @author Phillipe Alves - modified by Gabriela Fonseca
@@ -404,11 +408,10 @@ public class GlobalProblemSetuperGFem {
    * 
    * @author Phillipe Alves - modified by Gabriela Fonseca
    * 
-   * @param coords
-   *          Coordinates of the point where the displacements will be evaluated.
+   * @param coords Coordinates of the point where the displacements will be
+   *          evaluated.
    * 
-   * @param localElement
-   *          The local element from with the displacementes are taken.
+   * @param localElement The local element from with the displacementes are taken.
    * 
    * @return displacement A displacement vector.
    */
