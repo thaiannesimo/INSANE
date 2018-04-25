@@ -20,6 +20,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.Q4;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
+import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -64,20 +65,19 @@ public class GlobalLocalDataManagerTest {
    * @param args string
    */
   public static void main(String[] args) {
-    GlobalLocalDataManagerTest gldmTest = new GlobalLocalDataManagerTest();
-    gldmTest.setUp();
-    gldmTest.testGetGlobalModel();
-    gldmTest.testGetLocalModels();
-    gldmTest.testGetIntegrationPointsFromModel();
-    gldmTest.testGetNodeCloud();
-    gldmTest.testGetModelHalfEdgeDataStructure();
-    gldmTest.testGetModelBoundaryEdges();
-    gldmTest.testGetModelBoundaryVertices();
-    gldmTest.testGetAllGlobalElements();
-    gldmTest.testIsGlobalNodeInAnyLocalModel();
-    gldmTest.testIsGlobalNodeInLocalModel();
-    gldmTest.testMapIntegrationPointsBetweenModels();
-    
+    GlobalLocalDataManagerTest test = new GlobalLocalDataManagerTest();
+    test.setUp();
+    test.testGetGlobalModel();
+    test.testGetLocalModels();
+    test.testGetIntegrationPointsFromModel();
+    test.testGetNodeCloud();
+    test.testGetModelHalfEdgeDataStructure();
+    test.testGetModelBoundaryEdges();
+    test.testGetModelBoundaryVertices();
+    test.testGetAllGlobalElements();
+    test.testIsGlobalNodeInAnyLocalModel();
+    test.testIsGlobalNodeInLocalModel();
+    test.testMapIntegrationPointsBetweenModels();
     
     //gldmTest.testGetAllLocalModelsHalfEdgeDataStructures();
     //gldmTest.testGetAllLocalModelsBoundaryEdges();
@@ -189,7 +189,7 @@ public class GlobalLocalDataManagerTest {
     System.out.println("\n### testGetAllGlobalElements");
     System.out.println("*Test Model: " + global);
     for (Element element : gldm.getAllGlobalElements()) {
-      System.out.println("Element " + element.getLabel() + " (" + element + ")" );
+      System.out.println("Element " + element.getLabel() + " (" + element + ")");
     }
   }
   
@@ -229,14 +229,13 @@ public class GlobalLocalDataManagerTest {
     for (int i = 0; i < mappedDgn.size(); i++) {
       System.out.println("Mapped Degeneration (" + (i + 1) + "): " + mappedDgn.get(i));
       System.out.println("Representation: " + mappedDgn.get(i).getRepresentation());
-      //System.out.println("Mapped Representation (" + (i + 1) + "): " + mappedDgn.get(i).getRepresentation().getCartesianCoords().toVector().toDoubleArray());
-      System.out.println("Natural Coord.: " + mappedDgn.get(i).getRepresentation().getNaturalcoords().toDouble().toString());
-      System.out.println("");
+      String natCoord = "Natural Coord.: ";
+      for (int j = 0; j < mappedDgn.get(i).getRepresentation().getNaturalcoords().toDouble().length; j++) {
+        natCoord += mappedDgn.get(i).getRepresentation().getNaturalcoords().toDouble()[j] + "; ";
+      }
+      System.out.println(natCoord + "\n");
     }
   }
-  
-  
-
 
   // ### GLOBAL ###
   
@@ -500,7 +499,7 @@ public class GlobalLocalDataManagerTest {
    */
   private void fillLocalModel() {
     
-   // Model
+    // Model
     this.local = new GFemModel();
     
     // Label
