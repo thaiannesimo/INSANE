@@ -1,7 +1,5 @@
 package br.ufmg.dees.insane.model.gfemmodel;
 
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
@@ -31,6 +29,8 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
+import java.util.ArrayList;
+
 /**
  * Test class to check the mapping of degenerations between different models.
  * 
@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
  *
  */
 public class DegenerationMappingTest {
-  
+
   // # MAIN #
 
   /**
@@ -53,7 +53,7 @@ public class DegenerationMappingTest {
   }
 
   // # CLASS METHODS AND TESTS #
-  
+
   /** The global model. */
   Model global;
 
@@ -70,13 +70,16 @@ public class DegenerationMappingTest {
     fillGlobalModel();
     fillLocalModel();
   }
-  
+
+  /**
+   * testMapIntegrationPointsBetweenModels.
+   */
   public void testMapIntegrationPointsBetweenModels() {
-    System.out.println("\n### testMapIntegrationPointsBetweenModels");
-    ArrayList<Degeneration> mappedDgn = gldm.mapIntegrationPointsBetweenModels(global, local);
+    // System.out.println("\n### testMapIntegrationPointsBetweenModels");
     System.out.println("Model 1: " + global);
     System.out.println("Model 2: " + local);
     System.out.println("");
+    ArrayList<Degeneration> mappedDgn = gldm.mapIntegrationPointsBetweenModels(global, local);
     for (int i = 0; i < mappedDgn.size(); i++) {
       System.out.println("Mapped Degeneration (" + (i + 1) + "): " + mappedDgn.get(i));
       System.out.println("Representation: " + mappedDgn.get(i).getRepresentation());
@@ -87,38 +90,43 @@ public class DegenerationMappingTest {
       System.out.println(natCoord + "\n");
     }
   }
-  
+
+  /**
+   * testGetNaturalCoords.
+   */
   public void testGetNaturalCoords() {
     System.out.println("\n### testGetNaturalCoords");
     IPoint3d point = new IPoint3d(0.0, 0.0, 0.0);
     System.out.println("Cart. Coord.: " + point.getX() + "; " + point.getY() + "; " + point.getZ());
     IPoint3d natCoord = this.local.getElement("el1").getNaturalCoords(point);
-    String print = "Natural Coord.: "; 
+    String print = "Natural Coord.: ";
     for (int i = 0; i < natCoord.getCoords().length; i++) {
       print += natCoord.getCoords()[i] + "; ";
     }
     System.out.println(print);
   }
-  
+
+  /**
+   * testGetNaturalCoords2.
+   */
   public void testGetNaturalCoords2() {
     System.out.println("\n### testGetNaturalCoords2");
     IPoint3d point = new IPoint3d(0.0, 0.0, 0.0);
     System.out.println("Cart. Coord.: " + point.getX() + "; " + point.getY() + "; " + point.getZ());
     INaturalCoords natCoord = this.local.getElement("el1").getNaturalCoords2(point);
-    String print = "Natural Coord.: "; 
+    String print = "Natural Coord.: ";
     for (int i = 0; i < natCoord.toDouble().length; i++) {
       print += natCoord.toDouble()[i] + "; ";
     }
     System.out.println(print);
   }
-  
+
   // ### GLOBAL ###
 
   /**
-   * This method builds a simple global numerical model, i.e., fills the
-   * essential lists and attributes of a Insane Model, to perform some tests
-   * regarding the communication between the two model types of a Global-Local
-   * strategy.
+   * This method builds a simple global numerical model, i.e., fills the essential lists and
+   * attributes of a Insane Model, to perform some tests regarding the communication between the two
+   * model types of a Global-Local strategy.
    * 
    * <p>The test model is:
    * 
@@ -209,13 +217,13 @@ public class DegenerationMappingTest {
     this.global.getDegenerationsList().add(deg);
 
     // Elements
-    ParametricElement e1 = new Quadrilateral();
     ArrayList<ElementNode> inc1 = new ArrayList<ElementNode>();
     inc1.add(new ElementNode(n1));
     inc1.add(new ElementNode(n2));
     inc1.add(new ElementNode(n3));
     inc1.add(new ElementNode(n4));
     int[] io1 = { 2, 2, 0 };
+    ParametricElement e1 = new Quadrilateral();
     e1.setLabel("e1");
     e1.setIntegrationOrder(io1);
     e1.setIncidence(inc1);
@@ -260,10 +268,9 @@ public class DegenerationMappingTest {
   // ### LOCAL ### (same model)
 
   /**
-   * This method builds a simple local numerical model, i.e., fills the
-   * essential lists and attributes of a Insane Model, to perform some tests
-   * regarding the communication between the two model types of a Global-Local
-   * strategy.
+   * This method builds a simple local numerical model, i.e., fills the essential lists and
+   * attributes of a Insane Model, to perform some tests regarding the communication between the two
+   * model types of a Global-Local strategy.
    * 
    * <p>The test model is:
    * 
@@ -334,7 +341,7 @@ public class DegenerationMappingTest {
     n2.setNodeValues(Node.RESTRAINTS, ff);
     n3.setNodeValues(Node.RESTRAINTS, ff);
     n4.setNodeValues(Node.RESTRAINTS, tf);
-    
+
     // 'Enrichments'
     // enriched node
     // String enrichNode = "n5";
@@ -353,12 +360,12 @@ public class DegenerationMappingTest {
     this.local.getDegenerationsList().add(deg);
 
     // Elements
-    ParametricElement e1 = new Triangular();
     ArrayList<ElementNode> inc1 = new ArrayList<ElementNode>();
     inc1.add(new ElementNode(n1));
     inc1.add(new ElementNode(n2));
     inc1.add(new ElementNode(n4));
     int[] io1 = { 3, 0, 0 };
+    ParametricElement e1 = new Triangular();
     e1.setLabel("el1");
     e1.setIntegrationOrder(io1);
     e1.setIncidence(inc1);
@@ -369,13 +376,13 @@ public class DegenerationMappingTest {
     e1.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e1.addDegeneration(deg); // clones the degeneration of Model
     e1.init(); // creates the other integration points of the element
-    
-    ParametricElement e2 = new Triangular();
+
     ArrayList<ElementNode> inc2 = new ArrayList<ElementNode>();
     inc2.add(new ElementNode(n2));
     inc2.add(new ElementNode(n3));
     inc2.add(new ElementNode(n4));
     int[] io2 = { 3, 0, 0 };
+    ParametricElement e2 = new Triangular();
     e2.setLabel("el2");
     e2.setIntegrationOrder(io2);
     e2.setIncidence(inc2);

@@ -20,7 +20,6 @@ import br.ufmg.dees.insane.model.femmodel.shape.Q4;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
-import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -35,30 +34,29 @@ import java.util.ArrayList;
 /**
  * This class test some methods of the GlobalLocalDataManager.
  * 
- * <p>It fills two models and performs simples tests using them. Each
- * test method has the same name of the original method, with the prefix
- * test-. A main method is used to run the test class as a java application.
+ * <p>It fills two models and performs simples tests using them. Each test method has the same name
+ * of the original method, with the prefix test-. A main method is used to run the test class as a
+ * java application.
  * 
- * <p>The models are constructed inside {@link #fillGlobalModel()} and
- * {@link #fillLocalModel()}.
+ * <p>The models are constructed inside {@link #fillGlobalModel()} and {@link #fillLocalModel()}.
  * 
  * @author Humberto Monteiro
  *
  */
 public class GlobalLocalDataManagerTest {
-  
+
   // # MAIN TO CALL THE TESTS #
-  
+
   /**
    * Main method to run the tests.
    * 
-   * <p>ATTENTION! Take a look at each method to see what they're doing. 
+   * <p>ATTENTION! Take a look at each method to see what they're doing.
    * 
-   * <p>*NOTE 1*: If you change the models, take a look at each test method and see
-   * if they are checking what needs to be checked. 
+   * <p>*NOTE 1*: If you change the models, take a look at each test method and see if they are
+   * checking what needs to be checked.
    * 
-   * <p>*NOTE 2*: If you want to check whether a node is inside a local model, go to the 
-   * method that test this feature and change the node! 
+   * <p>*NOTE 2*: If you want to check whether a node is inside a local model, go to the method that
+   * test this feature and change the node!
    * 
    * <p>etc.
    * 
@@ -78,45 +76,54 @@ public class GlobalLocalDataManagerTest {
     test.testIsGlobalNodeInAnyLocalModel();
     test.testIsGlobalNodeInLocalModel();
     test.testMapIntegrationPointsBetweenModels();
-    
-    //gldmTest.testGetAllLocalModelsHalfEdgeDataStructures();
-    //gldmTest.testGetAllLocalModelsBoundaryEdges();
-    //gldmTest.testGetAllLocalElements();
+
+    // gldmTest.testGetAllLocalModelsHalfEdgeDataStructures();
+    // gldmTest.testGetAllLocalModelsBoundaryEdges();
+    // gldmTest.testGetAllLocalElements();
   }
-  
+
   // ------------------------------------------------------------------------
-  
+
   // # TEST CLASS ATTRIBUTES AND METHODS #
-  
+
   /** The global model. */
   Model global;
 
   /** The local model. */
   Model local;
-    
+
   /** The data manager (the link between different models). */
   GlobalLocalDataManager gldm = new GlobalLocalDataManager();
-  
+
   /**
    * Sets up the Insane models for tests.
    */
   public void setUp() {
     fillGlobalModel();
-    fillLocalModel();   
+    fillLocalModel();
   }
-  
+
+  /**
+   * testGetGlobalModel.
+   */
   public void testGetGlobalModel() {
     System.out.println("\n### testGetGlobalModel");
     System.out.println("Global Model: " + gldm.getGlobalModel());
   }
-  
+
+  /**
+   * testGetLocalModels.
+   */
   public void testGetLocalModels() {
     System.out.println("\n### testGetLocalModels");
     for (int i = 0; i < gldm.getLocalModelsList().size(); i++) {
       System.out.println("Local Model " + (i + 1) + ": " + gldm.getLocalModelsList().get(i));
     }
   }
-  
+
+  /**
+   * testGetIntegrationPointsFromModel.
+   */
   public void testGetIntegrationPointsFromModel() {
     System.out.println("\n### testGetIntegrationPointsFromModel");
     System.out.println("*Test Model: " + global);
@@ -124,24 +131,32 @@ public class GlobalLocalDataManagerTest {
       System.out.println("PG" + (i + 1) + ": " + gldm.getIntegrationPointsFromModel(global).get(i));
     }
   }
-  
+
+  /**
+   * testGetNodeCloud.
+   */
   public void testGetNodeCloud() {
     System.out.println("\n### testGetNodeCloud");
     Node node = global.getNodesList().get(0);
     System.out.println("*Test Model: " + global);
     for (int i = 0; i < gldm.getNodeCloud(node, global).size(); i++) {
       Element elem = gldm.getNodeCloud(node, global).get(i);
-      System.out.println("Element " + elem.getLabel() + " belongs to node " 
-          + node.getLabel() + " cloud");
+      System.out.println("Element " + elem.getLabel() + " belongs to node " + node.getLabel() + " cloud");
     }
   }
-  
+
+  /**
+   * testGetModelHalfEdgeDataStructure.
+   */
   public void testGetModelHalfEdgeDataStructure() {
     System.out.println("\n### testGetModelHalfEdgeDataStructure");
     System.out.println("*Test Model: " + global);
     System.out.println(gldm.getModelHalfEdgeDataStructure(global).getSummary());
   }
-  
+
+  /**
+   * testGetAllLocalModelsHalfEdgeDataStructures.
+   */
   public void testGetAllLocalModelsHalfEdgeDataStructures() {
     // adding two more models - erase them from GLDM later!
     gldm.getLocalModelsList().add(1, local);
@@ -149,21 +164,25 @@ public class GlobalLocalDataManagerTest {
     System.out.println("\n### testGetAllLocalModelsHalfEdgeDataStructures");
     for (int i = 0; i < gldm.getAllLocalModelsHalfEdgeDataStructures().size(); i++) {
       System.out.println("*Local Model " + (i + 1) + ": " + gldm.getLocalModelsList().get(i));
-      System.out.println(gldm.getAllLocalModelsHalfEdgeDataStructures()
-          .get(i).getSummary());
+      System.out.println(gldm.getAllLocalModelsHalfEdgeDataStructures().get(i).getSummary());
     }
   }
-  
+
+  /**
+   * testGetModelBoundaryEdges.
+   */
   public void testGetModelBoundaryEdges() {
     System.out.println("\n### testGetModelBoundaryEdges");
     System.out.println("*Test Model: " + global);
     for (int i = 0; i < gldm.getModelBoundaryEdges(global).size(); i++) {
       Edge edge = gldm.getModelBoundaryEdges(global).get(i);
-      System.out.println("Edge (" + (i + 1) + "): " + edge.getVStart().getId() + "-" 
-          + edge.getVEnd().getId());
+      System.out.println("Edge (" + (i + 1) + "): " + edge.getVStart().getId() + "-" + edge.getVEnd().getId());
     }
   }
-  
+
+  /**
+   * testGetModelBoundaryVertices.
+   */
   public void testGetModelBoundaryVertices() {
     System.out.println("\n### testGetModelBoundaryVertices");
     System.out.println("*Test Model: " + global);
@@ -172,19 +191,25 @@ public class GlobalLocalDataManagerTest {
     }
     System.out.println("");
   }
-  
+
+  /**
+   * testGetAllLocalModelsBoundaryEdges.
+   */
   public void testGetAllLocalModelsBoundaryEdges() {
     System.out.println("\n### testGetAllLocalModelsBoundaryEdges");
     for (int i = 0; i < gldm.getAllLocalModelsBoundaryEdges().size(); i++) {
       System.out.println("\n*Local Model " + (i + 1) + ": " + gldm.getLocalModelsList().get(i));
       for (int j = 0; j < gldm.getAllLocalModelsBoundaryEdges().get(i).size(); j++) {
-        System.out.println("Edge (" + (j + 1) + "): " + gldm.getAllLocalModelsBoundaryEdges()
-            .get(i).get(j).getVStart().getId() + "-" + gldm.getAllLocalModelsBoundaryEdges()
-            .get(i).get(j).getVEnd().getId());
+        System.out.println(
+            "Edge (" + (j + 1) + "): " + gldm.getAllLocalModelsBoundaryEdges().get(i).get(j).getVStart().getId() + "-"
+                + gldm.getAllLocalModelsBoundaryEdges().get(i).get(j).getVEnd().getId());
       }
     }
   }
-  
+
+  /**
+   * testGetAllGlobalElements.
+   */
   public void testGetAllGlobalElements() {
     System.out.println("\n### testGetAllGlobalElements");
     System.out.println("*Test Model: " + global);
@@ -192,39 +217,56 @@ public class GlobalLocalDataManagerTest {
       System.out.println("Element " + element.getLabel() + " (" + element + ")");
     }
   }
-  
+
+  /**
+   * testGetAllLocalElements.
+   */
   public void testGetAllLocalElements() {
     System.out.println("\n### testGetAllGlobalElements");
     for (Element element : gldm.getAllLocalElements()) {
-      System.out.println("Element " + element.getLabel() + " (" + element + ")" );
+      System.out.println("Element " + element.getLabel() + " (" + element + ")");
     }
   }
-  
+
+  /**
+   * testIsGlobalNodeInAnyLocalModel.
+   */
   public void testIsGlobalNodeInAnyLocalModel() {
     System.out.println("\n### testIsGlobalNodeInAnyLocalModel");
     Node node = global.getNodesList().get(0);
     if (gldm.isGlobalNodeInAnyLocalModel(node)) {
-      System.out.println(gldm.isGlobalNodeInAnyLocalModel(node) + ": Global Node (" + node.getLabel() + ") IS IN some Local Model");
+      System.out.println(
+          gldm.isGlobalNodeInAnyLocalModel(node) + ": Global Node (" + node.getLabel() + ") IS IN some Local Model");
     } else {
-      System.out.println(gldm.isGlobalNodeInAnyLocalModel(node) + ": Global Node (" + node.getLabel() + ") IS NOT IN any Local Model");
+      System.out.println(
+          gldm.isGlobalNodeInAnyLocalModel(node) + ": Global Node (" + node.getLabel() + ") IS NOT IN any Local Model");
     }
   }
-  
+
+  /**
+   * testIsGlobalNodeInLocalModel.
+   */
   public void testIsGlobalNodeInLocalModel() {
     System.out.println("\n### testIsGlobalNodeInLocalModel");
     Node node = global.getNodesList().get(0);
     if (gldm.isGlobalNodeInLocalModel(node, local)) {
-      System.out.println(gldm.isGlobalNodeInLocalModel(node, local) + ": Global Node (" + node.getLabel() + ") IS IN Local Model (" + local +")");
+      System.out.println(gldm.isGlobalNodeInLocalModel(node, local) + ": Global Node (" + node.getLabel()
+          + ") IS IN Local Model (" + local + ")");
     } else {
-      System.out.println(gldm.isGlobalNodeInLocalModel(node, local) + ": Global Node (" + node.getLabel() + ") IS NOT IN Local Model (" + local +")");
+      System.out.println(gldm.isGlobalNodeInLocalModel(node, local) + ": Global Node (" + node.getLabel()
+          + ") IS NOT IN Local Model (" + local + ")");
     }
   }
-  
+
+  /**
+   * testMapIntegrationPointsBetweenModels.
+   */
   public void testMapIntegrationPointsBetweenModels() {
     System.out.println("\n### testMapIntegrationPointsBetweenModels");
-    ArrayList<Degeneration> mappedDgn = gldm.mapIntegrationPointsBetweenModels(global, local);
+    System.out.println("[Test I]\n");
     System.out.println("Model 1: " + global);
     System.out.println("Model 2: " + local);
+    ArrayList<Degeneration> mappedDgn = gldm.mapIntegrationPointsBetweenModels(global, local);
     System.out.println("");
     for (int i = 0; i < mappedDgn.size(); i++) {
       System.out.println("Mapped Degeneration (" + (i + 1) + "): " + mappedDgn.get(i));
@@ -235,15 +277,18 @@ public class GlobalLocalDataManagerTest {
       }
       System.out.println(natCoord + "\n");
     }
+    System.out.println("[Test II]\n");
+    DegenerationMappingTest dgnmapTest = new DegenerationMappingTest();
+    dgnmapTest.setUp();
+    dgnmapTest.testMapIntegrationPointsBetweenModels();
   }
 
   // ### GLOBAL ###
-  
+
   /**
-   * This method builds a simple global numerical model, i.e., fills the 
-   * essential lists and attributes of a Insane Model, to perform some
-   * tests regarding the communication between the two model types of a
-   * Global-Local strategy.
+   * This method builds a simple global numerical model, i.e., fills the essential lists and
+   * attributes of a Insane Model, to perform some tests regarding the communication between the two
+   * model types of a Global-Local strategy.
    * 
    * <p>The test model is:
    * 
@@ -260,25 +305,25 @@ public class GlobalLocalDataManagerTest {
    *  |         |         |
    * >1---------2---------3 ---> ____x 
    *  ^
-   * </pre> 
+   * </pre>
    * 
    */
   private void fillGlobalModel() {
-    
+
     // Model
     this.global = new GFemModel();
-    
+
     // Label
     this.global.setLabel("Global");
-    
+
     // Analysis Model
     AnalysisModel am = new PlaneStress();
     this.global.setGlobalAnalysisModel(am);
-    
+
     // Problem Driver
     ProblemDriver pd = new GFemParametric();
     this.global.setProblemDriver(pd);
-    
+
     // Nodes
     Node n1 = new Node(new IPoint3d(0, 0, 0));
     n1.setLabel("1");
@@ -298,7 +343,7 @@ public class GlobalLocalDataManagerTest {
     n8.setLabel("8");
     Node n9 = new Node(new IPoint3d(2, 2, 0));
     n9.setLabel("9");
-    
+
     // dof's
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
@@ -312,7 +357,7 @@ public class GlobalLocalDataManagerTest {
     n7.setNodeValues(Node.DOF_LABELS, spv);
     n8.setNodeValues(Node.DOF_LABELS, spv);
     n9.setNodeValues(Node.DOF_LABELS, spv);
-    
+
     this.global.getNodesList().add(n1);
     this.global.getNodesList().add(n2);
     this.global.getNodesList().add(n3);
@@ -322,7 +367,7 @@ public class GlobalLocalDataManagerTest {
     this.global.getNodesList().add(n7);
     this.global.getNodesList().add(n8);
     this.global.getNodesList().add(n9);
-    
+
     // Restraints
     BooleanPointValues tt = new BooleanPointValues();
     tt.addPointValue(true);
@@ -333,7 +378,7 @@ public class GlobalLocalDataManagerTest {
     BooleanPointValues tf = new BooleanPointValues();
     tf.addPointValue(true);
     tf.addPointValue(false);
-    
+
     n1.setNodeValues(Node.RESTRAINTS, tt);
     n2.setNodeValues(Node.RESTRAINTS, ff);
     n3.setNodeValues(Node.RESTRAINTS, ff);
@@ -342,72 +387,71 @@ public class GlobalLocalDataManagerTest {
     n6.setNodeValues(Node.RESTRAINTS, ff);
     n7.setNodeValues(Node.RESTRAINTS, tf);
     n8.setNodeValues(Node.RESTRAINTS, ff);
-    n9.setNodeValues(Node.RESTRAINTS, ff);     
-    
+    n9.setNodeValues(Node.RESTRAINTS, ff);
+
     // 'Enrichments'
     // enriched node
-    String enrichNode = "n5";
-    
+    // String enrichNode = "n5";
+
     // Materials
     Material mat = Material.createInstance("LinearElasticIsotropic");
     mat.setLabel("mat");
     mat.setMaterialValues(Material.ELASTICITY, 20000);
     mat.setMaterialValues(Material.POISSON, 0.2);
     this.global.getMaterialsList().add(mat);
-    
+
     // Degenerations
     PrescribedDegeneration deg = new PrescribedDegeneration();
     deg.setThickness(1.0);
     deg.setMaterial(mat);
     deg.setOriginalLabel("DEG_MODEL");
     this.global.getDegenerationsList().add(deg);
-    
-    // Elements   
-    ParametricElement e1 = new Quadrilateral();
+
+    // Elements
     ArrayList<ElementNode> inc1 = new ArrayList<ElementNode>();
     inc1.add(new ElementNode(n1));
     inc1.add(new ElementNode(n2));
     inc1.add(new ElementNode(n5));
     inc1.add(new ElementNode(n4));
-    int[] io1 = {2, 2, 0};
-    e1.setLabel("e1");   
+    ParametricElement e1 = new Quadrilateral();
+    int[] io1 = { 2, 2, 0 };
+    e1.setLabel("e1");
     e1.setIntegrationOrder(io1);
     e1.setIncidence(inc1);
     e1.setAnalysisModel(am);
     e1.setGlobalAnalysisModel(am);
     e1.setShape(new Q4());
     e1.setProblemDriver(pd);
-    e1.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));    
+    e1.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e1.addDegeneration(deg); // clones the degeneration of Model
     e1.init(); // creates the other integration points of the element
-    
-    
-    ParametricElement e2 = new Quadrilateral();
+
     ArrayList<ElementNode> inc2 = new ArrayList<ElementNode>();
     inc2.add(new ElementNode(n2));
     inc2.add(new ElementNode(n3));
     inc2.add(new ElementNode(n6));
     inc2.add(new ElementNode(n5));
-    int[] io2 = {2, 2, 0};
-    e2.setLabel("e2");   
+    int[] io2 = { 2, 2, 0 };
+    ParametricElement e2 = new Quadrilateral();
+    e2.setLabel("e2");
     e2.setIntegrationOrder(io2);
     e2.setIncidence(inc2);
     e2.setAnalysisModel(am);
     e2.setGlobalAnalysisModel(am);
     e2.setShape(new Q4());
     e2.setProblemDriver(pd);
-    e2.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));    
+    e2.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e2.addDegeneration(deg);
     e2.init();
-    
-    ParametricElement e3 = new Quadrilateral();
+
     ArrayList<ElementNode> inc3 = new ArrayList<ElementNode>();
     inc3.add(new ElementNode(n4));
     inc3.add(new ElementNode(n5));
     inc3.add(new ElementNode(n8));
     inc3.add(new ElementNode(n7));
-    int[] io3 = {2, 2, 0};
-    e3.setLabel("e3");   
+    int[] io3 = { 2, 2, 0 };
+    ParametricElement e3 = new Quadrilateral();
+    e3.setLabel("e3");
     e3.setIntegrationOrder(io3);
     e3.setIncidence(inc3);
     e3.setAnalysisModel(am);
@@ -417,15 +461,15 @@ public class GlobalLocalDataManagerTest {
     e3.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e3.addDegeneration(deg);
     e3.init();
-    
-    ParametricElement e4 = new Quadrilateral();
+
     ArrayList<ElementNode> inc4 = new ArrayList<ElementNode>();
     inc4.add(new ElementNode(n5));
     inc4.add(new ElementNode(n6));
     inc4.add(new ElementNode(n9));
     inc4.add(new ElementNode(n8));
-    int[] io4 = {2, 2, 0};
-    e4.setLabel("e4");   
+    int[] io4 = { 2, 2, 0 };
+    ParametricElement e4 = new Quadrilateral();
+    e4.setLabel("e4");
     e4.setIntegrationOrder(io4);
     e4.setIncidence(inc4);
     e4.setAnalysisModel(am);
@@ -435,12 +479,12 @@ public class GlobalLocalDataManagerTest {
     e4.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e4.addDegeneration(deg);
     e4.init();
-    
+
     this.global.getElementsList().add(e1);
     this.global.getElementsList().add(e2);
     this.global.getElementsList().add(e3);
     this.global.getElementsList().add(e4);
-    
+
     // Loadings
     FemLoading load = new FemLoading();
     load.setLabel("load");
@@ -450,34 +494,33 @@ public class GlobalLocalDataManagerTest {
     load.setNodalValues(n3, dpv);
     load.setNodalValues(n6, dpv);
     load.setNodalValues(n9, dpv);
-    
+
     ScalarFunction sf = new ConstantFunction();
     sf.setLabel("sf");
     sf.setAmplitude(1.0);
-    
+
     LoadCase lcase = new LoadCase();
     lcase.setLabel(load.getLabel());
     lcase.setScalarFunction(sf);
     lcase.setIsIncremental(false);
-    
+
     LoadCombination lcomb = new LoadCombination();
     lcomb.setLabel("lcomb");
-    lcomb.add(lcase); 
-    
+    lcomb.add(lcase);
+
     this.global.getLoadingList().add(load);
     this.global.getLoadCombinationsList().add(lcomb);
-    
+
     this.gldm.setGlobalModel(this.global);
-  
-  } //end fillGlobalModel
+
+  } // end fillGlobalModel
 
   // ### LOCAL ### (same model)
-  
+
   /**
-   * This method builds a simple local numerical model, i.e., fills the 
-   * essential lists and attributes of a Insane Model, to perform some
-   * tests regarding the communication between the two model types of a
-   * Global-Local strategy.
+   * This method builds a simple local numerical model, i.e., fills the essential lists and
+   * attributes of a Insane Model, to perform some tests regarding the communication between the two
+   * model types of a Global-Local strategy.
    * 
    * <p>The test model is:
    * 
@@ -494,25 +537,25 @@ public class GlobalLocalDataManagerTest {
    *  |         |         |
    * >1---------2---------3 ---> ____x 
    *  ^
-   * </pre> 
+   * </pre>
    * 
    */
   private void fillLocalModel() {
-    
+
     // Model
     this.local = new GFemModel();
-    
+
     // Label
     this.local.setLabel("Local");
-    
+
     // Analysis Model
     AnalysisModel am = new PlaneStress();
     this.local.setGlobalAnalysisModel(am);
-    
+
     // Problem Driver
     ProblemDriver pd = new GFemParametric();
     this.local.setProblemDriver(pd);
-    
+
     // Nodes
     Node n1 = new Node(new IPoint3d(0, 0, 0));
     n1.setLabel("1");
@@ -532,7 +575,7 @@ public class GlobalLocalDataManagerTest {
     n8.setLabel("8");
     Node n9 = new Node(new IPoint3d(2, 2, 0));
     n9.setLabel("9");
-    
+
     // dof's
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
@@ -546,7 +589,7 @@ public class GlobalLocalDataManagerTest {
     n7.setNodeValues(Node.DOF_LABELS, spv);
     n8.setNodeValues(Node.DOF_LABELS, spv);
     n9.setNodeValues(Node.DOF_LABELS, spv);
-    
+
     this.local.getNodesList().add(n1);
     this.local.getNodesList().add(n2);
     this.local.getNodesList().add(n3);
@@ -556,7 +599,7 @@ public class GlobalLocalDataManagerTest {
     this.local.getNodesList().add(n7);
     this.local.getNodesList().add(n8);
     this.local.getNodesList().add(n9);
-    
+
     // Restraints
     BooleanPointValues tt = new BooleanPointValues();
     tt.addPointValue(true);
@@ -567,7 +610,7 @@ public class GlobalLocalDataManagerTest {
     BooleanPointValues tf = new BooleanPointValues();
     tf.addPointValue(true);
     tf.addPointValue(false);
-    
+
     n1.setNodeValues(Node.RESTRAINTS, tt);
     n2.setNodeValues(Node.RESTRAINTS, ff);
     n3.setNodeValues(Node.RESTRAINTS, ff);
@@ -576,71 +619,70 @@ public class GlobalLocalDataManagerTest {
     n6.setNodeValues(Node.RESTRAINTS, ff);
     n7.setNodeValues(Node.RESTRAINTS, tf);
     n8.setNodeValues(Node.RESTRAINTS, ff);
-    n9.setNodeValues(Node.RESTRAINTS, ff);     
-    
+    n9.setNodeValues(Node.RESTRAINTS, ff);
+
     // 'Enrichments'
     // enriched node
-    String enrichNode = "n5";
-    
+    // String enrichNode = "n5";
+
     // Materials
     Material mat = Material.createInstance("LinearElasticIsotropic");
     mat.setLabel("mat");
     mat.setMaterialValues(Material.ELASTICITY, 20000);
     mat.setMaterialValues(Material.POISSON, 0.2);
     this.local.getMaterialsList().add(mat);
-    
+
     // Degenerations
     PrescribedDegeneration deg = new PrescribedDegeneration();
     deg.setThickness(1.0);
     deg.setMaterial(mat);
     this.local.getDegenerationsList().add(deg);
-    
-    // Elements   
-    ParametricElement e1 = new Quadrilateral();
+
+    // Elements
     ArrayList<ElementNode> inc1 = new ArrayList<ElementNode>();
     inc1.add(new ElementNode(n1));
     inc1.add(new ElementNode(n2));
     inc1.add(new ElementNode(n5));
     inc1.add(new ElementNode(n4));
-    int[] io1 = {2, 2, 0};
-    e1.setLabel("e1");   
+    int[] io1 = { 2, 2, 0 };
+    ParametricElement e1 = new Quadrilateral();
+    e1.setLabel("e1");
     e1.setIntegrationOrder(io1);
     e1.setIncidence(inc1);
     e1.setAnalysisModel(am);
     e1.setGlobalAnalysisModel(am);
     e1.setShape(new Q4());
     e1.setProblemDriver(pd);
-    e1.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));    
+    e1.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e1.addDegeneration(deg); // clones the degeneration of Model
     e1.init(); // creates the other integration points of the element
-    
-    
-    ParametricElement e2 = new Quadrilateral();
+
     ArrayList<ElementNode> inc2 = new ArrayList<ElementNode>();
     inc2.add(new ElementNode(n2));
     inc2.add(new ElementNode(n3));
     inc2.add(new ElementNode(n6));
     inc2.add(new ElementNode(n5));
-    int[] io2 = {2, 2, 0};
-    e2.setLabel("e2");   
+    int[] io2 = { 2, 2, 0 };
+    ParametricElement e2 = new Quadrilateral();
+    e2.setLabel("e2");
     e2.setIntegrationOrder(io2);
     e2.setIncidence(inc2);
     e2.setAnalysisModel(am);
     e2.setGlobalAnalysisModel(am);
     e2.setShape(new Q4());
     e2.setProblemDriver(pd);
-    e2.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));    
+    e2.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e2.addDegeneration(deg);
     e2.init();
-    
-    ParametricElement e3 = new Quadrilateral();
+
     ArrayList<ElementNode> inc3 = new ArrayList<ElementNode>();
     inc3.add(new ElementNode(n4));
     inc3.add(new ElementNode(n5));
     inc3.add(new ElementNode(n8));
     inc3.add(new ElementNode(n7));
-    int[] io3 = {2, 2, 0};
-    e3.setLabel("e3");   
+    int[] io3 = { 2, 2, 0 };
+    ParametricElement e3 = new Quadrilateral();
+    e3.setLabel("e3");
     e3.setIntegrationOrder(io3);
     e3.setIncidence(inc3);
     e3.setAnalysisModel(am);
@@ -650,15 +692,15 @@ public class GlobalLocalDataManagerTest {
     e3.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e3.addDegeneration(deg);
     e3.init();
-    
-    ParametricElement e4 = new Quadrilateral();
+
     ArrayList<ElementNode> inc4 = new ArrayList<ElementNode>();
     inc4.add(new ElementNode(n5));
     inc4.add(new ElementNode(n6));
     inc4.add(new ElementNode(n9));
     inc4.add(new ElementNode(n8));
-    int[] io4 = {2, 2, 0};
-    e4.setLabel("e4");   
+    int[] io4 = { 2, 2, 0 };
+    ParametricElement e4 = new Quadrilateral();
+    e4.setLabel("e4");
     e4.setIntegrationOrder(io4);
     e4.setIncidence(inc4);
     e4.setAnalysisModel(am);
@@ -668,17 +710,17 @@ public class GlobalLocalDataManagerTest {
     e4.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e4.addDegeneration(deg);
     e4.init();
-    
+
     this.local.getElementsList().add(e1);
     this.local.getElementsList().add(e2);
     this.local.getElementsList().add(e3);
     this.local.getElementsList().add(e4);
-    
+
     ArrayList<Model> lmList = new ArrayList<Model>();
     lmList.add(this.local);
-    
+
     this.gldm.setLocalModelsList(lmList);
-      
-  } //end fillLocalModel
-  
+
+  } // end fillLocalModel
+
 } // end class
