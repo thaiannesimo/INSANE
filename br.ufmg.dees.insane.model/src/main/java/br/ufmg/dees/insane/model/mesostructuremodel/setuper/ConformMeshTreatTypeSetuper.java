@@ -7,7 +7,7 @@ import br.ufmg.dees.insane.model.modeldatamanager.ModelDataManager;
  * This class represents the following numerical treatment type of random particles
  * distribution geometries:
  * 
- * (1) CONFORM MESH: After a specific routine had generated the particles,
+ * <p>(1) CONFORM MESH: After a specific routine had generated the particles,
  * another routine re-meshes the inputed model and establish a conform
  * triangular (and random) mesh within the domain.
  * 

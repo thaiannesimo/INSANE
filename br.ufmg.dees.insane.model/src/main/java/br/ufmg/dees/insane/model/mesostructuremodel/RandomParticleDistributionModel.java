@@ -231,7 +231,7 @@ public class RandomParticleDistributionModel extends Model {
    * Returns the predefined meso region.
    * 
    * @return A list of labels of nodes which represent the corners of the 
-   * region in which the particles will be generated.
+   *         region in which the particles will be generated.
    */
   public ArrayList<String> getPrescribedMesoRegion() {
     return prescribedMesoRegion;
@@ -241,7 +241,7 @@ public class RandomParticleDistributionModel extends Model {
    * Sets the predefined region to be filled with particles.
    * 
    * @param pmr A list of labels of nodes which represent the corners of the 
-   * region in which the particles will be generated.
+   *        region in which the particles will be generated.
    */
   public void setPrescribedMesoRegion(ArrayList<String> pmr) {
     this.prescribedMesoRegion = new ArrayList<String>(pmr);

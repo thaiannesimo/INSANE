@@ -370,9 +370,8 @@ public class Edge implements Serializable, Comparable<Edge> {
   /**
    * Returns the vertices of this edge.
    * 
-   * @param edge This edge.
    * @return edgeVertices List containing the start and end vertices
-   * of the edge.
+   *         of the edge.
    */
   public ArrayList<Vertex> getVerticesList() {
     ArrayList<Vertex> edgeVertices = new ArrayList<Vertex>();
@@ -387,7 +386,7 @@ public class Edge implements Serializable, Comparable<Edge> {
    * 
    * @param edge The edge.
    * @return edgeVertices List containing the start and end vertices
-   * of the edge.
+   *         of the edge.
    */
   public ArrayList<Vertex> getVerticesList(Edge edge) {
     ArrayList<Vertex> edgeVertices = new ArrayList<Vertex>();
