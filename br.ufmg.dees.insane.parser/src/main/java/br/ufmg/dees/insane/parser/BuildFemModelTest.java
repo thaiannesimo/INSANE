@@ -48,9 +48,9 @@ public class BuildFemModelTest {
     localSetuperGfem.setDivisionsNumber(2);
 
     /*
-     * Creating a parser (Combinable) to translate the heds to model - and setting
-     * some of its attributes in order to be able to use the buildFemModel() method.
-     * "Probabily, this attributes won't be needed" - HM
+     * Creating a parser (Combinable) to translate the heds to model - and
+     * setting some of its attributes in order to be able to use the
+     * buildFemModel() method. "Probabily, this attributes won't be needed" - HM
      */
     // New Combinable
     Combinable planeStatic = new PlaneStaticAnalysis(global.getGlobalAnalysisModel().getLabel());

@@ -41,15 +41,19 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
   /** Width of the adaptive local problem polygon - provided by user. */
   private double localProblemWidth;
 
-  /** Center point of the adaptive local problem - initially provided by user. */
+  /**
+   * Center point of the adaptive local problem - initially provided by user.
+   */
   private IPoint3d localProblemCenterPoint;
 
-  /*** Number of edge divisions for the adaptive local problem mesh refinement. */
+  /**
+   * Number of edge divisions for the adaptive local problem mesh refinement.
+   */
   private int divisionsNumber;
 
   /**
-   * Integer that identifies the type of boundary conditions to be transferred to
-   * the adaptive local problem: 3 = Dirichlet, 5 = Cauchy, 0 = none.
+   * Integer that identifies the type of boundary conditions to be transferred
+   * to the adaptive local problem: 3 = Dirichlet, 5 = Cauchy, 0 = none.
    */
   private int boundaryInformationNumber;
 
@@ -58,8 +62,8 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
   // # BEGIN LOCAL SETUPER METHODS #
 
   /**
-   * Given a global model, this method extracts the local model to be solved later
-   * on. In a adaptive Global-Local strategy, the local model building is
+   * Given a global model, this method extracts the local model to be solved
+   * later on. In a adaptive Global-Local strategy, the local model building is
    * performed inside the scope of this method.
    * 
    * @author Gabriela Fonseca
@@ -126,8 +130,8 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
   }
 
   /**
-   * Returns the global elements that will form the adaptive local problem, to be
-   * refined later.
+   * Returns the global elements that will form the adaptive local problem, to
+   * be refined later.
    * 
    * @author Gabriela Fonseca
    * 
@@ -146,8 +150,8 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
 
       for (int i = 0; i < globalElement.getIncidence().size(); i++) {
 
-        // Se o elemento global possui - pelo menos - 1 nó dentro do polígono, adicionar
-        // em globalElementsForLocalModel
+        // If the element has at least one node inside the polygon, it is added
+        // to globalElementsForLocalModel.
 
         if (ComputationalGeometry.isPointInPolygonByRayCast2(polygonVertices, globalElement.getNode(i))) {
           globalElementsForLocalModel.add(globalElement);
@@ -176,14 +180,14 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
     HalfEdgeDataStructure globalElementsHeds = this.getGlobalLocalDataManager()
         .getElementsListHalfEdgeDataStructure(globalElements);
 
-    // Divide as arestas
+    // Divide the edges
     for (int i = 0; i < globalElementsHeds.getEdgesList().size(); i++) {
       Edge auxEdge = globalElementsHeds.getEdgesList().get(i);
       Divisions.setNumberOfDivisions(auxEdge, this.getDivisionsNumber());
 
     }
 
-    // Gera a malha via TFM
+    // Generates the mesh through TFM
     TransfiniteMapping tfm = new TransfiniteMapping(globalElementsHeds);
     tfm.generateMesh();
 
@@ -205,7 +209,8 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
   }
 
   /**
-   * Sets the field which determines the type of boundary conditions to be transferred to the edges of a local element. The numbering follows the
+   * Sets the field which determines the type of boundary conditions to be
+   * transferred to the edges of a local element. The numbering follows the
    * order of the element's incidence.
    * 
    * @author Gabriela Fonseca
@@ -219,58 +224,54 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
 
         ArrayList<Integer> boundaryInformation = new ArrayList<Integer>();
 
-        // Heds do elemento local
+        // Heds of the local element
         HalfEdgeDataStructure localElementHeds = this.getGlobalLocalDataManager()
             .getElementHalfEdgeDataStructure(localElement);
 
-        // Todas as arestas do elemento local
+        // All the edges of the local element
         LinkedList<Edge> localElementEdges = localElementHeds.getEdgesList();
 
-        // Todas as arestas de contorno dos modelos locais
+        // All the boundary edges of the local models
         ArrayList<ArrayList<Edge>> allLocalModelBoundaryEdges = this.getGlobalLocalDataManager()
             .getAllLocalModelsBoundaryEdges();
 
-        // Todas as arestas de contorno do modelo global
+        // All the boundary edges of the global model
         ArrayList<Edge> allGlobalModelBoundaryEdges = this.getGlobalLocalDataManager().getGlobalModelBoundaryEdges();
 
-        // Percorre as arestas do elemento local
         for (Edge localEdge : localElementEdges) {
 
-          // Percorre o ArrayList<Edge> de arestas de contorno de cada modelo local
           for (ArrayList<Edge> localModelBoundaryEdges : allLocalModelBoundaryEdges) {
 
-            // Se a aresta corrente não pertencer ao conjunto de arestas de contorno dos
-            // modelos locais, não recebe as c.c. do problema global.
+            // If the edge does not belong to the local boundary, it will not
+            // receive the boundary conditions from the global problem:
             if (!this.isLocalBoundaryEdge(localEdge, localModelBoundaryEdges)) {
               boundaryInformation.add(0);
 
-              // Se a aresta pertencer ao contorno local, verificar se pertence também ao
-              // contorno global.
+              // If the edge belongs to the local boundary, check if it also
+              // belongs to the global boundary:
             } else {
 
-              // Vértices da aresta local corrente
               IPoint3d localPIni = localEdge.getVerticesList().get(0).getCoords();
               IPoint3d localPFin = localEdge.getVerticesList().get(1).getCoords();
 
               boolean isOuterEdge = false;
-              // Percorre as arestas de contorno do modelo global
               for (Edge globalBoundaryEdge : allGlobalModelBoundaryEdges) {
 
-                // Vértices da aresta global corrente
                 IPoint3d globalPIni = globalBoundaryEdge.getVerticesList().get(0).getCoords();
                 IPoint3d globalPFin = globalBoundaryEdge.getVerticesList().get(1).getCoords();
 
-                // Retorna true se a aresta local pertencer à aresta global de contorno
                 if (ComputationalGeometry.isPointOnStraightLine(localPIni, globalPIni, globalPFin)
                     && ComputationalGeometry.isPointOnStraightLine(localPFin, globalPIni, globalPFin)) {
                   isOuterEdge = true;
                   break;
                 }
               }
-              // Se a aresta local pertence ao contorno global, não recebe as c.c.
+              // If the edge belongs to the global boundary, it will not receive
+              // the boundary conditions from the global problem.
               if (isOuterEdge) {
                 boundaryInformation.add(0);
-                // Se a aresta local não pertence ao contorno global, recebe as c.c.
+                // If the edge does not belong to the global boundary, it will
+                // receive the boundary conditions from the global problem.
               } else if (!isOuterEdge) {
                 boundaryInformation.add(this.getBoundaryInformationNumber());
               }
@@ -290,11 +291,9 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
    * 
    * @author Gabriela Fonseca
    * 
-   * @param localEdge
-   *          The edge to be checked
+   * @param localEdge The edge to be checked
    * 
-   * @param localModelBoundaryEdgesList
-   *          The boundary edges set
+   * @param localModelBoundaryEdgesList The boundary edges set
    * 
    * @return <code>true</code> if the edge belongs to the set or
    *         <code>false</code> otherwise.
@@ -335,8 +334,9 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
           for (int i = 0; i < localElement.getVertices2().size(); i++) {
             IPoint3d localVertex = localElement.getVertices2().get(i);
 
-            // localElement não está contido em globalElement se - pelo menos - um vértice
-            // estiver fora do polígono definido pelos vértices de globalElement.
+            // localElement is not contained in globalElement if at least one
+            // vertex is outside the polygon defined by the globalElement
+            // vertices.
             if (!ComputationalGeometry.isPointInOrOnPolygonByRayCast2(globalElementVertices, localVertex)) {
               cont++;
             }
@@ -356,9 +356,9 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
   }
 
   /**
-   * Fills the "LOCAL_ELEMENTS" field for the local model's elements in the second
-   * stage of Global-Local analysis. Each local element is defined as his own
-   * local element.
+   * Fills the "LOCAL_ELEMENTS" field for the local model's elements in the
+   * second stage of Global-Local analysis. Each local element is defined as his
+   * own local element.
    * 
    * 
    * @author Gabriela Fonseca

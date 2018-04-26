@@ -21,12 +21,10 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
- * This class prepares (sets-up) a particularly GFEM model, known as global
- * model, in the so-called Global-Local Analysis.
+ * This class prepares (sets-up) a particularly GFEM model, known as global model, in the so-called
+ * Global-Local Analysis.
  * 
- * <p>
- * Different methods are called for the first and third stages of Global-Local
- * Analysis.
+ * <p>Different methods are called for the first and third stages of Global-Local Analysis.
  * 
  * @see GlobalProblemSetuper
  * 
@@ -50,8 +48,7 @@ public class GlobalProblemSetuperGFem {
   // # BEGIN GLOBAL SETUPER METHODS #
 
   /**
-   * This method sets up the GFEM global model of the first stage of Global-Local
-   * Analysis.
+   * This method sets up the GFEM global model of the first stage of Global-Local Analysis.
    * 
    * @author Gabriela Fonseca
    */
@@ -62,8 +59,7 @@ public class GlobalProblemSetuperGFem {
   }
 
   /**
-   * This method sets up the GFEM global model of the third stage of Global-Local
-   * Analysis.
+   * This method sets up the GFEM global model of the third stage of Global-Local Analysis.
    * 
    * @author Gabriela Fonseca
    */
@@ -78,9 +74,8 @@ public class GlobalProblemSetuperGFem {
   }
 
   /**
-   * Fills the "LOCAL_ELEMENTS" field for the global model's elements in the first
-   * stage of Global-Local analysis. Each global element is defined as his own
-   * local element.
+   * Fills the "LOCAL_ELEMENTS" field for the global model's elements in the first stage of
+   * Global-Local analysis. Each global element is defined as his own local element.
    * 
    * 
    * @author Gabriela Fonseca
@@ -97,14 +92,11 @@ public class GlobalProblemSetuperGFem {
   }
 
   /**
-   * Fills the "LOCAL_ELEMENTS" field for the global model's elements in the third
-   * stage of Global-Local analysis. If the global element has local elements
-   * associated with it, the global element is no longer defined as his own local
-   * element.
+   * Fills the "LOCAL_ELEMENTS" field for the global model's elements in the third stage of
+   * Global-Local analysis. If the global element has local elements associated with it, the global
+   * element is no longer defined as his own local element.
    * 
-   * <p>
-   * *NOTE*: This method does not consider the possibility of overlapping local
-   * problems.
+   * <p>*NOTE*: This method does not consider the possibility of overlapping local problems.
    * 
    * @author Gabriela Fonseca
    */
@@ -136,15 +128,12 @@ public class GlobalProblemSetuperGFem {
   }
 
   /**
-   * Returns the global nodes to be enriched with the Global-Local enrichement
-   * function.
+   * Returns the global nodes to be enriched with the Global-Local enrichement function.
    * 
-   * <p>
-   * *NOTE*: All nodes inside the adaptive local problem polygon are selected.
+   * <p>*NOTE*: All nodes inside the adaptive local problem polygon are selected.
    * 
-   * <p>
-   * This method also adds the Global-Local enrichment to the field
-   * "ENRICHMENT_TYPE" of the global enriched nodes.
+   * <p>This method also adds the Global-Local enrichment to the field "ENRICHMENT_TYPE" of the
+   * global enriched nodes.
    * 
    * @author Gabriela Fonseca
    * 
@@ -165,8 +154,8 @@ public class GlobalProblemSetuperGFem {
 
         Node globalNode = globalElement.getIncidence().get(i).getNode();
 
-        // Selecionar todos os nós de globalElementsForGlobalModel localizados dentro do
-        // polígono - nuvens inteiramente dentro do domínio local.
+        // Select all nodes of globalElementsForGlobalModel located completely
+        // inside the polygon - clouds entirely within the local domain.
 
         if (ComputationalGeometry.isPointInPolygonByRayCast2(polygonVertices, globalNode)) {
 
@@ -176,8 +165,7 @@ public class GlobalProblemSetuperGFem {
             EnrichmentType enrichmentGl = new GlobalLocalEnrichment();
             enrichmentGl.setLabel("GlobalLocalEnrichment");
 
-            // enrichmentGl.setOriginalShape(); -------------------------------Ver se
-            // preciso adicionar originalShape aqui!
+            // enrichmentGl.setOriginalShape(); Ver se preciso adicionar originalShape aqui!
 
             ArrayList<EnrichmentType> enrichmentArray = new ArrayList<EnrichmentType>();
             enrichmentArray.add(enrichmentGl);
@@ -196,9 +184,8 @@ public class GlobalProblemSetuperGFem {
   }
 
   /**
-   * Creates two additional degrees of freedom for the global nodes enriched with
-   * the Global-Local enrichment function. *NOTE*: Works only for two-dimensional
-   * models.
+   * Creates two additional degrees of freedom for the global nodes enriched with the Global-Local
+   * enrichment function. *NOTE*: Works only for two-dimensional models.
    * 
    * @author Gabriela Fonseca
    */
@@ -242,12 +229,10 @@ public class GlobalProblemSetuperGFem {
   }
 
   /**
-   * Erases the additional degreees of freedom and corrects the state variable
-   * vector for the global nodes enriched with the Global-Local enrichment
-   * function.
+   * Erases the additional degreees of freedom and corrects the state variable vector for the global
+   * nodes enriched with the Global-Local enrichment function.
    * 
-   * <p>
-   * This method must be called before the start of a new Global-Local cycle.
+   * <p> This method must be called before the start of a new Global-Local cycle.
    * 
    * @author Phillipe Alves - modified by Gabriela Fonseca
    */
@@ -303,7 +288,8 @@ public class GlobalProblemSetuperGFem {
           int numberOfNodalDofLabels = currentNode.getNumberOfDegreesOfFreedom();
           DoublePointValues stateVariable = new DoublePointValues();
 
-          if (numberOfEnrichTypes == 1) { // Only Global-Local enrichment function
+          if (numberOfEnrichTypes == 1) { // Only Global-Local enrichment
+                                          // function
 
             StringPointValues newDofLabel = new StringPointValues();
 
@@ -403,13 +389,12 @@ public class GlobalProblemSetuperGFem {
   }
 
   /**
-   * Returns a vector containing the displacements of the local element evaluated
-   * at the point of interest.
+   * Returns a vector containing the displacements of the local element evaluated at the point of
+   * interest.
    * 
    * @author Phillipe Alves - modified by Gabriela Fonseca
    * 
-   * @param coords Coordinates of the point where the displacements will be
-   *          evaluated.
+   * @param coords Coordinates of the point where the displacements will be evaluated.
    * 
    * @param localElement The local element from with the displacementes are taken.
    * 
