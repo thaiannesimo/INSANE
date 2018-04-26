@@ -14,12 +14,11 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import java.util.ArrayList;
 
 /**
- * This class test some methods of the GlobalLocalDataManager, LocalGfemSetuper
- * e GlobalGfemSetuper.
+ * This class test some methods of the GlobalLocalDataManager, LocalGfemSetuper e GlobalGfemSetuper.
  * 
- * <p>The two models used are filled in the class GlobalLocalDataManagerTest2. Each
- * test method has the same name of the original method, with the prefix test-.
- * A main method is used to run the test class as a java application.
+ * <p>The two models used are filled in the class GlobalLocalDataManagerTest2. Each test method has
+ * the same name of the original method, with the prefix test-. A main method is used to run the
+ * test class as a java application.
  * 
  * 
  * @author Gabriela Fonseca
@@ -51,8 +50,7 @@ public class SetuperTest {
   double width = 5.0;
 
   /**
-   * Número de divisões de cada aresta dos elementos globais que irão formar o
-   * modelo local.
+   * Número de divisões de cada aresta dos elementos globais que irão formar o modelo local.
    */
   int divisions = 2;
 
@@ -67,8 +65,8 @@ public class SetuperTest {
    * 
    * <p>ATTENTION! Take a look at each method to see what they're doing.
    * 
-   * <p>*NOTE 1*: If you change the models, take a look at each test method and see
-   * if they are checking what needs to be checked.
+   * <p>*NOTE 1*: If you change the models, take a look at each test method and see if they are
+   * checking what needs to be checked.
    * 
    * <p>etc.
    * 
@@ -96,6 +94,8 @@ public class SetuperTest {
     setuperTest.testCreateGlDofs();
 
     // setuperTest.testEraseGfemGlobalDofs();
+    
+    setuperTest.testLocalProblemParser();
 
   }
 
@@ -274,4 +274,13 @@ public class SetuperTest {
 
     globalSetuperGfem.eraseGFemGlobalDofs();
   }
-}
+
+  /**
+   * testLocalProblemParser.
+   */
+  public void testLocalProblemParser() { 
+    System.out.println("\n### testLocalProblemParser");
+
+    localSetuperGfem.buildLocalModel();
+  }
+} // end class
