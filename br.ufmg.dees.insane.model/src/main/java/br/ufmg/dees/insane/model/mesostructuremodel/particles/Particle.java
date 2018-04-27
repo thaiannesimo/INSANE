@@ -30,6 +30,8 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
+import java.util.ArrayList;
+
 /**
  * This class represents a generic particle. Basically, a particle is composed
  * by its position, a characteristic dimension, its shape (format) and some 
@@ -169,5 +171,7 @@ public abstract class Particle {
   public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
     this.constitutiveModel = constitutiveModel;
   }
+  
+  public abstract ArrayList<IPoint3d> getDiscretizedShape(int numberDiv);
 
 }

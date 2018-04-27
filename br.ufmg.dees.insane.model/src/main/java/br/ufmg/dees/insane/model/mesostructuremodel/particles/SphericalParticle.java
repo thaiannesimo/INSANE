@@ -31,6 +31,8 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
+import java.util.ArrayList;
+
 /**
  * This class represents a spherical particle.
  * 
@@ -105,6 +107,13 @@ public class SphericalParticle extends Particle {
   @Override
   public Object getShape() {
     return new Circle(this.getPosition(), this.getCharacteristicDimension());
+  }
+
+  @Override
+  public ArrayList<IPoint3d> getDiscretizedShape(int numberDiv) {
+    ArrayList<IPoint3d> discretizedShape = ((Circle) this.getShape()).divideCircle(numberDiv);
+    discretizedShape.add(this.getPosition());
+    return discretizedShape;
   }
   
 }
