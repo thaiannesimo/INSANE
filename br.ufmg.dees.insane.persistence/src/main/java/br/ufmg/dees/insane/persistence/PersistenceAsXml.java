@@ -11423,6 +11423,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(node.getPoint().getZ()))));
         elmNode.addChild(elmCoord);
 
+        
+  //    System.out.println(node.getLabel() + " " + node.getPoint().getX() + " " + node.getPoint().getY());
+        
         // Creating element "NodeValues"
         OMElement elmNodeValues = fac.createOMElement("NodeValues", "http://www.dees.ufmg.br", null);
         elmNode.addChild(elmNodeValues);
@@ -11634,7 +11637,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               shape = shapeAux.getShapeFunction(naturalCoords, auxElement);
               n = auxElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
 
-            } else if (auxElement instanceof QuadrilateralCell){
+            } else {
  
               EnrichedShape shapeAux = ((EnrichedShape) auxElemGlobal.getShape());
              
@@ -11653,7 +11656,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             int cont = 0;
               
             
-            //Esta parte do código está errada **** Estão sendo pegos os resultados do problema LOCAL
+           
             for (int i = 0; i < auxElemGlobal.getIncidence().size(); i++) {
 
          //     System.out.println("i: " + i + " " + auxElement.getIncidence().get(i).getNode().getLabel() + " " + auxElement.getIncidence().get(i).getNode());

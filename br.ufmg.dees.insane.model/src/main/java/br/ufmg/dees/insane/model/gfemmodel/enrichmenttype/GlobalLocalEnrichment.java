@@ -37,6 +37,8 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
+import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudMfreeCell;
+import br.ufmg.dees.insane.model.hpcloudmodel.hpquadrilateralcell.HpQuadrilateralCell;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -228,7 +230,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 
           IMatrix shapeFunctionAux = (IMatrix) degList.get(i).getMeshFreeValues().get("SHAPE_FUNCTIONS");
 
-          IMatrix shapeFunction = shapeFunctionAux.getMatrix(0, 0, 1, shapeFunctionAux.getNumCol());
+          IMatrix shapeFunction = shapeFunctionAux.getMatrix(0, 0, 2, shapeFunctionAux.getNumCol());
 
           IMatrix shapeFunc = localElement.getAnalysisModel().getStateVariablesOperator(shapeFunction, shapeFunction,
               shapeFunction);
@@ -252,8 +254,15 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 //          && Math.abs(degY-natCoord[1]) <  tol && degY/natCoord[1] > 0.0) {
       if (!deg) {
         double tol = 0.000001;
+        ArrayList<ElementNode> localIncidence = null;
+        if (localElement instanceof HpCloudMfreeCell){
+            localIncidence = ((HpCloudMfreeCell) localElement).getParametricElm().getIncidence();
+        } else {
+            localElement.getIncidence();
+        }
+
         
-        ArrayList<ElementNode> localIncidence = localElement.getIncidence();
+        
      //   System.out.println("naturalCoordsInGlobalCoords: " + naturalCoordsInGlobalCoords.toString());      
         
         for(int i = 0; i< localIncidence.size();i++){
@@ -508,10 +517,19 @@ public class GlobalLocalEnrichment extends EnrichmentType {
           }
 
           IMatrix shapeFunctionAux = (IMatrix) degList.get(i).getMeshFreeValues().get("SHAPE_FUNCTIONS");
-
-          IMatrix derShapeFunction = shapeFunctionAux.getMatrix(1, 0, 2, shapeFunctionAux.getNumCol());
-
-          // the shape functions => are stored at the
+          
+      //    System.out.println("globalLocalEnrichment shapeFunctionAux: " + shapeFunctionAux.toString());
+          
+          IMatrix derShapeFunction;
+          if (localElement instanceof HpCloudMfreeCell) {
+         
+            derShapeFunction = shapeFunctionAux.getMatrix(2, 0, 4, shapeFunctionAux.getNumCol());
+         
+          } else {
+            
+            derShapeFunction = shapeFunctionAux.getMatrix(1, 0, 2, shapeFunctionAux.getNumCol());
+          }
+          
           IMatrix derShapeFunc = localElement.getAnalysisModel().getStateVariablesOperator(derShapeFunction, derShapeFunction,
               derShapeFunction);
 
@@ -563,8 +581,14 @@ public class GlobalLocalEnrichment extends EnrichmentType {
         if (!deg) {
           double tol = 0.000001;
           
-          ArrayList<ElementNode> localIncidence = localElement.getIncidence();
+          ArrayList<ElementNode> localIncidence = null;
+          if (localElement instanceof HpCloudMfreeCell){
+              localIncidence = ((HpCloudMfreeCell) localElement).getParametricElm().getIncidence();
+          } else {
+              localElement.getIncidence();
+          }
         //  System.out.println("naturalCoordsInGlobalCoords: " + naturalCoordsInGlobalCoords.toString());      
+          
           
           for(int i = 0; i< localIncidence.size();i++){
           
@@ -605,9 +629,17 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 
           IMatrix shapeFunctionAux = (IMatrix) n.getShapeFunctions();
 
-
-          IMatrix derShapeFunction = shapeFunctionAux.getMatrix(1, 0, 2, shapeFunctionAux.getNumCol());
-
+          IMatrix derShapeFunction;
+          if (localElement instanceof HpCloudMfreeCell) {
+            
+            derShapeFunction = shapeFunctionAux.getMatrix(2, 0, 4, shapeFunctionAux.getNumCol());
+         
+          } else {
+            
+            derShapeFunction = shapeFunctionAux.getMatrix(1, 0, 2, shapeFunctionAux.getNumCol());
+          }
+          
+        
           IMatrix derShapeFunc = localElement.getAnalysisModel().getStateVariablesOperator(derShapeFunction, derShapeFunction,
               derShapeFunction);
 
@@ -812,9 +844,17 @@ public class GlobalLocalEnrichment extends EnrichmentType {
           }
 
           IMatrix shapeFunctionAux = (IMatrix) degList.get(i).getMeshFreeValues().get("SHAPE_FUNCTIONS");
-
-          IMatrix derShapeFunction = shapeFunctionAux.getMatrix(2, 0, 3, shapeFunctionAux.getNumCol());
-
+          IMatrix derShapeFunction;
+          if (localElement instanceof HpCloudMfreeCell) {
+            
+            derShapeFunction = shapeFunctionAux.getMatrix(4, 0, 6, shapeFunctionAux.getNumCol());
+         
+          } else {
+            
+            derShapeFunction = shapeFunctionAux.getMatrix(2, 0, 3, shapeFunctionAux.getNumCol());
+          }
+          
+         
           // the shape functions => are stored at the
           IMatrix derShapeFunc = localElement.getAnalysisModel().getStateVariablesOperator(derShapeFunction, derShapeFunction,
               derShapeFunction);
@@ -865,7 +905,12 @@ public class GlobalLocalEnrichment extends EnrichmentType {
       if (!deg) {
         double tol = 0.000001;
         
-        ArrayList<ElementNode> localIncidence = localElement.getIncidence();
+        ArrayList<ElementNode> localIncidence = null;
+        if (localElement instanceof HpCloudMfreeCell){
+            localIncidence = ((HpCloudMfreeCell) localElement).getParametricElm().getIncidence();
+        } else {
+            localElement.getIncidence();
+        }
       //  System.out.println("naturalCoordsInGlobalCoords: " + naturalCoordsInGlobalCoords.toString());      
         
         for(int i = 0; i< localIncidence.size();i++){
