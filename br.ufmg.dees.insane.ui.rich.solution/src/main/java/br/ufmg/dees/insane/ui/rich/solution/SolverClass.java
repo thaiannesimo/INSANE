@@ -97,6 +97,7 @@ public class SolverClass implements Runnable {
   /**
    * Runs the solver.
    */
+  @SuppressWarnings("static-access")
   public void run() {
     ResourceBundle bundle = ResourceBundle.getBundle("UiRichSolution", parent.getCurrentLocale());
     try {

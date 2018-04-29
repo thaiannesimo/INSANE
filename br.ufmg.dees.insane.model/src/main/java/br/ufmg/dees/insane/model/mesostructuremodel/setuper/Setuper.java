@@ -27,9 +27,7 @@
 package br.ufmg.dees.insane.model.mesostructuremodel.setuper;
 
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.mesostructuremodel.MesoModelTags;
 import br.ufmg.dees.insane.model.modeldatamanager.ModelDataManager;
-import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 
 /**
  * This interface should be implemented by any class whose instances are intended
@@ -50,7 +48,7 @@ import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 public interface Setuper {
   
   /**
-   * This method setups the numerical model with some pre-process information 
+   * This method sets-up the numerical model with some pre-process information 
    * (ex: the geometrical info. of a random distribution of particles. It performs 
    * the communication between a numerical  model (FemModel, GfemModel, MfreeModel etc.)
    * and the mesostructureModel, represented by a distribution of particles made 

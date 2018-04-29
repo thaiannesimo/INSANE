@@ -26,6 +26,13 @@
 
 package br.ufmg.dees.insane.geometry.computationalgeometry;
 
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPolygon;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
 import java.awt.Point;
 import java.awt.Polygon;
 import java.awt.geom.Rectangle2D;
@@ -34,13 +41,6 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
-
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.geometry.IPolygon;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class for computational geometry.
@@ -59,8 +59,8 @@ public final class ComputationalGeometry {
   public static ArrayList<Vertex> sortBySelectionX(ArrayList<Vertex> vertices) {
     ArrayList<Vertex> sort = new ArrayList<Vertex>();
     /*
-     * TODO metodo incorreto. Modifica o objeto original 'vertices' (.remove())
-     * correto seria: ArrayList<Vertex> auxList = new ArrayList<Vertex>(vertices) 
+     * TODO metodo incorreto. Modifica o objeto original 'vertices' (.remove()) correto seria:
+     * ArrayList<Vertex> auxList = new ArrayList<Vertex>(vertices)
      */
     ArrayList<Vertex> auxList = vertices;
     Vertex v = vertices.get(0);
@@ -95,8 +95,8 @@ public final class ComputationalGeometry {
   public static ArrayList<Vertex> sortBySelectionY(ArrayList<Vertex> vertices) {
     ArrayList<Vertex> sort = new ArrayList<Vertex>();
     /*
-     * TODO metodo modifica o objeto original 'vertices' (.remove())
-     * melhor seria: ArrayList<Vertex> auxList = new ArrayList<Vertex>(vertices) 
+     * TODO metodo modifica o objeto original 'vertices' (.remove()) melhor seria: ArrayList<Vertex>
+     * auxList = new ArrayList<Vertex>(vertices)
      */
     ArrayList<Vertex> auxList = vertices;
     Vertex v = vertices.get(0);
@@ -146,10 +146,10 @@ public final class ComputationalGeometry {
   }
 
   /**
-   * The method computes the relatives angles formed by three vertices (h and ov
-   * are reference vertices and the third vertex is in the ArrayList). The
-   * method run through the list computing the relative angle and put them into
-   * a HashMap that the key is the vertex and the value is the angle.
+   * The method computes the relatives angles formed by three vertices (h and ov are reference
+   * vertices and the third vertex is in the ArrayList). The method run through the list computing
+   * the relative angle and put them into a HashMap that the key is the vertex and the value is the
+   * angle.
    * 
    * @param ov The reference vertex.
    * @param vertices The vertices list.
@@ -223,8 +223,7 @@ public final class ComputationalGeometry {
   }
 
   /**
-   * The method return the relative angle between two vectors passed by
-   * parameters.
+   * The method return the relative angle between two vectors passed by parameters.
    * 
    * @param v1 First vector.
    * @param v2 Second vector
@@ -376,7 +375,7 @@ public final class ComputationalGeometry {
     Vertex o = new Vertex("o", new IPoint3d(x / vertices.size(), y / vertices.size(), z / vertices.size()));
     return o;
   }
-  
+
   /**
    * The method return the Barycentre of a set of vertices.
    * 
@@ -494,8 +493,8 @@ public final class ComputationalGeometry {
   }
 
   /**
-   * The method return the result of a cross product between two vector p1p2 and
-   * p2p3 composed by three vertices p1, p2 and p3.
+   * The method return the result of a cross product between two vector p1p2 and p2p3 composed by
+   * three vertices p1, p2 and p3.
    * 
    * @param p1 The vertex p1.
    * @param p2 The vertex p2.
@@ -517,8 +516,8 @@ public final class ComputationalGeometry {
   }
 
   /**
-   * The method return the result of a cross product between two vector p1p2 and
-   * p2p3 composed by three vertices p1, p2 and p3.
+   * The method return the result of a cross product between two vector p1p2 and p2p3 composed by
+   * three vertices p1, p2 and p3.
    * 
    * @param p1 The vertex p1.
    * @param p2 The vertex p2.
@@ -612,8 +611,7 @@ public final class ComputationalGeometry {
   }
 
   /**
-   * Returns the cross product on the plane formed by the vectors
-   * v1v2 and v2v3.
+   * Returns the cross product on the plane formed by the vectors v1v2 and v2v3.
    * 
    * @param v1 The vertex v1.
    * @param v2 The vertex v2.
@@ -687,8 +685,7 @@ public final class ComputationalGeometry {
    * @param shape The polygon that may contain the point
    * @return A boolean according if the point is in or out of the polygon
    * 
-   *         Stolen from
-   *         http://wwwisg.cs.uni-magdeburg.de/graphik/algdat/dateien/winter/
+   *         Stolen from http://wwwisg.cs.uni-magdeburg.de/graphik/algdat/dateien/winter/
    */
   public static boolean pointInPolygon(Point p, Polygon shape) {
     int number = 0;
@@ -717,8 +714,7 @@ public final class ComputationalGeometry {
    * @param ye ye
    * @return true or false
    * 
-   *         Stolen from
-   *         http://wwwisg.cs.uni-magdeburg.de/graphik/algdat/dateien/winter/
+   *         Stolen from http://wwwisg.cs.uni-magdeburg.de/graphik/algdat/dateien/winter/
    */
   private static boolean steigungs(int x, int y, int xa, int ya, int xe, int ye) {
     double schnittX;
@@ -741,8 +737,7 @@ public final class ComputationalGeometry {
    * @param point The point to check.
    * @param pInitial The initial point of the straight line
    * @param pFinal The final point of the straight line
-   * @return true if the point is on the straight line, false otherwise.
-   *         Developed by Leandro Lopes
+   * @return true if the point is on the straight line, false otherwise. Developed by Leandro Lopes
    */
   public static boolean isPointOnStraightLine(IPoint3d point, IPoint3d pInitial, IPoint3d pFinal) {
     // Checks whether the "pInitial" and "pFinal" form a line.
@@ -791,13 +786,12 @@ public final class ComputationalGeometry {
   }
 
   /**
-   * Return true if the given point is contained inside the boundary of the
-   * given polygon.
+   * Return true if the given point is contained inside the boundary of the given polygon.
    * 
    * @param point The point to check.
    * @param vertices The polygon to check.
-   * @return true if the point is inside the boundary, false otherwise. Adapted
-   *         from the class IPoint3d.
+   * @return true if the point is inside the boundary, false otherwise. Adapted from the class
+   *         IPoint3d.
    */
   public static boolean isPointInPolygon(IPoint3d point, List<? extends IPoint3d> vertices) {
 
@@ -841,13 +835,12 @@ public final class ComputationalGeometry {
   }
 
   /**
-   * Return true if the given point is contained inside or on the boundary of
-   * the given polygon.
+   * Return true if the given point is contained inside or on the boundary of the given polygon.
    * 
    * @param point The point to check.
    * @param vertices The polygon to check.
-   * @return true if the point is inside or on the boundary, false otherwise.
-   *         Developed by Leandro Lopes
+   * @return true if the point is inside or on the boundary, false otherwise. Developed by Leandro
+   *         Lopes
    */
   public static boolean isPointInOrOnPolygon(IPoint3d point, List<? extends IPoint3d> vertices) {
     if (isPointInPolygon(point, vertices)) {
@@ -872,22 +865,19 @@ public final class ComputationalGeometry {
   }
 
   /**
-   * Returns True if there is intersection between the straight line defined by
-   * pInitialL1 and pFinalL1 and the straight line defined by pInitialL2 and
-   * pFinalL2 or False if there isn't intersection. Note1: Applicable to
-   * straight lines in the xy plane. Note2: If a line only touches the other
-   * there is no intersection and the return is false.
+   * Returns True if there is intersection between the straight line defined by pInitialL1 and
+   * pFinalL1 and the straight line defined by pInitialL2 and pFinalL2 or False if there isn't
+   * intersection. Note1: Applicable to straight lines in the xy plane. Note2: If a line only
+   * touches the other there is no intersection and the return is false.
    * 
    * @param pInitialL1 The initial point of the straight line L1
    * @param pFinalL1 The final point of the straight line L1
    * @param pInitialL2 The initial point of the straight line L2
    * @param pFinalL2 The final point of the straight line L2
-   * @return True if there is intersection between the straight line defined by
-   *         pInitialL1 and pFinalL1 and the straight line defined by pInitialL2
-   *         and pFinalL2 or False if there isn't intersection. Included by
-   *         Leandro Lopes - Extracted from "Introducao a Geometria
-   *         Computacional" (Luiz Henrique de Figueiredo and Paulo Cezar Pinto
-   *         Carvalho)
+   * @return True if there is intersection between the straight line defined by pInitialL1 and
+   *         pFinalL1 and the straight line defined by pInitialL2 and pFinalL2 or False if there
+   *         isn't intersection. Included by Leandro Lopes - Extracted from "Introducao a Geometria
+   *         Computacional" (Luiz Henrique de Figueiredo and Paulo Cezar Pinto Carvalho)
    */
   public static boolean intersects(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2, IPoint3d pFinalL2) {
     if (isPointOnStraightLine(pInitialL1, pInitialL2, pFinalL2)
@@ -921,19 +911,17 @@ public final class ComputationalGeometry {
   }
 
   /**
-   * Returns the intersection point between the straight line defined by
-   * pInitialL1 and pFinalL1 and the straight line defined by pInitialL2 and
-   * pFinalL2 if exists intersection between them. Note: Applicable to straight
-   * lines in the xy plane.
+   * Returns the intersection point between the straight line defined by pInitialL1 and pFinalL1 and
+   * the straight line defined by pInitialL2 and pFinalL2 if exists intersection between them. Note:
+   * Applicable to straight lines in the xy plane.
    * 
    * @param pInitialL1 The initial point of the straight line L1
    * @param pFinalL1 The final point of the straight line L1
    * @param pInitialL2 The initial point of the straight line L2
    * @param pFinalL2 The final point of the straight line L2
-   * @return The intersection point between the straight line defined by
-   *         pInitialL1 and pFinalL1 and the straight line defined by pInitialL2
-   *         and pFinalL2 if exists intersection between them. Adapted from the
-   *         class Segment.
+   * @return The intersection point between the straight line defined by pInitialL1 and pFinalL1 and
+   *         the straight line defined by pInitialL2 and pFinalL2 if exists intersection between
+   *         them. Adapted from the class Segment.
    */
   public static IPoint3d intersection(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2, IPoint3d pFinalL2) {
     if (intersects(pInitialL1, pFinalL1, pInitialL2, pFinalL2)) {
@@ -947,7 +935,7 @@ public final class ComputationalGeometry {
       m.setElement(0, 1, -vectorL2.getX());
       m.setElement(1, 0, vectorL1.getY());
       m.setElement(1, 1, -vectorL2.getY());
-      
+
       IVector v = new IVector(2);
       v.setElement(0, pInitialL2.getX() - pInitialL1.getX());
       v.setElement(1, pInitialL2.getY() - pInitialL1.getY());
@@ -968,19 +956,17 @@ public final class ComputationalGeometry {
   }
 
   /**
-   * Returns the intersection point between the straight line defined by
-   * pInitialL1 and pFinalL1 and the straight line defined by pInitialL2 and
-   * pFinalL2, including intersection in the extension, if exists intersection
-   * between them. Note: Applicable to straight lines in the xy plane.
+   * Returns the intersection point between the straight line defined by pInitialL1 and pFinalL1 and
+   * the straight line defined by pInitialL2 and pFinalL2, including intersection in the extension,
+   * if exists intersection between them. Note: Applicable to straight lines in the xy plane.
    * 
    * @param pInitialL1 The initial point of the straight line L1
    * @param pFinalL1 The final point of the straight line L1
    * @param pInitialL2 The initial point of the straight line L2
    * @param pFinalL2 The final point of the straight line L2
-   * @return The intersection point between the straight line defined by
-   *         pInitialL1 and pFinalL1 and the straight line defined by pInitialL2
-   *         and pFinalL2, including intersection in the extension, if exists
-   *         intersection between them. Adapted from the class Segment.
+   * @return The intersection point between the straight line defined by pInitialL1 and pFinalL1 and
+   *         the straight line defined by pInitialL2 and pFinalL2, including intersection in the
+   *         extension, if exists intersection between them. Adapted from the class Segment.
    */
   public static IPoint3d intersectionIncludingExtension(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2,
       IPoint3d pFinalL2) {
@@ -1015,7 +1001,7 @@ public final class ComputationalGeometry {
       return null;
     }
   }
-  
+
   /**
    * Returns the orthogonal projection of a point on a line.
    * 
@@ -1026,50 +1012,47 @@ public final class ComputationalGeometry {
    * @param externalPoint The external point which one would project on the line.
    * @return The projection of the external point on the line.
    */
-  public static IPoint3d getProjectionPoint(IPoint3d linePoint1, IPoint3d linePoint2, 
-      IPoint3d externalPoint) {
+  public static IPoint3d getProjectionPoint(IPoint3d linePoint1, IPoint3d linePoint2, IPoint3d externalPoint) {
     IVector p1 = new IVector(linePoint1);
     IVector p2 = new IVector(linePoint2);
     IVector p3 = new IVector(externalPoint);
-    
+
     IVector p1p2 = p2.sub2(p1);
     IVector p1p3 = p3.sub2(p1);
-    
+
     double dot1 = p1p2.dot(p1p3);
     double dot2 = p1p2.dot(p1p2);
     IVector proj = p1p2.scale2(dot1 / dot2);
-    
+
     IVector p4 = p1.add2(proj);
-    
+
     IPoint3d pp = new IPoint3d(p4);
-    
+
     return pp;
   }
-  
+
   /**
-   * Checks whether a circle (represented by its center and radius) is completely 
-   * inside a polygon. The distances between the circle and the polygon edges 
-   * are limited by a factor which sets some minimal distance within those 
-   * geometric entities. 
+   * Checks whether a circle (represented by its center and radius) is completely inside a polygon.
+   * The distances between the circle and the polygon edges are limited by a factor which sets some
+   * minimal distance within those geometric entities.
    * 
    * @author Humberto Monteiro
-   *  
+   * 
    * @param center The circle center.
    * @param radius The circle radio.
    * @param polygon List of boundary edges of the polygon.
    * @param minDistLimiter Factor which acts as a limiter of minimum distance.
-   * @return <code>true</code> if the circle is completely inside or 
-   *         <code>false</code> otherwise. 
+   * @return <code>true</code> if the circle is completely inside or <code>false</code> otherwise.
    */
-  public static boolean checkCircleInsidePolygon(IPoint3d center, double radius, 
-      ArrayList<Edge> polygon, double minDistLimiter) {
+  public static boolean checkCircleInsidePolygon(IPoint3d center, double radius, ArrayList<Edge> polygon,
+      double minDistLimiter) {
     boolean isInside = false;
     // If the center is inside the polygon, perform other checks
     if (isPointInPolygonByRayCast(polygon, center)) {
       for (int i = 0; i < polygon.size(); i++) {
         Edge boundaryEdge = polygon.get(i);
         IPoint3d linePoint1 = boundaryEdge.getVStart().getCoords();
-        IPoint3d linePoint2 = boundaryEdge.getVEnd().getCoords(); 
+        IPoint3d linePoint2 = boundaryEdge.getVEnd().getCoords();
         IPoint3d projectionPoint = getProjectionPoint(linePoint1, linePoint2, center);
         double distance = center.distance(projectionPoint);
         if (distance > (1 + minDistLimiter) * radius) {
@@ -1077,46 +1060,45 @@ public final class ComputationalGeometry {
         } else {
           isInside = false;
           break;
-        }  
-      }      
+        }
+      }
     }
     return isInside;
   }
-  
+
   /**
-   * Checks whether a circle (2) (represented by its center and radius) overlaps 
-   * another circle (1). The distance between the two circles is limited by a 
-   * factor which sets some minimal distance within them. 
+   * Checks whether a circle (2) (represented by its center and radius) overlaps another circle (1).
+   * The distance between the two circles is limited by a factor which sets some minimal distance
+   * within them.
    * 
    * @author Humberto Monteiro
-   *  
+   * 
    * @param center1 The first circle center.
    * @param radius1 The first circle radius.
    * @param center2 The second circle center.
    * @param radius2 The second circle radius.
-   * @param minDistLimiter Factor which acts as a limiter of minimum distance between 
-   *     the two circles. 
-   * @return <code>true</code> if they overlap or 
-   *         <code>false</code> otherwise. 
+   * @param minDistLimiter Factor which acts as a limiter of minimum distance between the two
+   *        circles.
+   * @return <code>true</code> if they overlap or <code>false</code> otherwise.
    */
-  public static boolean checkCircleOverlapCircle(IPoint3d center1, double radius1, 
-      IPoint3d center2, double radius2, double minDistLimiter) {
+  public static boolean checkCircleOverlapCircle(IPoint3d center1, double radius1, IPoint3d center2, double radius2,
+      double minDistLimiter) {
     boolean overlap = false;
     double distance = center1.distance(center2);
-//    double minRadius = Math.min(radius1, radius2);
-//    double maxRadius = Math.max(radius1, radius2);
-//    if (distance <= maxRadius + (1 + minDistLimiter) * minRadius) {
-//      overlap = true;
-//    }
+    // double minRadius = Math.min(radius1, radius2);
+    // double maxRadius = Math.max(radius1, radius2);
+    // if (distance <= maxRadius + (1 + minDistLimiter) * minRadius) {
+    // overlap = true;
+    // }
     if (distance <= radius1 + (1 + minDistLimiter) * radius2) {
       overlap = true;
     }
     return overlap;
   }
-    
+
   /**
-   * Returns the AABB (axis aligned bounding box) of a polygon, i.e., the minimum and 
-   * maximum X and Y coordinates of the polygon. 2D Only (XY).
+   * Returns the AABB (axis aligned bounding box) of a polygon, i.e., the minimum and maximum X and
+   * Y coordinates of the polygon. 2D Only (XY).
    * 
    * <p>(Sorts the vertices by X and Y coords. and returns the extremes of the list)
    * 
@@ -1131,122 +1113,101 @@ public final class ComputationalGeometry {
     // TODO 'fix' the sorting methods
     ArrayList<Vertex> auxX = new ArrayList<Vertex>(polygon);
     ArrayList<Vertex> auxY = new ArrayList<Vertex>(polygon);
-    
+
     // Sort by X
     ArrayList<Vertex> sortedBoundaryByX = sortBySelectionX(auxX);
-    
+
     // Sort by Y
     ArrayList<Vertex> sortedBoundaryByY = sortBySelectionY(auxY);
-    
+
     // Min. and max. X coord.
     double minX = sortedBoundaryByX.get(0).getCoords().toVector().getElement(0);
-    double maxX = sortedBoundaryByX.get(sortedBoundaryByX.size() - 1)
-        .getCoords().toVector().getElement(0);
-    
+    double maxX = sortedBoundaryByX.get(sortedBoundaryByX.size() - 1).getCoords().toVector().getElement(0);
+
     // Min. and max. Y coord.
     double minY = sortedBoundaryByY.get(0).getCoords().toVector().getElement(1);
-    double maxY = sortedBoundaryByY.get(sortedBoundaryByY.size() - 1)
-        .getCoords().toVector().getElement(1);
-    
+    double maxY = sortedBoundaryByY.get(sortedBoundaryByY.size() - 1).getCoords().toVector().getElement(1);
+
     // List containing the extreme coordinates
-    double[] extremeVertices = {minX, maxX, minY, maxY};
-    
-    return extremeVertices; 
+    double[] extremeVertices = { minX, maxX, minY, maxY };
+
+    return extremeVertices;
   }
-  
-  
-  
+
   /**
-   * Tests if the line segment from (initialPoint1) to (finalPoint1) intersects
-   * the line segment from (initialPoint2) to (finalPoint2). 2D Only (XY).
+   * Tests if the line segment from (initialPoint1) to (finalPoint1) intersects the line segment
+   * from (initialPoint2) to (finalPoint2). 2D Only (XY).
    * 
-   * <p>ADAPTED FROM: Achin Kumar 
+   * <p>ADAPTED FROM: Achin Kumar
    * 
    * <p>http://vinsol.com/blog/2016/08/04/ray-casting-algorithm/
    * 
-   * <p>https://github.com/Infernus666/RayCast-android 
+   * <p>https://github.com/Infernus666/RayCast-android
    * 
    * @author Humberto Monteiro
    * 
-   * @param initialPoint1
-   *            the coordinates of the beginning of the first
-   *            specified line segment
-   * @param finalPoint1
-   *            the coordinates of the end of the first specified
-   *            line segment
-   * @param initialPoint2
-   *            the coordinates of the beginning of the second
-   *            specified line segment
-   * @param finalPoint2
-   *            the coordinates of the end of the second specified
-   *            line segment
-   * @return <code>true</code> if the first specified line segment and the
-   *         second specified line segment intersect each other;
-   *         <code>false</code> otherwise.
+   * @param initialPoint1 the coordinates of the beginning of the first specified line segment
+   * @param finalPoint1 the coordinates of the end of the first specified line segment
+   * @param initialPoint2 the coordinates of the beginning of the second specified line segment
+   * @param finalPoint2 the coordinates of the end of the second specified line segment
+   * @return <code>true</code> if the first specified line segment and the second specified line
+   *         segment intersect each other; <code>false</code> otherwise.
    */
-  public static boolean intersects2(IPoint3d initialPoint1, IPoint3d finalPoint1, 
-      IPoint3d initialPoint2, IPoint3d finalPoint2) {
-    
+  public static boolean intersects2(IPoint3d initialPoint1, IPoint3d finalPoint1, IPoint3d initialPoint2,
+      IPoint3d finalPoint2) {
+
     // Checking where each colinear point lies with respect to the other line
     int checkLine1AndInitPoint2 = getRelativePosition(initialPoint1, finalPoint1, initialPoint2);
     int checkLine1AndFinalPoint2 = getRelativePosition(initialPoint1, finalPoint1, finalPoint2);
     int checkLine2AndInitPoint1 = getRelativePosition(initialPoint2, finalPoint2, initialPoint1);
     int checkLine2AndFinalPoint1 = getRelativePosition(initialPoint2, finalPoint2, finalPoint1);
-    
-    /* If the relative position indicators of two colinear points have different signs
-     * (i.e. the initial point and the final point are on different sides of the other line);
-     * then its line crosses the other one  
+
+    /*
+     * If the relative position indicators of two colinear points have different signs (i.e. the
+     * initial point and the final point are on different sides of the other line); then its line
+     * crosses the other one
      */
-    boolean intersect = ((checkLine1AndInitPoint2 * checkLine1AndFinalPoint2) <= 0) 
+    boolean intersect = ((checkLine1AndInitPoint2 * checkLine1AndFinalPoint2) <= 0)
         && ((checkLine2AndInitPoint1 * checkLine2AndFinalPoint1 <= 0));
-    
+
     return intersect;
   }
-  
+
   /**
-   * Returns an indicator of where the specified point (PX,PY) lies with
-   * respect to the line segment from (X1,Y1) to (X2,Y2). The
-   * return value can be either 1, -1, or 0 and indicates in which direction
-   * the specified line must pivot around its first endpoint, (X1,Y1),
-   * in order to point at the specified point (PX,PY). 2D Only.
+   * Returns an indicator of where the specified point (PX,PY) lies with respect to the line segment
+   * from (X1,Y1) to (X2,Y2). The return value can be either 1, -1, or 0 and indicates in which
+   * direction the specified line must pivot around its first endpoint, (X1,Y1), in order to point
+   * at the specified point (PX,PY). 2D Only.
    * 
-   * <p>A return value of 1 indicates that the line segment must turn in the
-   * direction that takes the positive X axis towards the negative Y axis. In
-   * the default coordinate system used by Java 2D, this direction is
-   * counterclockwise.
+   * <p>A return value of 1 indicates that the line segment must turn in the direction that takes
+   * the positive X axis towards the negative Y axis. In the default coordinate system used by Java
+   * 2D, this direction is counterclockwise.
    * 
-   * <p>A return value of -1 indicates that the line segment must turn in the
-   * direction that takes the positive X axis towards the positive Y axis. In
-   * the default coordinate system, this direction is clockwise.
+   * <p>A return value of -1 indicates that the line segment must turn in the direction that takes
+   * the positive X axis towards the positive Y axis. In the default coordinate system, this
+   * direction is clockwise.
    *
-   * <p>A return value of 0 indicates that the point lies exactly on the line
-   * segment. Note that an indicator value of 0 is rare and not useful for
-   * determining colinearity because of floating point rounding issues.
+   * <p>A return value of 0 indicates that the point lies exactly on the line segment. Note that an
+   * indicator value of 0 is rare and not useful for determining colinearity because of floating
+   * point rounding issues.
    *
-   * <p>If the point is colinear with the line segment, but not between the
-   * endpoints, then the value will be -1 if the point lies
-   * "beyond (X1,Y1)" or 1 if the point lies "beyond (X2,Y2)".
+   * <p>If the point is colinear with the line segment, but not between the endpoints, then the
+   * value will be -1 if the point lies "beyond (X1,Y1)" or 1 if the point lies "beyond (X2,Y2)".
    * 
-   * <p>ADAPTED FROM: Achin Kumar 
+   * <p>ADAPTED FROM: Achin Kumar
    * 
    * <p>http://vinsol.com/blog/2016/08/04/ray-casting-algorithm/
    * 
-   * <p>https://github.com/Infernus666/RayCast-android 
+   * <p>https://github.com/Infernus666/RayCast-android
    * 
    * @author Humberto Monteiro
    * 
-   * @param linePoint1
-   *            the coordinates of the beginning of the specified
-   *            line segment
-   * @param linePoint2
-   *            the coordinates of the end of the specified line
-   *            segment
-   * @param point
-   *            the coordinates of the specified point to be
-   *            compared with the specified line segment
-   * @return an integer that indicates the position of the third specified
-   *         coordinates with respect to the line segment formed by the first
-   *         two specified coordinates.
+   * @param linePoint1 the coordinates of the beginning of the specified line segment
+   * @param linePoint2 the coordinates of the end of the specified line segment
+   * @param point the coordinates of the specified point to be compared with the specified line
+   *        segment
+   * @return an integer that indicates the position of the third specified coordinates with respect
+   *         to the line segment formed by the first two specified coordinates.
    */
   public static int getRelativePosition(IPoint3d linePoint1, IPoint3d linePoint2, IPoint3d point) {
     double x1 = linePoint1.getX();
@@ -1255,27 +1216,24 @@ public final class ComputationalGeometry {
     double y2 = linePoint2.getY() - y1;
     double px = point.getX() - x1;
     double py = point.getY() - y1;
-    
+
     double check = px * y2 - py * x2;
-    
+
     if (check == 0.0) {
-      /* The point is colinear, classify based on which side of
-       * the segment the point falls on. We can calculate a
-       * relative value using the projection of PX,PY onto the
-       * segment - a negative value indicates the point projects
-       * outside of the segment in the direction of the particular
-       * endpoint used as the origin for the projection.
+      /*
+       * The point is colinear, classify based on which side of the segment the point falls on. We
+       * can calculate a relative value using the projection of PX,PY onto the segment - a negative
+       * value indicates the point projects outside of the segment in the direction of the
+       * particular endpoint used as the origin for the projection.
        */
       check = px * x2 + py * y2;
       if (check > 0.0) {
-        /* Reverse the projection to be relative to the original X2,Y2
-         * X2 and Y2 are simply negated.
-         * PX and PY need to have (X2 - X1) or (Y2 - Y1) subtracted
-         * from them (based on the original values)
-         * Since we really want to get a positive answer when the
-         * point is "beyond (X2,Y2)", then we want to calculate
-         * the inverse anyway - thus we leave X2 & Y2 negated.
-         */ 
+        /*
+         * Reverse the projection to be relative to the original X2,Y2 X2 and Y2 are simply negated.
+         * PX and PY need to have (X2 - X1) or (Y2 - Y1) subtracted from them (based on the original
+         * values) Since we really want to get a positive answer when the point is "beyond (X2,Y2)",
+         * then we want to calculate the inverse anyway - thus we leave X2 & Y2 negated.
+         */
         px -= x2;
         py -= y2;
         check = px * x2 + py * y2;
@@ -1283,102 +1241,99 @@ public final class ComputationalGeometry {
           check = 0.0;
         }
       }
-    } 
+    }
     return (check < 0) ? -1 : ((check > 0) ? 1 : 0);
   }
-  
+
   /**
-   * Assuming that the passed edges form a closed polygon, this method
-   * tells whether the given point lies inside or outside the polygon
-   * using the Ray Casting Method. 2D only (XY).
+   * Assuming that the passed edges form a closed polygon, this method tells whether the given point
+   * lies inside or outside the polygon using the Ray Casting Method. 2D only (XY).
    * 
-   * <p>ADAPTED FROM: Achin Kumar 
+   * <p>ADAPTED FROM: Achin Kumar
    * 
    * <p>http://vinsol.com/blog/2016/08/04/ray-casting-algorithm/
    * 
-   * <p>https://github.com/Infernus666/RayCast-android 
+   * <p>https://github.com/Infernus666/RayCast-android
    * 
    * @author Humberto Monteiro
    *
    * @param polygon List with the polygon edges.
    * @param point The point which one would like to check
-   * @return <code>true</code> if the point is inside the polygon.
-   *         <code>false</code> otherwise.
+   * @return <code>true</code> if the point is inside the polygon. <code>false</code> otherwise.
    */
   public static boolean isPointInPolygonByRayCast(ArrayList<Edge> polygon, IPoint3d point) {
-    
+
     // Shooting a horizontal ray from the given point to +infinity
     IPoint3d pointInInfinity = new IPoint3d(Double.MAX_VALUE, point.getY());
     int intersectionCount = 0;
-    
+
     // Picking an edge and checking the intersection between the ray and the edge.
     for (Edge edge : polygon) {
       IPoint3d initialPoint1 = edge.getVStart().getCoords();
       IPoint3d finalPoint1 = edge.getVEnd().getCoords();
-      
+
       if (intersects2(initialPoint1, finalPoint1, point, pointInInfinity)) {
-        intersectionCount++;   
+        intersectionCount++;
       }
     }
-    
+
     // System.out.println("Intersections: " + intersectionCount);
-    
-    /* If intersectionCount is even the point is outside the polygon;
-     * if it is odd, the point lies inside the polygon.
+
+    /*
+     * If intersectionCount is even the point is outside the polygon; if it is odd, the point lies
+     * inside the polygon.
      */
-    return (intersectionCount % 2 != 0);    
+    return (intersectionCount % 2 != 0);
   }
-  
+
   /**
-   * Assuming that the passed edges form a closed polygon, this method
-   * tells whether the given point lies inside or outside the polygon
-   * using the Ray Casting Method. 2D only (XY).
+   * Assuming that the passed edges form a closed polygon, this method tells whether the given point
+   * lies inside or outside the polygon using the Ray Casting Method. 2D only (XY).
    * 
-   * <p>ADAPTED FROM: Achin Kumar 
+   * <p>ADAPTED FROM: Achin Kumar
    * 
    * <p>http://vinsol.com/blog/2016/08/04/ray-casting-algorithm/
    * 
-   * <p>https://github.com/Infernus666/RayCast-android 
+   * <p>https://github.com/Infernus666/RayCast-android
    * 
    * @author Humberto Monteiro
    *
    * @param polygon List with the polygon vertices in IPoint3d.
    * @param point The point which one would like to check
-   * @return <code>true</code> if the point is inside the polygon.
-   *         <code>false</code> otherwise.
+   * @return <code>true</code> if the point is inside the polygon. <code>false</code> otherwise.
    */
   public static boolean isPointInPolygonByRayCast2(ArrayList<IPoint3d> polygon, IPoint3d point) {
 
     // Shooting a horizontal ray from the given point to +infinity
     IPoint3d pointInInfinity = new IPoint3d(Double.MAX_VALUE, point.getY());
     int intersectionCount = 0;
-    
+
     // Picking an edge and checking the intersection between the ray and the edge.
     for (int i = 0; i < polygon.size(); i++) {
       int nextIndex = i + 1;
       IPoint3d initialPoint1 = polygon.get(i);
       IPoint3d finalPoint1 = polygon.get((nextIndex % polygon.size()));
-            
+
       if (intersects2(initialPoint1, finalPoint1, point, pointInInfinity)) {
-        intersectionCount++;   
+        intersectionCount++;
       }
     }
-    
+
     // System.out.println("Intersections: " + intersectionCount);
-    
-    /* If intersectionCount is even the point is outside the polygon;
-     * if it is odd, the point lies inside the polygon.
+
+    /*
+     * If intersectionCount is even the point is outside the polygon; if it is odd, the point lies
+     * inside the polygon.
      */
-    return (intersectionCount % 2 != 0);    
+    return (intersectionCount % 2 != 0);
   }
-  
+
   // TODO CHANGE isPointInPolygonByRayCast with the fail treatment
   // TODO PUT isPointInPolygonByRayCast in isPointInOrOnPolygonByRayCast
   /**
-   * Assuming that the passed edges form a closed polygon, this method
-   * tells whether the given point lies inside the polygon, outside the
-   * polygon or on a polygon edge using the Ray Casting Method and a 
-   * "Point on a line" method. 2D only (XY).
+   * Assuming that the passed edges form a closed polygon, this method tells whether the given point
+   * lies inside the polygon, outside the polygon or on a polygon edge using the Ray Casting Method
+   * and a "Point on a line" method. 2D only (XY).
    * 
    * @see #isPointInPolygonByRayCast(ArrayList, IPoint3d)
    * @see #isPointOnStraightLine(IPoint3d, IPoint3d, IPoint3d)
@@ -1387,35 +1342,34 @@ public final class ComputationalGeometry {
    *
    * @param polygon List with the polygon edges.
    * @param point The point which one would like to check.
-   * @return <code>true</code> if the point is in or on the polygon.
-   *         <code>false</code> otherwise.
+   * @return <code>true</code> if the point is in or on the polygon. <code>false</code> otherwise.
    */
-  public static boolean isPointInOrOnPolygonByRayCast(ArrayList<Edge> polygon, 
-      IPoint3d point) {
-    
+  public static boolean isPointInOrOnPolygonByRayCast(ArrayList<Edge> polygon, IPoint3d point) {
+
     // Checking if point is on an edge of the polygon
     for (Edge edge : polygon) {
       IPoint3d initialPoint1 = edge.getVStart().getCoords();
       IPoint3d finalPoint1 = edge.getVEnd().getCoords();
-      //boolean isOn = isPointOnStraightLine(point, initialPoint1, finalPoint1);
+      // boolean isOn = isPointOnStraightLine(point, initialPoint1, finalPoint1);
       if (isPointOnStraightLine(point, initialPoint1, finalPoint1)) {
-        return true;             
+        return true;
       }
     }
-    
+
     // TODO CHANGE THIS PART (CALL isPointInPolygonByRayCast)
-    
+
     // Shooting a horizontal ray from the given point to +infinity
     IPoint3d pointInInfinity = new IPoint3d(Double.MAX_VALUE, point.getY());
     int intersectionCount = 0;
-    
+
     // Picking an edge and checking the intersection between the ray and the edge.
     for (Edge edge : polygon) {
       IPoint3d initialPoint1 = edge.getVStart().getCoords();
       IPoint3d finalPoint1 = edge.getVEnd().getCoords();
-      
-      /* If Ycoord. of 'point' is the same of some 'polygon' vertex Ycoord., the method
-       * potentially fails. So 'point' is slightly moved (on y) to perform the check.
+
+      /*
+       * If Ycoord. of 'point' is the same of some 'polygon' vertex Ycoord., the method potentially
+       * fails. So 'point' is slightly moved (on y) to perform the check.
        */
       IPoint3d newPoint = new IPoint3d(point);
       if (point.getY() == initialPoint1.getY() || point.getY() == finalPoint1.getY()) {
@@ -1425,23 +1379,23 @@ public final class ComputationalGeometry {
 
       // Checking the intersection between the ray and the edge
       if (intersects2(initialPoint1, finalPoint1, newPoint, pointInInfinity)) {
-        intersectionCount++;   
+        intersectionCount++;
       }
     }
-    
+
     // System.out.println("Intersections: " + intersectionCount);
-    
-    /* If intersectionCount is even (including 0) the point is outside the polygon;
-     * if it is odd, the point lies inside the polygon.
+
+    /*
+     * If intersectionCount is even (including 0) the point is outside the polygon; if it is odd,
+     * the point lies inside the polygon.
      */
-    return (intersectionCount % 2 != 0);      
+    return (intersectionCount % 2 != 0);
   }
-  
+
   /**
-   * Assuming that the passed edges form a closed polygon, this method
-   * tells whether the given point lies inside the polygon, outside the
-   * polygon or on a polygon edge using the Ray Casting Method and a 
-   * "Point on a line" method. 2D only (XY).
+   * Assuming that the passed edges form a closed polygon, this method tells whether the given point
+   * lies inside the polygon, outside the polygon or on a polygon edge using the Ray Casting Method
+   * and a "Point on a line" method. 2D only (XY).
    * 
    * @see #isPointInPolygonByRayCast2(ArrayList, IPoint3d)
    * @see #isPointOnStraightLine(IPoint3d, IPoint3d, IPoint3d)
@@ -1450,37 +1404,36 @@ public final class ComputationalGeometry {
    *
    * @param polygon List with the polygon vertices in IPoint3d.
    * @param point The point which one would like to check
-   * @return <code>true</code> if the point is in or on the polygon.
-   *         <code>false</code> otherwise.
+   * @return <code>true</code> if the point is in or on the polygon. <code>false</code> otherwise.
    */
-  public static boolean isPointInOrOnPolygonByRayCast2(ArrayList<IPoint3d> polygon, 
-      IPoint3d point) {
-    
+  public static boolean isPointInOrOnPolygonByRayCast2(ArrayList<IPoint3d> polygon, IPoint3d point) {
+
     // Checking if point is on an edge of the polygon
     for (int i = 0; i < polygon.size(); i++) {
       int nextIndex = i + 1;
       IPoint3d initialPoint1 = polygon.get(i);
       IPoint3d finalPoint1 = polygon.get((nextIndex % polygon.size()));
-      //boolean isOn = isPointOnStraightLine(point, initialPoint1, finalPoint1);
+      // boolean isOn = isPointOnStraightLine(point, initialPoint1, finalPoint1);
       if (isPointOnStraightLine(point, initialPoint1, finalPoint1)) {
-        return true;             
+        return true;
       }
     }
-    
+
     // TODO CHANGE THIS PART (CALL isPointInPolygonByRayCast)
-    
+
     // Shooting a horizontal ray from the given point to +infinity
     IPoint3d pointInInfinity = new IPoint3d(Double.MAX_VALUE, point.getY());
     int intersectionCount = 0;
-    
+
     // Picking an edge and checking the intersection between the ray and the edge.
     for (int i = 0; i < polygon.size(); i++) {
       int nextIndex = i + 1;
       IPoint3d initialPoint1 = polygon.get(i);
       IPoint3d finalPoint1 = polygon.get((nextIndex % polygon.size()));
-      
-      /* If Ycoord. of 'point' is the same of some 'polygon' vertex Ycoord., the method
-       * potentially fails. So 'point' is slightly moved (on y) to perform the check.
+
+      /*
+       * If Ycoord. of 'point' is the same of some 'polygon' vertex Ycoord., the method potentially
+       * fails. So 'point' is slightly moved (on y) to perform the check.
        */
       IPoint3d newPoint = new IPoint3d(point);
       if (point.getY() == initialPoint1.getY() || point.getY() == finalPoint1.getY()) {
@@ -1490,30 +1443,30 @@ public final class ComputationalGeometry {
 
       // Checking the intersection between the ray and the edge
       if (intersects2(initialPoint1, finalPoint1, newPoint, pointInInfinity)) {
-        intersectionCount++;   
+        intersectionCount++;
       }
     }
-    
+
     // System.out.println("Intersections: " + intersectionCount);
-    
-    /* If intersectionCount is even (including 0) the point is outside the polygon;
-     * if it is odd, the point lies inside the polygon.
+
+    /*
+     * If intersectionCount is even (including 0) the point is outside the polygon; if it is odd,
+     * the point lies inside the polygon.
      */
-    return (intersectionCount % 2 != 0);      
+    return (intersectionCount % 2 != 0);
   }
-  
+
   /**
-   * Checks whether a given point is inside a circle or not.
+   * Checks whether a given point is inside or on the boundary of a circle or not.
    * 
    * @author Humberto Monteiro
-   *  
+   * 
    * @param point The investigated point.
    * @param center The center of the circle.
    * @param radius The radius of the circle.
-   * @return <code>true</code> if the point is inside the circle.
-   *         <code>false</code> otherwise.
+   * @return <code>true</code> if the point is inside the circle. <code>false</code> otherwise.
    */
-  public static boolean isPointInCircle(IPoint3d point, IPoint3d center, double radius) {
+  public static boolean isPointInOrOnCircle(IPoint3d point, IPoint3d center, double radius) {
     boolean isInside = false;
     double distance = point.distance(center);
     if (distance <= radius) {
@@ -1523,10 +1476,29 @@ public final class ComputationalGeometry {
   }
   
   /**
-   * Returns the area of a generic polygon. Will find the area of any polygon, given 
-   * the coordinates of each vertex. This will work for triangles, regular and 
-   * irregular polygons, convex or concave polygons. This method will produce the 
-   * wrong answer for self-intersecting polygons, where one side crosses over another. 
+   * Checks whether a given point is inside a circle or not.
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param point The investigated point.
+   * @param center The center of the circle.
+   * @param radius The radius of the circle.
+   * @return <code>true</code> if the point is inside the circle. <code>false</code> otherwise.
+   */
+  public static boolean isPointInCircle(IPoint3d point, IPoint3d center, double radius) {
+    boolean isInside = false;
+    double distance = point.distance(center);
+    if (distance < radius) {
+      isInside = true;
+    }
+    return isInside;
+  }
+
+  /**
+   * Returns the area of a generic polygon. Will find the area of any polygon, given the coordinates
+   * of each vertex. This will work for triangles, regular and irregular polygons, convex or concave
+   * polygons. This method will produce the wrong answer for self-intersecting polygons, where one
+   * side crosses over another.
    * 
    * <p>(This method is equivalent to IPolygon.getArea()).
    * 
@@ -1534,7 +1506,7 @@ public final class ComputationalGeometry {
    * 
    * @author Humberto Monteiro
    * 
-   * @param polygon An ordered list containing the vertices of a polygon. 
+   * @param polygon An ordered list containing the vertices of a polygon.
    * @return The area of this polygon.
    * @see IPolygon
    */
@@ -1543,22 +1515,22 @@ public final class ComputationalGeometry {
     double cumulativeArea = 0.0;
     for (int i = 0; i < numPoints; i++) {
       int nextIndex = i + 1;
-      cumulativeArea += polygon.get(i).getX() * polygon.get(nextIndex % numPoints).getY() 
+      cumulativeArea += polygon.get(i).getX() * polygon.get(nextIndex % numPoints).getY()
           - polygon.get(nextIndex % numPoints).getX() * polygon.get(i).getY();
     }
-    
+
     double area = Math.abs(cumulativeArea) / 2.0;
-    
+
     return area;
   }
-  
+
   /**
-   * Computes the convex hull of a set of points by the Quick Hull method. It finds 
-   * the smallest convex set containing the input points, or more informally, it 
-   * finds those 'border' points that, when united, form a convex polygon that 
-   * includes all other points, with a reasonable expected running time of O(n log n).
+   * Computes the convex hull of a set of points by the Quick Hull method. It finds the smallest
+   * convex set containing the input points, or more informally, it finds those 'border' points
+   * that, when united, form a convex polygon that includes all other points, with a reasonable
+   * expected running time of O(n log n).
    * 
-   * <p>ADPATED FROM: Alexander Hrishov 
+   * <p>ADPATED FROM: Alexander Hrishov
    * 
    * <p>http://www.ahristov.com/tutorial/geometry-games/convex-hull.html
    * 
@@ -1567,27 +1539,26 @@ public final class ComputationalGeometry {
    * @param inputPoints A set of points.
    * @return A list with the convex hull points in cw order.
    */
+  @SuppressWarnings("all")
   public static ArrayList<IPoint3d> quickHull(ArrayList<IPoint3d> inputPoints) {
-    
-    /* Anonymous Method-Inner Class
-     * Accessory class with some auxiliary methods used to compute the 
-     * convex hull. 
+
+    /*
+     * Anonymous Method-Inner Class Accessory class with some auxiliary methods used to compute the
+     * convex hull.
      */
     class QuickHullAccessories {
-      
+
       private double distance(IPoint3d pointA, IPoint3d pointB, IPoint3d pointC) {
         double deltaX = pointB.getX() - pointA.getX();
         double deltaY = pointB.getY() - pointA.getY();
-        double num = deltaX * (pointA.getY() - pointC.getY()) 
-            - deltaY * (pointA.getX() - pointC.getX());
+        double num = deltaX * (pointA.getY() - pointC.getY()) - deltaY * (pointA.getX() - pointC.getX());
         if (num < 0) {
           num = -num;
         }
         return num;
       }
-      
-      private void hullSet(IPoint3d pointA, IPoint3d pointB, ArrayList<IPoint3d> set,
-          ArrayList<IPoint3d> hull) {
+
+      private void hullSet(IPoint3d pointA, IPoint3d pointB, ArrayList<IPoint3d> set, ArrayList<IPoint3d> hull) {
         int insertPosition = hull.indexOf(pointB);
         if (set.size() == 0) {
           return;
@@ -1595,14 +1566,14 @@ public final class ComputationalGeometry {
         if (set.size() == 1) {
           IPoint3d pt = set.get(0);
           set.remove(pt);
-          hull.add(insertPosition,pt);
+          hull.add(insertPosition, pt);
           return;
         }
         double dist = Double.MIN_VALUE;
         int furthestPoint = -1;
         for (int i = 0; i < set.size(); i++) {
           IPoint3d pt = set.get(i);
-          double distance  = distance(pointA, pointB, pt);
+          double distance = distance(pointA, pointB, pt);
           if (distance > dist) {
             dist = distance;
             furthestPoint = i;
@@ -1610,8 +1581,8 @@ public final class ComputationalGeometry {
         }
         IPoint3d pt = set.get(furthestPoint);
         set.remove(furthestPoint);
-        hull.add(insertPosition,pt);
-        
+        hull.add(insertPosition, pt);
+
         // Determine who's to the left of AP
         ArrayList<IPoint3d> leftSetAtoP = new ArrayList<IPoint3d>();
         for (int i = 0; i < set.size(); i++) {
@@ -1620,7 +1591,7 @@ public final class ComputationalGeometry {
             leftSetAtoP.add(pointM);
           }
         }
-        
+
         // Determine who's to the left of PB
         ArrayList<IPoint3d> leftSetPtoB = new ArrayList<IPoint3d>();
         for (int i = 0; i < set.size(); i++) {
@@ -1631,30 +1602,30 @@ public final class ComputationalGeometry {
         }
         hullSet(pointA, pt, leftSetAtoP, hull);
         hullSet(pt, pointB, leftSetPtoB, hull);
-        
+
       }
-      
+
       private int pointLocation(IPoint3d pointA, IPoint3d pointB, IPoint3d pointP) {
-        double cp1 = (pointB.getX() - pointA.getX()) * (pointP.getY() - pointA.getY()) 
+        double cp1 = (pointB.getX() - pointA.getX()) * (pointP.getY() - pointA.getY())
             - (pointB.getY() - pointA.getY()) * (pointP.getX() - pointA.getX());
         return (cp1 > 0) ? 1 : -1;
-      } 
-      
+      }
+
     } // end QuichHullAccessories
-    
-    /* 
+
+    /*
      * Core of this quickHull method
      */
-       
+
     ArrayList<IPoint3d> convexHull = new ArrayList<IPoint3d>();
     QuickHullAccessories qha = new QuickHullAccessories();
     // Cloning the inputPoints so the remove() method does not affect the inputed object
-    ArrayList<IPoint3d> points = new ArrayList<IPoint3d>(inputPoints);  
-    
+    ArrayList<IPoint3d> points = new ArrayList<IPoint3d>(inputPoints);
+
     if (points.size() < 3) {
       return (ArrayList) points.clone();
     }
-    
+
     // Finding the extreme points
     int minPoint = -1;
     int maxPoint = -1;
@@ -1664,23 +1635,23 @@ public final class ComputationalGeometry {
       if (points.get(i).getX() < minX) {
         minX = points.get(i).getX();
         minPoint = i;
-      } 
+      }
       if (points.get(i).getX() > maxX) {
         maxX = points.get(i).getX();
-        maxPoint = i;       
+        maxPoint = i;
       }
     }
-    
+
     IPoint3d pointA = points.get(minPoint);
     IPoint3d pointB = points.get(maxPoint);
     convexHull.add(pointA);
     convexHull.add(pointB);
     points.remove(pointA);
     points.remove(pointB);
-    
+
     ArrayList<IPoint3d> leftSet = new ArrayList<IPoint3d>();
     ArrayList<IPoint3d> rightSet = new ArrayList<IPoint3d>();
-    
+
     for (int i = 0; i < points.size(); i++) {
       IPoint3d pt = points.get(i);
       if (qha.pointLocation(pointA, pointB, pt) == -1) {
@@ -1689,17 +1660,17 @@ public final class ComputationalGeometry {
         rightSet.add(pt);
       }
     }
-    
+
     qha.hullSet(pointA, pointB, rightSet, convexHull);
     qha.hullSet(pointB, pointA, leftSet, convexHull);
-        
-    return convexHull;  
+
+    return convexHull;
   }
-  
+
   /**
-   * This method computes the minimum bounding box (MBB), also known as oriented
-   * bounding box (OBB), surrounding a convex hull. This type of box has one of 
-   * its sides aligned with one of the sides of the hull, at least. 2D only (XY).
+   * This method computes the minimum bounding box (MBB), also known as oriented bounding box (OBB),
+   * surrounding a convex hull. This type of box has one of its sides aligned with one of the sides
+   * of the hull, at least. 2D only (XY).
    * 
    * <p>ADAPTED FROM: Florian Bruggisser
    * 
@@ -1711,22 +1682,20 @@ public final class ComputationalGeometry {
    * 
    * <p>Copyright (c) 2016 Florian Bruggisser
    * 
-   * <p>Permission is hereby granted, free of charge, to any person obtaining a
-   * copy of this software and associated documentation files (the "Software"),
-   * to deal in the Software without restriction, including without limitation
-   * the rights to use, copy, modify, merge, publish, distribute, sublicense,
-   * and/or sell copies of the Software, and to permit persons to whom the
-   * Software is furnished to do so, subject to the following conditions: The
-   * above copyright notice and this permission notice shall be included in all
-   * copies or substantial portions of the Software.
+   * <p>Permission is hereby granted, free of charge, to any person obtaining a copy of this
+   * software and associated documentation files (the "Software"), to deal in the Software without
+   * restriction, including without limitation the rights to use, copy, modify, merge, publish,
+   * distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+   * Software is furnished to do so, subject to the following conditions: The above copyright notice
+   * and this permission notice shall be included in all copies or substantial portions of the
+   * Software.
    * 
-   * <p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-   * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-   * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-   * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-   * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-   * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-   * DEALINGS IN THE SOFTWARE.
+   * <p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+   * INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+   * PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR
+   * ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+   * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   * SOFTWARE.
    * 
    * @author Humberto Monteiro
    * 
@@ -1736,9 +1705,8 @@ public final class ComputationalGeometry {
   public static ArrayList<IPoint3d> getMinimumBoundingBox(ArrayList<IPoint3d> hullPoints) {
 
     /*
-     * Anonymous Method-Inner Class 
-     * Accessory class with some auxiliary methods used to 
-     * compute the minimum bounding box.
+     * Anonymous Method-Inner Class Accessory class with some auxiliary methods used to compute the
+     * minimum bounding box.
      */
     class MinimunBoundingBoxAccessories {
 
@@ -1802,8 +1770,7 @@ public final class ComputationalGeometry {
       // to compute, store and compare the area information more easily, using the Rectangle2D
       Rectangle2D box = new Rectangle2D.Double(left, top, top - bottom, right - left);
 
-      if (minBox == null || (minBox.getWidth() * minBox.getHeight()) 
-          > (box.getWidth() * box.getHeight())) {
+      if (minBox == null || (minBox.getWidth() * minBox.getHeight()) > (box.getWidth() * box.getHeight())) {
         minBox = box;
         minBoxList = boxList;
         minAngle = angle;
@@ -1819,31 +1786,29 @@ public final class ComputationalGeometry {
 
     return minimumBoundBox;
   }
-  
+
   /**
-   * Returns the closest point to 'inputPoint' on the segment 
-   * 'linePoint1-to-linePoint2'. 2D only (XY).
+   * Returns the closest point to 'inputPoint' on the segment 'linePoint1-to-linePoint2'. 2D only
+   * (XY).
    * 
    * <p>ADAPTED FROM:
    * 
    * @author Humberto Monteiro
-   *  
+   * 
    * @param linePoint1 Initial point of the line.
    * @param linePoint2 Final point of the line.
    * @param inputPoint A generic point.
-   * @return The closest point to inputPoint which lies on the segment
-   *         linePoint1-to-linePoint2.
+   * @return The closest point to inputPoint which lies on the segment linePoint1-to-linePoint2.
    */
-  public static IPoint3d getClosestPointOnSegment(IPoint3d linePoint1, 
-      IPoint3d linePoint2, IPoint3d inputPoint) {  
-    
+  public static IPoint3d getClosestPointOnSegment(IPoint3d linePoint1, IPoint3d linePoint2, IPoint3d inputPoint) {
+
     double sx1 = linePoint1.getX();
     double sy1 = linePoint1.getY();
     double sx2 = linePoint2.getX();
     double sy2 = linePoint2.getY();
     double px = inputPoint.getX();
     double py = inputPoint.getY();
-    
+
     double deltaX = sx2 - sx1;
     double deltaY = sy2 - sy1;
 
@@ -1851,8 +1816,7 @@ public final class ComputationalGeometry {
       throw new IllegalArgumentException("Segment start equals segment end");
     }
 
-    double u = ((px - sx1) * deltaX + (py - sy1) * deltaY) 
-        / (deltaX * deltaX + deltaY * deltaY);
+    double u = ((px - sx1) * deltaX + (py - sy1) * deltaY) / (deltaX * deltaX + deltaY * deltaY);
 
     final IPoint3d closestPoint;
     if (u < 0) {
@@ -1865,44 +1829,45 @@ public final class ComputationalGeometry {
 
     return closestPoint;
   }
-  
+
   /**
-   * Checks whether a polygon is inside another one or not. The distance between the 
-   * two polygons is limited by a tolerance which sets some minimal distance within them.
+   * Checks whether a polygon is inside another one or not. The distance between the two polygons is
+   * limited by a tolerance which sets some minimal distance within them.
    * 
-   * <p>The method computes the distance from each vertex of a polygon to each side of the
-   * enclosing one, and checks if the smaller distance is greater than a minimum distance.
-   * This value is equal to (1 + minDistLimiter)*characteristicDimension, where minDistLimiter
-   * is a input parameter, and characteristicDimension is taken as a average radius of a
-   * circumscribed circle used to generate the polygon.
+   * <p>The method computes the distance from each vertex of a polygon to each side of the enclosing
+   * one, and checks if the smaller distance is greater than a minimum distance. This value is equal
+   * to (1 + minDistLimiter)*characteristicDimension, where minDistLimiter is a input parameter, and
+   * characteristicDimension is taken as a average radius of a circumscribed circle used to generate
+   * the polygon.
    * 
    * @author Humberto Monteiro
-   *  
+   * 
    * @param polygon A list of points representing the polygon.
    * @param boundary A set of edges representing the boundary of the other (enclosing) polygon.
-   * @param minDistLimiter Factor which acts as a limiter of minimum distance between 
-   *     the two polygons. 
+   * @param minDistLimiter Factor which acts as a limiter of minimum distance between the two
+   *        polygons.
    * @param characteristicDimension The characteristic dimensions of the polygon.
-   * @return <code>true</code> if 'polygon' is inside 'boundary' or 
-   *         <code>false</code> otherwise. 
+   * @return <code>true</code> if 'polygon' is inside 'boundary' or <code>false</code> otherwise.
    */
-  public static boolean checkPolygonInsidePolygon(ArrayList<IPoint3d> polygon, 
-      ArrayList<Edge> boundary, double minDistLimiter, double characteristicDimension) {
-    
-    double tolerance = (1 + minDistLimiter) * characteristicDimension / 2; 
-    
+  public static boolean checkPolygonInsidePolygon(ArrayList<IPoint3d> polygon, ArrayList<Edge> boundary,
+      double minDistLimiter, double characteristicDimension) {
+
+    double tolerance = (1 + minDistLimiter) * characteristicDimension / 2;
+
     boolean isInside = false;
-    
+
     pLoop: for (IPoint3d pt : polygon) {
       isInside = false;
-      
-      /* First, check if any point of 'polygon' is outside the 'boundary';
-       * if it is, break and return false
+
+      /*
+       * First, check if any point of 'polygon' is outside the 'boundary'; if it is, break and
+       * return false
        */
       boolean ptInside = isPointInPolygonByRayCast(boundary, pt);
-      
-      /* If the point is inside, check the distance between each 
-       * 'polygon' point and the boundary edges 
+
+      /*
+       * If the point is inside, check the distance between each 'polygon' point and the boundary
+       * edges
        */
       double minDistance = Integer.MAX_VALUE;
       if (ptInside) {
@@ -1919,63 +1884,62 @@ public final class ComputationalGeometry {
             if (minDistance <= tolerance) {
               isInside = false;
               break pLoop;
-              
+
             } // end if minDistance
-            
+
           } // end if distance
-          
-        } // end for each edge 
-        
+
+        } // end for each edge
+
       } else {
         break;
-        
+
       } // end if ptInside
 
     } // end for each pt
-    
+
     return isInside;
   }
-  
+
   /**
-   * Checks whether two polygons overlap or not. The distance between them is limited 
-   * by a factor which sets some minimal distance.  
+   * Checks whether two polygons overlap or not. The distance between them is limited by a factor
+   * which sets some minimal distance.
    * 
-   * <p>The method computes the distance from each vertex of 'polygon2' to each side of
-   * 'polygon1', and checks if the smaller distance is greater than a minimum distance. Before 
-   * this, verifies whether there are no points of one polygon inside the other one.
-   * The minimum distance value is equal to (1 + minDistLimiter)*characteristicDimension, 
-   * where minDistLimiter is a input parameter, and characteristicDimension is taken as a 
-   * average radius of a circumscribed circle used to generate the polygon.
+   * <p>The method computes the distance from each vertex of 'polygon2' to each side of 'polygon1',
+   * and checks if the smaller distance is greater than a minimum distance. Before this, verifies
+   * whether there are no points of one polygon inside the other one. The minimum distance value is
+   * equal to (1 + minDistLimiter)*characteristicDimension, where minDistLimiter is a input
+   * parameter, and characteristicDimension is taken as a average radius of a circumscribed circle
+   * used to generate the polygon.
    * 
-   * <p>*NOTE*: TODO TO BE IMPROVED - as stated above, the method do not check the intersection 
-   * between two edges, but the distance from a vertex to an edge. It would be better to check 
-   * the intersection, but for the original application of the method, this was not a problem.   *  
+   * <p>*NOTE*: TODO TO BE IMPROVED - as stated above, the method do not check the intersection
+   * between two edges, but the distance from a vertex to an edge. It would be better to check the
+   * intersection, but for the original application of the method, this was not a problem. *
    * 
    * @author Humberto Monteiro
    * 
    * @param poly1 The list of vertices of the first polygon.
    * @param poly2 The list of vertices of the second polygon.
-   * @param minDistLimiter Factor which acts as a limiter of minimum distance between 
-   *     the two polygons.
-   * @param minCharactDim The minimum characteristic dimensions within the two polygons.    
-   * @return <code>true</code> if they overlap or 
-   *         <code>false</code> otherwise.  
+   * @param minDistLimiter Factor which acts as a limiter of minimum distance between the two
+   *        polygons.
+   * @param minCharactDim The minimum characteristic dimensions within the two polygons.
+   * @return <code>true</code> if they overlap or <code>false</code> otherwise.
    */
-  public static boolean checkPolygonOverlapPolygon(ArrayList<IPoint3d> poly1, 
-      ArrayList<IPoint3d> poly2, double minDistLimiter, double minCharactDim) {
-    
-    double tolerance = (1 + minDistLimiter) * minCharactDim / 2; 
-    
+  public static boolean checkPolygonOverlapPolygon(ArrayList<IPoint3d> poly1, ArrayList<IPoint3d> poly2,
+      double minDistLimiter, double minCharactDim) {
+
+    double tolerance = (1 + minDistLimiter) * minCharactDim / 2;
+
     // Transforming 'poly1' to ArrayList<Edge> to use in the check
     ArrayList<Vertex> polyVert1 = new ArrayList<Vertex>();
     ArrayList<Edge> polyEdges1 = new ArrayList<Edge>();
-    
+
     // IPoint3d to Vertex
     for (int i = 0; i < poly1.size(); i++) {
       Vertex v = new Vertex(("" + i), poly1.get(i));
       polyVert1.add(i, v);
     }
-    
+
     // Creating edges
     for (int i = 0; i < polyVert1.size(); i++) {
       int nextIndex = i + 1;
@@ -1984,17 +1948,17 @@ public final class ComputationalGeometry {
       Edge e = new Edge(current, next);
       polyEdges1.add(e);
     }
-    
+
     // Transforming 'poly2' to ArrayList<Edge> to use in the check
     ArrayList<Vertex> polyVert2 = new ArrayList<Vertex>();
     ArrayList<Edge> polyEdges2 = new ArrayList<Edge>();
-    
+
     // IPoint3d to Vertex
     for (int i = 0; i < poly2.size(); i++) {
       Vertex v = new Vertex(("" + i), poly2.get(i));
       polyVert2.add(i, v);
     }
-    
+
     // Creating edges
     for (int i = 0; i < polyVert2.size(); i++) {
       int nextIndex = i + 1;
@@ -2003,10 +1967,10 @@ public final class ComputationalGeometry {
       Edge e = new Edge(current, next);
       polyEdges2.add(e);
     }
-         
+
     boolean overlap = true;
     boolean pt1Inside2 = false;
-    
+
     // Checking if any point of 'poly1' is inside 'poly2'
     // (this was enough for me, as long as the polygons weren't too distorted - HM)
     for (IPoint3d pt1 : poly1) {
@@ -2015,41 +1979,41 @@ public final class ComputationalGeometry {
         return pt1Inside2;
       }
     }
-    
-    //TODO CHANGE TO EDGE INTERSECTION 
-//    boolean intersect = false;
-//    // Checking if there are intersections between 'poly1' and 'poly2' edges
-//    for (int i = 0; i < poly1.size(); i++) {
-//      int nextIndex1 = i + 1;
-//      IPoint3d curr1 = poly1.get(i);
-//      IPoint3d next1 = poly1.get(nextIndex1 % poly1.size());  
-//      for (int j = 0; j < poly2.size(); j++) {
-//        int nextIndex2 = j + 1;
-//        IPoint3d curr2 = poly1.get(i);
-//        IPoint3d next2 = poly1.get(nextIndex2 % poly2.size());
-//        intersect = intersects2(curr1, next1, curr2, next2);   
-//        if (intersect) {
-//          return intersect;
-//        }   
-//      }
-//    }
- 
-    /* If 'poly1' points aren't inside 'poly2', check whether 'poly2'
-     * points are inside 'poly1'. If 'poly2' points aren't inside 'poly1',
-     * then check the minimum distance criterion.
+
+    // TODO CHANGE TO EDGE INTERSECTION
+    // boolean intersect = false;
+    // // Checking if there are intersections between 'poly1' and 'poly2' edges
+    // for (int i = 0; i < poly1.size(); i++) {
+    // int nextIndex1 = i + 1;
+    // IPoint3d curr1 = poly1.get(i);
+    // IPoint3d next1 = poly1.get(nextIndex1 % poly1.size());
+    // for (int j = 0; j < poly2.size(); j++) {
+    // int nextIndex2 = j + 1;
+    // IPoint3d curr2 = poly1.get(i);
+    // IPoint3d next2 = poly1.get(nextIndex2 % poly2.size());
+    // intersect = intersects2(curr1, next1, curr2, next2);
+    // if (intersect) {
+    // return intersect;
+    // }
+    // }
+    // }
+
+    /*
+     * If 'poly1' points aren't inside 'poly2', check whether 'poly2' points are inside 'poly1'. If
+     * 'poly2' points aren't inside 'poly1', then check the minimum distance criterion.
      */
     if (!pt1Inside2) {
-      
+
       p2Loop: for (IPoint3d pt2 : poly2) {
         overlap = true;
-        
-        /* First, check if any point of 'poly2' is inside 'poly1'; 
-         * if so, break and return true
+
+        /*
+         * First, check if any point of 'poly2' is inside 'poly1'; if so, break and return true
          */
         boolean pt2Inside1 = isPointInPolygonByRayCast(polyEdges1, pt2);
 
-        /* Then, if not, check the distance between each point of 'poly2' and 
-         * 'poly1' edges
+        /*
+         * Then, if not, check the distance between each point of 'poly2' and 'poly1' edges
          */
         double minDistance = Integer.MAX_VALUE;
         if (!pt2Inside1) {
@@ -2066,23 +2030,23 @@ public final class ComputationalGeometry {
               if (minDistance <= tolerance) {
                 overlap = true;
                 break p2Loop;
-                
+
               } // end if minDistance
-              
+
             } // end if distance
-            
-          } // end for each edge 
-          
+
+          } // end for each edge
+
         } else {
           break;
-          
+
         } // end if ptInside
 
       } // end for each pt
-      
+
     } // end if pt1Inside2
-    
+
     return overlap;
   }
-     
+
 } // end of this class

@@ -451,6 +451,27 @@ public class Circle extends Curve implements Serializable {
   public void setDrawPlane(int drawPlane) {
     this.drawPlane = drawPlane;
   }
+  
+  /**
+   * Divide this Circle in numberDiv points.
+   * 
+   * @author Marcella Andrade e Humberto Monteiro
+   * 
+   * @param numberDiv number of divisions to discretize the circle perimeter. 
+   * @return An ArrayList filled with IPoint3d points in the circle boundary.
+   */
+  public ArrayList<IPoint3d> divideCircle(int numberDiv) {
+    ArrayList<IPoint3d> extraPoints = new ArrayList<IPoint3d>(numberDiv);
+    double angle = 0;
+    for (int i = 0; i < numberDiv; i++) {
+      double coordX = Math.cos(angle) * this.getRadius() + this.pCenter.getX();
+      double coordY = Math.sin(angle) * this.getRadius() + this.pCenter.getY();
+      IPoint3d point = new IPoint3d(coordX, coordY, 0.0);
+      extraPoints.add(i, point);
+      angle += 2 * Math.PI / numberDiv;
+    }
+    return  extraPoints;
+  }
 
   /**
    * Divide a Circle in nDiv points.
