@@ -174,6 +174,9 @@ public class EnrichedShape extends Shape implements Serializable {
 						if (localEnricher.equalsIgnoreCase("0")) {
 							(enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
 							nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+				//			System.out.println("Enriched Shape currentNode:" + currentNode.getLabel()); 
+				//			System.out.println("Enriched Shape nodalParcialMultipliers:" + nodalParcialMultipliers); 
+						
 						} else {
 							// Getting twins from son element (when there are not twins, the twin will be the own element)
 							ArrayList<Element> twinElements = (ArrayList<Element>) elementSon.getElementValues("LOCAL_TWINS");

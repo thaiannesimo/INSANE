@@ -71,6 +71,16 @@ public class HpCloudMfreeCell extends ParametricElement {
    */
   private ArrayList<Element> couplingElementsList;
 
+  
+  /**
+   * Returns the incidence of this Element.
+   * 
+   * @return The incidence of this Element.
+   */
+  public ArrayList<ElementNode> getIncidence() {
+    return this.parametricElement.getIncidence();
+  }
+  
   @Override
   public void addDegeneration(Degeneration dg) {
     this.parametricElement.addDegeneration(dg);
