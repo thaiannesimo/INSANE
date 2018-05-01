@@ -235,6 +235,11 @@ public class HpCloudModel extends MfreeModel {
       mfBoundaryElements.put(NATURAL_BOUNDARIES, new ArrayList<Element>());
       mfBoundaryElements.put(ESSENTIAL_BOUNDARIES, new ArrayList<Element>());
     }
+    
+    // Add Protected Segment - for visibility in meshless
+  //  this.listOfSegments.add(new Segment(new IPoint3d( 0.0, 0.0), new
+  //  IPoint3d(250.0, 250.0))); // USE THIS ONE!
+    
     Iterator<MfreeNode> k = getMfreeNodesList().iterator();
     while (k.hasNext()) {
       Node node = k.next();

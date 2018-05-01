@@ -422,6 +422,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                 f = ((MfreeAssembler) this.localAssembler).getQlm();
               } else if (this.localAssembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
                 f = ((MfreeAssembler) this.localAssembler).getRpm();
+                System.out.println("globalocal: f: " + f);
               } else if (this.localAssembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
                 f = ((MfreeAssembler) this.localAssembler).getRNm();
                 f.add(((MfreeAssembler) this.localAssembler).getRNmComplementary());
@@ -431,6 +432,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           }
 
            IMatrix cuu = localAssembler.getCuu();
+        //   System.out.println("globalocal: cuu: " + cuu);
           sel.setAMatrix(cuu);
 
           // Choice of the solver:
@@ -474,8 +476,10 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           localAssembler.update();
 
           IVector desl = localAssembler.getXu();
+          System.out.println("globalocal: desl: " + desl);
           // Internal forces
           IVector forc = localAssembler.getFp();
+          System.out.println("globalocal: forc: " + forc);
           double strainEnergy = (desl.dot(forc)) / 2;
           System.out.println("\nStrain Energy, 2nd step = " + strainEnergy);
           

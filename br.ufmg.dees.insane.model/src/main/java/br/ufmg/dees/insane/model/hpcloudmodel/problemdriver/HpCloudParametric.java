@@ -1442,6 +1442,9 @@ public class HpCloudParametric extends SolidMech {
       }
     }
 
+    System.out.println("Bountary Element:  " + e.getLabel() + " *********************************************************");
+    System.out.println("prescribedX:  " + prescribedX.toString());
+    
     ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
     Iterator<MfreeNode> sdNodes = sd.iterator();
     IVector cellRPM = new IVector(numberOfDegreesOfFreedom);
