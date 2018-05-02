@@ -10,6 +10,8 @@
 
   <!-- Project modules -->
   <modules>
+    <module>br.ufmg.dees.insane.simulationmanager</module>
+    <module>br.ufmg.dees.insane.conditions</module>
     <module>br.ufmg.dees.insane.analysismodel</module>
     <module>br.ufmg.dees.insane.assembler</module>
     <module>br.ufmg.dees.insane.commons</module>

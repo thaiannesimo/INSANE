@@ -2058,5 +2058,14 @@ public abstract class Element implements Serializable, Comparable<Element> {
     naturalCoords.setCsi3(naturalCoordsInPoint3d.getZ());
     return naturalCoords;
   }
+  
+  /**
+   * Removes all entries inside the list of degenerations, except the first.
+   */
+  public void resetDegenerationsList() {
+    for (int i = degenerations.size(); i > 0; i--) {
+      degenerations.remove(i);
+    }
+  }
 
 }
