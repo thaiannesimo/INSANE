@@ -41,7 +41,7 @@ public class HeatTransferAxisymmetric extends HeatTransfer {
 
   @Override
   public String getLabel() {
-    return "HeatTransfer_Axisymmetric";
+    return "HeatTransferAxisymmetric";
   }
 
   @Override
