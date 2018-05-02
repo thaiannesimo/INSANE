@@ -31,19 +31,24 @@ import br.ufmg.dees.insane.materialmedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawLinear;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCircle;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCorner;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
+import br.ufmg.dees.insane.predefinedmodels.loadings.BemLoadings;
 import br.ufmg.dees.insane.predefinedmodels.loadings.FemLoadings;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
 import br.ufmg.dees.insane.predefinedmodels.meshingfem.FemMesh;
 import br.ufmg.dees.insane.predefinedmodels.meshingfem.FemMesh2D;
+import br.ufmg.dees.insane.predefinedmodels.selectors.IterativeStrategySelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.MaterialSelector;
+import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
@@ -61,6 +66,10 @@ public class FemPerfuratedStrip4 extends FemModelInstance {
   private static Double halfbase = 10.0 * a;
   private static Double halfheight = 18.0 * a;
   private static Double radius = 5.0 * a;
+  
+  private static double[] matVonParams0 = new double[] { 243.0, +0.032 * dE };
+  
+  private static Double[] dispCtrlParameters = new Double[] { 5., 2., 0.051 };
 
   private static int numberElementsSemiCircle = 2;
   private static int numberElementsBase = 1;
@@ -79,6 +88,7 @@ public class FemPerfuratedStrip4 extends FemModelInstance {
   @Override
   public void setUpModelParameters(Model model) {
 
+    
     model.setGlobalAnalysisModel(new PlaneStress());
 
     model.setLabel(this.getClass().getSimpleName());
@@ -95,6 +105,10 @@ public class FemPerfuratedStrip4 extends FemModelInstance {
     }
 
     if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
+      
+//      MaterialSelector.setLinearVonMises(model, 0, dE, dNu, matVonParams0);
+//      return true;
+      
       model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.ELASTICITY, dE);
       model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.POISSON, dNu);
       model.getMaterialsList().get(0).setMaterialValues(ElastoPlasticMaterial.YIELDING, 243.0);
@@ -189,10 +203,23 @@ public class FemPerfuratedStrip4 extends FemModelInstance {
 
     // ------------------------------------
 
-    double[] dLoad = new double[] { 0.0, 0.47 * 243.0 };
-    FemLoadings.applyConstantLoadOnEdge(dLoad, Geometry.getGeometryEdge("edgeDE", femMesh.get(0).getEdgesGeometry()), model);
+    double[] dLoad1 = new double[] { 0.0, 0.47 * 243.0 };
+    FemLoadings.applyConstantLoadOnEdge(dLoad1, Geometry.getGeometryEdge("edgeDE", femMesh.get(0).getEdgesGeometry()), model);
+
 
     // ------------------------------------
+  
+  }
+  
+  @Override
+  public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
+
+    if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
+      IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(solution, dispCtrlParameters);
+      return true;
+    }
+
+    return false;
 
   }
 

@@ -57,7 +57,7 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_V_NOTCHED_SPECIMEN_TYPE_1;
+  private static ModelSelector problem = ModelSelector.BEM_PERFORATED_STRIP_DOUBLE_SYMMETRY;
   private static MethodSelector method = MethodSelector.AUTO;
 
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
@@ -98,8 +98,8 @@ public class Solver {
 
   private static String nonLinearInitialField = Degeneration.IVAR;
 
-  private static Integer discretizationFactorInitial = 1;
-  private static Integer discretizationFactorFinal = 1;
+  private static Integer discretizationFactorInitial = 0;
+  private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
   private static Integer numberOfStepsInitial = 100;
@@ -119,13 +119,13 @@ public class Solver {
   private static String shapeType2D = ShapeTypeSelector.LINEAR;
   private static String shapeType3D = ShapeTypeSelector.NONE;
 
-  private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
+  private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.TRIANGULAR;
 
   private static ElementsGeometry3DSelector elementsGeometry3D = ElementsGeometry3DSelector.NONE;
 
   private static boolean domainDiscretization = false;
 
-  private static boolean progressiveCellActivation = true;
+  private static boolean progressiveCellActivation = false;
 
   private static boolean allowStrayNodes = false;
   
@@ -1201,7 +1201,9 @@ public class Solver {
     // - 2D Elasticity
 
     
+    BEM_PERFORATED_STRIP_DOUBLE_SYMMETRY,
     BEM_CIRCULAR_NOTCHED_SPECIMEN_TYPE_1,
+    BEM_CIRCULAR_NOTCHED_SPECIMEN_DOUBLE_SYMMETRY,
     BEM_V_NOTCHED_SPECIMEN_TYPE_1,
     BEM_PERFORATED_STRIP_1,
     BEM_PERFORATED_STRIP_2_DOMAIN_TYPE_I,

@@ -1,0 +1,256 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.predefinedmodels.modelsbem;
+
+import br.ufmg.dees.insane.analysismodel.BemPlaneStrain;
+import br.ufmg.dees.insane.analysismodel.BemPlaneStress;
+import br.ufmg.dees.insane.fundamentalsolution.Kelvin2DPlaneStrain;
+import br.ufmg.dees.insane.fundamentalsolution.Kelvin2DPlaneStress;
+import br.ufmg.dees.insane.materialmedia.material.ElastoPlasticMaterial;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawLinear;
+import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.bemmodel.element.Cell2DGeneration;
+import br.ufmg.dees.insane.model.bemmodel.element.CellActivatorCriteria;
+import br.ufmg.dees.insane.model.bemmodel.element.TriangularCell2DGeneration;
+import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
+import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
+import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCircle;
+import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCorner;
+import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
+import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
+import br.ufmg.dees.insane.predefinedmodels.loadings.BemLoadings;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.meshing.LineMeshing;
+import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
+import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
+import br.ufmg.dees.insane.predefinedmodels.meshing.StrayNodes;
+import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh;
+import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh2D;
+import br.ufmg.dees.insane.predefinedmodels.selectors.IterativeStrategySelector;
+import br.ufmg.dees.insane.predefinedmodels.selectors.MaterialSelector;
+import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import java.util.ArrayList;
+
+/**
+ * BemPerfuratedStrip2 class.
+ **/
+public class BemPerfuratedStripDoubleSymmetry extends BemModelInstance {
+
+  private static double a = 1.0;
+
+  private static double dE = 70000.0;
+  private static double dNu = 0.2;
+
+  private static Double halfbase = 10.0 * a;
+  private static Double halfheight = 18.0 * a;
+  private static Double radius = 5.0 * a;
+  
+  private static double[] matVonParams0 = new double[] { 243.0, +0.032 * dE };
+
+  private static int numberElementsQuarterCircle = 40;
+  private static int numberElementsBase = 12;
+  private static int numberElementsHeightRight = 15;
+  private static int numberElementsHalfHeightLeft = 15;
+  private static int numberElementsMiniBase = 28;
+
+  @Override
+  public void setModelIdentification(BemModel model) {
+
+    model.setLabel(model.getLabel() + "_" + "b" + halfbase.intValue() + "h" + halfheight.intValue() + "r" + getRadius().intValue());
+
+    setFactorLessCode("" + numberElementsQuarterCircle + numberElementsBase + numberElementsHeightRight + numberElementsHalfHeightLeft);
+
+  }
+
+  @Override
+  public void setUpModelParameters(BemModel model) {
+
+    BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
+    pd.setFundamentalSolution(new Kelvin2DPlaneStrain());
+    model.setGlobalAnalysisModel(new BemPlaneStrain());
+    model.setCellGenCrit(new TriangularCell2DGeneration(1.0));
+//    model.setCellGenCrit(new CellActivatorCriteria());
+
+    model.setLabel(this.getClass().getSimpleName());
+
+  }
+
+  @Override
+  public boolean setUpMaterialParameters(BemModel model) {
+
+    if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+      model.getMaterialsList().get(0).setMaterialValues(Material.ELASTICITY, dE);
+      model.getMaterialsList().get(0).setMaterialValues(Material.POISSON, dNu);
+      return true;
+    }
+
+    if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
+      MaterialSelector.setLinearVonMises(model, 0, dE, dNu, matVonParams0);
+      return true;
+    }
+
+    return false;
+
+  }
+
+  @Override
+  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
+
+    Integer sizeFactor = getSizeFactor();
+    
+    //---
+    
+    ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
+    
+    GeometryCorner a = new GeometryCorner("a", Mesh.BPV_FF, new IPoint3d(0.0, getRadius()));
+    GeometryCorner b = new GeometryCorner("b", Mesh.BPV_FF, new IPoint3d(0.0, halfheight * sizeFactor));
+    GeometryCorner c = new GeometryCorner("c", Mesh.BPV_TF, new IPoint3d(-halfbase*sizeFactor, halfheight * sizeFactor));
+    GeometryCorner d = new GeometryCorner("d", Mesh.BPV_TT, new IPoint3d(-halfbase*sizeFactor, 0));
+    GeometryCorner e = new GeometryCorner("e", Mesh.BPV_FT, new IPoint3d(-getRadius(), 0));
+
+    cornersGeometryI.add(a);
+    cornersGeometryI.add(b);
+    cornersGeometryI.add(c);
+    cornersGeometryI.add(d);
+    cornersGeometryI.add(e);
+    
+    ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
+
+    IPoint3d center = new IPoint3d(0.0, 0.0);
+    
+    edgesGeometryI.add(new GeometryLine("A", Mesh.BPV_FF, a, b, numberElementsHeightRight * sizeFactor, Shapes.LINEAR));
+    edgesGeometryI.add(new GeometryLine("B", Mesh.BPV_FF, b, c, numberElementsBase * sizeFactor, Shapes.LINEAR)); 
+    edgesGeometryI.add(new GeometryLine("C", Mesh.BPV_TF, c, d, numberElementsHalfHeightLeft * sizeFactor, Shapes.LINEAR));
+    edgesGeometryI.add(new GeometryLine("D", Mesh.BPV_FT, d, e, numberElementsMiniBase * sizeFactor, Shapes.LINEAR));
+    edgesGeometryI.add(new GeometryCircle("E", Mesh.BPV_FF, e, a, -getRadius(), center, 0, -Math.PI / 2.0, numberElementsQuarterCircle, Shapes.LINEAR));
+    
+    BemMesh boundaryI = new BemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI);
+    
+    bemMesh.add(boundaryI);
+  }
+
+  @Override
+  public void setUpLoadings(ArrayList<BemMesh> bemMesh) {
+
+    BemModel model = bemMesh.get(0).getModel();
+    ArrayList<GeometryEdge> boundaryGeometry = bemMesh.get(0).getEdgesGeometry();
+
+    // ------------------------------------
+
+    double[] dLoad1 = new double[] { 0.0, 0.47 * 243.0 };
+    BemLoadings.applyConstantLoad(dLoad1, Geometry.getGeometryEdge("B", boundaryGeometry), model);
+
+    // ------------------------------------
+
+  }
+
+  @Override
+  public void setUpInternalControlNodesForTests(BemModel model) {
+
+    ArrayList<GeometryEdge> internalNodesGeometricElements = new ArrayList<GeometryEdge>();
+
+    IPoint3d a = new IPoint3d(getRadius(), 0.0);
+    IPoint3d b = new IPoint3d(halfbase, 0.0);
+
+    double alpha = Math.PI / 4.0;
+    IPoint3d r = new IPoint3d(getRadius() * Math.cos(alpha), getRadius() * Math.sin(alpha));
+    IPoint3d s = new IPoint3d(2.5 * getRadius() * Math.cos(alpha), 2.5 * getRadius() * Math.sin(alpha));
+
+    internalNodesGeometricElements.add(new GeometryLine("H", a, b));
+    internalNodesGeometricElements.add(new GeometryLine("P", r, s));
+
+    StrayNodes.meshGeometricElementsForInternalControlPoints(3, 10, model, internalNodesGeometricElements);
+
+  }
+
+  @Override
+  public void setModelParticularBoundaryDiscontinuity(ArrayList<BemMesh> boundaryMesh) {
+
+    ArrayList<GeometryEdge> edgesGeometryI = boundaryMesh.get(0).getEdgesGeometry();
+
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("B", edgesGeometryI), 1.0, Solver.getBoundaryLambda(), 1.0);
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("F", edgesGeometryI), 1.0, Solver.getBoundaryLambda(), 1.0);
+
+  }
+
+  @Override
+  public void setParticularBoundaryConditions(ArrayList<BemMesh> boundaryMesh) {
+
+    BemMesh boundaryI = boundaryMesh.get(0);
+    BemModel model = boundaryI.getModel();
+    Integer sizeFactor = getSizeFactor();
+
+    IPoint3d p = new IPoint3d(-halfbase * sizeFactor, 0.0);
+    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, p, Mesh.BPV_FT);
+
+  }
+
+  @Override
+  public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
+
+    if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
+      double dispTotalFactor = 47.70441488582542;
+      String nodeControl = "4";
+      int directionControl = 2;
+      IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(dispTotalFactor, nodeControl, directionControl, solution);
+      return true;
+    }
+
+    return false;
+  }
+
+  @Override
+  public boolean setIterativeStrategyElasticJumpStartParameters(StaticEquilibriumPath solution) {
+
+    if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.LOAD_CONTROL)) {
+      double elasticLoadFactor = 0.45;
+      IterativeStrategySelector.setUpJumpStartValue(elasticLoadFactor, solution);
+      return true;
+    }
+
+    return false;
+  }
+
+  /**
+   * Returns the radius.
+   * @return the radius
+   **/
+  public static Double getRadius() {
+    return radius;
+  }
+
+  /**
+   * @param radius the radius to set.
+   **/
+  public static void setRadius(Double radius) {
+    BemPerfuratedStripDoubleSymmetry.radius = radius;
+  }
+
+}

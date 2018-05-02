@@ -50,6 +50,17 @@ public class BemModelCreator {
     BemModelInstance modI = null;
     
     //Testando
+    if (Solver.getProblem().equals(ModelSelector.BEM_PERFORATED_STRIP_DOUBLE_SYMMETRY)) {
+      modI = new BemPerfuratedStripDoubleSymmetry();
+    }
+    
+    
+    //Testando
+    if (Solver.getProblem().equals(ModelSelector.BEM_CIRCULAR_NOTCHED_SPECIMEN_DOUBLE_SYMMETRY)) {
+      modI = new BemCircularNotchedSpecimenDoubleSymmetry();
+    }
+    
+    //Testando
     if (Solver.getProblem().equals(ModelSelector.BEM_CIRCULAR_NOTCHED_SPECIMEN_TYPE_1)) {
       modI = new BemCircularNotchedSpecimenType1();
     }

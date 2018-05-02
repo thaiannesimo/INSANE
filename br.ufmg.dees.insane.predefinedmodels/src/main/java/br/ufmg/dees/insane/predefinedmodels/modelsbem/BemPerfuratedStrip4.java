@@ -26,7 +26,9 @@
 
 package br.ufmg.dees.insane.predefinedmodels.modelsbem;
 
+import br.ufmg.dees.insane.analysismodel.BemPlaneStrain;
 import br.ufmg.dees.insane.analysismodel.BemPlaneStress;
+import br.ufmg.dees.insane.fundamentalsolution.Kelvin2DPlaneStrain;
 import br.ufmg.dees.insane.fundamentalsolution.Kelvin2DPlaneStress;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.CellActivatorCriteria;
@@ -73,10 +75,10 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
 
   private static Double[] dispCtrlParameters = new Double[] { 5., 2., 0.051 };
 
-  private static int numberElementsSemiCircle = 2;
-  private static int numberElementsBase = 1;
-  private static int numberElementsHalfHeightRight = 1;
-  private static int numberElementsHalfHeightLeft = 1;
+  private static int numberElementsSemiCircle = 4;
+  private static int numberElementsBase = 2;
+  private static int numberElementsHalfHeightRight = 2;
+  private static int numberElementsHalfHeightLeft = 2;
 
   @Override
   public void setModelIdentification(BemModel model) {
@@ -93,8 +95,8 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
   public void setUpModelParameters(BemModel model) {
 
     BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
-    pd.setFundamentalSolution(new Kelvin2DPlaneStress());
-    model.setGlobalAnalysisModel(new BemPlaneStress());
+    pd.setFundamentalSolution(new Kelvin2DPlaneStrain());
+    model.setGlobalAnalysisModel(new BemPlaneStrain());
     model.setCellGenCrit(new CellActivatorCriteria());
 
     model.setLabel(this.getClass().getSimpleName());
@@ -214,20 +216,20 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
 
   }
 
-  @Override
-  public void setUpInternalControlNodesForTests(BemModel model) {
-
-    ArrayList<GeometryEdge> internalNodesGeometricElements = new ArrayList<GeometryEdge>();
-
-    double alpha = Math.PI / 4.0;
-    IPoint3d rad = new IPoint3d(radius * Math.cos(alpha), radius * Math.sin(alpha));
-    IPoint3d sec = new IPoint3d(2.5 * radius * Math.cos(alpha), 2.5 * radius * Math.sin(alpha));
-
-    internalNodesGeometricElements.add(new GeometryLine("P", rad, sec));
-
-    StrayNodes.meshGeometricElementsForInternalControlPoints(3, 10, model, internalNodesGeometricElements);
-
-  }
+//  @Override
+//  public void setUpInternalControlNodesForTests(BemModel model) {
+//
+//    ArrayList<GeometryEdge> internalNodesGeometricElements = new ArrayList<GeometryEdge>();
+//
+//    double alpha = Math.PI / 4.0;
+//    IPoint3d rad = new IPoint3d(radius * Math.cos(alpha), radius * Math.sin(alpha));
+//    IPoint3d sec = new IPoint3d(2.5 * radius * Math.cos(alpha), 2.5 * radius * Math.sin(alpha));
+//
+//    internalNodesGeometricElements.add(new GeometryLine("P", rad, sec));
+//
+//    StrayNodes.meshGeometricElementsForInternalControlPoints(3, 10, model, internalNodesGeometricElements);
+//
+//  }
 
   @Override
   public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
@@ -241,17 +243,17 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
 
   }
 
-  @Override
-  public boolean setIterativeStrategyElasticJumpStartParameters(StaticEquilibriumPath solution) {
-
-    if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.LOAD_CONTROL)) {
-      double elasticLoadFactor = 0.47;
-      IterativeStrategySelector.setUpJumpStartValue(elasticLoadFactor, solution);
-      return true;
-    }
-
-    return false;
-  }
+//  @Override
+//  public boolean setIterativeStrategyElasticJumpStartParameters(StaticEquilibriumPath solution) {
+//
+//    if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.LOAD_CONTROL)) {
+//      double elasticLoadFactor = 0.47;
+//      IterativeStrategySelector.setUpJumpStartValue(elasticLoadFactor, solution);
+//      return true;
+//    }
+//
+//    return false;
+//  }
 
   /**
    * @param pdE A double.
@@ -259,28 +261,28 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
    * @param pmatvonParameters A double.
    * @param pmatmazParameters A double.
    */
-  public static void setModelMaterialParameters(double pdE, double pdNu, double[] pmatvonParameters,
-      double[] pmatmazParameters) {
-
-    dE = pdE;
-    dNu = pdNu;
-    matVonParams0 = pmatvonParameters;
-    matMazParams0 = pmatmazParameters;
-
-  }
+//  public static void setModelMaterialParameters(double pdE, double pdNu, double[] pmatvonParameters,
+//      double[] pmatmazParameters) {
+//
+//    dE = pdE;
+//    dNu = pdNu;
+//    matVonParams0 = pmatvonParameters;
+//    matMazParams0 = pmatmazParameters;
+//
+//  }
 
   /**
    * @param phalfbase A double.
    * @param phalfheight A double.
    * @param pradius A double.
    */
-  public static void setModelDimensionsParameters(double phalfbase, double phalfheight, double pradius) {
-
-    halfbase = phalfbase;
-    halfheight = phalfheight;
-    radius = pradius;
-
-  }
+//  public static void setModelDimensionsParameters(double phalfbase, double phalfheight, double pradius) {
+//
+//    halfbase = phalfbase;
+//    halfheight = phalfheight;
+//    radius = pradius;
+//
+//  }
 
   /**
    * @param pnumberElementsSemiCircle A int.
@@ -288,34 +290,34 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
    * @param pnumberElementsHalfHeightRight A int.
    * @param pnumberElementsHalfHeightLeft A int.
    */
-  public static void setModelDircretizationParameters(int pnumberElementsSemiCircle, int pnumberElementsBase,
-      int pnumberElementsHalfHeightRight, int pnumberElementsHalfHeightLeft) {
-
-    numberElementsSemiCircle = pnumberElementsSemiCircle;
-    numberElementsBase = pnumberElementsBase;
-    numberElementsHalfHeightRight = pnumberElementsHalfHeightRight;
-    numberElementsHalfHeightLeft = pnumberElementsHalfHeightLeft;
-
-  }
+//  public static void setModelDircretizationParameters(int pnumberElementsSemiCircle, int pnumberElementsBase,
+//      int pnumberElementsHalfHeightRight, int pnumberElementsHalfHeightLeft) {
+//
+//    numberElementsSemiCircle = pnumberElementsSemiCircle;
+//    numberElementsBase = pnumberElementsBase;
+//    numberElementsHalfHeightRight = pnumberElementsHalfHeightRight;
+//    numberElementsHalfHeightLeft = pnumberElementsHalfHeightLeft;
+//
+//  }
 
   /**
    * @param node A double.
    * @param direction A double.
    * @param value A double.
    */
-  public static void setModelDispCtrlParameters(double node, double direction, double value) {
-
-    dispCtrlParameters = new Double[] { node, direction, value };
-
-  }
+//  public static void setModelDispCtrlParameters(double node, double direction, double value) {
+//
+//    dispCtrlParameters = new Double[] { node, direction, value };
+//
+//  }
 
   /**
    * @param pq A double.
    */
-  public static void setModelLoadParameters(double pq) {
-
-    q = pq;
-
-  }
+//  public static void setModelLoadParameters(double pq) {
+//
+//    q = pq;
+//
+//  }
 
 }

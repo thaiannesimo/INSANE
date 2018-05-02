@@ -9,6 +9,7 @@ import br.ufmg.dees.insane.fundamentalsolution.Kelvin2DPlaneStress;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.Cell2DGeneration;
+import br.ufmg.dees.insane.model.bemmodel.element.TriangularCell2DGeneration;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCircle;
@@ -42,11 +43,11 @@ public abstract class BemCircularNotchedSpecimen extends BemModelInstance{
   
   private static double[] matVonParams0 = new double[] { 770, +0.000001 * dE };
   
-  private static int numberElementsSemiCircle = 12;
-  private static int numberElementsBase = 2;
-  private static int numberElementsHalfHeightRight = 2;
-  private static int numberElementsHeightLeft = 6;
-  private static int numberElementsMiniBase = 8;
+  private static int numberElementsSemiCircle = 8;
+  private static int numberElementsBase = 6;
+  private static int numberElementsHalfHeightRight = 6;
+  private static int numberElementsHeightLeft = 9;
+  private static int numberElementsMiniBase = 10;
   
   @Override
   public void setModelIdentification(BemModel model) {
@@ -63,7 +64,7 @@ public abstract class BemCircularNotchedSpecimen extends BemModelInstance{
     BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
     pd.setFundamentalSolution(new Kelvin2DPlaneStrain());
     model.setGlobalAnalysisModel(new BemPlaneStrain());
-    model.setCellGenCrit(new Cell2DGeneration(0.7));
+    model.setCellGenCrit(new TriangularCell2DGeneration(1.0));
 
     model.setLabel(this.getClass().getSimpleName());
 

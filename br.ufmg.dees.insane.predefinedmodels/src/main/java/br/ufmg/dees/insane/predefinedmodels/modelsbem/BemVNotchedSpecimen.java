@@ -41,7 +41,7 @@ public abstract class BemVNotchedSpecimen extends BemModelInstance{
   
   private static double[] matVonParams0 = new double[] { 24.3, +0.000001 * dE };
   
-  private static int numberElementsNotch = 14;
+  private static int numberElementsNotch = 16;
   private static int numberElementsBase = 2;
   private static int numberElementsHalfHeightRight = 2;
   private static int numberElementsHeightLeft = 2;
@@ -61,7 +61,7 @@ public abstract class BemVNotchedSpecimen extends BemModelInstance{
     BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
     pd.setFundamentalSolution(new Kelvin2DPlaneStrain());
     model.setGlobalAnalysisModel(new BemPlaneStrain());
-    model.setCellGenCrit(new Cell2DGeneration(1.0));
+    model.setCellGenCrit(new Cell2DGeneration(0.9));
 
     model.setLabel(this.getClass().getSimpleName());
 
@@ -142,10 +142,10 @@ public abstract class BemVNotchedSpecimen extends BemModelInstance{
 
     // ------------------------------------
 
-    double[] dLoad1 = new double[] { 0.0,  0.605 * 24.3 };
+    double[] dLoad1 = new double[] { 0.0,  12.0};
     BemLoadings.applyConstantLoad(dLoad1, Geometry.getGeometryEdge("C", boundaryGeometry), model);
 
-    double[] dLoad2 = new double[] { 0.0, -0.605 * 24.3 };
+    double[] dLoad2 = new double[] { 0.0, -12.0};
     BemLoadings.applyConstantLoad(dLoad2, Geometry.getGeometryEdge("F", boundaryGeometry), model);
 
     // ------------------------------------

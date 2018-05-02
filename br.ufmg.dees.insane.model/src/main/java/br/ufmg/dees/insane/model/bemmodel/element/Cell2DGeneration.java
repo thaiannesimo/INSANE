@@ -187,9 +187,9 @@ public class Cell2DGeneration extends CellGenerationCriteria {
    * @return newInternalElements A list with the new cells.
    */
   private ArrayList<BemElement> createIntenalElementsFromBoundaryNodes(BemModel model, BemNode node) {
-       
+    
     ArrayList<BemElement> nodeBoundaryElements = model.getNodeBoundaryElements(node);    
-
+    
     return createInternalElementsFromBoundaryElements(model, nodeBoundaryElements);    
   }
   
@@ -263,7 +263,10 @@ public class Cell2DGeneration extends CellGenerationCriteria {
     if (nodeInternalElements.size() == 1) {
       
       if (nodeInternalElements.get(0).coincidesWithWhichIncidence(node) >= 4){
-        BemElement be1 = boundaryElements.get(0);
+        
+        BemElement be1 = getBiggestElement(boundaryElements);
+        
+//        BemElement be1 = boundaryElements.get(0);
         ArrayList<BemNode> nodesForNewCell1 = new ArrayList<BemNode>();
         initNodesForNewInternalElementList(be1 , nodesForNewCell1);
         
@@ -331,7 +334,9 @@ public class Cell2DGeneration extends CellGenerationCriteria {
       } else {
         
         //Creating 1 first cell.
-        BemElement be1 = boundaryElements.get(0);
+        
+        BemElement be1 = getBiggestElement(boundaryElements);
+//        BemElement be1 = boundaryElements.get(0);
         
         ArrayList<BemNode> nodesForNewCell1 = new ArrayList<BemNode>();
         initNodesForNewInternalElementList(be1 , nodesForNewCell1);
@@ -550,7 +555,8 @@ public class Cell2DGeneration extends CellGenerationCriteria {
     // Case 3:
     if (nodeInternalElements.size() == 3) {
       
-      BemElement be1 = boundaryElements.get(0);
+      BemElement be1 = getBiggestElement(boundaryElements);
+//      BemElement be1 = boundaryElements.get(0);
       
       ArrayList<BemNode> nodesForNewCell = new ArrayList<BemNode>();
       initNodesForNewInternalElementList(be1 , nodesForNewCell);
@@ -675,8 +681,7 @@ public class Cell2DGeneration extends CellGenerationCriteria {
     
     //Não tenho certeza
     newElement.setInternal(false);
-    newElement.setActive(false);
-    
+    newElement.setActive(false);    
     
     return newElement;
     
@@ -1226,6 +1231,24 @@ public class Cell2DGeneration extends CellGenerationCriteria {
     }
     
     return adjacentCornerNodes;
+  }
+  
+  private BemElement getBiggestElement(ArrayList<BemElement> elementsList) {
+    
+    BemElement biggestElement = new BemElement();
+    double lenght = 0.0;
+    double lenghti = 0.0;    
+    
+    for (BemElement be : elementsList) {
+      
+      lenght = be.getElementLength().norm();
+      
+      if(lenght > lenghti){
+        lenghti = be.getElementLength().norm();
+        biggestElement = be;        
+      }           
+    }    
+    return biggestElement;
   }
 
   

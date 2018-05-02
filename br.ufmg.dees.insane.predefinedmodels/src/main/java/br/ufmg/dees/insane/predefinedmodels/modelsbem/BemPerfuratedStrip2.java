@@ -73,10 +73,10 @@ public abstract class BemPerfuratedStrip2 extends BemModelInstance {
   
   private static double[] matVonParams0 = new double[] { 243.0, +0.032 * dE };
 
-  private static int numberElementsSemiCircle = 25;
-  private static int numberElementsBase = 3;
-  private static int numberElementsHeightRight = 3;
-  private static int numberElementsHalfHeightLeft = 3;
+  private static int numberElementsSemiCircle = 4;
+  private static int numberElementsBase = 6;
+  private static int numberElementsHeightRight = 20;
+  private static int numberElementsHalfHeightLeft = 6;
 
   @Override
   public void setModelIdentification(BemModel model) {
@@ -93,7 +93,8 @@ public abstract class BemPerfuratedStrip2 extends BemModelInstance {
     BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
     pd.setFundamentalSolution(new Kelvin2DPlaneStrain());
     model.setGlobalAnalysisModel(new BemPlaneStrain());
-    model.setCellGenCrit(new Cell2DGeneration(1.0));
+    model.setCellGenCrit(new Cell2DGeneration(0.25));
+//    model.setCellGenCrit(new CellActivatorCriteria());
 
     model.setLabel(this.getClass().getSimpleName());
 
