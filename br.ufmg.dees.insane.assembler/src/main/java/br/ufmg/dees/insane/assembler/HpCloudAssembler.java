@@ -465,34 +465,34 @@ public class HpCloudAssembler extends MfreeAssembler {
     return (pdv);
   }
 
-  /**
-   * Mounts the problem equation's vector Rpm (force vector Rpm from Penalty Method). In Mesh Free Methods this method
-   * must loop over Essential Boundary Elements List. This vector must be added to vector R.
-   * @return The force vector Rpm from Penalty Method, to be added to R.
-   * @throws Exception An exception can be trown.
-   */
-  public IVector getRpm() throws Exception {
- //   System.out.println("getRpm() penalty hpCloudAssembler");
-    IVector rpm = new IVector(this.getSizeOfXu());
-    rpm.zero();
-    ListIterator<Element> restElements = ((HpCloudModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
-
-    while (restElements.hasNext()) {
-      Element restElement = restElements.next();
-      int nDof = restElement.getNumberOfDegreesOfFreedom();
-      int[] redEquations = getElementEquations(restElement);
-      IVector r = restElement.getRpm();
-
-      for (int i = 0; i < nDof; i++) {
-        int a = redEquations[i];
-        if (a > 0) {
-          rpm.setElement(a - 1, rpm.getElement(a - 1) + r.getElement(i));
-        }
-      }
-    }
-    rpm.scale(((MfreeModel) this.getModel()).getPenaltyParameter());
-    return (rpm);
-  }
+//  /**
+//   * Mounts the problem equation's vector Rpm (force vector Rpm from Penalty Method). In Mesh Free Methods this method
+//   * must loop over Essential Boundary Elements List. This vector must be added to vector R.
+//   * @return The force vector Rpm from Penalty Method, to be added to R.
+//   * @throws Exception An exception can be trown.
+//   */
+//  public IVector getRpm() throws Exception {
+// //   System.out.println("getRpm() penalty hpCloudAssembler");
+//    IVector rpm = new IVector(this.getSizeOfXu());
+//    rpm.zero();
+//    ListIterator<Element> restElements = ((HpCloudModel) getModel()).getMfreeBoundaryElementsList(MfreeModel.ESSENTIAL_BOUNDARIES).listIterator();
+//
+//    while (restElements.hasNext()) {
+//      Element restElement = restElements.next();
+//      int nDof = restElement.getNumberOfDegreesOfFreedom();
+//      int[] redEquations = getElementEquations(restElement);
+//      IVector r = restElement.getRpm();
+//
+//      for (int i = 0; i < nDof; i++) {
+//        int a = redEquations[i];
+//        if (a > 0) {
+//          rpm.setElement(a - 1, rpm.getElement(a - 1) + r.getElement(i));
+//        }
+//      }
+//    }
+//    rpm.scale(((MfreeModel) this.getModel()).getPenaltyParameter());
+//    return (rpm);
+//  }
 
   /**
    * Sets Xu1.
