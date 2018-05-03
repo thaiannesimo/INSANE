@@ -1,19 +1,24 @@
 package br.ufmg.dees.insane.solution.globallocal.localsetuper;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
-import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
 import br.ufmg.dees.insane.model.mesh.transfinitemapping.mesh.TransfiniteMapping;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.solution.globallocal.solutionmanager.GlobalLocalStrategy;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -41,14 +46,10 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
   /** Width of the adaptive local problem polygon - provided by user. */
   private double localProblemWidth;
 
-  /**
-   * Center point of the adaptive local problem - initially provided by user.
-   */
+  /** Center point of the adaptive local problem - initially provided by user. */
   private IPoint3d localProblemCenterPoint;
 
-  /**
-   * Number of edge divisions for the adaptive local problem mesh refinement.
-   */
+  /** Number of edge divisions for the adaptive local problem mesh refinement. */
   private int divisionsNumber;
 
   /**
@@ -57,7 +58,29 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
    */
   private int boundaryInformationNumber;
 
-  private LocalProblemParser localProblemParser;
+  /** AnalysisModel of the local adaptive model . */
+  private AnalysisModel localAnalysisModel;
+
+  /** AnalysisModel of the local adaptive model. */
+  private ProblemDriver localProblemDriver;
+
+  /** Material of the local adaptive model. */
+  private Material localMaterial;
+
+  /** Degeneration of the local adaptive model. */
+  private Degeneration localDegeneration;
+
+  /** ConstitutiveModel of the local adaptive model. */
+  private ConstitutiveModel localConstitutiveModel;
+
+  /** Label of the local adaptive model. */
+  private String localLabel;
+
+  /** LoadCombination of the local adaptive model. */
+  private LoadCombination localLoadCombination;
+
+  /** EnrichmentList of the local adaptive model. */
+  private ArrayList<EnrichmentType> localEnrichmentsList;
 
   // # END ATTRIBUTES #
 
@@ -73,13 +96,14 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
    */
   public Model buildLocalModel() {
 
-    this.getLocalProblemPolygon();
-    this.getGlobalElementsForLocalModel();
-    HalfEdgeDataStructure localHeds = this.getLocalModelTfmHeds();
-    LocalProblemParser localParser = new LocalProblemParser();
-    Model localModel = localParser.buildFemModel(localHeds);
+    Model localModel = LocalProblemParser.buildFemModel(this.getLocalModelTfmHeds(), this.getLocalLabel(),
+        this.getLocalAnalysisModel(), this.getLocalProblemDriver(), this.getLocalMaterial(),
+        this.getLocalDegeneration(), this.getLocalConstitutiveModel(), this.getLocalLoadCombination(),
+        this.getLocalEnrichmentsList());
 
-    // + método da classe "Parser" p/ transformar em modelo.
+    ArrayList<Model> localModelsList = new ArrayList<Model>();
+    localModelsList.add(localModel);
+    this.getGlobalLocalDataManager().setLocalModelsList(localModelsList);
 
     return localModel;
 
@@ -465,12 +489,68 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
     this.localProblemCenterPoint = localProblemCenterPoint;
   }
 
-  public LocalProblemParser getLocalProblemParser() {
-    return localProblemParser;
+  public AnalysisModel getLocalAnalysisModel() {
+    return localAnalysisModel;
   }
 
-  public void setLocalProblemParser(LocalProblemParser localProblemParser) {
-    this.localProblemParser = localProblemParser;
+  public void setLocalAnalysisModel(AnalysisModel localAnalysisModel) {
+    this.localAnalysisModel = localAnalysisModel;
+  }
+
+  public ProblemDriver getLocalProblemDriver() {
+    return localProblemDriver;
+  }
+
+  public void setLocalProblemDriver(ProblemDriver localProblemDriver) {
+    this.localProblemDriver = localProblemDriver;
+  }
+
+  public Material getLocalMaterial() {
+    return localMaterial;
+  }
+
+  public void setLocalMaterial(Material localMaterial) {
+    this.localMaterial = localMaterial;
+  }
+
+  public Degeneration getLocalDegeneration() {
+    return localDegeneration;
+  }
+
+  public void setLocalDegeneration(Degeneration localDegeneration) {
+    this.localDegeneration = localDegeneration;
+  }
+
+  public ConstitutiveModel getLocalConstitutiveModel() {
+    return localConstitutiveModel;
+  }
+
+  public void setLocalConstitutiveModel(ConstitutiveModel localConstitutiveModel) {
+    this.localConstitutiveModel = localConstitutiveModel;
+  }
+
+  public String getLocalLabel() {
+    return localLabel;
+  }
+
+  public void setLocalLabel(String localLabel) {
+    this.localLabel = localLabel;
+  }
+
+  public LoadCombination getLocalLoadCombination() {
+    return localLoadCombination;
+  }
+
+  public void setLocalLoadCombination(LoadCombination localLoadCombination) {
+    this.localLoadCombination = localLoadCombination;
+  }
+
+  public ArrayList<EnrichmentType> getLocalEnrichmentsList() {
+    return localEnrichmentsList;
+  }
+
+  public void setLocalEnrichmentsList(ArrayList<EnrichmentType> localEnrichmentsList) {
+    this.localEnrichmentsList = localEnrichmentsList;
   }
 
   // # END GETTERS AND SETTERS #

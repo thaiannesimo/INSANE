@@ -1,15 +1,32 @@
 package br.ufmg.dees.insane.solution.globallocal;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.GFemPlaneStress;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManagerTest2;
 import br.ufmg.dees.insane.solution.globallocal.globalsetuper.GlobalProblemSetuperGFem;
+import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalProblemParser;
 import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuperGfem;
+import br.ufmg.dees.insane.solution.globallocal.solutionmanager.GlobalLocalLinear;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
+import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
 import java.util.ArrayList;
 
@@ -36,6 +53,11 @@ public class SetuperTest {
 
   /** GlobalLocalDataManager. */
   GlobalLocalDataManager gldm = new GlobalLocalDataManager();
+
+  /** LocalProblemParser. */
+  LocalProblemParser lparser = new LocalProblemParser();
+
+  GlobalLocalLinear glLinear = new GlobalLocalLinear();
 
   /** GlobalLocalDataManagerTest2 - classe com modelos preenchidos manualmente. */
   GlobalLocalDataManagerTest2 gldmTest2 = new GlobalLocalDataManagerTest2();
@@ -68,35 +90,36 @@ public class SetuperTest {
    * <p>*NOTE 1*: If you change the models, take a look at each test method and see if they are
    * checking what needs to be checked.
    * 
-   * <p>etc.
    * 
    * @param args string
    */
   public static void main(String[] args) {
+
     SetuperTest setuperTest = new SetuperTest();
 
     setuperTest.setUp();
 
-    setuperTest.testGetGlobalElementsForLocalModel();
+    // setuperTest.testGetGlobalElementsForLocalModel();
 
-    setuperTest.testGetGlobalEnrichedNodes();
+    // setuperTest.testGetGlobalEnrichedNodes();
 
-    setuperTest.testSetBoundaryInformation();
+    // setuperTest.testSetBoundaryInformation();
 
-    setuperTest.testGetLocalModelTfmHeds();
+    // setuperTest.testGetLocalModelTfmHeds();
 
     setuperTest.testSetLocalElementsStage1();
 
-    setuperTest.testSetLocalElementsStage2();
+    // setuperTest.testSetLocalElementsStage2();
 
-    setuperTest.testSetLocalElementsStage3();
+    // setuperTest.testSetLocalElementsStage3();
 
-    setuperTest.testCreateGlDofs();
+    // setuperTest.testCreateGlDofs();
 
     // setuperTest.testEraseGfemGlobalDofs();
-    
-    setuperTest.testLocalProblemParser();
 
+    setuperTest.testBuildLocalModel();
+
+    setuperTest.testGlobalLocalLinear();
   }
 
   // # TEST CLASS METHODS #
@@ -114,15 +137,82 @@ public class SetuperTest {
 
     gldm.setGlobalModel(gldmTest2.fillGlobalModel());
 
-    ArrayList<Model> localModels = new ArrayList<Model>();
-    Model local = gldmTest2.fillLocalModel();
-    localModels.add(local);
-
-    gldm.setLocalModelsList(localModels);
+    // Agora o modelo local já é automaticamente preenchido no GLDM.
+    // ArrayList<Model> localModels = new ArrayList<Model>();
+    // Model local = gldmTest2.fillLocalModel();
+    // localModels.add(local);
+    //
+    // gldm.setLocalModelsList(localModels);
 
     localSetuperGfem.setGlobalLocalDataManager(gldm);
     globalSetuperGfem.setGlobalLocalDataManager(gldm);
     globalSetuperGfem.setLocalSetuperGfem(localSetuperGfem);
+
+    // Label
+    this.localSetuperGfem.setLocalLabel("localModel");
+
+    // AnalysisModel
+    AnalysisModel am = new GFemPlaneStress();
+    this.localSetuperGfem.setLocalAnalysisModel(am);
+
+    // ProblemDriver
+    ProblemDriver pd = new GFemParametric();
+    this.localSetuperGfem.setLocalProblemDriver(pd);
+
+    // ConstitutiveModel
+    ConstitutiveModel cm = new LinearElasticConstModel();
+    this.localSetuperGfem.setLocalConstitutiveModel(cm);
+
+    // Material
+    Material mat = Material.createInstance("LinearElasticIsotropic");
+    mat.setLabel("mat");
+    mat.setMaterialValues(Material.ELASTICITY, 20000);
+    mat.setMaterialValues(Material.POISSON, 0.2);
+    this.localSetuperGfem.setLocalMaterial(mat);
+
+    // Degenerations
+    PrescribedDegeneration deg = new PrescribedDegeneration();
+    deg.setThickness(1.0);
+    deg.setMaterial(mat);
+    deg.setOriginalLabel("deg");
+    deg.setLabel("deg");
+    this.localSetuperGfem.setLocalDegeneration(deg);
+
+    // Loading
+    FemLoading load = new FemLoading();
+    load.setLabel("L1");
+    ScalarFunction sf = new ConstantFunction();
+    sf.setLabel("sf");
+    sf.setAmplitude(1.0);
+    LoadCase lcase = new LoadCase();
+    lcase.setLabel(load.getLabel());
+    lcase.setScalarFunction(sf);
+    lcase.setIsIncremental(false);
+    LoadCombination lcomb = new LoadCombination();
+    lcomb.setLabel("lcomb");
+    lcomb.add(lcase);
+    this.localSetuperGfem.setLocalLoadCombination(lcomb);
+
+    // Enrichment
+
+    PolynomialEnrichment enrich = new PolynomialEnrichment();
+    enrich.setLabel("poly");
+    ArrayList<Integer> parX = new ArrayList<Integer>();
+    parX.add(1);
+    parX.add(0);
+    ArrayList<Integer> parY = new ArrayList<Integer>();
+    parY.add(0);
+    parY.add(1);
+    ArrayList<Integer> parZ = new ArrayList<Integer>();
+    parZ.add(0);
+    parZ.add(0);
+    enrich.setEnrichmentParameters(parX, parY, parZ);
+    ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
+    enrichList.add(enrich);
+    this.localSetuperGfem.setLocalEnrichmentsList(enrichList);
+
+    glLinear.setGlobalLocalDataManager(gldm);
+    glLinear.setGlobalSetuper(globalSetuperGfem);
 
   }
 
@@ -276,11 +366,21 @@ public class SetuperTest {
   }
 
   /**
-   * testLocalProblemParser.
+   * testBuildLocalModel.
    */
-  public void testLocalProblemParser() { 
-    System.out.println("\n### testLocalProblemParser");
+  public void testBuildLocalModel() {
+    System.out.println("\n### testBuildLocalModel");
 
     localSetuperGfem.buildLocalModel();
   }
+
+  /**
+   * testGlobalLocalLinear
+   */
+  public void testGlobalLocalLinear() {
+    System.out.println("\n### testGlobalLocalLinear");
+
+    glLinear.solveGlobalProblem();
+  }
+
 } // end class

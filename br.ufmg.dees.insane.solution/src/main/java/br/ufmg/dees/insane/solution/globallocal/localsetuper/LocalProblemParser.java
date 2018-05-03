@@ -1,152 +1,132 @@
 package br.ufmg.dees.insane.solution.globallocal.localsetuper;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.PlaneStress;
-import br.ufmg.dees.insane.analysismodel.Plate;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
-import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
-import br.ufmg.dees.insane.model.femmodel.shape.CcsUnidimensional;
-import br.ufmg.dees.insane.model.femmodel.shape.NcsQuadrilateral;
-import br.ufmg.dees.insane.model.femmodel.shape.NcsTriangular;
-import br.ufmg.dees.insane.model.femmodel.shape.NcsUnidimensional;
+import br.ufmg.dees.insane.model.femmodel.shape.Q4;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.femmodel.shape.T3;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
-import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
-import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
 
+/**
+ * This class creates a Local GFEM Model from its HalfEdgeDataStructure. The properties of the model
+ * are filled with attributes from the class LocalSetuperGFem.
+ * 
+ * @author Gabriela Fonseca
+ *
+ */
+
 public class LocalProblemParser {
-
-  private AnalysisModel analysisModel = new PlaneStress();
-  private ProblemDriver problemDriver = new GFemParametric();
-  private Material material;
-  private Degeneration degeneration;
-  private ConstitutiveModel constitutiveModel;
-  private String label;
-
-  private Shape shape;
-  private CcsUnidimensional ccsUnidimensionalShape;
-  private NcsUnidimensional ncsUnidimensionalShape;
-  private NcsTriangular ncsTriangularShape;
-  private NcsQuadrilateral ncsQuadrilateralShape;
 
   /**
    * Default constructor.
    */
   public LocalProblemParser() {
 
-    this.setAnalysisModel(analysisModel);
-
-    this.setConstitutiveModel(constitutiveModel);
-    this.setCcsUnidimensionalShape(ccsUnidimensionalShape);
-    this.setConstitutiveModel(constitutiveModel);
-    this.setDegeneration(degeneration);
-    this.setLabel(label);
-    this.setMaterial(material);
-    this.setNcsQuadrilateralShape(ncsQuadrilateralShape);
-    this.setNcsTriangularShape(ncsTriangularShape);
-    this.setNcsUnidimensionalShape(ncsUnidimensionalShape);
-    this.setProblemDriver(problemDriver);
-    this.setShape(ccsUnidimensionalShape);
-
   }
 
   /**
-   * Builds the GFEM local model.
+   * Builds a GFEM Local Model.
    * 
-   * @param dataStructure The HEDS of the local model.
+   * @author Gabriela Fonseca
+   * 
+   * @param localHeds The HalfEdgeDataStructure of the adaptive local model.
+   * @param localLabel The label of the adaptive local model.
+   * @param localAnalysisModel The AnalysisModel of the adaptive local model.
+   * @param localProblemDriver The ProblemDriver of the adaptive local model.
+   * @param localMaterial The Material of the adaptive local model.
+   * @param localDegeneration The Degeneration of the adaptive local model.
+   * @param localConstitutiveModel The Constitutive Model of the adaptive local model.
+   * @param localLoadCombination The LoadCombination of the adaptive local model.
+   * @param localEnrichmentsList The enrichment list of the adaptive local model.
+   * 
    * @return A local Model.
    */
-  public GFemModel buildFemModel(HalfEdgeDataStructure dataStructure) {
-
-    AnalysisModel am = new PlaneStress();
-    this.setAnalysisModel(am);
-
-    // Problem Driver
-    ProblemDriver pd = new GFemParametric();
-    this.setProblemDriver(pd);
-
-    Material mat = Material.createInstance("LinearElasticIsotropic");
-    mat.setLabel("mat");
-    mat.setMaterialValues(Material.ELASTICITY, 20000);
-    mat.setMaterialValues(Material.POISSON, 0.2);
-    this.setMaterial(mat);
-
-    // Degenerations
-    PrescribedDegeneration deg = new PrescribedDegeneration();
-    deg.setThickness(1.0);
-    deg.setMaterial(mat);
-    this.setDegeneration(deg);
-
-    FemLoading load = new FemLoading();
-    load.setLabel("L1");
-
-    ScalarFunction sf = new ConstantFunction();
-    sf.setLabel("sf");
-    sf.setAmplitude(1.0);
-
-    LoadCase lcase = new LoadCase();
-    lcase.setLabel(load.getLabel());
-    lcase.setScalarFunction(sf);
-    lcase.setIsIncremental(false);
-
-    LoadCombination lcomb = new LoadCombination();
-    lcomb.setLabel("lcomb");
-    lcomb.add(lcase);
+  public static GFemModel buildFemModel(HalfEdgeDataStructure localHeds, String localLabel,
+      AnalysisModel localAnalysisModel, ProblemDriver localProblemDriver, Material localMaterial,
+      Degeneration localDegeneration, ConstitutiveModel localConstitutiveModel, LoadCombination localLoadCombination,
+      ArrayList<EnrichmentType> localEnrichmentsList) {
 
     GFemModel model = new GFemModel();
 
-    model.add(this.getDegeneration());
+    model.setLabel(localLabel);
 
-    model.add(this.getConstitutiveModel());
-    model.add(this.getMaterial());
+    model.setGlobalAnalysisModel(localAnalysisModel);
 
-    // the FEM Model label
-    model.setLabel(this.getLabel());
+    model.add(localAnalysisModel);
 
-    // the analysis model
-    model.setGlobalAnalysisModel(this.getAnalysisModel());
-    model.add(this.getAnalysisModel());
+    model.setProblemDriver(localProblemDriver);
 
-    // the problem driver
-    model.setProblemDriver(this.getProblemDriver());
+    model.add(localMaterial);
 
-    model.add(lcomb);
-    model.add(sf);
-    model.add(load);
+    model.add(localDegeneration);
 
-    // the materials
+    model.add(localConstitutiveModel);
 
-    // the degeneration
+    model.add(localLoadCombination);
 
-    // the constitutive models
+    if (localEnrichmentsList != null) {
+      for (EnrichmentType enrichment : localEnrichmentsList) {
+        model.add(enrichment);
 
-    // the shapes
+      }
+    }
 
-    // creating the nodes
-    ArrayList<String> dofLabels = this.getAnalysisModel().getDofLabels().getPointValue();
-    for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
-      Vertex vertex = dataStructure.getVerticesList().get(i);
+    // NodesList
+    for (Node node : fillNodesList(localHeds, localAnalysisModel, localEnrichmentsList)) {
+      model.add(node);
+
+    }
+
+    // ElementsList
+    for (Element element : fillElementsList(localHeds, localAnalysisModel, localProblemDriver, localDegeneration,
+        localConstitutiveModel, localEnrichmentsList)) {
+      model.add(element);
+    }
+
+    return model;
+  }
+
+  /**
+   * Returns the list of Nodes of the adaptive local Model.
+   * 
+   * @author Gabriela Fonseca
+   * 
+   * @param localHeds The HalfEdgeDataStructure of the adaptive local model.
+   * @param localAnalysisModel The AnalysisModel of the adaptive local model.
+   * @param localEnrichmentsList The enrichment list of the adaptive local model.
+   * 
+   * @return A list of Nodes.
+   */
+  public static ArrayList<Node> fillNodesList(HalfEdgeDataStructure localHeds, AnalysisModel localAnalysisModel,
+      ArrayList<EnrichmentType> localEnrichmentsList) {
+
+    ArrayList<Node> nodesList = new ArrayList<Node>();
+
+    ArrayList<String> dofLabels = localAnalysisModel.getDofLabels().getPointValue();
+
+    for (int i = 0; i < localHeds.getVerticesList().size(); i++) {
+      Vertex vertex = localHeds.getVerticesList().get(i);
       Node node = new Node();
 
       node.setLabel(vertex.getId());
@@ -173,53 +153,161 @@ public class LocalProblemParser {
 
       }
 
+      // EnrichmentType
+      if (localEnrichmentsList != null) {
+
+        for (EnrichmentType enrichmentType : localEnrichmentsList) {
+          node.setNodeValues(Node.ENRICHMENT_TYPE, enrichmentType);
+
+        }
+        EnrichmentType enrichment;
+        try {
+          enrichment = localEnrichmentsList.get(0);
+        } catch (Exception e) {
+          enrichment = null;
+        }
+
+        // Scaling factor
+        DoublePointValues dpv = new DoublePointValues();
+        double h = 0.0;
+        if (enrichment instanceof PolynomialEnrichment) {
+          for (int j = 0; j < localHeds.getFacesList().size(); j++) {
+            Face face = localHeds.getFacesList().get(j);
+            if (face.contains(vertex)) {
+              for (int k = 0; k < face.getLoopList().get(0).getHalfEdgeList().size(); k++) {
+                double dist = vertex.distanceTo(face.getLoopList().get(0).getHalfEdgeList().get(k).getVertex());
+                if (dist > h) {
+                  h = dist;
+                }
+              }
+            }
+          }
+        } else {
+          h = 1.0;
+        }
+        dpv.addPointValue(h);
+        node.setNodeValues(Node.SCALING_FACTOR, dpv);
+
+        ArrayList<String> enrichmentDofLabels = new ArrayList<String>();
+        enrichmentDofLabels.addAll(dofLabels);
+
+        if (enrichment instanceof PolynomialEnrichment) {
+
+          for (int j = 0; j < dofLabels.size()
+              * ((PolynomialEnrichment) enrichment).getEnrichmentParametersX().size(); j++) {
+            enrichmentDofLabels.add("e" + (j + 1));
+          }
+        }
+        StringPointValues spvDofLabels = new StringPointValues();
+        for (int j = 0; j < enrichmentDofLabels.size(); j++) {
+          spvDofLabels.addPointValue(enrichmentDofLabels.get(j));
+
+          try {
+            restraints.addPointValue((Boolean) vertex.getValue("RESTRAINTS-" + enrichmentDofLabels.get(j)));
+          } catch (NullPointerException e) {
+            restraints.addPointValue(false);
+          }
+
+          try {
+            preDisplacements.addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + enrichmentDofLabels.get(j)));
+          } catch (NullPointerException e) {
+            preDisplacements.addPointValue(0.0);
+          }
+        }
+
+        node.setNodeValues(Node.DOF_LABELS, spvDofLabels);
+      } else {
+        node.setNodeValues(Node.DOF_LABELS, dofLabels);
+      }
+
       node.setNodeValues(Node.RESTRAINTS, restraints);
-      node.setNodeValues(Node.DOF_LABELS, dofLabels);
+      node.setNodeValues(Node.PRE_STATE_VARIABLE, preDisplacements);
 
       node.setAngle(0.0);
-      model.add(node);
+
+      nodesList.add(node);
+
     }
 
-    // creating the elements
+    return nodesList;
+
+  }
+
+  /**
+   * Returns the list of Nodes of the adaptive local Model.
+   * 
+   * @author Gabriela Fonseca
+   * 
+   * @param localHeds The HalfEdgeDataStructure of the adaptive local model.
+   * @param localAnalysisModel The AnalysisModel of the adaptive local model.
+   * @param localProblemDriver The ProblemDriver of the adaptive local model.
+   * @param localDegeneration The Degeneration of the adaptive local model.
+   * @param localConstitutiveModel The ConstitutiveModel of the adaptive local model.
+   * @param localEnrichmentsList The enrichment list of the adaptive local model.
+   * 
+   * @return A list of Elements.
+   */
+  public static ArrayList<Element> fillElementsList(HalfEdgeDataStructure localHeds, AnalysisModel localAnalysisModel,
+      ProblemDriver localProblemDriver, Degeneration localDegeneration, ConstitutiveModel localConstitutiveModel,
+      ArrayList<EnrichmentType> localEnrichmentsList) {
+
+    ArrayList<Element> elementsList = new ArrayList<Element>();
+
+    Shape shape;
 
     ArrayList<Vertex> incidence = new ArrayList<Vertex>();
 
-    for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
-      Face face = dataStructure.getFacesList().get(i);
+    for (int i = 0; i < localHeds.getFacesList().size(); i++) {
+      Face face = localHeds.getFacesList().get(i);
       ParametricElement element = null;
 
       if (face.getLoopList().get(0).getHalfEdgeList().size() == 3) {
         element = new Triangular();
+        shape = new T3();
+        element.setShape(shape);
+
+        int[] defaultIntegrationOrder = element.getShape().getDerivedIntegrationOrder();
+        int[] integrationOrder = new int[3];
+
+        if (localEnrichmentsList != null) {
+          for (int j = 0; j < defaultIntegrationOrder.length; j++) {
+            integrationOrder[j] = 2 * defaultIntegrationOrder[j] + 1;
+          }
+        } else {
+          integrationOrder[0] = defaultIntegrationOrder[0];
+          integrationOrder[1] = 0;
+          integrationOrder[2] = 0;
+
+        }
+
+        element.setIntegrationOrder(integrationOrder);
+
       } else {
         element = new Quadrilateral();
+        shape = new Q4();
+        element.setShape(shape);
+        int[] defaultIntegrationOrder = element.getShape().getDerivedIntegrationOrder();
+        int[] integrationOrder = new int[3];
+
+        if (localEnrichmentsList != null) {
+          for (int j = 0; j < defaultIntegrationOrder.length; j++) {
+            integrationOrder[j] = 2 * defaultIntegrationOrder[j];
+          }
+        } else {
+          integrationOrder[0] = defaultIntegrationOrder[0];
+          integrationOrder[1] = defaultIntegrationOrder[1];
+          integrationOrder[2] = 0;
+
+        }
+
+        element.setIntegrationOrder(integrationOrder);
       }
 
       element.setLabel(face.getId());
-      element.setAnalysisModel(this.getAnalysisModel());
-      element.setProblemDriver(this.getProblemDriver());
-      if (element instanceof Triangular) {
-        element.setShape(this.getNcsTriangularShape());
-        int integrationOrder = 2;
-        int[] io = new int[3];
-        io[0] = integrationOrder;
-        io[1] = integrationOrder;
-        io[2] = 0;
-
-        element.setIntegrationOrder(io);
-
-      } else {
-        element.setShape(this.getNcsQuadrilateralShape());
-
-        int integrationOrder = 4;
-        int[] io = new int[3];
-        io[0] = integrationOrder;
-        io[1] = 0;
-        io[2] = 0;
-
-        element.setIntegrationOrder(io);
-      }
-      element.setConstitutiveModel(this.getConstitutiveModel());
-      element.addDegeneration(this.getDegeneration());
+      element.setAnalysisModel(localAnalysisModel);
+      element.setMyProblemDriver(localProblemDriver);
+      element.setConstitutiveModel(localConstitutiveModel);
+      element.addDegeneration(localDegeneration);
 
       incidence.clear();
       HalfEdge halfEdge;
@@ -230,118 +318,48 @@ public class LocalProblemParser {
       }
       incidence.addAll(face.getInternalVertices());
 
-      ArrayList<ElementNode> list = new ArrayList<ElementNode>();
+      ArrayList<ElementNode> elementNodesList = new ArrayList<ElementNode>();
       for (int j = 0; j < incidence.size(); j++) {
         ElementNode elementNode = new ElementNode();
-        elementNode.setNode(model.getNode(incidence.get(j).getId()));
-
+        ArrayList<Node> nodesList = fillNodesList(localHeds, localAnalysisModel, localEnrichmentsList);
+        elementNode.setNode(getNodeFromNodesList(nodesList, incidence.get(j).getId()));
         elementNode.setAngle(0.0);
-        list.add(elementNode);
+        elementNodesList.add(elementNode);
       }
 
-      element.setIncidence(list);
-      model.add(element);
+      element.setIncidence(elementNodesList);
+      elementsList.add(element);
+
+      // Elemento paramétrico dentro de GFemElement. Manter?
+      // Element oldElm = elm;
+      // elm = new GFemElement();
+      // elm.setParametricElm(oldElm);
     }
 
-    return model;
+    return elementsList;
+
   }
 
   /**
-   * Returns the rotation matrix.
+   * Returns the Node specified by its label.
    * 
-   * @param cN the matrix
-   * @return the matrix
+   * @author Gabriela Fonseca
+   * 
+   * @param nodesList A list of Nodes
+   * @param id The specified label.
+   * 
+   * @return A Node.
    */
-  public IMatrix getEdgeRotationMatrix(IMatrix cN) {
-    return ((Plate) this.getAnalysisModel()).getEdgeRotationMatrix(cN);
-  }
+  public static Node getNodeFromNodesList(ArrayList<Node> nodesList, String id) {
+    Node auxNode = null;
+    for (Node node : nodesList) {
+      String nodeId = node.getLabel();
+      if (nodeId.equals(id)) {
+        auxNode = node;
+      }
 
-  public AnalysisModel getAnalysisModel() {
-    return analysisModel;
-  }
-
-  public void setAnalysisModel(AnalysisModel analysisModel) {
-    this.analysisModel = analysisModel;
-  }
-
-  public ProblemDriver getProblemDriver() {
-    return problemDriver;
-  }
-
-  public void setProblemDriver(ProblemDriver problemDriver) {
-    this.problemDriver = problemDriver;
-  }
-
-  public Material getMaterial() {
-    return material;
-  }
-
-  public void setMaterial(Material material) {
-    this.material = material;
-  }
-
-  public Degeneration getDegeneration() {
-    return degeneration;
-  }
-
-  public void setDegeneration(Degeneration degeneration) {
-    this.degeneration = degeneration;
-  }
-
-  public void setLabel(String label) {
-    this.label = label;
-  }
-
-  public Shape getShape() {
-    return shape;
-  }
-
-  public void setShape(Shape shape) {
-    this.shape = shape;
-  }
-
-  public CcsUnidimensional getCcsUnidimensionalShape() {
-    return ccsUnidimensionalShape;
-  }
-
-  public void setCcsUnidimensionalShape(CcsUnidimensional ccsUnidimensionalShape) {
-    this.ccsUnidimensionalShape = ccsUnidimensionalShape;
-  }
-
-  public NcsUnidimensional getNcsUnidimensionalShape() {
-    return ncsUnidimensionalShape;
-  }
-
-  public void setNcsUnidimensionalShape(NcsUnidimensional ncsUnidimensionalShape) {
-    this.ncsUnidimensionalShape = ncsUnidimensionalShape;
-  }
-
-  public NcsTriangular getNcsTriangularShape() {
-    return ncsTriangularShape;
-  }
-
-  public void setNcsTriangularShape(NcsTriangular ncsTriangularShape) {
-    this.ncsTriangularShape = ncsTriangularShape;
-  }
-
-  public NcsQuadrilateral getNcsQuadrilateralShape() {
-    return ncsQuadrilateralShape;
-  }
-
-  public void setNcsQuadrilateralShape(NcsQuadrilateral ncsQuadrilateralShape) {
-    this.ncsQuadrilateralShape = ncsQuadrilateralShape;
-  }
-
-  public ConstitutiveModel getConstitutiveModel() {
-    return constitutiveModel;
-  }
-
-  public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
-    this.constitutiveModel = constitutiveModel;
-  }
-
-  public String getLabel() {
-    return label;
+    }
+    return auxNode;
   }
 
 }
