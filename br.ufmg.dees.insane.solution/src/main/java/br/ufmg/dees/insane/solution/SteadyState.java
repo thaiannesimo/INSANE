@@ -138,6 +138,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
             f = ((MfreeAssembler) this.assembler).getQlm();
           } else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
             f = ((MfreeAssembler) this.assembler).getRpm();
+            System.out.println("steadyState - getRpm: " + f);
           } else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
             f = ((MfreeAssembler) this.assembler).getRNm();
             f.add(((MfreeAssembler) this.assembler).getRNmComplementary());
@@ -260,7 +261,12 @@ public class SteadyState extends Solution implements Observer, Serializable {
         int ngl = forc.getSize();
         System.out.println("Strain Energy = " + strainEnergy);
         System.out.println("Degrees of freedom = " + ngl);
-
+               
+        //to compare with GL
+       // desl = assembler.getXu();
+       //  forc = assembler.getFp();
+       //  strainEnergy = (desl.dot(forc)) / 2;
+         System.out.println("Strain Energy = " + strainEnergy);
       }
       
       IVector desl = assembler.getX();

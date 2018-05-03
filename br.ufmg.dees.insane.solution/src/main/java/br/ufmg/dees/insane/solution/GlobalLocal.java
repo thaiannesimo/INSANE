@@ -422,7 +422,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                 f = ((MfreeAssembler) this.localAssembler).getQlm();
               } else if (this.localAssembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
                 f = ((MfreeAssembler) this.localAssembler).getRpm();
-                System.out.println("globalocal: f: " + f);
+                System.out.println("globalocal: getRpm: " + f);
               } else if (this.localAssembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
                 f = ((MfreeAssembler) this.localAssembler).getRNm();
                 f.add(((MfreeAssembler) this.localAssembler).getRNmComplementary());
@@ -481,7 +481,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           IVector forc = localAssembler.getFp();
           System.out.println("globalocal: forc: " + forc);
           double strainEnergy = (desl.dot(forc)) / 2;
-          System.out.println("\nStrain Energy, 2nd step = " + strainEnergy);
+          System.out.println("\n pseudo Strain Energy, 2nd step = " + strainEnergy);
           
 //          interacIntegral = new StressIntensityFactors(crackTipPoint, theta, 2 * integralRadiusMultiplier, fracModes, localAssembler.getModel());
 //          KI = interacIntegral.getInteractionIntegral().get(0);

@@ -490,6 +490,7 @@ public class HpCloudAssembler extends MfreeAssembler {
         }
       }
     }
+    rpm.scale(((MfreeModel) this.getModel()).getPenaltyParameter());
     return (rpm);
   }
 
