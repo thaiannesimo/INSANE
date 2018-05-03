@@ -174,7 +174,7 @@ public abstract class Particle {
     this.constitutiveModel = constitutiveModel;
   }
   
-  public abstract ArrayList<IPoint3d> getDiscretizedShape(int numberDiv);
+  //public abstract ArrayList<IPoint3d> getDiscretizedShape(int numberDiv);
 
   /**
    * @param div number of points on the boundary of the particle.

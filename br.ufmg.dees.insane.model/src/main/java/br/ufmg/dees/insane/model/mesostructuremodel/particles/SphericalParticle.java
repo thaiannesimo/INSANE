@@ -112,11 +112,6 @@ public class SphericalParticle extends Particle {
     return circle ;
   }
 
-  @Override
-  public ArrayList<IPoint3d> getDiscretizedShape(int div) {
-    ArrayList<IPoint3d> pointShape = new ArrayList<IPoint3d>();
-    return pointShape = ((Circle) this.getShape()).divideCircle(div);
-  }
 
   @Override
   public ArrayList<IPoint3d> getDiscretizedShape(int numberDiv) {

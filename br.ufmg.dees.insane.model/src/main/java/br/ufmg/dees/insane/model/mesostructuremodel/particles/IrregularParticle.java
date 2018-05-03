@@ -146,15 +146,6 @@ public class IrregularParticle extends Particle {
     this.shape = polygon;
   }
   
- /**
-  * Returns the points that discribe the polygon vertex/ corners. 
-  * NOTE: This methos isn´t dividing yet.
-  * @author Marcella
-  */
-  @Override
-  public ArrayList<IPoint3d> getDiscretizedShape(int div) {
-    return ((IPolygon) this.getShape()).getPointsList();
-  }
 
   @Override
   public ArrayList<IPoint3d> getDiscretizedShape(int numberDiv) {
