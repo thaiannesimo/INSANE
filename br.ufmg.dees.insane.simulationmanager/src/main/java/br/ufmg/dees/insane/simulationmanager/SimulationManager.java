@@ -50,45 +50,81 @@ import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.conditions.BoundaryConditionsSet;
 import br.ufmg.dees.insane.conditions.CombinationSet;
 import br.ufmg.dees.insane.conditions.Conditions;
-import br.ufmg.dees.insane.initialconditions.InitialConditionSet;
-import br.ufmg.dees.insane.initialconditions.StateVariableInitialCondition;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
-import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
+import br.ufmg.dees.insane.model.modeldatamanager.ModelDataManager;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.solution.Solution;
-import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryCondition;
-import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCase;
-import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCombination;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
-import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
-import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
-import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+import br.ufmg.dees.insane.util.values.ValueCombination;
+import setuper.Setuper;
 
 /**
  * Manage the solution of the referred model.
  * @author Guilherme Botelho, Roque Pitangueira, Rodrigo Peixoto
  * @since October 2017
  */
-public abstract class SimulationManager {
+public class SimulationManager {
 
-  protected String discreteModelType;
-  protected String solutionType;
-  protected String stateVarBcId;
-  protected String dualVarBcId;
-  protected String initialConditionId;
-  protected Model model;
-  protected Solution solution;
-  protected Assembler assembler;
-  protected Conditions conditions;
+  private boolean autoFilled;
+  private TestDataManager dataManager;
+  private Solution solution;
+  private Assembler assembler;
+  private Conditions conditions;
+  private Setuper setuper;
+  private CombinationSet activeCombSet;
+  
+  
+  
+  public boolean isAutoFilled() {
+    return autoFilled;
+  }
+
+  public void setAutoFilled(boolean autoFilled) {
+    this.autoFilled = autoFilled;
+  }
+
+  public SimulationManager() {
+    this.dataManager = new TestDataManager();
+  }
+  
+  public boolean isDefault() {
+    return autoFilled;
+  }
+  
+   
+  public String getDualVarBcId() {
+    String bcSetId = activeCombSet.getBoundaryConditionSetId();
+    BoundaryConditionsSet bcSetAux = conditions.getBoundaryconditionSet(bcSetId);
+    return bcSetAux.getDualVarBcId();    
+  }
+  
+  public LoadCombination getDualVarBc(int q) {
+    return dataManager.getModel().getLoadCombinationsList().get(q);    
+  }
+  
+  public TestDataManager getDataManager() {
+    return dataManager;
+  }
+
+  public void setDataManager(TestDataManager dataManager) {
+    this.dataManager = dataManager;
+  }
+
+  public Setuper getSetuper() {
+    return setuper;
+  }
+
+  public void setSetuper(Setuper setuper) {
+    this.setuper = setuper;
+  }
 
   /**
    * Solve the modeled problem for its various combinations.
@@ -102,35 +138,41 @@ public abstract class SimulationManager {
    * Auxiliary method for looping through the combinations solving each one.
    */
   protected void loopThroughCombinationsAndSolve() {
-    Iterator<CombinationSet> combSetsListIterator = conditions
-        .getCombinationsSetsList().iterator();
-    while (combSetsListIterator.hasNext()) {
-      CombinationSet activeCombSet = combSetsListIterator.next();
-      solveforBcsCombinationsSet(activeCombSet);
-      if (combSetsListIterator.hasNext()) {
-        resetNodes();
+    if (conditions != null) {
+      Iterator<CombinationSet> combSetsListIterator = conditions
+          .getCombinationsSetsList().iterator();
+      while (combSetsListIterator.hasNext()) {
+        this.activeCombSet = combSetsListIterator.next();
+        solveforBcsCombinationsSet(activeCombSet);
+        if (combSetsListIterator.hasNext()) {
+          setuper.resetValues(this);
+        }     
       }
-    }    
-    
-    
-    
-    
-//    Iterator<BoundaryConditionsSet> bcSetsListIterator = conditions
-//        .getBoundaryConditionsSetsList(Conditions.singlePhysicsBcs).iterator();
-//    while (bcSetsListIterator.hasNext()) {
-//      BoundaryConditionsSet activeBcSet = bcSetsListIterator.next();
-//      solveforBcsCombinationsSet(activeBcSet);
-//      if (bcSetsListIterator.hasNext()) {
-//        resetNodes();
-//      }
-//    }
+    }  
+    Iterator<LoadCombination> it = dataManager.getModel().getLoadCombinationsList().iterator();
+    while (it.hasNext()) {
+      LoadCombination loadCombination = it.next();
+      this.getSolution().setLoadCombination(loadCombination);
+      // applying penalty method (only in GFemModel)
+      if ((dataManager.getModel() instanceof GFemModel)
+          && (!((GFemModel) assembler.getModel()).getRestraintCombinationsList().isEmpty())) {
+        Iterator<ValueCombination> ite = ((GFemModel) assembler.getModel()).getRestraintCombinationsList().iterator();
+        ValueCombination restraintCombination = ite.next();
+        this.getSolution().setRestraintCombination(restraintCombination);
+      }
+      try {
+        this.getSolution().execute();
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+    }
   }
 
   /**
    * Set the assembler before solving.
    */
   protected void init() {
-    initAssembler();
+    setModelOnAssembler();
     setAssemblerOnSolution();
   }
 
@@ -138,219 +180,17 @@ public abstract class SimulationManager {
    * Solves the model for a specific set of boundary conditions 
    * @param bcSet The Boundary conditions set.
    */
-  protected void solveforBcsCombinationsSet(CombinationSet combSet) {
-    
-    String bcSetId = combSet.getBoundaryConditionSetId();
-    initialConditionId = combSet.getInitialConditionSetId();
-    
+  protected void solveforBcsCombinationsSet(CombinationSet combSet) {    
+    String bcSetId = combSet.getBoundaryConditionSetId();  
     BoundaryConditionsSet bcSet = conditions.getBoundaryconditionSet(bcSetId);    
-    stateVarBcId = bcSet.getStateVarBcId();
-    dualVarBcId = bcSet.getDualVarBcId();
-    
-    applyBoundaryConditions();    
+    this.setuper.applyBoundaryConditions(this, bcSet.getStateVarBcId(), bcSet.getDualVarBcId());    
     try {
       solution.getAssembler().numberEquations();
-      applyInitialCondition();
       solution.execute();        
     } catch (Exception e) {
       e.printStackTrace();
     }
-    
-//    stateVarBcId = bcSet.getStateVarBcId();
-//    dualVarBcId = bcSet.getDualVarBcId();
-//    applyBoundaryConditions();
-//    try {
-//      solution.getAssembler().numberEquations();
-//      solution.execute();        
-//    } catch (Exception e) {
-//      e.printStackTrace();
-//    }
   }
-  
-  private void clearPrevousIc() {
-    Node aux;
-    Iterator<Node> nodes = model.getNodesList().iterator();
-    while (nodes.hasNext()) {
-      aux = nodes.next();
-      aux.setNodeValues(Node.STATE_VARIABLE, this.emptyStateVarValues());
-    } 
-  }
-  
-  public DoublePointValues emptyStateVarValues() {
-    DoublePointValues dpv = new DoublePointValues();
-    int numberOfDof = model.getNodesList().get(0).getNumberOfDegreesOfFreedom();
-    for (int i = 0 ;i < numberOfDof; i++) {
-      dpv.addPointValue(0.0);    
-    }      
-    return dpv;
-  }
-  
-
-  
-  
-  private void applyInitialCondition() {
-    this.clearPrevousIc();
-    try {
-      //Get the initial condition set
-      InitialConditionSet icSet = conditions.getInitialConditionSet(initialConditionId);
-      //Apply the condition to the nodes:
-      Iterator<StateVariableInitialCondition> icIterator = icSet.getInitialConditions().iterator();
-      while (icIterator.hasNext()) {
-        StateVariableInitialCondition iniCond = icIterator.next();
-        StringPointValues entities = iniCond.getEntitiesList();
-        DoublePointValues values = iniCond.getValues();
-        for (int i = 0; i < entities.getSize() ; i++) {
-          String nodeAux = entities.getStringPointValue(i);
-          model.getNode(nodeAux).setNodeValues(Node.STATE_VARIABLE, new DoublePointValues(values));
-        }
-      }      
-    } catch (NullPointerException e) {
-      
-    }
-    
-  }
-
-  /**
-   * Resets the model to begin a new analysis.
-   */
-  protected void resetModel() {
-    Iterator<Element> elemListIter = model.getElementsList().iterator();
-    while (elemListIter.hasNext()) {
-      Element element = elemListIter.next();
-      element.resetDegenerationsList();
-    }
-    model.init();
-  }
-
-  /**
-   * Resets the information into the nodes to an empty state.
-   */
-  protected void resetNodes() {
-    if (! (conditions.getStateVarBcCombinations().isEmpty())) {
-      Iterator<Node> nodeIterator = model.getNodesList().iterator();
-      while (nodeIterator.hasNext()) {
-        Node node = nodeIterator.next();
-        node.assignInitialState();
-        node.setNodeValues(Node.RESTRAINTS, this.getEmptyRestraints());
-        node.setNodeValues(Node.PRE_STATE_VARIABLE, this.emptyPrescribedValues());
-        node.setNodeValues(Node.DOF_LABELS, model.getGlobalAnalysisModel().getDofLabels());
-      }
-    }
-  }
-
-  /**
-   * Auxiliary method for mounting a BooleanPointValues representing
-   * the restraints on a node on its initial state (free).
-   * @return A new vector whose size is given by the number of degrees
-   *     of freedom of the node.
-   */
-  private BooleanPointValues getEmptyRestraints() {
-    BooleanPointValues bpv = new BooleanPointValues();
-    int numberOfDof = model.getNodesList().get(0).getNumberOfDegreesOfFreedom();
-    for (int i = 0; i < numberOfDof; i++) {
-      bpv.addPointValue(false);
-    }          
-    return bpv;
-  }
-
-  /**
-   * Auxiliary method for mounting a DoublePointValues representing
-   * the prescribed values on a node state variable on its initial state (free).
-   * @return A new vector whose size is given by the number of degrees
-   *     of freedom of the node.
-   */
-  private DoublePointValues emptyPrescribedValues() {
-    DoublePointValues dpv = new DoublePointValues();
-    int numberOfDof = model.getNodesList().get(0).getNumberOfDegreesOfFreedom();
-    for (int i = 0 ;i < numberOfDof; i++) {
-      dpv.addPointValue(0.0);    
-    }      
-    return dpv;
-  }  
-
-  /**
-   * Auxiliary method to apply the current boundary conditions.
-   */
-  protected void applyBoundaryConditions() {
-    applyStateVarBoundaryCondition();
-    applyDualVarBoundaryCondition();    
-  }
-
-  /**
-   * Auxiliary method to apply the current state variable boundary condition.
-   */
-  protected void applyStateVarBoundaryCondition() {
-    //Check for compatibility with older versions of Insane
-    //where the restraints were directly applied to the nodes.
-    if (! conditions.getStateVarBcs().isEmpty()) {
-      StateVariableBoundaryConditionCombination svbcc = 
-          conditions.getStateVarBcCombination(stateVarBcId);
-      Iterator<StateVariableBoundaryConditionCase> cases = 
-          svbcc.getStateVariableBoundaryConditionCases().iterator();
-      StateVariableBoundaryConditionCase bcCase;
-      while (cases.hasNext()) {
-        //Apply the boundary conditions into the model
-        bcCase = cases.next();
-        StateVariableBoundaryCondition stateVarBc = bcCase.getStateVariableBoundaryCondition();
-        BooleanPointValues affectedDofs = stateVarBc.getAffectedDofs();
-        DoublePointValues prescribedValues = stateVarBc.getPrescribedValues();
-        Iterator<String> nodeListIterator = stateVarBc.getEntitiesList()
-            .getStringPointValue().iterator();
-        while (nodeListIterator.hasNext()) {
-          Node auxNode = model.getNode(nodeListIterator.next());
-          //check whether the node has been previously initialized.
-          if (auxNode.getNodeValues().containsKey(Node.RESTRAINTS)
-              && auxNode.getNodeValues().containsKey(Node.PRE_STATE_VARIABLE)) {
-
-            BooleanPointValues rest = (BooleanPointValues)auxNode
-                .getNodeValues(Node.RESTRAINTS);           
-            DoublePointValues preValues = (DoublePointValues)auxNode
-                .getNodeValues(Node.PRE_STATE_VARIABLE);
-            //check whether the actual restraint contains any dof restrained          
-            boolean containsRestrainedDof = false;
-            for (int i = 0; i < rest.getSize(); i++) {
-              if (rest.getBooleanPointValue(i) == true) {
-                containsRestrainedDof = true;
-              }
-            }
-            if (containsRestrainedDof == false) {
-              auxNode.setNodeValues(Node.RESTRAINTS, affectedDofs);
-              auxNode.setNodeValues(Node.PRE_STATE_VARIABLE, prescribedValues);
-            } else { //Manage the conflict           
-              if (svbcc.getConfictSolutionStrategy().equalsIgnoreCase(
-                  StateVariableBoundaryConditionCombination.REPLACE_STRATEGY)) {
-                auxNode.setNodeValues(Node.RESTRAINTS, affectedDofs);
-                auxNode.setNodeValues(Node.PRE_STATE_VARIABLE, prescribedValues);
-              }
-              if (svbcc.getConfictSolutionStrategy().equalsIgnoreCase(
-                  StateVariableBoundaryConditionCombination.COMBINE_STRATEGY)) {
-                BooleanPointValues combined = stateVarBc.combineConditions(rest);
-                auxNode.setNodeValues(Node.RESTRAINTS, combined);
-                //Redefines the prescribed values based on the latest bc
-                for (int i = 0 ; i < combined.getSize() ; i++) {
-                  if (combined.getBooleanPointValue(i) == true) {
-                    preValues.setPointValueAsDouble(i, prescribedValues.getDoublePointValue(i));
-                  }
-                }
-                auxNode.setNodeValues(Node.PRE_STATE_VARIABLE, preValues);
-              } //End of solution of conflict by combine strategy
-            } //End of conflict management
-          } else {          
-            auxNode.setNodeValues(Node.RESTRAINTS, affectedDofs);
-            auxNode.setNodeValues(Node.PRE_STATE_VARIABLE, prescribedValues);
-          }          
-        } // End of node list iterator
-      } //End of cases to be combined
-    } //End of the checking of list emptiness
-  }
-
-  /**
-   * Auxiliary method to apply the current dual variable boundary condition.
-   */
-  protected void applyDualVarBoundaryCondition() {
-    LoadCombination lc = model.getLoadCombination(dualVarBcId);
-    solution.setLoadCombination(lc);
-  }  
 
 
 
@@ -363,16 +203,10 @@ public abstract class SimulationManager {
   }
 
   /**
-   * Auxiliary method for setting the Model on the Assembler.
-   */
-  protected void setModelOnAssembler() {
-    assembler.setModel(this.model);
-  }
-
-  /**
    * Auxiliary method for initializing the Assembler.
    */
-  protected void initAssembler() {
+  protected void setModelOnAssembler() {
+    Model model = this.dataManager.getModel();
     this.assembler = null;
     if (model instanceof XFemModel) {
       assembler = new XFemAssembler();
@@ -432,65 +266,15 @@ public abstract class SimulationManager {
         assembler = new FemAssembler();
       }
     }
-    assembler.setModel(this.model);
-  }
-
-
-  protected abstract void mountIndependentVector();
-
-  protected abstract void applyStateVariableBoundaryCondition();
-
-  protected abstract void applyDualVariableBoundaryConditions();
-
-  protected abstract void startSolution();
-
-
-  public String getDiscreteModelType() {
-    return discreteModelType;
-  }
-
-  public void setDiscreteModelType(String discreteModelType) {
-    this.discreteModelType = discreteModelType;
-  }
-
-  public String getSolutionType() {
-    return solutionType;
-  }
-
-  public void setSolutionType(String solutionType) {
-    this.solutionType = solutionType;
-  }
-
-  public String getStateVarBcId() {
-    return stateVarBcId;
-  }
-
-  public void setStateVarBcId(String stateVarBcId) {
-    this.stateVarBcId = stateVarBcId;
-  }
-
-  public String getDualVarBcId() {
-    return dualVarBcId;
-  }
-
-  public void setDualVarBcId(String dualVarBcId) {
-    this.dualVarBcId = dualVarBcId;
-  }
-
-  public String getInitialConditionId() {
-    return initialConditionId;
-  }
-
-  public void setInitialConditionId(String initialConditionId) {
-    this.initialConditionId = initialConditionId;
+    assembler.setModel(model);
   }
 
   public Model getModel() {
-    return model;
+    return dataManager.getModel();
   }
 
   public void setModel(Model model) {
-    this.model = model;
+    dataManager.setModel(model);
   }
 
   public Solution getSolution() {
@@ -523,13 +307,7 @@ public abstract class SimulationManager {
    * @return a instance of an specified Simulation Manager.
    */
   public static SimulationManager createInstance(String s) {
-
-    if (s.equals(SteadyStateSimulationManager.class.getSimpleName())) {
-      return new SteadyStateSimulationManager();
-    }
-    return null;
+    return new SimulationManager();
   }
-
-
 
 }

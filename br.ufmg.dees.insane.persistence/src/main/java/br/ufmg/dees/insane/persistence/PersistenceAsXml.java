@@ -26,6 +26,37 @@
 
 package br.ufmg.dees.insane.persistence;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+import java.io.Serializable;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Observable;
+import java.util.Observer;
+import java.util.Set;
+import java.util.StringTokenizer;
+
+import javax.xml.namespace.QName;
+import javax.xml.stream.XMLInputFactory;
+import javax.xml.stream.XMLOutputFactory;
+import javax.xml.stream.XMLStreamReader;
+import javax.xml.stream.XMLStreamWriter;
+
+import org.apache.axiom.om.OMAbstractFactory;
+import org.apache.axiom.om.OMDocument;
+import org.apache.axiom.om.OMElement;
+import org.apache.axiom.om.OMFactory;
+import org.apache.axiom.om.OMNamespace;
+import org.apache.axiom.om.impl.builder.StAXOMBuilder;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.CompositeAnalysisModel;
@@ -37,6 +68,10 @@ import br.ufmg.dees.insane.analysismodel.PlaneFrame;
 import br.ufmg.dees.insane.analysismodel.PlaneTruss;
 import br.ufmg.dees.insane.analysismodel.SpaceFrame;
 import br.ufmg.dees.insane.analysismodel.SpaceTruss;
+import br.ufmg.dees.insane.conditions.BoundaryConditionsSet;
+import br.ufmg.dees.insane.conditions.CombinationSet;
+import br.ufmg.dees.insane.conditions.Conditions;
+import br.ufmg.dees.insane.conditions.MultiphysicsBcSet;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuouspointmodel.EulerPoint;
 import br.ufmg.dees.insane.continuouspointmodel.KirchhoffPlaneShellPoint;
@@ -53,6 +88,8 @@ import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.Voronoi;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.initialconditions.InitialConditionSet;
+import br.ufmg.dees.insane.initialconditions.NodalStateVariableInitialCondition;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackConstModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelLeukartSimo;
@@ -282,6 +319,7 @@ import br.ufmg.dees.insane.model.xfemmodel.phenomenadetector.CohesiveCrackPropag
 import br.ufmg.dees.insane.model.xfemmodel.phenomenadetector.PhenomenaDetector;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XfemElementNode;
+import br.ufmg.dees.insane.simulationmanager.SimulationManager;
 import br.ufmg.dees.insane.solution.AccelerationSuperposition;
 import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.CentralDifference;
@@ -323,6 +361,10 @@ import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonMls;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.solution.step.ToleranceControl;
+import br.ufmg.dees.insane.statevarboundaryconditions.NodalStateVariableBoundaryCondition;
+import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryCondition;
+import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCase;
+import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCombination;
 import br.ufmg.dees.insane.util.eigenvaluesolver.InverseIteration;
 import br.ufmg.dees.insane.util.eigenvaluesolver.SubspaceIteration;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
@@ -364,39 +406,7 @@ import br.ufmg.dees.insane.util.weightfunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightfunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
-
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.OutputStream;
-import java.io.Serializable;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.Observable;
-import java.util.Observer;
-import java.util.Set;
-import java.util.StringTokenizer;
-
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
-
-import javax.xml.namespace.QName;
-import javax.xml.stream.XMLInputFactory;
-import javax.xml.stream.XMLOutputFactory;
-import javax.xml.stream.XMLStreamReader;
-import javax.xml.stream.XMLStreamWriter;
-
-import org.apache.axiom.om.OMAbstractFactory;
-import org.apache.axiom.om.OMDocument;
-import org.apache.axiom.om.OMElement;
-import org.apache.axiom.om.OMFactory;
-import org.apache.axiom.om.OMNamespace;
-import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 
 /**
  * A class representing PersistenceAiosXML using XML Schema for validation and Axiom (Axis2) to handle xml files. The
@@ -414,7 +424,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
   /** The Model of this persistence. */
   private Model model;
+  
+  /** The Analysis Manager of this persistence. */
+  private SimulationManager simulationManager;
 
+  /** The Conditions of this persistence. */
+  private Conditions conditions;
+  
   private int q = 0;
 
   private int cont = 0;
@@ -568,7 +584,337 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fillDiscontinuityByGfemListFromFile(fileName);
       fillIsWithCrackPropagationFromFile(fileName);
     }
+    fillStateVarBcListFromFile(fileName);
+    fillStateVarIcListFromFile(fileName);
+    fillSimulationManagerFromFile(fileName);
+  }
+  
+  /**
+   * This method fill the simulation manager.
+   * @param fileName the with data.
+   * @throws Exception The exception.
+   */
+  public void fillSimulationManagerFromFile(String fileName) throws Exception {
+    try {
+      OMElement root = readXmlFile(fileName);
+      String text;
+      String ns = root.getNamespace().getNamespaceURI();
 
+      // Read "<SimulationManager ...>"
+      OMElement simulationManagerElement = root.getFirstChildWithName(new QName(ns, "SimulationManager"));
+      if (!(simulationManagerElement == null)) {
+        text = simulationManagerElement.getAttributeValue(new QName(null, "class")).trim();
+        simulationManager = SimulationManager.createInstance(text);
+
+        //Set the reference to the model
+        simulationManager.setModel(model);
+        simulationManager.setSolution(solution);
+        simulationManager.setConditions(conditions);              
+        
+        //Fill the GlobalAnalysisModels list:
+//        OMElement analysisModelsElement = simulationManagerElement.
+//            getFirstChildWithName(new QName(ns, "GlobaAnalysisModels"));
+//        if ((!(analysisModelsElement == null)) && simulationManager
+//            instanceof ThermoStructuralSimulationManager) {
+//          //Read <MainAnalysisModel> - TODO:This tag may be removed later.
+//          OMElement mainAnalysisModelElement = analysisModelsElement.
+//              getFirstChildWithName(new QName(ns, "MainAnalysisModel"));
+//          if (!(mainAnalysisModelElement == null)) {
+//            text = mainAnalysisModelElement.getText().trim();
+//            //Check for the existence of the referred analysis model. Otherwise create it.
+//            if (model.getAnalysisModel(text) == null) {
+//              model.add(AnalysisModel.createInstance(text));
+//            }
+//           ((ThermoStructuralSimulationManager)simulationManager).
+//           setMainAnalysisModel(model.getAnalysisModel(text));
+//           model.setGlobalAnalysisModel(model.getAnalysisModel(text));  
+//          }
+//        //Read <ThermalAnalysisModel>
+//          OMElement thermalAnalysisModelElement = analysisModelsElement
+//              .getFirstChildWithName(new QName(ns, "ThermalAnalysisModel"));
+//          if (!(thermalAnalysisModelElement == null)) {
+//            text = thermalAnalysisModelElement.getText().trim();
+//            //Check for the existence of the referred analysis model. Otherwise create it.
+//            if (model.getAnalysisModel(text) == null) {
+//              model.add(AnalysisModel.createInstance(text));              
+//            }
+//            ((ThermoStructuralSimulationManager)simulationManager)
+//            .setThermalAnalysisModel(model.getAnalysisModel(text));              
+//          }
+//          //Read <StructuralAnalysisModel>
+//          OMElement structuralAnalysisModelElement = analysisModelsElement
+//              .getFirstChildWithName(new QName(ns, "StructuralAnalysisModel"));
+//          if (!(structuralAnalysisModelElement == null)) {
+//            text = structuralAnalysisModelElement.getText().trim();
+//            //Check for the existence of the referred analysis model. Otherwise create it.
+//            if (model.getAnalysisModel(text) == null) {
+//              model.add(AnalysisModel.createInstance(text));
+//            }
+//            ((ThermoStructuralSimulationManager)simulationManager)
+//            .setStructuralAnalysisModel(model.getAnalysisModel(text));  
+//          }
+//          
+//        }        
+        
+        //Fill the ProblemDrivers list:
+//        OMElement problemDriversElement = simulationManagerElement
+//            .getFirstChildWithName(new QName(ns, "ProblemDrivers"));
+//        if ((!(problemDriversElement == null)) && simulationManager
+//            instanceof ThermoStructuralSimulationManager) {
+//          //Read <ThermalProblemDriver>
+//          OMElement thermalProblemDriverElement = problemDriversElement
+//              .getFirstChildWithName(new QName(ns, "ThermalProblemDriver"));
+//          if (!(thermalProblemDriverElement == null)) {
+//            text = thermalProblemDriverElement.getText().trim();
+//            ((ThermoStructuralSimulationManager)simulationManager)
+//            .setThermalProblemDriver(ProblemDriver.createInstance(text));  
+//          }
+//          //Read <StructuralProblemDriver>
+//          OMElement structuralProblemDriverElement = problemDriversElement
+//              .getFirstChildWithName(new QName(ns, "StructuralProblemDriver"));
+//          if (!(structuralProblemDriverElement == null)) {
+//            text = structuralProblemDriverElement.getText().trim();
+//            ((ThermoStructuralSimulationManager)simulationManager)
+//            .setStructuralProblemDriver(ProblemDriver.createInstance(text));  
+//          }                   
+//        }
+ 
+        //Set the solution
+        OMElement solutionElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "SolutionType"));        
+        String solutuionType = solutionElement.getText().trim();
+       
+        //Fill the combinations list
+        OMElement combSetsList = simulationManagerElement.getFirstChildWithName(new QName(ns, "CombinationsList"));
+        Iterator<OMElement> combSetsListIter = combSetsList.getChildElements();       
+        while (combSetsListIter.hasNext()) {
+          // Read each "<CombinationSet ...>"                              
+          OMElement xmlElement = combSetsListIter.next();
+          String combSetLabel = xmlElement.getAttributeValue(new QName(null, "label")).trim();
+          CombinationSet combinationSet = new CombinationSet(combSetLabel);
+          if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("CombinationSet"))) {            
+            //Read the <BoundaryConditionSet>
+            OMElement bcXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "BoundaryConditionSet"));
+            if (!(bcXmlElement == null)) {            
+              String label = bcXmlElement.getAttributeValue(new QName(null, "label")).trim();
+              String stateVarBcCombinationId = bcXmlElement.getAttributeValue(new QName(null, "StateVarBcCombinationId")).trim();
+              String dualVarBcCombinationId = bcXmlElement.getAttributeValue(new QName(null, "DualVarBcCombinationId")).trim();
+              BoundaryConditionsSet bcSet = new BoundaryConditionsSet(
+                  label, stateVarBcCombinationId, dualVarBcCombinationId);
+              conditions.addBoundaryConditionsSet(bcSet);
+              combinationSet.setBoundaryConditionSetId(label);
+            }
+            //Read the <InitialConditionSet>
+            OMElement icXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "InitialConditionSet"));
+            if (!(icXmlElement == null)) {            
+              String label = icXmlElement.getAttributeValue(new QName(null, "label")).trim();
+              combinationSet.setInitialConditionSetId(label);
+            }
+            conditions.addCombinationSet(combinationSet);
+          }    // end of Read each "<CombinationSet ...>"   
+        } // end of while (combSetsListIter.hasNext()) {
+       
+        //Read <MultiphysicsCombinationsList>
+//        OMElement multiphysicsCombElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "MultiphysicsCombinationsList"));
+//        if ((!(multiphysicsCombElement == null)) && simulationManager
+//            instanceof ThermoStructuralSimulationManager) {
+//          Iterator<OMElement> multiphysicsCombListIter = multiphysicsCombElement.getChildElements();
+//          while (multiphysicsCombListIter.hasNext()) {
+//            // Read each "<MultiphysicsBcSet ...>"
+//            OMElement xmlElement = multiphysicsCombListIter.next();
+//            if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("MultiphysicsBcSet"))) {                      
+//              String label = xmlElement.getAttributeValue(new QName(null, "label")).trim();
+//              String thermalBcSetId = xmlElement.getAttributeValue(new QName(null, "ThermalBcSetId")).trim();
+//              String structuralBcSetId = xmlElement.getAttributeValue(new QName(null, "StructuralBcSetId")).trim();
+//              MultiphysicsBcSet multiBcSet = new MultiphysicsBcSet(
+//                  label, thermalBcSetId, structuralBcSetId);
+//              conditions.addMultiphysicsBcSet(multiBcSet);
+//            } // end of Read each "<BoundaryConditionSet ...>"
+//          } // end of while (bcSetsListIter.hasNext()) {
+//        } 
+     // end of if (!(xmlElement==null))  
+      } else {
+        simulationManager = new SimulationManager();
+        //Set the reference to the model
+        simulationManager.setModel(model);
+        simulationManager.setSolution(solution);
+        simulationManager.setAutoFilled(true);
+      }
+      
+    } catch (Exception e) {
+      System.out.println("Error fill Simulation Manager!");
+      System.out.println(e.getLocalizedMessage());
+      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+    }
+  }
+
+  
+  public void fillStateVarIcListFromFile(String fileName) throws Exception {
+
+    NodalStateVariableInitialCondition nodalStateVarIc;
+    InitialConditionSet initialConditionSet;
+
+    try {
+      OMElement root = readXmlFile(fileName);
+      String ns = root.getNamespace().getNamespaceURI();
+      String text;
+
+      // ***TAGS FOR STATE VAR IC's DATA INPUT***
+      // Read "<StateVarIcList ...>"
+      OMElement stateVarIcListElement = root.getFirstChildWithName(new QName(ns, "StateVarIcList"));
+      if (!(stateVarIcListElement == null)) {
+        Iterator<OMElement> stateVarIcListIter = stateVarIcListElement.getChildElements();
+        while (stateVarIcListIter.hasNext()) {
+          OMElement stateVarIcSetNode = stateVarIcListIter.next();
+          // read each Node State Variable Ic Set
+          if (!(stateVarIcSetNode == null) && (stateVarIcSetNode.getLocalName().trim().equals("NodeStateVarIcSet"))) {
+            String setId = stateVarIcSetNode.getAttributeValue(new QName(null, "label")).trim();
+            initialConditionSet = new InitialConditionSet(setId);
+            //read each State Variable IC element into this set:
+            Iterator<OMElement> stateVarIcsIter = stateVarIcSetNode.getChildElements();
+            while (stateVarIcsIter.hasNext()) {
+              OMElement stateVarIcNode = stateVarIcsIter.next();
+              if (!(stateVarIcNode == null) && (stateVarIcNode.getLocalName().trim().equals("NodeStateVarIc"))) {
+                nodalStateVarIc = new NodalStateVariableInitialCondition();
+                // Read the "<NodeList ...>"
+                OMElement nodeListElement = stateVarIcNode.getFirstChildWithName(new QName(ns, "Nodes"));
+                if (!(nodeListElement == null)) {
+                  text = nodeListElement.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " ");              
+                  int cont = stk.countTokens();
+                  StringPointValues nodes = new StringPointValues();              
+                  for (int i = 0; i < cont; i++) {
+                    nodes.addPointValue(stk.nextToken());
+                  }
+                  nodalStateVarIc.setEntitiesList(nodes);             
+                }
+
+                //Read the "<PrescribedValues ...>"
+                OMElement prescribedValuesElement = stateVarIcNode.getFirstChildWithName(new QName(ns, "InitialValues"));
+                if (!(prescribedValuesElement == null)) {
+                  text = prescribedValuesElement.getText().trim();
+                  StringTokenizer stk = new StringTokenizer(text, " ");              
+                  int cont = stk.countTokens();
+                  DoublePointValues prescribedValues = new DoublePointValues();
+                  for (int i = 0; i < cont; i++) {
+                    prescribedValues.addPointValue(Double.parseDouble(stk.nextToken()));
+                  }
+                  nodalStateVarIc.setValues(prescribedValues);
+                }
+                initialConditionSet.addInitialCondition(nodalStateVarIc);
+              }
+            } //end of read of each initial condition element    
+            conditions.addInitialConditionsSet(initialConditionSet);
+          }
+        }
+      }      
+    } catch (Exception e) {
+      System.out.println("Error fill state var boundary conditions.");
+    } 
+  }
+
+  public void fillStateVarBcListFromFile(String fileName) throws Exception {
+
+    StateVariableBoundaryConditionCombination stateVarBcComb;
+    StateVariableBoundaryConditionCase stateVarBcCase;
+    NodalStateVariableBoundaryCondition nodalStateVarBc;
+
+    try {
+      OMElement root = readXmlFile(fileName);
+      String ns = root.getNamespace().getNamespaceURI();
+      String text;
+
+      // ***TAGS FOR STATE VAR BC's DATA INPUT***
+      // Read "<StateVarBcList ...>"
+      OMElement stateVarBcListElement = root.getFirstChildWithName(new QName(ns, "StateVarBcList"));
+      if (!(stateVarBcListElement == null)) {
+        this.conditions = new Conditions();
+        Iterator<OMElement> stateVarBcListIter = stateVarBcListElement.getChildElements();
+        while (stateVarBcListIter.hasNext()) {
+          OMElement stateVarBcNode = stateVarBcListIter.next();
+          // read each State Variable Boundary Condition
+          if (!(stateVarBcNode == null) && (stateVarBcNode.getLocalName().trim().equals("NodeStateVarBc"))) {
+            nodalStateVarBc = new NodalStateVariableBoundaryCondition();
+            nodalStateVarBc.setLabel(stateVarBcNode.getAttributeValue(new QName(null, "label")).trim());
+            // read the State Var BC's
+
+            // Read the "<NodeList ...>"
+            OMElement nodeListElement = stateVarBcNode.getFirstChildWithName(new QName(ns, "Nodes"));
+            if (!(nodeListElement == null)) {
+              text = nodeListElement.getText().trim();
+              StringTokenizer stk = new StringTokenizer(text, " ");              
+              int cont = stk.countTokens();
+              StringPointValues nodes = new StringPointValues();              
+              for (int i = 0; i < cont; i++) {
+                nodes.addPointValue(stk.nextToken());
+              }
+              nodalStateVarBc.setEntitiesList(nodes);             
+            }
+            // Read the "<AffectedDOFs ...>"
+            OMElement restraintsElement = stateVarBcNode.getFirstChildWithName(new QName(ns, "AffectedDOFs"));
+            if (!(restraintsElement == null)) {
+              text = restraintsElement.getText().trim();
+              StringTokenizer stk = new StringTokenizer(text, " ");              
+              int cont = stk.countTokens();
+              BooleanPointValues affectedDofs = new BooleanPointValues();
+              for (int i = 0; i < cont; i++) {
+                affectedDofs.addPointValue(Boolean.parseBoolean(stk.nextToken()));
+              }
+              nodalStateVarBc.setAffectedDofs(affectedDofs);
+            }
+            //Read the "<PrescribedValues ...>"
+            OMElement preDisplacementsElement = stateVarBcNode.getFirstChildWithName(new QName(ns, "PrescribedValues"));
+            if (!(preDisplacementsElement == null)) {
+              text = preDisplacementsElement.getText().trim();
+              StringTokenizer stk = new StringTokenizer(text, " ");              
+              int cont = stk.countTokens();
+              DoublePointValues prescribedValues = new DoublePointValues();
+              for (int i = 0; i < cont; i++) {
+                prescribedValues.addPointValue(Double.parseDouble(stk.nextToken()));
+              }
+              nodalStateVarBc.setPrescribedValues(prescribedValues);
+            }
+            conditions.addStateVarBc(nodalStateVarBc);
+          }
+        }
+      }
+      // ***TAGS FOR STATE VAR BCs COMBINATIONS DATA INPUT***
+
+      // Read "<StateVarBcCombinations ...>"
+      OMElement stateVarBcCombinationsElement = root.getFirstChildWithName(new QName(ns, "StateVarBcCombinations"));
+      if (!(stateVarBcCombinationsElement == null)) {
+        Iterator<OMElement> stateVarBcCombinationsIter = stateVarBcCombinationsElement.getChildElements();
+        while (stateVarBcCombinationsIter.hasNext()) {
+          OMElement stateVarBcCombinationNode = stateVarBcCombinationsIter.next();
+          // read each StateVarBcCombination
+          if (!(stateVarBcCombinationNode == null) && (stateVarBcCombinationNode.getLocalName().trim().equals("StateVarBcCombination"))) {
+            stateVarBcCase = null;
+            stateVarBcComb = new StateVariableBoundaryConditionCombination();
+            stateVarBcComb.setLabel(stateVarBcCombinationNode.getAttributeValue(new QName(null, "label")).trim());
+            stateVarBcComb.setConfictSolutionStrategy(stateVarBcCombinationNode.getAttributeValue(new QName(null, "confictSolutionStrategy")).trim());
+            // read all StateVarBcCases
+            Iterator<OMElement> stateVarBcCaseIter = stateVarBcCombinationNode.getChildElements();
+            while (stateVarBcCaseIter.hasNext()) {
+              // Read each "<StateVarBcCase ...>"
+              OMElement xmlElement = stateVarBcCaseIter.next();
+              if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("StateVarBcCase"))) {
+                text = xmlElement.getText().trim();
+                stateVarBcCase = new StateVariableBoundaryConditionCase();
+                int stateVarBcId = Integer.parseInt(xmlElement.getAttributeValue(new QName(null, "NodeStateVarBc")).trim());                
+                ArrayList<StateVariableBoundaryCondition> bcs = conditions.getStateVarBcs();
+                StateVariableBoundaryCondition svbc = bcs.get(stateVarBcId - 1);
+                stateVarBcCase.setStateVariableBoundaryCondition(svbc);
+                stateVarBcCase.setIsIncremental(Boolean.parseBoolean(xmlElement.getAttributeValue(new QName(null, "inc")).trim()));
+                stateVarBcCase.setScalarFunction(model.getScalarFunction(xmlElement.getAttributeValue(new QName(null, "scalarFunction")).trim()));
+                stateVarBcComb.add(stateVarBcCase);
+              } // end of Read each "<StateVarBcCase ...>"
+            } // end of while (StateVarBcIter.hasNext()) {
+            conditions.addStateVarBcCombination(stateVarBcComb);
+          } // end of each StateVarBcCombination
+        } // end of while (StateVarBcCombinationIter.hasNext()) {
+      } // end of StateVarBcCombinationsElement
+    } catch (Exception e) {
+      System.out.println("Error fill state var boundary conditions.");
+    }
   }
 
   /**
@@ -5071,7 +5417,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     Shape shp;
     ConstitutiveModel cm;
 
-    SubParametricElement subPar;
+    SubParametricElement subPar;    
     SubParametricElement.setInitialNodes(model.getNodesList());
 
     try {
@@ -12945,7 +13291,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                         elmNodalDam.addChild(fac.createOMText(" "));
                       }
                     }
-                    elmNode.addChild(elmNodalDam);
+                    elmNode.addChild(elmNodalDam);// End of creating elements "ScalarFunctions" //REVIS�O: LoadCombination
+                    // --> ScalarFunctions
+
+                    // ***LOADCOMBINATIONS TREE***
+
+                    // Creating element "LoadCombinations"
                   }
                 }
 
@@ -13711,7 +14062,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           }
         }
       } else {
-        lcomb = model.getLoadCombinationsList().get(q);
+        if (! (this.simulationManager.isAutoFilled())) {
+          lcomb = model.getLoadCombination(simulationManager.getDualVarBcId());
+        } else {
+          lcomb = model.getLoadCombinationsList().get(q);
+        }
 
         // Creating DOM element "LoadCombination"
         OMElement elmLoadCombination = fac.createOMElement("LoadCombination", "http://www.dees.ufmg.br", null);
@@ -13964,8 +14319,19 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       } else if (solution instanceof DynamicEquilibriumPath) {
         this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
       } else if (solution instanceof SteadyState) {
-        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
-        q++;
+        if (simulationManager.isAutoFilled()) {
+          this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
+          q++;
+        } else {
+//          if (simulationManager instanceof ThermoStructuralSimulationManager) {
+//            if(((ThermoStructuralSimulationManager) simulationManager).isActivePhysicsTermal()){
+//              this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-THERMAL_COMBINATION-" + fmt.format((q + 1)) + ".xml");  
+//            } else {
+//              this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-STRUCTURAL_COMBINATION-" + fmt.format((q + 1)) + ".xml");
+//              q++;
+//            }                    
+//          }
+        }
       } else if (solution instanceof ModalVibration) {
         this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-MODE-" + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".xml");
       } else if (solution instanceof GlobalLocal) {
@@ -14016,8 +14382,22 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         fmt.applyPattern("000");
         this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
       } else if (solution instanceof SteadyState || solution instanceof BemSteadyState) {
-        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
-        q++;
+        if (simulationManager.isAutoFilled()) {
+          this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
+          q++;
+        } else{
+//          if (simulationManager instanceof ThermoStructuralSimulationManager) {
+//            if(((ThermoStructuralSimulationManager) simulationManager).isActivePhysicsTermal()){
+//              this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-THERMAL_COMBINATION-" + fmt.format((q + 1)) + ".xml");  
+//            } else {
+//              this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STRUCTURAL_COMBINATION-" + fmt.format((q + 1)) + ".xml");
+//              q++;
+//            }                    
+//          } else {
+//            this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
+//            q++;
+//          }
+        }
       } else if (solution instanceof ModalVibration) {
         fmt = new DecimalFormat();
         fmt.applyPattern("000");
@@ -14215,7 +14595,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   public void setDataManager(ModelDataManager dm) {
     this.dataManager = dm;
   }
-  
+
+  public SimulationManager getSimulationManager() {
+    return simulationManager;
+  }
+
+  public void setAnalysisManager(SimulationManager analysisManager) {
+    this.simulationManager = analysisManager;
+  }  
   
   
 }
