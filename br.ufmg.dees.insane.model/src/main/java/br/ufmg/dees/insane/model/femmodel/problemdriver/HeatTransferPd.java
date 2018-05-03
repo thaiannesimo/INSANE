@@ -56,7 +56,7 @@ public class HeatTransferPd extends Parametric {
 
   @Override
   public String getLabel() {
-    return "HeatTransferPD";
+    return "HeatTransferPd";
   }
 
   @Override
