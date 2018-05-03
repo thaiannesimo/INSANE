@@ -9,6 +9,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
+import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
@@ -17,8 +18,13 @@ import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
+import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
 import java.util.ArrayList;
 
@@ -225,6 +231,32 @@ public class GlobalLocalDataManagerTest2 {
     this.global.getElementsList().add(e1);
     this.global.getElementsList().add(e2);
     this.global.getElementsList().add(e3);
+    
+ // Loadings
+    FemLoading load = new FemLoading();
+    load.setLabel("load");
+    DoublePointValues dpv = new DoublePointValues();
+    dpv.addPointValue(1.0);
+    dpv.addPointValue(0.0);
+    load.setNodalValues(n3, dpv);
+    load.setNodalValues(n7, dpv);
+    load.setNodalValues(n5, dpv);
+
+    ScalarFunction sf = new ConstantFunction();
+    sf.setLabel("sf");
+    sf.setAmplitude(1.0);
+
+    LoadCase lcase = new LoadCase();
+    lcase.setLabel(load.getLabel());
+    lcase.setScalarFunction(sf);
+    lcase.setIsIncremental(false);
+
+    LoadCombination lcomb = new LoadCombination();
+    lcomb.setLabel("lcomb");
+    lcomb.add(lcase);
+
+    this.global.getLoadingList().add(load);
+    this.global.getLoadCombinationsList().add(lcomb);
 
     this.gldm.setGlobalModel(this.global);
 
