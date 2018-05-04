@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.PlaneFrame;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
@@ -11,15 +12,32 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
+import br.ufmg.dees.insane.model.femmodel.element.Triangular;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.Parametric;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.model.femmodel.shape.Q4;
+import br.ufmg.dees.insane.model.femmodel.shape.T3;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.mesostructuremodel.setuper.LatticeModelTreatTypeSetuper;
 import br.ufmg.dees.insane.model.modeldatamanager.ModelDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 public class LatticeModelTreatTypeSetuperTest {
 
+ 
   public static void main(String[] args) {
     LatticeModelTreatTypeSetuperTest lmttTest = new LatticeModelTreatTypeSetuperTest();
     //lmttTest.testDivideAllParticles();
@@ -31,7 +49,40 @@ public class LatticeModelTreatTypeSetuperTest {
   ParticleDataManager pdm = new ParticleDataManager();
   
   LatticeModelTreatTypeSetuper lmtt = new LatticeModelTreatTypeSetuper();
-  
+  Model model = new FemModel();
+  HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
+  public ParticleDataManager getPdm() {
+    return pdm;
+  }
+
+  public void setPdm(ParticleDataManager pdm) {
+    this.pdm = pdm;
+  }
+
+  public LatticeModelTreatTypeSetuper getLmtt() {
+    return lmtt;
+  }
+
+  public void setLmtt(LatticeModelTreatTypeSetuper lmtt) {
+    this.lmtt = lmtt;
+  }
+
+  public Model getModel() {
+    return model;
+  }
+
+  public void setModel(Model model) {
+    this.model = model;
+  }
+
+  public HalfEdgeDataStructure getHeds() {
+    return heds;
+  }
+
+  public void setHeds(HalfEdgeDataStructure heds) {
+    this.heds = heds;
+  }
+
   /**
    * Set-up test
    */
@@ -48,7 +99,7 @@ public class LatticeModelTreatTypeSetuperTest {
      * 1------------2 
      *      200mm
      */
-    HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
+    
     
 
     // Vertices
@@ -112,9 +163,14 @@ public class LatticeModelTreatTypeSetuperTest {
     
     // # SET MODEL IN CASE NEEDED #
     // Set Model parameters
-    Model model = new FemModel();
+   
     AnalysisModel am = new PlaneStress();
-    model.setGlobalAnalysisModel(am);
+  model.setGlobalAnalysisModel(am);
+  
+ // Problem Driver
+    ProblemDriver pd = new Parametric();
+    model.setProblemDriver(pd);
+
     
     // # SET DATA MANAGER ATTRIBUTES #
     // Set particle parameters
@@ -163,6 +219,134 @@ public class LatticeModelTreatTypeSetuperTest {
 //      double coordY = vertices.get(i).getCoords().getY();
 //      System.out.println(" no" + i + "de coordenadas " + coordX +" " + coordY);
 //    }
+  }
+  
+  
+
+
+  /**
+   * Modelo global - malha irregular. Retorna o modelo global para uso na classe
+   * BuildFemModelTest.
+   */
+  public Model  fillModelfromInput() {
+    // Problem Driver
+    PlaneFrame pf = new PlaneFrame();
+    model.setGlobalAnalysisModel(pf);
+    ProblemDriver pd = new Parametric();
+    model.setProblemDriver(pd);
+  
+    for (int i = 0; i < heds.getVerticesList().size(); i++) {
+      Node node = new Node(new IPoint3d(heds.getVerticesList().get(i).getCoords()));
+      node.setLabel(" "+ i);
+      // dof's
+      StringPointValues spv = new StringPointValues();
+      spv.addPointValue("Dx");
+      spv.addPointValue("Dy");
+      node.setNodeValues(Node.DOF_LABELS, spv);
+      model.getGlobalAnalysisModel().getDofLabels().addPointValue(i);
+      model.getGlobalAnalysisModel().getDofLabels().addPointValue(spv.getIntPointValue(i));
+      model.getNodesList().add(node);
+    }
+    
+   
+   // Restraints
+   BooleanPointValues tt = new BooleanPointValues();
+   tt.addPointValue(true);
+    tt.addPointValue(true);
+   BooleanPointValues ff = new BooleanPointValues();
+   ff.addPointValue(false);
+  ff.addPointValue(false);
+   BooleanPointValues tf = new BooleanPointValues();
+   tf.addPointValue(true);
+   tf.addPointValue(false);
+  this.model.getNodesList().get(0).setNodeValues(Node.RESTRAINTS, tt);
+  for (int i = 1; i <this.model.getNodesList().size(); i++) {
+  this.model.getNodesList().get(i).setNodeValues(Node.RESTRAINTS, ff);
+  }
+
+//    n3.setNodeValues(Node.RESTRAINTS, ff);
+//    n4.setNodeValues(Node.RESTRAINTS, tf);
+//    n5.setNodeValues(Node.RESTRAINTS, ff);
+//    n6.setNodeValues(Node.RESTRAINTS, ff);
+//    n7.setNodeValues(Node.RESTRAINTS, tf);
+//
+   // Materials
+   Material mat = Material.createInstance("LinearElasticIsotropic");
+   mat.setLabel("mat");
+   mat.setMaterialValues(Material.ELASTICITY, 20000);
+   mat.setMaterialValues(Material.POISSON, 0.2);
+   this.model.getMaterialsList().add(mat);
+
+    // Degenerations
+    PrescribedDegeneration deg = new PrescribedDegeneration();
+    deg.setThickness(1.0);
+   deg.setMaterial(mat);
+   this.model.getDegenerationsList().add(deg);
+   
+   // DOf Labels
+//
+//    // Elements
+//    ParametricElement e1 = new Quadrilateral();
+//    ArrayList<ElementNode> inc1 = new ArrayList<ElementNode>();
+//    inc1.add(new ElementNode(n1));
+//    inc1.add(new ElementNode(n2));
+//    inc1.add(new ElementNode(n3));
+//    inc1.add(new ElementNode(n4));
+//    int[] io1 = { 2, 2, 0 };
+//    e1.setLabel("e1");
+//    e1.setIntegrationOrder(io1);
+//    e1.setIncidence(inc1);
+//    e1.setAnalysisModel(am);
+//    e1.setGlobalAnalysisModel(am);
+//    e1.setShape(new Q4());
+//    e1.setProblemDriver(pd);
+//    e1.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
+//    e1.addDegeneration(deg); // clones the degeneration of Model
+//    e1.init(); // creates the other integration points of the element
+//
+//    ParametricElement e2 = new Triangular();
+//    ArrayList<ElementNode> inc2 = new ArrayList<ElementNode>();
+//    inc2.add(new ElementNode(n4));
+//    inc2.add(new ElementNode(n3));
+//    inc2.add(new ElementNode(n5));
+//    int[] io2 = { 1, 0, 0 };
+//    e2.setLabel("e2");
+//    e2.setIntegrationOrder(io2);
+//    e2.setIncidence(inc2);
+//    e2.setAnalysisModel(am);
+//    e2.setGlobalAnalysisModel(am);
+//    e2.setShape(new T3());
+//    e2.setProblemDriver(pd);
+//    e2.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
+//    e2.addDegeneration(deg);
+//    e2.init();
+//
+//    ParametricElement e3 = new Quadrilateral();
+//    ArrayList<ElementNode> inc3 = new ArrayList<ElementNode>();
+//    inc3.add(new ElementNode(n6));
+//    inc3.add(new ElementNode(n7));
+//    inc3.add(new ElementNode(n3));
+//    inc3.add(new ElementNode(n2));
+//    int[] io3 = { 2, 2, 0 };
+//    e3.setLabel("e3");
+//    e3.setIntegrationOrder(io3);
+//    e3.setIncidence(inc3);
+//    e3.setAnalysisModel(am);
+//    e3.setGlobalAnalysisModel(am);
+//    e3.setShape(new Q4());
+//    e3.setProblemDriver(pd);
+//    e3.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
+//    e3.addDegeneration(deg);
+//    e3.init();
+//
+//    this.global.getElementsList().add(e1);
+//    this.global.getElementsList().add(e2);
+//    this.global.getElementsList().add(e3);
+//
+//    this.gldm.setGlobalModel(this.global);
+//
+    return this.model;
+
   }
 
 }
