@@ -10,6 +10,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.mesostructuremodel.particles.SphericalParticle;
 import br.ufmg.dees.insane.model.mesostructuremodel.setuper.ConformMeshTreatTypeSetuper;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -124,17 +125,21 @@ public class ConformMeshTreatTypeSetuperTest {
     // Set particle parameters
     pdm = new ParticleDataManager();
     pdm.setParticleType("SphericalParticle");
-    pdm.setParticleFraction(0.2); // need to change min and max particle number
+    pdm.setParticleFraction(0.4); // need to change min and max particle number
     pdm.setDistributionFactor(0.3);
     pdm.setDistributionType("Continuous");
     pdm.setFullerExp(0.5);
-    pdm.setMaxSieveSize(50.0); // need to change min and max particle number
-    pdm.setMinSieveSize(25.0); // need to change min and max particle number
+    pdm.setMaxSieveSize(25.0); // need to change min and max particle number
+    pdm.setMinSieveSize(9.5); // need to change min and max particle number
     pdm.setHalfEdgeDataStructure(heds);
     pdm.setModel(model);
 
     // # INIT DATA MANAGER #
     pdm.init();
+    
+//    pdm.getParticleList().add(new SphericalParticle(new IPoint3d(150, 50, 0), 37.5));
+//    pdm.getParticleList().add(new SphericalParticle(new IPoint3d(25, 50, 0), 9.5));
+//    System.out.println(pdm.getPlaceProcessSummary());
   }
 
   /**
@@ -146,12 +151,5 @@ public class ConformMeshTreatTypeSetuperTest {
     cmtt.generateMesh(pdm);
   }
 
-  /**
-   * testDivideAllParticles.
-   */
-  public void testDivideAllParticles() {
-    System.out.println("\n### testDivideAllParticles");
-    ArrayList<Vertex> vertices = cmtt.divideAllParticles(pdm);
-  }
-
+  
 } // end class

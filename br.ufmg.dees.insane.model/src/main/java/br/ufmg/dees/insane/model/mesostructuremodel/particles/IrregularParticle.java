@@ -148,7 +148,7 @@ public class IrregularParticle extends Particle {
   
 
   @Override
-  public ArrayList<IPoint3d> getDiscretizedShape(int numberDiv) {
+  public ArrayList<IPoint3d> getDiscretizedShape(int numberDiv, boolean needExtraLayer, int controlParameter) {
     ArrayList<IPoint3d> discretizedShape = ((IPolygon) this.shape).getPointsList();
     discretizedShape.add(this.getPosition());
     return ((IPolygon) this.shape).getPointsList();

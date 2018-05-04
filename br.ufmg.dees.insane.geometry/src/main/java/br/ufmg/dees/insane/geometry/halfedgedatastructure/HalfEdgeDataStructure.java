@@ -2502,5 +2502,38 @@ public class HalfEdgeDataStructure implements Serializable {
     }
 
   }
+  
+  /**
+   * Short edges summary to ease MATLAB plot mesh conference.
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @return A string containing the summary.
+   */
+  public String getEdgesSummary() {
+    // Formatter
+    NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+    numberFormat.setMaximumFractionDigits(3);
+    numberFormat.setMinimumFractionDigits(3);
+    
+    // Summarizing the edges
+    String summary = "\nedges = [";
+    Edge ed;
+    Vertex vI;
+    Vertex vF;
+    for (int j = 0; j < this.getEdgesList().size(); j++) {
+      ed = (this.getEdgesList().get(j));
+      vI = ed.getVStart();
+      vF = ed.getVEnd();
+      summary += "\n" + numberFormat.format(vI.getCoords().getX()) 
+          + ", " + numberFormat.format(vI.getCoords().getY()) 
+          + ", " + numberFormat.format(vI.getCoords().getZ()) 
+          + ", " + numberFormat.format(vF.getCoords().getX()) 
+          + ", " + numberFormat.format(vF.getCoords().getY()) 
+          + ", " + numberFormat.format(vF.getCoords().getZ()) + ";";
+    }
+    summary += "];";
+    return summary;
+  }
 
 } // end class
