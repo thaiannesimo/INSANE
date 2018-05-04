@@ -458,16 +458,16 @@ public class Circle extends Curve implements Serializable {
    * @return An ArrayList filled with IPoint3d points in the circle boundary.
    */
   public ArrayList<IPoint3d> divideCircle(int numberDiv) {
-    ArrayList<IPoint3d> extraPoints = new ArrayList<IPoint3d>(numberDiv);
-    double angle = 0;
+    ArrayList<IPoint3d> boundaryPoints = new ArrayList<IPoint3d>(numberDiv);
+    double angle = 0.0;
     for (int i = 0; i < numberDiv; i++) {
       double coordX = Math.cos(angle) * this.getRadius() + this.pCenter.getX();
       double coordY = Math.sin(angle) * this.getRadius() + this.pCenter.getY();
       IPoint3d point = new IPoint3d(coordX, coordY, 0.0);
-      extraPoints.add(i, point);
-      angle += 2 * Math.PI / numberDiv;
+      boundaryPoints.add(i, point);
+      angle += 2.0 * Math.PI / numberDiv;
     }
-    return  extraPoints;
+    return boundaryPoints;
   }
 
 }
