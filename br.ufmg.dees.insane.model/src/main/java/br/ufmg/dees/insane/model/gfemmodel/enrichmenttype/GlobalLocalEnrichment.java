@@ -74,13 +74,17 @@ public class GlobalLocalEnrichment extends EnrichmentType {
     g[1] = b;
     g[2] = c;
 
-    // dissimulation for take shape with localElementPU
+ // dissimulation for take shape with localElementPU
+    // storing the original local elements
+    ArrayList<Element> tempLocalElements = ((ArrayList<Element>) ((Element) localElement.getElementValues("GLOBAL_ELEMENT")).getElementValues("LOCAL_ELEMENTS")); 
     ArrayList<Element> tempLocalElements2 = new ArrayList<Element>(); // creating a ArrayList for
-    // storing a global element
-    tempLocalElements2.add((Element) localElement.getElementValues("GLOBAL_ELEMENT")); // adding the global element
-    ((Element) localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS", tempLocalElements2); // setting the global element
+                                      // storing a global element
+    tempLocalElements2.add((Element) localElement.getElementValues("GLOBAL_ELEMENT")); // adding the
+                                              // global element
+    ((Element) localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS", tempLocalElements2); // setting the
+                                                              // global element
     GFemElement father = ((GFemElement) localElement.getElementValues("GLOBAL_ELEMENT"));
-    father.setElementValues(GFemElement.STEP_GL, 2);
+    father.setElementValues(father.STEP_GL, 2);
 
     // --/--passing the coordinate of g from global to local
     double[] natCoord = localElement.getNaturalCoords(new IPoint3d(a, b, c)).getCoords();
@@ -88,9 +92,8 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 
     IMatrix shapeFunction = ((EnrichedShape) localElement.getShape()).getShapeFunction(natCoord, localElement);
 
-    ArrayList<Element> tempLocalElements = ((ArrayList<Element>) ((Element) localElement.getElementValues("GLOBAL_ELEMENT")).getElementValues("LOCAL_ELEMENTS")); // storing the original local elements
     ((Element) localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS", tempLocalElements);
-    father.setElementValues(GFemElement.STEP_GL, 3);
+    father.setElementValues(father.STEP_GL, 3);
     // end dissimulation
 
     // IMatrix shapeFunction = ((EnrichedShape)
@@ -220,6 +223,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
     g[2] = c;
 
     // dissimulation for take shape with localElementPU
+    ArrayList<Element> tempLocalElements = ((ArrayList<Element>) ((Element) localElement.getElementValues("GLOBAL_ELEMENT")).getElementValues("LOCAL_ELEMENTS"));
     ArrayList<Element> tempLocalElements2 = new ArrayList<Element>(); // creating a ArrayList for storing a global element
     tempLocalElements2.add((Element) localElement.getElementValues("GLOBAL_ELEMENT")); // adding the global element
     ((Element) localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS", tempLocalElements2); // setting the global element
@@ -234,7 +238,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
     IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
     IVector origShapeFunc = originalShape.getShapeFunction(natCoord, cN);
 
-    ArrayList<Element> tempLocalElements = ((ArrayList<Element>) ((Element) localElement.getElementValues("GLOBAL_ELEMENT")).getElementValues("LOCAL_ELEMENTS")); // storing the original local elements
+    // storing the original local elements
     ((Element) localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS", tempLocalElements);
     father.setElementValues(GFemElement.STEP_GL, 3);
     // end dissimulation
@@ -376,6 +380,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
     g[2] = c;
 
     // dissimulation for take shape with localElementPU
+    ArrayList<Element> tempLocalElements = ((ArrayList<Element>) ((Element) localElement.getElementValues("GLOBAL_ELEMENT")).getElementValues("LOCAL_ELEMENTS")); // storing the original local elements
     ArrayList<Element> tempLocalElements2 = new ArrayList<Element>(); // creating a ArrayList for 
     tempLocalElements2.add((Element) localElement.getElementValues("GLOBAL_ELEMENT")); // adding the global element
     ((Element) localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS", tempLocalElements2); // setting the global element
@@ -390,7 +395,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
     IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
     IVector origShapeFunc = originalShape.getShapeFunction(natCoord, cN);
 
-    ArrayList<Element> tempLocalElements = ((ArrayList<Element>) ((Element) localElement.getElementValues("GLOBAL_ELEMENT")).getElementValues("LOCAL_ELEMENTS")); // storing the original local elements
+   
     ((Element) localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS", tempLocalElements);
     father.setElementValues(GFemElement.STEP_GL, 3);
     // end dissimulation
@@ -525,6 +530,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
     g[2] = c;
 
     // dissimulation for take shape with localElementPU
+    ArrayList<Element> tempLocalElements = ((ArrayList<Element>) ((Element) localElement.getElementValues("GLOBAL_ELEMENT")).getElementValues("LOCAL_ELEMENTS")); // storing the original local elements
     ArrayList<Element> tempLocalElements2 = new ArrayList<Element>(); // creating a ArrayList for storing a global element
     tempLocalElements2.add((Element) localElement.getElementValues("GLOBAL_ELEMENT")); // adding the global element
     ((Element) localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS", tempLocalElements2); // setting the global element
@@ -539,7 +545,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
     IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
     IVector origShapeFunc = originalShape.getShapeFunction(natCoord, cN);
 
-    ArrayList<Element> tempLocalElements = ((ArrayList<Element>) ((Element) localElement.getElementValues("GLOBAL_ELEMENT")).getElementValues("LOCAL_ELEMENTS")); // storing the original local elements
+   
     ((Element) localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS", tempLocalElements);
     father.setElementValues(GFemElement.STEP_GL, 3);
     // end dissimulation
