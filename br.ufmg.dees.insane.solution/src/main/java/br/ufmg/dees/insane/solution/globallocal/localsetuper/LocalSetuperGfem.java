@@ -10,9 +10,11 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
 import br.ufmg.dees.insane.model.mesh.transfinitemapping.mesh.TransfiniteMapping;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
@@ -82,30 +84,39 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
   /** EnrichmentList of the local adaptive model. */
   private ArrayList<EnrichmentType> localEnrichmentsList;
 
+  /** Default Load of the adaptive local model. */
+  private FemLoading localLoad;
+
+  /** Kappa parameter for transfer of boundary conditions from the global model. */
+  private double kappaParameter;
+
+  /** Penalty parameter for transfer of boundary conditions from the global model. */
+  private double penaltyParameter;
+
+  /** SolverType for the local model. */
+  private int localSolverType;
+
   // # END ATTRIBUTES #
 
   // # BEGIN LOCAL SETUPER METHODS #
 
   /**
-   * Given a global model, this method extracts the local model to be solved later on. In a adaptive
-   * Global-Local strategy, the local model building is performed inside the scope of this method.
+   * Given a global model, this method extracts the local model to be solved later on. The
+   * constructed local model is stored in the GlobalLocalDataManager object.
    * 
    * @author Gabriela Fonseca
    * 
-   * @return The local model
    */
-  public Model buildLocalModel() {
+  public void buildLocalModel() {
 
-    Model localModel = LocalProblemParser.buildFemModel(this.getLocalModelTfmHeds(), this.getLocalLabel(),
+    GFemModel localModel = LocalProblemParser.buildFemModel(this.getLocalModelTfmHeds(), this.getLocalLabel(),
         this.getLocalAnalysisModel(), this.getLocalProblemDriver(), this.getLocalMaterial(),
         this.getLocalDegeneration(), this.getLocalConstitutiveModel(), this.getLocalLoadCombination(),
-        this.getLocalEnrichmentsList());
+        this.getLocalEnrichmentsList(), this.getLoad(), this.getKappaParameter(), this.getPenaltyParameter());
 
     ArrayList<Model> localModelsList = new ArrayList<Model>();
     localModelsList.add(localModel);
     this.getGlobalLocalDataManager().setLocalModelsList(localModelsList);
-
-    return localModel;
 
   }
 
@@ -214,7 +225,7 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
 
     HalfEdgeDataStructure localProblemHeds = tfm.getNewDataStructure();
 
-    System.out.println(localProblemHeds.getSummary());
+    //System.out.println(localProblemHeds.getSummary());
 
     for (int i = 0; i < localProblemHeds.getFacesList().size(); i++) {
       Face face = localProblemHeds.getFacesList().get(i);
@@ -551,6 +562,38 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
 
   public void setLocalEnrichmentsList(ArrayList<EnrichmentType> localEnrichmentsList) {
     this.localEnrichmentsList = localEnrichmentsList;
+  }
+
+  public FemLoading getLoad() {
+    return localLoad;
+  }
+
+  public void setLoad(FemLoading load) {
+    this.localLoad = load;
+  }
+
+  public double getKappaParameter() {
+    return kappaParameter;
+  }
+
+  public void setKappaParameter(double kappaParameter) {
+    this.kappaParameter = kappaParameter;
+  }
+
+  public double getPenaltyParameter() {
+    return penaltyParameter;
+  }
+
+  public void setPenaltyParameter(double penaltyParameter) {
+    this.penaltyParameter = penaltyParameter;
+  }
+
+  public int getLocalSolverType() {
+    return localSolverType;
+  }
+
+  public void setLocalSolverType(int localSolverType) {
+    this.localSolverType = localSolverType;
   }
 
   // # END GETTERS AND SETTERS #

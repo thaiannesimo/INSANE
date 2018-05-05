@@ -8,10 +8,10 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
+import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
@@ -20,6 +20,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
@@ -29,7 +30,7 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import java.util.ArrayList;
 
 /**
- * This class creates a Local GFEM Model from its HalfEdgeDataStructure. The properties of the model
+ * This class creates an adaptive Local GFEM Model from its HalfEdgeDataStructure. The properties of the model
  * are filled with attributes from the class LocalSetuperGFem.
  * 
  * @author Gabriela Fonseca
@@ -45,8 +46,10 @@ public class LocalProblemParser {
 
   }
 
+  // # BEGIN METHODS #
+  
   /**
-   * Builds a GFEM Local Model.
+   * Builds a GFEM adaptive Local Model.
    * 
    * @author Gabriela Fonseca
    * 
@@ -65,9 +68,10 @@ public class LocalProblemParser {
   public static GFemModel buildFemModel(HalfEdgeDataStructure localHeds, String localLabel,
       AnalysisModel localAnalysisModel, ProblemDriver localProblemDriver, Material localMaterial,
       Degeneration localDegeneration, ConstitutiveModel localConstitutiveModel, LoadCombination localLoadCombination,
-      ArrayList<EnrichmentType> localEnrichmentsList) {
+      ArrayList<EnrichmentType> localEnrichmentsList, FemLoading load, double kappaParameter, double penaltyParameter) {
 
-    GFemModel model = new GFemModel();
+    GFemModel model = fillNodesAndElementsList(localHeds, localAnalysisModel, localProblemDriver, localDegeneration,
+        localConstitutiveModel, localEnrichmentsList);
 
     model.setLabel(localLabel);
 
@@ -85,6 +89,12 @@ public class LocalProblemParser {
 
     model.add(localLoadCombination);
 
+    model.add(load);
+    
+    model.setKappaParameter(kappaParameter);
+    
+    model.setPenaltyParameter(penaltyParameter);
+
     if (localEnrichmentsList != null) {
       for (EnrichmentType enrichment : localEnrichmentsList) {
         model.add(enrichment);
@@ -92,36 +102,27 @@ public class LocalProblemParser {
       }
     }
 
-    // NodesList
-    for (Node node : fillNodesList(localHeds, localAnalysisModel, localEnrichmentsList)) {
-      model.add(node);
-
-    }
-
-    // ElementsList
-    for (Element element : fillElementsList(localHeds, localAnalysisModel, localProblemDriver, localDegeneration,
-        localConstitutiveModel, localEnrichmentsList)) {
-      model.add(element);
-    }
-
     return model;
   }
 
   /**
-   * Returns the list of Nodes of the adaptive local Model.
+   * Returns a local Model with its list of Nodes and Elements filled.
    * 
-   * @author Gabriela Fonseca
+   * @author Gabriela Fonseca - based on PlaneStaticAnalysis class (Parser package).
    * 
    * @param localHeds The HalfEdgeDataStructure of the adaptive local model.
    * @param localAnalysisModel The AnalysisModel of the adaptive local model.
    * @param localEnrichmentsList The enrichment list of the adaptive local model.
    * 
-   * @return A list of Nodes.
+   * @return A local Model.
    */
-  public static ArrayList<Node> fillNodesList(HalfEdgeDataStructure localHeds, AnalysisModel localAnalysisModel,
+  public static GFemModel fillNodesAndElementsList(HalfEdgeDataStructure localHeds, AnalysisModel localAnalysisModel,
+      ProblemDriver localProblemDriver, Degeneration localDegeneration, ConstitutiveModel localConstitutiveModel,
       ArrayList<EnrichmentType> localEnrichmentsList) {
 
-    ArrayList<Node> nodesList = new ArrayList<Node>();
+    GFemModel localModel = new GFemModel();
+
+    // Fills the nodes list
 
     ArrayList<String> dofLabels = localAnalysisModel.getDofLabels().getPointValue();
 
@@ -153,13 +154,11 @@ public class LocalProblemParser {
 
       }
 
-      // EnrichmentType
+      // EnrichmentType - only polynomial enrichment for all nodes.
       if (localEnrichmentsList != null) {
 
-        for (EnrichmentType enrichmentType : localEnrichmentsList) {
-          node.setNodeValues(Node.ENRICHMENT_TYPE, enrichmentType);
+        node.setNodeValues(Node.ENRICHMENT_TYPE, localEnrichmentsList);
 
-        }
         EnrichmentType enrichment;
         try {
           enrichment = localEnrichmentsList.get(0);
@@ -225,33 +224,11 @@ public class LocalProblemParser {
 
       node.setAngle(0.0);
 
-      nodesList.add(node);
+      localModel.add(node);
 
     }
 
-    return nodesList;
-
-  }
-
-  /**
-   * Returns the list of Nodes of the adaptive local Model.
-   * 
-   * @author Gabriela Fonseca
-   * 
-   * @param localHeds The HalfEdgeDataStructure of the adaptive local model.
-   * @param localAnalysisModel The AnalysisModel of the adaptive local model.
-   * @param localProblemDriver The ProblemDriver of the adaptive local model.
-   * @param localDegeneration The Degeneration of the adaptive local model.
-   * @param localConstitutiveModel The ConstitutiveModel of the adaptive local model.
-   * @param localEnrichmentsList The enrichment list of the adaptive local model.
-   * 
-   * @return A list of Elements.
-   */
-  public static ArrayList<Element> fillElementsList(HalfEdgeDataStructure localHeds, AnalysisModel localAnalysisModel,
-      ProblemDriver localProblemDriver, Degeneration localDegeneration, ConstitutiveModel localConstitutiveModel,
-      ArrayList<EnrichmentType> localEnrichmentsList) {
-
-    ArrayList<Element> elementsList = new ArrayList<Element>();
+    // Fills the elements list
 
     Shape shape;
 
@@ -320,46 +297,25 @@ public class LocalProblemParser {
 
       ArrayList<ElementNode> elementNodesList = new ArrayList<ElementNode>();
       for (int j = 0; j < incidence.size(); j++) {
+
         ElementNode elementNode = new ElementNode();
-        ArrayList<Node> nodesList = fillNodesList(localHeds, localAnalysisModel, localEnrichmentsList);
-        elementNode.setNode(getNodeFromNodesList(nodesList, incidence.get(j).getId()));
+        elementNode.setNode(localModel.getNode(incidence.get(j).getId()));
         elementNode.setAngle(0.0);
         elementNodesList.add(elementNode);
       }
 
       element.setIncidence(elementNodesList);
-      elementsList.add(element);
 
-      // Elemento paramétrico dentro de GFemElement. Manter?
-      // Element oldElm = elm;
-      // elm = new GFemElement();
-      // elm.setParametricElm(oldElm);
+      // Parametric Element inside GFemElement
+      GFemElement elm = new GFemElement();
+      elm.setParametricElm(element);
+      localModel.add(elm);
     }
 
-    return elementsList;
-
+    return localModel;
   }
+  
+/// # END METHODS #
 
-  /**
-   * Returns the Node specified by its label.
-   * 
-   * @author Gabriela Fonseca
-   * 
-   * @param nodesList A list of Nodes
-   * @param id The specified label.
-   * 
-   * @return A Node.
-   */
-  public static Node getNodeFromNodesList(ArrayList<Node> nodesList, String id) {
-    Node auxNode = null;
-    for (Node node : nodesList) {
-      String nodeId = node.getLabel();
-      if (nodeId.equals(id)) {
-        auxNode = node;
-      }
 
-    }
-    return auxNode;
-  }
-
-}
+} // end class

@@ -144,9 +144,9 @@ public abstract class GlobalLocalStrategy {
     this.localSolution = localSolution;
   }
   
-  public GlobalProblemSetuper getGlobalSetuper() {
-    return globalSetuper;
-  }
+//  public GlobalProblemSetuper getGlobalSetuper() {
+//    return globalSetuper;
+//  }
 
   public void setGlobalSetuper(GlobalProblemSetuper globalSetuper) {
     this.globalSetuper = globalSetuper;

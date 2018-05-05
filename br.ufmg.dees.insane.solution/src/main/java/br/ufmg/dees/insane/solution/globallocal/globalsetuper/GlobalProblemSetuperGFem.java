@@ -6,6 +6,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuperGfem;
@@ -38,10 +39,11 @@ public class GlobalProblemSetuperGFem {
   /** The data manager (the link between different models). */
   private GlobalLocalDataManager globalLocalDataManager;
 
-  /**
-   * An instance of the class responsible for building the local adaptive model.
-   */
+  /** LocalSetuperGfem (builds and prepares the local adaptive model). */
   private LocalSetuperGfem localSetuperGfem;
+
+  /** SolverType for the global model. */
+  private int globalSolverType;
 
   // # END ATTRIBUTES #
 
@@ -67,6 +69,8 @@ public class GlobalProblemSetuperGFem {
     this.setLocalElementsStage3();
     this.getAllEnrichedGlobalNodes();
     this.createGlDofs();
+    this.setGlobalLocalEnrichment();
+    this.setStep3();
   }
 
   public void setUpGlobalProblem(GlobalLocalStrategy gls) {
@@ -87,6 +91,7 @@ public class GlobalProblemSetuperGFem {
 
       localElements.add(globalElement);
       ((Element) globalElement).setElementValues("LOCAL_ELEMENTS", localElements);
+
     }
 
   }
@@ -102,27 +107,32 @@ public class GlobalProblemSetuperGFem {
    */
   public void setLocalElementsStage3() {
 
-    for (Element globalElement : this.getLocalSetuperGfem().getGlobalElementsForLocalModel()) {
+    for (Element global : this.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
 
-      ArrayList<Element> localElements = (ArrayList<Element>) globalElement.getElementValues("LOCAL_ELEMENTS");
+      ArrayList<Element> localElements = new ArrayList<Element>();
+      int cont = 0;
 
-      localElements.remove(0);
-      globalElement.setElementValues("LOCAL_ELEMENTS", localElements);
-    }
+      for (Model localModel : this.getGlobalLocalDataManager().getLocalModelsList()) {
 
-    for (Model localModel : this.getGlobalLocalDataManager().getLocalModelsList()) {
+        for (Element localElement : localModel.getElementsList()) {
 
-      for (Element localElement : localModel.getElementsList()) {
-
-        if (localElement.getElementValues().containsKey("GLOBAL_ELEMENT")) {
           Element globalElement = (Element) localElement.getElementValues("GLOBAL_ELEMENT");
 
-          ArrayList<Element> localElements = (ArrayList<Element>) globalElement.getElementValues("LOCAL_ELEMENTS");
-          localElements.add(localElement);
-          globalElement.setElementValues("LOCAL_ELEMENTS", localElements);
+          if (globalElement.getLabel().equals(global.getLabel())) {
+            cont++;
+            localElements.add(localElement);
+            global.setElementValues(GFemElement.LOCAL_ELEMENTS, localElements);
 
+          }
         }
+
       }
+      if (cont == 0) {
+        localElements.add(global);
+        global.setElementValues(GFemElement.LOCAL_ELEMENTS, localElements);
+
+      }
+
     }
 
   }
@@ -162,16 +172,6 @@ public class GlobalProblemSetuperGFem {
           if (!globalEnrichedNodes.contains(globalNode)) {
             globalEnrichedNodes.add(globalNode);
 
-            EnrichmentType enrichmentGl = new GlobalLocalEnrichment();
-            enrichmentGl.setLabel("GlobalLocalEnrichment");
-
-            // enrichmentGl.setOriginalShape(); Ver se preciso adicionar originalShape aqui!
-
-            ArrayList<EnrichmentType> enrichmentArray = new ArrayList<EnrichmentType>();
-            enrichmentArray.add(enrichmentGl);
-
-            globalNode.setNodeValues(Node.ENRICHMENT_TYPE, enrichmentArray);
-
           }
 
         }
@@ -193,31 +193,32 @@ public class GlobalProblemSetuperGFem {
 
     String glCycle = "-" + String.format("%02d", this.getGlobalLocalDataManager().getIterNumber());
 
-    ArrayList<Node> globalEnrichedNodes = this.getAllEnrichedGlobalNodes();
-
-    for (Node globalEnrichedNode : globalEnrichedNodes) {
+    for (Node globalEnrichedNode : this.getAllEnrichedGlobalNodes()) {
 
       for (Node globalNode : this.getGlobalLocalDataManager().getGlobalModel().getNodesList()) {
 
         if (globalNode.getLabel().equals(globalEnrichedNode.getLabel())) {
 
           StringPointValues newDofLabel = new StringPointValues();
-          String dof1 = globalNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
-          String dof2 = globalNode.getNodeValues("DOF_LABELS").getStringPointValue().get(1);
+
+          for (int i = 0; i < globalNode.getNodeValues(Node.DOF_LABELS).getSize(); i++) {
+            String dof = globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(i);
+            newDofLabel.addPointValue(dof);
+          }
+
           String gl1 = new String("gl1" + glCycle);
           String gl2 = new String("gl2" + glCycle);
-          newDofLabel.addPointValue(dof1);
-          newDofLabel.addPointValue(dof2);
           newDofLabel.addPointValue(gl1);
           newDofLabel.addPointValue(gl2);
           globalNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
 
           BooleanPointValues newRestraints = new BooleanPointValues();
-          Boolean r1 = globalNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue().get(0);
-          Boolean r2 = globalNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue().get(1);
 
-          newRestraints.addPointValue(r1);
-          newRestraints.addPointValue(r2);
+          for (int j = 0; j < globalNode.getNodeValues(Node.RESTRAINTS).getSize(); j++) {
+            Boolean r = globalNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue().get(j);
+            newRestraints.addPointValue(r);
+          }
+
           newRestraints.addPointValue(false);
           newRestraints.addPointValue(false);
           globalNode.setNodeValues(Node.RESTRAINTS, newRestraints);
@@ -419,6 +420,42 @@ public class GlobalProblemSetuperGFem {
     return displacement;
   }
 
+  public void setGlobalLocalEnrichment() {
+
+    ArrayList<Node> globalEnrichedNodes = this.getAllEnrichedGlobalNodes();
+
+    for (Node globalNode : globalEnrichedNodes) {
+
+      EnrichmentType enrichmentGl = new GlobalLocalEnrichment();
+      enrichmentGl.setLabel("GlobalLocalEnrichment");
+
+      // enrichmentGl.setOriginalShape(); Ver se preciso adicionar originalShape aqui!
+
+      ArrayList<EnrichmentType> enrichmentArray = globalNode.getArrayNodeValues(Node.ENRICHMENT_TYPE);
+
+      ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
+
+      for (EnrichmentType enrichmentType : enrichmentArray) {
+        newEnrichmentArray.add(enrichmentType);
+
+      }
+
+      newEnrichmentArray.add(enrichmentGl);
+      globalNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
+
+    }
+
+  }
+
+  public void setStep3() {
+
+    for (Element globalElement : this.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
+
+      globalElement.setElementValues(GFemElement.STEP_GL, 3);
+
+    }
+  }
+
   // # END GLOBAL SETUPER METHODS #
 
   // # BEGIN GETTERS AND SETTERS #
@@ -437,6 +474,14 @@ public class GlobalProblemSetuperGFem {
 
   public void setLocalSetuperGfem(LocalSetuperGfem localSetuperGfem) {
     this.localSetuperGfem = localSetuperGfem;
+  }
+
+  public int getGlobalSolverType() {
+    return globalSolverType;
+  }
+
+  public void setGlobalSolverType(int globalSolverType) {
+    this.globalSolverType = globalSolverType;
   }
 
   // # END GETTERS AND SETTERS #
