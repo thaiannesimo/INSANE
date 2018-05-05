@@ -29,7 +29,7 @@ import java.util.ListIterator;
  * 
  * @see GlobalProblemSetuper
  * 
- * @author Humberto Monteiro e Gabriela Fonseca
+ * @author Humberto Monteiro and Gabriela Fonseca
  *
  */
 public class GlobalProblemSetuperGFem {

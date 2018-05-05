@@ -32,7 +32,7 @@ import java.util.LinkedList;
  * 
  * @see LocalProblemSetuper
  * 
- * @author Humberto Monteiro e Gabriela Fonseca
+ * @author Humberto Monteiro and Gabriela Fonseca
  *
  */
 public class LocalSetuperGfem implements LocalProblemSetuper {
