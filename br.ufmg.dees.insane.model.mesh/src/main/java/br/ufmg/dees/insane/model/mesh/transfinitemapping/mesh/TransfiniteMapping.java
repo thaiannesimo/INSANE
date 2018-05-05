@@ -478,7 +478,7 @@ public class TransfiniteMapping extends Mesh {
     double tEnd = new Date().getTime();
 
     double executionTime = (tEnd - tStart) / 1000.0;
-    System.out.println("mesh Consturctor: " + executionTime);
+    //System.out.println("mesh Consturctor: " + executionTime);
 
   }
 
