@@ -742,7 +742,7 @@ public class GlobalLocalDataManager extends ModelDataManager {
    * <p>*NOTE*: Works for FEM based Insane models. The filling of the HEDS here might
    * fail for other models (not sure).
    * 
-   * @author Humberto Monteiro e Gabriela Fonseca
+   * @author Humberto Monteiro and Gabriela Fonseca
    * 
    * @return A Half Edge Data Structure of the inputed Element.
    * 
@@ -783,7 +783,7 @@ public class GlobalLocalDataManager extends ModelDataManager {
    * <p>*NOTE*: Works for FEM based Insane models. The filling of the HEDS here might
    * fail for other models (not sure).
    * 
-   * @author Humberto Monteiro e Gabriela Fonseca
+   * @author Humberto Monteiro and Gabriela Fonseca
    * 
    * @return A Half Edge Data Structure of the inputed list of Elements.
    * 
