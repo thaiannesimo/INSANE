@@ -125,13 +125,13 @@ public class GlobalLocalEnrichment extends EnrichmentType {
         multipliers.add(functionDisplacementZ);
         //
       } else {
-        // IMatrix nodalDisplacement = new
-        // IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-        // for (int i = 0; i < nodalDisplacement.getNumRow(); i++) {
-        // nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[2 * i]);
-        // nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[2 * i +
-        // 1]);
-        // }
+         IMatrix nodalDisplacement = new
+         IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+         for (int i = 0; i < nodalDisplacement.getNumRow(); i++) {
+         nodalDisplacement.setElement(i, 0, nodalDisplacementOnDouble[2 * i]);
+         nodalDisplacement.setElement(i, 1, nodalDisplacementOnDouble[2 * i +
+         1]);
+         }
         IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
         // Function displacement on prescribed naturalCoordinate
         IVector functionDisplacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
@@ -143,10 +143,10 @@ public class GlobalLocalEnrichment extends EnrichmentType {
         ArrayList<Double> functionDisplacementY = new ArrayList<Double>();
         functionDisplacementX.add(functionDisplacement.getElement(0));
         functionDisplacementY.add(functionDisplacement.getElement(1));
-        //
+        
         multipliers.add(functionDisplacementX);
         multipliers.add(functionDisplacementY);
-        //
+        
       }
 
     } else if (problemDimension == 3) {
