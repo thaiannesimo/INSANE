@@ -574,10 +574,10 @@ public class GFemElement extends ParametricElement {
     this.setElementGlobalIndexes();
     this.setProblemDriver();
 
-    // setting local elements
-    ArrayList<Element> localElements = new ArrayList<Element>();
-    localElements.add(this);
-    this.setElementValues("LOCAL_ELEMENTS", localElements);
+    // setting local elements - //GMF
+//    ArrayList<Element> localElements = new ArrayList<Element>();
+//    localElements.add(this);
+//    this.setElementValues("LOCAL_ELEMENTS", localElements);
 
   }
 
@@ -1189,6 +1189,13 @@ public class GFemElement extends ParametricElement {
         }
       }
     }
+    
+//    if(this.elementValuesContainsKey(STEP_GL)) {
+//      int step = (int) this.getElementValues(STEP_GL);
+//      if(step == 3) {
+//        answer = true;
+//      }
+//    }
     return answer;
   }
 
