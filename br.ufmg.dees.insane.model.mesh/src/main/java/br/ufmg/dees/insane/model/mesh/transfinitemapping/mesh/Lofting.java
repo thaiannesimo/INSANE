@@ -1,27 +1,22 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2007
- * Universidade Federal de Minas Gerais
- * Escola de Engenharia
- * Departamento de Engenharia de Estruturas
+ * Copyright (C) 2003-2007 Universidade Federal de Minas Gerais Escola de Engenharia Departamento de
+ * Engenharia de Estruturas
  * 
- * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.insane.dees.ufmg.br
+ * Author's email : insane@dees.ufmg.br Author's website : http://www.insane.dees.ufmg.br
  * 
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version 2
- * of the License, or any later version.
+ * This program is free software; you can redistribute it and/or modify it under the terms of the
+ * GNU General Public License as published by the Free Software Foundation; either version 2 of the
+ * License, or any later version.
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+ * even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ * General Public License for more details.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ * You should have received a copy of the GNU General Public License along with this program; if
+ * not, write to the Free Software Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA
+ * 02111-1307, USA.
  */
 
 package br.ufmg.dees.insane.model.mesh.transfinitemapping.mesh;
@@ -40,6 +35,7 @@ import java.util.LinkedList;
 
 /**
  * Lofting class.
+ * 
  * @author gabriel
  */
 public class Lofting {
@@ -49,6 +45,7 @@ public class Lofting {
 
   /**
    * Constructor.
+   * 
    * @param transfiniteMeshConstructor transfiniteMeshConstructor
    */
   public Lofting(TransfiniteMapping transfiniteMeshConstructor) {
@@ -59,6 +56,7 @@ public class Lofting {
 
   /**
    * Returns dataStructure.
+   * 
    * @return dataStructure
    */
   public HalfEdgeDataStructure getDataStructure() {
@@ -67,6 +65,7 @@ public class Lofting {
 
   /**
    * Sets DataStructure.
+   * 
    * @param dataStructure dataStructure
    */
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
@@ -75,6 +74,7 @@ public class Lofting {
 
   /**
    * Returns outerEdges.
+   * 
    * @return outerEdges
    */
   public LinkedList<Edge> getOuterEdges() {
@@ -83,6 +83,7 @@ public class Lofting {
 
   /**
    * Sets OuterEdges.
+   * 
    * @param outerEdges outerEdges
    */
   public void setOuterEdges(LinkedList<Edge> outerEdges) {
@@ -91,6 +92,7 @@ public class Lofting {
 
   /**
    * Generates Mesh.
+   * 
    * @param c1 curve 1
    * @param c2 curve 2
    * @param h h
