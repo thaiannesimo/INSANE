@@ -129,7 +129,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       IVector v = assembler.getNp();
       sel.addToBVector(v);
       sel.addToBVector(assembler.getEp());
-      sel.addToBVector(this.getCupXp());
+     sel.addToBVector(this.getCupXp());
 
       if (this.assembler.getModel() instanceof MfreeModel || this.assembler.getModel() instanceof HpCloudModel) {
         if (!this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase("")) {
