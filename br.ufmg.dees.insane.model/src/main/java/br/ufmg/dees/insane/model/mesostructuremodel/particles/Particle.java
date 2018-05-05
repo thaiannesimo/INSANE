@@ -30,6 +30,8 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
+import java.util.ArrayList;
+
 /**
  * This class represents a generic particle. Basically, a particle is composed
  * by its position, a characteristic dimension, its shape (format) and some 
@@ -169,5 +171,18 @@ public abstract class Particle {
   public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
     this.constitutiveModel = constitutiveModel;
   }
+  
+  /**
+   * Returns the discretized shape of this particle, i.e., a list containing a set of points
+   * on the boundary of the particle, its center, and if needed (and if it applies), 
+   * a additional layer of points inside the particle.
+   * 
+   * @param numberDiv The number of divisions of the boundary.
+   * @param needExtraLayer A boolean which indicates whether the particle needs a extra layer o 
+   *        discrete points inside the particle or just points on the boundary.
+   * @param controlParameter A control parameter calculate the number of extra layers.
+   * @return A list with the points described above.
+   */
+  public abstract ArrayList<IPoint3d> getDiscretizedShape(int numberDiv, boolean needExtraLayer, int controlParameter);
 
 }

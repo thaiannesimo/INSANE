@@ -1457,6 +1457,25 @@ public final class ComputationalGeometry {
   }
 
   /**
+   * Checks whether a given point is inside or on the boundary of a circle or not.
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param point The investigated point.
+   * @param center The center of the circle.
+   * @param radius The radius of the circle.
+   * @return <code>true</code> if the point is inside the circle. <code>false</code> otherwise.
+   */
+  public static boolean isPointInOrOnCircle(IPoint3d point, IPoint3d center, double radius) {
+    boolean isInside = false;
+    double distance = point.distance(center);
+    if (distance <= radius) {
+      isInside = true;
+    }
+    return isInside;
+  }
+  
+  /**
    * Checks whether a given point is inside a circle or not.
    * 
    * @author Humberto Monteiro
@@ -1469,7 +1488,7 @@ public final class ComputationalGeometry {
   public static boolean isPointInCircle(IPoint3d point, IPoint3d center, double radius) {
     boolean isInside = false;
     double distance = point.distance(center);
-    if (distance <= radius) {
+    if (distance < radius) {
       isInside = true;
     }
     return isInside;
