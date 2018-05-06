@@ -41,9 +41,9 @@ public class GlobalLocalLinear {
    * @author Gabriela Fonseca
    */
   public void execute() {
-    this.solveGlobalProblemStage1();
+    this.solveGlobalProblem();
     this.solveLocalProblem();
-    this.solveGlobalProblemStage3();
+    this.solveEnrichedGlobalProblem();
 
   }
 
@@ -52,7 +52,7 @@ public class GlobalLocalLinear {
    * 
    * @author Gabriela Fonseca
    */
-  public void solveGlobalProblemStage1() {
+  public void solveGlobalProblem() {
 
     System.out.println("\n \nSolving Global Problem");
 
@@ -70,8 +70,8 @@ public class GlobalLocalLinear {
 
     try {
       steadyState.execute();
-      IVector X = globalAssembler.getXu();
-      System.out.println(X);
+      IVector displacements = globalAssembler.getXu();
+      System.out.println(displacements);
     } catch (Exception e) {
       e.printStackTrace();
     }
@@ -101,8 +101,8 @@ public class GlobalLocalLinear {
     steadyState.setSolverType(localSetuper.getLocalSolverType());
     try {
       steadyState.execute();
-      IVector X = localAssembler.getXu();
-      System.out.println(X);
+      IVector displacements = localAssembler.getXu();
+      System.out.println(displacements);
     } catch (Exception e) {
       e.printStackTrace();
     }
@@ -114,7 +114,7 @@ public class GlobalLocalLinear {
    * 
    * @author Gabriela Fonseca
    */
-  public void solveGlobalProblemStage3() {
+  public void solveEnrichedGlobalProblem() {
 
     System.out.println("\n \nSolving Enriched Global Problem");
 
@@ -128,12 +128,12 @@ public class GlobalLocalLinear {
     SteadyState steadyState = new SteadyState();
     steadyState.setAssembler(globalAssembler);
     steadyState.setLoadCombination(globalModel.getLoadCombination("lcomb"));
-    steadyState.setSolverType(1);
+    steadyState.setSolverType(globalSetuper.getGlobalSolverType());
 
     try {
       steadyState.execute();
-      IVector X = globalAssembler.getXu();
-      System.out.println(X);
+      IVector displacements = globalAssembler.getXu();
+      System.out.println(displacements);
     } catch (Exception e) {
       e.printStackTrace();
     }
