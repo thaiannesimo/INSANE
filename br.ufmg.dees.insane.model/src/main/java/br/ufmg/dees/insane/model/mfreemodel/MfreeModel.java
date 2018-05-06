@@ -82,34 +82,34 @@ public class MfreeModel extends FemModel {
 
   /** This MfreeModel's Nodes list. */
   // private TreeSet<MfreeNode> mfNodes = new TreeSet<MfreeNode>();
-  protected ArrayList<MfreeNode> mfNodes = new ArrayList<MfreeNode>();
+  private ArrayList<MfreeNode> mfNodes = new ArrayList<MfreeNode>();
 
   /** This MfreeModel's Elements list. */
   // private TreeSet<Element> mfElements = new TreeSet<Element>();
-  protected ArrayList<Element> mfElements = new ArrayList<Element>();
+  private ArrayList<Element> mfElements = new ArrayList<Element>();
 
   /** This MfreeModel's InfluenceDomain list. */
   // private TreeSet<InfluenceDomain> influenceDomains = new
   // TreeSet<InfluenceDomain>();
-  protected ArrayList<InfluenceDomain> influenceDomains = new ArrayList<InfluenceDomain>();
+  private ArrayList<InfluenceDomain> influenceDomains = new ArrayList<InfluenceDomain>();
 
   /** This MfreeModel's shape. */
-  protected MfreeShape mfShape;
+  private MfreeShape mfShape;
 
   /** This MfreeModel's crack treatment. */
   private int mfCrack;
 
   /** A list of protected inner boundaries. */
-  protected List<Segment> listOfSegments = new ArrayList<Segment>();
+  private List<Segment> listOfSegments = new ArrayList<Segment>();
 
   /** This MfreeModel's restraints list. */
   private final ArrayList<FemValues> restraints = new ArrayList<FemValues>();
 
   /** The Mesh Free Boundary Elements. */
-  protected HashMap<String, ArrayList<Element>> mfBoundaryElements = new HashMap<String, ArrayList<Element>>(2);
+  private HashMap<String, ArrayList<Element>> mfBoundaryElements = new HashMap<String, ArrayList<Element>>(2);
 
   /** The Mesh Free Boundary Nodes. */
-  protected HashMap<String, ArrayList<MfreeNode>> mfBoundaryNodes = new HashMap<String, ArrayList<MfreeNode>>(2);
+  private HashMap<String, ArrayList<MfreeNode>> mfBoundaryNodes = new HashMap<String, ArrayList<MfreeNode>>(2);
 
   /**
    * The key for essential boundaries conditions, like prescribed displacements.
@@ -145,6 +145,24 @@ public class MfreeModel extends FemModel {
    * by automatic way (true) or manually (false).
    */
   private boolean automaticNodalDistribution = false;
+
+  
+  
+  public HashMap<String, ArrayList<Element>> getMfBoundaryElements() {
+    return mfBoundaryElements;
+  }
+
+  public void setMfBoundaryElements(HashMap<String, ArrayList<Element>> mfBoundaryElements) {
+    this.mfBoundaryElements = mfBoundaryElements;
+  }
+
+  public HashMap<String, ArrayList<MfreeNode>> getMfBoundaryNodes() {
+    return mfBoundaryNodes;
+  }
+
+  public void setMfBoundaryNodes(HashMap<String, ArrayList<MfreeNode>> mfBoundaryNodes) {
+    this.mfBoundaryNodes = mfBoundaryNodes;
+  }
 
   /**
    * 
@@ -216,9 +234,6 @@ public class MfreeModel extends FemModel {
    * 
    * @return The field nodes list.
    */
-  // public TreeSet<MfreeNode> getMfreeNodesList() {
-  // return this.mfNodes;
-  // }
   public ArrayList<MfreeNode> getMfreeNodesList() {
     return this.mfNodes;
   }
@@ -558,9 +573,6 @@ public class MfreeModel extends FemModel {
    * 
    * @return The Influence Domains list.
    */
-  // public TreeSet<InfluenceDomain> getInfluenceDomainList() {
-  // return this.influenceDomains;
-  // }
   public ArrayList<InfluenceDomain> getInfluenceDomainList() {
     return this.influenceDomains;
   }
@@ -570,9 +582,6 @@ public class MfreeModel extends FemModel {
    * 
    * @param id The cells list.
    */
-  // public void setInfluenceDomainList(TreeSet<InfluenceDomain> id) {
-  // this.influenceDomains = id;
-  // }
   public void setInfluenceDomainList(ArrayList<InfluenceDomain> id) {
     this.influenceDomains = id;
   }

@@ -263,9 +263,9 @@ public class SteadyState extends Solution implements Observer, Serializable {
         System.out.println("Degrees of freedom = " + ngl);
                
         //to compare with GL
-       // desl = assembler.getXu();
-       //  forc = assembler.getFp();
-       //  strainEnergy = (desl.dot(forc)) / 2;
+        desl = assembler.getXu();
+         forc = assembler.getFp();
+         strainEnergy = (desl.dot(forc)) / 2;
          System.out.println("Strain Energy = " + strainEnergy);
       }
       
