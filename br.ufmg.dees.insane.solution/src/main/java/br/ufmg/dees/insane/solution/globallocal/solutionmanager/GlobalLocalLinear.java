@@ -8,6 +8,7 @@ import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.globallocal.globalsetuper.GlobalProblemSetuperGFem;
 import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuperGfem;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * This class runs a Linear Global-Local analysis.
@@ -69,6 +70,8 @@ public class GlobalLocalLinear {
 
     try {
       steadyState.execute();
+      IVector X = globalAssembler.getXu();
+      System.out.println(X);
     } catch (Exception e) {
       e.printStackTrace();
     }
@@ -98,6 +101,8 @@ public class GlobalLocalLinear {
     steadyState.setSolverType(localSetuper.getLocalSolverType());
     try {
       steadyState.execute();
+      IVector X = localAssembler.getXu();
+      System.out.println(X);
     } catch (Exception e) {
       e.printStackTrace();
     }
@@ -127,6 +132,8 @@ public class GlobalLocalLinear {
 
     try {
       steadyState.execute();
+      IVector X = globalAssembler.getXu();
+      System.out.println(X);
     } catch (Exception e) {
       e.printStackTrace();
     }
