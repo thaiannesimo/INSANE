@@ -203,7 +203,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       }
 
       globalAssembler.setXu(sel.getXVector());
-      // System.out.println(" Displacement, 1st step: \n" + sel.getXVector());
+      System.out.println(" Displacement, 1st step: \n" + sel.getXVector());
 
       sel.setAMatrix(globalAssembler.getCpu());
       sel.setXVector(globalAssembler.getXu());
@@ -335,6 +335,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           }
 
           localAssembler.setXu(sel.getXVector());
+          
+          System.out.println(" Displacement, 2st step: \n" + sel.getXVector());
 
           sel.setAMatrix(localAssembler.getCpu());
           sel.setXVector(localAssembler.getXu());
@@ -486,7 +488,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         System.out.println("Condition Number is = " + cuu.norm1() * cuu.inverse().norm1());
 
         globalAssembler.setXu(sel.getXVector());
-        // System.out.println("Displacement, 3rd step: \n" + sel.getXVector());
+         System.out.println("Displacement, 3rd step: \n" + sel.getXVector());
 
         sel.setAMatrix(globalAssembler.getCpu());
         sel.setXVector(globalAssembler.getXu());
