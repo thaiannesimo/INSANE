@@ -2583,7 +2583,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    @SuppressWarnings("unchecked")
   public void fillMfreeNodesListFromFile(String fileName) throws Exception {
     MfreeNode mfnode;
-    boolean cloud = false;
+    boolean cloud = true;
 
     try {
       OMElement root = readXmlFile(fileName);
@@ -5789,7 +5789,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           } // end of each Element
        //  System.out.println("Persistance elm: " + elm.getLabel());
         } // end of while (ElementListIter.hasNext())
-      this.element = (GFemElement) elm;
+    //  this.element = (GFemElement) elm;
 
       } // end of ElementListElement
     } catch (Exception e) {

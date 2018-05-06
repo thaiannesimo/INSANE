@@ -262,6 +262,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
    */
   public void setSupportDomain(ArrayList<MfreeNode> nsd) {
     this.sd = nsd;
+   
   }
 
   /** Node's mesh free shape functions and their first derivatives. */
