@@ -416,21 +416,23 @@ public class HpCloudModel extends MfreeModel {
     }
     
 
+   // ArrayList<String> cloudI = new ArrayList<String>();
+   // ArrayList<String> cloudF = new ArrayList<String>();
+    
+    HashMap<String, Object> cloud = new  HashMap<String, Object>();
     ArrayList<String> cloudI = new ArrayList<String>();
-    ArrayList<String> cloudF = new ArrayList<String>();
     
       for (int k = 0; k < nodesElemList.size(); k++){
           
         ParametricElement element = nodesElemList.get(k);
         String[][] elBoundary = (String[][]) element.getElementValues("SIDES");
       
-      //  String[][] cloud = new String[10][2];
-       
+            
         for (int p=0; p < elBoundary.length; p++){
           if (!elBoundary[p][0].equals(mfnode.getLabel())  && 
               !elBoundary[p][1].equals(mfnode.getLabel())){
-            cloudI.add(elBoundary[p][0]);
-            cloudF.add(elBoundary[p][1]);
+           cloud.put(elBoundary[p][0], elBoundary[p][1]);
+           cloudI.add(elBoundary[p][0]); 
                      
           }
         }
@@ -439,13 +441,25 @@ public class HpCloudModel extends MfreeModel {
       //for the cloud 
       
       ArrayList<MfreeNode> mfreeNodeCloud = new ArrayList<MfreeNode>();
-      System.out.println("HpCloudModel: cloudI: " + cloudI);
-      System.out.println("HpCloudModel: cloudF: " + cloudF);
+     // System.out.println("HpCloudModel: cloudI: " + cloudI);
+     // System.out.println("HpCloudModel: cloudF: " + cloudF);
       
-      for (int p=0; p < cloudI.size(); p++){
+      
+        mfreeNodeCloud.add(this.getMfreeNode(cloudI.get(0)));
+        mfreeNodeCloud.add(this.getMfreeNode((String) cloud.get(cloudI.get(0))));
+        
+    for (int p=1; p < cloudI.size(); p++){  
+ 
+      if (cloudI.get(p).equals((String) cloud.get(cloudI.get(p-1)))){
         mfreeNodeCloud.add(this.getMfreeNode(cloudI.get(p)));
-        mfreeNodeCloud.add(this.getMfreeNode(cloudF.get(p)));
       }
+     
+      
+      //  if (cloudI.get(p).equals(cloudI.get(p-1))){
+ //       mfreeNodeCloud.add(this.getMfreeNode(cloudF.get(0)));
+ //  }
+    
+    }
       
       
       //organize sides 
