@@ -60,14 +60,9 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
    *        layers.
    * @return A list of Vertex objects representing the points in the boundary.
    */
-  public ArrayList<Vertex> divideParticle(Particle particle, int nDiv, boolean needExtraLayer, int controlParameter) {
+  public ArrayList<IPoint3d> divideParticle(Particle particle, int nDiv, boolean needExtraLayer, int controlParameter) {
     ArrayList<IPoint3d> discreteParticlePoints = particle.getDiscretizedShape(nDiv, needExtraLayer, controlParameter);
-    ArrayList<Vertex> discreteParticleVertices = new ArrayList<Vertex>();
-    for (int i = 0; i < discreteParticlePoints.size(); i++) {
-      Vertex vertex = new Vertex(i + "", discreteParticlePoints.get(i));
-      discreteParticleVertices.add(vertex);
-    }
-    return discreteParticleVertices;
+    return discreteParticlePoints;
   }
 
   /**
@@ -98,8 +93,7 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
    *         particles.
    */
   public void divideAllParticles(ModelDataManager dataManager) {
-    ArrayList<Vertex> discreteParticleVertices = new ArrayList<Vertex>();
-    ArrayList<Vertex> allDiscreteParticlesVertices = new ArrayList<Vertex>();
+    ArrayList<IPoint3d> allDiscreteParticlesPoints = new ArrayList<IPoint3d>();
     int numbParticles = ((ParticleDataManager) dataManager).getParticleList().size();
     // Dividing the particles
     for (int i = 0; i < numbParticles; i++) {
@@ -117,12 +111,15 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
       if (nDiv >= 2 * numberDivSmallestParticle) {
         needExtraLayer = true;
       }
-      discreteParticleVertices = this.divideParticle(((ParticleDataManager) dataManager).getParticleList().get(i), nDiv,
+      ArrayList<IPoint3d> discreteParticlePoints= new ArrayList<IPoint3d>();
+      discreteParticlePoints = this.divideParticle(((ParticleDataManager) dataManager).getParticleList().get(i), nDiv,
           needExtraLayer, numberDivSmallestParticle);
-      // Adding all the discretized vertices in a unique list
-      for (Vertex vertex : discreteParticleVertices) {
-        this.particleVerticesList.add(vertex);
-      }
+      allDiscreteParticlesPoints.addAll(discreteParticlePoints);
+    }
+    // Adding all the discretized vertices in a unique list
+    for (int i = 0; i < allDiscreteParticlesPoints.size(); i++) {
+      Vertex vertex = new Vertex("p" + (i + 1), allDiscreteParticlesPoints.get(i));
+      this.particleVerticesList.add(vertex);
     }
   }
 
@@ -224,6 +221,7 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
     // The mesh
     HalfEdgeDataStructure mesh = delaunay.fillHalfEdge();
     System.out.println(mesh.getEdgesSummary());
+    System.out.println(mesh.getSummary());
 
     // -Tac
     long end = System.currentTimeMillis();
@@ -234,6 +232,7 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
   }
   
   public Model translateMeshToModel(HalfEdgeDataStructure mesh, ModelDataManager dataManager) {
+    
     
     return null;
   }
