@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.model.mesostructuremodel.particles;
 
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IPolygon;
 
@@ -40,16 +39,16 @@ import java.util.ArrayList;
  * @author Humberto Monteiro
  *
  */
-public  class IrregularParticle extends Particle {
-  
+public class IrregularParticle extends Particle {
+
   /** The particle shape (format). */
   private IPolygon shape;
-  
+
   /** The default constructor. */
   public IrregularParticle() {
 
   }
-  
+
   /**
    * A constructor method for a irregular particle.
    * 
@@ -58,7 +57,7 @@ public  class IrregularParticle extends Particle {
   public IrregularParticle(double meanWidth) {
     this.setCharacteristicDimension(meanWidth);
   }
-  
+
   /**
    * A constructor method for a irregular particle.
    * 
@@ -67,7 +66,7 @@ public  class IrregularParticle extends Particle {
   public IrregularParticle(IPolygon polygon) {
     this.setShape(polygon);
   }
-  
+
   /**
    * A constructor method for a irregular particle.
    * 
@@ -88,7 +87,7 @@ public  class IrregularParticle extends Particle {
     this.setCharacteristicDimension(meanWidth);
     this.setPosition(position);
   }
-  
+
   /**
    * A constructor method for a irregular particle.
    * 
@@ -96,14 +95,12 @@ public  class IrregularParticle extends Particle {
    * @param points A set of polygon points representing the shape of the particle.
    * @param meanWidth The characteristic dimension of the particle.
    */
-  public IrregularParticle(IPoint3d position, ArrayList<IPoint3d> points, 
-      double meanWidth) {
+  public IrregularParticle(IPoint3d position, ArrayList<IPoint3d> points, double meanWidth) {
     this.setCharacteristicDimension(meanWidth);
     this.setPosition(position);
     IPolygon polygon = new IPolygon(points);
     this.setShape(polygon);
   }
-
 
   /**
    * A constructor method for a spherical particle.
@@ -113,8 +110,7 @@ public  class IrregularParticle extends Particle {
    * @param material The particle's material.
    * @param constModel The particle's constitutive model.
    */
-  public IrregularParticle(IPoint3d position, double meanWidth, Material material, 
-      ConstitutiveModel constModel) {
+  public IrregularParticle(IPoint3d position, double meanWidth, Material material, ConstitutiveModel constModel) {
     this.setCharacteristicDimension(meanWidth);
     this.setPosition(position);
     this.setMaterial(material);
@@ -131,12 +127,12 @@ public  class IrregularParticle extends Particle {
   public double getArea() {
     return this.shape.getArea();
   }
-  
+
   @Override
   public Object getShape() {
     return (IPolygon) this.shape;
   }
-  
+
   /**
    * Sets a polygon to the shape of this particle.
    * 
@@ -145,11 +141,11 @@ public  class IrregularParticle extends Particle {
   public void setShape(IPolygon polygon) {
     this.shape = polygon;
   }
-  
- @Override
- public ArrayList<IPoint3d> getDiscretizedShape(int numberDiv, boolean needExtraLayer, int controlParameter) {
-   ArrayList<IPoint3d> discretizedShape = ((IPolygon) this.shape).getPointsList();
-   discretizedShape.add(this.getPosition());
+
+  @Override
+  public ArrayList<IPoint3d> getDiscretizedShape(int numberDiv, boolean needExtraLayer, int controlParameter) {
+    ArrayList<IPoint3d> discretizedShape = ((IPolygon) this.shape).getPointsList();
+    discretizedShape.add(this.getPosition());
     return ((IPolygon) this.shape).getPointsList();
   }
 
