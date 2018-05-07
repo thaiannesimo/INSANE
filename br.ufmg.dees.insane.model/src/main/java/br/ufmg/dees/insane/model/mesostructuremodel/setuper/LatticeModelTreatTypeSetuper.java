@@ -74,8 +74,10 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
    * this particles
    */
   public void generateMeshParticleCenters(ModelDataManager dataManager) {
-    // Boundary boundary = new Boundary(((ParticleDataManager)
-    // dataManager).getHalfEdgeDataStructure());
+     Boundary boundary = new Boundary(((ParticleDataManager)dataManager).getHalfEdgeDataStructure());
+    elementSize = this.smallestSizeParameter(dataManager);
+     boundary.divideBoundary(elementSize);
+     this.fillHedsSWithParticleCentersData(dataManager);
     LinkedList<Vertex> particleCentersVertexList = new LinkedList<Vertex>();
     particleCentersVertexList = ((ParticleDataManager) dataManager).getHalfEdgeDataStructure().getVerticesList();
     // int numbParticles = particleCentersVertexList.size();
@@ -95,54 +97,35 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
    * @param dataManager
    */
   public void fillHedsSWithParticleData(ModelDataManager dataManager) {
-    HalfEdgeDataStructure adicionalVertex = new HalfEdgeDataStructure();
+   // HalfEdgeDataStructure adicionalVertex = new HalfEdgeDataStructure();
     ArrayList<Vertex> verticesParticles = this.divideAllParticles(dataManager);
     for (int j = 0; j < verticesParticles.size(); j++) {
       ((ParticleDataManager) dataManager).getHalfEdgeDataStructure().addVertex(verticesParticles.get(j));
      // System.out.println(" Vertice das particulas " + verticesParticles.get(j).getId());
     }
     System.out.println(" sumario da Heads"  + ((ParticleDataManager) dataManager).getHalfEdgeDataStructure().getSummary());
-    // LinkedList<Edge> edges = new LinkedList<Edge>();
-    // LinkedList<Face> faces = new LinkedList<Face>();
-    // LinkedList<Loop> loops = new LinkedList<Loop>();
-    // for ( int j = 0; j < verticesParticles.size()/ 4 ; j++) {
-    // Face face = new Face();
-    // face.setIndex(" f" + 4 * j);
-    // Loop loop = new Loop();
-    // loop.setId(" loop " + 4 * j);
-    // faces.add(face);
-    // loops.add(loop);
-    // newDataStructure.getFacesList().get(j).getLoopList().add(loop);
-    // }
-    ////
-    // newDataStructure.setFacesList(faces);
-    //
-    //
-    // for(int i = 0; i < verticesParticles.size() ; i++){
-    // newDataStructure.getVerticesList().add(verticesParticles.get(i));
-    // Edge e = new Edge();
-    // if (i< (verticesParticles.size()-1)) {
-    // e = new Edge(verticesParticles.get(i), (verticesParticles.get(i + 1)) );
-    // }else {
-    // e = new Edge(verticesParticles.get(i), (verticesParticles.get(0)) );
-    // }
-    //// edges.add(e);
-    // newDataStructure.setEdgesList(edges);
-    // newDataStructure.getFacesList().get(i).setLoopList(loops);
-
-    // }
-
-    // newDataStructure.setSolidsList((((ParticleDataManager)
-    // dataManager).getHalfEdgeDataStructure().getSolidsList()));
-    // newDataStructure.setVerticesList(((((ParticleDataManager)
-    // dataManager).getHalfEdgeDataStructure().getVerticesList())));
-    // newDataStructure.setEdgesList(((((ParticleDataManager)
-    // dataManager).getHalfEdgeDataStructure().getEdgesList())));
-    // newDataStructure.setFacesList(((((ParticleDataManager)
-    // dataManager).getHalfEdgeDataStructure().getFacesList())));
-
   }
 
+  
+  /**
+   * Method that fills the halfedgeStrcture from the points generated from
+   * particles.
+   * 
+   * @param dataManager
+   */
+  public void fillHedsSWithParticleCentersData(ModelDataManager dataManager) {
+   
+   ArrayList<Vertex> verticesParticles = new ArrayList<Vertex>();
+    for (int j = 0; j < ((ParticleDataManager) dataManager).getParticleList().size(); j++) {
+      Vertex vertice = new Vertex((" "+ j), ((ParticleDataManager) dataManager).getParticleList().get(j).getPosition());
+      ((ParticleDataManager) dataManager).getHalfEdgeDataStructure().getVerticesList().add(vertice);
+      verticesParticles.add(vertice);
+    }
+//    for (int i =0; i < verticesParticles.size(); i++ ) {
+//      ((ParticleDataManager) dataManager).getHalfEdgeDataStructure().getVerticesList().add(verticesParticles.get(i));
+//    }
+    System.out.println(" sumario da Heads"  + ((ParticleDataManager) dataManager).getHalfEdgeDataStructure().getSummary());
+  }
   /**
    * Method that divide only one particle in nDiv vertex in the particle boundary
    * 
@@ -153,7 +136,7 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
    * @author Marcella
    */
   public ArrayList<Vertex> divideParticle(Particle particle, int nDiv) {
-    ArrayList<IPoint3d> discreteParticlePoints = particle.getDiscretizedShape(nDiv);
+    ArrayList<IPoint3d> discreteParticlePoints = particle.getDiscretizedShape(nDiv, false, 6);
     ArrayList<Vertex> discreteParticleVertices = new ArrayList<Vertex>();
     for (int i = 0; i < discreteParticlePoints.size(); i++) {
       Vertex vertex = new Vertex(i + "", discreteParticlePoints.get(i));

@@ -16,7 +16,7 @@ import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManagerTest2;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
+import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 public class BuildLatticeModelTest {
 
   
@@ -39,8 +39,8 @@ public class BuildLatticeModelTest {
     
     lmtt.testMesh();
     // Global local data manager
-  
-    Model model = lmtt.fillModelfromInput();
+   // Model model = lmtt.fillModel();
+   Model model = lmtt.fillModelfromInput();
     /*
      * Creating a parser (Combinable) to translate the heds to model - and setting
      * some of its attributes in order to be able to use the buildFemModel() method.
@@ -60,8 +60,10 @@ public class BuildLatticeModelTest {
 
  // Parsing the mesh to Insane Model object (attention: the output model is
     // incomplete)
-    frameStatic.buildFemModel(lmtt.getHeds());
-
+    model = frameStatic.buildFemModel(lmtt.getHeds());
+    PersistenceAsXml persistence = new PersistenceAsXml();
+    persistence.fillFileFromModelInputData();
+  //  persistence.update(o, arg);
     // Printing the local problem mesh
     for (Element element : model.getElementsList()) {
       System.out.println(element.getLabel());

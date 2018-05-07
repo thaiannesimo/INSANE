@@ -197,7 +197,7 @@ public class LatticeModelTreatTypeSetuperTest {
   
   public void testMesh() {
     this.prepareTest();
-    lmtt.fillHedsSWithParticleData(pdm);
+   lmtt.fillHedsSWithParticleData(pdm);
     lmtt.generateMeshParticleCenters(pdm);
   }
   
@@ -264,11 +264,6 @@ public class LatticeModelTreatTypeSetuperTest {
   this.model.getNodesList().get(i).setNodeValues(Node.RESTRAINTS, ff);
   }
 
-//    n3.setNodeValues(Node.RESTRAINTS, ff);
-//    n4.setNodeValues(Node.RESTRAINTS, tf);
-//    n5.setNodeValues(Node.RESTRAINTS, ff);
-//    n6.setNodeValues(Node.RESTRAINTS, ff);
-//    n7.setNodeValues(Node.RESTRAINTS, tf);
 //
    // Materials
    Material mat = Material.createInstance("LinearElasticIsotropic");
@@ -282,69 +277,30 @@ public class LatticeModelTreatTypeSetuperTest {
     deg.setThickness(1.0);
    deg.setMaterial(mat);
    this.model.getDegenerationsList().add(deg);
-   
-   // DOf Labels
+    return this.model;
+
+  }
+  
+  
+  public Model  fillModel() {
+    // Problem Driver
+    PlaneFrame pf = new PlaneFrame();
+    model.setGlobalAnalysisModel(pf);
+    ProblemDriver pd = new Parametric();
+    model.setProblemDriver(pd);
 //
-//    // Elements
-//    ParametricElement e1 = new Quadrilateral();
-//    ArrayList<ElementNode> inc1 = new ArrayList<ElementNode>();
-//    inc1.add(new ElementNode(n1));
-//    inc1.add(new ElementNode(n2));
-//    inc1.add(new ElementNode(n3));
-//    inc1.add(new ElementNode(n4));
-//    int[] io1 = { 2, 2, 0 };
-//    e1.setLabel("e1");
-//    e1.setIntegrationOrder(io1);
-//    e1.setIncidence(inc1);
-//    e1.setAnalysisModel(am);
-//    e1.setGlobalAnalysisModel(am);
-//    e1.setShape(new Q4());
-//    e1.setProblemDriver(pd);
-//    e1.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
-//    e1.addDegeneration(deg); // clones the degeneration of Model
-//    e1.init(); // creates the other integration points of the element
-//
-//    ParametricElement e2 = new Triangular();
-//    ArrayList<ElementNode> inc2 = new ArrayList<ElementNode>();
-//    inc2.add(new ElementNode(n4));
-//    inc2.add(new ElementNode(n3));
-//    inc2.add(new ElementNode(n5));
-//    int[] io2 = { 1, 0, 0 };
-//    e2.setLabel("e2");
-//    e2.setIntegrationOrder(io2);
-//    e2.setIncidence(inc2);
-//    e2.setAnalysisModel(am);
-//    e2.setGlobalAnalysisModel(am);
-//    e2.setShape(new T3());
-//    e2.setProblemDriver(pd);
-//    e2.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
-//    e2.addDegeneration(deg);
-//    e2.init();
-//
-//    ParametricElement e3 = new Quadrilateral();
-//    ArrayList<ElementNode> inc3 = new ArrayList<ElementNode>();
-//    inc3.add(new ElementNode(n6));
-//    inc3.add(new ElementNode(n7));
-//    inc3.add(new ElementNode(n3));
-//    inc3.add(new ElementNode(n2));
-//    int[] io3 = { 2, 2, 0 };
-//    e3.setLabel("e3");
-//    e3.setIntegrationOrder(io3);
-//    e3.setIncidence(inc3);
-//    e3.setAnalysisModel(am);
-//    e3.setGlobalAnalysisModel(am);
-//    e3.setShape(new Q4());
-//    e3.setProblemDriver(pd);
-//    e3.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
-//    e3.addDegeneration(deg);
-//    e3.init();
-//
-//    this.global.getElementsList().add(e1);
-//    this.global.getElementsList().add(e2);
-//    this.global.getElementsList().add(e3);
-//
-//    this.gldm.setGlobalModel(this.global);
-//
+   // Materials
+   Material mat = Material.createInstance("LinearElasticIsotropic");
+   mat.setLabel("mat");
+   mat.setMaterialValues(Material.ELASTICITY, 20000);
+   mat.setMaterialValues(Material.POISSON, 0.2);
+   this.model.getMaterialsList().add(mat);
+
+    // Degenerations
+    PrescribedDegeneration deg = new PrescribedDegeneration();
+    deg.setThickness(1.0);
+   deg.setMaterial(mat);
+   this.model.getDegenerationsList().add(deg);
     return this.model;
 
   }
