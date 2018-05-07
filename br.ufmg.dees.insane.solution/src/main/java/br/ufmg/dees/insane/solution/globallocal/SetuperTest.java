@@ -134,10 +134,10 @@ public class SetuperTest {
 
     // Local Model properties
 
-    localSetuperGfem.setLocalCenterPoint(new IPoint3d(0, 10, 0));
-    localSetuperGfem.setHeight(5.0);
-    localSetuperGfem.setWidth(5.0);
-    localSetuperGfem.setDivisionsNumber(2);
+    localSetuperGfem.setLocalCenterPoint(new IPoint3d(0, 0, 0));
+    localSetuperGfem.setHeight(20.0);
+    localSetuperGfem.setWidth(20.0);
+    localSetuperGfem.setDivisionsNumber(1);
     localSetuperGfem.setBoundaryInformationNumber(3);
     localSetuperGfem.setLocalSolverType(1);
     this.localSetuperGfem.setKappaParameter(0);
@@ -533,7 +533,7 @@ public class SetuperTest {
     e1.setProblemDriver(pd);
     e1.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e1.addDegeneration(deg); // clones the degeneration of Model
-    e1.init(); // creates the other integration points of the element
+    //e1.init(); // creates the other integration points of the element
     GFemElement elm1 = new GFemElement();
     elm1.setParametricElm(e1);
 
@@ -552,7 +552,7 @@ public class SetuperTest {
     e2.setProblemDriver(pd);
     e2.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e2.addDegeneration(deg);
-    e2.init();
+    //e2.init();
     GFemElement elm2 = new GFemElement();
     elm2.setParametricElm(e2);
 
@@ -572,7 +572,7 @@ public class SetuperTest {
     e3.setProblemDriver(pd);
     e3.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e3.addDegeneration(deg);
-    e3.init();
+    //e3.init();
     GFemElement elm3 = new GFemElement();
     elm3.setParametricElm(e3);
 
