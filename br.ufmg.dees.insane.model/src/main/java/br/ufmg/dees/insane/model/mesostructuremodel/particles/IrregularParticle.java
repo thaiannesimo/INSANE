@@ -40,7 +40,7 @@ import java.util.ArrayList;
  * @author Humberto Monteiro
  *
  */
-public class IrregularParticle extends Particle {
+public  class IrregularParticle extends Particle {
   
   /** The particle shape (format). */
   private IPolygon shape;
@@ -146,11 +146,10 @@ public class IrregularParticle extends Particle {
     this.shape = polygon;
   }
   
-
-  @Override
-  public ArrayList<IPoint3d> getDiscretizedShape(int numberDiv, boolean needExtraLayer, int controlParameter) {
-    ArrayList<IPoint3d> discretizedShape = ((IPolygon) this.shape).getPointsList();
-    discretizedShape.add(this.getPosition());
+ @Override
+ public ArrayList<IPoint3d> getDiscretizedShape(int numberDiv, boolean needExtraLayer, int controlParameter) {
+   ArrayList<IPoint3d> discretizedShape = ((IPolygon) this.shape).getPointsList();
+   discretizedShape.add(this.getPosition());
     return ((IPolygon) this.shape).getPointsList();
   }
 

@@ -174,9 +174,6 @@ public abstract class Particle {
     this.constitutiveModel = constitutiveModel;
   }
   
-<<<<<<< HEAD
-  //public abstract ArrayList<IPoint3d> getDiscretizedShape(int numberDiv);
-=======
   /**
    * Returns the discretized shape of this particle, i.e., a list containing a set of points
    * on the boundary of the particle, its center, and if needed (and if it applies), 
@@ -189,11 +186,5 @@ public abstract class Particle {
    * @return A list with the points described above.
    */
   public abstract ArrayList<IPoint3d> getDiscretizedShape(int numberDiv, boolean needExtraLayer, int controlParameter);
->>>>>>> branch 'Humberto' of https://git.insane.dees.ufmg.br/insane/insane.git
 
-  /**
-   * @param div number of points on the boundary of the particle.
-   * @author Marcella
-   */
-  public abstract ArrayList<IPoint3d> getDiscretizedShape(int div);
 }
