@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.solution.globallocal.globalsetuper;
 
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -54,7 +55,7 @@ public class GlobalProblemSetuperGFem {
    * 
    * @author Gabriela Fonseca
    */
-  public void setUpGlobalProbemStage1() {
+  public void setUpGlobalProblem() {
 
     this.setLocalElementsStage1();
 
@@ -65,16 +66,13 @@ public class GlobalProblemSetuperGFem {
    * 
    * @author Gabriela Fonseca
    */
-  public void setUpGlobalProblemStage3() {
+  public void setUpEnrichedGlobalProblem() {
     this.setLocalElementsStage3();
     this.getAllEnrichedGlobalNodes();
     this.createGlDofs();
     this.setGlobalLocalEnrichment();
     this.setStep3();
-  }
-
-  public void setUpGlobalProblem(GlobalLocalStrategy gls) {
-
+    this.removeDegenerations();
   }
 
   /**
@@ -142,9 +140,6 @@ public class GlobalProblemSetuperGFem {
    * 
    * <p>*NOTE*: All nodes inside the adaptive local problem polygon are selected.
    * 
-   * <p>This method also adds the Global-Local enrichment to the field "ENRICHMENT_TYPE" of the
-   * global enriched nodes.
-   * 
    * @author Gabriela Fonseca
    * 
    * @return globalEnrichedNodes A list with all the global enriched nodes.
@@ -185,7 +180,9 @@ public class GlobalProblemSetuperGFem {
 
   /**
    * Creates two additional degrees of freedom for the global nodes enriched with the Global-Local
-   * enrichment function. *NOTE*: Works only for two-dimensional models.
+   * enrichment function. 
+   * 
+   * <p>*NOTE*: Works only for two-dimensional models.
    * 
    * @author Gabriela Fonseca
    */
@@ -233,7 +230,7 @@ public class GlobalProblemSetuperGFem {
    * Erases the additional degreees of freedom and corrects the state variable vector for the global
    * nodes enriched with the Global-Local enrichment function.
    * 
-   * <p> This method must be called before the start of a new Global-Local cycle.
+   * <p>This method must be called before the start of a new Global-Local cycle.
    * 
    * @author Phillipe Alves - modified by Gabriela Fonseca
    */
@@ -289,8 +286,7 @@ public class GlobalProblemSetuperGFem {
           int numberOfNodalDofLabels = currentNode.getNumberOfDegreesOfFreedom();
           DoublePointValues stateVariable = new DoublePointValues();
 
-          if (numberOfEnrichTypes == 1) { // Only Global-Local enrichment
-                                          // function
+          if (numberOfEnrichTypes == 1) { 
 
             StringPointValues newDofLabel = new StringPointValues();
 
@@ -420,6 +416,11 @@ public class GlobalProblemSetuperGFem {
     return displacement;
   }
 
+  /**
+   * This method adds the Global-Local enrichment to the global enriched nodes.
+   * 
+   * @author Gabriela Fonseca
+   */
   public void setGlobalLocalEnrichment() {
 
     ArrayList<Node> globalEnrichedNodes = this.getAllEnrichedGlobalNodes();
@@ -428,8 +429,6 @@ public class GlobalProblemSetuperGFem {
 
       EnrichmentType enrichmentGl = new GlobalLocalEnrichment();
       enrichmentGl.setLabel("GlobalLocalEnrichment");
-
-      // enrichmentGl.setOriginalShape(); Ver se preciso adicionar originalShape aqui!
 
       ArrayList<EnrichmentType> enrichmentArray = globalNode.getArrayNodeValues(Node.ENRICHMENT_TYPE);
 
@@ -447,6 +446,13 @@ public class GlobalProblemSetuperGFem {
 
   }
 
+  /**
+   * Sets the value "3" in the key "STEP_GL" for the elements of the third stage of Global-Local
+   * analysis.
+   * 
+   * @author Gabriela Fonseca
+   *
+   */
   public void setStep3() {
 
     for (Element globalElement : this.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
@@ -454,6 +460,29 @@ public class GlobalProblemSetuperGFem {
       globalElement.setElementValues(GFemElement.STEP_GL, 3);
 
     }
+  }
+
+  /**
+   * This method removes the cloned degenerations from the global elements. This is necessary when
+   * the third stage of Global-Local analysis is started - GfemElement "init()" method will be
+   * called again.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void removeDegenerations() {
+
+    Model globalModel = this.getGlobalLocalDataManager().getGlobalModel();
+
+    for (Element globalElement : globalModel.getElementsList()) {
+
+      ArrayList<Degeneration> degList = globalElement.getDegenerations();
+      Degeneration deg = degList.get(0);
+      degList.clear();
+      // The list will contain only one degeneration - to be cloned later in the "init()" method of GfemElement class.
+      degList.add(deg);
+
+    }
+
   }
 
   // # END GLOBAL SETUPER METHODS #

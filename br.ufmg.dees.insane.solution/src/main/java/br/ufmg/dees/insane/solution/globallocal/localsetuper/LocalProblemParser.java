@@ -170,18 +170,18 @@ public class LocalProblemParser {
         DoublePointValues dpv = new DoublePointValues();
         double h = 0.0;
         if (enrichment instanceof PolynomialEnrichment) {
-//          for (int j = 0; j < localHeds.getFacesList().size(); j++) {
-//            Face face = localHeds.getFacesList().get(j);
-//            if (face.contains(vertex)) {
-//              for (int k = 0; k < face.getLoopList().get(0).getHalfEdgeList().size(); k++) {
-//                double dist = vertex.distanceTo(face.getLoopList().get(0).getHalfEdgeList().get(k).getVertex());
-//                if (dist > h) {
-//                  h = dist;
-//                }
-//              }
-//            }
-//          }
-//        } else {
+          for (int j = 0; j < localHeds.getFacesList().size(); j++) {
+            Face face = localHeds.getFacesList().get(j);
+            if (face.contains(vertex)) {
+              for (int k = 0; k < face.getLoopList().get(0).getHalfEdgeList().size(); k++) {
+                double dist = vertex.distanceTo(face.getLoopList().get(0).getHalfEdgeList().get(k).getVertex());
+                if (dist > h) {
+                  h = dist;
+                }
+              }
+            }
+          }
+        } else {
           h = 1.0;
         }
         dpv.addPointValue(h);

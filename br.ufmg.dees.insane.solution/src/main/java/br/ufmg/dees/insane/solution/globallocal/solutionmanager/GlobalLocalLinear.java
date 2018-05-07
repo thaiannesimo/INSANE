@@ -41,6 +41,7 @@ public class GlobalLocalLinear {
    * @author Gabriela Fonseca
    */
   public void execute() {
+    
     this.solveGlobalProblem();
     this.solveLocalProblem();
     this.solveEnrichedGlobalProblem();
@@ -56,7 +57,7 @@ public class GlobalLocalLinear {
 
     System.out.println("\n \nSolving Global Problem");
 
-    globalSetuper.setUpGlobalProbemStage1();
+    globalSetuper.setUpGlobalProblem();
     Model globalModel = globalLocalDataManager.getGlobalModel();
 
     Assembler globalAssembler = null;
@@ -69,9 +70,12 @@ public class GlobalLocalLinear {
     steadyState.setSolverType(globalSetuper.getGlobalSolverType());
 
     try {
+      
       steadyState.execute();
+      
       IVector displacements = globalAssembler.getXu();
-      System.out.println(displacements);
+      System.out.println("Displacements: \n" + displacements);
+    
     } catch (Exception e) {
       e.printStackTrace();
     }
@@ -99,10 +103,29 @@ public class GlobalLocalLinear {
     steadyState.setAssembler(localAssembler);
     steadyState.setLoadCombination(localModel.getLoadCombination("lcomb"));
     steadyState.setSolverType(localSetuper.getLocalSolverType());
+    
     try {
+      
       steadyState.execute();
+      
       IVector displacements = localAssembler.getXu();
-      System.out.println(displacements);
+      System.out.println("Displacements: \n" + displacements);
+     
+      IVector forc = localAssembler.getFp();
+      double strainEnergy = (displacements.dot(forc)) / 2;
+      System.out.println("StrainEnergyGLXuFp = " + strainEnergy);
+      
+      IVector forc2 = localAssembler.getE();
+      IVector displacements2 = localAssembler.getX();
+      
+      double strainEnergy2 = (displacements2.dot(forc2)) / 2;
+      System.out.println("StrainEnergyGLXE = " + strainEnergy2);
+      
+      double strainEnergy3 = (displacements.dot(forc2)) / 2;
+      System.out.println("StrainEnergyGLXuE = " + strainEnergy3);
+      
+      
+      
     } catch (Exception e) {
       e.printStackTrace();
     }
@@ -118,7 +141,7 @@ public class GlobalLocalLinear {
 
     System.out.println("\n \nSolving Enriched Global Problem");
 
-    globalSetuper.setUpGlobalProblemStage3();
+    globalSetuper.setUpEnrichedGlobalProblem();
     Model globalModel = globalLocalDataManager.getGlobalModel();
 
     Assembler globalAssembler = null;
@@ -131,9 +154,12 @@ public class GlobalLocalLinear {
     steadyState.setSolverType(globalSetuper.getGlobalSolverType());
 
     try {
+      
       steadyState.execute();
+      
       IVector displacements = globalAssembler.getXu();
-      System.out.println(displacements);
+      System.out.println("Displacements: \n" + displacements);
+    
     } catch (Exception e) {
       e.printStackTrace();
     }
