@@ -198,12 +198,12 @@ public class ConformMeshTreatTypeSetuperTest {
     model.getDegenerationsList().add(deg);
 
     // Elements
-    ParametricElement element1 = new Quadrilateral();
     ArrayList<ElementNode> inc1 = new ArrayList<ElementNode>();
     inc1.add(new ElementNode(n1));
     inc1.add(new ElementNode(n2));
     inc1.add(new ElementNode(n3));
     inc1.add(new ElementNode(n4));
+    ParametricElement element1 = new Quadrilateral();
     int[] io1 = { 2, 2, 0 };
     element1.setLabel("e1");
     element1.setIntegrationOrder(io1);
@@ -247,8 +247,11 @@ public class ConformMeshTreatTypeSetuperTest {
     cmtt.generateMesh(pdm);
   }
 
+  /**
+   * testModelGeneration.
+   */
   public void testModelGeneration() {
-    System.out.println("\n### testMeshGeneration");
+    System.out.println("\n### testModelGeneration");
     cmtt.divideAllParticles(pdm);
     HalfEdgeDataStructure hdes = cmtt.generateMesh(pdm);
     cmtt.translateMeshToModel(hdes, pdm.getModel(), pdm);
@@ -258,14 +261,6 @@ public class ConformMeshTreatTypeSetuperTest {
     numberFormat.setMaximumFractionDigits(3);
     numberFormat.setMinimumFractionDigits(3);
 
-//    String summary = "elements = [ ";
-//    for (int i = 0; i < pdm.getModel().getElementsList().size(); i++) {
-//      for (int j = 0; j < pdm.getModel().getElementsList().get(i).getIncidence().size(); j++) {
-//        double[] coords = pdm.getModel().getElementsList().get(i).getIncidence().get(j).getCoords();
-//        summary += ("\n" + numberFormat.format(coords[0]) + ", " + numberFormat.format(coords[1]) + ", "
-//            + numberFormat.format(coords[2]) + "; ");
-//      }
-//    }
     String first = "";
     String name = "";
     String summary = "elements = [ ";
