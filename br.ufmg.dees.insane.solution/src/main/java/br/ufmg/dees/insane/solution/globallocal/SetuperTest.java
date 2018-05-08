@@ -134,10 +134,10 @@ public class SetuperTest {
 
     // Local Model properties
 
-    localSetuperGfem.setLocalCenterPoint(new IPoint3d(0, 0, 0));
-    localSetuperGfem.setHeight(20.0);
-    localSetuperGfem.setWidth(20.0);
-    localSetuperGfem.setDivisionsNumber(1);
+    localSetuperGfem.setLocalCenterPoint(new IPoint3d(0, 10, 0));
+    localSetuperGfem.setHeight(5.0);
+    localSetuperGfem.setWidth(5.0);
+    localSetuperGfem.setDivisionsNumber(2);
     localSetuperGfem.setBoundaryInformationNumber(3);
     localSetuperGfem.setLocalSolverType(1);
     this.localSetuperGfem.setKappaParameter(0);
