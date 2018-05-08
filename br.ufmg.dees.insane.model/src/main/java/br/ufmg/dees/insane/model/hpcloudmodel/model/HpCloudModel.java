@@ -557,35 +557,22 @@ public class HpCloudModel extends MfreeModel {
         
     for (int p=1; p < cloudI.size(); p++){  
        
-    //  do{
-        
         for (int h=1; h < cloudI.size(); h++){  
-          
-          
+              
      //     System.out.println(cloudI.get(p));
           
            if (cloudI.get(h).equals(mfreeNodeCloud.get(mfreeNodeCloud.size()-1).getLabel())){
-             mfreeNodeCloud.add(this.getMfreeNode(cloudI.get(h)));
+             mfreeNodeCloud.add(this.getMfreeNode((String) cloud.get(cloudI.get(h))));
              foundSide = true; 
-        }
-         
-         
+             h=cloudI.size(); 
+           }
+        
        }
-        
-    //  } while (!foundSide);  
-        
-        
-       
-           
-      //  if (cloudI.get(p).equals(cloudI.get(p-1))){
- //       mfreeNodeCloud.add(this.getMfreeNode(cloudF.get(0)));
- //  }
+     
+   }
     
- }
-    
- // begin debug
-    
-    System.out.println("{");
+
+    System.out.print("[");
     for (int is = 0; is < mfreeNodeCloud.size(); is++) {
     System.out.print(mfreeNodeCloud.get(is).getLabel() + " ");
     }
