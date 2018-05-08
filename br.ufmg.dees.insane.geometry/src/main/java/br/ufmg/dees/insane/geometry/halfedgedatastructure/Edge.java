@@ -240,6 +240,7 @@ public class Edge implements Serializable, Comparable<Edge> {
    * @return Returns the id.
    */
   public String getId() {
+    this.id = vStart.getId() + "-" + vEnd.getId(); // HM
     return id;
   }
 
