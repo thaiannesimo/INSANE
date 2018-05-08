@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
-import java.util.ListIterator;
 
 /**
  * This class represents the following numerical treatment type of random
@@ -91,16 +90,15 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
       changeParticleDegenerationInSinglephaseElementApproach(model, (ParticleDataManager) dataManager, element,
           barycentre);
       
-      // Inits the element (creates other degenerations)
-      //element.init();
-      initElement(element);
+      // Inits the element (the elements of the new mesh need to be "re-init'ed")
+      element.init(); // !!! THIS IS THE INIT() WE NEED - HM !!!
     }
   }
 
   /**
    * Divides a particle boundary in nDiv vertices.
    * 
-   * @author Marcella Andrade
+   * @author Marcella Andrade & Humberto Monteiro
    * 
    * @param particle A particle.
    * @param nDiv The number of points on the particle boundary.
@@ -136,10 +134,9 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
    * process may generate some unwanted points inside the particle (but the
    * tests didn't show any particle shape loss so far).
    * 
-   * @author Marcella Andrade e Humberto Monteiro
+   * @author Marcella Andrade & Humberto Monteiro
    * 
    * @param dataManager A ParticleDataManager.
-   *         particles.
    */
   public void divideAllParticles(ModelDataManager dataManager) {
     ArrayList<IPoint3d> allDiscreteParticlesPoints = new ArrayList<IPoint3d>();
@@ -206,16 +203,20 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
    * 
    * @see RandomMesh
    * 
-   * @author Humberto Monteiro e Marcella Andrade
+   * @author Humberto Monteiro & Marcella Andrade
    * 
-   * @param dataManager A ParticleDataManager.
-   * @return A mesh in HEDS.
+   * @param dataManager A {@link ParticleDataManager}.
+   * @return A mesh in {@link HalfEdgeDataStructure}.
    */
   public HalfEdgeDataStructure generateMesh(ModelDataManager dataManager) {
     System.out.println("\nGenerating mesh...");
     // Tic-
     long start = System.currentTimeMillis();
 
+    // TODO !!! CHANGE THE INPUT HEDS HERE (INSTEAD OF PICKING THE ORIGINAL HEDS,
+    // GETTING THE BOUNDARY OF THE HEDS AND THEN PERFORM THE DIVISIONS, CAVENDISH
+    // AND TRIANGULATION) !!! - HM
+    
     // Creating a Boundary object based on the input Model HEDS (stored in PDM)
     Boundary boundary = new Boundary(((ParticleDataManager) dataManager).getHalfEdgeDataStructure());
 
@@ -269,9 +270,6 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
     delaunay.setTolerance(tol);
     delaunay.compute();
     delaunay.applyBoundaryRestrictions(boundary);
-    // Delaunay delaunay = new Delaunay(inverted);
-    // delaunay.setTolerance(tol);
-    // delaunay.compute();
 
     // The mesh
     HalfEdgeDataStructure mesh = delaunay.fillHalfEdge();
@@ -280,7 +278,8 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
     for (int j = 0; j < mesh.getVerticesList().size(); j++) {
       mesh.getVerticesList().get(j).setId(j + "");
     }
-    // System.out.println(mesh.getEdgesSummary());
+    
+    System.out.println(mesh.getEdgesSummary());
     System.out.println(mesh.getSummary());
 
     // -Tac
@@ -290,9 +289,13 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
 
     return mesh;
   }
+  
+  // TODO !!! ORGANIZE AND REVIEW THE FOLLOWING METHOD !!! - HM
 
   /**
-   * Translates the HEDS object to a Model object.
+   * Translates the HEDS object (mesh) to a Model object.
+   * 
+   * @author Humberto Monteiro & Marcella Andrade
    * 
    * @param mesh The new mesh.
    * @param numericalModel The original model.
@@ -304,9 +307,9 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
     ArrayList<Element> elementList = new ArrayList<Element>();
     PointValues dofLabels = numericalModel.getNodesList().get(0).getNodeValues(Node.DOF_LABELS);
 
-    // Starting Nodes from Vertices
+    // Creating nodes (from vertices)
     for (Vertex vertex : mesh.getVerticesList()) {
-      // Creating nodes from vertices
+      // New node and set id and coordinates
       Node newNode = new Node();
       newNode.setLabel(vertex.getId());
       newNode.setPoint(vertex.getCoords());
@@ -328,14 +331,14 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
         preDisplacements.addPointValue(0.0);
       }
       // Setting values to node map
-      newNode.setNodeValues(Node.DOF_LABELS, dofLabels);
+      // newNode.setNodeValues(Node.DOF_LABELS, dofLabels); // THIS IS THE
+      // EXCEPTION REASON!!! - HM
       newNode.setNodeValues(Node.RESTRAINTS, restraints);
       newNode.setNodeValues(Node.COEFFICIENTS_C, springs);
       newNode.setNodeValues(Node.PRE_STATE_VARIABLE, preDisplacements);
       newNode.setAngle(0.0);
 
-      // If new mesh node has the same coords. of inputed model, copy the
-      // inputed map
+      // If new mesh node has the same coords. of inputed model, copy the inputed map
       for (Node oldNode : numericalModel.getNodesList()) {
         if (newNode.getPoint().equals(oldNode.getPoint())) {
           newNode.setNodeValues(oldNode.getNodeValues());
@@ -345,8 +348,7 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
       nodeList.add(newNode);
     }
 
-    // Starting Elements from Edges
-    // creating the elements
+    // Creating the elements (from faces)
     ArrayList<Vertex> auxIncidence = new ArrayList<Vertex>();
     for (Face face : mesh.getFacesList()) {
       // Instantiating the element
@@ -357,6 +359,7 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
 
       // Set analysis model
       element.setAnalysisModel(numericalModel.getGlobalAnalysisModel());
+      element.setGlobalAnalysisModel(numericalModel.getGlobalAnalysisModel());
 
       // Set problem driver
       element.setProblemDriver(numericalModel.getProblemDriver());
@@ -365,7 +368,7 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
       element.setShape(new T3());
       
       // Set integration order
-      int[] io = { 1, 0, 0 };
+      int[] io = { 3, 0, 0 };
       element.setIntegrationOrder(io);
       
       // Set constitutive model
@@ -410,13 +413,18 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
     numericalModel.getNodesList().addAll(nodeList);
     numericalModel.getElementsList().addAll(elementList);
     
+    // TODO !!! TREAT LOADINGS PROPERLY, I.E., CHECK THE LINE IN WHICH THE LOAD
+    // IS APPLIED ON THE INPUTED MODEL AND THEN CREATING THE NODALLOADS ON THE 
+    // NEW MESH !!! (obs: the persistence will need to handle the new loading for 
+    // the output print) - HM
+    
     // Loadings
     FemLoading load = new FemLoading();
     load.setLabel("load");
     DoublePointValues dpv = new DoublePointValues();
     dpv.addPointValue(1.0);
     dpv.addPointValue(0.0);
-    int numb = numericalModel.getNodesList().size() -1 ;
+    int numb = numericalModel.getNodesList().size() - 1 ;
     load.setNodalValues(numericalModel.getNodesList().get(numb), dpv);
 
     ScalarFunction sf = new ConstantFunction();
@@ -434,21 +442,24 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
 
     numericalModel.getLoadingList().add(load);
     numericalModel.getLoadCombinationsList().add(lcomb);
-
-  }
+    
+  } // end generate mesh
 
   /**
    * Checks whether the element barycentre is inside a particle or not; if it
    * is, replaces the inputed degeneration by the one related to the particle.
    * 
    * <p>"Auxiliary method extracted just for better reading of the code."
+   * 
+   * @see NonConformMeshSinglephaseElementTreatTypeSetuper
+   * 
+   * @author Humberto Monteiro
    *
    * @param numericalModel The numerical model used to solve the problem.
    * @param dataManager The particle data manager with the particles info.
-   * @param element The current element in setUpNonConformMeshPixelApproach.
+   * @param element The current element in #{@link ConformMeshTreatTypeSetuper#setUp(Model, ModelDataManager)}.
    * @param barycentre The current element barycentre.
    * 
-   * @author Humberto Monteiro
    */
   private void changeParticleDegenerationInSinglephaseElementApproach(Model numericalModel,
       ParticleDataManager dataManager, Element element, IPoint3d barycentre) {
@@ -484,11 +495,14 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
   /**
    * Checks whether a point is inside a particle or not.
    * 
+   * <p>"Auxiliary method extracted just for better reading of the code."
+   * 
+   * @author Humberto Monteiro
+   * 
    * @param point A point.
    * @param particle A particle
    * @return true, if it is or false, otherwise.
    * 
-   * @author Humberto Monteiro
    */
   private boolean isInsideParticle(IPoint3d point, Particle particle) {
     boolean isInsideParticle = false;
@@ -505,31 +519,6 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
     return isInsideParticle;
   }
   
-  /**
-   * 'Inits' an element.
-   * 
-   * <p>This method is equivalent to the init() method of the superclass
-   * Element. The Setuper needs the superclass routine, instead of the
-   * specializations.
-   * 
-   * @see Element
-   * 
-   * @param element An element
-   * 
-   * @author Humberto Monteiro
-   */
-  private void initElement(Element element) {
-    element.initDegenerations();
-    ListIterator<Degeneration> dgs = element.getDegenerations().listIterator();
-    while (dgs.hasNext()) {
-      Degeneration dgn = dgs.next();
-      dgn.init();
-    }
-    element.setDofLabels();
-    element.setElementGlobalIndexes();
-    element.setProblemDriver();
-  }
-
   public double getElementSize() {
     return elementSize;
   }
