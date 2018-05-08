@@ -7673,22 +7673,22 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         
-        Setuper ntt = null;
+        Setuper setuper = null;
         if (text.equals(MesoModelTags.CONFORM_MESH)) {
-          ntt = new ConformMeshTreatTypeSetuper();      
+          setuper = new ConformMeshTreatTypeSetuper();      
         }
         if (text.equals(MesoModelTags.NON_CONFORM_MESH_SINGLEPHASE)) {
-          ntt = new NonConformMeshSinglephaseElementTreatTypeSetuper();      
+          setuper = new NonConformMeshSinglephaseElementTreatTypeSetuper();      
         }
         if (text.equals(MesoModelTags.NON_CONFOM_MESH_MULTIPHASE)) {
-          ntt = new NonConformMeshMultiphaseElementTreatTypeSetuper();      
+          setuper = new NonConformMeshMultiphaseElementTreatTypeSetuper();      
         }
         if (text.equals(MesoModelTags.LATTICE)) {
-          ntt = new LatticeModelTreatTypeSetuper();      
+          setuper = new LatticeModelTreatTypeSetuper();      
         }
         // if etc. (other numerical treatment types setupers...)        
         
-        ((RandomParticleDistributionModel) this.getModel()).setSetuper(ntt);
+        ((RandomParticleDistributionModel) this.getModel()).setSetuper(setuper);
         dataManager.setNumericalTreatTypeId(text);
       }
       
