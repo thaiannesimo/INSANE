@@ -32,6 +32,8 @@ import java.util.LinkedList;
  * 
  * @see LocalProblemSetuper
  * 
+ * <p>*NOTE*: Works only for two-dimensional problems. 
+ * 
  * @author Humberto Monteiro and Gabriela Fonseca
  *
  */
@@ -84,9 +86,6 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
   /** EnrichmentList of the local adaptive model. */
   private ArrayList<EnrichmentType> localEnrichmentsList;
 
-  /** Default Load of the adaptive local model. */
-  private FemLoading localLoad;
-
   /** Kappa parameter for transfer of boundary conditions from the global model. */
   private double kappaParameter;
 
@@ -112,7 +111,7 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
     GFemModel localModel = LocalProblemParser.buildFemModel(this.getLocalModelTfmHeds(), this.getLocalLabel(),
         this.getLocalAnalysisModel(), this.getLocalProblemDriver(), this.getLocalMaterial(),
         this.getLocalDegeneration(), this.getLocalConstitutiveModel(), this.getLocalLoadCombination(),
-        this.getLocalEnrichmentsList(), this.getLoad(), this.getKappaParameter(), this.getPenaltyParameter());
+        this.getLocalEnrichmentsList(), this.getKappaParameter(), this.getPenaltyParameter());
 
     ArrayList<Model> localModelsList = new ArrayList<Model>();
     localModelsList.add(localModel);
@@ -225,7 +224,7 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
 
     HalfEdgeDataStructure localProblemHeds = tfm.getNewDataStructure();
 
-    //System.out.println(localProblemHeds.getSummary());
+    // System.out.println(localProblemHeds.getSummary());
 
     for (int i = 0; i < localProblemHeds.getFacesList().size(); i++) {
       Face face = localProblemHeds.getFacesList().get(i);
@@ -562,14 +561,6 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
 
   public void setLocalEnrichmentsList(ArrayList<EnrichmentType> localEnrichmentsList) {
     this.localEnrichmentsList = localEnrichmentsList;
-  }
-
-  public FemLoading getLoad() {
-    return localLoad;
-  }
-
-  public void setLoad(FemLoading load) {
-    this.localLoad = load;
   }
 
   public double getKappaParameter() {

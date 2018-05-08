@@ -22,16 +22,26 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
+import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
 import java.util.ArrayList;
 
 /**
- * This class creates an adaptive Local GFEM Model from its HalfEdgeDataStructure. The properties of the model
- * are filled with attributes from the class LocalSetuperGFem.
+ * This class creates an adaptive Local GFEM Model from its HalfEdgeDataStructure. The properties of
+ * the model are filled with attributes from the class LocalSetuperGFem.
+ * 
+ * <p>*NOTE*: If you want to enrich the local problem, all the nodes will be enriched with the same
+ * enrichment function. So far only polynomial enrichment is expected.
+ * 
+ * <p>*NOTE*: The local adaptive model will not be subject to any load present in the global model.
+ * 
+ * <p>*NOTE*: Works only for two-dimensional problems.
  * 
  * @author Gabriela Fonseca
  *
@@ -47,7 +57,7 @@ public class LocalProblemParser {
   }
 
   // # BEGIN METHODS #
-  
+
   /**
    * Builds a GFEM adaptive Local Model.
    * 
@@ -68,7 +78,7 @@ public class LocalProblemParser {
   public static GFemModel buildFemModel(HalfEdgeDataStructure localHeds, String localLabel,
       AnalysisModel localAnalysisModel, ProblemDriver localProblemDriver, Material localMaterial,
       Degeneration localDegeneration, ConstitutiveModel localConstitutiveModel, LoadCombination localLoadCombination,
-      ArrayList<EnrichmentType> localEnrichmentsList, FemLoading load, double kappaParameter, double penaltyParameter) {
+      ArrayList<EnrichmentType> localEnrichmentsList, double kappaParameter, double penaltyParameter) {
 
     GFemModel model = fillNodesAndElementsList(localHeds, localAnalysisModel, localProblemDriver, localDegeneration,
         localConstitutiveModel, localEnrichmentsList);
@@ -87,12 +97,8 @@ public class LocalProblemParser {
 
     model.add(localConstitutiveModel);
 
-    model.add(localLoadCombination);
-
-    model.add(load);
-    
     model.setKappaParameter(kappaParameter);
-    
+
     model.setPenaltyParameter(penaltyParameter);
 
     if (localEnrichmentsList != null) {
@@ -101,6 +107,24 @@ public class LocalProblemParser {
 
       }
     }
+
+    // Creating a null load for the local model
+
+    FemLoading load = new FemLoading();
+    load.setLabel("L1");
+    ScalarFunction sf = new ConstantFunction();
+    sf.setLabel("sf");
+    sf.setAmplitude(1.0);
+    LoadCase lcase = new LoadCase();
+    lcase.setLabel(load.getLabel());
+    lcase.setScalarFunction(sf);
+    lcase.setIsIncremental(false);
+    LoadCombination lcomb = new LoadCombination();
+    lcomb.setLabel("lcomb");
+    lcomb.add(lcase);
+
+    model.add(load);
+    model.add(lcomb);
 
     return model;
   }
@@ -154,7 +178,7 @@ public class LocalProblemParser {
 
       }
 
-      // EnrichmentType - only polynomial enrichment for all nodes.
+      // EnrichmentType
       if (localEnrichmentsList != null) {
 
         node.setNodeValues(Node.ENRICHMENT_TYPE, localEnrichmentsList);
@@ -192,6 +216,7 @@ public class LocalProblemParser {
 
         if (enrichment instanceof PolynomialEnrichment) {
 
+          // creates additional degrees of freedom
           for (int j = 0; j < dofLabels.size()
               * ((PolynomialEnrichment) enrichment).getEnrichmentParametersX().size(); j++) {
             enrichmentDofLabels.add("e" + (j + 1));
@@ -314,8 +339,7 @@ public class LocalProblemParser {
 
     return localModel;
   }
-  
-/// # END METHODS #
 
+  /// # END METHODS #
 
 } // end class
