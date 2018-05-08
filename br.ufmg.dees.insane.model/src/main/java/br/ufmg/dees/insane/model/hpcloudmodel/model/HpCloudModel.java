@@ -518,27 +518,40 @@ public class HpCloudModel extends MfreeModel {
    // ArrayList<String> cloudI = new ArrayList<String>();
    // ArrayList<String> cloudF = new ArrayList<String>();
     
-    
-    
-    
     HashMap<String, Object> cloud = new  HashMap<String, Object>();
     ArrayList<String> cloudI = new ArrayList<String>();
+    
+    HashMap<String, Object> cloudAux = new  HashMap<String, Object>();
+    ArrayList<String> cloudIAux = new ArrayList<String>();
     
       for (int k = 0; k < nodesElemList.size(); k++){
           
         ParametricElement element = nodesElemList.get(k);
         String[][] elBoundary = (String[][]) element.getElementValues("SIDES");
-      
-            
+                  
         for (int p=0; p < elBoundary.length; p++){
           if (!elBoundary[p][0].equals(mfnode.getLabel())  && 
               !elBoundary[p][1].equals(mfnode.getLabel())){
            cloud.put(elBoundary[p][0], elBoundary[p][1]);
            cloudI.add(elBoundary[p][0]); 
-           
+                                
            System.out.println("HpCloudModel: lados desorganizados: " + elBoundary[p][0] + " " + elBoundary[p][1]);
                      
+          }else{
+            
+          //  if(cloudAux.containsKey(elBoundary[p][0])){
+              
+          //    if(cloudAux.get(elBoundary[p][0]).equals(elBoundary[p][1])){
+                //não faz nada, lado repetido
+          //    } else {
+          //      cloudAux.put(elBoundary[p][0], elBoundary[p][1]);
+          //      cloudIAux.add(elBoundary[p][0]); 
+          //    }
+
+         //   }
+            
           }
+          
         }
                       
       }
@@ -571,12 +584,27 @@ public class HpCloudModel extends MfreeModel {
      
    }
     
-    //Print Cloud to debug 
-    System.out.print("[");
-    for (int is = 0; is < mfreeNodeCloud.size(); is++) {
-    System.out.print(mfreeNodeCloud.get(is).getLabel() + " ");
+    //Test to verify if we're dealing with an internal cloud 
+    if (mfreeNodeCloud.get(0).equals(mfreeNodeCloud.get(mfreeNodeCloud.size()-1))){
+      
+      System.out.println("Internal Cloud");
+      
+    } else {
+      //External cloud - some extra verifications are necessary 
+      //Some external clouds are not obtained corretly 
+      
+      
     }
-    System.out.println("]");
+    
+    
+    
+    
+//    //Print Cloud to debug 
+//    System.out.print("[");
+//    for (int is = 0; is < mfreeNodeCloud.size(); is++) {
+//    System.out.print(mfreeNodeCloud.get(is).getLabel() + " ");
+//    }
+//    System.out.println("]");
     
     ArrayList<MfreeNode> mfreeNodeCloudAux = new ArrayList<MfreeNode>();
     
@@ -588,12 +616,11 @@ public class HpCloudModel extends MfreeModel {
     //Print Cloud to debug 
     System.out.print("[");
     for (int is = 0; is < mfreeNodeCloudAux.size(); is++) {
-    System.out.print(mfreeNodeCloudAux.get(is).getLabel() + " ");
+      System.out.print(mfreeNodeCloudAux.get(is).getLabel() + " ");
     }
     System.out.println("]");
    // end debug
-      
-     
+           
     mfnode.setNodeValues(Node.CLOUD, mfreeNodeCloudAux);
               
     }

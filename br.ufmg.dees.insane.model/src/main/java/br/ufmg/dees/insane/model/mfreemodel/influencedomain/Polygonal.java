@@ -1190,18 +1190,18 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 //
 //    }
 
-     System.out.println(" ***************************** x X " + x.getX());
-     System.out.println(" ***************************** x Y " + x.getY());
-     System.out.println(" ***************************** center X " +
-     center.getX());
-     System.out.println(" ***************************** center Y " +
-     center.getY());
-     System.out.println(" ***************************** isInPoly " +
-     x.isPointInPolygon(vertices));
-     System.out.println(" ***************************** isInPoly2 " +
-     x.isPointInPolygon2(vertices));
-     System.out.println(" ***************************** isInside " +
-     isInside);
+//     System.out.println(" ***************************** x X " + x.getX());
+//     System.out.println(" ***************************** x Y " + x.getY());
+//     System.out.println(" ***************************** center X " +
+//     center.getX());
+//     System.out.println(" ***************************** center Y " +
+//     center.getY());
+//     System.out.println(" ***************************** isInPoly " +
+//     x.isPointInPolygon(vertices));
+//     System.out.println(" ***************************** isInPoly2 " +
+//     x.isPointInPolygon2(vertices));
+//     System.out.println(" ***************************** isInside " +
+//     isInside);
     // for (int i = 0; i < cloud.size(); i++) {
     // System.out.println(" ****** vertice " + (cloud.get(i).getLabel()));
     // }
