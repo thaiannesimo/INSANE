@@ -88,6 +88,9 @@ public class Circle extends Curve implements Serializable {
     this.drawPlane = dp;
     this.makeAuxiliarPoints();
   }
+  
+  
+
 
   /**
    * Returns the center.
@@ -470,4 +473,5 @@ public class Circle extends Curve implements Serializable {
     return boundaryPoints;
   }
 
+ 
 }

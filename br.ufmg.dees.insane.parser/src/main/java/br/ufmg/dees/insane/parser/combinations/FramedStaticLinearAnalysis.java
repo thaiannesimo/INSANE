@@ -707,7 +707,12 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 
       model.add(newLoadComb);
     }
-
+    for (Element element : model.getElementsList()) {
+      System.out.println(element.getLabel());
+      for (ElementNode node : element.getIncidence()) {
+        System.out.println("(" + node.getLabel() + "): " + node.getX() + "; " + node.getY() + "; " + node.getZ());
+      }
+    }
     return model;
   }
 

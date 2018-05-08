@@ -23,6 +23,8 @@
 
 package br.ufmg.dees.insane.model.mesostructuremodel.particles;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.Circle;
@@ -101,9 +103,11 @@ public class SphericalParticle extends Particle {
   }
 
   @Override
-  public Object getShape() {
-    return new Circle(this.getPosition(), this.getCharacteristicDimension());
+  public Circle getShape() {
+  Circle circle = new Circle(this.getPosition(), this.getCharacteristicDimension());
+    return circle ;
   }
+
 
   @Override
   public ArrayList<IPoint3d> getDiscretizedShape(int numberDiv, boolean needExtraLayer, int controlParameter) {

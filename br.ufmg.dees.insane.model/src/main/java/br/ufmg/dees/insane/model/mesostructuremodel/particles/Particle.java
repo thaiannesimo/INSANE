@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.model.mesostructuremodel.particles;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;

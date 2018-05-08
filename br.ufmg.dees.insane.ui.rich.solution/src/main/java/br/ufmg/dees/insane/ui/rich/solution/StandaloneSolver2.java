@@ -149,6 +149,7 @@ public class StandaloneSolver2 {
               System.out.println("\nSetuping numerical model with particles info...");
               ((RandomParticleDistributionModel) p.getModel()).setUpNumericalModel();
               printParticlesListInFile(dir, file.getName().replace(".xml", ""), p);
+              a.numberEquations(); // !!! THIS NEED TO BE DONE, BECAUSE THE NEW MESH DO HASN'T BEEN NUMBERED !!! - HM
             }
             // RandomDegenerationModel
             if (p.getModel() instanceof RandomDegenerationModel) {
