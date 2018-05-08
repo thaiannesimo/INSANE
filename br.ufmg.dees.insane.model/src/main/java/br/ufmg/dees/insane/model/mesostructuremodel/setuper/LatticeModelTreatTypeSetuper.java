@@ -75,19 +75,27 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
    */
   public void generateMeshParticleCenters(ModelDataManager dataManager) {
      Boundary boundary = new Boundary(((ParticleDataManager)dataManager).getHalfEdgeDataStructure());
-    elementSize = this.smallestSizeParameter(dataManager);
+    elementSize = this.bigestSizeParameter(dataManager);
      boundary.divideBoundary(elementSize);
      this.fillHedsSWithParticleCentersData(dataManager);
     LinkedList<Vertex> particleCentersVertexList = new LinkedList<Vertex>();
     particleCentersVertexList = ((ParticleDataManager) dataManager).getHalfEdgeDataStructure().getVerticesList();
+   // particleCentersVertexList.addAll(boundary.getOriginalDataStructure().getVerticesList());
+   for (int i = 0; i < boundary.getNewDataStructure().getVerticesList().size(); i++) {
+     particleCentersVertexList.add( boundary.getNewDataStructure().getVerticesList().get(i));
+    }
+   
     // int numbParticles = particleCentersVertexList.size();
     Delaunay delaunay = new Delaunay(particleCentersVertexList);
     // delaunay.setTolerance(tol);
     delaunay.compute();
     // delaunay.applyBoundaryRestrictions(boundary);
     HalfEdgeDataStructure newDataStructure = delaunay.fillHalfEdge();
-    System.out.println(" sobre Dealaunay numero de faces " + delaunay.getHalfEdge().getNumberOfFaces());
-    System.out.println(" sobre Dealaunay sumario " + delaunay.getHalfEdge().getSummary());
+    ((ParticleDataManager) dataManager).getHalfEdgeDataStructure().setEdgesList(newDataStructure.getEdgesList());
+//    System.out.println(" sobre Dealaunay numero de faces " + delaunay.getHalfEdge().getNumberOfFaces());
+//    System.out.println(" sobre Dealaunay sumario " + delaunay.getHalfEdge().getSummary());
+    System.out.println(" Saída da MALHA SIMPLES");
+    System.out.println(  ((ParticleDataManager) dataManager).getHalfEdgeDataStructure().getEdgesSummary());
   }
 
   /**
@@ -114,17 +122,10 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
    * @param dataManager
    */
   public void fillHedsSWithParticleCentersData(ModelDataManager dataManager) {
-   
-   ArrayList<Vertex> verticesParticles = new ArrayList<Vertex>();
     for (int j = 0; j < ((ParticleDataManager) dataManager).getParticleList().size(); j++) {
       Vertex vertice = new Vertex((" "+ j), ((ParticleDataManager) dataManager).getParticleList().get(j).getPosition());
       ((ParticleDataManager) dataManager).getHalfEdgeDataStructure().getVerticesList().add(vertice);
-      verticesParticles.add(vertice);
     }
-//    for (int i =0; i < verticesParticles.size(); i++ ) {
-//      ((ParticleDataManager) dataManager).getHalfEdgeDataStructure().getVerticesList().add(verticesParticles.get(i));
-//    }
-    System.out.println(" sumario da Heads"  + ((ParticleDataManager) dataManager).getHalfEdgeDataStructure().getSummary());
   }
   /**
    * Method that divide only one particle in nDiv vertex in the particle boundary
@@ -167,6 +168,20 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
     this.elementSize = minDist;
     System.out.println(" Menor particula " + minDist);
     return minDist;
+  }
+  
+  
+  /**
+   * Method to return the biggest radio of a particle.
+   * @param dataManager
+   * @return biggest radio
+   */
+  public double bigestSizeParameter(ModelDataManager dataManager) {
+    ArrayList<Particle> particleList = ((ParticleDataManager) dataManager).getParticleList();
+    double maxDist = ((ParticleDataManager) dataManager).getParticleList().get(0).getCharacteristicDimension();
+    this.elementSize = maxDist;
+    System.out.println(" Maior particula " + maxDist);
+    return maxDist;
   }
 
   /**

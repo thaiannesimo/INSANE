@@ -1,4 +1,4 @@
-package br.ufmg.dees.insane.model.mesostructuremodel;
+package br.ufmg.dees.insane.model.mesostructuremodel.setuper;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -28,7 +28,6 @@ import br.ufmg.dees.insane.model.femmodel.shape.Q4;
 import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
-import br.ufmg.dees.insane.model.mesostructuremodel.setuper.LatticeModelTreatTypeSetuper;
 import br.ufmg.dees.insane.model.modeldatamanager.ModelDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -197,7 +196,7 @@ public class LatticeModelTreatTypeSetuperTest {
   
   public void testMesh() {
     this.prepareTest();
-   lmtt.fillHedsSWithParticleData(pdm);
+    lmtt.fillHedsSWithParticleCentersData(pdm);
     lmtt.generateMeshParticleCenters(pdm);
   }
   
