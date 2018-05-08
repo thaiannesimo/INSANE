@@ -30,6 +30,8 @@ import java.util.ListIterator;
  * 
  * @see GlobalProblemSetuper
  * 
+ * <p>*NOTE*: Works only for two-dimensional problems.
+ * 
  * @author Humberto Monteiro and Gabriela Fonseca
  *
  */
@@ -188,7 +190,7 @@ public class GlobalProblemSetuperGFem {
    */
   public void createGlDofs() {
 
-    String glCycle = "-" + String.format("%02d", this.getGlobalLocalDataManager().getIterNumber());
+    //String glCycle = "-" + String.format("%02d", this.getGlobalLocalDataManager().getIterNumber());
 
     for (Node globalEnrichedNode : this.getAllEnrichedGlobalNodes()) {
 
@@ -203,8 +205,8 @@ public class GlobalProblemSetuperGFem {
             newDofLabel.addPointValue(dof);
           }
 
-          String gl1 = new String("gl1" + glCycle);
-          String gl2 = new String("gl2" + glCycle);
+          String gl1 = new String("gl1");
+          String gl2 = new String("gl2");
           newDofLabel.addPointValue(gl1);
           newDofLabel.addPointValue(gl2);
           globalNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
@@ -236,7 +238,7 @@ public class GlobalProblemSetuperGFem {
    */
   public void eraseGFemGlobalDofs() {
 
-    String glCycle = "-" + String.format("%02d", this.getGlobalLocalDataManager().getIterNumber() - 1);
+    //String glCycle = "-" + String.format("%02d", this.getGlobalLocalDataManager().getIterNumber() - 1);
 
     ArrayList<Node> globalEnrichedNodes = this.getAllEnrichedGlobalNodes();
 
@@ -333,8 +335,8 @@ public class GlobalProblemSetuperGFem {
             newDofLabel.addPointValue(dof2);
 
             for (int k = 2; k < numberOfNodalDofLabels; k++) {
-              if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl1" + glCycle)
-                  && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl2" + glCycle)) {
+              if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl1" )
+                  && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl2" )) {
                 newDofLabel.addPointValue(currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k));
               }
             }
@@ -485,6 +487,22 @@ public class GlobalProblemSetuperGFem {
 
   }
 
+  /**
+   * Sets the value "2" in the key "STEP_GL" for the elements of the third stage of Global-Local
+   * analysis.
+   * 
+   * @author Gabriela Fonseca
+   *
+   */
+  public void setStep2() {
+
+    for (Element globalElement : this.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
+
+      globalElement.setElementValues(GFemElement.STEP_GL, 2);
+
+    }
+  }
+  
   // # END GLOBAL SETUPER METHODS #
 
   // # BEGIN GETTERS AND SETTERS #

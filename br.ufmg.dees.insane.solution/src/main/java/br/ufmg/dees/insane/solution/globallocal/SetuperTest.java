@@ -27,6 +27,7 @@ import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.solution.globallocal.globalsetuper.GlobalProblemSetuperGFem;
 import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalProblemParser;
 import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuperGfem;
+import br.ufmg.dees.insane.solution.globallocal.solutionmanager.GlobalLocalCyclesLinear;
 import br.ufmg.dees.insane.solution.globallocal.solutionmanager.GlobalLocalLinear;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.loads.LoadCase;
@@ -68,6 +69,9 @@ public class SetuperTest {
   /** GlobalLocalLinear. */
   GlobalLocalLinear glLinear = new GlobalLocalLinear();
 
+  /** GlobalLocalLinear. */
+  GlobalLocalCyclesLinear glCyclesLinear = new GlobalLocalCyclesLinear();
+
   /** Manually filled global Model. */
   GFemModel global;
 
@@ -90,7 +94,7 @@ public class SetuperTest {
 
     setuperTest.setUp();
 
-    //setuperTest.testGetGlobalElementsForLocalModel();
+    // setuperTest.testGetGlobalElementsForLocalModel();
 
     // setuperTest.testGetGlobalEnrichedNodes();
 
@@ -108,9 +112,11 @@ public class SetuperTest {
 
     // setuperTest.testEraseGfemGlobalDofs();
 
-   // setuperTest.testBuildLocalModel();
+    // setuperTest.testBuildLocalModel();
 
-    setuperTest.testGlobalLocalLinear();
+    // setuperTest.testGlobalLocalLinear();
+
+    setuperTest.testGlobalCyclesLocalLinear();
   }
 
   // # TEST CLASS METHODS #
@@ -128,9 +134,16 @@ public class SetuperTest {
     globalSetuperGfem.setLocalSetuperGfem(localSetuperGfem);
     globalSetuperGfem.setGlobalSolverType(1);
 
+    // SimulationManager - GlobalLocalLinear
     glLinear.setGlobalLocalDataManager(gldm);
     glLinear.setGlobalSetuper(globalSetuperGfem);
     glLinear.setLocalSetuper(localSetuperGfem);
+
+    // SimilationManager - GlobalLocalCyclesLinear
+    glCyclesLinear.setGlobalLocalDataManager(gldm);
+    glCyclesLinear.setGlobalSetuper(globalSetuperGfem);
+    glCyclesLinear.setLocalSetuper(localSetuperGfem);
+    glCyclesLinear.setGlobalLocalCycles(4);
 
     // Local Model properties
 
@@ -172,22 +185,6 @@ public class SetuperTest {
     deg.setOriginalLabel("deg");
     deg.setLabel("deg");
     this.localSetuperGfem.setLocalDegeneration(deg);
-
-    // Loading
-    FemLoading load = new FemLoading();
-    load.setLabel("L1");
-    ScalarFunction sf = new ConstantFunction();
-    sf.setLabel("sf");
-    sf.setAmplitude(1.0);
-    LoadCase lcase = new LoadCase();
-    lcase.setLabel(load.getLabel());
-    lcase.setScalarFunction(sf);
-    lcase.setIsIncremental(false);
-    LoadCombination lcomb = new LoadCombination();
-    lcomb.setLabel("lcomb");
-    lcomb.add(lcase);
-    this.localSetuperGfem.setLocalLoadCombination(lcomb);
-    this.localSetuperGfem.setLoad(load);
 
     // Enrichment
 
@@ -377,7 +374,16 @@ public class SetuperTest {
   }
 
   /**
-   * Modelo global - malha irregular. Retorna o modelo global para uso na classe BuildFemModelTest.
+   * testGlobalLocalLinear.
+   */
+  public void testGlobalCyclesLocalLinear() {
+    System.out.println("\n### testGlobalLocalLinear");
+
+    glCyclesLinear.execute();
+  }
+
+  /**
+   * Modelo global - malha irregular.
    */
   public Model fillGlobalModel() {
 
@@ -533,7 +539,7 @@ public class SetuperTest {
     e1.setProblemDriver(pd);
     e1.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e1.addDegeneration(deg); // clones the degeneration of Model
-    //e1.init(); // creates the other integration points of the element
+    // e1.init(); // creates the other integration points of the element
     GFemElement elm1 = new GFemElement();
     elm1.setParametricElm(e1);
 
@@ -552,7 +558,7 @@ public class SetuperTest {
     e2.setProblemDriver(pd);
     e2.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e2.addDegeneration(deg);
-    //e2.init();
+    // e2.init();
     GFemElement elm2 = new GFemElement();
     elm2.setParametricElm(e2);
 
@@ -572,7 +578,7 @@ public class SetuperTest {
     e3.setProblemDriver(pd);
     e3.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e3.addDegeneration(deg);
-    //e3.init();
+    // e3.init();
     GFemElement elm3 = new GFemElement();
     elm3.setParametricElm(e3);
 
