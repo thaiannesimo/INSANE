@@ -111,6 +111,25 @@ public class GlobalLocalDegeneration extends Degeneration {
     AnalysisModel am = repr.getAnalysisModel();
     IVector stress = repr.getCm().mountDualInternalVariableVector(v, am, this.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
     stress = am.modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
+    this.getAdditionalRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
+    this.getAdditionalRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, stress);
+    return stress;
+  }
+  
+  /**
+   * Mounts the DualInternalVariable Vector for the additional Representation of the degeneration.
+   * 
+   * @author Larissa Novelli.
+   * 
+   * @param v The InternalVariable of this Degeneration.
+   * @return The DualInternalVariable Vector of this Degeneration.
+   * @throws Exception An Exception can be thrown
+   */
+  public IVector mountDualInternalVariableVector2(IVector v) throws Exception {
+    Representation repr = this.getRepresentation();
+    AnalysisModel am = repr.getAnalysisModel();
+    IVector stress = repr.getCm().mountDualInternalVariableVector(v, am, this.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
+    stress = am.modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
     this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
     this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, stress);
     return stress;

@@ -7,7 +7,7 @@ import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
-import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShapeNotNestedIntegration;
+import br.ufmg.dees.insane.model.gfemmodel.shape.NewEnrichedShape;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -60,7 +60,7 @@ public class GlobalLocalEnrichmentNotNestedIntegration extends EnrichmentType {
 
     GFemElement father = ((GFemElement) localElement.getElementValues("GLOBAL_ELEMENT"));
 
-    IMatrix shapeFunction = ((EnrichedShapeNotNestedIntegration) localElement.getShape()).getShapeFunction(natCoord,
+    IMatrix shapeFunction = ((NewEnrichedShape) localElement.getShape()).getShapeFunction(natCoord,
         localElement, localElement);
 
     IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
@@ -188,7 +188,7 @@ public class GlobalLocalEnrichmentNotNestedIntegration extends EnrichmentType {
 
     GFemElement father = ((GFemElement) localElement.getElementValues("GLOBAL_ELEMENT"));
 
-    IMatrix derivedShapeFunction = ((EnrichedShapeNotNestedIntegration) localElement.getShape())
+    IMatrix derivedShapeFunction = ((NewEnrichedShape) localElement.getShape())
         .getDerivedShapeFunction(natCoord, localElement, localElement);
     IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
     IVector origShapeFunc = originalShape.getShapeFunction(natCoord, cN);
@@ -349,7 +349,7 @@ public class GlobalLocalEnrichmentNotNestedIntegration extends EnrichmentType {
 
     GFemElement father = ((GFemElement) localElement.getElementValues("GLOBAL_ELEMENT"));
 
-    IMatrix derivedShapeFunction = ((EnrichedShapeNotNestedIntegration) localElement.getShape())
+    IMatrix derivedShapeFunction = ((NewEnrichedShape) localElement.getShape())
         .getDerivedShapeFunction(natCoord, localElement, localElement);
     IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
     IVector origShapeFunc = originalShape.getShapeFunction(natCoord, cN);
@@ -503,7 +503,7 @@ public class GlobalLocalEnrichmentNotNestedIntegration extends EnrichmentType {
 
     GFemElement father = ((GFemElement) localElement.getElementValues("GLOBAL_ELEMENT"));
 
-    IMatrix derivedShapeFunction = ((EnrichedShapeNotNestedIntegration) localElement.getShape())
+    IMatrix derivedShapeFunction = ((NewEnrichedShape) localElement.getShape())
         .getDerivedShapeFunction(natCoord, localElement, localElement);
     IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
     IVector origShapeFunc = originalShape.getShapeFunction(natCoord, cN);
