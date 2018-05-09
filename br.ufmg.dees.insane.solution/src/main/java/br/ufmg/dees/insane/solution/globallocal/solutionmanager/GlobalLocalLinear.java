@@ -15,6 +15,15 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * 
  * <p>In this simulation, both global and local problems are ('physically') linear.
  * 
+ * <p>The local adaptive model is built on the scope of "solveLocalProblem()" method.
+ * 
+ * <p>*NOTE*: This simulation considers only one adaptive local problem.
+ * 
+ * <p>*NOTE*: This simulation considers only one Global-Local cycle (@see GlobalLocalCyclesLinear
+ * class).
+ * 
+ * <p>*NOTE*: Works only for two-dimensional problems.
+ * 
  * @author Humberto Monteiro and Gabriela Fonseca
  *
  */
@@ -41,7 +50,7 @@ public class GlobalLocalLinear {
    * @author Gabriela Fonseca
    */
   public void execute() {
-    
+
     this.solveGlobalProblem();
     this.solveLocalProblem();
     this.solveEnrichedGlobalProblem();
@@ -70,12 +79,12 @@ public class GlobalLocalLinear {
     steadyState.setSolverType(globalSetuper.getGlobalSolverType());
 
     try {
-      
+
       steadyState.execute();
-      
+
       IVector displacements = globalAssembler.getXu();
       System.out.println("Displacements: \n" + displacements);
-    
+
     } catch (Exception e) {
       e.printStackTrace();
     }
@@ -103,29 +112,18 @@ public class GlobalLocalLinear {
     steadyState.setAssembler(localAssembler);
     steadyState.setLoadCombination(localModel.getLoadCombination("lcomb"));
     steadyState.setSolverType(localSetuper.getLocalSolverType());
-    
+
     try {
-      
+
       steadyState.execute();
-      
+
       IVector displacements = localAssembler.getXu();
       System.out.println("Displacements: \n" + displacements);
-     
+
       IVector forc = localAssembler.getFp();
       double strainEnergy = (displacements.dot(forc)) / 2;
-      System.out.println("StrainEnergyGLXuFp = " + strainEnergy);
-      
-      IVector forc2 = localAssembler.getE();
-      IVector displacements2 = localAssembler.getX();
-      
-      double strainEnergy2 = (displacements2.dot(forc2)) / 2;
-      System.out.println("StrainEnergyGLXE = " + strainEnergy2);
-      
-      double strainEnergy3 = (displacements.dot(forc2)) / 2;
-      System.out.println("StrainEnergyGLXuE = " + strainEnergy3);
-      
-      
-      
+      System.out.println("StrainEnergyXuFp = " + strainEnergy);
+
     } catch (Exception e) {
       e.printStackTrace();
     }
@@ -154,12 +152,12 @@ public class GlobalLocalLinear {
     steadyState.setSolverType(globalSetuper.getGlobalSolverType());
 
     try {
-      
+
       steadyState.execute();
-      
+
       IVector displacements = globalAssembler.getXu();
       System.out.println("Displacements: \n" + displacements);
-    
+
     } catch (Exception e) {
       e.printStackTrace();
     }
