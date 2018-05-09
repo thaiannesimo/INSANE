@@ -534,22 +534,8 @@ public class HpCloudModel extends MfreeModel {
               !elBoundary[p][1].equals(mfnode.getLabel())){
            cloud.put(elBoundary[p][0], elBoundary[p][1]);
            cloudI.add(elBoundary[p][0]); 
-                                
-           System.out.println("HpCloudModel: lados desorganizados: " + elBoundary[p][0] + " " + elBoundary[p][1]);
-                     
-          }else{
-            
-          //  if(cloudAux.containsKey(elBoundary[p][0])){
-              
-          //    if(cloudAux.get(elBoundary[p][0]).equals(elBoundary[p][1])){
-                //não faz nada, lado repetido
-          //    } else {
-          //      cloudAux.put(elBoundary[p][0], elBoundary[p][1]);
-          //      cloudIAux.add(elBoundary[p][0]); 
-          //    }
-
-         //   }
-            
+               
+                  
           }
           
         }
@@ -591,14 +577,44 @@ public class HpCloudModel extends MfreeModel {
       
     } else {
       //External cloud - some extra verifications are necessary 
-      //Some external clouds are not obtained corretly 
+      //Some external clouds are not obtained correctly 
       
+      if(mfreeNodeCloud.size() < (cloudI.size()+1)){
+                
+      //different start point should be chosen
+        for (int p=1; p < cloudI.size(); p++){  
+          
+          mfreeNodeCloud = new ArrayList<MfreeNode>();
+          
+          mfreeNodeCloud.add(this.getMfreeNode(cloudI.get(p)));
+          mfreeNodeCloud.add(this.getMfreeNode((String) cloud.get(cloudI.get(p))));
+          
+          for (int g=0; g < cloudI.size(); g++){  
+            for (int h=0; h < cloudI.size(); h++){  
+              
+              //     System.out.println(cloudI.get(p));
+                   
+                    if (cloudI.get(h).equals(mfreeNodeCloud.get(mfreeNodeCloud.size()-1).getLabel())){
+                      mfreeNodeCloud.add(this.getMfreeNode((String) cloud.get(cloudI.get(h))));
+                      foundSide = true; 
+                      h=cloudI.size(); 
+                    }
+                 
+                }
+          }
+          
+          
+          if(mfreeNodeCloud.size() >= (cloudI.size()+1)){
+            p = cloudI.size();
+          }
+                
+        }
+        
+      }
+     
       
     }
-    
-    
-    
-    
+       
 //    //Print Cloud to debug 
 //    System.out.print("[");
 //    for (int is = 0; is < mfreeNodeCloud.size(); is++) {
