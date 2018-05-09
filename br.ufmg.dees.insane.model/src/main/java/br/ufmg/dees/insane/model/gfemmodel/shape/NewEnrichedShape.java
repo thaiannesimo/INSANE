@@ -21,7 +21,7 @@ import java.util.ArrayList;
  * @author Modified Larissa Novelli
  * 
  */
-public class EnrichedShapeNotNestedIntegration extends Shape {
+public class NewEnrichedShape extends Shape {
 
   // private static final long serialVersionUID = 1L;
 
