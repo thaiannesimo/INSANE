@@ -268,6 +268,12 @@ public class Polygonal extends Geometry implements InfluenceDomain {
     cAlfa = mAlfa * (Math.log(beta) / (1.0 - Math.pow(2.0, gama)));
     w = produto * Math.exp(cAlfa);
 
+    if (Double.isNaN(w)) {
+
+      System.out.println("Node: " + nodeAlfa.getLabel() + " w: " + w);
+    }
+
+    
     return w;
   }
 
@@ -512,6 +518,12 @@ public class Polygonal extends Geometry implements InfluenceDomain {
     // System.out.println(" *** produto: " + produto);
     // System.out.println(" ****************** wCk: " + wCk);
     // }
+    
+    if (Double.isNaN(wfCk)) {
+
+      System.out.println("Node: " + nodeAlfa.getLabel() + " w: " + wfCk);
+    }
+
 
     return wfCk;
   }
@@ -803,6 +815,11 @@ public class Polygonal extends Geometry implements InfluenceDomain {
     }
 
     double dW = Math.exp(cAlfa) * soma;
+
+    if (Double.isNaN(dW)) {
+
+      System.out.println("Node: " + nodeAlfa.getLabel() + " dw y: " + dW);
+    }
 
     return dW;
   }
@@ -1098,10 +1115,9 @@ public class Polygonal extends Geometry implements InfluenceDomain {
     double dW = Math.exp(cAlfa) * soma;
     // System.out.println(" ****************** dWx: " + dW);
 
-    // if (nodeAlfa.getLabel().equals("88")){
-    if (Double.isNaN(dW)) {
+     if (Double.isNaN(dW)) {
 
-      System.out.println("Node: " + nodeAlfa.getLabel() + " dw: " + dW);
+      System.out.println("Node: " + nodeAlfa.getLabel() + " dw x: " + dW);
     }
 
     return dW;

@@ -356,126 +356,9 @@ public class HpCloudModel extends MfreeModel {
   } // end init()
 
  
-  public void fillNodesCloud2() {
-   
-    //setting sides 
-    for (int j=0; j<this.getMfreeElementsList().size();j++){
-      ParametricElement e = (ParametricElement) this.getMfreeElementsList().get(j);
-      
-      ArrayList<ElementNode> incidence = e.getIncidence();
-            
-      for (int k=0; k<this.getMfreeElementsList().size();k++){
-        String[][] sides = new String[4][2];
-        
-        sides[0][0] = incidence.get(0).getLabel();
-        sides[0][1] = incidence.get(1).getLabel();
-        
-        sides[1][0] = incidence.get(1).getLabel();
-        sides[1][1] = incidence.get(2).getLabel();
-        
-        sides[2][0] = incidence.get(2).getLabel();
-        sides[2][1] = incidence.get(3).getLabel();
-        
-        sides[3][0] = incidence.get(3).getLabel();
-        sides[3][1] = incidence.get(0).getLabel();
-        
-        e.setElementValues("SIDES", sides);
-     }      
-    }  
-      
-    
-      //percorre lista de mfreenodes
-    for (int i=0; i<this.getMfreeNodesList().size();i++){
-      
-      MfreeNode mfnode = this.getMfreeNodesList().get(i);
-      System.out.println("HpCloudModel: mfnode Label " + mfnode.getLabel() + " ******************************");
-      
-   // mfnode.getCloud(); 
-   
-    //create this method at mfreenode class
-  
-    ArrayList<ParametricElement> nodesElemList = new ArrayList<ParametricElement>();
-    
-    for (int j = 0; j < this.getMfreeElementsList().size(); j++){
-      ParametricElement e = (ParametricElement) this.getMfreeElementsList().get(j);
-      System.out.println("HpCloudModel: elem Label" + e.getLabel());
-      
-      ArrayList<ElementNode> incidence = e.getIncidence();
-          
-      //composing a list that contains the elements forming the cloud
-      for (int m = 0; m < incidence.size(); m++){
-        
-        if (incidence.get(m).getLabel().equals(mfnode.getLabel())){
-          //element contains node
-          System.out.println("HpCloudModel: in **************");
-          nodesElemList.add(e);          
-        }
-      
-      }      
-      
-    }
-    
-
-   // ArrayList<String> cloudI = new ArrayList<String>();
-   // ArrayList<String> cloudF = new ArrayList<String>();
-    
-    HashMap<String, Object> cloud = new  HashMap<String, Object>();
-    ArrayList<String> cloudI = new ArrayList<String>();
-    
-      for (int k = 0; k < nodesElemList.size(); k++){
-          
-        ParametricElement element = nodesElemList.get(k);
-        String[][] elBoundary = (String[][]) element.getElementValues("SIDES");
-      
-            
-        for (int p=0; p < elBoundary.length; p++){
-          if (!elBoundary[p][0].equals(mfnode.getLabel())  && 
-              !elBoundary[p][1].equals(mfnode.getLabel())){
-           cloud.put(elBoundary[p][0], elBoundary[p][1]);
-           cloudI.add(elBoundary[p][0]); 
-                     
-          }
-        }
-                      
-      }
-      //for the cloud 
-      
-      ArrayList<MfreeNode> mfreeNodeCloud = new ArrayList<MfreeNode>();
-     // System.out.println("HpCloudModel: cloudI: " + cloudI);
-     // System.out.println("HpCloudModel: cloudF: " + cloudF);
-      
-      
-        mfreeNodeCloud.add(this.getMfreeNode(cloudI.get(0)));
-        mfreeNodeCloud.add(this.getMfreeNode((String) cloud.get(cloudI.get(0))));
-        
-    for (int p=1; p < cloudI.size(); p++){  
  
-      if (cloudI.get(p).equals((String) cloud.get(cloudI.get(p-1)))){
-        mfreeNodeCloud.add(this.getMfreeNode(cloudI.get(p)));
-      }
-     
-      
-      //  if (cloudI.get(p).equals(cloudI.get(p-1))){
- //       mfreeNodeCloud.add(this.getMfreeNode(cloudF.get(0)));
- //  }
-    
-    }
-      
-      
-      //organize sides 
-  //    IMatrix boundary = new IMatrix();
-      
-     
-    
-   
-     
-   // mfnode.setNodeValues(Node.CLOUD, mfreeNodeCloud);
-              
-    }
-    
-  }
   
-  public void fillNodesCloud() {
+  public void fillNodesCloud2() {
     
     this.setSidesOnElementValues();  
       
@@ -642,6 +525,137 @@ public class HpCloudModel extends MfreeModel {
     }
     
   }
+  
+
+  public void fillNodesCloud() {
+    
+    this.setSidesOnElementValues();  
+      
+    for (int i=0; i<this.getMfreeNodesList().size();i++){
+      
+      MfreeNode mfnode = this.getMfreeNodesList().get(i);
+      System.out.println("HpCloudModel: mfnode Label " + mfnode.getLabel() + " ******************************");
+      ArrayList<ParametricElement> nodesElemList = this.getElementsSharingNode(mfnode);
+    
+      HashMap<String, Object> cloud = new  HashMap<String, Object>();
+      ArrayList<String> cloudI = new ArrayList<String>();
+    
+      for (int k = 0; k < nodesElemList.size(); k++){
+          
+        ParametricElement element = nodesElemList.get(k);
+        String[][] elBoundary = (String[][]) element.getElementValues("SIDES");
+                  
+        for (int p=0; p < elBoundary.length; p++){
+          if (!elBoundary[p][0].equals(mfnode.getLabel())  && 
+              !elBoundary[p][1].equals(mfnode.getLabel())){
+           cloud.put(elBoundary[p][0], elBoundary[p][1]);
+           cloudI.add(elBoundary[p][0]); 
+                
+          }
+          
+        }
+                      
+      }
+            
+      ArrayList<MfreeNode> mfreeNodeCloud = new ArrayList<MfreeNode>();
+      
+      mfreeNodeCloud.add(this.getMfreeNode(cloudI.get(0)));
+      mfreeNodeCloud.add(this.getMfreeNode((String) cloud.get(cloudI.get(0))));
+
+    for (int p=1; p < cloudI.size(); p++){  
+       
+        for (int h=1; h < cloudI.size(); h++){  
+
+           if (cloudI.get(h).equals(mfreeNodeCloud.get(mfreeNodeCloud.size()-1).getLabel())){
+             mfreeNodeCloud.add(this.getMfreeNode((String) cloud.get(cloudI.get(h))));
+             h=cloudI.size(); 
+           }
+        
+       }
+     
+   }
+    
+    //Test to verify if we're dealing with an internal cloud 
+    if (!mfreeNodeCloud.get(0).equals(mfreeNodeCloud.get(mfreeNodeCloud.size()-1))){
+        
+      //External cloud - some extra verifications are necessary 
+      if(mfreeNodeCloud.size() < (cloudI.size()+1)){
+                
+      //different start point should be chosen
+        for (int p=1; p < cloudI.size(); p++){  
+          
+          mfreeNodeCloud = new ArrayList<MfreeNode>();
+          
+          mfreeNodeCloud.add(this.getMfreeNode(cloudI.get(p)));
+          mfreeNodeCloud.add(this.getMfreeNode((String) cloud.get(cloudI.get(p))));
+          
+          for (int g=0; g < cloudI.size(); g++){  
+            for (int h=0; h < cloudI.size(); h++){  
+
+                    if (cloudI.get(h).equals(mfreeNodeCloud.get(mfreeNodeCloud.size()-1).getLabel())){
+                      mfreeNodeCloud.add(this.getMfreeNode((String) cloud.get(cloudI.get(h))));
+                      h=cloudI.size(); 
+                    }
+                 
+                }
+          }
+                    
+          if(mfreeNodeCloud.size() >= (cloudI.size()+1)){
+            p = cloudI.size();
+          }
+                
+        }
+        
+      }
+     
+      
+    }
+       
+    ArrayList<MfreeNode> mfreeNodeCloudAux = new ArrayList<MfreeNode>();
+    
+    //invert sense (cloud should be clock-wise)
+    for (int is =  (mfreeNodeCloud.size()-1); is >= 0; is--) {
+      mfreeNodeCloudAux.add(mfreeNodeCloud.get(is)); 
+    }
+            
+    mfnode.setNodeValues(Node.CLOUD, mfreeNodeCloudAux);
+    
+    //Print Cloud to debug 
+    System.out.print("[");
+    for (int is = 0; is < mfreeNodeCloudAux.size(); is++) {
+      System.out.print(mfreeNodeCloudAux.get(is).getLabel() + " ");
+    }
+    System.out.println("]");
+   // end debug    
+    }
+    
+   
+    
+  }
+  
+  public ArrayList<ParametricElement> getElementsSharingNode(MfreeNode mfnode) {
+  //obtaining elements that share the given mfreenode
+  ArrayList<ParametricElement> nodesElemList = new ArrayList<ParametricElement>();
+ 
+ for (int j = 0; j < this.getMfreeElementsList().size(); j++){
+   ParametricElement e = (ParametricElement) this.getMfreeElementsList().get(j);
+     
+   ArrayList<ElementNode> incidence = e.getIncidence();
+       
+   //composing a list that contains the elements forming the cloud
+   for (int m = 0; m < incidence.size(); m++){
+     
+     if (incidence.get(m).getLabel().equals(mfnode.getLabel())){
+         nodesElemList.add(e);          
+     }
+   
+   }      
+      
+ }
+  
+ return nodesElemList; 
+     
+ }
   
   
   public void setSidesOnElementValues() {

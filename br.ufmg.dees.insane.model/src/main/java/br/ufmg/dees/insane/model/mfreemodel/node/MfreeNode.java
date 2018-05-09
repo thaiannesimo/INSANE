@@ -185,41 +185,6 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
     this.globalDOFIndexes = globalDOFIndexes;
   }
 
-  // /**
-  // * @return Returns true if Mfree node is active, false otherwise.
-  // */
-  // public BooleanPointValues getNodeActive() {
-  // return activeNode;
-  // }
-  //
-  // /**
-  // * @param active Sets this mfree node is active.
-  // */
-  // public void setNodeActive(BooleanPointValues active) {
-  // this.activeNode = active;
-  // }
-
-  // /**
-  // * The geometry of this Influence Domain.
-  // */
-  // private Geometry geom;
-  //
-  // /**
-  // * Returns the geometry of this Influence Domain.
-  // * @return the geometry of this Influence Domain.
-  // */
-  // public Geometry getGeometry() {
-  // return this.geom;
-  // }
-  //
-  // /**
-  // * Sets the geometry of this Influence Domain.
-  // * @param idGeom the geometry of this Influence Domain to set.
-  // */
-  // public void setGeometry(Geometry idGeom) {
-  // this.geom = idGeom;
-  // }
-
   /**
    * @param weightFunction the weight function to set.
    */
@@ -233,15 +198,6 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
   public WeightFunction getWeightFunction() {
     return this.wf;
   }
-
-  // /**
-  // * Copy constructor for a free node.
-  // * @param n the node to be copied.
-  // */
-  // public MfreeNode(MfreeNode n) {
-  // this.nodeWeight = n.getWeight();
-  // }
-  //
 
   /** Node's support domain. */
   private ArrayList<MfreeNode> sd;
