@@ -81,7 +81,7 @@ public class LocalProblemParser {
       ArrayList<EnrichmentType> localEnrichmentsList, double kappaParameter, double penaltyParameter) {
 
     GFemModel model = fillNodesAndElementsList(localHeds, localAnalysisModel, localProblemDriver, localDegeneration,
-        localConstitutiveModel, localEnrichmentsList);
+        localConstitutiveModel, localEnrichmentsList, kappaParameter, penaltyParameter);
 
     model.setLabel(localLabel);
 
@@ -142,7 +142,7 @@ public class LocalProblemParser {
    */
   public static GFemModel fillNodesAndElementsList(HalfEdgeDataStructure localHeds, AnalysisModel localAnalysisModel,
       ProblemDriver localProblemDriver, Degeneration localDegeneration, ConstitutiveModel localConstitutiveModel,
-      ArrayList<EnrichmentType> localEnrichmentsList) {
+      ArrayList<EnrichmentType> localEnrichmentsList, double kappaParameter, double penaltyParameter) {
 
     GFemModel localModel = new GFemModel();
 
@@ -310,6 +310,8 @@ public class LocalProblemParser {
       element.setMyProblemDriver(localProblemDriver);
       element.setConstitutiveModel(localConstitutiveModel);
       element.addDegeneration(localDegeneration);
+      element.setElementValues("kappaParameter", kappaParameter);
+      element.setElementValues("penaltyParameter", penaltyParameter);
 
       incidence.clear();
       HalfEdge halfEdge;

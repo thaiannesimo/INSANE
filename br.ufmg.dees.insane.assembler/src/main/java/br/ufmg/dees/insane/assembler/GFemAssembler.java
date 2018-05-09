@@ -445,7 +445,7 @@ public class GFemAssembler extends FemAssembler {
         Element element = elements.next();
         int[] redEquations = this.getElementEquations(element);
         IVector rpm = ((GFemElement) element).getRpmCauchy();
-        // rpm.scale(kappaFactor);
+        //rpm.scale(kappaFactor);
         // Adding elements' equivalent DualVariable vector to model's
         // equivalent DualVariable vector
         for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
