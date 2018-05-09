@@ -297,8 +297,6 @@ public class NewEnrichedShape extends Shape {
     IMatrix puLocalDerivedShapeFunction = originalShape.getDerivedShapeFunction(g, cN);
 
     // Método que chamará o elemento filho que esta degeneracao pertence
-    // Element elementSon = ((GlobalLocalDegeneration)
-    // degeneration).getRepresentation().getLocalElement.
     Element elementSon = eSon;
 
     int problemDimension = cN.getNumCol();
