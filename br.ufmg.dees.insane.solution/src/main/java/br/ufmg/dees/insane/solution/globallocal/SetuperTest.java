@@ -151,9 +151,9 @@ public class SetuperTest {
     localSetuperGfem.setHeight(5.0);
     localSetuperGfem.setWidth(5.0);
     localSetuperGfem.setDivisionsNumber(2);
-    localSetuperGfem.setBoundaryInformationNumber(3);
+    localSetuperGfem.setBoundaryInformationNumber(5);
     localSetuperGfem.setLocalSolverType(1);
-    this.localSetuperGfem.setKappaParameter(0);
+    this.localSetuperGfem.setKappaParameter(1E4);
     this.localSetuperGfem.setPenaltyParameter(3E10);
 
     // Label
@@ -377,7 +377,7 @@ public class SetuperTest {
    * testGlobalLocalLinear.
    */
   public void testGlobalCyclesLocalLinear() {
-    System.out.println("\n### testGlobalLocalLinear");
+    System.out.println("\n### testGlobalLocalCyclesLinear");
 
     glCyclesLinear.execute();
   }
