@@ -9,7 +9,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
-import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShapeNotNestedIntegration;
+import br.ufmg.dees.insane.model.gfemmodel.shape.NewEnrichedShape;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.solutionmanager.GlobalLocalStrategy;
@@ -513,7 +513,7 @@ public class GlobalProblemSetuperGFem {
       nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
     }
 
-    IMatrix shapeF = ((EnrichedShapeNotNestedIntegration) localElement.getShape()).getShapeFunction(g, localElement, localElement);
+    IMatrix shapeF = ((NewEnrichedShape) localElement.getShape()).getShapeFunction(g, localElement, localElement);
     displacement = shapeF.mulDiagonal(nodalDisplacement);
 
     return displacement;

@@ -12,7 +12,7 @@ import br.ufmg.dees.insane.analysismodel.Solid;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShapeNotNestedIntegration;
+import br.ufmg.dees.insane.model.gfemmodel.shape.NewEnrichedShape;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.util.ListIterator;
@@ -32,7 +32,7 @@ public class GfemPhysicallyNonLinearNotNestedIntegration extends GfemParametricN
     IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
     ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
     GFemAnalysisModel analysisModel = (GFemAnalysisModel) e.getAnalysisModel();
-    EnrichedShapeNotNestedIntegration shape = (EnrichedShapeNotNestedIntegration) e.getShape();
+    NewEnrichedShape shape = (NewEnrichedShape) e.getShape();
     IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
@@ -74,7 +74,7 @@ public class GfemPhysicallyNonLinearNotNestedIntegration extends GfemParametricN
     IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
     ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
     GFemAnalysisModel analysisModel = (GFemAnalysisModel) e.getAnalysisModel();
-    EnrichedShapeNotNestedIntegration shape = (EnrichedShapeNotNestedIntegration) e.getShape();
+    NewEnrichedShape shape = (NewEnrichedShape) e.getShape();
     IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
