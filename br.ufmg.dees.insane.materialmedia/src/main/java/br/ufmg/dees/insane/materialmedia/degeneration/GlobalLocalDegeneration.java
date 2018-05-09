@@ -85,4 +85,35 @@ public class GlobalLocalDegeneration extends Degeneration {
     return false;
   }
   
+  /**
+   * Modifies matrix of the Internal Variable Operator according to the material properties.
+   * 
+   * @author Larissa Novelli
+   * 
+   * @param b The matrix representing the transformation between internal variable and state variable (B).
+   * @return The matrix B modified.
+   */
+  public IMatrix internalVariableOperatorModifierAdditonalRepresentation(IMatrix b) {
+    return this.getAdditionalRepresentation().getAnalysisModel().modifyInternalVariablesOperator(b, this.getMaterial().getPt());
+  }
+
+  /**
+   * Mounts the DualInternalVariable Vector for the additional Representation of the degeneration.
+   * 
+   * @author Larissa Novelli.
+   * 
+   * @param v The InternalVariable of this Degeneration.
+   * @return The DualInternalVariable Vector of this Degeneration.
+   * @throws Exception An Exception can be thrown
+   */
+  public IVector mountDualInternalVariableVectorAdditionalRepresentation(IVector v) throws Exception {
+    Representation repr = this.getAdditionalRepresentation();
+    AnalysisModel am = repr.getAnalysisModel();
+    IVector stress = repr.getCm().mountDualInternalVariableVector(v, am, this.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
+    stress = am.modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
+    this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
+    this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, stress);
+    return stress;
+  }
+
 } // end class
