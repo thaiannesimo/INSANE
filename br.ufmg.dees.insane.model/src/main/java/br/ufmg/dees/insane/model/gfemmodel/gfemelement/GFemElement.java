@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
@@ -41,6 +42,7 @@ import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
+import br.ufmg.dees.insane.model.gfemmodel.shape.NewEnrichedShape;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -1286,6 +1288,106 @@ public class GFemElement extends ParametricElement {
 
   public void setDiscontinuityType(String discontinuityType) {
     this.discontinuityType = discontinuityType;
+  }
+  
+  /**
+   * Return the traction in a provided point.
+   * 
+   * @author Larissa Novelli
+   * 
+   * @param a The array containing the tree natural coordinates of point.
+   * @param directionVector direction.
+   * @return sigma The IVector containing the dual internal variables in a provided point
+   */
+  public IVector getPointTraction2(double[] a, IVector directionVector, Element eSon) {
+
+    // dualInternalVariable
+    IVector dualVariable = new IVector(3);
+    try {
+      IVector strain = this.getPointInternalVariables2(a, eSon);
+      dualVariable = this.getDegenerations().get(0).mountDualInternalVariableVector(strain);
+    } catch (Exception e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    } // only for linear case
+
+    // mounting stress tensor
+    IMatrix stressTensor = new IMatrix(2, 2);
+    stressTensor.setElement(0, 0, dualVariable.getElement(0)); // sigmaxx
+    stressTensor.setElement(0, 1, dualVariable.getElement(2)); // tauxy
+    stressTensor.setElement(1, 0, dualVariable.getElement(2)); // tauxy
+    stressTensor.setElement(1, 1, dualVariable.getElement(1)); // sigmayy
+
+    // calculing traction vector
+    IVector traction = new IVector(2);
+    traction.mult(directionVector, stressTensor);
+
+    return traction;
+  }
+  
+  /**
+   * Return the Internal Variables in a provided point.
+   * 
+   * @author Larissa Novelli
+   * 
+   * @param a The array containing the tree natural coordinates of the point.
+   * @return iv The IVector containing the internal variables in a provided point
+   */
+  public IVector getPointInternalVariables2(double[] a, Element eSon) {
+    IMatrix c = this.getCartesianNodalCoordsMatrix();
+
+    IMatrix t = new IMatrix(this.getNumberOfDegreesOfFreedom(), this.getNumberOfDegreesOfFreedom());
+    t.setIdentity();
+
+    IMatrix matrixB;
+    IMatrix dG = ((NewEnrichedShape) this.getShape()).getDerivedShapeFunction(a, this, eSon);
+    IMatrix d2 = this.getShape().getSecondDerivedShapeFunction(a, c);
+    IMatrix n = ((NewEnrichedShape) this.getShape()).getShapeFunction(a, this, eSon);
+    matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
+    matrixB = this.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+
+    IVector displ = new IVector(this.getStateVariables());
+    return (matrixB.mul(t.mul(displ)));
+  }
+  
+  /**
+   * Return the Internal Variables in a provided point.
+   * 
+   * @author Larissa Novelli
+   * 
+   * @param dg The Degeneration located in the point.
+   * @return The IVector containing the Internal Variables in a provided point
+   */
+  public IVector getPointInternalVariables2(Degeneration dg, Element eSon) {
+    double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
+    IVector displ = new IVector(this.getStateVariables());
+    IMatrix t = elm.getAnalysisModel().getTransformationMatrix(((NewEnrichedShape) elm.getShape()).getDerivedShapeFunction(a, this, eSon), this.getCartesianNodalCoordsMatrix());
+    IMatrix matrixB;
+    IMatrix dG = ((NewEnrichedShape) this.getShape()).getDerivedShapeFunction(a, this, eSon);
+    matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, elm.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
+        ((NewEnrichedShape) this.getShape()).getShapeFunction(a, this, eSon), this.getCartesianNodalCoordsMatrix());
+    matrixB = dg.internalVariableOperatorModifier(matrixB);
+    return (matrixB.mul(t.mul(displ)));
+  }
+  
+  /**
+   * Return the Internal Variables in a provided point.
+   * 
+   * @author Larissa Novelli
+   * 
+   * @param dg The Degeneration located in the point.
+   * @return The IVector containing the Internal Variables in a provided point
+   */
+  public IVector getPointInternalVariablesAdditionalRepresentation(Degeneration dg, Element eSon) {
+    double[] a =  ((GlobalLocalDegeneration) dg).getAdditionalRepresentation().getNaturalcoords().toDouble();
+    IVector displ = new IVector(this.getStateVariables());
+    IMatrix t = elm.getAnalysisModel().getTransformationMatrix(((NewEnrichedShape) elm.getShape()).getDerivedShapeFunction(a, this, eSon), this.getCartesianNodalCoordsMatrix());
+    IMatrix matrixB;
+    IMatrix dG = ((NewEnrichedShape) this.getShape()).getDerivedShapeFunction(a, this, eSon);
+    matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, elm.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
+        ((NewEnrichedShape) this.getShape()).getShapeFunction(a, this, eSon), this.getCartesianNodalCoordsMatrix());
+    matrixB = dg.internalVariableOperatorModifier(matrixB);
+    return (matrixB.mul(t.mul(displ)));
   }
 
 }

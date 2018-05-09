@@ -11,8 +11,8 @@ import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysismodel.Solid;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.AreaEquivalentNodalGeneralValue;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementValue;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.EquivalentNodalGeneralValue;
@@ -28,7 +28,7 @@ import br.ufmg.dees.insane.model.femmodel.load.VolumeEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.SolidMech;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
-import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShapeNotNestedIntegration;
+import br.ufmg.dees.insane.model.gfemmodel.shape.NewEnrichedShape;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
@@ -55,12 +55,12 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
     IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
     ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
     GFemAnalysisModel analysisModel = (GFemAnalysisModel) e.getAnalysisModel();
-    EnrichedShapeNotNestedIntegration shape = (EnrichedShapeNotNestedIntegration) e.getShape();
+    NewEnrichedShape shape = (NewEnrichedShape) e.getShape();
     IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-      //Element eSon = degeneration.getElementSon
+      // Element eSon = degeneration.getElementSon
       Element eSon = e;
       IMatrix shapeFunction = shape.getShapeFunction(naturalCoords, e, eSon);
       final IMatrix originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords,
@@ -386,13 +386,14 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-      //Element eSon = degeneration.getElementSon
+      // Element eSon = degeneration.getElementSon
       Element eSon = e;
-      IMatrix shapeFunction = ((EnrichedShapeNotNestedIntegration) shape).getShapeFunction(naturalCoords, e, eSon);
-      final IMatrix originalDerivedShapeFunction = ((EnrichedShapeNotNestedIntegration) shape).getOriginalShape()
+      IMatrix shapeFunction = ((NewEnrichedShape) shape).getShapeFunction(naturalCoords, e, eSon);
+      final IMatrix originalDerivedShapeFunction = ((NewEnrichedShape) shape).getOriginalShape()
           .getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 
-      IMatrix derivedShapeFunction = ((EnrichedShapeNotNestedIntegration) shape).getDerivedShapeFunction(naturalCoords, e, eSon);
+      IMatrix derivedShapeFunction = ((NewEnrichedShape) shape).getDerivedShapeFunction(naturalCoords,
+          e, eSon);
       IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords,
           cartesianNodalCoordsMatrix);
 
@@ -403,7 +404,8 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
           shapeFunction, cartesianNodalCoordsMatrix);
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
       matrixB.transpose();
-      f.mul(matrixB, ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration));
+      f.mul(matrixB, ((GlobalLocalDegeneration) gns).mountDualInternalVariableVector2(
+          ((GFemElement) e).getPointInternalVariables2(naturalCoords, eSon)));
       double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
       double weight = degeneration.getRepresentation().getWeight();
       double integrationCoef = (weight * jac * intFactor * (e.getElmCoefficient()));
@@ -417,8 +419,9 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
     // e).getAdditionalDegenerations().listIterator();
     // while (gnsAdditional.hasNext()) {
     // Degeneration degeneration = gnsAdditional.next();
-    // IVector stress = ((ParametricElement)
-    // e).getDegenerationDualInternalVariablesAdditionalRepresentation(degeneration);
+    // IVector stress = ((GlobalLocalDegeneration)
+    // gnsAdditional).mountDualInternalVariableVectorAdditionalRepresentation(((GFemElement)
+    // e).getPointInternalVariablesAdditionalRepresentation(naturalCoords, eSon)));
     // }
 
     return internalForce;

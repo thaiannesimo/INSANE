@@ -2059,33 +2059,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
     naturalCoords.setCsi3(naturalCoordsInPoint3d.getZ());
     return naturalCoords;
   }
-  
-  /**
-   * Return the Internal Variables in a provided point for the additional Representation.
-   * 
-   * @author Modified by Larissa Novelli
-   *
-   * @param dg The Degeneration located in the point.
-   * @return The IVector containing the Internal Variables in a provided point
-   */
-  public IVector getPointInternalVariablesAdditionalRepresentation(Degeneration dg) {
-    double[] a = ((GlobalLocalDegeneration) dg).getAdditionalRepresentation().getNaturalcoords().toDouble();
-    IMatrix b = this.getCartesianNodalCoordsMatrix();
-    IVector displ = new IVector(this.getStateVariables());
-    IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, b), b);
-    IMatrix matrixB;
-    if (analysisModel instanceof PlaneShell) {
-      Shape ms = ((FlatShellShape) this.getShape()).getMembraneShapeFunction();
-      Shape bs = ((FlatShellShape) this.getShape()).getBendingShapeFunction();
-      matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, b), ms.getSecondDerivedShapeFunction(a, b), ms.getShapeFunction(a, b),
-          bs.getDerivedShapeFunction(a, b), bs.getSecondDerivedShapeFunction(a, b), bs.getShapeFunction(a, b), b);
-    } else {
-      matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, b), shape.getSecondDerivedShapeFunction(a, b), shape.getShapeFunction(a, b), b);
-    }
-    matrixB = ((GlobalLocalDegeneration) dg).internalVariableOperatorModifierAdditonalRepresentation(matrixB);
-    IVector res = (matrixB.mul(t.mul(displ)));
-    return res;
-  }
 
 
 }
