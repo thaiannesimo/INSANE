@@ -9,6 +9,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
+import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShapeNotNestedIntegration;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.solutionmanager.GlobalLocalStrategy;
@@ -484,6 +485,111 @@ public class GlobalProblemSetuperGFem {
     }
 
   }
+  
+  /**
+   * Returns a vector containing the displacements of the local element evaluated at the point of
+   * interest using not nested integration.
+   * 
+   * @author Phillipe Alves - modified by Larissa Novelli
+   * 
+   * @param coords Coordinates of the point where the displacements will be evaluated.
+   * 
+   * @param localElement The local element from with the displacementes are taken.
+   * 
+   * @return displacement A displacement vector.
+   */
+  public IVector giveMeDisplacement2(double[] coords, Element localElement) {
+
+    double[] g = localElement.getNaturalCoords(new IPoint3d(coords[0], coords[1])).getCoords();
+    double[] nodalDisplacementOnDouble = localElement.getStateVariables();
+    IVector displacement = null;
+
+    IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+
+    for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+      nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+      nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+    }
+
+    IMatrix shapeF = ((EnrichedShapeNotNestedIntegration) localElement.getShape()).getShapeFunction(g, localElement, localElement);
+    displacement = shapeF.mulDiagonal(nodalDisplacement);
+
+    return displacement;
+  }
+  
+  /**
+   * Returns a vector containing the displacements of local model of a global node.
+   * 
+   * @author Larissa Novelli
+   * 
+   * @param globalNode Global node.
+   * 
+   * @return displacement A displacement vector.
+   */
+  public IVector getLocalDisplacementsOfGlobalNode(Node globalNode) {
+    
+    ArrayList<Element> localElements = globalLocalDataManager.getLocalElementsOfGlobalNode(globalNode);
+    Element localElement = localElements.get(0);
+    IVector displacement = giveMeDisplacement2(globalNode.getCoords(), localElement);
+
+    return displacement;
+  }
+  
+  /**
+   * Returns the physical vector of a vector. This method refer the equation: u = N*d + N*L*b, where L is the local displacement.
+   * 
+   * @author Larissa Novelli
+   * 
+   * @param vector Not physical vector.
+   * 
+   * @return v2 Physical Vector.
+   * 
+   */ 
+  public IVector getPhysicalVector(IVector vector) {
+    ArrayList<Double> physicalV = new ArrayList<Double>();
+    String glCycle = "-" + String.format("%02d", globalLocalDataManager.getIterNumber());
+    ListIterator<Node> nodes = globalLocalDataManager.getGlobalModel().getNodesList().listIterator();
+    while (nodes.hasNext()) {
+      Node globalNode = nodes.next();
+      
+      int problemDimension = 2;
+      //caso 2D
+      if (problemDimension == 2) {
+        int eq1 = globalNode.getNodeValues(Node.EQUATIONS).getIntPointValue(0);
+        if (eq1 > 0) {
+          double u = vector.getElement(eq1 - 1);
+          for (int i = 2; i < globalNode.getNumberOfDegreesOfFreedom(); i++) {
+            if (globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue(i).equalsIgnoreCase("gl1" + glCycle)) {
+              int eq = globalNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+              double b = vector.getElement(eq - 1);
+              double deslx = this.getLocalDisplacementsOfGlobalNode(globalNode).getElement(0);
+              u += deslx * b;
+            }
+          }
+          physicalV.add(u);
+        }
+        int eq2 = globalNode.getNodeValues(Node.EQUATIONS).getIntPointValue(1);
+        if (eq2 > 0) {
+          double v = vector.getElement(eq2 - 1);
+          for (int i = 2; i < globalNode.getNumberOfDegreesOfFreedom(); i++) {
+            if (globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue(i).equalsIgnoreCase("gl2" + glCycle)) {
+              int eq = globalNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+              double b = vector.getElement(eq - 1);
+              double desly = this.getLocalDisplacementsOfGlobalNode(globalNode).getElement(1);
+              v += desly * b;
+            }
+          }
+          physicalV.add(v);
+        }
+      }
+    }
+    IVector v2 = new IVector(physicalV.size());
+    for (int i = 0; i < physicalV.size(); i++) {
+      v2.setElement(i, physicalV.get(i));
+    }
+    return (v2);
+  }
+
 
   // # END GLOBAL SETUPER METHODS #
 
