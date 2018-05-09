@@ -193,20 +193,6 @@ public abstract class ParametricElement extends Element {
       Degeneration degeneration = mps.next();
       degeneration.setIterationEnd();
     }
-  }
-  
-  /**
-   * Returns the Dual Internal Variables in a degeneration for the additional Representation.
-   * 
-   * @author Larissa Novelli
-   * 
-   * @param dg The degeneration.
-   * @return The IVector containing the Dual Internal Variables in a material point
-   * @throws Exception An Exception can be thrown
-   */
-  public IVector getDegenerationDualInternalVariablesAdditionalRepresentation(Degeneration dg) throws Exception {
-    return ((GlobalLocalDegeneration) dg).mountDualInternalVariableVectorAdditionalRepresentation(this.getPointInternalVariablesAdditionalRepresentation(dg));
-  }
-
+  } 
 
 }
