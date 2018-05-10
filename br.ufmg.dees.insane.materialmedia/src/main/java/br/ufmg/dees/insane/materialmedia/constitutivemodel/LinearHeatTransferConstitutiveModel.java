@@ -1,14 +1,41 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
+
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.HeatTransfer;
+import br.ufmg.dees.insane.analysismodel.ThermoStructuralAm;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.material.LinearThermoStructuralIsotropicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.ThermalIsotropicMaterial;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
-import java.util.HashMap;
 
 public class LinearHeatTransferConstitutiveModel extends ThermalConstitutiveModels {
 
@@ -45,7 +72,8 @@ public class LinearHeatTransferConstitutiveModel extends ThermalConstitutiveMode
    * check.
    */
   public void check(Material mat) throws MaterialNotValid {
-    if (!(mat instanceof ThermalIsotropicMaterial)) {
+    if (!(mat instanceof ThermalIsotropicMaterial
+      || mat instanceof LinearThermoStructuralIsotropicMaterial)) {
       throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
     }
   }
@@ -96,7 +124,8 @@ public class LinearHeatTransferConstitutiveModel extends ThermalConstitutiveMode
 
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof HeatTransfer) {
+    if (am instanceof HeatTransfer
+      || am instanceof ThermoStructuralAm) {
       return true;
     }
     return false;
@@ -107,7 +136,7 @@ public class LinearHeatTransferConstitutiveModel extends ThermalConstitutiveMode
     this.check(am, mat);
     IVector s = new IVector(e.getSize());
     s.mul(this.mountCs(am, mat, cv), e);
-    s.scale(-1.0); // Including the negative factor from constitutive law
+    //s.scale(-1.0); // Including the negative factor from constitutive law
     return s;
   }
 

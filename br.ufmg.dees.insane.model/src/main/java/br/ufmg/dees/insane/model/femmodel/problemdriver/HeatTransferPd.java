@@ -26,10 +26,15 @@
 
 package br.ufmg.dees.insane.model.femmodel.problemdriver;
 
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.HeatTransfer;
 import br.ufmg.dees.insane.analysismodel.HeatTransferAxisymmetric;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.load.AreaEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
@@ -41,14 +46,10 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.ListIterator;
-
 /**
  * A class representing a Heat Transfer ProblemDriver.
  * @author Guilherme Botelho, Roque Pitangueira
- * @since December 2010, last modified October 2015
+ * @since December 2010, last modified August 2017
  */
 public class HeatTransferPd extends Parametric {
 
@@ -58,6 +59,43 @@ public class HeatTransferPd extends Parametric {
   public String getLabel() {
     return "HeatTransferPd";
   }
+  
+  public IMatrix getB(Element e) {
+    int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
+    IMatrix finalCapacitanceMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
+    AnalysisModel analysisModel = e.getAnalysisModel();
+    NaturalCoordsShape shape = (NaturalCoordsShape) e.getShape();
+    IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+    //IMatrix points = shape.getIntegrationPointsNaturalCoords();
+    //IVector weights = shape.getIntegrationPointsWeights();
+
+    while (gns.hasNext()) {
+      Degeneration degeneration = gns.next();
+      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();  
+      IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);      
+      IMatrix matrixN = analysisModel.getStateVariablesOperator(derivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+      // calculating the {N.transpose() * N} product
+      IMatrix capacitanceMatrix = new IMatrix(matrixN.getNumCol(), matrixN.getNumCol());
+      capacitanceMatrix.mulTransposeLeft(matrixN, matrixN);
+      // rotating from local axis to global axis
+      IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      capacitanceMatrix.mul(matrixT);
+      matrixT.transpose();
+      matrixT.mul(capacitanceMatrix);
+      // scaling by integration factor, jacobian, rho and weight
+      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, e.getDegenerations().get(0).getGeometricProperties());
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      double rho = degeneration.getMaterial().getMaterialValues(Material.DENSITY);
+      double cp = degeneration.getMaterial().getMaterialValues(Material.SPECIFIC_HEAT);
+      double weight = degeneration.getRepresentation().getWeight();
+      matrixT.scale(intFactor * jac * rho * cp * weight);
+      // adding to element's matrix
+      finalCapacitanceMatrix.add(matrixT);
+    }
+    return (finalCapacitanceMatrix);
+  }  
 
   @Override
   @SuppressWarnings("unchecked")
