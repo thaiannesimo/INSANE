@@ -388,8 +388,8 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 
           //internal cloud 
           nuvInterna = 1;
-          coordL = cloud.get(limInicial).getCoords();
-          System.out.println(" *** NodeL: " + cloud.get(limInicial).getLabel());
+          coordL = cloud.get(limInicial+1).getCoords();
+          System.out.println(" *** NodeL: " + cloud.get(limInicial+1).getLabel());
         } else {
           // Border cloud 
           coordL = coordLocal;
@@ -481,6 +481,8 @@ public class Polygonal extends Geometry implements InfluenceDomain {
              System.out.println(" *** epsMXalfa: " + epsMXalfa);
              System.out.println(" *** epsNXalfa: " + epsNXalfa);
              System.out.println(" *** funcRalfa: " + funcRalfa);
+             System.out.println(" *** produto: " + produto);
+             
              System.out.println(" *** R function ***");
 
           }
