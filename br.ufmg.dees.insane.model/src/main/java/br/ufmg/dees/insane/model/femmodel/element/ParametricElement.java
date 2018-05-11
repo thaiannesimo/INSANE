@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.femmodel.element;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -192,6 +193,6 @@ public abstract class ParametricElement extends Element {
       Degeneration degeneration = mps.next();
       degeneration.setIterationEnd();
     }
-  }
+  } 
 
 }

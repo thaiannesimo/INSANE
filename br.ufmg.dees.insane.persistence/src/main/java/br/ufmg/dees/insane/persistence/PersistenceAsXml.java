@@ -15927,6 +15927,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    * @param arg object
    */
   public void update(Observable o, Object arg) {
+    // HM
+    if (arg != null) {
+      ArrayList<Object> telegram = (ArrayList<Object>) arg;
+      model = (Model) telegram.get(0);
+      solution = (Solution) telegram.get(1);
+    }
     this.init();
     if (path.equals("")) {
       File newdir0 = new File("RESULTS");

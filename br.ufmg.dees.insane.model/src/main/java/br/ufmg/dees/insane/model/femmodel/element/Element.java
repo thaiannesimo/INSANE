@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.analysismodel.PlaneShell;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
@@ -2058,5 +2059,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
     naturalCoords.setCsi3(naturalCoordsInPoint3d.getZ());
     return naturalCoords;
   }
+
 
 }
