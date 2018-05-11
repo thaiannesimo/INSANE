@@ -342,11 +342,9 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 
     int nuvInterna = 1;
 
-    // System.out.println("
-    // ***************************************************************** Node: "
-    // + nodeAlfa.getLabel());
-    // System.out.println(" xxxxxxxx X: " + x);
-    // System.out.println(" yyyyyyyy Y: " + y);
+     System.out.println("************************** Node: " + nodeAlfa.getLabel());
+     System.out.println(" xxxxxxxx X: " + coordX);
+     System.out.println(" yyyyyyyy Y: " + coordY);
 
   
     for (int iLado = limInicial; iLado <= limFinal; iLado++) {
@@ -429,8 +427,6 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 
       double sinalAnterior = sigAngle(coordI, coordJ, coordK);
       double sinalPosterior = sigAngle(coordJ, coordK, coordL);
-      // double sinalAnterior = 1;
-      // double sinalPosterior = 1;
 
        System.out.println(" *** sinalAnterior: " + sinalAnterior);
        System.out.println(" *** sinalPosterior: " + sinalPosterior);
@@ -440,7 +436,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 
           produto = produto * eps;
           mAlfa = mAlfa + 1;
-    
+          System.out.println(" *** sinalAnterior diferende de 0 ***");
         }
       } else {
         if (distalfa > 0) {
@@ -474,7 +470,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
                 * Math.pow((Math.pow(epsM, 2.0) + Math.pow(epsN, 2.0)), (kappa / 2.0));
             funcRalfa = (epsMXalfa + epsNXalfa + Math.pow((Math.pow(epsMXalfa, 2.0) 
                 + Math.pow(epsNXalfa, 2.0)), 0.5))
-                * Math.pow((Math.pow(epsMXalfa, 2.0) + Math.pow(epsNXalfa, 2.0)), (kappa / 2.0));
+                * Math.pow((Math.pow(epsMXalfa, 2.0) + Math.pow(epsNXalfa, 2.056)), (kappa / 2.0));
 
             produto = produto * funcR / funcRalfa;
 
