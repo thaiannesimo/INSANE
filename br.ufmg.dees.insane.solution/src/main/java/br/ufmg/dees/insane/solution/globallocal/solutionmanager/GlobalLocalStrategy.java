@@ -1,59 +1,138 @@
 package br.ufmg.dees.insane.solution.globallocal.solutionmanager;
 
-import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
-import br.ufmg.dees.insane.solution.Solution;
-import br.ufmg.dees.insane.solution.globallocal.globalsetuper.GlobalProblemSetuper;
-import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalProblemSetuper;
+import br.ufmg.dees.insane.solution.globallocal.globalsetuper.GlobalSetuper;
+import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuper;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+
+import java.util.ArrayList;
 
 /**
  * This class is the manager of a Global-Local solution process.
  * 
- * <p>It is responsible for triggering the solution of each model (the
- * global and the local(s) one(s)) and for performing the communication
- * between each set of Solution's (i.e., the classes which prepare and 
- * solve the global and the local problem).
+ * <p>It is responsible for triggering the solution of each model (the global and the local(s)
+ * one(s)) and for performing the communication between each set of Solution's (i.e., the classes
+ * which prepare and solve the global and the local problem).
  * 
- * <p>All the solution-type informations are exchanged within the scope
- * of this class.
+ * <p>All the solution-type informations are exchanged within the scope of this class.
  * 
- * @author Humberto Monteiro
+ * @author Humberto Monteiro and Gabriela Fonseca
  *
  */
 public abstract class GlobalLocalStrategy {
-  /* "There are the possibility of more than one local model, so the local 
-   * attributes should be replaced by a list of each attribute object." - HM
-   */ 
-  /** The global Model. */
-  private Model globalModel; // "maybe it will disappear" - HM
-  
-  /** The local Model. */
-  private Model localModel; // maybe it will disappear" - HM
-  
-  /** The Global Local Data Manager (manages model-type data). */
-  private GlobalLocalDataManager dataManager; 
-  // "Maybe it's enough just a GLDM instead of Models" - HM
-  
-  /** The Assembler of the global model. */
-  private Assembler globalAssembler;
-  
-  /** The Assembler of the local model. */
-  private Assembler localAssembler;
-  
-  /** The Solution of the global model. */
-  private Solution globalSolution;
-  
-  /** The Solution of the local model. */
-  private Solution localSolution; 
-  
-  /** The Setuper of the global model (prepares the global problem for the solution). */
-  private GlobalProblemSetuper globalSetuper;
-  
-  /** The Setuper of the local model (prepares the local problem for the solution). */
-  private LocalProblemSetuper localSetuper;
-    
-  // # BEGIN CLASS METHODS #
+
+  // # BEGIN ATTRIBUTES #
+
+  /** Height of the adaptive local problem polygon - provided by user. */
+  protected double localProblemHeight;
+
+  /** Width of the adaptive local problem polygon - provided by user. */
+  protected double localProblemWidth;
+
+  /** Center point of the adaptive local problem - initially provided by user. */
+  protected IPoint3d localProblemCenterPoint;
+
+  /** Number of edge divisions for the adaptive local problem mesh refinement. */
+  protected int divisionsNumber;
+
+  /**
+   * Integer that identifies the type of boundary conditions to be transferred to the adaptive local
+   * problem: 3 = Dirichlet, 5 = Cauchy, 0 = none.
+   */
+  protected int boundaryInformationNumber;
+
+  /** AnalysisModel of the local adaptive model . */
+  protected AnalysisModel localAnalysisModel;
+
+  /** AnalysisModel of the local adaptive model. */
+  protected ProblemDriver localProblemDriver;
+
+  /** Material of the local adaptive model. */
+  protected Material localMaterial;
+
+  /** Degeneration of the local adaptive model. */
+  protected Degeneration localDegeneration;
+
+  /** ConstitutiveModel of the local adaptive model. */
+  protected ConstitutiveModel localConstitutiveModel;
+
+  /** Label of the local adaptive model. */
+  protected String localLabel;
+
+  /** LoadCombination of the local adaptive model. */
+  protected LoadCombination localLoadCombination;
+
+  /** EnrichmentList of the local adaptive model. */
+  protected ArrayList<EnrichmentType> localEnrichmentsList;
+
+  /** Kappa parameter for transfer of boundary conditions from the global model. */
+  protected double kappaParameter;
+
+  /** Penalty parameter for transfer of boundary conditions from the global model. */
+  protected double penaltyParameter;
+
+  /** SolverType for the local model. */
+  protected int localSolverType;
+
+  /** SolverType for the global model. */
+  protected int globalSolverType;
+
+  /** Number of Global-Local Cycles. */
+  protected int globalLocalCycles;
+
+  /** Global Nodes to be enriched with the Global-Local enrichment function. */
+  protected ArrayList<Node> globalEnrichedNodes;
+
+  /** Local Problem Setuper. */
+  protected LocalSetuper localSetuper;
+
+  /** Global Problem Setuper. */
+  protected GlobalSetuper globalSetuper;
+
+  /** The data manager - link between different models. */
+  protected GlobalLocalDataManager globalLocalDataManager;
+
+  // # END ATTRIBUTES #
+
+  /**
+   * Default constructor.
+   */
+
+  public GlobalLocalStrategy() {
+
+  }
+
+  /**
+   * The class constructor.
+   * 
+   * @param localSetuper LocalProblemSetuper
+   * @param globalSetuper GloballProblemSetuper
+   * @param globalLocalDataManager Data Manager
+   */
+  public GlobalLocalStrategy(LocalSetuper localSetuper, GlobalSetuper globalSetuper,
+      GlobalLocalDataManager globalLocalDataManager) {
+    this.localSetuper = localSetuper;
+    this.globalSetuper = globalSetuper;
+    this.globalLocalDataManager = globalLocalDataManager;
+  }
+
+  // # BEGIN ABSTRACT METHODS #
+
+  /**
+   * Triggers the solution of a Global-Local analysis.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public abstract void execute();
+
   /**
    * Triggers the solution of the global model.
    * 
@@ -67,98 +146,191 @@ public abstract class GlobalLocalStrategy {
    * @author Humberto Monteiro
    */
   public abstract void solveLocalProblem();
-  
+
   /**
-   * Prepares the global model for the solution.
+   * Returns the Global-Local Data Manager.
    * 
-   * @author Humberto Monteiro
+   * @author Gabriela Fonseca
    */
-  public void setUpGlobalProblem() {
-    this.globalSetuper.setUpGlobalProblem(this);
-  }
-  
+  public abstract GlobalLocalDataManager getGlobalLocalDataManager();
+
   /**
-   * Prepares the local model for the solution.
+   * Sets the Global-Local Data Manager.
    * 
-   * @author Humberto Monteiro
+   * @author Gabriela Fonseca
    */
-  public void setUpLocalProblem() {
-    this.localSetuper.setUpLocalProblem(this);
-  }
-  // # END CLASS METHODS #
+  public abstract void setGlobalLocalDataManager(GlobalLocalDataManager gldm);
+
+  /**
+   * Returns the LocalProblemSetuper.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public abstract LocalSetuper getLocalProblemSetuper();
+
+  /**
+   * Returns the GlobalProblemSetuper.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public abstract GlobalSetuper getGlobalProblemSetuper();
+
+  // # END ABSTRACT METHODS #
 
   // # BEGIN GETTERS AND SETTERS #
-  public Model getGlobalModel() {
-    return globalModel;
-  }
-  
-  public void setGlobalModel(Model globalModel) {
-    this.globalModel = globalModel;
+
+  public double getLocalProblemHeight() {
+    return localProblemHeight;
   }
 
-  public Model getLocalModel() {
-    return localModel;
+  public void setLocalProblemHeight(double localProblemHeight) {
+    this.localProblemHeight = localProblemHeight;
   }
 
-  public void setLocalModel(Model localModel) {
-    this.localModel = localModel;
+  public double getLocalProblemWidth() {
+    return localProblemWidth;
   }
 
-  public GlobalLocalDataManager getDataManager() {
-    return dataManager;
+  public void setLocalProblemWidth(double localProblemWidth) {
+    this.localProblemWidth = localProblemWidth;
   }
 
-  public void setDataManager(GlobalLocalDataManager dataManager) {
-    this.dataManager = dataManager;
+  public IPoint3d getLocalProblemCenterPoint() {
+    return localProblemCenterPoint;
   }
 
-  public Assembler getGlobalAssembler() {
-    return globalAssembler;
+  public void setLocalProblemCenterPoint(IPoint3d localProblemCenterPoint) {
+    this.localProblemCenterPoint = localProblemCenterPoint;
   }
 
-  public void setGlobalAssembler(Assembler globalAssembler) {
-    this.globalAssembler = globalAssembler;
+  public int getDivisionsNumber() {
+    return divisionsNumber;
   }
 
-  public Assembler getLocalAssembler() {
-    return localAssembler;
+  public void setDivisionsNumber(int divisionsNumber) {
+    this.divisionsNumber = divisionsNumber;
   }
 
-  public void setLocalAssembler(Assembler localAssembler) {
-    this.localAssembler = localAssembler;
+  public int getBoundaryInformationNumber() {
+    return boundaryInformationNumber;
   }
 
-  public Solution getGlobalSolution() {
-    return globalSolution;
+  public void setBoundaryInformationNumber(int boundaryInformationNumber) {
+    this.boundaryInformationNumber = boundaryInformationNumber;
   }
 
-  public void setGlobalSolution(Solution globalSolution) {
-    this.globalSolution = globalSolution;
+  public AnalysisModel getLocalAnalysisModel() {
+    return localAnalysisModel;
   }
 
-  public Solution getLocalSolution() {
-    return localSolution;
+  public void setLocalAnalysisModel(AnalysisModel localAnalysisModel) {
+    this.localAnalysisModel = localAnalysisModel;
   }
 
-  public void setLocalSolution(Solution localSolution) {
-    this.localSolution = localSolution;
-  }
-  
-//  public GlobalProblemSetuper getGlobalSetuper() {
-//    return globalSetuper;
-//  }
-
-  public void setGlobalSetuper(GlobalProblemSetuper globalSetuper) {
-    this.globalSetuper = globalSetuper;
+  public ProblemDriver getLocalProblemDriver() {
+    return localProblemDriver;
   }
 
-  public LocalProblemSetuper getLocalSetuper() {
-    return localSetuper;
+  public void setLocalProblemDriver(ProblemDriver localProblemDriver) {
+    this.localProblemDriver = localProblemDriver;
   }
 
-  public void setLocalSetuper(LocalProblemSetuper localSetuper) {
-    this.localSetuper = localSetuper;
+  public Material getLocalMaterial() {
+    return localMaterial;
   }
+
+  public void setLocalMaterial(Material localMaterial) {
+    this.localMaterial = localMaterial;
+  }
+
+  public Degeneration getLocalDegeneration() {
+    return localDegeneration;
+  }
+
+  public void setLocalDegeneration(Degeneration localDegeneration) {
+    this.localDegeneration = localDegeneration;
+  }
+
+  public ConstitutiveModel getLocalConstitutiveModel() {
+    return localConstitutiveModel;
+  }
+
+  public void setLocalConstitutiveModel(ConstitutiveModel localConstitutiveModel) {
+    this.localConstitutiveModel = localConstitutiveModel;
+  }
+
+  public String getLocalLabel() {
+    return localLabel;
+  }
+
+  public void setLocalLabel(String localLabel) {
+    this.localLabel = localLabel;
+  }
+
+  public LoadCombination getLocalLoadCombination() {
+    return localLoadCombination;
+  }
+
+  public void setLocalLoadCombination(LoadCombination localLoadCombination) {
+    this.localLoadCombination = localLoadCombination;
+  }
+
+  public ArrayList<EnrichmentType> getLocalEnrichmentsList() {
+    return localEnrichmentsList;
+  }
+
+  public void setLocalEnrichmentsList(ArrayList<EnrichmentType> localEnrichmentsList) {
+    this.localEnrichmentsList = localEnrichmentsList;
+  }
+
+  public double getKappaParameter() {
+    return kappaParameter;
+  }
+
+  public void setKappaParameter(double kappaParameter) {
+    this.kappaParameter = kappaParameter;
+  }
+
+  public double getPenaltyParameter() {
+    return penaltyParameter;
+  }
+
+  public void setPenaltyParameter(double penaltyParameter) {
+    this.penaltyParameter = penaltyParameter;
+  }
+
+  public int getLocalSolverType() {
+    return localSolverType;
+  }
+
+  public void setLocalSolverType(int localSolverType) {
+    this.localSolverType = localSolverType;
+  }
+
+  public int getGlobalSolverType() {
+    return globalSolverType;
+  }
+
+  public void setGlobalSolverType(int globalSolverType) {
+    this.globalSolverType = globalSolverType;
+  }
+
+  public int getGlobalLocalCycles() {
+    return globalLocalCycles;
+  }
+
+  public void setGlobalLocalCycles(int globalLocalCycles) {
+    this.globalLocalCycles = globalLocalCycles;
+  }
+
+  public ArrayList<Node> getGlobalEnrichedNodes() {
+    return globalEnrichedNodes;
+  }
+
+  public void setGlobalEnrichedNodes(ArrayList<Node> globalEnrichedNodes) {
+    this.globalEnrichedNodes = globalEnrichedNodes;
+  }
+
   // # END GETTERS AND SETTERS #
 
 } // end class
