@@ -300,6 +300,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
   @Override
   public void addObserver(Observer arg0) {
+    super.addObserver(arg0); // HM
   }
 
   @Override

@@ -6,7 +6,9 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.solution.SteadyState;
-import br.ufmg.dees.insane.solution.globallocal.globalsetuper.GlobalProblemSetuperGFem;
+import br.ufmg.dees.insane.solution.globallocal.globalsetuper.GlobalSetuper;
+import br.ufmg.dees.insane.solution.globallocal.globalsetuper.GlobalSetuperGFem;
+import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuper;
 import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -27,20 +29,18 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @author Humberto Monteiro and Gabriela Fonseca
  *
  */
-public class GlobalLocalLinear {
+public class GlobalLocalLinear extends GlobalLocalStrategy {
 
-  // # BEGIN ATTRIBUTES #
+  /**
+   * The class constructor.
+   */
+  public GlobalLocalLinear() {
+    super(new LocalSetuperGfem(), new GlobalSetuperGFem(), new GlobalLocalDataManager());
 
-  /** The data manager (the link between different models). */
-  private GlobalLocalDataManager globalLocalDataManager;
+    this.localSetuper.setGlobalLocalStrategy(this);
+    this.globalSetuper.setGlobalLocalStrategy(this);
 
-  /** GlobalProblemSetuperGFem (prepares the global model). */
-  private GlobalProblemSetuperGFem globalSetuper;
-
-  /** LocalSetuperGfem (builds and prepares the local adaptive model). */
-  private LocalSetuperGfem localSetuper;
-
-  // # END ATTRIBUTES #
+  }
 
   // # BEGIN METHODS #
 
@@ -49,6 +49,7 @@ public class GlobalLocalLinear {
    * 
    * @author Gabriela Fonseca
    */
+  @Override
   public void execute() {
 
     this.solveGlobalProblem();
@@ -62,6 +63,7 @@ public class GlobalLocalLinear {
    * 
    * @author Gabriela Fonseca
    */
+  @Override
   public void solveGlobalProblem() {
 
     System.out.println("\n \nSolving Global Problem");
@@ -76,7 +78,7 @@ public class GlobalLocalLinear {
     SteadyState steadyState = new SteadyState();
     steadyState.setAssembler(globalAssembler);
     steadyState.setLoadCombination(globalModel.getLoadCombination("lcomb"));
-    steadyState.setSolverType(globalSetuper.getGlobalSolverType());
+    steadyState.setSolverType(this.getGlobalSolverType());
 
     try {
 
@@ -95,13 +97,14 @@ public class GlobalLocalLinear {
    * 
    * @author Gabriela Fonseca
    */
+  @Override
   public void solveLocalProblem() {
 
     System.out.println("\n \nSolving Local Problem");
 
     // Considering only one local Model
-    localSetuper.buildLocalModel();
-    localSetuper.setUpLocalModel();
+    localSetuper.buildLocalProblem();
+    localSetuper.setUpLocalProblem();
     GFemModel localModel = (GFemModel) globalLocalDataManager.getLocalModelsList().get(0);
 
     Assembler localAssembler = null;
@@ -111,7 +114,7 @@ public class GlobalLocalLinear {
     SteadyState steadyState = new SteadyState();
     steadyState.setAssembler(localAssembler);
     steadyState.setLoadCombination(localModel.getLoadCombination("lcomb"));
-    steadyState.setSolverType(localSetuper.getLocalSolverType());
+    steadyState.setSolverType(this.getLocalSolverType());
 
     try {
 
@@ -149,7 +152,7 @@ public class GlobalLocalLinear {
     SteadyState steadyState = new SteadyState();
     steadyState.setAssembler(globalAssembler);
     steadyState.setLoadCombination(globalModel.getLoadCombination("lcomb"));
-    steadyState.setSolverType(globalSetuper.getGlobalSolverType());
+    steadyState.setSolverType(this.getGlobalSolverType());
 
     try {
 
@@ -167,28 +170,25 @@ public class GlobalLocalLinear {
   // # END METHODS #
 
   // # BEGIN GETTERS AND SETTERS #
+
+  @Override
   public GlobalLocalDataManager getGlobalLocalDataManager() {
     return globalLocalDataManager;
   }
 
+  @Override
+  public GlobalSetuper getGlobalProblemSetuper() {
+    return (GlobalSetuperGFem) globalSetuper;
+  }
+
+  @Override
+  public LocalSetuper getLocalProblemSetuper() {
+    return (LocalSetuperGfem) localSetuper;
+  }
+
+  @Override
   public void setGlobalLocalDataManager(GlobalLocalDataManager globalLocalDataManager) {
     this.globalLocalDataManager = globalLocalDataManager;
-  }
-
-  public GlobalProblemSetuperGFem getGlobalSetuper() {
-    return globalSetuper;
-  }
-
-  public void setGlobalSetuper(GlobalProblemSetuperGFem globalSetuper) {
-    this.globalSetuper = globalSetuper;
-  }
-
-  public LocalSetuperGfem getLocalSetuper() {
-    return localSetuper;
-  }
-
-  public void setLocalSetuper(LocalSetuperGfem localSetuper) {
-    this.localSetuper = localSetuper;
   }
 
   // # END GETTERS AND SETTERS #
