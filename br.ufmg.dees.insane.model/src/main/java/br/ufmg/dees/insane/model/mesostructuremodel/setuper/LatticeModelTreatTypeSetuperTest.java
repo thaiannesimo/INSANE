@@ -46,7 +46,12 @@ public class LatticeModelTreatTypeSetuperTest {
     // lmttTest.testMeshConform();
     // lmttTest.testMesh();
     lmttTest.prepareTest();
-    lmttTest.testModelGeneration();
+    lmttTest.testSetUp();
+   // lmttTest.testModelGeneration();
+  }
+
+  private void testSetUp() {
+   lmtt.setUp(model, pdm);
   }
 
   // # TEST CLASS ATTRIBUTES #

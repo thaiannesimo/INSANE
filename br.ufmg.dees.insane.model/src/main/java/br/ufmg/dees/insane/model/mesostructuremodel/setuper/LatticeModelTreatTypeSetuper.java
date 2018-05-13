@@ -282,7 +282,7 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
     ArrayList<Particle> particleList = ((ParticleDataManager) dataManager).getParticleList();
     // double[] particleRadioList = new double[particleList.size()];
     double minDist = 0;
-    int i = particleList.size();
+    int i = particleList.size() - 1;
     minDist = ((ParticleDataManager) dataManager).getParticleList().get(i).getCharacteristicDimension();
     // for (int i = 0; i < particleList.size(); i++) {
     // particleRadioList[i] = ((ParticleDataManager)
@@ -789,7 +789,8 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
   public void setUp(Model model, ModelDataManager dataManager) {
     // Filling halfEdgeDataStructure with the boundary around particles already
     // divided
-    fillHedsSWithParticleData(dataManager);
+    //fillHedsSWithParticleData(dataManager);
+    fillHedsSWithParticleCentersData(dataManager);
     // divideAllParticles(dataManager);
     // Generate Mesh with particle centers and divided boundary Only
     generateMeshParticleCenters(dataManager);
@@ -814,6 +815,8 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
       // Inits the element (the elements of the new mesh need to be
       // "re-init'ed")
       element.init(); // !!! THIS IS THE INIT() WE NEED - HM !!!
+      
+      System.out.println(" Passo pela mudanca de degeneracao");
     }
 
   }
