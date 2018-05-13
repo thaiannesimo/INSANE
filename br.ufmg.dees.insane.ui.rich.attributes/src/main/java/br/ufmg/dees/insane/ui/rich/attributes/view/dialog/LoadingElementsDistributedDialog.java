@@ -52,6 +52,7 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
@@ -124,7 +125,8 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
     this.leftList = combinable.getAnalysisModelDofLabels().getPointValue();
     this.lineLoadsList = new ArrayList<DomainLoad>();
     this.lineLoadsId = new ArrayList<String>();
-    numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+    numberFormat = new DecimalFormat("0.######");
+//    numberFormat = NumberFormat.getNumberInstance(Locale.UK);
     numberFormat.setMaximumFractionDigits(3);
     this.bundle = ResourceBundle.getBundle("UiRichPrep",
         intFrame.getOwner().getLocale());
@@ -145,8 +147,8 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
   public void init() {
     fieldDistA = new JTextField();
     fieldDistA.setText("0.0");
-    NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-    numberFormat.setMaximumFractionDigits(3);
+//    NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+//    numberFormat.setMaximumFractionDigits(3);
 
     String length = numberFormat.format(edgeList.get(0).getLength());
     fieldDistB = new JTextField();
@@ -259,8 +261,8 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
     distancePanel.setLayout(new BoxLayout(distancePanel, BoxLayout.X_AXIS));
     this.setDimensionComponent(distancePanel, dimDistancePanel);
 
-    NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-    numberFormat.setMaximumFractionDigits(3);
+//    NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+//    numberFormat.setMaximumFractionDigits(3);
 
     JPanel panelLength = new JPanel();
     panelLength.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
@@ -506,8 +508,8 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
                 "" + l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(0).getCoord().getX());
             if (edgeList.get(0).getLength() == l.getElementLoads().get(edgeList.get(0).getId()).get(i).getList().get(1)
                 .getCoord().getX()) {
-              NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-              numberFormat.setMaximumFractionDigits(3);
+//              NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+//              numberFormat.setMaximumFractionDigits(3);
               String length = numberFormat.format(edgeList.get(0).getLength());
               fieldDistB.setText("" + length);
             } else {
@@ -669,8 +671,8 @@ public class LoadingElementsDistributedDialog extends JDialog implements ActionL
         } else {
           boolean control = false;
 
-          NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-          numberFormat.setMaximumFractionDigits(3);
+//          NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+//          numberFormat.setMaximumFractionDigits(3);
           String length = numberFormat.format(edgeList.get(0).getLength());
 
           if (Double.parseDouble(fieldDistA.getText()) >= 0
