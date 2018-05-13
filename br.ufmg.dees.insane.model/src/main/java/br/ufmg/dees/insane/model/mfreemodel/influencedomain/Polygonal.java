@@ -165,6 +165,9 @@ public class Polygonal extends Geometry implements InfluenceDomain {
 
     aux = vec1[0] * vec2[1] - vec1[1] * vec2[0];
 
+    double graus = aux*180.0/Math.PI;
+ //   System.out.println("Angle:" + graus);
+
     if (aux > 0) {
       signal = -1;
     } else if (aux == 0) {
@@ -388,6 +391,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
           nuvInterna = 1;
           coordL = cloud.get(limInicial+1).getCoords();
           System.out.println(" *** NodeL: " + cloud.get(limInicial+1).getLabel());
+          //LimInicial+1 changed 10-05-18 from LimInicial
         } else {
           // Border cloud 
           coordL = coordLocal;
@@ -470,7 +474,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
                 * Math.pow((Math.pow(epsM, 2.0) + Math.pow(epsN, 2.0)), (kappa / 2.0));
             funcRalfa = (epsMXalfa + epsNXalfa + Math.pow((Math.pow(epsMXalfa, 2.0) 
                 + Math.pow(epsNXalfa, 2.0)), 0.5))
-                * Math.pow((Math.pow(epsMXalfa, 2.0) + Math.pow(epsNXalfa, 2.056)), (kappa / 2.0));
+                * Math.pow((Math.pow(epsMXalfa, 2.0) + Math.pow(epsNXalfa, 2.0)), (kappa / 2.0));
 
             produto = produto * funcR / funcRalfa;
 
@@ -623,7 +627,11 @@ public class Polygonal extends Geometry implements InfluenceDomain {
         if (cloud.get(0).getLabel().equals(cloud.get(cloud.size() - 1).getLabel())) {
           //internal cloud 
           nuvInterna = 1;
-          coordL = cloud.get(limInicial).getCoords();
+        //  coordL = cloud.get(limInicial).getCoords();
+          
+          coordL = cloud.get(limInicial+1).getCoords();
+          System.out.println(" *** NodeL: " + cloud.get(limInicial+1).getLabel());
+          //LimInicial+1 changed 10-05-18 from LimInicial
         } else {
           //Border cloud 
           coordL = coordLocal;
@@ -918,7 +926,9 @@ public class Polygonal extends Geometry implements InfluenceDomain {
         if (cloud.get(0).getLabel().equals(cloud.get(cloud.size() - 1).getLabel())) {
           // Internal cloud 
           nuvInterna = 1;
-          coordL = cloud.get(limInicial).getCoords();
+          coordL = cloud.get(limInicial+1).getCoords();
+          System.out.println(" *** NodeL: " + cloud.get(limInicial+1).getLabel());
+          //LimInicial+1 changed 10-05-18 from LimInicial
         } else {
           // Border cloud 
           coordL = coordLocal;
