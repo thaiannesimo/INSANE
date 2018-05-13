@@ -194,7 +194,7 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
     Boundary boundary = new Boundary(((ParticleDataManager) dataManager).getHalfEdgeDataStructure());
     elementSize = this.bigestSizeParameter(dataManager);
     boundary.divideBoundary(elementSize);
-    //this.fillHedsSWithParticleCentersData(dataManager);
+    // this.fillHedsSWithParticleCentersData(dataManager);
     LinkedList<Vertex> particleCentersVertexList = new LinkedList<Vertex>();
     particleCentersVertexList = ((ParticleDataManager) dataManager).getHalfEdgeDataStructure().getVerticesList();
     // particleCentersVertexList.addAll(boundary.getOriginalDataStructure().getVerticesList());
@@ -254,8 +254,8 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
    * Method that divide only one particle in nDiv vertex in the particle
    * boundary.
    * 
-   * @param particle this particle 
-   * @param nDiv number of divisions 
+   * @param particle this particle
+   * @param nDiv number of divisions
    * @return list of vertex that will be used to discretize all problem
    *         analyzed.
    * @author Marcella
@@ -274,21 +274,23 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
    * Method to catch the smallest radius of a particle and than set it in the
    * element size to generate mesh for example.
    * 
-   * @param dataManager this model data Manaeger 
+   * @param dataManager this model data Manaeger
    * @return the smallest radius particle
    * @author Marcella
    */
   public double smallestSizeParameter(ModelDataManager dataManager) {
     ArrayList<Particle> particleList = ((ParticleDataManager) dataManager).getParticleList();
-    double[] particleRadioList = new double[particleList.size()];
+    // double[] particleRadioList = new double[particleList.size()];
     double minDist = 0;
-    for (int i = 0; i < particleList.size(); i++) {
-      particleRadioList[i] = ((ParticleDataManager) dataManager).getParticleList().get(i).getCharacteristicDimension();
-      for (int j = 0; j < i; j++) {
-        minDist = Math.min(particleRadioList[i], particleRadioList[j]);
-
-      }
-    }
+    int i = particleList.size();
+    minDist = ((ParticleDataManager) dataManager).getParticleList().get(i).getCharacteristicDimension();
+    // for (int i = 0; i < particleList.size(); i++) {
+    // particleRadioList[i] = ((ParticleDataManager)
+    // dataManager).getParticleList().get(i).getCharacteristicDimension();
+    // for (int j = 0; j < i; j++) {
+    // minDist = Math.min(particleRadioList[i], particleRadioList[j]);
+    // }
+    // }
     this.elementSize = minDist;
     System.out.println(" Menor particula " + minDist);
     return minDist;
@@ -301,7 +303,8 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
    * @return biggest radio
    */
   public double bigestSizeParameter(ModelDataManager dataManager) {
-    // ArrayList<Particle> particleList = ((ParticleDataManager) dataManager).getParticleList();
+    // ArrayList<Particle> particleList = ((ParticleDataManager)
+    // dataManager).getParticleList();
     double maxDist = ((ParticleDataManager) dataManager).getParticleList().get(0).getCharacteristicDimension();
     this.elementSize = maxDist;
     System.out.println(" Maior particula " + maxDist);
@@ -312,9 +315,9 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
    * Method that divide all particles genereted based on the minimium
    * characteristic size.
    * 
-   * @param dataManager 
-   * @return ArrayList<Vertex>divideAllParticles filled with the vertex that are in the particles
-   *         boundary.
+   * @param dataManager
+   * @return ArrayList<Vertex>divideAllParticles filled with the vertex that are
+   *         in the particles boundary.
    */
   public ArrayList<Vertex> divideAllParticles(ModelDataManager dataManager) {
     ArrayList<Vertex> discreteParticleVertices = new ArrayList<Vertex>();
@@ -452,7 +455,7 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
         }
       }
 
-      //DoublePointValues preDisplacements = new DoublePointValues();
+      // DoublePointValues preDisplacements = new DoublePointValues();
       // preDisplacements.setPoint(auxIncidence.get(j).getCoords());
       // enStart.setAngle(0);
       // enStart.setDofLables(numericalModel.getNode(0)
@@ -614,7 +617,7 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
       element.setShape(new L2());
 
       auxIncidence.clear();
-      //HalfEdge halfEdge;
+      // HalfEdge halfEdge;
 
       // Starting Elements from Edges
       // creating the elements
@@ -627,7 +630,7 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
         }
       }
 
-      //DoublePointValues preDisplacements = new DoublePointValues();
+      // DoublePointValues preDisplacements = new DoublePointValues();
       // preDisplacements.setPoint(auxIncidence.get(j).getCoords());
       // enStart.setAngle(0);
       // enStart.setDofLables(numericalModel.getNode(0)
@@ -784,12 +787,13 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
 
   @Override
   public void setUp(Model model, ModelDataManager dataManager) {
-    // Filling halfEdgeDataStructure with the boundary around particles already divided
+    // Filling halfEdgeDataStructure with the boundary around particles already
+    // divided
     fillHedsSWithParticleData(dataManager);
     // divideAllParticles(dataManager);
-    //Generate Mesh with particle centers and divided boundary Only
+    // Generate Mesh with particle centers and divided boundary Only
     generateMeshParticleCenters(dataManager);
-    
+
     // Changing elements degeneration
     // Picking elements
     for (Element element : model.getElementsList()) {
@@ -806,12 +810,12 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
       // Changing particle degeneration
       changeParticleDegenerationInSinglephaseElementApproach(model, (ParticleDataManager) dataManager, element,
           barycentre);
-      
-      // Inits the element (the elements of the new mesh need to be "re-init'ed")
+
+      // Inits the element (the elements of the new mesh need to be
+      // "re-init'ed")
       element.init(); // !!! THIS IS THE INIT() WE NEED - HM !!!
     }
- 
-     
+
   }
 
 }

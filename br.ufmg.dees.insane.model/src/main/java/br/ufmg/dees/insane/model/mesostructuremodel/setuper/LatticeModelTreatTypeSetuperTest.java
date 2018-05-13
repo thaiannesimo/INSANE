@@ -50,6 +50,7 @@ public class LatticeModelTreatTypeSetuperTest {
   }
 
   // # TEST CLASS ATTRIBUTES #
+  //Tryng to 
   ParticleDataManager pdm = new ParticleDataManager();
   LatticeModelTreatTypeSetuper lmtt = new LatticeModelTreatTypeSetuper();
   Model model = new FemModel();
