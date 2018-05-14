@@ -2,7 +2,6 @@ package br.ufmg.dees.insane.solution.globallocal;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemPlaneStress;
-import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
@@ -10,13 +9,11 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
-import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Q4;
-import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
@@ -24,9 +21,8 @@ import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.globallocal.GfemParametricNotNestedIntegration;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
-import br.ufmg.dees.insane.solution.globallocal.globalsetuper.GlobalProblemSetuperGFem;
+import br.ufmg.dees.insane.solution.globallocal.globalsetuper.GlobalSetuperGFem;
 import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuperGfem;
-import br.ufmg.dees.insane.solution.globallocal.solutionmanager.GlobalLocalLinear;
 import br.ufmg.dees.insane.solution.globallocal.solutionmanager.GlobalLocalLinearNotNestedIntegration;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.loads.LoadCase;
@@ -50,7 +46,7 @@ public class TestLarissa {
   // # TEST CLASS ATTRIBUTES #
 
   /** GlobalSetuperGfem. */
-  GlobalProblemSetuperGFem globalSetuperGfem = new GlobalProblemSetuperGFem();
+  GlobalSetuperGFem globalSetuperGfem = new GlobalSetuperGFem();
 
   /** LocalSetuperGfem. */
   LocalSetuperGfem localSetuperGfem = new LocalSetuperGfem();
@@ -124,10 +120,10 @@ public class TestLarissa {
     // gldm.setGlobalModel(this.fillGlobalModel());
 
     ArrayList<Model> localModelsList = new ArrayList<Model>();
-    localModelsList.add(this.fillLocalModel3());
+    localModelsList.add(this.fillLocalModel2());
     gldm.setLocalModelsList(localModelsList);
 
-    gldm.setGlobalModel(this.fillGlobalModel3());
+    gldm.setGlobalModel(this.fillGlobalModel2());
     
     // Adicao do step para teste
 //    gldm.getGlobalModel().getElement("elm2").setElementValues(GFemElement.STEP_GL, 2);    
@@ -141,16 +137,10 @@ public class TestLarissa {
     gldm.getLocalModelsList().get(0).getElement("elm4l").setElementValues("GLOBAL_ELEMENT",
         gldm.getGlobalModel().getElement("elm7"));
 
-    globalSetuperGfem.setGlobalLocalDataManager(gldm);
-    globalSetuperGfem.setGlobalSolverType(1);
-
-    localSetuperGfem.setGlobalLocalDataManager(gldm);
-    localSetuperGfem.setLocalSolverType(1);
-
     // SimilationManager - GlobalLocalLinearNotNestedIntegration
     glNotNested.setGlobalLocalDataManager(gldm);
-    glNotNested.setGlobalSetuper(globalSetuperGfem);
-    glNotNested.setLocalSetuper(localSetuperGfem);
+    glNotNested.setGlobalSolverType(1);
+    glNotNested.setLocalSolverType(1);
 
   }
 
