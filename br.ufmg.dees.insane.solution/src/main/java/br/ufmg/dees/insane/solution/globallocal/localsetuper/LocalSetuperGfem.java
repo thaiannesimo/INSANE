@@ -30,72 +30,34 @@ import java.util.LinkedList;
  * Analysis. Basically, it builds the local model (when needed) and configures it with any further
  * specific properties (for GFEM).
  * 
- * @see LocalProblemSetuper
+ * @see LocalSetuper
  * 
- * <p>*NOTE*: Works only for two-dimensional problems. 
+ *      <p>*NOTE*: Works only for two-dimensional problems.
  * 
  * @author Humberto Monteiro and Gabriela Fonseca
  *
  */
-public class LocalSetuperGfem implements LocalProblemSetuper {
+public class LocalSetuperGfem implements LocalSetuper {
 
   // # BEGIN ATTRIBUTES #
 
-  /** The data manager (the link between different models). */
-  private GlobalLocalDataManager globalLocalDataManager;
-
-  /** Height of the adaptive local problem polygon - provided by user. */
-  private double localProblemHeight;
-
-  /** Width of the adaptive local problem polygon - provided by user. */
-  private double localProblemWidth;
-
-  /** Center point of the adaptive local problem - initially provided by user. */
-  private IPoint3d localProblemCenterPoint;
-
-  /** Number of edge divisions for the adaptive local problem mesh refinement. */
-  private int divisionsNumber;
-
   /**
-   * Integer that identifies the type of boundary conditions to be transferred to the adaptive local
-   * problem: 3 = Dirichlet, 5 = Cauchy, 0 = none.
+   * The Global-Local Simulation Manager.
    */
-  private int boundaryInformationNumber;
-
-  /** AnalysisModel of the local adaptive model . */
-  private AnalysisModel localAnalysisModel;
-
-  /** AnalysisModel of the local adaptive model. */
-  private ProblemDriver localProblemDriver;
-
-  /** Material of the local adaptive model. */
-  private Material localMaterial;
-
-  /** Degeneration of the local adaptive model. */
-  private Degeneration localDegeneration;
-
-  /** ConstitutiveModel of the local adaptive model. */
-  private ConstitutiveModel localConstitutiveModel;
-
-  /** Label of the local adaptive model. */
-  private String localLabel;
-
-  /** LoadCombination of the local adaptive model. */
-  private LoadCombination localLoadCombination;
-
-  /** EnrichmentList of the local adaptive model. */
-  private ArrayList<EnrichmentType> localEnrichmentsList;
-
-  /** Kappa parameter for transfer of boundary conditions from the global model. */
-  private double kappaParameter;
-
-  /** Penalty parameter for transfer of boundary conditions from the global model. */
-  private double penaltyParameter;
-
-  /** SolverType for the local model. */
-  private int localSolverType;
+  private GlobalLocalStrategy gls;
 
   // # END ATTRIBUTES #
+
+  /**
+   * Default constructor.
+   */
+  public LocalSetuperGfem() {
+
+  }
+  
+  public LocalSetuperGfem(GlobalLocalStrategy gls) {
+    this.gls = gls;
+  }
 
   // # BEGIN LOCAL SETUPER METHODS #
 
@@ -106,16 +68,17 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
    * @author Gabriela Fonseca
    * 
    */
-  public void buildLocalModel() {
+  @Override
+  public void buildLocalProblem() {
 
-    GFemModel localModel = LocalProblemParser.buildFemModel(this.getLocalModelTfmHeds(), this.getLocalLabel(),
-        this.getLocalAnalysisModel(), this.getLocalProblemDriver(), this.getLocalMaterial(),
-        this.getLocalDegeneration(), this.getLocalConstitutiveModel(), this.getLocalLoadCombination(),
-        this.getLocalEnrichmentsList(), this.getKappaParameter(), this.getPenaltyParameter());
+    GFemModel localModel = LocalProblemParser.buildFemModel(this.getLocalModelTfmHeds(), gls.getLocalLabel(),
+        gls.getLocalAnalysisModel(), gls.getLocalProblemDriver(), gls.getLocalMaterial(), gls.getLocalDegeneration(),
+        gls.getLocalConstitutiveModel(), gls.getLocalLoadCombination(), gls.getLocalEnrichmentsList(),
+        gls.getKappaParameter(), gls.getPenaltyParameter());
 
     ArrayList<Model> localModelsList = new ArrayList<Model>();
     localModelsList.add(localModel);
-    this.getGlobalLocalDataManager().setLocalModelsList(localModelsList);
+    gls.getGlobalLocalDataManager().setLocalModelsList(localModelsList);
 
   }
 
@@ -124,7 +87,8 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
    * 
    * @author Gabriela Fonseca
    */
-  public void setUpLocalModel() {
+  @Override
+  public void setUpLocalProblem() {
 
     this.setGlobalElement();
     this.setBoundaryInformation();
@@ -144,14 +108,14 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
 
     ArrayList<IPoint3d> polygonVertices = new ArrayList<IPoint3d>();
 
-    IPoint3d v1 = new IPoint3d(this.getLocalCenterPoint().getX() - this.getWidth() / 2.0,
-        this.getLocalCenterPoint().getY() - this.getHeight() / 2.0, 0.0);
-    IPoint3d v2 = new IPoint3d(this.getLocalCenterPoint().getX() + this.getWidth() / 2.0,
-        this.getLocalCenterPoint().getY() - this.getHeight() / 2.0, 0.0);
-    IPoint3d v3 = new IPoint3d(this.getLocalCenterPoint().getX() + this.getWidth() / 2.0,
-        this.getLocalCenterPoint().getY() + this.getHeight() / 2.0, 0.0);
-    IPoint3d v4 = new IPoint3d(this.getLocalCenterPoint().getX() - this.getWidth() / 2.0,
-        this.getLocalCenterPoint().getY() + this.getHeight() / 2.0, 0.0);
+    IPoint3d v1 = new IPoint3d(gls.getLocalProblemCenterPoint().getX() - gls.getLocalProblemWidth() / 2.0,
+        gls.getLocalProblemCenterPoint().getY() - gls.getLocalProblemHeight() / 2.0, 0.0);
+    IPoint3d v2 = new IPoint3d(gls.getLocalProblemCenterPoint().getX() + gls.getLocalProblemWidth() / 2.0,
+        gls.getLocalProblemCenterPoint().getY() - gls.getLocalProblemHeight() / 2.0, 0.0);
+    IPoint3d v3 = new IPoint3d(gls.getLocalProblemCenterPoint().getX() + gls.getLocalProblemWidth() / 2.0,
+        gls.getLocalProblemCenterPoint().getY() + gls.getLocalProblemHeight() / 2.0, 0.0);
+    IPoint3d v4 = new IPoint3d(gls.getLocalProblemCenterPoint().getX() - gls.getLocalProblemWidth() / 2.0,
+        gls.getLocalProblemCenterPoint().getY() + gls.getLocalProblemHeight() / 2.0, 0.0);
 
     polygonVertices.add(v1);
     polygonVertices.add(v2);
@@ -175,7 +139,7 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
 
     ArrayList<IPoint3d> polygonVertices = this.getLocalProblemPolygon();
 
-    ArrayList<Element> globalElements = this.getGlobalLocalDataManager().getAllGlobalElements();
+    ArrayList<Element> globalElements = gls.getGlobalLocalDataManager().getAllGlobalElements();
 
     for (Element globalElement : globalElements) {
 
@@ -208,13 +172,13 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
   public HalfEdgeDataStructure getLocalModelTfmHeds() {
 
     ArrayList<Element> globalElements = this.getGlobalElementsForLocalModel();
-    HalfEdgeDataStructure globalElementsHeds = this.getGlobalLocalDataManager()
+    HalfEdgeDataStructure globalElementsHeds = gls.getGlobalLocalDataManager()
         .getElementsListHalfEdgeDataStructure(globalElements);
 
     // Divide the edges
     for (int i = 0; i < globalElementsHeds.getEdgesList().size(); i++) {
       Edge auxEdge = globalElementsHeds.getEdgesList().get(i);
-      Divisions.setNumberOfDivisions(auxEdge, this.getDivisionsNumber());
+      Divisions.setNumberOfDivisions(auxEdge, gls.getDivisionsNumber());
 
     }
 
@@ -229,7 +193,7 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
     for (int i = 0; i < localProblemHeds.getFacesList().size(); i++) {
       Face face = localProblemHeds.getFacesList().get(i);
 
-      Degeneration deg = this.getGlobalLocalDataManager().getGlobalModel().getDegenerationsList().get(0);
+      Degeneration deg = gls.getGlobalLocalDataManager().getGlobalModel().getDegenerationsList().get(0);
 
       face.setValue("DEGENERATION", deg.getOriginalLabel());
 
@@ -248,25 +212,25 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
    */
   public void setBoundaryInformation() {
 
-    for (Model localModel : this.getGlobalLocalDataManager().getLocalModelsList()) {
+    for (Model localModel : gls.getGlobalLocalDataManager().getLocalModelsList()) {
 
       for (Element localElement : localModel.getElementsList()) {
 
         ArrayList<Integer> boundaryInformation = new ArrayList<Integer>();
 
         // Heds of the local element
-        HalfEdgeDataStructure localElementHeds = this.getGlobalLocalDataManager()
+        HalfEdgeDataStructure localElementHeds = gls.getGlobalLocalDataManager()
             .getElementHalfEdgeDataStructure(localElement);
 
         // All the edges of the local element
         LinkedList<Edge> localElementEdges = localElementHeds.getEdgesList();
 
         // All the boundary edges of the local models
-        ArrayList<ArrayList<Edge>> allLocalModelBoundaryEdges = this.getGlobalLocalDataManager()
+        ArrayList<ArrayList<Edge>> allLocalModelBoundaryEdges = gls.getGlobalLocalDataManager()
             .getAllLocalModelsBoundaryEdges();
 
         // All the boundary edges of the global model
-        ArrayList<Edge> allGlobalModelBoundaryEdges = this.getGlobalLocalDataManager().getGlobalModelBoundaryEdges();
+        ArrayList<Edge> allGlobalModelBoundaryEdges = gls.getGlobalLocalDataManager().getGlobalModelBoundaryEdges();
 
         for (Edge localEdge : localElementEdges) {
 
@@ -303,7 +267,7 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
                 // If the edge does not belong to the global boundary, it will
                 // receive the boundary conditions from the global problem.
               } else if (!isOuterEdge) {
-                boundaryInformation.add(this.getBoundaryInformationNumber());
+                boundaryInformation.add(gls.getBoundaryInformationNumber());
               }
             }
 
@@ -352,7 +316,7 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
    */
   public void setGlobalElement() {
 
-    for (Model localModel : this.getGlobalLocalDataManager().getLocalModelsList()) {
+    for (Model localModel : gls.getGlobalLocalDataManager().getLocalModelsList()) {
       for (Element localElement : localModel.getElementsList()) {
 
         for (Element globalElement : this.getGlobalElementsForLocalModel()) {
@@ -393,7 +357,7 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
    */
   public void setLocalElementsStage2() {
 
-    for (Model localModel : this.getGlobalLocalDataManager().getLocalModelsList()) {
+    for (Model localModel : gls.getGlobalLocalDataManager().getLocalModelsList()) {
 
       for (Element localElement : localModel.getElementsList()) {
         ArrayList<Element> localElements = new ArrayList<Element>();
@@ -405,186 +369,18 @@ public class LocalSetuperGfem implements LocalProblemSetuper {
 
   }
 
-  @Override
-  public Model buildLocalProblem(GlobalLocalStrategy gls) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public void setUpLocalProblem(GlobalLocalStrategy gls) {
-    // TODO Auto-generated method stub
-
-  }
-
-  @Override
-  public void applyBoundaryConditions(GlobalLocalStrategy gls) {
-    // TODO Auto-generated method stub
-
-  }
-
   // # END LOCAL SETUPER METHODS #
 
   // # BEGIN GETTERS AND SETTERS #
 
-  public GlobalLocalDataManager getGlobalLocalDataManager() {
-    return globalLocalDataManager;
+  @Override
+  public void setGlobalLocalStrategy(GlobalLocalStrategy gls) {
+    this.gls = gls;
   }
 
-  public void setGlobalLocalDataManager(GlobalLocalDataManager globalLocalDataManager) {
-    this.globalLocalDataManager = globalLocalDataManager;
-  }
+  public GlobalLocalStrategy getGlobalLocalStrategy() {
+    return gls;
 
-  public double getHeight() {
-    return localProblemHeight;
-  }
-
-  public void setHeight(double height) {
-    this.localProblemHeight = height;
-  }
-
-  public double getWidth() {
-    return localProblemWidth;
-  }
-
-  public void setWidth(double width) {
-    this.localProblemWidth = width;
-  }
-
-  public IPoint3d getLocalCenterPoint() {
-    return localProblemCenterPoint;
-  }
-
-  public void setLocalCenterPoint(IPoint3d localCenterPoint) {
-    localProblemCenterPoint = localCenterPoint;
-  }
-
-  public int getDivisionsNumber() {
-    return divisionsNumber;
-  }
-
-  public void setDivisionsNumber(int divisionsNumber) {
-    this.divisionsNumber = divisionsNumber;
-  }
-
-  public int getBoundaryInformationNumber() {
-    return boundaryInformationNumber;
-  }
-
-  public void setBoundaryInformationNumber(int boundaryInformationNumber) {
-    this.boundaryInformationNumber = boundaryInformationNumber;
-  }
-
-  public double getLocalProblemHeight() {
-    return localProblemHeight;
-  }
-
-  public void setLocalProblemHeight(double localProblemHeight) {
-    this.localProblemHeight = localProblemHeight;
-  }
-
-  public double getLocalProblemWidth() {
-    return localProblemWidth;
-  }
-
-  public void setLocalProblemWidth(double localProblemWidth) {
-    this.localProblemWidth = localProblemWidth;
-  }
-
-  public IPoint3d getLocalProblemCenterPoint() {
-    return localProblemCenterPoint;
-  }
-
-  public void setLocalProblemCenterPoint(IPoint3d localProblemCenterPoint) {
-    this.localProblemCenterPoint = localProblemCenterPoint;
-  }
-
-  public AnalysisModel getLocalAnalysisModel() {
-    return localAnalysisModel;
-  }
-
-  public void setLocalAnalysisModel(AnalysisModel localAnalysisModel) {
-    this.localAnalysisModel = localAnalysisModel;
-  }
-
-  public ProblemDriver getLocalProblemDriver() {
-    return localProblemDriver;
-  }
-
-  public void setLocalProblemDriver(ProblemDriver localProblemDriver) {
-    this.localProblemDriver = localProblemDriver;
-  }
-
-  public Material getLocalMaterial() {
-    return localMaterial;
-  }
-
-  public void setLocalMaterial(Material localMaterial) {
-    this.localMaterial = localMaterial;
-  }
-
-  public Degeneration getLocalDegeneration() {
-    return localDegeneration;
-  }
-
-  public void setLocalDegeneration(Degeneration localDegeneration) {
-    this.localDegeneration = localDegeneration;
-  }
-
-  public ConstitutiveModel getLocalConstitutiveModel() {
-    return localConstitutiveModel;
-  }
-
-  public void setLocalConstitutiveModel(ConstitutiveModel localConstitutiveModel) {
-    this.localConstitutiveModel = localConstitutiveModel;
-  }
-
-  public String getLocalLabel() {
-    return localLabel;
-  }
-
-  public void setLocalLabel(String localLabel) {
-    this.localLabel = localLabel;
-  }
-
-  public LoadCombination getLocalLoadCombination() {
-    return localLoadCombination;
-  }
-
-  public void setLocalLoadCombination(LoadCombination localLoadCombination) {
-    this.localLoadCombination = localLoadCombination;
-  }
-
-  public ArrayList<EnrichmentType> getLocalEnrichmentsList() {
-    return localEnrichmentsList;
-  }
-
-  public void setLocalEnrichmentsList(ArrayList<EnrichmentType> localEnrichmentsList) {
-    this.localEnrichmentsList = localEnrichmentsList;
-  }
-
-  public double getKappaParameter() {
-    return kappaParameter;
-  }
-
-  public void setKappaParameter(double kappaParameter) {
-    this.kappaParameter = kappaParameter;
-  }
-
-  public double getPenaltyParameter() {
-    return penaltyParameter;
-  }
-
-  public void setPenaltyParameter(double penaltyParameter) {
-    this.penaltyParameter = penaltyParameter;
-  }
-
-  public int getLocalSolverType() {
-    return localSolverType;
-  }
-
-  public void setLocalSolverType(int localSolverType) {
-    this.localSolverType = localSolverType;
   }
 
   // # END GETTERS AND SETTERS #

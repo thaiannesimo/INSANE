@@ -9,8 +9,6 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
-import br.ufmg.dees.insane.model.gfemmodel.shape.NewEnrichedShape;
-import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.solutionmanager.GlobalLocalStrategy;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -29,27 +27,32 @@ import java.util.ListIterator;
  * 
  * <p>Different methods are called for the first and third stages of Global-Local Analysis.
  * 
- * @see GlobalProblemSetuper
+ * @see GlobalSetuper
  * 
- * <p>*NOTE*: Works only for two-dimensional problems.
+ **      NOTE: Works only for two-dimensional problems.
  * 
  * @author Humberto Monteiro and Gabriela Fonseca
  *
  */
-public class GlobalProblemSetuperGFem {
+public class GlobalSetuperGFem implements GlobalSetuper {
 
   // # BEGIN ATTRIBUTES #
 
-  /** The data manager (the link between different models). */
-  private GlobalLocalDataManager globalLocalDataManager;
-
-  /** LocalSetuperGfem (builds and prepares the local adaptive model). */
-  private LocalSetuperGfem localSetuperGfem;
-
-  /** SolverType for the global model. */
-  private int globalSolverType;
+  /** The Global-Local Simulation Manager. */
+  private GlobalLocalStrategy gls;
 
   // # END ATTRIBUTES #
+
+  /** Default constructor. */
+  public GlobalSetuperGFem() {
+
+  }
+  
+  public GlobalSetuperGFem(GlobalLocalStrategy gls) {
+    this.setGlobalLocalStrategy(gls);
+
+  }
+
 
   // # BEGIN GLOBAL SETUPER METHODS #
 
@@ -58,6 +61,7 @@ public class GlobalProblemSetuperGFem {
    * 
    * @author Gabriela Fonseca
    */
+  @Override
   public void setUpGlobalProblem() {
 
     this.setLocalElementsStage1();
@@ -69,6 +73,7 @@ public class GlobalProblemSetuperGFem {
    * 
    * @author Gabriela Fonseca
    */
+  @Override
   public void setUpEnrichedGlobalProblem() {
     this.setLocalElementsStage3();
     this.getAllEnrichedGlobalNodes();
@@ -87,7 +92,7 @@ public class GlobalProblemSetuperGFem {
    */
   public void setLocalElementsStage1() {
 
-    for (Element globalElement : this.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
+    for (Element globalElement : gls.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
       ArrayList<Element> localElements = new ArrayList<Element>();
 
       localElements.add(globalElement);
@@ -108,12 +113,12 @@ public class GlobalProblemSetuperGFem {
    */
   public void setLocalElementsStage3() {
 
-    for (Element global : this.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
+    for (Element global : gls.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
 
       ArrayList<Element> localElements = new ArrayList<Element>();
       int cont = 0;
 
-      for (Model localModel : this.getGlobalLocalDataManager().getLocalModelsList()) {
+      for (Model localModel : gls.getGlobalLocalDataManager().getLocalModelsList()) {
 
         for (Element localElement : localModel.getElementsList()) {
 
@@ -148,13 +153,14 @@ public class GlobalProblemSetuperGFem {
    * @return globalEnrichedNodes A list with all the global enriched nodes.
    * 
    */
-  public ArrayList<Node> getAllEnrichedGlobalNodes() {
+  public void getAllEnrichedGlobalNodes() {
 
     ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
 
-    ArrayList<IPoint3d> polygonVertices = this.getLocalSetuperGfem().getLocalProblemPolygon();
+    ArrayList<IPoint3d> polygonVertices = ((LocalSetuperGfem) gls.getLocalProblemSetuper()).getLocalProblemPolygon();
 
-    ArrayList<Element> globalElementsForLocalModel = this.getLocalSetuperGfem().getGlobalElementsForLocalModel();
+    ArrayList<Element> globalElementsForLocalModel = ((LocalSetuperGfem) gls.getLocalProblemSetuper())
+        .getGlobalElementsForLocalModel();
 
     for (Element globalElement : globalElementsForLocalModel) {
 
@@ -177,13 +183,13 @@ public class GlobalProblemSetuperGFem {
       }
     }
 
-    return globalEnrichedNodes;
+    gls.setGlobalEnrichedNodes(globalEnrichedNodes);
 
   }
 
   /**
    * Creates two additional degrees of freedom for the global nodes enriched with the Global-Local
-   * enrichment function. 
+   * enrichment function.
    * 
    * <p>*NOTE*: Works only for two-dimensional models.
    * 
@@ -191,11 +197,9 @@ public class GlobalProblemSetuperGFem {
    */
   public void createGlDofs() {
 
-    //String glCycle = "-" + String.format("%02d", this.getGlobalLocalDataManager().getIterNumber());
+    for (Node globalEnrichedNode : gls.getGlobalEnrichedNodes()) {
 
-    for (Node globalEnrichedNode : this.getAllEnrichedGlobalNodes()) {
-
-      for (Node globalNode : this.getGlobalLocalDataManager().getGlobalModel().getNodesList()) {
+      for (Node globalNode : gls.getGlobalLocalDataManager().getGlobalModel().getNodesList()) {
 
         if (globalNode.getLabel().equals(globalEnrichedNode.getLabel())) {
 
@@ -239,23 +243,21 @@ public class GlobalProblemSetuperGFem {
    */
   public void eraseGFemGlobalDofs() {
 
-    //String glCycle = "-" + String.format("%02d", this.getGlobalLocalDataManager().getIterNumber() - 1);
+    ArrayList<Node> globalEnrichedNodes =gls.getGlobalEnrichedNodes();
 
-    ArrayList<Node> globalEnrichedNodes = this.getAllEnrichedGlobalNodes();
-
-    for (Node globalNode : this.getGlobalLocalDataManager().getGlobalModel().getNodesList()) {
+    for (Node globalNode : gls.getGlobalLocalDataManager().getGlobalModel().getNodesList()) {
 
       for (Node globalEnrichedNode : globalEnrichedNodes) {
         if (globalNode.getLabel().equals(globalEnrichedNode.getLabel())) {
 
-          Node currentNode = this.getGlobalLocalDataManager().getGlobalModel().getNode(globalEnrichedNode.getLabel());
+          Node currentNode = gls.getGlobalLocalDataManager().getGlobalModel().getNode(globalEnrichedNode.getLabel());
 
           ArrayList<EnrichmentType> enrichmentArray = currentNode.getArrayNodeValues("ENRICHMENT_TYPE");
           int numberOfEnrichTypes = enrichmentArray.size();
 
           Element auxElemGlobal = null;
           boolean stop = false;
-          for (Element globalElement : this.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
+          for (Element globalElement : gls.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
 
             for (int l = 0; l < globalElement.getIncidence().size(); l++) {
               if (globalElement.getIncidence().get(l).getNode().equals(currentNode)) {
@@ -289,7 +291,7 @@ public class GlobalProblemSetuperGFem {
           int numberOfNodalDofLabels = currentNode.getNumberOfDegreesOfFreedom();
           DoublePointValues stateVariable = new DoublePointValues();
 
-          if (numberOfEnrichTypes == 1) { 
+          if (numberOfEnrichTypes == 1) {
 
             StringPointValues newDofLabel = new StringPointValues();
 
@@ -330,15 +332,15 @@ public class GlobalProblemSetuperGFem {
           } else {
             StringPointValues newDofLabel = new StringPointValues();
 
-            String dof1 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
-            String dof2 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(1);
+            String dof1 = currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(0);
+            String dof2 = currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(1);
             newDofLabel.addPointValue(dof1);
             newDofLabel.addPointValue(dof2);
 
             for (int k = 2; k < numberOfNodalDofLabels; k++) {
-              if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl1" )
-                  && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl2" )) {
-                newDofLabel.addPointValue(currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k));
+              if (!currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).equals("gl1")
+                  && !currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k).equals("gl2")) {
+                newDofLabel.addPointValue(currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(k));
               }
             }
             currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
@@ -426,7 +428,7 @@ public class GlobalProblemSetuperGFem {
    */
   public void setGlobalLocalEnrichment() {
 
-    ArrayList<Node> globalEnrichedNodes = this.getAllEnrichedGlobalNodes();
+    ArrayList<Node> globalEnrichedNodes = gls.getGlobalEnrichedNodes();
 
     for (Node globalNode : globalEnrichedNodes) {
 
@@ -458,7 +460,7 @@ public class GlobalProblemSetuperGFem {
    */
   public void setStep3() {
 
-    for (Element globalElement : this.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
+    for (Element globalElement : gls.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
 
       globalElement.setElementValues(GFemElement.STEP_GL, 3);
 
@@ -474,124 +476,20 @@ public class GlobalProblemSetuperGFem {
    */
   public void removeDegenerations() {
 
-    Model globalModel = this.getGlobalLocalDataManager().getGlobalModel();
+    Model globalModel = gls.getGlobalLocalDataManager().getGlobalModel();
 
     for (Element globalElement : globalModel.getElementsList()) {
 
       ArrayList<Degeneration> degList = globalElement.getDegenerations();
       Degeneration deg = degList.get(0);
       degList.clear();
-      // The list will contain only one degeneration - to be cloned later in the "init()" method of GfemElement class.
+      // The list will contain only one degeneration - to be cloned later in the "init()" method of
+      // GfemElement class.
       degList.add(deg);
 
     }
 
   }
-  
-  /**
-   * Returns a vector containing the displacements of the local element evaluated at the point of
-   * interest using not nested integration.
-   * 
-   * @author Phillipe Alves - modified by Larissa Novelli
-   * 
-   * @param coords Coordinates of the point where the displacements will be evaluated.
-   * 
-   * @param localElement The local element from with the displacementes are taken.
-   * 
-   * @return displacement A displacement vector.
-   */
-  public IVector giveMeDisplacement2(double[] coords, Element localElement) {
-
-    double[] g = localElement.getNaturalCoords(new IPoint3d(coords[0], coords[1])).getCoords();
-    double[] nodalDisplacementOnDouble = localElement.getStateVariables();
-    IVector displacement = null;
-
-    IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-
-    for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
-      nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
-      nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
-    }
-
-    IMatrix shapeF = ((NewEnrichedShape) localElement.getShape()).getShapeFunction(g, localElement, localElement);
-    displacement = shapeF.mulDiagonal(nodalDisplacement);
-
-    return displacement;
-  }
-  
-  /**
-   * Returns a vector containing the displacements of local model of a global node.
-   * 
-   * @author Larissa Novelli
-   * 
-   * @param globalNode Global node.
-   * 
-   * @return displacement A displacement vector.
-   */
-  public IVector getLocalDisplacementsOfGlobalNode(Node globalNode) {
-    
-    ArrayList<Element> localElements = globalLocalDataManager.getLocalElementsOfGlobalNode(globalNode);
-    Element localElement = localElements.get(0);
-    IVector displacement = giveMeDisplacement2(globalNode.getCoords(), localElement);
-
-    return displacement;
-  }
-  
-  /**
-   * Returns the physical vector of a vector. This method refer the equation: u = N*d + N*L*b, where L is the local displacement.
-   * 
-   * @author Larissa Novelli
-   * 
-   * @param vector Not physical vector.
-   * 
-   * @return v2 Physical Vector.
-   * 
-   */ 
-  public IVector getPhysicalVector(IVector vector) {
-    ArrayList<Double> physicalV = new ArrayList<Double>();
-    String glCycle = "-" + String.format("%02d", globalLocalDataManager.getIterNumber());
-    ListIterator<Node> nodes = globalLocalDataManager.getGlobalModel().getNodesList().listIterator();
-    while (nodes.hasNext()) {
-      Node globalNode = nodes.next();
-      
-      int problemDimension = 2;
-      //caso 2D
-      if (problemDimension == 2) {
-        int eq1 = globalNode.getNodeValues(Node.EQUATIONS).getIntPointValue(0);
-        if (eq1 > 0) {
-          double u = vector.getElement(eq1 - 1);
-          for (int i = 2; i < globalNode.getNumberOfDegreesOfFreedom(); i++) {
-            if (globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue(i).equalsIgnoreCase("gl1" + glCycle)) {
-              int eq = globalNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
-              double b = vector.getElement(eq - 1);
-              double deslx = this.getLocalDisplacementsOfGlobalNode(globalNode).getElement(0);
-              u += deslx * b;
-            }
-          }
-          physicalV.add(u);
-        }
-        int eq2 = globalNode.getNodeValues(Node.EQUATIONS).getIntPointValue(1);
-        if (eq2 > 0) {
-          double v = vector.getElement(eq2 - 1);
-          for (int i = 2; i < globalNode.getNumberOfDegreesOfFreedom(); i++) {
-            if (globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue(i).equalsIgnoreCase("gl2" + glCycle)) {
-              int eq = globalNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
-              double b = vector.getElement(eq - 1);
-              double desly = this.getLocalDisplacementsOfGlobalNode(globalNode).getElement(1);
-              v += desly * b;
-            }
-          }
-          physicalV.add(v);
-        }
-      }
-    }
-    IVector v2 = new IVector(physicalV.size());
-    for (int i = 0; i < physicalV.size(); i++) {
-      v2.setElement(i, physicalV.get(i));
-    }
-    return (v2);
-  }
-
 
   /**
    * Sets the value "2" in the key "STEP_GL" for the elements of the third stage of Global-Local
@@ -602,39 +500,24 @@ public class GlobalProblemSetuperGFem {
    */
   public void setStep2() {
 
-    for (Element globalElement : this.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
+    for (Element globalElement : gls.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
 
       globalElement.setElementValues(GFemElement.STEP_GL, 2);
 
     }
   }
-  
+
   // # END GLOBAL SETUPER METHODS #
 
   // # BEGIN GETTERS AND SETTERS #
 
-  public GlobalLocalDataManager getGlobalLocalDataManager() {
-    return globalLocalDataManager;
+  @Override
+  public void setGlobalLocalStrategy(GlobalLocalStrategy gls) {
+    this.gls = gls;
   }
 
-  public void setGlobalLocalDataManager(GlobalLocalDataManager globalLocalDataManager) {
-    this.globalLocalDataManager = globalLocalDataManager;
-  }
-
-  public LocalSetuperGfem getLocalSetuperGfem() {
-    return localSetuperGfem;
-  }
-
-  public void setLocalSetuperGfem(LocalSetuperGfem localSetuperGfem) {
-    this.localSetuperGfem = localSetuperGfem;
-  }
-
-  public int getGlobalSolverType() {
-    return globalSolverType;
-  }
-
-  public void setGlobalSolverType(int globalSolverType) {
-    this.globalSolverType = globalSolverType;
+  public GlobalLocalStrategy getGlobalLocalStrategy() {
+    return gls;
   }
 
   // # END GETTERS AND SETTERS #
