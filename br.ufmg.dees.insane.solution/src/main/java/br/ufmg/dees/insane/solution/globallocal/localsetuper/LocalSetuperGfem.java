@@ -1,26 +1,18 @@
 package br.ufmg.dees.insane.solution.globallocal.localsetuper;
 
-import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
-import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
 import br.ufmg.dees.insane.model.mesh.transfinitemapping.mesh.TransfiniteMapping;
-import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.solution.globallocal.solutionmanager.GlobalLocalStrategy;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -32,7 +24,7 @@ import java.util.LinkedList;
  * 
  * @see LocalSetuper
  * 
- *      <p>*NOTE*: Works only for two-dimensional problems.
+ *      NOTE*: Works only for two-dimensional problems.
  * 
  * @author Humberto Monteiro and Gabriela Fonseca
  *
@@ -54,7 +46,7 @@ public class LocalSetuperGfem implements LocalSetuper {
   public LocalSetuperGfem() {
 
   }
-  
+
   public LocalSetuperGfem(GlobalLocalStrategy gls) {
     this.gls = gls;
   }

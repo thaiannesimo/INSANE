@@ -113,10 +113,10 @@ public class SetuperTest {
     gls.setLocalProblemHeight(5.0);
     gls.setLocalProblemWidth(5.0);
     gls.setDivisionsNumber(2);
-    gls.setBoundaryInformationNumber(5);
+    gls.setBoundaryInformationNumber(3);
     gls.setLocalSolverType(1);
-    this.gls.setKappaParameter(1E4);
-    this.gls.setPenaltyParameter(3E10);
+    this.gls.setKappaParameter(0);
+    this.gls.setPenaltyParameter(3E6);
 
     // Label
     this.gls.setLocalLabel("localModel");

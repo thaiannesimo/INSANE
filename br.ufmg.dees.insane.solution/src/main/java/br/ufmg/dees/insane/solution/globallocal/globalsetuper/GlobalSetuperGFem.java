@@ -19,7 +19,6 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
-import java.util.ListIterator;
 
 /**
  * This class prepares (sets-up) a particularly GFEM model, known as global model, in the so-called
@@ -47,12 +46,11 @@ public class GlobalSetuperGFem implements GlobalSetuper {
   public GlobalSetuperGFem() {
 
   }
-  
+
   public GlobalSetuperGFem(GlobalLocalStrategy gls) {
     this.setGlobalLocalStrategy(gls);
 
   }
-
 
   // # BEGIN GLOBAL SETUPER METHODS #
 
@@ -144,13 +142,11 @@ public class GlobalSetuperGFem implements GlobalSetuper {
   }
 
   /**
-   * Returns the global nodes to be enriched with the Global-Local enrichement function.
+   * Calculates the global nodes to be enriched with the Global-Local enrichement function.
    * 
    * <p>*NOTE*: All nodes inside the adaptive local problem polygon are selected.
    * 
    * @author Gabriela Fonseca
-   * 
-   * @return globalEnrichedNodes A list with all the global enriched nodes.
    * 
    */
   public void getAllEnrichedGlobalNodes() {
@@ -234,16 +230,16 @@ public class GlobalSetuperGFem implements GlobalSetuper {
   }
 
   /**
-   * Erases the additional degreees of freedom and corrects the state variable vector for the global
-   * nodes enriched with the Global-Local enrichment function.
+   * Erases the additional degrees of freedom for the global nodes enriched with the Global-Local
+   * enrichment function.
    * 
    * <p>This method must be called before the start of a new Global-Local cycle.
    * 
-   * @author Phillipe Alves - modified by Gabriela Fonseca
+   * @author Mohammad Malekan - modified by Gabriela Fonseca
    */
   public void eraseGFemGlobalDofs() {
 
-    ArrayList<Node> globalEnrichedNodes =gls.getGlobalEnrichedNodes();
+    ArrayList<Node> globalEnrichedNodes = gls.getGlobalEnrichedNodes();
 
     for (Node globalNode : gls.getGlobalLocalDataManager().getGlobalModel().getNodesList()) {
 
@@ -255,39 +251,6 @@ public class GlobalSetuperGFem implements GlobalSetuper {
           ArrayList<EnrichmentType> enrichmentArray = currentNode.getArrayNodeValues("ENRICHMENT_TYPE");
           int numberOfEnrichTypes = enrichmentArray.size();
 
-          Element auxElemGlobal = null;
-          boolean stop = false;
-          for (Element globalElement : gls.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
-
-            for (int l = 0; l < globalElement.getIncidence().size(); l++) {
-              if (globalElement.getIncidence().get(l).getNode().equals(currentNode)) {
-                auxElemGlobal = globalElement;
-                stop = true;
-                break;
-              }
-            }
-            if (stop) {
-              break;
-            }
-          }
-
-          ListIterator<Element> le = ((ArrayList<Element>) auxElemGlobal.getElementValues("LOCAL_ELEMENTS"))
-              .listIterator();
-          stop = false;
-          Element auxElementLocal = null;
-          do {
-            auxElementLocal = le.next();
-            for (int k = 0; k < auxElementLocal.getIncidence().size(); k++) {
-
-              if (auxElementLocal.getIncidence().get(k).getNode().getPoint().isTheSame(currentNode.getPoint())) {
-                stop = true;
-                break;
-              }
-            }
-          } while (le.hasNext() && !stop);
-
-          IVector nodalDispFromLocalElement = this.giveMeDisplacement(currentNode.getCoords(), auxElementLocal);
-
           int numberOfNodalDofLabels = currentNode.getNumberOfDegreesOfFreedom();
           DoublePointValues stateVariable = new DoublePointValues();
 
@@ -295,8 +258,8 @@ public class GlobalSetuperGFem implements GlobalSetuper {
 
             StringPointValues newDofLabel = new StringPointValues();
 
-            String dof1 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
-            String dof2 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(1);
+            String dof1 = currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(0);
+            String dof2 = currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(1);
             newDofLabel.addPointValue(dof1);
             newDofLabel.addPointValue(dof2);
 
@@ -315,19 +278,13 @@ public class GlobalSetuperGFem implements GlobalSetuper {
 
             // 1st dof
             double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
-            double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
-                .getDoublePointValue(numberOfNodalDofLabels - 2);
-            double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
-            stateVariable.addDoublePointValue(0, finalNodalDisp);
+            stateVariable.addDoublePointValue(0, stateVar);
 
             // 2nd dof
             stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
-            glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
-                .getDoublePointValue(numberOfNodalDofLabels - 1);
-            finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(1);
-            stateVariable.addDoublePointValue(1, finalNodalDisp);
+            stateVariable.addDoublePointValue(1, stateVar);
 
-            currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
+            currentNode.setNodeValues(Node.STATE_VARIABLE, stateVar);
 
           } else {
             StringPointValues newDofLabel = new StringPointValues();
@@ -347,18 +304,11 @@ public class GlobalSetuperGFem implements GlobalSetuper {
 
             // 1st dof
             double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
-            double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
-                .getDoublePointValue(numberOfNodalDofLabels - 2);
-            double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
-            stateVariable.addDoublePointValue(0, finalNodalDisp);
+            stateVariable.addDoublePointValue(0, stateVar);
 
             // 2nd dof
             stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
-            glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
-                .getDoublePointValue(numberOfNodalDofLabels - 1);
-            finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(1);
-            stateVariable.addDoublePointValue(1, finalNodalDisp);
-            ;
+            stateVariable.addDoublePointValue(1, stateVar);
 
             for (int k = 2; k < numberOfNodalDofLabels - 2; k++) {
               stateVariable.addDoublePointValue(k,

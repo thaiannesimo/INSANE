@@ -11,8 +11,6 @@ import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuper;
 import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
-import java.util.ArrayList;
-
 /**
  * This class runs a Linear Global-Local analysis, considering multiple Global-Local cycles (Local
  * Problem to Global Enriched Problem).
@@ -132,7 +130,7 @@ public class GlobalLocalCyclesLinear extends GlobalLocalStrategy {
    */
   public void solveEnrichedGlobalProblem() {
 
-    System.out.println("\n \nSolving Enriched Global Problem");
+    System.out.println("\n Solving Enriched Global Problem");
 
     ((GlobalSetuperGFem) globalSetuper).setUpEnrichedGlobalProblem();
     Model globalModel = globalLocalDataManager.getGlobalModel();
@@ -169,27 +167,27 @@ public class GlobalLocalCyclesLinear extends GlobalLocalStrategy {
 
     // The local model must be built only once - outside the loop.
 
+    System.out.println("\n -------   Global-Local Cycle Number 1" + "-------");
+
     ((LocalSetuperGfem) localSetuper).buildLocalProblem();
     ((LocalSetuperGfem) localSetuper).setUpLocalProblem();
 
-    for (int i = 0; i < this.getGlobalLocalCycles(); i++) {
+    this.solveLocalProblem();
+    this.solveEnrichedGlobalProblem();
 
-      System.out.println("\n ----   Global-Local Cycle Number " + (i + 1) + "   ---- ");
+    for (int i = 1; i < this.getGlobalLocalCycles(); i++) {
 
-      if (i > 0) {
+      System.out.println("\n -------   Global-Local Cycle Number " + (i + 1) + " -------");
 
-        ((GlobalSetuperGFem) globalSetuper).setStep2();
-        ((GlobalSetuperGFem) globalSetuper).eraseGFemGlobalDofs();
-        ((GlobalSetuperGFem) globalSetuper).setLocalElementsStage1();
-
-      }
-
+      ((GlobalSetuperGFem) globalSetuper).setStep2();
+      ((GlobalSetuperGFem) globalSetuper).eraseGFemGlobalDofs();
       this.solveLocalProblem();
       this.solveEnrichedGlobalProblem();
 
     }
 
   }
+
   // # END METHODS #
 
   // # BEGIN GETTERS AND SETTERS #
