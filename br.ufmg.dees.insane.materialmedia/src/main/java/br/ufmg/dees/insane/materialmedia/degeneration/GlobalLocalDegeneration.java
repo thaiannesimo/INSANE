@@ -88,6 +88,25 @@ public class GlobalLocalDegeneration extends PrescribedDegeneration {
     this.getAdditionalRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, stress);
     return stress;
   }
+  
+  public Object clone1() throws CloneNotSupportedException {
+    GlobalLocalDegeneration pdg = new GlobalLocalDegeneration();
+    pdg.setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT, this.getDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT));;
+    pdg.setLabel(this.getLabel());
+    pdg.setOriginalLabel(this.getOriginalLabel());
+    pdg.setRepresentation(this.getRepresentation());
+    pdg.setMaterialPoints(this.getMaterialPoints());
+    pdg.area = this.area;
+    pdg.formFactorY = this.formFactorY;
+    pdg.formFactorZ = this.formFactorZ;
+    pdg.height = this.height;
+    pdg.ix = this.ix;
+    pdg.iy = this.iy;
+    pdg.iz = this.iz;
+    pdg.material = this.material;
+    pdg.thickness = this.thickness;
+    return pdg;
+  }
 
   // # END METHODS #
 
