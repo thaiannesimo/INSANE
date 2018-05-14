@@ -79,19 +79,19 @@ public class DiagramDraw extends Draw {
     if (lineOnOff) {
 
       gl.glLineWidth(1.0f);
-//      gl.glBegin(GL2.GL_LINE_STRIP);
-      gl.glBegin(GL2.GL_TRIANGLE_STRIP);
+      gl.glBegin(GL2.GL_LINE_STRIP);
+//      gl.glBegin(GL2.GL_TRIANGLE_STRIP);
 
 
       float[] colors = new float[3];
       this.getColor().getRGBColorComponents(colors);
       gl.glColor3f(colors[0], colors[1], colors[2]);
 
-//      gl.glVertex3d(vi.getX(), vi.getY(), vi.getZ());
+      gl.glVertex3d(vi.getX(), vi.getY(), vi.getZ());
 
       for (int i = 0; i < points.size(); i++) {
         IPoint3d p = toGlobal(points.get(i));
-        gl.glVertex3d(p.getX(), 0.0, p.getZ());//Lapo
+//        gl.glVertex3d(p.getX(), 0.0, p.getZ());//Lapo
         gl.glVertex3d(p.getX(), p.getY(), p.getZ());
       }
 
