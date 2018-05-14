@@ -3,6 +3,7 @@ package br.ufmg.dees.insane.solution.globallocal.solutionmanager;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.solution.SteadyState;
@@ -11,6 +12,8 @@ import br.ufmg.dees.insane.solution.globallocal.globalsetuper.GlobalSetuperGFem;
 import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuper;
 import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import java.util.ArrayList;
 
 /**
  * This class runs a Linear Global-Local analysis to not nested integration.
@@ -42,7 +45,7 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalStrategy{
 
     this.solveGlobalProblem();
     this.solveLocalProblem();
-    //this.solveEnrichedGlobalProblem();
+    this.solveEnrichedGlobalProblem();
 
   }
 
@@ -110,9 +113,9 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalStrategy{
       IVector displacements = localAssembler.getXu();
       System.out.println("Displacements: \n" + displacements);
 
-      IVector forc = localAssembler.getFp();
-      double strainEnergy = (displacements.dot(forc)) / 2;
-      System.out.println("StrainEnergyXuFp = " + strainEnergy);
+      //IVector forc = localAssembler.getFp();
+      //double strainEnergy = (displacements.dot(forc)) / 2;
+      //System.out.println("StrainEnergyXuFp = " + strainEnergy);
 
     } catch (Exception e) {
       e.printStackTrace();
@@ -132,8 +135,14 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalStrategy{
     //globalSetuper.setUpEnrichedGlobalProblem();
     ((GlobalSetuperGFem) globalSetuper).setLocalElementsStage3();
     // globalSetuper.getAllEnrichedGlobalNodes();
+    ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
+    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("8"));
+    this.setGlobalEnrichedNodes(globalEnrichedNodes);
+    
+    this.getGlobalLocalDataManager().getGlobalModel().getNode("8").setNodeValues("LOCAL_ENRICHER", "0");
+    
     ((GlobalSetuperGFem) globalSetuper).createGlDofs();
-    ((GlobalSetuperGFem) globalSetuper).setGlobalLocalEnrichment();
+    ((GlobalSetuperGFem) globalSetuper).setGlobalLocalEnrichment1();
     ((GlobalSetuperGFem) globalSetuper).setStep3();
     ((GlobalSetuperGFem) globalSetuper).removeDegenerations();
     Model globalModel = globalLocalDataManager.getGlobalModel();
