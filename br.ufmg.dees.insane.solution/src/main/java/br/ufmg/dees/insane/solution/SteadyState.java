@@ -72,7 +72,6 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
 import java.io.Serializable;
-import java.util.Observable;
 import java.util.Observer;
 
 /**
@@ -108,14 +107,6 @@ public class SteadyState extends Solution implements Observer, Serializable {
     String[] keys = new String[1];
     keys[0] = "Not Supported";
     return keys;
-  }
-
-  @Override
-
-  public void update(Observable o, Object arg) {
-    this.hasChanged();
-    this.setChanged();
-    this.notifyObservers(this);
   }
 
   @Override
