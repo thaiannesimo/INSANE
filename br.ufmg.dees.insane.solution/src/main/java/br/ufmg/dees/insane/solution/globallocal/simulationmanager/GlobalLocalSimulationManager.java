@@ -1,15 +1,22 @@
-package br.ufmg.dees.insane.solution.globallocal.solutionmanager;
+package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
-import br.ufmg.dees.insane.solution.globallocal.globalsetuper.GlobalSetuper;
-import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuper;
+import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.solution.SteadyState;
+import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuper;
+import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
+import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuper;
+import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
@@ -27,7 +34,7 @@ import java.util.ArrayList;
  * @author Humberto Monteiro and Gabriela Fonseca
  *
  */
-public abstract class GlobalLocalStrategy {
+public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   // # BEGIN ATTRIBUTES #
 
@@ -43,10 +50,8 @@ public abstract class GlobalLocalStrategy {
   /** Number of edge divisions for the adaptive local problem mesh refinement. */
   protected int divisionsNumber;
 
-  /**
-   * Integer that identifies the type of boundary conditions to be transferred to the adaptive local
-   * problem: 3 = Dirichlet, 5 = Cauchy, 0 = none.
-   */
+  /** Integer that identifies the type of boundary conditions to be transferred to the adaptive local
+   * problem: 3 = Dirichlet, 5 = Cauchy, 0 = none. */
   protected int boundaryInformationNumber;
 
   /** AnalysisModel of the local adaptive model . */
@@ -99,33 +104,23 @@ public abstract class GlobalLocalStrategy {
 
   /** The data manager - link between different models. */
   protected GlobalLocalDataManager globalLocalDataManager;
+  
+  /** The global problem solver class. */ 
+  protected Solution globalSolution;
+  
+  /** The local problem solver class. */ 
+  protected Solution localSolution;
+
+  /** The global assembler. */ 
+  protected Assembler globalAssembler;
+  
+  /** The local assembler. */ 
+  protected Assembler localAssembler;
 
   // # END ATTRIBUTES #
 
-  /**
-   * Default constructor.
-   */
-
-  public GlobalLocalStrategy() {
-
-  }
-
-  /**
-   * The class constructor.
-   * 
-   * @param localSetuper LocalProblemSetuper
-   * @param globalSetuper GloballProblemSetuper
-   * @param globalLocalDataManager Data Manager
-   */
-  public GlobalLocalStrategy(LocalSetuper localSetuper, GlobalSetuper globalSetuper,
-      GlobalLocalDataManager globalLocalDataManager) {
-    this.localSetuper = localSetuper;
-    this.globalSetuper = globalSetuper;
-    this.globalLocalDataManager = globalLocalDataManager;
-  }
-
-  // # BEGIN ABSTRACT METHODS #
-
+  // # BEGIN CLASS METHODS #
+  
   /**
    * Triggers the solution of a Global-Local analysis.
    * 
@@ -146,39 +141,201 @@ public abstract class GlobalLocalStrategy {
    * @author Humberto Monteiro
    */
   public abstract void solveLocalProblem();
-
+  
   /**
-   * Returns the Global-Local Data Manager.
+   * Triggers the solution of the enriched global model.
    * 
-   * @author Gabriela Fonseca
+   * @author Humberto Monteiro
    */
-  public abstract GlobalLocalDataManager getGlobalLocalDataManager();
-
+  public abstract void solveEnrichedGlobalProblem();
+  
   /**
-   * Sets the Global-Local Data Manager.
+   * Triggers the configuration processes of the global model.
    * 
-   * @author Gabriela Fonseca
+   * @author Humberto Monteiro
    */
-  public abstract void setGlobalLocalDataManager(GlobalLocalDataManager gldm);
-
+  public abstract void setUpGlobalProblem();
+  
   /**
-   * Returns the LocalProblemSetuper.
+   * Triggers the configuration processes of the local model.
    * 
-   * @author Gabriela Fonseca
+   * @author Humberto Monteiro
    */
-  public abstract LocalSetuper getLocalProblemSetuper();
-
+  public abstract void setUpLocalProblem();
+  
   /**
-   * Returns the GlobalProblemSetuper.
+   * Triggers the configuration processes of the enriched global model.
    * 
-   * @author Gabriela Fonseca
+   * @author Humberto Monteiro
    */
-  public abstract GlobalSetuper getGlobalProblemSetuper();
+  public abstract void setUpEnrichedGlobalProblem();
+  
+  /**
+   * Factory that creates a {@link GlobalLocalSimulationManager} (GLSM) object.
+   * It needs the label of the GLSM (the simple name of the class), the global
+   * model label (the simple name of the class) and the global model label 
+   * (the simple name of the class). 
+   * 
+   * <p>As the global-local simulation could be implemented to be used by different
+   * numerical methods, we could have different configuration processes (set-up), and
+   * in that sense, its necessary to know what kind of Insane Model we're dealing
+   * with in each stage of the analysis, so the correct Setuper object is instantiated.
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param glsmType The GLSM type (the class name).
+   * @param globalModelType The global model type (the class name).
+   * @param localModelType The local model type (the class name).
+   * @return A GlobalLocalSimulationManager object.
+   */
+  public static GlobalLocalSimulationManager createInstance(String glsmType, String globalModelType, String localModelType) {
+    // Declaring variables
+    GlobalLocalSimulationManager glSimulationManager = null;
+    GlobalSetuper globalSetuper = null;
+    LocalSetuper localSetuper = null;
+    Assembler globalAssembler = null;
+    Assembler localAssembler = null;
+    
+    // The Global Local Data Manager
+    GlobalLocalDataManager glDataManager = new GlobalLocalDataManager();
+    
+    // The Global Problem Setuper
+    if (globalModelType.equals(GFemModel.class.getSimpleName())) {
+      globalSetuper = new GlobalSetuperGfem();
+      globalAssembler = new GFemAssembler();
+    }
+    // if() etc...
+    
+    // The Local Problem Setuper
+    if (localModelType.equals(GFemModel.class.getSimpleName())) {
+      localSetuper = new LocalSetuperGfem();
+      localAssembler = new GFemAssembler();
+    }
+    // if() etc... 
+    
+    // The Global Local Simulation Manager
+    // GlobalLocalLinearWithCyclesSimulationManager
+    if (glsmType.equals(GlobalLocalLinearWithCyclesSimulationManager.class.getSimpleName())) {
+      glSimulationManager = new GlobalLocalLinearWithCyclesSimulationManager();
+      globalSetuper.setGlobalLocalSimulationManager(glSimulationManager);
+      localSetuper.setGlobalLocalSimulationManager(glSimulationManager);
+      glSimulationManager.setGlobalProblemSetuper(globalSetuper);
+      glSimulationManager.setLocalProblemSetuper(localSetuper);
+      glSimulationManager.setGlobalLocalDataManager(glDataManager);
+      Solution solution = new SteadyState();
+      glSimulationManager.setGlobalSolution(solution);
+      glSimulationManager.setLocalSolution(solution);
+      glSimulationManager.setGlobalAssembler(globalAssembler);
+      glSimulationManager.setLocalAssembler(localAssembler);
+      return glSimulationManager;
+    }
+    
+    // GlobalLocalLinearSimulationManager
+    // "ESTE SIMULATION MANAGER É REDUNDANTE. POR ENQUANTO VAMOS MANTÊ-LO" - HM
+    if (glsmType.equals(GlobalLocalLinearSimulationManager.class.getSimpleName())) {
+      glSimulationManager = new GlobalLocalLinearSimulationManager();
+      globalSetuper.setGlobalLocalSimulationManager(glSimulationManager);
+      localSetuper.setGlobalLocalSimulationManager(glSimulationManager);
+      glSimulationManager.setGlobalProblemSetuper(globalSetuper);
+      glSimulationManager.setLocalProblemSetuper(localSetuper);
+      glSimulationManager.setGlobalLocalDataManager(glDataManager);
+      Solution solution = new SteadyState();
+      glSimulationManager.setGlobalSolution(solution);
+      glSimulationManager.setLocalSolution(solution);
+      glSimulationManager.setGlobalAssembler(globalAssembler);
+      glSimulationManager.setLocalAssembler(localAssembler);
+      return glSimulationManager;
+    }
+    
+    // GlobalLocalLinearWithHeterogeneitySimulationManager 
+    if (glsmType.equals(GlobalLocalLinearWithHeterogeneitySimulationManager.class.getSimpleName())) {
+      glSimulationManager = new GlobalLocalLinearWithHeterogeneitySimulationManager();
+      globalSetuper.setGlobalLocalSimulationManager(glSimulationManager);
+      localSetuper.setGlobalLocalSimulationManager(glSimulationManager);
+      glSimulationManager.setGlobalProblemSetuper(globalSetuper);
+      glSimulationManager.setLocalProblemSetuper(localSetuper);
+      glSimulationManager.setGlobalLocalDataManager(glDataManager);
+      Solution solution = new SteadyState();
+      glSimulationManager.setGlobalSolution(solution);
+      glSimulationManager.setLocalSolution(solution);
+      glSimulationManager.setGlobalAssembler(globalAssembler);
+      glSimulationManager.setLocalAssembler(localAssembler);
+      return glSimulationManager;
+    }
+    
+    // GlobalLocalPhysicallyNonlinearSimulationManager
+    if (glsmType.equals(GlobalLocalPhysicallyNonlinearSimulationManager.class.getSimpleName())) {
+      return new GlobalLocalPhysicallyNonlinearSimulationManager();
+    }
+    
+    // GlobalLocalCrackPropagationSimulationManager
+    if (glsmType.equals(GlobalLocalCrackPropagationSimulationManager.class.getSimpleName())) {
+      return new GlobalLocalCrackPropagationSimulationManager();
+    }
+    System.out.println("GLSM null!");
+    return null;
+  }
 
-  // # END ABSTRACT METHODS #
+  // # END CLASS METHODS #
 
   // # BEGIN GETTERS AND SETTERS #
+  
+  public Assembler getGlobalAssembler() {
+    return globalAssembler;
+  }
 
+  public void setGlobalAssembler(Assembler globalAssembler) {
+    this.globalAssembler = globalAssembler;
+  }
+
+  public Assembler getLocalAssembler() {
+    return localAssembler;
+  }
+
+  public void setLocalAssembler(Assembler localAssembler) {
+    this.localAssembler = localAssembler;
+  }
+
+  public Solution getGlobalSolution() {
+    return globalSolution;
+  }
+
+  public void setGlobalSolution(Solution solution) {
+    this.globalSolution = solution;
+  }
+  
+  public Solution getLocalSolution() {
+    return globalSolution;
+  }
+  
+  public void setLocalSolution(Solution solution) {
+    this.localSolution = solution;
+  }
+
+  public GlobalLocalDataManager getGlobalLocalDataManager() {
+    return globalLocalDataManager;    
+  }
+  
+  public void setGlobalLocalDataManager(GlobalLocalDataManager gldm) {
+    globalLocalDataManager = gldm;
+  }
+  
+  public LocalSetuper getLocalProblemSetuper() {
+    return localSetuper;
+  }
+  
+  public void setLocalProblemSetuper(LocalSetuper ls) {
+    localSetuper = ls;
+  }
+  
+  public GlobalSetuper getGlobalProblemSetuper() {
+    return globalSetuper;
+  }
+  
+  public void setGlobalProblemSetuper(GlobalSetuper gs) {
+    globalSetuper = gs;
+  }
+  
   public double getLocalProblemHeight() {
     return localProblemHeight;
   }
@@ -332,5 +489,11 @@ public abstract class GlobalLocalStrategy {
   }
 
   // # END GETTERS AND SETTERS #
+  
+  // TEST
+  public static void main(String[] args) {
+    GlobalLocalSimulationManager glsm = GlobalLocalSimulationManager.createInstance("GlobalLocalLinearSimulationManager", "GFemModel", "GFemModel");
+    System.out.println(glsm);
+  }
 
 } // end class

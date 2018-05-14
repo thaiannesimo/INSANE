@@ -1,17 +1,8 @@
-package br.ufmg.dees.insane.solution.globallocal.solutionmanager;
+package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 
-import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
-import br.ufmg.dees.insane.solution.SteadyState;
-import br.ufmg.dees.insane.solution.globallocal.globalsetuper.GlobalSetuper;
-import br.ufmg.dees.insane.solution.globallocal.globalsetuper.GlobalSetuperGFem;
-import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuper;
-import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuperGfem;
+import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
-import java.util.ArrayList;
 
 /**
  * This class runs a Linear Global-Local analysis, considering multiple Global-Local cycles (Local
@@ -28,25 +19,14 @@ import java.util.ArrayList;
  * @author Humberto Monteiro and Gabriela Fonseca
  *
  */
-public class GlobalLocalCyclesLinear extends GlobalLocalStrategy {
-
-  /**
-   * The class constructor.
-   */
-  public GlobalLocalCyclesLinear() {
-    super(new LocalSetuperGfem(), new GlobalSetuperGFem(), new GlobalLocalDataManager());
-
-    this.localSetuper.setGlobalLocalStrategy(this);
-    this.globalSetuper.setGlobalLocalStrategy(this);
-
-  }
+public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSimulationManager {
 
   // # BEGIN METHODS #
 
   /**
    * This method runs the 3 stages of a Linear Global-Local analysis.
    * 
-   * @author Gabriela Fonseca
+   * @author Gabriela Fonseca and Humberto Monteiro
    */
   public void execute() {
 
@@ -57,27 +37,24 @@ public class GlobalLocalCyclesLinear extends GlobalLocalStrategy {
   /**
    * Runs the first stage of a Linear Global-Local analysis.
    * 
-   * @author Gabriela Fonseca
+   * @author Gabriela Fonseca and Humberto Monteiro
    */
   public void solveGlobalProblem() {
 
-    System.out.println("\n \nSolving Global Problem");
+    System.out.println("\nSolving Global Problem");
 
-    globalSetuper.setUpGlobalProblem();
+    this.setUpGlobalProblem();
     Model globalModel = globalLocalDataManager.getGlobalModel();
 
-    Assembler globalAssembler = null;
-    globalAssembler = new GFemAssembler();
     globalAssembler.setModel(globalModel);
 
-    SteadyState steadyState = new SteadyState();
-    steadyState.setAssembler(globalAssembler);
-    steadyState.setLoadCombination(globalModel.getLoadCombination("lcomb"));
-    steadyState.setSolverType(this.getGlobalSolverType());
+    globalSolution.setAssembler(globalAssembler);
+    globalSolution.setLoadCombination(globalModel.getLoadCombination("lcomb"));
+    globalSolution.setSolverType(this.getGlobalSolverType());
 
     try {
 
-      steadyState.execute();
+      globalSolution.execute();
 
       IVector displacements = globalAssembler.getXu();
       System.out.println("Displacements: \n" + displacements);
@@ -90,27 +67,24 @@ public class GlobalLocalCyclesLinear extends GlobalLocalStrategy {
   /**
    * Runs the second stage of a Linear Global-Local analysis.
    * 
-   * @author Gabriela Fonseca
+   * @author Gabriela Fonseca and Humberto Monteiro
    */
   public void solveLocalProblem() {
 
-    System.out.println("\n \nSolving Local Problem");
+    System.out.println("\nSolving Local Problem");
 
     // Considering only one local Model
     Model localModel = globalLocalDataManager.getLocalModelsList().get(0);
 
-    Assembler localAssembler = null;
-    localAssembler = new GFemAssembler();
     localAssembler.setModel(localModel);
 
-    SteadyState steadyState = new SteadyState();
-    steadyState.setAssembler(localAssembler);
-    steadyState.setLoadCombination(localModel.getLoadCombination("lcomb"));
-    steadyState.setSolverType(this.getLocalSolverType());
+    localSolution.setAssembler(localAssembler);
+    localSolution.setLoadCombination(localModel.getLoadCombination("lcomb"));
+    localSolution.setSolverType(this.getLocalSolverType());
 
     try {
 
-      steadyState.execute();
+      localSolution.execute();
 
       IVector displacements = localAssembler.getXu();
       System.out.println("Displacements: \n" + displacements);
@@ -128,27 +102,25 @@ public class GlobalLocalCyclesLinear extends GlobalLocalStrategy {
   /**
    * Runs the third stage of a Linear Global-Local analysis.
    * 
-   * @author Gabriela Fonseca
+   * @author Gabriela Fonseca and Humberto Monteiro
    */
   public void solveEnrichedGlobalProblem() {
 
-    System.out.println("\n \nSolving Enriched Global Problem");
+    System.out.println("\nSolving Enriched Global Problem");
 
-    ((GlobalSetuperGFem) globalSetuper).setUpEnrichedGlobalProblem();
+    this.setUpEnrichedGlobalProblem();
+    
     Model globalModel = globalLocalDataManager.getGlobalModel();
 
-    Assembler globalAssembler = null;
-    globalAssembler = new GFemAssembler();
     globalAssembler.setModel(globalModel);
 
-    SteadyState steadyState = new SteadyState();
-    steadyState.setAssembler(globalAssembler);
-    steadyState.setLoadCombination(globalModel.getLoadCombination("lcomb"));
-    steadyState.setSolverType(this.getGlobalSolverType());
+    globalSolution.setAssembler(globalAssembler);
+    globalSolution.setLoadCombination(globalModel.getLoadCombination("lcomb"));
+    globalSolution.setSolverType(this.getGlobalSolverType());
 
     try {
 
-      steadyState.execute();
+      globalSolution.execute();
 
       IVector displacements = globalAssembler.getXu();
       System.out.println("Displacements: \n" + displacements);
@@ -163,14 +135,13 @@ public class GlobalLocalCyclesLinear extends GlobalLocalStrategy {
    * Runs the second and third stages of Global-Local analysis, considering more than one
    * Global-Local cycle.
    * 
-   * @author Gabriela Fonseca
+   * @author Gabriela Fonseca and Humberto Monteiro
    */
   public void solveGlobalLocalCycles() {
 
     // The local model must be built only once - outside the loop.
 
-    ((LocalSetuperGfem) localSetuper).buildLocalProblem();
-    ((LocalSetuperGfem) localSetuper).setUpLocalProblem();
+    this.setUpLocalProblem();
 
     for (int i = 0; i < this.getGlobalLocalCycles(); i++) {
 
@@ -178,9 +149,9 @@ public class GlobalLocalCyclesLinear extends GlobalLocalStrategy {
 
       if (i > 0) {
 
-        ((GlobalSetuperGFem) globalSetuper).setStep2();
-        ((GlobalSetuperGFem) globalSetuper).eraseGFemGlobalDofs();
-        ((GlobalSetuperGFem) globalSetuper).setLocalElementsStage1();
+        ((GlobalSetuperGfem) globalSetuper).setStep2();
+        ((GlobalSetuperGfem) globalSetuper).eraseGFemGlobalDofs();
+        ((GlobalSetuperGfem) globalSetuper).setLocalElementsStage1();
 
       }
 
@@ -190,31 +161,23 @@ public class GlobalLocalCyclesLinear extends GlobalLocalStrategy {
     }
 
   }
+  
+  @Override
+  public void setUpGlobalProblem() {
+    globalSetuper.setUpGlobalProblem();
+  }
+
+  @Override
+  public void setUpLocalProblem() {
+    localSetuper.buildLocalProblem();
+    localSetuper.setUpLocalProblem();
+  }
+
+  @Override
+  public void setUpEnrichedGlobalProblem() {
+    globalSetuper.setUpEnrichedGlobalProblem();
+  }
+
   // # END METHODS #
-
-  // # BEGIN GETTERS AND SETTERS #
-
-  @Override
-  public GlobalLocalDataManager getGlobalLocalDataManager() {
-
-    return globalLocalDataManager;
-  }
-
-  @Override
-  public void setGlobalLocalDataManager(GlobalLocalDataManager globalLocalDataManager) {
-    this.globalLocalDataManager = globalLocalDataManager;
-  }
-
-  @Override
-  public GlobalSetuper getGlobalProblemSetuper() {
-    return (GlobalSetuperGFem) globalSetuper;
-  }
-
-  @Override
-  public LocalSetuper getLocalProblemSetuper() {
-    return (LocalSetuperGfem) localSetuper;
-  }
-
-  // # END GETTERS AND SETTERS #
 
 }

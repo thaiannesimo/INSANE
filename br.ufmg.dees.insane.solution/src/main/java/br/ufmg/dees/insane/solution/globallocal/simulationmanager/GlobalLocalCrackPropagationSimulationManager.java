@@ -1,11 +1,13 @@
-package br.ufmg.dees.insane.solution.globallocal.solutionmanager;
+package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 
-import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
-import br.ufmg.dees.insane.solution.globallocal.globalsetuper.GlobalSetuper;
-import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuper;
+public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSimulationManager {
 
-public class GlobalLocalCrackPropagation extends GlobalLocalStrategy {
-
+  @Override
+  public void execute() {
+    // TODO Auto-generated method stub
+    
+  }
+  
   @Override
   public void solveGlobalProblem() {
     // TODO Auto-generated method stub
@@ -18,32 +20,27 @@ public class GlobalLocalCrackPropagation extends GlobalLocalStrategy {
     
   }
 
+
   @Override
-  public void execute() {
+  public void solveEnrichedGlobalProblem() {
     // TODO Auto-generated method stub
     
   }
 
   @Override
-  public GlobalLocalDataManager getGlobalLocalDataManager() {
+  public void setUpGlobalProblem() {
     // TODO Auto-generated method stub
-    return null;
+    
   }
 
   @Override
-  public LocalSetuper getLocalProblemSetuper() {
+  public void setUpLocalProblem() {
     // TODO Auto-generated method stub
-    return null;
+    
   }
 
   @Override
-  public GlobalSetuper getGlobalProblemSetuper() {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public void setGlobalLocalDataManager(GlobalLocalDataManager gldm) {
+  public void setUpEnrichedGlobalProblem() {
     // TODO Auto-generated method stub
     
   }
