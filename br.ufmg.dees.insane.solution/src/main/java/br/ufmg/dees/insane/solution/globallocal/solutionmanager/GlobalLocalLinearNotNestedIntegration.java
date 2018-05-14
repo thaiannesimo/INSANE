@@ -3,6 +3,7 @@ package br.ufmg.dees.insane.solution.globallocal.solutionmanager;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.solution.SteadyState;
@@ -11,20 +12,9 @@ import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
- * This class runs a Linear Global-Local analysis.
+ * This class runs a Linear Global-Local analysis to not nested integration.
  * 
- * <p>In this simulation, both global and local problems are ('physically') linear.
- * 
- * <p>The local adaptive model is built on the scope of "solveLocalProblem()" method.
- * 
- * <p>*NOTE*: This simulation considers only one adaptive local problem.
- * 
- * <p>*NOTE*: This simulation considers only one Global-Local cycle (@see GlobalLocalCyclesLinear
- * class).
- * 
- * <p>*NOTE*: Works only for two-dimensional problems.
- * 
- * @author Humberto Monteiro and Gabriela Fonseca
+ * @author Larissa Novelli
  *
  */
 public class GlobalLocalLinearNotNestedIntegration {
@@ -47,7 +37,7 @@ public class GlobalLocalLinearNotNestedIntegration {
   /**
    * This method runs the 3 stages of a Linear Global-Local analysis.
    * 
-   * @author Gabriela Fonseca
+   * @author Larissa Novelli
    */
   public void execute() {
 
@@ -60,11 +50,11 @@ public class GlobalLocalLinearNotNestedIntegration {
   /**
    * Runs the first stage of a Linear Global-Local analysis.
    * 
-   * @author Gabriela Fonseca
+   * @author Larissa Novelli
    */
   public void solveGlobalProblem() {
 
-    System.out.println("\n \nSolving Global Problem");
+    System.out.println("\n \nSolving Initial Global Problem");
 
     globalSetuper.setUpGlobalProblem();
     Model globalModel = globalLocalDataManager.getGlobalModel();
@@ -93,15 +83,16 @@ public class GlobalLocalLinearNotNestedIntegration {
   /**
    * Runs the second stage of a Linear Global-Local analysis.
    * 
-   * @author Gabriela Fonseca
+   * @author Larissa Novelli
    */
   public void solveLocalProblem() {
 
     System.out.println("\n \nSolving Local Problem");
 
     // Considering only one local Model
-    localSetuper.buildLocalModel();
-    localSetuper.setUpLocalModel();
+    Model lmodel = globalLocalDataManager.getLocalModelsList().get(0);
+    localSetuper.setLocalElementsStage2();
+
     GFemModel localModel = (GFemModel) globalLocalDataManager.getLocalModelsList().get(0);
 
     Assembler localAssembler = null;
@@ -133,13 +124,19 @@ public class GlobalLocalLinearNotNestedIntegration {
   /**
    * Runs the third stage of a Linear Global-Local analysis.
    * 
-   * @author Gabriela Fonseca
+   * @author Larissa Novelli
    */
   public void solveEnrichedGlobalProblem() {
 
     System.out.println("\n \nSolving Enriched Global Problem");
 
-    globalSetuper.setUpEnrichedGlobalProblem();
+    //globalSetuper.setUpEnrichedGlobalProblem();
+    globalSetuper.setLocalElementsStage3();
+    // globalSetuper.getAllEnrichedGlobalNodes();
+    globalSetuper.createGlDofs();
+    globalSetuper.setGlobalLocalEnrichment();
+    globalSetuper.setStep3();
+    globalSetuper.removeDegenerations();
     Model globalModel = globalLocalDataManager.getGlobalModel();
 
     Assembler globalAssembler = null;
@@ -194,4 +191,3 @@ public class GlobalLocalLinearNotNestedIntegration {
   // # END GETTERS AND SETTERS #
 
 } // end class
-
