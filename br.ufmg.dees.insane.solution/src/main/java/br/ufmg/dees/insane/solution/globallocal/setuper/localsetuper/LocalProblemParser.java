@@ -1,4 +1,4 @@
-package br.ufmg.dees.insane.solution.globallocal.localsetuper;
+package br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;

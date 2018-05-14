@@ -1,6 +1,6 @@
-package br.ufmg.dees.insane.solution.globallocal.localsetuper;
+package br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper;
 
-import br.ufmg.dees.insane.solution.globallocal.solutionmanager.GlobalLocalStrategy;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSimulationManager;
 
 /**
  * This class prepares (sets-up) a particularly model, known as local model, in the so-called
@@ -18,9 +18,11 @@ import br.ufmg.dees.insane.solution.globallocal.solutionmanager.GlobalLocalStrat
  * @author Humberto Monteiro
  *
  */
-
-public interface LocalSetuper {
-
+public abstract class LocalSetuper {
+  
+  /** The simulation manager. */ // Este parâmetro desaparecerá - HM
+  protected GlobalLocalSimulationManager simulationManager;
+  
   /**
    * Given a global model, this method extracts the local model to be solved later on. In a adaptive
    * Global-Local strategy, the local model building is performed inside the scope of this method.
@@ -28,7 +30,7 @@ public interface LocalSetuper {
    * @author Humberto Monteiro and Gabriela Fonseca
    * 
    */
-  public void buildLocalProblem();
+  public abstract void buildLocalProblem();
 
   /**
    * Each numerical method has its own particularities, so for each method a specific routine for
@@ -36,26 +38,14 @@ public interface LocalSetuper {
    * 
    * @author Humberto Monteiro
    */
-  public void setUpLocalProblem();
+  public abstract void setUpLocalProblem();
+  
+  public GlobalLocalSimulationManager getGlobalLocalSimulationManager() {
+    return simulationManager;
+  }
 
-  /**
-   * Sets the Global-Local Simulation Manager.
-   * 
-   * @author Gabriela Fonseca
-   * 
-   * @param gls The Global-Local Simulation Manager.
-   *
-   */
-  public void setGlobalLocalStrategy(GlobalLocalStrategy gls);
-
-  // /**
-  // * Given a local model, this method applies its boundary conditions, extracted from the solution
-  // * of the global problem.
-  // *
-  // * @author Humberto Monteiro
-  // *
-  // * @param gls The global-local solution manager.
-  // */
-  // public void applyBoundaryConditions(GlobalLocalStrategy gls);
-
+  public void setGlobalLocalSimulationManager(GlobalLocalSimulationManager glsm) {
+    this.simulationManager = glsm;
+  }
+  
 } // end class
