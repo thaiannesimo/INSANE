@@ -1,7 +1,6 @@
 package br.ufmg.dees.insane.model.femmodel.element;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -83,8 +82,6 @@ public class TriangularInterfaceElement extends Triangular {
     u = trans.mul(d);
 
     double h = this.getH(n1, n2, n3, b);
-   
-    dg.getMaterial().setMaterialValues(Material.HIE, h);
 
     double us2 = u.getElement(2);
     double un2 = u.getElement(3);
