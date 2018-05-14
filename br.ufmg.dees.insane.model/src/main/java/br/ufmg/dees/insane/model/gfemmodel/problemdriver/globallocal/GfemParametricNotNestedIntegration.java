@@ -28,6 +28,8 @@ import br.ufmg.dees.insane.model.femmodel.load.VolumeEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.SolidMech;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
+import br.ufmg.dees.insane.model.gfemmodel.newgeneralvalue.NewEquivalentNodalGeneralValue;
+import br.ufmg.dees.insane.model.gfemmodel.newgeneralvalue.NewLineEquivalentNodalGeneralValue;
 import br.ufmg.dees.insane.model.gfemmodel.shape.NewEnrichedShape;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -92,285 +94,284 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
   }
 
   @Override
-  @SuppressWarnings("unchecked")
   public IMatrix getCpm(Element e) throws Exception {
 
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
     IMatrix finalStiffnessMatrixPm = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 
-    // add Point Equivalent Node Values
-    if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE_RESTRAINT)) {
-      ArrayList<PointValue> dualVariables = (ArrayList<PointValue>) e.getElementValues()
-          .get(Element.POINT_DUAL_VARIABLE_RESTRAINT);
-      Iterator<PointValue> it = dualVariables.iterator();
-      while (it.hasNext()) {
-        PointValue el = it.next();
-        EquivalentNodalGeneralValue equivalenteNodalValues = new PointEquivalentNodalGeneralValue(e, el);
-        finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
-      }
-    }
-
-    // add Line Equivalent Node Values
-    if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
-      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
-          .get(Element.LINE_DUAL_VARIABLE_RESTRAINT);
-      Iterator<ElementValue> it = dualVariables.iterator();
-      while (it.hasNext()) {
-        ElementValue el = it.next();
-        EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, el);
-        finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
-      }
-    }
+//    // add Point Equivalent Node Values
+//    if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE_RESTRAINT)) {
+//      ArrayList<PointValue> dualVariables = (ArrayList<PointValue>) e.getElementValues()
+//          .get(Element.POINT_DUAL_VARIABLE_RESTRAINT);
+//      Iterator<PointValue> it = dualVariables.iterator();
+//      while (it.hasNext()) {
+//        PointValue el = it.next();
+//        EquivalentNodalGeneralValue equivalenteNodalValues = new PointEquivalentNodalGeneralValue(e, el);
+//        finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
+//      }
+//    }
+//
+//    // add Line Equivalent Node Values
+//    if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
+//      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
+//          .get(Element.LINE_DUAL_VARIABLE_RESTRAINT);
+//      Iterator<ElementValue> it = dualVariables.iterator();
+//      while (it.hasNext()) {
+//        ElementValue el = it.next();
+//        EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, el);
+//        finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
+//      }
+//    }
 
     // add Line Equivalent Node Values for Global Local solution
     if (e.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) && !(((GFemElement) e).isStep3())) {
       // ArrayList<Integer> boundaryInformation = (ArrayList<Integer>)
       // e.getElementValues("BOUNDARY_INFORMATION");
-      EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, null);
+      NewEquivalentNodalGeneralValue equivalenteNodalValues = new NewLineEquivalentNodalGeneralValue(e, null);
       finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPmFromElement());
     }
 
-    // add Area Equivalent Node Values
-    if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT)) {
-      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
-          .get(Element.AREA_DUAL_VARIABLE_RESTRAINT);
-      Iterator<ElementValue> it = dualVariables.iterator();
-      while (it.hasNext()) {
-        ElementValue el = it.next();
-        EquivalentNodalGeneralValue equivalenteNodalValues = new AreaEquivalentNodalGeneralValue(e, el);
-        finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
-      }
-    }
-
-    // add Volume Equivalent Node Values
-    if (e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT)) {
-      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
-          .get(Element.VOLUME_DUAL_VARIABLE_RESTRAINT);
-      Iterator<ElementValue> it = dualVariables.iterator();
-      while (it.hasNext()) {
-        ElementValue el = it.next();
-        EquivalentNodalGeneralValue equivalenteNodalValues = new VolumeEquivalentNodalGeneralValue(e, el);
-        finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
-      }
-    }
+//    // add Area Equivalent Node Values
+//    if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT)) {
+//      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
+//          .get(Element.AREA_DUAL_VARIABLE_RESTRAINT);
+//      Iterator<ElementValue> it = dualVariables.iterator();
+//      while (it.hasNext()) {
+//        ElementValue el = it.next();
+//        EquivalentNodalGeneralValue equivalenteNodalValues = new AreaEquivalentNodalGeneralValue(e, el);
+//        finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
+//      }
+//    }
+//
+//    // add Volume Equivalent Node Values
+//    if (e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT)) {
+//      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
+//          .get(Element.VOLUME_DUAL_VARIABLE_RESTRAINT);
+//      Iterator<ElementValue> it = dualVariables.iterator();
+//      while (it.hasNext()) {
+//        ElementValue el = it.next();
+//        EquivalentNodalGeneralValue equivalenteNodalValues = new VolumeEquivalentNodalGeneralValue(e, el);
+//        finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
+//      }
+//    }
+    
     return finalStiffnessMatrixPm;
   }
 
   @Override
-  @SuppressWarnings("unchecked")
   public IMatrix getCpmCauchy(Element e) throws Exception {
 
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
     IMatrix finalStiffnessMatrixPm = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 
-    // add Point Equivalent Node Values
-    if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE_RESTRAINT)) {
-      ArrayList<PointValue> dualVariables = (ArrayList<PointValue>) e.getElementValues()
-          .get(Element.POINT_DUAL_VARIABLE_RESTRAINT);
-      Iterator<PointValue> it = dualVariables.iterator();
-      while (it.hasNext()) {
-        PointValue el = it.next();
-        EquivalentNodalGeneralValue equivalenteNodalValues = new PointEquivalentNodalGeneralValue(e, el);
-        finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
-      }
-    }
-
-    // add Line Equivalent Node Values
-    if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
-      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
-          .get(Element.LINE_DUAL_VARIABLE_RESTRAINT);
-      Iterator<ElementValue> it = dualVariables.iterator();
-      while (it.hasNext()) {
-        ElementValue el = it.next();
-        EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, el);
-        finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
-      }
-    }
+//    // add Point Equivalent Node Values
+//    if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE_RESTRAINT)) {
+//      ArrayList<PointValue> dualVariables = (ArrayList<PointValue>) e.getElementValues()
+//          .get(Element.POINT_DUAL_VARIABLE_RESTRAINT);
+//      Iterator<PointValue> it = dualVariables.iterator();
+//      while (it.hasNext()) {
+//        PointValue el = it.next();
+//        EquivalentNodalGeneralValue equivalenteNodalValues = new PointEquivalentNodalGeneralValue(e, el);
+//        finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
+//      }
+//    }
+//
+//    // add Line Equivalent Node Values
+//    if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
+//      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
+//          .get(Element.LINE_DUAL_VARIABLE_RESTRAINT);
+//      Iterator<ElementValue> it = dualVariables.iterator();
+//      while (it.hasNext()) {
+//        ElementValue el = it.next();
+//        EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, el);
+//        finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
+//      }
+//    }
 
     // add Line Equivalent Node Values for Global Local solution
     if (e.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) && !(((GFemElement) e).isStep3())) {
       // ArrayList<Integer> boundaryInformation = (ArrayList<Integer>)
       // e.getElementValues("BOUNDARY_INFORMATION");
-      EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, null);
+      NewEquivalentNodalGeneralValue equivalenteNodalValues = new NewLineEquivalentNodalGeneralValue(e, null);
       finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixCauchy());
     }
 
-    // add Area Equivalent Node Values
-    if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT)) {
-      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
-          .get(Element.AREA_DUAL_VARIABLE_RESTRAINT);
-      Iterator<ElementValue> it = dualVariables.iterator();
-      while (it.hasNext()) {
-        ElementValue el = it.next();
-        EquivalentNodalGeneralValue equivalenteNodalValues = new AreaEquivalentNodalGeneralValue(e, el);
-        finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
-      }
-    }
-
-    // add Volume Equivalent Node Values
-    if (e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT)) {
-      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
-          .get(Element.VOLUME_DUAL_VARIABLE_RESTRAINT);
-      Iterator<ElementValue> it = dualVariables.iterator();
-      while (it.hasNext()) {
-        ElementValue el = it.next();
-        EquivalentNodalGeneralValue equivalenteNodalValues = new VolumeEquivalentNodalGeneralValue(e, el);
-        finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
-      }
-    }
+//    // add Area Equivalent Node Values
+//    if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT)) {
+//      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
+//          .get(Element.AREA_DUAL_VARIABLE_RESTRAINT);
+//      Iterator<ElementValue> it = dualVariables.iterator();
+//      while (it.hasNext()) {
+//        ElementValue el = it.next();
+//        EquivalentNodalGeneralValue equivalenteNodalValues = new AreaEquivalentNodalGeneralValue(e, el);
+//        finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
+//      }
+//    }
+//
+//    // add Volume Equivalent Node Values
+//    if (e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT)) {
+//      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
+//          .get(Element.VOLUME_DUAL_VARIABLE_RESTRAINT);
+//      Iterator<ElementValue> it = dualVariables.iterator();
+//      while (it.hasNext()) {
+//        ElementValue el = it.next();
+//        EquivalentNodalGeneralValue equivalenteNodalValues = new VolumeEquivalentNodalGeneralValue(e, el);
+//        finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
+//      }
+//    }
 
     return finalStiffnessMatrixPm;
   }
 
   @Override
-  @SuppressWarnings("unchecked")
   public IVector getRpm(Element e) {
 
     IVector e1 = new IVector(e.getNumberOfDegreesOfFreedom());
 
-    // add Point Equivalent Node Values
-    if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE_RESTRAINT)) {
-      ArrayList<PointValue> dualVariables = (ArrayList<PointValue>) e.getElementValues()
-          .get(Element.POINT_DUAL_VARIABLE_RESTRAINT);
-      Iterator<PointValue> it = dualVariables.iterator();
-      while (it.hasNext()) {
-        PointValue el = it.next();
-        EquivalentNodalGeneralValue equivalenteNodalValues = new PointEquivalentNodalGeneralValue(e, el);
-        // if (((GFemElement)
-        // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
-        // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
-        // }
-        e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
-      }
-    }
-
-    // add Line Equivalent Node Values
-    if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
-      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
-          .get(Element.LINE_DUAL_VARIABLE_RESTRAINT);
-      Iterator<ElementValue> it = dualVariables.iterator();
-      while (it.hasNext()) {
-        ElementValue el = it.next();
-        EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, el);
-        e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
-      }
-    }
+//    // add Point Equivalent Node Values
+//    if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE_RESTRAINT)) {
+//      ArrayList<PointValue> dualVariables = (ArrayList<PointValue>) e.getElementValues()
+//          .get(Element.POINT_DUAL_VARIABLE_RESTRAINT);
+//      Iterator<PointValue> it = dualVariables.iterator();
+//      while (it.hasNext()) {
+//        PointValue el = it.next();
+//        EquivalentNodalGeneralValue equivalenteNodalValues = new PointEquivalentNodalGeneralValue(e, el);
+//        // if (((GFemElement)
+//        // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+//        // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
+//        // }
+//        e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+//      }
+//    }
+//
+//    // add Line Equivalent Node Values
+//    if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
+//      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
+//          .get(Element.LINE_DUAL_VARIABLE_RESTRAINT);
+//      Iterator<ElementValue> it = dualVariables.iterator();
+//      while (it.hasNext()) {
+//        ElementValue el = it.next();
+//        EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, el);
+//        e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+//      }
+//    }
 
     // add Line Equivalent Node Values for Global Local solution
     if (e.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) && !(((GFemElement) e).isStep3())) {
       // ArrayList<Integer> boundaryInformation = (ArrayList<Integer>)
       // e.getElementValues("BOUNDARY_INFORMATION");
-      EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, null);
+      NewEquivalentNodalGeneralValue equivalenteNodalValues = new NewLineEquivalentNodalGeneralValue(e, null);
       e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
     }
 
-    // add Area Equivalent Node Values
-    if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT)) {
-      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
-          .get(Element.AREA_DUAL_VARIABLE_RESTRAINT);
-      Iterator<ElementValue> it = dualVariables.iterator();
-      while (it.hasNext()) {
-        ElementValue el = it.next();
-        EquivalentNodalGeneralValue equivalenteNodalValues = new AreaEquivalentNodalGeneralValue(e, el);
-        // if (((GFemElement)
-        // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
-        // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
-        // }
-        e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
-      }
-    }
-
-    // add Volume Equivalent Node Values
-    if (e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT)) {
-      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
-          .get(Element.VOLUME_DUAL_VARIABLE_RESTRAINT);
-      Iterator<ElementValue> it = dualVariables.iterator();
-      while (it.hasNext()) {
-        ElementValue el = it.next();
-        EquivalentNodalGeneralValue equivalenteNodalValues = new VolumeEquivalentNodalGeneralValue(e, el);
-        // if (((GFemElement)
-        // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
-        // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
-        // }
-        e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
-      }
-    }
+//    // add Area Equivalent Node Values
+//    if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT)) {
+//      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
+//          .get(Element.AREA_DUAL_VARIABLE_RESTRAINT);
+//      Iterator<ElementValue> it = dualVariables.iterator();
+//      while (it.hasNext()) {
+//        ElementValue el = it.next();
+//        EquivalentNodalGeneralValue equivalenteNodalValues = new AreaEquivalentNodalGeneralValue(e, el);
+//        // if (((GFemElement)
+//        // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+//        // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
+//        // }
+//        e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+//      }
+//    }
+//
+//    // add Volume Equivalent Node Values
+//    if (e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT)) {
+//      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
+//          .get(Element.VOLUME_DUAL_VARIABLE_RESTRAINT);
+//      Iterator<ElementValue> it = dualVariables.iterator();
+//      while (it.hasNext()) {
+//        ElementValue el = it.next();
+//        EquivalentNodalGeneralValue equivalenteNodalValues = new VolumeEquivalentNodalGeneralValue(e, el);
+//        // if (((GFemElement)
+//        // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+//        // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
+//        // }
+//        e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+//      }
+//    }
+    
     return e1;
   }
 
   @Override
-  @SuppressWarnings("unchecked")
   public IVector getRpmCauchy(Element e) {
 
     IVector e1 = new IVector(e.getNumberOfDegreesOfFreedom());
 
-    // add Point Equivalent Node Values
-    if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE_RESTRAINT)) {
-      ArrayList<PointValue> dualVariables = (ArrayList<PointValue>) e.getElementValues()
-          .get(Element.POINT_DUAL_VARIABLE_RESTRAINT);
-      Iterator<PointValue> it = dualVariables.iterator();
-      while (it.hasNext()) {
-        PointValue el = it.next();
-        EquivalentNodalGeneralValue equivalenteNodalValues = new PointEquivalentNodalGeneralValue(e, el);
-        // if (((GFemElement)
-        // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
-        // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
-        // }
-        e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
-      }
-    }
-
-    // add Line Equivalent Node Values
-    if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
-      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
-          .get(Element.LINE_DUAL_VARIABLE_RESTRAINT);
-      Iterator<ElementValue> it = dualVariables.iterator();
-      while (it.hasNext()) {
-        ElementValue el = it.next();
-        EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, el);
-        e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
-      }
-    }
+//    // add Point Equivalent Node Values
+//    if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE_RESTRAINT)) {
+//      ArrayList<PointValue> dualVariables = (ArrayList<PointValue>) e.getElementValues()
+//          .get(Element.POINT_DUAL_VARIABLE_RESTRAINT);
+//      Iterator<PointValue> it = dualVariables.iterator();
+//      while (it.hasNext()) {
+//        PointValue el = it.next();
+//        EquivalentNodalGeneralValue equivalenteNodalValues = new PointEquivalentNodalGeneralValue(e, el);
+//        // if (((GFemElement)
+//        // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+//        // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
+//        // }
+//        e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+//      }
+//    }
+//
+//    // add Line Equivalent Node Values
+//    if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
+//      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
+//          .get(Element.LINE_DUAL_VARIABLE_RESTRAINT);
+//      Iterator<ElementValue> it = dualVariables.iterator();
+//      while (it.hasNext()) {
+//        ElementValue el = it.next();
+//        EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, el);
+//        e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+//      }
+//    }
 
     // add Line Equivalent Node Values for Global Local solution
     if (e.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) && !(((GFemElement) e).isStep3())) {
       // ArrayList<Integer> boundaryInformation = (ArrayList<Integer>)
       // e.getElementValues("BOUNDARY_INFORMATION");
-      EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, null);
+      NewEquivalentNodalGeneralValue equivalenteNodalValues = new NewLineEquivalentNodalGeneralValue(e, null);
       e1.add(equivalenteNodalValues.getCauchyIntegral());
     }
 
-    // add Area Equivalent Node Values
-    if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT)) {
-      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
-          .get(Element.AREA_DUAL_VARIABLE_RESTRAINT);
-      Iterator<ElementValue> it = dualVariables.iterator();
-      while (it.hasNext()) {
-        ElementValue el = it.next();
-        EquivalentNodalGeneralValue equivalenteNodalValues = new AreaEquivalentNodalGeneralValue(e, el);
-        // if (((GFemElement)
-        // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
-        // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
-        // }
-        e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
-      }
-    }
-
-    // add Volume Equivalent Node Values
-    if (e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT)) {
-      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
-          .get(Element.VOLUME_DUAL_VARIABLE_RESTRAINT);
-      Iterator<ElementValue> it = dualVariables.iterator();
-      while (it.hasNext()) {
-        ElementValue el = it.next();
-        EquivalentNodalGeneralValue equivalenteNodalValues = new VolumeEquivalentNodalGeneralValue(e, el);
-        // if (((GFemElement)
-        // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
-        // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
-        // }
-        e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
-      }
-    }
+//    // add Area Equivalent Node Values
+//    if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT)) {
+//      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
+//          .get(Element.AREA_DUAL_VARIABLE_RESTRAINT);
+//      Iterator<ElementValue> it = dualVariables.iterator();
+//      while (it.hasNext()) {
+//        ElementValue el = it.next();
+//        EquivalentNodalGeneralValue equivalenteNodalValues = new AreaEquivalentNodalGeneralValue(e, el);
+//        // if (((GFemElement)
+//        // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+//        // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
+//        // }
+//        e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+//      }
+//    }
+//
+//    // add Volume Equivalent Node Values
+//    if (e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT)) {
+//      ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
+//          .get(Element.VOLUME_DUAL_VARIABLE_RESTRAINT);
+//      Iterator<ElementValue> it = dualVariables.iterator();
+//      while (it.hasNext()) {
+//        ElementValue el = it.next();
+//        EquivalentNodalGeneralValue equivalenteNodalValues = new VolumeEquivalentNodalGeneralValue(e, el);
+//        // if (((GFemElement)
+//        // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+//        // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
+//        // }
+//        e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+//      }
+//    }
+    
     return e1;
   }
 
