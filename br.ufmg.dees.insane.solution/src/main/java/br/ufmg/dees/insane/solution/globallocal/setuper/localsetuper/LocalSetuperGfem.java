@@ -1,26 +1,17 @@
-package br.ufmg.dees.insane.solution.globallocal.localsetuper;
+package br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper;
 
-import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
-import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
 import br.ufmg.dees.insane.model.mesh.transfinitemapping.mesh.TransfiniteMapping;
-import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
-import br.ufmg.dees.insane.solution.globallocal.solutionmanager.GlobalLocalStrategy;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -30,34 +21,14 @@ import java.util.LinkedList;
  * Analysis. Basically, it builds the local model (when needed) and configures it with any further
  * specific properties (for GFEM).
  * 
+ * <p>*NOTE*: Works only for two-dimensional problems.
+ * 
  * @see LocalSetuper
- * 
- *      <p>*NOTE*: Works only for two-dimensional problems.
- * 
+ *  
  * @author Humberto Monteiro and Gabriela Fonseca
  *
  */
-public class LocalSetuperGfem implements LocalSetuper {
-
-  // # BEGIN ATTRIBUTES #
-
-  /**
-   * The Global-Local Simulation Manager.
-   */
-  private GlobalLocalStrategy gls;
-
-  // # END ATTRIBUTES #
-
-  /**
-   * Default constructor.
-   */
-  public LocalSetuperGfem() {
-
-  }
-  
-  public LocalSetuperGfem(GlobalLocalStrategy gls) {
-    this.gls = gls;
-  }
+public class LocalSetuperGfem extends LocalSetuper {
 
   // # BEGIN LOCAL SETUPER METHODS #
 
@@ -71,14 +42,14 @@ public class LocalSetuperGfem implements LocalSetuper {
   @Override
   public void buildLocalProblem() {
 
-    GFemModel localModel = LocalProblemParser.buildFemModel(this.getLocalModelTfmHeds(), gls.getLocalLabel(),
-        gls.getLocalAnalysisModel(), gls.getLocalProblemDriver(), gls.getLocalMaterial(), gls.getLocalDegeneration(),
-        gls.getLocalConstitutiveModel(), gls.getLocalLoadCombination(), gls.getLocalEnrichmentsList(),
-        gls.getKappaParameter(), gls.getPenaltyParameter());
+    GFemModel localModel = LocalProblemParser.buildFemModel(this.getLocalModelTfmHeds(), simulationManager.getLocalLabel(),
+        simulationManager.getLocalAnalysisModel(), simulationManager.getLocalProblemDriver(), simulationManager.getLocalMaterial(), simulationManager.getLocalDegeneration(),
+        simulationManager.getLocalConstitutiveModel(), simulationManager.getLocalLoadCombination(), simulationManager.getLocalEnrichmentsList(),
+        simulationManager.getKappaParameter(), simulationManager.getPenaltyParameter());
 
     ArrayList<Model> localModelsList = new ArrayList<Model>();
     localModelsList.add(localModel);
-    gls.getGlobalLocalDataManager().setLocalModelsList(localModelsList);
+    simulationManager.getGlobalLocalDataManager().setLocalModelsList(localModelsList);
 
   }
 
@@ -108,14 +79,14 @@ public class LocalSetuperGfem implements LocalSetuper {
 
     ArrayList<IPoint3d> polygonVertices = new ArrayList<IPoint3d>();
 
-    IPoint3d v1 = new IPoint3d(gls.getLocalProblemCenterPoint().getX() - gls.getLocalProblemWidth() / 2.0,
-        gls.getLocalProblemCenterPoint().getY() - gls.getLocalProblemHeight() / 2.0, 0.0);
-    IPoint3d v2 = new IPoint3d(gls.getLocalProblemCenterPoint().getX() + gls.getLocalProblemWidth() / 2.0,
-        gls.getLocalProblemCenterPoint().getY() - gls.getLocalProblemHeight() / 2.0, 0.0);
-    IPoint3d v3 = new IPoint3d(gls.getLocalProblemCenterPoint().getX() + gls.getLocalProblemWidth() / 2.0,
-        gls.getLocalProblemCenterPoint().getY() + gls.getLocalProblemHeight() / 2.0, 0.0);
-    IPoint3d v4 = new IPoint3d(gls.getLocalProblemCenterPoint().getX() - gls.getLocalProblemWidth() / 2.0,
-        gls.getLocalProblemCenterPoint().getY() + gls.getLocalProblemHeight() / 2.0, 0.0);
+    IPoint3d v1 = new IPoint3d(simulationManager.getLocalProblemCenterPoint().getX() - simulationManager.getLocalProblemWidth() / 2.0,
+        simulationManager.getLocalProblemCenterPoint().getY() - simulationManager.getLocalProblemHeight() / 2.0, 0.0);
+    IPoint3d v2 = new IPoint3d(simulationManager.getLocalProblemCenterPoint().getX() + simulationManager.getLocalProblemWidth() / 2.0,
+        simulationManager.getLocalProblemCenterPoint().getY() - simulationManager.getLocalProblemHeight() / 2.0, 0.0);
+    IPoint3d v3 = new IPoint3d(simulationManager.getLocalProblemCenterPoint().getX() + simulationManager.getLocalProblemWidth() / 2.0,
+        simulationManager.getLocalProblemCenterPoint().getY() + simulationManager.getLocalProblemHeight() / 2.0, 0.0);
+    IPoint3d v4 = new IPoint3d(simulationManager.getLocalProblemCenterPoint().getX() - simulationManager.getLocalProblemWidth() / 2.0,
+        simulationManager.getLocalProblemCenterPoint().getY() + simulationManager.getLocalProblemHeight() / 2.0, 0.0);
 
     polygonVertices.add(v1);
     polygonVertices.add(v2);
@@ -139,7 +110,7 @@ public class LocalSetuperGfem implements LocalSetuper {
 
     ArrayList<IPoint3d> polygonVertices = this.getLocalProblemPolygon();
 
-    ArrayList<Element> globalElements = gls.getGlobalLocalDataManager().getAllGlobalElements();
+    ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager().getAllGlobalElements();
 
     for (Element globalElement : globalElements) {
 
@@ -172,13 +143,13 @@ public class LocalSetuperGfem implements LocalSetuper {
   public HalfEdgeDataStructure getLocalModelTfmHeds() {
 
     ArrayList<Element> globalElements = this.getGlobalElementsForLocalModel();
-    HalfEdgeDataStructure globalElementsHeds = gls.getGlobalLocalDataManager()
+    HalfEdgeDataStructure globalElementsHeds = simulationManager.getGlobalLocalDataManager()
         .getElementsListHalfEdgeDataStructure(globalElements);
 
     // Divide the edges
     for (int i = 0; i < globalElementsHeds.getEdgesList().size(); i++) {
       Edge auxEdge = globalElementsHeds.getEdgesList().get(i);
-      Divisions.setNumberOfDivisions(auxEdge, gls.getDivisionsNumber());
+      Divisions.setNumberOfDivisions(auxEdge, simulationManager.getDivisionsNumber());
 
     }
 
@@ -189,15 +160,6 @@ public class LocalSetuperGfem implements LocalSetuper {
     HalfEdgeDataStructure localProblemHeds = tfm.getNewDataStructure();
 
     // System.out.println(localProblemHeds.getSummary());
-
-    for (int i = 0; i < localProblemHeds.getFacesList().size(); i++) {
-      Face face = localProblemHeds.getFacesList().get(i);
-
-      Degeneration deg = gls.getGlobalLocalDataManager().getGlobalModel().getDegenerationsList().get(0);
-
-      face.setValue("DEGENERATION", deg.getOriginalLabel());
-
-    }
 
     return localProblemHeds;
 
@@ -212,25 +174,25 @@ public class LocalSetuperGfem implements LocalSetuper {
    */
   public void setBoundaryInformation() {
 
-    for (Model localModel : gls.getGlobalLocalDataManager().getLocalModelsList()) {
+    for (Model localModel : simulationManager.getGlobalLocalDataManager().getLocalModelsList()) {
 
       for (Element localElement : localModel.getElementsList()) {
 
         ArrayList<Integer> boundaryInformation = new ArrayList<Integer>();
 
         // Heds of the local element
-        HalfEdgeDataStructure localElementHeds = gls.getGlobalLocalDataManager()
+        HalfEdgeDataStructure localElementHeds = simulationManager.getGlobalLocalDataManager()
             .getElementHalfEdgeDataStructure(localElement);
 
         // All the edges of the local element
         LinkedList<Edge> localElementEdges = localElementHeds.getEdgesList();
 
         // All the boundary edges of the local models
-        ArrayList<ArrayList<Edge>> allLocalModelBoundaryEdges = gls.getGlobalLocalDataManager()
+        ArrayList<ArrayList<Edge>> allLocalModelBoundaryEdges = simulationManager.getGlobalLocalDataManager()
             .getAllLocalModelsBoundaryEdges();
 
         // All the boundary edges of the global model
-        ArrayList<Edge> allGlobalModelBoundaryEdges = gls.getGlobalLocalDataManager().getGlobalModelBoundaryEdges();
+        ArrayList<Edge> allGlobalModelBoundaryEdges = simulationManager.getGlobalLocalDataManager().getGlobalModelBoundaryEdges();
 
         for (Edge localEdge : localElementEdges) {
 
@@ -267,7 +229,7 @@ public class LocalSetuperGfem implements LocalSetuper {
                 // If the edge does not belong to the global boundary, it will
                 // receive the boundary conditions from the global problem.
               } else if (!isOuterEdge) {
-                boundaryInformation.add(gls.getBoundaryInformationNumber());
+                boundaryInformation.add(simulationManager.getBoundaryInformationNumber());
               }
             }
 
@@ -316,7 +278,7 @@ public class LocalSetuperGfem implements LocalSetuper {
    */
   public void setGlobalElement() {
 
-    for (Model localModel : gls.getGlobalLocalDataManager().getLocalModelsList()) {
+    for (Model localModel : simulationManager.getGlobalLocalDataManager().getLocalModelsList()) {
       for (Element localElement : localModel.getElementsList()) {
 
         for (Element globalElement : this.getGlobalElementsForLocalModel()) {
@@ -357,7 +319,7 @@ public class LocalSetuperGfem implements LocalSetuper {
    */
   public void setLocalElementsStage2() {
 
-    for (Model localModel : gls.getGlobalLocalDataManager().getLocalModelsList()) {
+    for (Model localModel : simulationManager.getGlobalLocalDataManager().getLocalModelsList()) {
 
       for (Element localElement : localModel.getElementsList()) {
         ArrayList<Element> localElements = new ArrayList<Element>();
@@ -370,19 +332,5 @@ public class LocalSetuperGfem implements LocalSetuper {
   }
 
   // # END LOCAL SETUPER METHODS #
-
-  // # BEGIN GETTERS AND SETTERS #
-
-  @Override
-  public void setGlobalLocalStrategy(GlobalLocalStrategy gls) {
-    this.gls = gls;
-  }
-
-  public GlobalLocalStrategy getGlobalLocalStrategy() {
-    return gls;
-
-  }
-
-  // # END GETTERS AND SETTERS #
 
 } // end class

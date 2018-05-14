@@ -1,6 +1,6 @@
-package br.ufmg.dees.insane.solution.globallocal.globalsetuper;
+package br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper;
 
-import br.ufmg.dees.insane.solution.globallocal.solutionmanager.GlobalLocalStrategy;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSimulationManager;
 
 /**
  * This class prepares (sets-up) a particularly model, known as global model, in the so-called
@@ -16,15 +16,18 @@ import br.ufmg.dees.insane.solution.globallocal.solutionmanager.GlobalLocalStrat
  * @author Humberto Monteiro
  *
  */
-public interface GlobalSetuper {
-
+public abstract class GlobalSetuper {
+  
+  /** The simulation manager. */ // Este parâmetro desaparecerá - HM
+  protected GlobalLocalSimulationManager simulationManager;
+  
   /**
    * Each numerical method has its own particularities, so for each model type a specific routine
    * for the configuration of the initial global problem is placed inside the scope of this method.
    * 
    * @author Humberto Monteiro
    */
-  public void setUpGlobalProblem();
+  public abstract void setUpGlobalProblem();
 
   /**
    * Each numerical method has its own particularities, so for each model type a specific routine
@@ -35,15 +38,14 @@ public interface GlobalSetuper {
    * 
    * @author Gabriela Fonseca
    */
-  public void setUpEnrichedGlobalProblem();
+  public abstract void setUpEnrichedGlobalProblem();
+  
+  public GlobalLocalSimulationManager getGlobalLocalSimulationManager() {
+    return simulationManager;
+  }
 
-  /** Sets the Global-Local Simulation Manager.
-   * 
-   * @author Gabriela Fonseca
-   * 
-   * @param gls The Global-Local Simulation Manager.
-   */
-  public void setGlobalLocalStrategy(GlobalLocalStrategy gls);
-  
-  
+  public void setGlobalLocalSimulationManager(GlobalLocalSimulationManager glsm) {
+    this.simulationManager = glsm;
+  }
+
 } // end class

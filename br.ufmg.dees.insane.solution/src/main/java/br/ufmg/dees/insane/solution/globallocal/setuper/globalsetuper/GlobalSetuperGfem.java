@@ -1,4 +1,4 @@
-package br.ufmg.dees.insane.solution.globallocal.globalsetuper;
+package br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper;
 
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -9,8 +9,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
-import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuperGfem;
-import br.ufmg.dees.insane.solution.globallocal.solutionmanager.GlobalLocalStrategy;
+import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -25,33 +24,16 @@ import java.util.ListIterator;
  * This class prepares (sets-up) a particularly GFEM model, known as global model, in the so-called
  * Global-Local Analysis.
  * 
- * <p>Different methods are called for the first and third stages of Global-Local Analysis.
+ *<p>Different methods are called for the first and third stages of Global-Local Analysis.
  * 
+ *<p>*NOTE*: Works only for two-dimensional problems.
+ *
  * @see GlobalSetuper
- * 
- **      NOTE: Works only for two-dimensional problems.
  * 
  * @author Humberto Monteiro and Gabriela Fonseca
  *
  */
-public class GlobalSetuperGFem implements GlobalSetuper {
-
-  // # BEGIN ATTRIBUTES #
-
-  /** The Global-Local Simulation Manager. */
-  private GlobalLocalStrategy gls;
-
-  // # END ATTRIBUTES #
-
-  /** Default constructor. */
-  public GlobalSetuperGFem() {
-
-  }
-  
-  public GlobalSetuperGFem(GlobalLocalStrategy gls) {
-    this.setGlobalLocalStrategy(gls);
-
-  }
+public class GlobalSetuperGfem extends GlobalSetuper {
 
 
   // # BEGIN GLOBAL SETUPER METHODS #
@@ -92,7 +74,7 @@ public class GlobalSetuperGFem implements GlobalSetuper {
    */
   public void setLocalElementsStage1() {
 
-    for (Element globalElement : gls.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
+    for (Element globalElement : simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
       ArrayList<Element> localElements = new ArrayList<Element>();
 
       localElements.add(globalElement);
@@ -113,12 +95,12 @@ public class GlobalSetuperGFem implements GlobalSetuper {
    */
   public void setLocalElementsStage3() {
 
-    for (Element global : gls.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
+    for (Element global : simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
 
       ArrayList<Element> localElements = new ArrayList<Element>();
       int cont = 0;
 
-      for (Model localModel : gls.getGlobalLocalDataManager().getLocalModelsList()) {
+      for (Model localModel : simulationManager.getGlobalLocalDataManager().getLocalModelsList()) {
 
         for (Element localElement : localModel.getElementsList()) {
 
@@ -150,16 +132,14 @@ public class GlobalSetuperGFem implements GlobalSetuper {
    * 
    * @author Gabriela Fonseca
    * 
-   * @return globalEnrichedNodes A list with all the global enriched nodes.
-   * 
    */
   public void getAllEnrichedGlobalNodes() {
 
     ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
 
-    ArrayList<IPoint3d> polygonVertices = ((LocalSetuperGfem) gls.getLocalProblemSetuper()).getLocalProblemPolygon();
+    ArrayList<IPoint3d> polygonVertices = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper()).getLocalProblemPolygon();
 
-    ArrayList<Element> globalElementsForLocalModel = ((LocalSetuperGfem) gls.getLocalProblemSetuper())
+    ArrayList<Element> globalElementsForLocalModel = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper())
         .getGlobalElementsForLocalModel();
 
     for (Element globalElement : globalElementsForLocalModel) {
@@ -181,9 +161,10 @@ public class GlobalSetuperGFem implements GlobalSetuper {
         }
 
       }
+      
     }
 
-    gls.setGlobalEnrichedNodes(globalEnrichedNodes);
+    simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
 
   }
 
@@ -197,9 +178,9 @@ public class GlobalSetuperGFem implements GlobalSetuper {
    */
   public void createGlDofs() {
 
-    for (Node globalEnrichedNode : gls.getGlobalEnrichedNodes()) {
+    for (Node globalEnrichedNode : simulationManager.getGlobalEnrichedNodes()) {
 
-      for (Node globalNode : gls.getGlobalLocalDataManager().getGlobalModel().getNodesList()) {
+      for (Node globalNode : simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList()) {
 
         if (globalNode.getLabel().equals(globalEnrichedNode.getLabel())) {
 
@@ -230,7 +211,6 @@ public class GlobalSetuperGFem implements GlobalSetuper {
         }
       }
     }
-
   }
 
   /**
@@ -243,21 +223,21 @@ public class GlobalSetuperGFem implements GlobalSetuper {
    */
   public void eraseGFemGlobalDofs() {
 
-    ArrayList<Node> globalEnrichedNodes =gls.getGlobalEnrichedNodes();
+    ArrayList<Node> globalEnrichedNodes = simulationManager.getGlobalEnrichedNodes();
 
-    for (Node globalNode : gls.getGlobalLocalDataManager().getGlobalModel().getNodesList()) {
+    for (Node globalNode : simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList()) {
 
       for (Node globalEnrichedNode : globalEnrichedNodes) {
         if (globalNode.getLabel().equals(globalEnrichedNode.getLabel())) {
 
-          Node currentNode = gls.getGlobalLocalDataManager().getGlobalModel().getNode(globalEnrichedNode.getLabel());
+          Node currentNode = simulationManager.getGlobalLocalDataManager().getGlobalModel().getNode(globalEnrichedNode.getLabel());
 
           ArrayList<EnrichmentType> enrichmentArray = currentNode.getArrayNodeValues("ENRICHMENT_TYPE");
-          int numberOfEnrichTypes = enrichmentArray.size();
 
           Element auxElemGlobal = null;
           boolean stop = false;
-          for (Element globalElement : gls.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
+          int numberOfEnrichTypes = enrichmentArray.size();
+          for (Element globalElement : simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
 
             for (int l = 0; l < globalElement.getIncidence().size(); l++) {
               if (globalElement.getIncidence().get(l).getNode().equals(currentNode)) {
@@ -386,7 +366,6 @@ public class GlobalSetuperGFem implements GlobalSetuper {
           currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
         }
       }
-
     }
   }
 
@@ -428,7 +407,7 @@ public class GlobalSetuperGFem implements GlobalSetuper {
    */
   public void setGlobalLocalEnrichment() {
 
-    ArrayList<Node> globalEnrichedNodes = gls.getGlobalEnrichedNodes();
+    ArrayList<Node> globalEnrichedNodes = simulationManager.getGlobalEnrichedNodes();
 
     for (Node globalNode : globalEnrichedNodes) {
 
@@ -460,7 +439,7 @@ public class GlobalSetuperGFem implements GlobalSetuper {
    */
   public void setStep3() {
 
-    for (Element globalElement : gls.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
+    for (Element globalElement : simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
 
       globalElement.setElementValues(GFemElement.STEP_GL, 3);
 
@@ -476,7 +455,7 @@ public class GlobalSetuperGFem implements GlobalSetuper {
    */
   public void removeDegenerations() {
 
-    Model globalModel = gls.getGlobalLocalDataManager().getGlobalModel();
+    Model globalModel = simulationManager.getGlobalLocalDataManager().getGlobalModel();
 
     for (Element globalElement : globalModel.getElementsList()) {
 
@@ -500,7 +479,7 @@ public class GlobalSetuperGFem implements GlobalSetuper {
    */
   public void setStep2() {
 
-    for (Element globalElement : gls.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
+    for (Element globalElement : simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
 
       globalElement.setElementValues(GFemElement.STEP_GL, 2);
 
@@ -508,18 +487,5 @@ public class GlobalSetuperGFem implements GlobalSetuper {
   }
 
   // # END GLOBAL SETUPER METHODS #
-
-  // # BEGIN GETTERS AND SETTERS #
-
-  @Override
-  public void setGlobalLocalStrategy(GlobalLocalStrategy gls) {
-    this.gls = gls;
-  }
-
-  public GlobalLocalStrategy getGlobalLocalStrategy() {
-    return gls;
-  }
-
-  // # END GETTERS AND SETTERS #
 
 } // end class
