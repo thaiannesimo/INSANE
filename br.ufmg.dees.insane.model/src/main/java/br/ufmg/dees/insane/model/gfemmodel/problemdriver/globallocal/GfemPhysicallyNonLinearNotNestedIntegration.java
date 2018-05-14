@@ -11,6 +11,7 @@ import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysismodel.Solid;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.gfemmodel.shape.NewEnrichedShape;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -37,8 +38,8 @@ public class GfemPhysicallyNonLinearNotNestedIntegration extends GfemParametricN
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-      //Element eSon = degeneration.getElementSon
-      Element eSon = e;
+      Element eSon = (Element) ((GlobalLocalDegeneration) degeneration)
+          .getDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT);
       IMatrix shapeFunction = shape.getShapeFunction(naturalCoords, e, eSon);
       final IMatrix originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords,
           cartesianNodalCoordsMatrix);
@@ -79,8 +80,8 @@ public class GfemPhysicallyNonLinearNotNestedIntegration extends GfemParametricN
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-      //Element eSon = degeneration.getElementSon
-      Element eSon = e;
+      Element eSon = (Element) ((GlobalLocalDegeneration) degeneration)
+          .getDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT);
       IMatrix shapeFunction = shape.getShapeFunction(naturalCoords, e, eSon);
       final IMatrix originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords,
           cartesianNodalCoordsMatrix);

@@ -1369,8 +1369,8 @@ public abstract class EquivalentNodalGeneralValue {
     ArrayList<Integer> boundaryInfo = ((ArrayList<Integer>) ((GFemElement) this.element)
         .getElementValues("BOUNDARY_INFORMATION"));
     double kappa = (double) this.element.getElementValues("kappaParameter");
-
-   
+    
+    
 
     // If Quadrilateral
     if (boundaryInfo.size() == 4) {

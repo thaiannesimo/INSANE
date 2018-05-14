@@ -792,7 +792,7 @@ public class NewEquivalentNodalGeneralValue {
 
     ArrayList<Integer> boundaryInfo = ((ArrayList<Integer>) ((GFemElement) this.element)
         .getElementValues("BOUNDARY_INFORMATION"));
-    double kappa = 1E15;
+    double kappa = 1E4;
 
     IPoint3d p0 = this.element.getIncidence().get(0).getPoint();
     IPoint3d p1 = this.element.getIncidence().get(1).getPoint();
@@ -943,7 +943,7 @@ public class NewEquivalentNodalGeneralValue {
           IVector directionVector = new IVector(2);
           directionVector.setElement(0, 1);
           directionVector.setElement(1, 0);
-          IVector traction = masterElement.getPointTraction(natCoordFromMasterElem, directionVector);
+          IVector traction = masterElement.getPointTraction2(natCoordFromMasterElem, directionVector, this.element);
 
           double j = p1.distance(p2) / 2;
 
@@ -1019,7 +1019,7 @@ public class NewEquivalentNodalGeneralValue {
           IVector directionVector = new IVector(2);
           directionVector.setElement(0, 0);
           directionVector.setElement(1, 1);
-          IVector traction = masterElement.getPointTraction(natCoordFromMasterElem, directionVector);
+          IVector traction = masterElement.getPointTraction2(natCoordFromMasterElem, directionVector, this.element);
 
           double j = p2.distance(p3) / 2;
 
@@ -1095,7 +1095,7 @@ public class NewEquivalentNodalGeneralValue {
           IVector directionVector = new IVector(2);
           directionVector.setElement(0, -1);
           directionVector.setElement(1, 0);
-          IVector traction = masterElement.getPointTraction(natCoordFromMasterElem, directionVector);
+          IVector traction = masterElement.getPointTraction2(natCoordFromMasterElem, directionVector, this.element);
 
           double j = p3.distance(p0) / 2;
 
@@ -1185,7 +1185,7 @@ public class NewEquivalentNodalGeneralValue {
           directionVector.setElement(0, 0);
           directionVector.setElement(1, -1);
 
-          IVector traction = masterElement.getPointTraction(natCoordFromMasterElem, directionVector);
+          IVector traction = masterElement.getPointTraction2(natCoordFromMasterElem, directionVector, this.element);
 
           double j = p0.distance(p1) / 2;
 
@@ -1266,7 +1266,7 @@ public class NewEquivalentNodalGeneralValue {
           IVector directionVector = new IVector(2);
           directionVector.setElement(0, 1);
           directionVector.setElement(1, 0);
-          IVector traction = masterElement.getPointTraction(natCoordFromMasterElem, directionVector);
+          IVector traction = masterElement.getPointTraction2(natCoordFromMasterElem, directionVector, this.element);
 
           double j = p1.distance(p2) / 2;
 
@@ -1349,7 +1349,7 @@ public class NewEquivalentNodalGeneralValue {
           IVector directionVector = new IVector(2);
           directionVector.setElement(0, 0);
           directionVector.setElement(1, 1);
-          IVector traction = masterElement.getPointTraction(natCoordFromMasterElem, directionVector);
+          IVector traction = masterElement.getPointTraction2(natCoordFromMasterElem, directionVector, this.element);
 
           double j = p2.distance(p3) / 2;
 
