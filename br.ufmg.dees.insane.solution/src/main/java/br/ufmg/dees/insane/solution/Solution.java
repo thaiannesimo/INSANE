@@ -39,8 +39,8 @@ import java.util.Observer;
  * A class defining a solution for the discretized equation Ax" + Bx' + Cx = R - F.
  * @author Jamile Fuina, Roque Pitangueira
  * @since March 2005
- */
-public abstract class Solution extends Observable {
+ *///                                         HM  implements Observer
+public abstract class Solution extends Observable implements Observer {
 
   private int solverType;
   private int GlobalSolverType;
@@ -232,6 +232,14 @@ public abstract class Solution extends Observable {
    */
   public void setGlobalLocalIterations(int globalLocalIterations) {
     GlobalLocalIterations = globalLocalIterations;
+  }
+  
+  // HM
+  @Override
+  public void update(Observable o, Object arg) {
+    this.hasChanged();
+    this.setChanged();
+    this.notifyObservers(this);
   }
   
 }

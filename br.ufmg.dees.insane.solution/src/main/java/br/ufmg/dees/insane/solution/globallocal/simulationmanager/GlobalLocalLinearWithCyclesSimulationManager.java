@@ -1,0 +1,183 @@
+package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
+
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+/**
+ * This class runs a Linear Global-Local analysis, considering multiple Global-Local cycles (Local
+ * Problem to Global Enriched Problem).
+ * 
+ * <p>In this simulation, both global and local problems are ('physically') linear.
+ * 
+ * <p>The local adaptive model is built on the scope of "solveGlobalLocalCycles()" method.
+ * 
+ * <p>*NOTE*: This simulation consider only one adaptive local problem.
+ * 
+ * <p>*NOTE*: Works only for two-dimensional problems.
+ * 
+ * @author Humberto Monteiro and Gabriela Fonseca
+ *
+ */
+public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSimulationManager {
+
+  // # BEGIN METHODS #
+
+  /**
+   * This method runs the 3 stages of a Linear Global-Local analysis.
+   * 
+   * @author Gabriela Fonseca and Humberto Monteiro
+   */
+  public void execute() {
+
+    this.solveGlobalProblem();
+    this.solveGlobalLocalCycles();
+  }
+
+  /**
+   * Runs the first stage of a Linear Global-Local analysis.
+   * 
+   * @author Gabriela Fonseca and Humberto Monteiro
+   */
+  public void solveGlobalProblem() {
+
+    System.out.println("\nSolving Global Problem");
+
+    this.setUpGlobalProblem();
+    Model globalModel = globalLocalDataManager.getGlobalModel();
+
+    globalAssembler.setModel(globalModel);
+
+    globalSolution.setAssembler(globalAssembler);
+    globalSolution.setLoadCombination(globalModel.getLoadCombination("lcomb"));
+    globalSolution.setSolverType(this.getGlobalSolverType());
+
+    try {
+
+      globalSolution.execute();
+
+      IVector displacements = globalAssembler.getXu();
+      System.out.println("Displacements: \n" + displacements);
+
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+  }
+
+  /**
+   * Runs the second stage of a Linear Global-Local analysis.
+   * 
+   * @author Gabriela Fonseca and Humberto Monteiro
+   */
+  public void solveLocalProblem() {
+
+    System.out.println("\nSolving Local Problem");
+
+    // Considering only one local Model
+    Model localModel = globalLocalDataManager.getLocalModelsList().get(0);
+
+    localAssembler.setModel(localModel);
+
+    localSolution.setAssembler(localAssembler);
+    localSolution.setLoadCombination(localModel.getLoadCombination("lcomb"));
+    localSolution.setSolverType(this.getLocalSolverType());
+
+    try {
+
+      localSolution.execute();
+
+      IVector displacements = localAssembler.getXu();
+      System.out.println("Displacements: \n" + displacements);
+
+      IVector forc = localAssembler.getFp();
+      double strainEnergy = (displacements.dot(forc)) / 2;
+      System.out.println("StrainEnergyXuFp = " + strainEnergy);
+
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+  }
+
+  /**
+   * Runs the third stage of a Linear Global-Local analysis.
+   * 
+   * @author Gabriela Fonseca and Humberto Monteiro
+   */
+  public void solveEnrichedGlobalProblem() {
+
+    System.out.println("\nSolving Enriched Global Problem");
+
+    this.setUpEnrichedGlobalProblem();
+    
+    Model globalModel = globalLocalDataManager.getGlobalModel();
+
+    globalAssembler.setModel(globalModel);
+
+    globalSolution.setAssembler(globalAssembler);
+    globalSolution.setLoadCombination(globalModel.getLoadCombination("lcomb"));
+    globalSolution.setSolverType(this.getGlobalSolverType());
+
+    try {
+
+      globalSolution.execute();
+
+      IVector displacements = globalAssembler.getXu();
+      System.out.println("Displacements: \n" + displacements);
+
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+  }
+
+  /**
+   * Runs the second and third stages of Global-Local analysis, considering more than one
+   * Global-Local cycle.
+   * 
+   * @author Gabriela Fonseca and Humberto Monteiro
+   */
+  public void solveGlobalLocalCycles() {
+
+    // The local model must be built only once - outside the loop.
+
+    this.setUpLocalProblem();
+
+    for (int i = 0; i < this.getGlobalLocalCycles(); i++) {
+
+      System.out.println("\n ----   Global-Local Cycle Number " + (i + 1) + "   ---- ");
+
+      if (i > 0) {
+
+        ((GlobalSetuperGfem) globalSetuper).setStep2();
+        ((GlobalSetuperGfem) globalSetuper).eraseGFemGlobalDofs();
+        ((GlobalSetuperGfem) globalSetuper).setLocalElementsStage1();
+
+      }
+
+      this.solveLocalProblem();
+      this.solveEnrichedGlobalProblem();
+
+    }
+
+  }
+  
+  @Override
+  public void setUpGlobalProblem() {
+    globalSetuper.setUpGlobalProblem();
+  }
+
+  @Override
+  public void setUpLocalProblem() {
+    localSetuper.buildLocalProblem();
+    localSetuper.setUpLocalProblem();
+  }
+
+  @Override
+  public void setUpEnrichedGlobalProblem() {
+    globalSetuper.setUpEnrichedGlobalProblem();
+  }
+
+  // # END METHODS #
+
+}

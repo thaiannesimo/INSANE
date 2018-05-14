@@ -22,8 +22,13 @@ import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
-import br.ufmg.dees.insane.solution.globallocal.solutionmanager.GlobalLocalCyclesLinear;
-import br.ufmg.dees.insane.solution.globallocal.solutionmanager.GlobalLocalStrategy;
+import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuper;
+import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
+import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuper;
+import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearSimulationManager;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearWithCyclesSimulationManager;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -46,20 +51,31 @@ import java.util.ArrayList;
  *
  */
 public class SetuperTest {
-
+  
+  // -------- # INPUT - CHANGE THE KEY BEFORE RUNNING THE TESTS # -------
+  /**
+   * Key to change the GLSM object and avoid the need of commenting the code
+   * every time. 
+   * TRUE = GlobalLocalLinearWithCyclesSimulationManager
+   * FALSE = GlobalLocalLinearSimulationManager
+   */
+  static boolean isWithCycles = false;
+  static String glsmType = "";
+  static String globalModelType = "";
+  static String localModelType = "";
+  // ---------------------------------------------------------------------
+  
   // # TEST CLASS ATTRIBUTES #
 
   /** GlobalLocalDataManager. */
   GlobalLocalDataManager gldm = new GlobalLocalDataManager();
 
-  /**
-   * GlobalLocalStrategy.
-   */
-  GlobalLocalStrategy gls;
+  /** GlobalLocalSimulationManager. */
+  GlobalLocalSimulationManager glsm;
 
   /** Manually filled global Model. */
   GFemModel global;
-
+  
   // # END TEST CLASS ATTRIBUTES #
 
   // # MAIN TO CALL THE TESTS #
@@ -77,11 +93,20 @@ public class SetuperTest {
 
     SetuperTest setuperTest = new SetuperTest();
 
-    setuperTest.setUp();
+    if (isWithCycles) {
+     
+      glsmType = GlobalLocalLinearWithCyclesSimulationManager.class.getSimpleName();
+      setuperTest.prepareTest();
+      setuperTest.testGlobalCyclesLocalLinear();
+    
+    } else {
+      
+      glsmType = GlobalLocalLinearSimulationManager.class.getSimpleName();
+      setuperTest.prepareTest();
+      setuperTest.testGlobalLocalLinear();
+      
+    }
 
-    setuperTest.testGlobalLocalLinear();
-
-    // setuperTest.testGlobalCyclesLocalLinear();
   }
 
   // # TEST CLASS METHODS #
@@ -89,56 +114,48 @@ public class SetuperTest {
   /**
    * Sets up the Insane models for tests.
    */
-  public void setUp() {
-
-    // ------------GlobalLocalLinearTest-----------------------------
-
-    // gldm.setGlobalModel(this.fillGlobalModel());
-
-    // gls = new GlobalLocalLinear();
-    // gls.setGlobalLocalDataManager(gldm);
-
-    // ------------GlobalLocalCyclesLinearTest-----------------------------
-
-    gldm.setGlobalModel(this.fillGlobalModel());
-
-    gls = new GlobalLocalCyclesLinear();
-    gls.setGlobalLocalDataManager(gldm);
-
-    gls.setGlobalLocalCycles(4);
+  public void prepareTest() {
+    // Filling global model
+    Model model = this.fillGlobalModel();
+    
+    // The simulation manager
+    glsm = GlobalLocalSimulationManager.createInstance(glsmType, globalModelType, localModelType);
+    if (glsm instanceof GlobalLocalLinearWithCyclesSimulationManager) {
+      glsm.setGlobalLocalCycles(4);
+    }
+    glsm.getGlobalLocalDataManager().setGlobalModel(model);
 
     // Local Model properties
-
-    gls.setLocalProblemCenterPoint(new IPoint3d(0, 10, 0));
-    gls.setLocalProblemHeight(5.0);
-    gls.setLocalProblemWidth(5.0);
-    gls.setDivisionsNumber(2);
-    gls.setBoundaryInformationNumber(5);
-    gls.setLocalSolverType(1);
-    this.gls.setKappaParameter(1E4);
-    this.gls.setPenaltyParameter(3E10);
+    glsm.setLocalProblemCenterPoint(new IPoint3d(0, 10, 0));
+    glsm.setLocalProblemHeight(5.0);
+    glsm.setLocalProblemWidth(5.0);
+    glsm.setDivisionsNumber(2);
+    glsm.setBoundaryInformationNumber(5);
+    glsm.setLocalSolverType(1);
+    this.glsm.setKappaParameter(1E4);
+    this.glsm.setPenaltyParameter(3E10);
 
     // Label
-    this.gls.setLocalLabel("localModel");
+    this.glsm.setLocalLabel(localModelType);
 
     // AnalysisModel
     AnalysisModel am = new GFemPlaneStress();
-    this.gls.setLocalAnalysisModel(am);
+    this.glsm.setLocalAnalysisModel(am);
 
     // ProblemDriver
     ProblemDriver pd = new GFemParametric();
-    this.gls.setLocalProblemDriver(pd);
+    this.glsm.setLocalProblemDriver(pd);
 
     // ConstitutiveModel
     ConstitutiveModel cm = new LinearElasticConstModel();
-    this.gls.setLocalConstitutiveModel(cm);
+    this.glsm.setLocalConstitutiveModel(cm);
 
     // Material
     Material mat = Material.createInstance("LinearElasticIsotropic");
     mat.setLabel("mat");
     mat.setMaterialValues(Material.ELASTICITY, 20000);
     mat.setMaterialValues(Material.POISSON, 0.2);
-    this.gls.setLocalMaterial(mat);
+    this.glsm.setLocalMaterial(mat);
 
     // Degenerations
     PrescribedDegeneration deg = new PrescribedDegeneration();
@@ -146,7 +163,7 @@ public class SetuperTest {
     deg.setMaterial(mat);
     deg.setOriginalLabel("deg");
     deg.setLabel("deg");
-    this.gls.setLocalDegeneration(deg);
+    this.glsm.setLocalDegeneration(deg);
 
     // Enrichment
 
@@ -164,7 +181,7 @@ public class SetuperTest {
     enrich.setEnrichmentParameters(parX, parY, parZ);
     ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
     enrichList.add(enrich);
-    this.gls.setLocalEnrichmentsList(enrichList);
+    this.glsm.setLocalEnrichmentsList(enrichList);
 
   }
 
@@ -174,8 +191,7 @@ public class SetuperTest {
    */
   public void testGlobalLocalLinear() {
     System.out.println("\n### testGlobalLocalLinear");
-
-    gls.execute();
+    glsm.execute();
   }
 
   /**
@@ -183,8 +199,7 @@ public class SetuperTest {
    */
   public void testGlobalCyclesLocalLinear() {
     System.out.println("\n### testGlobalLocalCyclesLinear");
-
-    gls.execute();
+    glsm.execute();
   }
 
   /**
@@ -196,7 +211,9 @@ public class SetuperTest {
     this.global = new GFemModel();
 
     // Label
-    this.global.setLabel("Global");
+    this.global.setLabel(GFemModel.class.getSimpleName());
+    globalModelType = GFemModel.class.getSimpleName();
+    localModelType = globalModelType;
 
     // Analysis Model
     AnalysisModel am = new GFemPlaneStress();
