@@ -7,6 +7,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichmentNotNestedIntegration;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
@@ -484,6 +485,36 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       globalElement.setElementValues(GFemElement.STEP_GL, 2);
 
     }
+  }
+  
+  /**
+   * This method adds the Global-Local enrichment to the global enriched nodes.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void setGlobalLocalEnrichment1() {
+
+    ArrayList<Node> globalEnrichedNodes = simulationManager.getGlobalEnrichedNodes();
+
+    for (Node globalNode : globalEnrichedNodes) {
+
+      EnrichmentType enrichmentGl = new GlobalLocalEnrichmentNotNestedIntegration();
+      enrichmentGl.setLabel("GlobalLocalEnrichment");
+
+      ArrayList<EnrichmentType> enrichmentArray = globalNode.getArrayNodeValues(Node.ENRICHMENT_TYPE);
+
+      ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
+
+      for (EnrichmentType enrichmentType : enrichmentArray) {
+        newEnrichmentArray.add(enrichmentType);
+
+      }
+
+      newEnrichmentArray.add(enrichmentGl);
+      globalNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
+
+    }
+
   }
 
   // # END GLOBAL SETUPER METHODS #

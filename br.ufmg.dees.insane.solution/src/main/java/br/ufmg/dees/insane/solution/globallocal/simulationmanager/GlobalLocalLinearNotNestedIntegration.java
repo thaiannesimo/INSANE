@@ -1,4 +1,4 @@
-package br.ufmg.dees.insane.solution.globallocal.solutionmanager;
+package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
@@ -7,10 +7,10 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.solution.SteadyState;
-import br.ufmg.dees.insane.solution.globallocal.globalsetuper.GlobalSetuper;
-import br.ufmg.dees.insane.solution.globallocal.globalsetuper.GlobalSetuperGFem;
-import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuper;
-import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuperGfem;
+import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuper;
+import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
+import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuper;
+import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
@@ -21,18 +21,8 @@ import java.util.ArrayList;
  * @author Larissa Novelli
  *
  */
-public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalStrategy{
-
-  /**
-   * The class constructor.
-   */
-  public GlobalLocalLinearNotNestedIntegration() {
-    super(new LocalSetuperGfem(), new GlobalSetuperGFem(), new GlobalLocalDataManager());
-
-    this.localSetuper.setGlobalLocalStrategy(this);
-    this.globalSetuper.setGlobalLocalStrategy(this);
-
-  }
+public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulationManager{
+  
 
   // # BEGIN METHODS #
 
@@ -133,7 +123,7 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalStrategy{
     System.out.println("\n \nSolving Enriched Global Problem");
 
     //globalSetuper.setUpEnrichedGlobalProblem();
-    ((GlobalSetuperGFem) globalSetuper).setLocalElementsStage3();
+    ((GlobalSetuperGfem) globalSetuper).setLocalElementsStage3();
     // globalSetuper.getAllEnrichedGlobalNodes();
     ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("8"));
@@ -141,10 +131,10 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalStrategy{
     
     this.getGlobalLocalDataManager().getGlobalModel().getNode("8").setNodeValues("LOCAL_ENRICHER", "0");
     
-    ((GlobalSetuperGFem) globalSetuper).createGlDofs();
-    ((GlobalSetuperGFem) globalSetuper).setGlobalLocalEnrichment1();
-    ((GlobalSetuperGFem) globalSetuper).setStep3();
-    ((GlobalSetuperGFem) globalSetuper).removeDegenerations();
+    ((GlobalSetuperGfem) globalSetuper).createGlDofs();
+    ((GlobalSetuperGfem) globalSetuper).setGlobalLocalEnrichment1();
+    ((GlobalSetuperGfem) globalSetuper).setStep3();
+    ((GlobalSetuperGfem) globalSetuper).removeDegenerations();
     Model globalModel = globalLocalDataManager.getGlobalModel();
 
     Assembler globalAssembler = null;
@@ -180,7 +170,7 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalStrategy{
 
   @Override
   public GlobalSetuper getGlobalProblemSetuper() {
-    return (GlobalSetuperGFem) globalSetuper;
+    return (GlobalSetuperGfem) globalSetuper;
   }
 
   @Override
@@ -193,6 +183,25 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalStrategy{
     this.globalLocalDataManager = globalLocalDataManager;
   }
 
+  @Override
+  public void setUpGlobalProblem() {
+    // TODO Auto-generated method stub
+    
+  }
+
+  @Override
+  public void setUpLocalProblem() {
+    // TODO Auto-generated method stub
+    
+  }
+
+  @Override
+  public void setUpEnrichedGlobalProblem() {
+    // TODO Auto-generated method stub
+    
+  }
+
   // # END GETTERS AND SETTERS #
 
 } // end class
+  

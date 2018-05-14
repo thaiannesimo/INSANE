@@ -21,9 +21,8 @@ import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.globallocal.GfemParametricNotNestedIntegration;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
-import br.ufmg.dees.insane.solution.globallocal.globalsetuper.GlobalSetuperGFem;
-import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuperGfem;
-import br.ufmg.dees.insane.solution.globallocal.solutionmanager.GlobalLocalLinearNotNestedIntegration;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearNotNestedIntegration;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -43,16 +42,24 @@ import java.util.ArrayList;
  */
 public class TestLarissa {
 
+  // -------- # INPUT - CHANGE THE KEY BEFORE RUNNING THE TESTS # -------
+  /**
+   * Key to change the GLSM object and avoid the need of commenting the code every time. TRUE =
+   * GlobalLocalLinearWithCyclesSimulationManager FALSE = GlobalLocalLinearSimulationManager
+   */
+  static boolean isWithCycles = false;
+  static String glsmType = "";
+  static String globalModelType = "";
+  static String localModelType = "";
+  // ---------------------------------------------------------------------
+
   // # TEST CLASS ATTRIBUTES #
-
-  /** GlobalSetuperGfem. */
-  GlobalSetuperGFem globalSetuperGfem = new GlobalSetuperGFem();
-
-  /** LocalSetuperGfem. */
-  LocalSetuperGfem localSetuperGfem = new LocalSetuperGfem();
 
   /** GlobalLocalDataManager. */
   GlobalLocalDataManager gldm = new GlobalLocalDataManager();
+
+  /** GlobalLocalSimulationManager. */
+  GlobalLocalSimulationManager glsm;
 
   // /** GlobalLocalLinear. */
   // GlobalLocalLinear glLinear = new GlobalLocalLinear();
@@ -124,10 +131,11 @@ public class TestLarissa {
     gldm.setLocalModelsList(localModelsList);
 
     gldm.setGlobalModel(this.fillGlobalModel2());
-    
+
     // Adicao do step para teste
-//    gldm.getGlobalModel().getElement("elm2").setElementValues(GFemElement.STEP_GL, 2);    
-//    gldm.getLocalModelsList().get(0).getElement("elm1l").setElementValues(GFemElement.STEP_GL, 2);
+    // gldm.getGlobalModel().getElement("elm2").setElementValues(GFemElement.STEP_GL, 2);
+    // gldm.getLocalModelsList().get(0).getElement("elm1l").setElementValues(GFemElement.STEP_GL,
+    // 2);
     gldm.getLocalModelsList().get(0).getElement("elm1l").setElementValues("GLOBAL_ELEMENT",
         gldm.getGlobalModel().getElement("elm2"));
     gldm.getLocalModelsList().get(0).getElement("elm2l").setElementValues("GLOBAL_ELEMENT",
@@ -588,8 +596,6 @@ public class TestLarissa {
 
   } // end fillLocalModel
 
-  
-  
   public Model fillGlobalModel1() {
 
     // Model
@@ -836,7 +842,7 @@ public class TestLarissa {
 
     return this.global;
   }
-  
+
   /**
    * Modelo Local.
    */
@@ -996,7 +1002,7 @@ public class TestLarissa {
     return this.local;
 
   } // end fillLocalModel
-  
+
   /**
    * This method builds a simple global numerical model, i.e., fills the essential lists and
    * attributes of a Insane Model, to perform some tests regarding the communication between the two
@@ -1066,7 +1072,6 @@ public class TestLarissa {
     n14.setLabel("14");
     Node n15 = new Node(new IPoint3d(4.000000, 2.000000, 0.000000));
     n15.setLabel("15");
-    
 
     // dof's
     StringPointValues spv = new StringPointValues();
@@ -1199,7 +1204,6 @@ public class TestLarissa {
     n14.setNodeValues(Node.SCALING_FACTOR, dpv);
     n15.setNodeValues(Node.SCALING_FACTOR, dpv);
 
-
     // Materials
     Material mat = Material.createInstance("LinearElasticIsotropic");
     mat.setLabel("mat");
@@ -1220,21 +1224,21 @@ public class TestLarissa {
     deg2.setOriginalLabel("DEG_MODEL");
     deg2.setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT, local.getElement("elm1l"));
     this.global.getDegenerationsList().add(deg2);
-    
+
     GlobalLocalDegeneration deg3 = new GlobalLocalDegeneration();
     deg3.setThickness(1.0);
     deg3.setMaterial(mat);
     deg3.setOriginalLabel("DEG_MODEL");
     deg3.setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT, local.getElement("elm2l"));
     this.global.getDegenerationsList().add(deg3);
-    
+
     GlobalLocalDegeneration deg6 = new GlobalLocalDegeneration();
     deg6.setThickness(1.0);
     deg6.setMaterial(mat);
     deg6.setOriginalLabel("DEG_MODEL");
     deg6.setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT, local.getElement("elm3l"));
     this.global.getDegenerationsList().add(deg6);
-    
+
     GlobalLocalDegeneration deg7 = new GlobalLocalDegeneration();
     deg7.setThickness(1.0);
     deg7.setMaterial(mat);
@@ -1305,7 +1309,7 @@ public class TestLarissa {
     GFemElement elm3 = new GFemElement();
     elm3.setParametricElm(e3);
     elm3.setLabel("elm3");
-    
+
     ParametricElement e4 = new Quadrilateral();
     ArrayList<ElementNode> inc4 = new ArrayList<ElementNode>();
     inc4.add(new ElementNode(n4));
@@ -1326,7 +1330,7 @@ public class TestLarissa {
     GFemElement elm4 = new GFemElement();
     elm4.setParametricElm(e4);
     elm4.setLabel("elm4");
-    
+
     ParametricElement e5 = new Quadrilateral();
     ArrayList<ElementNode> inc5 = new ArrayList<ElementNode>();
     inc5.add(new ElementNode(n6));
@@ -1347,7 +1351,7 @@ public class TestLarissa {
     GFemElement elm5 = new GFemElement();
     elm5.setParametricElm(e5);
     elm5.setLabel("elm5");
-    
+
     ParametricElement e6 = new Quadrilateral();
     ArrayList<ElementNode> inc6 = new ArrayList<ElementNode>();
     inc6.add(new ElementNode(n7));
@@ -1368,7 +1372,7 @@ public class TestLarissa {
     GFemElement elm6 = new GFemElement();
     elm6.setParametricElm(e6);
     elm6.setLabel("elm6");
-    
+
     ParametricElement e7 = new Quadrilateral();
     ArrayList<ElementNode> inc7 = new ArrayList<ElementNode>();
     inc7.add(new ElementNode(n8));
@@ -1389,7 +1393,7 @@ public class TestLarissa {
     GFemElement elm7 = new GFemElement();
     elm7.setParametricElm(e7);
     elm7.setLabel("elm7");
-    
+
     ParametricElement e8 = new Quadrilateral();
     ArrayList<ElementNode> inc8 = new ArrayList<ElementNode>();
     inc8.add(new ElementNode(n9));
@@ -1457,7 +1461,7 @@ public class TestLarissa {
     return this.global;
 
   } // end fillGlobalModel
-  
+
   /**
    * Modelo Local.
    * 
@@ -1669,7 +1673,7 @@ public class TestLarissa {
     boundaryInformation2.add(0);
     boundaryInformation2.add(0);
     elm2l.setElementValues(GFemElement.BOUNDARY_INFORMATION, boundaryInformation2);
-    
+
     ParametricElement e3 = new Quadrilateral();
     ArrayList<ElementNode> inc3 = new ArrayList<ElementNode>();
     inc3.add(new ElementNode(n7));
@@ -1696,7 +1700,7 @@ public class TestLarissa {
     boundaryInformation3.add(0);
     boundaryInformation3.add(5);
     elm3l.setElementValues(GFemElement.BOUNDARY_INFORMATION, boundaryInformation3);
-    
+
     ParametricElement e4 = new Quadrilateral();
     ArrayList<ElementNode> inc4 = new ArrayList<ElementNode>();
     inc4.add(new ElementNode(n8));
@@ -1750,7 +1754,7 @@ public class TestLarissa {
     return this.local;
 
   } // end fillLocalModel
-  
+
   /**
    * This method builds a simple global numerical model, i.e., fills the essential lists and
    * attributes of a Insane Model, to perform some tests regarding the communication between the two
@@ -1820,7 +1824,6 @@ public class TestLarissa {
     n14.setLabel("14");
     Node n15 = new Node(new IPoint3d(4.000000, 2.000000, 0.000000));
     n15.setLabel("15");
-    
 
     // dof's
     StringPointValues spv = new StringPointValues();
@@ -1953,7 +1956,6 @@ public class TestLarissa {
     n14.setNodeValues(Node.SCALING_FACTOR, dpv);
     n15.setNodeValues(Node.SCALING_FACTOR, dpv);
 
-
     // Materials
     Material mat = Material.createInstance("LinearElasticIsotropic");
     mat.setLabel("mat");
@@ -2031,7 +2033,7 @@ public class TestLarissa {
     GFemElement elm3 = new GFemElement();
     elm3.setParametricElm(e3);
     elm3.setLabel("elm3");
-    
+
     ParametricElement e4 = new Quadrilateral();
     ArrayList<ElementNode> inc4 = new ArrayList<ElementNode>();
     inc4.add(new ElementNode(n4));
@@ -2052,7 +2054,7 @@ public class TestLarissa {
     GFemElement elm4 = new GFemElement();
     elm4.setParametricElm(e4);
     elm4.setLabel("elm4");
-    
+
     ParametricElement e5 = new Quadrilateral();
     ArrayList<ElementNode> inc5 = new ArrayList<ElementNode>();
     inc5.add(new ElementNode(n6));
@@ -2073,7 +2075,7 @@ public class TestLarissa {
     GFemElement elm5 = new GFemElement();
     elm5.setParametricElm(e5);
     elm5.setLabel("elm5");
-    
+
     ParametricElement e6 = new Quadrilateral();
     ArrayList<ElementNode> inc6 = new ArrayList<ElementNode>();
     inc6.add(new ElementNode(n7));
@@ -2094,7 +2096,7 @@ public class TestLarissa {
     GFemElement elm6 = new GFemElement();
     elm6.setParametricElm(e6);
     elm6.setLabel("elm6");
-    
+
     ParametricElement e7 = new Quadrilateral();
     ArrayList<ElementNode> inc7 = new ArrayList<ElementNode>();
     inc7.add(new ElementNode(n8));
@@ -2115,7 +2117,7 @@ public class TestLarissa {
     GFemElement elm7 = new GFemElement();
     elm7.setParametricElm(e7);
     elm7.setLabel("elm7");
-    
+
     ParametricElement e8 = new Quadrilateral();
     ArrayList<ElementNode> inc8 = new ArrayList<ElementNode>();
     inc8.add(new ElementNode(n9));
@@ -2183,7 +2185,7 @@ public class TestLarissa {
     return this.global;
 
   } // end fillGlobalModel
-  
+
   /**
    * Modelo Local.
    * 
@@ -2395,7 +2397,7 @@ public class TestLarissa {
     boundaryInformation2.add(0);
     boundaryInformation2.add(0);
     elm2l.setElementValues(GFemElement.BOUNDARY_INFORMATION, boundaryInformation2);
-    
+
     ParametricElement e3 = new Quadrilateral();
     ArrayList<ElementNode> inc3 = new ArrayList<ElementNode>();
     inc3.add(new ElementNode(n7));
@@ -2422,7 +2424,7 @@ public class TestLarissa {
     boundaryInformation3.add(0);
     boundaryInformation3.add(5);
     elm3l.setElementValues(GFemElement.BOUNDARY_INFORMATION, boundaryInformation3);
-    
+
     ParametricElement e4 = new Quadrilateral();
     ArrayList<ElementNode> inc4 = new ArrayList<ElementNode>();
     inc4.add(new ElementNode(n8));
@@ -2476,6 +2478,5 @@ public class TestLarissa {
     return this.local;
 
   } // end fillLocalModel
-
 
 }
