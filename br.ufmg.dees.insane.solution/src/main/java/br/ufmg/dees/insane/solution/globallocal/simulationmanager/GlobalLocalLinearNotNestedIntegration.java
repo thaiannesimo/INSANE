@@ -21,7 +21,7 @@ import java.util.ArrayList;
  * @author Larissa Novelli
  *
  */
-public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulationManager{
+public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulationManager {
   
 
   // # BEGIN METHODS #
@@ -48,21 +48,18 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
 
     System.out.println("\n \nSolving Initial Global Problem");
 
-    globalSetuper.setUpGlobalProblem();
+    this.setUpGlobalProblem();
     Model globalModel = globalLocalDataManager.getGlobalModel();
 
-    Assembler globalAssembler = null;
-    globalAssembler = new GFemAssembler();
     globalAssembler.setModel(globalModel);
 
-    SteadyState steadyState = new SteadyState();
-    steadyState.setAssembler(globalAssembler);
-    steadyState.setLoadCombination(globalModel.getLoadCombination("lcomb"));
-    steadyState.setSolverType(this.getGlobalSolverType());
+    globalSolution.setAssembler(globalAssembler);
+    globalSolution.setLoadCombination(globalModel.getLoadCombination("lcomb"));
+    globalSolution.setSolverType(this.getGlobalSolverType());
 
     try {
 
-      steadyState.execute();
+      globalSolution.execute();
 
       IVector displacements = globalAssembler.getXu();
       System.out.println("Displacements: \n" + displacements);
@@ -83,27 +80,25 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
 
     // Considering only one local Model
     Model lmodel = globalLocalDataManager.getLocalModelsList().get(0);
+    
     ((LocalSetuperGfem) localSetuper).setLocalElementsStage2();
 
     GFemModel localModel = (GFemModel) globalLocalDataManager.getLocalModelsList().get(0);
 
-    Assembler localAssembler = null;
-    localAssembler = new GFemAssembler();
     localAssembler.setModel(localModel);
 
-    SteadyState steadyState = new SteadyState();
-    steadyState.setAssembler(localAssembler);
-    steadyState.setLoadCombination(localModel.getLoadCombination("lcomb"));
-    steadyState.setSolverType(this.getLocalSolverType());
+    localSolution.setAssembler(localAssembler);
+    localSolution.setLoadCombination(localModel.getLoadCombination("lcomb"));
+    localSolution.setSolverType(this.getLocalSolverType());
 
     try {
 
-      steadyState.execute();
+      localSolution.execute();
 
       IVector displacements = localAssembler.getXu();
       System.out.println("Displacements: \n" + displacements);
 
-      //IVector forc = localAssembler.getFp();
+      IVector forc = localAssembler.getFp();
       //double strainEnergy = (displacements.dot(forc)) / 2;
       //System.out.println("StrainEnergyXuFp = " + strainEnergy);
 
@@ -129,26 +124,22 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("8"));
     this.setGlobalEnrichedNodes(globalEnrichedNodes);
     
-    this.getGlobalLocalDataManager().getGlobalModel().getNode("8").setNodeValues("LOCAL_ENRICHER", "0");
-    
     ((GlobalSetuperGfem) globalSetuper).createGlDofs();
-    ((GlobalSetuperGfem) globalSetuper).setGlobalLocalEnrichment1();
+    // Atenção: o método setGlobalLocalEnrichment1() é referente ao enriquecimento GlobalLocalEnrichmentNotNestedIntegration
+    ((GlobalSetuperGfem) globalSetuper).setGlobalLocalEnrichment();
     ((GlobalSetuperGfem) globalSetuper).setStep3();
     ((GlobalSetuperGfem) globalSetuper).removeDegenerations();
     Model globalModel = globalLocalDataManager.getGlobalModel();
 
-    Assembler globalAssembler = null;
-    globalAssembler = new GFemAssembler();
     globalAssembler.setModel(globalModel);
 
-    SteadyState steadyState = new SteadyState();
-    steadyState.setAssembler(globalAssembler);
-    steadyState.setLoadCombination(globalModel.getLoadCombination("lcomb"));
-    steadyState.setSolverType(this.getGlobalSolverType());
+    globalSolution.setAssembler(globalAssembler);
+    globalSolution.setLoadCombination(globalModel.getLoadCombination("lcomb"));
+    globalSolution.setSolverType(this.getGlobalSolverType());
 
     try {
 
-      steadyState.execute();
+      globalSolution.execute();
 
       IVector displacements = globalAssembler.getXu();
       System.out.println("Displacements: \n" + displacements);
@@ -164,40 +155,21 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
   // # BEGIN GETTERS AND SETTERS #
 
   @Override
-  public GlobalLocalDataManager getGlobalLocalDataManager() {
-    return globalLocalDataManager;
-  }
-
-  @Override
-  public GlobalSetuper getGlobalProblemSetuper() {
-    return (GlobalSetuperGfem) globalSetuper;
-  }
-
-  @Override
-  public LocalSetuper getLocalProblemSetuper() {
-    return (LocalSetuperGfem) localSetuper;
-  }
-
-  @Override
-  public void setGlobalLocalDataManager(GlobalLocalDataManager globalLocalDataManager) {
-    this.globalLocalDataManager = globalLocalDataManager;
-  }
-
-  @Override
   public void setUpGlobalProblem() {
-    // TODO Auto-generated method stub
+    globalSetuper.setUpGlobalProblem();
     
   }
 
   @Override
   public void setUpLocalProblem() {
-    // TODO Auto-generated method stub
+    localSetuper.buildLocalProblem();
+    localSetuper.setUpLocalProblem();
     
   }
 
   @Override
   public void setUpEnrichedGlobalProblem() {
-    // TODO Auto-generated method stub
+    globalSetuper.setUpEnrichedGlobalProblem();
     
   }
 
