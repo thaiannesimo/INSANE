@@ -32,27 +32,31 @@ public class GlobalLocalLinearWithHeterogeneitySimulationManager extends GlobalL
    * @author Gabriela Fonseca and Humberto Monteiro
    */
   public void execute() {
-
     this.solveGlobalProblem();
-
-    this.setChanged();
-    this.hasChanged();
-    this.notifyObservers(telegram);
-    telegram.clear();
-
+    sendMessageAndEraseIt();
     this.solveLocalProblem();
+    sendMessageAndEraseIt();
+    this.solveEnrichedGlobalProblem();
+    sendMessage();
+  }
 
+  /**
+   * Sends a message to the observers.
+   */
+  private void sendMessage() {
+    this.setChanged();
+    this.hasChanged();
+    this.notifyObservers(telegram);
+  }
+  
+  /**
+   * Sends a message to the observers and then erase it. 
+   */
+  private void sendMessageAndEraseIt() {
     this.setChanged();
     this.hasChanged();
     this.notifyObservers(telegram);
     telegram.clear();
-
-    this.solveEnrichedGlobalProblem();
-
-    this.setChanged();
-    this.hasChanged();
-    this.notifyObservers(telegram);
-
   }
 
   /**
@@ -104,26 +108,11 @@ public class GlobalLocalLinearWithHeterogeneitySimulationManager extends GlobalL
 
     this.setUpLocalProblem();
     
+    
     //Considering only one local Model
     GFemModel localModel = (GFemModel) globalLocalDataManager.getLocalModelsList().get(0);
-    
     //--- 
     localModel.addObserver(this);
-    
-    Material mat2 = Material.createInstance("LinearElasticIsotropic");
-    mat2.setLabel("aggr");
-    mat2.setMaterialValues(Material.ELASTICITY, 500000);
-    mat2.setMaterialValues(Material.POISSON, 0.2);
-    PrescribedDegeneration deg2 = new PrescribedDegeneration();
-    deg2.setThickness(1.0);
-    deg2.setMaterial(mat2);
-    deg2.setOriginalLabel("dAggr");
-    localModel.add(deg2);
-    
-    particleDataManager.setModel(localModel);
-    particleDataManager.setHalfEdgeDataStructure(globalLocalDataManager.getModelHalfEdgeDataStructure(localModel));
-    particleDataManager.init();
-    heterogeneitySetuper.setUp(localModel, particleDataManager);
     //---
     
     localAssembler.setModel(localModel);
@@ -225,6 +214,23 @@ public class GlobalLocalLinearWithHeterogeneitySimulationManager extends GlobalL
   public void setUpLocalProblem() {
     localSetuper.buildLocalProblem();
     localSetuper.setUpLocalProblem();
+    //---
+    Material mat2 = Material.createInstance("LinearElasticIsotropic");
+    mat2.setLabel("aggr");
+    mat2.setMaterialValues(Material.ELASTICITY, 500000);
+    mat2.setMaterialValues(Material.POISSON, 0.2);
+    PrescribedDegeneration deg2 = new PrescribedDegeneration();
+    deg2.setThickness(1.0);
+    deg2.setMaterial(mat2);
+    deg2.setOriginalLabel("dAggr");
+    
+    Model localModel = globalLocalDataManager.getLocalModelsList().get(0);
+    
+    localModel.add(deg2);
+    particleDataManager.setModel(localModel);
+    particleDataManager.setHalfEdgeDataStructure(globalLocalDataManager.getModelHalfEdgeDataStructure(localModel));
+    particleDataManager.init();
+    heterogeneitySetuper.setUp(localModel, particleDataManager);
   }
 
   @Override
