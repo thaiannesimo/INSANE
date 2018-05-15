@@ -59,7 +59,7 @@ public class SetuperTest {
    * TRUE = GlobalLocalLinearWithCyclesSimulationManager
    * FALSE = GlobalLocalLinearSimulationManager
    */
-  static boolean isWithCycles = false;
+  static boolean isWithCycles = true;
   static String glsmType = "";
   static String globalModelType = "";
   static String localModelType = "";
@@ -130,10 +130,10 @@ public class SetuperTest {
     glsm.setLocalProblemHeight(5.0);
     glsm.setLocalProblemWidth(5.0);
     glsm.setDivisionsNumber(2);
-    glsm.setBoundaryInformationNumber(5);
+    glsm.setBoundaryInformationNumber(3);
     glsm.setLocalSolverType(1);
-    this.glsm.setKappaParameter(1E4);
-    this.glsm.setPenaltyParameter(3E10);
+    this.glsm.setKappaParameter(0);
+    this.glsm.setPenaltyParameter(3E6);
 
     // Label
     this.glsm.setLocalLabel(localModelType);

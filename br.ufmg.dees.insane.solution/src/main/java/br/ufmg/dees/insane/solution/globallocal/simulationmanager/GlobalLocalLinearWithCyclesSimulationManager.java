@@ -111,7 +111,7 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
     System.out.println("\nSolving Enriched Global Problem");
 
     this.setUpEnrichedGlobalProblem();
-    
+
     Model globalModel = globalLocalDataManager.getGlobalModel();
 
     globalAssembler.setModel(globalModel);
@@ -141,7 +141,7 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
    */
   public void solveGlobalLocalCycles() {
 
-    // The local model must be built only once - outside the loop.
+    // The local model must be built only once.
 
     this.setUpLocalProblem();
 
@@ -152,8 +152,7 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
       if (i > 0) {
 
         ((GlobalSetuperGfem) globalSetuper).setStep2();
-        ((GlobalSetuperGfem) globalSetuper).eraseGFemGlobalDofs();
-        ((GlobalSetuperGfem) globalSetuper).setLocalElementsStage1();
+        ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
 
       }
 
@@ -163,7 +162,7 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
     }
 
   }
-  
+
   @Override
   public void setUpGlobalProblem() {
     globalSetuper.setUpGlobalProblem();

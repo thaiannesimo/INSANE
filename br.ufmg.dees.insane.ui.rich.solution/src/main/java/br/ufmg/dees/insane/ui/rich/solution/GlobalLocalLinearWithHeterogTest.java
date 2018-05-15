@@ -2,12 +2,10 @@ package br.ufmg.dees.insane.ui.rich.solution;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemPlaneStress;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
 import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
@@ -87,7 +85,7 @@ public class GlobalLocalLinearWithHeterogTest {
   public static void main(String[] args) {
     // The class test
     GlobalLocalLinearWithHeterogTest smTest = new GlobalLocalLinearWithHeterogTest();
-    smTest.setUp();
+    smTest.prepareTest();
     // The persistence
     PersistenceAsXml p = new PersistenceAsXml();
     // Configuring persistence
@@ -104,14 +102,14 @@ public class GlobalLocalLinearWithHeterogTest {
   /**
    * Sets up the Insane models for tests.
    */
-  public void setUp() {
+  public void prepareTest() {
     // Fill global model
     this.fillGlobalModel();
     
     // PDM parameters
     pdm = new ParticleDataManager();
     pdm.setParticleType("SphericalParticle");
-    pdm.setParticleFraction(0.2); // need to change min and max particle number
+    pdm.setParticleFraction(0.3); // need to change min and max particle number
     pdm.setDistributionFactor(0.3);
     pdm.setDistributionType("Continuous");
     pdm.setFullerExp(0.5);
@@ -130,13 +128,13 @@ public class GlobalLocalLinearWithHeterogTest {
     simulationManager.setHeterogeneitySetuper(heterogSetuper);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
-    // Local Model properties (isso não é legal - setar no SM)
+    // Local Model properties 
     simulationManager.setLocalProblemCenterPoint(new IPoint3d(100, 100, 0)); // enrich n2
     simulationManager.setLocalProblemHeight(10.0);
     simulationManager.setLocalProblemWidth(10.0);
-    simulationManager.setDivisionsNumber(2);
+    simulationManager.setDivisionsNumber(10);
     simulationManager.setBoundaryInformationNumber(5);
-    simulationManager.setLocalSolverType(1);
+    simulationManager.setLocalSolverType(4);
     simulationManager.setKappaParameter(1E4);
     simulationManager.setPenaltyParameter(3E10);
 
@@ -160,14 +158,14 @@ public class GlobalLocalLinearWithHeterogTest {
     mat.setLabel("matrix");
     mat.setMaterialValues(Material.ELASTICITY, 10000);
     mat.setMaterialValues(Material.POISSON, 0.2);
-    simulationManager.setLocalMaterial(mat); // isso não é legal - setar no SM
+    simulationManager.setLocalMaterial(mat); 
 
     // Degenerations
     PrescribedDegeneration deg = new PrescribedDegeneration();
     deg.setThickness(1.0);
     deg.setMaterial(mat);
     deg.setOriginalLabel("dMatrix");
-    simulationManager.setLocalDegeneration(deg); // isso não é legal - setar no SM
+    simulationManager.setLocalDegeneration(deg); 
 
     // Enrichment
     PolynomialEnrichment enrich = new PolynomialEnrichment();
@@ -184,7 +182,7 @@ public class GlobalLocalLinearWithHeterogTest {
     enrich.setEnrichmentParameters(parX, parY, parZ);
     ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
     enrichList.add(enrich);
-    simulationManager.setLocalEnrichmentsList(enrichList); //isso não é legal - setar no SM
+    simulationManager.setLocalEnrichmentsList(enrichList); 
   
   } // end setUp
 
