@@ -93,6 +93,7 @@ public class GlobalLocalLinearSimulationManager extends GlobalLocalSimulationMan
     localAssembler.setModel(localModel);
 
     localSolution.setAssembler(localAssembler);
+    
     localSolution.setLoadCombination(localModel.getLoadCombination("lcomb"));
     localSolution.setSolverType(this.getLocalSolverType());
 
