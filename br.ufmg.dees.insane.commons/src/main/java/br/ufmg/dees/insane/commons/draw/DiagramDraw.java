@@ -144,10 +144,10 @@ public class DiagramDraw extends Draw {
       gl.glColor3f(colors[0], colors[1], colors[2]);
       
       gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
-      glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "" + p1.getY());
+      glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "" + numberFormat.format(p1.getY()));
       
       //The value at the second node
-      IPoint3d p2 = points.get(points.size()-1);
+      IPoint3d p2 = points.get(points.size() - 1);
       IPoint3d p2Global = toGlobal(p2);
       x = (float) (p2Global.getX());
       y = (float) (p2Global.getY());
