@@ -251,8 +251,8 @@ public class NewEquivalentNodalGeneralValue {
           Shape masterShape = masterElement.getShape();
           // IMatrix cartesianNodalCoordsMatrix =
           // masterElement.getLocalCartesianNodalCoordsMatrix();
-          IMatrix shapeFunction = ((NewEnrichedShape) masterShape)
-              .getShapeFunction(natCoordFromMasterElem, masterElement, this.element);
+          IMatrix shapeFunction = ((NewEnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem,
+              masterElement, this.element);
 
           IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
 
@@ -323,8 +323,8 @@ public class NewEquivalentNodalGeneralValue {
           Shape masterShape = masterElement.getShape();
           // IMatrix cartesianNodalCoordsMatrix =
           // masterElement.getLocalCartesianNodalCoordsMatrix();
-          IMatrix shapeFunction = ((NewEnrichedShape) masterShape)
-              .getShapeFunction(natCoordFromMasterElem, masterElement, this.element);
+          IMatrix shapeFunction = ((NewEnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem,
+              masterElement, this.element);
           IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
 
           // IMatrix localCartesianNodalCoordsMatrix =
@@ -395,8 +395,8 @@ public class NewEquivalentNodalGeneralValue {
           Shape masterShape = masterElement.getShape();
           // IMatrix cartesianNodalCoordsMatrix =
           // masterElement.getLocalCartesianNodalCoordsMatrix();
-          IMatrix shapeFunction = ((NewEnrichedShape) masterShape)
-              .getShapeFunction(natCoordFromMasterElem, masterElement, this.element);
+          IMatrix shapeFunction = ((NewEnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem,
+              masterElement, this.element);
           IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
 
           // IMatrix localCartesianNodalCoordsMatrix =
@@ -467,8 +467,8 @@ public class NewEquivalentNodalGeneralValue {
           Shape masterShape = masterElement.getShape();
           // IMatrix cartesianNodalCoordsMatrix =
           // masterElement.getLocalCartesianNodalCoordsMatrix();
-          IMatrix shapeFunction = ((NewEnrichedShape) masterShape)
-              .getShapeFunction(natCoordFromMasterElem, masterElement, this.element);
+          IMatrix shapeFunction = ((NewEnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem,
+              masterElement, this.element);
           IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
 
           // IMatrix localCartesianNodalCoordsMatrix =
@@ -556,8 +556,8 @@ public class NewEquivalentNodalGeneralValue {
           Shape masterShape = masterElement.getShape();
           // IMatrix cartesianNodalCoordsMatrix =
           // masterElement.getLocalCartesianNodalCoordsMatrix();
-          IMatrix shapeFunction = ((NewEnrichedShape) masterShape)
-              .getShapeFunction(natCoordFromMasterElem, masterElement, this.element);
+          IMatrix shapeFunction = ((NewEnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem,
+              masterElement, this.element);
 
           IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
 
@@ -638,8 +638,8 @@ public class NewEquivalentNodalGeneralValue {
           Shape masterShape = masterElement.getShape();
           // IMatrix cartesianNodalCoordsMatrix =
           // masterElement.getLocalCartesianNodalCoordsMatrix();
-          IMatrix shapeFunction = ((NewEnrichedShape) masterShape)
-              .getShapeFunction(natCoordFromMasterElem, masterElement, this.element);
+          IMatrix shapeFunction = ((NewEnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem,
+              masterElement, this.element);
           IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
 
           // IMatrix localCartesianNodalCoordsMatrix =
@@ -721,8 +721,8 @@ public class NewEquivalentNodalGeneralValue {
           Shape masterShape = masterElement.getShape();
           // IMatrix cartesianNodalCoordsMatrix =
           // masterElement.getLocalCartesianNodalCoordsMatrix();
-          IMatrix shapeFunction = ((NewEnrichedShape) masterShape)
-              .getShapeFunction(natCoordFromMasterElem, masterElement, this.element);
+          IMatrix shapeFunction = ((NewEnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem,
+              masterElement, this.element);
           IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
 
           // IMatrix localCartesianNodalCoordsMatrix =
@@ -792,7 +792,7 @@ public class NewEquivalentNodalGeneralValue {
 
     ArrayList<Integer> boundaryInfo = ((ArrayList<Integer>) ((GFemElement) this.element)
         .getElementValues("BOUNDARY_INFORMATION"));
-    double kappa = 1E15;
+    double kappa = 1E4;
 
     IPoint3d p0 = this.element.getIncidence().get(0).getPoint();
     IPoint3d p1 = this.element.getIncidence().get(1).getPoint();
@@ -849,8 +849,8 @@ public class NewEquivalentNodalGeneralValue {
           Shape masterShape = masterElement.getShape();
           // IMatrix cartesianNodalCoordsMatrix =
           // masterElement.getLocalCartesianNodalCoordsMatrix();
-          IMatrix shapeFunction = ((NewEnrichedShape) masterShape)
-              .getShapeFunction(natCoordFromMasterElem, masterElement, this.element);
+          IMatrix shapeFunction = ((NewEnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem,
+              masterElement, this.element);
           IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
           displacementOnPoint.scale(kappa);
 
@@ -931,8 +931,8 @@ public class NewEquivalentNodalGeneralValue {
           Shape masterShape = masterElement.getShape();
           // IMatrix cartesianNodalCoordsMatrix =
           // masterElement.getLocalCartesianNodalCoordsMatrix();
-          IMatrix shapeFunction = ((NewEnrichedShape) masterShape)
-              .getShapeFunction(natCoordFromMasterElem, masterElement, this.element);
+          IMatrix shapeFunction = ((NewEnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem,
+              masterElement, this.element);
           IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
           displacementOnPoint.scale(kappa);
 
@@ -943,7 +943,7 @@ public class NewEquivalentNodalGeneralValue {
           IVector directionVector = new IVector(2);
           directionVector.setElement(0, 1);
           directionVector.setElement(1, 0);
-          IVector traction = masterElement.getPointTraction(natCoordFromMasterElem, directionVector);
+          IVector traction = masterElement.getPointTraction2(natCoordFromMasterElem, directionVector, this.element);
 
           double j = p1.distance(p2) / 2;
 
@@ -1007,8 +1007,8 @@ public class NewEquivalentNodalGeneralValue {
           Shape masterShape = masterElement.getShape();
           // IMatrix cartesianNodalCoordsMatrix =
           // masterElement.getLocalCartesianNodalCoordsMatrix();
-          IMatrix shapeFunction = ((NewEnrichedShape) masterShape)
-              .getShapeFunction(natCoordFromMasterElem, masterElement, this.element);
+          IMatrix shapeFunction = ((NewEnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem,
+              masterElement, this.element);
           IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
           displacementOnPoint.scale(kappa);
 
@@ -1019,7 +1019,7 @@ public class NewEquivalentNodalGeneralValue {
           IVector directionVector = new IVector(2);
           directionVector.setElement(0, 0);
           directionVector.setElement(1, 1);
-          IVector traction = masterElement.getPointTraction(natCoordFromMasterElem, directionVector);
+          IVector traction = masterElement.getPointTraction2(natCoordFromMasterElem, directionVector, this.element);
 
           double j = p2.distance(p3) / 2;
 
@@ -1083,8 +1083,8 @@ public class NewEquivalentNodalGeneralValue {
           Shape masterShape = masterElement.getShape();
           // IMatrix cartesianNodalCoordsMatrix =
           // masterElement.getLocalCartesianNodalCoordsMatrix();
-          IMatrix shapeFunction = ((NewEnrichedShape) masterShape)
-              .getShapeFunction(natCoordFromMasterElem, masterElement, this.element);
+          IMatrix shapeFunction = ((NewEnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem,
+              masterElement, this.element);
           IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
           displacementOnPoint.scale(kappa);
 
@@ -1095,7 +1095,7 @@ public class NewEquivalentNodalGeneralValue {
           IVector directionVector = new IVector(2);
           directionVector.setElement(0, -1);
           directionVector.setElement(1, 0);
-          IVector traction = masterElement.getPointTraction(natCoordFromMasterElem, directionVector);
+          IVector traction = masterElement.getPointTraction2(natCoordFromMasterElem, directionVector, this.element);
 
           double j = p3.distance(p0) / 2;
 
@@ -1116,11 +1116,18 @@ public class NewEquivalentNodalGeneralValue {
         for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
           double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
 
-          double[] rst = new double[2];
-          rst[0] = naturalCoords[0];
-          rst[1] = -1;
-
-          // A-transforma coordenadas locais do elemento local em coordenadas globais
+          // point in
+          Shape l2 = new L2();
+          IMatrix cNL2 = new IMatrix(2, 2);
+          cNL2.setElement(0, 0, this.element.getIncidence().get(0).getX());
+          cNL2.setElement(0, 1, this.element.getIncidence().get(0).getY());
+          cNL2.setElement(1, 0, this.element.getIncidence().get(1).getX());
+          cNL2.setElement(1, 1, this.element.getIncidence().get(1).getY());
+          IVector pointL2 = new IVector(2);
+          IVector nL2 = l2.getShapeFunction(naturalCoords, null);
+          pointL2.mult(nL2, cNL2);
+          double[] rst = this.element.getNaturalCoords(new IPoint3d(pointL2.getElement(0), pointL2.getElement(1), 0.0))
+              .getCoords();
 
           // 1-pega o shape original(vai ser util para o calculo da transferencia de informacoes
           // entre
@@ -1159,8 +1166,8 @@ public class NewEquivalentNodalGeneralValue {
           Shape masterShape = masterElement.getShape();
           // IMatrix cartesianNodalCoordsMatrix =
           // masterElement.getLocalCartesianNodalCoordsMatrix();
-          IMatrix shapeFunction = ((NewEnrichedShape) masterShape)
-              .getShapeFunction(natCoordFromMasterElem, masterElement, this.element);
+          IMatrix shapeFunction = ((NewEnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem,
+              masterElement, this.element);
           IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
           displacementOnPoint.scale(kappa);
 
@@ -1178,7 +1185,7 @@ public class NewEquivalentNodalGeneralValue {
           directionVector.setElement(0, 0);
           directionVector.setElement(1, -1);
 
-          IVector traction = masterElement.getPointTraction(natCoordFromMasterElem, directionVector);
+          IVector traction = masterElement.getPointTraction2(natCoordFromMasterElem, directionVector, this.element);
 
           double j = p0.distance(p1) / 2;
 
@@ -1198,12 +1205,18 @@ public class NewEquivalentNodalGeneralValue {
         for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
           double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
 
-          double[] rst = new double[2];
-          rst[0] = 1;
-          rst[1] = naturalCoords[0];
-
-          // A-transforma coordenadas locais do elemento local em coordenadas globais
-
+          // point in
+          Shape l2 = new L2();
+          IMatrix cNL2 = new IMatrix(2, 2);
+          cNL2.setElement(0, 0, this.element.getIncidence().get(1).getX());
+          cNL2.setElement(0, 1, this.element.getIncidence().get(1).getY());
+          cNL2.setElement(1, 0, this.element.getIncidence().get(2).getX());
+          cNL2.setElement(1, 1, this.element.getIncidence().get(2).getY());
+          IVector pointL2 = new IVector(2);
+          IVector nL2 = l2.getShapeFunction(naturalCoords, null);
+          pointL2.mult(nL2, cNL2);
+          double[] rst = this.element.getNaturalCoords(new IPoint3d(pointL2.getElement(0), pointL2.getElement(1), 0.0))
+              .getCoords();
           // 1-pega o shape original(vai ser util para o calculo da transferencia de informacoes
           // entre
           // coordenadas globais e locais)
@@ -1241,8 +1254,8 @@ public class NewEquivalentNodalGeneralValue {
           Shape masterShape = masterElement.getShape();
           // IMatrix cartesianNodalCoordsMatrix =
           // masterElement.getLocalCartesianNodalCoordsMatrix();
-          IMatrix shapeFunction = ((NewEnrichedShape) masterShape)
-              .getShapeFunction(natCoordFromMasterElem, masterElement, this.element);
+          IMatrix shapeFunction = ((NewEnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem,
+              masterElement, this.element);
           IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
           displacementOnPoint.scale(kappa);
 
@@ -1253,7 +1266,7 @@ public class NewEquivalentNodalGeneralValue {
           IVector directionVector = new IVector(2);
           directionVector.setElement(0, 1);
           directionVector.setElement(1, 0);
-          IVector traction = masterElement.getPointTraction(natCoordFromMasterElem, directionVector);
+          IVector traction = masterElement.getPointTraction2(natCoordFromMasterElem, directionVector, this.element);
 
           double j = p1.distance(p2) / 2;
 
@@ -1274,11 +1287,18 @@ public class NewEquivalentNodalGeneralValue {
         for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
           double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
 
-          double[] rst = new double[2];
-          rst[0] = naturalCoords[0];
-          rst[1] = 1;
-
-          // A-transforma coordenadas locais do elemento local em coordenadas globais
+          // point in
+          Shape l2 = new L2();
+          IMatrix cNL2 = new IMatrix(2, 2);
+          cNL2.setElement(0, 0, this.element.getIncidence().get(2).getX());
+          cNL2.setElement(0, 1, this.element.getIncidence().get(2).getY());
+          cNL2.setElement(1, 0, this.element.getIncidence().get(0).getX());
+          cNL2.setElement(1, 1, this.element.getIncidence().get(0).getY());
+          IVector pointL2 = new IVector(2);
+          IVector nL2 = l2.getShapeFunction(naturalCoords, null);
+          pointL2.mult(nL2, cNL2);
+          double[] rst = this.element.getNaturalCoords(new IPoint3d(pointL2.getElement(0), pointL2.getElement(1), 0.0))
+              .getCoords();
 
           // 1-pega o shape original(vai ser util para o calculo da transferencia de informacoes
           // entre
@@ -1317,8 +1337,8 @@ public class NewEquivalentNodalGeneralValue {
           Shape masterShape = masterElement.getShape();
           // IMatrix cartesianNodalCoordsMatrix =
           // masterElement.getLocalCartesianNodalCoordsMatrix();
-          IMatrix shapeFunction = ((NewEnrichedShape) masterShape)
-              .getShapeFunction(natCoordFromMasterElem, masterElement, this.element);
+          IMatrix shapeFunction = ((NewEnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem,
+              masterElement, this.element);
           IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
           displacementOnPoint.scale(kappa);
 
@@ -1329,7 +1349,7 @@ public class NewEquivalentNodalGeneralValue {
           IVector directionVector = new IVector(2);
           directionVector.setElement(0, 0);
           directionVector.setElement(1, 1);
-          IVector traction = masterElement.getPointTraction(natCoordFromMasterElem, directionVector);
+          IVector traction = masterElement.getPointTraction2(natCoordFromMasterElem, directionVector, this.element);
 
           double j = p2.distance(p3) / 2;
 
@@ -1779,7 +1799,7 @@ public class NewEquivalentNodalGeneralValue {
     ArrayList<Integer> boundaryInfo = ((ArrayList<Integer>) ((GFemElement) this.element)
         .getElementValues("BOUNDARY_INFORMATION"));
 
-    if (boundaryInfo.size() == 3) {
+    if (boundaryInfo.size() == 4) {
       if (boundaryInfo.get(0) == 5) {
         // first edge
         for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
@@ -1877,15 +1897,25 @@ public class NewEquivalentNodalGeneralValue {
       }
     }
 
-    if (boundaryInfo.size() == 4) {
+    if (boundaryInfo.size() == 3) {
       if (boundaryInfo.get(0) == 5) {
         // first edge
         for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
           double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
 
-          double[] rst = new double[2];
-          rst[0] = naturalCoords[0];
-          rst[1] = -1;
+          // point in
+          Shape l2 = new L2();
+          IMatrix cNL2 = new IMatrix(2, 2);
+          cNL2.setElement(0, 0, this.element.getIncidence().get(0).getX());
+          cNL2.setElement(0, 1, this.element.getIncidence().get(0).getY());
+          cNL2.setElement(1, 0, this.element.getIncidence().get(1).getX());
+          cNL2.setElement(1, 1, this.element.getIncidence().get(1).getY());
+          IVector pointL2 = new IVector(2);
+          IVector nL2 = l2.getShapeFunction(naturalCoords, null);
+          pointL2.mult(nL2, cNL2);
+          double[] rst = this.element.getNaturalCoords(new IPoint3d(pointL2.getElement(0), pointL2.getElement(1), 0.0))
+              .getCoords();
+          // finish point
 
           IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
 
@@ -1907,9 +1937,19 @@ public class NewEquivalentNodalGeneralValue {
         for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
           double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
 
-          double[] rst = new double[2];
-          rst[0] = 1;
-          rst[1] = naturalCoords[0];
+          // point in
+          Shape l2 = new L2();
+          IMatrix cNL2 = new IMatrix(2, 2);
+          cNL2.setElement(0, 0, this.element.getIncidence().get(1).getX());
+          cNL2.setElement(0, 1, this.element.getIncidence().get(1).getY());
+          cNL2.setElement(1, 0, this.element.getIncidence().get(2).getX());
+          cNL2.setElement(1, 1, this.element.getIncidence().get(2).getY());
+          IVector pointL2 = new IVector(2);
+          IVector nL2 = l2.getShapeFunction(naturalCoords, null);
+          pointL2.mult(nL2, cNL2);
+          double[] rst = this.element.getNaturalCoords(new IPoint3d(pointL2.getElement(0), pointL2.getElement(1), 0.0))
+              .getCoords();
+          // finish point
 
           IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
 
@@ -1931,9 +1971,19 @@ public class NewEquivalentNodalGeneralValue {
         for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
           double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
 
-          double[] rst = new double[2];
-          rst[0] = naturalCoords[0];
-          rst[1] = 1;
+          // point in
+          Shape l2 = new L2();
+          IMatrix cNL2 = new IMatrix(2, 2);
+          cNL2.setElement(0, 0, this.element.getIncidence().get(2).getX());
+          cNL2.setElement(0, 1, this.element.getIncidence().get(2).getY());
+          cNL2.setElement(1, 0, this.element.getIncidence().get(0).getX());
+          cNL2.setElement(1, 1, this.element.getIncidence().get(0).getY());
+          IVector pointL2 = new IVector(2);
+          IVector nL2 = l2.getShapeFunction(naturalCoords, null);
+          pointL2.mult(nL2, cNL2);
+          double[] rst = this.element.getNaturalCoords(new IPoint3d(pointL2.getElement(0), pointL2.getElement(1), 0.0))
+              .getCoords();
+          // finish point
 
           IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
 
@@ -1981,10 +2031,10 @@ public class NewEquivalentNodalGeneralValue {
     }
 
     // IVector naturalCoordsInGlobalCoords = this.element.getCartesianPointCoords(naturalCoords);
-    IMatrix localDerivates = ((NewEnrichedShape) this.element.getShape())
-        .getDerivedShapeFunction(naturalCoords, this.element, this.element);
-    IMatrix shape = ((NewEnrichedShape) this.element.getShape()).getShapeFunction(naturalCoords,
+    IMatrix localDerivates = ((NewEnrichedShape) this.element.getShape()).getDerivedShapeFunction(naturalCoords,
         this.element, this.element);
+    IMatrix shape = ((NewEnrichedShape) this.element.getShape()).getShapeFunction(naturalCoords, this.element,
+        this.element);
     IMatrix n = this.element.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
     return n;
   }

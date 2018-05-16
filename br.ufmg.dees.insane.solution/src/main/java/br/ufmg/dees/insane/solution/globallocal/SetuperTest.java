@@ -2,13 +2,11 @@ package br.ufmg.dees.insane.solution.globallocal;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemPlaneStress;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
@@ -24,11 +22,13 @@ import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
-import br.ufmg.dees.insane.solution.globallocal.globalsetuper.GlobalProblemSetuperGFem;
-import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalProblemParser;
-import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuperGfem;
-import br.ufmg.dees.insane.solution.globallocal.solutionmanager.GlobalLocalCyclesLinear;
-import br.ufmg.dees.insane.solution.globallocal.solutionmanager.GlobalLocalLinear;
+import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuper;
+import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
+import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuper;
+import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearSimulationManager;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearWithCyclesSimulationManager;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -51,30 +51,31 @@ import java.util.ArrayList;
  *
  */
 public class SetuperTest {
-
+  
+  // -------- # INPUT - CHANGE THE KEY BEFORE RUNNING THE TESTS # -------
+  /**
+   * Key to change the GLSM object and avoid the need of commenting the code
+   * every time. 
+   * TRUE = GlobalLocalLinearWithCyclesSimulationManager
+   * FALSE = GlobalLocalLinearSimulationManager
+   */
+  static boolean isWithCycles = true;
+  static String glsmType = "";
+  static String globalModelType = "";
+  static String localModelType = "";
+  // ---------------------------------------------------------------------
+  
   // # TEST CLASS ATTRIBUTES #
-
-  /** GlobalSetuperGfem. */
-  GlobalProblemSetuperGFem globalSetuperGfem = new GlobalProblemSetuperGFem();
-
-  /** LocalSetuperGfem. */
-  LocalSetuperGfem localSetuperGfem = new LocalSetuperGfem();
 
   /** GlobalLocalDataManager. */
   GlobalLocalDataManager gldm = new GlobalLocalDataManager();
 
-  /** LocalProblemParser. */
-  LocalProblemParser lparser = new LocalProblemParser();
-
-  /** GlobalLocalLinear. */
-  GlobalLocalLinear glLinear = new GlobalLocalLinear();
-
-  /** GlobalLocalLinear. */
-  GlobalLocalCyclesLinear glCyclesLinear = new GlobalLocalCyclesLinear();
+  /** GlobalLocalSimulationManager. */
+  GlobalLocalSimulationManager glsm;
 
   /** Manually filled global Model. */
   GFemModel global;
-
+  
   // # END TEST CLASS ATTRIBUTES #
 
   // # MAIN TO CALL THE TESTS #
@@ -92,31 +93,20 @@ public class SetuperTest {
 
     SetuperTest setuperTest = new SetuperTest();
 
-    setuperTest.setUp();
+    if (isWithCycles) {
+     
+      glsmType = GlobalLocalLinearWithCyclesSimulationManager.class.getSimpleName();
+      setuperTest.prepareTest();
+      setuperTest.testGlobalCyclesLocalLinear();
+    
+    } else {
+      
+      glsmType = GlobalLocalLinearSimulationManager.class.getSimpleName();
+      setuperTest.prepareTest();
+      setuperTest.testGlobalLocalLinear();
+      
+    }
 
-    // setuperTest.testGetGlobalElementsForLocalModel();
-
-    // setuperTest.testGetGlobalEnrichedNodes();
-
-    // setuperTest.testSetBoundaryInformation();
-
-    // setuperTest.testGetLocalModelTfmHeds();
-
-    // setuperTest.testSetLocalElementsStage1();
-
-    // setuperTest.testSetLocalElementsStage2();
-
-    // setuperTest.testSetLocalElementsStage3();
-
-    // setuperTest.testCreateGlDofs();
-
-    // setuperTest.testEraseGfemGlobalDofs();
-
-    // setuperTest.testBuildLocalModel();
-
-    // setuperTest.testGlobalLocalLinear();
-
-    setuperTest.testGlobalCyclesLocalLinear();
   }
 
   // # TEST CLASS METHODS #
@@ -124,59 +114,48 @@ public class SetuperTest {
   /**
    * Sets up the Insane models for tests.
    */
-  public void setUp() {
-
-    gldm.setGlobalModel(this.fillGlobalModel());
-
-    localSetuperGfem.setGlobalLocalDataManager(gldm);
-
-    globalSetuperGfem.setGlobalLocalDataManager(gldm);
-    globalSetuperGfem.setLocalSetuperGfem(localSetuperGfem);
-    globalSetuperGfem.setGlobalSolverType(1);
-
-    // SimulationManager - GlobalLocalLinear
-    glLinear.setGlobalLocalDataManager(gldm);
-    glLinear.setGlobalSetuper(globalSetuperGfem);
-    glLinear.setLocalSetuper(localSetuperGfem);
-
-    // SimilationManager - GlobalLocalCyclesLinear
-    glCyclesLinear.setGlobalLocalDataManager(gldm);
-    glCyclesLinear.setGlobalSetuper(globalSetuperGfem);
-    glCyclesLinear.setLocalSetuper(localSetuperGfem);
-    glCyclesLinear.setGlobalLocalCycles(4);
+  public void prepareTest() {
+    // Filling global model
+    Model model = this.fillGlobalModel();
+    
+    // The simulation manager
+    glsm = GlobalLocalSimulationManager.createInstance(glsmType, globalModelType, localModelType);
+    if (glsm instanceof GlobalLocalLinearWithCyclesSimulationManager) {
+      glsm.setGlobalLocalCycles(4);
+    }
+    glsm.getGlobalLocalDataManager().setGlobalModel(model);
 
     // Local Model properties
-
-    localSetuperGfem.setLocalCenterPoint(new IPoint3d(0, 10, 0));
-    localSetuperGfem.setHeight(5.0);
-    localSetuperGfem.setWidth(5.0);
-    localSetuperGfem.setDivisionsNumber(2);
-    localSetuperGfem.setBoundaryInformationNumber(5);
-    localSetuperGfem.setLocalSolverType(1);
-    this.localSetuperGfem.setKappaParameter(1E4);
-    this.localSetuperGfem.setPenaltyParameter(3E10);
+    glsm.setLocalProblemCenterPoint(new IPoint3d(0, 10, 0));
+    glsm.setLocalProblemHeight(5.0);
+    glsm.setLocalProblemWidth(5.0);
+    glsm.setDivisionsNumber(2);
+    glsm.setBoundaryInformationNumber(3);
+    glsm.setLocalSolverType(1);
+    this.glsm.setKappaParameter(0);
+    this.glsm.setPenaltyParameter(3E6);
 
     // Label
-    this.localSetuperGfem.setLocalLabel("localModel");
+    this.glsm.setLocalLabel(localModelType);
 
     // AnalysisModel
     AnalysisModel am = new GFemPlaneStress();
-    this.localSetuperGfem.setLocalAnalysisModel(am);
+    this.glsm.setLocalAnalysisModel(am);
 
     // ProblemDriver
     ProblemDriver pd = new GFemParametric();
-    this.localSetuperGfem.setLocalProblemDriver(pd);
+    this.glsm.setLocalProblemDriver(pd);
 
     // ConstitutiveModel
     ConstitutiveModel cm = new LinearElasticConstModel();
-    this.localSetuperGfem.setLocalConstitutiveModel(cm);
+    this.glsm.setLocalConstitutiveModel(cm);
 
     // Material
     Material mat = Material.createInstance("LinearElasticIsotropic");
     mat.setLabel("mat");
     mat.setMaterialValues(Material.ELASTICITY, 20000);
     mat.setMaterialValues(Material.POISSON, 0.2);
-    this.localSetuperGfem.setLocalMaterial(mat);
+    this.glsm.setLocalMaterial(mat);
 
     // Degenerations
     PrescribedDegeneration deg = new PrescribedDegeneration();
@@ -184,7 +163,7 @@ public class SetuperTest {
     deg.setMaterial(mat);
     deg.setOriginalLabel("deg");
     deg.setLabel("deg");
-    this.localSetuperGfem.setLocalDegeneration(deg);
+    this.glsm.setLocalDegeneration(deg);
 
     // Enrichment
 
@@ -202,175 +181,17 @@ public class SetuperTest {
     enrich.setEnrichmentParameters(parX, parY, parZ);
     ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
     enrichList.add(enrich);
-    this.localSetuperGfem.setLocalEnrichmentsList(enrichList);
+    this.glsm.setLocalEnrichmentsList(enrichList);
 
   }
 
-  /**
-   * testGetGlobalElementsForLocalModel.
-   */
-  public void testGetGlobalElementsForLocalModel() {
-    System.out.println("\n### testGetGlobalElementsForLocalModel");
-    ArrayList<Element> globalElements = this.localSetuperGfem.getGlobalElementsForLocalModel();
-    for (Element element : globalElements) {
-      System.out.println("Global Elements for Local Model: " + element.getLabel());
-    }
-  }
-
-  /**
-   * testGetGlobalEnrichedNodes.
-   */
-  public void testGetGlobalEnrichedNodes() {
-    System.out.println("\n### testGetGlobalEnrichedNodes");
-    ArrayList<Node> globalEnriched = this.globalSetuperGfem.getAllEnrichedGlobalNodes();
-
-    for (Node node : globalEnriched) {
-      System.out.println("Global Enriched Nodes: " + node.getLabel());
-    }
-  }
-
-  /**
-   * testSetBoundaryInformation.
-   */
-  public void testSetBoundaryInformation() {
-    System.out.println("\n### testGetBoundaryInformation");
-
-    this.localSetuperGfem.setBoundaryInformation();
-
-    for (Model localModel : this.gldm.getLocalModelsList()) {
-
-      for (Element localElement : localModel.getElementsList()) {
-
-        ArrayList<Integer> boundaryInformation = (ArrayList<Integer>) localElement
-            .getElementValues(GFemElement.BOUNDARY_INFORMATION);
-        System.out.println("Elemento local " + localElement.getLabel() + " : " + boundaryInformation);
-
-      }
-    }
-
-  }
-
-  /**
-   * testGetLocalModelTFMHeds.
-   */
-  public void testGetLocalModelTfmHeds() {
-    System.out.println("\n### testGetLocalModelTFMHeds");
-    System.out.println("Heds gerada a partir da divisão das arestas do modelo global preenchido nesta classe teste");
-
-    HalfEdgeDataStructure localMesh = this.localSetuperGfem.getLocalModelTfmHeds();
-
-  }
-
-  /**
-   * testSetLocalElementsStage1.
-   */
-  public void testSetLocalElementsStage1() {
-
-    System.out.println("\n### testSetLocalElementsStage1");
-
-    this.globalSetuperGfem.setLocalElementsStage1();
-
-    Model global = this.gldm.getGlobalModel();
-
-    for (Element globalElement : global.getElementsList()) {
-      ArrayList<Element> localElements = (ArrayList<Element>) globalElement.getElementValues("LOCAL_ELEMENTS");
-      for (int i = 0; i < localElements.size(); i++) {
-        System.out.println(
-            "LOCAL_ELEMENTS do elemento global " + globalElement.getLabel() + ":  " + localElements.get(i).getLabel());
-      }
-    }
-
-  }
-
-  /**
-   * testSetLocalElementsStage2.
-   */
-  public void testSetLocalElementsStage2() {
-
-    System.out.println("\n### testSetLocalElementsStage2");
-
-    localSetuperGfem.setGlobalElement();
-
-    localSetuperGfem.setLocalElementsStage2();
-
-    Model local = this.gldm.getLocalModelsList().get(0);
-    for (Element localElement : local.getElementsList()) {
-      ArrayList<Element> localElements2 = (ArrayList<Element>) localElement.getElementValues("LOCAL_ELEMENTS");
-      for (int i = 0; i < localElements2.size(); i++) {
-        System.out.println(
-            "LOCAL_ELEMENTS do elemento local " + localElement.getLabel() + ":  " + localElements2.get(i).getLabel());
-      }
-    }
-  }
-
-  /**
-   * testSetLocalElementsStage3.
-   */
-  public void testSetLocalElementsStage3() {
-
-    System.out.println("\n### testSet2LocalElementsStage3");
-
-    globalSetuperGfem.setLocalElementsStage3();
-
-    Model global = this.gldm.getGlobalModel();
-
-    for (Element globalElement : global.getElementsList()) {
-      ArrayList<Element> localElements = (ArrayList<Element>) globalElement.getElementValues("LOCAL_ELEMENTS");
-      for (int i = 0; i < localElements.size(); i++) {
-        System.out.println(
-            "LOCAL_ELEMENTS do elemento global " + globalElement.getLabel() + ":  " + localElements.get(i).getLabel());
-      }
-    }
-
-  }
-
-  /**
-   * testCreateGlDofs.
-   */
-  public void testCreateGlDofs() {
-    System.out.println("\n### testCreateGlDofs");
-
-    globalSetuperGfem.createGlDofs();
-
-    Model global = this.gldm.getGlobalModel();
-
-    for (Node node : global.getNodesList()) {
-      for (int i = 0; i < node.getNodeValues(Node.DOF_LABELS).getSize(); i++) {
-        System.out.println("Nó " + node.getLabel() + " " + node.getNodeValues(Node.DOF_LABELS).getStringPointValue(i));
-      }
-
-      for (int i = 0; i < node.getNodeValues(Node.DOF_LABELS).getSize(); i++) {
-        System.out.println("Nó " + node.getLabel() + " " + node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i));
-      }
-
-    }
-  }
-
-  /**
-   * testEraseGfemGlobalDofs.
-   */
-  public void testEraseGfemGlobalDofs() { // Não funciona sem state variables nos nós!
-    System.out.println("\n### testEraseGfemGlobalDofs");
-
-    globalSetuperGfem.eraseGFemGlobalDofs();
-  }
-
-  /**
-   * testBuildLocalModel.
-   */
-  public void testBuildLocalModel() {
-    System.out.println("\n### testBuildLocalModel");
-
-    localSetuperGfem.buildLocalModel();
-  }
-
+  //
   /**
    * testGlobalLocalLinear.
    */
   public void testGlobalLocalLinear() {
     System.out.println("\n### testGlobalLocalLinear");
-
-    glLinear.execute();
+    glsm.execute();
   }
 
   /**
@@ -378,8 +199,7 @@ public class SetuperTest {
    */
   public void testGlobalCyclesLocalLinear() {
     System.out.println("\n### testGlobalLocalCyclesLinear");
-
-    glCyclesLinear.execute();
+    glsm.execute();
   }
 
   /**
@@ -391,7 +211,9 @@ public class SetuperTest {
     this.global = new GFemModel();
 
     // Label
-    this.global.setLabel("Global");
+    this.global.setLabel(GFemModel.class.getSimpleName());
+    globalModelType = GFemModel.class.getSimpleName();
+    localModelType = globalModelType;
 
     // Analysis Model
     AnalysisModel am = new GFemPlaneStress();
@@ -623,5 +445,172 @@ public class SetuperTest {
     return this.global;
 
   } // end fillGlobalModel
+
+  /**
+   * // * testGetGlobalElementsForLocalModel. //
+   */
+  // public void testGetGlobalElementsForLocalModel() {
+  // System.out.println("\n### testGetGlobalElementsForLocalModel");
+  // ArrayList<Element> globalElements = this.localSetuperGfem.getGlobalElementsForLocalModel();
+  // for (Element element : globalElements) {
+  // System.out.println("Global Elements for Local Model: " + element.getLabel());
+  // }
+  // }
+  //
+  /// **
+  // * testGetGlobalEnrichedNodes.
+  // */
+  // public void testGetGlobalEnrichedNodes() {
+  // System.out.println("\n### testGetGlobalEnrichedNodes");
+  // ArrayList<Node> globalEnriched = this.globalSetuperGfem.getAllEnrichedGlobalNodes();
+  //
+  // for (Node node : globalEnriched) {
+  // System.out.println("Global Enriched Nodes: " + node.getLabel());
+  // }
+  // }
+  //
+  /// **
+  // * testSetBoundaryInformation.
+  // */
+  // public void testSetBoundaryInformation() {
+  // System.out.println("\n### testGetBoundaryInformation");
+  //
+  // this.localSetuperGfem.setBoundaryInformation();
+  //
+  // for (Model localModel : this.gldm.getLocalModelsList()) {
+  //
+  // for (Element localElement : localModel.getElementsList()) {
+  //
+  // ArrayList<Integer> boundaryInformation = (ArrayList<Integer>) localElement
+  // .getElementValues(GFemElement.BOUNDARY_INFORMATION);
+  // System.out.println("Elemento local " + localElement.getLabel() + " : " + boundaryInformation);
+  //
+  // }
+  // }
+  //
+  // }
+  //
+  /// **
+  // * testGetLocalModelTFMHeds.
+  // */
+  // public void testGetLocalModelTfmHeds() {
+  // System.out.println("\n### testGetLocalModelTFMHeds");
+  // System.out.println("Heds gerada a partir da divisão das arestas do modelo global preenchido
+  // nesta classe teste");
+  //
+  // HalfEdgeDataStructure localMesh = this.localSetuperGfem.getLocalModelTfmHeds();
+  //
+  // }
+  //
+  /// **
+  // * testSetLocalElementsStage1.
+  // */
+  // public void testSetLocalElementsStage1() {
+  //
+  // System.out.println("\n### testSetLocalElementsStage1");
+  //
+  // this.globalSetuperGfem.setLocalElementsStage1();
+  //
+  // Model global = this.gldm.getGlobalModel();
+  //
+  // for (Element globalElement : global.getElementsList()) {
+  // ArrayList<Element> localElements = (ArrayList<Element>)
+  // globalElement.getElementValues("LOCAL_ELEMENTS");
+  // for (int i = 0; i < localElements.size(); i++) {
+  // System.out.println(
+  // "LOCAL_ELEMENTS do elemento global " + globalElement.getLabel() + ": " +
+  // localElements.get(i).getLabel());
+  // }
+  // }
+  //
+  // }
+  //
+  /// **
+  // * testSetLocalElementsStage2.
+  // */
+  // public void testSetLocalElementsStage2() {
+  //
+  // System.out.println("\n### testSetLocalElementsStage2");
+  //
+  // localSetuperGfem.setGlobalElement();
+  //
+  // localSetuperGfem.setLocalElementsStage2();
+  //
+  // Model local = this.gldm.getLocalModelsList().get(0);
+  // for (Element localElement : local.getElementsList()) {
+  // ArrayList<Element> localElements2 = (ArrayList<Element>)
+  // localElement.getElementValues("LOCAL_ELEMENTS");
+  // for (int i = 0; i < localElements2.size(); i++) {
+  // System.out.println(
+  // "LOCAL_ELEMENTS do elemento local " + localElement.getLabel() + ": " +
+  // localElements2.get(i).getLabel());
+  // }
+  // }
+  // }
+  //
+  /// **
+  // * testSetLocalElementsStage3.
+  // */
+  // public void testSetLocalElementsStage3() {
+  //
+  // System.out.println("\n### testSet2LocalElementsStage3");
+  //
+  // globalSetuperGfem.setLocalElementsStage3();
+  //
+  // Model global = this.gldm.getGlobalModel();
+  //
+  // for (Element globalElement : global.getElementsList()) {
+  // ArrayList<Element> localElements = (ArrayList<Element>)
+  // globalElement.getElementValues("LOCAL_ELEMENTS");
+  // for (int i = 0; i < localElements.size(); i++) {
+  // System.out.println(
+  // "LOCAL_ELEMENTS do elemento global " + globalElement.getLabel() + ": " +
+  // localElements.get(i).getLabel());
+  // }
+  // }
+  //
+  // }
+  //
+  /// **
+  // * testCreateGlDofs.
+  // */
+  // public void testCreateGlDofs() {
+  // System.out.println("\n### testCreateGlDofs");
+  //
+  // globalSetuperGfem.createGlDofs();
+  //
+  // Model global = this.gldm.getGlobalModel();
+  //
+  // for (Node node : global.getNodesList()) {
+  // for (int i = 0; i < node.getNodeValues(Node.DOF_LABELS).getSize(); i++) {
+  // System.out.println("Nó " + node.getLabel() + " " +
+  // node.getNodeValues(Node.DOF_LABELS).getStringPointValue(i));
+  // }
+  //
+  // for (int i = 0; i < node.getNodeValues(Node.DOF_LABELS).getSize(); i++) {
+  // System.out.println("Nó " + node.getLabel() + " " +
+  // node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i));
+  // }
+  //
+  // }
+  // }
+  //
+  /// **
+  // * testEraseGfemGlobalDofs.
+  // */
+  // public void testEraseGfemGlobalDofs() { // Não funciona sem state variables nos nós!
+  // System.out.println("\n### testEraseGfemGlobalDofs");
+  //
+  // globalSetuperGfem.eraseGFemGlobalDofs();
+  // }
+  //
+  /// **
+  // * testBuildLocalModel.
+  // */
+  // public void testBuildLocalModel() {
+  // System.out.println("\n### testBuildLocalModel");
+  //
+  // localSetuperGfem.buildLocalProblem();
+  // }
 
 } // end class

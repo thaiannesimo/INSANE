@@ -1,4 +1,4 @@
-package br.ufmg.dees.insane.solution.globallocal.localsetuper;
+package br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
@@ -75,35 +75,35 @@ public class LocalProblemParser {
    * 
    * @return A local Model.
    */
-  public static GFemModel buildFemModel(HalfEdgeDataStructure localHeds, String localLabel,
+  public static GFemModel translateMeshToModel(HalfEdgeDataStructure localHeds, String localLabel,
       AnalysisModel localAnalysisModel, ProblemDriver localProblemDriver, Material localMaterial,
       Degeneration localDegeneration, ConstitutiveModel localConstitutiveModel, LoadCombination localLoadCombination,
       ArrayList<EnrichmentType> localEnrichmentsList, double kappaParameter, double penaltyParameter) {
 
-    GFemModel model = fillNodesAndElementsList(localHeds, localAnalysisModel, localProblemDriver, localDegeneration,
+    GFemModel localModel = fillNodesAndElementsList(localHeds, localAnalysisModel, localProblemDriver, localDegeneration,
         localConstitutiveModel, localEnrichmentsList, kappaParameter, penaltyParameter);
 
-    model.setLabel(localLabel);
+    localModel.setLabel(localLabel);
 
-    model.setGlobalAnalysisModel(localAnalysisModel);
+    localModel.setGlobalAnalysisModel(localAnalysisModel);
 
-    model.add(localAnalysisModel);
+    localModel.add(localAnalysisModel);
 
-    model.setProblemDriver(localProblemDriver);
+    localModel.setProblemDriver(localProblemDriver);
 
-    model.add(localMaterial);
+    localModel.add(localMaterial);
 
-    model.add(localDegeneration);
+    localModel.add(localDegeneration);
 
-    model.add(localConstitutiveModel);
+    localModel.add(localConstitutiveModel);
 
-    model.setKappaParameter(kappaParameter);
+    localModel.setKappaParameter(kappaParameter);
 
-    model.setPenaltyParameter(penaltyParameter);
+    localModel.setPenaltyParameter(penaltyParameter);
 
     if (localEnrichmentsList != null) {
       for (EnrichmentType enrichment : localEnrichmentsList) {
-        model.add(enrichment);
+        localModel.add(enrichment);
 
       }
     }
@@ -123,10 +123,10 @@ public class LocalProblemParser {
     lcomb.setLabel("lcomb");
     lcomb.add(lcase);
 
-    model.add(load);
-    model.add(lcomb);
+    localModel.add(load);
+    localModel.add(lcomb);
 
-    return model;
+    return localModel;
   }
 
   /**

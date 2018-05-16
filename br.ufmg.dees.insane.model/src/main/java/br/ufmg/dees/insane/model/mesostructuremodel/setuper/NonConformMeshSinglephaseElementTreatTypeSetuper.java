@@ -115,7 +115,8 @@ public class NonConformMeshSinglephaseElementTreatTypeSetuper implements Setuper
          * If elm has changed dgns, init element again (re-inits the
          * degenerations, among other things)
          */
-        initElement(element);
+        // TODO set if(hasAlreadyBeenInit) in Element
+        //initElement(element);
       }
 
     } // end for each element
