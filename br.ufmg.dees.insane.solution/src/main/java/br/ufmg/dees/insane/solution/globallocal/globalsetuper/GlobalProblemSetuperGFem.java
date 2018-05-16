@@ -1,8 +1,5 @@
 package br.ufmg.dees.insane.solution.globallocal.globalsetuper;
 
-import java.util.ArrayList;
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
@@ -15,12 +12,16 @@ import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.gfemmodel.shape.NewEnrichedShape;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.solution.globallocal.localsetuper.LocalSetuperGfem;
+import br.ufmg.dees.insane.solution.globallocal.solutionmanager.GlobalLocalStrategy;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+
+import java.util.ArrayList;
+import java.util.ListIterator;
 
 /**
  * This class prepares (sets-up) a particularly GFEM model, known as global model, in the so-called
