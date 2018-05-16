@@ -404,6 +404,7 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
           shapeFunction, cartesianNodalCoordsMatrix);
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
       matrixB.transpose();
+      IVector stress = new IVector(((GlobalLocalDegeneration) gns).mountDualInternalVariableVector(((GFemElement) e).getPointInternalVariables2(naturalCoords, eSon)));
       f.mul(matrixB, ((GlobalLocalDegeneration) gns)
           .mountDualInternalVariableVector(((GFemElement) e).getPointInternalVariables2(naturalCoords, eSon)));
       double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);

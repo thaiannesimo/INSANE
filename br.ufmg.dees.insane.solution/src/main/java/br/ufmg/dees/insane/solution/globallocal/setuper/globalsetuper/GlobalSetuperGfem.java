@@ -8,7 +8,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichmentNotNestedIntegration;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.NewGlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
@@ -444,7 +444,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
     for (Node globalNode : globalEnrichedNodes) {
 
-      EnrichmentType enrichmentGl = new GlobalLocalEnrichmentNotNestedIntegration();
+      EnrichmentType enrichmentGl = new NewGlobalLocalEnrichment();
       enrichmentGl.setLabel("GlobalLocalEnrichment");
 
       ArrayList<EnrichmentType> enrichmentArray = globalNode.getArrayNodeValues(Node.ENRICHMENT_TYPE);

@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
-public class SteadyStateLocalProblem extends Solution {
+public class SteadyStateSecant extends Solution {
 
   private final LinearEquationSystems sel = new LinearEquationSystems();
   private Assembler assembler;

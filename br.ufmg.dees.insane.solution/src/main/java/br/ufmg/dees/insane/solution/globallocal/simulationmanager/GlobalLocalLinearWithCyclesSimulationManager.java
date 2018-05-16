@@ -72,8 +72,10 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
   public void solveLocalProblem() {
 
     System.out.println("\nSolving Local Problem");
-
+    
     // Considering only one local Model
+    this.setUpLocalProblem();
+
     Model localModel = globalLocalDataManager.getLocalModelsList().get(0);
 
     localAssembler.setModel(localModel);

@@ -22,6 +22,8 @@ import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.globallocal.GfemParametricNotNestedIntegration;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearNotNestedIntegration;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearSimulationManager;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearWithCyclesSimulationManager;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.loads.LoadCase;
@@ -61,12 +63,6 @@ public class TestLarissa {
   /** GlobalLocalSimulationManager. */
   GlobalLocalSimulationManager glsm;
 
-  // /** GlobalLocalLinear. */
-  // GlobalLocalLinear glLinear = new GlobalLocalLinear();
-
-  /** GlobalLocalLinear. */
-  GlobalLocalLinearNotNestedIntegration glNotNested = new GlobalLocalLinearNotNestedIntegration();
-
   /** Manually filled global Model. */
   GFemModel global;
 
@@ -89,32 +85,10 @@ public class TestLarissa {
   public static void main(String[] args) {
 
     TestLarissa setuperTest = new TestLarissa();
-
-    setuperTest.setUp();
-
-    // setuperTest.testGetGlobalElementsForLocalModel();
-
-    // setuperTest.testGetGlobalEnrichedNodes();
-
-    // setuperTest.testSetBoundaryInformation();
-
-    // setuperTest.testGetLocalModelTfmHeds();
-
-    // setuperTest.testSetLocalElementsStage1();
-
-    // setuperTest.testSetLocalElementsStage2();
-
-    // setuperTest.testSetLocalElementsStage3();
-
-    // setuperTest.testCreateGlDofs();
-
-    // setuperTest.testEraseGfemGlobalDofs();
-
-    // setuperTest.testBuildLocalModel();
-
-    // setuperTest.testGlobalLocalLinear();
-
-    setuperTest.testGlobalLocalNotNestedIntegration();
+    
+    glsmType = GlobalLocalLinearNotNestedIntegration.class.getSimpleName();
+    setuperTest.prepareTest();
+    setuperTest.testGlobalLocalNotNestedIntegration(); 
   }
 
   // # TEST CLASS METHODS #
@@ -122,33 +96,36 @@ public class TestLarissa {
   /**
    * Sets up the Insane models for tests.
    */
-  public void setUp() {
-
-    // gldm.setGlobalModel(this.fillGlobalModel());
+  public void prepareTest() {
 
     ArrayList<Model> localModelsList = new ArrayList<Model>();
-    localModelsList.add(this.fillLocalModel2());
-    gldm.setLocalModelsList(localModelsList);
-
-    gldm.setGlobalModel(this.fillGlobalModel2());
+    localModelsList.add(this.fillLocalModel3());
+    
+    Model globalModel = this.fillGlobalModel3();
+    
+    glsm = GlobalLocalLinearNotNestedIntegration.createInstance(glsmType, globalModelType, localModelType);
+    if (glsm instanceof GlobalLocalLinearWithCyclesSimulationManager) {
+      glsm.setGlobalLocalCycles(4);
+    }
+    glsm.getGlobalLocalDataManager().setGlobalModel(globalModel);
+    glsm.getGlobalLocalDataManager().setLocalModelsList(localModelsList);
 
     // Adicao do step para teste
     // gldm.getGlobalModel().getElement("elm2").setElementValues(GFemElement.STEP_GL, 2);
     // gldm.getLocalModelsList().get(0).getElement("elm1l").setElementValues(GFemElement.STEP_GL,
     // 2);
-    gldm.getLocalModelsList().get(0).getElement("elm1l").setElementValues("GLOBAL_ELEMENT",
-        gldm.getGlobalModel().getElement("elm2"));
-    gldm.getLocalModelsList().get(0).getElement("elm2l").setElementValues("GLOBAL_ELEMENT",
-        gldm.getGlobalModel().getElement("elm3"));
-    gldm.getLocalModelsList().get(0).getElement("elm3l").setElementValues("GLOBAL_ELEMENT",
-        gldm.getGlobalModel().getElement("elm6"));
-    gldm.getLocalModelsList().get(0).getElement("elm4l").setElementValues("GLOBAL_ELEMENT",
-        gldm.getGlobalModel().getElement("elm7"));
+    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm1l").setElementValues("GLOBAL_ELEMENT",
+        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm2"));
+    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm2l").setElementValues("GLOBAL_ELEMENT",
+        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm3"));
+    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm3l").setElementValues("GLOBAL_ELEMENT",
+        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm6"));
+    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm4l").setElementValues("GLOBAL_ELEMENT",
+        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm7"));
 
     // SimilationManager - GlobalLocalLinearNotNestedIntegration
-    glNotNested.setGlobalLocalDataManager(gldm);
-    glNotNested.setGlobalSolverType(1);
-    glNotNested.setLocalSolverType(1);
+    glsm.setGlobalSolverType(1);
+    glsm.setLocalSolverType(1);
 
   }
 
@@ -158,7 +135,7 @@ public class TestLarissa {
   public void testGlobalLocalNotNestedIntegration() {
     System.out.println("\n### testGlobalLocalNotNestedIntegration");
 
-    glNotNested.execute();
+    glsm.execute();
   }
 
   /**
@@ -187,6 +164,8 @@ public class TestLarissa {
 
     // Label
     this.global.setLabel("Global");
+    globalModelType = GFemModel.class.getSimpleName();
+    localModelType = globalModelType;
 
     // Analysis Model
     AnalysisModel am = new GFemPlaneStress();
@@ -603,6 +582,7 @@ public class TestLarissa {
 
     // Label
     this.global.setLabel("Global");
+    globalModelType = GFemModel.class.getSimpleName();
 
     // Analysis Model
     AnalysisModel am = new GFemPlaneStress();
@@ -850,6 +830,7 @@ public class TestLarissa {
 
     // Model
     this.local = new GFemModel();
+    localModelType = GFemModel.class.getSimpleName();
 
     // Label
     this.local.setLabel("Local");
@@ -1033,6 +1014,7 @@ public class TestLarissa {
 
     // Label
     this.global.setLabel("Global");
+    globalModelType = GFemModel.class.getSimpleName();
 
     // Analysis Model
     AnalysisModel am = new GFemPlaneStress();
@@ -1488,6 +1470,7 @@ public class TestLarissa {
 
     // Label
     this.local.setLabel("Local");
+    localModelType = GFemModel.class.getSimpleName();
 
     // Analysis Model
     AnalysisModel am = new GFemPlaneStress();
@@ -1646,6 +1629,7 @@ public class TestLarissa {
     boundaryInformation1.add(0);
     boundaryInformation1.add(5);
     elm1l.setElementValues(GFemElement.BOUNDARY_INFORMATION, boundaryInformation1);
+    elm1l.setElementValues("kappaParameter", 1E4);
 
     ParametricElement e2 = new Quadrilateral();
     ArrayList<ElementNode> inc2 = new ArrayList<ElementNode>();
@@ -1673,6 +1657,7 @@ public class TestLarissa {
     boundaryInformation2.add(0);
     boundaryInformation2.add(0);
     elm2l.setElementValues(GFemElement.BOUNDARY_INFORMATION, boundaryInformation2);
+    elm2l.setElementValues("kappaParameter", 1E4);
 
     ParametricElement e3 = new Quadrilateral();
     ArrayList<ElementNode> inc3 = new ArrayList<ElementNode>();
@@ -1700,6 +1685,7 @@ public class TestLarissa {
     boundaryInformation3.add(0);
     boundaryInformation3.add(5);
     elm3l.setElementValues(GFemElement.BOUNDARY_INFORMATION, boundaryInformation3);
+    elm3l.setElementValues("kappaParameter", 1E4);
 
     ParametricElement e4 = new Quadrilateral();
     ArrayList<ElementNode> inc4 = new ArrayList<ElementNode>();
@@ -1727,6 +1713,7 @@ public class TestLarissa {
     boundaryInformation4.add(0);
     boundaryInformation4.add(0);
     elm4l.setElementValues(GFemElement.BOUNDARY_INFORMATION, boundaryInformation4);
+    elm4l.setElementValues("kappaParameter", 1E4);
 
     this.local.getElementsList().add(elm1l);
     this.local.getElementsList().add(elm2l);
@@ -1785,6 +1772,7 @@ public class TestLarissa {
 
     // Label
     this.global.setLabel("Global");
+    globalModelType = GFemModel.class.getSimpleName();
 
     // Analysis Model
     AnalysisModel am = new GFemPlaneStress();
@@ -2212,6 +2200,7 @@ public class TestLarissa {
 
     // Label
     this.local.setLabel("Local");
+    localModelType = GFemModel.class.getSimpleName();
 
     // Analysis Model
     AnalysisModel am = new GFemPlaneStress();
@@ -2370,6 +2359,7 @@ public class TestLarissa {
     boundaryInformation1.add(0);
     boundaryInformation1.add(5);
     elm1l.setElementValues(GFemElement.BOUNDARY_INFORMATION, boundaryInformation1);
+    elm1l.setElementValues("kappaParameter", 1E4);
 
     ParametricElement e2 = new Quadrilateral();
     ArrayList<ElementNode> inc2 = new ArrayList<ElementNode>();
@@ -2397,6 +2387,7 @@ public class TestLarissa {
     boundaryInformation2.add(0);
     boundaryInformation2.add(0);
     elm2l.setElementValues(GFemElement.BOUNDARY_INFORMATION, boundaryInformation2);
+    elm2l.setElementValues("kappaParameter", 1E4);
 
     ParametricElement e3 = new Quadrilateral();
     ArrayList<ElementNode> inc3 = new ArrayList<ElementNode>();
@@ -2424,6 +2415,7 @@ public class TestLarissa {
     boundaryInformation3.add(0);
     boundaryInformation3.add(5);
     elm3l.setElementValues(GFemElement.BOUNDARY_INFORMATION, boundaryInformation3);
+    elm3l.setElementValues("kappaParameter", 1E4);
 
     ParametricElement e4 = new Quadrilateral();
     ArrayList<ElementNode> inc4 = new ArrayList<ElementNode>();
@@ -2451,6 +2443,7 @@ public class TestLarissa {
     boundaryInformation4.add(0);
     boundaryInformation4.add(0);
     elm4l.setElementValues(GFemElement.BOUNDARY_INFORMATION, boundaryInformation4);
+    elm4l.setElementValues("kappaParameter", 1E4);
 
     this.local.getElementsList().add(elm1l);
     this.local.getElementsList().add(elm2l);
