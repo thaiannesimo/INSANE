@@ -139,8 +139,6 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
    */
   public void solveGlobalLocalCycles() {
 
-    // The local model must be built only once.
-
     this.setUpLocalProblem();
 
     for (int i = 0; i < this.getGlobalLocalCycles(); i++) {

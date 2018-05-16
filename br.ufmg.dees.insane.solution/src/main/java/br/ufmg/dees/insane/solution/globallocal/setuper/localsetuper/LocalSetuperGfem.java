@@ -42,7 +42,7 @@ public class LocalSetuperGfem extends LocalSetuper {
   @Override
   public void buildLocalProblem() {
 
-    GFemModel localModel = LocalProblemParser.buildFemModel(this.getLocalModelTfmHeds(), simulationManager.getLocalLabel(),
+    GFemModel localModel = LocalProblemParser.translateMeshToModel(this.getLocalModelTfmHeds(), simulationManager.getLocalLabel(),
         simulationManager.getLocalAnalysisModel(), simulationManager.getLocalProblemDriver(), simulationManager.getLocalMaterial(), simulationManager.getLocalDegeneration(),
         simulationManager.getLocalConstitutiveModel(), simulationManager.getLocalLoadCombination(), simulationManager.getLocalEnrichmentsList(),
         simulationManager.getKappaParameter(), simulationManager.getPenaltyParameter());

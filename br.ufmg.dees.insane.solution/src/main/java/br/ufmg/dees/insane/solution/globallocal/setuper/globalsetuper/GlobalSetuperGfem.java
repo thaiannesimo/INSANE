@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper;
 
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -160,6 +161,24 @@ public class GlobalSetuperGfem extends GlobalSetuper {
           }
 
         }
+        // // Se a nuvem do nó global corrente é formada apenas por elementos globais pertencentes
+        // ao
+        // // conjunto globalElementsForLocalModel, este nó também pode ser enriquecido.
+        //
+        // ArrayList<Element> cloud =
+        // simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(globalNode);
+        // int cont = 0;
+        // for (Element cloudGlobalElement : cloud) {
+        // if (!globalElementsForLocalModel.contains(cloudGlobalElement)) {
+        // cont++;
+        // }
+        // }
+        // if (cont == 0) {
+        // if (!globalEnrichedNodes.contains(globalNode)) {
+        // globalEnrichedNodes.add(globalNode);
+        //
+        // }
+        // }
 
       }
 
@@ -211,6 +230,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
         }
       }
+
     }
   }
 
@@ -328,37 +348,6 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Returns a vector containing the displacements of the local element evaluated at the point of
-   * interest.
-   * 
-   * @author Phillipe Alves - modified by Gabriela Fonseca
-   * 
-   * @param coords Coordinates of the point where the displacements will be evaluated.
-   * 
-   * @param localElement The local element from with the displacementes are taken.
-   * 
-   * @return displacement A displacement vector.
-   */
-  public IVector giveMeDisplacement(double[] coords, Element localElement) {
-
-    double[] g = localElement.getNaturalCoords(new IPoint3d(coords[0], coords[1])).getCoords();
-    double[] nodalDisplacementOnDouble = localElement.getStateVariables();
-    IVector displacement = null;
-
-    IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-
-    for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
-      nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
-      nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
-    }
-
-    IMatrix shapeF = ((EnrichedShape) localElement.getShape()).getShapeFunction(g, localElement);
-    displacement = shapeF.mulDiagonal(nodalDisplacement);
-
-    return displacement;
-  }
-
-  /**
    * This method adds the Global-Local enrichment to the global enriched nodes.
    * 
    * @author Gabriela Fonseca
@@ -443,7 +432,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
     }
   }
-  
+
   /**
    * This method adds the Global-Local enrichment to the global enriched nodes.
    * 
