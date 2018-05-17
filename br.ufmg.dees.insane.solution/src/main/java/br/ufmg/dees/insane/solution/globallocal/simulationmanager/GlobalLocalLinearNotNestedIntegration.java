@@ -33,12 +33,12 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
    */
   public void execute() {
 
-    ((GlobalSetuperGfem) globalSetuper).setLocalandGlobalElementInTheDegenerationGlobal();
+    //((GlobalSetuperGfem) globalSetuper).setLocalandGlobalElementInTheDegenerationGlobal();
     //((LocalSetuperGfem) localSetuper).setLocalandGlobalElementInTheDegenerationLocal();
-    System.out.println("Fim teste");
-    //this.solveGlobalProblem();
-    //this.solveLocalProblem();
-    //this.solveEnrichedGlobalProblem();
+    //System.out.println("Fim teste");
+    this.solveGlobalProblem();
+    this.solveLocalProblem();
+    this.solveEnrichedGlobalProblem();
 
   }
 
@@ -146,6 +146,8 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
 
       IVector displacements = globalAssembler.getXu();
       System.out.println("Displacements: \n" + displacements);
+      IVector v = ((GlobalSetuperGfem) globalSetuper).getPhysicalVector(displacements);
+      System.out.println("Physical Displacements: \n" + v);
 
     } catch (Exception e) {
       e.printStackTrace();
