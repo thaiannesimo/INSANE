@@ -18,7 +18,6 @@ import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.Frame;
-import br.ufmg.dees.insane.model.femmodel.problemdriver.Parametric;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.mesh.Mesh;
 import br.ufmg.dees.insane.model.mesh.nodegeneration.Cavendish;
@@ -34,7 +33,9 @@ import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
@@ -188,26 +189,38 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
 
   /**
    * Mesh LESS REFINED A method to generate the mesh connecting the centers of
-   * this particles.
+   * this particles that already came in the ParticleDataManager half edge data
+   * Structure.
    */
   public void generateMeshParticleCenters(ModelDataManager dataManager) {
     Boundary boundary = new Boundary(((ParticleDataManager) dataManager).getHalfEdgeDataStructure());
+    // Sera que nao divide os graos tambem ou enetende que é boundary e o que é
+    // grao
     elementSize = this.bigestSizeParameter(dataManager);
     boundary.divideBoundary(elementSize);
+    // Adding the particles centers inside the Half Edge Data Structure in the
+    // vertices list.
+    for (int j = 0; j < ((ParticleDataManager) dataManager).getParticleList().size(); j++) {
+      Vertex vertice = new Vertex((" " + j),
+          ((ParticleDataManager) dataManager).getParticleList().get(j).getPosition());
+      ((ParticleDataManager) dataManager).getHalfEdgeDataStructure().getVerticesList().add(vertice);
+    }
     // this.fillHedsSWithParticleCentersData(dataManager);
     LinkedList<Vertex> particleCentersVertexList = new LinkedList<Vertex>();
     particleCentersVertexList = ((ParticleDataManager) dataManager).getHalfEdgeDataStructure().getVerticesList();
     // particleCentersVertexList.addAll(boundary.getOriginalDataStructure().getVerticesList());
+    // Adding the divided boundary vertex to the vertices list of this data
+    // strucutere
     for (int i = 0; i < boundary.getNewDataStructure().getVerticesList().size(); i++) {
       particleCentersVertexList.add(boundary.getNewDataStructure().getVerticesList().get(i));
     }
-
     // int numbParticles = particleCentersVertexList.size();
     Delaunay delaunay = new Delaunay(particleCentersVertexList);
     // delaunay.setTolerance(tol);
     delaunay.compute();
     // delaunay.applyBoundaryRestrictions(boundary);
     HalfEdgeDataStructure newDataStructure = delaunay.fillHalfEdge();
+    // Coping the new data structure on data MAneger half edge.
     ((ParticleDataManager) dataManager).getHalfEdgeDataStructure().setEdgesList(newDataStructure.getEdgesList());
     ((ParticleDataManager) dataManager).getHalfEdgeDataStructure().setVerticesList(newDataStructure.getVerticesList());
     // System.out.println(" sobre Dealaunay numero de faces " +
@@ -543,11 +556,23 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
    */
   public void translateMeshToModelPlaneTruss(HalfEdgeDataStructure mesh, Model numericalModel,
       ModelDataManager dataManager) {
+    // Creating new informations of analysis to make a plan be a frame
+    PlaneTruss planetruss = new PlaneTruss();
+    Frame pd = new Frame();
+    numericalModel.setGlobalAnalysisModel(new PlaneTruss());
+    // Changing the problem driver
+    numericalModel.setProblemDriver(pd);
+    // Naming model
+    numericalModel.setLabel("Lattice Model");
+
     // Some local attributes
     ArrayList<Node> nodeList = new ArrayList<Node>();
     ArrayList<Element> elementList = new ArrayList<Element>();
+    // Creat the Dx and Dy of all nodes, based on the first node.
     PointValues dofLabels = numericalModel.getNodesList().get(0).getNodeValues(Node.DOF_LABELS);
-
+    String dofForElemenent = numericalModel.getNodesList().get(0).DOF_LABELS;
+    StringPointValues dof = new StringPointValues();
+    dof.addPointValue(dofForElemenent);
     // Starting Nodes from Vertices
     for (Vertex vertex : mesh.getVerticesList()) {
       // New node and set id and coordinates
@@ -565,18 +590,22 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
       // Prescribed displacements
       DoublePointValues preDisplacements = new DoublePointValues();
       preDisplacements.setPoint(newNode.getPoint());
+      IntPointValues equations = new IntPointValues();
+
       // Setting default values
       for (int i = 0; i < dofLabels.getSize(); i++) {
         restraints.addPointValue(false);
         springs.addPointValue(0.0);
         preDisplacements.addPointValue(0.0);
+        equations.addPointValue(0);
       }
       // Setting values to node map
-      // newNode.setNodeValues(Node.DOF_LABELS, dofLabels); // THIS IS THE
+      newNode.setNodeValues(Node.DOF_LABELS, dofLabels); // THIS IS THE
       // EXCEPTION REASON!!! - HM
       newNode.setNodeValues(Node.RESTRAINTS, restraints);
       newNode.setNodeValues(Node.COEFFICIENTS_C, springs);
       newNode.setNodeValues(Node.PRE_STATE_VARIABLE, preDisplacements);
+      // newNode.setNodeValues(Node.EQUATIONS, equations);
       newNode.setAngle(0.0);
 
       // If new mesh node has the same coords. of inputed model, copy the
@@ -592,7 +621,7 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
 
     // Creating the elements (from edges)
     ArrayList<Vertex> auxIncidence = new ArrayList<Vertex>();
-    PlaneTruss planetruss = new PlaneTruss();
+
     for (Edge edge : mesh.getEdgesList()) {
       SpringElement element = new SpringElement();
       // Bar element = new Bar();
@@ -604,8 +633,8 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
       element.setGlobalAnalysisModel(planetruss);
 
       // Set problem driver
-      Parametric pb = new Parametric();
-      element.setProblemDriver(pb);
+
+      element.setProblemDriver(pd);
 
       // Set constitutive model
       element.setConstitutiveModel(numericalModel.getElementsList().get(0).getConstitutiveModel());
@@ -624,19 +653,14 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
 
       // // initial incidence node
       ElementNode enStart = new ElementNode();
-      for (int i = 0; i < nodeList.size(); i++) {
-        if (edge.getVStart().getCoords().equals(nodeList.get(i).getPoint())) {
-          enStart.setNode(nodeList.get(i));
+      for (int j = 0; j < nodeList.size(); j++) {
+        if (edge.getVStart().getCoords().equals(nodeList.get(j).getPoint())) {
+          enStart.setNode(nodeList.get(j));
+          enStart.setElementNodeValues(nodeList.get(j).getNodeValues());
+          enStart.setDofLables((StringPointValues) nodeList.get(j).getNodeValues().get("DOF_LABELS"));
+          enStart.setLabel(nodeList.get(j).getLabel());
         }
       }
-
-      // DoublePointValues preDisplacements = new DoublePointValues();
-      // preDisplacements.setPoint(auxIncidence.get(j).getCoords());
-      // enStart.setAngle(0);
-      // enStart.setDofLables(numericalModel.getNode(0)
-      // ;numericalModel.getNode(edge.getVStart().getCoords().getX() ,
-      // edge.getVStart().getCoords().getY()).getD);
-      //
       BooleanPointValues releasesI = new BooleanPointValues();
       releasesI.setPoint(edge.getVStart().getCoords());
       //
@@ -649,27 +673,123 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
       for (int i = 0; i < nodeList.size(); i++) {
         if (edge.getVEnd().getCoords().equals(nodeList.get(i).getPoint())) {
           enEnd.setNode(nodeList.get(i));
+          enEnd.setElementNodeValues(nodeList.get(i).getNodeValues());
+          enStart.setDofLables((StringPointValues) nodeList.get(i).getNodeValues().get("DOF_LABELS"));
+          enEnd.setLabel(nodeList.get(i).getLabel());
         }
       }
 
       //
-      BooleanPointValues releasesF = new BooleanPointValues();
-      releasesF.setPoint(edge.getVEnd().getCoords());
+      // BooleanPointValues releasesF = new BooleanPointValues();
+      // releasesF.setPoint(edge.getVEnd().getCoords());
+      // //
+      // DoublePointValues preDisplacementsF = new DoublePointValues();
+      // preDisplacementsF.setPoint(edge.getVStart().getCoords());
       //
-      DoublePointValues preDisplacementsF = new DoublePointValues();
-      preDisplacementsF.setPoint(edge.getVStart().getCoords());
-
+      // for (int j = 0; j < dofLabels.getSize(); j++) {
+      // try {
+      // releasesI.addPointValue((Boolean) edge.getValue("RELEASE-" +
+      // dofLabels.getIntPointValue(j) + "-I"));
+      // } catch (NullPointerException e) {
+      // releasesI.addPointValue(false);
+      // }
+      //
+      // try {
+      // releasesF.addPointValue((Boolean) edge.getValue("RELEASE-" +
+      // dofLabels.getIntPointValue(j) + "-F"));
+      // } catch (NullPointerException e) {
+      // releasesF.addPointValue(false);
+      // }
+      //
+      // try {
+      // preDisplacementsI
+      // .addPointValue((Double) edge.getVStart().getValue("PREDISPLACEMENT-" +
+      // dofLabels.getIntPointValue(j)));
+      // } catch (NullPointerException e) {
+      // preDisplacementsI.addPointValue(0.0);
+      // }
+      //
+      // try {
+      // preDisplacementsF
+      // .addPointValue((Double) edge.getVEnd().getValue("PREDISPLACEMENT-" +
+      // dofLabels.getIntPointValue(j)));
+      // } catch (NullPointerException e) {
+      // preDisplacementsF.addPointValue(0.0);
+      // }
+      // }
+      //
+      // enStart.getElementNodeValues().put(ElementNode.LIBERATIONS, releasesI);
+      // enEnd.getElementNodeValues().put(ElementNode.LIBERATIONS, releasesF);
+      //
+      // enStart.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE,
+      // preDisplacementsI);
+      // enEnd.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE,
+      // preDisplacementsF);
       //
       ArrayList<ElementNode> list = new ArrayList<ElementNode>();
       list.add(enStart);
       list.add(enEnd);
-
+      element.setProblemDriver(pd);
       element.setIncidence(list);
+      element.setNode(enStart, 0);
+      element.setNode(enEnd, 1);
+      // Trying to fill the getDofLabels of all elements nodes.
+      // ArrayList<StringPointValues> nodalDoflabels =
+      // element.getAnalysisModel()
+      // .getDofLabels(element.getIncidence().size());
+      // ListIterator<ElementNode> nodes =
+      // element.getIncidence().listIterator();
+      // int i = 0;
+      // StringPointValues oldDofs = new StringPointValues();
+      // StringPointValues newDofs = new StringPointValues();
+      // while (nodes.hasNext()) {
+      // ElementNode node = nodes.next();
+      // newDofs = nodalDoflabels.get(i);
+      // node.setDofLables(newDofs);
+      // if (node.getNodeValues(Node.DOF_LABELS) == null) {
+      // element.getNode(i).init(newDofs);
+      // } else {
+      // oldDofs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
+      // if (newDofs.getSize() > oldDofs.getSize()) {
+      // element.getNode(i).init(newDofs);
+      // } else { // gfem
+      // element.getNode(i).init(oldDofs); // gfem
+      // }
+      // }
+      // i++;
+      // }
       elementList.add(element);
       // numericalModel.add(element);
       // Restraint and loadings
 
     }
+    // for (int e = 0; e < elementList.size(); e++) {
+    //
+    // int[] equations = new
+    // int[elementList.get(e).getNumberOfDegreesOfFreedom()];
+    // ElementNode nodes[] = { elementList.get(e).getNode(0),
+    // elementList.get(e).getNode(1) };
+    // int i = 0;
+    // for (ElementNode node : nodes) {
+    // int nDof = node.getDofLables().getSize();
+    // for (int j = 0; j < nDof; j++) {
+    // if (nDof == elementList.get(e).getAnalysisModel().getNumberOfDof(1)) {
+    // equations[j + i] = node.getNodeValues(Node.EQUATIONS)
+    // .getIntPointValue(node.getGlobalDofIndexes().getIntPointValue(j));
+    // } else {
+    // equations[j + i] =
+    // node.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
+    // }
+    //
+    // }
+    // i += nDof;
+    // IntPointValues numbofD = new IntPointValues();
+    // numbofD.addPointValue(i);
+    // node.setGlobalDofIndexes(numbofD);
+    // }
+    //
+    // }
+
     numericalModel.getNodesList().clear();
     numericalModel.getElementsList().clear();
 
@@ -704,6 +824,13 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
     System.out.println(" Gerou modelo :");
     System.out.println("Numero de nós = " + numericalModel.getNodesList().size());
     System.out.println(" elemento tipo " + numericalModel.getElementsList().size());
+  }
+
+  /**
+   * Sets DOF labels.
+   */
+  public void setDofLabels() {
+
   }
 
   // TODO !!! TREAT LOADINGS PROPERLY, I.E., CHECK THE LINE IN WHICH THE LOAD
@@ -789,12 +916,15 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
   public void setUp(Model model, ModelDataManager dataManager) {
     // Filling halfEdgeDataStructure with the boundary around particles already
     // divided
-    //fillHedsSWithParticleData(dataManager);
-    fillHedsSWithParticleCentersData(dataManager);
+    // fillHedsSWithParticleData(dataManager);
+    // Filling half edfe dara structure of the particle data manager its self
+    // thats why it a void method.
+    // fillHedsSWithParticleCentersData(dataManager);
     // divideAllParticles(dataManager);
     // Generate Mesh with particle centers and divided boundary Only
     generateMeshParticleCenters(dataManager);
-
+    this.translateMeshToModelPlaneTruss(((ParticleDataManager) dataManager).getHalfEdgeDataStructure(), model,
+        dataManager);
     // Changing elements degeneration
     // Picking elements
     for (Element element : model.getElementsList()) {
@@ -815,8 +945,16 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
       // Inits the element (the elements of the new mesh need to be
       // "re-init'ed")
       element.init(); // !!! THIS IS THE INIT() WE NEED - HM !!!
-      
+
       System.out.println(" Passo pela mudanca de degeneracao");
+      System.out.println(" Modelo" + model.getLabel());
+      System.out.println(" Elementos " + model.getElementsList().get(0).getLabel());
+      System.out.println(" Half Edge do Data Manager ");
+      for (int i = 0; i < model.getElementsList().size(); i++) {
+        System.out.println(" Elemento " + model.getElementsList().get(i).getLabel() + " com degeneração ");
+        // System.out.println(model.getElementsList().get(i).getDegenerations().get(0));
+
+      }
     }
 
   }
