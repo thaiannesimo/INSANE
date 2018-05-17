@@ -33,9 +33,12 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
    */
   public void execute() {
 
-    this.solveGlobalProblem();
-    this.solveLocalProblem();
-    this.solveEnrichedGlobalProblem();
+    ((GlobalSetuperGfem) globalSetuper).setLocalandGlobalElementInTheDegenerationGlobal();
+    ((LocalSetuperGfem) localSetuper).setLocalandGlobalElementInTheDegenerationLocal();
+    System.out.println("Fim teste");
+    //this.solveGlobalProblem();
+    //this.solveLocalProblem();
+    //this.solveEnrichedGlobalProblem();
 
   }
 
@@ -99,8 +102,8 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
       System.out.println("Displacements: \n" + displacements);
 
       IVector forc = localAssembler.getFp();
-      //double strainEnergy = (displacements.dot(forc)) / 2;
-      //System.out.println("StrainEnergyXuFp = " + strainEnergy);
+      double strainEnergy = (displacements.dot(forc)) / 2;
+      System.out.println("StrainEnergyXuFp = " + strainEnergy);
 
     } catch (Exception e) {
       e.printStackTrace();
@@ -126,7 +129,7 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
     
     ((GlobalSetuperGfem) globalSetuper).createGlDofs();
     // Atenção: o método setGlobalLocalEnrichment1() é referente ao enriquecimento GlobalLocalEnrichmentNotNestedIntegration
-    ((GlobalSetuperGfem) globalSetuper).setGlobalLocalEnrichment();
+    ((GlobalSetuperGfem) globalSetuper).setGlobalLocalEnrichment1();
     ((GlobalSetuperGfem) globalSetuper).setStep3();
     ((GlobalSetuperGfem) globalSetuper).removeDegenerations();
     Model globalModel = globalLocalDataManager.getGlobalModel();
