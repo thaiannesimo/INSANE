@@ -189,8 +189,7 @@ public class GlobalLocalDataManager extends ModelDataManager {
 
   /**
    * Returns a Half Edge Data Structure of the global model, which can be used in some geometric
-   * operations, e.g., get the boundary of the domain. >>>>>>> branch 'Humberto' of
-   * https://git.insane.dees.ufmg.br/insane/insane.git
+   * operations, e.g., get the boundary of the domain. 
    * 
    * @author Humberto Monteiro
    * 
