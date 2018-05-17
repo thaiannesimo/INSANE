@@ -806,6 +806,52 @@ public class GlobalLocalDataManager extends ModelDataManager {
     return heds;
   }
 
+  /**
+   * Returns the local elements in which a point 3D falls when mapped to the local model.
+   * 
+   * <p>The node could potentially be 'inside' an element or 'on' the perimeter. So, it could be
+   * related to just one element, or more than one.
+   * 
+   * @author Larissa Novelli
+   * 
+   * @param point A point 3D.
+   * @return The local element(s) associated to the point.
+   */
+  public ArrayList<Element> getLocalElementsOfPoint3D(IPoint3d point) {
+    ArrayList<Element> allLocalElements = getAllLocalElements();
+    ArrayList<Element> localElements = new ArrayList<Element>();
+    for (Element element : allLocalElements) {
+      ArrayList<IPoint3d> vertices = element.getVertices2();
+      if (ComputationalGeometry.isPointInOrOnPolygonByRayCast2(vertices, point)) {
+        localElements.add(element);
+      }
+    }
+    return localElements;
+  }
+
+  /**
+   * Returns the global elements in which a point 3D falls when mapped to the global model.
+   * 
+   * <p>The node could potentially be 'inside' an element or 'on' the perimeter. So, it could be
+   * related to just one element, or more than one.
+   * 
+   * @author Larissa Novelli
+   * 
+   * @param point A point 3D.
+   * @return The global element(s) associated to the point.
+   */
+  public ArrayList<Element> getGlobalElementsOfPoint3D(IPoint3d point) {
+    ArrayList<Element> allGlobalElements = getAllGlobalElements();
+    ArrayList<Element> globalElements = new ArrayList<Element>();
+    for (Element element : allGlobalElements) {
+      ArrayList<IPoint3d> vertices = element.getVertices2();
+      if (ComputationalGeometry.isPointInOrOnPolygonByRayCast2(vertices, point)) {
+        globalElements.add(element);
+      }
+    }
+    return globalElements;
+  }
+
   // # END DATA MANAGEMENT METHODS #
 
   // # BEGIN GETTERS AND SETTERS #
