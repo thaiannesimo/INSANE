@@ -25,7 +25,7 @@ import java.util.LinkedList;
  * <p>*NOTE*: Works only for two-dimensional problems.
  * 
  * @see LocalSetuper
- *  
+ * 
  * @author Humberto Monteiro and Gabriela Fonseca
  *
  */
@@ -42,16 +42,18 @@ public class LocalSetuperGfem extends LocalSetuper {
    */
   @Override
   public void buildLocalProblem() {
-    
-    GFemModel localModel = LocalProblemParser.translateMeshToModel(this.getLocalModelTfmHeds(), simulationManager.getLocalLabel(),
-        simulationManager.getLocalAnalysisModel(), simulationManager.getLocalProblemDriver(), simulationManager.getLocalMaterial(), simulationManager.getLocalDegeneration(),
-        simulationManager.getLocalConstitutiveModel(), simulationManager.getLocalLoadCombination(), simulationManager.getLocalEnrichmentsList(),
+
+    GFemModel localModel = LocalProblemParser.translateMeshToModel(this.getLocalModelTfmHeds(),
+        simulationManager.getLocalLabel(), simulationManager.getLocalAnalysisModel(),
+        simulationManager.getLocalProblemDriver(), simulationManager.getLocalMaterial(),
+        simulationManager.getLocalDegeneration(), simulationManager.getLocalConstitutiveModel(),
+        simulationManager.getLocalLoadCombination(), simulationManager.getLocalEnrichmentsList(),
         simulationManager.getKappaParameter(), simulationManager.getPenaltyParameter());
 
     ArrayList<Model> localModelsList = new ArrayList<Model>();
     localModelsList.add(localModel);
     simulationManager.getGlobalLocalDataManager().setLocalModelsList(localModelsList);
-  
+
   }
 
   /**
@@ -61,7 +63,7 @@ public class LocalSetuperGfem extends LocalSetuper {
    */
   @Override
   public void setUpLocalProblem() {
-    //this.buildLocalProblem() - // faz mais sentido - HM
+    // this.buildLocalProblem() - // faz mais sentido - HM
     this.setGlobalElement();
     this.setBoundaryInformation();
     this.setLocalElementsStage2();
@@ -80,13 +82,17 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     ArrayList<IPoint3d> polygonVertices = new ArrayList<IPoint3d>();
 
-    IPoint3d v1 = new IPoint3d(simulationManager.getLocalProblemCenterPoint().getX() - simulationManager.getLocalProblemWidth() / 2.0,
+    IPoint3d v1 = new IPoint3d(
+        simulationManager.getLocalProblemCenterPoint().getX() - simulationManager.getLocalProblemWidth() / 2.0,
         simulationManager.getLocalProblemCenterPoint().getY() - simulationManager.getLocalProblemHeight() / 2.0, 0.0);
-    IPoint3d v2 = new IPoint3d(simulationManager.getLocalProblemCenterPoint().getX() + simulationManager.getLocalProblemWidth() / 2.0,
+    IPoint3d v2 = new IPoint3d(
+        simulationManager.getLocalProblemCenterPoint().getX() + simulationManager.getLocalProblemWidth() / 2.0,
         simulationManager.getLocalProblemCenterPoint().getY() - simulationManager.getLocalProblemHeight() / 2.0, 0.0);
-    IPoint3d v3 = new IPoint3d(simulationManager.getLocalProblemCenterPoint().getX() + simulationManager.getLocalProblemWidth() / 2.0,
+    IPoint3d v3 = new IPoint3d(
+        simulationManager.getLocalProblemCenterPoint().getX() + simulationManager.getLocalProblemWidth() / 2.0,
         simulationManager.getLocalProblemCenterPoint().getY() + simulationManager.getLocalProblemHeight() / 2.0, 0.0);
-    IPoint3d v4 = new IPoint3d(simulationManager.getLocalProblemCenterPoint().getX() - simulationManager.getLocalProblemWidth() / 2.0,
+    IPoint3d v4 = new IPoint3d(
+        simulationManager.getLocalProblemCenterPoint().getX() - simulationManager.getLocalProblemWidth() / 2.0,
         simulationManager.getLocalProblemCenterPoint().getY() + simulationManager.getLocalProblemHeight() / 2.0, 0.0);
 
     polygonVertices.add(v1);
@@ -193,7 +199,8 @@ public class LocalSetuperGfem extends LocalSetuper {
             .getAllLocalModelsBoundaryEdges();
 
         // All the boundary edges of the global model
-        ArrayList<Edge> allGlobalModelBoundaryEdges = simulationManager.getGlobalLocalDataManager().getGlobalModelBoundaryEdges();
+        ArrayList<Edge> allGlobalModelBoundaryEdges = simulationManager.getGlobalLocalDataManager()
+            .getGlobalModelBoundaryEdges();
 
         for (Edge localEdge : localElementEdges) {
 
@@ -331,7 +338,7 @@ public class LocalSetuperGfem extends LocalSetuper {
     }
 
   }
-  
+
   /**
    * Fills the "LOCAL_ELEMENT" and "GLOBAL_ELEMENT" fields in the GlobalLocalDegeneration.
    * 
@@ -350,21 +357,21 @@ public class LocalSetuperGfem extends LocalSetuper {
           double y = nCgC.getElement(1);
           double z = nCgC.getElement(2);
           point.setX(x);
-          point.setX(y);
-          point.setX(z);
+          point.setY(y);
+          point.setZ(z);
           ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager()
               .getGlobalElementsOfPoint3D(point);
-          Element globalElement = globalElements.get(0);
+          if (globalElements.size() != 0) {
+            Element globalElement = globalElements.get(0);
+            ((GlobalLocalDegeneration) globalLocaldegeneration)
+                .setDegenerationElements(GlobalLocalDegeneration.GLOBAL_ELEMENT, globalElement);
+          }
           ((GlobalLocalDegeneration) globalLocaldegeneration)
               .setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT, localElement);
-
-          ((GlobalLocalDegeneration) globalLocaldegeneration)
-              .setDegenerationElements(GlobalLocalDegeneration.GLOBAL_ELEMENT, globalElement);
         }
       }
     }
   }
-
 
   // # END LOCAL SETUPER METHODS #
 
