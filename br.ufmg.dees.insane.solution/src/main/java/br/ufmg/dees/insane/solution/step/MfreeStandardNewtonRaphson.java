@@ -733,6 +733,20 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
     }
   }
 
+  
+  // /** {@inheritDoc} */ // TESTE ANELIZE apagar
+  // public Assembler getLocalAssembler() {
+//     return this.assembler;
+//   }
+
+   /** {@inheritDoc} */ // TESTE ANELIZE
+  public void setLocalAssembler(Assembler asb, int stepCounter) {
+     this.setAssembler(asb);
+     if (stepCounter == 1) {
+       asb.init();
+     }
+   }
+
   @Override
   public int getLabel() {
     return this.label;

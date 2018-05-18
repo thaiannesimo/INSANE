@@ -400,6 +400,20 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
   public Assembler getAssembler() {
     return this.assembler;
   }
+  
+  // /** {@inheritDoc} */ // TESTE ANELIZE apagar
+  // public Assembler getLocalAssembler() {
+//     return this.assembler;
+//   }
+
+   /** {@inheritDoc} */ // TESTE ANELIZE
+  public void setLocalAssembler(Assembler asb, int stepCounter) {
+     this.setAssembler(asb);
+     if (stepCounter == 1) {
+       asb.init();
+     }
+   }
+
 
   @Override
 

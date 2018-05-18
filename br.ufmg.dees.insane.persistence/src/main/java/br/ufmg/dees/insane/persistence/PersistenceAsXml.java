@@ -309,6 +309,7 @@ import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.solution.GlobalLocalNonLinearCohesive;
 import br.ufmg.dees.insane.solution.GlobalLocalNonLinearGlobal;
+import br.ufmg.dees.insane.solution.GlobalLocalNonLinearPlasticity;
 import br.ufmg.dees.insane.solution.GlobalLocalQuasiStatic;
 //import br.ufmg.dees.insane.solution.GlobalLocalThreeScale;
 import br.ufmg.dees.insane.solution.InfluenceLine;
@@ -1038,9 +1039,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocalQuasiStatic")) {
         solution = new GlobalLocalQuasiStatic();
         ((GlobalLocalQuasiStatic) solution).setGlobalPath(fileName);
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocalNonLinear")) {
+      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocalNonLinearCohesive")) {
         solution = new GlobalLocalNonLinearCohesive();
         ((GlobalLocalNonLinearCohesive) solution).setGlobalPath(fileName);
+      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocalNonLinearPlasticity")) {
+        solution = new GlobalLocalNonLinearPlasticity();
+        ((GlobalLocalNonLinearPlasticity) solution).setGlobalPath(fileName);
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim()
           .equals(BemSteadyState.class.getSimpleName())) {
         solution = new BemSteadyState();
@@ -12013,10 +12017,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
             IVector variables = new IVector(n.getNumCol());
             int cont = 0;
-            for (int i = 0; i < auxElement.getIncidence().size(); i++) {
-              for (int j = 0; j < auxElement.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE)
+            for (int i = 0; i < auxElemGlobal.getIncidence().size(); i++) {
+              for (int j = 0; j < auxElemGlobal.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE)
                   .getSize(); j++) {
-                variables.addElement(cont, auxElement.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE)
+                variables.addElement(cont, auxElemGlobal.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE)
                     .getDoublePointValue(j));
                 cont++;
               }

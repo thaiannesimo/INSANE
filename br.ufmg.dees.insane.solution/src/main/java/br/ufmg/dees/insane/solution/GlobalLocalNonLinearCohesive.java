@@ -5,20 +5,20 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- * 
+ *
  * Author's email :    insane@dees.ufmg.br
  * Author's website :  http://www.insane.dees.ufmg.br
- * 
+ *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- * 
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
@@ -90,7 +90,7 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
 
 /**
  * A class representing a Non-Linear Solver using a Global-Local strategy.
- * 
+ *
  * @author Mohammad Malekan, Felicio Bruzzi
  * @since November 2016, last modified January 2017
  */
@@ -120,7 +120,7 @@ public class GlobalLocalNonLinearCohesive extends StaticEquilibriumPath implemen
   public static final String TOLERANCE_LOCAL = "TOLERANCE_LOCAL";
   public static final String CONVERGENCE_TYPE_LOCAL = "CONVERGENCE_TYPE_LOCAL";
   public static final String ITERATIVE_STRATEGY_LOCAL = "ITERATIVE_STRATEGY_LOCAL";
-  private int currentStepLocal = 1;
+  private int currentStepLocal = 0;
 
   private final LinearEquationSystems sel = new LinearEquationSystems();
 //  private Assembler step.getAssembler();
@@ -143,6 +143,7 @@ public class GlobalLocalNonLinearCohesive extends StaticEquilibriumPath implemen
   private int GlobalSolverType;
   // private int LocalSolverType;
   private IPoint3d crackTipPoint;
+  private int localStepCounter = 0;
   
   @Override
   public Assembler getAssembler() {
@@ -159,14 +160,14 @@ public class GlobalLocalNonLinearCohesive extends StaticEquilibriumPath implemen
    /** {@inheritDoc} */
    public Assembler getLocalAssembler() {
      return this.stepLocal.getAssembler();
-     }
+   }
 
    /** {@inheritDoc} */
   public void setLocalAssembler(Assembler asb) {
      this.stepLocal.setAssembler(asb);
-        if (this.getCurrentStep() == 1) {
-         asb.init();
-         }
+     if (localStepCounter == 0) {
+       asb.init();
+     }
    }
   
   // /** {@inheritDoc} */ OU ESSE. Strain Energy, 2nd step = 0.4923672927817414, mas nao passou pra terceira etapa
@@ -179,7 +180,7 @@ public class GlobalLocalNonLinearCohesive extends StaticEquilibriumPath implemen
   
   /**
    * Initializes the solution from a map.
-   * 
+   *
    * @param map map
    */
   public void setGlobalLocalNonLinear(HashMap<String, Object> map) {
@@ -227,10 +228,6 @@ public class GlobalLocalNonLinearCohesive extends StaticEquilibriumPath implemen
   @Override
   public void execute() throws Exception {
     
-   
-
-    System.out.println("\nSolving for Load Combination " + loadCombination.getLabel());
-    System.out.println("---------------------------------");
 
     // Persisting initial conditions
     step.getAssembler().setXp();
@@ -300,7 +297,10 @@ public class GlobalLocalNonLinearCohesive extends StaticEquilibriumPath implemen
       //***********************************************************************
       //******************** Solving Local, then Enriching Global *************
       //***********************************************************************
-      do{
+         do{
+        System.out.println("\n---------------------------------------------------------------");
+        System.out.println("--------------       Global Step number " + String.format("%02d", this.getCurrentStep()) + "       --------------");
+        System.out.println("---------------------------------------------------------------");
         
         if (this.getCurrentStepLocal() > 1 || this.getCurrentStep() > 1) {
          this.eraseGFemGlobalDofs();
@@ -309,8 +309,13 @@ public class GlobalLocalNonLinearCohesive extends StaticEquilibriumPath implemen
         for (int j = 0; j < localAssemblerList.size(); j++) {
           int locNum = j + 1;
           System.out.println("\nSolving Local, 2nd step\nLocal problem number " + locNum);
-      
-          this.setLocalAssembler(localAssemblerList.get(j));
+          
+          //counting number of local problem solving times
+          this.localStepCounter++;
+          
+          this.stepLocal.setLocalAssembler(localAssemblerList.get(j), this.localStepCounter);
+          
+              
           
           // LOCAL PROBLEM
           if (this.stepLocal.getAssembler().getSizeOfXu() != 0) {
@@ -357,6 +362,15 @@ public class GlobalLocalNonLinearCohesive extends StaticEquilibriumPath implemen
       
            
             // stepLocal.getAssembler().numberEquations(); // VER nao alterou nada
+            
+            if (this.getCurrentStepLocal() == 0) {
+              stepLocal.getAssembler().setXp();
+              this.setCurrentStepLocal(0);
+              stepLocal.setLabel(this.getCurrentStepLocal());
+              stepLocal.update();
+              stepLocal.getAssembler().update();
+              this.setCurrentStepLocal(1);
+            }
               
             if (this.getCurrentStepLocal() == 1) { // VER era 1 e coloquei 0, rodou
               stepLocal.setProportionalLoad(this.getLocalAssembler().setProportionalLoad());
@@ -376,7 +390,7 @@ public class GlobalLocalNonLinearCohesive extends StaticEquilibriumPath implemen
                                  
                   int cont = 0;
                   stepLocal.addObserver(this);
-                  stepLocal.setIterativeStrategy(iterativeStrategyLocal[cont]); 
+                  stepLocal.setIterativeStrategy(iterativeStrategyLocal[cont]);
                   iterativeStrategyLocal[cont].setStep(stepLocal);
                   
                   stepLocal.setLabel(this.getCurrentStepLocal());
@@ -446,7 +460,7 @@ public class GlobalLocalNonLinearCohesive extends StaticEquilibriumPath implemen
           this.step.setConstantLoad(this.getAssembler().setConstantLoad());
         }
       
-      
+        // do{ 
       // BACK to global solution
       if (step.getAssembler().getSizeOfXu() != 0) {
         System.out.println("\n\nSolving Global-Local, 3rd step");
@@ -497,7 +511,7 @@ public class GlobalLocalNonLinearCohesive extends StaticEquilibriumPath implemen
    * <p>
    * The data is stored in the same order of equations.<br>
    * Ex.: CupXp[0] is related to equation -1.
-   * 
+   *
    * @return The Cup*Xp of this Assembler FemModel.
    * @throws Exception
    *           (Added by Luciana, 08/07/07, in order to not break the execution
@@ -516,7 +530,7 @@ public class GlobalLocalNonLinearCohesive extends StaticEquilibriumPath implemen
    * <p>
    * The data is stored in the same order of equations.<br>
    * Ex.: CupXp[0] is related to equation -1.
-   * 
+   *
    * @return The Cup*Xp of this Assembler FemModel.
    * @throws Exception
    *           (Added by Luciana, 08/07/07, in order to not break the execution
@@ -535,7 +549,7 @@ public class GlobalLocalNonLinearCohesive extends StaticEquilibriumPath implemen
    * <p>
    * The data is stored in the same order of equations.<br>
    * Ex.: CppXp[0] is related to equation -1.
-   * 
+   *
    * @return The Cpp*Xp of this Assembler FemModel.
    * @throws Exception
    *           (Added by Luciana, 08/07/07, in order to not break the execution
@@ -553,7 +567,7 @@ public class GlobalLocalNonLinearCohesive extends StaticEquilibriumPath implemen
    * <p>
    * The data is stored in the same order of equations.<br>
    * Ex.: CppXp[0] is related to equation -1.
-   * 
+   *
    * @return The Cpp*Xp of this Assembler FemModel.
    * @throws Exception
    *           (Added by Luciana, 08/07/07, in order to not break the execution
@@ -876,7 +890,7 @@ public class GlobalLocalNonLinearCohesive extends StaticEquilibriumPath implemen
 
   /**
    * Sets the maximum number of steps.
-   * 
+   *
    * @param numMS the maximum number of steps
    */
   public void setNumMaxStepsLocal(int numMS) {
@@ -885,7 +899,7 @@ public class GlobalLocalNonLinearCohesive extends StaticEquilibriumPath implemen
   
   /**
    * Returns the current step.
-   * 
+   *
    * @return The current step.
    */
   public int getCurrentStepLocal() {
