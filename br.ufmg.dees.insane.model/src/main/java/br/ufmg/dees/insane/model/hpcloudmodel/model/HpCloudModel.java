@@ -144,8 +144,8 @@ public class HpCloudModel extends MfreeModel {
     }
     
     // Add Protected Segment - for visibility in meshless
- //   this.getListOfSegments().add(new Segment(new IPoint3d( 0.0, 0.0), new
- //   IPoint3d(250.0, 250.0))); // USE THIS ONE!
+    this.getListOfSegments().add(new Segment(new IPoint3d( 0.0, 0.0), new
+    IPoint3d(250.0, 250.0))); // USE THIS ONE!
     
     
     //checks if it's necessary to obtain the node's Clouds

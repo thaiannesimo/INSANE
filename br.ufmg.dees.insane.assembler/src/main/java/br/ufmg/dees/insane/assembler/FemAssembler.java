@@ -69,9 +69,9 @@ import java.util.Set;
 /**
  * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F partitioned in the form. <br>
  * 
- * <p>| Auu | Aup | |X"u| | Buu | Bup | |X'u| | Cuu | Cup | |Xu| |Rp| |Fp| <br>
- * |-----|-----| |---| + |-----|-----| |---| + |-----|-----| |--| = |--| - |--| <br>
- * | Apu | App | |X"p| | Bpu | Bpp | |X'p| | Cpu | Cpp | |Xp| |Ru| |Fu| <br>
+ * <p>| Auu | Aup | |X"u|   | Buu | Bup | |X'u|   | Cuu | Cup | |Xu|   |Rp|   |Fp| <br>
+ *    |-----|-----| |---| + |-----|-----| |---| + |-----|-----| |--| = |--| - |--| <br>
+ *    | Apu | App | |X"p|   | Bpu | Bpp | |X'p|   | Cpu | Cpp | |Xp|   |Ru|   |Fu| <br>
  * @author Roque Pitangueira, Marcos Fonseca, Samir Silva, Flavio Fonseca, Jamile Fuina, Guilherme Botelho
  * @since July 2005, last modified June 2015
  */
