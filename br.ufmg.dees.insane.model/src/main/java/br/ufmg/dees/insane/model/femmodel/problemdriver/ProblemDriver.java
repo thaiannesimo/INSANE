@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.fundamentalsolution.FundamentalSolution;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemHeatTransferPd;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametric;
@@ -512,6 +513,9 @@ public abstract class ProblemDriver implements Serializable {
     }
     if (s.equals("EmbeddedReinforcement")) {
       return new EmbeddedReinforcement();
+    }
+    if (s.equals(GFemHeatTransferPd.class.getSimpleName())) {
+      return new GFemHeatTransferPd();
     }
 
     return null;

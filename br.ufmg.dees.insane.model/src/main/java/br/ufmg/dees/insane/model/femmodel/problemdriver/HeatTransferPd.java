@@ -225,7 +225,7 @@ public class HeatTransferPd extends Parametric {
    * @param naturalCoords The natural coordinates of the a point
    * @return the dual variable vector using an interpolation function
    */
-  private double getConvectionCoef(double[] naturalCoords, ElementLoad el) {
+  protected double getConvectionCoef(double[] naturalCoords, ElementLoad el) {
     IVector loadFunction = (el.getShape()).getShapeFunction(naturalCoords, null);
     int nloads = loadFunction.getSize();
     IVector tnodal = new IVector(nloads); // for each DOF, stores the values of all point loads
