@@ -1248,6 +1248,9 @@ public abstract class AnalysisModel implements Serializable {
       am.setLabel(s);
       return am;
     }
+    if (s.equals(GFemHeatTransfer2D.class.getSimpleName())) {
+      return new GFemHeatTransfer2D();
+    }
 
     return null;
   }

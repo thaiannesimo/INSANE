@@ -58,7 +58,7 @@ public abstract class HeatTransfer extends AnalysisModel {
    * @return dl * cN The jacobian matrix.
    */
   public IMatrix getJacobian(IMatrix dl, IMatrix cN) {
-    IMatrix jacobian = new IMatrix(dl.getNumRow(), dl.getNumRow());
+    IMatrix jacobian = new IMatrix(dl.getNumRow(), cN.getNumCol());
     jacobian.mul(dl, cN);
     return jacobian;
   }
