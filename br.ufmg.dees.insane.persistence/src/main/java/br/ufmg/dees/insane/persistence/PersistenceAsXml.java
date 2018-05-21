@@ -254,6 +254,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StablePolynomialEnrich
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemHeatTransferPd;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
@@ -5326,7 +5327,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               // end a Read "<IntegrationPointType>"
             }
 
-            if (this.getModel().getProblemDriver() instanceof GFemParametric || this.getModel().getProblemDriver() instanceof GFemPhysicallyNonLinear) {
+            if (this.getModel().getProblemDriver() instanceof GFemParametric || this.getModel().getProblemDriver() instanceof GFemPhysicallyNonLinear || this.getModel().getProblemDriver() instanceof GFemHeatTransferPd) {
               Element oldElm = elm;
               elm = new GFemElement();
               elm.setParametricElm(oldElm);
