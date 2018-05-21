@@ -47,7 +47,7 @@ public class GFemLine1D extends Line1D implements GFemAnalysisModel {
 
   @Override
   public String getLabel() {
-    return "GFemLine_1D";
+    return "GFemLine1D";
   }
 
   @Override
