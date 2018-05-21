@@ -13,12 +13,12 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.FrameElement;
-import br.ufmg.dees.insane.model.femmodel.element.SpringElement;
 import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.Frame;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
+import br.ufmg.dees.insane.model.femmodel.shape.LinearCubic1DCart;
 import br.ufmg.dees.insane.model.mesh.Mesh;
 import br.ufmg.dees.insane.model.mesh.nodegeneration.Cavendish;
 import br.ufmg.dees.insane.model.mesh.nodegeneration.RandomMesh;
@@ -577,9 +577,10 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
     for (Vertex vertex : mesh.getVerticesList()) {
       // New node and set id and coordinates
       Node newNode = new Node();
+      //String label = .substring(1);
+      // Need to be refator to label nodes corectly
       newNode.setLabel(vertex.getId());
       newNode.setPoint(vertex.getCoords());
-
       // Creating default node map
       // Restraints
       BooleanPointValues restraints = new BooleanPointValues();
@@ -591,13 +592,17 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
       DoublePointValues preDisplacements = new DoublePointValues();
       preDisplacements.setPoint(newNode.getPoint());
       IntPointValues equations = new IntPointValues();
-
+      DoublePointValues stateVar = new DoublePointValues();
+      DoublePointValues unknowDualVar = new DoublePointValues();
       // Setting default values
       for (int i = 0; i < dofLabels.getSize(); i++) {
         restraints.addPointValue(false);
         springs.addPointValue(0.0);
         preDisplacements.addPointValue(0.0);
         equations.addPointValue(0);
+        unknowDualVar.addPointValue(0.0);
+        // stateVariable.addPointValue(0.00);;
+        stateVar.addPointValue(0.0);
       }
       // Setting values to node map
       newNode.setNodeValues(Node.DOF_LABELS, dofLabels); // THIS IS THE
@@ -605,7 +610,9 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
       newNode.setNodeValues(Node.RESTRAINTS, restraints);
       newNode.setNodeValues(Node.COEFFICIENTS_C, springs);
       newNode.setNodeValues(Node.PRE_STATE_VARIABLE, preDisplacements);
-      // newNode.setNodeValues(Node.EQUATIONS, equations);
+      newNode.setNodeValues(Node.EQUATIONS, equations);
+      newNode.setNodeValues(Node.STATE_VARIABLE, stateVar);
+      newNode.setNodeValues(Node.UNKNOWN_DUAL_VARIABLE, unknowDualVar);
       newNode.setAngle(0.0);
 
       // If new mesh node has the same coords. of inputed model, copy the
@@ -623,7 +630,7 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
     ArrayList<Vertex> auxIncidence = new ArrayList<Vertex>();
 
     for (Edge edge : mesh.getEdgesList()) {
-      SpringElement element = new SpringElement();
+      FrameElement element = new FrameElement();
       // Bar element = new Bar();
       // Setting label
       element.setLabel(edge.getId());
@@ -643,7 +650,7 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
       element.addDegeneration((Degeneration) numericalModel.getDegenerationsList().get(0));
 
       // Set shape
-      element.setShape(new L2());
+      element.setShape(new LinearCubic1DCart());
 
       auxIncidence.clear();
       // HalfEdge halfEdge;
