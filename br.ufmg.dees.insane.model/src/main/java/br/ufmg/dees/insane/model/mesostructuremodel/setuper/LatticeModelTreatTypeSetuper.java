@@ -560,6 +560,8 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
     PlaneTruss planetruss = new PlaneTruss();
     Frame pd = new Frame();
     numericalModel.setGlobalAnalysisModel(new PlaneTruss());
+    numericalModel.getAnalysisModelsList().clear();
+    numericalModel.add(planetruss);
     // Changing the problem driver
     numericalModel.setProblemDriver(pd);
     // Naming model
@@ -577,9 +579,9 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
     for (Vertex vertex : mesh.getVerticesList()) {
       // New node and set id and coordinates
       Node newNode = new Node();
-      //String label = .substring(1);
+      // String label = .substring(1);
       // Need to be refator to label nodes corectly
-      newNode.setLabel(vertex.getId());
+      // newNode.setLabel(vertex.getId());
       newNode.setPoint(vertex.getCoords());
       // Creating default node map
       // Restraints
@@ -622,10 +624,14 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
           newNode.setNodeValues(oldNode.getNodeValues());
         }
       }
+
       // Adding nodes to a list
       nodeList.add(newNode);
     }
-
+    // Re labeling the nodes with label i +1
+    for (int i = 0; i < nodeList.size(); i++) {
+      nodeList.get(i).setLabel(Integer.valueOf(i + 1).toString());
+    }
     // Creating the elements (from edges)
     ArrayList<Vertex> auxIncidence = new ArrayList<Vertex>();
 
@@ -649,6 +655,13 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
       // Set default degeneration
       element.addDegeneration((Degeneration) numericalModel.getDegenerationsList().get(0));
 
+      // PrescribedDegeneration prescribedDegeneration = new
+      // PrescribedDegeneration();
+      // prescribedDegeneration.setIx(numericalModel.getDegenerationsList().get(0).getGeometricProperties().getThickness());
+      // prescribedDegeneration.setIy(numericalModel.getDegenerationsList().get(0).getGeometricProperties().getInertiaY());
+      // prescribedDegeneration.setIz(numericalModel.getDegenerationsList().get(0).getGeometricProperties().getInertiaZ());
+      // prescribedDegeneration.setArea(numericalModel.getDegenerationsList().get(0).getGeometricProperties().getArea());
+      // element.addDegeneration(prescribedDegeneration);
       // Set shape
       element.setShape(new LinearCubic1DCart());
 
@@ -664,7 +677,11 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
         if (edge.getVStart().getCoords().equals(nodeList.get(j).getPoint())) {
           enStart.setNode(nodeList.get(j));
           enStart.setElementNodeValues(nodeList.get(j).getNodeValues());
-          enStart.setDofLables((StringPointValues) nodeList.get(j).getNodeValues().get("DOF_LABELS"));
+          // enStart.setDofLables((StringPointValues)
+          // nodeList.get(j).getNodeValues().get("DOF_LABELS"));
+          enStart.setNodeValues(nodeList.get(j).getNodeValues());
+          // ((DoublePointValues)
+          // nodeList.get(j).getNodeValues().get("STATE_VARIABLE"));
           enStart.setLabel(nodeList.get(j).getLabel());
         }
       }
@@ -680,9 +697,13 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
       for (int i = 0; i < nodeList.size(); i++) {
         if (edge.getVEnd().getCoords().equals(nodeList.get(i).getPoint())) {
           enEnd.setNode(nodeList.get(i));
+          enEnd.setNodeValues(nodeList.get(i).getNodeValues());
           enEnd.setElementNodeValues(nodeList.get(i).getNodeValues());
-          enStart.setDofLables((StringPointValues) nodeList.get(i).getNodeValues().get("DOF_LABELS"));
-          enEnd.setLabel(nodeList.get(i).getLabel());
+          // enEnd.setDofLables((StringPointValues)
+          // nodeList.get(i).getNodeValues().get("DOF_LABELS"));
+          // enEnd.setDofLables((StringPointValues)
+          // nodeList.get(i).getNodeValues().get("STATE_VARIABLE"));
+          // enEnd.setLabel(nodeList.get(i).getLabel());
         }
       }
 
@@ -740,6 +761,7 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
       element.setIncidence(list);
       element.setNode(enStart, 0);
       element.setNode(enEnd, 1);
+
       // Trying to fill the getDofLabels of all elements nodes.
       // ArrayList<StringPointValues> nodalDoflabels =
       // element.getAnalysisModel()
