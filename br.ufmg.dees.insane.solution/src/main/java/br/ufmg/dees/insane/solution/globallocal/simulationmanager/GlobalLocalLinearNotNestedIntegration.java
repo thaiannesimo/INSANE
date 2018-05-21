@@ -33,12 +33,12 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
    */
   public void execute() {
 
-    //((GlobalSetuperGfem) globalSetuper).setLocalandGlobalElementInTheDegenerationGlobal();
-    //((LocalSetuperGfem) localSetuper).setLocalandGlobalElementInTheDegenerationLocal();
-    //System.out.println("Fim teste");
-    this.solveGlobalProblem();
-    this.solveLocalProblem();
-    this.solveEnrichedGlobalProblem();
+    ((GlobalSetuperGfem) globalSetuper).setLocalandGlobalElementInTheDegenerationGlobal();
+    ((LocalSetuperGfem) localSetuper).setLocalandGlobalElementInTheDegenerationLocal();
+    System.out.println("Fim teste");
+    //this.solveGlobalProblem();
+    //this.solveLocalProblem();
+    //this.solveEnrichedGlobalProblem();
 
   }
 
