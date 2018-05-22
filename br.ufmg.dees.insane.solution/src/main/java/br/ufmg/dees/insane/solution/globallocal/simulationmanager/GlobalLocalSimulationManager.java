@@ -8,6 +8,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
@@ -52,8 +53,10 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   /** Number of edge divisions for the adaptive local problem mesh refinement. */
   protected int divisionsNumber;
 
-  /** Integer that identifies the type of boundary conditions to be transferred to the adaptive local
-   * problem: 3 = Dirichlet, 5 = Cauchy, 0 = none. */
+  /**
+   * Integer that identifies the type of boundary conditions to be transferred to the adaptive local
+   * problem: 3 = Dirichlet, 5 = Cauchy, 0 = none.
+   */
   protected int boundaryInformationNumber;
 
   /** AnalysisModel of the local adaptive model . */
@@ -106,23 +109,46 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   /** The data manager - link between different models. */
   protected GlobalLocalDataManager globalLocalDataManager;
-  
-  /** The global problem solver class. */ 
+
+  /** The global problem solver class. */
   protected Solution globalSolution;
-  
-  /** The local problem solver class. */ 
+
+  /** The local problem solver class. */
   protected Solution localSolution;
 
-  /** The global assembler. */ 
+  /** The global assembler. */
   protected Assembler globalAssembler;
-  
-  /** The local assembler. */ 
+
+  /** The local assembler. */
   protected Assembler localAssembler;
+
+  // BEGIN GMF - Crack Propagation
+
+  protected String discontinuityType = LefmCrackGrowthByGfem.class.getSimpleName();
+
+  protected String discontinuityLabel;
+  protected IPoint3d initialFirstPoint;
+  protected double initialFirstTheta;
+  protected double firstQ;
+  protected double firstLambda;
+
+  protected IPoint3d initialSecondPoint;
+  protected double initialSecondTheta;
+  protected double secondQ;
+  protected double secondLambda;
+
+  protected int fracModes;
+  protected double interactIntegRadiusMultiplier;
+  protected int singleOrDoubleCrackTip;
+  protected double crackIncrement;
+  protected int crackPropagationSteps;
+
+  // END GMF - Crack Propagation
 
   // # END ATTRIBUTES #
 
   // # BEGIN CLASS METHODS #
-  
+
   /**
    * Triggers the solution of a Global-Local analysis.
    * 
@@ -143,45 +169,44 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
    * @author Humberto Monteiro
    */
   public abstract void solveLocalProblem();
-  
+
   /**
    * Triggers the solution of the enriched global model.
    * 
    * @author Humberto Monteiro
    */
   public abstract void solveEnrichedGlobalProblem();
-  
+
   /**
    * Triggers the configuration processes of the global model.
    * 
    * @author Humberto Monteiro
    */
   public abstract void setUpGlobalProblem();
-  
+
   /**
    * Triggers the configuration processes of the local model.
    * 
    * @author Humberto Monteiro
    */
   public abstract void setUpLocalProblem();
-  
+
   /**
    * Triggers the configuration processes of the enriched global model.
    * 
    * @author Humberto Monteiro
    */
   public abstract void setUpEnrichedGlobalProblem();
-  
+
   /**
-   * Factory that creates a {@link GlobalLocalSimulationManager} (GLSM) object.
-   * It needs the label of the GLSM (the simple name of the class), the global
-   * model label (the simple name of the class) and the global model label 
-   * (the simple name of the class). 
+   * Factory that creates a {@link GlobalLocalSimulationManager} (GLSM) object. It needs the label
+   * of the GLSM (the simple name of the class), the global model label (the simple name of the
+   * class) and the global model label (the simple name of the class).
    * 
-   * <p>As the global-local simulation could be implemented to be used by different
-   * numerical methods, we could have different configuration processes (set-up), and
-   * in that sense, its necessary to know what kind of Insane Model we're dealing
-   * with in each stage of the analysis, so the correct Setuper object is instantiated.
+   * <p>As the global-local simulation could be implemented to be used by different numerical
+   * methods, we could have different configuration processes (set-up), and in that sense, its
+   * necessary to know what kind of Insane Model we're dealing with in each stage of the analysis,
+   * so the correct Setuper object is instantiated.
    * 
    * @author Humberto Monteiro
    * 
@@ -190,31 +215,32 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
    * @param localModelType The local model type (the class name).
    * @return A GlobalLocalSimulationManager object.
    */
-  public static GlobalLocalSimulationManager createInstance(String glsmType, String globalModelType, String localModelType) {
+  public static GlobalLocalSimulationManager createInstance(String glsmType, String globalModelType,
+      String localModelType) {
     // Declaring variables
     GlobalLocalSimulationManager glSimulationManager = null;
     GlobalSetuper globalSetuper = null;
     LocalSetuper localSetuper = null;
     Assembler globalAssembler = null;
     Assembler localAssembler = null;
-    
+
     // The Global Local Data Manager
     GlobalLocalDataManager glDataManager = new GlobalLocalDataManager();
-    
+
     // The Global Problem Setuper
     if (globalModelType.equals(GFemModel.class.getSimpleName())) {
       globalSetuper = new GlobalSetuperGfem();
       globalAssembler = new GFemAssembler();
     }
     // if() etc...
-    
+
     // The Local Problem Setuper
     if (localModelType.equals(GFemModel.class.getSimpleName())) {
       localSetuper = new LocalSetuperGfem();
       localAssembler = new GFemAssembler();
     }
-    // if() etc... 
-    
+    // if() etc...
+
     // The Global Local Simulation Manager
     // GlobalLocalLinearWithCyclesSimulationManager
     if (glsmType.equals(GlobalLocalLinearWithCyclesSimulationManager.class.getSimpleName())) {
@@ -231,7 +257,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
       glSimulationManager.setLocalAssembler(localAssembler);
       return glSimulationManager;
     }
-    
+
     // GlobalLocalLinearSimulationManager
     // "ESTE SIMULATION MANAGER É REDUNDANTE. POR ENQUANTO VAMOS MANTÊ-LO" - HM
     if (glsmType.equals(GlobalLocalLinearSimulationManager.class.getSimpleName())) {
@@ -248,8 +274,8 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
       glSimulationManager.setLocalAssembler(localAssembler);
       return glSimulationManager;
     }
-    
-    // GlobalLocalLinearWithHeterogeneitySimulationManager 
+
+    // GlobalLocalLinearWithHeterogeneitySimulationManager
     if (glsmType.equals(GlobalLocalLinearWithHeterogeneitySimulationManager.class.getSimpleName())) {
       glSimulationManager = new GlobalLocalLinearWithHeterogeneitySimulationManager();
       globalSetuper.setGlobalLocalSimulationManager(glSimulationManager);
@@ -264,7 +290,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
       glSimulationManager.setLocalAssembler(localAssembler);
       return glSimulationManager;
     }
-    
+
     // GlobalLocalPhysicallyNonlinearSimulationManager
     if (glsmType.equals(GlobalLocalPhysicallyNonlinearSimulationManager.class.getSimpleName())) {
       glSimulationManager = new GlobalLocalPhysicallyNonlinearSimulationManager();
@@ -279,15 +305,26 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
       glSimulationManager.setLocalSolution(solutionLocal);
       glSimulationManager.setGlobalAssembler(globalAssembler);
       glSimulationManager.setLocalAssembler(localAssembler);
-      
+
       return glSimulationManager;
     }
-    
+
     // GlobalLocalCrackPropagationSimulationManager
     if (glsmType.equals(GlobalLocalCrackPropagationSimulationManager.class.getSimpleName())) {
-      return new GlobalLocalCrackPropagationSimulationManager();
+      glSimulationManager = new GlobalLocalCrackPropagationSimulationManager();
+      globalSetuper.setGlobalLocalSimulationManager(glSimulationManager);
+      localSetuper.setGlobalLocalSimulationManager(glSimulationManager);
+      glSimulationManager.setGlobalProblemSetuper(globalSetuper);
+      glSimulationManager.setLocalProblemSetuper(localSetuper);
+      glSimulationManager.setGlobalLocalDataManager(glDataManager);
+      Solution solution = new SteadyState();
+      glSimulationManager.setGlobalSolution(solution);
+      glSimulationManager.setLocalSolution(solution);
+      glSimulationManager.setGlobalAssembler(globalAssembler);
+      glSimulationManager.setLocalAssembler(localAssembler);
+      return glSimulationManager;
     }
-    
+
     // GlobalLocalLinearNotNestedIntegration
     if (glsmType.equals(GlobalLocalLinearNotNestedIntegration.class.getSimpleName())) {
       glSimulationManager = new GlobalLocalLinearNotNestedIntegration();
@@ -303,7 +340,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
       glSimulationManager.setLocalAssembler(localAssembler);
       return glSimulationManager;
     }
-    
+
     System.out.println("GLSM null!");
     return null;
   }
@@ -311,7 +348,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   // # END CLASS METHODS #
 
   // # BEGIN GETTERS AND SETTERS #
-  
+
   public Assembler getGlobalAssembler() {
     return globalAssembler;
   }
@@ -335,39 +372,39 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   public void setGlobalSolution(Solution solution) {
     this.globalSolution = solution;
   }
-  
+
   public Solution getLocalSolution() {
     return globalSolution;
   }
-  
+
   public void setLocalSolution(Solution solution) {
     this.localSolution = solution;
   }
 
   public GlobalLocalDataManager getGlobalLocalDataManager() {
-    return globalLocalDataManager;    
+    return globalLocalDataManager;
   }
-  
+
   public void setGlobalLocalDataManager(GlobalLocalDataManager gldm) {
     globalLocalDataManager = gldm;
   }
-  
+
   public LocalSetuper getLocalProblemSetuper() {
     return localSetuper;
   }
-  
+
   public void setLocalProblemSetuper(LocalSetuper ls) {
     localSetuper = ls;
   }
-  
+
   public GlobalSetuper getGlobalProblemSetuper() {
     return globalSetuper;
   }
-  
+
   public void setGlobalProblemSetuper(GlobalSetuper gs) {
     globalSetuper = gs;
   }
-  
+
   public double getLocalProblemHeight() {
     return localProblemHeight;
   }
@@ -521,11 +558,140 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   }
 
   // # END GETTERS AND SETTERS #
-  
+
   // TEST
   public static void main(String[] args) {
-    GlobalLocalSimulationManager glsm = GlobalLocalSimulationManager.createInstance("GlobalLocalLinearSimulationManager", "GFemModel", "GFemModel");
+    GlobalLocalSimulationManager glsm = GlobalLocalSimulationManager
+        .createInstance("GlobalLocalLinearSimulationManager", "GFemModel", "GFemModel");
     System.out.println(glsm);
+  }
+
+  public String getDiscontinuityType() {
+    return discontinuityType;
+  }
+
+  public void setDiscontinuityType(String discontinuityType) {
+    this.discontinuityType = discontinuityType;
+  }
+
+  public String getDiscontinuityLabel() {
+    return discontinuityLabel;
+  }
+
+  public void setDiscontinuityLabel(String discontinuityLabel) {
+    this.discontinuityLabel = discontinuityLabel;
+  }
+
+  public IPoint3d getInitialFirstPoint() {
+    return initialFirstPoint;
+  }
+
+  public void setInitialFirstPoint(IPoint3d initialFirstPoint) {
+    this.initialFirstPoint = initialFirstPoint;
+  }
+
+  public double getInitialFirstTheta() {
+    return initialFirstTheta;
+  }
+
+  public void setInitialFirstTheta(double initialFirstTheta) {
+    this.initialFirstTheta = initialFirstTheta;
+  }
+
+  public double getInitialFirstQ() {
+    return firstQ;
+  }
+
+  public void setInitialFirstQ(double initialFirstQ) {
+    this.firstQ = initialFirstQ;
+  }
+
+  public IPoint3d getInitialSecondPoint() {
+    return initialSecondPoint;
+  }
+
+  public void setInitialSecondPoint(IPoint3d initialSecondPoint) {
+    this.initialSecondPoint = initialSecondPoint;
+  }
+
+  public double getInitialSecondTheta() {
+    return initialSecondTheta;
+  }
+
+  public void setInitialSecondTheta(double initialSecondTheta) {
+    this.initialSecondTheta = initialSecondTheta;
+  }
+
+  public int getFracModes() {
+    return fracModes;
+  }
+
+  public void setFracModes(int fracModes) {
+    this.fracModes = fracModes;
+  }
+
+  public double getInteractIntegRadiusMultiplier() {
+    return interactIntegRadiusMultiplier;
+  }
+
+  public void setInteractIntegRadiusMultiplier(double interactIntegRadiusMultiplier) {
+    this.interactIntegRadiusMultiplier = interactIntegRadiusMultiplier;
+  }
+
+  public int getSingleOrDoubleCrackTip() {
+    return singleOrDoubleCrackTip;
+  }
+
+  public void setSingleOrDoubleCrackTip(int singleOrDoubleCrackTip) {
+    this.singleOrDoubleCrackTip = singleOrDoubleCrackTip;
+  }
+
+  public double getCrackIncrement() {
+    return crackIncrement;
+  }
+
+  public void setCrackIncrement(double crackIncrement) {
+    this.crackIncrement = crackIncrement;
+  }
+
+  public double getFirstQ() {
+    return firstQ;
+  }
+
+  public void setFirstQ(double firstQ) {
+    this.firstQ = firstQ;
+  }
+
+  public double getFirstLambda() {
+    return firstLambda;
+  }
+
+  public void setFirstLambda(double firstLambda) {
+    this.firstLambda = firstLambda;
+  }
+
+  public double getSecondQ() {
+    return secondQ;
+  }
+
+  public void setSecondQ(double secondQ) {
+    this.secondQ = secondQ;
+  }
+
+  public double getSecondLambda() {
+    return secondLambda;
+  }
+
+  public void setSecondLambda(double secondLambda) {
+    this.secondLambda = secondLambda;
+  }
+
+  public int getCrackPropagationSteps() {
+    return crackPropagationSteps;
+  }
+
+  public void setCrackPropagationSteps(int crackPropagationSteps) {
+    this.crackPropagationSteps = crackPropagationSteps;
   }
 
 } // end class
