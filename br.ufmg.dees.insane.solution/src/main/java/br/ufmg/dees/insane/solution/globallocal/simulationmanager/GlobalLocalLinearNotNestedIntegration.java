@@ -32,13 +32,11 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
    * @author Larissa Novelli
    */
   public void execute() {
-
-    ((GlobalSetuperGfem) globalSetuper).setLocalandGlobalElementInTheDegenerationGlobal();
-    ((LocalSetuperGfem) localSetuper).setLocalandGlobalElementInTheDegenerationLocal();
-    System.out.println("Fim teste");
-    //this.solveGlobalProblem();
-    //this.solveLocalProblem();
-    //this.solveEnrichedGlobalProblem();
+   
+    this.solveGlobalProblem();
+    this.solveLocalProblem();
+    this.solveEnrichedGlobalProblem();
+//  System.out.println("Fim teste");
 
   }
 
@@ -51,10 +49,13 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
 
     System.out.println("\n \nSolving Initial Global Problem");
 
-    this.setUpGlobalProblem();
+    //this.setUpGlobalProblem();
     Model globalModel = globalLocalDataManager.getGlobalModel();
 
     globalAssembler.setModel(globalModel);
+    
+    globalAssembler.init();
+    ((GlobalSetuperGfem) globalSetuper).setLocalandGlobalElementInTheDegenerationGlobal();
 
     globalSolution.setAssembler(globalAssembler);
     globalSolution.setLoadCombination(globalModel.getLoadCombination("lcomb"));
@@ -84,11 +85,14 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
     // Considering only one local Model
     Model lmodel = globalLocalDataManager.getLocalModelsList().get(0);
     
-    ((LocalSetuperGfem) localSetuper).setLocalElementsStage2();
+    //((LocalSetuperGfem) localSetuper).setLocalElementsStage2();
 
     GFemModel localModel = (GFemModel) globalLocalDataManager.getLocalModelsList().get(0);
 
     localAssembler.setModel(localModel);
+    
+    localAssembler.init();
+    ((LocalSetuperGfem) localSetuper).setLocalandGlobalElementInTheDegenerationLocal();
 
     localSolution.setAssembler(localAssembler);
     localSolution.setLoadCombination(localModel.getLoadCombination("lcomb"));
@@ -121,7 +125,7 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
     System.out.println("\n \nSolving Enriched Global Problem");
 
     //globalSetuper.setUpEnrichedGlobalProblem();
-    ((GlobalSetuperGfem) globalSetuper).setLocalElementsStage3();
+//    ((GlobalSetuperGfem) globalSetuper).setLocalElementsStage3();
     // globalSetuper.getAllEnrichedGlobalNodes();
     ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("8"));
@@ -130,11 +134,15 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
     ((GlobalSetuperGfem) globalSetuper).createGlDofs();
     // Atenção: o método setGlobalLocalEnrichment1() é referente ao enriquecimento GlobalLocalEnrichmentNotNestedIntegration
     ((GlobalSetuperGfem) globalSetuper).setGlobalLocalEnrichment1();
-    ((GlobalSetuperGfem) globalSetuper).setStep3();
+//    ((GlobalSetuperGfem) globalSetuper).setStep3();
     ((GlobalSetuperGfem) globalSetuper).removeDegenerations();
+    
     Model globalModel = globalLocalDataManager.getGlobalModel();
 
     globalAssembler.setModel(globalModel);
+    
+    globalAssembler.init();
+    ((GlobalSetuperGfem) globalSetuper).setLocalandGlobalElementInTheDegenerationGlobal();
 
     globalSolution.setAssembler(globalAssembler);
     globalSolution.setLoadCombination(globalModel.getLoadCombination("lcomb"));
