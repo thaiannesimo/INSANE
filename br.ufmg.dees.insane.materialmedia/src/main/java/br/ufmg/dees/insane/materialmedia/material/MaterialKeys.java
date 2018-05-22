@@ -313,5 +313,8 @@ public interface MaterialKeys {
 
   public static final String CONSTANT_R = "r"; // This parameter belongs to the specific material.
   public static final String CONSTANT_S = "s"; // This parameter belongs to the specific material.
+  
+  //GMF
+  public static final String FRACTURE_TOUGHNESS = "FRACTURE_TOUGHNESS";
 
 }
