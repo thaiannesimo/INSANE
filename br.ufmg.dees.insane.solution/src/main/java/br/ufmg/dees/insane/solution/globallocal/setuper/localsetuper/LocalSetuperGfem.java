@@ -373,6 +373,35 @@ public class LocalSetuperGfem extends LocalSetuper {
     }
   }
 
+  /**
+   * This method removes the cloned degenerations when have a extra "init()" in the elements to set
+   * global and local elements in the degenerations. Method to GlobalLocalDegeneration and
+   * GlobalLocalPhysicallyNonlinearSimulationManager.
+   * 
+   * @author Larissa Novelli
+   */
+  public void removeDegenerationsReferExtraInitLocalModel() {
+
+    for (Model localModel : simulationManager.getGlobalLocalDataManager().getLocalModelsList()) {
+
+      for (Element localElement : localModel.getElementsList()) {
+
+        ArrayList<Degeneration> degList = localElement.getDegenerations();
+        ArrayList<Degeneration> newDegList = new ArrayList<Degeneration>();
+
+        int numberDegOriginal = ((GFemElement) localElement).getIntegrationOrder()[0]
+            * ((GFemElement) localElement).getIntegrationOrder()[1];
+        for (int i = 0; i < numberDegOriginal; i++) {
+          newDegList.add(degList.get(i));
+        }
+        degList.clear();
+        for (int i = 0; i < numberDegOriginal; i++) {
+          degList.add(newDegList.get(i));
+        }
+      }
+    }
+  }
+
   // # END LOCAL SETUPER METHODS #
 
 } // end class

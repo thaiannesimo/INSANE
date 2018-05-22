@@ -592,18 +592,45 @@ public class GlobalSetuperGfem extends GlobalSetuper {
         point.setZ(z);
         ArrayList<Element> localElements = simulationManager.getGlobalLocalDataManager()
             .getLocalElementsOfPoint3D(point);
-        if(localElements.size()!=0) {
+        if (localElements.size() != 0) {
           Element localElement = localElements.get(0);
           ((GlobalLocalDegeneration) globalLocaldegeneration)
               .setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT, localElement);
         }
-        
+
         ((GlobalLocalDegeneration) globalLocaldegeneration)
-        .setDegenerationElements(GlobalLocalDegeneration.GLOBAL_ELEMENT, globalElement);
+            .setDegenerationElements(GlobalLocalDegeneration.GLOBAL_ELEMENT, globalElement);
       }
     }
   }
-  
+
+  /**
+   * This method removes the cloned degenerations when have a extra "init()" in the elements to set
+   * global and local elements in the degenerations. Method to GlobalLocalDegeneration and
+   * GlobalLocalPhysicallyNonlinearSimulationManager.
+   * 
+   * @author Larissa Novelli
+   */
+  public void removeDegenerationsReferExtraInitGlobalModel() {
+
+    Model globalModel = simulationManager.getGlobalLocalDataManager().getGlobalModel();
+
+    for (Element globalElement : globalModel.getElementsList()) {
+
+      ArrayList<Degeneration> degList = globalElement.getDegenerations();
+      ArrayList<Degeneration> newDegList = new ArrayList<Degeneration>();
+      
+      int numberDegOriginal = ((GFemElement) globalElement).getIntegrationOrder()[0]
+          * ((GFemElement) globalElement).getIntegrationOrder()[1];     
+      for (int i = 0; i < numberDegOriginal; i++) {
+        newDegList.add(degList.get(i));      
+      }
+      degList.clear();
+      for (int i = 0; i < numberDegOriginal; i++) {
+        degList.add(newDegList.get(i));      
+      }         
+    }
+  }
 
   // # END GLOBAL SETUPER METHODS #
 
