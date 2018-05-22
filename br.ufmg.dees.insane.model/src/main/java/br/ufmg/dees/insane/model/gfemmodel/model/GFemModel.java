@@ -1,27 +1,22 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2007
- * Universidade Federal de Minas Gerais
- * Escola de Engenharia
- * Departamento de Engenharia de Estruturas
+ * Copyright (C) 2003-2007 Universidade Federal de Minas Gerais Escola de Engenharia Departamento de
+ * Engenharia de Estruturas
  * 
- * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.insane.dees.ufmg.br
+ * Author's email : insane@dees.ufmg.br Author's website : http://www.insane.dees.ufmg.br
  * 
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version 2
- * of the License, or any later version.
+ * This program is free software; you can redistribute it and/or modify it under the terms of the
+ * GNU General Public License as published by the Free Software Foundation; either version 2 of the
+ * License, or any later version.
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+ * even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ * General Public License for more details.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ * You should have received a copy of the GNU General Public License along with this program; if
+ * not, write to the Free Software Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA
+ * 02111-1307, USA.
  */
 
 package br.ufmg.dees.insane.model.gfemmodel.model;
@@ -31,6 +26,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.FemValues;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.util.values.ValueCombination;
@@ -40,6 +36,7 @@ import java.util.ListIterator;
 
 /**
  * Class representing a GFEM model.
+ * 
  * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
  * @since March 2011
  */
@@ -71,18 +68,23 @@ public class GFemModel extends FemModel {
   GFemElement element;
 
   /**
-   * Variable that sets if nucleation phenomena, introduction and propagation of cracks must be evaluated during the
-   * analysis.
+   * Variable that sets if nucleation phenomena, introduction and propagation of cracks must be
+   * evaluated during the analysis.
    */
   private boolean withCrackPropagation = false;
 
   /**
-   * Variable that sets, in the case of nucleation and crack propagation, if only one crack will be nucleated.
+   * Variable that sets, in the case of nucleation and crack propagation, if only one crack will be
+   * nucleated.
    */
   private boolean onlyOneCrack = false;
 
+  // GMF
+  private final ArrayList<LefmCrackGrowthByGfem> discontinuitiesLEFMcrack = new ArrayList<LefmCrackGrowthByGfem>();
+
   /**
    * getEnrichList.
+   * 
    * @return Enrichment's list.
    */
   public ArrayList<EnrichmentType> getEnrichList() {
@@ -91,6 +93,7 @@ public class GFemModel extends FemModel {
 
   /**
    * add.
+   * 
    * @param enrich A kind of enrichment
    */
   public void add(EnrichmentType enrich) {
@@ -99,6 +102,7 @@ public class GFemModel extends FemModel {
 
   /**
    * Adds the specified ValueCombination to the ValueCombinations list.
+   * 
    * @param a The ValueCombination to be added to the ValueCombinations list.
    */
   public void add(ValueCombination a) {
@@ -107,6 +111,7 @@ public class GFemModel extends FemModel {
 
   /**
    * Adds the specified ValueCase to the Values list.
+   * 
    * @param a The Values to be added to the Values list.
    */
   public void add(FemValues a) {
@@ -128,6 +133,7 @@ public class GFemModel extends FemModel {
 
   /**
    * getEnrichmentType.
+   * 
    * @param label A label
    * @return A enrichment type with label name
    */
@@ -158,17 +164,22 @@ public class GFemModel extends FemModel {
   public void update() throws Exception {
     super.update();
     if (withCrackPropagation) {
-      this.evaluateCracksPropagation();
-      if (!onlyOneCrack) {
-        this.evaluateCracksNucleation();
-      } else if (this.discontinuities.size() == 0) {
-        this.evaluateCracksNucleation();
+      if (this.getDiscontinuityType().equals(DiscontinuityByGfem.class.getSimpleName())) {
+        this.evaluateCracksPropagation();
+        if (!onlyOneCrack) {
+          this.evaluateCracksNucleation();
+        } else if (this.discontinuities.size() == 0) {
+          this.evaluateCracksNucleation();
+        }
+      } else if (this.getDiscontinuityType().equals(LefmCrackGrowthByGfem.class.getSimpleName())) {
+        this.evaluateCracksPropagationLEFM();
       }
     }
   }
 
   /**
    * Returns the number of RestraintCombinations of this Model.
+   * 
    * @return The number of RestraintCombinations of this Model.
    */
   public int getNumberOfRestraintCombinations() {
@@ -177,6 +188,7 @@ public class GFemModel extends FemModel {
 
   /**
    * Returns this Model's RestraintCombinations list.
+   * 
    * @return This Model's RestraintCombinations list.
    */
   public ArrayList<ValueCombination> getRestraintCombinationsList() {
@@ -185,6 +197,7 @@ public class GFemModel extends FemModel {
 
   /**
    * Returns the ValueCombination with the specified label.
+   * 
    * @param a The label of the desired ValueCombination.
    * @return The ValueCombination with the specified label.
    */
@@ -202,6 +215,7 @@ public class GFemModel extends FemModel {
 
   /**
    * Removes the specified ValueCombination.
+   * 
    * @param a The ValueCombination to be removed.
    */
   public void remove(ValueCombination a) {
@@ -217,6 +231,7 @@ public class GFemModel extends FemModel {
 
   /**
    * Removes the specified Values.
+   * 
    * @param a The Values to be removed.
    */
   public void remove(FemValues a) {
@@ -232,6 +247,7 @@ public class GFemModel extends FemModel {
 
   /**
    * Returns the number of Values of this Model.
+   * 
    * @return The number of Values of this Model.
    */
   public int getNumberOfRestraints() {
@@ -240,6 +256,7 @@ public class GFemModel extends FemModel {
 
   /**
    * Returns this Model's Values list.
+   * 
    * @return This Model's Values list.
    */
   public ArrayList<FemValues> getRestraintsList() {
@@ -248,6 +265,7 @@ public class GFemModel extends FemModel {
 
   /**
    * Returns the Values with the specified label.
+   * 
    * @param a The label of the desired Values.
    * @return The Values with the specified label.
    */
@@ -265,6 +283,7 @@ public class GFemModel extends FemModel {
 
   /**
    * Returns the current Value Combination.
+   * 
    * @return The current Value Combination label.
    */
   public String getCurrentRestraintCombination() {
@@ -273,6 +292,7 @@ public class GFemModel extends FemModel {
 
   /**
    * Sets the current Value Combination.
+   * 
    * @param lc The current Value Combination to be set.
    */
   public void setCurrentRestraintCombination(String lc) {
@@ -281,6 +301,7 @@ public class GFemModel extends FemModel {
 
   /**
    * Gets the penalty parameter.
+   * 
    * @return penalty parameter
    */
   public double getPenaltyParameter() {
@@ -289,6 +310,7 @@ public class GFemModel extends FemModel {
 
   /**
    * Gets the kappa.
+   * 
    * @return kappa
    */
   public double getKappaParameter() {
@@ -297,6 +319,7 @@ public class GFemModel extends FemModel {
 
   /**
    * Sets the kappa.
+   * 
    * @param kappa kappa
    */
   public void setKappaParameter(double kappa) {
@@ -305,6 +328,7 @@ public class GFemModel extends FemModel {
 
   /**
    * Sets the penalty parameter.
+   * 
    * @param penaltyParameter penalty parameter
    */
   public void setPenaltyParameter(double penaltyParameter) {
@@ -326,6 +350,7 @@ public class GFemModel extends FemModel {
 
   /**
    * Returns the discontinuities.
+   * 
    * @return the discontinuities
    */
   public ArrayList<DiscontinuityByGfem> getDiscontinuities() {
@@ -334,6 +359,7 @@ public class GFemModel extends FemModel {
 
   /**
    * Returns the discontinuities1.
+   * 
    * @return the discontinuities1
    */
   public ArrayList<CrackGrowthByGfem> getDiscontinuities1() {
@@ -342,6 +368,7 @@ public class GFemModel extends FemModel {
 
   /**
    * setWithCrackPropagation.
+   * 
    * @param withCrackPropagation the withCrackPropagation to set
    */
   public void setWithCrackPropagation(boolean withCrackPropagation) {
@@ -350,6 +377,7 @@ public class GFemModel extends FemModel {
 
   /**
    * isWithCrackPropagation.
+   * 
    * @return the withCrackPropagation
    */
   public boolean isWithCrackPropagation() {
@@ -358,6 +386,7 @@ public class GFemModel extends FemModel {
 
   /**
    * setOnlyOneCrack.
+   * 
    * @param onlyOneCrack the onlyOneCrack to set
    */
   public void setOnlyOneCrack(boolean onlyOneCrack) {
@@ -366,6 +395,7 @@ public class GFemModel extends FemModel {
 
   /**
    * isOnlyOneCrack.
+   * 
    * @return the onlyOneCrack
    */
   public boolean isOnlyOneCrack() {
@@ -408,4 +438,16 @@ public class GFemModel extends FemModel {
     // this.element.setDiscontinuityType(discontinuityType);
   }
 
+  public ArrayList<LefmCrackGrowthByGfem> getDiscontinuitiesLEFMcrack() {
+    return discontinuitiesLEFMcrack;
+  }
+
+  /**
+   * Method responsible for evaluating the cracks propagation for LEFMcrackGrowthByGfem
+   */
+  private void evaluateCracksPropagationLEFM() throws Exception {
+    for (int i = 0; i < discontinuitiesLEFMcrack.size(); i++) {
+      discontinuitiesLEFMcrack.get(i).update();
+    }
+  }
 }
