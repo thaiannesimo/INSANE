@@ -833,7 +833,10 @@ public class NewEquivalentNodalGeneralValue {
 
           // B-pega essas coordenadas globais e transforma em coordenadas locais do elemento global
           IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));
-          GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
+          // Atencao nessa parte para malha nao aninhada
+          // pegar o método getGlobalElementsOfPoint3D(IPoint3d point) do GlobalGocalDataManager
+          // para encontrar o elemento global
+          GFemElement masterElement = ((GFemElement) this.element.getElementValues(GFemElement.GLOBAL_ELEMENT));
           double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
 
           // pega deslocamentos nodais do elemento mestre

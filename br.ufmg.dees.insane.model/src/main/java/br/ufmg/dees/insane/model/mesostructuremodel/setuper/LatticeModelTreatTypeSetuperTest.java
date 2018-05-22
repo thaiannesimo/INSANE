@@ -47,15 +47,15 @@ public class LatticeModelTreatTypeSetuperTest {
     // lmttTest.testMesh();
     lmttTest.prepareTest();
     lmttTest.testSetUp();
-   // lmttTest.testModelGeneration();
+    // lmttTest.testModelGeneration();
   }
 
   private void testSetUp() {
-   lmtt.setUp(model, pdm);
+    lmtt.setUp(model, pdm);
   }
 
   // # TEST CLASS ATTRIBUTES #
-  //Tryng to 
+  // Tryng to
   ParticleDataManager pdm = new ParticleDataManager();
   LatticeModelTreatTypeSetuper lmtt = new LatticeModelTreatTypeSetuper();
   Model model = new FemModel();

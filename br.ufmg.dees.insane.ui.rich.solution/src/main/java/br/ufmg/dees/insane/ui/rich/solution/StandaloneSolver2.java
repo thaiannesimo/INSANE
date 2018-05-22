@@ -1,27 +1,24 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2007
- * Universidade Federal de Minas Gerais
- * Escola de Engenharia
- * Departamento de Engenharia de Estruturas
+ * Copyright (C) 2003-2007 Universidade Federal de Minas Gerais Escola de
+ * Engenharia Departamento de Engenharia de Estruturas
  * 
- * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.insane.dees.ufmg.br
+ * Author's email : insane@dees.ufmg.br Author's website :
+ * http://www.insane.dees.ufmg.br
  * 
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version 2
- * of the License, or any later version.
+ * This program is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU General Public License as published by the Free Software
+ * Foundation; either version 2 of the License, or any later version.
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU General Public License for more
+ * details.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ * You should have received a copy of the GNU General Public License along with
+ * this program; if not, write to the Free Software Foundation, Inc., 59 Temple
+ * Place - Suite 330, Boston, MA 02111-1307, USA.
  */
 
 package br.ufmg.dees.insane.ui.rich.solution;
@@ -46,49 +43,51 @@ import java.io.IOException;
 import java.util.Iterator;
 
 /**
- * This class is a stand-alone solver (don't use the Graphical User Interface) which
- * can perform multiple runs at once, i.e., go through a bunch of input files stored 
- * in a given directory and solve all of them, without the need of the user to 
- * explicitly choose the files one-by-one.
+ * This class is a stand-alone solver (don't use the Graphical User Interface)
+ * which can perform multiple runs at once, i.e., go through a bunch of input
+ * files stored in a given directory and solve all of them, without the need of
+ * the user to explicitly choose the files one-by-one.
  * 
  * @author Humberto Monteiro
  *
  */
 public class StandaloneSolver2 {
-  
-  //--------------------------------------------------------------------------------
-  
-  /** Root directory where Insane simulations are stored. 
-   * CHOOSE YOUR ROOT INSANE DIRECTORY. FOR CONVENIENCE AND GENERALIZATION THE FOLLOWING 
-   * DIRECTORY IS SET. */
-  public static final String ROOT_PATH = System.getProperty("user.home") + File.separator 
-      + "InsaneSimulations";
-  
-  /** Directory in which the models are stored. 
-   * CHOOSE WHERE YOUR INPUT FILES ARE, CHANGING THE FOLLOWING STRING. */
+
+  // --------------------------------------------------------------------------------
+
+  /**
+   * Root directory where Insane simulations are stored. CHOOSE YOUR ROOT INSANE
+   * DIRECTORY. FOR CONVENIENCE AND GENERALIZATION THE FOLLOWING DIRECTORY IS
+   * SET.
+   */
+  public static final String ROOT_PATH = System.getProperty("user.home") + File.separator + "InsaneSimulations";
+
+  /**
+   * Directory in which the models are stored. CHOOSE WHERE YOUR INPUT FILES
+   * ARE, CHANGING THE FOLLOWING STRING.
+   */
   public static final String SUB_PATH = File.separator + "";
 
-  //--------------------------------------------------------------------------------
-  
-  
+  // --------------------------------------------------------------------------------
+
   /**
-   * A stand-alone solver (don't use the User Interface) for multiple runs. * 
+   * A stand-alone solver (don't use the User Interface) for multiple runs. *
    */
-  public static void main(String[] args) { 
+  public static void main(String[] args) {
 
     System.out.println("START!");
     long startTime = System.currentTimeMillis();
-     
+
     // Getting input file
     File dir = new File(ROOT_PATH + SUB_PATH);
-    //File dir = new File("/PastaLocal/Humberto/InsaneSimulations");
-    
-    if (dir.isDirectory()) {      
+    // File dir = new File("/PastaLocal/Humberto/InsaneSimulations");
+
+    if (dir.isDirectory()) {
       File[] files = getInputFiles(dir);
-      
-      for (int i = 0; i < files.length; i++) {       
-        File file = files[i];       
-        
+
+      for (int i = 0; i < files.length; i++) {
+        File file = files[i];
+
         if (file.isFile()) {
           System.out.println("\n--------------------------------------------------");
           System.out.println("\nStart MODEL No_" + (i + 1) + ": " + file.getName());
@@ -124,13 +123,15 @@ public class StandaloneSolver2 {
               }
             }
 
-            // Initializing persistence; conversation between assembler, model and solution
+            // Initializing persistence; conversation between assembler, model
+            // and solution
             p.setId("Main");
             p.init();
 
             if (p.getModel() instanceof RandomParticleDistributionModel) {
               ((RandomParticleDistributionModel) p.getModel()).initDataManager();
-              // ((RandomParticleDistributionModel) p.getModel()).setupNumericalModel();
+              // ((RandomParticleDistributionModel)
+              // p.getModel()).setupNumericalModel();
               ((RandomParticleDistributionModel) p.getModel()).mirror();
               a.setModel(((RandomParticleDistributionModel) p.getModel()).getNumericalModel());
               ((RandomParticleDistributionModel) p.getModel()).getNumericalModel().addObserver(p);
@@ -142,20 +143,24 @@ public class StandaloneSolver2 {
 
             p.getSolution().setAssembler(a);
 
-            // chamar setuper aqui (após o setAssembler->assembler.init->model.init->elem.init (cria degenearacoes)
+            // chamar setuper aqui (após o
+            // setAssembler->assembler.init->model.init->elem.init (cria
+            // degenearacoes)
             // Setting up the numerical model
             // RandomParticleDistributionModel
             if (p.getModel() instanceof RandomParticleDistributionModel) {
               System.out.println("\nSetuping numerical model with particles info...");
               ((RandomParticleDistributionModel) p.getModel()).setUpNumericalModel();
               printParticlesListInFile(dir, file.getName().replace(".xml", ""), p);
-              a.numberEquations(); // !!! THIS NEED TO BE DONE, BECAUSE THE NEW MESH DO HASN'T BEEN NUMBERED !!! - HM
+              a.numberEquations(); // !!! THIS NEED TO BE DONE, BECAUSE THE NEW
+                                   // MESH DO HASN'T BEEN NUMBERED !!! - HM
+
             }
             // RandomDegenerationModel
             if (p.getModel() instanceof RandomDegenerationModel) {
               ((RandomDegenerationModel) p.getModel()).setUp();
             }
-            
+
             // Setting loads
             System.out.println("\nSetting loads...");
             Iterator<LoadCombination> it = p.getModel().getLoadCombinationsList().iterator();
@@ -173,22 +178,22 @@ public class StandaloneSolver2 {
             }
             long endTimeRun = System.currentTimeMillis();
             System.out.println("\nEnd Run No_" + (i + 1) + ": " + (endTimeRun - startTimeRun) + " ms");
-            
+
           } catch (Exception e) {
             e.printStackTrace();
           }
 
           long endTime = System.currentTimeMillis();
           System.out.println("\nDONE! " + (endTime - startTime) + " ms");
-        
-        } // end if isFile    
-        
+
+        } // end if isFile
+
       } // end for Files
-        
+
     } // end isDirectory
-        
+
   } // end main
-  
+
   /**
    * Gets all the .xml files inside a given directory.
    * 
@@ -203,16 +208,17 @@ public class StandaloneSolver2 {
       }
     });
   }
-  
+
   /**
-   * Create a .m file to be used to plot the particle distribution in MATLAB/OCTAVE.
-   *  
+   * Create a .m file to be used to plot the particle distribution in
+   * MATLAB/OCTAVE.
+   * 
    * @param dir The root directory of the Insane input file.
    * @param name The Insane input file name.
    * @param p The Persistence.
    */
-  public static void printParticlesListInFile(File dir, String name, PersistenceAsXml p)  {
-    
+  public static void printParticlesListInFile(File dir, String name, PersistenceAsXml p) {
+
     try {
       File outFile = new File(dir + File.separator + name + "_PARTICLES" + ".m");
 
@@ -233,8 +239,7 @@ public class StandaloneSolver2 {
       System.out.println("Error printing particles list");
       e.printStackTrace();
     }
-    
-    
+
   }
 
 } // end class
