@@ -2,11 +2,10 @@ package br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper;
 
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
@@ -24,7 +23,7 @@ import java.util.LinkedList;
  * <p>*NOTE*: Works only for two-dimensional problems.
  * 
  * @see LocalSetuper
- *  
+ * 
  * @author Humberto Monteiro and Gabriela Fonseca
  *
  */
@@ -42,9 +41,11 @@ public class LocalSetuperGfem extends LocalSetuper {
   @Override
   public void buildLocalProblem() {
 
-    GFemModel localModel = LocalProblemParser.translateMeshToModel(this.getLocalModelTfmHeds(), simulationManager.getLocalLabel(),
-        simulationManager.getLocalAnalysisModel(), simulationManager.getLocalProblemDriver(), simulationManager.getLocalMaterial(), simulationManager.getLocalDegeneration(),
-        simulationManager.getLocalConstitutiveModel(), simulationManager.getLocalLoadCombination(), simulationManager.getLocalEnrichmentsList(),
+    GFemModel localModel = LocalProblemParser.translateMeshToModel(this.getLocalModelTfmHeds(),
+        simulationManager.getLocalLabel(), simulationManager.getLocalAnalysisModel(),
+        simulationManager.getLocalProblemDriver(), simulationManager.getLocalMaterial(),
+        simulationManager.getLocalDegeneration(), simulationManager.getLocalConstitutiveModel(),
+        simulationManager.getLocalLoadCombination(), simulationManager.getLocalEnrichmentsList(),
         simulationManager.getKappaParameter(), simulationManager.getPenaltyParameter());
 
     ArrayList<Model> localModelsList = new ArrayList<Model>();
@@ -60,7 +61,7 @@ public class LocalSetuperGfem extends LocalSetuper {
    */
   @Override
   public void setUpLocalProblem() {
-    //this.buildLocalProblem() - // faz mais sentido - HM
+    // this.buildLocalProblem() - // faz mais sentido - HM
     this.setGlobalElement();
     this.setBoundaryInformation();
     this.setLocalElementsStage2();
@@ -72,20 +73,23 @@ public class LocalSetuperGfem extends LocalSetuper {
    * 
    * @author Gabriela Fonseca
    * 
-   * @return A list with the boundary vertices of the local problem polygon.
    * 
    */
   public ArrayList<IPoint3d> getLocalProblemPolygon() {
 
     ArrayList<IPoint3d> polygonVertices = new ArrayList<IPoint3d>();
 
-    IPoint3d v1 = new IPoint3d(simulationManager.getLocalProblemCenterPoint().getX() - simulationManager.getLocalProblemWidth() / 2.0,
+    IPoint3d v1 = new IPoint3d(
+        simulationManager.getLocalProblemCenterPoint().getX() - simulationManager.getLocalProblemWidth() / 2.0,
         simulationManager.getLocalProblemCenterPoint().getY() - simulationManager.getLocalProblemHeight() / 2.0, 0.0);
-    IPoint3d v2 = new IPoint3d(simulationManager.getLocalProblemCenterPoint().getX() + simulationManager.getLocalProblemWidth() / 2.0,
+    IPoint3d v2 = new IPoint3d(
+        simulationManager.getLocalProblemCenterPoint().getX() + simulationManager.getLocalProblemWidth() / 2.0,
         simulationManager.getLocalProblemCenterPoint().getY() - simulationManager.getLocalProblemHeight() / 2.0, 0.0);
-    IPoint3d v3 = new IPoint3d(simulationManager.getLocalProblemCenterPoint().getX() + simulationManager.getLocalProblemWidth() / 2.0,
+    IPoint3d v3 = new IPoint3d(
+        simulationManager.getLocalProblemCenterPoint().getX() + simulationManager.getLocalProblemWidth() / 2.0,
         simulationManager.getLocalProblemCenterPoint().getY() + simulationManager.getLocalProblemHeight() / 2.0, 0.0);
-    IPoint3d v4 = new IPoint3d(simulationManager.getLocalProblemCenterPoint().getX() - simulationManager.getLocalProblemWidth() / 2.0,
+    IPoint3d v4 = new IPoint3d(
+        simulationManager.getLocalProblemCenterPoint().getX() - simulationManager.getLocalProblemWidth() / 2.0,
         simulationManager.getLocalProblemCenterPoint().getY() + simulationManager.getLocalProblemHeight() / 2.0, 0.0);
 
     polygonVertices.add(v1);
@@ -192,7 +196,8 @@ public class LocalSetuperGfem extends LocalSetuper {
             .getAllLocalModelsBoundaryEdges();
 
         // All the boundary edges of the global model
-        ArrayList<Edge> allGlobalModelBoundaryEdges = simulationManager.getGlobalLocalDataManager().getGlobalModelBoundaryEdges();
+        ArrayList<Edge> allGlobalModelBoundaryEdges = simulationManager.getGlobalLocalDataManager()
+            .getGlobalModelBoundaryEdges();
 
         for (Edge localEdge : localElementEdges) {
 
@@ -329,6 +334,28 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     }
 
+  }
+
+  /**
+   * Adds the initial notch to the local model of a LEFM Crack Propagation analysis.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void addDiscontinuity() {
+
+    Model localModel = simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
+
+    LefmCrackGrowthByGfem crack = new LefmCrackGrowthByGfem(simulationManager.getInitialFirstPoint(),
+        simulationManager.getInitialSecondPoint(), simulationManager.getDiscontinuityLabel(), localModel,
+        simulationManager.getInitialFirstTheta(), simulationManager.getFirstQ(), simulationManager.getFirstLambda(),
+        simulationManager.getInitialSecondTheta(), simulationManager.getSecondQ(), simulationManager.getSecondLambda(),
+        simulationManager.getFracModes(), simulationManager.getInteractIntegRadiusMultiplier(),
+        simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement());
+
+    ((GFemModel) localModel).getDiscontinuitiesLEFMcrack().add(crack);
+    ((GFemModel) localModel).setDiscontinuityType(simulationManager.getDiscontinuityType());
+    //((GFemModel) localModel).setWithCrackPropagation(true);
+    ((GFemModel) localModel).setOnlyOneCrack(true);
   }
 
   // # END LOCAL SETUPER METHODS #
