@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.util.notifications.OutputEvent;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
@@ -94,7 +95,7 @@ public class FemModel extends Model implements java.io.Serializable {
   public void update() throws Exception {
     this.setChanged();
     this.hasChanged();
-    this.notifyObservers(this);
+    this.notifyObservers(OutputEvent.CURRENT_MODEL); // - HM 
     ListIterator<Element> elements = this.getElementsList().listIterator();
     while (elements.hasNext()) {
       Element elm = elements.next();
