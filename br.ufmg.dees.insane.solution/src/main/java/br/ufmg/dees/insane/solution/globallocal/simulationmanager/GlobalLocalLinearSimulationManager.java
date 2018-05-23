@@ -87,7 +87,7 @@ public class GlobalLocalLinearSimulationManager extends GlobalLocalSimulationMan
 
     // Considering only one local Model
     this.setUpLocalProblem();
-    
+
     GFemModel localModel = (GFemModel) globalLocalDataManager.getLocalModelsList().get(0);
 
     localAssembler.setModel(localModel);

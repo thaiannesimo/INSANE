@@ -264,6 +264,26 @@ public class GFemAssembler extends FemAssembler {
         }
       }
     }
+    double kappa = ((GFemModel) this.getModel()).getKappaParameter(); // taking kappa - cauchy boundary condition
+    if (kappa != 0) {
+      elements = this.getModel().getElementsList().listIterator();
+      while (elements.hasNext()) {
+        Element element = elements.next();
+        int[] redEquations = this.getElementEquations(element);
+        IMatrix cpmCauchy = ((GFemElement) element).getCpmCauchy();
+        cpmCauchy.scale(kappa);
+        // Adding elements' stiffness matrix to model's stiffness matrix
+        for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+          for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+            int a = redEquations[i];
+            int b = redEquations[j];
+            if (a > 0 && b > 0) {
+              kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + cpmCauchy.getElement(i, j));
+            }
+          }
+        }
+      }
+    }
     return (kr);
   }
 
@@ -315,6 +335,26 @@ public class GFemAssembler extends FemAssembler {
             int b = redEquations[j];
             if (a > 0 && b > 0) {
               kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + cpm.getElement(i, j));
+            }
+          }
+        }
+      }
+    }
+    double kappa = ((GFemModel) this.getModel()).getKappaParameter(); // taking kappa - cauchy boundary condition
+    if (kappa != 0) {
+      elements = this.getModel().getElementsList().listIterator();
+      while (elements.hasNext()) {
+        Element element = elements.next();
+        int[] redEquations = this.getElementEquations(element);
+        IMatrix cpmCauchy = ((GFemElement) element).getCpmCauchy();
+        cpmCauchy.scale(kappa);
+        // Adding elements' stiffness matrix to model's stiffness matrix
+        for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+          for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+            int a = redEquations[i];
+            int b = redEquations[j];
+            if (a > 0 && b > 0) {
+              kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + cpmCauchy.getElement(i, j));
             }
           }
         }

@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
+import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
@@ -72,9 +73,9 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
   public void solveLocalProblem() {
 
     System.out.println("\nSolving Local Problem");
-    
+
     // Considering only one local Model
-    this.setUpLocalProblem();
+    // this.setUpLocalProblem();
 
     Model localModel = globalLocalDataManager.getLocalModelsList().get(0);
 

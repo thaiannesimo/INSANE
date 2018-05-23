@@ -20,11 +20,11 @@ import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.globallocal.GfemParametricNotNestedIntegration;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.globallocal.GfemPhysicallyNonLinearNotNestedIntegration;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearNotNestedIntegration;
-import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearSimulationManager;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearWithCyclesSimulationManager;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -87,10 +87,10 @@ public class TestLarissa {
   public static void main(String[] args) {
 
     TestLarissa setuperTest = new TestLarissa();
-    
+
     glsmType = GlobalLocalLinearNotNestedIntegration.class.getSimpleName();
     setuperTest.prepareTest();
-    setuperTest.testGlobalLocalNotNestedIntegration(); 
+    setuperTest.testGlobalLocalNotNestedIntegration();
   }
 
   // # TEST CLASS METHODS #
@@ -102,40 +102,50 @@ public class TestLarissa {
 
     ArrayList<Model> localModelsList = new ArrayList<Model>();
     localModelsList.add(this.fillLocalModel2());
-    
+
     Model globalModel = this.fillGlobalModel2();
     
     globalSetUpType = GlobalSetuperGfem.class.getSimpleName();
     localSetUpType = LocalSetuperGfem.class.getSimpleName();
     
     glsm = GlobalLocalLinearNotNestedIntegration.createInstance(glsmType, globalSetUpType, localSetUpType);
+
     if (glsm instanceof GlobalLocalLinearWithCyclesSimulationManager) {
       glsm.setGlobalLocalCycles(4);
     }
     glsm.getGlobalLocalDataManager().setGlobalModel(globalModel);
     glsm.getGlobalLocalDataManager().setLocalModelsList(localModelsList);
 
+    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm1l").setElementValues("GLOBAL_ELEMENT",
+        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm2"));
+    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm2l").setElementValues("GLOBAL_ELEMENT",
+        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm3"));
+    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm3l").setElementValues("GLOBAL_ELEMENT",
+        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm6"));
+    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm4l").setElementValues("GLOBAL_ELEMENT",
+        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm7"));
+
     // Adicao do step para teste
     // gldm.getGlobalModel().getElement("elm2").setElementValues(GFemElement.STEP_GL, 2);
     // gldm.getLocalModelsList().get(0).getElement("elm1l").setElementValues(GFemElement.STEP_GL,
     // 2);
     // Para o local nao aninhado
-//    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm1l").setElementValues("GLOBAL_ELEMENT",
-//        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm2"));
-//    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm2l").setElementValues("GLOBAL_ELEMENT",
-//        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm3"));
-//    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm3l").setElementValues("GLOBAL_ELEMENT",
-//        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm2"));
-//    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm4l").setElementValues("GLOBAL_ELEMENT",
-//        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm3"));
-//    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm5l").setElementValues("GLOBAL_ELEMENT",
-//        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm6"));
-//    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm6l").setElementValues("GLOBAL_ELEMENT",
-//        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm7"));
-//    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm7l").setElementValues("GLOBAL_ELEMENT",
-//        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm6"));
-//    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm8l").setElementValues("GLOBAL_ELEMENT",
-//        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm7"));
+    // glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm1l").setElementValues("GLOBAL_ELEMENT",
+    // glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm2"));
+    // glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm2l").setElementValues("GLOBAL_ELEMENT",
+    // glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm3"));
+    // glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm3l").setElementValues("GLOBAL_ELEMENT",
+    // glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm2"));
+    // glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm4l").setElementValues("GLOBAL_ELEMENT",
+    // glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm3"));
+    // glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm5l").setElementValues("GLOBAL_ELEMENT",
+    // glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm6"));
+    // glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm6l").setElementValues("GLOBAL_ELEMENT",
+    // glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm7"));
+    // glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm7l").setElementValues("GLOBAL_ELEMENT",
+    // glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm6"));
+    // glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm8l").setElementValues("GLOBAL_ELEMENT",
+    // glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm7"));
 
     // SimilationManager - GlobalLocalLinearNotNestedIntegration
     glsm.setGlobalSolverType(1);
@@ -1033,7 +1043,7 @@ public class TestLarissa {
     this.global.setGlobalAnalysisModel(am);
 
     // Problem Driver
-    ProblemDriver pd = new GfemParametricNotNestedIntegration();
+    ProblemDriver pd = new GfemPhysicallyNonLinearNotNestedIntegration();
     this.global.setProblemDriver(pd);
 
     Node n1 = new Node(new IPoint3d(0.000000, 0.000000, 0.000000));
@@ -1257,7 +1267,7 @@ public class TestLarissa {
     e1.setProblemDriver(pd);
     e1.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e1.addDegeneration(deg); // clones the degeneration of Model
-    e1.init(); // creates the other integration points of the element
+    // e1.init(); // creates the other integration points of the element
     GFemElement elm1 = new GFemElement();
     elm1.setParametricElm(e1);
     elm1.setLabel("elm1");
@@ -1278,7 +1288,7 @@ public class TestLarissa {
     e2.setProblemDriver(pd);
     e2.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e2.addDegeneration(deg);
-    e2.init();
+    // e2.init();
     GFemElement elm2 = new GFemElement();
     elm2.setParametricElm(e2);
     elm2.setLabel("elm2");
@@ -1299,7 +1309,7 @@ public class TestLarissa {
     e3.setProblemDriver(pd);
     e3.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e3.addDegeneration(deg);
-    e3.init();
+    // e3.init();
     GFemElement elm3 = new GFemElement();
     elm3.setParametricElm(e3);
     elm3.setLabel("elm3");
@@ -1320,7 +1330,7 @@ public class TestLarissa {
     e4.setProblemDriver(pd);
     e4.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e4.addDegeneration(deg);
-    e4.init();
+    // e4.init();
     GFemElement elm4 = new GFemElement();
     elm4.setParametricElm(e4);
     elm4.setLabel("elm4");
@@ -1341,7 +1351,7 @@ public class TestLarissa {
     e5.setProblemDriver(pd);
     e5.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e5.addDegeneration(deg);
-    e5.init();
+    // e5.init();
     GFemElement elm5 = new GFemElement();
     elm5.setParametricElm(e5);
     elm5.setLabel("elm5");
@@ -1362,7 +1372,7 @@ public class TestLarissa {
     e6.setProblemDriver(pd);
     e6.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e6.addDegeneration(deg);
-    e6.init();
+    // e6.init();
     GFemElement elm6 = new GFemElement();
     elm6.setParametricElm(e6);
     elm6.setLabel("elm6");
@@ -1383,7 +1393,7 @@ public class TestLarissa {
     e7.setProblemDriver(pd);
     e7.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e7.addDegeneration(deg);
-    e7.init();
+    // e7.init();
     GFemElement elm7 = new GFemElement();
     elm7.setParametricElm(e7);
     elm7.setLabel("elm7");
@@ -1404,7 +1414,7 @@ public class TestLarissa {
     e8.setProblemDriver(pd);
     e8.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e8.addDegeneration(deg);
-    e8.init();
+    // e8.init();
     GFemElement elm8 = new GFemElement();
     elm8.setParametricElm(e8);
     elm8.setLabel("elm8");
@@ -1489,7 +1499,7 @@ public class TestLarissa {
     this.local.setGlobalAnalysisModel(am);
 
     // Problem Driver
-    ProblemDriver pd = new GfemParametricNotNestedIntegration();
+    ProblemDriver pd = new GfemPhysicallyNonLinearNotNestedIntegration();
     this.local.setProblemDriver(pd);
 
     this.local.setKappaParameter(1E4);
@@ -1631,7 +1641,7 @@ public class TestLarissa {
     e1.setProblemDriver(pd);
     e1.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e1.addDegeneration(deg);
-    e1.init();
+    // e1.init();
     GFemElement elm1l = new GFemElement();
     elm1l.setParametricElm(e1);
     elm1l.setLabel("elm1l");
@@ -1659,7 +1669,7 @@ public class TestLarissa {
     e2.setProblemDriver(pd);
     e2.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e2.addDegeneration(deg);
-    e2.init();
+    // e2.init();
     GFemElement elm2l = new GFemElement();
     elm2l.setParametricElm(e2);
     elm2l.setLabel("elm2l");
@@ -1687,7 +1697,7 @@ public class TestLarissa {
     e3.setProblemDriver(pd);
     e3.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e3.addDegeneration(deg);
-    e3.init();
+    // e3.init();
     GFemElement elm3l = new GFemElement();
     elm3l.setParametricElm(e3);
     elm3l.setLabel("elm3l");
@@ -1715,7 +1725,7 @@ public class TestLarissa {
     e4.setProblemDriver(pd);
     e4.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e4.addDegeneration(deg);
-    e4.init();
+    // e4.init();
     GFemElement elm4l = new GFemElement();
     elm4l.setParametricElm(e4);
     elm4l.setLabel("elm4l");
@@ -2483,7 +2493,7 @@ public class TestLarissa {
     return this.local;
 
   } // end fillLocalModel
-  
+
   /**
    * This method builds a simple global numerical model, i.e., fills the essential lists and
    * attributes of a Insane Model, to perform some tests regarding the communication between the two
@@ -2521,7 +2531,7 @@ public class TestLarissa {
     this.global.setGlobalAnalysisModel(am);
 
     // Problem Driver
-    ProblemDriver pd = new GfemParametricNotNestedIntegration();
+    ProblemDriver pd = new GfemPhysicallyNonLinearNotNestedIntegration();
     this.global.setProblemDriver(pd);
 
     Node n1 = new Node(new IPoint3d(0.000000, 0.000000, 0.000000));
@@ -2717,7 +2727,7 @@ public class TestLarissa {
     e1.setProblemDriver(pd);
     e1.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e1.addDegeneration(deg); // clones the degeneration of Model
-//    e1.init(); // creates the other integration points of the element
+    // e1.init(); // creates the other integration points of the element
     GFemElement elm1 = new GFemElement();
     elm1.setParametricElm(e1);
     elm1.setLabel("elm1");
@@ -2738,7 +2748,7 @@ public class TestLarissa {
     e2.setProblemDriver(pd);
     e2.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e2.addDegeneration(deg);
-//    e2.init();
+    // e2.init();
     GFemElement elm2 = new GFemElement();
     elm2.setParametricElm(e2);
     elm2.setLabel("elm2");
@@ -2759,7 +2769,7 @@ public class TestLarissa {
     e3.setProblemDriver(pd);
     e3.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e3.addDegeneration(deg);
-//    e3.init();
+    // e3.init();
     GFemElement elm3 = new GFemElement();
     elm3.setParametricElm(e3);
     elm3.setLabel("elm3");
@@ -2780,7 +2790,7 @@ public class TestLarissa {
     e4.setProblemDriver(pd);
     e4.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e4.addDegeneration(deg);
-//    e4.init();
+    // e4.init();
     GFemElement elm4 = new GFemElement();
     elm4.setParametricElm(e4);
     elm4.setLabel("elm4");
@@ -2801,7 +2811,7 @@ public class TestLarissa {
     e5.setProblemDriver(pd);
     e5.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e5.addDegeneration(deg);
-//    e5.init();
+    // e5.init();
     GFemElement elm5 = new GFemElement();
     elm5.setParametricElm(e5);
     elm5.setLabel("elm5");
@@ -2822,7 +2832,7 @@ public class TestLarissa {
     e6.setProblemDriver(pd);
     e6.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e6.addDegeneration(deg);
-//    e6.init();
+    // e6.init();
     GFemElement elm6 = new GFemElement();
     elm6.setParametricElm(e6);
     elm6.setLabel("elm6");
@@ -2843,7 +2853,7 @@ public class TestLarissa {
     e7.setProblemDriver(pd);
     e7.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e7.addDegeneration(deg);
-//    e7.init();
+    // e7.init();
     GFemElement elm7 = new GFemElement();
     elm7.setParametricElm(e7);
     elm7.setLabel("elm7");
@@ -2864,7 +2874,7 @@ public class TestLarissa {
     e8.setProblemDriver(pd);
     e8.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e8.addDegeneration(deg);
-//    e8.init();
+    // e8.init();
     GFemElement elm8 = new GFemElement();
     elm8.setParametricElm(e8);
     elm8.setLabel("elm8");
@@ -2915,7 +2925,7 @@ public class TestLarissa {
     return this.global;
 
   } // end fillGlobalModel
-  
+
   /**
    * Modelo Local.
    * 
@@ -3118,7 +3128,7 @@ public class TestLarissa {
     e1.setProblemDriver(pd);
     e1.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e1.addDegeneration(deg);
-//    e1.init();
+    // e1.init();
     GFemElement elm1l = new GFemElement();
     elm1l.setParametricElm(e1);
     elm1l.setLabel("elm1l");
@@ -3146,7 +3156,7 @@ public class TestLarissa {
     e2.setProblemDriver(pd);
     e2.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e2.addDegeneration(deg);
-//    e2.init();
+    // e2.init();
     GFemElement elm2l = new GFemElement();
     elm2l.setParametricElm(e2);
     elm2l.setLabel("elm2l");
@@ -3174,7 +3184,7 @@ public class TestLarissa {
     e3.setProblemDriver(pd);
     e3.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e3.addDegeneration(deg);
-//    e3.init();
+    // e3.init();
     GFemElement elm3l = new GFemElement();
     elm3l.setParametricElm(e3);
     elm3l.setLabel("elm3l");
@@ -3197,13 +3207,13 @@ public class TestLarissa {
     e4.setProblemDriver(pd);
     e4.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e4.addDegeneration(deg);
-//    e4.init();
+    // e4.init();
     GFemElement elm4l = new GFemElement();
     elm4l.setParametricElm(e4);
     elm4l.setLabel("elm4l");
     elm4l.setElementValues(GFemElement.BOUNDARY_INFORMATION, boundaryInformation2);
     elm4l.setElementValues("kappaParameter", 1E4);
-    
+
     ParametricElement e5 = new Quadrilateral();
     ArrayList<ElementNode> inc5 = new ArrayList<ElementNode>();
     inc5.add(new ElementNode(n7));
@@ -3220,13 +3230,13 @@ public class TestLarissa {
     e5.setProblemDriver(pd);
     e5.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e5.addDegeneration(deg);
-//    e5.init();
+    // e5.init();
     GFemElement elm5l = new GFemElement();
     elm5l.setParametricElm(e5);
     elm5l.setLabel("elm5l");
     elm5l.setElementValues(GFemElement.BOUNDARY_INFORMATION, boundaryInformation1);
     elm5l.setElementValues("kappaParameter", 1E4);
-    
+
     ParametricElement e6 = new Quadrilateral();
     ArrayList<ElementNode> inc6 = new ArrayList<ElementNode>();
     inc6.add(new ElementNode(n8));
@@ -3243,13 +3253,13 @@ public class TestLarissa {
     e6.setProblemDriver(pd);
     e6.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e6.addDegeneration(deg);
-//    e6.init();
+    // e6.init();
     GFemElement elm6l = new GFemElement();
     elm6l.setParametricElm(e6);
     elm6l.setLabel("elm6l");
     elm6l.setElementValues(GFemElement.BOUNDARY_INFORMATION, boundaryInformation2);
     elm6l.setElementValues("kappaParameter", 1E4);
-    
+
     ParametricElement e7 = new Quadrilateral();
     ArrayList<ElementNode> inc7 = new ArrayList<ElementNode>();
     inc7.add(new ElementNode(n10));
@@ -3266,13 +3276,13 @@ public class TestLarissa {
     e7.setProblemDriver(pd);
     e7.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e7.addDegeneration(deg);
-//    e7.init();
+    // e7.init();
     GFemElement elm7l = new GFemElement();
     elm7l.setParametricElm(e7);
     elm7l.setLabel("elm7l");
     elm7l.setElementValues(GFemElement.BOUNDARY_INFORMATION, boundaryInformation1);
     elm7l.setElementValues("kappaParameter", 1E4);
-    
+
     ParametricElement e8 = new Quadrilateral();
     ArrayList<ElementNode> inc8 = new ArrayList<ElementNode>();
     inc8.add(new ElementNode(n11));
@@ -3289,13 +3299,12 @@ public class TestLarissa {
     e8.setProblemDriver(pd);
     e8.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
     e8.addDegeneration(deg);
-//    e8.init();
+    // e8.init();
     GFemElement elm8l = new GFemElement();
     elm8l.setParametricElm(e8);
     elm8l.setLabel("elm8l");
     elm8l.setElementValues(GFemElement.BOUNDARY_INFORMATION, boundaryInformation2);
     elm8l.setElementValues("kappaParameter", 1E4);
-    
 
     this.local.getElementsList().add(elm1l);
     this.local.getElementsList().add(elm2l);

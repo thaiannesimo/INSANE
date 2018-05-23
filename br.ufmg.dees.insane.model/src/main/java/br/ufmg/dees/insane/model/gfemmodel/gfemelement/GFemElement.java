@@ -111,6 +111,9 @@ public class GFemElement extends ParametricElement {
 
   /** DiscontinuityType. */
   private String discontinuityType;
+  
+  //GMF
+  private String discontTypeLabel;
 
   /**
    * Return the Internal Variables in a provided point.
@@ -1388,6 +1391,14 @@ public class GFemElement extends ParametricElement {
         ((NewEnrichedShape) this.getShape()).getShapeFunction(a, this, eSon), this.getCartesianNodalCoordsMatrix());
     matrixB = dg.internalVariableOperatorModifier(matrixB);
     return (matrixB.mul(t.mul(displ)));
+  }
+
+  public String getDiscontTypeLabel() {
+    return discontTypeLabel;
+  }
+
+  public void setDiscontTypeLabel(String discontTypeLabel) {
+    this.discontTypeLabel = discontTypeLabel;
   }
 
 }

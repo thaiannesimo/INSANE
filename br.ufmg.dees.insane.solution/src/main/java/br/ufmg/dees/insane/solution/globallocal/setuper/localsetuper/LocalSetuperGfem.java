@@ -7,6 +7,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
@@ -372,6 +373,58 @@ public class LocalSetuperGfem extends LocalSetuper {
       }
     }
   }
+
+  /**
+   * This method removes the cloned degenerations when have a extra "init()" in the elements to set
+   * global and local elements in the degenerations. Method to GlobalLocalDegeneration and
+   * GlobalLocalPhysicallyNonlinearSimulationManager.
+   * 
+   * @author Larissa Novelli
+   */
+  public void removeDegenerationsReferExtraInitLocalModel() {
+
+    for (Model localModel : simulationManager.getGlobalLocalDataManager().getLocalModelsList()) {
+
+      for (Element localElement : localModel.getElementsList()) {
+
+        ArrayList<Degeneration> degList = localElement.getDegenerations();
+        ArrayList<Degeneration> newDegList = new ArrayList<Degeneration>();
+
+        int numberDegOriginal = ((GFemElement) localElement).getIntegrationOrder()[0]
+            * ((GFemElement) localElement).getIntegrationOrder()[1];
+        for (int i = 0; i < numberDegOriginal; i++) {
+          newDegList.add(degList.get(i));
+        }
+        degList.clear();
+        for (int i = 0; i < numberDegOriginal; i++) {
+          degList.add(newDegList.get(i));
+        }
+      }
+    }
+  }
+  
+  /**
+   * Adds the initial notch to the local model of a LEFM Crack Propagation analysis.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void addDiscontinuity() {
+
+    Model localModel = simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
+
+    LefmCrackGrowthByGfem crack = new LefmCrackGrowthByGfem(simulationManager.getInitialFirstPoint(),
+        simulationManager.getInitialSecondPoint(), simulationManager.getDiscontinuityLabel(), localModel,
+        simulationManager.getInitialFirstTheta(), simulationManager.getFirstQ(), simulationManager.getFirstLambda(),
+        simulationManager.getInitialSecondTheta(), simulationManager.getSecondQ(), simulationManager.getSecondLambda(),
+        simulationManager.getFracModes(), simulationManager.getInteractIntegRadiusMultiplier(),
+        simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement());
+
+    ((GFemModel) localModel).getDiscontinuitiesLEFMcrack().add(crack);
+    ((GFemModel) localModel).setDiscontinuityType(simulationManager.getDiscontinuityType());
+    // ((GFemModel) localModel).setWithCrackPropagation(true);
+    ((GFemModel) localModel).setOnlyOneCrack(true);
+  }
+
 
   // # END LOCAL SETUPER METHODS #
 

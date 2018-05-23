@@ -230,22 +230,25 @@ public class SteadyStateSecant extends Solution {
 
   public void setAssembler(Assembler assembler) {
     this.assembler = assembler;
+    //assembler.init();
   }
 
   public LoadCombination getLoadCombination() {
     return loadCombination;
   }
 
-  public void setLoadCombination(LoadCombination loadCombination) {
-    this.loadCombination = loadCombination;
+  public void setLoadCombination(LoadCombination lc) {
+    this.getAssembler().getModel().setCurrentLoadCombination(lc.getLabel());
+    this.loadCombination = lc;
   }
 
   public ValueCombination getRestraintCombination() {
     return restraintCombination;
   }
 
-  public void setRestraintCombination(ValueCombination restraintCombination) {
-    this.restraintCombination = restraintCombination;
+  public void setRestraintCombination(ValueCombination lc) {
+    ((GFemModel) this.getAssembler().getModel()).setCurrentRestraintCombination(lc.getLabel());
+    this.restraintCombination = lc;
   }
 
   public LinearEquationSystems getSel() {
