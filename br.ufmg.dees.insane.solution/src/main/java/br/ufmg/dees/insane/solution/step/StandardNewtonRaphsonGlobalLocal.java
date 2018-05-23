@@ -87,8 +87,8 @@ public class StandardNewtonRaphsonGlobalLocal extends StandardNewtonRaphson impl
       if (this.thereIsLocalProblem) {
         this.setUpLocalProblem();
         this.setUpGlobalProblem(); // "MAPEAMENTO DE DEG. OCORRE AQUI"
-        // "NOVO ASSEMBLER.INIT ?"
-        // "AUMENTAR VETOR X ?" - HM
+        // "NOVO NUMBEREQUATIONS (NAO PODE SER INIT)"
+        // "AUMENTAR VETOR X" - HM
       }
     }
 
