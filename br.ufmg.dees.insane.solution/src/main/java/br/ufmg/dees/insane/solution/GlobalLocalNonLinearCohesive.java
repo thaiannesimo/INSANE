@@ -141,7 +141,7 @@ public class GlobalLocalNonLinearCohesive extends StaticEquilibriumPath implemen
   private ArrayList<String> localEnricherList;
   private String enrichmentType;
   private int GlobalSolverType;
-  // private int LocalSolverType;
+  private int LocalSolverType;
   private IPoint3d crackTipPoint;
   private int localStepCounter = 0;
   private boolean isWithCrackPropagation = false;
