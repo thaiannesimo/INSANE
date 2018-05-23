@@ -3,42 +3,51 @@ package br.ufmg.dees.insane.solution;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuper;
-import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonGlobalLocal;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.notifications.EventNotifier;
 
-public class StaticEquilibriumPathGlobalLocal extends StaticEquilibriumPath {
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+
+public class StaticEquilibriumPathGlobalLocal extends StaticEquilibriumPath implements PropertyChangeListener {
   
   private static final long serialVersionUID = 1L;
   
-  private LocalSetuper localSetuper;
-
   @Override
   public void execute() throws Exception {
-    int cont = 0;
-    step.addObserver(this);
-    step.setIterativeStrategy(iterativeStrategy[cont]);
-
+    
     System.out.println("Solving for Load Combination " + loadCombination.getLabel());
+
+    // Declaring counter 
+    int cont = 0;
+    
+    // Listening to step now
+    step.addObserver(this);
+    
+    // Setting iterative strategy
+    step.setIterativeStrategy(iterativeStrategy[cont]);
 
     // Persisting initial conditions
     step.getAssembler().setXp();
     this.setCurrentStep(0);
     step.setLabel(this.getCurrentStep());
-    step.update();
+    step.update(); // to generate the STEP-000 file
     step.getAssembler().update();
-    this.setCurrentStep(1);
-
-    step.getAssembler().addLoading(loadCombination);
-
+    
+    // Begin step
+    // Setting up Newton-Raphson
+    this.setCurrentStep(1); // 1st step now
+    this.step.getAssembler().addLoading(loadCombination);
     this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
     this.step.setConstantLoad(this.getAssembler().setConstantLoad());
 
     do {
+      // Checks for Xfem and Gfem
       if (step.getAssembler() instanceof XFemAssembler) {
         this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
         this.step.setConstantLoad(this.getAssembler().setConstantLoad());
       } else if (step.getAssembler() instanceof GFemAssembler) {
+        // "PQ PRECISA DESSA PERGUNTA AQUI DENTRO?" == LINHA 37
         if (((GFemModel) step.getAssembler().getModel()).isWithCrackPropagation()) {
           this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
           this.step.setConstantLoad(this.getAssembler().setConstantLoad());
@@ -47,37 +56,39 @@ public class StaticEquilibriumPathGlobalLocal extends StaticEquilibriumPath {
 
       System.out.println("\n Step: " + this.getCurrentStep() + "/" + this.getNumMaxSteps());
 
+      // Referencing step inside the iterative strategy
       iterativeStrategy[cont].setStep(step);
+      
+      // Labeling the step
       step.setLabel(this.getCurrentStep());
-      
-      // SetUp Local problem
-      if(((StandardNewtonRaphsonGlobalLocal) this.step).isThereLocalProblem()) {
-        // lembrar do buildLocalProblem
-        localSetuper.setUpLocalProblem();
-      }
-      
+
+      // Solving global problem
       step.execute();
+      
+      // Set iteration end (works just for some analysis models - useless for gfem)
       step.getAssembler().setIterationEnd();
+      
+      // Checking if step have converged
       if (!(step.getConvergence())) {
+        // If not, end solution
         break;
+        
       } else {
+        // If so, next increment
         LoadCombination lcomb = step.getAssembler().getModel().getLoadCombinationsList().get(0);
         step.getAssembler().addLoading(lcomb);
-        step.getAssembler().update();
+        step.getAssembler().update(); // triggers persistence of model
         this.setCurrentStep(this.getCurrentStep() + 1);
-        ((StandardNewtonRaphsonGlobalLocal) this.step).setThereLocalProblem(true);
       }
-    } while (this.getCurrentStep() <= this.getNumMaxSteps());
-  }
-
-  public LocalSetuper getLocalSetuper() {
-    return localSetuper;
-  }
-
-  public void setLocalSetuper(LocalSetuper localSetuper) {
-    this.localSetuper = localSetuper;
-  }
+      
+    } while (this.getCurrentStep() <= this.getNumMaxSteps()); // end step
   
-  
+  } // end execute()
 
-}
+  @Override
+  public void propertyChange(PropertyChangeEvent evt) {
+    // The received event is re-sent to the solution listener
+    eventNotifier.firePropertyChange(evt);
+  }
+
+} // end class
