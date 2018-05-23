@@ -1,24 +1,14 @@
 package br.ufmg.dees.insane.model.gfemmodel.problemdriver;
 
-import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import java.util.ArrayList;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
-import br.ufmg.dees.insane.analysismodel.HeatTransferAxisymmetric;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.load.AreaEquivalentNodalValue;
-import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
-import br.ufmg.dees.insane.model.femmodel.load.EquivalentNodalValue;
-import br.ufmg.dees.insane.model.femmodel.load.LineEquivalentNodalValue;
-import br.ufmg.dees.insane.model.femmodel.problemdriver.HeatTransferPd;
-import br.ufmg.dees.insane.model.femmodel.shape.NaturalCoordsShape;
-import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
+import br.ufmg.dees.insane.model.gfemmodel.shape.ThermalEnrichedShape;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.ListIterator;
 
 public class GFemHeatTransferPd extends GFemParametric {
 
@@ -34,7 +24,7 @@ public class GFemHeatTransferPd extends GFemParametric {
       Element aux = le.next();
       ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
       GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
-      EnrichedShape shape = (EnrichedShape) aux.getShape();
+      EnrichedShape shape = (ThermalEnrichedShape) aux.getShape();
       IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
       while (gns.hasNext()) {
         Degeneration degeneration = gns.next();

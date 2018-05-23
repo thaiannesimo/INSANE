@@ -129,7 +129,7 @@ public abstract class HeatTransfer extends AnalysisModel {
 
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
-    IMatrix transf = new IMatrix(cN.getNumRow(), cN.getNumRow());
+    IMatrix transf = new IMatrix(dl.getNumCol(), dl.getNumCol());
     transf.setIdentity();
     return transf;
   }

@@ -17,7 +17,7 @@ public class GFemHeatTransfer2D extends HeatTransfer2D implements GFemAnalysisMo
     IMatrix b = new IMatrix(2, nGl);
     for (int i = 0; i < nGl; i++) {
       b.setElement(0, i, dG.getElement(0, i)); // dT/dx
-      b.setElement(1, i, dG.getElement(2, i)); // dT/dy
+      b.setElement(1, i, dG.getElement(1, i)); // dT/dy mudei de 2 p 1
     }
     return b;
   }
