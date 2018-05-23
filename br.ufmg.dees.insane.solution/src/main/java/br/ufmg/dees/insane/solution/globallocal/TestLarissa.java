@@ -21,6 +21,8 @@ import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.globallocal.GfemParametricNotNestedIntegration;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
+import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
+import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearNotNestedIntegration;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearSimulationManager;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearWithCyclesSimulationManager;
@@ -51,8 +53,8 @@ public class TestLarissa {
    */
   static boolean isWithCycles = false;
   static String glsmType = "";
-  static String globalModelType = "";
-  static String localModelType = "";
+  static String globalSetUpType = "";
+  static String localSetUpType = "";
   // ---------------------------------------------------------------------
 
   // # TEST CLASS ATTRIBUTES #
@@ -103,7 +105,10 @@ public class TestLarissa {
     
     Model globalModel = this.fillGlobalModel2();
     
-    glsm = GlobalLocalLinearNotNestedIntegration.createInstance(glsmType, globalModelType, localModelType);
+    globalSetUpType = GlobalSetuperGfem.class.getSimpleName();
+    localSetUpType = LocalSetuperGfem.class.getSimpleName();
+    
+    glsm = GlobalLocalLinearNotNestedIntegration.createInstance(glsmType, globalSetUpType, localSetUpType);
     if (glsm instanceof GlobalLocalLinearWithCyclesSimulationManager) {
       glsm.setGlobalLocalCycles(4);
     }
@@ -173,8 +178,6 @@ public class TestLarissa {
 
     // Label
     this.global.setLabel("Global");
-    globalModelType = GFemModel.class.getSimpleName();
-    localModelType = globalModelType;
 
     // Analysis Model
     AnalysisModel am = new GFemPlaneStress();
@@ -591,7 +594,7 @@ public class TestLarissa {
 
     // Label
     this.global.setLabel("Global");
-    globalModelType = GFemModel.class.getSimpleName();
+    globalSetUpType = GFemModel.class.getSimpleName();
 
     // Analysis Model
     AnalysisModel am = new GFemPlaneStress();
@@ -839,7 +842,7 @@ public class TestLarissa {
 
     // Model
     this.local = new GFemModel();
-    localModelType = GFemModel.class.getSimpleName();
+    localSetUpType = GFemModel.class.getSimpleName();
 
     // Label
     this.local.setLabel("Local");
@@ -1023,7 +1026,7 @@ public class TestLarissa {
 
     // Label
     this.global.setLabel("Global");
-    globalModelType = GFemModel.class.getSimpleName();
+    globalSetUpType = GFemModel.class.getSimpleName();
 
     // Analysis Model
     AnalysisModel am = new GFemPlaneStress();
@@ -1479,7 +1482,7 @@ public class TestLarissa {
 
     // Label
     this.local.setLabel("Local");
-    localModelType = GFemModel.class.getSimpleName();
+    localSetUpType = GFemModel.class.getSimpleName();
 
     // Analysis Model
     AnalysisModel am = new GFemPlaneStress();
@@ -1781,7 +1784,7 @@ public class TestLarissa {
 
     // Label
     this.global.setLabel("Global");
-    globalModelType = GFemModel.class.getSimpleName();
+    globalSetUpType = GFemModel.class.getSimpleName();
 
     // Analysis Model
     AnalysisModel am = new GFemPlaneStress();
@@ -2209,7 +2212,7 @@ public class TestLarissa {
 
     // Label
     this.local.setLabel("Local");
-    localModelType = GFemModel.class.getSimpleName();
+    localSetUpType = GFemModel.class.getSimpleName();
 
     // Analysis Model
     AnalysisModel am = new GFemPlaneStress();
@@ -2511,7 +2514,7 @@ public class TestLarissa {
 
     // Label
     this.global.setLabel("Global");
-    globalModelType = GFemModel.class.getSimpleName();
+    globalSetUpType = GFemModel.class.getSimpleName();
 
     // Analysis Model
     AnalysisModel am = new GFemPlaneStress();
@@ -2924,7 +2927,7 @@ public class TestLarissa {
 
     // Label
     this.local.setLabel("Local");
-    localModelType = GFemModel.class.getSimpleName();
+    localSetUpType = GFemModel.class.getSimpleName();
 
     // Analysis Model
     AnalysisModel am = new GFemPlaneStress();
