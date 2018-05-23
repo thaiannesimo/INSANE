@@ -126,7 +126,7 @@ public class GlobalLocalNonLinearCohesive extends StaticEquilibriumPath implemen
   //  private Assembler step.getAssembler();
   // private Assembler localAssembler;
   private Assembler localAssembler;
-  //  private Assembler localAssembler2;
+  //  private Assembler localAssembler2; teste de impl
   private ArrayList<Assembler> localAssemblerList;
   // private String localPath;
   private String globalPath;
@@ -141,7 +141,7 @@ public class GlobalLocalNonLinearCohesive extends StaticEquilibriumPath implemen
   private ArrayList<String> localEnricherList;
   private String enrichmentType;
   private int GlobalSolverType;
-  // private int LocalSolverType;
+   private int LocalSolverType;
   private IPoint3d crackTipPoint;
   private int localStepCounter = 0;
   private boolean isWithCrackPropagation = false;
