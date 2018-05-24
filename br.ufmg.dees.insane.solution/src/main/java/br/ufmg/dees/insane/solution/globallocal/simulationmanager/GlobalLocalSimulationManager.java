@@ -13,6 +13,7 @@ import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPathGlobalLocal;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.SteadyStateSecant;
@@ -22,7 +23,6 @@ import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetu
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuper;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem2;
-import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonGlobalLocal;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
@@ -352,6 +352,25 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
       glSimulationManager.setLocalAssembler(localAssembler);
       return glSimulationManager;
     }
+    
+ // GlobalLocalPhysicallyNonlinearTesteLarissa
+    if (glsmType.equals(GlobalLocalPhyssicallyNonLinearTesteLarissa.class.getSimpleName())) {
+      glSimulationManager = new GlobalLocalPhyssicallyNonLinearTesteLarissa();
+      globalSetuper.setGlobalLocalSimulationManager(glSimulationManager);
+      localSetuper.setGlobalLocalSimulationManager(glSimulationManager);
+      glSimulationManager.setGlobalProblemSetuper(globalSetuper);
+      glSimulationManager.setLocalProblemSetuper(localSetuper);
+      glSimulationManager.setGlobalLocalDataManager(glDataManager);
+      Solution solutionGlobal = new StaticEquilibriumPath();
+      Solution solutionLocal = new SteadyStateSecant();
+      glSimulationManager.setGlobalSolution(solutionGlobal);
+      glSimulationManager.setLocalSolution(solutionLocal);
+      glSimulationManager.setGlobalAssembler(globalAssembler);
+      glSimulationManager.setLocalAssembler(localAssembler);
+      
+      return glSimulationManager;
+    }
+
 
     System.out.println("GLSM null!");
     return null;

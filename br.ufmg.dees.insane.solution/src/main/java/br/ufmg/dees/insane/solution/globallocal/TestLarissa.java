@@ -24,6 +24,7 @@ import br.ufmg.dees.insane.model.gfemmodel.problemdriver.globallocal.GfemPhysica
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearNotNestedIntegration;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearWithCyclesSimulationManager;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalPhyssicallyNonLinearTesteLarissa;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.loads.LoadCase;
