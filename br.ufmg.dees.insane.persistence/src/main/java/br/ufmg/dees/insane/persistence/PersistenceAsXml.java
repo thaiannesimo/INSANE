@@ -334,6 +334,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.PointLoad;
+import br.ufmg.dees.insane.util.notifications.OutputEvent;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
@@ -15928,10 +15929,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    */
   public void update(Observable o, Object arg) {
     // HM - test
-    if (arg instanceof List) {
-      ArrayList<Object> telegram = (ArrayList<Object>) arg;
-      model = (Model) telegram.get(0);
-      solution = (Solution) telegram.get(1);
+    if (arg instanceof OutputEvent) {
+      OutputEvent evt = (OutputEvent) arg;
+      model = (Model) evt.getValue(OutputEvent.CURRENT_MODEL);
+      solution = (Solution) evt.getValue(OutputEvent.CURRENT_SOLUTION);
     }
     this.init();
     if (path.equals("")) {

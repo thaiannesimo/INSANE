@@ -1,27 +1,22 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2007
- * Universidade Federal de Minas Gerais
- * Escola de Engenharia
- * Departamento de Engenharia de Estruturas
+ * Copyright (C) 2003-2007 Universidade Federal de Minas Gerais Escola de Engenharia Departamento de
+ * Engenharia de Estruturas
  * 
- * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.insane.dees.ufmg.br
+ * Author's email : insane@dees.ufmg.br Author's website : http://www.insane.dees.ufmg.br
  * 
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version 2
- * of the License, or any later version.
+ * This program is free software; you can redistribute it and/or modify it under the terms of the
+ * GNU General Public License as published by the Free Software Foundation; either version 2 of the
+ * License, or any later version.
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+ * even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ * General Public License for more details.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ * You should have received a copy of the GNU General Public License along with this program; if
+ * not, write to the Free Software Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA
+ * 02111-1307, USA.
  */
 
 package br.ufmg.dees.insane.geometry.computationalgeometry;
@@ -1474,7 +1469,7 @@ public final class ComputationalGeometry {
     }
     return isInside;
   }
-  
+
   /**
    * Checks whether a given point is inside a circle or not.
    * 
@@ -2047,6 +2042,60 @@ public final class ComputationalGeometry {
     } // end if pt1Inside2
 
     return overlap;
+  }
+
+  public static boolean isTwoLineParallel(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2,
+      IPoint3d pFinalL2) {
+    double x1 = pInitialL1.getX(), x2 = pFinalL1.getX(), x3 = pInitialL2.getX(), x4 = pFinalL2.getX();
+    double y1 = pInitialL1.getX(), y2 = pFinalL1.getX(), y3 = pInitialL2.getX(), y4 = pFinalL2.getX();
+
+    double d = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
+    if (d == 0) {
+      return true;
+    }
+
+    return false;
+  }
+
+  /**
+   * compute the distance from AB to P.
+   * 
+   * @param pointA
+   * @param pointB
+   * @param pointP
+   * @param isSegment
+   * @return the distance borrowed from
+   *         http://www.ahristov.com/tutorial/geometry-games/point-line-distance.html
+   */
+  public static double PointToLineDistance(IPoint3d pointA, IPoint3d pointB, IPoint3d pointP) {
+    double normalLength = Math.sqrt((pointB.getX() - pointA.getX()) * (pointB.getX() - pointA.getX())
+        + (pointB.getY() - pointA.getY()) * (pointB.getY() - pointA.getY()));
+    return Math.abs((pointP.getX() - pointA.getX()) * (pointB.getY() - pointA.getY())
+        - (pointP.getY() - pointA.getY()) * (pointB.getX() - pointA.getX())) / normalLength;
+  }
+
+  /**
+   * To find orientation of ordered triplet (p, q, r). The function returns following values 0 -->
+   * p, q and r are colinear 1 --> Clockwise 2 --> Counterclockwise
+   * 
+   * @param p
+   * @param q
+   * @param r
+   * @return orientation angle Borrowed from
+   *         https://github.com/genekogan/ofxPointInPolyline/blob/master/src/ofxPointInPolyline.cpp
+   */
+  public static int orientation(IPoint3d p, IPoint3d q, IPoint3d r) {
+    // int val = (int) ((q.getY() - p.getY()) * (r.getX() - q.getX()) - (q.getX() - p.getX()) *
+    // (r.getY() - q.getY()));
+    double val = Math
+        .signum((q.getX() - p.getX()) * (r.getY() - p.getY()) - (q.getY() - p.getY()) * (r.getX() - p.getX()));
+    if (val == 0) {
+      return 0; // colinear
+    } else if (val > 0) {
+      return 1; // clockwise
+    } else {
+      return 2; // counterclock wise
+    }
   }
 
 } // end of this class

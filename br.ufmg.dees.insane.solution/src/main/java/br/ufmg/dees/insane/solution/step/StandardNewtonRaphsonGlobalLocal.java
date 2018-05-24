@@ -2,9 +2,6 @@ package br.ufmg.dees.insane.solution.step;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
-import br.ufmg.dees.insane.solution.Solution;
-import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuper;
-import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuper;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.solution.solveradapter.SolverAdapter;
@@ -14,54 +11,28 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearalgebra.SkylineMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
+import br.ufmg.dees.insane.util.notifications.EventNotifier;
+import br.ufmg.dees.insane.util.notifications.OutputEvent;
+import br.ufmg.dees.insane.util.notifications.SetUpGlobalProblemEvent;
+import br.ufmg.dees.insane.util.notifications.SetUpLocalProblemEvent;
+import br.ufmg.dees.insane.util.notifications.SolveLocalProblemEvent;
 
 import java.io.Serializable;
-import java.util.Observable;
 
-public class StandardNewtonRaphsonGlobalLocal extends Observable implements Step, Cloneable, Serializable {
+public class StandardNewtonRaphsonGlobalLocal extends StandardNewtonRaphson implements Step, Cloneable, Serializable {
 
+  // # BEGIN ATTRIBUTES #
   private static final long serialVersionUID = 1L;
 
-  public static final byte FORCE = 1;
-  public static final byte DISPLACEMENT = 2;
-  public static final byte BOTH = 3;
+  /** Key which indicates the need to generate a local problem. */
+  private boolean thereIsLocalProblem = false;
 
-  protected Assembler assembler;
-  protected int numMaxIterations;
-  protected int currentIteration;
-  protected double currentError;
-  protected IVector dx;
-  protected IVector x;
-  protected IVector initialX;
-  protected IVector dxp;
-  protected IVector dxq;
-  protected IVector p;
-  protected IVector r;
-  protected IVector constantLoad;
-  protected IMatrix cuu;
-  protected IVector f;
-  protected IVector q;
-  protected double loadFactorTotal;
-  protected double initialLoadFactor;
-  protected int numEq;
-  protected double tolerance;
-  protected IterativeStrategy is;
-  protected boolean convResult;
-  protected byte convType;
-  protected byte equilibriumType = 1;
-  protected int label;
+  /** TEMPORARY attribute. Just a simple switch. */
+  private boolean justOneLocal = true;
 
-  protected ToleranceControl toleranceControl = new ToleranceControl();
-  protected SolverAdapter solverAdapter;
-  protected double loadFactorMultiplier;
-
-  protected int stepCount = 0;
-
-  private Solution localSolution;
-  private GlobalSetuper globalSetuper;
-  private LocalSetuper localSetuper;
-  private boolean isThereLocalProblem = false;
-  private int cont1 = 0;
+  /** Instance who mail events to the classes who listen to this one. */
+  private EventNotifier eventNotifier = new EventNotifier(this);
+  // # END ATTRIBUTES #
 
   /**
    * Constructor method.
@@ -92,12 +63,14 @@ public class StandardNewtonRaphsonGlobalLocal extends Observable implements Step
   public void execute() throws Exception {
     int tempCount = 1;
 
+    // Initializing vectors (state unknown)
     x = assembler.getXu();
     initialX = x;
     dx = new IVector(x.getSize());
     dxp = new IVector(x.getSize());
     dxq = new IVector(x.getSize());
 
+    // Initializing vectors (dual variable)
     r = new IVector(getProportionalLoad());
     r.scale(loadFactorTotal);
     r.add(getConstantLoad());
@@ -105,31 +78,34 @@ public class StandardNewtonRaphsonGlobalLocal extends Observable implements Step
     f = new IVector(r.getSize());
     q = new IVector(r.getSize());
 
+    // Filtering the solver based on the type of assembler
     solverAdapter.setAssembler(assembler);
     solverAdapter.initIterationSolverVariables();
 
-    stepCount++;
-
-    // setuplocalproblem criar enrich default=0.0 zerar os deslocamentos nodais
-    if (this.cont1 == 0) {
-      if (this.isThereLocalProblem) {
-        localSetuper.buildLocalProblem();
-        localSetuper.setUpLocalProblem();
-        globalSetuper.setUpEnrichedGlobalProblem();
-        // novo init do assembler
-        // aumentar o tamanho dos vetores de x
-        // mapear as degeneracoes adicionais para o global
+    // Requesting set-up of global and local problems
+    if (this.justOneLocal) { // "MUDAR ISSO" - HM
+      if (this.thereIsLocalProblem) {
+        this.setUpLocalProblem();
+        this.setUpGlobalProblem(); // "MAPEAMENTO DE DEG. OCORRE AQUI"
+        // "NOVO NUMBEREQUATIONS (NAO PODE SER INIT)"
+        // "AUMENTAR VETOR X" - HM
       }
     }
 
+    // Some counting indices
+    stepCount++;
     currentIteration = 1;
+
+    // Begin iterations
     for (int j = 0; j < numMaxIterations; j++) {
       System.out.print(".");
 
+      // The tolerance
       if (toleranceControl.isControled()) {
         tolerance = toleranceControl.getTolerance(tolerance, j);
       }
 
+      // Getting the 'stiffness'
       if (equilibriumType == (byte) 1) {
         this.cuu = assembler.getIncrementalCuu();
       } else if (equilibriumType == (byte) 2) {
@@ -140,9 +116,11 @@ public class StandardNewtonRaphsonGlobalLocal extends Observable implements Step
         this.cuu = assembler.getIncrementalCuu();
       }
 
+      // Getting X due to P and X due to Q
       // this.getXPXQ();
       this.getXpAndXq();
 
+      // Getting load factor (whether it is from predictor or from corrector)
       double lf;
       if (currentIteration == 1) {
         if (!(is instanceof LoadControl) && is.getStep().getLabel() == 1) {
@@ -153,22 +131,28 @@ public class StandardNewtonRaphsonGlobalLocal extends Observable implements Step
       } else {
         lf = is.getCorrector();
       }
+
+      // Updating variables
       this.assignStepState(lf);
 
+      // Getting internal forces
       this.f = assembler.getFp();
 
-      // solveLocalProblem
-      if (this.isThereLocalProblem) {
-        localSolution.execute();
+      // Solving the local problem(s)
+      if (this.thereIsLocalProblem) {
+        this.solveLocalProblem();
       }
 
+      // Computing the residue (e.g.: 'unbalanced forces')
       q.sub(r, this.f);
       setConvergence();
-      this.hasChanged();
-      this.setChanged();
-      this.notifyObservers();
 
+      // Send message to observers
+      this.update();
+
+      // Checking convergence
       if (!convResult) {
+        // If did not converge, new iteration
         if (tempCount == 50) {
           tempCount = 0;
           System.out.println("\nStep = " + stepCount + "; Iter. = " + currentIteration + "; Error = " + currentError);
@@ -176,12 +160,15 @@ public class StandardNewtonRaphsonGlobalLocal extends Observable implements Step
         currentIteration++;
         tempCount++;
       } else {
+        // If everything is in balance, store the current pair (x,lf) and return
         System.out.println("\nStep " + stepCount + " converged after " + currentIteration + " iter."
             + "\nLoad factor incr = " + (this.loadFactorTotal - this.initialLoadFactor) + "\nTotal load factor = "
             + this.loadFactorTotal + "\n");
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
-        this.setThereLocalProblem(true);
+        // Switching keys! TEST!
+        thereIsLocalProblem = true;
+        justOneLocal = false;
         return;
       }
     }
@@ -309,6 +296,46 @@ public class StandardNewtonRaphsonGlobalLocal extends Observable implements Step
       convResult = conv.checkConvergence(q, r) && conv.checkConvergence(dx, x);
     }
     this.currentError = conv.getError();
+  }
+  
+  /**
+   * This method sends a message to the simulation manager asking it to
+   * create/configure a local problem. The manager will then delegate the task
+   * to the responsible instance.
+   */
+  private void setUpLocalProblem() {
+    SetUpLocalProblemEvent event = new SetUpLocalProblemEvent(this, SetUpLocalProblemEvent.SETUP_LOCAL_PROBLEM, null,
+        null);
+    eventNotifier.firePropertyChange(event);
+  }
+
+  /**
+   * This method sends a message to the simulation manager asking it to
+   * configure the global problem. The manager will then delegate the task to
+   * the responsible instance.
+   */
+  private void setUpGlobalProblem() {
+    SetUpGlobalProblemEvent event = new SetUpGlobalProblemEvent(this, SetUpGlobalProblemEvent.SETUP_GLOBAL_PROBLEM,
+        null, null);
+    eventNotifier.firePropertyChange(event);
+  }
+
+  /**
+   * This method sends a message to the simulation manager asking it to solve
+   * the local problem. The manager will then delegate the task to the
+   * responsible instance.
+   */
+  private void solveLocalProblem() {
+    SolveLocalProblemEvent event = new SolveLocalProblemEvent(this, SolveLocalProblemEvent.SOLVE_LOCAL_PROBLEM, null,
+        null);
+    eventNotifier.firePropertyChange(event);
+  }
+
+  @Override
+  public void update() {
+    this.hasChanged();
+    this.setChanged();
+    this.notifyObservers(OutputEvent.CURRENT_SOLUTION); // add arg - HM
   }
 
   @Override
@@ -629,7 +656,6 @@ public class StandardNewtonRaphsonGlobalLocal extends Observable implements Step
   }
 
   @Override
-
   public double getInitialLoadFactor() {
     return initialLoadFactor;
   }
@@ -662,13 +688,6 @@ public class StandardNewtonRaphsonGlobalLocal extends Observable implements Step
   @Override
   public void setConstantLoad(IVector constantLoad) {
     this.constantLoad = constantLoad;
-  }
-
-  @Override
-  public void update() {
-    this.hasChanged();
-    this.setChanged();
-    this.notifyObservers();
   }
 
   @Override
@@ -711,36 +730,22 @@ public class StandardNewtonRaphsonGlobalLocal extends Observable implements Step
     this.loadFactorMultiplier = loadFactorMultiplier;
   }
 
-  public Solution getLocalSolution() {
-    return localSolution;
-  }
-
-  public void setLocalSolution(Solution localSolution) {
-    this.localSolution = localSolution;
-  }
-
   public boolean isThereLocalProblem() {
-    return isThereLocalProblem;
+    return thereIsLocalProblem;
   }
 
-  public void setThereLocalProblem(boolean isThereLocalProblem) {
-    this.isThereLocalProblem = isThereLocalProblem;
+  public void thereIsLocalProblem(boolean isThereLocalProblem) {
+    this.thereIsLocalProblem = isThereLocalProblem;
   }
 
-  public GlobalSetuper getGlobalSetuper() {
-    return globalSetuper;
+  public EventNotifier getEventNotifier() {
+    return eventNotifier;
   }
 
-  public void setGlobalSetuper(GlobalSetuper globalSetuper) {
-    this.globalSetuper = globalSetuper;
+  public void setEventNotifier(EventNotifier eventNotifier) {
+    this.eventNotifier = eventNotifier;
   }
 
-  public LocalSetuper getLocalSetuper() {
-    return localSetuper;
-  }
+  
 
-  public void setLocalSetuper(LocalSetuper localSetuper) {
-    this.localSetuper = localSetuper;
-  }
-
-}
+} // end class

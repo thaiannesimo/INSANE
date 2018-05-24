@@ -115,6 +115,9 @@ public abstract class Material implements Serializable, Documentable {
 
   /** The emissivity of this Material. */
   public static final String EMISSIVITY = "EMISSIVITY";
+  
+  //GMF
+  public static final String FRACTURE_TOUGHNESS = "FRACTURE_TOUGHNESS";
 
   /**
    * Returns a matrix with the tangent material properties at zero internal variable.

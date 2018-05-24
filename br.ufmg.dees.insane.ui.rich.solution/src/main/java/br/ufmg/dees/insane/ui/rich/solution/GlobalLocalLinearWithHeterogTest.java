@@ -51,8 +51,8 @@ public class GlobalLocalLinearWithHeterogTest {
   
   // -------- # INPUT - CHANGE THE KEY BEFORE RUNNING THE TESTS # -------
   static String glsmType = "GlobalLocalLinearWithHeterogeneitySimulationManager"; 
-  static String globalModelType = "GFemModel";
-  static String localModelType = "GFemModel";
+  static String globalSetUpType = "GlobalSetuperGfem";
+  static String localSetUpType = "LocalSetuperGfem";
   // ---------------------------------------------------------------------
 
   // # TEST CLASS ATTRIBUTES #
@@ -123,7 +123,7 @@ public class GlobalLocalLinearWithHeterogTest {
     pdm.setDegenerationLabels(dgLabels);
     
     // SimulationManager
-    simulationManager = (GlobalLocalLinearWithHeterogeneitySimulationManager) GlobalLocalLinearSimulationManager.createInstance(glsmType, globalModelType, localModelType);
+    simulationManager = (GlobalLocalLinearWithHeterogeneitySimulationManager) GlobalLocalLinearSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
     simulationManager.setParticleDataManager(pdm);
     simulationManager.setHeterogeneitySetuper(heterogSetuper);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
@@ -139,7 +139,7 @@ public class GlobalLocalLinearWithHeterogTest {
     simulationManager.setPenaltyParameter(3E10);
 
     // Label
-    simulationManager.setLocalLabel(localModelType); 
+    simulationManager.setLocalLabel(localSetUpType); 
 
     // AnalysisModel
     AnalysisModel am = new GFemPlaneStress();

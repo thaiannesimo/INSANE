@@ -1,48 +1,210 @@
 package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
+import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+/**
+ * This class runs a Global-Local analysis with LEFM crack propagation .
+ * 
+ * <p>In this simulation, both global and local problems are ('physically') linear.
+ * 
+ * <p>The local adaptive model is built on the scope of "solveLocalProblem()" method.
+ * 
+ * <p>*NOTE*: This simulation considers only one adaptive local problem.
+ * 
+ * <p>*NOTE*: Works only for two-dimensional problems.
+ * 
+ * @author Humberto Monteiro and Gabriela Fonseca
+ *
+ */
 public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSimulationManager {
 
+  // # BEGIN METHODS #
+
+  /**
+   * This method runs the 3 stages of a Global-Local analysis with LEFM crack propagation.
+   * 
+   * @author Gabriela Fonseca and Humberto Monteiro
+   */
   @Override
   public void execute() {
-    // TODO Auto-generated method stub
-    
+
+    localSetuper.buildLocalProblem();
+
+    ((LocalSetuperGfem) localSetuper).addDiscontinuity();
+
+    // Loop over the steps of crack propagation.
+
+    for (int stepNumber = 0; stepNumber < this.getCrackPropagationSteps(); stepNumber++) {
+
+      System.out.println("\n---------------------------------------------");
+      System.out.println("----  Crack Propagation Step Number " + (stepNumber + 1) + "   ----");
+      System.out.println("---------------------------------------------");
+
+      // The initial global problem is solved only in the first step of crack propagation.
+      if (stepNumber == 0) {
+
+        this.solveGlobalProblem();
+      }
+
+      // Loop over the global-local cycles.
+
+      for (int cycleNumber = 0; cycleNumber < this.getGlobalLocalCycles(); cycleNumber++) {
+
+        // Crack propagation will only be evaluated in the last global-local cycle (or if there is
+        // only one global-local cycle).
+
+        if (this.getGlobalLocalCycles() > 1 && (cycleNumber + 1) < this.getGlobalLocalCycles()) {
+          ((GFemModel) globalLocalDataManager.getLocalModelsList().get(0)).setWithCrackPropagation(false);
+        }
+
+        if (this.getGlobalLocalCycles() > 1 && (cycleNumber + 1) == this.getGlobalLocalCycles()) {
+          ((GFemModel) globalLocalDataManager.getLocalModelsList().get(0)).setWithCrackPropagation(true);
+        }
+
+        if (this.getGlobalLocalCycles() == 1) {
+          ((GFemModel) globalLocalDataManager.getLocalModelsList().get(0)).setWithCrackPropagation(true);
+        }
+
+        // Erases the additional degrees of freedom due to crack propagation or global-local cycles.
+
+        if (cycleNumber > 0 || stepNumber > 0) {
+
+          ((GlobalSetuperGfem) globalSetuper).setStep2();
+          ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
+
+        }
+
+        System.out.println(
+            "\n ----------------------  Global-Local Cycle Number " + (cycleNumber + 1) + "   ---------------------- ");
+
+        this.solveLocalProblem();
+        this.solveEnrichedGlobalProblem();
+      }
+    }
   }
-  
+
+  /**
+   * Runs the first stage of a Linear Global-Local analysis.
+   * 
+   * @author Gabriela Fonseca and Humberto Monteiro
+   */
   @Override
   public void solveGlobalProblem() {
-    // TODO Auto-generated method stub
-    
+
+    System.out.println("\nSolving Global Problem");
+
+    this.setUpGlobalProblem();
+
+    Model globalModel = globalLocalDataManager.getGlobalModel();
+
+    globalAssembler.setModel(globalModel);
+
+    globalSolution.setAssembler(globalAssembler);
+    globalSolution.setLoadCombination(globalModel.getLoadCombination("lcomb"));
+    globalSolution.setSolverType(this.getGlobalSolverType());
+
+    try {
+
+      globalSolution.execute();
+
+      IVector displacements = globalAssembler.getXu();
+      System.out.println("Displacements: \n" + displacements);
+
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
   }
 
+  /**
+   * Runs the second stage of a Linear Global-Local analysis.
+   * 
+   * @author Gabriela Fonseca and Humberto Monteiro
+   */
   @Override
   public void solveLocalProblem() {
-    // TODO Auto-generated method stub
-    
+
+    System.out.println("\nSolving Local Problem");
+
+    // Considering only one local Model
+    this.setUpLocalProblem();
+
+    GFemModel localModel = (GFemModel) globalLocalDataManager.getLocalModelsList().get(0);
+
+    localAssembler.setModel(localModel);
+
+    localSolution.setAssembler(localAssembler);
+
+    localSolution.setLoadCombination(localModel.getLoadCombination("lcomb"));
+    localSolution.setSolverType(this.getLocalSolverType());
+
+    try {
+
+      localSolution.execute();
+
+      IVector displacements = localAssembler.getXu();
+      System.out.println("Displacements: \n" + displacements);
+
+      IVector forc = localAssembler.getFp();
+      double strainEnergy = (displacements.dot(forc)) / 2;
+      System.out.println("StrainEnergyXuFp = " + strainEnergy);
+
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
   }
 
-
-  @Override
+  /**
+   * Runs the third stage of a Linear Global-Local analysis.
+   * 
+   * @author Gabriela Fonseca and Humberto Monteiro
+   */
   public void solveEnrichedGlobalProblem() {
-    // TODO Auto-generated method stub
-    
+
+    System.out.println("\nSolving Enriched Global Problem");
+
+    this.setUpEnrichedGlobalProblem();
+
+    Model globalModel = globalLocalDataManager.getGlobalModel();
+
+    globalAssembler.setModel(globalModel);
+
+    globalSolution.setAssembler(globalAssembler);
+    globalSolution.setLoadCombination(globalModel.getLoadCombination("lcomb"));
+    globalSolution.setSolverType(this.getGlobalSolverType());
+
+    try {
+
+      globalSolution.execute();
+
+      IVector displacements = globalAssembler.getXu();
+      System.out.println("Displacements: \n" + displacements);
+
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
   }
 
   @Override
   public void setUpGlobalProblem() {
-    // TODO Auto-generated method stub
-    
+    globalSetuper.setUpGlobalProblem();
   }
 
   @Override
   public void setUpLocalProblem() {
-    // TODO Auto-generated method stub
-    
+    localSetuper.setUpLocalProblem();
   }
 
   @Override
   public void setUpEnrichedGlobalProblem() {
-    // TODO Auto-generated method stub
-    
+    globalSetuper.setUpEnrichedGlobalProblem();
   }
 
-}
+  // # END METHODS #
+
+} // end class
