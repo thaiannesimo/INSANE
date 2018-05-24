@@ -119,23 +119,23 @@ public class SetuperTest {
   public void prepareTest() {
     // Filling global model
     Model model = this.fillGlobalModel();
-    
+
     globalSetUpType = GlobalSetuperGfem.class.getSimpleName();
     localSetUpType = LocalSetuperGfem.class.getSimpleName();
-    
+
     // The simulation manager
     glsm = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
     if (glsm instanceof GlobalLocalLinearWithCyclesSimulationManager
         || glsm instanceof GlobalLocalCrackPropagationSimulationManager) {
-      glsm.setGlobalLocalCycles(4);
+      glsm.setGlobalLocalCycles(3);
     }
     glsm.getGlobalLocalDataManager().setGlobalModel(model);
 
     // Local Model properties
-    glsm.setLocalProblemCenterPoint(new IPoint3d(5, 10, 0));
-    glsm.setLocalProblemHeight(2.50);
-    glsm.setLocalProblemWidth(2.50);
-    glsm.setDivisionsNumber(4);
+    glsm.setLocalProblemCenterPoint(new IPoint3d(5, 12, 0));
+    glsm.setLocalProblemHeight(1.50);
+    glsm.setLocalProblemWidth(1.50);
+    glsm.setDivisionsNumber(2);
     glsm.setBoundaryInformationNumber(3);
     glsm.setLocalSolverType(1);
     this.glsm.setKappaParameter(0);
@@ -198,7 +198,7 @@ public class SetuperTest {
     String label = "D1";
     this.glsm.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(10, 8, 0.0);
+    IPoint3d firstPoint = new IPoint3d(10, 10, 0.0);
     this.glsm.setInitialFirstPoint(firstPoint);
 
     double firstTheta = 0.0;
@@ -210,7 +210,7 @@ public class SetuperTest {
     double firstLambda = 0.2;
     this.glsm.setFirstLambda(firstLambda);
 
-    IPoint3d secondPoint = new IPoint3d(6, 8, 0.0);
+    IPoint3d secondPoint = new IPoint3d(8, 10, 0.0);
     this.glsm.setInitialSecondPoint(secondPoint);
 
     double secondTheta = 3.14159265359;
@@ -231,9 +231,9 @@ public class SetuperTest {
     int singleOrDoubleCrackTip = 1;
     this.glsm.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
 
-    double crackIncrement = 1.5;
+    double crackIncrement = 0.8;
     this.glsm.setCrackIncrement(crackIncrement);
-    
+
     int crackPropagationSteps = 3;
     this.glsm.setCrackPropagationSteps(crackPropagationSteps);
 
@@ -255,7 +255,7 @@ public class SetuperTest {
     System.out.println("\n### testGlobalLocalCyclesLinear");
     glsm.execute();
   }
-  
+
   /**
    * testGlobalLocalLinear.
    */
@@ -301,13 +301,13 @@ public class SetuperTest {
     Node n6 = new Node(new IPoint3d(10.000000, 5.000000, 0.000000));
     n6.setLabel("6");
 
-    Node n7 = new Node(new IPoint3d(0.000000, 10.000000, 0.000000));
+    Node n7 = new Node(new IPoint3d(0.000000, 12.000000, 0.000000));
     n7.setLabel("7");
 
-    Node n8 = new Node(new IPoint3d(5.000000, 10.000000, 0.000000));
+    Node n8 = new Node(new IPoint3d(5.000000, 12.000000, 0.000000));
     n8.setLabel("8");
 
-    Node n9 = new Node(new IPoint3d(10.000000, 10.000000, 0.000000));
+    Node n9 = new Node(new IPoint3d(10.000000, 12.000000, 0.000000));
     n9.setLabel("9");
 
     Node n10 = new Node(new IPoint3d(0.000000, 15.000000, 0.000000));
@@ -419,7 +419,7 @@ public class SetuperTest {
     n15.setNodeValues(Node.ENRICHMENT_TYPE, enrichList);
 
     DoublePointValues dpv = new DoublePointValues();
-    double h = 1.0;
+    double h = 7.0710678;
     dpv.addPointValue(h);
     n1.setNodeValues(Node.SCALING_FACTOR, dpv);
     n2.setNodeValues(Node.SCALING_FACTOR, dpv);
@@ -482,7 +482,7 @@ public class SetuperTest {
     inc1.add(new ElementNode(n2));
     inc1.add(new ElementNode(n5));
     inc1.add(new ElementNode(n4));
-    int[] io1 = { 4, 4, 0 };
+    int[] io1 = { 8, 8, 0 };
     e1.setLabel("e1");
     e1.setIntegrationOrder(io1);
     e1.setIncidence(inc1);
@@ -502,7 +502,7 @@ public class SetuperTest {
     inc2.add(new ElementNode(n3));
     inc2.add(new ElementNode(n6));
     inc2.add(new ElementNode(n5));
-    int[] io2 = { 4, 4, 0 };
+    int[] io2 = { 8, 8, 0 };
     e2.setLabel("e2");
     e2.setIntegrationOrder(io2);
     e2.setIncidence(inc2);
@@ -522,7 +522,7 @@ public class SetuperTest {
     inc3.add(new ElementNode(n5));
     inc3.add(new ElementNode(n8));
     inc3.add(new ElementNode(n7));
-    int[] io3 = { 4, 4, 0 };
+    int[] io3 = { 8, 8, 0 };
     e3.setLabel("e3");
     e3.setIntegrationOrder(io3);
     e3.setIncidence(inc3);
@@ -542,7 +542,7 @@ public class SetuperTest {
     inc4.add(new ElementNode(n6));
     inc4.add(new ElementNode(n9));
     inc4.add(new ElementNode(n8));
-    int[] io4 = { 4, 4, 0 };
+    int[] io4 = { 8, 8, 0 };
     e4.setLabel("e4");
     e4.setIntegrationOrder(io4);
     e4.setIncidence(inc4);
@@ -562,7 +562,7 @@ public class SetuperTest {
     inc5.add(new ElementNode(n8));
     inc5.add(new ElementNode(n11));
     inc5.add(new ElementNode(n10));
-    int[] io5 = { 4, 4, 0 };
+    int[] io5 = { 8, 8, 0 };
     e5.setLabel("e5");
     e5.setIntegrationOrder(io5);
     e5.setIncidence(inc5);
@@ -582,7 +582,7 @@ public class SetuperTest {
     inc6.add(new ElementNode(n9));
     inc6.add(new ElementNode(n12));
     inc6.add(new ElementNode(n11));
-    int[] io6 = { 4, 4, 0 };
+    int[] io6 = { 8, 8, 0 };
     e6.setLabel("e6");
     e6.setIntegrationOrder(io6);
     e6.setIncidence(inc6);
@@ -602,7 +602,7 @@ public class SetuperTest {
     inc7.add(new ElementNode(n11));
     inc7.add(new ElementNode(n14));
     inc7.add(new ElementNode(n13));
-    int[] io7 = { 4, 4, 0 };
+    int[] io7 = { 8, 8, 0 };
     e7.setLabel("e7");
     e7.setIntegrationOrder(io7);
     e7.setIncidence(inc7);
@@ -622,7 +622,7 @@ public class SetuperTest {
     inc8.add(new ElementNode(n12));
     inc8.add(new ElementNode(n15));
     inc8.add(new ElementNode(n14));
-    int[] io8 = { 4, 4, 0 };
+    int[] io8 = { 8, 8, 0 };
     e8.setLabel("e8");
     e8.setIntegrationOrder(io8);
     e8.setIncidence(inc8);
@@ -657,22 +657,21 @@ public class SetuperTest {
     dpv1.addPointValue(0.0);
     dpv1.addPointValue(0.0);
     load1.setNodalValues(n13, dpv1);
-    load1.setNodalValues(n14, dpv1);
     load1.setNodalValues(n15, dpv1);
     this.global.add(load1);
 
-    // FemLoading load2 = new FemLoading();
-    //
-    // load2.setLabel("load2");
-    // DoublePointValues dpv2 = new DoublePointValues();
-    // dpv2.addPointValue(0.0);
-    // dpv2.addPointValue(5.0);
-    // dpv2.addPointValue(0.0);
-    // dpv2.addPointValue(0.0);
-    // dpv2.addPointValue(0.0);
-    // dpv2.addPointValue(0.0);
-    // load2.setNodalValues(n14, dpv2);
-    // this.global.add(load2);
+    FemLoading load2 = new FemLoading();
+
+    load2.setLabel("load2");
+    DoublePointValues dpv2 = new DoublePointValues();
+    dpv2.addPointValue(0.0);
+    dpv2.addPointValue(5.0);
+    dpv2.addPointValue(0.0);
+    dpv2.addPointValue(0.0);
+    dpv2.addPointValue(0.0);
+    dpv2.addPointValue(0.0);
+    load2.setNodalValues(n14, dpv2);
+    this.global.add(load2);
 
     ScalarFunction sf = new ConstantFunction();
     sf.setLabel("sf");
@@ -683,24 +682,19 @@ public class SetuperTest {
     lcase1.setScalarFunction(sf);
     lcase1.setIsIncremental(false);
 
-    // LoadCase lcase2 = new LoadCase();
-    // lcase2.setLabel(load1.getLabel());
-    // lcase2.setScalarFunction(sf);
-    // lcase2.setIsIncremental(false);
+    LoadCase lcase2 = new LoadCase();
+    lcase2.setLabel(load2.getLabel());
+    lcase2.setScalarFunction(sf);
+    lcase2.setIsIncremental(false);
 
     LoadCombination lcomb = new LoadCombination();
     lcomb.setLabel("lcomb");
     lcomb.add(lcase1);
-    // lcomb.add(lcase2);
-
-    // LoadCombination lcomb2 = new LoadCombination();
-    // lcomb2.setLabel("lcomb2");
-    // lcomb2.add(lcase2);
+    lcomb.add(lcase2);
 
     this.global.getLoadingList().add(load1);
-    // this.global.getLoadingList().add(load2);
+    this.global.getLoadingList().add(load2);
     this.global.getLoadCombinationsList().add(lcomb);
-    // this.global.getLoadCombinationsList().add(lcomb2);
 
     this.gldm.setGlobalModel(this.global);
 
