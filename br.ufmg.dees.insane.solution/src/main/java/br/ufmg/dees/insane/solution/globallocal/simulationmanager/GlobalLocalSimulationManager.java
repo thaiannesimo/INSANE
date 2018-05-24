@@ -12,6 +12,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPathGlobalLocal;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.SteadyStateSecant;
@@ -301,6 +302,24 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
       glSimulationManager.setLocalSolution(solution);
       glSimulationManager.setGlobalAssembler(globalAssembler);
       glSimulationManager.setLocalAssembler(localAssembler);
+      return glSimulationManager;
+    }
+    
+ // GlobalLocalPhysicallyNonlinearTesteLarissa
+    if (glsmType.equals(GlobalLocalPhyssicallyNonLinearTesteLarissa.class.getSimpleName())) {
+      glSimulationManager = new GlobalLocalPhyssicallyNonLinearTesteLarissa();
+      globalSetuper.setGlobalLocalSimulationManager(glSimulationManager);
+      localSetuper.setGlobalLocalSimulationManager(glSimulationManager);
+      glSimulationManager.setGlobalProblemSetuper(globalSetuper);
+      glSimulationManager.setLocalProblemSetuper(localSetuper);
+      glSimulationManager.setGlobalLocalDataManager(glDataManager);
+      Solution solutionGlobal = new StaticEquilibriumPath();
+      Solution solutionLocal = new SteadyStateSecant();
+      glSimulationManager.setGlobalSolution(solutionGlobal);
+      glSimulationManager.setLocalSolution(solutionLocal);
+      glSimulationManager.setGlobalAssembler(globalAssembler);
+      glSimulationManager.setLocalAssembler(localAssembler);
+      
       return glSimulationManager;
     }
     
