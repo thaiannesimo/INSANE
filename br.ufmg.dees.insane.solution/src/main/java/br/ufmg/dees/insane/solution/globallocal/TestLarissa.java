@@ -22,8 +22,6 @@ import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.globallocal.GfemParametricNotNestedIntegration;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.globallocal.GfemPhysicallyNonLinearNotNestedIntegration;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
-import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
-import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearNotNestedIntegration;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearWithCyclesSimulationManager;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSimulationManager;
