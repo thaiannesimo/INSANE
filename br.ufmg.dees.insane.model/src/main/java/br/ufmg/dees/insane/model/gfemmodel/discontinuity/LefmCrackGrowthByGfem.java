@@ -53,7 +53,10 @@ public class LefmCrackGrowthByGfem {
   private DiscontinuousEnrichment enrichmentDiscontinuous = new DiscontinuousEnrichment();
 
   /** The Model. */
-  private Model model;
+  private Model localModel;
+  
+  /** The Model. */
+  private Model globalModel;
 
   /** Model's Elements list. */
   private ArrayList<Element> elements;
@@ -158,15 +161,16 @@ public class LefmCrackGrowthByGfem {
    * @param singleOrDoubleCrackTip 1 for single crack Tip
    * @param crackInc Crack Increment for propagation
    */
-  public LefmCrackGrowthByGfem(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model, double firstTheta0,
+  public LefmCrackGrowthByGfem(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model localModel, Model globalModel, double firstTheta0,
       double firstQ, double firstLambda, double lastTheta0, double lastQ, double lastLambda, int fracModes,
       double integRadiusMult, int singleOrDoubleCrackTip, double crackInc) {
 
     this.firstPoint = firstPoint;
     this.lastPoint = lastPoint;
     this.label = label;
-    this.model = model;
-    this.elements = model.getElementsList();
+    this.localModel = localModel;
+    this.globalModel = globalModel;
+    this.elements = localModel.getElementsList();
     this.firstTheta0 = firstTheta0;
     this.firstQ = firstQ;
     this.firstLambda = firstLambda;
@@ -1461,10 +1465,10 @@ public class LefmCrackGrowthByGfem {
       // Includes nodal loads relating to Heaviside enrichment, if the node requires this
       // information.
 
-      for (int j = 0; j < model.getLoadingList().size(); j++) {
-        if (model.getLoadingList().get(j).getNodalValues().containsKey(nodesToBeEnrichedByHeavisied.get(i))) {
+      for (int j = 0; j < localModel.getLoadingList().size(); j++) {
+        if (localModel.getLoadingList().get(j).getNodalValues().containsKey(nodesToBeEnrichedByHeavisied.get(i))) {
           for (int k = 0; k < dofLabels.size(); k++) {
-            model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedByHeavisied.get(i)).addPointValue(0.0);
+            localModel.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedByHeavisied.get(i)).addPointValue(0.0);
           }
         }
       }
@@ -1512,7 +1516,7 @@ public class LefmCrackGrowthByGfem {
 
     double kIII = 0;
 
-    double kC = this.model.getMaterialsList().get(0).getMaterialValues("FRACTURE_TOUGHNESS");
+    double kC = this.globalModel.getMaterialsList().get(0).getMaterialValues("FRACTURE_TOUGHNESS");
 
     // The change in direction angle is limited to the following variable.
     double deltaThetaLimit = Math.toRadians(15);
@@ -1530,7 +1534,7 @@ public class LefmCrackGrowthByGfem {
     if (this.fractureModes == 1 || this.fractureModes == 2 || this.fractureModes == 3) {
 
       int[] fracModes = { this.fractureModes };
-      interacIntegral = new StressIntensityFactors(point, theta0, this.integralRadiusMultiplier, fracModes, model);
+      interacIntegral = new StressIntensityFactors(point, theta0, this.integralRadiusMultiplier, fracModes, globalModel);
 
       kI = interacIntegral.getInteractionIntegral().get(this.fractureModes - 1);
 
@@ -1552,7 +1556,7 @@ public class LefmCrackGrowthByGfem {
     } else if (this.fractureModes == 4) {
       int[] fracModes = { 1, 2 };
 
-      interacIntegral = new StressIntensityFactors(point, theta0, this.integralRadiusMultiplier, fracModes, model);
+      interacIntegral = new StressIntensityFactors(point, theta0, this.integralRadiusMultiplier, fracModes, globalModel);
       kI = interacIntegral.getInteractionIntegral().get(0);
       kII = interacIntegral.getInteractionIntegral().get(1);
       System.out.println("modeI SIF of the " + pointName + " is " + kI);
@@ -1672,7 +1676,7 @@ public class LefmCrackGrowthByGfem {
 
     // find cloud of elements for current node
     ArrayList<Element> listOfElement = new ArrayList<Element>();
-    ListIterator<Element> elements = this.model.getElementsList().listIterator();
+    ListIterator<Element> elements = this.localModel.getElementsList().listIterator();
 
     while (elements.hasNext()) {
 
