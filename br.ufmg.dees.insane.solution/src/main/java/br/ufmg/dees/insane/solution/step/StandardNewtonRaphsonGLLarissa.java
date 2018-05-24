@@ -177,6 +177,7 @@ public class StandardNewtonRaphsonGLLarissa extends Observable implements Step, 
             + this.loadFactorTotal + "\n");
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
+        System.out.println("Displacements: \n" + this.initialX);
         return;
       }
     }

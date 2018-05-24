@@ -197,5 +197,41 @@ public class GlobalSetuperGfem2 extends GlobalSetuperGfem {
       }
     }
   }
+  
+  /**
+   * Returns the vector with Dof extra refer enrichment global local.
+   * 
+   * @author Larissa Novelli
+   * @param vector Vector.
+   * @return v2 Vector.
+   * 
+   */
+  public IVector getVectorwithDofExtra(IVector vector) {
+    ArrayList<Double> v = new ArrayList<Double>();
+    int cont1 = 0;
+    ListIterator<Node> nodes = simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList()
+        .listIterator();
+    while (nodes.hasNext()) {
+      Node globalNode = nodes.next();
+      for (int i = 0; i < globalNode.getNodeValues(Node.DOF_LABELS).getSize(); i++) {
+        int eq1 = globalNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+        if (eq1 > 0) {
+          if (globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue(i).equalsIgnoreCase("gl1")) {
+            v.add(0.0);
+          } else if (globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue(i).equalsIgnoreCase("gl2")) {
+            v.add(0.0);          
+          } else {
+            v.add(vector.getElement(cont1));
+            cont1++;
+          }
+        }
+      }
+    }
+    IVector v2 = new IVector(v.size());
+    for (int i = 0; i < v.size(); i++) {
+      v2.setElement(i, v.get(i));
+    }
+    return (v2);
+  }
 
 } // end class

@@ -3,7 +3,6 @@ package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
-import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuper;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
@@ -54,6 +53,7 @@ public class GlobalLocalPhyssicallyNonLinearTesteLarissa extends GlobalLocalSimu
     ((GlobalSetuperGfem) globalSetuper).setLocalandGlobalElementInTheDegenerationGlobal();
     
     ((EquilibriumPath) globalSolution).setNumMaxSteps(4);
+    //Step step = new StandardNewtonRaphsonGlobalLocalNew();
     Step step = new StandardNewtonRaphsonGLLarissa();
     
     // Acrescentei
@@ -67,10 +67,11 @@ public class GlobalLocalPhyssicallyNonLinearTesteLarissa extends GlobalLocalSimu
     ((StaticEquilibriumPath) globalSolution).setStep(step);
     ArrayList<IterativeStrategy> isList = new ArrayList<IterativeStrategy>();
     IterativeStrategy is = new LoadControl();
-//    IterativeStrategy is = new DisplacementControl();
-//    ((DisplacementControl) is).setNodeControl("10");
-//    ((DisplacementControl) is).setDirectionControl(1);
-    is.setLoadFactor(0.000085);
+    //IterativeStrategy is = new DisplacementControl();
+    //((DisplacementControl) is).setNodeControl("10");
+    //((DisplacementControl) is).setDirectionControl(1);
+    //is.setLoadFactor(0.000085);
+    is.setLoadFactor(0.25);
     isList.add(is);
     IterativeStrategy[] isVector = new IterativeStrategy[isList.size()];
     for (int i = 0; i < isList.size(); i++) {
