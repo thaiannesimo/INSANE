@@ -7,20 +7,15 @@ import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.setuper.Setuper;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.notifications.OutputEvent;
 
-import java.util.ArrayList;
-import java.util.Observable;
-import java.util.Observer;
-
-public class GlobalLocalLinearWithHeterogeneitySimulationManager extends GlobalLocalLinearSimulationManager implements Observer {
+public class GlobalLocalLinearWithHeterogeneitySimulationManager extends GlobalLocalLinearSimulationManager {
 
   //# BEGIN ATTRIBUTES #
 
   private Setuper heterogeneitySetuper;
 
   private ParticleDataManager particleDataManager;
-
-  ArrayList<Object> telegram = new ArrayList<Object>();
 
   // # END ATTRIBUTES #
 
@@ -32,31 +27,17 @@ public class GlobalLocalLinearWithHeterogeneitySimulationManager extends GlobalL
    * @author Gabriela Fonseca and Humberto Monteiro
    */
   public void execute() {
+    this.setUpGlobalProblem();
     this.solveGlobalProblem();
-    sendMessageAndEraseIt();
+    sendMessage();
+    
+    this.setUpLocalProblem();
     this.solveLocalProblem();
-    sendMessageAndEraseIt();
+    sendMessage();
+    
+    this.setUpEnrichedGlobalProblem();
     this.solveEnrichedGlobalProblem();
     sendMessage();
-  }
-
-  /**
-   * Sends a message to the observers.
-   */
-  private void sendMessage() {
-    this.setChanged();
-    this.hasChanged();
-    this.notifyObservers(telegram);
-  }
-  
-  /**
-   * Sends a message to the observers and then erase it. 
-   */
-  private void sendMessageAndEraseIt() {
-    this.setChanged();
-    this.hasChanged();
-    this.notifyObservers(telegram);
-    telegram.clear();
   }
 
   /**
@@ -67,27 +48,18 @@ public class GlobalLocalLinearWithHeterogeneitySimulationManager extends GlobalL
   public void solveGlobalProblem() {
 
     System.out.println("\nSolving Global Problem");
-
-    this.setUpGlobalProblem();
     
     Model globalModel = globalLocalDataManager.getGlobalModel();
-    //---
-    globalModel.addObserver(this);
-    //---
+
     globalAssembler.setModel(globalModel);
 
     globalSolution.setAssembler(globalAssembler);
     globalSolution.setLoadCombination(globalModel.getLoadCombination("lcomb"));
-    //---
-    globalSolution.addObserver(this);
-    //---
 
     try {
 
       globalSolution.execute();
-      //---
-      globalSolution.update(globalSolution, "");
-      //---
+      globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
       IVector displacements = globalAssembler.getXu();
       System.out.println("Displacements: \n" + displacements);
@@ -106,29 +78,17 @@ public class GlobalLocalLinearWithHeterogeneitySimulationManager extends GlobalL
 
     System.out.println("\nSolving Local Problem");
 
-    this.setUpLocalProblem();
-    
-    
-    //Considering only one local Model
     GFemModel localModel = (GFemModel) globalLocalDataManager.getLocalModelsList().get(0);
-    //--- 
-    localModel.addObserver(this);
-    //---
     
     localAssembler.setModel(localModel);
 
     localSolution.setAssembler(localAssembler);
     localSolution.setLoadCombination(localModel.getLoadCombination("lcomb"));
-    //---
-    localSolution.addObserver(this);
-    //---
     
     try {
 
       localSolution.execute();
-      //---
-      localSolution.update(localSolution, "");
-      //---
+      localSolution.update(localSolution, OutputEvent.CURRENT_SOLUTION);
 
       IVector displacements = localAssembler.getXu();
       System.out.println("Displacements: \n" + displacements);
@@ -152,8 +112,6 @@ public class GlobalLocalLinearWithHeterogeneitySimulationManager extends GlobalL
 
     System.out.println("\nSolving Enriched Global Problem");
 
-    this.setUpEnrichedGlobalProblem();
-    
     Model globalModel = globalLocalDataManager.getGlobalModel();
 
     globalAssembler.setModel(globalModel);
@@ -161,14 +119,14 @@ public class GlobalLocalLinearWithHeterogeneitySimulationManager extends GlobalL
     globalSolution.setAssembler(globalAssembler);
     globalSolution.setLoadCombination(globalModel.getLoadCombination("lcomb"));
     //---
-    globalSolution.addObserver(this);
+    //globalSolution.addObserver(this);
     //---
 
     try {
 
       globalSolution.execute();
       //---
-      globalSolution.update(globalSolution, "");
+      globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
       //---
 
       IVector displacements = globalAssembler.getXu();
@@ -180,36 +138,12 @@ public class GlobalLocalLinearWithHeterogeneitySimulationManager extends GlobalL
 
   }
 
-  // # END METHODS #
-
-  // # BEGIN GETTERS AND SETTERS #
-
-  public Setuper getHeterogeneitySetuper() {
-    return heterogeneitySetuper;
-  }
-
-  public void setHeterogeneitySetuper(Setuper heterogeneitySetuper) {
-    this.heterogeneitySetuper = heterogeneitySetuper;
-  }
-
-  public ParticleDataManager getParticleDataManager() {
-    return particleDataManager;
-  }
-
-  public void setParticleDataManager(ParticleDataManager particleDataManager) {
-    this.particleDataManager = particleDataManager;
-  }
-
-  @Override
-  public void update(Observable model, Object arg) {
-    telegram.add(model);
-  }
-  
   @Override
   public void setUpGlobalProblem() {
     globalSetuper.setUpGlobalProblem();
+    manageGlobalListening();
   }
-
+  
   @Override
   public void setUpLocalProblem() {
     localSetuper.buildLocalProblem();
@@ -231,13 +165,34 @@ public class GlobalLocalLinearWithHeterogeneitySimulationManager extends GlobalL
     particleDataManager.setHalfEdgeDataStructure(globalLocalDataManager.getModelHalfEdgeDataStructure(localModel));
     particleDataManager.init();
     heterogeneitySetuper.setUp(localModel, particleDataManager);
+    //---
+    manageLocalListening();
   }
-
+  
   @Override
   public void setUpEnrichedGlobalProblem() {
     globalSetuper.setUpEnrichedGlobalProblem();
   }
+  // # END METHODS #
+
+  // # BEGIN GETTERS AND SETTERS #
+
+  public Setuper getHeterogeneitySetuper() {
+    return heterogeneitySetuper;
+  }
+
+  public void setHeterogeneitySetuper(Setuper heterogeneitySetuper) {
+    this.heterogeneitySetuper = heterogeneitySetuper;
+  }
+
+  public ParticleDataManager getParticleDataManager() {
+    return particleDataManager;
+  }
+
+  public void setParticleDataManager(ParticleDataManager particleDataManager) {
+    this.particleDataManager = particleDataManager;
+  }
 
   // # END GETTERS AND SETTERS #
 
-}
+} // end class

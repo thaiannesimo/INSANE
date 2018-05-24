@@ -21,6 +21,8 @@ import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
+import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
+import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalCrackPropagationSimulationManager;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearSimulationManager;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearWithCyclesSimulationManager;
@@ -57,8 +59,8 @@ public class SetuperTest {
   static boolean isWithCycles = false;
   static boolean isWithCrackPropagation = true;
   static String glsmType = "";
-  static String globalModelType = "";
-  static String localModelType = "";
+  static String globalSetUpType = "";
+  static String localSetUpType = "";
   // ---------------------------------------------------------------------
 
   // # TEST CLASS ATTRIBUTES #
@@ -117,9 +119,12 @@ public class SetuperTest {
   public void prepareTest() {
     // Filling global model
     Model model = this.fillGlobalModel();
-
+    
+    globalSetUpType = GlobalSetuperGfem.class.getSimpleName();
+    localSetUpType = LocalSetuperGfem.class.getSimpleName();
+    
     // The simulation manager
-    glsm = GlobalLocalSimulationManager.createInstance(glsmType, globalModelType, localModelType);
+    glsm = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
     if (glsm instanceof GlobalLocalLinearWithCyclesSimulationManager
         || glsm instanceof GlobalLocalCrackPropagationSimulationManager) {
       glsm.setGlobalLocalCycles(4);
@@ -137,7 +142,7 @@ public class SetuperTest {
     this.glsm.setPenaltyParameter(1E10);
 
     // Label
-    this.glsm.setLocalLabel(localModelType);
+    this.glsm.setLocalLabel(localSetUpType);
 
     // AnalysisModel
     AnalysisModel am = new GFemPlaneStress();
@@ -269,8 +274,6 @@ public class SetuperTest {
 
     // Label
     this.global.setLabel(GFemModel.class.getSimpleName());
-    globalModelType = GFemModel.class.getSimpleName();
-    localModelType = globalModelType;
 
     // Analysis Model
     AnalysisModel am = new GFemPlaneStress();

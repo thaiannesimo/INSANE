@@ -6,11 +6,11 @@ import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPathGlobalLocal;
@@ -18,8 +18,11 @@ import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.SteadyStateSecant;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuper;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
+import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem2;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuper;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
+import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem2;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonGlobalLocal;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
@@ -211,12 +214,11 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
    * @author Humberto Monteiro
    * 
    * @param glsmType The GLSM type (the class name).
-   * @param globalModelType The global model type (the class name).
-   * @param localModelType The local model type (the class name).
+   * @param globSetuperType The global setuper type (the class name).
+   * @param locSetuperType The local setuper type (the class name).
    * @return A GlobalLocalSimulationManager object.
    */
-  public static GlobalLocalSimulationManager createInstance(String glsmType, String globalModelType,
-      String localModelType) {
+  public static GlobalLocalSimulationManager createInstance(String glsmType, String globSetuperType, String locSetuperType) {
     // Declaring variables
     GlobalLocalSimulationManager glSimulationManager = null;
     GlobalSetuper globalSetuper = null;
@@ -226,17 +228,27 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
     // The Global Local Data Manager
     GlobalLocalDataManager glDataManager = new GlobalLocalDataManager();
-
-    // The Global Problem Setuper
-    if (globalModelType.equals(GFemModel.class.getSimpleName())) {
+    
+    // The Global Problem Setuper (dictates what kind of assembler we have)
+    if (globSetuperType.equals(GlobalSetuperGfem.class.getSimpleName())) {
       globalSetuper = new GlobalSetuperGfem();
+      globalAssembler = new GFemAssembler();
+    }
+    // The Global Problem Setuper (dictates what kind of assembler we have)
+    if (globSetuperType.equals(GlobalSetuperGfem2.class.getSimpleName())) {
+      globalSetuper = new GlobalSetuperGfem2();
       globalAssembler = new GFemAssembler();
     }
     // if() etc...
 
     // The Local Problem Setuper
-    if (localModelType.equals(GFemModel.class.getSimpleName())) {
+    if (locSetuperType.equals(LocalSetuperGfem.class.getSimpleName())) {
       localSetuper = new LocalSetuperGfem();
+      localAssembler = new GFemAssembler();
+    }
+    // The Local Problem Setuper
+    if (locSetuperType.equals(LocalSetuperGfem2.class.getSimpleName())) {
+      localSetuper = new LocalSetuperGfem2();
       localAssembler = new GFemAssembler();
     }
     // if() etc...
@@ -344,7 +356,40 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     System.out.println("GLSM null!");
     return null;
   }
+  
+  /**
+   * Manages the listening of global instances.
+   * 
+   * @author Humberto Monteiro
+   */
+  protected void manageGlobalListening() {
+    // Observing the global solution
+    globalSolution.addObserver(this);
+    
+    // Listening to global (solution)
+    globalSolution.addPropertyChangeListener(this);
+    
+    // Listening to global model
+    globalLocalDataManager.getGlobalModel().addObserver(this);
+  }
 
+  /**
+   * Manages the listening of local instances.
+   * 
+   * @author Humberto Monteiro
+   */
+  protected void manageLocalListening() {
+    // Listening to local solution
+    localSolution.addObserver(this);
+
+    // Listening to local model(s)
+    for (Model model : globalLocalDataManager.getLocalModelsList()) {
+      if (model.countObservers() == 0) {
+        model.addObserver(this);
+      }
+    }
+  }
+  
   // # END CLASS METHODS #
 
   // # BEGIN GETTERS AND SETTERS #
@@ -558,13 +603,6 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   }
 
   // # END GETTERS AND SETTERS #
-
-  // TEST
-  public static void main(String[] args) {
-    GlobalLocalSimulationManager glsm = GlobalLocalSimulationManager
-        .createInstance("GlobalLocalLinearSimulationManager", "GFemModel", "GFemModel");
-    System.out.println(glsm);
-  }
 
   public String getDiscontinuityType() {
     return discontinuityType;
