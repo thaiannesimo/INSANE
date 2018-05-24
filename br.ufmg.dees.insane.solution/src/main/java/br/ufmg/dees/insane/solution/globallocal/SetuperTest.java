@@ -122,7 +122,7 @@ public class SetuperTest {
     glsm = GlobalLocalSimulationManager.createInstance(glsmType, globalModelType, localModelType);
     if (glsm instanceof GlobalLocalLinearWithCyclesSimulationManager
         || glsm instanceof GlobalLocalCrackPropagationSimulationManager) {
-      glsm.setGlobalLocalCycles(3);
+      glsm.setGlobalLocalCycles(4);
     }
     glsm.getGlobalLocalDataManager().setGlobalModel(model);
 
@@ -130,7 +130,7 @@ public class SetuperTest {
     glsm.setLocalProblemCenterPoint(new IPoint3d(5, 10, 0));
     glsm.setLocalProblemHeight(2.50);
     glsm.setLocalProblemWidth(2.50);
-    glsm.setDivisionsNumber(2);
+    glsm.setDivisionsNumber(4);
     glsm.setBoundaryInformationNumber(3);
     glsm.setLocalSolverType(1);
     this.glsm.setKappaParameter(0);
@@ -217,7 +217,7 @@ public class SetuperTest {
     double secondLambda = 0.5;
     this.glsm.setSecondLambda(secondLambda);
 
-    int fracModes = 1;
+    int fracModes = 4;
     this.glsm.setFracModes(fracModes);
 
     double interactIntegRadiusMultiplier = 2.0;
@@ -463,6 +463,7 @@ public class SetuperTest {
     mat.setLabel("mat");
     mat.setMaterialValues(Material.ELASTICITY, 1);
     mat.setMaterialValues(Material.POISSON, 0.3);
+    mat.setMaterialValues(Material.FRACTURE_TOUGHNESS, 0.001);
     this.global.getMaterialsList().add(mat);
 
     // Degenerations
