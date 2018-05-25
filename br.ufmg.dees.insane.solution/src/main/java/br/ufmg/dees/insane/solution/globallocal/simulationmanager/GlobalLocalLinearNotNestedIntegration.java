@@ -160,6 +160,14 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
 //      System.out.println("DisplacementsTeste: \n" + displacementsTeste);
 //      IVector v2 = ((GlobalSetuperGfem2) globalSetuper).getVectorwithDofExtra(displacementsTeste);
 //      System.out.println("DisplacementsTesteNovo: \n" + v2);
+      
+      
+      // TESTE PARA VERIFICAR O MAPEAMENTO DAS DEGENERACOES
+      Model localModel = globalLocalDataManager.getLocalModelsList().get(0);
+      
+      globalLocalDataManager.mapIntegrationPointsBetweenModels2(localModel, globalModel);
+      System.out.println("teste2 \n");
+      
 
     } catch (Exception e) {
       e.printStackTrace();

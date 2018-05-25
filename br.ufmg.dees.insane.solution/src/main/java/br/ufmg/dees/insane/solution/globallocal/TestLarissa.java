@@ -24,8 +24,8 @@ import br.ufmg.dees.insane.model.gfemmodel.problemdriver.globallocal.GfemPhysica
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem2;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
-import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearNotNestedIntegration;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearWithCyclesSimulationManager;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalPhyssicallyNonLinearTesteLarissa;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.loads.LoadCase;
@@ -88,8 +88,8 @@ public class TestLarissa {
 
     TestLarissa setuperTest = new TestLarissa();
 
-    //glsmType = GlobalLocalPhyssicallyNonLinearTesteLarissa.class.getSimpleName();
-    glsmType = GlobalLocalLinearNotNestedIntegration.class.getSimpleName();
+    glsmType = GlobalLocalPhyssicallyNonLinearTesteLarissa.class.getSimpleName();
+    // glsmType = GlobalLocalLinearNotNestedIntegration.class.getSimpleName();
     setuperTest.prepareTest();
     setuperTest.testGlobalLocalNotNestedIntegration();
   }
@@ -102,52 +102,53 @@ public class TestLarissa {
   public void prepareTest() {
 
     ArrayList<Model> localModelsList = new ArrayList<Model>();
-    localModelsList.add(this.fillLocalModel2());
+    localModelsList.add(this.fillNewLocalModel2());
 
-    Model globalModel = this.fillGlobalModel2();
-    
+    Model globalModel = this.fillGlobalModel2NonLinear();
+
     globalSetUpType = GlobalSetuperGfem2.class.getSimpleName();
     localSetUpType = LocalSetuperGfem.class.getSimpleName();
-    
-    glsm = GlobalLocalLinearNotNestedIntegration.createInstance(glsmType, globalSetUpType, localSetUpType);
-    //glsm = GlobalLocalPhyssicallyNonLinearTesteLarissa.createInstance(glsmType, globalSetUpType, localSetUpType);
-    
+
+    // glsm = GlobalLocalLinearNotNestedIntegration.createInstance(glsmType, globalSetUpType,
+    // localSetUpType);
+    glsm = GlobalLocalPhyssicallyNonLinearTesteLarissa.createInstance(glsmType, globalSetUpType, localSetUpType);
+
     if (glsm instanceof GlobalLocalLinearWithCyclesSimulationManager) {
       glsm.setGlobalLocalCycles(4);
     }
     glsm.getGlobalLocalDataManager().setGlobalModel(globalModel);
     glsm.getGlobalLocalDataManager().setLocalModelsList(localModelsList);
 
-    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm1l").setElementValues("GLOBAL_ELEMENT",
-        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm2"));
-    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm2l").setElementValues("GLOBAL_ELEMENT",
-        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm3"));
-    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm3l").setElementValues("GLOBAL_ELEMENT",
-        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm6"));
-    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm4l").setElementValues("GLOBAL_ELEMENT",
-        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm7"));
+    // glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm1l").setElementValues("GLOBAL_ELEMENT",
+    // glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm2"));
+    // glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm2l").setElementValues("GLOBAL_ELEMENT",
+    // glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm3"));
+    // glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm3l").setElementValues("GLOBAL_ELEMENT",
+    // glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm6"));
+    // glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm4l").setElementValues("GLOBAL_ELEMENT",
+    // glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm7"));
 
     // Adicao do step para teste
     // gldm.getGlobalModel().getElement("elm2").setElementValues(GFemElement.STEP_GL, 2);
     // gldm.getLocalModelsList().get(0).getElement("elm1l").setElementValues(GFemElement.STEP_GL,
     // 2);
     // Para o local nao aninhado
-    // glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm1l").setElementValues("GLOBAL_ELEMENT",
-    // glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm2"));
-    // glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm2l").setElementValues("GLOBAL_ELEMENT",
-    // glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm3"));
-    // glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm3l").setElementValues("GLOBAL_ELEMENT",
-    // glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm2"));
-    // glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm4l").setElementValues("GLOBAL_ELEMENT",
-    // glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm3"));
-    // glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm5l").setElementValues("GLOBAL_ELEMENT",
-    // glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm6"));
-    // glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm6l").setElementValues("GLOBAL_ELEMENT",
-    // glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm7"));
-    // glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm7l").setElementValues("GLOBAL_ELEMENT",
-    // glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm6"));
-    // glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm8l").setElementValues("GLOBAL_ELEMENT",
-    // glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm7"));
+    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm1l").setElementValues("GLOBAL_ELEMENT",
+        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm2"));
+    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm2l").setElementValues("GLOBAL_ELEMENT",
+        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm3"));
+    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm3l").setElementValues("GLOBAL_ELEMENT",
+        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm2"));
+    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm4l").setElementValues("GLOBAL_ELEMENT",
+        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm3"));
+    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm5l").setElementValues("GLOBAL_ELEMENT",
+        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm6"));
+    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm6l").setElementValues("GLOBAL_ELEMENT",
+        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm7"));
+    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm7l").setElementValues("GLOBAL_ELEMENT",
+        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm6"));
+    glsm.getGlobalLocalDataManager().getLocalModelsList().get(0).getElement("elm8l").setElementValues("GLOBAL_ELEMENT",
+        glsm.getGlobalLocalDataManager().getGlobalModel().getElement("elm7"));
 
     // SimilationManager - GlobalLocalLinearNotNestedIntegration
     glsm.setGlobalSolverType(1);
@@ -162,6 +163,7 @@ public class TestLarissa {
     System.out.println("\n### testGlobalLocalNotNestedIntegration");
 
     glsm.execute();
+
   }
 
   /**
@@ -1224,33 +1226,37 @@ public class TestLarissa {
     deg.setOriginalLabel("DEG_MODEL");
     this.global.getDegenerationsList().add(deg);
 
-//    GlobalLocalDegeneration deg2 = new GlobalLocalDegeneration();
-//    deg2.setThickness(1.0);
-//    deg2.setMaterial(mat);
-//    deg2.setOriginalLabel("DEG_MODEL");
-//    deg2.setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT, local.getElement("elm1l"));
-//    this.global.getDegenerationsList().add(deg2);
-//
-//    GlobalLocalDegeneration deg3 = new GlobalLocalDegeneration();
-//    deg3.setThickness(1.0);
-//    deg3.setMaterial(mat);
-//    deg3.setOriginalLabel("DEG_MODEL");
-//    deg3.setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT, local.getElement("elm2l"));
-//    this.global.getDegenerationsList().add(deg3);
-//
-//    GlobalLocalDegeneration deg6 = new GlobalLocalDegeneration();
-//    deg6.setThickness(1.0);
-//    deg6.setMaterial(mat);
-//    deg6.setOriginalLabel("DEG_MODEL");
-//    deg6.setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT, local.getElement("elm3l"));
-//    this.global.getDegenerationsList().add(deg6);
-//
-//    GlobalLocalDegeneration deg7 = new GlobalLocalDegeneration();
-//    deg7.setThickness(1.0);
-//    deg7.setMaterial(mat);
-//    deg7.setOriginalLabel("DEG_MODEL");
-//    deg7.setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT, local.getElement("elm4l"));
-//    this.global.getDegenerationsList().add(deg7);
+    // GlobalLocalDegeneration deg2 = new GlobalLocalDegeneration();
+    // deg2.setThickness(1.0);
+    // deg2.setMaterial(mat);
+    // deg2.setOriginalLabel("DEG_MODEL");
+    // deg2.setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT,
+    // local.getElement("elm1l"));
+    // this.global.getDegenerationsList().add(deg2);
+    //
+    // GlobalLocalDegeneration deg3 = new GlobalLocalDegeneration();
+    // deg3.setThickness(1.0);
+    // deg3.setMaterial(mat);
+    // deg3.setOriginalLabel("DEG_MODEL");
+    // deg3.setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT,
+    // local.getElement("elm2l"));
+    // this.global.getDegenerationsList().add(deg3);
+    //
+    // GlobalLocalDegeneration deg6 = new GlobalLocalDegeneration();
+    // deg6.setThickness(1.0);
+    // deg6.setMaterial(mat);
+    // deg6.setOriginalLabel("DEG_MODEL");
+    // deg6.setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT,
+    // local.getElement("elm3l"));
+    // this.global.getDegenerationsList().add(deg6);
+    //
+    // GlobalLocalDegeneration deg7 = new GlobalLocalDegeneration();
+    // deg7.setThickness(1.0);
+    // deg7.setMaterial(mat);
+    // deg7.setOriginalLabel("DEG_MODEL");
+    // deg7.setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT,
+    // local.getElement("elm4l"));
+    // this.global.getDegenerationsList().add(deg7);
 
     // Elements
     ParametricElement e1 = new Quadrilateral();
@@ -1501,7 +1507,7 @@ public class TestLarissa {
     this.local.setGlobalAnalysisModel(am);
 
     // Problem Driver
-    ProblemDriver pd = new GfemParametricNotNestedIntegration();
+    ProblemDriver pd = new GfemPhysicallyNonLinearNotNestedIntegration();
     this.local.setProblemDriver(pd);
 
     this.local.setKappaParameter(1E4);
@@ -3338,7 +3344,7 @@ public class TestLarissa {
     return this.local;
 
   } // end fillLocalModel
-  
+
   /**
    * This method builds a simple global numerical model, i.e., fills the essential lists and
    * attributes of a Insane Model, to perform some tests regarding the communication between the two
@@ -3555,33 +3561,37 @@ public class TestLarissa {
     deg.setOriginalLabel("DEG_MODEL");
     this.global.getDegenerationsList().add(deg);
 
-//    GlobalLocalDegeneration deg2 = new GlobalLocalDegeneration();
-//    deg2.setThickness(1.0);
-//    deg2.setMaterial(mat);
-//    deg2.setOriginalLabel("DEG_MODEL");
-//    deg2.setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT, local.getElement("elm1l"));
-//    this.global.getDegenerationsList().add(deg2);
-//
-//    GlobalLocalDegeneration deg3 = new GlobalLocalDegeneration();
-//    deg3.setThickness(1.0);
-//    deg3.setMaterial(mat);
-//    deg3.setOriginalLabel("DEG_MODEL");
-//    deg3.setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT, local.getElement("elm2l"));
-//    this.global.getDegenerationsList().add(deg3);
-//
-//    GlobalLocalDegeneration deg6 = new GlobalLocalDegeneration();
-//    deg6.setThickness(1.0);
-//    deg6.setMaterial(mat);
-//    deg6.setOriginalLabel("DEG_MODEL");
-//    deg6.setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT, local.getElement("elm3l"));
-//    this.global.getDegenerationsList().add(deg6);
-//
-//    GlobalLocalDegeneration deg7 = new GlobalLocalDegeneration();
-//    deg7.setThickness(1.0);
-//    deg7.setMaterial(mat);
-//    deg7.setOriginalLabel("DEG_MODEL");
-//    deg7.setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT, local.getElement("elm4l"));
-//    this.global.getDegenerationsList().add(deg7);
+    // GlobalLocalDegeneration deg2 = new GlobalLocalDegeneration();
+    // deg2.setThickness(1.0);
+    // deg2.setMaterial(mat);
+    // deg2.setOriginalLabel("DEG_MODEL");
+    // deg2.setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT,
+    // local.getElement("elm1l"));
+    // this.global.getDegenerationsList().add(deg2);
+    //
+    // GlobalLocalDegeneration deg3 = new GlobalLocalDegeneration();
+    // deg3.setThickness(1.0);
+    // deg3.setMaterial(mat);
+    // deg3.setOriginalLabel("DEG_MODEL");
+    // deg3.setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT,
+    // local.getElement("elm2l"));
+    // this.global.getDegenerationsList().add(deg3);
+    //
+    // GlobalLocalDegeneration deg6 = new GlobalLocalDegeneration();
+    // deg6.setThickness(1.0);
+    // deg6.setMaterial(mat);
+    // deg6.setOriginalLabel("DEG_MODEL");
+    // deg6.setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT,
+    // local.getElement("elm3l"));
+    // this.global.getDegenerationsList().add(deg6);
+    //
+    // GlobalLocalDegeneration deg7 = new GlobalLocalDegeneration();
+    // deg7.setThickness(1.0);
+    // deg7.setMaterial(mat);
+    // deg7.setOriginalLabel("DEG_MODEL");
+    // deg7.setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT,
+    // local.getElement("elm4l"));
+    // this.global.getDegenerationsList().add(deg7);
 
     // Elements
     ParametricElement e1 = new Quadrilateral();
@@ -3800,4 +3810,3 @@ public class TestLarissa {
   } // end fillGlobalModel
 
 }
-

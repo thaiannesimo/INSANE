@@ -4,6 +4,8 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
+import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem2;
+import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.solution.solveradapter.GfemSolverAdapter;
@@ -82,6 +84,15 @@ public class GlobalLocalPhyssicallyNonLinearTesteLarissa extends GlobalLocalSimu
     globalSolution.setAssembler(globalAssembler);
     globalSolution.setLoadCombination(globalModel.getLoadCombination("lcomb"));
     globalSolution.setSolverType(this.getGlobalSolverType());
+    
+    Model localModel = globalLocalDataManager.getLocalModelsList().get(0);
+
+    localAssembler.setModel(localModel);
+
+    localAssembler.init();
+    ((LocalSetuperGfem) localSetuper).setLocalandGlobalElementInTheDegenerationLocal();
+    
+    ((GlobalSetuperGfem2) globalSetuper).mapDegenerationsLocaltoGlobalModel();
 
     try {
 
