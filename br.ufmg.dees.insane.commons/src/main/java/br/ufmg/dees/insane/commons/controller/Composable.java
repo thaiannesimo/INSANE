@@ -106,11 +106,13 @@ public interface Composable {
   public Visualizable getVisualizable();
 
   /**
+   * isOn.
    * @return true or false.
    */
   public boolean isOn();
 
   /**
+   * setIsOn.
    * @param isOn set if the composable is on or off.
    */
   public void setIsOn(boolean isOn);

@@ -62,6 +62,7 @@ public class MaxValuesOutput {
   public static final String BY_SIZE_FACTOR = "bySizeFactor";
 
   /**
+   * getSequences.
    * @param model A BemModel.
    * @return A ArrayList of Strings.
    */
@@ -92,6 +93,7 @@ public class MaxValuesOutput {
   }
 
   /**
+   * printMaxValues.
    * @param model A BemModel.
    * @param subPath A String.
    * @param iAbs A int.
@@ -239,6 +241,7 @@ public class MaxValuesOutput {
   }
 
   /**
+   * writeValues.
    * @param s0 A String.
    * @param s1 A String.
    * @param model A BemModel.
@@ -382,6 +385,7 @@ public class MaxValuesOutput {
   }
 
   /**
+   * setFileStatus.
    * @param file A File.
    * @param subPath A String.
    * @param fileFound A boolean.

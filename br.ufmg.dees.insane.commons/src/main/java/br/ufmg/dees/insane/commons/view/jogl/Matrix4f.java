@@ -171,6 +171,7 @@ public class Matrix4f {
   }
 
   /**
+   * setRotation.
    * @param q1 sets the rotation.
    */
   void setRotation(Quat4f q1) {
@@ -217,6 +218,7 @@ public class Matrix4f {
   }
 
   /**
+   * set.
    * @param m1 sets the matrix.
    */
   public final void set(Matrix4f m1) {

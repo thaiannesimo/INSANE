@@ -49,6 +49,7 @@ public class GeometryCorner extends Geometry {
   }
 
   /**
+   * Constructor.
    * @param label A String.
    * @param bpv A BooleanPointValues.
    * @param p A IPoint3d.
@@ -62,6 +63,7 @@ public class GeometryCorner extends Geometry {
   }
 
   /**
+   * Constructor.
    * @param label A String.
    * @param p A IPoint3d.
    */
@@ -76,6 +78,7 @@ public class GeometryCorner extends Geometry {
   }
 
   /**
+   * getPoint.
    * @return The p.
    **/
   public IPoint3d getPoint() {
@@ -83,6 +86,7 @@ public class GeometryCorner extends Geometry {
   }
 
   /**
+   * setPoint.
    * @param p The p to be set.
    **/
   public void setPoint(IPoint3d p) {

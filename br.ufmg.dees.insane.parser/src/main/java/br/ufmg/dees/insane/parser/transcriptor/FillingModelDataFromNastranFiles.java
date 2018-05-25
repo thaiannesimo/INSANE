@@ -44,6 +44,7 @@ import java.util.StringTokenizer;
 public class FillingModelDataFromNastranFiles {
 
   /**
+   * readLine.
    * @param fi file reader
    * @return string.
    * @throws Exception e
@@ -195,6 +196,7 @@ public class FillingModelDataFromNastranFiles {
   }
 
   /**
+   * defElementsNodes.
    * @param md model.
    */
   public static void defElementsNodes(TranscriptionModel md) {

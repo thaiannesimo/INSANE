@@ -217,6 +217,7 @@ public abstract class PlaneShell extends AnalysisModel {
   }
 
   /**
+   * Returns the internal variables operator.
    * @param dm dm
    * @param dm2 dm2
    * @param nm nm

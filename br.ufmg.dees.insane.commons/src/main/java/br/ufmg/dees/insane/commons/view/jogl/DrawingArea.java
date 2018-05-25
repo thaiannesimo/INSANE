@@ -47,6 +47,7 @@ import java.nio.IntBuffer;
 import java.text.NumberFormat;
 
 /**
+ * DrawingArea class.
  * @author Samuel Penna, Roque Pitangueira.
  * @since October 2008.
  */
@@ -394,6 +395,7 @@ public class DrawingArea extends PrintableGridCanvas {
   }
 
   /**
+   * getWorldPoint.
    * @param pv the view point.
    * @return the world point.
    */
@@ -422,6 +424,7 @@ public class DrawingArea extends PrintableGridCanvas {
   }
 
   /**
+   * getViewPoint.
    * @param p the world point.
    * @return the view point.
    */

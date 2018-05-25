@@ -85,6 +85,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
   }
 
   /**
+   * setLabel.
    * @param label label.
    */
   public void setLabel(String label) {

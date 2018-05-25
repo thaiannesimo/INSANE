@@ -49,6 +49,7 @@ import javax.swing.JLabel;
 import javax.swing.WindowConstants;
 
 /**
+ * SetTransfiniteReferenceDialog.
  * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since September, 2014.
  */
@@ -56,7 +57,6 @@ public class SetTransfiniteReferenceDialog extends JDialog implements ActionList
 
   /**
    * The constructor.
-   * 
    * @param parent parent
    * @param modal modal
    */
@@ -66,8 +66,7 @@ public class SetTransfiniteReferenceDialog extends JDialog implements ActionList
     this.intFrame = parent;
     this.controller = (Controller) ((IView) intFrame.getView()).getController();
     this.da = ((IView) intFrame.getView()).getDrawingArea();
-    this.bundle = ResourceBundle.getBundle("UiRichPrep",
-        intFrame.getOwner().getLocale());
+    this.bundle = ResourceBundle.getBundle("UiRichPrep", intFrame.getOwner().getLocale());
     initComponents();
   }
 
@@ -93,8 +92,7 @@ public class SetTransfiniteReferenceDialog extends JDialog implements ActionList
    * initComponents.
    */
   public void initComponents() {
-    Image ico = Toolkit.getDefaultToolkit()
-        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     this.setIconImage(ico);
 
     Dimension dim = new Dimension(300, 150);
@@ -155,11 +153,9 @@ public class SetTransfiniteReferenceDialog extends JDialog implements ActionList
 
         if (ok) {
           for (int i = 0; i < controller.getSelectedEdgesList().size(); i++) {
-            if (controller.getSelectedVerticesList().get(0)
-                .isTheSame(controller.getSelectedEdgesList().get(i).getVStart())) {
+            if (controller.getSelectedVerticesList().get(0).isTheSame(controller.getSelectedEdgesList().get(i).getVStart())) {
               Divisions.setReferenceD1(controller.getSelectedEdgesList().get(i), ref);
-            } else if (controller.getSelectedVerticesList().get(0)
-                .isTheSame(controller.getSelectedEdgesList().get(i).getVEnd())) {
+            } else if (controller.getSelectedVerticesList().get(0).isTheSame(controller.getSelectedEdgesList().get(i).getVEnd())) {
               Divisions.setReferenceDn(controller.getSelectedEdgesList().get(i), ref);
             }
           }

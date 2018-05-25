@@ -53,6 +53,7 @@ public abstract class FemModelInstance {
   private static ArrayList<FemMesh> femMesh;
 
   /**
+   * create.
    * @param model A BemModel.
    * @param solution A Solution.
    * @param discretizationFactor An integer defining the overall discretization factor.
@@ -125,28 +126,33 @@ public abstract class FemModelInstance {
   // -----------------------------------------------------------------------------------------------------------------------------------------------------
 
   /**
+   * setModelIdentification.
    * @param model A BemModel.
    **/
   public abstract void setModelIdentification(Model model);
 
   /**
+   * setUpModelParameters.
    * @param model A BemModel.
    **/
   public abstract void setUpModelParameters(Model model);
 
   /**
+   * setUpMaterialParameters.
    * @param model A BemModel.
    * @return A boolean.
    */
   public abstract boolean setUpMaterialParameters(Model model);
 
   /**
+   * setDifferentMaterial.
    * @param model A Model.
    **/
   public void setDifferentMaterial(Model model) {
   }
 
   /**
+   * setUpGeometryAndDiscretizationParameters.
    * @param model A BemModel.
    * @param femMesh An ArrayList of FemMesh.
    * @param discretizationFactor An integer defining an overall discretization factor.
@@ -154,17 +160,20 @@ public abstract class FemModelInstance {
   public abstract void setUpGeometryAndDiscretizationParameters(Model model, ArrayList<FemMesh> femMesh, Integer discretizationFactor);
 
   /**
+   * setUpLoadings.
    * @param femMesh An ArrayList of FemMesh.
    **/
   public abstract void setUpLoadings(ArrayList<FemMesh> femMesh);
 
   /**
+   * setParticularBoundaryConditions.
    * @param femMesh An ArrayList of FemMesh.
    **/
   public void setParticularBoundaryConditions(ArrayList<FemMesh> femMesh) {
   }
 
   /**
+   * setIterativeStrategyParameters.
    * @param solution A Solution.
    * @return A boolean.
    */
@@ -173,6 +182,7 @@ public abstract class FemModelInstance {
   }
 
   /**
+   * getSizeFactor.
    * @return The sizeFactor model code.
    **/
   public Integer getSizeFactor() {
@@ -180,6 +190,7 @@ public abstract class FemModelInstance {
   }
 
   /**
+   * setFactorLessCode.
    * @param s A string.
    **/
   public void setFactorLessCode(String s) {
@@ -187,6 +198,7 @@ public abstract class FemModelInstance {
   }
 
   /**
+   * setIterativeStrategy.
    * @param solution A Solution.
    **/
   public void setIterativeStrategy(Solution solution) {
@@ -210,6 +222,7 @@ public abstract class FemModelInstance {
   }
 
   /**
+   * getModelLabel.
    * @param model A FemModel.
    * @return A String.
    */
