@@ -22,11 +22,10 @@ import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.globallocal.GfemParametricNotNestedIntegration;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.globallocal.GfemPhysicallyNonLinearNotNestedIntegration;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
-import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
+import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem2;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearNotNestedIntegration;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearWithCyclesSimulationManager;
-import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalPhyssicallyNonLinearTesteLarissa;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.loads.LoadCase;
@@ -89,8 +88,8 @@ public class TestLarissa {
 
     TestLarissa setuperTest = new TestLarissa();
 
-    glsmType = GlobalLocalPhyssicallyNonLinearTesteLarissa.class.getSimpleName();
-   // glsmType = GlobalLocalLinearNotNestedIntegration.class.getSimpleName();
+    //glsmType = GlobalLocalPhyssicallyNonLinearTesteLarissa.class.getSimpleName();
+    glsmType = GlobalLocalLinearNotNestedIntegration.class.getSimpleName();
     setuperTest.prepareTest();
     setuperTest.testGlobalLocalNotNestedIntegration();
   }
@@ -105,13 +104,13 @@ public class TestLarissa {
     ArrayList<Model> localModelsList = new ArrayList<Model>();
     localModelsList.add(this.fillLocalModel2());
 
-    Model globalModel = this.fillGlobalModel2NonLinear();
+    Model globalModel = this.fillGlobalModel2();
     
-    globalSetUpType = GlobalSetuperGfem.class.getSimpleName();
+    globalSetUpType = GlobalSetuperGfem2.class.getSimpleName();
     localSetUpType = LocalSetuperGfem.class.getSimpleName();
     
-    //glsm = GlobalLocalLinearNotNestedIntegration.createInstance(glsmType, globalSetUpType, localSetUpType);
-    glsm = GlobalLocalPhyssicallyNonLinearTesteLarissa.createInstance(glsmType, globalSetUpType, localSetUpType);
+    glsm = GlobalLocalLinearNotNestedIntegration.createInstance(glsmType, globalSetUpType, localSetUpType);
+    //glsm = GlobalLocalPhyssicallyNonLinearTesteLarissa.createInstance(glsmType, globalSetUpType, localSetUpType);
     
     if (glsm instanceof GlobalLocalLinearWithCyclesSimulationManager) {
       glsm.setGlobalLocalCycles(4);
@@ -1502,7 +1501,7 @@ public class TestLarissa {
     this.local.setGlobalAnalysisModel(am);
 
     // Problem Driver
-    ProblemDriver pd = new GfemPhysicallyNonLinearNotNestedIntegration();
+    ProblemDriver pd = new GfemParametricNotNestedIntegration();
     this.local.setProblemDriver(pd);
 
     this.local.setKappaParameter(1E4);

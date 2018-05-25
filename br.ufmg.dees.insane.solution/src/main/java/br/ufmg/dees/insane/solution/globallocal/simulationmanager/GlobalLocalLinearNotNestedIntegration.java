@@ -1,15 +1,10 @@
 package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 
-import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
-import br.ufmg.dees.insane.solution.SteadyState;
-import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuper;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
-import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuper;
+import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem2;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -156,6 +151,15 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
       System.out.println("Displacements: \n" + displacements);
       IVector v = ((GlobalSetuperGfem) globalSetuper).getPhysicalVector(displacements);
       System.out.println("Physical Displacements: \n" + v);
+      // TESTE PARA VERFICAR O AUMENTO DE UM VETOR DE DESLOCAMENTOS
+//      IVector displacementsTeste = globalAssembler.getXu();
+//      int[] pos = new int[2];
+//      pos[0] = 45;
+//      pos[1] = 46;
+//      displacementsTeste.reduceOrder(pos);
+//      System.out.println("DisplacementsTeste: \n" + displacementsTeste);
+//      IVector v2 = ((GlobalSetuperGfem2) globalSetuper).getVectorwithDofExtra(displacementsTeste);
+//      System.out.println("DisplacementsTesteNovo: \n" + v2);
 
     } catch (Exception e) {
       e.printStackTrace();
