@@ -157,6 +157,26 @@ public class Surface3d {
   public void setMyTip(List<FacetEdge> myTip) {
     this.myTip = myTip;
   }
+  
+  /**
+   * Returns the list of facet edges that belongs to this 3D surface.
+   * @return the list of facet edges that belongs to this 3D surface.
+   */
+  public List<FacetEdge> getMyFacetEdges() {
+    List<FacetEdge> myFacetEdges = new ArrayList<FacetEdge>();
+    ListIterator<Facet> myFacets = this.myFacets.listIterator();
+    while (myFacets.hasNext()) {
+      Facet facet = myFacets.next();
+      ListIterator<FacetEdge> facetEdges = facet.getMyEdges().listIterator();
+      while (facetEdges.hasNext()) {
+        FacetEdge facetEdge = facetEdges.next();
+        if (!myFacetEdges.contains(facetEdge)) {
+          myFacetEdges.add(facetEdge);
+        }
+      }
+    }
+    return myFacetEdges;
+  }
 
   /**
    * Adds a facet edge to the list of straight facet edges that belongs to the tip of this 3D surface.

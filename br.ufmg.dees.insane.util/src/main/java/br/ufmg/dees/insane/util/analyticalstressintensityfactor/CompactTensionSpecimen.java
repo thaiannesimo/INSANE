@@ -1,4 +1,4 @@
-package br.ufmg.dees.insane.util.stressintensityfactor;
+package br.ufmg.dees.insane.util.analyticalstressintensityfactor;
 
 /**
  * A class that computes stress intensity factor for compact tension specimen.

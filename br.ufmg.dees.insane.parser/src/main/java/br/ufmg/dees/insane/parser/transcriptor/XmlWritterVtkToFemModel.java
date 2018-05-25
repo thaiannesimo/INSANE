@@ -169,6 +169,9 @@ public class XmlWritterVtkToFemModel {
       if (!crackPropagation.getCrackTipVerticesLabels().isEmpty()) {
         text.println("        <CrackTipVertices>" + crackPropagation.printCrackTipVerticesLabels() + "</CrackTipVertices>");
       }
+      text.println("        <NumberOfAdditionalBranchEnrichedLayers>" + new Integer(0) + "</NumberOfAdditionalBranchEnrichedLayers>");
+      text.println("        <DiscardBranchEnrichedElementsOnDCMComputations>" + "false" + "</DiscardBranchEnrichedElementsOnDCMComputations>");
+      text.println("        <TreatBlendingElements>" + "false" + "</TreatBlendingElements>");
       text.println("      </Discontinuity>");
       text.println("    </DiscontinuityList>");
     }

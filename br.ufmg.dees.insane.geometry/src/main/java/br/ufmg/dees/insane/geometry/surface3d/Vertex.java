@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.geometry.surface3d;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.ListIterator;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -70,6 +71,21 @@ public class Vertex {
   private boolean isTailVertex;
   
   /**
+   * The boolean flag that indicates if this Vertex is inside of a 3D volume boundaries.
+   */
+  private boolean isInsideBoundaries;
+  
+  /**
+   * The boolean flag that indicates if this Vertex is outside of a 3D volume boundaries.
+   */
+  private boolean isOutsideBoundaries;
+  
+  /**
+   * The boolean flag that indicates if this Vertex is on a 3D volume boundary.
+   */
+  private boolean isOnBoundary;
+  
+  /**
    * The surface (or surfaces) normal vector.
    */
   private IVector normalVector;
@@ -85,6 +101,51 @@ public class Vertex {
   private IVector conormalVector;
   
   /**
+   * The crack deflection angle phi from Schöllmann criteria for 3D crack direction computation.
+   */
+  private double crackDeflectionAnglePhi;
+  
+  /**
+   * The crack deflection angle psi from Schöllmann criteria for 3D crack direction computation.
+   */
+  private double crackDeflectionAnglePsi;
+  
+  /**
+   * The vertical displacement computed from the crack deflection angle psi, from Schöllmann criteria for 3D crack direction computation.
+   */
+  private double verticalDisplacementW;
+  
+  /**
+   * The average tangent direction computed between the tip edges belonging to a tip vertex.
+   */
+  private double averageTangentDirection;
+  
+  /**
+   * The scaling factor computed for preventing self-intersection of the crack front during propagation.
+   */
+  private double scalingFactorBeta;
+  
+  /**
+   * The advance vector dj computed at each tip vertex during crack propagation.
+   */
+  private IVector advanceVectorDj;
+  
+  /**
+   * Only for tip vertices, the vertex located behind this vertex along the sequence of tip vertices.
+   */
+  private Vertex tipVertexBehind;
+  
+  /**
+   * Only for tip vertices, the vertex located ahead this vertex along the sequence of tip vertices.
+   */
+  private Vertex tipVertexAhead;
+  
+  /**
+   * The label of the FEM Element that owns this vertex.
+   */
+  private String elementThatOwnsMe;
+  
+  /**
    * The default constructor of the Vertex class.
    */
   public Vertex() {
@@ -95,6 +156,8 @@ public class Vertex {
     this.normalVector = new IVector(3);
     this.tangentVector = new IVector(3);
     this.conormalVector = new IVector(3);
+    this.advanceVectorDj = new IVector(3);
+    this.advanceVectorDj.zero();
   }
 
   /**
@@ -202,6 +265,54 @@ public class Vertex {
   }
 
   /**
+   * Returns true if this Vertex is inside of a 3D volume boundaries and false if it isn't.
+   * @return true if this Vertex is inside of a 3D volume boundaries and false if it isn't.
+   */
+  public boolean isInsideBoundaries() {
+    return isInsideBoundaries;
+  }
+
+  /**
+   * Sets true if this Vertex is inside of a 3D volume boundaries and false if it isn't.
+   * @param isInsideBoundaries the isInsideBoundaries to set
+   */
+  public void setInsideBoundaries(boolean isInsideBoundaries) {
+    this.isInsideBoundaries = isInsideBoundaries;
+  }
+
+  /**
+   * Returns true if this Vertex is outside of a 3D volume boundaries and false if it isn't.
+   * @return true if this Vertex is outside of a 3D volume boundaries and false if it isn't.
+   */
+  public boolean isOutsideBoundaries() {
+    return isOutsideBoundaries;
+  }
+
+  /**
+   * Sets true if this Vertex is outside of a 3D volume boundaries and false if it isn't.
+   * @param isOutsideBoundaries the isOutsideBoundaries to set
+   */
+  public void setOutsideBoundaries(boolean isOutsideBoundaries) {
+    this.isOutsideBoundaries = isOutsideBoundaries;
+  }
+
+  /**
+   * Returns true if this Vertex is on a 3D volume boundary and false if it isn't.
+   * @return true if this Vertex is on a 3D volume boundary and false if it isn't.
+   */
+  public boolean isOnBoundary() {
+    return isOnBoundary;
+  }
+
+  /**
+   * Sets true if this Vertex is on a 3D volume boundary and false if it isn't.
+   * @param isOnBoundary the isOnBoundary to set
+   */
+  public void setOnBoundary(boolean isOnBoundary) {
+    this.isOnBoundary = isOnBoundary;
+  }
+
+  /**
    * Returns the surface normal vector.
    * @return the normalVector
    */
@@ -247,6 +358,168 @@ public class Vertex {
    */
   public void setConormalVector(IVector conormalVector) {
     this.conormalVector = conormalVector;
+  }
+
+  /**
+   * Returns the crack deflection angle phi from Schöllmann criteria for 3D crack direction computation.
+   * @return the crackDeflectionAnglePhi
+   */
+  public double getCrackDeflectionAnglePhi() {
+    return crackDeflectionAnglePhi;
+  }
+
+  /**
+   * Sets the crack deflection angle phi from Schöllmann criteria for 3D crack direction computation.
+   * @param crackDeflectionAnglePhi the crackDeflectionAnglePhi to set
+   */
+  public void setCrackDeflectionAnglePhi(double crackDeflectionAnglePhi) {
+    this.crackDeflectionAnglePhi = crackDeflectionAnglePhi;
+  }
+
+  /**
+   * Returns the crack deflection angle psi from Schöllmann criteria for 3D crack direction computation.
+   * @return the crackDeflectionAnglePsi
+   */
+  public double getCrackDeflectionAnglePsi() {
+    return crackDeflectionAnglePsi;
+  }
+
+  /**
+   * Sets the crack deflection angle psi from Schöllmann criteria for 3D crack direction computation.
+   * @param crackDeflectionAnglePsi the crackDeflectionAnglePsi to set
+   */
+  public void setCrackDeflectionAnglePsi(double crackDeflectionAnglePsi) {
+    this.crackDeflectionAnglePsi = crackDeflectionAnglePsi;
+  }
+
+  /**
+   * Returns the vertical displacement computed from the crack deflection angle psi, from Schöllmann criteria for 3D crack direction computation.
+   * @return the vertical displacement w
+   */
+  public double getVerticalDisplacementW() {
+    return verticalDisplacementW;
+  }
+
+  /**
+   * Sets the vertical displacement computed from the crack deflection angle psi, from Schöllmann criteria for 3D crack direction computation.
+   * @param verticalDisplacementW the vertical displacement w to set
+   */
+  public void setVerticalDisplacementW(double verticalDisplacementW) {
+    this.verticalDisplacementW = verticalDisplacementW;
+  }
+
+  /**
+   * Returns the average tangent direction computed between the tip edges belonging to a tip vertex.
+   * @return the average tangent direction
+   */
+  public double getAverageTangentDirection() {
+    return averageTangentDirection;
+  }
+
+  /**
+   * Sets the average tangent direction computed between the tip edges belonging to a tip vertex.
+   * @param averageTangentDirection the average tangent direction to set
+   */
+  public void setAverageTangentDirection(double averageTangentDirection) {
+    this.averageTangentDirection = averageTangentDirection;
+  }
+
+  /**
+   * Returns the scaling factor computed for preventing self-intersection of the crack front during propagation.
+   * @return the scaling factor Beta
+   */
+  public double getScalingFactorBeta() {
+    return scalingFactorBeta;
+  }
+
+  /**
+   * Sets the scaling factor computed for preventing self-intersection of the crack front during propagation.
+   * @param scalingFactorBeta the scaling factor Beta to set
+   */
+  public void setScalingFactorBeta(double scalingFactorBeta) {
+    this.scalingFactorBeta = scalingFactorBeta;
+  }
+  
+  /**
+   * Returns the prescribed crack front advance computed for a vertex located at the tip of the surface discontinuity.
+   * This value is computed as the averaged squared root area of the facets that share the tip vertex.
+   * @return the prescribed crack front advance
+   */
+  public double getPrescribedCrackFrontAdvance() {
+    double totalArea = 0;
+    int numberOfFacets = 0;
+    ListIterator<Facet> facets = this.getFacetsIbelongTo().listIterator();
+    while (facets.hasNext()) {
+      Facet facet = facets.next();
+      double areaFacet = facet.getMyArea();
+      totalArea += areaFacet;
+      numberOfFacets++;
+    }
+    return Math.sqrt(totalArea / numberOfFacets);
+  }
+
+  /**
+   * Returns the advance vector dj computed at each tip vertex during crack propagation.
+   * @return the advance vector dj
+   */
+  public IVector getAdvanceVectorDj() {
+    return advanceVectorDj;
+  }
+
+  /**
+   * Sets the advance vector dj computed at each tip vertex during crack propagation.
+   * @param advanceVectorDj the advance vector dj to set
+   */
+  public void setAdvanceVectorDj(IVector advanceVectorDj) {
+    this.advanceVectorDj = advanceVectorDj;
+  }
+
+  /**
+   * Only for tip vertices, returns the vertex located behind this vertex along the sequence of tip vertices.
+   * @return the tip vertex behind
+   */
+  public Vertex getTipVertexBehind() {
+    return tipVertexBehind;
+  }
+
+  /**
+   * Only for tip vertices, sets the vertex located behind this vertex along the sequence of tip vertices.
+   * @param tipVertexBehind the tip vertex behind to set
+   */
+  public void setTipVertexBehind(Vertex tipVertexBehind) {
+    this.tipVertexBehind = tipVertexBehind;
+  }
+
+  /**
+   * Only for tip vertices, returns the vertex located ahead this vertex along the sequence of tip vertices.
+   * @return the tip vertex ahead
+   */
+  public Vertex getTipVertexAhead() {
+    return tipVertexAhead;
+  }
+
+  /**
+   * Only for tip vertices, the vertex located ahead this vertex along the sequence of tip vertices.
+   * @param tipVertexAhead the tip vertex ahead to set
+   */
+  public void setTipVertexAhead(Vertex tipVertexAhead) {
+    this.tipVertexAhead = tipVertexAhead;
+  }
+
+  /**
+   * Returns the label of the FEM Element that owns this vertex.
+   * @return the label of the element that owns this vertex
+   */
+  public String getElementThatOwnsMe() {
+    return elementThatOwnsMe;
+  }
+
+  /**
+   * Sets the label of the FEM Element that owns this vertex.
+   * @param elementThatOwnsMe the label of the element that owns this vertex to set
+   */
+  public void setElementThatOwnsMe(String elementThatOwnsMe) {
+    this.elementThatOwnsMe = elementThatOwnsMe;
   }
 
 }

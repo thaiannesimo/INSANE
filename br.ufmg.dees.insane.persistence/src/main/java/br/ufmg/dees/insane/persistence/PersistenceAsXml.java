@@ -7443,6 +7443,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               String surface = "";
               int[] crackTipVertices = null;
               int numIntPoints = 100;
+              int numAddBranchEnrLayers = 0;
+              boolean discardBranchEnrichedElementsOnDCMComputations = false;
+              boolean treatBlendingElements = false;
 
               // Read "<label ...>"
               label = discontinuityNode.getAttributeValue(new QName(null, "label")).trim();
@@ -7479,14 +7482,40 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   i++;
                 } 
               } // end of Read "<CrackTipVertices ...>"
+              
+              // Read "<NumberOfAdditionalBranchEnrichedLayers ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "NumberOfAdditionalBranchEnrichedLayers"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                numAddBranchEnrLayers = Integer.parseInt(stk.nextToken());
+              } // end of Read "<NumberOfAdditionalBranchEnrichedLayers ...>"
+              
+              // Read "<DiscardBranchEnrichedElementsOnDCMComputations ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "DiscardBranchEnrichedElementsOnDCMComputations"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                discardBranchEnrichedElementsOnDCMComputations = Boolean.parseBoolean(stk.nextToken());
+              } // end of Read "<DiscardBranchEnrichedElementsOnDCMComputations ...>"
+              
+              // Read "<TreatBlendingElements ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "TreatBlendingElements"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                treatBlendingElements = Boolean.parseBoolean(stk.nextToken());
+              } // end of Read "<TreatBlendingElements ...>"
 
               if (DiscontinuityType.equals("SurfaceDiscontinuityByGfem")) {
                 if (crackTipVertices == null) {
                   ((GFemModel) model).getDiscontinuities2()
-                  .add(new SurfaceDiscontinuityByGfem(label, solid, surface, model, numIntPoints));
+                  .add(new SurfaceDiscontinuityByGfem(label, solid, surface, model, numIntPoints, numAddBranchEnrLayers, 
+                      discardBranchEnrichedElementsOnDCMComputations, treatBlendingElements));
                 } else {
                   ((GFemModel) model).getDiscontinuities2()
-                  .add(new SurfaceDiscontinuityByGfem(label, solid, surface, model, numIntPoints, crackTipVertices));
+                  .add(new SurfaceDiscontinuityByGfem(label, solid, surface, model, numIntPoints, crackTipVertices, 
+                      numAddBranchEnrLayers, discardBranchEnrichedElementsOnDCMComputations, treatBlendingElements));
                 }
                 
                 ((GFemModel) model).setDiscontinuityType(DiscontinuityType);
@@ -13562,10 +13591,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 if (dofLabel.startsWith("Branch")) {
                   nodeDof.setEnriched(true);
                   nodeDof.setEnrichmentType("BranchEnrichment3D");
+                  nodeDof.setEnrichmentTypePurpose("Branch");
                 }
                 if (dofLabel.startsWith("Sign")) {
                   nodeDof.setEnriched(true);
                   nodeDof.setEnrichmentType("SignEnrichment3D");
+                  nodeDof.setEnrichmentTypePurpose("Sign");
+                }
+                if (dofLabel.startsWith("Blend")) {
+                  nodeDof.setEnriched(true);
+                  nodeDof.setEnrichmentType("BranchEnrichment3D");
+                  nodeDof.setEnrichmentTypePurpose("Blend");
                 }
               }
               nodeDof.setValue(node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(dof));
@@ -13623,7 +13659,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             ListIterator<NodeDof> nodeDofListIterator = nodeDisp.getNodeDofs().listIterator();
             while (nodeDofListIterator.hasNext()) {
               NodeDof nodeDof = nodeDofListIterator.next();
-              if (nodeDof.isEnriched() && nodeDof.getEnrichmentType().equals("SignEnrichment3D")) {
+              if (nodeDof.isEnriched() && nodeDof.getEnrichmentTypePurpose().equals("Sign")) {
                 elementDisplacements[z] = nodeDof.getValue();
                 z++; 
               }
@@ -13635,12 +13671,24 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             ListIterator<NodeDof> nodeDofListIterator = nodeDisp.getNodeDofs().listIterator();
             while (nodeDofListIterator.hasNext()) {
               NodeDof nodeDof = nodeDofListIterator.next();
-              if (nodeDof.isEnriched() && nodeDof.getEnrichmentType().equals("BranchEnrichment3D")) {
+              if (nodeDof.isEnriched() && !nodeDof.getEnrichmentTypePurpose().equals("Sign")) {
                 elementDisplacements[z] = nodeDof.getValue();
                 z++;
               }
             }
           }
+          /*nodeDispListIterator = elmNodeDispList.listIterator();
+          while (nodeDispListIterator.hasNext()) {
+            NodeDisplacement nodeDisp = nodeDispListIterator.next();
+            ListIterator<NodeDof> nodeDofListIterator = nodeDisp.getNodeDofs().listIterator();
+            while (nodeDofListIterator.hasNext()) {
+              NodeDof nodeDof = nodeDofListIterator.next();
+              if (nodeDof.isEnriched() && nodeDof.getEnrichmentTypePurpose().equals("Blend")) {
+                elementDisplacements[z] = nodeDof.getValue();
+                z++;
+              }
+            }
+          }*/
           //////////////////////////////////////////////////////////////////////////////////////////////////////////
         }
         
@@ -13658,6 +13706,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         
         elm.setElementValues("mDisplacement", currentDisplacements);
         Vector<Vector<Double>> sFs = ((Vector<Vector<Double>>) elm.getElementValues("mShapeFunctions"));
+        //Vector<Vector<Double>> sFs = ((Vector<Vector<Double>>) elm.getElementValues("mShapeFunctionsOriginal"));
         int shpFcts = sFs.size();
         for (int i = 0; i < shpFcts; i++) {
           IMatrix initialPosition = ((Vector<IMatrix>)elm.getElementValues("mPoints")).get(i);
@@ -13999,6 +14048,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       completeFilename2.append("Sign_Enriched_Nodes");
       completeFilename2.append(".vtk");
       
+      StringBuilder completeFilename3 = new StringBuilder(sbBaseFileName);
+      if (this.getSolution() instanceof StaticEquilibriumPath) {
+        completeFilename3.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
+      }
+      completeFilename3.append("Blend_Branch_Enriched_Nodes");
+      completeFilename3.append(".vtk");
+      
       SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) model).getDiscontinuities2().get(0);
       
       List<double[]> branchNodesCoords = new ArrayList<double[]>();
@@ -14015,16 +14071,28 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       List<double[]> signNodesCoords = new ArrayList<double[]>();
       ListIterator<Node> signFunctionEnrichedNodes = surfaceDiscontinuity.getSignFunctionEnrichedNodes().listIterator();
       while (signFunctionEnrichedNodes.hasNext()) {
-        Node branchEnrichedNode = signFunctionEnrichedNodes.next();
+        Node signEnrichedNode = signFunctionEnrichedNodes.next();
         double[] nodeCoords = new double[3];
-        nodeCoords[0] = branchEnrichedNode.getX();
-        nodeCoords[1] = branchEnrichedNode.getY();
-        nodeCoords[2] = branchEnrichedNode.getZ();
+        nodeCoords[0] = signEnrichedNode.getX();
+        nodeCoords[1] = signEnrichedNode.getY();
+        nodeCoords[2] = signEnrichedNode.getZ();
         signNodesCoords.add(nodeCoords);
+      }
+      
+      List<double[]> blendBranchNodesCoords = new ArrayList<double[]>();
+      ListIterator<Node> blendBranchFunctionEnrichedNodes = surfaceDiscontinuity.getBlendBranchFunctionEnrichedNodes().listIterator();
+      while (blendBranchFunctionEnrichedNodes.hasNext()) {
+        Node blendBranchEnrichedNode = blendBranchFunctionEnrichedNodes.next();
+        double[] nodeCoords = new double[3];
+        nodeCoords[0] = blendBranchEnrichedNode.getX();
+        nodeCoords[1] = blendBranchEnrichedNode.getY();
+        nodeCoords[2] = blendBranchEnrichedNode.getZ();
+        blendBranchNodesCoords.add(nodeCoords);
       }
       
       surfaceDiscontinuity.writeVertexPointToVtkFile(completeFilename1.toString(), branchNodesCoords);
       surfaceDiscontinuity.writeVertexPointToVtkFile(completeFilename2.toString(), signNodesCoords);
+      surfaceDiscontinuity.writeVertexPointToVtkFile(completeFilename3.toString(), blendBranchNodesCoords);
     }
   }
 

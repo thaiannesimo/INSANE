@@ -382,8 +382,9 @@ public class GFemModel extends FemModel {
 
   /**
    * Method responsible for evaluating the cracks propagation.
+   * @throws Exception 
    */
-  private void evaluateCracksPropagation() {
+  private void evaluateCracksPropagation() throws Exception {
     for (int i = 0; i < discontinuities.size(); i++) {
       discontinuities.get(i).update();
     }

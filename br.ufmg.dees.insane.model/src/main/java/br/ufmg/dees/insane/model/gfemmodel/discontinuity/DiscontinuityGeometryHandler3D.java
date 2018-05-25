@@ -87,8 +87,10 @@ public class DiscontinuityGeometryHandler3D {
   public Vector<Integer> m_objectTetrahedraIdsThatIntersectWithCut;
   private Vector<Integer> m_branchEnrichedObjectPoints;
   private Vector<Integer> m_signEnrichedObjectPoints;
+  private Vector<Integer> m_blendBranchEnrichedObjectPoints;
   public int m_numberOfSignEnrichedNodes;
   public int m_numberOfBranchEnrichedNodes;
+  public int m_numberOfBlendBranchEnrichedNodes;
   private Vector<Vector<Integer>> m_objectConnectTetrahedraWithEnrichedNodes;
   private Vector<Point_3> m_intersectionPoints;
   private Vector<Integer> m_intersectionPointInObjectTetrahedronId;
@@ -106,6 +108,8 @@ public class DiscontinuityGeometryHandler3D {
   private Vector<Integer> m_TriangleOfTriangulationInObjectTriangleId;
   private Vector<Integer> m_TriangleOfTriangulationInObjectTetrahedronId;
   private Surface3d surface3d;
+  /** Number of additional  branch enriched layers to be applied on branch enrichment. */
+  private int numAddBranchEnrLayers;
   
   /**
    * The CGAL AABB_Tree tool for geometric computations of the
@@ -136,8 +140,11 @@ public class DiscontinuityGeometryHandler3D {
    * Initializes the internal parameters of class DiscontinuityGeometryHandler3D.
    * @param solid The name of the vtk file containing the solid to be cut
    * @param surface The name of the vtk file containing the cutter surface
+   * @param numAddBranchEnrLayers Number of additional  branch enriched layers to be applied on branch enrichment
    */
-  public void init(String solid, String surface) { 
+  public void init(String solid, String surface, int numAddBranchEnrLayers) {
+    
+    this.numAddBranchEnrLayers = numAddBranchEnrLayers;
     /*INTERNAL DATA*/
     // define properties of the tetrahedra and triangles
     int numberOfNodesTriangle = 3;
@@ -472,12 +479,15 @@ public class DiscontinuityGeometryHandler3D {
     /*CHECK HOW THE OBJECT POINTS ARE ENRICHED*/
     Boolean[] objectPointIsSignEnriched = new Boolean[numberOfObjectPoints];
     Boolean[] objectPointIsBranchEnriched = new Boolean[numberOfObjectPoints];
+    Boolean[] objectPointIsBlendBranchEnriched = new Boolean[numberOfObjectPoints];
     m_branchEnrichedObjectPoints = new Vector<Integer>();
     m_signEnrichedObjectPoints = new Vector<Integer>();
+    m_blendBranchEnrichedObjectPoints = new Vector<Integer>();
     for (int objectTetrahedronId = 0; objectTetrahedronId < numberOfObjectTetrahedra; objectTetrahedronId++) {
       for (int pointId = 0; pointId < 4; pointId++) {
         objectPointIsSignEnriched[objectConnectTetrahedra[objectTetrahedronId][pointId]] = false;
         objectPointIsBranchEnriched[objectConnectTetrahedra[objectTetrahedronId][pointId]] = false;
+        objectPointIsBlendBranchEnriched[objectConnectTetrahedra[objectTetrahedronId][pointId]] = false;
       }
     }
     for (int objectTetrahedronId = 0; objectTetrahedronId < numberOfObjectTetrahedra; objectTetrahedronId++) {
@@ -489,12 +499,26 @@ public class DiscontinuityGeometryHandler3D {
         for (int pointId = 0; pointId < 4; pointId++) {
           objectPointIsBranchEnriched[objectConnectTetrahedra[objectTetrahedronId][pointId]] = true;
         }
-        /* Applies 4 new layers of branch enrichment to objectPointIsBranchEnriched */
-        ListIterator<Integer> neighbors = m_objectTetrahedraNeighbors4.get(objectTetrahedronId).listIterator();
-        while (neighbors.hasNext()) {
-          int objectTetrahedronNeighborId = neighbors.next();
-          for (int pointId = 0; pointId < 4; pointId++) {
-            objectPointIsBranchEnriched[objectConnectTetrahedra[objectTetrahedronNeighborId][pointId]] = true;
+        /* Applies up to 4 new layers of branch enrichment to objectPointIsBranchEnriched */
+        ListIterator<Integer> neighbors = null;
+        switch (this.numAddBranchEnrLayers) {
+        case 1: neighbors = m_objectTetrahedraNeighbors1.get(objectTetrahedronId).listIterator();
+        break;
+        case 2: neighbors = m_objectTetrahedraNeighbors2.get(objectTetrahedronId).listIterator();
+        break;
+        case 3: neighbors = m_objectTetrahedraNeighbors3.get(objectTetrahedronId).listIterator();
+        break;
+        case 4: neighbors = m_objectTetrahedraNeighbors4.get(objectTetrahedronId).listIterator();
+        break;
+        default: 
+          break;
+        }
+        if (neighbors != null) {
+          while (neighbors.hasNext()) {
+            int objectTetrahedronNeighborId = neighbors.next();
+            for (int pointId = 0; pointId < 4; pointId++) {
+              objectPointIsBranchEnriched[objectConnectTetrahedra[objectTetrahedronNeighborId][pointId]] = true;
+            }
           }
         }
       }
@@ -510,8 +534,36 @@ public class DiscontinuityGeometryHandler3D {
         this.m_signEnrichedObjectPoints.add(objectPointId);
       }
     }
+    
+    // Get the blending branch enriched object points
+    List<Integer> allBranchEnrichedObjectPoints = new ArrayList<Integer>();
+    for (int i = 0; i < this.m_branchEnrichedObjectPoints.size(); i++) {
+      allBranchEnrichedObjectPoints.add(this.m_branchEnrichedObjectPoints.get(i));
+    }
+    ListIterator<Integer> branchEnrichedPoints = allBranchEnrichedObjectPoints.listIterator();
+    while (branchEnrichedPoints.hasNext()) {
+      int branchEnrichedPointId = branchEnrichedPoints.next();
+      ListIterator<Integer> tetrahedronsIBelongTo = m_objectPointsTetrahedraIBelongToList.get(branchEnrichedPointId).listIterator();
+      while (tetrahedronsIBelongTo.hasNext()) {
+        int branchEnrichedTetrahedronId = tetrahedronsIBelongTo.next();
+        Vector<Integer> branchEnrichedTetrahedronPoints = m_objectConnectTetrahedra.get(branchEnrichedTetrahedronId);
+        for (int j = 0; j < branchEnrichedTetrahedronPoints.size(); j++) {
+          int pointId = branchEnrichedTetrahedronPoints.get(j);
+          if (objectPointIsSignEnriched[pointId] == false && objectPointIsBranchEnriched[pointId] == false) {
+            objectPointIsBlendBranchEnriched[pointId] = true;
+          }
+        }
+      }
+    }
+    for (int objectPointId = 0; objectPointId < numberOfObjectPoints; objectPointId++) {
+      if (objectPointIsBlendBranchEnriched[objectPointId]) {
+        this.m_blendBranchEnrichedObjectPoints.add(objectPointId);
+      }
+    }
+    
     m_numberOfSignEnrichedNodes = m_signEnrichedObjectPoints.size();
     m_numberOfBranchEnrichedNodes = 4 * m_branchEnrichedObjectPoints.size();
+    m_numberOfBlendBranchEnrichedNodes = 4 * m_blendBranchEnrichedObjectPoints.size();
 
     /* GET THE CONNECT WITH THE ENRICHED NODES*/
     m_objectConnectTetrahedraWithEnrichedNodes = new Vector<Vector<Integer>>();
@@ -1370,6 +1422,20 @@ public class DiscontinuityGeometryHandler3D {
 
   public void setM_branchEnrichedObjectPoints(Vector<Integer> branchEnrichedObjectPoints) {
     this.m_branchEnrichedObjectPoints = branchEnrichedObjectPoints;
+  }
+
+  /**
+   * @return the m_blendBranchEnrichedObjectPoints
+   */
+  public Vector<Integer> getM_blendBranchEnrichedObjectPoints() {
+    return m_blendBranchEnrichedObjectPoints;
+  }
+
+  /**
+   * @param m_blendBranchEnrichedObjectPoints the m_blendBranchEnrichedObjectPoints to set
+   */
+  public void setM_blendBranchEnrichedObjectPoints(Vector<Integer> m_blendBranchEnrichedObjectPoints) {
+    this.m_blendBranchEnrichedObjectPoints = m_blendBranchEnrichedObjectPoints;
   }
 
   public Vector<Integer> getM_intersectionPointInObjectTetrahedronId() {
@@ -2568,6 +2634,13 @@ public class DiscontinuityGeometryHandler3D {
    */
   public void setAabbTree(AABB_tree_Triangle_3_soup aabbTree) {
     this.aabbTree = aabbTree;
+  }
+
+  /**
+   * @return the m_objectTriangles
+   */
+  public Vector<Triangle_3> getM_objectTriangles() {
+    return m_objectTriangles;
   }
   
 }

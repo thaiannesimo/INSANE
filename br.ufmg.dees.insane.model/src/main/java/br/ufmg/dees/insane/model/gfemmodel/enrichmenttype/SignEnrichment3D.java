@@ -44,7 +44,7 @@ import java.util.Vector;
 
 /**
  * A class representing a sign enrichment.
- * @author Kelson Wolff
+ * @author Kelson Wolff & Roque Pitangueira
  * @since May 2017
  * @see Insane GitLab GFEM_3D branch
  */
@@ -118,6 +118,40 @@ public class SignEnrichment3D extends EnrichmentType {
   
   @SuppressWarnings("unchecked")
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element element, int elmLocalNumber) {
+    // TODO Auto-generated method stub
+    ArrayList<Double> multipliers = new ArrayList<Double>();
+    
+    IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+    
+    Point_3 xCgal = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    int pointIsAbove = discontinuity.getGeometryHandler().pointAbove(xCgal);
+    
+    double currentFctValue = 0.0;
+    
+    ListIterator<Integer> iter = ((Vector<Integer>) element.getElementValues("mSignEnrichedVertexIds")).listIterator();
+    while (iter.hasNext()) {
+      int currentNodeId = iter.next();
+      if (currentNodeId == elmLocalNumber) {
+        currentFctValue = (double) (pointIsAbove);
+        break;
+      }
+    }
+
+    multipliers.add(currentFctValue);
+
+    ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
+
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
+
+    for (int i = 0; i < originalDofs; i++) {
+      generalMul.add(multipliers);
+    }
+    return generalMul;
+  }
+  
+  @SuppressWarnings("unchecked")
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliersShifted(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element element, int elmLocalNumber) {
     // TODO Auto-generated method stub
     ArrayList<Double> multipliers = new ArrayList<Double>();
@@ -443,6 +477,84 @@ public class SignEnrichment3D extends EnrichmentType {
    */
   public void setDiscontinuity(SurfaceDiscontinuityByGfem discontinuity) {
     this.discontinuity = discontinuity;
+  }
+  
+  /**
+   * Returns the enrichment multipliers for a provided point located on the surface discontinuity.
+   * @param naturalCoordsInGlobalCoords The natural coordinates of provided point in global coordinates
+   * @param currentNode The current node
+   * @param element The element that owns the provided point
+   * @param elmLocalNumber The local number of the element that owns the provided point
+   * @return The enrichment multipliers for a point located on the surface discontinuity.
+   */
+  @SuppressWarnings("unchecked")
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliersOnSurfaceDiscontinuity(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element element, int elmLocalNumber) {
+    // TODO Auto-generated method stub
+    ArrayList<Double> multipliers = new ArrayList<Double>();
+    
+    int pointIsAbove = 1;
+    
+    double currentFctValue = 0.0;
+    
+    ListIterator<Integer> iter = ((Vector<Integer>) element.getElementValues("mSignEnrichedVertexIds")).listIterator();
+    while (iter.hasNext()) {
+      int currentNodeId = iter.next();
+      if (currentNodeId == elmLocalNumber) {
+        currentFctValue = (double) (pointIsAbove);
+        break;
+      }
+    }
+
+    multipliers.add(currentFctValue);
+
+    ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
+
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
+
+    for (int i = 0; i < originalDofs; i++) {
+      generalMul.add(multipliers);
+    }
+    return generalMul;
+  }
+  
+  /**
+   * Returns the shifted enrichment multipliers for a provided point located on the surface discontinuity.
+   * @param naturalCoordsInGlobalCoords The natural coordinates of provided point in global coordinates
+   * @param currentNode The current node
+   * @param element The element that owns the provided point
+   * @param elmLocalNumber The local number of the element that owns the provided point
+   * @return The enrichment multipliers for a point located on the surface discontinuity.
+   */
+  @SuppressWarnings("unchecked")
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliersOnSurfaceDiscontinuityShifted(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element element, int elmLocalNumber) {
+    // TODO Auto-generated method stub
+    ArrayList<Double> multipliers = new ArrayList<Double>();
+    
+    int pointIsAbove = 1;
+    
+    double currentFctValue = 0.0;
+    
+    ListIterator<Integer> iter = ((Vector<Integer>) element.getElementValues("mSignEnrichedVertexIds")).listIterator();
+    while (iter.hasNext()) {
+      int currentNodeId = iter.next();
+      if (currentNodeId == elmLocalNumber) {
+        currentFctValue = (double) (pointIsAbove - ((Vector<Integer>)element.getElementValues("mPointIsAbove")).get(currentNodeId));
+        break;
+      }
+    }
+
+    multipliers.add(currentFctValue);
+
+    ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
+
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
+
+    for (int i = 0; i < originalDofs; i++) {
+      generalMul.add(multipliers);
+    }
+    return generalMul;
   }
 
 }

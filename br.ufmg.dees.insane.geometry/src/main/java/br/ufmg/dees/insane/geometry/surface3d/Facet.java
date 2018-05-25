@@ -40,10 +40,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  * @author Kelson Wolff & Roque Pitangueira
  * @since October, 2017
  */
-/**
- * @author Kelson
- *
- */
 public class Facet {
   
   /**

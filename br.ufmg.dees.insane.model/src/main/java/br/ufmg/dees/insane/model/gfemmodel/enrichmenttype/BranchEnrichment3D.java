@@ -162,6 +162,58 @@ public class BranchEnrichment3D extends EnrichmentType {
     return multipliers;
   }
   
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliersShifted(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element element) {
+    // TODO Auto-generated method stub
+    
+    IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+    
+    Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    Point_3 nodePoint = new Point_3(currentNode.getNode().getX(), currentNode.getNode().getY(), currentNode.getNode().getZ());
+    
+    HashMap<String, Object> rAndPhi = this.getRAndPhiAndXAndY(point);
+    HashMap<String, Object> rAndPhiNode = this.getRAndPhiAndXAndY(nodePoint);
+    
+    double r = (double) rAndPhi.get("r");
+    double phi = (double) rAndPhi.get("phi");
+    double rNode = (double) rAndPhiNode.get("r");
+    double phiNode = (double) rAndPhiNode.get("phi");
+    
+    double b1 = Math.sqrt(r) * Math.sin(phi / 2);
+    double b2 = Math.sqrt(r) * Math.cos(phi / 2);
+    double b3 = Math.sqrt(r) * Math.sin(phi) * Math.sin(phi / 2);
+    double b4 = Math.sqrt(r) * Math.sin(phi) * Math.cos(phi / 2);
+    double b1Node = Math.sqrt(rNode) * Math.sin(phiNode / 2);
+    double b2Node = Math.sqrt(rNode) * Math.cos(phiNode / 2);
+    double b3Node = Math.sqrt(rNode) * Math.sin(phiNode) * Math.sin(phiNode / 2);
+    double b4Node = Math.sqrt(rNode) * Math.sin(phiNode) * Math.cos(phiNode / 2);
+    
+    ArrayList<Double> multipliersB1 = new ArrayList<Double>();
+    multipliersB1.add(b1 - b1Node);
+    multipliersB1.add(b2 - b2Node);
+    multipliersB1.add(b3 - b3Node);
+    multipliersB1.add(b4 - b4Node);
+    
+    ArrayList<Double> multipliersB2 = new ArrayList<Double>();
+    multipliersB2.add(b1 - b1Node);
+    multipliersB2.add(b2 - b2Node);
+    multipliersB2.add(b3 - b3Node);
+    multipliersB2.add(b4 - b4Node);
+    
+    ArrayList<Double> multipliersB3 = new ArrayList<Double>();
+    multipliersB3.add(b1 - b1Node);
+    multipliersB3.add(b2 - b2Node);
+    multipliersB3.add(b3 - b3Node);
+    multipliersB3.add(b4 - b4Node);
+    
+    ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
+    multipliers.add(multipliersB1);
+    multipliers.add(multipliersB2);
+    multipliers.add(multipliersB3);
+    
+    return multipliers;
+  }
+  
   /* (non-Javadoc)
    * @see br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType#getEnrichmentMultipliers
    * (br.ufmg.dees.insane.util.linearalgebra.IVector, br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode)
@@ -195,6 +247,110 @@ public class BranchEnrichment3D extends EnrichmentType {
       ElementNode currentNode, Element element) {
     // TODO Auto-generated method stub
     return null;
+  }
+  
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliersBlended(IVector naturalCoordsInGlobalCoords, double[] g,
+      ElementNode currentNode, Element element) {
+    // TODO Auto-generated method stub
+    
+    IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+    
+    Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    
+    HashMap<String, Object> rAndPhi = this.getRAndPhiAndXAndY(point);
+    
+    double r = (double) rAndPhi.get("r");
+    double phi = (double) rAndPhi.get("phi");
+    
+    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+    IVector originalShapeFunction = element.getShape().getOriginalShape().getShapeFunction(g, cN);
+    double rampFunction = this.getRampFunctionForBlending(element, originalShapeFunction);
+    
+    double b1 = Math.sqrt(r) * Math.sin(phi / 2) * rampFunction;
+    double b2 = Math.sqrt(r) * Math.cos(phi / 2) * rampFunction;
+    double b3 = Math.sqrt(r) * Math.sin(phi) * Math.sin(phi / 2) * rampFunction;
+    double b4 = Math.sqrt(r) * Math.sin(phi) * Math.cos(phi / 2) * rampFunction;
+    
+    ArrayList<Double> multipliersB1 = new ArrayList<Double>();
+    multipliersB1.add(b1);
+    multipliersB1.add(b2);
+    multipliersB1.add(b3);
+    multipliersB1.add(b4);
+    
+    ArrayList<Double> multipliersB2 = new ArrayList<Double>();
+    multipliersB2.add(b1);
+    multipliersB2.add(b2);
+    multipliersB2.add(b3);
+    multipliersB2.add(b4);
+    
+    ArrayList<Double> multipliersB3 = new ArrayList<Double>();
+    multipliersB3.add(b1);
+    multipliersB3.add(b2);
+    multipliersB3.add(b3);
+    multipliersB3.add(b4);
+    
+    ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
+    multipliers.add(multipliersB1);
+    multipliers.add(multipliersB2);
+    multipliers.add(multipliersB3);
+    
+    return multipliers;
+  }
+  
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliersBlendedShifted(IVector naturalCoordsInGlobalCoords, double[] g,
+      ElementNode currentNode, Element element) {
+    // TODO Auto-generated method stub
+    
+    IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+    
+    Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    Point_3 nodePoint = new Point_3(currentNode.getNode().getX(), currentNode.getNode().getY(), currentNode.getNode().getZ());
+    
+    HashMap<String, Object> rAndPhi = this.getRAndPhiAndXAndY(point);
+    HashMap<String, Object> rAndPhiNode = this.getRAndPhiAndXAndY(nodePoint);
+    
+    double r = (double) rAndPhi.get("r");
+    double phi = (double) rAndPhi.get("phi");
+    double rNode = (double) rAndPhiNode.get("r");
+    double phiNode = (double) rAndPhiNode.get("phi");
+    
+    IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+    IVector originalShapeFunction = element.getShape().getOriginalShape().getShapeFunction(g, cN);
+    double rampFunction = this.getRampFunctionForBlending(element, originalShapeFunction);
+    
+    double b1 = Math.sqrt(r) * Math.sin(phi / 2);
+    double b2 = Math.sqrt(r) * Math.cos(phi / 2);
+    double b3 = Math.sqrt(r) * Math.sin(phi) * Math.sin(phi / 2);
+    double b4 = Math.sqrt(r) * Math.sin(phi) * Math.cos(phi / 2);
+    double b1Node = Math.sqrt(rNode) * Math.sin(phiNode / 2);
+    double b2Node = Math.sqrt(rNode) * Math.cos(phiNode / 2);
+    double b3Node = Math.sqrt(rNode) * Math.sin(phiNode) * Math.sin(phiNode / 2);
+    double b4Node = Math.sqrt(rNode) * Math.sin(phiNode) * Math.cos(phiNode / 2);
+    
+    ArrayList<Double> multipliersB1 = new ArrayList<Double>();
+    multipliersB1.add((b1 - b1Node) * rampFunction);
+    multipliersB1.add((b2 - b2Node) * rampFunction);
+    multipliersB1.add((b3 - b3Node) * rampFunction);
+    multipliersB1.add((b4 - b4Node) * rampFunction);
+    
+    ArrayList<Double> multipliersB2 = new ArrayList<Double>();
+    multipliersB2.add((b1 - b1Node) * rampFunction);
+    multipliersB2.add((b2 - b2Node) * rampFunction);
+    multipliersB2.add((b3 - b3Node) * rampFunction);
+    multipliersB2.add((b4 - b4Node) * rampFunction);
+    
+    ArrayList<Double> multipliersB3 = new ArrayList<Double>();
+    multipliersB3.add((b1 - b1Node) * rampFunction);
+    multipliersB3.add((b2 - b2Node) * rampFunction);
+    multipliersB3.add((b3 - b3Node) * rampFunction);
+    multipliersB3.add((b4 - b4Node) * rampFunction);
+    
+    ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
+    multipliers.add(multipliersB1);
+    multipliers.add(multipliersB2);
+    multipliers.add(multipliersB3);
+    
+    return multipliers;
   }
 
   /* (non-Javadoc)
@@ -297,7 +453,200 @@ public class BranchEnrichment3D extends EnrichmentType {
     ArrayList<Double> multipliersD1 = new ArrayList<Double>();
     for (int i = 0; i < 4; i++) {
       double correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
-      multipliersD1.add(dActFs.get(i).getElement(0, 0) * correctionFactor);
+      multipliersD1.add((dActFs.get(i).getElement(0, 0)) * correctionFactor);
+    }
+    
+    ArrayList<ArrayList<Double>> xDerivedMult = new ArrayList<ArrayList<Double>>();
+    xDerivedMult.add(multipliersD1);
+    xDerivedMult.add(multipliersD1);
+    xDerivedMult.add(multipliersD1);
+    
+    return xDerivedMult;
+  }
+  
+  @SuppressWarnings("unchecked")
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliersBlended(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element localElement, int nodeCounter, double[] lIp) {
+    
+    IMatrix xGlobalIp = new IMatrix(naturalCoordsInGlobalCoords.getSize(), 1);
+    for (int i = 0; i < naturalCoordsInGlobalCoords.getSize(); i++) {
+      xGlobalIp.setElement(i, 0, naturalCoordsInGlobalCoords.getElement(i));
+    }
+    Vector<Double> currentShapeFunctionGiP = new Vector<Double>();
+    Vector<IMatrix> mPoints = (Vector<IMatrix>)localElement.getElementValues("mPoints");
+    IMatrix mGlobalToLocal = (IMatrix)localElement.getElementValues("mGlobalToLocal");
+    this.discontinuity.getShapeFunction(xGlobalIp, currentShapeFunctionGiP, mPoints, mGlobalToLocal);
+    
+    IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
+    IVector currentShapeFunctionLocalIp = localElement.getShape().getOriginalShape().getShapeFunction(lIp, cN);
+    
+    IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+    
+    Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    
+    HashMap<String, Object> rAndPhiAndXAndY = this.getRAndPhiAndXAndY(point);
+    
+    double r = (double) rAndPhiAndXAndY.get("r");
+    double phi = (double) rAndPhiAndXAndY.get("phi");
+    double x = (double) rAndPhiAndXAndY.get("x");  
+    double y = (double) rAndPhiAndXAndY.get("y");
+    int idClosest = (int) rAndPhiAndXAndY.get("idClosest");
+    
+    Vector<IMatrix> dActFs = getDerivativeActFs(r, phi, x, y, idClosest);
+    
+    ////
+    double rampFunction = this.getRampFunctionForBlending(localElement, currentShapeFunctionLocalIp);
+    double derivedRampFunction = this.getXDerivedRampFunctionForBlending(localElement, lIp, cN);
+    
+    double b1 = Math.sqrt(r) * Math.sin(phi / 2);
+    double b2 = Math.sqrt(r) * Math.cos(phi / 2);
+    double b3 = Math.sqrt(r) * Math.sin(phi) * Math.sin(phi / 2);
+    double b4 = Math.sqrt(r) * Math.sin(phi) * Math.cos(phi / 2);
+    
+    IVector aCTFs = new IVector(4);
+    aCTFs.setElement(0, b1);
+    aCTFs.setElement(1, b2);
+    aCTFs.setElement(2, b3);
+    aCTFs.setElement(3, b4);
+    ////
+
+    ArrayList<Double> multipliersD1 = new ArrayList<Double>();
+    for (int i = 0; i < 4; i++) {
+      double correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      multipliersD1.add((dActFs.get(i).getElement(0, 0) * correctionFactor * rampFunction + aCTFs.getElement(i) * derivedRampFunction));
+    }
+    
+    ArrayList<ArrayList<Double>> xDerivedMult = new ArrayList<ArrayList<Double>>();
+    xDerivedMult.add(multipliersD1);
+    xDerivedMult.add(multipliersD1);
+    xDerivedMult.add(multipliersD1);
+    
+    return xDerivedMult;
+  }
+  
+  @SuppressWarnings("unchecked")
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliersShifted(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element localElement, int nodeCounter, double[] lIp) {
+    
+    IMatrix xGlobalIp = new IMatrix(naturalCoordsInGlobalCoords.getSize(), 1);
+    for (int i = 0; i < naturalCoordsInGlobalCoords.getSize(); i++) {
+      xGlobalIp.setElement(i, 0, naturalCoordsInGlobalCoords.getElement(i));
+    }
+    Vector<Double> currentShapeFunctionGiP = new Vector<Double>();
+    Vector<IMatrix> mPoints = ((Vector<IMatrix>)localElement.getElementValues("mPoints"));
+    IMatrix mGlobalToLocal = (IMatrix)localElement.getElementValues("mGlobalToLocal");
+    this.discontinuity.getShapeFunction(xGlobalIp, currentShapeFunctionGiP, mPoints, mGlobalToLocal);
+    
+    IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
+    IVector currentShapeFunctionLocalIp = localElement.getShape().getOriginalShape().getShapeFunction(lIp, cN);
+    
+    IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+    IPoint3d analysisPointNode = currentNode.getNode().getPoint();
+    
+    Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    Point_3 pointNode = new Point_3(analysisPointNode.getX(), analysisPointNode.getY(), analysisPointNode.getZ());
+    
+    HashMap<String, Object> rAndPhiAndXAndY = this.getRAndPhiAndXAndY(point);
+    HashMap<String, Object> rAndPhiAndXAndYNode = this.getRAndPhiAndXAndY(pointNode);
+    
+    double r = (double) rAndPhiAndXAndY.get("r");
+    double phi = (double) rAndPhiAndXAndY.get("phi");
+    double x = (double) rAndPhiAndXAndY.get("x");  
+    double y = (double) rAndPhiAndXAndY.get("y");
+    int idClosest = (int) rAndPhiAndXAndY.get("idClosest");
+    double rNode = (double) rAndPhiAndXAndYNode.get("r");
+    double phiNode = (double) rAndPhiAndXAndYNode.get("phi");
+    double xNode = (double) rAndPhiAndXAndYNode.get("x");  
+    double yNode = (double) rAndPhiAndXAndYNode.get("y");
+    int idClosestNode = (int) rAndPhiAndXAndYNode.get("idClosest");
+    
+    Vector<IMatrix> dActFs = getDerivativeActFs(r, phi, x, y, idClosest);
+    Vector<IMatrix> dActFsNode = getDerivativeActFs(rNode, phiNode, xNode, yNode, idClosestNode);
+
+    ArrayList<Double> multipliersD1 = new ArrayList<Double>();
+    for (int i = 0; i < 4; i++) {
+      double correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      multipliersD1.add((dActFs.get(i).getElement(0, 0) - dActFsNode.get(i).getElement(0, 0)) * correctionFactor);
+    }
+    
+    ArrayList<ArrayList<Double>> xDerivedMult = new ArrayList<ArrayList<Double>>();
+    xDerivedMult.add(multipliersD1);
+    xDerivedMult.add(multipliersD1);
+    xDerivedMult.add(multipliersD1);
+    
+    return xDerivedMult;
+  }
+  
+  @SuppressWarnings("unchecked")
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliersBlendedShifted(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element localElement, int nodeCounter, double[] lIp) {
+    
+    IMatrix xGlobalIp = new IMatrix(naturalCoordsInGlobalCoords.getSize(), 1);
+    for (int i = 0; i < naturalCoordsInGlobalCoords.getSize(); i++) {
+      xGlobalIp.setElement(i, 0, naturalCoordsInGlobalCoords.getElement(i));
+    }
+    Vector<Double> currentShapeFunctionGiP = new Vector<Double>();
+    Vector<IMatrix> mPoints = ((Vector<IMatrix>)localElement.getElementValues("mPoints"));
+    IMatrix mGlobalToLocal = (IMatrix)localElement.getElementValues("mGlobalToLocal");
+    this.discontinuity.getShapeFunction(xGlobalIp, currentShapeFunctionGiP, mPoints, mGlobalToLocal);
+    
+    IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
+    IVector currentShapeFunctionLocalIp = localElement.getShape().getOriginalShape().getShapeFunction(lIp, cN);
+    
+    IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+    IPoint3d analysisPointNode = currentNode.getNode().getPoint();
+    
+    Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    Point_3 pointNode = new Point_3(analysisPointNode.getX(), analysisPointNode.getY(), analysisPointNode.getZ());
+    
+    HashMap<String, Object> rAndPhiAndXAndY = this.getRAndPhiAndXAndY(point);
+    HashMap<String, Object> rAndPhiAndXAndYNode = this.getRAndPhiAndXAndY(pointNode);
+    
+    double r = (double) rAndPhiAndXAndY.get("r");
+    double phi = (double) rAndPhiAndXAndY.get("phi");
+    double x = (double) rAndPhiAndXAndY.get("x");  
+    double y = (double) rAndPhiAndXAndY.get("y");
+    int idClosest = (int) rAndPhiAndXAndY.get("idClosest");
+    double rNode = (double) rAndPhiAndXAndYNode.get("r");
+    double phiNode = (double) rAndPhiAndXAndYNode.get("phi");
+    double xNode = (double) rAndPhiAndXAndYNode.get("x");  
+    double yNode = (double) rAndPhiAndXAndYNode.get("y");
+    int idClosestNode = (int) rAndPhiAndXAndYNode.get("idClosest");
+    
+    Vector<IMatrix> dActFs = getDerivativeActFs(r, phi, x, y, idClosest);
+    Vector<IMatrix> dActFsNode = getDerivativeActFs(rNode, phiNode, xNode, yNode, idClosestNode);
+    
+    double rampFunction = this.getRampFunctionForBlending(localElement, currentShapeFunctionLocalIp);
+    double derivedRampFunction = this.getXDerivedRampFunctionForBlending(localElement, lIp, cN);
+    
+    double b1 = Math.sqrt(r) * Math.sin(phi / 2);
+    double b2 = Math.sqrt(r) * Math.cos(phi / 2);
+    double b3 = Math.sqrt(r) * Math.sin(phi) * Math.sin(phi / 2);
+    double b4 = Math.sqrt(r) * Math.sin(phi) * Math.cos(phi / 2);
+    
+    IVector aCTFs = new IVector(4);
+    aCTFs.setElement(0, b1);
+    aCTFs.setElement(1, b2);
+    aCTFs.setElement(2, b3);
+    aCTFs.setElement(3, b4);
+    
+    double b1Node = Math.sqrt(rNode) * Math.sin(phiNode / 2);
+    double b2Node = Math.sqrt(rNode) * Math.cos(phiNode / 2);
+    double b3Node = Math.sqrt(rNode) * Math.sin(phiNode) * Math.sin(phiNode / 2);
+    double b4Node = Math.sqrt(rNode) * Math.sin(phiNode) * Math.cos(phiNode / 2);
+    
+    IVector aCTFsNode = new IVector(4);
+    aCTFsNode.setElement(0, b1Node);
+    aCTFsNode.setElement(1, b2Node);
+    aCTFsNode.setElement(2, b3Node);
+    aCTFsNode.setElement(3, b4Node);
+
+    ArrayList<Double> multipliersD1 = new ArrayList<Double>();
+    for (int i = 0; i < 4; i++) {
+      double correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      double correctionFactorNode = 1.0;
+      multipliersD1.add(((dActFs.get(i).getElement(0, 0) * correctionFactor) - (dActFsNode.get(i).getElement(0, 0) * correctionFactorNode))  * rampFunction +
+          (aCTFs.getElement(i) - aCTFsNode.getElement(i)) * derivedRampFunction);
     }
     
     ArrayList<ArrayList<Double>> xDerivedMult = new ArrayList<ArrayList<Double>>();
@@ -512,23 +861,23 @@ public class BranchEnrichment3D extends EnrichmentType {
     IVector currentShapeFunctionLocalIp = localElement.getShape().getOriginalShape().getShapeFunction(lIp, cN);
 
     IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
-
+    
     Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
-
+    
     HashMap<String, Object> rAndPhiAndXAndY = this.getRAndPhiAndXAndY(point);
-
+    
     double r = (double) rAndPhiAndXAndY.get("r");
     double phi = (double) rAndPhiAndXAndY.get("phi");
     double x = (double) rAndPhiAndXAndY.get("x");  
     double y = (double) rAndPhiAndXAndY.get("y");
     int idClosest = (int) rAndPhiAndXAndY.get("idClosest");
-
+    
     Vector<IMatrix> dActFs = getDerivativeActFs(r, phi, x, y, idClosest);
 
     ArrayList<Double> multipliersD2 = new ArrayList<Double>();
     for (int i = 0; i < 4; i++) {
       double correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
-      multipliersD2.add(dActFs.get(i).getElement(1, 0) * correctionFactor);
+      multipliersD2.add((dActFs.get(i).getElement(1, 0)) * correctionFactor);
     }
 
     ArrayList<ArrayList<Double>> yDerivedMult = new ArrayList<ArrayList<Double>>();
@@ -536,6 +885,199 @@ public class BranchEnrichment3D extends EnrichmentType {
     yDerivedMult.add(multipliersD2);
     yDerivedMult.add(multipliersD2);
 
+    return yDerivedMult;
+  }
+  
+  @SuppressWarnings("unchecked")
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliersBlended(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element localElement, int nodeCounter, double[] lIp) {
+
+    IMatrix xGlobalIp = new IMatrix(naturalCoordsInGlobalCoords.getSize(), 1);
+    for (int i = 0; i < naturalCoordsInGlobalCoords.getSize(); i++) {
+      xGlobalIp.setElement(i, 0, naturalCoordsInGlobalCoords.getElement(i));
+    }
+    Vector<Double> currentShapeFunctionGiP = new Vector<Double>();
+    Vector<IMatrix> mPoints = (Vector<IMatrix>)localElement.getElementValues("mPoints");
+    IMatrix mGlobalToLocal = (IMatrix)localElement.getElementValues("mGlobalToLocal");
+    this.discontinuity.getShapeFunction(xGlobalIp, currentShapeFunctionGiP, mPoints, mGlobalToLocal);
+
+    IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
+    IVector currentShapeFunctionLocalIp = localElement.getShape().getOriginalShape().getShapeFunction(lIp, cN);
+
+    IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+    
+    Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    
+    HashMap<String, Object> rAndPhiAndXAndY = this.getRAndPhiAndXAndY(point);
+    
+    double r = (double) rAndPhiAndXAndY.get("r");
+    double phi = (double) rAndPhiAndXAndY.get("phi");
+    double x = (double) rAndPhiAndXAndY.get("x");  
+    double y = (double) rAndPhiAndXAndY.get("y");
+    int idClosest = (int) rAndPhiAndXAndY.get("idClosest");
+    
+    Vector<IMatrix> dActFs = getDerivativeActFs(r, phi, x, y, idClosest);
+    
+    ////
+    double rampFunction = this.getRampFunctionForBlending(localElement, currentShapeFunctionLocalIp);
+    double derivedRampFunction = this.getYDerivedRampFunctionForBlending(localElement, lIp, cN);
+    
+    double b1 = Math.sqrt(r) * Math.sin(phi / 2);
+    double b2 = Math.sqrt(r) * Math.cos(phi / 2);
+    double b3 = Math.sqrt(r) * Math.sin(phi) * Math.sin(phi / 2);
+    double b4 = Math.sqrt(r) * Math.sin(phi) * Math.cos(phi / 2);
+    
+    IVector aCTFs = new IVector(4);
+    aCTFs.setElement(0, b1);
+    aCTFs.setElement(1, b2);
+    aCTFs.setElement(2, b3);
+    aCTFs.setElement(3, b4);
+    ////
+
+    ArrayList<Double> multipliersD2 = new ArrayList<Double>();
+    for (int i = 0; i < 4; i++) {
+      double correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      multipliersD2.add((dActFs.get(i).getElement(1, 0) * correctionFactor * rampFunction + aCTFs.getElement(i) * derivedRampFunction));
+    }
+
+    ArrayList<ArrayList<Double>> yDerivedMult = new ArrayList<ArrayList<Double>>();
+    yDerivedMult.add(multipliersD2);
+    yDerivedMult.add(multipliersD2);
+    yDerivedMult.add(multipliersD2);
+
+    return yDerivedMult;
+  }
+  
+  @SuppressWarnings("unchecked")
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliersShifted(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element localElement, int nodeCounter, double[] lIp) {
+
+    IMatrix xGlobalIp = new IMatrix(naturalCoordsInGlobalCoords.getSize(), 1);
+    for (int i = 0; i < naturalCoordsInGlobalCoords.getSize(); i++) {
+      xGlobalIp.setElement(i, 0, naturalCoordsInGlobalCoords.getElement(i));
+    }
+    Vector<Double> currentShapeFunctionGiP = new Vector<Double>();
+    Vector<IMatrix> mPoints = (Vector<IMatrix>)localElement.getElementValues("mPoints");
+    IMatrix mGlobalToLocal = (IMatrix)localElement.getElementValues("mGlobalToLocal");
+    this.discontinuity.getShapeFunction(xGlobalIp, currentShapeFunctionGiP, mPoints, mGlobalToLocal);
+
+    IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
+    IVector currentShapeFunctionLocalIp = localElement.getShape().getOriginalShape().getShapeFunction(lIp, cN);
+
+    IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+    IPoint3d analysisPointNode = currentNode.getNode().getPoint();
+    
+    Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    Point_3 pointNode = new Point_3(analysisPointNode.getX(), analysisPointNode.getY(), analysisPointNode.getZ());
+    
+    HashMap<String, Object> rAndPhiAndXAndY = this.getRAndPhiAndXAndY(point);
+    HashMap<String, Object> rAndPhiAndXAndYNode = this.getRAndPhiAndXAndY(pointNode);
+    
+    double r = (double) rAndPhiAndXAndY.get("r");
+    double phi = (double) rAndPhiAndXAndY.get("phi");
+    double x = (double) rAndPhiAndXAndY.get("x");  
+    double y = (double) rAndPhiAndXAndY.get("y");
+    int idClosest = (int) rAndPhiAndXAndY.get("idClosest");
+    double rNode = (double) rAndPhiAndXAndYNode.get("r");
+    double phiNode = (double) rAndPhiAndXAndYNode.get("phi");
+    double xNode = (double) rAndPhiAndXAndYNode.get("x");  
+    double yNode = (double) rAndPhiAndXAndYNode.get("y");
+    int idClosestNode = (int) rAndPhiAndXAndYNode.get("idClosest");
+    
+    Vector<IMatrix> dActFs = getDerivativeActFs(r, phi, x, y, idClosest);
+    Vector<IMatrix> dActFsNode = getDerivativeActFs(rNode, phiNode, xNode, yNode, idClosestNode);
+
+    ArrayList<Double> multipliersD2 = new ArrayList<Double>();
+    for (int i = 0; i < 4; i++) {
+      double correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      multipliersD2.add((dActFs.get(i).getElement(1, 0) - dActFsNode.get(i).getElement(1, 0)) * correctionFactor);
+    }
+
+    ArrayList<ArrayList<Double>> yDerivedMult = new ArrayList<ArrayList<Double>>();
+    yDerivedMult.add(multipliersD2);
+    yDerivedMult.add(multipliersD2);
+    yDerivedMult.add(multipliersD2);
+
+    return yDerivedMult;
+  }
+  
+  @SuppressWarnings("unchecked")
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliersBlendedShifted(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element localElement, int nodeCounter, double[] lIp) {
+    
+    IMatrix xGlobalIp = new IMatrix(naturalCoordsInGlobalCoords.getSize(), 1);
+    for (int i = 0; i < naturalCoordsInGlobalCoords.getSize(); i++) {
+      xGlobalIp.setElement(i, 0, naturalCoordsInGlobalCoords.getElement(i));
+    }
+    Vector<Double> currentShapeFunctionGiP = new Vector<Double>();
+    Vector<IMatrix> mPoints = ((Vector<IMatrix>)localElement.getElementValues("mPoints"));
+    IMatrix mGlobalToLocal = (IMatrix)localElement.getElementValues("mGlobalToLocal");
+    this.discontinuity.getShapeFunction(xGlobalIp, currentShapeFunctionGiP, mPoints, mGlobalToLocal);
+    
+    IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
+    IVector currentShapeFunctionLocalIp = localElement.getShape().getOriginalShape().getShapeFunction(lIp, cN);
+    
+    IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+    IPoint3d analysisPointNode = currentNode.getNode().getPoint();
+    
+    Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    Point_3 pointNode = new Point_3(analysisPointNode.getX(), analysisPointNode.getY(), analysisPointNode.getZ());
+    
+    HashMap<String, Object> rAndPhiAndXAndY = this.getRAndPhiAndXAndY(point);
+    HashMap<String, Object> rAndPhiAndXAndYNode = this.getRAndPhiAndXAndY(pointNode);
+    
+    double r = (double) rAndPhiAndXAndY.get("r");
+    double phi = (double) rAndPhiAndXAndY.get("phi");
+    double x = (double) rAndPhiAndXAndY.get("x");  
+    double y = (double) rAndPhiAndXAndY.get("y");
+    int idClosest = (int) rAndPhiAndXAndY.get("idClosest");
+    double rNode = (double) rAndPhiAndXAndYNode.get("r");
+    double phiNode = (double) rAndPhiAndXAndYNode.get("phi");
+    double xNode = (double) rAndPhiAndXAndYNode.get("x");  
+    double yNode = (double) rAndPhiAndXAndYNode.get("y");
+    int idClosestNode = (int) rAndPhiAndXAndYNode.get("idClosest");
+    
+    Vector<IMatrix> dActFs = getDerivativeActFs(r, phi, x, y, idClosest);
+    Vector<IMatrix> dActFsNode = getDerivativeActFs(rNode, phiNode, xNode, yNode, idClosestNode);
+    
+    double rampFunction = this.getRampFunctionForBlending(localElement, currentShapeFunctionLocalIp);
+    double derivedRampFunction = this.getXDerivedRampFunctionForBlending(localElement, lIp, cN);
+    
+    double b1 = Math.sqrt(r) * Math.sin(phi / 2);
+    double b2 = Math.sqrt(r) * Math.cos(phi / 2);
+    double b3 = Math.sqrt(r) * Math.sin(phi) * Math.sin(phi / 2);
+    double b4 = Math.sqrt(r) * Math.sin(phi) * Math.cos(phi / 2);
+    
+    IVector aCTFs = new IVector(4);
+    aCTFs.setElement(0, b1);
+    aCTFs.setElement(1, b2);
+    aCTFs.setElement(2, b3);
+    aCTFs.setElement(3, b4);
+    
+    double b1Node = Math.sqrt(rNode) * Math.sin(phiNode / 2);
+    double b2Node = Math.sqrt(rNode) * Math.cos(phiNode / 2);
+    double b3Node = Math.sqrt(rNode) * Math.sin(phiNode) * Math.sin(phiNode / 2);
+    double b4Node = Math.sqrt(rNode) * Math.sin(phiNode) * Math.cos(phiNode / 2);
+    
+    IVector aCTFsNode = new IVector(4);
+    aCTFsNode.setElement(0, b1Node);
+    aCTFsNode.setElement(1, b2Node);
+    aCTFsNode.setElement(2, b3Node);
+    aCTFsNode.setElement(3, b4Node);
+
+    ArrayList<Double> multipliersD1 = new ArrayList<Double>();
+    for (int i = 0; i < 4; i++) {
+      double correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      double correctionFactorNode = 1.0;
+      multipliersD1.add(((dActFs.get(i).getElement(1, 0) * correctionFactor) - (dActFsNode.get(i).getElement(1, 0) * correctionFactorNode))  * rampFunction +
+          (aCTFs.getElement(i) - aCTFsNode.getElement(i)) * derivedRampFunction);
+    }
+    
+    ArrayList<ArrayList<Double>> yDerivedMult = new ArrayList<ArrayList<Double>>();
+    yDerivedMult.add(multipliersD1);
+    yDerivedMult.add(multipliersD1);
+    yDerivedMult.add(multipliersD1);
+    
     return yDerivedMult;
   }
 
@@ -556,23 +1098,23 @@ public class BranchEnrichment3D extends EnrichmentType {
     IVector currentShapeFunctionLocalIp = localElement.getShape().getOriginalShape().getShapeFunction(lIp, cN);
 
     IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
-
+    
     Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
-
+    
     HashMap<String, Object> rAndPhiAndXAndY = this.getRAndPhiAndXAndY(point);
-
+    
     double r = (double) rAndPhiAndXAndY.get("r");
     double phi = (double) rAndPhiAndXAndY.get("phi");
     double x = (double) rAndPhiAndXAndY.get("x");  
     double y = (double) rAndPhiAndXAndY.get("y");
     int idClosest = (int) rAndPhiAndXAndY.get("idClosest");
-
+    
     Vector<IMatrix> dActFs = getDerivativeActFs(r, phi, x, y, idClosest);
 
     ArrayList<Double> multipliersD3 = new ArrayList<Double>();
     for (int i = 0; i < 4; i++) {
       double correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
-      multipliersD3.add(dActFs.get(i).getElement(2, 0) * correctionFactor);
+      multipliersD3.add((dActFs.get(i).getElement(2, 0)) * correctionFactor);
     }
 
     ArrayList<ArrayList<Double>> zDerivedMult = new ArrayList<ArrayList<Double>>();
@@ -580,6 +1122,199 @@ public class BranchEnrichment3D extends EnrichmentType {
     zDerivedMult.add(multipliersD3);
     zDerivedMult.add(multipliersD3);
 
+    return zDerivedMult;
+  }
+  
+  @SuppressWarnings("unchecked")
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliersBlended(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element localElement, int nodeCounter, double[] lIp) {
+
+    IMatrix xGlobalIp = new IMatrix(naturalCoordsInGlobalCoords.getSize(), 1);
+    for (int i = 0; i < naturalCoordsInGlobalCoords.getSize(); i++) {
+      xGlobalIp.setElement(i, 0, naturalCoordsInGlobalCoords.getElement(i));
+    }
+    Vector<Double> currentShapeFunctionGiP = new Vector<Double>();
+    Vector<IMatrix> mPoints = (Vector<IMatrix>)localElement.getElementValues("mPoints");
+    IMatrix mGlobalToLocal = (IMatrix)localElement.getElementValues("mGlobalToLocal");
+    this.discontinuity.getShapeFunction(xGlobalIp, currentShapeFunctionGiP, mPoints, mGlobalToLocal);
+
+    IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
+    IVector currentShapeFunctionLocalIp = localElement.getShape().getOriginalShape().getShapeFunction(lIp, cN);
+
+    IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+    
+    Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    
+    HashMap<String, Object> rAndPhiAndXAndY = this.getRAndPhiAndXAndY(point);
+    
+    double r = (double) rAndPhiAndXAndY.get("r");
+    double phi = (double) rAndPhiAndXAndY.get("phi");
+    double x = (double) rAndPhiAndXAndY.get("x");  
+    double y = (double) rAndPhiAndXAndY.get("y");
+    int idClosest = (int) rAndPhiAndXAndY.get("idClosest");
+    
+    Vector<IMatrix> dActFs = getDerivativeActFs(r, phi, x, y, idClosest);
+    
+    ////
+    double rampFunction = this.getRampFunctionForBlending(localElement, currentShapeFunctionLocalIp);
+    double derivedRampFunction = this.getZDerivedRampFunctionForBlending(localElement, lIp, cN);
+    
+    double b1 = Math.sqrt(r) * Math.sin(phi / 2);
+    double b2 = Math.sqrt(r) * Math.cos(phi / 2);
+    double b3 = Math.sqrt(r) * Math.sin(phi) * Math.sin(phi / 2);
+    double b4 = Math.sqrt(r) * Math.sin(phi) * Math.cos(phi / 2);
+    
+    IVector aCTFs = new IVector(4);
+    aCTFs.setElement(0, b1);
+    aCTFs.setElement(1, b2);
+    aCTFs.setElement(2, b3);
+    aCTFs.setElement(3, b4);
+    ////
+
+    ArrayList<Double> multipliersD3 = new ArrayList<Double>();
+    for (int i = 0; i < 4; i++) {
+      double correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      multipliersD3.add((dActFs.get(i).getElement(2, 0) * correctionFactor * rampFunction + aCTFs.getElement(i) * derivedRampFunction));
+    }
+
+    ArrayList<ArrayList<Double>> zDerivedMult = new ArrayList<ArrayList<Double>>();
+    zDerivedMult.add(multipliersD3);
+    zDerivedMult.add(multipliersD3);
+    zDerivedMult.add(multipliersD3);
+
+    return zDerivedMult;
+  }
+  
+  @SuppressWarnings("unchecked")
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliersShifted(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element localElement, int nodeCounter, double[] lIp) {
+
+    IMatrix xGlobalIp = new IMatrix(naturalCoordsInGlobalCoords.getSize(), 1);
+    for (int i = 0; i < naturalCoordsInGlobalCoords.getSize(); i++) {
+      xGlobalIp.setElement(i, 0, naturalCoordsInGlobalCoords.getElement(i));
+    }
+    Vector<Double> currentShapeFunctionGiP = new Vector<Double>();
+    Vector<IMatrix> mPoints = (Vector<IMatrix>)localElement.getElementValues("mPoints");
+    IMatrix mGlobalToLocal = (IMatrix)localElement.getElementValues("mGlobalToLocal");
+    this.discontinuity.getShapeFunction(xGlobalIp, currentShapeFunctionGiP, mPoints, mGlobalToLocal);
+
+    IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
+    IVector currentShapeFunctionLocalIp = localElement.getShape().getOriginalShape().getShapeFunction(lIp, cN);
+
+    IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+    IPoint3d analysisPointNode = currentNode.getNode().getPoint();
+    
+    Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    Point_3 pointNode = new Point_3(analysisPointNode.getX(), analysisPointNode.getY(), analysisPointNode.getZ());
+    
+    HashMap<String, Object> rAndPhiAndXAndY = this.getRAndPhiAndXAndY(point);
+    HashMap<String, Object> rAndPhiAndXAndYNode = this.getRAndPhiAndXAndY(pointNode);
+    
+    double r = (double) rAndPhiAndXAndY.get("r");
+    double phi = (double) rAndPhiAndXAndY.get("phi");
+    double x = (double) rAndPhiAndXAndY.get("x");  
+    double y = (double) rAndPhiAndXAndY.get("y");
+    int idClosest = (int) rAndPhiAndXAndY.get("idClosest");
+    double rNode = (double) rAndPhiAndXAndYNode.get("r");
+    double phiNode = (double) rAndPhiAndXAndYNode.get("phi");
+    double xNode = (double) rAndPhiAndXAndYNode.get("x");  
+    double yNode = (double) rAndPhiAndXAndYNode.get("y");
+    int idClosestNode = (int) rAndPhiAndXAndYNode.get("idClosest");
+    
+    Vector<IMatrix> dActFs = getDerivativeActFs(r, phi, x, y, idClosest);
+    Vector<IMatrix> dActFsNode = getDerivativeActFs(rNode, phiNode, xNode, yNode, idClosestNode);
+
+    ArrayList<Double> multipliersD3 = new ArrayList<Double>();
+    for (int i = 0; i < 4; i++) {
+      double correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      multipliersD3.add((dActFs.get(i).getElement(2, 0) - dActFsNode.get(i).getElement(2, 0)) * correctionFactor);
+    }
+
+    ArrayList<ArrayList<Double>> zDerivedMult = new ArrayList<ArrayList<Double>>();
+    zDerivedMult.add(multipliersD3);
+    zDerivedMult.add(multipliersD3);
+    zDerivedMult.add(multipliersD3);
+
+    return zDerivedMult;
+  }
+  
+  @SuppressWarnings("unchecked")
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliersBlendedShifted(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element localElement, int nodeCounter, double[] lIp) {
+    
+    IMatrix xGlobalIp = new IMatrix(naturalCoordsInGlobalCoords.getSize(), 1);
+    for (int i = 0; i < naturalCoordsInGlobalCoords.getSize(); i++) {
+      xGlobalIp.setElement(i, 0, naturalCoordsInGlobalCoords.getElement(i));
+    }
+    Vector<Double> currentShapeFunctionGiP = new Vector<Double>();
+    Vector<IMatrix> mPoints = ((Vector<IMatrix>)localElement.getElementValues("mPoints"));
+    IMatrix mGlobalToLocal = (IMatrix)localElement.getElementValues("mGlobalToLocal");
+    this.discontinuity.getShapeFunction(xGlobalIp, currentShapeFunctionGiP, mPoints, mGlobalToLocal);
+    
+    IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
+    IVector currentShapeFunctionLocalIp = localElement.getShape().getOriginalShape().getShapeFunction(lIp, cN);
+    
+    IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+    IPoint3d analysisPointNode = currentNode.getNode().getPoint();
+    
+    Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    Point_3 pointNode = new Point_3(analysisPointNode.getX(), analysisPointNode.getY(), analysisPointNode.getZ());
+    
+    HashMap<String, Object> rAndPhiAndXAndY = this.getRAndPhiAndXAndY(point);
+    HashMap<String, Object> rAndPhiAndXAndYNode = this.getRAndPhiAndXAndY(pointNode);
+    
+    double r = (double) rAndPhiAndXAndY.get("r");
+    double phi = (double) rAndPhiAndXAndY.get("phi");
+    double x = (double) rAndPhiAndXAndY.get("x");  
+    double y = (double) rAndPhiAndXAndY.get("y");
+    int idClosest = (int) rAndPhiAndXAndY.get("idClosest");
+    double rNode = (double) rAndPhiAndXAndYNode.get("r");
+    double phiNode = (double) rAndPhiAndXAndYNode.get("phi");
+    double xNode = (double) rAndPhiAndXAndYNode.get("x");  
+    double yNode = (double) rAndPhiAndXAndYNode.get("y");
+    int idClosestNode = (int) rAndPhiAndXAndYNode.get("idClosest");
+    
+    Vector<IMatrix> dActFs = getDerivativeActFs(r, phi, x, y, idClosest);
+    Vector<IMatrix> dActFsNode = getDerivativeActFs(rNode, phiNode, xNode, yNode, idClosestNode);
+    
+    double rampFunction = this.getRampFunctionForBlending(localElement, currentShapeFunctionLocalIp);
+    double derivedRampFunction = this.getXDerivedRampFunctionForBlending(localElement, lIp, cN);
+    
+    double b1 = Math.sqrt(r) * Math.sin(phi / 2);
+    double b2 = Math.sqrt(r) * Math.cos(phi / 2);
+    double b3 = Math.sqrt(r) * Math.sin(phi) * Math.sin(phi / 2);
+    double b4 = Math.sqrt(r) * Math.sin(phi) * Math.cos(phi / 2);
+    
+    IVector aCTFs = new IVector(4);
+    aCTFs.setElement(0, b1);
+    aCTFs.setElement(1, b2);
+    aCTFs.setElement(2, b3);
+    aCTFs.setElement(3, b4);
+    
+    double b1Node = Math.sqrt(rNode) * Math.sin(phiNode / 2);
+    double b2Node = Math.sqrt(rNode) * Math.cos(phiNode / 2);
+    double b3Node = Math.sqrt(rNode) * Math.sin(phiNode) * Math.sin(phiNode / 2);
+    double b4Node = Math.sqrt(rNode) * Math.sin(phiNode) * Math.cos(phiNode / 2);
+    
+    IVector aCTFsNode = new IVector(4);
+    aCTFsNode.setElement(0, b1Node);
+    aCTFsNode.setElement(1, b2Node);
+    aCTFsNode.setElement(2, b3Node);
+    aCTFsNode.setElement(3, b4Node);
+
+    ArrayList<Double> multipliersD1 = new ArrayList<Double>();
+    for (int i = 0; i < 4; i++) {
+      double correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      double correctionFactorNode = 1.0;
+      multipliersD1.add(((dActFs.get(i).getElement(2, 0) * correctionFactor) - (dActFsNode.get(i).getElement(2, 0) * correctionFactorNode))  * rampFunction +
+          (aCTFs.getElement(i) - aCTFsNode.getElement(i)) * derivedRampFunction);
+    }
+    
+    ArrayList<ArrayList<Double>> zDerivedMult = new ArrayList<ArrayList<Double>>();
+    zDerivedMult.add(multipliersD1);
+    zDerivedMult.add(multipliersD1);
+    zDerivedMult.add(multipliersD1);
+    
     return zDerivedMult;
   }
   
@@ -749,6 +1484,59 @@ public class BranchEnrichment3D extends EnrichmentType {
     currentDactF3.set(0, Math.cos(phi / 2) * Math.sin(phi) / (2 * Math.sqrt(r)));
     currentDactF3.set(1, Math.sqrt(r) * (-0.5 * Math.sin(phi / 2) * Math.sin(phi) + Math.cos(phi / 2) * Math.cos(phi)));
     dActFsDrdphi.set(3, currentDactF3);
+  }
+  
+  @SuppressWarnings({"unchecked" })
+  private double getRampFunctionForBlending(Element element, IVector originalShapeFunction) {
+    Vector<Integer> mBranchEnrichedVertexIds = (Vector<Integer>) element.getElementValues("mBranchEnrichedVertexIds");
+    double rampFunction = 0;
+    for (int i = 0; i < mBranchEnrichedVertexIds.size(); i++) {
+      int id = mBranchEnrichedVertexIds.get(i);
+      rampFunction += originalShapeFunction.getElement(id);
+    }
+    if (rampFunction <= 1.0e-12) {
+      rampFunction = 0;
+    }
+    return rampFunction;
+  }
+  
+  @SuppressWarnings("unchecked")
+  private double getXDerivedRampFunctionForBlending(Element element, double[] lIp, IMatrix cN) {
+    IMatrix currentDerivedShapeFunctionLocalIp = element.getShape().getOriginalShape().getDerivedShapeFunction(lIp, cN);
+    IVector currentDerivedShapeXi = currentDerivedShapeFunctionLocalIp.getRowInVectorForm(0);
+    Vector<Integer> mBranchEnrichedVertexIds = (Vector<Integer>) element.getElementValues("mBranchEnrichedVertexIds");
+    double rampFunction = 0;
+    for (int i = 0; i < mBranchEnrichedVertexIds.size(); i++) {
+      int id = mBranchEnrichedVertexIds.get(i);
+      rampFunction += currentDerivedShapeXi.getElement(id);
+    }
+    return rampFunction;
+  }
+  
+  @SuppressWarnings("unchecked")
+  private double getYDerivedRampFunctionForBlending(Element element, double[] lIp, IMatrix cN) {
+    IMatrix currentDerivedShapeFunctionLocalIp = element.getShape().getOriginalShape().getDerivedShapeFunction(lIp, cN);
+    IVector currentDerivedShapeXi = currentDerivedShapeFunctionLocalIp.getRowInVectorForm(1);
+    Vector<Integer> mBranchEnrichedVertexIds = (Vector<Integer>) element.getElementValues("mBranchEnrichedVertexIds");
+    double rampFunction = 0;
+    for (int i = 0; i < mBranchEnrichedVertexIds.size(); i++) {
+      int id = mBranchEnrichedVertexIds.get(i);
+      rampFunction += currentDerivedShapeXi.getElement(id);
+    }
+    return rampFunction;
+  }
+  
+  @SuppressWarnings("unchecked")
+  private double getZDerivedRampFunctionForBlending(Element element, double[] lIp, IMatrix cN) {
+    IMatrix currentDerivedShapeFunctionLocalIp = element.getShape().getOriginalShape().getDerivedShapeFunction(lIp, cN);
+    IVector currentDerivedShapeXi = currentDerivedShapeFunctionLocalIp.getRowInVectorForm(2);
+    Vector<Integer> mBranchEnrichedVertexIds = (Vector<Integer>) element.getElementValues("mBranchEnrichedVertexIds");
+    double rampFunction = 0;
+    for (int i = 0; i < mBranchEnrichedVertexIds.size(); i++) {
+      int id = mBranchEnrichedVertexIds.get(i);
+      rampFunction += currentDerivedShapeXi.getElement(id);
+    }
+    return rampFunction;
   }
 
 }

@@ -18,6 +18,8 @@ public class NodeDof implements Serializable {
   
   private String enrichmentType;
   
+  private String enrichmentTypePurpose;
+  
   private boolean isEnriched;
 
   /**
@@ -79,7 +81,7 @@ public class NodeDof implements Serializable {
   public String getEnrichmentType() {
     return enrichmentType;
   }
-
+  
   /**
    * Sets the EnrichmentType of this NodeDof.
    * @param enrichmentType the enrichmentType to set
@@ -87,7 +89,22 @@ public class NodeDof implements Serializable {
   public void setEnrichmentType(String enrichmentType) {
     this.enrichmentType = enrichmentType;
   }
+  
+  /**.Returns the EnrichmentType purpose of this NodeDof.
+   * @return the enrichmentType purpose
+   */
+  public String getEnrichmentTypePurpose() {
+    return enrichmentTypePurpose;
+  }
 
+  /**
+   * Sets the EnrichmentType purpose of this NodeDof.
+   * @param enrichmentType the enrichmentType purpose to set
+   */
+  public void setEnrichmentTypePurpose(String enrichmentType) {
+    this.enrichmentTypePurpose = enrichmentType;
+  }
+  
   /**
    * Returns true if this NodeDof is enriched and false if it isn't.
    * @return the isEnriched

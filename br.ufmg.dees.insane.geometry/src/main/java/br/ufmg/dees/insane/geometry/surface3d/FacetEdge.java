@@ -140,6 +140,8 @@ public class FacetEdge {
   public List<IPoint3d> getAlignedPointsOnMe(int nPoints) {
     List<IPoint3d> alignedPoints = new ArrayList<IPoint3d>();
     IPoint3d p0 = myVertices.get(0).getCoords();
+    IPoint3d p1 = myVertices.get(1).getCoords();
+    double distanceP0ToP1 = p0.distance(p1);
     IVector u = this.getMyNormalizedVector();
     double distBetweenAlignedPoints = this.getMyLength() / (nPoints + 1);
     for (int i = 1; i < nPoints; i++) {
@@ -148,6 +150,12 @@ public class FacetEdge {
       vi.set(u.scaleVector(l)); 
       IVector pi = p0.toVector().add2(vi);
       IPoint3d p = new IPoint3d(pi.getElement(0), pi.getElement(1), pi.getElement(2));
+      double distanceP0ToP = p0.distance(p);
+      double distancePToP1 = p.distance(p1);
+      if (distanceP0ToP + distancePToP1 != distanceP0ToP1) { 
+        pi = p1.toVector().add2(vi);
+        p = new IPoint3d(pi.getElement(0), pi.getElement(1), pi.getElement(2));
+      }
       alignedPoints.add(p);
     }
     return alignedPoints;
