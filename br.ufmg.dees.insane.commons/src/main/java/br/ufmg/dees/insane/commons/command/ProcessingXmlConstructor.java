@@ -74,6 +74,7 @@ public class ProcessingXmlConstructor implements Runnable {
   }
 
   /**
+   * setDlg.
    * @param dlg The associated dialog to be set.
    */
   public void setDlg(XmlDialog dlg) {
@@ -81,6 +82,7 @@ public class ProcessingXmlConstructor implements Runnable {
   }
 
   /**
+   * setNewdirPath.
    * @param newdirPath The file being processed.
    */
   public void setNewdirPath(File newdirPath) {
@@ -88,6 +90,7 @@ public class ProcessingXmlConstructor implements Runnable {
   }
 
   /**
+   * setIsLoad.
    * @param isLoad If the method used is the LoadXmlCommand.
    */
   public void setIsLoad(Boolean isLoad) {
@@ -95,6 +98,7 @@ public class ProcessingXmlConstructor implements Runnable {
   }
 
   /**
+   * setIsSave.
    * @param isSave If the method used is the SaveXmlCommand.
    */
   public void setIsSave(Boolean isSave) {
@@ -102,6 +106,7 @@ public class ProcessingXmlConstructor implements Runnable {
   }
 
   /**
+   * setP.
    * @param p Sets the HEDSPersistence.
    */
   public void setP(HedsPersistence p) {

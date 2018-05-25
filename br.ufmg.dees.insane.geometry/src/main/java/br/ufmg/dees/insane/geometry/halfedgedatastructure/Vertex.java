@@ -99,6 +99,7 @@ public class Vertex implements Serializable {
   }
 
   /**
+   * getId.
    * @return Returns the id.
    */
   public String getId() {
@@ -106,6 +107,7 @@ public class Vertex implements Serializable {
   }
 
   /**
+   * setId.
    * @param id The id to set.
    */
   public void setId(String id) {
@@ -168,6 +170,7 @@ public class Vertex implements Serializable {
   }
 
   /**
+   * setKeys.
    * @param keys The keys to set.
    */
   public void setKeys(ArrayList<String> keys) {
@@ -175,6 +178,7 @@ public class Vertex implements Serializable {
   }
 
   /**
+   * setValues.
    * @param values The values of this vertex.
    */
   public void setValues(HashMap<String, Object> values) {

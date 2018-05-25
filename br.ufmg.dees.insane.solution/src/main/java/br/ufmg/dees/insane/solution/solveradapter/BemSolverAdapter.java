@@ -61,6 +61,7 @@ public class BemSolverAdapter extends SolverAdapter {
   private boolean print = false;
 
   /**
+   * getEp.
    * @return The ep vector.
    */
   public IVector getEp() {
@@ -68,6 +69,7 @@ public class BemSolverAdapter extends SolverAdapter {
   }
 
   /**
+   * getdEq.
    * @return The deq vector.
    */
   public IVector getdEq() {
@@ -261,6 +263,7 @@ public class BemSolverAdapter extends SolverAdapter {
   private boolean jumpElasticPart = false;
 
   /**
+   * setInitialFactor.
    * @param is An IterativeStrategy.
    * @param stepCount An int.
    */

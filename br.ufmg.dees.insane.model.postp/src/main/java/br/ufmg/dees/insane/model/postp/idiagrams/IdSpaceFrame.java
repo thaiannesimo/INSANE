@@ -37,6 +37,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
+ * IdSpaceFrame.
  * @author Samuel Silva Penna & Roque Pitangueira.
  * @since 18/06/2010
  */

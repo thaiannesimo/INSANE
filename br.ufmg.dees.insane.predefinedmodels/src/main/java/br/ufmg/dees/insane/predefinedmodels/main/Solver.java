@@ -149,6 +149,7 @@ public class Solver {
   private static FemAnalysis femAnalysis = null;
 
   /**
+   * main method.
    * @param args The arguments.
    */
   public static void main(String[] args) {
@@ -181,6 +182,7 @@ public class Solver {
   }
 
   /**
+   * getCurrentBemAnalysis.
    * @return The bemAnalysis.
    */
   public static BemAnalysis getCurrentBemAnalysis() {
@@ -188,6 +190,7 @@ public class Solver {
   }
 
   /**
+   * getCurrentFemAnalysis.
    * @return The femAnalysis.
    */
   public static FemAnalysis getCurrentFemAnalysis() {
@@ -195,6 +198,7 @@ public class Solver {
   }
 
   /**
+   * getCurrentFemAnalysis.
    * @return A boolean.
    */
   private static boolean startUpConsistencyChecks() {
@@ -339,6 +343,7 @@ public class Solver {
   }
 
   /**
+   * solveConsistencyChecks.
    * @param model A BemModel.
    * @return A boolean.
    */
@@ -392,6 +397,7 @@ public class Solver {
   }
 
   /**
+   * setMaterialType.
    * @param parMaterial A String.
    * @param parConstitutiveModel A String.
    */
@@ -403,6 +409,7 @@ public class Solver {
   }
 
   /**
+   * setConstitutiveModelType.
    * @param parConstitutiveModel A String.
    */
   public static void setConstitutiveModelType(String parConstitutiveModel) {
@@ -412,6 +419,7 @@ public class Solver {
   }
 
   /**
+   * setAnalysisTypeAndParameters.
    * @param parAnalysis A String.
    * @param parIterativeStrategy A String.
    * @param parMaxNumberOfIterations A int.
@@ -434,6 +442,7 @@ public class Solver {
   }
 
   /**
+   * setToleranceControlParameters.
    * @param parToleranceControl A String.
    * @param parNumberOfIterationsToChangeTolerance A String.
    * @param parToleranceIncrementFactor A double.
@@ -449,6 +458,7 @@ public class Solver {
   }
 
   /**
+   * setAnalysisType.
    * @param parAnalysis A String.
    */
   public static void setAnalysisType(String parAnalysis) {
@@ -458,6 +468,7 @@ public class Solver {
   }
 
   /**
+   * setSolverType.
    * @param parSolver A String.
    */
   public static void setSolverType(String parSolver) {
@@ -467,6 +478,7 @@ public class Solver {
   }
 
   /**
+   * getMaterial.
    * @return The material.
    */
   public static String getMaterial() {
@@ -474,6 +486,7 @@ public class Solver {
   }
 
   /**
+   * getConstitutiveModel.
    * @return The constitutiveModel.
    */
   public static String getConstitutiveModel() {
@@ -481,6 +494,7 @@ public class Solver {
   }
 
   /**
+   * getAnalysis.
    * @return The analysis.
    */
   public static String getAnalysis() {
@@ -488,6 +502,7 @@ public class Solver {
   }
 
   /**
+   * getSolverType.
    * @return The solver type for algebraic systems of equations evaluation.
    */
   public static String getSolverType() {
@@ -495,6 +510,7 @@ public class Solver {
   }
 
   /**
+   * getIterativeStrategy.
    * @return The iterativeStrategy.
    */
   public static String getIterativeStrategy() {
@@ -502,6 +518,7 @@ public class Solver {
   }
 
   /**
+   * getConvergenceTolerance.
    * @return The convergenceTolerance.
    */
   public static double getConvergenceTolerance() {
@@ -509,6 +526,7 @@ public class Solver {
   }
 
   /**
+   * getConvergenceType.
    * @return The convergenceType.
    */
   public static int getConvergenceType() {
@@ -516,6 +534,7 @@ public class Solver {
   }
 
   /**
+   * getMaxNumberOfIterations.
    * @return The maxNumberOfIterations.
    */
   public static int getMaxNumberOfIterations() {
@@ -523,6 +542,7 @@ public class Solver {
   }
 
   /**
+   * getToleranceControl.
    * @return The toleranceControl.
    */
   public static boolean getToleranceControl() {
@@ -530,6 +550,7 @@ public class Solver {
   }
 
   /**
+   * getToleranceIncrementFactor.
    * @return The toleranceIncrementFactor.
    */
   public static double getToleranceIncrementFactor() {
@@ -537,6 +558,7 @@ public class Solver {
   }
 
   /**
+   * getToleranceLimit.
    * @return The toleranceLimit.
    */
   public static double getToleranceLimit() {
@@ -544,6 +566,7 @@ public class Solver {
   }
 
   /**
+   * getNumberOfIterationsToChangeTolerance.
    * @return The numberOfIterationsToChangeTolerance.
    */
   public static int getNumberOfIterationsToChangeTolerance() {
@@ -551,6 +574,7 @@ public class Solver {
   }
 
   /**
+   * getJumpStartLoad.
    * @return The jumpStartLoad.
    */
   public static boolean getJumpStartLoad() {
@@ -558,6 +582,7 @@ public class Solver {
   }
   
   /**
+   * getNonLocalDimL.
    * @return The L dimension for non-local constitutive models distribution.
    */
   public static double getNonLocalDimL() {
@@ -565,6 +590,7 @@ public class Solver {
   }
   
   /**
+   * getNonLocalConstant.
    * @return The constant for non-local constitutive models distribution.
    */
   public static double getNonLocalConstant() {
@@ -572,6 +598,7 @@ public class Solver {
   }
 
   /**
+   * setBemAssembler.
    * @param parAssembler A AssemblerSelector.
    * @param parThreadsToAssembly A int.
    */
@@ -583,6 +610,7 @@ public class Solver {
   }
 
   /**
+   * getBemAssembler.
    * @return The assembler.
    */
   public static AssemblerSelector getBemAssembler() {
@@ -590,6 +618,7 @@ public class Solver {
   }
 
   /**
+   * getThreadsToAssembly.
    * @return The threadsToAssembly.
    */
   public static int getThreadsToAssembly() {
@@ -597,6 +626,7 @@ public class Solver {
   }
 
   /**
+   * setSolveMethodProblem.
    * @param parSolve A boolean.
    * @param parMethod A MethodSelector.
    * @param parProblem A ModelSelector.
@@ -610,6 +640,7 @@ public class Solver {
   }
 
   /**
+   * setMethod.
    * @param parMethod A MethodSelector.
    */
   public static void setMethod(MethodSelector parMethod) {
@@ -619,6 +650,7 @@ public class Solver {
   }
 
   /**
+   * getSolve.
    * @return The solve.
    */
   public static boolean getSolve() {
@@ -626,6 +658,7 @@ public class Solver {
   }
 
   /**
+   * getMethod.
    * @return The method.
    */
   public static MethodSelector getMethod() {
@@ -633,6 +666,7 @@ public class Solver {
   }
 
   /**
+   * getProblem.
    * @return The problem.
    */
   public static ModelSelector getProblem() {
@@ -640,6 +674,7 @@ public class Solver {
   }
   
   /**
+   * getConstitutiveModelType.
    * @return The constitutive model type (local x non-local).
    * */
   public static ConstModelType getConstitutiveModelType() {
@@ -647,6 +682,7 @@ public class Solver {
   }
   
   /**
+   * getDistributionFunction.
    * @return The distribution function for non-local constitutive models.
    * */
   public static DistributionFunction getDistributionFunction() {
@@ -654,6 +690,7 @@ public class Solver {
   }
 
   /**
+   * setPrintAndWriteParameters.
    * @param parPrint A boolean.
    * @param parWrite A boolean.
    * @param parFolderWithModelParameters A boolean.
@@ -669,6 +706,7 @@ public class Solver {
   }
 
   /**
+   * getPrint.
    * @return The print.
    */
   public static boolean getPrint() {
@@ -676,6 +714,7 @@ public class Solver {
   }
 
   /**
+   * getWrite.
    * @return The write.
    */
   public static boolean getWrite() {
@@ -683,6 +722,7 @@ public class Solver {
   }
 
   /**
+   * getFolderWithModelParameters.
    * @return The folderWithModelParameters.
    */
   public static boolean getFolderWithModelParameters() {
@@ -690,6 +730,7 @@ public class Solver {
   }
 
   /**
+   * getFolderWithLoadParameters.
    * @return The folderWithLoadParameters.
    */
   public static boolean getFolderWithLoadParameters() {
@@ -697,6 +738,7 @@ public class Solver {
   }
 
   /**
+   * setElementsContinuity.
    * @param parBoundaryElementsContinuity A BoundaryContinuity.
    * @param parBoundaryLambda A double.
    * @param parBoundaryDeltaTheta A double.
@@ -715,6 +757,7 @@ public class Solver {
   }
 
   /**
+   * getBoundaryElementsContinuity.
    * @return The boundaryElementsContinuity.
    */
   public static BoundaryContinuity getBoundaryElementsContinuity() {
@@ -722,6 +765,7 @@ public class Solver {
   }
 
   /**
+   * getBoundaryLambda.
    * @return The boundaryLambda.
    */
   public static double getBoundaryLambda() {
@@ -729,6 +773,7 @@ public class Solver {
   }
 
   /**
+   * getBoundaryDeltaTheta.
    * @return The boundaryDeltaTheta.
    */
   public static double getBoundaryDeltaTheta() {
@@ -736,6 +781,7 @@ public class Solver {
   }
 
   /**
+   * getDomainElementsContinuity.
    * @return The domainElementsContinuity.
    */
   public static DomainContinuity getDomainElementsContinuity() {
@@ -743,6 +789,7 @@ public class Solver {
   }
 
   /**
+   * getDomainLambda.
    * @return The domainLambda.
    */
   public static double getDomainLambda() {
@@ -750,6 +797,7 @@ public class Solver {
   }
 
   /**
+   * setElementsShapesTypes.
    * @param parShapeType1D A String.
    * @param parShapeType2D A String.
    * @param parShapeType3D A String.
@@ -763,6 +811,7 @@ public class Solver {
   }
 
   /**
+   * setElementsGeometries.
    * @param parElementsGeometry2D A ElementsGeometry2DSelector.
    * @param parElementsGeometry3D A ElementsGeometry3DSelector.
    */
@@ -774,6 +823,7 @@ public class Solver {
   }
 
   /**
+   * setDomainDiscretization.
    * @param parDomainDiscretization A boolean.
    * @param parAllowStrayNodes A boolean.
    */
@@ -785,6 +835,7 @@ public class Solver {
   }
 
   /**
+   * setDomainDiscretization.
    * @param parDomainDiscretization A boolean.
    * @param parProgressiveCellActivation A boolean.
    * @param parAllowStrayNodes A boolean.
@@ -798,6 +849,7 @@ public class Solver {
   }
 
   /**
+   * getShapeType1D.
    * @return The shapeType1D.
    */
   public static String getShapeType1D() {
@@ -805,6 +857,7 @@ public class Solver {
   }
 
   /**
+   * getShapeType2D.
    * @return The shapeType2D.
    */
   public static String getShapeType2D() {
@@ -812,6 +865,7 @@ public class Solver {
   }
 
   /**
+   * getShapeType3D.
    * @return The shapeType3D.
    */
   public static String getShapeType3D() {
@@ -819,6 +873,7 @@ public class Solver {
   }
 
   /**
+   * getElementsGeometry2D.
    * @return The elementsGeometry2D.
    */
   public static ElementsGeometry2DSelector getElementsGeometry2D() {
@@ -826,6 +881,7 @@ public class Solver {
   }
 
   /**
+   * getElementsGeometry3D.
    * @return The elementsGeometry3D.
    */
   public static ElementsGeometry3DSelector getElementsGeometry3D() {
@@ -833,6 +889,7 @@ public class Solver {
   }
 
   /**
+   * getDomainDiscretization.
    * @return The domainDiscretization.
    */
   public static boolean getDomainDiscretization() {
@@ -840,6 +897,7 @@ public class Solver {
   }
 
   /**
+   * getProgressiveCellActivation.
    * @return The progressiveCellActivation.
    */
   public static boolean getProgressiveCellActivation() {
@@ -847,6 +905,7 @@ public class Solver {
   }
   
   /**
+   * getInternalPoints.
    * @return The internalPoints.
    */
   public static boolean getInternalPoints() {
@@ -854,6 +913,7 @@ public class Solver {
   }
 
   /**
+   * getAllowStrayNodes.
    * @return The allowStrayNodes.
    */
   public static boolean getAllowStrayNodes() {
@@ -861,6 +921,7 @@ public class Solver {
   }
 
   /**
+   * setDiscretizationFactors.
    * @param parInitial A int.
    * @param parFinal A int.
    * @param parStep A int.
@@ -874,6 +935,7 @@ public class Solver {
   }
 
   /**
+   * setNumberOfSteps.
    * @param parInitial A int.
    * @param parFinal A int.
    * @param parStep A int.
@@ -887,6 +949,7 @@ public class Solver {
   }
 
   /**
+   * setSizeFactors.
    * @param parInitial A int.
    * @param parFinal A int.
    * @param parStep A int.
@@ -900,6 +963,8 @@ public class Solver {
   }
 
   /**
+   * getDiscretizationFactorInitial.
+   * getDiscretizationFactorInitial.
    * @return The discretizationFactorInitial.
    */
   public static int getDiscretizationFactorInitial() {
@@ -907,6 +972,7 @@ public class Solver {
   }
 
   /**
+   * getDiscretizationFactorFinal.
    * @return The discretizationFactorFinal.
    */
   public static int getDiscretizationFactorFinal() {
@@ -914,6 +980,7 @@ public class Solver {
   }
 
   /**
+   * getDiscretizationFactorStep.
    * @return The discretizationFactorStep.
    */
   public static int getDiscretizationFactorStep() {
@@ -921,6 +988,7 @@ public class Solver {
   }
 
   /**
+   * getNumberOfStepsInitial.
    * @return The numberOfStepsInitial.
    */
   public static int getNumberOfStepsInitial() {
@@ -928,6 +996,7 @@ public class Solver {
   }
 
   /**
+   * getNumberOfStepsFinal.
    * @return The numberOfStepsFinal.
    */
   public static int getNumberOfStepsFinal() {
@@ -935,6 +1004,7 @@ public class Solver {
   }
 
   /**
+   * getNumberOfStepsStep.
    * @return The numberOfStepsStep.
    */
   public static int getNumberOfStepsStep() {
@@ -942,6 +1012,7 @@ public class Solver {
   }
 
   /**
+   * getSizeFactorInitial.
    * @return The sizeFactorInitial.
    */
   public static int getSizeFactorInitial() {
@@ -949,6 +1020,7 @@ public class Solver {
   }
 
   /**
+   * getSizeFactorFinal.
    * @return The sizeFactorFinal.
    */
   public static int getSizeFactorFinal() {
@@ -956,6 +1028,7 @@ public class Solver {
   }
 
   /**
+   * getSizeFactorStep.
    * @return The sizeFactorStep.
    */
   public static int getSizeFactorStep() {
@@ -963,6 +1036,7 @@ public class Solver {
   }
 
   /**
+   * setFirstBieFormulations.
    * @param parFirstBie A FirstBIESelector.
    * @param parFirstBieBoundaryFormulation A FirstBIEFormulation.
    * @param parFirstBieDomainFormulation A FirstBIEFormulation.
@@ -976,6 +1050,7 @@ public class Solver {
   }
 
   /**
+   * setSecondBieFormulations.
    * @param parSecondBie A SecondBIESelector.
    * @param parSecondBieBoundaryFormulation A SecondBIEFormulation.
    * @param parSecondBieDomainFormulation A SecondBIEFormulation.
@@ -989,6 +1064,7 @@ public class Solver {
   }
 
   /**
+   * setBiesInitialField.
    * @param parNonLinearInitialField A String.
    */
   public static void setBiesInitialField(String parNonLinearInitialField) {
@@ -996,6 +1072,7 @@ public class Solver {
   }
 
   /**
+   * getFirstBie.
    * @return The firstBie.
    */
   public static FirstBieSelector getFirstBie() {
@@ -1003,6 +1080,7 @@ public class Solver {
   }
 
   /**
+   * getFirstBieBoundaryFormulation.
    * @return The firstBieBoundaryFormulation.
    */
   public static FirstBieFormulation getFirstBieBoundaryFormulation() {
@@ -1010,6 +1088,7 @@ public class Solver {
   }
 
   /**
+   * getFirstBieDomainFormulation.
    * @return The firstBieDomainFormulation.
    */
   public static FirstBieFormulation getFirstBieDomainFormulation() {
@@ -1017,6 +1096,7 @@ public class Solver {
   }
 
   /**
+   * getSecondBie.
    * @return The secondBie.
    */
   public static SecondBieSelector getSecondBie() {
@@ -1024,6 +1104,7 @@ public class Solver {
   }
 
   /**
+   * getSecondBieBoundaryFormulation.
    * @return The secondBieBoundaryFormulation.
    */
   public static SecondBieFormulation getSecondBieBoundaryFormulation() {
@@ -1031,6 +1112,7 @@ public class Solver {
   }
 
   /**
+   * getSecondBieDomainFormulation.
    * @return The secondBieDomainFormulation.
    */
   public static SecondBieFormulation getSecondBieDomainFormulation() {
@@ -1038,6 +1120,7 @@ public class Solver {
   }
 
   /**
+   * getNonLinearInitialField.
    * @return The nonLinearInitialField.
    */
   public static String getNonLinearInitialField() {
@@ -1115,6 +1198,7 @@ public class Solver {
     POTENTIAL,EXPLICIT, IMPLICIT, IMPLICITR, NONLOCAL_IMPLICIT;
 
     /**
+     * create.
      * @return A BemAssembler.
      */
     public static BemAssembler create() {

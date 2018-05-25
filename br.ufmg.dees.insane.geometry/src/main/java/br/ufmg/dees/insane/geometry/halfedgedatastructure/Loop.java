@@ -61,6 +61,7 @@ public class Loop implements Serializable {
   }
 
   /**
+   * getHalfEdgeList.
    * @return Returns the halfEdgeList.
    */
   public List<HalfEdge> getHalfEdgeList() {
@@ -68,6 +69,7 @@ public class Loop implements Serializable {
   }
 
   /**
+   * setHalfEdgeList.
    * @param halfEdgeList The halfEdgeList to set.
    */
   public void setHalfEdgeList(LinkedList<HalfEdge> halfEdgeList) {
@@ -75,6 +77,7 @@ public class Loop implements Serializable {
   }
 
   /**
+   * getFace.
    * @return Returns the face.
    */
   public Face getFace() {
@@ -82,6 +85,7 @@ public class Loop implements Serializable {
   }
 
   /**
+   * setFace.
    * @param face The face to set.
    */
   public void setFace(Face face) {
@@ -89,6 +93,7 @@ public class Loop implements Serializable {
   }
 
   /**
+   * getId.
    * @return Returns the id.
    */
   public String getId() {
@@ -96,6 +101,7 @@ public class Loop implements Serializable {
   }
 
   /**
+   * setId.
    * @param id The id to set.
    */
   public void setId(String id) {

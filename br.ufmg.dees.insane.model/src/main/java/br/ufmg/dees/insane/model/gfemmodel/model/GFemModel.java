@@ -84,6 +84,7 @@ public class GFemModel extends FemModel {
   private boolean onlyOneCrack = false;
 
   /**
+   * getEnrichList.
    * @return Enrichment's list.
    */
   public ArrayList<EnrichmentType> getEnrichList() {

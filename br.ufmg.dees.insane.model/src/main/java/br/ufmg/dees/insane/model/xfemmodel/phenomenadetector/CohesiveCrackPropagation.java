@@ -60,6 +60,7 @@ public class CohesiveCrackPropagation extends PhenomenaDetector {
   }
 
   /**
+   * getTensileStrength.
    * @return Returns the tensileStrength.
    */
   public double getTensileStrength() {
@@ -67,6 +68,7 @@ public class CohesiveCrackPropagation extends PhenomenaDetector {
   }
 
   /**
+   * setTensileStrength.
    * @param tensileStrength The tensileStrength to set.
    */
   public void setTensileStrength(double tensileStrength) {

@@ -32,11 +32,14 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import com.jogamp.opengl.GL2;
+import com.jogamp.opengl.util.gl2.GLUT;
 
 import java.awt.Color;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Shape;
+import java.text.DecimalFormat;
+import java.text.NumberFormat;
 import java.util.ArrayList;
 
 /**
@@ -58,6 +61,9 @@ public class DiagramDraw extends Draw {
   private float width = 1.0f;
   private boolean fillOnOff = false;
   private boolean lineOnOff = true;
+  private boolean valuesOnOff = false;
+  private GLUT glut = new GLUT();
+  private Color valuesColour;
 
   /**
    * Constructor.
@@ -76,7 +82,7 @@ public class DiagramDraw extends Draw {
 
   @Override
   public void draw(GL2 gl) {
-    if (lineOnOff) {
+    if (lineOnOff && !fillOnOff) {
 
       gl.glLineWidth(1.0f);
       gl.glBegin(GL2.GL_LINE_STRIP);
@@ -96,6 +102,59 @@ public class DiagramDraw extends Draw {
 
       gl.glEnd();
       gl.glFlush();
+
+    } else if (lineOnOff && fillOnOff) {
+      gl.glLineWidth(1.0f);
+      gl.glBegin(GL2.GL_POLYGON);
+
+
+      float[] colors = new float[3];
+      this.getColor().getRGBColorComponents(colors);
+      gl.glColor3f(colors[0], colors[1], colors[2]);
+
+      gl.glVertex3d(vi.getX(), vi.getY(), vi.getZ());
+
+      for (int i = 0; i < points.size(); i++) {
+        IPoint3d p = toGlobal(points.get(i));
+        gl.glVertex3d(p.getX(), p.getY(), p.getZ());
+      }
+
+      gl.glVertex3d(vf.getX(), vf.getY(), vf.getZ());
+
+      gl.glEnd();
+      gl.glFlush();
+    }
+    
+    if (valuesOnOff) {
+      
+      //The value at the first node
+      IPoint3d p1 = points.get(0);
+      IPoint3d p1Global = toGlobal(p1);
+      float x = (float) (p1Global.getX());
+      float y = (float) (p1Global.getY());
+      float z = (float) (p1Global.getZ());
+
+      NumberFormat numberFormat = new DecimalFormat("0.######");
+//      numberFormat.setMaximumFractionDigits(3);
+      
+      double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit() / 200.0;
+
+      float[] colors = new float[3];
+      this.valuesColour.getRGBColorComponents(colors);
+      gl.glColor3f(colors[0], colors[1], colors[2]);
+      
+      gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
+      glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "" + numberFormat.format(p1.getY()));
+      
+      //The value at the second node
+      IPoint3d p2 = points.get(points.size() - 1);
+      IPoint3d p2Global = toGlobal(p2);
+      x = (float) (p2Global.getX());
+      y = (float) (p2Global.getY());
+      z = (float) (p2Global.getZ());
+
+      gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
+      glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "" + numberFormat.format(p2.getY()));
 
     }
 
@@ -335,6 +394,34 @@ public class DiagramDraw extends Draw {
    */
   public void setValues(ArrayList<IPoint3d> values) {
     this.values = values;
+  }
+
+  /**
+   * @return the valuesOnOff
+   */
+  public boolean isValuesOnOff() {
+    return valuesOnOff;
+  }
+
+  /**
+   * @param valuesOnOff the valuesOnOff to set
+   */
+  public void setValuesOnOff(boolean valuesOnOff) {
+    this.valuesOnOff = valuesOnOff;
+  }
+
+  /**
+   * @return the labelColour
+   */
+  public Color getValuesColour() {
+    return valuesColour;
+  }
+
+  /**
+   * @param labelColour the labelColour to set
+   */
+  public void setValuesColour(Color labelColour) {
+    this.valuesColour = labelColour;
   }
 
 }

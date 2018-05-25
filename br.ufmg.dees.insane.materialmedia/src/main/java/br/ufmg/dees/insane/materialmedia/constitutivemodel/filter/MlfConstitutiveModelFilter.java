@@ -56,6 +56,7 @@ public class MlfConstitutiveModelFilter extends UnifiedConstitutiveModelFilter i
   }
 
   /**
+   * getElasticTensor.
    * @param am The analysis model.
    * @param mat The material model.
    * @param cv The constitutives variables.
@@ -66,6 +67,7 @@ public class MlfConstitutiveModelFilter extends UnifiedConstitutiveModelFilter i
   }
 
   /**
+   * getComplianceTensor.
    * @param am The analysis model.
    * @param mat The material model.
    * @param cv The constitutives variables.

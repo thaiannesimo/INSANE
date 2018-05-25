@@ -55,9 +55,9 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 
 /**
+ * INotePad.
  * @author Penna, Samuel
- * @since august 2007 Adapted from "Bloco de Notas" Autor: Felipe Borges Alves
- *        Email: fbafelipe@zipmail.com.br
+ * @since august 2007 Adapted from "Bloco de Notas" Autor: Felipe Borges Alves Email: fbafelipe@zipmail.com.br
  */
 public class INotePad extends JFrame implements ActionListener {
 
@@ -105,8 +105,7 @@ public class INotePad extends JFrame implements ActionListener {
       }
     });
     setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
-    Image ico = Toolkit.getDefaultToolkit()
-        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     this.setIconImage(ico);
     this.setSize(600, 410);
 
@@ -239,7 +238,7 @@ public class INotePad extends JFrame implements ActionListener {
       try {
         Thread.sleep(100);
       } catch (Exception erro) {
-        //does nothing
+        // does nothing
       }
     }
   }
@@ -319,7 +318,6 @@ public class INotePad extends JFrame implements ActionListener {
 
   /**
    * Save as.
-   * 
    * @param file the file
    */
   private void saveAs(String file) {
@@ -345,8 +343,7 @@ public class INotePad extends JFrame implements ActionListener {
       this.setVisible(false);
       this.dispose();
     } else {
-      int aux = JOptionPane.showConfirmDialog(null, "Save the file?", "Bloco de Notas",
-          JOptionPane.YES_NO_CANCEL_OPTION);
+      int aux = JOptionPane.showConfirmDialog(null, "Save the file?", "Bloco de Notas", JOptionPane.YES_NO_CANCEL_OPTION);
       if (aux == JOptionPane.YES_OPTION) {
         saveAs(folder + title);
         this.setVisible(false);
@@ -365,8 +362,7 @@ public class INotePad extends JFrame implements ActionListener {
   private void timeDate() {
     Date data = new Date();
     String txt = data.toString();
-    String txt2 = textArea.getText().substring(0, textArea.getSelectionStart()) + txt
-        + textArea.getText().substring(textArea.getSelectionEnd());
+    String txt2 = textArea.getText().substring(0, textArea.getSelectionStart()) + txt + textArea.getText().substring(textArea.getSelectionEnd());
     textArea.setText(txt2);
   }
 
@@ -383,7 +379,7 @@ public class INotePad extends JFrame implements ActionListener {
     } else {
       path = JOptionPane.showInputDialog(null, "Find:", path);
     }
-    
+
     if (path != null) {
       path = path.toLowerCase();
       pesquisa = txt.indexOf(path);
@@ -397,7 +393,6 @@ public class INotePad extends JFrame implements ActionListener {
 
   /**
    * Find next.
-   * 
    * @param begin the start point.
    */
   private void findNext(boolean begin) {
@@ -486,6 +481,7 @@ public class INotePad extends JFrame implements ActionListener {
   }
 
   /**
+   * Main method.
    * @param args arguments.
    */
   public static void main(String[] args) {

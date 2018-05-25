@@ -1,0 +1,8 @@
+#Organize Import Order
+#Tue May 08 16:54:56 BRT 2018
+5=org
+4=junit
+3=javax
+2=java
+1=com
+0=br.ufmg.dees.insane

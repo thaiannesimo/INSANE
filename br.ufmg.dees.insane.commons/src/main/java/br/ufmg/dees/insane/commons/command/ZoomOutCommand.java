@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
+ * ZoomOutCommand.
  * @author Samuel Silva Penna, Debora Cordeiro
  * @since 12/04/2009.
  */
@@ -39,7 +40,6 @@ public class ZoomOutCommand implements Command {
 
   /**
    * The constructor.
-   * 
    * @param parent the InternalInterfaceCrossSection
    */
   public ZoomOutCommand(InternalInterface parent) {
@@ -60,8 +60,7 @@ public class ZoomOutCommand implements Command {
 
     ((IView) parent.getView()).getViewState().setLimits(newLimits);
     ((IView) parent.getView()).getViewState().setLimitsHasChanged(true);
-    ((IView) parent.getView()).getDrawingArea().setLimits(newLimits[0], newLimits[1], newLimits[2], newLimits[3],
-        newLimits[4], newLimits[5]);
+    ((IView) parent.getView()).getDrawingArea().setLimits(newLimits[0], newLimits[1], newLimits[2], newLimits[3], newLimits[4], newLimits[5]);
     ((IView) parent.getView()).getDrawingArea().display();
   }
 

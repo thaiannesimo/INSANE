@@ -47,6 +47,7 @@ public class DiagramVisualizable implements Visualizable, Serializable {
   private Color color = Color.GRAY;
   private String label = "";
   private Color labelColor = Color.GRAY;
+  private Color valuesColor = Color.WHITE;
   private String labelFontType = "Arial";
   private int labelSize = 10;
   private byte labelStyle = Font.PLAIN;
@@ -54,6 +55,7 @@ public class DiagramVisualizable implements Visualizable, Serializable {
   private boolean isOn = true;
   private boolean isLineOn = true;
   private boolean isFillOn = false;
+  private boolean isValuesOn = false;
   private ArrayList<String> keyValues = new ArrayList<String>();
   private HashMap<String, Color> colorsMap = new HashMap<String, Color>();
   private double[] deformedScale = { 1.0, 1.0, 1.0 };
@@ -377,6 +379,34 @@ public class DiagramVisualizable implements Visualizable, Serializable {
    */
   public void setFillOn(boolean isFillOn) {
     this.isFillOn = isFillOn;
+  }
+
+  /**
+   * @return the isValuesOn
+   */
+  public boolean isValuesOn() {
+    return isValuesOn;
+  }
+
+  /**
+   * @param isValuesOn the isValuesOn to set
+   */
+  public void setValuesOn(boolean isValuesOn) {
+    this.isValuesOn = isValuesOn;
+  }
+
+  /**
+   * @return the valuesColor
+   */
+  public Color getValuesColor() {
+    return valuesColor;
+  }
+
+  /**
+   * @param valuesColor the valuesColor to set
+   */
+  public void setValuesColor(Color valuesColor) {
+    this.valuesColor = valuesColor;
   }
 
 }

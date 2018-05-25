@@ -39,6 +39,7 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 
 /**
+ * Bilinear class.
  * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
  * @since September, 2014.
  */
@@ -49,7 +50,6 @@ public class Bilinear {
 
   /**
    * The constructor.
-   * 
    * @param transfiniteMeshConstructor transfiniteMeshConstructor
    */
   public Bilinear(TransfiniteMapping transfiniteMeshConstructor) {

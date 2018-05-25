@@ -141,6 +141,7 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
   }
 
   /**
+   * getNodeControl.
    * @return Returns the nodeControl.
    */
   public String getNodeControl() {
@@ -156,6 +157,7 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
   }
 
   /**
+   * getDirectionControl.
    * @return Returns the directionControl.
    */
   public int getDirectionControl() {

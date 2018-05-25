@@ -63,6 +63,7 @@ public abstract class EnrichmentFunction implements java.io.Serializable {
   }
 
   /**
+   * getLabel.
    * @return Returns the label.
    */
   public String getLabel() {
@@ -70,6 +71,7 @@ public abstract class EnrichmentFunction implements java.io.Serializable {
   }
 
   /**
+   * setLabel.
    * @param label The label to set.
    */
   public void setLabel(String label) {
@@ -77,6 +79,7 @@ public abstract class EnrichmentFunction implements java.io.Serializable {
   }
 
   /**
+   * getActiveEnrItem.
    * @return Returns the activeEnrItem.
    */
   public EnrichmentItem getActiveEnrItem() {
@@ -84,6 +87,7 @@ public abstract class EnrichmentFunction implements java.io.Serializable {
   }
 
   /**
+   * setActiveEnrItem.
    * @param activeEnrItem The activeEnrItem to set.
    */
   public void setActiveEnrItem(EnrichmentItem activeEnrItem) {
@@ -91,6 +95,7 @@ public abstract class EnrichmentFunction implements java.io.Serializable {
   }
 
   /**
+   * getMyEnrItems.
    * @return Returns the myEnrItems.
    */
   public List<EnrichmentItem> getMyEnrItems() {
@@ -98,6 +103,7 @@ public abstract class EnrichmentFunction implements java.io.Serializable {
   }
 
   /**
+   * setMyEnrItems.
    * @param myEnrItems The myEnrItems to set.
    */
   public void setMyEnrItems(List<EnrichmentItem> myEnrItems) {
@@ -105,6 +111,7 @@ public abstract class EnrichmentFunction implements java.io.Serializable {
   }
 
   /**
+   * setMyEnrItem.
    * @param enrItem The enrichment item to set.
    */
   public void setMyEnrItem(EnrichmentItem enrItem) {

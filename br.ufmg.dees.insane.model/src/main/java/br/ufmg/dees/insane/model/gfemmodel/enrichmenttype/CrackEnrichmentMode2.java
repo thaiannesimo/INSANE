@@ -504,6 +504,7 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
   }
 
   /**
+   * geometricProperties.
    * @param coordinates coordinates.
    * @return list.
    */
@@ -568,6 +569,7 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
   }
 
   /**
+   * getQ.
    * @return q.
    */
   public double getQ() {
@@ -575,6 +577,7 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
   }
 
   /**
+   * setQ.
    * @param q q.
    */
   public void setQ(double q) {
@@ -614,6 +617,7 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
   }
 
   /**
+   * getLambda.
    * @return lambda.
    */
   public double getLambda() {
@@ -621,6 +625,7 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
   }
 
   /**
+   * setLambda.
    * @param lambda to set.
    */
   public void setLambda(double lambda) {
