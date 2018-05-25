@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
@@ -226,6 +227,19 @@ public class GlobalSetuperGfem2 extends GlobalSetuperGfem {
       v2.setElement(i, v.get(i));
     }
     return (v2);
+  }
+  
+  /**
+   * Method to maps the degenerations of the local model to the global model.
+   * 
+   * @author Larissa Novelli
+   * 
+   */
+  public void mapDegenerationsLocaltoGlobalModel() {
+    Model globalModel = simulationManager.getGlobalLocalDataManager().getGlobalModel();
+    Model localModel = simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
+    simulationManager.getGlobalLocalDataManager().mapIntegrationPointsBetweenModels2(localModel, globalModel);
+    
   }
 
 } // end class

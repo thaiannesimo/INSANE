@@ -5,6 +5,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukart;
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukartSimo;
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukartVree;
@@ -13,6 +14,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicr
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationOzbolt;
 import br.ufmg.dees.insane.materialmedia.degeneration.PlaneShellThickness;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegeneration;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
@@ -20,6 +22,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -849,6 +852,62 @@ public class GlobalLocalDataManager extends ModelDataManager {
       }
     }
     return globalElements;
+  }
+  
+  /**
+   * Maps all the integration points (degenerations) of a model to other one.
+   * 
+   * <p>It maps the natural coordinates of all 'model1'-integration points to natural coordinates
+   * within 'model2' domain and return a list of new degenerations (which have a mapped
+   * Representation).
+   * 
+   * @author Larissa Novelli
+   * 
+   * @param modelOne The model containing the integration points to be mapped.
+   * @param modelTwo The other model in which the integration points will be mapped.
+   */
+  public void mapIntegrationPointsBetweenModels2(Model modelOne, Model modelTwo) {
+
+    // Getting a degeneration (integration point) of model1
+    for (Element elemInOne : modelOne.getElementsList()) {
+
+      for (Degeneration dgnInOne : elemInOne.getDegenerations()) {
+
+        // Getting the cartesian coords. of the degeneration
+        double[] dgnNaturalCoordsInOne = dgnInOne.getRepresentation().getNaturalcoords().toDouble();
+        IVector dgnCartesianCoordsVec = elemInOne.getCartesianPointCoords(dgnNaturalCoordsInOne);
+        IPoint3d dgnCartesianCoords = new IPoint3d(dgnCartesianCoordsVec.toDoubleArray());
+
+        // Looping the elements of model2 to check where the degeneration lies
+        for (Element elemInTwo : modelTwo.getElementsList()) {
+
+          // Checking if the degeneration is inside the current element of model2
+          boolean dgnBelongsToElemInTwo = ComputationalGeometry.isPointInOrOnPolygonByRayCast2(elemInTwo.getVertices2(),
+              dgnCartesianCoords);
+          if (dgnBelongsToElemInTwo) {
+            /*
+             * Get the nat. coords. of the dgn. and then clone the dgn. and change its
+             * Representation nat. coords. Then break! (so 'dgn' will be mapped to the first looped
+             * element in model2 elements list - 'dgn' could fall inside or on the edge of
+             * 'elemInTwo')
+             * "When the constitutive models (CM) are different it would be necessary to change the CM"
+             * - HM
+             */
+            INaturalCoords dgnNaturalCoordsInTwo = elemInTwo.getNaturalCoords2(dgnCartesianCoords);
+            Representation additionalRepresentation = new Representation();
+            additionalRepresentation.setAnalysisModel(dgnInOne.getRepresentation().getAnalysisModel());
+            additionalRepresentation.setCm(dgnInOne.getRepresentation().getCm());
+            additionalRepresentation.setConstitutiveVariables(dgnInOne.getRepresentation().getConstitutiveVariables());
+            additionalRepresentation.setPreviousVariables(dgnInOne.getRepresentation().getPreviousVariables());
+            additionalRepresentation.setWeight(dgnInOne.getRepresentation().getWeight());
+            additionalRepresentation.setNaturalcoords(dgnNaturalCoordsInTwo);
+            ((GlobalLocalDegeneration) dgnInOne).setAdditionalRepresentation(additionalRepresentation);
+            ((GFemElement) elemInTwo).getAdditionalDegenerations().add(dgnInOne);
+            break;
+          }
+        }
+      }
+    }
   }
 
   // # END DATA MANAGEMENT METHODS #
