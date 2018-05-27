@@ -426,6 +426,7 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
     dpv.addPointValue(0.0);
     int numb = numericalModel.getNodesList().size() - 1 ;
     load.setNodalValues(numericalModel.getNodesList().get(numb), dpv);
+    //load.setNodalValues(numericalModel.getNodesList().get(4), dpv);
 
     ScalarFunction sf = new ConstantFunction();
     sf.setLabel("sf");

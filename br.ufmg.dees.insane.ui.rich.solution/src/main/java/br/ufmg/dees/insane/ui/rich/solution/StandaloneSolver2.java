@@ -60,6 +60,9 @@ public class StandaloneSolver2 {
    * DIRECTORY. FOR CONVENIENCE AND GENERALIZATION THE FOLLOWING DIRECTORY IS
    * SET.
    */
+  // public static final String ROOT_PATH = System.getProperty("user.home") +
+  // File.separator + "InsaneSimulations" + File.separator +
+  // "TesteSimplificado";
   public static final String ROOT_PATH = System.getProperty("user.home") + File.separator + "InsaneSimulations";
 
   /**
