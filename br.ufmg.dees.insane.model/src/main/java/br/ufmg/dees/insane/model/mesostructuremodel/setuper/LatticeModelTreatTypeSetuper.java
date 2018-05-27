@@ -1294,7 +1294,7 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
           // The elm dgns will be changed, so...
           // The full body lenght
           double[] coordElementNode = new double[3];
-          double lenght = ((FrameElement) element).getLength();
+          //double lenght = ((FrameElement) element).getLength();
           double x1 = ((FrameElement) element).getNode(0).getCoords()[0];
           double x2 = ((FrameElement) element).getNode(1).getCoords()[0];
           double y1 = ((FrameElement) element).getNode(0).getCoords()[1];
@@ -1303,7 +1303,7 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
           double b = y1 - x1 * a;
           // PAssando por nó
           coordElementNode = ((FrameElement) element).getNode(i).getCoords();
-          double[] coorAlternative = barycentre.getCoords();
+          //double[] coorAlternative = barycentre.getCoords();
           if ((coordElementNode[0] - barycentre.getX()) < 0.001 & (coordElementNode[1] - barycentre.getY() < 0.001)) {
             Node newNode = new Node();
             newNode.setNodeValues(
@@ -1533,6 +1533,10 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
     } // end for each dgn (matrix)
   }
 
+  /**
+   * TO DO. 
+   * @param model inputed to get load.
+   */
   public void transferLoadToPointLoad(Model model) {
     for (FemLoading load : model.getLoadingList()) {
       HashMap<Element, ArrayList<PointLoad>> originalLoading = load.getElmPointLoads();
