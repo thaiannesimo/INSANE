@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
@@ -177,13 +178,7 @@ public class GlobalSetuperGfem2 extends GlobalSetuperGfem {
       for (Degeneration globalLocaldegeneration : globalElement.getDegenerations()) {
         IVector nCgC = globalElement
             .getCartesianPointCoords(globalLocaldegeneration.getRepresentation().getNaturalcoords().toDouble());
-        IPoint3d point = new IPoint3d();
-        double x = nCgC.getElement(0);
-        double y = nCgC.getElement(1);
-        double z = nCgC.getElement(2);
-        point.setX(x);
-        point.setY(y);
-        point.setZ(z);
+        IPoint3d point = new IPoint3d(nCgC.toDoubleArray());
         ArrayList<Element> localElements = simulationManager.getGlobalLocalDataManager()
             .getLocalElementsOfPoint3D(point);
         if (localElements.size() != 0) {
@@ -196,6 +191,55 @@ public class GlobalSetuperGfem2 extends GlobalSetuperGfem {
             .setDegenerationElements(GlobalLocalDegeneration.GLOBAL_ELEMENT, globalElement);
       }
     }
+  }
+  
+  /**
+   * Returns the vector with Dof extra refer enrichment global local.
+   * 
+   * @author Larissa Novelli
+   * @param vector Vector.
+   * @return v2 Vector.
+   * 
+   */
+  public IVector getVectorwithDofExtra(IVector vector) {
+    ArrayList<Double> v = new ArrayList<Double>();
+    int cont1 = 0;
+    ListIterator<Node> nodes = simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList()
+        .listIterator();
+    while (nodes.hasNext()) {
+      Node globalNode = nodes.next();
+      for (int i = 0; i < globalNode.getNodeValues(Node.DOF_LABELS).getSize(); i++) {
+        int eq1 = globalNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+        if (eq1 > 0) {
+          if (globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue(i).equalsIgnoreCase("gl1")) {
+            v.add(0.0);
+          } else if (globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue(i).equalsIgnoreCase("gl2")) {
+            v.add(0.0);          
+          } else {
+            v.add(vector.getElement(cont1));
+            cont1++;
+          }
+        }
+      }
+    }
+    IVector v2 = new IVector(v.size());
+    for (int i = 0; i < v.size(); i++) {
+      v2.setElement(i, v.get(i));
+    }
+    return (v2);
+  }
+  
+  /**
+   * Method to maps the degenerations of the local model to the global model.
+   * 
+   * @author Larissa Novelli
+   * 
+   */
+  public void mapDegenerationsLocaltoGlobalModel() {
+    Model globalModel = simulationManager.getGlobalLocalDataManager().getGlobalModel();
+    Model localModel = simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
+    simulationManager.getGlobalLocalDataManager().mapIntegrationPointsBetweenModels2(localModel, globalModel);
+    
   }
 
 } // end class
