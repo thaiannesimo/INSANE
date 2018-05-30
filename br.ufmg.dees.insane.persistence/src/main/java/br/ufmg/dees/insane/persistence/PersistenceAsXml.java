@@ -26,6 +26,38 @@
 
 package br.ufmg.dees.insane.persistence;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+import java.io.Serializable;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Observable;
+import java.util.Observer;
+import java.util.Set;
+import java.util.StringTokenizer;
+import java.util.Vector;
+
+import javax.xml.namespace.QName;
+import javax.xml.stream.XMLInputFactory;
+import javax.xml.stream.XMLOutputFactory;
+import javax.xml.stream.XMLStreamReader;
+import javax.xml.stream.XMLStreamWriter;
+
+import org.apache.axiom.om.OMAbstractFactory;
+import org.apache.axiom.om.OMDocument;
+import org.apache.axiom.om.OMElement;
+import org.apache.axiom.om.OMFactory;
+import org.apache.axiom.om.OMNamespace;
+import org.apache.axiom.om.impl.builder.StAXOMBuilder;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.CompositeAnalysisModel;
@@ -232,7 +264,6 @@ import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
-import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GxFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudHexahedralCell;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudMfreeCell;
@@ -360,45 +391,12 @@ import br.ufmg.dees.insane.util.weightfunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.NodeDisplacement;
 import br.ufmg.dees.insane.util.xfem.NodeDof;
 import br.ufmg.dees.insane.util.xfem.Segment;
-
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.OutputStream;
-import java.io.Serializable;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.Observable;
-import java.util.Observer;
-import java.util.Set;
-import java.util.StringTokenizer;
-import java.util.Vector;
-
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
 import vtk.vtkCellArray;
 import vtk.vtkIdList;
 import vtk.vtkPoints;
 import vtk.vtkUnstructuredGrid;
 import vtk.vtkUnstructuredGridWriter;
-
-import javax.xml.namespace.QName;
-import javax.xml.stream.XMLInputFactory;
-import javax.xml.stream.XMLOutputFactory;
-import javax.xml.stream.XMLStreamReader;
-import javax.xml.stream.XMLStreamWriter;
-
-import org.apache.axiom.om.OMAbstractFactory;
-import org.apache.axiom.om.OMDocument;
-import org.apache.axiom.om.OMElement;
-import org.apache.axiom.om.OMFactory;
-import org.apache.axiom.om.OMNamespace;
-import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 
 /**
  * A class representing PersistenceAiosXML using XML Schema for validation and Axiom (Axis2) to handle xml files. The
@@ -4861,7 +4859,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 ((NonLinearPrescribedDegeneration) dg).setMaterial(model.getMaterial(text));
               } else if (dg instanceof XfemPrescribedDegeneration) {
                 ((XfemPrescribedDegeneration) dg).setMaterial(model.getMaterial(text));
-              } 
+              }
             } // end of Read "<CSMaterial ...>"
 
             // Read "<FormFactorY ...>"
@@ -5106,8 +5104,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               // end a Read "<IntegrationPointType>"
             }
 
-            if (this.getModel().getProblemDriver() instanceof GFemParametric || this.getModel().getProblemDriver() instanceof GFemPhysicallyNonLinear
-                || this.getModel().getProblemDriver() instanceof GxFemPhysicallyNonLinear) {
+            if (this.getModel().getProblemDriver() instanceof GFemParametric || this.getModel().getProblemDriver() instanceof GFemPhysicallyNonLinear) {
               Element oldElm = elm;
               elm = new GFemElement();
               elm.setParametricElm(oldElm);
@@ -7793,6 +7790,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fillVtkTipNormalVectorsFileFromSurfaceDiscontinuity();
       fillVtkEnrichedNodesFileFromSurfaceDiscontinuity();
       //fillVtkNormalVectorsFileFromSurfaceDiscontinuity();
+      fillVtkSurfaceFrontFileFromSurfaceDiscontinuity();
+      fillVtkSurfaceFileFromSurfaceDiscontinuity();
     }
 
     fillFileFromLoadings();
@@ -10433,7 +10432,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           }
 
         } // End of creating elements "Discontinuity"
-      } else if (DiscontinuityType.equals("SurfaceDiscontinuityByGFEM")) {
+      } else if (DiscontinuityType.equals("SurfaceDiscontinuityByGfem")) {
         // All the objects which will be serializes are referenced here
         SurfaceDiscontinuityByGfem discontinuity;
 
@@ -13812,7 +13811,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (this.getSolution() instanceof StaticEquilibriumPath) {
         completeFilename.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
       }
-      completeFilename.append("GXFEM_Visualization");
+      completeFilename.append("-GXFEM_Visualization");
       completeFilename.append(".vtk"); 
       vtkUnstructuredGrid myGridTopoDebug = new vtkUnstructuredGrid();
       myGridTopoDebug.SetPoints(pointContainerVtk);
@@ -13948,21 +13947,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (this.getSolution() instanceof StaticEquilibriumPath) {
         completeFilename1.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
       }
-      completeFilename1.append("Tip_Normal_Vectors");
+      completeFilename1.append("-Tip_Normal_Vectors");
       completeFilename1.append(".vtk");
       
       StringBuilder completeFilename2 = new StringBuilder(sbBaseFileName);
       if (this.getSolution() instanceof StaticEquilibriumPath) {
         completeFilename2.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
       }
-      completeFilename2.append("Tip_Tangent_Vectors");
+      completeFilename2.append("-Tip_Tangent_Vectors");
       completeFilename2.append(".vtk");
       
       StringBuilder completeFilename3 = new StringBuilder(sbBaseFileName);
       if (this.getSolution() instanceof StaticEquilibriumPath) {
         completeFilename3.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
       }
-      completeFilename3.append("Tip_Conormal_Vectors");
+      completeFilename3.append("-Tip_Conormal_Vectors");
       completeFilename3.append(".vtk");
       
       SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) model).getDiscontinuities2().get(0);
@@ -14019,7 +14018,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (this.getSolution() instanceof StaticEquilibriumPath) {
         completeFilename.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
       }
-      completeFilename.append("Normal_Vectors");
+      completeFilename.append("-Normal_Vectors");
       completeFilename.append(".vtk");
       
       Facet facet = surfaceGeometry.getMyFacets().get(0);
@@ -14044,21 +14043,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (this.getSolution() instanceof StaticEquilibriumPath) {
         completeFilename1.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
       }
-      completeFilename1.append("Branch_Enriched_Nodes");
+      completeFilename1.append("-Branch_Enriched_Nodes");
       completeFilename1.append(".vtk");
       
       StringBuilder completeFilename2 = new StringBuilder(sbBaseFileName);
       if (this.getSolution() instanceof StaticEquilibriumPath) {
         completeFilename2.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
       }
-      completeFilename2.append("Sign_Enriched_Nodes");
+      completeFilename2.append("-Sign_Enriched_Nodes");
       completeFilename2.append(".vtk");
       
       StringBuilder completeFilename3 = new StringBuilder(sbBaseFileName);
       if (this.getSolution() instanceof StaticEquilibriumPath) {
         completeFilename3.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
       }
-      completeFilename3.append("Blend_Branch_Enriched_Nodes");
+      completeFilename3.append("-Blend_Branch_Enriched_Nodes");
       completeFilename3.append(".vtk");
       
       SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) model).getDiscontinuities2().get(0);
@@ -14099,6 +14098,54 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       surfaceDiscontinuity.writeVertexPointToVtkFile(completeFilename1.toString(), branchNodesCoords);
       surfaceDiscontinuity.writeVertexPointToVtkFile(completeFilename2.toString(), signNodesCoords);
       surfaceDiscontinuity.writeVertexPointToVtkFile(completeFilename3.toString(), blendBranchNodesCoords);
+    }
+  }
+  
+  public void fillVtkSurfaceFrontFileFromSurfaceDiscontinuity() {
+    if (((GFemModel) model).getDiscontinuities2().size() != 0) {
+      // define output filename
+      StringBuilder sbBaseFileName = new StringBuilder();
+      sbBaseFileName.append(path).append(File.separator).append("RESULTS").append(File.separator).append("SURFACE_DISCONTINUITY").append(File.separator);
+      File directory = new File(String.valueOf(sbBaseFileName));
+      if (!directory.exists()) {
+        directory.mkdir();
+      }
+      DecimalFormat fmt = new DecimalFormat();
+      fmt.applyPattern("000");
+      StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
+      if (this.getSolution() instanceof StaticEquilibriumPath) {
+        completeFilename1.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
+      }
+      completeFilename1.append("-Crack_2D_Front");
+      completeFilename1.append(".vtk");
+      
+      SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) model).getDiscontinuities2().get(0);
+      
+      surfaceDiscontinuity.setPartialSurfaceFront(completeFilename1.toString());
+    }
+  }
+  
+  public void fillVtkSurfaceFileFromSurfaceDiscontinuity() {
+    if (((GFemModel) model).getDiscontinuities2().size() != 0) {
+      // define output filename
+      StringBuilder sbBaseFileName = new StringBuilder();
+      sbBaseFileName.append(path).append(File.separator).append("RESULTS").append(File.separator).append("SURFACE_DISCONTINUITY").append(File.separator);
+      File directory = new File(String.valueOf(sbBaseFileName));
+      if (!directory.exists()) {
+        directory.mkdir();
+      }
+      DecimalFormat fmt = new DecimalFormat();
+      fmt.applyPattern("000");
+      StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
+      if (this.getSolution() instanceof StaticEquilibriumPath) {
+        completeFilename1.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
+      }
+      completeFilename1.append("-Crack_2D");
+      completeFilename1.append(".vtk");
+      
+      SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) model).getDiscontinuities2().get(0);
+      
+      surfaceDiscontinuity.setTotalUpdatedSurface(completeFilename1.toString());
     }
   }
 

@@ -137,8 +137,14 @@ public class SurfaceDiscontinuityByGfem {
   /** The path of the vtk file containing the solid. */
   private String solid;
   
-  /** The path of the vtk file containing the surface discontinuity. */
-  private String surface;
+  /** The path of the vtk file containing the initial surface discontinuity. */
+  private String initialSurface;
+  
+  /** The path of the vtk file containing the partial surface discontinuity front updated after propagation. */
+  private String partialSurfaceFront;
+  
+  /** The path of the vtk file containing the total surface discontinuity updated after propagation. */
+  private String totalUpdatedSurface;
   
   /** The tool box for geometric handling between solid 3D mesh and surface discontinuity. */
   private DiscontinuityGeometryHandler3D geometryHandler;
@@ -205,6 +211,11 @@ public class SurfaceDiscontinuityByGfem {
   private boolean treatBlendingElements;
   
   /**
+   * Number of additional  branch enriched layers to be applied on branch enrichment.
+   */
+  int numAddBranchEnrLayers;
+  
+  /**
    * The default constructor of class SurfaceDiscontinuityByGfem.
    */
   public SurfaceDiscontinuityByGfem() {
@@ -227,12 +238,13 @@ public class SurfaceDiscontinuityByGfem {
       boolean treatBlendingElements) {
     this.label = label;
     this.solid = solid;
-    this.surface = surface;
+    this.initialSurface = surface;
     this.model = model;
+    this.numAddBranchEnrLayers = numAddBranchEnrLayers;
     this.elements = model.getElementsList();
     this.numberOfIntegrationPoints = numIntPoint;
     this.geometryHandler = new DiscontinuityGeometryHandler3D();
-    this.geometryHandler.init(this.solid, this.surface, numAddBranchEnrLayers);
+    this.geometryHandler.init(this.solid, this.initialSurface, numAddBranchEnrLayers);
     this.surfaceGeometry = this.geometryHandler.getSurface3d();
     this.signEnrichment.setDiscontinuity(this);
     this.branchEnrichment.setDiscontinuity(this);
@@ -257,12 +269,13 @@ public class SurfaceDiscontinuityByGfem {
       int numAddBranchEnrLayers, boolean discardBranchEnrichedElementsOnDCMComputations, boolean treatBlendingElements) {
     this.label = label;
     this.solid = solid;
-    this.surface = surface;
+    this.initialSurface = surface;
     this.model = model;
+    this.numAddBranchEnrLayers = numAddBranchEnrLayers;
     this.elements = model.getElementsList();
     this.numberOfIntegrationPoints = numIntPoint;
     this.geometryHandler = new DiscontinuityGeometryHandler3D();
-    this.geometryHandler.init(this.solid, this.surface, numAddBranchEnrLayers);
+    this.geometryHandler.init(this.solid, this.initialSurface, numAddBranchEnrLayers);
     this.surfaceGeometry = this.geometryHandler.getSurface3d();
     this.signEnrichment.setDiscontinuity(this);
     this.branchEnrichment.setDiscontinuity(this);
@@ -2132,14 +2145,14 @@ public class SurfaceDiscontinuityByGfem {
         // Crack propagation
         double initialBeta = 0;
         int numberOfInitialBeta = 0;
-        List<Point_3> crackExtensionPoints = new ArrayList<Point_3>();
+        List<Point_3> currentCrackTipPoints = new ArrayList<Point_3>();
         ListIterator<Vertex> currentTipVertices = this.getSurfaceTip().listIterator();
         ListIterator<Double[]> sIFsAtVerticesIterator = sIFsAtVertices.listIterator();
         while (currentTipVertices.hasNext()) {
           Vertex currentTipVertex = currentTipVertices.next();
           if (!currentTipVertex.isOutsideBoundaries()) {
             Point_3 curentTipPoint = new Point_3(currentTipVertex.getCoords().getX(), currentTipVertex.getCoords().getY(), currentTipVertex.getCoords().getZ());
-            crackExtensionPoints.add(curentTipPoint);
+            currentCrackTipPoints.add(curentTipPoint);
             // Computes new vertex tip
             Double[] sIFsAtVertex = sIFsAtVerticesIterator.next();
             double phi = this.getCrackDeflectionAnglePhi(sIFsAtVertex[0], sIFsAtVertex[1], sIFsAtVertex[2]);
@@ -2159,14 +2172,28 @@ public class SurfaceDiscontinuityByGfem {
         //checkSelfIntersections(femModel1D.getNodes());
         List<Point_3> newCrackTipPoints = updateCrackFrontPosition(femModel1D.getNodes());
         List<Point_3> crackTipPoints = new ArrayList<Point_3>();
-        crackTipPoints.addAll(crackExtensionPoints);
+        crackTipPoints.addAll(currentCrackTipPoints);
         crackTipPoints.addAll(newCrackTipPoints);
         Polyhedron_3 newCrackFront = advancingFrontSurfaceReconstruction(crackTipPoints);
-        writePolyhedronToVtkFile(newCrackFront);
+        writePolyhedronToVtkFile(newCrackFront, this.partialSurfaceFront);
         
-        // this.geometryHandler.init(this.solid, this.surface, numAddBranchEnrLayers);
-        // this.buildCrack();
-        // this.buildSurfaceDiscontinuityTip(null);
+        List<Point_3> updatedSurfaceVertices = new ArrayList<Point_3>();
+        ListIterator<Vertex> currentSurfaceVertices = this.surfaceGeometry.getMyVertices().listIterator();
+        while (currentSurfaceVertices.hasNext()) {
+          Vertex currentSurfaceVertex = currentSurfaceVertices.next();
+          Point_3 newSurfaceVertex = new Point_3(currentSurfaceVertex.getCoords().getX(), currentSurfaceVertex.getCoords().getY(), currentSurfaceVertex.getCoords().getZ());
+          updatedSurfaceVertices.add(newSurfaceVertex);
+        }
+        updatedSurfaceVertices.addAll(newCrackTipPoints);
+        Polyhedron_3 newSurface = advancingFrontSurfaceReconstruction(updatedSurfaceVertices);
+        writePolyhedronToVtkFile(newSurface, this.totalUpdatedSurface);
+        
+        
+        
+        this.geometryHandler.init(this.solid, this.getTotalUpdatedSurface(), this.numAddBranchEnrLayers);
+        this.setSurfaceGeometry(this.geometryHandler.getSurface3d()); 
+        this.buildCrack();
+        this.buildSurfaceDiscontinuityTip(null);
         
         propagation = false; // this line should be erased when the method has done finished
 
@@ -2953,13 +2980,21 @@ public class SurfaceDiscontinuityByGfem {
   }
 
   /**
-   * Returns the path of the vtk file containing the surface discontinuity
-   * @return the surface discontinuity input file name
+   * Returns the path of the vtk file containing the initial surface discontinuity
+   * @return the initial surface discontinuity input file name
    */
-  public String getSurface() {
-    return surface;
+  public String getInitialSurface() {
+    return initialSurface;
   }
   
+  /**
+   * Sets the path of the vtk file containing the initial surface discontinuity
+   * @param initialSurface the initialSurface to set
+   */
+  public void setInitialSurface(String initialSurface) {
+    this.initialSurface = initialSurface;
+  }
+
   /**
    * Computes the global displacement jump vector at provided point on surface discontinuity using the GXFEM approximation.
    * The displacement jump is computed as the enriched part of displacement approximation.
@@ -4392,19 +4427,7 @@ public class SurfaceDiscontinuityByGfem {
     }
   }
   
-  private void writePolyhedronToVtkFile(Polyhedron_3 poly) {
-    // define output filename
-    StringBuilder sbBaseFileName = new StringBuilder();
-    String initialPath = this.solid.substring(0, this.solid.length() - 11);
-    sbBaseFileName.append(initialPath).append(File.separator).append("RESULTS").append(File.separator).append("SURFACE_DISCONTINUITY").append(File.separator);
-    File directory = new File(String.valueOf(sbBaseFileName));
-    if (!directory.exists()) {
-      directory.mkdir();
-    }
-    StringBuilder completeFilename = new StringBuilder(sbBaseFileName);
-    completeFilename.append("NEWCRACK2D");
-    completeFilename.append(".vtk");
-    
+  private void writePolyhedronToVtkFile(Polyhedron_3 poly, String filename) {
     int numVertices = (int) poly.size_of_vertices();
     // vtk points
     vtkPoints points = new vtkPoints();
@@ -4463,7 +4486,7 @@ public class SurfaceDiscontinuityByGfem {
 
     // Write file
     vtkUnstructuredGridWriter writer = new vtkUnstructuredGridWriter();
-    writer.SetFileName(completeFilename.toString());
+    writer.SetFileName(filename);
     writer.SetInputData(grid);
     writer.Update();
     writer.Write();
@@ -4788,6 +4811,38 @@ public class SurfaceDiscontinuityByGfem {
       }
     }
     return (countTrue >= countTipVertices);
+  }
+
+  /**
+   * Returns the path of the vtk file containing the partial surface discontinuity front updated after propagation.
+   * @return the partial surface discontinuity
+   */
+  public String getPartialSurfaceFront() {
+    return partialSurfaceFront;
+  }
+
+  /**
+   * Sets the path of the vtk file containing the partial surface discontinuity front updated after propagation.
+   * @param partialUpdatedSurface the partial surface discontinuity to set
+   */
+  public void setPartialSurfaceFront(String partialUpdatedSurface) {
+    this.partialSurfaceFront = partialUpdatedSurface;
+  }
+
+  /**
+   * Returns the path of the vtk file containing the total surface discontinuity updated after propagation.
+   * @return the totalUpdatedSurface
+   */
+  public String getTotalUpdatedSurface() {
+    return totalUpdatedSurface;
+  }
+
+  /**
+   * Sets the path of the vtk file containing the total surface discontinuity updated after propagation.
+   * @param totalUpdatedSurface the totalUpdatedSurface to set
+   */
+  public void setTotalUpdatedSurface(String totalUpdatedSurface) {
+    this.totalUpdatedSurface = totalUpdatedSurface;
   }
   
 }

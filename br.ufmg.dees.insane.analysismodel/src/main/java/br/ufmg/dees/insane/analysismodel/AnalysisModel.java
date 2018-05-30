@@ -1099,9 +1099,6 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(GFemSolid.class.getSimpleName())) {
       return new GFemSolid();
     }
-    if (s.equals(GxFemSolid.class.getSimpleName())) {
-      return new GxFemSolid();
-    }
     if (s.equals(GFemTimoSpaceFrame.class.getSimpleName())) {
       return new GFemTimoSpaceFrame();
     }

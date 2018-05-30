@@ -558,15 +558,13 @@ public class GFemElement extends ParametricElement {
     if (integrationOrder[2] != 0) {
       dgNumber = dgNumber * integrationOrder[2];
     }
-    this.elm.setIntegrationOrder(integrationOrder);
-    
-    if (this.elm.getDegenerations().isEmpty()) {
-      for (int i = 1; i < dgNumber; i++) {
-        this.addDegeneration(this.getDegenerations().get(0));
-      }
-      this.initDegenerations();
+    for (int i = 1; i < dgNumber; i++) {
+      this.addDegeneration(this.getDegenerations().get(0));
     }
 
+    this.elm.setIntegrationOrder(integrationOrder);
+
+    this.initDegenerations();
     ListIterator<Degeneration> dgs = this.elm.getDegenerations().listIterator();
     while (dgs.hasNext()) {
       Degeneration dgn = dgs.next();
@@ -1244,10 +1242,10 @@ public class GFemElement extends ParametricElement {
     final IVector globalDisplacements = n.mul(crackDofs);
     IPoint3d pIni = null;
     IPoint3d pFin = null;
-    if (discontinuityType.equals("DiscontinuityByGfem")) {
+    if (discontinuityType.equals("DiscontinuityByGFEM")) {
       pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
       pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
-    } else if (discontinuityType.equals("CrackgrowthByGfem")) {
+    } else if (discontinuityType.equals("crackgrowthByGFEM")) {
       pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + CrackGrowthByGfem.ELM_FIRST_POINT);
       pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + CrackGrowthByGfem.ELM_SECOND_POINT);
     }

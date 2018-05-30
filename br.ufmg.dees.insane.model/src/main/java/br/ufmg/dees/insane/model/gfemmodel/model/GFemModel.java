@@ -93,7 +93,7 @@ public class GFemModel extends FemModel {
 
   /**
    * add.
-   * @param enrich A kind of enrichment.
+   * @param enrich A kind of enrichment
    */
   public void add(EnrichmentType enrich) {
     this.enrich.add(enrich);
@@ -131,7 +131,7 @@ public class GFemModel extends FemModel {
   /**
    * getEnrichmentType.
    * @param label A label
-   * @return A enrichment type with label name.
+   * @return A enrichment type with label name
    */
   public EnrichmentType getEnrichmentType(String label) {
     ListIterator<EnrichmentType> enrich = this.enrich.listIterator();

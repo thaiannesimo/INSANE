@@ -64,7 +64,7 @@ public class Tetrahedral extends ParametricElement {
     } else {
       Degeneration dgn = new Solid();
       dgn.setOriginalLabel(dg.getOriginalLabel());
-      
+
       for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
         try {
           (dgn).add((MaterialPoint) (dg.getMaterialPoint(i)).clone());

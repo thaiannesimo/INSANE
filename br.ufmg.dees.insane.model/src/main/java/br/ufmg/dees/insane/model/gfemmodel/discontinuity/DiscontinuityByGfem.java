@@ -644,8 +644,6 @@ public class DiscontinuityByGfem {
 
     this.enrichment.setLabel(label);
     this.enrichment.setDiscontinuity(this);
-    
-    ((GFemElement) element).setDiscontinuityType("DiscontinuityByGfem"); //Kelson
 
     this.buildCrack(element);
   }
@@ -1052,7 +1050,6 @@ public class DiscontinuityByGfem {
                 if (ComputationalGeometry.isPointOnStraightLine(extendedIntersection, pIni, pFin)) {
                   elemDiscontinuity.add(currentElement);
                   currentElement.setSplit(true);
-                  ((GFemElement) currentElement).setDiscontinuityType("DiscontinuityByGfem"); //Kelson
                   currentElement.setElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT, extendedIntersection);
                   currentElement.setElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT, secondElementPoint);
                   firstPoint = extendedIntersection;
@@ -1238,7 +1235,6 @@ public class DiscontinuityByGfem {
                 if (ComputationalGeometry.isPointOnStraightLine(extendedIntersection, pIni, pFin)) {
                   elemDiscontinuity.add(currentElement);
                   currentElement.setSplit(true);
-                  ((GFemElement) currentElement).setDiscontinuityType("DiscontinuityByGfem"); //Kelson
                   currentElement.setElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT, firstElementPoint);
                   currentElement.setElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT, extendedIntersection);
                   lastPoint = extendedIntersection;
