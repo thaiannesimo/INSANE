@@ -716,7 +716,7 @@ public class SetuperTest {
     load1.setLabel("load1");
     DoublePointValues dpv1 = new DoublePointValues();
     dpv1.addPointValue(0);
-    dpv1.addPointValue(2.5);
+    dpv1.addPointValue(2.25);
     dpv1.addPointValue(0.0);
     dpv1.addPointValue(0.0);
     dpv1.addPointValue(0.0);
@@ -730,7 +730,7 @@ public class SetuperTest {
     load2.setLabel("load2");
     DoublePointValues dpv2 = new DoublePointValues();
     dpv2.addPointValue(0.0);
-    dpv2.addPointValue(5.0);
+    dpv2.addPointValue(4.50);
     dpv2.addPointValue(0.0);
     dpv2.addPointValue(0.0);
     dpv2.addPointValue(0.0);
