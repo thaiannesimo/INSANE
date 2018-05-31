@@ -14113,15 +14113,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       DecimalFormat fmt = new DecimalFormat();
       fmt.applyPattern("000");
       StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
+      StringBuilder completeFilename2 = new StringBuilder(sbBaseFileName);
       if (this.getSolution() instanceof StaticEquilibriumPath) {
         completeFilename1.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
+        completeFilename2.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()));
       }
-      completeFilename1.append("-Crack_2D_Front");
+      completeFilename1.append("-Crack_2D_Front_Inside_Boundaries");
       completeFilename1.append(".vtk");
+      completeFilename2.append("-Crack_2D_Front_Outside_Boundaries");
+      completeFilename2.append(".vtk");
       
       SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) model).getDiscontinuities2().get(0);
       
-      surfaceDiscontinuity.setPartialSurfaceFront(completeFilename1.toString());
+      surfaceDiscontinuity.setPartialSurfaceFrontInsideBoundaries(completeFilename1.toString());
+      surfaceDiscontinuity.setPartialSurfaceFrontOutsideBoundaries(completeFilename2.toString());
     }
   }
   
@@ -14137,15 +14142,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       DecimalFormat fmt = new DecimalFormat();
       fmt.applyPattern("000");
       StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
+      StringBuilder completeFilename2 = new StringBuilder(sbBaseFileName);
       if (this.getSolution() instanceof StaticEquilibriumPath) {
         completeFilename1.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
+        completeFilename2.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()));
       }
-      completeFilename1.append("-Crack_2D");
+      completeFilename1.append("-Crack_2D_Inside_Boundaries");
       completeFilename1.append(".vtk");
+      completeFilename2.append("-Crack_2D_Outside_Boundaries");
+      completeFilename2.append(".vtk");
       
       SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) model).getDiscontinuities2().get(0);
       
-      surfaceDiscontinuity.setTotalUpdatedSurface(completeFilename1.toString());
+      surfaceDiscontinuity.setTotalUpdatedSurfaceInsideBoundaries(completeFilename1.toString());
+      surfaceDiscontinuity.setTotalUpdatedSurfaceOutsideBoundaries(completeFilename2.toString());
     }
   }
 

@@ -140,11 +140,29 @@ public class SurfaceDiscontinuityByGfem {
   /** The path of the vtk file containing the initial surface discontinuity. */
   private String initialSurface;
   
-  /** The path of the vtk file containing the partial surface discontinuity front updated after propagation. */
-  private String partialSurfaceFront;
+  /**  
+   * The path of the vtk file containing the partial surface discontinuity front updated after propagation
+   * and located inside solid boundaries.
+   */
+  private String partialSurfaceFrontInsideBoundaries;
   
-  /** The path of the vtk file containing the total surface discontinuity updated after propagation. */
-  private String totalUpdatedSurface;
+  /**  
+   * The path of the vtk file containing the partial surface discontinuity front updated after propagation
+   * and located outside solid boundaries.
+   */
+  private String partialSurfaceFrontOutsideBoundaries;
+  
+  /** 
+   * The path of the vtk file containing the total surface discontinuity updated after propagation
+   * and located inside solid boundaries.
+   */
+  private String totalUpdatedSurfaceInsideBoundaries;
+  
+  /** 
+   * The path of the vtk file containing the total surface discontinuity updated after propagation
+   * and located outside solid boundaries.
+   */
+  private String totalUpdatedSurfaceOutsideBoundaries;
   
   /** The tool box for geometric handling between solid 3D mesh and surface discontinuity. */
   private DiscontinuityGeometryHandler3D geometryHandler;
@@ -2175,7 +2193,7 @@ public class SurfaceDiscontinuityByGfem {
         crackTipPoints.addAll(currentCrackTipPoints);
         crackTipPoints.addAll(newCrackTipPoints);
         Polyhedron_3 newCrackFront = advancingFrontSurfaceReconstruction(crackTipPoints);
-        writePolyhedronToVtkFile(newCrackFront, this.partialSurfaceFront);
+        writePolyhedronToVtkFile(newCrackFront, this.partialSurfaceFrontInsideBoundaries);
         
         List<Point_3> updatedSurfaceVertices = new ArrayList<Point_3>();
         ListIterator<Vertex> currentSurfaceVertices = this.surfaceGeometry.getMyVertices().listIterator();
@@ -2186,11 +2204,11 @@ public class SurfaceDiscontinuityByGfem {
         }
         updatedSurfaceVertices.addAll(newCrackTipPoints);
         Polyhedron_3 newSurface = advancingFrontSurfaceReconstruction(updatedSurfaceVertices);
-        writePolyhedronToVtkFile(newSurface, this.totalUpdatedSurface);
+        writePolyhedronToVtkFile(newSurface, this.totalUpdatedSurfaceInsideBoundaries);
         
         
         
-        this.geometryHandler.init(this.solid, this.getTotalUpdatedSurface(), this.numAddBranchEnrLayers);
+        this.geometryHandler.init(this.solid, this.getTotalUpdatedSurfaceInsideBoundaries(), this.numAddBranchEnrLayers);
         this.setSurfaceGeometry(this.geometryHandler.getSurface3d()); 
         this.buildCrack();
         this.buildSurfaceDiscontinuityTip(null);
@@ -4725,13 +4743,13 @@ public class SurfaceDiscontinuityByGfem {
     // creates new parametric positions equally distributed along the new crack front
     List<Double> redistributedS = new ArrayList<Double>();
     double dist = s / (nodes.size() - 1);
-    redistributedS.add(-(dist));
+    //redistributedS.add(-(dist));
     double newS = 0.0;
     for (int i = 0; i < (currentS.size()); i++) {
       redistributedS.add(newS);
       newS = newS + (dist);
     }
-    redistributedS.add(newS);
+    //redistributedS.add(newS);
     
     System.out.println("s = " + currentS.toString());
     System.out.println("redistributed s = " + redistributedS.toString());
@@ -4814,35 +4832,73 @@ public class SurfaceDiscontinuityByGfem {
   }
 
   /**
-   * Returns the path of the vtk file containing the partial surface discontinuity front updated after propagation.
+   * Returns the path of the vtk file containing the partial surface discontinuity front updated after propagation
+   * and located inside solid boundaries.
    * @return the partial surface discontinuity
    */
-  public String getPartialSurfaceFront() {
-    return partialSurfaceFront;
+  public String getPartialSurfaceFrontInsideBoundaries() {
+    return partialSurfaceFrontInsideBoundaries;
   }
 
   /**
-   * Sets the path of the vtk file containing the partial surface discontinuity front updated after propagation.
+   * Sets the path of the vtk file containing the partial surface discontinuity front updated after propagation
+   * and located inside solid boundaries.
    * @param partialUpdatedSurface the partial surface discontinuity to set
    */
-  public void setPartialSurfaceFront(String partialUpdatedSurface) {
-    this.partialSurfaceFront = partialUpdatedSurface;
+  public void setPartialSurfaceFrontInsideBoundaries(String partialUpdatedSurface) {
+    this.partialSurfaceFrontInsideBoundaries = partialUpdatedSurface;
+  }
+
+  /**
+   * Returns the path of the vtk file containing the partial surface discontinuity front updated after propagation
+   * and located outside solid boundaries.
+   * @return the partialSurfaceFrontOutsideBoundaries
+   */
+  public String getPartialSurfaceFrontOutsideBoundaries() {
+    return partialSurfaceFrontOutsideBoundaries;
+  }
+
+  /**
+   * Sets the path of the vtk file containing the partial surface discontinuity front updated after propagation
+   * and located outside solid boundaries.
+   * @param partialSurfaceFrontOutsideBoundaries the partialSurfaceFrontOutsideBoundaries to set
+   */
+  public void setPartialSurfaceFrontOutsideBoundaries(String partialSurfaceFrontOutsideBoundaries) {
+    this.partialSurfaceFrontOutsideBoundaries = partialSurfaceFrontOutsideBoundaries;
   }
 
   /**
    * Returns the path of the vtk file containing the total surface discontinuity updated after propagation.
    * @return the totalUpdatedSurface
    */
-  public String getTotalUpdatedSurface() {
-    return totalUpdatedSurface;
+  public String getTotalUpdatedSurfaceInsideBoundaries() {
+    return totalUpdatedSurfaceInsideBoundaries;
   }
 
   /**
    * Sets the path of the vtk file containing the total surface discontinuity updated after propagation.
    * @param totalUpdatedSurface the totalUpdatedSurface to set
    */
-  public void setTotalUpdatedSurface(String totalUpdatedSurface) {
-    this.totalUpdatedSurface = totalUpdatedSurface;
+  public void setTotalUpdatedSurfaceInsideBoundaries(String totalUpdatedSurface) {
+    this.totalUpdatedSurfaceInsideBoundaries = totalUpdatedSurface;
+  }
+
+  /**
+   * Returns the path of the vtk file containing the total surface discontinuity updated after propagation
+   * and located outside solid boundaries.
+   * @return the totalUpdatedSurfaceOutsideBoundaries
+   */
+  public String getTotalUpdatedSurfaceOutsideBoundaries() {
+    return totalUpdatedSurfaceOutsideBoundaries;
+  }
+
+  /**
+   * Sets the path of the vtk file containing the total surface discontinuity updated after propagation
+   * and located outside solid boundaries.
+   * @param totalUpdatedSurfaceOutsideBoundaries the totalUpdatedSurfaceOutsideBoundaries to set
+   */
+  public void setTotalUpdatedSurfaceOutsideBoundaries(String totalUpdatedSurfaceOutsideBoundaries) {
+    this.totalUpdatedSurfaceOutsideBoundaries = totalUpdatedSurfaceOutsideBoundaries;
   }
   
 }
