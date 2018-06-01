@@ -334,7 +334,7 @@ public class Facet {
                        (0 <= Beta)  && (Beta  <= 1) &&
                        (0 <= Gamma) && (Gamma <= 1));
     
-    double tolerance = 2.0e-012;
+    double tolerance = 1.0e-04;
     
     //Verifies if the point is on facet plane
     IVector A = new IVector(3);

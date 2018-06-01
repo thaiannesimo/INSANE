@@ -199,7 +199,7 @@ public class FacetEdge {
     IVector AB = B.sub2(A);
     IVector AC = C.sub2(A);
     
-    double tolerance = 2.0e-012;
+    double tolerance = 1.0e-4;
     
     IVector crossProduct = AB.cross(AC);
     boolean result = Math.abs(crossProduct.norm()) <= tolerance; 

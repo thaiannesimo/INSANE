@@ -13823,7 +13823,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       writerTopoDebug.Write();
       // uncut elements
       StringBuilder completeFilenameuncut = new StringBuilder(sbBaseFileName);
-      completeFilenameuncut.append("GXFEM_Visualization_Uncut_Elements");
+      completeFilenameuncut.append("-GXFEM_Visualization_Uncut_Elements");
       completeFilenameuncut.append(".vtk");
       myGridTopoDebug.SetPoints(pointContainerVtkuncut);
       myGridTopoDebug.SetCells(vtk.CellType.TRIANGLE.GetId(), triangleContainerVtkuncut);
@@ -13833,7 +13833,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       writerTopoDebug.Write();
       // completely cut elements below the cut
       StringBuilder completeFilenameccb = new StringBuilder(sbBaseFileName);
-      completeFilenameccb.append("GXFEM_Visualization_Completely_Cut_Below");
+      completeFilenameccb.append("-GXFEM_Visualization_Completely_Cut_Below");
       completeFilenameccb.append(".vtk");
       myGridTopoDebug.SetPoints(pointContainerVtkcompleteCutBelow);
       myGridTopoDebug.SetCells(vtk.CellType.TRIANGLE.GetId(), triangleContainerVtkcompleteCutBelow);
@@ -13843,7 +13843,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       writerTopoDebug.Write();
       // completely cut elements above the cut
       StringBuilder completeFilenamecca = new StringBuilder(sbBaseFileName);
-      completeFilenamecca.append("GXFEM_Visualization_Completely_Cut_Above");
+      completeFilenamecca.append("-GXFEM_Visualization_Completely_Cut_Above");
       completeFilenamecca.append(".vtk");
       myGridTopoDebug.SetPoints(pointContainerVtkcompleteCutAbove);
       myGridTopoDebug.SetCells(vtk.CellType.TRIANGLE.GetId(), triangleContainerVtkcompleteCutAbove);
@@ -13853,7 +13853,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       writerTopoDebug.Write();
       // partially cut elements below the cut
       StringBuilder completeFilenamepcb = new StringBuilder(sbBaseFileName);
-      completeFilenamepcb.append("GXFEM_Visualization_Partially_Cut_Below");
+      completeFilenamepcb.append("-GXFEM_Visualization_Partially_Cut_Below");
       completeFilenamepcb.append(".vtk");
       myGridTopoDebug.SetPoints(pointContainerVtkpartialCutBelow);
       myGridTopoDebug.SetCells(vtk.CellType.TRIANGLE.GetId(), triangleContainerVtkpartialCutBelow);
@@ -13863,7 +13863,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       writerTopoDebug.Write();
       // partially cut elements above the cut
       StringBuilder completeFilenamepca = new StringBuilder(sbBaseFileName);
-      completeFilenamepca.append("GXFEM_Visualization_Partially_Cut_Above");
+      completeFilenamepca.append("-GXFEM_Visualization_Partially_Cut_Above");
       completeFilenamepca.append(".vtk");
       myGridTopoDebug.SetPoints(pointContainerVtkpartialCutAbove);
       myGridTopoDebug.SetCells(vtk.CellType.TRIANGLE.GetId(), triangleContainerVtkpartialCutAbove);

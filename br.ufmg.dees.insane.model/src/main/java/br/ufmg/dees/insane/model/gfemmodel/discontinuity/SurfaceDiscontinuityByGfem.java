@@ -688,7 +688,7 @@ public class SurfaceDiscontinuityByGfem {
             }
             tipFacetEdgeOutsideBoundaries.addVertex(boundaryVertex);
             this.surfaceTip.add(boundaryVertex);
-            this.surfaceGeometry.addVertex(boundaryVertex);
+            //this.surfaceGeometry.addVertex(boundaryVertex);
             borderVertexCounter++;
           }
         }
@@ -2195,6 +2195,20 @@ public class SurfaceDiscontinuityByGfem {
         Polyhedron_3 newCrackFront = advancingFrontSurfaceReconstruction(crackTipPoints);
         writePolyhedronToVtkFile(newCrackFront, this.partialSurfaceFrontInsideBoundaries);
         
+        /////
+        List<Point_3> newCrackTipPointsOutside = new ArrayList<Point_3>();
+        newCrackTipPointsOutside.addAll(newCrackTipPoints);
+        offsetSurfaceDiscontinuityFront(newCrackTipPointsOutside);
+        List<Point_3> currentCrackTipPointsOutside = new ArrayList<Point_3>();
+        currentCrackTipPointsOutside.addAll(currentCrackTipPoints);
+        offsetSurfaceDiscontinuityFront(currentCrackTipPointsOutside);
+        List<Point_3> crackTipPointsOutside = new ArrayList<Point_3>();
+        crackTipPointsOutside.addAll(currentCrackTipPointsOutside);
+        crackTipPointsOutside.addAll(newCrackTipPointsOutside);
+        Polyhedron_3 newCrackFrontOutside = advancingFrontSurfaceReconstruction(crackTipPointsOutside);
+        writePolyhedronToVtkFile(newCrackFrontOutside, this.partialSurfaceFrontOutsideBoundaries);
+        /////
+        
         List<Point_3> updatedSurfaceVertices = new ArrayList<Point_3>();
         ListIterator<Vertex> currentSurfaceVertices = this.surfaceGeometry.getMyVertices().listIterator();
         while (currentSurfaceVertices.hasNext()) {
@@ -2206,9 +2220,20 @@ public class SurfaceDiscontinuityByGfem {
         Polyhedron_3 newSurface = advancingFrontSurfaceReconstruction(updatedSurfaceVertices);
         writePolyhedronToVtkFile(newSurface, this.totalUpdatedSurfaceInsideBoundaries);
         
+        /////
+        List<Point_3> updatedSurfaceVerticesOutside = new ArrayList<Point_3>();
+        currentSurfaceVertices = this.surfaceGeometry.getMyVertices().listIterator();
+        while (currentSurfaceVertices.hasNext()) {
+          Vertex currentSurfaceVertex = currentSurfaceVertices.next();
+          Point_3 newSurfaceVertex = new Point_3(currentSurfaceVertex.getCoords().getX(), currentSurfaceVertex.getCoords().getY(), currentSurfaceVertex.getCoords().getZ());
+          updatedSurfaceVerticesOutside.add(newSurfaceVertex);
+        }
+        updatedSurfaceVerticesOutside.addAll(newCrackTipPointsOutside);
+        Polyhedron_3 newSurfaceOutside = advancingFrontSurfaceReconstruction(updatedSurfaceVerticesOutside);
+        writePolyhedronToVtkFile(newSurfaceOutside, this.totalUpdatedSurfaceOutsideBoundaries);
+        /////
         
-        
-        this.geometryHandler.init(this.solid, this.getTotalUpdatedSurfaceInsideBoundaries(), this.numAddBranchEnrLayers);
+        this.geometryHandler.init(this.solid, this.getTotalUpdatedSurfaceOutsideBoundaries(), this.numAddBranchEnrLayers);
         this.setSurfaceGeometry(this.geometryHandler.getSurface3d()); 
         this.buildCrack();
         this.buildSurfaceDiscontinuityTip(null);
@@ -3417,6 +3442,23 @@ public class SurfaceDiscontinuityByGfem {
     while (elms.hasNext() && !result) {
       Element elm = elms.next();
       if (this.isInsideTetrahedron(point, elm) || this.isOnTetrahedronBoundaries(point, elm)) {
+        result = true;
+      }
+    }
+    return result;
+  }
+  
+  /**
+   * Test if the provided point is on the dominion boundaries (tetrahedral mesh).
+   * @param point The provided point.
+   * @return True if the provided point is on the dominion boundaries (tetrahedral mesh) and false if it isn't.
+   */
+  public boolean pointLiesOnDominionBoundaries(double[] point) {
+    boolean result = false;
+    ListIterator<Element> elms = this.elemDiscontinuity.listIterator();
+    while (elms.hasNext() && !result) {
+      Element elm = elms.next();
+      if (this.isOnTetrahedronBoundaries(point, elm)) {
         result = true;
       }
     }
@@ -4899,6 +4941,58 @@ public class SurfaceDiscontinuityByGfem {
    */
   public void setTotalUpdatedSurfaceOutsideBoundaries(String totalUpdatedSurfaceOutsideBoundaries) {
     this.totalUpdatedSurfaceOutsideBoundaries = totalUpdatedSurfaceOutsideBoundaries;
+  }
+  
+  /**
+   * Offsets the crack front surface in such a way that it keeps its boundaries outside the solid's boundaries.
+   * This is needed when the surface's boundaries are located on solid's boundaries. For a provided list of aligned
+   * points move the points located on solid's boundaries to a position located outside solid's boundaries.
+   * @param tipPoints the provided list of aligned points
+   */
+  private void offsetSurfaceDiscontinuityFront(List<Point_3> tipPoints) {
+    List<Point_3> tipPointsCopy = new ArrayList<Point_3>();
+    tipPointsCopy.addAll(tipPoints);
+    ListIterator<Point_3> points1 = tipPointsCopy.listIterator();
+    while (points1.hasNext()) {
+      Point_3 point1 = points1.next();
+      IPoint3d p1 = new IPoint3d(point1.x(), point1.y(), point1.z());
+      if (pointLiesOnDominionBoundaries(p1.getCoords())) {
+        Point_3 closestPoint = null;
+        double shortDistance = Double.MAX_VALUE;
+        List<Point_3> points2 = tipPointsCopy;
+        ListIterator<Point_3> points2It = points2.listIterator();
+        while (points2It.hasNext()) {
+          Point_3 point2 = points2It.next();
+          if (!point2.equals(point1)) {
+            IPoint3d p2 = new IPoint3d(point2.x(), point2.y(), point2.z());
+            double distance = p1.distance(p2);
+            if (distance < shortDistance) {
+              shortDistance = distance;
+              closestPoint = point2;
+            }
+          }
+        }
+        IPoint3d closestP = new IPoint3d(closestPoint.x(), closestPoint.y(), closestPoint.z());
+        IVector p1Vector = new IVector(3);
+        p1Vector.set(p1.getCoords());
+        IVector closestPVector = new IVector(3);
+        closestPVector.set(closestP.getCoords());
+        IVector v = p1Vector.sub2(closestPVector);
+        IVector newPVector = p1Vector.add2(v);
+        IPoint3d newP = new IPoint3d(newPVector.getVector());
+        double d = p1.distance(closestP);
+        double d1 = newP.distance(p1);
+        double d2 = newP.distance(closestP);
+        if (d1 + d2 == d) {
+          v.scale(-1.0);
+          newPVector = p1Vector.add2(v);
+          newP = new IPoint3d(newPVector.getVector());
+        }
+        Point_3 newPoint = new Point_3(newP.getX(), newP.getY(), newP.getZ());
+        int indexOfPoint1 = tipPoints.indexOf(point1);
+        tipPoints.set(indexOfPoint1, newPoint);
+      }
+    }
   }
   
 }
