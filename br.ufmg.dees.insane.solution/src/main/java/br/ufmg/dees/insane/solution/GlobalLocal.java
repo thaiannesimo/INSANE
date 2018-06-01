@@ -1234,7 +1234,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         elementsLockedDiv.add(fatherInfo.get(j).size() - 1);
       }
       
-      //Débora 27-03-17 - teste para ver se funciona com hpcloudnolocal
+      //Débora 27-03-17 - alterações para funcionar com modelo local sem malha
       ArrayList<Element> elemList;
       
       if(localAssembler instanceof MfreeAssembler){
@@ -1251,28 +1251,15 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         Element fatherElement;
         String fatherElementLabel;    
        
-      //  if(localAssembler instanceof HpCloudAssembler){
-          
+        
           elemList.get(j).setElementValues("LOCAL_NAME", localName);
 
 
-        //organizar estes cast. tem um erro !!!!!!  no GFEM é um gfemelement que aparece... aqui está retornando um String. => problema com elementslist e mfreelementslist
-          // getting the global element from the current element
+         // getting the global element from the current element
          fatherElement = (Element) elemList.get(j).getElementValues("GLOBAL_ELEMENT");
          fatherElementLabel = fatherElement.getLabel();
           
-       // } else {
-          
-//          ((GFemElement) localAssembler.getModel().getElementsList().get(j)).setElementValues("LOCAL_NAME", localName);
-//
-//          // getting the global element from the current element
-//          fatherElement = ((GFemElement) ((GFemElement) localAssembler.getModel().getElementsList().get(j))
-//              .getElementValues("GLOBAL_ELEMENT"));
-//          fatherElementLabel = ((GFemElement) ((GFemElement) localAssembler.getModel().getElementsList().get(j))
-//              .getElementValues("GLOBAL_ELEMENT")).getLabel();   
-//          
-//        }
-        
+       
         boolean createLine = true;
         if (fatherInfo.size() != 0) {
           createLine = true;
@@ -1333,10 +1320,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
             newLineElm.add(elemList.get(j));
 
             ArrayList<Element> createMainTwin = new ArrayList<Element>();
-         //   createMainTwin.add(localAssembler.getModel().getElementsList().get(j));
             createMainTwin.add(elemList.get(j));
             
-          //  localAssembler.getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
             elemList.get(j).setElementValues("LOCAL_TWINS", createMainTwin);
             
             fatherInfo.add(newLine);
@@ -1350,15 +1335,10 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           newLine.add(fatherElementLabel);
           newLineElm.add(fatherElement);
           
-          //newLine.add(localAssembler.getModel().getElementsList().get(j).getLabel());
-          //newLineElm.add(localAssembler.getModel().getElementsList().get(j));
-       
           newLine.add(elemList.get(j).getLabel());
           newLineElm.add(elemList.get(j));
           
           ArrayList<Element> createMainTwin = new ArrayList<Element>();
-         // createMainTwin.add(localAssembler.getModel().getElementsList().get(j));
-          
           createMainTwin.add(elemList.get(j));
           
          // localAssembler.getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
