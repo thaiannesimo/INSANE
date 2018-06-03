@@ -318,8 +318,8 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
 
       BemDegenerationForCsdaLinearDisplacements dgn = 
           new  BemDegenerationForCsdaLinearDisplacements(); // modified variable (Tiago 22-05-2018)
-      dgn.setInitialDiscontPoint(this.initialDiscontPoint); // inserted variable (Tiago 22-05-2018)
-      dgn.setFinalDiscontPoint(finalDiscontPoint); // inserted variable (Tiago 22-05-2018)
+      //dgn.setInitialDiscontPoint(this.initialDiscontPoint); // inserted variable (Tiago 22-05-2018)
+      //dgn.setFinalDiscontPoint(finalDiscontPoint); // inserted variable (Tiago 22-05-2018)
       
       dgn.setOriginalLabel("BEMDegenerationForCSDA");
       Representation rep = new Representation(cm, am);

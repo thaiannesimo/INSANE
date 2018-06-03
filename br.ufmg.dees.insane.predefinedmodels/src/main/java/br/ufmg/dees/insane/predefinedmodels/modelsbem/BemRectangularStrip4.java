@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.fundamentalsolution.Kelvin2DPlaneStress;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
+import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscontLinearDisplacements;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
@@ -340,13 +341,13 @@ public class BemRectangularStrip4 extends BemModelInstance {
 
         be.setActive(true);
 
-        if (be instanceof BemElementWithEmbeddedDiscont) {
+        if (be instanceof BemElementWithEmbeddedDiscontLinearDisplacements) {
 
           ArrayList<ElementNode> initDiscontEdge = new ArrayList<ElementNode>();
           initDiscontEdge.add(be.getIncidence().get(initDiscontElemEdges[i][0]));
           initDiscontEdge.add(be.getIncidence().get(initDiscontElemEdges[i][1]));
-          ((BemElementWithEmbeddedDiscont) be).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
-          ((BemElementWithEmbeddedDiscont) be).setInitDiscontPos(initDiscontPositions[i]);
+          ((BemElementWithEmbeddedDiscontLinearDisplacements) be).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
+          ((BemElementWithEmbeddedDiscontLinearDisplacements) be).setInitDiscontPos(initDiscontPositions[i]);
 
         }
 

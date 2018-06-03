@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveMo
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMVonMises;
 import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsda;
+import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsdaLinearDisplacements;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.VonMises;
@@ -41,6 +42,7 @@ import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
+import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscontLinearDisplacements;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -787,7 +789,7 @@ public class CompactOutput {
 
         Element elem = model.getElementsList().get(i);
 
-        if (((BemElement) elem).isActive() && elem instanceof BemElementWithEmbeddedDiscont) {
+        if (((BemElement) elem).isActive() && elem instanceof BemElementWithEmbeddedDiscontLinearDisplacements) {
 
           out.write("\n  *** Element: " + elem.getLabel() + "\n\n  Incidence:\n");
 
@@ -805,50 +807,50 @@ public class CompactOutput {
           }
 
           out.write("\n  Discontinuity activated = "
-              + ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+              + ((BemDegenerationForCsdaLinearDisplacements) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
                   .getDiscontActiveStatus()
               + "\n");
 
           out.write("\n  Discontinuity bandwidth = "
-              + ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+              + ((BemDegenerationForCsdaLinearDisplacements) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
                   .getDiscontinuityBandwidth());
 
           out.write("\n\n  Discontinuity normal dir = "
-              + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+              + fmt.format(((BemDegenerationForCsdaLinearDisplacements) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
                   .getDiscontinuityNormalVector().getElement(0))
-              + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+              + " \t" + fmt.format(((BemDegenerationForCsdaLinearDisplacements) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
                   .getDiscontinuityNormalVector().getElement(1)));
 
           out.write("\n\n  Initial discont. edge =");
-          for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialEdge().size(); j++) {
+          for (int j = 0; j < ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).getGeomIncOfDiscontInitialEdge().size(); j++) {
             out.write(
-                "   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialEdge().get(j).getLabel());
+                "   " + ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).getGeomIncOfDiscontInitialEdge().get(j).getLabel());
           }
           out.write(
-              "\n  Relative Position = " + fmt.format(((BemElementWithEmbeddedDiscont) elem).getInitDiscontPos()));
+              "\n  Relative Position = " + fmt.format(((BemElementWithEmbeddedDiscontLinearDisplacements) elem).getInitDiscontPos()));
 
           out.write("\n\n  Final discont. edge =");
-          for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalEdge().size(); j++) {
-            out.write("   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontFinalEdge().get(j).getLabel());
+          for (int j = 0; j < ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).getGeomIncOfDiscontFinalEdge().size(); j++) {
+            out.write("   " + ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).getGeomIncOfDiscontFinalEdge().get(j).getLabel());
           }
           out.write(
-              "\n  Relative Position = " + fmt.format(((BemElementWithEmbeddedDiscont) elem).getFinalDiscontPos()));
+              "\n  Relative Position = " + fmt.format(((BemElementWithEmbeddedDiscontLinearDisplacements) elem).getFinalDiscontPos()));
 
           out.write("\n\n  Affected incidences =");
-          for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().size(); j++) {
-            out.write("   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().get(j).getLabel());
+          for (int j = 0; j < ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).getGeomIncAffectedByDispJump().size(); j++) {
+            out.write("   " + ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).getGeomIncAffectedByDispJump().get(j).getLabel());
           }
 
           out.write("\n\n  Geometric Grad vector = "
-              + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getGeometricGradientVector().getElement(0))
-              + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getGeometricGradientVector().getElement(1)));
+              + fmt.format(((BemDegenerationForCsdaLinearDisplacements) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                  .getGeometricGradientVector().get(0).getElement(0)) // Modified by Tiago (28-05-2018)
+              + " \t" + fmt.format(((BemDegenerationForCsdaLinearDisplacements) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                  .getGeometricGradientVector().get(0).getElement(1))); // Modified by Tiago (28-05-2018)
 
           out.write("\n\n  Displacement jump vector = "
-              + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+              + fmt.format(((BemDegenerationForCsdaLinearDisplacements) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
                   .getDisplacementJumpVector().getElement(0))
-              + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+              + " \t" + fmt.format(((BemDegenerationForCsdaLinearDisplacements) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
                   .getDisplacementJumpVector().getElement(1))
               + "\n");
 

@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
+import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscontLinearDisplacements;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -153,10 +154,10 @@ public abstract class AreaMeshing {
         e3 = new BemConstantElement();
       }
       if (elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
-        e = new BemElementWithEmbeddedDiscont();
-        e1 = new BemElementWithEmbeddedDiscont();
-        e2 = new BemElementWithEmbeddedDiscont();
-        e3 = new BemElementWithEmbeddedDiscont();
+        e = new BemElementWithEmbeddedDiscontLinearDisplacements();
+        e1 = new BemElementWithEmbeddedDiscontLinearDisplacements();
+        e2 = new BemElementWithEmbeddedDiscontLinearDisplacements();
+        e3 = new BemElementWithEmbeddedDiscontLinearDisplacements();
       }
 
       if (model instanceof FemModel && elementGeometry.equals(Shapes.QUADRILATERAL)) {
