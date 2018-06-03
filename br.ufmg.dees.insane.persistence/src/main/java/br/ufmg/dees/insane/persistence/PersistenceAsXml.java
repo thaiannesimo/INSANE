@@ -7524,6 +7524,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 while (elms.hasNext()) {
                   Element elm = elms.next();
                   ((GFemElement) elm).setDiscontinuityType(DiscontinuityType);
+                  elm.getElementValues().put("SurfaceDiscontinuityByGfem", true);
                 }
               } 
             }
@@ -13568,7 +13569,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    */
   @SuppressWarnings("unchecked")
   public void fillVtkFilesFromDisplacedMesh() {
-    if (((GFemModel) model).getDiscontinuities2().size() != 0) {
+    if (((GFemModel) model).getDiscontinuities2().size() != 0 
+        && ((SurfaceDiscontinuityByGfem)((GFemModel) model).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
       ListIterator<Element> elms = ((GFemModel) model).getElementsList().listIterator();
       while (elms.hasNext()) {
         Element elm = elms.next();
@@ -13933,7 +13935,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
   
   public void fillVtkTipNormalVectorsFileFromSurfaceDiscontinuity() {
-    if (((GFemModel) model).getDiscontinuities2().size() != 0) {
+    if (((GFemModel) model).getDiscontinuities2().size() != 0
+        && ((SurfaceDiscontinuityByGfem)((GFemModel) model).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
       // define output filename
       StringBuilder sbBaseFileName = new StringBuilder();
       sbBaseFileName.append(path).append(File.separator).append("RESULTS").append(File.separator).append("SURFACE_DISCONTINUITY").append(File.separator);
@@ -13975,7 +13978,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
   
   public void fillVtkNormalVectorsFileFromSurfaceDiscontinuity() {
-    if (((GFemModel) model).getDiscontinuities2().size() != 0) {
+    if (((GFemModel) model).getDiscontinuities2().size() != 0
+        && ((SurfaceDiscontinuityByGfem)((GFemModel) model).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
       SurfaceDiscontinuityByGfem sd = ((GFemModel) model).getDiscontinuities2().get(0);
       DiscontinuityGeometryHandler3D geoHand = sd.getGeometryHandler(); 
       Surface3d surfaceGeometry = geoHand.getSurface3d();
@@ -14029,7 +14033,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
   
   public void fillVtkEnrichedNodesFileFromSurfaceDiscontinuity() {
-    if (((GFemModel) model).getDiscontinuities2().size() != 0) {
+    if (((GFemModel) model).getDiscontinuities2().size() != 0
+        && ((SurfaceDiscontinuityByGfem)((GFemModel) model).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
       // define output filename
       StringBuilder sbBaseFileName = new StringBuilder();
       sbBaseFileName.append(path).append(File.separator).append("RESULTS").append(File.separator).append("SURFACE_DISCONTINUITY").append(File.separator);
@@ -14102,7 +14107,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
   
   public void fillVtkSurfaceFrontFileFromSurfaceDiscontinuity() {
-    if (((GFemModel) model).getDiscontinuities2().size() != 0) {
+    if (((GFemModel) model).getDiscontinuities2().size() != 0
+        && ((SurfaceDiscontinuityByGfem)((GFemModel) model).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
       // define output filename
       StringBuilder sbBaseFileName = new StringBuilder();
       sbBaseFileName.append(path).append(File.separator).append("RESULTS").append(File.separator).append("SURFACE_DISCONTINUITY").append(File.separator);
@@ -14131,7 +14137,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
   
   public void fillVtkSurfaceFileFromSurfaceDiscontinuity() {
-    if (((GFemModel) model).getDiscontinuities2().size() != 0) {
+    if (((GFemModel) model).getDiscontinuities2().size() != 0
+        && ((SurfaceDiscontinuityByGfem)((GFemModel) model).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
       // define output filename
       StringBuilder sbBaseFileName = new StringBuilder();
       sbBaseFileName.append(path).append(File.separator).append("RESULTS").append(File.separator).append("SURFACE_DISCONTINUITY").append(File.separator);

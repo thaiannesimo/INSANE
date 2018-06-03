@@ -100,6 +100,7 @@ import br.ufmg.dees.insane.util.movingleastsquaresmethod.WeightingFunction;
 import br.ufmg.dees.insane.util.plotmodel.XYSeriesApplication;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import jeigen.DenseMatrix;
 import vtk.vtkActor;
@@ -231,7 +232,12 @@ public class SurfaceDiscontinuityByGfem {
   /**
    * Number of additional  branch enriched layers to be applied on branch enrichment.
    */
-  int numAddBranchEnrLayers;
+  private int numAddBranchEnrLayers;
+  
+  /**
+   * The step number from non linear analysis used to control the surface discontinuity updating.
+   */
+  private int nStep;
   
   /**
    * The default constructor of class SurfaceDiscontinuityByGfem.
@@ -259,6 +265,7 @@ public class SurfaceDiscontinuityByGfem {
     this.initialSurface = surface;
     this.model = model;
     this.numAddBranchEnrLayers = numAddBranchEnrLayers;
+    this.nStep = 0;
     this.elements = model.getElementsList();
     this.numberOfIntegrationPoints = numIntPoint;
     this.geometryHandler = new DiscontinuityGeometryHandler3D();
@@ -269,8 +276,8 @@ public class SurfaceDiscontinuityByGfem {
     this.verticesDisplacementCorrelationMethodPoints = new ArrayList<double[]>();
     this.discardBranchEnrichedElementsOnDCMComputations = discardBranchEnrichedElementsOnDCMComputations;
     this.treatBlendingElements = treatBlendingElements;
-    this.buildCrack();
-    this.buildSurfaceDiscontinuityTip(crackTipVertices);
+    /*this.buildCrack();
+    this.buildSurfaceDiscontinuityTip(crackTipVertices);*/
   }
   
   /**
@@ -290,6 +297,7 @@ public class SurfaceDiscontinuityByGfem {
     this.initialSurface = surface;
     this.model = model;
     this.numAddBranchEnrLayers = numAddBranchEnrLayers;
+    this.nStep = 0;
     this.elements = model.getElementsList();
     this.numberOfIntegrationPoints = numIntPoint;
     this.geometryHandler = new DiscontinuityGeometryHandler3D();
@@ -300,8 +308,8 @@ public class SurfaceDiscontinuityByGfem {
     this.verticesDisplacementCorrelationMethodPoints = new ArrayList<double[]>();
     this.discardBranchEnrichedElementsOnDCMComputations = discardBranchEnrichedElementsOnDCMComputations;
     this.treatBlendingElements = treatBlendingElements;
-    this.buildCrack();
-    this.buildSurfaceDiscontinuityTip(null);
+    /*this.buildCrack();
+    this.buildSurfaceDiscontinuityTip(null);*/
   }
   
   /**
@@ -1699,6 +1707,15 @@ public class SurfaceDiscontinuityByGfem {
           .addPointValue(0.0);
         }
       }
+      
+      // Includes EQUATIONS relating to enrichment, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.EQUATIONS)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((IntPointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.EQUATIONS))
+          .addPointValue(0.0);
+        }
+      }
 
       // Includes nodal loads relating to enrichment, if the node requires this
       // information.
@@ -1890,6 +1907,21 @@ public class SurfaceDiscontinuityByGfem {
           ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE))
           .addPointValue(0.0);
           ((DoublePointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE))
+          .addPointValue(0.0);
+        }
+      }
+      
+      // Includes EQUATIONS relating to enrichment, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithBranchFunction.get(i).nodeValuesContainsKey(Node.EQUATIONS)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          ((IntPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.EQUATIONS))
+          .addPointValue(0.0);
+          ((IntPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.EQUATIONS))
+          .addPointValue(0.0);
+          ((IntPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.EQUATIONS))
+          .addPointValue(0.0);
+          ((IntPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.EQUATIONS))
           .addPointValue(0.0);
         }
       }
@@ -2091,6 +2123,21 @@ public class SurfaceDiscontinuityByGfem {
             .addPointValue(0.0);
           }
         }
+        
+        // Includes EQUATIONS relating to enrichment, if the node
+        // requires this information.
+        if (nodesToBeEnrichedWithBlendBranchFunction.get(i).nodeValuesContainsKey(Node.EQUATIONS)) {
+          for (int j = 0; j < dofLabels.size(); j++) {
+            ((IntPointValues) nodesToBeEnrichedWithBlendBranchFunction.get(i).getNodeValues().get(Node.EQUATIONS))
+            .addPointValue(0.0);
+            ((IntPointValues) nodesToBeEnrichedWithBlendBranchFunction.get(i).getNodeValues().get(Node.EQUATIONS))
+            .addPointValue(0.0);
+            ((IntPointValues) nodesToBeEnrichedWithBlendBranchFunction.get(i).getNodeValues().get(Node.EQUATIONS))
+            .addPointValue(0.0);
+            ((IntPointValues) nodesToBeEnrichedWithBlendBranchFunction.get(i).getNodeValues().get(Node.EQUATIONS))
+            .addPointValue(0.0);
+          }
+        }
 
         // Includes nodal loads relating to enrichment, if the node requires this
         // information.
@@ -2150,100 +2197,107 @@ public class SurfaceDiscontinuityByGfem {
    * @throws Exception 
    */
   public void update() throws Exception {
-    double nu = this.elemDiscontinuity.get(0).getDegenerations().get(0).getMaterial().getMaterialValues(Material.POISSON);
-    double ft = this.elemDiscontinuity.get(0).getDegenerations().get(0).getMaterial().getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
-    boolean propagation = true;
-    while (propagation) {
-      // verifies the propagation criteria
-      // if propagation is false, exit this loop
-      if (verifiesPropagationCriterion(ft)) {
-        // Computation of SIFs
-        List<Double[]> sIFsAtVertices = this.computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip2();
-        this.writeSifsFile(sIFsAtVertices);
-        // Crack propagation
-        double initialBeta = 0;
-        int numberOfInitialBeta = 0;
-        List<Point_3> currentCrackTipPoints = new ArrayList<Point_3>();
-        ListIterator<Vertex> currentTipVertices = this.getSurfaceTip().listIterator();
-        ListIterator<Double[]> sIFsAtVerticesIterator = sIFsAtVertices.listIterator();
-        while (currentTipVertices.hasNext()) {
-          Vertex currentTipVertex = currentTipVertices.next();
-          if (!currentTipVertex.isOutsideBoundaries()) {
-            Point_3 curentTipPoint = new Point_3(currentTipVertex.getCoords().getX(), currentTipVertex.getCoords().getY(), currentTipVertex.getCoords().getZ());
-            currentCrackTipPoints.add(curentTipPoint);
-            // Computes new vertex tip
-            Double[] sIFsAtVertex = sIFsAtVerticesIterator.next();
-            double phi = this.getCrackDeflectionAnglePhi(sIFsAtVertex[0], sIFsAtVertex[1], sIFsAtVertex[2]);
-            double psi = this.getCrackDeflectionAnglePsi(phi, sIFsAtVertex[0], sIFsAtVertex[1], sIFsAtVertex[2], nu);
-            currentTipVertex.setCrackDeflectionAnglePhi(phi);
-            currentTipVertex.setCrackDeflectionAnglePsi(psi);
-            initialBeta = initialBeta + Math.abs(sIFsAtVertex[2] / sIFsAtVertex[0]);
-            numberOfInitialBeta++;
-          }
-        }
-        double initialBetaAveraged = initialBeta / numberOfInitialBeta;
-        FemModel1DSurfaceDiscontinuityTip femModel1D = new FemModel1DSurfaceDiscontinuityTip(initialBetaAveraged);
-        femModel1D.init(getSurfaceTipEdges());
-        femModel1D.solve();
-        // updates this.surface - the surface geometry
-        computeAdvanceVectors();
-        //checkSelfIntersections(femModel1D.getNodes());
-        List<Point_3> newCrackTipPoints = updateCrackFrontPosition(femModel1D.getNodes());
-        List<Point_3> crackTipPoints = new ArrayList<Point_3>();
-        crackTipPoints.addAll(currentCrackTipPoints);
-        crackTipPoints.addAll(newCrackTipPoints);
-        Polyhedron_3 newCrackFront = advancingFrontSurfaceReconstruction(crackTipPoints);
-        writePolyhedronToVtkFile(newCrackFront, this.partialSurfaceFrontInsideBoundaries);
-        
-        /////
-        List<Point_3> newCrackTipPointsOutside = new ArrayList<Point_3>();
-        newCrackTipPointsOutside.addAll(newCrackTipPoints);
-        offsetSurfaceDiscontinuityFront(newCrackTipPointsOutside);
-        List<Point_3> currentCrackTipPointsOutside = new ArrayList<Point_3>();
-        currentCrackTipPointsOutside.addAll(currentCrackTipPoints);
-        offsetSurfaceDiscontinuityFront(currentCrackTipPointsOutside);
-        List<Point_3> crackTipPointsOutside = new ArrayList<Point_3>();
-        crackTipPointsOutside.addAll(currentCrackTipPointsOutside);
-        crackTipPointsOutside.addAll(newCrackTipPointsOutside);
-        Polyhedron_3 newCrackFrontOutside = advancingFrontSurfaceReconstruction(crackTipPointsOutside);
-        writePolyhedronToVtkFile(newCrackFrontOutside, this.partialSurfaceFrontOutsideBoundaries);
-        /////
-        
-        List<Point_3> updatedSurfaceVertices = new ArrayList<Point_3>();
-        ListIterator<Vertex> currentSurfaceVertices = this.surfaceGeometry.getMyVertices().listIterator();
-        while (currentSurfaceVertices.hasNext()) {
-          Vertex currentSurfaceVertex = currentSurfaceVertices.next();
-          Point_3 newSurfaceVertex = new Point_3(currentSurfaceVertex.getCoords().getX(), currentSurfaceVertex.getCoords().getY(), currentSurfaceVertex.getCoords().getZ());
-          updatedSurfaceVertices.add(newSurfaceVertex);
-        }
-        updatedSurfaceVertices.addAll(newCrackTipPoints);
-        Polyhedron_3 newSurface = advancingFrontSurfaceReconstruction(updatedSurfaceVertices);
-        writePolyhedronToVtkFile(newSurface, this.totalUpdatedSurfaceInsideBoundaries);
-        
-        /////
-        List<Point_3> updatedSurfaceVerticesOutside = new ArrayList<Point_3>();
-        currentSurfaceVertices = this.surfaceGeometry.getMyVertices().listIterator();
-        while (currentSurfaceVertices.hasNext()) {
-          Vertex currentSurfaceVertex = currentSurfaceVertices.next();
-          Point_3 newSurfaceVertex = new Point_3(currentSurfaceVertex.getCoords().getX(), currentSurfaceVertex.getCoords().getY(), currentSurfaceVertex.getCoords().getZ());
-          updatedSurfaceVerticesOutside.add(newSurfaceVertex);
-        }
-        updatedSurfaceVerticesOutside.addAll(newCrackTipPointsOutside);
-        Polyhedron_3 newSurfaceOutside = advancingFrontSurfaceReconstruction(updatedSurfaceVerticesOutside);
-        writePolyhedronToVtkFile(newSurfaceOutside, this.totalUpdatedSurfaceOutsideBoundaries);
-        /////
-        
-        this.geometryHandler.init(this.solid, this.getTotalUpdatedSurfaceOutsideBoundaries(), this.numAddBranchEnrLayers);
-        this.setSurfaceGeometry(this.geometryHandler.getSurface3d()); 
+    if (this.nStep != 0) {
+      if (this.nStep == 1) {
         this.buildCrack();
         this.buildSurfaceDiscontinuityTip(null);
-        
-        propagation = false; // this line should be erased when the method has done finished
-
-      } else {
-        propagation = false;
       }
-    } 
+      boolean propagation = true;
+      while (propagation) {
+        // verifies the propagation criteria
+        // if propagation is false, exit this loop
+        double nu = this.elemDiscontinuity.get(0).getDegenerations().get(0).getMaterial().getMaterialValues(Material.POISSON);
+        double ft = this.elemDiscontinuity.get(0).getDegenerations().get(0).getMaterial().getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
+        if (verifiesPropagationCriterion(ft)) {
+          // Computation of SIFs
+          List<Double[]> sIFsAtVertices = this.computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip2();
+          this.writeSifsFile(sIFsAtVertices);
+          // Crack propagation
+          double initialBeta = 0;
+          int numberOfInitialBeta = 0;
+          List<Point_3> currentCrackTipPoints = new ArrayList<Point_3>();
+          ListIterator<Vertex> currentTipVertices = this.getSurfaceTip().listIterator();
+          ListIterator<Double[]> sIFsAtVerticesIterator = sIFsAtVertices.listIterator();
+          while (currentTipVertices.hasNext()) {
+            Vertex currentTipVertex = currentTipVertices.next();
+            if (!currentTipVertex.isOutsideBoundaries()) {
+              Point_3 curentTipPoint = new Point_3(currentTipVertex.getCoords().getX(), currentTipVertex.getCoords().getY(), currentTipVertex.getCoords().getZ());
+              currentCrackTipPoints.add(curentTipPoint);
+              // Computes new vertex tip
+              Double[] sIFsAtVertex = sIFsAtVerticesIterator.next();
+              double phi = this.getCrackDeflectionAnglePhi(sIFsAtVertex[0], sIFsAtVertex[1], sIFsAtVertex[2]);
+              double psi = this.getCrackDeflectionAnglePsi(phi, sIFsAtVertex[0], sIFsAtVertex[1], sIFsAtVertex[2], nu);
+              currentTipVertex.setCrackDeflectionAnglePhi(phi);
+              currentTipVertex.setCrackDeflectionAnglePsi(psi);
+              initialBeta = initialBeta + Math.abs(sIFsAtVertex[2] / sIFsAtVertex[0]);
+              numberOfInitialBeta++;
+            }
+          }
+          double initialBetaAveraged = initialBeta / numberOfInitialBeta;
+          FemModel1DSurfaceDiscontinuityTip femModel1D = new FemModel1DSurfaceDiscontinuityTip(initialBetaAveraged);
+          femModel1D.init(getSurfaceTipEdges());
+          femModel1D.solve();
+          // updates this.surface - the surface geometry
+          computeAdvanceVectors();
+          //checkSelfIntersections(femModel1D.getNodes());
+          List<Point_3> newCrackTipPoints = updateCrackFrontPosition(femModel1D.getNodes());
+          List<Point_3> crackTipPoints = new ArrayList<Point_3>();
+          crackTipPoints.addAll(currentCrackTipPoints);
+          crackTipPoints.addAll(newCrackTipPoints);
+          Polyhedron_3 newCrackFront = advancingFrontSurfaceReconstruction(crackTipPoints);
+          writePolyhedronToVtkFile(newCrackFront, this.partialSurfaceFrontInsideBoundaries);
+          
+          /////
+          List<Point_3> newCrackTipPointsOutside = new ArrayList<Point_3>();
+          newCrackTipPointsOutside.addAll(newCrackTipPoints);
+          offsetSurfaceDiscontinuityFront(newCrackTipPointsOutside);
+          List<Point_3> currentCrackTipPointsOutside = new ArrayList<Point_3>();
+          currentCrackTipPointsOutside.addAll(currentCrackTipPoints);
+          offsetSurfaceDiscontinuityFront(currentCrackTipPointsOutside);
+          List<Point_3> crackTipPointsOutside = new ArrayList<Point_3>();
+          crackTipPointsOutside.addAll(currentCrackTipPointsOutside);
+          crackTipPointsOutside.addAll(newCrackTipPointsOutside);
+          Polyhedron_3 newCrackFrontOutside = advancingFrontSurfaceReconstruction(crackTipPointsOutside);
+          writePolyhedronToVtkFile(newCrackFrontOutside, this.partialSurfaceFrontOutsideBoundaries);
+          /////
+          
+          List<Point_3> updatedSurfaceVertices = new ArrayList<Point_3>();
+          ListIterator<Vertex> currentSurfaceVertices = this.surfaceGeometry.getMyVertices().listIterator();
+          while (currentSurfaceVertices.hasNext()) {
+            Vertex currentSurfaceVertex = currentSurfaceVertices.next();
+            Point_3 newSurfaceVertex = new Point_3(currentSurfaceVertex.getCoords().getX(), currentSurfaceVertex.getCoords().getY(), currentSurfaceVertex.getCoords().getZ());
+            updatedSurfaceVertices.add(newSurfaceVertex);
+          }
+          updatedSurfaceVertices.addAll(newCrackTipPoints);
+          Polyhedron_3 newSurface = advancingFrontSurfaceReconstruction(updatedSurfaceVertices);
+          writePolyhedronToVtkFile(newSurface, this.totalUpdatedSurfaceInsideBoundaries);
+          
+          /////
+          List<Point_3> updatedSurfaceVerticesOutside = new ArrayList<Point_3>();
+          currentSurfaceVertices = this.surfaceGeometry.getMyVertices().listIterator();
+          while (currentSurfaceVertices.hasNext()) {
+            Vertex currentSurfaceVertex = currentSurfaceVertices.next();
+            Point_3 newSurfaceVertex = new Point_3(currentSurfaceVertex.getCoords().getX(), currentSurfaceVertex.getCoords().getY(), currentSurfaceVertex.getCoords().getZ());
+            updatedSurfaceVerticesOutside.add(newSurfaceVertex);
+          }
+          updatedSurfaceVerticesOutside.addAll(newCrackTipPointsOutside);
+          Polyhedron_3 newSurfaceOutside = advancingFrontSurfaceReconstruction(updatedSurfaceVerticesOutside);
+          writePolyhedronToVtkFile(newSurfaceOutside, this.totalUpdatedSurfaceOutsideBoundaries);
+          /////
+          
+          this.geometryHandler.init(this.solid, this.getTotalUpdatedSurfaceOutsideBoundaries(), this.numAddBranchEnrLayers);
+          this.setSurfaceGeometry(this.geometryHandler.getSurface3d()); 
+          this.buildCrack();
+          this.buildSurfaceDiscontinuityTip(null);
+          
+          propagation = false; // this line should be erased when the method has done finished
+
+        } else {
+          propagation = false;
+        }
+      } 
+    }
+    this.nStep++;
   }
   
   /**
@@ -2279,6 +2333,7 @@ public class SurfaceDiscontinuityByGfem {
       newDgn.setRepresentation(representation);
       newDgn.setLabel("IP-" + k);
       newDgn.setMaterial(mat);
+      newDgn.init();
       elm.getParametricElm().getDegenerations().add(newDgn);
       k++;
     }
@@ -4124,7 +4179,7 @@ public class SurfaceDiscontinuityByGfem {
             } else if (!this.isDiscardBranchEnrichedElementsOnDCMComputations()) {
               computeDcm = true;
             }
-            if (computeDcm && (solidEnrichedLayer >= 1)) {
+            if (computeDcm /*&& (solidEnrichedLayer >= 1)*/) {
               dcm.addR(ra);
               
               this.addVerticesDisplacementCorrelationMethodPoint(pga); 
