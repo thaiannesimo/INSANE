@@ -29,6 +29,7 @@ import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
+import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuper;
 import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.FlameMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -123,6 +124,8 @@ public class SteadyStateSecant extends Solution {
 
       IVector xuEn = sel.getXVector();
       assembler.setXu(sel.getXVector());
+      
+      System.out.println("Displacements local: = " + xuEn);
 
       sel.setAMatrix(assembler.getTotalCpu());
       sel.setXVector(assembler.getXu());

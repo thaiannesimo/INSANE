@@ -30,7 +30,7 @@ public class GlobalSetuperGfem2 extends GlobalSetuperGfem {
     this.removeDegenerations();
     this.setLocalandGlobalElementInTheDegenerationGlobal();
   }
-  
+
   /**
    * {@inheritDoc}.
    */
@@ -61,17 +61,15 @@ public class GlobalSetuperGfem2 extends GlobalSetuperGfem {
   }
 
   /**
-   * Returns a vector containing the displacements of the local element
-   * evaluated at the point of interest using not nested integration.
+   * Returns a vector containing the displacements of the local element evaluated at the point of
+   * interest using not nested integration.
    * 
    * @author Larissa Novelli
    * 
    * @see {@link GlobalLocal#giveMeDisplacement(double[], br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement)}
    * 
-   * @param coords Coordinates of the point where the displacements will be
-   *        evaluated.
-   * @param localElement The local element from with the displacementes are
-   *        taken.
+   * @param coords Coordinates of the point where the displacements will be evaluated.
+   * @param localElement The local element from with the displacementes are taken.
    * @return displacement A displacement vector.
    */
   public IVector giveMeDisplacement(double[] coords, Element localElement) {
@@ -94,8 +92,7 @@ public class GlobalSetuperGfem2 extends GlobalSetuperGfem {
   }
 
   /**
-   * Returns a vector containing the displacements of local model of a global
-   * node.
+   * Returns a vector containing the displacements of local model of a global node.
    * 
    * @author Larissa Novelli
    * 
@@ -113,8 +110,8 @@ public class GlobalSetuperGfem2 extends GlobalSetuperGfem {
   }
 
   /**
-   * Returns the physical vector of a vector. This method refer the equation: 
-   * u = N*d + N*L*b, where L is the local displacement.
+   * Returns the physical vector of a vector. This method refer the equation: u = N*d + N*L*b, where
+   * L is the local displacement.
    * 
    * @author Larissa Novelli
    * @param vector Not physical vector.
@@ -167,8 +164,7 @@ public class GlobalSetuperGfem2 extends GlobalSetuperGfem {
   }
 
   /**
-   * Fills the "LOCAL_ELEMENT" and "GLOBAL_ELEMENT" fields in the
-   * GlobalLocalDegeneration.
+   * Fills the "LOCAL_ELEMENT" and "GLOBAL_ELEMENT" fields in the GlobalLocalDegeneration.
    * 
    * @author Larissa Novelli
    */
@@ -192,7 +188,7 @@ public class GlobalSetuperGfem2 extends GlobalSetuperGfem {
       }
     }
   }
-  
+
   /**
    * Returns the vector with Dof extra refer enrichment global local.
    * 
@@ -214,7 +210,7 @@ public class GlobalSetuperGfem2 extends GlobalSetuperGfem {
           if (globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue(i).equalsIgnoreCase("gl1")) {
             v.add(0.0);
           } else if (globalNode.getNodeValues(Node.DOF_LABELS).getStringPointValue(i).equalsIgnoreCase("gl2")) {
-            v.add(0.0);          
+            v.add(0.0);
           } else {
             v.add(vector.getElement(cont1));
             cont1++;
@@ -228,7 +224,7 @@ public class GlobalSetuperGfem2 extends GlobalSetuperGfem {
     }
     return (v2);
   }
-  
+
   /**
    * Method to maps the degenerations of the local model to the global model.
    * 
@@ -239,7 +235,49 @@ public class GlobalSetuperGfem2 extends GlobalSetuperGfem {
     Model globalModel = simulationManager.getGlobalLocalDataManager().getGlobalModel();
     Model localModel = simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
     simulationManager.getGlobalLocalDataManager().mapIntegrationPointsBetweenModels2(localModel, globalModel);
-    
+
+  }
+
+  /**
+   * Returns the number of the equation control. Case the iterative strategy is displacement
+   * control.
+   * 
+   * @author Larissa Novelli
+   * @param directionControl Direction control
+   * @param nodeControl Node control
+   * @return numberEq Number of the equation control.
+   * 
+   */
+  public int getEquationControl(int directionControl, String nodeControl) {
+    int cont = 0;
+    int numberEq = 0;
+    ListIterator<Node> nodes = simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList()
+        .listIterator();
+    while (nodes.hasNext()) {
+      Node globalNode = nodes.next();
+
+      int problemDimension = 2;
+      // caso 2D
+      if (problemDimension == 2) {
+        int eq1 = globalNode.getNodeValues(Node.EQUATIONS).getIntPointValue(0);
+        if (eq1 > 0) {
+          cont++;
+          if (directionControl == 1 & globalNode.getLabel().equalsIgnoreCase(nodeControl)) {
+            numberEq = cont;
+            break;
+          }
+        }
+        int eq2 = globalNode.getNodeValues(Node.EQUATIONS).getIntPointValue(1);
+        if (eq2 > 0) {
+          cont++;
+          if (directionControl == 2 & globalNode.getLabel().equalsIgnoreCase(nodeControl)) {
+            numberEq = cont;
+            break;
+          }
+        }
+      }
+    }
+    return (numberEq);
   }
 
 } // end class
