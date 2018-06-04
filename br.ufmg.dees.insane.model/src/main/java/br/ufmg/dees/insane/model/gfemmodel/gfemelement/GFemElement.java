@@ -1066,6 +1066,13 @@ public class GFemElement extends ParametricElement {
         degeneration.update();
       }
     }
+    
+    ListIterator<Degeneration> mps2 = getAdditionalDegenerations().listIterator();
+    while (mps2.hasNext()) {
+      Degeneration degeneration = mps2.next();
+      ((GlobalLocalDegeneration) degeneration).additionalUpdate();
+    }
+    
   }
 
   /**
