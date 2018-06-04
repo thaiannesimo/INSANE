@@ -120,7 +120,7 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
     System.out.println("\n \nSolving Enriched Global Problem");
 
     //globalSetuper.setUpEnrichedGlobalProblem();
-//    ((GlobalSetuperGfem) globalSetuper).setLocalElementsStage3();
+    //((GlobalSetuperGfem) globalSetuper).setLocalElementsStage3();
     // globalSetuper.getAllEnrichedGlobalNodes();
     ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("8"));
@@ -129,7 +129,7 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
     ((GlobalSetuperGfem) globalSetuper).createGlDofs();
     // Atenção: o método setGlobalLocalEnrichment1() é referente ao enriquecimento GlobalLocalEnrichmentNotNestedIntegration
     ((GlobalSetuperGfem) globalSetuper).setGlobalLocalEnrichment1();
-//    ((GlobalSetuperGfem) globalSetuper).setStep3();
+    //((GlobalSetuperGfem) globalSetuper).setStep3();
     ((GlobalSetuperGfem) globalSetuper).removeDegenerations();
     
     Model globalModel = globalLocalDataManager.getGlobalModel();
@@ -151,6 +151,7 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
       System.out.println("Displacements: \n" + displacements);
       IVector v = ((GlobalSetuperGfem) globalSetuper).getPhysicalVector(displacements);
       System.out.println("Physical Displacements: \n" + v);
+      
       // TESTE PARA VERFICAR O AUMENTO DE UM VETOR DE DESLOCAMENTOS
 //      IVector displacementsTeste = globalAssembler.getXu();
 //      int[] pos = new int[2];
@@ -163,10 +164,10 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
       
       
       // TESTE PARA VERIFICAR O MAPEAMENTO DAS DEGENERACOES
-      Model localModel = globalLocalDataManager.getLocalModelsList().get(0);
+      //Model localModel = globalLocalDataManager.getLocalModelsList().get(0);
       
-      globalLocalDataManager.mapIntegrationPointsBetweenModels2(localModel, globalModel);
-      System.out.println("teste2 \n");
+      //globalLocalDataManager.mapIntegrationPointsBetweenModels2(localModel, globalModel);
+      //System.out.println("teste2 \n");
       
 
     } catch (Exception e) {
