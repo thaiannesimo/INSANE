@@ -830,7 +830,7 @@ public class BemImplicit extends BemAssembler {
                     .getDiscontinuityNormalVector());
               
               ((BemDegenerationForCsdaLinearDisplacements) bn.getDgn())
-                  .setGeometricGradientVector(((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0))
+                  .setGeometricGradientVectorList(((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0))
                     .getGradPhiVector());
               
               ((BemDegenerationForCsdaLinearDisplacements) bn.getDgn())

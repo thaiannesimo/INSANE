@@ -65,6 +65,8 @@ public class BemDegenerationForCsdaLinearDisplacements extends PrescribedDegener
   private IVector geoGradCentroid;
   
   private ArrayList<IVector> geometricGradient = new ArrayList<>();
+  
+  private IVector geometricGradientVector = new IVector(2);
 
   //private IVector geometricGradient = new IVector(2);
 
@@ -150,17 +152,41 @@ public class BemDegenerationForCsdaLinearDisplacements extends PrescribedDegener
     return displJump;
   }
 
+  
+  
+  
   /** Set the geometric gradient vector.
    *  @param dphi An IVector. */
-  public void setGeometricGradientVector(ArrayList<IVector> dphiList) {
+  public void setGeometricGradientVectorList(ArrayList<IVector> dphiList) {
     geometricGradient = dphiList; // changed by Tiago
   }
 
   /** Get the geometric gradient vector.
    *  @return geometricGradient An IVector. */
-  public ArrayList<IVector> getGeometricGradientVector() {
+  public ArrayList<IVector> getGeometricGradientVectorList() {
     return geometricGradient;
   }
+  
+  
+  
+
+  /** Set the geometric gradient vector.
+   *  @param dphi An IVector. */
+  public void setGeometricGradientVector(IVector dphi) {
+    geometricGradientVector.setSize(dphi.getSize());
+    geometricGradientVector.set(dphi);
+  }
+
+  /** Get the geometric gradient vector.
+   *  @return geometricGradient An IVector. */
+  public IVector getGeometricGradientVector() {
+    return geometricGradientVector;
+  }
+  
+  
+  
+  
+  
 
   /** Set the discontinuity bandwidth where the dissipative effects are distributed.
    *  @param k A double. */
@@ -268,10 +294,10 @@ public class BemDegenerationForCsdaLinearDisplacements extends PrescribedDegener
    * @param k a double.
    * @param normal An IVector.
    */
-  public void init(IVector uJump, ArrayList<IVector> dphiList, double k, IVector normal) {
+  public void init(IVector uJump, IVector dPhi, double k, IVector normal) {
     this.setDiscontActiveStatus(true);
     this.setDisplacementJumpVector(uJump);
-    this.setGeometricGradientVector(dphiList);
+    this.setGeometricGradientVector(dPhi);
     this.setDiscontinuityBandwidth(k);
     this.setDiscontinuityNormalVector(normal);
     ((DamageLawExponentialForCsda) this.getMaterial().getDamageLaw()).setL(k);
@@ -288,8 +314,8 @@ public class BemDegenerationForCsdaLinearDisplacements extends PrescribedDegener
    * @param dPhi An IVector.
    * @param k a double.
    */
-  public void init(ArrayList<IVector> dphiList, double k) {
-    this.setGeometricGradientVector(dphiList);
+  public void init(IVector dPhi, double k) {
+    this.setGeometricGradientVector(dPhi);
     this.setDiscontinuityBandwidth(k);
     this.setDisplacementJumpVector(new IVector(
         this.getRepresentation().getAnalysisModel().getDominion()));
@@ -307,7 +333,8 @@ public class BemDegenerationForCsdaLinearDisplacements extends PrescribedDegener
    * @param k a double.
    */
   public void init(double k) {
-    this.setGeometricGradientVector(new ArrayList<IVector>());
+    this.setGeometricGradientVector(new IVector(
+        this.getRepresentation().getAnalysisModel().getDominion()));
     this.setDiscontinuityBandwidth(k);
     this.setDisplacementJumpVector(new IVector(
         this.getRepresentation().getAnalysisModel().getDominion()));
