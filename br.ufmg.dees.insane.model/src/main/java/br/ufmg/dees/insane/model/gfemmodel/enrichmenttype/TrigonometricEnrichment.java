@@ -229,33 +229,6 @@ public class TrigonometricEnrichment extends EnrichmentType {
 
   }
 
-  @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
 
   @Override
   public ArrayList<Double> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
@@ -379,6 +352,11 @@ public class TrigonometricEnrichment extends EnrichmentType {
       Element element, ParametricElement parametricElement) {
     // TODO Auto-generated method stub
     return null;
+  }
+  
+  @Override
+  public int getAddedDofs() {
+    return this.getAssociateFrequency().size();
   }
 
 }

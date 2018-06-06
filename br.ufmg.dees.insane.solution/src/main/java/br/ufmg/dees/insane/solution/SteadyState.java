@@ -26,6 +26,12 @@
 
 package br.ufmg.dees.insane.solution;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.ListIterator;
+import java.util.Observable;
+import java.util.Observer;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.Beam;
@@ -33,6 +39,7 @@ import br.ufmg.dees.insane.analysismodel.BfsKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.CkzKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.CowperKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
+import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysismodel.Grid;
 import br.ufmg.dees.insane.analysismodel.Heterosis;
@@ -54,7 +61,11 @@ import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressIntensityFactors;
+import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressMethod;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
@@ -70,10 +81,6 @@ import br.ufmg.dees.insane.util.linearalgebra.SkylineMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
-
-import java.io.Serializable;
-import java.util.Observable;
-import java.util.Observer;
 
 /**
  * A class representing a Linear Solver.
@@ -217,16 +224,20 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
       endTime = System.currentTimeMillis();
       System.out.println("Solver type: " + solverName + " took " + (endTime - startTime) + "ms");
-      // System.out.println("Condition number is: " + cuu.cond2norm());
-      // if (!(cuu instanceof SparseMatrix) && !(cuu instanceof SkylineMatrix))
-      // {
-      // IConsole.println("\nCondition number is: " + cuu.normInf() *
-      // cuu.inverse().normInf());
-      // }
-      // if (cuu instanceof SparseMatrix) {
-      // IConsole.println("Umfpack condition number estimate is: " +
-      // ((SparseMatrix) cuu).getConditionNumber());
-      // }
+      
+//       Calculating the Condition Number
+//      System.out.println("Condition number is:\n" + sel.getAMatrix().cond2norm());
+      
+//       if (!(cuu instanceof SparseMatrix) && !(cuu instanceof SkylineMatrix))
+//       {
+//       IConsole.println("\nCondition number is: " + cuu.normInf() *
+//       cuu.inverse().normInf());
+//       }
+//       if (cuu instanceof SparseMatrix) {
+//       IConsole.println("Umfpack condition number estimate is: " +
+//       ((SparseMatrix) cuu).getConditionNumber());
+//       }
+      
       IVector xuEn = sel.getXVector();
       assembler.setXu(sel.getXVector());
 
@@ -257,7 +268,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       // IVector forc = assembler.getE();
       // double strainEnergy = (desl.dot(forc)) / 2;
       // System.out.println("Strain Energy = " + strainEnergy);
-
+      
       if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
         IVector desl = null;
         IVector desl1 = null;
@@ -282,8 +293,74 @@ public class SteadyState extends Solution implements Observer, Serializable {
         int nGL = forc.getSize();
         System.out.println("Strain Energy = " + strainEnergy);
         System.out.println("Degrees of freedom = " + nGL);
-        // System.out.println(" Strain Energy = " + strainEnergy);
-        // System.out.println("Degrees of freedom = " + nGL);
+        
+        // SIF by JIntegral
+//        double thetaCrack = 3.141592653589793; //0.0;
+//        IPoint3d crackTipPoint = new IPoint3d();
+//        crackTipPoint.setX(3.5);
+//        crackTipPoint.setY(8.0);
+//        crackTipPoint.setZ(0.0);
+//        double integRadius = 4.0;
+//        int [] fracModes = {1};
+//        StressIntensityFactors sif = new StressIntensityFactors(crackTipPoint, thetaCrack, integRadius, fracModes, this.assembler.getModel());
+//        System.out.println("mode I SIF = " + sif.getInteractionIntegral().get(0));
+//        System.out.println("mode II SIF = " + sif.getInteractionIntegral().get(1));
+////        System.out.println("mode III SIF = " + interacIntegral.getInteractionIntegralPlate().get(2));
+//        
+//        //SIF by Stress Method
+//        StressMethod stressMet = new StressMethod();
+//        ArrayList<Element> crackEl = new ArrayList<Element>();
+//        crackEl.add(this.assembler.getModel().getElement("E27"));
+//        crackEl.add(this.assembler.getModel().getElement("E33"));
+//        double radiusMult = 0.20;
+//        double deltaTheta = 0.5235987755982988730;
+//        stressMet = new StressMethod(crackTipPoint, thetaCrack, crackEl, this.assembler.getModel(), radiusMult, deltaTheta);
+//        System.out.println("Mode I SIF = " + stressMet.getK1());
+//        System.out.println("Mode II SIF = " + stressMet.getK2());
+//        
+//        System.out.println("\n\nGlobal stresses\n================");
+//        GFemElement eGlobal = ((GFemElement) assembler.getModel().getElement("E1"));
+//        double[] b = {0, 0.3, 0};
+//        double[] a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//        IVector abc = eGlobal.getPointDualInternalVariables(a);
+//        System.out.println("Stress, y = " + b[1] + " is:---> " + abc);
+//        
+//        eGlobal = ((GFemElement) assembler.getModel().getElement("E2"));
+//        b[1] = 0.9;
+//        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//        abc = eGlobal.getPointDualInternalVariables(a);
+//        System.out.println("Stress, y = " + b[1] + " is:---> " + abc);
+    
+        //To be erased:
+        
+        double strainEnergy2 = 0.0;
+        IMatrix originalDerivedShapeFunction = new IMatrix();
+        for (int i = 0; i < this.getAssembler().getModel().getElementsList().size(); i++){
+          Element aux = this.getAssembler().getModel().getElementsList().get(i);
+          ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
+          GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
+          IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
+          EnrichedShape shape = (EnrichedShape) aux.getShape();
+          while (gns.hasNext()) {
+            Degeneration degeneration = gns.next();
+            double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+            originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords,
+                cartesianNodalCoordsMatrix);
+            double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix,
+                degeneration.getGeometricProperties());
+            double weight = degeneration.getRepresentation().getWeight();
+            double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
+            double coeff = aux.getElmCoefficient();
+            IVector stresses = aux.getPointDualInternalVariables(naturalCoords);
+            IVector strains = aux.getPointInternalVariables(naturalCoords);
+            double u = stresses.getElement(0)*strains.getElement(0)+stresses.getElement(1)*strains.getElement(1)+stresses.getElement(2)*strains.getElement(2);
+            u = u * 0.5 * jac * weight * coeff * integrationFactor;
+            strainEnergy2 += u;
+          }
+        }
+        System.out.println("Strain Energy new = " + strainEnergy2);
+
+        
       }
 
     } else {
@@ -309,6 +386,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
       assembler.setNu(sel.getBVector());
       assembler.setXp();
       assembler.update();
+      
+      
       // }
     }
   }

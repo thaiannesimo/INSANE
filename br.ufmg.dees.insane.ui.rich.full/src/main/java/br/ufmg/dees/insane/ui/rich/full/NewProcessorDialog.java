@@ -264,7 +264,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
     this.setDimensionComponent(panelLoads, new Dimension(w, 220));
 
     ArrayList<String> list = new ArrayList<String>();
-    for (int i = 0; i < 7; i++) {
+    for (int i = 0; i < 8; i++) {
       list.add(" ");
     }
 
@@ -367,7 +367,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
   private void clearTableValues() {
 
     ArrayList<String> list = new ArrayList<String>();
-    for (int i = 0; i < 7; i++) {
+    for (int i = 0; i < 8; i++) {
       list.add(" ");
     }
 

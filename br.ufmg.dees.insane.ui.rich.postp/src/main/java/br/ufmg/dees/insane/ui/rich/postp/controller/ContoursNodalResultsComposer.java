@@ -190,6 +190,8 @@ public class ContoursNodalResultsComposer implements Composable {
         isLine = true;
       } else if (aux.trim().equals("Line_2D")) {
         isLine = true;
+      } else if (aux.trim().equals("Line2D")) {
+        isLine = true;
       } else if (aux.trim().equals("Line_3D")) {
         isLine = true;
       } else if (aux.trim().equals("HeatTransfer_1D")) {
@@ -311,6 +313,8 @@ public class ContoursNodalResultsComposer implements Composable {
       } else if (aux.trim().equals("GFemLine_1D")) {
         isLine = true;
       } else if (aux.trim().equals("Line_2D")) {
+        isLine = true;
+      } else if (aux.trim().equals("Line2D")) {
         isLine = true;
       } else if (aux.trim().equals("Line_3D")) {
         isLine = true;

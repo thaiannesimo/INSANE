@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -48,7 +48,7 @@ import java.util.ArrayList;
  */
 public class NearTipEnrichment extends EnrichmentType {
 
-  private CrackGrowthByGfem crackgrowthByGFEM;
+  private LEFMcrackGrowthByGfem crackgrowthByGFEM;
   private String label;
   private ArrayList<Double> initialPoint = new ArrayList<Double>();
   private double theta0; // distance between direction of the crack (in the
@@ -490,32 +490,11 @@ public class NearTipEnrichment extends EnrichmentType {
     this.initialPoint = initialPoint;
   }
 
-  public void setDiscontinuity(CrackGrowthByGfem crackgrowthByGFEM, IPoint3d initialPoint) {
+  public void setDiscontinuity(LEFMcrackGrowthByGfem crackgrowthByGFEM, IPoint3d initialPoint) {
     this.crackgrowthByGFEM = crackgrowthByGFEM;
     for (int i = 0; i < initialPoint.getCoords().length; i++) {
       this.initialPoint.add(i, initialPoint.getCoords()[i]);
     }
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
   }
 
   @Override
@@ -546,12 +525,6 @@ public class NearTipEnrichment extends EnrichmentType {
   public void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ) {
     // TODO Auto-generated method stub
 
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    return null;
   }
 
   @Override
@@ -672,5 +645,13 @@ public class NearTipEnrichment extends EnrichmentType {
     // TODO Auto-generated method stub
     return null;
   }
+
+  @Override
+  public int getAddedDofs() {
+    return 8;
+  }
+  
+  
+
 
 }

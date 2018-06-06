@@ -718,26 +718,6 @@ public class GlobalLocalEnrichment extends EnrichmentType {
     return 0;
   }
 
-  @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
 
   @Override
   public void setEnrichmentParameterX(ArrayList<Integer> parX) {
@@ -762,12 +742,11 @@ public class GlobalLocalEnrichment extends EnrichmentType {
     // TODO Auto-generated method stub
 
   }
-
+  
   @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
+  public int getAddedDofs() {
+    return 2;
   }
+
 
 }

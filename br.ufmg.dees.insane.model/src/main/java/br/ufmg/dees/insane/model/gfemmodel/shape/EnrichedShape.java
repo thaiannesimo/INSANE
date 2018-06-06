@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.model.gfemmodel.shape;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementArea;
@@ -37,19 +40,20 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.LinearDiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.NearTipEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode2;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableDiscontinuousEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableLinearDiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StablePolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
-import java.io.Serializable;
-import java.util.ArrayList;
 
 /**
  * A class representing a general enriched shape.
@@ -154,7 +158,7 @@ public class EnrichedShape extends Shape implements Serializable {
         ArrayList<ArrayList<Double>> nodalParcialMultipliers = new ArrayList<ArrayList<Double>>();
         if (enrichmentArray.get(contEnrich) instanceof PolynomialEnrichment) {
           nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
+              incidence.get(contNode), elementSon);
         } else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentMode1) {
           nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
               incidence.get(contNode), elementSon);
@@ -181,6 +185,21 @@ public class EnrichedShape extends Shape implements Serializable {
               incidence.get(contNode), elementSon);
         } else if (enrichmentArray.get(contEnrich) instanceof NearTipEnrichment) {
           nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
+              incidence.get(contNode), elementSon);
+        } else if (enrichmentArray.get(contEnrich) instanceof StableDiscontinuousEnrichment) {
+          ((StableDiscontinuousEnrichment) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g,
+              incidence.get(contNode), elementSon);
+        } else if (enrichmentArray.get(contEnrich) instanceof StableLinearDiscontinuousEnrichment) {
+          ((StableLinearDiscontinuousEnrichment) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g,
+              incidence.get(contNode), elementSon);
+        } else if (enrichmentArray.get(contEnrich) instanceof LinearDiscontinuousEnrichment) {
+          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
+              incidence.get(contNode), elementSon);
+        } else if (enrichmentArray.get(contEnrich) instanceof StableEnrichmentType) {
+          ((StableEnrichmentType) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g,
               incidence.get(contNode), elementSon);
         } else {
           // nodalParcialMultipliers =
@@ -483,13 +502,13 @@ public class EnrichedShape extends Shape implements Serializable {
         ArrayList<ArrayList<Double>> zDevMultipliers = new ArrayList<ArrayList<Double>>();
 
         if (enrichmentArray.get(contEnrich) instanceof PolynomialEnrichment) {
-          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode));
+          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
           xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
+              incidence.get(contNode), elementSon);
           yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
+              incidence.get(contNode), elementSon);
           zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
+              incidence.get(contNode), elementSon);
         } else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentMode1) {
           multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode),
               elementSon);
@@ -550,11 +569,11 @@ public class EnrichedShape extends Shape implements Serializable {
           multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode),
               elementSon);
           xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
+              incidence.get(contNode), elementSon);
           yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
+              incidence.get(contNode), elementSon);
           zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
+              incidence.get(contNode), elementSon);
         } else if (enrichmentArray.get(contEnrich) instanceof NearTipEnrichment) {
           multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode),
               elementSon);
@@ -563,6 +582,45 @@ public class EnrichedShape extends Shape implements Serializable {
           yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC,
               incidence.get(contNode), elementSon);
           zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC,
+              incidence.get(contNode), elementSon);
+        } else if (enrichmentArray.get(contEnrich) instanceof StableDiscontinuousEnrichment) {
+          ((StableDiscontinuousEnrichment) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode),
+              elementSon);
+          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g,
+              incidence.get(contNode), elementSon);
+          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g,
+              incidence.get(contNode), elementSon);
+          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g,
+              incidence.get(contNode), elementSon);
+        } else if (enrichmentArray.get(contEnrich) instanceof StableLinearDiscontinuousEnrichment) {
+          ((StableLinearDiscontinuousEnrichment) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode),
+              elementSon);
+          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g,
+              incidence.get(contNode), elementSon);
+          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g,
+              incidence.get(contNode), elementSon);
+          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g,
+              incidence.get(contNode), elementSon);
+        } else if (enrichmentArray.get(contEnrich) instanceof LinearDiscontinuousEnrichment) {
+          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode),
+              elementSon);
+          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC,
+              incidence.get(contNode), elementSon);
+          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC,
+              incidence.get(contNode), elementSon);
+          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC,
+              incidence.get(contNode), elementSon);
+        } else if (enrichmentArray.get(contEnrich) instanceof StableEnrichmentType) {
+          ((StableEnrichmentType) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode),
+              elementSon);
+          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g,
+              incidence.get(contNode), elementSon);
+          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g,
+              incidence.get(contNode), elementSon);
+          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g,
               incidence.get(contNode), elementSon);
         } else {
           // multipliers =

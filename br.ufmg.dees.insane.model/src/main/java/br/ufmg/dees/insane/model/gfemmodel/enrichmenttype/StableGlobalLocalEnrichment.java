@@ -953,27 +953,6 @@ public class StableGlobalLocalEnrichment extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
   public void setEnrichmentParameterX(ArrayList<Integer> parX) {
     // TODO Auto-generated method stub
 
@@ -995,13 +974,6 @@ public class StableGlobalLocalEnrichment extends EnrichmentType {
   public void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ) {
     // TODO Auto-generated method stub
 
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
   }
 
   @Override
@@ -1055,4 +1027,10 @@ public class StableGlobalLocalEnrichment extends EnrichmentType {
     // TODO Auto-generated method stub
     return null;
   }
+  
+  @Override
+  public int getAddedDofs() {
+    return 2;
+  }
+
 }

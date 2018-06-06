@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -51,9 +51,15 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   private String label;
 
   /** The discontinuity represented by this discontinuous enrichment. */
-  private CrackGrowthByGfem discontinuityCrack;
+  private LEFMcrackGrowthByGfem discontinuityCrack;
   private DiscontinuityByGfem discontinuity;
   private String discontinuityType;
+
+  /**
+   * String that identifies the discontinuity that belongs to
+   * DiscontinuousEnrichment
+   */
+  private String discontinuityLabel;
 
   @Override
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
@@ -63,7 +69,7 @@ public class DiscontinuousEnrichment extends EnrichmentType {
     IPoint3d firstPoint = null;
     IPoint3d secondPoint = null;
     IPoint3d analysisPoint = null;
-    if (this.discontinuityType.equals("DiscontinuityByGFEM")) {
+    if (this.discontinuityType.equals("DiscontinuityByGfem")) {
       if (this.discontinuity.getElemDiscontinuity().contains(element)) {
         firstPoint = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
         secondPoint = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
@@ -80,27 +86,6 @@ public class DiscontinuousEnrichment extends EnrichmentType {
         }
         analysisPoint = currentNode.getPoint();
       }
-    } else if (this.discontinuityType.equals("crackgrowthByGFEM")) {
-      // To have Discontinuity label only, without additional expression due to
-      // discontinuity type
-      String elemLabel = label.substring(0, label.length() - 8);
-      if (this.discontinuityCrack.getElemDiscontinuity().contains(element)) {
-        firstPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + CrackGrowthByGfem.ELM_FIRST_POINT);
-        secondPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + CrackGrowthByGfem.ELM_SECOND_POINT);
-        analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
-      } else {
-        for (int i = 0; i < this.discontinuityCrack.getElemDiscontinuity().size(); i++) {
-          if (this.discontinuityCrack.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
-            firstPoint = (IPoint3d) this.discontinuityCrack.getElemDiscontinuity().get(i)
-                .getElementValues(elemLabel + "-" + CrackGrowthByGfem.ELM_FIRST_POINT);
-            secondPoint = (IPoint3d) this.discontinuityCrack.getElemDiscontinuity().get(i)
-                .getElementValues(elemLabel + "-" + CrackGrowthByGfem.ELM_SECOND_POINT);
-            break;
-          }
-        }
-        analysisPoint = currentNode.getPoint();
-      }
-    }
 
     IPoint3d ab = new IPoint3d(secondPoint.getX() - firstPoint.getX(), secondPoint.getY() - firstPoint.getY(),
         secondPoint.getZ() - firstPoint.getZ());
@@ -108,13 +93,20 @@ public class DiscontinuousEnrichment extends EnrichmentType {
         analysisPoint.getZ() - firstPoint.getZ());
 
     double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
-
-    if (abxac < 0) { // On the right of the vector ab.
-      multipliers.add(1.0);
-    } else { // On the left or on the vector ab.
-      multipliers.add(0.0);
+    if (discontinuity.isCrackOnEdgeAndElementsOnRight()) {
+      if (abxac < 0) { // On the right of the vector ab.
+        multipliers.add(1.0);
+      } else { // On the left or on the vector ab.
+        multipliers.add(0.0);
+      }
+    } else {
+      if (abxac <= 0) { // On the right of the vector ab.
+        multipliers.add(1.0);
+      } else { // On the left or on the vector ab.
+        multipliers.add(0.0);
+      }
     }
-
+    } 
     // all nodal dofs have the same multiplier, then:
 
     ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
@@ -130,7 +122,7 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 
   @Override
   public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
+      ElementNode currentNode, Element localElement) {
     ArrayList<Double> xDerivedMult = new ArrayList<Double>();
 
     xDerivedMult.add(0.0);
@@ -150,7 +142,7 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 
   @Override
   public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
+      ElementNode currentNode, Element localElement) {
     ArrayList<Double> yDerivedMult = new ArrayList<Double>();
 
     yDerivedMult.add(0.0);
@@ -170,7 +162,7 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 
   @Override
   public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
+      ElementNode currentNode, Element localElement) {
     ArrayList<Double> zDerivedMult = new ArrayList<Double>();
 
     zDerivedMult.add(0.0);
@@ -220,27 +212,6 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   public int getNumberOfParameters() {
     // TODO Auto-generated method stub
     return 0;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
-    // TODO Auto-generated method stub
-    return null;
   }
 
   @Override
@@ -359,28 +330,46 @@ public class DiscontinuousEnrichment extends EnrichmentType {
 
   }
 
-  @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
   /**
-   * @param discontinuity the discontinuity to set
+   * 
+   * @return discontinuityLabel
    */
-  public void setDiscontinuity(CrackGrowthByGfem discontinuity) {
+
+  public String getDiscontinuityLabel() {
+    return discontinuityLabel;
+  }
+
+  /**
+   * @param discontinuityLabel
+   *          Label of discontinuity used
+   */
+
+  public void setDiscontinuityLabel(String discontinuityLabel) {
+    this.discontinuityLabel = discontinuityLabel;
+  }
+
+  /**
+   * @param discontinuity
+   *          the discontinuity to set
+   */
+  public void setDiscontinuity(LEFMcrackGrowthByGfem discontinuity) {
     this.discontinuityCrack = discontinuity;
-    this.discontinuityType = "crackgrowthByGFEM";
+    this.discontinuityType = "LEFMcrackGrowthByGfem";
 
   }
 
   /**
-   * @param discontinuity the discontinuity to set
+   * @param discontinuity
+   *          the discontinuity to set
    */
   public void setDiscontinuity(DiscontinuityByGfem discontinuity) {
     this.discontinuity = discontinuity;
-    this.discontinuityType = "DiscontinuityByGFEM";
+    this.discontinuityType = "DiscontinuityByGfem";
+  }
+
+  @Override
+  public int getAddedDofs() {
+    return 2;
   }
 
 }

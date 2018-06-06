@@ -43,7 +43,7 @@ import java.util.ArrayList;
  * @since October 2010, last modified May 2014
  */
 public abstract class EnrichmentType {
-
+  
   /**
    * @param parX parX
    * @param parY parY
@@ -70,43 +70,11 @@ public abstract class EnrichmentType {
   /**
    * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
    * @param currentNode currentNode
-   * @return EnrichmentMultipliers
-   */
-  public abstract ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode);
-
-  /**
-   * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
-   * @param currentNode currentNode
    * @param element element
    * @return EnrichmentMultipliers
    */
   public abstract ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element element);
-
-  /**
-   * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
-   * @param currentNode currentNode
-   * @return XDerivedEnrichmentMultipliers
-   */
-  public abstract ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode);
-
-  /**
-   * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
-   * @param currentNode currentNode
-   * @return YDerivedEnrichmentMultipliers
-   */
-  public abstract ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode);
-
-  /**
-   * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
-   * @param currentNode currentNode
-   * @return ZDerivedEnrichmentMultipliers
-   */
-  public abstract ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode);
 
   /**
    * @param naturalCoordsInGlobalCoords naturalCoordsInGlobalCoords
@@ -157,6 +125,8 @@ public abstract class EnrichmentType {
       return new PolynomialEnrichment();
     } else if (s.equals("TrigonometricEnrichment")) {
       return new TrigonometricEnrichment();
+    } else if (s.equals("StableEnrichmentType")){
+      return new StableEnrichmentType();
     }
     return null;
   }
@@ -294,6 +264,9 @@ public abstract class EnrichmentType {
     if (enr instanceof TrigonometricEnrichment) {
       return TrigonometricEnrichment.class.getSimpleName();
     }
+    if (enr instanceof StableEnrichmentType) {
+      return StableEnrichmentType.class.getSimpleName();
+    }
     return null;
   }
 
@@ -348,5 +321,14 @@ public abstract class EnrichmentType {
    * @param originalShape original shape.
    */
   public abstract void setOriginalShape(Shape originalShape);
+  
+  /**
+   * @return the number of dofs added by the enrichment multipliers
+   */
+ 
+  public abstract int getAddedDofs ();
+  
+
+  
 
 }

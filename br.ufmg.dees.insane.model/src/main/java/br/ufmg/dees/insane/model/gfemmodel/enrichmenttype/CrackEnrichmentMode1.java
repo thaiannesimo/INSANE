@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.hpcloudmodel.hpquadrilateralcell.HpBarCell;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
@@ -55,7 +55,7 @@ import java.util.ArrayList;
  */
 public class CrackEnrichmentMode1 extends EnrichmentType {
 
-  private CrackGrowthByGfem crackGrowthByGFEM;
+  private LEFMcrackGrowthByGfem crackGrowthByGFEM;
   private String label;
   private ArrayList<Double> initialPoint = new ArrayList<Double>();
   private double q;
@@ -732,26 +732,6 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
     this.lambda = lambda;
   }
 
-  @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
 
   @Override
   public void setEnrichmentParameterX(ArrayList<Integer> parX) {
@@ -777,11 +757,6 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
 
   }
 
-  @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
-    return null;
-  }
 
   @Override
   public ArrayList<Double> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element localElement) {
@@ -1177,9 +1152,9 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
     return null;
   }
 
-  public void setDiscontinuity(CrackGrowthByGfem crackGrowthByGFEM, IPoint3d initialPoint, double Q, double lambda,
-      double theta) {
-    this.crackGrowthByGFEM = crackGrowthByGFEM;
+  public void setDiscontinuity(LEFMcrackGrowthByGfem crackGrowthByGFEM, IPoint3d initialPoint, double Q, double lambda, double theta) {
+    
+    
     for (int i = 0; i < initialPoint.getCoords().length; i++) {
       this.initialPoint.add(i, initialPoint.getCoords()[i]);
     }
@@ -1188,4 +1163,9 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
     this.setTheta0(theta);
   }
 
-}
+  @Override
+  public int getAddedDofs() {
+    return 2;
+  }
+  
+ }

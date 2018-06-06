@@ -28,6 +28,8 @@ package br.ufmg.dees.insane.util.linearalgebra;
 
 import java.io.Serializable;
 
+import br.ufmg.dees.insane.util.eigenvaluesolver.JacobiMethod;
+
 /**
  * A class representing a linear equation system.
  * 
@@ -588,7 +590,8 @@ public class LinearEquationSystems implements Serializable {
 
     ke.normPrincDiag(tij, k);
     kn.set(ke);
-
+    System.out.println("Condition number is: " + kn.cond2norm());
+    
     babuskaPerturb = 1e-10;
     ke.addPerturbDiag(babuskaPerturb);
 
@@ -636,51 +639,51 @@ public class LinearEquationSystems implements Serializable {
    */
   public IVector babuskaSolverWithPCCGCholInc(IMatrix k, IVector f) {
 
-    // Matrix Preconditioned
-    IMatrix m = new IMatrix(k.getNumCol(), k.getNumCol());
-    m = k.incompleteCholeskyPreconditioner();
-    m.inverse();
+      // Matrix Preconditioned
+      IMatrix m = new IMatrix(k.getNumCol(), k.getNumCol());
+      m = k.incompleteCholeskyPreconditioner();
+      m.inverse();
 
-    IMatrix ke = new IMatrix(k.getNumRow(), k.getNumCol());
-    IVector tij = new IVector(k.getNumRow());
-    tij.setAllElements(1);
+      IMatrix ke = new IMatrix(k.getNumRow(), k.getNumCol());
+      IVector tij = new IVector(k.getNumRow());
+      tij.setAllElements(1);
 
-    IMatrix kn = (IMatrix) k.clone();
-    kn.sqrt();
+      IMatrix kn = (IMatrix) k.clone();
+      kn.sqrt();
 
-    tij.divideBy(kn);
+      tij.divideBy(kn);
 
-    IVector fn = new IVector(tij.getSize());
-    fn = tij.vecDotVec(f);
+      IVector fn = new IVector(tij.getSize());
+      fn = tij.vecDotVec(f);
 
-    ke.normPrincDiag(tij, k);
-    kn.set(ke);
+      ke.normPrincDiag(tij, k);
+      kn.set(ke);
 
-    double babuskaPert = 1e-10;
-    ke.addPerturbDiag(babuskaPert);
+      double babuskaPert = 1e-10;
+      ke.addPerturbDiag(babuskaPert);
 
-    IVector u0 = preconditionedConjugateGradientsSolverICP(ke, fn, m);
+      IVector u0 = preconditionedConjugateGradientsSolverICP(ke, fn, m);
 
-    IVector r0 = (IVector) fn.clone();
-    IVector temp1 = kn.mul(u0);
-    r0.sub(temp1);
+      IVector r0 = (IVector) fn.clone();
+      IVector temp1 = kn.mul(u0);
+      r0.sub(temp1);
 
-    IVector e0 = preconditionedConjugateGradientsSolverICP(ke, r0, m);
+      IVector e0 = preconditionedConjugateGradientsSolverICP(ke, r0, m);
 
-    IVector ri = (IVector) r0.clone();
-    IVector ui = (IVector) u0.clone();
-    IVector ei = (IVector) e0.clone();
-    babuskaTol = 1e-10;
-    double var = kn.mul(e0).dot(e0) / kn.mul(u0).dot(u0);
+      IVector ri = (IVector) r0.clone();
+      IVector ui = (IVector) u0.clone();
+      IVector ei = (IVector) e0.clone();
+      babuskaTol = 1e-10;
+      double var = kn.mul(e0).dot(e0) / kn.mul(u0).dot(u0);
 
-    while (Math.abs(var) > babuskaTol) {
-      ri.sub(kn.mul(ei));
-      ei = preconditionedConjugateGradientsSolverICP(ke, ri, m);
-      ui.add(ei);
-      var = (kn.mul(ei).dot(ei) / kn.mul(ui).dot(ui));
-    }
-    x = (IVector) tij.vecDotVec(ui);
-    return x;
+      while (Math.abs(var) > babuskaTol) {
+        ri.sub(kn.mul(ei));
+        ei = preconditionedConjugateGradientsSolverICP(ke, ri, m);
+        ui.add(ei);
+        var = (kn.mul(ei).dot(ei) / kn.mul(ui).dot(ui));
+      }
+      x = (IVector) tij.vecDotVec(ui);
+      return x;
   }
 
   /**

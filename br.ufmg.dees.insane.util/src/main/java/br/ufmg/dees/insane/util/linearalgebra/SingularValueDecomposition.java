@@ -82,12 +82,12 @@ public class SingularValueDecomposition implements java.io.Serializable {
    *          Rectangular matrix
    * @return Structure to access U, S and V.
    */
-  public SingularValueDecomposition(IMatrix Arg) {
+  public SingularValueDecomposition(IMatrix arg) {
 
     // Initialize.
-    double[][] A = Arg.toDoubleArray();
-    m = Arg.getNumRow();
-    n = Arg.getNumCol();
+    double[][] a = arg.toDoubleArray();
+    m = arg.getNumRow();
+    n = arg.getNumCol();
 
     int nu = Math.min(m, n);
     s = new double[Math.min(m + 1, n)];
@@ -110,16 +110,16 @@ public class SingularValueDecomposition implements java.io.Serializable {
         // Compute 2-norm of k-th column without under/overflow.
         s[k] = 0;
         for (int i = k; i < m; i++) {
-          s[k] = hypot(s[k], A[i][k]);
+          s[k] = hypot(s[k], a[i][k]);
         }
         if (s[k] != 0.0) {
-          if (A[k][k] < 0.0) {
+          if (a[k][k] < 0.0) {
             s[k] = -s[k];
           }
           for (int i = k; i < m; i++) {
-            A[i][k] /= s[k];
+            a[i][k] /= s[k];
           }
-          A[k][k] += 1.0;
+          a[k][k] += 1.0;
         }
         s[k] = -s[k];
       }
@@ -129,24 +129,24 @@ public class SingularValueDecomposition implements java.io.Serializable {
           // Apply the transformation.
           double t = 0;
           for (int i = k; i < m; i++) {
-            t += A[i][k] * A[i][j];
+            t += a[i][k] * a[i][j];
           }
-          t = -t / A[k][k];
+          t = -t / a[k][k];
           for (int i = k; i < m; i++) {
-            A[i][j] += t * A[i][k];
+            a[i][j] += t * a[i][k];
           }
         }
 
         // Place the k-th row of A into e for the
         // subsequent calculation of the row transformation.
-        e[j] = A[k][j];
+        e[j] = a[k][j];
       }
       if (wantu & (k < nct)) {
 
         // Place the transformation in U for subsequent back
         // multiplication.
         for (int i = k; i < m; i++) {
-          U[i][k] = A[i][k];
+          U[i][k] = a[i][k];
         }
       }
       if (k < nrt) {
@@ -175,13 +175,13 @@ public class SingularValueDecomposition implements java.io.Serializable {
           }
           for (int j = k + 1; j < n; j++) {
             for (int i = k + 1; i < m; i++) {
-              work[i] += e[j] * A[i][j];
+              work[i] += e[j] * a[i][j];
             }
           }
           for (int j = k + 1; j < n; j++) {
             double t = -e[j] / e[k + 1];
             for (int i = k + 1; i < m; i++) {
-              A[i][j] += t * work[i];
+              a[i][j] += t * work[i];
             }
           }
         }
@@ -199,13 +199,13 @@ public class SingularValueDecomposition implements java.io.Serializable {
     // Set up the final bidiagonal matrix or order p.
     int p = Math.min(n, m + 1);
     if (nct < n) {
-      s[nct] = A[nct][nct];
+      s[nct] = a[nct][nct];
     }
     if (m < p) {
       s[p - 1] = 0.0;
     }
     if (nrt + 1 < p) {
-      e[nrt] = A[nrt][p - 1];
+      e[nrt] = a[nrt][p - 1];
     }
     e[p - 1] = 0.0;
 
@@ -273,7 +273,8 @@ public class SingularValueDecomposition implements java.io.Serializable {
     double eps = Math.pow(2.0, -52.0);
     double tiny = Math.pow(2.0, -966.0);
     while (p > 0) {
-      int k, Case;
+      int k;
+      int caseVar;
 
       // Here is where a test for too many iterations would go.
 
@@ -296,7 +297,7 @@ public class SingularValueDecomposition implements java.io.Serializable {
         }
       }
       if (k == p - 2) {
-        Case = 4;
+        caseVar = 4;
       } else {
         int ks;
         for (ks = p - 1; ks >= k; ks--) {
@@ -310,177 +311,179 @@ public class SingularValueDecomposition implements java.io.Serializable {
           }
         }
         if (ks == k) {
-          Case = 3;
+          caseVar = 3;
         } else if (ks == p - 1) {
-          Case = 1;
+          caseVar = 1;
         } else {
-          Case = 2;
+          caseVar = 2;
           k = ks;
         }
       }
       k++;
 
       // Perform the task indicated by Case.
-      switch (Case) {
+      switch (caseVar) {
 
-      // Deflate negligible s(p).
-      case 1: {
-        double f = e[p - 2];
-        e[p - 2] = 0.0;
-        for (int j = p - 2; j >= k; j--) {
-          double t = hypot(s[j], f);
-          double cs = s[j] / t;
-          double sn = f / t;
-          s[j] = t;
-          if (j != k) {
-            f = -sn * e[j - 1];
-            e[j - 1] = cs * e[j - 1];
-          }
-          if (wantv) {
-            for (int i = 0; i < n; i++) {
-              t = cs * V[i][j] + sn * V[i][p - 1];
-              V[i][p - 1] = -sn * V[i][j] + cs * V[i][p - 1];
-              V[i][j] = t;
+        // Deflate negligible s(p).
+        case 1: {
+          double f = e[p - 2];
+          e[p - 2] = 0.0;
+          for (int j = p - 2; j >= k; j--) {
+            double t = hypot(s[j], f);
+            double cs = s[j] / t;
+            double sn = f / t;
+            s[j] = t;
+            if (j != k) {
+              f = -sn * e[j - 1];
+              e[j - 1] = cs * e[j - 1];
+            }
+            if (wantv) {
+              for (int i = 0; i < n; i++) {
+                t = cs * V[i][j] + sn * V[i][p - 1];
+                V[i][p - 1] = -sn * V[i][j] + cs * V[i][p - 1];
+                V[i][j] = t;
+              }
             }
           }
         }
-      }
         break;
 
-      // Split at negligible s(k).
-      case 2: {
-        double f = e[k - 1];
-        e[k - 1] = 0.0;
-        for (int j = k; j < p; j++) {
-          double t = hypot(s[j], f);
-          double cs = s[j] / t;
-          double sn = f / t;
-          s[j] = t;
-          f = -sn * e[j];
-          e[j] = cs * e[j];
-          if (wantu) {
-            for (int i = 0; i < m; i++) {
-              t = cs * U[i][j] + sn * U[i][k - 1];
-              U[i][k - 1] = -sn * U[i][j] + cs * U[i][k - 1];
-              U[i][j] = t;
+        // Split at negligible s(k).
+        case 2: {
+          double f = e[k - 1];
+          e[k - 1] = 0.0;
+          for (int j = k; j < p; j++) {
+            double t = hypot(s[j], f);
+            double cs = s[j] / t;
+            double sn = f / t;
+            s[j] = t;
+            f = -sn * e[j];
+            e[j] = cs * e[j];
+            if (wantu) {
+              for (int i = 0; i < m; i++) {
+                t = cs * U[i][j] + sn * U[i][k - 1];
+                U[i][k - 1] = -sn * U[i][j] + cs * U[i][k - 1];
+                U[i][j] = t;
+              }
             }
           }
         }
-      }
         break;
 
-      // Perform one qr step.
-      case 3: {
+        // Perform one qr step.
+        case 3: {
 
-        // Calculate the shift.
-        double scale = Math.max(
-            Math.max(Math.max(Math.max(Math.abs(s[p - 1]), Math.abs(s[p - 2])), Math.abs(e[p - 2])), Math.abs(s[k])),
-            Math.abs(e[k]));
-        double sp = s[p - 1] / scale;
-        double spm1 = s[p - 2] / scale;
-        double epm1 = e[p - 2] / scale;
-        double sk = s[k] / scale;
-        double ek = e[k] / scale;
-        double b = ((spm1 + sp) * (spm1 - sp) + epm1 * epm1) / 2.0;
-        double c = (sp * epm1) * (sp * epm1);
-        double shift = 0.0;
-        if ((b != 0.0) | (c != 0.0)) {
-          shift = Math.sqrt(b * b + c);
-          if (b < 0.0) {
-            shift = -shift;
+          // Calculate the shift.
+          double scale = Math.max(
+              Math.max(Math.max(Math.max(Math.abs(s[p - 1]), Math.abs(s[p - 2])), Math.abs(e[p - 2])), Math.abs(s[k])),
+              Math.abs(e[k]));
+          double sp = s[p - 1] / scale;
+          double spm1 = s[p - 2] / scale;
+          double epm1 = e[p - 2] / scale;
+          double sk = s[k] / scale;
+          double ek = e[k] / scale;
+          double b = ((spm1 + sp) * (spm1 - sp) + epm1 * epm1) / 2.0;
+          double c = (sp * epm1) * (sp * epm1);
+          double shift = 0.0;
+          if ((b != 0.0) | (c != 0.0)) {
+            shift = Math.sqrt(b * b + c);
+            if (b < 0.0) {
+              shift = -shift;
+            }
+            shift = c / (b + shift);
           }
-          shift = c / (b + shift);
-        }
-        double f = (sk + sp) * (sk - sp) + shift;
-        double g = sk * ek;
+          double f = (sk + sp) * (sk - sp) + shift;
+          double g = sk * ek;
 
-        // Chase zeros.
-        for (int j = k; j < p - 1; j++) {
-          double t = hypot(f, g);
-          double cs = f / t;
-          double sn = g / t;
-          if (j != k) {
-            e[j - 1] = t;
-          }
-          f = cs * s[j] + sn * e[j];
-          e[j] = cs * e[j] - sn * s[j];
-          g = sn * s[j + 1];
-          s[j + 1] = cs * s[j + 1];
-          if (wantv) {
-            for (int i = 0; i < n; i++) {
-              t = cs * V[i][j] + sn * V[i][j + 1];
-              V[i][j + 1] = -sn * V[i][j] + cs * V[i][j + 1];
-              V[i][j] = t;
+          // Chase zeros.
+          for (int j = k; j < p - 1; j++) {
+            double t = hypot(f, g);
+            double cs = f / t;
+            double sn = g / t;
+            if (j != k) {
+              e[j - 1] = t;
+            }
+            f = cs * s[j] + sn * e[j];
+            e[j] = cs * e[j] - sn * s[j];
+            g = sn * s[j + 1];
+            s[j + 1] = cs * s[j + 1];
+            if (wantv) {
+              for (int i = 0; i < n; i++) {
+                t = cs * V[i][j] + sn * V[i][j + 1];
+                V[i][j + 1] = -sn * V[i][j] + cs * V[i][j + 1];
+                V[i][j] = t;
+              }
+            }
+            t = hypot(f, g);
+            cs = f / t;
+            sn = g / t;
+            s[j] = t;
+            f = cs * e[j] + sn * s[j + 1];
+            s[j + 1] = -sn * e[j] + cs * s[j + 1];
+            g = sn * e[j + 1];
+            e[j + 1] = cs * e[j + 1];
+            if (wantu && (j < m - 1)) {
+              for (int i = 0; i < m; i++) {
+                t = cs * U[i][j] + sn * U[i][j + 1];
+                U[i][j + 1] = -sn * U[i][j] + cs * U[i][j + 1];
+                U[i][j] = t;
+              }
             }
           }
-          t = hypot(f, g);
-          cs = f / t;
-          sn = g / t;
-          s[j] = t;
-          f = cs * e[j] + sn * s[j + 1];
-          s[j + 1] = -sn * e[j] + cs * s[j + 1];
-          g = sn * e[j + 1];
-          e[j + 1] = cs * e[j + 1];
-          if (wantu && (j < m - 1)) {
-            for (int i = 0; i < m; i++) {
-              t = cs * U[i][j] + sn * U[i][j + 1];
-              U[i][j + 1] = -sn * U[i][j] + cs * U[i][j + 1];
-              U[i][j] = t;
-            }
-          }
+          e[p - 2] = f;
+          iter = iter + 1;
         }
-        e[p - 2] = f;
-        iter = iter + 1;
-      }
         break;
 
-      // Convergence.
-      case 4: {
+        // Convergence.
+        case 4: {
 
-        // Make the singular values positive.
-        if (s[k] <= 0.0) {
-          s[k] = (s[k] < 0.0 ? -s[k] : 0.0);
-          if (wantv) {
-            for (int i = 0; i <= pp; i++) {
-              V[i][k] = -V[i][k];
+          // Make the singular values positive.
+          if (s[k] <= 0.0) {
+            s[k] = (s[k] < 0.0 ? -s[k] : 0.0);
+            if (wantv) {
+              for (int i = 0; i <= pp; i++) {
+                V[i][k] = -V[i][k];
+              }
             }
           }
-        }
 
-        // Order the singular values.
-        while (k < pp) {
-          if (s[k] >= s[k + 1]) {
-            break;
-          }
-          double t = s[k];
-          s[k] = s[k + 1];
-          s[k + 1] = t;
-          if (wantv && (k < n - 1)) {
-            for (int i = 0; i < n; i++) {
-              t = V[i][k + 1];
-              V[i][k + 1] = V[i][k];
-              V[i][k] = t;
+          // Order the singular values.
+          while (k < pp) {
+            if (s[k] >= s[k + 1]) {
+              break;
             }
-          }
-          if (wantu && (k < m - 1)) {
-            for (int i = 0; i < m; i++) {
-              t = U[i][k + 1];
-              U[i][k + 1] = U[i][k];
-              U[i][k] = t;
+            double t = s[k];
+            s[k] = s[k + 1];
+            s[k + 1] = t;
+            if (wantv && (k < n - 1)) {
+              for (int i = 0; i < n; i++) {
+                t = V[i][k + 1];
+                V[i][k + 1] = V[i][k];
+                V[i][k] = t;
+              }
             }
+            if (wantu && (k < m - 1)) {
+              for (int i = 0; i < m; i++) {
+                t = U[i][k + 1];
+                U[i][k + 1] = U[i][k];
+                U[i][k] = t;
+              }
+            }
+            k++;
           }
-          k++;
+          iter = 0;
+          p--;
         }
-        iter = 0;
-        p--;
-      }
         break;
+        default:
+          break;
       }
     }
   }
 
   /**
-   * Return the left singular vectors
+   * Returns the left singular vectors.
    * 
    * @return U
    */
@@ -489,7 +492,7 @@ public class SingularValueDecomposition implements java.io.Serializable {
   }
 
   /**
-   * Return the right singular vectors
+   * Returns the right singular vectors.
    * 
    * @return V
    */
@@ -507,25 +510,24 @@ public class SingularValueDecomposition implements java.io.Serializable {
   }
 
   /**
-   * Return the diagonal matrix of singular values
+   * Returns the diagonal matrix of singular values.
    * 
    * @return S
    */
   public IMatrix getS() {
-    IMatrix X = new IMatrix(n, n);
-    double[][] S = X.toDoubleArray();
+    IMatrix x = new IMatrix(n, n);
+    double[][]  s = x.toDoubleArray();
     for (int i = 0; i < n; i++) {
       for (int j = 0; j < n; j++) {
-        S[i][j] = 0.0;
+        s[i][j] = 0.0;
       }
-      S[i][i] = this.s[i];
+      s[i][i] = this.s[i];
     }
-    return X;
+    return x;
   }
 
   /**
-   * Two norm
-   * 
+   * Two norm.   * 
    * @return max(S)
    */
   public double norm2() {
@@ -533,8 +535,7 @@ public class SingularValueDecomposition implements java.io.Serializable {
   }
 
   /**
-   * Two norm condition number
-   * 
+   * Two norm condition number.
    * @return max(S)/min(S)
    */
   public double cond() {

@@ -502,11 +502,12 @@ public class IPoint3d implements Serializable, Cloneable {
    */
   public boolean isTheSame(IPoint3d p) {
     boolean isTheSame;
+    double tolerance = 2.0e-6;
     double dx = this.getX() - p.getX();
     double dy = this.getY() - p.getY();
     double dz = this.getZ() - p.getZ();
 
-    if (Math.abs(dx) < 0.000000000001 && Math.abs(dy) < 0.000000000001 && Math.abs(dz) < 0.000000000001) {
+    if (Math.abs(dx) < tolerance && Math.abs(dy) < tolerance && Math.abs(dz) < tolerance) {
       isTheSame = true;
     } else {
       isTheSame = false;

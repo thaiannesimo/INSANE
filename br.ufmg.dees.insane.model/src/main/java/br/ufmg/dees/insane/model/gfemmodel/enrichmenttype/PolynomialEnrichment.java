@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
@@ -46,9 +46,9 @@ import java.util.ArrayList;
  */
 public class PolynomialEnrichment extends EnrichmentType {
 
-  private CrackGrowthByGfem crackgrowthByGFEM;
+  private LEFMcrackGrowthByGfem crackgrowthByGFEM;
 
-  public void setDiscontinuity(CrackGrowthByGfem crackgrowthByGFEM, ArrayList<Integer> parX, ArrayList<Integer> parY,
+  public void setDiscontinuity(LEFMcrackGrowthByGfem crackgrowthByGFEM, ArrayList<Integer> parX, ArrayList<Integer> parY,
       ArrayList<Integer> parZ) {
     this.crackgrowthByGFEM = crackgrowthByGFEM;
     this.setEnrichmentParameters(parX, parY, parZ);
@@ -93,7 +93,7 @@ public class PolynomialEnrichment extends EnrichmentType {
 
   @Override
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
+      ElementNode currentNode, Element localElement) {
 
     double a = naturalCoordsInGlobalCoords.getElement(0);
     double b = naturalCoordsInGlobalCoords.getElement(1);
@@ -137,7 +137,7 @@ public class PolynomialEnrichment extends EnrichmentType {
 
   @Override
   public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
+      ElementNode currentNode, Element localElement) {
     double a = naturalCoordsInGlobalCoords.getElement(0);
     double b = naturalCoordsInGlobalCoords.getElement(1);
     double c = naturalCoordsInGlobalCoords.getElement(2);
@@ -185,9 +185,8 @@ public class PolynomialEnrichment extends EnrichmentType {
 
   }
 
-  @Override
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element element) {
+      ElementNode currentNode) {
     double a = naturalCoordsInGlobalCoords.getElement(0);
     double b = naturalCoordsInGlobalCoords.getElement(1);
     double c = naturalCoordsInGlobalCoords.getElement(2);
@@ -235,7 +234,7 @@ public class PolynomialEnrichment extends EnrichmentType {
 
   @Override
   public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
+      ElementNode currentNode, Element localElement) {
     double a = naturalCoordsInGlobalCoords.getElement(0);
     double b = naturalCoordsInGlobalCoords.getElement(1);
     double c = naturalCoordsInGlobalCoords.getElement(2);
@@ -283,7 +282,7 @@ public class PolynomialEnrichment extends EnrichmentType {
 
   @Override
   public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode) {
+      ElementNode currentNode, Element localElement) {
     double a = naturalCoordsInGlobalCoords.getElement(0);
     double b = naturalCoordsInGlobalCoords.getElement(1);
     double c = naturalCoordsInGlobalCoords.getElement(2);
@@ -367,27 +366,6 @@ public class PolynomialEnrichment extends EnrichmentType {
 
   @Override
   public ArrayList<Double> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
     // TODO Auto-generated method stub
     return null;
   }
@@ -657,5 +635,11 @@ public class PolynomialEnrichment extends EnrichmentType {
     // TODO Auto-generated method stub
     return null;
   }
+
+  @Override
+  public int getAddedDofs() {
+    return this.enrichmentParametersX.size()*2;
+  }
+
 
 }

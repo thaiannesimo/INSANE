@@ -66,13 +66,6 @@
         <xs:element minOccurs="0" ref="LocalSolverType" />
         <xs:element minOccurs="0" ref="GlobalLocalSolverType" />
         <xs:element minOccurs="0" ref="GlobalLocalIterations" />
-        <xs:element minOccurs="0" ref="crackTipPoint" />
-        <xs:element minOccurs="0" ref="numberOfElementLayers" />
-        <xs:element minOccurs="0" ref="integralJpath" />
-        <xs:element minOccurs="0" ref="elementsIntersectedByCrack" />
-        <xs:element minOccurs="0" ref="crackDirectionAngle" />
-        <xs:element minOccurs="0" ref="crackModes" />
-        <xs:element minOccurs="0" ref="InteractIntegRadiusMultiplier" />
       </xs:all>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
@@ -211,13 +204,7 @@
   <xs:element name="LocalSolverType" type="xs:string" />
   <xs:element name="GlobalLocalSolverType" type="xs:string" />
   <xs:element name="GlobalLocalIterations" type="xs:string" />
-  <xs:element name="crackTipPoint" type="xs:string" />
-  <xs:element name="numberOfElementLayers" type="xs:string" />
-  <xs:element name="integralJpath" type="xs:string" />
-  <xs:element name="elementsIntersectedByCrack" type="xs:string" />
-  <xs:element name="crackDirectionAngle" type="xs:string" />
-  <xs:element name="crackModes" type="xs:string" />
-  <xs:element name="InteractIntegRadiusMultiplier" type="xs:string" />
+
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for Model -->
@@ -519,6 +506,7 @@
         <xs:element minOccurs="0" ref="Conductivity" />
         <xs:element minOccurs="0" ref="SpecificHeat" />
         <xs:element minOccurs="0" ref="Emissivity" />
+		<xs:element minOccurs="0" ref="FractureToughness"/>
       </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:NCName" use="required" />
@@ -654,6 +642,7 @@
   <xs:element name="Conductivity" type="xs:double" />
   <xs:element name="SpecificHeat" type="xs:double" />
   <xs:element name="Emissivity" type="xs:double" />
+  <xs:element name="FractureToughness" type="xs:double"/>																
 
   <xs:element name="ShearProperties">
     <xs:complexType>
@@ -1296,6 +1285,7 @@
         <xs:element minOccurs="0" ref="Q" />
         <xs:element minOccurs="0" ref="Theta" />
         <xs:element minOccurs="0" ref="AssociateFrequency" />
+		<xs:element minOccurs="1" ref="Approach" />
       </xs:all>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:string" use="required" />
@@ -1310,6 +1300,7 @@
   <xs:element name="Q" type="xs:string" />
   <xs:element name="Theta" type="xs:string" />
   <xs:element name="AssociateFrequency" type="xs:string" />
+  <xs:element name="Approach" type="xs:string" />
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for DISCONTINUITY_LIST -->
@@ -1327,17 +1318,23 @@
       <xs:sequence>
         <xs:element maxOccurs="1" minOccurs="1" ref="FirstPoint" />
         <xs:element maxOccurs="1" minOccurs="1" ref="SecondPoint" />
-        <xs:element maxOccurs="unbounded" minOccurs="0"
-          ref="PathPoint" />
+		<xs:element maxOccurs="1" minOccurs="1" ref="MethodApproach" />
+		<xs:element maxOccurs="1" minOccurs="1" ref="HeavisideApproach" />
+        <xs:element maxOccurs="unbounded" minOccurs="0" ref="PathPoint" />
+									   
       </xs:sequence>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:string" use="required" />
     </xs:complexType>
   </xs:element>
-
+  
   <xs:element name="FirstPoint" type="xs:string" />
   <xs:element name="SecondPoint" type="xs:string" />
   <xs:element name="PathPoint" type="xs:string" />
+  <xs:element name="MethodApproach" type="xs:string" />
+  <xs:element name="HeavisideApproach" type="xs:string" /> 
+
+														 
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for IS_WITH_CRACK_PROPAGATION -->
@@ -1346,12 +1343,14 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" ref="OnlyOneCrack" />
+		<xs:element minOccurs="0" ref="crackPropagationType"/>												  
       </xs:sequence>
       <xs:attribute name="boolean" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
 
   <xs:element name="OnlyOneCrack" type="xs:string" />
+  <xs:element name="crackPropagationType" type="xs:string"/>												
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for NODE_LIST -->
