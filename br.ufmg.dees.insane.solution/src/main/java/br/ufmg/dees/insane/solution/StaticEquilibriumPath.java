@@ -73,6 +73,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
   public static final String NUM_MAX_ITERATIONS = "NUM_MAX_ITERATIONS";
   public static final String TOLERANCE = "TOLERANCE";
   public static final String CONVERGENCE_TYPE = "CONVERGENCE_TYPE";
+  public static final String EQUILIBRIUM_TYPE = "EQUILIBRIUM_TYPE";
   public static final String ITERATIVE_STRATEGY = "ITERATIVE_STRATEGY";
 
   /**
@@ -93,6 +94,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
     this.setNumMaxIterations((Integer) map.get(StaticEquilibriumPath.NUM_MAX_ITERATIONS));
     this.setTolerance((Double) map.get(StaticEquilibriumPath.TOLERANCE));
     this.step.setConvType((Byte) map.get(StaticEquilibriumPath.CONVERGENCE_TYPE));
+    this.step.setEquilibriumType((Byte) map.get(StaticEquilibriumPath.EQUILIBRIUM_TYPE));
     this.setIterativeStrategy((IterativeStrategy[]) map.get(StaticEquilibriumPath.ITERATIVE_STRATEGY));
   }
 
@@ -100,11 +102,12 @@ public class StaticEquilibriumPath extends EquilibriumPath {
    * @return keys
    */
   public String[] getKeys() {
-    String[] keys = new String[4];
+    String[] keys = new String[5];
     keys[0] = StaticEquilibriumPath.NUM_MAX_STEPS;
     keys[1] = StaticEquilibriumPath.NUM_MAX_ITERATIONS;
     keys[2] = StaticEquilibriumPath.TOLERANCE;
     keys[3] = StaticEquilibriumPath.CONVERGENCE_TYPE;
+    keys[4] = StaticEquilibriumPath.EQUILIBRIUM_TYPE;
 
     return keys;
   }

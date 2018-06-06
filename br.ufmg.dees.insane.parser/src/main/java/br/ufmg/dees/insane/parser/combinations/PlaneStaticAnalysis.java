@@ -419,6 +419,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
           Integer.parseInt((String) (this.getSolutionMap().get(StaticEquilibriumPath.NUM_MAX_STEPS))));
       this.getSolutionMap().put(StaticEquilibriumPath.CONVERGENCE_TYPE,
           Byte.parseByte((String) (this.getSolutionMap().get(StaticEquilibriumPath.CONVERGENCE_TYPE))));
+      this.getSolutionMap().put(StaticEquilibriumPath.EQUILIBRIUM_TYPE,
+          Byte.parseByte((String) (this.getSolutionMap().get(StaticEquilibriumPath.EQUILIBRIUM_TYPE))));
       this.getSolutionMap().put(StaticEquilibriumPath.TOLERANCE,
           Double.parseDouble((String) (this.getSolutionMap().get(StaticEquilibriumPath.TOLERANCE))));
 
@@ -2506,7 +2508,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
     if (this.getConstitutiveModelLabel() == null) {
       g++;
-    } else if (!(this.getConstitutiveModel() instanceof LinearElasticConstModel) || withCrackPropagation) {
+    } else if (!(this.getConstitutiveModel() instanceof LinearElasticConstModel) || withCrackPropagation || withBondSlip) {
       for (int i = 0; i < this.getLoadCombinations().size(); i++) {
         int aux = 0;
         for (int j = 0; j < this.getLoadCombinations().get(i).getLoadCasesList().size(); j++) {

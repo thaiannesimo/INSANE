@@ -12263,7 +12263,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         // Creating element "AnalysisModel"
         OMElement elmElementAnalysisModel = fac.createOMElement("AnalysisModel", "http://www.dees.ufmg.br", null);
         if (elm instanceof CompositeElement) {
-          elmElementAnalysisModel.addChild(fac.createOMText(elm.getAnalysisModel().getLabel()));
+          elmElementAnalysisModel.addChild(fac.createOMText(elm.getAnalysisModel().getLabel() + "_" + ((CompositeReinforcedConcrete) elm.getAnalysisModel()).getParentAnalysisModel().getLabel()));
         } else {
           elmElementAnalysisModel.addChild(fac.createOMText(elm.getAnalysisModel().getClass().getSimpleName()));          
         }
