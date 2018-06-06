@@ -50,8 +50,8 @@ public class BemInternalElementGeneration {
     if (be instanceof BemElement) {
       ibe = new BemElement();
     }
-    if (be instanceof BemElementWithEmbeddedDiscontLinearDisplacements) {
-      ibe = new BemElementWithEmbeddedDiscontLinearDisplacements();
+    if (be instanceof BemElementWithEmbeddedDiscont) {
+      ibe = new BemElementWithEmbeddedDiscont();
 
     }
 

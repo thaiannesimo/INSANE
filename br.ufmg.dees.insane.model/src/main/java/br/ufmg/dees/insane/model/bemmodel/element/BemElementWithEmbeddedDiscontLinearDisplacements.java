@@ -69,11 +69,11 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
    *  0 for the first edge node, 1 for final edge node.  */
   private double finalDiscontPos;
   
-  private ArrayList<IPoint3d> collPointsListNatCoord; // inserted variable (Tiago 27-05-2018)
+  private ArrayList<IPoint3d> iniFinDiscPointsCartCoord; // inserted variable (Tiago 28-05-2018)
   
   private ArrayList<IPoint3d> collPointsListCartCoord; // inserted variable (Tiago 28-05-2018)
   
-  private ArrayList<IPoint3d> iniFinDiscPointsCartCoord; // inserted variable (Tiago 28-05-2018)
+  private ArrayList<IPoint3d> collPointsListNatCoord; // inserted variable (Tiago 27-05-2018)
   
   private ArrayList<Double> mFunctionValues;
 
@@ -592,49 +592,44 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
   
  public void calcMfunctionValues(){
    
-   ArrayList<IPoint3d> collPointsCartCoords = new ArrayList<>();
+   ArrayList<IPoint3d> fiveCollPointsCartCoords = new ArrayList<>();
    this.mFunctionValues = new ArrayList<>();
     
-    double discLength = Math.sqrt(Math.pow(this.iniFinDiscPointsCartCoord.get(0).getX() - this.iniFinDiscPointsCartCoord.get(1).getX(), 2) + 
-                                  Math.pow(this.iniFinDiscPointsCartCoord.get(0).getY() - this.iniFinDiscPointsCartCoord.get(1).getY(), 2));
+    double discLength = Math.sqrt(Math.pow(this.iniFinDiscPointsCartCoord.get(1).getX() - this.iniFinDiscPointsCartCoord.get(0).getX(), 2) + 
+                                  Math.pow(this.iniFinDiscPointsCartCoord.get(1).getY() - this.iniFinDiscPointsCartCoord.get(0).getY(), 2));
     
     double lengthFactor = discLength/100;
     
     double x1r, y1r, x2r, y2r;
     double x1, x2, x3, x4, y1, y2, y3, y4;
-    
     x1r = this.iniFinDiscPointsCartCoord.get(1).getX() - this.collPointsListCartCoord.get(0).getX();
     y1r = this.iniFinDiscPointsCartCoord.get(1).getY() - this.collPointsListCartCoord.get(0).getY();
-    
     x2r = this.iniFinDiscPointsCartCoord.get(1).getX() - this.collPointsListCartCoord.get(1).getX();
     y2r = this.iniFinDiscPointsCartCoord.get(1).getY() - this.collPointsListCartCoord.get(1).getY();
-    
-    
     x1 = Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x1r, 2)/Math.pow(y1r, 2)))) + this.collPointsListCartCoord.get(0).getX();
     y1 = (-(x1r/y1r)*x1)+this.collPointsListCartCoord.get(0).getY();
     IPoint3d p1 = new IPoint3d(x1,y1);
-    collPointsCartCoords.add(p1);
-    
+    fiveCollPointsCartCoords.add(p1);
     x2 = -Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x1r, 2)/Math.pow(y1r, 2)))) + this.collPointsListCartCoord.get(0).getX();
     y2 = (-(x1r/y1r)*x2)+this.collPointsListCartCoord.get(0).getY();
     IPoint3d p2 = new IPoint3d(x2,y2);
-    collPointsCartCoords.add(p2);
-    
+    fiveCollPointsCartCoords.add(p2);
     x3 = Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x2r, 2)/Math.pow(y2r, 2)))) + this.collPointsListCartCoord.get(1).getX();
     y3 = (-(x2r/y2r)*x3)+this.collPointsListCartCoord.get(1).getY();
     IPoint3d p3 = new IPoint3d(x3,y3);
-    collPointsCartCoords.add(p3);
-    
+    fiveCollPointsCartCoords.add(p3);
     x4 = -Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x2r, 2)/Math.pow(y2r, 2)))) + this.collPointsListCartCoord.get(1).getX();
     y4 = (-(x2r/y2r)*x4)+this.collPointsListCartCoord.get(1).getY();
     IPoint3d p4 = new IPoint3d(x4,y4);
-    collPointsCartCoords.add(p4);
+    fiveCollPointsCartCoords.add(p4);
     
-    collPointsCartCoords.add(new IPoint3d(0,0));
+    //fiveCollPointsCartCoords
+    
+    fiveCollPointsCartCoords.add(new IPoint3d(0,0));
     
     double mFunction = 0;
     
-    for(IPoint3d p : collPointsCartCoords){
+    for(IPoint3d p : fiveCollPointsCartCoords){
       
       mFunction = this.calcMfunction(p);
       
@@ -669,8 +664,8 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     
     for(int i=0; i<4; i++){
       
-      xNodalCartCoord = matrixNodalCartCoords.getElement(0, 0) - xdi;
-      yNodalCartCoord = matrixNodalCartCoords.getElement(0, 1) - ydi;
+      xNodalCartCoord = matrixNodalCartCoords.getElement(i, 0) - xdi;
+      yNodalCartCoord = matrixNodalCartCoords.getElement(i, 1) - ydi;
       
      dAux = (xNodalCartCoord*yd) - (yNodalCartCoord*xd);
      

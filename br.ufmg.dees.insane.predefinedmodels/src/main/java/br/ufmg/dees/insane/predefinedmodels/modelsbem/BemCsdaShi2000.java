@@ -320,7 +320,7 @@ public class BemCsdaShi2000 extends BemModelInstance {
             ((BemNode) elem.getIncidence().get(j).getNode()).setActive(true);
           }
 
-          if (elem instanceof BemElementWithEmbeddedDiscontLinearDisplacements) {
+          if (elem instanceof BemElementWithEmbeddedDiscont) {
             ArrayList<ElementNode> initDiscontEdge = new ArrayList<ElementNode>();
             if (lastInc == 0) {
               initDiscontEdge.add(elem.getIncidence().get(elem.getIncidence().size() - 1));
@@ -328,8 +328,8 @@ public class BemCsdaShi2000 extends BemModelInstance {
               initDiscontEdge.add(elem.getIncidence().get(lastInc - 1));
             }
             initDiscontEdge.add(elem.getIncidence().get(lastInc));
-            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
-            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setInitDiscontPos(0.5);
+            ((BemElementWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
+            ((BemElementWithEmbeddedDiscont) elem).setInitDiscontPos(0.5);
           }
 
         }
@@ -367,7 +367,7 @@ public class BemCsdaShi2000 extends BemModelInstance {
             ((BemNode) elem.getIncidence().get(j).getNode()).setActive(true);
           }
 
-          if (elem instanceof BemElementWithEmbeddedDiscontLinearDisplacements) {
+          if (elem instanceof BemElementWithEmbeddedDiscont) {
             ArrayList<ElementNode> initDiscontEdge = new ArrayList<ElementNode>();
             if (lastInc == 0) {
               initDiscontEdge.add(elem.getIncidence().get(elem.getIncidence().size() - 1));
@@ -375,8 +375,8 @@ public class BemCsdaShi2000 extends BemModelInstance {
               initDiscontEdge.add(elem.getIncidence().get(lastInc - 1));
             }
             initDiscontEdge.add(elem.getIncidence().get(lastInc));
-            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
-            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setInitDiscontPos(0.5);
+            ((BemElementWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
+            ((BemElementWithEmbeddedDiscont) elem).setInitDiscontPos(0.5);
           }
 
         }

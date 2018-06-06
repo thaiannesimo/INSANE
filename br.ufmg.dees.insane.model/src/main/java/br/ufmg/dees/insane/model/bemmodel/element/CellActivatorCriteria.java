@@ -85,7 +85,7 @@ public class CellActivatorCriteria {
   public static boolean checkNode(BemNode node) {
 
     if ((node.getDgn().getRepresentation().getCm() instanceof UnifiedConstitutiveModel)
-        && !(node.getDgn() instanceof BemDegenerationForCsdaLinearDisplacements)) {
+        && !(node.getDgn() instanceof BemDegenerationForCsda)) {
 
       if (((UnifiedConstitutiveModel) node.getDgn().getRepresentation().getCm())
           .getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
@@ -103,8 +103,8 @@ public class CellActivatorCriteria {
 
     }
 
-    if (node.getDgn() instanceof BemDegenerationForCsdaLinearDisplacements) {
-      return ((BemDegenerationForCsdaLinearDisplacements) node.getDgn()).getDiscontActiveStatus();
+    if (node.getDgn() instanceof BemDegenerationForCsda) {
+      return ((BemDegenerationForCsda) node.getDgn()).getDiscontActiveStatus();
     }
 
     return false;
@@ -174,7 +174,7 @@ public class CellActivatorCriteria {
 
     ArrayList<BemElement> ne = model.getNodeElements(node);
 
-    if (node.isActive() && !(node.getDgn() instanceof BemDegenerationForCsdaLinearDisplacements)) {
+    if (node.isActive() && !(node.getDgn() instanceof BemDegenerationForCsda)) {
 
       for (BemElement be : ne) {
 
@@ -214,11 +214,11 @@ public class CellActivatorCriteria {
 
     }
 
-    if (node.isActive() && node.getDgn() instanceof BemDegenerationForCsdaLinearDisplacements) {
+    if (node.isActive() && node.getDgn() instanceof BemDegenerationForCsda) {
 
       for (BemElement be : ne) {
 
-        ArrayList<ElementNode> beFinalEdge = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getGeomIncOfDiscontFinalEdge();
+        ArrayList<ElementNode> beFinalEdge = ((BemElementWithEmbeddedDiscont) be).getGeomIncOfDiscontFinalEdge();
         BemNode n1 = (BemNode) beFinalEdge.get(0).getNode();
         BemNode n2 = (BemNode) beFinalEdge.get(1).getNode();
 
@@ -231,9 +231,9 @@ public class CellActivatorCriteria {
                 .add(((BemConstantElement) iie).getGeometricIncidences().get(iie.coincidesWithWhichBoundaryPoint(n2)));
             iieInitialEdge
                 .add(((BemConstantElement) iie).getGeometricIncidences().get(iie.coincidesWithWhichBoundaryPoint(n1)));
-            ((BemElementWithEmbeddedDiscontLinearDisplacements) iie).setGeomIncOfDiscontInitialEdge(iieInitialEdge);
-            ((BemElementWithEmbeddedDiscontLinearDisplacements) iie)
-                .setInitDiscontPos(1.0 - ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getFinalDiscontPos());
+            ((BemElementWithEmbeddedDiscont) iie).setGeomIncOfDiscontInitialEdge(iieInitialEdge);
+            ((BemElementWithEmbeddedDiscont) iie)
+                .setInitDiscontPos(1.0 - ((BemElementWithEmbeddedDiscont) be).getFinalDiscontPos());
             // ((BemElementWithEmbeddedDiscont) iie).setInitDiscontPos(0.5);
             aiiElems.add(iie);
 

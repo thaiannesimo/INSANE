@@ -815,43 +815,43 @@ public class BemImplicit extends BemAssembler {
           ArrayList<BemElement> nodeElements = model.getNodeElements(bn);
 
           if (nodeElements.size() == 1 
-              && nodeElements.get(0) instanceof BemElementWithEmbeddedDiscontLinearDisplacements 
-              && !((BemDegenerationForCsdaLinearDisplacements) bn.getDgn()).getDiscontActiveStatus()) {
+              && nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont
+              && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus()) {
 
-            ((BemDegenerationForCsdaLinearDisplacements) bn.getDgn()).checkAndActivateDiscontinuity();
+            ((BemDegenerationForCsda) bn.getDgn()).checkAndActivateDiscontinuity();
 
-            if (((BemDegenerationForCsdaLinearDisplacements) bn.getDgn()).getDiscontActiveStatus()) {
+            if (((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus()) {
               
               System.out.println("\n *** DISCONTINUITY ACTIVATED IN ELEMENT " 
                   + nodeElements.get(0).getLabel() + " ***");
               
-              ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0))
-                  .trackDiscontinuity(((BemDegenerationForCsdaLinearDisplacements) bn.getDgn())
+              ((BemElementWithEmbeddedDiscont) nodeElements.get(0))
+                  .trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn())
                     .getDiscontinuityNormalVector());
               
-              ((BemDegenerationForCsdaLinearDisplacements) bn.getDgn())
-                  .setGeometricGradientVectorList(((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0))
+              ((BemDegenerationForCsda) bn.getDgn())
+                  .setGeometricGradientVector(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
                     .getGradPhiVector());
               
-              ((BemDegenerationForCsdaLinearDisplacements) bn.getDgn())
-                  .setCollPointsListNatCoord(((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0))
-                  .getCollPointsListNatCoord()); // inserted by Tiago (27-05-2018)
+              //((BemDegenerationForCsdaLinearDisplacements) bn.getDgn())
+              //    .setCollPointsListNatCoord(((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0))
+              //    .getCollPointsListNatCoord()); // inserted by Tiago (27-05-2018)
               
-              ((BemDegenerationForCsdaLinearDisplacements) bn.getDgn())
-              .setCollPointsListCartCoord(((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0))
-               .getCollPointsListCartCoord()); // inserted by Tiago (27-05-2018)
+             // ((BemDegenerationForCsdaLinearDisplacements) bn.getDgn())
+             // .setCollPointsListCartCoord(((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0))
+             //  .getCollPointsListCartCoord()); // inserted by Tiago (27-05-2018)
               
-              ((BemDegenerationForCsdaLinearDisplacements) bn.getDgn())
-              .setIniFinDiscPointsCartCoord(((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0))
-               .getIniFinDiscPointsCartCoord()); // inserted by Tiago (27-05-2018)
+              //((BemDegenerationForCsdaLinearDisplacements) bn.getDgn())
+              //.setIniFinDiscPointsCartCoord(((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0))
+              // .getIniFinDiscPointsCartCoord()); // inserted by Tiago (27-05-2018)
               
-              ((BemDegenerationForCsdaLinearDisplacements) bn.getDgn())
-              .setMfunctionValues(((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0))
-               .getMfunctionValues()); // inserted by Tiago (27-05-2018)
+              //((BemDegenerationForCsdaLinearDisplacements) bn.getDgn())
+             // .setMfunctionValues(((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0))
+             //  .getMfunctionValues()); // inserted by Tiago (27-05-2018)
               
-              ((BemDegenerationForCsdaLinearDisplacements) bn.getDgn())
-              .setMatrixNodalCartCoords(((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0))
-               .getCartesianNodalCoordsMatrix()); // inserted by Tiago (27-05-2018)
+              //((BemDegenerationForCsdaLinearDisplacements) bn.getDgn())
+              //.setMatrixNodalCartCoords(((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0))
+             //  .getCartesianNodalCoordsMatrix()); // inserted by Tiago (27-05-2018)
               
             }
 

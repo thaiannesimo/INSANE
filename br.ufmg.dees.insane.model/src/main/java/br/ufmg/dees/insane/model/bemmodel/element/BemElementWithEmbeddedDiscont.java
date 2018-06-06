@@ -29,7 +29,6 @@ package br.ufmg.dees.insane.model.bemmodel.element;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsda;
-import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsdaLinearDisplacements;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
@@ -68,10 +67,6 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
   /** 1D-coordinate that defines the final position of the discontinuity:
    *  0 for the first edge node, 1 for final edge node.  */
   private double finalDiscontPos;
-  
-  private IPoint3d initialDiscontPoint; // inserted variable (Tiago 22-05-2018)
-  
-  private IPoint3d finalDiscontPoint; // inserted variable (Tiago 22-05-2018)
 
   // --------------------------------------------------------------------
   
@@ -316,10 +311,8 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
 
     if (((BemNode) this.getIncidence().get(0).getNode()).getDgn() == null) {
 
-      BemDegenerationForCsdaLinearDisplacements dgn = 
-          new  BemDegenerationForCsdaLinearDisplacements(); // modified variable (Tiago 22-05-2018)
-      //dgn.setInitialDiscontPoint(this.initialDiscontPoint); // inserted variable (Tiago 22-05-2018)
-      //dgn.setFinalDiscontPoint(finalDiscontPoint); // inserted variable (Tiago 22-05-2018)
+      BemDegenerationForCsda dgn = 
+          new  BemDegenerationForCsda(); 
       
       dgn.setOriginalLabel("BEMDegenerationForCSDA");
       Representation rep = new Representation(cm, am);
@@ -342,7 +335,6 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
   public void trackDiscontinuity(IVector normal) {
 
     IPoint3d pinit = getEdgePoint(geomIncOfDiscontInitialEdge, initDiscontPos);
-    this.initialDiscontPoint = pinit; // inserted variable (Tiago 22-05-2018)
 
     try {
       setGeomIncAffectedByDispJump(pinit, normal);
@@ -353,7 +345,6 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     setGeomIncOfDiscontFinalEdge();
 
     IPoint3d pfinal = getEdgeInterceptionPoint(pinit, normal);
-    this.finalDiscontPoint = pfinal; // inserted variable (Tiago 22-05-2018)
 
     setFinalDiscontPos(getEdgePoint1DCoord(geomIncOfDiscontFinalEdge, pfinal));
 

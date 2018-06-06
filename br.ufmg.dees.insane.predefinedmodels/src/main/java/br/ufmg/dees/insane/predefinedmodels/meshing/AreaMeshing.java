@@ -154,10 +154,10 @@ public abstract class AreaMeshing {
         e3 = new BemConstantElement();
       }
       if (elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
-        e = new BemElementWithEmbeddedDiscontLinearDisplacements();
-        e1 = new BemElementWithEmbeddedDiscontLinearDisplacements();
-        e2 = new BemElementWithEmbeddedDiscontLinearDisplacements();
-        e3 = new BemElementWithEmbeddedDiscontLinearDisplacements();
+        e = new BemElementWithEmbeddedDiscont();
+        e1 = new BemElementWithEmbeddedDiscont();
+        e2 = new BemElementWithEmbeddedDiscont();
+        e3 = new BemElementWithEmbeddedDiscont();
       }
 
       if (model instanceof FemModel && elementGeometry.equals(Shapes.QUADRILATERAL)) {
