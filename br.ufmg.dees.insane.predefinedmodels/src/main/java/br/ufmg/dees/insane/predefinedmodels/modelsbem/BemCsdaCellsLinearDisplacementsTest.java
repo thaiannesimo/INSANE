@@ -74,15 +74,15 @@ public class BemCsdaCellsLinearDisplacementsTest extends BemModelInstance {
   private static double f = 0.3;
   private static double t = 5.0;
  
-  private static int neL01 = 10;
-  private static int neL02 = 5;
-  private static int neL03 = 3;
+  private static int neL01 = 7;
+  private static int neL02 = 2;
+  private static int neL03 = 1;
   private static int neL04 = 1;
 
 
   private static double p = 1000.0;
 
-  private static Double[] dispCtrlParameters = new Double[] { 4., 2., -0.2 };
+  private static Double[] dispCtrlParameters = new Double[] { 4., 2., 0.2 };
 
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------

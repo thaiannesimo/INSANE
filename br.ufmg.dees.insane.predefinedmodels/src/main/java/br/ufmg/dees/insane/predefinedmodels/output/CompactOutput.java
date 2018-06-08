@@ -843,9 +843,9 @@ public class CompactOutput {
 
           out.write("\n\n  Geometric Grad vector = "
               + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getGeometricGradientVector().getElement(0) // Modified by Tiago (28-05-2018)
+                  .getGeometricGradientVector().getElement(0)) // Modified by Tiago (28-05-2018)
               + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getGeometricGradientVector().getElement(1)))); // Modified by Tiago (28-05-2018)
+                  .getGeometricGradientVector().getElement(1))); // Modified by Tiago (28-05-2018)
 
           out.write("\n\n  Displacement jump vector = "
               + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
