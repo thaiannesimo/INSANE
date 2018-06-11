@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.analysismodel;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 public class GFemHeatTransfer2D extends HeatTransfer2D implements GFemAnalysisModel {
 
@@ -26,6 +27,16 @@ public class GFemHeatTransfer2D extends HeatTransfer2D implements GFemAnalysisMo
   public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n) {
     // TODO Auto-generated method stub
     return null;
+  }
+  
+  @Override
+  public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
+    IMatrix matrixN = new IMatrix(1, (n.getNumCol()));
+    for (int i = 0; i < (n.getNumCol()); i++) {
+      matrixN.setElement(0, i, n.getElement(0, i));
+    }
+
+    return matrixN;
   }
 
 }
