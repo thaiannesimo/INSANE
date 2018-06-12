@@ -69,20 +69,20 @@ public class BemCsdaCellsLinearDisplacementsTest extends BemModelInstance {
   private static double ft = 3.0;
   private static double gf = 0.1;
 
-  private static double l = 10.0;
-  private static double a = 40;
-  private static double f = 0.3;
-  private static double t = 5.0;
+  private static double l = 100.0;
+  private static double w = 5;
+  private static double a = 20;
+  private static double t = 10.0;
  
   private static int neL01 = 7;
-  private static int neL02 = 2;
+  private static int neL02 = 3;
   private static int neL03 = 1;
-  private static int neL04 = 1;
+  //private static int neL04 = 1;
 
 
   private static double p = 1000.0;
 
-  private static Double[] dispCtrlParameters = new Double[] { 4., 2., 0.2 };
+  private static Double[] dispCtrlParameters = new Double[] { 3., 2., +0.2 };
 
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------
@@ -113,30 +113,31 @@ public class BemCsdaCellsLinearDisplacementsTest extends BemModelInstance {
     cornersGeometryI.add(c04);
     
     GeometryCorner c05 = new GeometryCorner("c05", Mesh.BPV_FF, 
-        new IPoint3d(0.0, (l*(a+1))/(2*a))); 
+        new IPoint3d(0.0, (l+w)/2)); 
     cornersGeometryI.add(c05);
     
     GeometryCorner c06 = new GeometryCorner("c06", Mesh.BPV_FF, 
-        new IPoint3d(l*f, (l*(a+1))/(2*a))); 
+        new IPoint3d(a, (l+w)/2)); 
     cornersGeometryI.add(c06);
     
     GeometryCorner c07 = new GeometryCorner("c07", Mesh.BPV_FF, 
-        new IPoint3d(l*f, (l*(a-1))/(2*a))); 
+        new IPoint3d(a, (l-w)/2)); 
     cornersGeometryI.add(c07);
     
     GeometryCorner c08 = new GeometryCorner("c08", Mesh.BPV_FF, 
-        new IPoint3d(0.0, (l*(a-1))/(2*a))); 
+        new IPoint3d(0.0, (l-w)/2)); 
     cornersGeometryI.add(c08);
     
-    GeometryCorner c09 = new GeometryCorner("c09", Mesh.BPV_FF, 
-        new IPoint3d((l*f)+(l/a), (l*(a-1))/(2*a))); 
+    //-----------------------------------------------------------------
+    
+    GeometryCorner c09 = new GeometryCorner("c09", new IPoint3d(a+w, (l-w)/2)); 
     cornersGeometryI.add(c09);
     
-    GeometryCorner c10 = new GeometryCorner("c10", Mesh.BPV_FF, 
-        new IPoint3d((l*f)+(l/a), (l*(a+1))/(2*a))); 
+    GeometryCorner c10 = new GeometryCorner("c10", new IPoint3d(a+w, (l+w)/2)); 
     cornersGeometryI.add(c10);
     
-
+    //-----------------------------------------------------------------
+    
     // Instantiating geometry edges:
 
     ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
@@ -161,7 +162,7 @@ public class BemCsdaCellsLinearDisplacementsTest extends BemModelInstance {
         Shapes.LINEAR); 
     edgesGeometryI.add(edgeC05C06);
     
-    GeometryEdge edgeC06C07 = new GeometryLine("edgeC06C07", Mesh.BPV_FF, c06, c07, neL04, 
+    GeometryEdge edgeC06C07 = new GeometryLine("edgeC06C07", Mesh.BPV_FF, c06, c07, 1, 
         Shapes.LINEAR); 
     edgesGeometryI.add(edgeC06C07);
     
@@ -169,17 +170,17 @@ public class BemCsdaCellsLinearDisplacementsTest extends BemModelInstance {
         Shapes.LINEAR); 
     edgesGeometryI.add(edgeC07C08);
     
-    GeometryEdge edgeC08C01 = new GeometryLine("edgeC08C09", Mesh.BPV_FF, c08, c09, neL02, 
+    GeometryEdge edgeC08C01 = new GeometryLine("edgeC08C01", Mesh.BPV_FF, c08, c01, neL02, 
         Shapes.LINEAR); 
     edgesGeometryI.add(edgeC08C01);
    
-    GeometryEdge edgeC07C09 = new GeometryLine("edgeC12C31", c07, c09, neL04, Shapes.LINEAR); 
+    GeometryEdge edgeC07C09 = new GeometryLine("edgeC07C09", c07, c09, 1, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC07C09);
     
-    GeometryEdge edgeC09C10 = new GeometryLine("edgeC31C32", c09, c10, neL04, Shapes.LINEAR); 
+    GeometryEdge edgeC09C10 = new GeometryLine("edgeC09C10", c09, c10, 1, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC09C10);
     
-    GeometryEdge edgeC10C06 = new GeometryLine("edgeC32C11", c10, c06, neL04, Shapes.LINEAR); 
+    GeometryEdge edgeC10C06 = new GeometryLine("edgeC10C06", c10, c06, 1, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC10C06);
 
     // Instantiating geometry surfaces:
@@ -187,7 +188,7 @@ public class BemCsdaCellsLinearDisplacementsTest extends BemModelInstance {
     ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
 
     GeometrySurface surfA = new GeometrySurface("sA", 
-        edgeC06C07, edgeC07C09, edgeC09C10, edgeC10C06, +1, +1, +1, +1); 
+        edgeC07C09, edgeC09C10, edgeC10C06, edgeC06C07, +1, +1, +1, +1); 
     surfacesGeometryI.add(surfA);
 
     // Instantiating geometry to mesh:
@@ -226,12 +227,12 @@ public class BemCsdaCellsLinearDisplacementsTest extends BemModelInstance {
   @Override
   public void activateParticularCells(BemModel model) {
 
-    double tol = 0.00001;
+    double tol = 0.01;
 
-    double x1 = (l*f) - tol;
-    double x2 = (l*f) + tol;
-    double y1 = (l*(a-1)/(2*a)) - tol;
-    double y2 = (l*(a+1)/(2*a)) + tol;;
+    double x1 = a - tol;
+    double x2 = a + tol;
+    double y1 = (l-w)/2 - tol;
+    double y2 = (l+w)/2 + tol;;
 
 
     for (int i = 0; i < model.getElementsList().size(); i++) {
@@ -291,7 +292,7 @@ public class BemCsdaCellsLinearDisplacementsTest extends BemModelInstance {
   public void setModelIdentification(BemModel model) {
 
     model.setLabel(model.getLabel() + "_" + "L" + (int) (l) 
-        + "H" + (int) (l) + "a" + (int) (l/a) + "w" + (int) (l*f));
+        + "H" + (int) (l) + "a" + (int) (a) + "w" + (int) (w));
     setFactorLessCode("");
 
   }

@@ -91,7 +91,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
   private ArrayList<IPoint3d> iniFinDiscPointsCartCoord; // inserted variable (Tiago 28-05-2018)
   private ArrayList<Double> mFunctionValues;
   
-  IMatrix matrixNodalCartCoords = new IMatrix(4,2);
+  IMatrix matrixNodalCartCoords;;
   
 
   // --------------------------------------------------------------------
@@ -111,12 +111,12 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     
   }
   
-  public ArrayList<Double> setMfunctionValues(ArrayList<Double> mFunctionValues){
-    return this.mFunctionValues;
+  public void setMfunctionValues(ArrayList<Double> mFunctionValues){
+    this.mFunctionValues = mFunctionValues;
   }
   
-  public IMatrix setMatrixNodalCartCoords(IMatrix matrixNodalCartCoords){
-    return this.matrixNodalCartCoords;
+  public void setMatrixNodalCartCoords(IMatrix matrixNodalCartCoords){
+    this.matrixNodalCartCoords = matrixNodalCartCoords;
   }
   
   
@@ -152,9 +152,6 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     return displJump;
   }
 
-  
-  
-  
   /** Set the geometric gradient vector.
    *  @param dphi An IVector. */
   public void setGeometricGradientVectorList(ArrayList<IVector> dphiList) {
@@ -166,9 +163,6 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
   public ArrayList<IVector> getGeometricGradientVectorList() {
     return geometricGradient;
   }
-  
-  
-  
 
   /** Set the geometric gradient vector.
    *  @param dphi An IVector. */
@@ -183,11 +177,6 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     return geometricGradientVector;
   }
   
-  
-  
-  
-  
-
   /** Set the discontinuity bandwidth where the dissipative effects are distributed.
    *  @param k A double. */
   public void setDiscontinuityBandwidth(double k) {
@@ -317,8 +306,9 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
   public void init(IVector dPhi, double k) {
     this.setGeometricGradientVector(dPhi);
     this.setDiscontinuityBandwidth(k);
-    this.setDisplacementJumpVector(new IVector(
-        this.getRepresentation().getAnalysisModel().getDominion()));
+    //this.setDisplacementJumpVector(new IVector(
+    //    this.getRepresentation().getAnalysisModel().getDominion()));
+    this.setDisplacementJumpVector(new IVector(8)); // modified Tiago 11-06-2018
     this.setDiscontinuityNormalVector(new IVector(
         this.getRepresentation().getAnalysisModel().getDominion()));
     ((DamageLawExponentialForCsda) this.getMaterial().getDamageLaw()).setL(k);
@@ -336,8 +326,9 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     this.setGeometricGradientVector(new IVector(
         this.getRepresentation().getAnalysisModel().getDominion()));
     this.setDiscontinuityBandwidth(k);
-    this.setDisplacementJumpVector(new IVector(
-        this.getRepresentation().getAnalysisModel().getDominion()));
+    //this.setDisplacementJumpVector(new IVector(
+    //    this.getRepresentation().getAnalysisModel().getDominion()));
+    this.setDisplacementJumpVector(new IVector(8)); // modified Tiago 11-06-2018
     this.setDiscontinuityNormalVector(new IVector(
         this.getRepresentation().getAnalysisModel().getDominion()));
     ((DamageLawExponentialForCsda) this.getMaterial().getDamageLaw()).setL(k);
@@ -431,7 +422,8 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       
       IMatrix natCoordGrad = this.calcNatCoordGradMatrix(collPoint);
       
-      IMatrix matrixAux2 = natCoordGrad.mul2(this.calcMgradMatrix(collPoint)).scale2(this.mFunctionValues.get(i));
+      IMatrix matrixAux2 = 
+      natCoordGrad.mul2(this.calcMgradMatrix(collPoint)).scale2(this.mFunctionValues.get(i));
       
       IMatrix matrixAux3 = matrixAux1.add2(matrixAux2.scale2(-1.0));
 

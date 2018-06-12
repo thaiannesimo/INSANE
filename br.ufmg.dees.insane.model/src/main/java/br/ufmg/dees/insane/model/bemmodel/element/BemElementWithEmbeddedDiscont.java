@@ -69,12 +69,16 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
    *  0 for the first edge node, 1 for final edge node.  */
   private double finalDiscontPos;
   
+  //initial and final discontinuities points in cartesian coordinates
   private ArrayList<IPoint3d> iniFinDiscPointsCartCoord = new ArrayList<>(); // inserted variable (Tiago 28-05-2018)
   
+  //initial and final discontinuities points in natural coordinates
   private ArrayList<IPoint3d> iniFinDiscPointsNatCoord = new ArrayList<>(); // inserted variable (Tiago 08-06-2018)
   
+  //Two collocation points in cartesian coordinates
   private ArrayList<IPoint3d> collPointsListCartCoord = new ArrayList<>(); // inserted variable (Tiago 28-05-2018)
   
+  //3 collocation points: 1/3 and 2/3 of the discontinuity length and 1 in he centroide (natural coordinates)
   private ArrayList<IPoint3d> collPointsListNatCoord = new ArrayList<>(); // inserted variable (Tiago 27-05-2018)
   
   private ArrayList<Double> mFunctionValues = new ArrayList<>();
@@ -394,17 +398,16 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     
     this.calcMfunctionValues();
     
-    this.collPointsListNatCoord.add(new IPoint3d(0,0)); // Ok
-    
     ArrayList<IVector> gradPhiList = new ArrayList<IVector>(); // Ok
 
-    IVector gradPhi = new IVector(this.getAnalysisModel().getDominion()); // Ok
-    
     IMatrix matrixNodalCartCoords = this.getCartesianNodalCoordsMatrix(); // Ok
     
     for (IPoint3d collPointNatCoord : this.collPointsListNatCoord) {
       
-      IMatrix matrixDerivShape = this.calcDerivedShapeFunction(collPointNatCoord); // Ok
+      IVector gradPhi = new IVector(this.getAnalysisModel().getDominion()); // Ok
+
+      IMatrix matrixDerivShape = this.getGeometricShape()
+          .getDerivedShapeFunction(new double[] {collPointNatCoord.getX(), collPointNatCoord.getY(), 0.0}, matrixNodalCartCoords);
       
       IMatrix matrixDxDeta = new IMatrix(matrixDerivShape.getNumRow(),
           matrixNodalCartCoords.getNumCol()); // Ok
@@ -419,51 +422,19 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
           }
         }
       } 
-
+      System.out.println("matrixDxDeta:");
+      System.out.println(matrixDxDeta);
       IMatrix matrixInvDxDeta = new IMatrix(matrixDxDeta.inverse());
-
+      System.out.println("matrixInvDxDeta:");
+      System.out.println(matrixInvDxDeta);
       gradPhi.set(matrixInvDxDeta.mul(vectorDphiDeta));
       
       gradPhiList.add(gradPhi);
-      
       
     }
    
     return gradPhiList;
 
-  }
-  
-  public IMatrix calcDerivedShapeFunction(IPoint3d p) {
-    double a = p.getX();
-    double b = p.getY();
-
-    IMatrix dl = new IMatrix(2, 4);
-
-    // derivadas em relacao a xi (a = xi e b = eta)
-    double dl0 = ((0.25) * (-1 + b));
-    double dl1 = ((0.25) * (1 - b));
-    double dl2 = ((0.25) * (1 + b));
-    double dl3 = ((0.25) * (-1 - b));
-
-    // derivadas em relacao a eta (a = xi e b = eta)
-    double dl9 = ((0.25) * (-1 + a));
-    double dl10 = ((0.25) * (-1 - a));
-    double dl11 = ((0.25) * (1 + a));
-    double dl12 = ((0.25) * (1 - a));
-
-    // derivadas em relacao a xi na linha 0 da IMatrix
-    dl.setElement(0, 0, dl0);
-    dl.setElement(0, 1, dl1);
-    dl.setElement(0, 2, dl2);
-    dl.setElement(0, 3, dl3);
-
-    // derivadas em relacao a eta na linha 1 da IMatrix
-    dl.setElement(1, 0, dl9);
-    dl.setElement(1, 1, dl10);
-    dl.setElement(1, 2, dl11);
-    dl.setElement(1, 3, dl12);
-
-    return (dl);
   }
   
   // inserted method (Tiago 24-05-2018)
@@ -517,6 +488,8 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
       }
       
     }
+    
+    this.collPointsListNatCoord.add(new IPoint3d(0,0));
      
   }
   
@@ -616,43 +589,80 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
   
  public void calcMfunctionValues(){
    
-   ArrayList<IPoint3d> fiveCollPointsCartCoords = new ArrayList<>();
-    
-    double discLength = Math.sqrt(Math.pow(this.iniFinDiscPointsCartCoord.get(1).getX() - this.iniFinDiscPointsCartCoord.get(0).getX(), 2) + 
-                                  Math.pow(this.iniFinDiscPointsCartCoord.get(1).getY() - this.iniFinDiscPointsCartCoord.get(0).getY(), 2));
-    
-    double lengthFactor = discLength/100;
+   double lengthFactor;
+   double discLength;
+   
+   IPoint3d pInitialDisc = this.iniFinDiscPointsCartCoord.get(0);
+   IPoint3d pFinalDisc = this.iniFinDiscPointsCartCoord.get(1);
+   IPoint3d pInitialColloc = this.collPointsListCartCoord.get(0);
+   IPoint3d pFinalColloc = this.collPointsListCartCoord.get(1);
+   
+   discLength = Math.sqrt(Math.pow(pFinalDisc.getX() - pInitialDisc.getX(), 2) + 
+       Math.pow(pFinalDisc.getY() - pInitialDisc.getY(), 2));
+   lengthFactor = discLength/100;
+   
+   if(this.checkIfSquareCell() == true){
+     pInitialDisc = this.iniFinDiscPointsNatCoord.get(0);
+     pFinalDisc = this.iniFinDiscPointsNatCoord.get(1);
+     pInitialColloc = this.collPointsListNatCoord.get(0);
+     pFinalColloc = this.collPointsListNatCoord.get(1);
+     discLength = Math.sqrt(Math.pow(pFinalDisc.getX() - pInitialDisc.getX(), 2) + 
+         Math.pow(pFinalDisc.getY() - pInitialDisc.getY(), 2));
+     lengthFactor = discLength/100;
+   }
+   
+    ArrayList<IPoint3d> fiveCollPoints = new ArrayList<>();
     
     double x1r, y1r, x2r, y2r;
     double x1, x2, x3, x4, y1, y2, y3, y4;
-    x1r = this.iniFinDiscPointsCartCoord.get(1).getX() - this.collPointsListCartCoord.get(0).getX();
-    y1r = this.iniFinDiscPointsCartCoord.get(1).getY() - this.collPointsListCartCoord.get(0).getY();
-    x2r = this.iniFinDiscPointsCartCoord.get(1).getX() - this.collPointsListCartCoord.get(1).getX();
-    y2r = this.iniFinDiscPointsCartCoord.get(1).getY() - this.collPointsListCartCoord.get(1).getY();
-    x1 = Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x1r, 2)/Math.pow(y1r, 2)))) + this.collPointsListCartCoord.get(0).getX();
-    y1 = (-(x1r/y1r)*x1)+this.collPointsListCartCoord.get(0).getY();
+    x1r = pFinalDisc.getX() - pInitialColloc.getX();
+    y1r = pFinalDisc.getY() - pInitialColloc.getY();
+    x2r = pFinalDisc.getX() - pFinalColloc.getX();
+    y2r = pFinalDisc.getY() - pFinalColloc.getY();
+    x1 = Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x1r, 2)/Math.pow(y1r, 2)))) + pInitialColloc.getX();
+    y1 = (-(x1r/y1r)*x1)+pInitialColloc.getY();
     IPoint3d p1 = new IPoint3d(x1,y1);
-    fiveCollPointsCartCoords.add(p1);
-    x2 = -Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x1r, 2)/Math.pow(y1r, 2)))) + this.collPointsListCartCoord.get(0).getX();
-    y2 = (-(x1r/y1r)*x2)+this.collPointsListCartCoord.get(0).getY();
+    fiveCollPoints.add(p1);
+    x2 = -Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x1r, 2)/Math.pow(y1r, 2)))) + pInitialColloc.getX();
+    y2 = (-(x1r/y1r)*x2)+pInitialColloc.getY();
     IPoint3d p2 = new IPoint3d(x2,y2);
-    fiveCollPointsCartCoords.add(p2);
-    x3 = Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x2r, 2)/Math.pow(y2r, 2)))) + this.collPointsListCartCoord.get(1).getX();
-    y3 = (-(x2r/y2r)*x3)+this.collPointsListCartCoord.get(1).getY();
+    fiveCollPoints.add(p2);
+    x3 = Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x2r, 2)/Math.pow(y2r, 2)))) + pFinalColloc.getX();
+    y3 = (-(x2r/y2r)*x3)+pFinalColloc.getY();
     IPoint3d p3 = new IPoint3d(x3,y3);
-    fiveCollPointsCartCoords.add(p3);
-    x4 = -Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x2r, 2)/Math.pow(y2r, 2)))) + this.collPointsListCartCoord.get(1).getX();
-    y4 = (-(x2r/y2r)*x4)+this.collPointsListCartCoord.get(1).getY();
+    fiveCollPoints.add(p3);
+    x4 = -Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x2r, 2)/Math.pow(y2r, 2)))) + pFinalColloc.getX();
+    y4 = (-(x2r/y2r)*x4)+pFinalColloc.getY();
     IPoint3d p4 = new IPoint3d(x4,y4);
-    fiveCollPointsCartCoords.add(p4);
+    fiveCollPoints.add(p4);
     
-    //fiveCollPointsCartCoords
+    if(this.checkIfSquareCell() == true){
+      fiveCollPoints.add(new IPoint3d(0.0,0.0));
+    }else{
+      IMatrix matrixNodalCartCoords = this.getCartesianNodalCoordsMatrix();
+      x1 = matrixNodalCartCoords.getElement(0, 0);
+      x2 = matrixNodalCartCoords.getElement(1, 0);
+      x3 = matrixNodalCartCoords.getElement(2, 0);
+      x4 = matrixNodalCartCoords.getElement(3, 0);
+      y1 = matrixNodalCartCoords.getElement(0, 1);
+      y2 = matrixNodalCartCoords.getElement(1, 1);
+      y3 = matrixNodalCartCoords.getElement(2, 1);
+      y4 = matrixNodalCartCoords.getElement(3, 1);
+      
+      double a1 = (x3-x1)/(y3-y1);
+      double a2 = (x2-x4)/(y2-y4);
+      double b1 = y1 - (a1*x1);
+      double b2 = y2 - (a2*x2);
+      double xc = (b2-b1)/(a1-a2);
+      double yc = (a1*xc)+b1;
+      fiveCollPoints.add(new IPoint3d(xc,yc));
+    }
     
-    fiveCollPointsCartCoords.add(new IPoint3d(0,0));
+
     
     double mFunction = 0;
     
-    for(IPoint3d p : fiveCollPointsCartCoords){
+    for(IPoint3d p : fiveCollPoints){
       
       mFunction = this.calcMfunction(p);
       
@@ -662,22 +672,39 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
               
   }
   
-  public double calcMfunction(IPoint3d pCartCoord){
+  public double calcMfunction(IPoint3d p){
     
     IMatrix matrixNodalCartCoords = this.getCartesianNodalCoordsMatrix();
-    
-    IPoint3d pNatCoord = new IPoint3d(this.getNatCoordXiForNonSquareCell(pCartCoord.getX(), pCartCoord.getY()), this.getNatCoordEtaForNonSquareCell(pCartCoord.getX(), pCartCoord.getY()));
-    double mFunction = 0;
+    IMatrix matrixNodalNatCoords = new IMatrix(4,2);
+    matrixNodalNatCoords.setElement(0, 0, -1);
+    matrixNodalNatCoords.setElement(0, 1, -1);
+    matrixNodalNatCoords.setElement(1, 0, 1);
+    matrixNodalNatCoords.setElement(1, 1, -1);
+    matrixNodalNatCoords.setElement(2, 0, 1);
+    matrixNodalNatCoords.setElement(2, 1, 1);
+    matrixNodalNatCoords.setElement(3, 0, -1);
+    matrixNodalNatCoords.setElement(3, 1, 1);
+
     double x, y, xdi, ydi, xdf, ydf, xd, yd;
-    
-    xdi = this.iniFinDiscPointsCartCoord.get(0).getX();
-    ydi = this.iniFinDiscPointsCartCoord.get(0).getY();
-    
-    xdf = this.iniFinDiscPointsCartCoord.get(1).getX();
-    ydf = this.iniFinDiscPointsCartCoord.get(1).getY();
-    
-    x = pCartCoord.getX() - xdi;
-    y = pCartCoord.getY() - ydi;
+    double mFunction = 0;
+    IPoint3d pNatCoord;
+
+    if(this.checkIfSquareCell() == true){
+      pNatCoord = p;
+      xdi = this.iniFinDiscPointsNatCoord.get(0).getX();
+      ydi = this.iniFinDiscPointsNatCoord.get(0).getY();
+      xdf = this.iniFinDiscPointsNatCoord.get(1).getX();
+      ydf = this.iniFinDiscPointsNatCoord.get(1).getY();
+    }else{
+      pNatCoord = new IPoint3d(this.getNatCoordXiForNonSquareCell(p.getX(), p.getY()), this.getNatCoordEtaForNonSquareCell(p.getX(), p.getY()));
+      xdi = this.iniFinDiscPointsCartCoord.get(0).getX();
+      ydi = this.iniFinDiscPointsCartCoord.get(0).getY();
+      xdf = this.iniFinDiscPointsCartCoord.get(1).getX();
+      ydf = this.iniFinDiscPointsCartCoord.get(1).getY();
+    }
+   
+    x = p.getX() - xdi;
+    y = p.getY() - ydi;
     xd = xdf - xdi;
     yd = ydf - ydi;
 
@@ -687,8 +714,13 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     
     for(int i=0; i<4; i++){
       
-      xNodalCartCoord = matrixNodalCartCoords.getElement(i, 0) - xdi;
-      yNodalCartCoord = matrixNodalCartCoords.getElement(i, 1) - ydi;
+      if(this.checkIfSquareCell() == true){
+        xNodalCartCoord = matrixNodalNatCoords.getElement(i, 0) - xdi;
+        yNodalCartCoord = matrixNodalNatCoords.getElement(i, 1) - ydi;
+      }else{
+        xNodalCartCoord = matrixNodalCartCoords.getElement(i, 0) - xdi;
+        yNodalCartCoord = matrixNodalCartCoords.getElement(i, 1) - ydi;
+      }
       
      dAux = (xNodalCartCoord*yd) - (yNodalCartCoord*xd);
      
@@ -703,7 +735,6 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
        }else if(i == 3){
          mFunction += 0.25*(1-pNatCoord.getX())*(1+pNatCoord.getY());
        }
-       
        
      }
      
