@@ -156,11 +156,12 @@ public class StandardNewtonRaphsonGLLarissa extends Observable implements Step, 
       q.sub(r, this.f);
       // this.qPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(this.q);
 
-      System.out.println("Iteracao" + currentIteration + "\n");
+      //System.out.println("Iteracao" + currentIteration + "\n");
+      //System.out.println("Fator de carga" + loadFactorTotal + "\n");
       //System.out.println("Displacements global xGfem: \n" + this.xGfem + "\n");
-      System.out.println("Displacements global x: \n" + this.x + "\n");
+      //System.out.println("Displacements global x: \n" + this.x + "\n");
       // Resolver o problema local
-      localSolver.execute();
+      //localSolver.execute();
 
       setConvergence();
       this.hasChanged();
@@ -181,6 +182,8 @@ public class StandardNewtonRaphsonGLLarissa extends Observable implements Step, 
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
         System.out.println("Displacements: \n" + this.initialX);
+        // Resolver o problema local
+        localSolver.execute();
         return;
       }
     }
@@ -205,6 +208,8 @@ public class StandardNewtonRaphsonGLLarissa extends Observable implements Step, 
     //rPhysical = new IVector(((GlobalSetuperGfem) globalSetuper).getPhysicalVector(r)); 
     dx.add(dxp.scale2(lambda), dxq);
     x.add(dx);
+    IVector dx2 = new IVector(((GlobalSetuperGfem) globalSetuper).getPhysicalVector(dxGfem)); 
+    IVector x2 = new IVector(((GlobalSetuperGfem) globalSetuper).getPhysicalVector(xGfem)); 
     assembler.setXu(xGfem);
     loadFactorTotal += lambda;
   }

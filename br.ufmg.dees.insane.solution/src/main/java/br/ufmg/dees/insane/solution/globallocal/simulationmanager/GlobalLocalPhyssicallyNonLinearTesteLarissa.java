@@ -4,11 +4,10 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
-import br.ufmg.dees.insane.solution.SteadyStateSecant;
-import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuper;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem2;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
+import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControlGlobalLocal;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.solveradapter.GfemSolverAdapter;
@@ -64,7 +63,7 @@ public class GlobalLocalPhyssicallyNonLinearTesteLarissa extends GlobalLocalSimu
     globalAssembler.init();
     ((GlobalSetuperGfem) globalSetuper).setLocalandGlobalElementInTheDegenerationGlobal();
     
-    ((EquilibriumPath) globalSolution).setNumMaxSteps(10);
+    ((EquilibriumPath) globalSolution).setNumMaxSteps(20);
     //Step step = new StandardNewtonRaphsonGlobalLocalNew();
     Step step = new StandardNewtonRaphsonGLLarissa();
     
@@ -72,9 +71,11 @@ public class GlobalLocalPhyssicallyNonLinearTesteLarissa extends GlobalLocalSimu
     ((StandardNewtonRaphsonGLLarissa) step).setGlobalSetuper(globalSetuper);
     ((StandardNewtonRaphsonGLLarissa) step).setLocalSolver(localSolution);
     
+    //((StandardNewtonRaphsonGlobalLocalNew) step).setLocalSolver(localSolution);
+    
     
     step.setSolverAdapter(new GfemSolverAdapter());
-    step.setNumMaxIterations(10);
+    step.setNumMaxIterations(50);
     step.setTolerance(0.0001);
     step.setConvType((byte) 2);
     step.setEquilibriumType((byte) 1);
@@ -82,7 +83,7 @@ public class GlobalLocalPhyssicallyNonLinearTesteLarissa extends GlobalLocalSimu
     ArrayList<IterativeStrategy> isList = new ArrayList<IterativeStrategy>();
     //IterativeStrategy is = new LoadControl();
     IterativeStrategy is = new DisplacementControlGlobalLocal();
-    ((DisplacementControlGlobalLocal) is).setNodeControl("3");
+    ((DisplacementControlGlobalLocal) is).setNodeControl("13");
     ((DisplacementControlGlobalLocal) is).setDirectionControl(2);
     is.setLoadFactor(-0.0004);
     //is.setLoadFactor(0.25);
@@ -98,7 +99,7 @@ public class GlobalLocalPhyssicallyNonLinearTesteLarissa extends GlobalLocalSimu
     globalSolution.setSolverType(this.getGlobalSolverType());
     
     // teste para calculo da equacao de controle
-    int numberEq = ((GlobalSetuperGfem2) globalSetuper).getEquationControl(2, "3");
+    int numberEq = ((GlobalSetuperGfem2) globalSetuper).getEquationControl(2, "13");
     ((DisplacementControlGlobalLocal) is).setEqCtrl(numberEq);
     
     Model localModel = globalLocalDataManager.getLocalModelsList().get(0);

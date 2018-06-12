@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.solution.step;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
+import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.solution.solveradapter.SolverAdapter;
@@ -51,6 +52,8 @@ public class StandardNewtonRaphsonGlobalLocalNew extends Observable implements S
   protected ToleranceControl toleranceControl = new ToleranceControl();
   protected SolverAdapter solverAdapter;
   protected double loadFactorMultiplier;
+  
+  protected Solution localSolver;
 
   protected int stepCount = 0;
 
@@ -136,6 +139,13 @@ public class StandardNewtonRaphsonGlobalLocalNew extends Observable implements S
       this.assignStepState(lf);
 
       this.f = assembler.getFp();
+      
+      System.out.println("Iteracao: " + currentIteration + "\n");
+      System.out.println("Fator de carga: " + loadFactorTotal + "\n");
+      System.out.println("Displacements global x: \n" + this.x + "\n");
+      
+   // Resolver o problema local
+      localSolver.execute();
 
       q.sub(r, this.f);
       setConvergence();
@@ -660,5 +670,15 @@ public class StandardNewtonRaphsonGlobalLocalNew extends Observable implements S
   public void setLoadFactorMultiplier(double loadFactorMultiplier) {
     this.loadFactorMultiplier = loadFactorMultiplier;
   }
+
+  public Solution getLocalSolver() {
+    return localSolver;
+  }
+
+  public void setLocalSolver(Solution localSolver) {
+    this.localSolver = localSolver;
+  }
+  
+  
 
 }

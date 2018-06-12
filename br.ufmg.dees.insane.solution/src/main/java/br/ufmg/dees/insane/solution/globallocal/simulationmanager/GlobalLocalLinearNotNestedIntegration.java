@@ -29,8 +29,8 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
   public void execute() {
    
     this.solveGlobalProblem();
-    this.solveLocalProblem();
-    this.solveEnrichedGlobalProblem();
+   // this.solveLocalProblem();
+   // this.solveEnrichedGlobalProblem();
 //  System.out.println("Fim teste");
 
   }
@@ -44,7 +44,7 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
 
     System.out.println("\n \nSolving Initial Global Problem");
 
-    //this.setUpGlobalProblem();
+    this.setUpGlobalProblem();
     Model globalModel = globalLocalDataManager.getGlobalModel();
 
     globalAssembler.setModel(globalModel);
