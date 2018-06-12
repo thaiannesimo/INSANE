@@ -33,8 +33,6 @@ import java.util.ListIterator;
 import java.util.Observable;
 import java.util.Observer;
 
-import no.uib.cipr.matrix.Matrix;
-import no.uib.cipr.matrix.Vector;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.BfsKirchhoffPlate;
@@ -159,14 +157,14 @@ public class GlobalLocalNonLinearCohesive extends StaticEquilibriumPath implemen
    /** {@inheritDoc} */
    public Assembler getLocalAssembler() {
      return this.stepLocal.getAssembler();
-     }
+   }
 
    /** {@inheritDoc} */
   public void setLocalAssembler(Assembler asb) {
-     this.stepLocal.setAssembler(asb);
-        if (this.getCurrentStep() == 1) {
-         asb.init();
-         }
+    this.stepLocal.setAssembler(asb);
+    if (this.getCurrentStep() == 1) {
+      asb.init();
+    }
    }
   
   // /** {@inheritDoc} */ OU ESSE. Strain Energy, 2nd step = 0.4923672927817414, mas nao passou pra terceira etapa
@@ -657,36 +655,6 @@ public class GlobalLocalNonLinearCohesive extends StaticEquilibriumPath implemen
 
   public void setCrackTipPoint(IPoint3d crackTipPoint) {
     this.crackTipPoint = crackTipPoint;
-  }
-
-  /**
-   * @param iM
-   *          IMatrix
-   * @param m
-   *          Matrix
-   */
-  public void iMatrixToMatrix(IMatrix iM, Matrix m) {
-    for (int i = 0; i < m.numRows(); i++) {
-      for (int j = 0; j < m.numColumns(); j++) {
-        if (iM.getElement(i, j) != 0) {
-          m.set(i, j, iM.getElement(i, j));
-        }
-      }
-    }
-  }
-
-  /**
-   * @param iV
-   *          IVector
-   * @param v
-   *          vector
-   */
-  public void iVectorToVector(IVector iV, Vector v) {
-    for (int i = 0; i < v.size(); i++) {
-      if (iV.getElement(i) != 0) {
-        v.set(i, iV.getElement(i));
-      }
-    }
   }
 
   /**
