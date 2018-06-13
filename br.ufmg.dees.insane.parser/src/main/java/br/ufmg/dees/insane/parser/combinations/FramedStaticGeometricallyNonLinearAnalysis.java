@@ -388,6 +388,7 @@ public class FramedStaticGeometricallyNonLinearAnalysis extends Combinable imple
     this.getMaterialsMap().get(label).setMaterialValues(key, value);
   }
 
+  @SuppressWarnings("unlikely-arg-type")
   @Override
   public ArrayList<String> getUsedMaterialsList() {
     ArrayList<String> usedMat = new ArrayList<String>();

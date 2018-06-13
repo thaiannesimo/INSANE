@@ -64,6 +64,7 @@ public class Convergence {
   }
 
   /**
+   * getError.
    * @return Returns the error.
    */
   public double getError() {

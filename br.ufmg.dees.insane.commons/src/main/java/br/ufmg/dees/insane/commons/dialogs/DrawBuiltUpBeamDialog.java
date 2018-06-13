@@ -700,6 +700,7 @@ public class DrawBuiltUpBeamDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * isAccepted.
    * @return true or false.
    */
   public boolean isAccepted() {

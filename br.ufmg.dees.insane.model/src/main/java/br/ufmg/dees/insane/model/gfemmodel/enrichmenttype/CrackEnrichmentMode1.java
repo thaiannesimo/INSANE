@@ -919,7 +919,6 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
 			//ArrayList<Degeneration>  dg = parametricElement.getDegenerations();
 			dg = parametricElement.getDegenerations();
 			an = parametricElement.getAnalysisModel();
-
 		} else if (element != null) {
 			dg = element.getDegenerations();
 			an = element.getGlobalAnalysisModel();

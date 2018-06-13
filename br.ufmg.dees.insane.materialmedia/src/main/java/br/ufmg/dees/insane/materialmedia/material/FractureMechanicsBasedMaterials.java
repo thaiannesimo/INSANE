@@ -452,6 +452,7 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
   }
 
   /**
+   * setShearProperties.
    * @param shearProperties shear material.
    */
   public void setShearProperties(FmbmShearMaterial shearProperties) {

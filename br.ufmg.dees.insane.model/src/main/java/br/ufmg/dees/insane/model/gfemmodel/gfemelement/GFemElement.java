@@ -1264,6 +1264,7 @@ public class GFemElement extends ParametricElement {
   }
 
   /**
+   * getElm.
    * @return element.
    */
   public ParametricElement getElm() {
@@ -1271,8 +1272,13 @@ public class GFemElement extends ParametricElement {
   }
 
   /**
+<<<<<<< HEAD
    * @param elm
    *          element.
+=======
+   * setElm.
+   * @param elm element.
+>>>>>>> refs/remotes/origin/master
    */
   public void setElm(ParametricElement elm) {
     this.elm = elm;

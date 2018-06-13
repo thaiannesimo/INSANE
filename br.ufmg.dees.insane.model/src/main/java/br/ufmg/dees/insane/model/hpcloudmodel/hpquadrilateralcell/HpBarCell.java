@@ -84,6 +84,7 @@ public class HpBarCell extends Bar {
   private List<Segment> listOfSegments = new ArrayList<Segment>();
 
   /**
+   * getLabel.
    * @return A list of inner boundaries.
    */
   public List<Segment> getListOfSegments() {
@@ -328,6 +329,7 @@ public class HpBarCell extends Bar {
   }
 
   /**
+   * findPointSupportDomain.
    * @param x point 3d
    * @param cellSupportNodes support cells
    * @param listOfSegments segments

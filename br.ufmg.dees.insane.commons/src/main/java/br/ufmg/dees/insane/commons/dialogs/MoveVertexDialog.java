@@ -192,6 +192,7 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
     moveButton.setBounds(25, 120, 80, 25);
     moveButton.addActionListener(new ActionListener() {
 
+      @SuppressWarnings("unlikely-arg-type")
       public void actionPerformed(ActionEvent event) {
         boolean aux = false;
         double deltaX = 0;

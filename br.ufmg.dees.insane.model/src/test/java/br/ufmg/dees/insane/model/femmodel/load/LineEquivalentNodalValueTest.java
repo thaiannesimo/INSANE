@@ -47,7 +47,6 @@ import junit.framework.TestCase;
  * A test of class LineEquivalentNodalValue.
  * @author Samuel Penna, Roque Pitangueira
  * @since October 2007, last modified October 2007
- * @see Element, ElementLoad
  */
 public class LineEquivalentNodalValueTest extends TestCase {
 

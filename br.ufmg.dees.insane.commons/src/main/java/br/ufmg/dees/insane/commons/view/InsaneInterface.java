@@ -310,6 +310,7 @@ public class InsaneInterface extends Interface {
   }
 
   /**
+   * getInternalFrame.
    * @param label the internal interface label's
    * @return the internal interface.
    */

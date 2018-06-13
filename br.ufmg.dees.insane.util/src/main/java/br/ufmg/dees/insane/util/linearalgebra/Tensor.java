@@ -2094,6 +2094,7 @@ public class Tensor implements Serializable {
   }
 
   /**
+   * ikvecjl.
    * @param p tensor
    * @return tensor.
    */
@@ -2112,6 +2113,7 @@ public class Tensor implements Serializable {
   }
 
   /**
+   * ilvecjk.
    * @param p tensor
    * @return tensor.
    */

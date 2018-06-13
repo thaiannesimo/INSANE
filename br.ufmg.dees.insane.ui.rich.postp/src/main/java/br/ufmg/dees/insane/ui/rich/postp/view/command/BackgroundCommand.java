@@ -45,6 +45,7 @@ public class BackgroundCommand implements Command {
   private GeneralInternalInterfacePostp intFrame;
 
   /**
+   * BackgroundCommand.
    * @see gui.command.Command#execute()
    * @param parent The JFrame parent.
    */

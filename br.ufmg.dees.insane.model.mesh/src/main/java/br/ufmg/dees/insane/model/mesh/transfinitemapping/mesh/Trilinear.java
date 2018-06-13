@@ -39,8 +39,8 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 
 /**
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * Trilinear class.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
  * @since September, 2014.
  */
 public class Trilinear {

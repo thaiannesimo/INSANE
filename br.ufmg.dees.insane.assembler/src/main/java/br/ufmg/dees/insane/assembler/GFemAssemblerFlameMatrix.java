@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import java.util.ListIterator;
 
 /**
+ * GFemAssemblerFlameMatrix class.
  * @author Felicio Bruzzi, Phillipe Alves, Roque Pitangueira, Yuri Oselieri
  * @since May 2005, last modified 05 May 2014. Ramon P Silva, July 2015, libFlame
  */

@@ -761,6 +761,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   }
 
   /**
+   * getLocalPath.
    * @return path of the global file.
    */
   public ArrayList<String> getLocalPath() {
@@ -768,6 +769,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   }
 
   /**
+   * setLocalPath.
    * @param localPath path of global file.
    */
   public void setLocalPath(ArrayList<String> localPath) {
@@ -775,6 +777,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   }
 
   /**
+   * getGlobalEnrichedNodes.
    * @return globalEnrichedNodes.
    */
   public ArrayList<String> getGlobalEnrichedNodes() {
@@ -782,6 +785,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   }
 
   /**
+   * setGlobalEnrichedNodes.
    * @param globalEnrichedNodes globalEnrichedNodes.
    */
   public void setGlobalEnrichedNodes(ArrayList<String> globalEnrichedNodes) {
@@ -789,6 +793,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   }
 
   /**
+   * setLocalEnricher.
    * @param localEnricherList localEnricherList.
    */
   public void setLocalEnricher(ArrayList<String> localEnricherList) {
@@ -835,30 +840,60 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     this.globalPath = globalPath;
   }
 
+  /**
+   * getLoadCombinationList.
+   * @return list.
+   */
   public ArrayList<LoadCombination> getLoadCombinationList() {
     return loadCombinationList;
   }
 
+  /**
+   * setLoadCombinationList.
+   * @param loadCombinationList loading.
+   */
   public void setLoadCombinationList(ArrayList<LoadCombination> loadCombinationList) {
     this.loadCombinationList = loadCombinationList;
   }
 
+  /**
+   * addLoadCombinationList.
+   * @param loadCombination loading.
+   */
   public void addLoadCombinationList(LoadCombination loadCombination) {
     this.loadCombinationList.add(loadCombination);
   }
 
+  /**
+   * getRestraintCombinationList.
+   * @return values list.
+   */
   public ArrayList<ValueCombination> getRestraintCombinationList() {
     return restraintCombinationList;
   }
 
+  /**
+   * setRestraintCombinationList.
+   * @param restraintCombinationList list.
+   */
   public void setRestraintCombinationList(ArrayList<ValueCombination> restraintCombinationList) {
     this.restraintCombinationList = restraintCombinationList;
   }
 
+  /**
+   * addRestraintCombinationList.
+   * @param restraintCombination restraints.
+   */
   public void addRestraintCombinationList(ValueCombination restraintCombination) {
     this.restraintCombinationList.add(restraintCombination);
   }
 
+  /**
+   * getFatherInfo.
+   * @param localAssembler assembler.
+   * @param fatherInfo info.
+   * @return list.
+   */
   public ArrayList<ArrayList<String>> getFatherInfo(Assembler localAssembler, ArrayList<ArrayList<String>> fatherInfo) {
 
     ArrayList<String> elementsLocked = new ArrayList<String>();
@@ -917,6 +952,10 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     return fatherInfo;
   }
 
+  /**
+   * getFatherInfo.
+   * @return info.
+   */
   @SuppressWarnings("unchecked")
   public ArrayList<ArrayList<String>> getFatherInfo() {
 
@@ -1463,6 +1502,10 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     }
   }
 
+  /**
+   * setLocalInGlobal.
+   * @param fatherInfo info.
+   */
   @SuppressWarnings("unchecked")
   public void updateGLNodalDisplacement() {
     GFemElement e = (GFemElement) globalAssembler.getModel().getElementsList().get(0);
@@ -1687,6 +1730,11 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     }
   }
 
+  /**
+   * stringToElement.
+   * @param sonListString list.
+   * @return elements.
+   */
   public ArrayList<Element> stringToElement(ArrayList<String> sonListString) {
     ArrayList<Element> sonListElement = new ArrayList<Element>();
     for (int i = 0; i < sonListString.size(); i++) {
@@ -1703,6 +1751,12 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   // b is global coordinate and e1 is the element where global coordinate lies on that
   @SuppressWarnings("static-access")
+  /**
+   * giveMeDisplacement.
+   * @param b global coordinate
+   * @param e1 is the element that b lies on it
+   * @return Ivector.
+   */
   public IVector giveMeDisplacement(double[] b, GFemElement e1) {
     GFemElement e2 = e1;
     if (((GFemElement) e1).isStep3()) {

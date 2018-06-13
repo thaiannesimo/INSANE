@@ -904,6 +904,7 @@ public class DrawBuiltUpFrameDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * Returns interface.
    * @return interface.
    */
   public InternalInterface getIntFrame() {

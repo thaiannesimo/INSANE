@@ -150,6 +150,7 @@ public class InformationDialog extends JDialog {
   }
 
   /**
+   * Initializes component.
    * @param obj The object to be initialized.
    */
   private void initializeComponent(Object obj) {

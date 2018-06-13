@@ -92,6 +92,7 @@ public class NodalIntegrationCell extends ParametricElement {
   private List<Degeneration> boundariesIntegrationPoints = new ArrayList<Degeneration>();
 
   /**
+   * getBoundariesIntegrationPoints.
    * @return The list of boundaries integration points.
    */
   public List<Degeneration> getBoundariesIntegrationPoints() {
@@ -99,6 +100,7 @@ public class NodalIntegrationCell extends ParametricElement {
   }
 
   /**
+   * setBoundariesIntegrationPoints.
    * @param boundariesIntegrationPoints The boundaries integration points to set.
    */
   public void setBoundariesIntegrationPoints(List<Degeneration> boundariesIntegrationPoints) {
@@ -106,6 +108,7 @@ public class NodalIntegrationCell extends ParametricElement {
   }
 
   /**
+   * addBoundaryIntegrationPoint.
    * @param dg The Degeneration point to be added to the boundaries integration points list.
    */
   public void addBoundaryIntegrationPoint(Degeneration dg) {
@@ -250,6 +253,7 @@ public class NodalIntegrationCell extends ParametricElement {
   }
 
   /**
+   * getListOfSegments.
    * @return A list of inner boundaries.
    */
   public List<Segment> getListOfSegments() {
@@ -354,6 +358,7 @@ public class NodalIntegrationCell extends ParametricElement {
   }
 
   /**
+   * findPointSupportDomain.
    * @param x point 3d
    * @param domainNodes domain nodes
    * @param listOfSegments segments
@@ -571,6 +576,7 @@ public class NodalIntegrationCell extends ParametricElement {
   }
 
   /**
+   * getArea.
    * @return The area of this integration cell.
    */
   public double getArea() {

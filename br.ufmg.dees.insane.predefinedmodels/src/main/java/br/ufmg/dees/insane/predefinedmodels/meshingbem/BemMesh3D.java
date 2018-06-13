@@ -43,6 +43,7 @@ import java.util.ArrayList;
 public class BemMesh3D extends BemMesh {
 
   /**
+   * BemMesh3D.
    * @param model A BemModel.
    * @param overallDiscretizationFactor A Integer.
    * @param cornersGeometry A ArrayList with IPoint3d.

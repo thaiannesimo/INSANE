@@ -467,6 +467,7 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
   }
 
   /**
+   * diagonalize.
    * @param eigenvalues a vector containing the eigenvalues.
    * @return the eigenvalues in a diagonal matrix.
    */

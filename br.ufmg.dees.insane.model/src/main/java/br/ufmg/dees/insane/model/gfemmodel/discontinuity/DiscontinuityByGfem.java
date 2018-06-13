@@ -1904,6 +1904,7 @@ public class DiscontinuityByGfem {
   }
 
   /**
+   * getAllPoints.
    * @return All points, sequentially, defining this discontinuity (first point up to the last point).
    */
   public ArrayList<IPoint3d> getAllPoints() {

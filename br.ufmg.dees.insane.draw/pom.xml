@@ -33,10 +33,15 @@
     </dependency>
 
     <!-- JOGL dependencies -->
-    <dependency>
+    <!-- <dependency>
       <groupId>org.jogamp.jogl</groupId>
       <artifactId>jogl-all</artifactId>
-    </dependency>
+    </dependency> -->
+    <dependency>
+        <groupId>org.jogamp</groupId>
+        <artifactId>jogamp-fat</artifactId>
+        <version>2.3.2</version>
+      </dependency>
 
   </dependencies>
 

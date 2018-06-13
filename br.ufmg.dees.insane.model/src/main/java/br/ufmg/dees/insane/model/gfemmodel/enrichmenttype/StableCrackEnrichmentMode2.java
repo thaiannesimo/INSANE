@@ -918,7 +918,6 @@ public class StableCrackEnrichmentMode2 extends EnrichmentType {
 	@Override
 	public void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ) {
 		// TODO Auto-generated method stub
-
 	}
 
 	@Override
