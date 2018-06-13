@@ -78,9 +78,10 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
   //Two collocation points in cartesian coordinates
   private ArrayList<IPoint3d> collPointsListCartCoord = new ArrayList<>(); // inserted variable (Tiago 28-05-2018)
   
-  //Two collocation points in cartesian coordinates
+  //Three collocation points in cartesian coordinates
   private ArrayList<IPoint3d> collPointsListNatCoord = new ArrayList<>(); // inserted variable (Tiago 27-05-2018)
   
+  //Five values: 1 in centroide an 4 in collocation points
   private ArrayList<Double> mFunctionValues = new ArrayList<>();
 
   // --------------------------------------------------------------------
@@ -489,7 +490,7 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
       
     }
     
-    //this.collPointsListNatCoord.add(new IPoint3d(0,0));
+    this.collPointsListNatCoord.add(new IPoint3d(0,0));
      
   }
   
@@ -676,30 +677,20 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
      
   }
   
-  public double calcMfunction(IPoint3d p){
+  public double calcMfunction(IPoint3d pNatCoord){
     
     IMatrix matrixNodalCartCoords = this.getCartesianNodalCoordsMatrix();
-    //IMatrix matrixNodalNatCoords = new IMatrix(4,2);
-    //matrixNodalNatCoords.setElement(0, 0,-1);
-    //matrixNodalNatCoords.setElement(0, 1,-1);
-    //matrixNodalNatCoords.setElement(1, 0, 1);
-   // matrixNodalNatCoords.setElement(1, 1,-1);
-   // matrixNodalNatCoords.setElement(2, 0, 1);
-   // matrixNodalNatCoords.setElement(2, 1, 1);
-  //  matrixNodalNatCoords.setElement(3, 0,-1);
-  //  matrixNodalNatCoords.setElement(3, 1, 1);
 
     double x, y, xdi, ydi, xdf, ydf, xd, yd;
     double mFunction = 0;
-    IPoint3d pNatCoord = new IPoint3d();
 
     xdi = this.iniFinDiscPointsCartCoord.get(0).getX();
     ydi = this.iniFinDiscPointsCartCoord.get(0).getY();
     xdf = this.iniFinDiscPointsCartCoord.get(1).getX();
     ydf = this.iniFinDiscPointsCartCoord.get(1).getY();
 
-    x = p.getX() - xdi;
-    y = p.getY() - ydi;
+    x = pNatCoord.getX() - xdi;
+    y = pNatCoord.getY() - ydi;
     xd = xdf - xdi;
     yd = ydf - ydi;
 
@@ -708,10 +699,10 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     double xNodalCartCoord, yNodalCartCoord, dAux;
     
     for(int i=0; i<4; i++){
+      
       xNodalCartCoord = matrixNodalCartCoords.getElement(i, 0) - xdi;
       yNodalCartCoord = matrixNodalCartCoords.getElement(i, 1) - ydi;
-      
-      
+       
      dAux = (xNodalCartCoord*yd) - (yNodalCartCoord*xd);
      
      if(dAux > 0){

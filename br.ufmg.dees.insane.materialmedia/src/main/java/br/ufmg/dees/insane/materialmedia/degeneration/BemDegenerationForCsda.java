@@ -563,10 +563,10 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     e = pNatCoord.getX();
     n = pNatCoord.getY();
     
-    m1 = (1/4)*(1-e)*(1-n);
-    m2 = (1/4)*(1+e)*(1-n);
-    m3 = (1/4)*(1+e)*(1+n);
-    m4 = (1/4)*(1-e)*(1+n);
+    m1 = (0.25)*(1-e)*(1-n);
+    m2 = (0.25)*(1+e)*(1-n);
+    m3 = (0.25)*(1+e)*(1+n);
+    m4 = (0.25)*(1-e)*(1+n);
     
     IMatrix mMatrix = new IMatrix(2,8);
     
@@ -591,14 +591,14 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     e = pNatCoord.getX();
     n = pNatCoord.getY();
     
-    dM1dE = (1/4)*(-1+n);
-    dM1dN = (1/4)*(-1+e);
-    dM2dE = (1/4)*(1-n);
-    dM2dN = (1/4)*(-1-e);
-    dM3dE = (1/4)*(1+n);
-    dM3dN = (1/4)*(1+e);
-    dM4dE = (1/4)*(-1-n);
-    dM4dN = (1/4)*(1-e);
+    dM1dE = (0.25)*(-1+n);
+    dM1dN = (0.25)*(-1+e);
+    dM2dE = (0.25)*(1-n);
+    dM2dN = (0.25)*(-1-e);
+    dM3dE = (0.25)*(1+n);
+    dM3dN = (0.25)*(1+e);
+    dM4dE = (0.25)*(-1-n);
+    dM4dN = (0.25)*(1-e);
     
     IMatrix mGradMatrix = new IMatrix(4,8);
     
@@ -631,14 +631,14 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     e = pNatCoord.getX();
     n = pNatCoord.getY();
     
-    dM1dE = (1/4)*(-1+n);
-    dM1dN = (1/4)*(-1+e);
-    dM2dE = (1/4)*(1-n);
-    dM2dN = (1/4)*(-1-e);
-    dM3dE = (1/4)*(1+n);
-    dM3dN = (1/4)*(1+e);
-    dM4dE = (1/4)*(-1-n);
-    dM4dN = (1/4)*(1-e);
+    dM1dE = (0.25)*(-1+n);
+    dM1dN = (0.25)*(-1+e);
+    dM2dE = (0.25)*(1-n);
+    dM2dN = (0.25)*(-1-e);
+    dM3dE = (0.25)*(1+n);
+    dM3dN = (0.25)*(1+e);
+    dM4dE = (0.25)*(-1-n);
+    dM4dN = (0.25)*(1-e);
     
     IMatrix shapeFunctionMatrix = new IMatrix(2,4);
     
@@ -709,11 +709,11 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       IMatrix mdPhi = ((BemAnalysisModel) am)
           .getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient.get(2)); // Change
    
-      IMatrix mMatrix = this.calcMmatrix(new IPoint3d(0,0));
+      IMatrix mMatrix = this.calcMmatrix(new IPoint3d(0.0,0.0));
       
-      IMatrix mGmatrix = this.calcMgradMatrix(new IPoint3d(0,0));
+      IMatrix mGmatrix = this.calcMgradMatrix(new IPoint3d(0.0,0.0));
       
-      IMatrix natCoordGradMatrix = this.calcNatCoordGradMatrix(new IPoint3d(0,0));
+      IMatrix natCoordGradMatrix = this.calcNatCoordGradMatrix(new IPoint3d(0.0,0.0));
       
       IMatrix matrixAux11 = mdPhi.mul2(mMatrix);
       
