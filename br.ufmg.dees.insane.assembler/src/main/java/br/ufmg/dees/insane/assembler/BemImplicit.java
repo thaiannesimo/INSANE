@@ -831,6 +831,7 @@ public class BemImplicit extends BemAssembler {
                   .setGeometricGradientVectorList(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
                     .getGradPhiVector());
               //---------------------------------------------------------------------------------------------------------
+              
               ((BemDegenerationForCsda) bn.getDgn())
                   .setCollPointsListNatCoord(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
                   .getCollPointsListNatCoord()); // inserted by Tiago (27-05-2018)

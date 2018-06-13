@@ -62,7 +62,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
   private IVector displJump = new IVector(8); // modified from 2 to 8 (Tiago 22-05-2018)
 
-  private IVector geoGradCentroid;
+  //private IVector geoGradCentroid;
   
   private ArrayList<IVector> geometricGradient = new ArrayList<>();
   
@@ -79,7 +79,9 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
   private double tolerance = 0.0001;
 
   private int maxIter = 1000;
-
+  
+  //private int maxIter = 10;
+  
   private boolean conv = false;
 
   private final double zero = 1e-10;
@@ -118,9 +120,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
   public void setMatrixNodalCartCoords(IMatrix matrixNodalCartCoords){
     this.matrixNodalCartCoords = matrixNodalCartCoords;
   }
-  
-  
-  
+ 
   // --------------------------------------------------------------------
 
   /**
@@ -361,6 +361,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       
       f.scale(-1.0);
       IMatrix dfdu = this.getTangOpForInterfaceEquilibriumEqEvaluation();
+      System.out.println(dfdu.determinantCho());
       duJump.set(new LinearEquationSystems().croutSolver(dfdu, f));
       displJump.add(duJump);
 
@@ -407,6 +408,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
         
         graPhiVector = this.geometricGradient.get(0);
         collPoint = this.collPointsListNatCoord.get(0);
+        
 
       }else{
         
@@ -493,7 +495,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     
     for(int i=0; i<4; i++){
       
-      if(i == 0 || i == 1){
+     if(i == 0 || i == 1){
         
         graPhiVector = this.geometricGradient.get(0);
         collPoint = this.collPointsListNatCoord.get(0);
@@ -554,73 +556,121 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
   
 
   
-  public IMatrix calcMmatrix(IPoint3d p){
+  public IMatrix calcMmatrix(IPoint3d pNatCoord){
+    
+    double m1, m2, m3, m4, e, n;
+    
+    e = pNatCoord.getX();
+    n = pNatCoord.getY();
+    
+    m1 = (1/4)*(1-e)*(1-n);
+    m2 = (1/4)*(1+e)*(1-n);
+    m3 = (1/4)*(1+e)*(1+n);
+    m4 = (1/4)*(1-e)*(1+n);
     
     IMatrix mMatrix = new IMatrix(2,8);
     
-    mMatrix.setElement(0, 0, (0.25*(1-p.getX())*(1-p.getY())));
-    mMatrix.setElement(1, 1, (0.25*(1-p.getX())*(1-p.getY())));
-    mMatrix.setElement(0, 2, (0.25*(1+p.getX())*(1-p.getY())));
-    mMatrix.setElement(1, 3, (0.25*(1+p.getX())*(1-p.getY())));
-    mMatrix.setElement(0, 4, (0.25*(1+p.getX())*(1+p.getY())));
-    mMatrix.setElement(1, 5, (0.25*(1+p.getX())*(1+p.getY())));
-    mMatrix.setElement(0, 6, (0.25*(1-p.getX())*(1+p.getY())));
-    mMatrix.setElement(1, 7, (0.25*(1-p.getX())*(1+p.getY())));
+    mMatrix.setElement(0, 0, m1);
+    mMatrix.setElement(1, 1, m1);
+    mMatrix.setElement(0, 2, m2);
+    mMatrix.setElement(1, 3, m2);
+    mMatrix.setElement(0, 4, m3);
+    mMatrix.setElement(1, 5, m3);
+    mMatrix.setElement(0, 6, m4);
+    mMatrix.setElement(1, 7, m4);
     
     return mMatrix;
     
   }
   
-  public IMatrix calcMgradMatrix(IPoint3d p){
+  public IMatrix calcMgradMatrix(IPoint3d pNatCoord){
+    
+    double dM1dE, dM1dN, dM2dE, dM2dN, 
+           dM3dE, dM3dN, dM4dE, dM4dN, e, n;
+    
+    e = pNatCoord.getX();
+    n = pNatCoord.getY();
+    
+    dM1dE = (1/4)*(-1+n);
+    dM1dN = (1/4)*(-1+e);
+    dM2dE = (1/4)*(1-n);
+    dM2dN = (1/4)*(-1-e);
+    dM3dE = (1/4)*(1+n);
+    dM3dN = (1/4)*(1+e);
+    dM4dE = (1/4)*(-1-n);
+    dM4dN = (1/4)*(1-e);
     
     IMatrix mGradMatrix = new IMatrix(4,8);
     
-    mGradMatrix.setElement(0, 0, (0.25*(-1+p.getY())));
-    mGradMatrix.setElement(1, 1, (0.25*(-1+p.getY())));
-    mGradMatrix.setElement(0, 2, (0.25*(1-p.getY())));
-    mGradMatrix.setElement(1, 3, (0.25*(1-p.getY())));
-    mGradMatrix.setElement(0, 4, (0.25*(1+p.getY())));
-    mGradMatrix.setElement(1, 5, (0.25*(1+p.getY())));
-    mGradMatrix.setElement(0, 6, (0.25*(-1-p.getY())));
-    mGradMatrix.setElement(1, 7, (0.25*(-1-p.getY())));
-    mGradMatrix.setElement(2, 0, (0.25*(-1+p.getX())));
-    mGradMatrix.setElement(3, 1, (0.25*(-1+p.getX())));
-    mGradMatrix.setElement(2, 2, (0.25*(-1-p.getX())));
-    mGradMatrix.setElement(3, 3, (0.25*(-1-p.getX())));
-    mGradMatrix.setElement(2, 4, (0.25*(1+p.getX())));
-    mGradMatrix.setElement(3, 5, (0.25*(1+p.getX())));
-    mGradMatrix.setElement(2, 6, (0.25*(1-p.getX())));
-    mGradMatrix.setElement(3, 7, (0.25*(1-p.getX())));
+    mGradMatrix.setElement(0, 0, dM1dE);
+    mGradMatrix.setElement(1, 1, dM1dE);
+    mGradMatrix.setElement(0, 2, dM2dE);
+    mGradMatrix.setElement(1, 3, dM2dE);
+    mGradMatrix.setElement(0, 4, dM3dE);
+    mGradMatrix.setElement(1, 5, dM3dE);
+    mGradMatrix.setElement(0, 6, dM4dE);
+    mGradMatrix.setElement(1, 7, dM4dE);
+    mGradMatrix.setElement(2, 0, dM1dN);
+    mGradMatrix.setElement(3, 1, dM1dN);
+    mGradMatrix.setElement(2, 2, dM2dN);
+    mGradMatrix.setElement(3, 3, dM2dN);
+    mGradMatrix.setElement(2, 4, dM3dN);
+    mGradMatrix.setElement(3, 5, dM3dN);
+    mGradMatrix.setElement(2, 6, dM4dN);
+    mGradMatrix.setElement(3, 7, dM4dN);
     
     return mGradMatrix;
     
   }
   
-  public IMatrix calcNatCoordGradMatrix(IPoint3d p){
+  public IMatrix calcNatCoordGradMatrix(IPoint3d pNatCoord){
     
-    IMatrix jacobian = new IMatrix(2,4);
-    IMatrix natCoordGrad = new IMatrix(3,4);
+    double dM1dE, dM1dN, dM2dE, dM2dN, 
+    dM3dE, dM3dN, dM4dE, dM4dN, e, n;
     
-    jacobian.setElement(0, 0, 0.25*(-1+p.getY()));
-    jacobian.setElement(0, 1, 0.25*(1-p.getY()));
-    jacobian.setElement(0, 2, 0.25*(1+p.getY()));
-    jacobian.setElement(0, 3, 0.25*(-1-p.getY()));
-    jacobian.setElement(1, 0, 0.25*(-1+p.getX()));
-    jacobian.setElement(1, 1, 0.25*(-1-p.getX()));   
-    jacobian.setElement(1, 2, 0.25*(1+p.getX()));
-    jacobian.setElement(1, 3, 0.25*(1-p.getX())); 
+    e = pNatCoord.getX();
+    n = pNatCoord.getY();
     
-    jacobian.mul(this.matrixNodalCartCoords);
+    dM1dE = (1/4)*(-1+n);
+    dM1dN = (1/4)*(-1+e);
+    dM2dE = (1/4)*(1-n);
+    dM2dN = (1/4)*(-1-e);
+    dM3dE = (1/4)*(1+n);
+    dM3dN = (1/4)*(1+e);
+    dM4dE = (1/4)*(-1-n);
+    dM4dN = (1/4)*(1-e);
+    
+    IMatrix shapeFunctionMatrix = new IMatrix(2,4);
+    
+    shapeFunctionMatrix.setElement(0, 0, dM1dE);
+    shapeFunctionMatrix.setElement(0, 1, dM2dE);
+    shapeFunctionMatrix.setElement(0, 2, dM3dE);
+    shapeFunctionMatrix.setElement(0, 3, dM4dE);
+    shapeFunctionMatrix.setElement(1, 0, dM1dN);
+    shapeFunctionMatrix.setElement(1, 1, dM2dN);
+    shapeFunctionMatrix.setElement(1, 2, dM3dN);
+    shapeFunctionMatrix.setElement(1, 3, dM4dN);
+    
+    IMatrix jacobian = shapeFunctionMatrix.mul2(this.matrixNodalCartCoords);
     IMatrix invJacobian = jacobian.inverse();
     
-    natCoordGrad.setElement(0, 0, 2*invJacobian.getElement(0, 0));
-    natCoordGrad.setElement(2, 1, invJacobian.getElement(0, 0));
-    natCoordGrad.setElement(0, 2, 2*invJacobian.getElement(0, 1));
-    natCoordGrad.setElement(2, 3, invJacobian.getElement(0, 1));
-    natCoordGrad.setElement(1, 1, 2*invJacobian.getElement(1, 0));
-    natCoordGrad.setElement(2, 0, invJacobian.getElement(1, 0));
-    natCoordGrad.setElement(1, 3, 2*invJacobian.getElement(1, 1));
-    natCoordGrad.setElement(2, 2, invJacobian.getElement(1, 1));
+    double dEdX, dEdY, dNdX, dNdY;
+    
+    dEdX = invJacobian.getElement(0, 0);
+    dEdY = invJacobian.getElement(1, 0);
+    dNdX = invJacobian.getElement(0, 1);
+    dNdY = invJacobian.getElement(1, 1);
+    
+    IMatrix natCoordGrad = new IMatrix(3,4);
+    
+    natCoordGrad.setElement(0, 0, 2*dEdX);
+    natCoordGrad.setElement(2, 1, dEdX);
+    natCoordGrad.setElement(0, 2, 2*dNdX);
+    natCoordGrad.setElement(2, 3, dNdX);
+    natCoordGrad.setElement(1, 1, 2*dEdY);
+    natCoordGrad.setElement(2, 0, dEdY);
+    natCoordGrad.setElement(1, 3, 2*dNdY);
+    natCoordGrad.setElement(2, 2, dNdY);
 
     return natCoordGrad;
     
