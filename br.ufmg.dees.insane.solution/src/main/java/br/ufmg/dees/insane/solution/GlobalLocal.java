@@ -32,8 +32,6 @@ import java.util.ListIterator;
 import java.util.Observable;
 import java.util.Observer;
 
-import no.uib.cipr.matrix.Matrix;
-import no.uib.cipr.matrix.Vector;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.BfsKirchhoffPlate;
@@ -87,7 +85,7 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
 /**
  * A class representing a Linear Solver using a Global-Local strategy.
  * @author Felicio Bruzzi, Phillipe Alves, Roque Pitangueira, Mohammad Malekan
- * @since June 2011, last modified November 2016
+ * @since June 2011, last modified June 2018
  */
 public class GlobalLocal extends Solution implements Observer, Serializable {
 
@@ -163,15 +161,15 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   /** {@inheritDoc} */
   @Override
   public void execute() throws Exception {
-    
-    double theta = 3.14159265358;
-    StressIntensityFactors interacIntegral;
-    StressMethod stressMeth;
-    double KI = 0;
-    double KII = 0;
-    double integralRadiusMultiplier = 2.0;
-    int[] fracModes = {1, 2};
-    this.crackTipPoint = new IPoint3d(4.5, 5.0, 0.0);
+ 
+//    double theta = 3.14159265358;
+//    StressIntensityFactors interacIntegral;
+//    StressMethod stressMeth;
+//    double KI = 0;
+//    double KII = 0;
+//    double integralRadiusMultiplier = 2.0;
+//    int[] fracModes = {1, 2};
+//    this.crackTipPoint = new IPoint3d(4.5, 5.0, 0.0);
     
     // solving global problem
     if (globalAssembler.getSizeOfXu() != 0) {
@@ -760,32 +758,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
    */
   public LinearEquationSystems getSel() {
     return sel;
-  }
-
-  /**
-   * @param iM IMatrix
-   * @param m Matrix
-   */
-  public void iMatrixToMatrix(IMatrix iM, Matrix m) {
-    for (int i = 0; i < m.numRows(); i++) {
-      for (int j = 0; j < m.numColumns(); j++) {
-        if (iM.getElement(i, j) != 0) {
-          m.set(i, j, iM.getElement(i, j));
-        }
-      }
-    }
-  }
-
-  /**
-   * @param iV IVector
-   * @param v vector
-   */
-  public void iVectorToVector(IVector iV, Vector v) {
-    for (int i = 0; i < v.size(); i++) {
-      if (iV.getElement(i) != 0) {
-        v.set(i, iV.getElement(i));
-      }
-    }
   }
 
   /**
