@@ -360,7 +360,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
        
           nuvInterna = 1;
          // 18/01/18 de (cloud.size() - 1) a (cloud.size() - 2)  
-          coordI = cloud.get(cloud.size() - 2).getCoords();
+          coordI = cloud.get(cloud.size() -2).getCoords();
    //       System.out.println(" *** NodeI: " + cloud.get(cloud.size() - 2).getLabel());
         } else {
 
@@ -908,7 +908,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
         if (cloud.get(0).getLabel().equals(cloud.get(cloud.size() - 1).getLabel())) {
           // Internal cloud 
           nuvInterna = 1;
-          coordI = cloud.get(cloud.size() - 1).getCoords();
+          coordI = cloud.get(cloud.size() -2).getCoords();
         } else {
           // Border cloud 
           nuvInterna = 0;
