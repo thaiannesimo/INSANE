@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -51,6 +52,7 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   
   /** The discontinuity represented by this discontinuous enrichment. */
   private LEFMcrackGrowthByGfem discontinuityLEFM;
+  private NewLefmCrackGrowthByGfem newDiscontinuityLEFM;
   private DiscontinuityByGfem discontinuity;
   private String discontinuityType;
 
@@ -87,6 +89,8 @@ public class DiscontinuousEnrichment extends EnrichmentType {
       } else {     // On the left or on the vector ab.
         multipliers.add(0.0);
       }
+    
+    
     } else if (this.discontinuityType.equals(LEFMcrackGrowthByGfem.class.getSimpleName())) {
       //To have Discontinuity label only, without additional expression due to discontinuity type defined in LEFMcrackGrowthByGfem class
       String elemLabel = label.substring(0, label.length() - 8);
@@ -96,22 +100,6 @@ public class DiscontinuousEnrichment extends EnrichmentType {
         } else if (element.getElementValues(elemLabel + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL) != null) {
           firstPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL);
         }
-//          ArrayList<ElementLine> currentElementEdges = element.getShape().getLines(element.getIncidence());
-//          IPoint3d pIni = null;
-//          IPoint3d pFin = null;
-//          IPoint3d intersection;
-//          for (int j = 0; j < currentElementEdges.size(); j++) {
-//            pIni = currentElementEdges.get(j).getNodes().get(0);
-//            pFin = currentElementEdges.get(j).getNodes().get(currentElementEdges.get(j).getNodes().size() - 1);
-//            intersection = ComputationalGeometry.intersectionIncludingExtension(firstPoint, secondPoint, pIni, pFin);
-//            if (ComputationalGeometry.isPointInOrOnPolygon(intersection, element.getVertices())) {
-//              if (!intersection.equals(firstPoint)) {
-//                firstPoint = intersection;
-//                break;
-//              }
-//            }
-//          }
-//        }
           
         //if there is ELM_SECOND_POINT, get and use this point. If not, use an extension of the ELM_SECOND_POINT_INTERNAL that connects
         //to one of the element edges as the second point.
@@ -120,22 +108,6 @@ public class DiscontinuousEnrichment extends EnrichmentType {
         } else if (element.getElementValues(elemLabel + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL) != null) {
           secondPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL);
         }
-//          ArrayList<ElementLine> currentElementEdges = element.getShape().getLines(element.getIncidence());
-//          IPoint3d pIni = null;
-//          IPoint3d pFin = null;
-//          IPoint3d intersection;
-//          for (int j = 0; j < currentElementEdges.size(); j++) {
-//            pIni = currentElementEdges.get(j).getNodes().get(0);
-//            pFin = currentElementEdges.get(j).getNodes().get(currentElementEdges.get(j).getNodes().size() - 1);
-//            intersection = ComputationalGeometry.intersectionIncludingExtension(firstPoint, secondPoint, pIni, pFin);
-//            if (ComputationalGeometry.isPointInOrOnPolygon(intersection, element.getVertices())) {
-//              if (!intersection.equals(firstPoint) || !intersection.equals(secondPoint)) {
-//                secondPoint = intersection;
-//                break;
-//              }
-//            }
-//          }
-//        }
         
         analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());  
       } else {
@@ -147,23 +119,6 @@ public class DiscontinuousEnrichment extends EnrichmentType {
               firstPoint = (IPoint3d) this.discontinuityLEFM.getElemDiscontinuity().get(i)
                   .getElementValues(elemLabel + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL);
             }
-//              Element currentElem = this.discontinuityLEFM.getElemDiscontinuity().get(i);
-//              ArrayList<ElementLine> currentElementEdges = currentElem.getShape().getLines(currentElem.getIncidence());
-//              IPoint3d pIni = null;
-//              IPoint3d pFin = null;
-//              IPoint3d intersection;
-//              for (int j = 0; j < currentElementEdges.size(); j++) {
-//                pIni = currentElementEdges.get(j).getNodes().get(0);
-//                pFin = currentElementEdges.get(j).getNodes().get(currentElementEdges.get(j).getNodes().size() - 1);
-//                intersection = ComputationalGeometry.intersectionIncludingExtension(firstPoint, secondPoint, pIni, pFin);
-//                if (ComputationalGeometry.isPointInOrOnPolygon(intersection, currentElem.getVertices())) {
-//                  if (!intersection.equals(firstPoint)) {
-//                    firstPoint = intersection;
-//                    break;
-//                  }
-//                }
-//              }
-//            }
               
             if (this.discontinuityLEFM.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT) != null) {
               secondPoint = (IPoint3d) this.discontinuityLEFM.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT);
@@ -171,24 +126,6 @@ public class DiscontinuousEnrichment extends EnrichmentType {
               secondPoint = (IPoint3d) this.discontinuityLEFM.getElemDiscontinuity().get(i)
                   .getElementValues(elemLabel + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL);
             }
-//              Element currentElem = this.discontinuityLEFM.getElemDiscontinuity().get(i);
-//              ArrayList<ElementLine> currentElementEdges = currentElem.getShape().getLines(currentElem.getIncidence());
-//              IPoint3d pIni = null;
-//              IPoint3d pFin = null;
-//              IPoint3d intersection;
-//              for (int j = 0; j < currentElementEdges.size(); j++) {
-//                pIni = currentElementEdges.get(j).getNodes().get(0);
-//                pFin = currentElementEdges.get(j).getNodes().get(currentElementEdges.get(j).getNodes().size() - 1);
-//                intersection = ComputationalGeometry.intersectionIncludingExtension(firstPoint, secondPoint, pIni, pFin);
-//                if (ComputationalGeometry.isPointInOrOnPolygon(intersection, currentElem.getVertices())) {
-//                  if (!intersection.equals(firstPoint) || !intersection.equals(secondPoint)) {
-//                    secondPoint = intersection;
-//                    break;
-//                  }
-//                }
-//              }
-//            }
-//            secondPoint = (IPoint3d) this.discontinuityLEFM.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT);
             break;
           }
         }
@@ -206,6 +143,63 @@ public class DiscontinuousEnrichment extends EnrichmentType {
         multipliers.add(0.0);
       }
     }
+    
+    //GMF
+    
+    else if (this.discontinuityType.equals(NewLefmCrackGrowthByGfem.class.getSimpleName())) {
+      //To have Discontinuity label only, without additional expression due to discontinuity type defined in NewLefmCrackGrowthByGfem class
+      String elemLabel = label.substring(0, label.length() - 8);
+      if (this.newDiscontinuityLEFM.getElemDiscontinuity().contains(element)) {
+        if (element.getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT) != null) {
+          firstPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT);
+        } else if (element.getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL) != null) {
+          firstPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL);
+        }
+          
+        //if there is ELM_SECOND_POINT, get and use this point. If not, use an extension of the ELM_SECOND_POINT_INTERNAL that connects
+        //to one of the element edges as the second point.
+        if (element.getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT) != null) {
+          secondPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
+        } else if (element.getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL) != null) {
+          secondPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL);
+        }
+        
+        analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());  
+      } else {
+        for (int i = 0; i < this.newDiscontinuityLEFM.getElemDiscontinuity().size(); i++) {
+          if (this.newDiscontinuityLEFM.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
+            if (this.newDiscontinuityLEFM.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT) != null) {
+              firstPoint = (IPoint3d) this.newDiscontinuityLEFM.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT);
+            } else if (this.newDiscontinuityLEFM.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL) != null) {
+              firstPoint = (IPoint3d) this.newDiscontinuityLEFM.getElemDiscontinuity().get(i)
+                  .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL);
+            }
+              
+            if (this.newDiscontinuityLEFM.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT) != null) {
+              secondPoint = (IPoint3d) this.newDiscontinuityLEFM.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
+            } else if (this.newDiscontinuityLEFM.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL) != null) {
+              secondPoint = (IPoint3d) this.newDiscontinuityLEFM.getElemDiscontinuity().get(i)
+                  .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL);
+            }
+            break;
+          }
+        }
+        analysisPoint = currentNode.getPoint();
+      }
+      
+      IPoint3d ab = new IPoint3d(secondPoint.getX() - firstPoint.getX(), secondPoint.getY() - firstPoint.getY(), secondPoint.getZ() - firstPoint.getZ());
+      IPoint3d ac = new IPoint3d(analysisPoint.getX() - firstPoint.getX(), analysisPoint.getY() - firstPoint.getY(), analysisPoint.getZ() - firstPoint.getZ());
+      
+      double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
+      
+      if (abxac < 0) { // On the right of the vector ab.
+        multipliers.add(1.0);
+      } else {     // On the left or on the vector ab.
+        multipliers.add(0.0);
+      }
+    }
+    
+    //end GMF
     
     // all nodal dofs have the same multiplier, then:
 
@@ -288,6 +282,15 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   public void setDiscontinuity(LEFMcrackGrowthByGfem discontinuity) {
     this.discontinuityLEFM = discontinuity;
     this.discontinuityType = "LEFMcrackGrowthByGfem";
+    
+  }
+  
+  /**
+   * @param discontinuity the discontinuity to set
+   */
+  public void setDiscontinuity(NewLefmCrackGrowthByGfem discontinuity) {
+    this.newDiscontinuityLEFM = discontinuity;
+    this.discontinuityType = NewLefmCrackGrowthByGfem.class.getSimpleName();
     
   }
   

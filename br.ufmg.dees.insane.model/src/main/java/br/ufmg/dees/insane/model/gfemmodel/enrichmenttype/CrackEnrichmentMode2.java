@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -550,6 +551,16 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
   }
   
   public void setDiscontinuity(LEFMcrackGrowthByGfem crackGrowthByGFEM, IPoint3d initialPoint, double Q, double lambda, double theta) {
+    for (int i = 0; i < initialPoint.getCoords().length; i++) {
+      this.initialPoint.add(i, initialPoint.getCoords()[i]);
+    }
+    this.setQ(Q);
+    this.setLambda(lambda);
+    this.setTheta0(theta);
+  }
+  
+  
+  public void setDiscontinuity(NewLefmCrackGrowthByGfem crackGrowthByGFEM, IPoint3d initialPoint, double Q, double lambda, double theta) {
     for (int i = 0; i < initialPoint.getCoords().length; i++) {
       this.initialPoint.add(i, initialPoint.getCoords()[i]);
     }
