@@ -5,20 +5,20 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- * 
+ *
  * Author's email :    insane@dees.ufmg.br
  * Author's website :  http://www.insane.dees.ufmg.br
- * 
+ *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- * 
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
@@ -55,7 +55,7 @@ import java.util.ListIterator;
 
 /**
  * A class representing a generalized finite element method.
- * 
+ *
  * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
  * @since October 2010
  */
@@ -142,7 +142,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Return the Internal Variables in a provided point.
-   * 
+   *
    * @param dg
    *          The Degeneration located in the point.
    * @return The IVector containing the Internal Variables in a provided point
@@ -280,7 +280,7 @@ public class GFemElement extends ParametricElement {
    * Return the IMatrix containing the Extrapolated Internal Variables in all
    * element nodes. This method places all Extrapolated Internal Variables at
    * each node in one column of output matrix.
-   * 
+   *
    * @param key
    *          The key of the internal values of the element (ex: strains -> Key
    *          = IVAR, stresses -> Key = DIVAR).
@@ -337,7 +337,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Return the nodal state variable of this Element.
-   * 
+   *
    * @return state variables array
    */
   public double[] getStateVariables() {
@@ -366,7 +366,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Return the Internal Variables in a provided point.
-   * 
+   *
    * @param a
    *          The array containing the tree natural coordinates of the point.
    * @return iv The IVector containing the internal variables in a provided
@@ -413,7 +413,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Return the Internal Variables in a provided point.
-   * 
+   *
    * @param a
    *          The array containing the tree natural coordinates of the point
    *          (GlobalElement).
@@ -454,7 +454,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Return the Internal Variables in a provided point.
-   * 
+   *
    * @param a
    *          The array containing the tree natural coordinates of the point.
    * @return iv The IVector containing the internal variables in a provided
@@ -541,7 +541,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Return the traction in a provided point.
-   * 
+   *
    * @param a
    *          The array containing the tree natural coordinates of point.
    * @param directionVector
@@ -578,7 +578,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Return the Stresses in a provided point.
-   * 
+   *
    * @param a
    *          The array containing the tree natural coordinates of point.
    * @return sigma The IVector containing the dual internal variables in a
@@ -596,7 +596,7 @@ public class GFemElement extends ParametricElement {
    * output matrix. This method was modified from original because for Gfem
    * process is necessary add new parameters (incidence and naturalCoords in
    * Global coords)
-   * 
+   *
    * @return nodalInternalVar The Internal Variables in all element nodes.
    */
   public IMatrix getNodalPointInternalVariables() {
@@ -619,7 +619,7 @@ public class GFemElement extends ParametricElement {
    * Return the IMatrix containing the Internal Variables in all element nodes.
    * This method places all Internal Variables at each node in one column of
    * output matrix.
-   * 
+   *
    * @return nodalInternalVar The Internal Variables in all element nodes.
    * @throws Exception
    *           An Exception can be thrown
@@ -652,7 +652,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the label of this Element.
-   * 
+   *
    * @return The label of this Element.
    */
   public String getLabel() {
@@ -661,7 +661,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Sets the label of this Element.
-   * 
+   *
    * @param a
    *          The label of this Element.
    */
@@ -671,7 +671,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the AnalysisModel of this Element.
-   * 
+   *
    * @return The AnalysisModel of this Element.
    */
   public AnalysisModel getAnalysisModel() {
@@ -680,7 +680,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Sets the AnalysisModel of this Element.
-   * 
+   *
    * @param a
    *          The AnalysisModel of this Element.
    */
@@ -690,7 +690,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the constitutiveModel of this Element.
-   * 
+   *
    * @return Returns the constitutiveModel.
    */
   public ConstitutiveModel getConstitutiveModel() {
@@ -699,7 +699,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Sets the constitutiveModel of this Element.
-   * 
+   *
    * @param constitutiveModel
    *          The constitutiveModel to set.
    */
@@ -709,7 +709,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the Shape of this Element.
-   * 
+   *
    * @return The Shape of this Element.
    */
   public Shape getShape() {
@@ -718,7 +718,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Sets the Shape of this Element.
-   * 
+   *
    * @param a
    *          The Shape of this Element.
    */
@@ -728,7 +728,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Gets the problem driver of this element.
-   * 
+   *
    * @return Returns the problem driver of this element.
    */
   public ProblemDriver getMyProblemDriver() {
@@ -737,7 +737,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Sets the problem driver of this element.
-   * 
+   *
    * @param myProblemDriver
    *          The ProblemDriver to set.
    */
@@ -747,7 +747,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the incidence of this Element.
-   * 
+   *
    * @return The incidence of this Element.
    */
   public ArrayList<ElementNode> getIncidence() {
@@ -756,7 +756,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Sets the incidence of this Element.
-   * 
+   *
    * @param a
    *          The incidence of this Element.
    */
@@ -767,7 +767,7 @@ public class GFemElement extends ParametricElement {
   /**
    * Returns the Node in the specified position of the incidence of this
    * Element.
-   * 
+   *
    * @param a
    *          The position of the desired Node in the incidence.
    * @return The Node in the specified position of the incidence of this
@@ -779,7 +779,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the Node with the specified label.
-   * 
+   *
    * @param a
    *          The label of the desired Node.
    * @return The Node with the specified label.
@@ -790,7 +790,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Sets the node to this Element.
-   * 
+   *
    * @param a
    *          A Node a in a specified position b.
    * @param b
@@ -802,7 +802,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Adds the specified Node to the incidence.
-   * 
+   *
    * @param a
    *          The Node to be added to the incidence.
    */
@@ -812,7 +812,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the degeneration list of this Element.
-   * 
+   *
    * @return The degeneration list of this Element.
    */
   public ArrayList<Degeneration> getDegenerations() {
@@ -821,7 +821,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the degeneration with the specified label.
-   * 
+   *
    * @param label
    *          The specified label.
    * @return The degeneration with the specified label.
@@ -848,13 +848,23 @@ public class GFemElement extends ParametricElement {
     if (integrationOrder[2] != 0) {
       dgNumber = dgNumber * integrationOrder[2];
     }
-    for (int i = 1; i < dgNumber; i++) {
-      this.addDegeneration(this.getDegenerations().get(0));
+    
+    int dgnListSize = this.getDegenerations().size();
+    
+    if(!(dgnListSize == dgNumber)){
+      int newDgns = dgNumber - dgnListSize;          
+      for (int i = 0; i < newDgns; i++) {
+        this.addDegeneration(this.getDegenerations().get(0));
+      }     
     }
+   
 
     this.elm.setIntegrationOrder(integrationOrder);
 
     this.initDegenerations();
+    
+
+    
     ListIterator<Degeneration> dgs = this.elm.getDegenerations().listIterator();
     while (dgs.hasNext()) {
       Degeneration dgn = dgs.next();
@@ -880,7 +890,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the matrix A of this Element in the global coords.
-   * 
+   *
    * @return The matrix A of this Element in the global coords.
    */
   public IMatrix getA() {
@@ -889,7 +899,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the matrix B of this Element in the global coords.
-   * 
+   *
    * @return The matrix B of this Element in the global coords.
    */
   public IMatrix getB() {
@@ -898,7 +908,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the matrix C of this Element in the global coords.
-   * 
+   *
    * @return The matrix C of this Element in the global coords.
    * @throws Exception
    *           An Exception can be thrown
@@ -909,7 +919,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the vector E of this Element in the global coords.
-   * 
+   *
    * @return The vector E of this Element in the global coords.
    */
   public IVector getE() {
@@ -918,7 +928,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the vector F of this Element in the global coords.
-   * 
+   *
    * @return The vector F of this Element in the global coords.
    * @throws Exception
    *           An Exception can be thrown
@@ -930,7 +940,7 @@ public class GFemElement extends ParametricElement {
   /**
    * Returns the incremental form of matrix A of this Element in the global
    * coords.
-   * 
+   *
    * @return The incremental form of matrix A of this Element in the global
    *         coords.
    */
@@ -941,7 +951,7 @@ public class GFemElement extends ParametricElement {
   /**
    * Returns the incremental form of matrix B of this Element in the global
    * coords.
-   * 
+   *
    * @return The incremental form of matrix B of this Element in the global
    *         coords.
    */
@@ -952,7 +962,7 @@ public class GFemElement extends ParametricElement {
   /**
    * Returns the incremental form of matrix C of this Element in the global
    * coords.
-   * 
+   *
    * @return The incremental form of matrix C of this Element in the global
    *         coords.
    * @throws Exception
@@ -964,7 +974,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the total form of matrix A of this Element in the global coords.
-   * 
+   *
    * @return The total form of matrix A of this Element in the global coords.
    */
   public IMatrix getTotalA() {
@@ -973,7 +983,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the total form of matrix B of this Element in the global coords.
-   * 
+   *
    * @return The total form of matrix B of this Element in the global coords.
    */
   public IMatrix getTotalB() {
@@ -982,7 +992,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the total form of matrix C of this Element in the global coords.
-   * 
+   *
    * @return The total form of matrix C of this Element in the global coords.
    * @throws Exception
    *           An Exception can be thrown
@@ -993,7 +1003,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Return the number of degress of freedom of this Element.
-   * 
+   *
    * @return The number of degrees of freedom.
    */
   public int getNumberOfDegreesOfFreedom() {
@@ -1008,7 +1018,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Return the number of FEM degrees of freedom of this Element.
-   * 
+   *
    * @return The number of FEM dofs.
    */
   public int getNumberOfFemDOFs() {
@@ -1023,7 +1033,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Return the number of enriched degrees of freedom of this Element.
-   * 
+   *
    * @return The number of degrees of freedom.
    */
   public int getNumberOfEnrichedDOF() {
@@ -1032,7 +1042,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the cartesian nodal coordinates matrix of this Element.
-   * 
+   *
    * @return The cartesian nodal coordinates matrix.
    */
   public IMatrix getCartesianNodalCoordsMatrix() {
@@ -1041,7 +1051,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the cartesian nodal coordinates matrix of this Element.
-   * 
+   *
    * @return The cartesian nodal coordinates matrix.
    */
   public IMatrix getLocalCartesianNodalCoordsMatrix() {
@@ -1050,7 +1060,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the cartesian nodal coordinates matrix of this Element.
-   * 
+   *
    * @return The cartesian nodal coordinates matrix.
    */
   public IMatrix getGlobalCartesianNodalCoordsMatrix() {
@@ -1059,7 +1069,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the cartesian nodal coordinates vector of this Element.
-   * 
+   *
    * @return The cartesian nodal coordinates vector.
    */
   public IVector getCartesianNodalCoordsVector() {
@@ -1068,7 +1078,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the updated cartesian nodal coordinates matrix of this Element.
-   * 
+   *
    * @return The updated cartesian nodal coordinates matrix.
    */
   public IMatrix getUpdatedCartesianNodalCoordsMatrix() {
@@ -1077,7 +1087,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the cartesian nodal coordinates vector of this Element.
-   * 
+   *
    * @return The cartesian nodal coordinates vector.
    */
   public IVector getUpdatedCartesianNodalCoordsVector() {
@@ -1086,7 +1096,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the cartesian nodal displacements matrix of this Element.
-   * 
+   *
    * @return The cartesian nodal displacements matrix.
    */
   public IMatrix getCartesianNodalDisplacementsMatrix() {
@@ -1095,7 +1105,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the cartesian nodal displacements vector of this Element.
-   * 
+   *
    * @return The cartesian nodal displacements vector.
    */
   public IVector getCartesianNodalDisplacementsVector() {
@@ -1131,7 +1141,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Return the IVector containing the cartesian coordinates of a point.
-   * 
+   *
    * @param point
    *          The natural coordinates of the point.
    * @return The IVector containing the cartesian coordinates of a point.
@@ -1142,7 +1152,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Return the Almansi Internal Variables in a provided point.
-   * 
+   *
    * @param dg
    *          The Degeneration located in the point.
    * @return The IVector containing the Almansi Internal Variables in a provided
@@ -1154,7 +1164,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Return the Green Internal Variables in a provided point.
-   * 
+   *
    * @param dg
    *          The Degeneration located in the point.
    * @return The IVector containing the Gree Internal Variables in a provided
@@ -1166,7 +1176,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Return the Internal Variables in a provided degeneration.
-   * 
+   *
    * @param dg
    *          The degeneration.
    * @return The IVector containing the InternalVariables in a provided
@@ -1179,7 +1189,7 @@ public class GFemElement extends ParametricElement {
   /**
    * Return the Internal Variables in a provided material point of a
    * degeneration.
-   * 
+   *
    * @param dg
    *          The degeneration.
    * @param mplabel
@@ -1196,7 +1206,7 @@ public class GFemElement extends ParametricElement {
   /**
    * Return the Internal Variables in a provided material point of a
    * degeneration.
-   * 
+   *
    * @param dg
    *          The degeneration.
    * @param mplabel
@@ -1211,7 +1221,7 @@ public class GFemElement extends ParametricElement {
   /**
    * Return the Dual Internal Variables in a provided material point of a
    * degeneration.
-   * 
+   *
    * @param dg
    *          The degeneration.
    * @param mplabel
@@ -1232,7 +1242,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * The method returns the elementValues.
-   * 
+   *
    * @return Returns The elementValues.
    */
   public HashMap<String, Object> getElementValues() {
@@ -1241,7 +1251,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * The method set the field elementValues from the parameter elementValues.
-   * 
+   *
    * @param elementValues
    *          The elementValues to set.
    */
@@ -1251,7 +1261,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Sets an object at a key of Element Values.
-   * 
+   *
    * @param key
    *          The key to set the object.
    * @param obj
@@ -1263,7 +1273,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns true if the element has the values for the key.
-   * 
+   *
    * @param key
    *          The key of the values.
    * @return True if the element has the values for the key.
@@ -1274,7 +1284,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the element point values.
-   * 
+   *
    * @param key
    *          The key of the point values.
    * @return The node point values.
@@ -1285,7 +1295,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the given point in natural coordinates.
-   * 
+   *
    * @param aPoint
    *          The XYZ coordinates of the point.
    * @return natCoord The natural coordinates of the point.
@@ -1349,7 +1359,7 @@ public class GFemElement extends ParametricElement {
    * Sets the dof indexes in the element according with global analysis model.
    * <p>
    * Method must be called after the method init() of the element.
-   * 
+   *
    */
   public void setElementGlobalIndexes() {
     this.elm.setElementGlobalIndexes();
@@ -1357,7 +1367,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Generates a list of the elements that combine with a given analysis model.
-   * 
+   *
    * @param am
    *          The given analysis model
    * @return An array with the elements that combine with the given analysis
@@ -1377,7 +1387,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Creates a instance of Element according with its label.
-   * 
+   *
    * @param s
    *          The string label of the Element to be created
    * @return A instance of Element according with its label
@@ -1395,7 +1405,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Returns the local stiffness.
-   * 
+   *
    * @return localStifness
    */
   public IMatrix getLocalStiffness() {
@@ -1462,7 +1472,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Gets the integration order of this element.
-   * 
+   *
    * @return Returns the integration order of this element.
    */
   public int[] getIntegrationOrder() {
@@ -1471,7 +1481,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Sets the integration order of this element.
-   * 
+   *
    * @param io
    *          The IntegrationOrder to set.
    */
@@ -1481,7 +1491,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Geting penalty factor part from C Matrix.
-   * 
+   *
    * @return penalty factor part from C Matrix
    * @throws Exception
    *           An Exception can be thrown
@@ -1492,7 +1502,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Geting penalty factor part from C Matrix.
-   * 
+   *
    * @return penalty factor part from C Matrix
    * @throws Exception
    *           An Exception can be thrown
@@ -1503,7 +1513,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Geting penalty factor part from E (related with restraint, so Rpm) Matrix.
-   * 
+   *
    * @return penalty factor part from e matrix
    */
   public IVector getRpm() {
@@ -1512,7 +1522,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Geting penalty factor part from E (related with restraint, so Rpm) Matrix.
-   * 
+   *
    * @return penalty factor part from e matrix
    */
   public IVector getRpmCauchy() {
@@ -1536,7 +1546,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Verify if the element contains some node with Global Local Enrichment.
-   * 
+   *
    * @return if exist some node with Global Local enrichment returns true
    */
   public boolean isEnrichedAsGlobalLocal() {
@@ -1554,7 +1564,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Verify if the element contains some node with Global Local Enrichment.
-   * 
+   *
    * @return if exist some node with Global Local enrichment returns true
    */
   public ArrayList<ElementNode> getNodesWithGLEnrichment() {
@@ -1572,7 +1582,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Verifies if the element is in step 3 from Global Local Analysis.
-   * 
+   *
    * @return true = element in step 3, false = element in step 1 or 2.
    */
   public boolean isStep3() {
@@ -1590,7 +1600,7 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Verifies if the element is in step 3 from Local-SubLocal Analysis.
-   * 
+   *
    * @return true = element in step 3, false = element in step 2.
    */
   public boolean isStep3SubLocal() {
@@ -1626,7 +1636,7 @@ public class GFemElement extends ParametricElement {
    * normal and tangential displacements are computed in a local system
    * coordinates relative to normal and tangential direction, respectively, of
    * the crack surface.
-   * 
+   *
    * @param p
    *          The provided point, in local coordinates of this element, located
    *          at crack line domain.
@@ -1635,7 +1645,7 @@ public class GFemElement extends ParametricElement {
    *
    * @return The normal and tangential displacements associated with separation
    *         of the surfaces of the analyzed crack at provided point.
-   * 
+   *
    */
   public IVector getCrackOpening(double[] p, String crackLabel, String discontinuityType) {
     IMatrix cN = this.getCartesianNodalCoordsMatrix();

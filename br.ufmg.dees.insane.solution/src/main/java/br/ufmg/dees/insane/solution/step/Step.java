@@ -160,6 +160,21 @@ public interface Step {
    * @return assembler
    */
   public Assembler getAssembler();
+  
+  /**
+   * Sets assembler.
+   *
+   * @param ass assembler
+   */
+  public void setLocalAssembler(Assembler ass, int stepCounter); //TESTE ANELIZE
+
+  /**
+   * Returns assembler.
+   *
+   * @return assembler
+   */
+//  public Assembler getLocalAssembler(); //TESTE ANELIZE
+
 
   /**
    * Returns proportional load.
