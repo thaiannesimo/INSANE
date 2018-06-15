@@ -27,7 +27,7 @@ import java.util.ListIterator;
  * @author Mohammad Malekan and Gabriela Fonseca
  *
  */
-public class StressIntensityFactors4 {
+public class NewStressIntensityFactors {
 
   // ## BEGIN ATTRIBUTES #
 
@@ -54,7 +54,7 @@ public class StressIntensityFactors4 {
   /**
    * The class constructor.
    */
-  public StressIntensityFactors4(IPoint3d crackTip, double theta, double integrationRadius, int[] fracModes,
+  public NewStressIntensityFactors(IPoint3d crackTip, double theta, double integrationRadius, int[] fracModes,
       Model model) {
     this.crackTipPoint = crackTip;
     this.thetaCrack = theta;
