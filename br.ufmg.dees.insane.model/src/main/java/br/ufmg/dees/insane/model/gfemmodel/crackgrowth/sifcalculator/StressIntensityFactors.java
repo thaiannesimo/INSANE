@@ -36,7 +36,7 @@ import java.util.ListIterator;
  * @author Mohammad Malekan, Felicio Barros - modified by Gabriela Fonseca
  * 
  * @since June 2016, last modified May 2018.
- 
+ * 
  */
 public class StressIntensityFactors {
   private Model model;
@@ -87,19 +87,27 @@ public class StressIntensityFactors {
     r.setElement(1, 0, -Math.sin(alpha));
     r.setElement(1, 1, Math.cos(alpha));
 
+    // Transposta da matriz de rotação, com o ângulo de inclinação da trinca.
     IMatrix rTranspose = r.transpose3();
 
     // LOOP ON ELEMENTS IN THE INTEGRATION DOMAIN
     // radius of interaction integral domain
+
+    // radius = integRadius (usuário) * diâmetro do elemento que contém a ponta da trinca
+
     double radius = this.integRadius * Math.sqrt(this.getMyArea(this.getCrackTipElement()));
-    ListIterator<Element> elements = this.getElementsIntIntegral(radius).listIterator();
+
+    // Elementos selecionados p/ a integral de domínio
+    ListIterator<Element> elements = this.getElementsIntIntegral2(radius).listIterator();
     // ArrayList<Double> crackTipPoint = this.getCrackData().getCrackTipPoint();
     while (elements.hasNext()) {
       Element element = elements.next();
       // Displacement
-      IVector dispVecTemp = new IVector(element.getStateVariables());
+
+      // deslocamentos nodais do elemento
+      IVector dispVecTemp = new IVector(element.getStateVariables()); // Q4 com poly: 24
       IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
-      IVector dispVector = new IVector(cN.getNumCol() * cN.getNumRow());
+      IVector dispVector = new IVector(cN.getNumCol() * cN.getNumRow()); // 2*4 = 8
       int cnt = 0;
       int cnt1 = 0;
       ArrayList<Double> q = new ArrayList<Double>();
@@ -109,17 +117,25 @@ public class StressIntensityFactors {
         double rad = Math
             .sqrt(Math.pow((this.crackTipPoint.getX() - xp), 2) + Math.pow((this.crackTipPoint.getY() - yp), 2));
         if (rad <= radius) {
+          // se o nó i da incidência caiu dentro do círculo, .add 1.0
+          // ver desenho p.117 (o elemento pode estar dentro e alguns nós fora)
           q.add(1.0);
         } else {
           q.add(0.0);
         }
+
+        // se o nó for sem enriquecimento
         if (element.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS).getSize() == cN.getNumCol()) {
           for (int j = 0; j < cN.getNumCol(); j++) {
             dispVector.addElement(cnt, dispVecTemp.getElement(cnt1));
             cnt++;
             cnt1++;
+            // dispVector terá os deslocamentos nodais do elemento.
+            // cnt e cnt1 valerão 2.
           }
-        } else if (element.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS).getSize() > cN.getNumCol()) {
+        }
+        // se tiver enriquecimento
+        else if (element.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS).getSize() > cN.getNumCol()) {
           for (int j = 0; j < cN.getNumCol(); j++) {
             dispVector.addElement(cnt, dispVecTemp.getElement(cnt1));
             cnt++;
@@ -131,15 +147,22 @@ public class StressIntensityFactors {
 
       }
 
+      // dispVector sai vetor de 8 posições (componentes físicas apenas)
+
       // Loop over Element Gauss points
       ListIterator<Degeneration> gns = element.getDegenerations().listIterator();
       // number of Gauss points in each element
       Shape shape = element.getShape();
       while (gns.hasNext()) {
         Degeneration degeneration = gns.next();
+        // naturalCoords - no sistema natural do elemento (LocalElement)
         double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
         // IVector origShapeFunc = shape.getOriginalShape().getShapeFunction(naturalCoords, cN);
+
+        // este método em enrichedShape busca a original Shape.
+        // DL
         IMatrix origDerivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cN);
+
         // IMatrix shapeFunction = ((EnrichedShape) shape).getShapeFunction(naturalCoords, element);
         // IMatrix derivedShapeFunc = ((EnrichedShape) shape).getDerivedShapeFunction(naturalCoords,
         // element);
@@ -154,6 +177,7 @@ public class StressIntensityFactors {
         int jacobianNumRows = origDerivedShapeFunction.getNumRow();
         int jacobianNumCol = cN.getNumCol();
         IMatrix jacobian = new IMatrix(jacobianNumRows, jacobianNumCol);
+        // jacobiano: DL*CN
         jacobian.mul(origDerivedShapeFunction, cN);
 
         // // inverse of jacobian
@@ -166,15 +190,22 @@ public class StressIntensityFactors {
         j1.setScale(1.0 / jacobian.determinantLu());
 
         // calculating PUGlobalDerived
+
+        // jac da no mesmo que det(jacobian)
         double jac = element.getAnalysisModel().getJacobianTransformation(origDerivedShapeFunction, cN);
         IMatrix puGlobalDerivedShapeFunc = new IMatrix(origDerivedShapeFunction.getNumRow(),
             origDerivedShapeFunction.getNumCol());
+
+        // puGlobalDerivedShapeFunc = DG = Jacobiano^-1 * DL
         puGlobalDerivedShapeFunc.mul(j1, origDerivedShapeFunction);
         // puGlobalDerivedShapeFunc.setScale(jac);
 
         // IMatrix dU1dxTemp = new IMatrix(dispVector.getSize() / cN.getNumRow(), cN.getNumCol());
         IMatrix dU1dx = new IMatrix(2, 2);
         // Converting displacement vector to a matrix
+
+        // disp: matriz organizando os deslocamentos nodais do elemento em u e v, de cada nó (matriz
+        // 4x2)
         IMatrix disp = new IMatrix(cN.getNumRow(), cN.getNumCol());
         int count = 0;
         for (int j = 0; j < disp.getNumRow(); j++) {
@@ -183,12 +214,15 @@ public class StressIntensityFactors {
             count++;
           }
         }
+        // dU1dx = Dg * disp - derivadas dos deslocamentos
         dU1dx.mul(origDerivedShapeFunction, disp);
         // dU1dx.mul(puGlobalDerivedShapeFunc, disp);// dU1dx(1, 1) is du1/dx, dU1dx(1, 2) is
         // du1/dy,
         // dU1dx(2, 1) is du2/dx, dU1dx(2, 2) is du2/dy
 
         // COMPUTE DERIVATIVES OF WEIGHT FUNCTION Q
+
+        // q vale 1 ou zero, dependendo se o nó está dentro ou fora
         double dqdx = 0.0;
         double dqdy = 0.0;
         for (int i = 0; i < element.getIncidence().size(); i++) {
@@ -201,12 +235,16 @@ public class StressIntensityFactors {
         dqdx2 = -dqdx * Math.sin(alpha) + dqdy * Math.cos(alpha);
 
         // COMPUTE THE STRESS OF ELEM AT GAUSS POINT GP
+        // vetor contendo tensões no PG
+
         IVector sigma = element.getPointDualInternalVariables(naturalCoords);
         // IVector LocalSigma = element.getPointDualInternalVariables(naturalCoords);
 
         // TRANSFORM THESE TERMS OF STATE (1) TO LOCAL CRACK TIP COORDINATE SYSTEM
         // using formula : (rot_matrix)*H*(rot_matrix)'
         IMatrix rdu1dx = r.mul2(dU1dx);
+
+        // LocalGradDisp é du1/dx no sistema de coordenadas da ponta da trinca
         IMatrix LocalGradDisp = rdu1dx.mul2(rTranspose);
         // IMatrix LocalGradDisp = dU1dx;
 
@@ -282,6 +320,14 @@ public class StressIntensityFactors {
     // ArrayList<Double> crackTipPoint = this.getCrackData().getCrackTipPoint();
     while (elements.hasNext()) {
       Element element = elements.next();
+      // Displacement
+
+      // deslocamentos nodais do elemento
+      IVector dispVecTemp = new IVector(element.getStateVariables()); // Q4 com poly: 24
+      IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
+      IVector dispVector = new IVector(cN.getNumCol() * cN.getNumRow()); // 2*4 = 8
+      int cnt = 0;
+      int cnt1 = 0;
       ArrayList<Double> q = new ArrayList<Double>();
       for (int i = 0; i < element.getIncidence().size(); i++) {
         double xp = element.getIncidence().get(i).getX();
@@ -289,19 +335,39 @@ public class StressIntensityFactors {
         double rad = Math
             .sqrt(Math.pow((this.crackTipPoint.getX() - xp), 2) + Math.pow((this.crackTipPoint.getY() - yp), 2));
         if (rad <= radius) {
+          // se o nó i da incidência caiu dentro do círculo, .add 1.0
+          // ver desenho p.117 (o elemento pode estar dentro e alguns nós fora)
           q.add(1.0);
         } else {
           q.add(0.0);
         }
-      }
 
-      // Displacement
-      IVector dispVector = new IVector(element.getStateVariables());
+        // se o nó for sem enriquecimento
+        if (element.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS).getSize() == cN.getNumCol()) {
+          for (int j = 0; j < cN.getNumCol(); j++) {
+            dispVector.addElement(cnt, dispVecTemp.getElement(cnt1));
+            cnt++;
+            cnt1++;
+            // dispVector terá os deslocamentos nodais do elemento.
+            // cnt e cnt1 valerão 2.
+          }
+        }
+        // se tiver enriquecimento
+        else if (element.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS).getSize() > cN.getNumCol()) {
+          for (int j = 0; j < cN.getNumCol(); j++) {
+            dispVector.addElement(cnt, dispVecTemp.getElement(cnt1));
+            cnt++;
+            cnt1++;
+          }
+          int diff = element.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS).getSize() - cN.getNumCol();
+          cnt1 += diff;
+        }
+
+      }
       // Loop over Element Gauss points
       ListIterator<Degeneration> gns = element.getDegenerations().listIterator();
       // number of Gauss points in each element
       Shape shape = element.getShape();
-      IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
       while (gns.hasNext()) {
         Degeneration degeneration = gns.next();
         double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
@@ -1269,6 +1335,8 @@ public class StressIntensityFactors {
   /**
    * A method to obtain the elements in circle for Interaction integral.
    * 
+   * With LOCAL_ELEMENTS.
+   * 
    * @return list of element(s)
    */
   public ArrayList<Element> getElementsIntIntegral(double radius) {
@@ -1281,9 +1349,9 @@ public class StressIntensityFactors {
         Element element = le.next();
         int nodeInsideCnt = 0;
         boolean elemOverCircle = false;
-        for (int i = 0; i < element.getIncidence().size(); i++) {
-          double xp = element.getIncidence().get(i).getX();
-          double yp = element.getIncidence().get(i).getY();
+        for (int i = 0; i < elem.getIncidence().size(); i++) {
+          double xp = elem.getIncidence().get(i).getX();
+          double yp = elem.getIncidence().get(i).getY();
           double rad = Math
               .sqrt(Math.pow((this.crackTipPoint.getX() - xp), 2) + Math.pow((this.crackTipPoint.getY() - yp), 2));
           if (rad <= radius) {
@@ -1293,34 +1361,46 @@ public class StressIntensityFactors {
             }
           }
         }
+        // OBS! Não vai funcionar para elementos triangulares!!
+        // Pega apenas os elementos cortados pelo círculo, sem estarem totalmente dentro.
+        // Ver tese p. 117
         if (nodeInsideCnt > 0 && elemOverCircle && nodeInsideCnt < 4) {
-          listOfElement.add(element);
+          listOfElement.add(elem);
         }
       }
     }
+    // retorna lista de elementos locais! Obtida com o raio aplicado no modelo global.
     return listOfElement;
   }
 
+  /**
+   * A method to obtain the elements in circle for Interaction integral.
+   * 
+   * Without LOCAL_ELEMENTS.
+   * 
+   * @return list of element(s)
+   */
   public ArrayList<Element> getElementsIntIntegral2(double radius) {
     ArrayList<Element> listOfElement = new ArrayList<Element>();
     ListIterator<Element> elements = this.model.getElementsList().listIterator();
     while (elements.hasNext()) {
       Element elem = elements.next();
-      ListIterator<GFemElement> le = ((ArrayList<GFemElement>) elem.getElementValues("LOCAL_ELEMENTS")).listIterator();
-      while (le.hasNext()) {
-        Element element = le.next();
-        for (int i = 0; i < element.getIncidence().size(); i++) {
-          double xp = element.getIncidence().get(i).getX();
-          double yp = element.getIncidence().get(i).getY();
-          double rad = Math
-              .sqrt(Math.pow((this.crackTipPoint.getX() - xp), 2) + Math.pow((this.crackTipPoint.getY() - yp), 2));
-          if (rad <= radius) {
-            listOfElement.add(element);
-            break;
-          }
+      // ListIterator<GFemElement> le = ((ArrayList<GFemElement>)
+      // elem.getElementValues("LOCAL_ELEMENTS")).listIterator();
+      // while (le.hasNext()) {
+      // Element element = le.next();
+      for (int i = 0; i < elem.getIncidence().size(); i++) {
+        double xp = elem.getIncidence().get(i).getX();
+        double yp = elem.getIncidence().get(i).getY();
+        double rad = Math
+            .sqrt(Math.pow((this.crackTipPoint.getX() - xp), 2) + Math.pow((this.crackTipPoint.getY() - yp), 2));
+        if (rad <= radius) {
+          listOfElement.add(elem);
+          break;
         }
       }
     }
+    // }
     return listOfElement;
   }
 
@@ -1474,10 +1554,14 @@ public class StressIntensityFactors {
     if (n == 1) {
       // mode I
       du1dr = FACDisp * 0.5 / SQR * CT2 * (K - CT);
-      du1dt = FACDisp * SQR * (-0.5 * ST2 * (K - CT) + CT2 * ST);
+
+      // GMF du1dt = FACDisp * SQR * (-0.5 * ST2 * (K - CT) + CT2 * ST);
+      du1dt = FACDisp * -0.5 * SQR * ST2 * (K - CT - 4 * CT2 * CT2);
 
       du2dr = FACDisp * 0.5 / SQR * ST2 * (K - CT);
-      du2dt = FACDisp * SQR * (0.5 * CT2 * (K - CT) + ST2 * ST);
+
+      // GMF du2dt = FACDisp * SQR * (0.5 * CT2 * (K - CT) + ST2 * ST);
+      du2dt = FACDisp * SQR * 0.5 * CT2 * (K - 4 * ST2 * ST2 + 2 * CT2 * CT2 - 1);
 
       // compute strain vector of auxiliary field
       auxEpsilon.setElement(0, du1dr * drdx + du1dt * dtdx); // epsilon_xx
@@ -1487,10 +1571,13 @@ public class StressIntensityFactors {
     } else if (n == 2) {
       // mode II
       du1dr = FACDisp * 0.5 / SQR * ST2 * (K + 2 + CT);
-      du1dt = FACDisp * SQR * (0.5 * CT2 * (K + 2 + CT) - ST2 * ST);
+      // GMF du1dt = FACDisp * SQR * (0.5 * CT2 * (K + 2 + CT) - ST2 * ST);
+      du1dt = FACDisp * SQR * 0.5 * CT2 * (K - 4 * ST2 * ST2 + 2 * CT2 * CT2 + 1);
 
-      du2dr = -FACDisp * 0.5 * (1 / SQR) * CT2 * (K - 2 + CT);
-      du2dt = -FACDisp * SQR * (-0.5 * ST2 * (K - 2 + CT) - CT2 * ST);
+      // GMF tirei o negativo da frente:
+      du2dr = FACDisp * 0.5 * (1 / SQR) * CT2 * (K - 2 + CT);
+      // GMF du2dt = -FACDisp * SQR * (-0.5 * ST2 * (K - 2 + CT) - CT2 * ST);
+      du2dt = FACDisp * SQR * 0.5 * ST2 * (-K + 2 * ST2 * ST2 - 4 * CT2 * CT2 + 1);
 
       // compute strain vector of auxiliary field
       auxEpsilon.setElement(0, du1dr * drdx + du1dt * dtdx); // epsilon_xx
@@ -1524,15 +1611,15 @@ public class StressIntensityFactors {
     if (n == 1) {
       // mode I
       // compute stress vector
-      auxStress.setElement(0, FACStress * CT2 * (1. - ST2 * S3T2)); // sigma_xx
-      auxStress.setElement(1, FACStress * CT2 * (1. + ST2 * S3T2)); // sigma_yy
+      auxStress.setElement(0, FACStress * CT2 * (1.0 - ST2 * S3T2)); // sigma_xx
+      auxStress.setElement(1, FACStress * CT2 * (1.0 + ST2 * S3T2)); // sigma_yy
       auxStress.setElement(2, FACStress * ST2 * CT2 * C3T2); // sigma_xy
 
     } else if (n == 2) {
       // mode II
-      auxStress.setElement(0, -FACStress * ST2 * (2. + CT2 * C3T2)); // sigma_xx
+      auxStress.setElement(0, -FACStress * ST2 * (2.0 + CT2 * C3T2)); // sigma_xx
       auxStress.setElement(1, FACStress * ST2 * CT2 * C3T2); // sigma_yy
-      auxStress.setElement(2, FACStress * CT2 * (1. - ST2 * S3T2)); // sigma_xy
+      auxStress.setElement(2, FACStress * CT2 * (1.0 - ST2 * S3T2)); // sigma_xy
     }
 
     return auxStress;
@@ -1579,10 +1666,14 @@ public class StressIntensityFactors {
     if (n == 1) {
       // mode I
       du1dr = FACDisp * 0.5 / SQR * CT2 * (K - CT);
-      du1dt = FACDisp * SQR * (-0.5 * ST2 * (K - CT) + CT2 * ST);
+
+      // GMF du1dt = FACDisp * SQR * (-0.5 * ST2 * (K - CT) + CT2 * ST);
+      du1dt = FACDisp * -0.5 * SQR * ST2 * (K - CT - 4 * CT2 * CT2);
 
       du2dr = FACDisp * 0.5 / SQR * ST2 * (K - CT);
-      du2dt = FACDisp * SQR * (0.5 * CT2 * (K - CT) + ST2 * ST);
+
+      // GMF du2dt = FACDisp * SQR * (0.5 * CT2 * (K - CT) + ST2 * ST);
+      du2dt = FACDisp * SQR * 0.5 * CT2 * (K - 4 * ST2 * ST2 + 2 * CT2 * CT2 - 1);
 
       // compute derivative of displacement field of auxiliary field
       auxGradDips.setElement(0, 0, du1dr * drdx + du1dt * dtdx);
@@ -1591,18 +1682,22 @@ public class StressIntensityFactors {
       auxGradDips.setElement(1, 1, du2dr * drdy + du2dt * dtdy);
 
     } else if (n == 2) {
+
       // mode II
       du1dr = FACDisp * 0.5 / SQR * ST2 * (K + 2 + CT);
-      du1dt = FACDisp * SQR * (0.5 * CT2 * (K + 2 + CT) - ST2 * ST);
+      // GMF du1dt = FACDisp * SQR * (0.5 * CT2 * (K + 2 + CT) - ST2 * ST);
+      du1dt = FACDisp * SQR * 0.5 * CT2 * (K - 4 * ST2 * ST2 + 2 * CT2 * CT2 + 1);
 
-      du2dr = -FACDisp * 0.5 * (1 / SQR) * CT2 * (K - 2 + CT);
-      du2dt = -FACDisp * SQR * (-0.5 * ST2 * (K - 2 + CT) - CT2 * ST);
+      // GMF tirei o negativo da frente:
+      du2dr = FACDisp * 0.5 * (1 / SQR) * CT2 * (K - 2 + CT);
+      // GMF du2dt = -FACDisp * SQR * (-0.5 * ST2 * (K - 2 + CT) - CT2 * ST);
+      du2dt = FACDisp * SQR * 0.5 * ST2 * (-K + 2 * ST2 * ST2 - 4 * CT2 * CT2 + 1);
 
       // compute derivative of displacement field of auxiliary field
-      auxGradDips.setElement(0, 0, du1dr * drdx + du1dt * dtdx);
-      auxGradDips.setElement(0, 1, du1dr * drdy + du1dt * dtdy);
-      auxGradDips.setElement(1, 0, du2dr * drdx + du2dt * dtdx);
-      auxGradDips.setElement(1, 1, du2dr * drdy + du2dt * dtdy);
+      auxGradDips.setElement(0, 0, du1dr * drdx + du1dt * dtdx); // du1/dx
+      auxGradDips.setElement(0, 1, du1dr * drdy + du1dt * dtdy); // du1/dy
+      auxGradDips.setElement(1, 0, du2dr * drdx + du2dt * dtdx); // du2/dx
+      auxGradDips.setElement(1, 1, du2dr * drdy + du2dt * dtdy); // du2/dy
     }
     return auxGradDips;
   }
