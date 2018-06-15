@@ -90,6 +90,7 @@ public abstract class ElastoPlasticMaterial extends Material implements Hardenab
   }
 
   /**
+   * getInelasticLaw.
    * @return return the hardening evolution law.
    */
   public InelasticLaw getInelasticLaw() {
@@ -97,6 +98,7 @@ public abstract class ElastoPlasticMaterial extends Material implements Hardenab
   }
 
   /**
+   * setInelasticLaw.
    * @param inelasticLaw the hardening evolution law to set.
    */
   public void setInelasticLaw(InelasticLaw inelasticLaw) {

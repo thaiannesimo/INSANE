@@ -68,6 +68,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   }
 
   /**
+   * getElasticTensor.
    * @param am The analysis model.
    * @param mat The material model.
    * @param cv The constitutives variables.
@@ -78,6 +79,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   }
 
   /**
+   * getComplianceTensor.
    * @param am The analysis model.
    * @param mat The material model.
    * @param cv The constitutives variables.
@@ -108,6 +110,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   }
 
   /**
+   * getYieldGradStress.
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -117,6 +120,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   public abstract IVector getYieldGradStress(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
   /**
+   * getYieldGradInternalVar.
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -126,6 +130,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   public abstract IVector getYieldGradInternalVar(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
   /**
+   * getLoadingFunction.
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -135,6 +140,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   public abstract double getLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
   /**
+   * getInternalVariables.
    * @param am am
    * @param mat mat
    * @param alpha alpha
@@ -144,6 +150,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   public abstract IVector getInternalVariables(AnalysisModel am, Material mat, IVector alpha, HashMap<Object, Object> cv);
 
   /**
+   * getResidualPlasticFlow.
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -153,6 +160,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   public abstract IVector getResidualPlasticFlow(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
   /**
+   * getYieldGrad.
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -162,6 +170,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   public abstract IVector getYieldGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
   /**
+   * getModuliTangentConsistent.
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -171,6 +180,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   public abstract IMatrix getModuliTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
   /**
+   * getTangentConsistent.
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -210,6 +220,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   public abstract IMatrix getHeissianMatrix(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
   /**
+   * getOperator.
    * @param d matrix d.
    * @param am am
    * @param mat mat
@@ -276,6 +287,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
   }
 
   /**
+   * ReturnNotAchieved.
    * @author Samuel Silva Penna A class for a exception.
    */
   final class ReturnNotAchieved extends Exception {

@@ -46,6 +46,7 @@ import java.util.ArrayList;
 public class PlotModelCreator {
 
   /**
+   * PlotModel.
    * @param data A String.
    * @return A PlotModel.
    */
@@ -122,6 +123,7 @@ public class PlotModelCreator {
   }
 
   /**
+   * createPlotModelSequences.
    * @param sequenceList A array of isequences.
    * @return A PlotModel.
    */
@@ -152,6 +154,7 @@ public class PlotModelCreator {
   }
 
   /**
+   * createPlotModelMaxValues.
    * @param data A String.
    * @return A PlotModel.
    */

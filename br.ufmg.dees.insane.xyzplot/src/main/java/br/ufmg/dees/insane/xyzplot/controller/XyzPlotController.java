@@ -50,7 +50,6 @@ import java.util.List;
 
 /**
  * The geometric controller for this application.
- * 
  * @author Samuel Penna, Roque Pitangueira, Flavio Fonseca
  * @since April 2005, last modified October 2007
  */
@@ -81,7 +80,6 @@ public class XyzPlotController extends Controller {
 
   /**
    * The constructor of this class.
-   * 
    * @param view view.
    */
   public XyzPlotController(IView view) {
@@ -97,7 +95,6 @@ public class XyzPlotController extends Controller {
 
   /**
    * Draw the composed model - The draws list.
-   * 
    * @param dr The JOGL Graphics.
    */
   public synchronized void display(GLAutoDrawable dr) {
@@ -201,7 +198,6 @@ public class XyzPlotController extends Controller {
 
   /**
    * to view.
-   * 
    * @param wp wp
    * @return vp
    */
@@ -215,18 +211,14 @@ public class XyzPlotController extends Controller {
       scaleX = 1.0;
       scaleY = width / heigth;
     }
-    double xcoord = (wp.getX() - this.xlimMin) * ((1.0 - (-1.0)) / (this.xlimMax - this.xlimMin))
-        + this.xlimMin;
-    double ycoord = (wp.getY() - this.ylimMin) * ((1.0 - (-1.0)) / (this.ylimMax - this.ylimMin))
-        + this.ylimMin;
-    double zcoord = (wp.getZ() - this.zlimMin) * ((1.0 - (-1.0)) / (this.zlimMax - this.zlimMin))
-        + this.zlimMin;
+    double xcoord = (wp.getX() - this.xlimMin) * ((1.0 - (-1.0)) / (this.xlimMax - this.xlimMin)) + this.xlimMin;
+    double ycoord = (wp.getY() - this.ylimMin) * ((1.0 - (-1.0)) / (this.ylimMax - this.ylimMin)) + this.ylimMin;
+    double zcoord = (wp.getZ() - this.zlimMin) * ((1.0 - (-1.0)) / (this.zlimMax - this.zlimMin)) + this.zlimMin;
     return new IPoint3d(xcoord, ycoord, zcoord);
   }
 
   /**
    * Background.
-   * 
    * @param dr dr gl
    */
   public void drawBackground(GLAutoDrawable dr) {
@@ -255,6 +247,7 @@ public class XyzPlotController extends Controller {
   }
 
   /**
+   * drawPrimaryGrid.
    * @param dr gl.
    */
   public void drawPrimaryGrid(GLAutoDrawable dr) {
@@ -331,6 +324,7 @@ public class XyzPlotController extends Controller {
   }
 
   /**
+   * drawSecondaryGrid.
    * @param dr gl operator.
    */
   public void drawSecondaryGrid(GLAutoDrawable dr) {
@@ -351,8 +345,7 @@ public class XyzPlotController extends Controller {
 
     double xgridInc = Math.abs(xmax - xmin) / 20.0;
     int cont = 0;
-    for (double xmn = this.xmin + xgridInc; (xmn + xgridInc * cont) < this.xmax; xmn = xmn
-        + xgridInc) {
+    for (double xmn = this.xmin + xgridInc; (xmn + xgridInc * cont) < this.xmax; xmn = xmn + xgridInc) {
       double xi = xmn + xgridInc * cont;
       double yi = this.ymin;
       double zi = 0.0;
@@ -382,8 +375,7 @@ public class XyzPlotController extends Controller {
 
     double ygridInc = Math.abs(ymax - ymin) / 20.0;
     cont = 0;
-    for (double ymn = this.ymin + ygridInc; (ymn + ygridInc * cont) < this.ymax; ymn = ymn
-        + ygridInc) {
+    for (double ymn = this.ymin + ygridInc; (ymn + ygridInc * cont) < this.ymax; ymn = ymn + ygridInc) {
       double xi = this.xmin;
       double yi = ymn + ygridInc * cont;
       double zi = 0.0;
@@ -409,6 +401,7 @@ public class XyzPlotController extends Controller {
   }
 
   /**
+   * drawMainMarks.
    * @param dr gl.
    */
   public void drawMainMarks(GLAutoDrawable dr) {
@@ -433,8 +426,7 @@ public class XyzPlotController extends Controller {
 
     double xgridInc = Math.abs(xmax - xmin) / 20.0;
     int cont = 1;
-    for (double xmn = this.xmin + xgridInc; (xmn + xgridInc * cont) < this.xmax; xmn = xmn
-        + xgridInc) {
+    for (double xmn = this.xmin + xgridInc; (xmn + xgridInc * cont) < this.xmax; xmn = xmn + xgridInc) {
       double xi = xmn + xgridInc * cont;
       double yi = this.ymin - dy;
       double zi = 0.0;
@@ -463,8 +455,7 @@ public class XyzPlotController extends Controller {
 
     double ygridInc = Math.abs(ymax - ymin) / 20.0;
     cont = 1;
-    for (double ymn = this.ymin + ygridInc; (ymn + ygridInc * cont) < this.ymax; ymn = ymn
-        + ygridInc) {
+    for (double ymn = this.ymin + ygridInc; (ymn + ygridInc * cont) < this.ymax; ymn = ymn + ygridInc) {
       double xi = this.xmin - dx;
       double yi = ymn + ygridInc * cont;
       double zi = 0.0;
@@ -489,6 +480,7 @@ public class XyzPlotController extends Controller {
   }
 
   /**
+   * drawSeondaryMarks.
    * @param dr gl.
    */
   public void drawSeondaryMarks(GLAutoDrawable dr) {
@@ -514,8 +506,7 @@ public class XyzPlotController extends Controller {
 
     double xgridInc = Math.abs(xmax - xmin) / 20.0;
     int cont = 0;
-    for (double xmn = this.xmin + xgridInc; (xmn + xgridInc * cont) < this.xmax; xmn = xmn
-        + xgridInc) {
+    for (double xmn = this.xmin + xgridInc; (xmn + xgridInc * cont) < this.xmax; xmn = xmn + xgridInc) {
       double xi = xmn + xgridInc * cont;
       double yi = this.ymin;
       double zi = 0.0;
@@ -540,8 +531,7 @@ public class XyzPlotController extends Controller {
 
     double ygridInc = Math.abs(ymax - ymin) / 20.0;
     cont = 0;
-    for (double ymn = this.ymin + ygridInc; (ymn + ygridInc * cont) < this.ymax; ymn = ymn
-        + ygridInc) {
+    for (double ymn = this.ymin + ygridInc; (ymn + ygridInc * cont) < this.ymax; ymn = ymn + ygridInc) {
       double xi = this.xmin;
       double yi = ymn + ygridInc * cont;
       double zi = 0.0;
@@ -562,6 +552,7 @@ public class XyzPlotController extends Controller {
   }
 
   /**
+   * drawSequences.
    * @param dr gl.
    */
   public void drawSequences(GLAutoDrawable dr) {
@@ -601,6 +592,7 @@ public class XyzPlotController extends Controller {
   }
 
   /**
+   * drawPoints.
    * @param dr gl.
    */
   public void drawPoints(GLAutoDrawable dr) {
@@ -635,6 +627,7 @@ public class XyzPlotController extends Controller {
   }
 
   /**
+   * drawAxis.
    * @param dr gl.
    */
   public void drawAxis(GLAutoDrawable dr) {
@@ -682,6 +675,7 @@ public class XyzPlotController extends Controller {
   }
 
   /**
+   * drawData.
    * @param dr gl.
    */
   public void drawData(GLAutoDrawable dr) {
@@ -706,8 +700,7 @@ public class XyzPlotController extends Controller {
     double dy = Math.abs(ymax - ymin) / 200.0;
 
     int cont = 0;
-    for (double xmn = this.xmin; (xmn + xgridInc * cont) < (this.xmax + dx / 2.0); xmn = xmn
-        + xgridInc) {
+    for (double xmn = this.xmin; (xmn + xgridInc * cont) < (this.xmax + dx / 2.0); xmn = xmn + xgridInc) {
       double xi = xmn + xgridInc * cont;
       double yi = this.ymin - 5.0 * dy;
       IPoint3d position = toView(new IPoint3d(xi - 3.0 * dx, yi, 0.0));
@@ -720,8 +713,7 @@ public class XyzPlotController extends Controller {
     }
 
     cont = 0;
-    for (double ymn = this.ymin; (ymn + ygridInc * cont) < (this.ymax + dy / 2.0); ymn = ymn
-        + ygridInc) {
+    for (double ymn = this.ymin; (ymn + ygridInc * cont) < (this.ymax + dy / 2.0); ymn = ymn + ygridInc) {
       double xi = this.xmin - 12.5 * dx;
       double yi = ymn + ygridInc * cont;
       IPoint3d position = toView(new IPoint3d(xi - 2 * dx, yi - dy / 1.5, 0.0));
@@ -789,7 +781,6 @@ public class XyzPlotController extends Controller {
 
   /**
    * Plot Model.
-   * 
    * @return the xyPlotModel
    */
   public PlotModel getXyPlotModel() {
@@ -797,6 +788,7 @@ public class XyzPlotController extends Controller {
   }
 
   /**
+   * setPlotModel.
    * @param xyzPlotModel the xyPlotModel to set.
    */
   public void setPlotModel(PlotModel xyzPlotModel) {
@@ -805,7 +797,6 @@ public class XyzPlotController extends Controller {
 
   /**
    * View.
-   * 
    * @return the view
    */
   public IView getView() {
@@ -814,7 +805,6 @@ public class XyzPlotController extends Controller {
 
   /**
    * Set view.
-   * 
    * @param view the view to set
    */
   public void setView(IView view) {

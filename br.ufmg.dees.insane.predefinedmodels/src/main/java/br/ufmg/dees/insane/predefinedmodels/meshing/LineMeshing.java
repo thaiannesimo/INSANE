@@ -56,6 +56,7 @@ import java.util.Iterator;
 public abstract class LineMeshing {
 
   /**
+   * createCornersNodes.
    * @param model A BemModel.
    * @param corners An ArrayList of IPoint3d.
    * @param edges An ArrayList of GeometryElement.
@@ -91,6 +92,7 @@ public abstract class LineMeshing {
   }
 
   /**
+   * referenceCornerNodeToEdges.
    * @param c A GeometryCorner.
    * @param edges An ArrayList of GeometryElement.
    */
@@ -112,6 +114,7 @@ public abstract class LineMeshing {
   }
 
   /**
+   * createEdgesNodes.
    * @param model A BemModel.
    * @param edges An ArrayList of GeometryElement.
    * @param overallFactor An Integer.
@@ -157,6 +160,7 @@ public abstract class LineMeshing {
   }
 
   /**
+   * createEdgesElements.
    * @param model A BemModel.
    * @param edges An ArrayList of GeometryElement.
    * @param overallFactor An Integer.
@@ -232,6 +236,7 @@ public abstract class LineMeshing {
   }
 
   /**
+   * setImposedElementDiscontinuities.
    * @param model A BemModel.
    **/
   public static void setImposedElementDiscontinuities(BemModel model) {
@@ -275,6 +280,7 @@ public abstract class LineMeshing {
   }
 
   /**
+   * checkForCornersAndDefineLambdas.
    * @param model A BemModel.
    * @param be A BemElement.
    * @return A double[].
@@ -318,6 +324,7 @@ public abstract class LineMeshing {
   }
 
   /**
+   * locateAllNodesOnPerimeter.
    * @param edges An ArrayList of GeometryElement.
    * @param accumlatedPerimeter A double.
    * @return A double.
@@ -359,6 +366,7 @@ public abstract class LineMeshing {
   }
 
   /**
+   * setEdgeElementsLambdas.
    * @param edges An ArrayList of GeometryEdge.
    * @param dmlb A double.
    */
@@ -381,6 +389,7 @@ public abstract class LineMeshing {
   }
 
   /**
+   * setEdgeElementsLambdas.
    * @param edge A GeometryEdge.
    * @param dmlb A double.
    */
@@ -398,6 +407,7 @@ public abstract class LineMeshing {
   }
 
   /**
+   * setEdgeElementsLambdas.
    * @param edge A GeometryEdge.
    * @param dilb A double.
    * @param dmlb A double.

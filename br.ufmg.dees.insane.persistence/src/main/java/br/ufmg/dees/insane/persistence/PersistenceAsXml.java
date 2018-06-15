@@ -4002,6 +4002,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
+   * fillMomentCurvatureLaw.
    * @param ns name space.
    * @param xmlElement omeElemet
    * @param mat material.
@@ -4570,6 +4571,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
+   * getBondLaw.
    * @param ns name space.
    * @param xmlElement omeElement.
    * @return damage law.
@@ -4601,6 +4603,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
+   * fillBondLaw.
    * @param ns name space.
    * @param xmlElement omeElemet
    * @param mat material.
@@ -6509,6 +6512,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
+   * addMovingLoading.
    * @param e Element which belongs to loading path.
    * @param pL loading coordinates.
    * @param cont inner cont.
@@ -9812,6 +9816,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
+   * fillFileFromInelasticDamageLaw.
    * @param elmTagILaw Tags for inelastic law.
    * @param material material
    * @param inelasticLaw inelastic law.
@@ -10034,8 +10039,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
+<<<<<<< HEAD
    * @param elmTagBondLaw omelement.
    * @param bondLaw damage law
+=======
+<<<<<<< HEAD
+   * @param elmTagBondLaw
+   *          omelement.
+   * @param bondLaw
+   *          damage law
+=======
+   * fillFileFromBondLaw.
+   * @param elmTagBondLaw omelement.
+   * @param bondLaw damage law
+>>>>>>> refs/remotes/origin/master
+>>>>>>> branch 'GFEM_GlobalLocal' of https://git.insane.dees.ufmg.br/insane/insane.git
    */
   public void fillFileFromBondLaw(OMElement elmTagBondLaw, BondLaw bondLaw) {
     OMElement elmBlv = fac.createOMElement("BondLawVariables", "http://www.dees.ufmg.br", null);

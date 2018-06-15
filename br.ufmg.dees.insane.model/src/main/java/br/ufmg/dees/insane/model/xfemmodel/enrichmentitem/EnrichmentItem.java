@@ -72,6 +72,7 @@ public abstract class EnrichmentItem implements java.io.Serializable {
   }
 
   /**
+   * getLabel.
    * @return Returns the label.
    */
   public String getLabel() {
@@ -79,6 +80,7 @@ public abstract class EnrichmentItem implements java.io.Serializable {
   }
 
   /**
+   * setLabel.
    * @param label The label to set.
    */
   public void setLabel(String label) {
@@ -86,6 +88,7 @@ public abstract class EnrichmentItem implements java.io.Serializable {
   }
 
   /**
+   * getInteractedElements.
    * @return Returns the interactedElements.
    */
   public List<XfemElement> getInteractedElements() {
@@ -93,6 +96,7 @@ public abstract class EnrichmentItem implements java.io.Serializable {
   }
 
   /**
+   * setInteractedElements.
    * @param interactedElements The interactedElements to set.
    */
   public void setInteractedElements(List<XfemElement> interactedElements) {
@@ -100,6 +104,7 @@ public abstract class EnrichmentItem implements java.io.Serializable {
   }
 
   /**
+   * setInteractedElements.
    * @param e The XFEMElement to set.
    */
   public void setInteractedElements(XfemElement e) {
@@ -109,6 +114,7 @@ public abstract class EnrichmentItem implements java.io.Serializable {
   }
 
   /**
+   * getMyEnrDetector.
    * @return Returns the myEnrDetector.
    */
   public EnrichmentDetector getMyEnrDetector() {
@@ -116,6 +122,7 @@ public abstract class EnrichmentItem implements java.io.Serializable {
   }
 
   /**
+   * setMyEnrDetector.
    * @param myEnrDetector The myEnrDetector to set.
    */
   public void setMyEnrDetector(EnrichmentDetector myEnrDetector) {
@@ -123,6 +130,7 @@ public abstract class EnrichmentItem implements java.io.Serializable {
   }
 
   /**
+   * getMyGeometry.
    * @return Returns the myGeometry.
    */
   public GeometryEntity getMyGeometry() {
@@ -130,6 +138,7 @@ public abstract class EnrichmentItem implements java.io.Serializable {
   }
 
   /**
+   * setMyGeometry.
    * @param myGeometry The myGeometry to set.
    */
   public void setMyGeometry(GeometryEntity myGeometry) {
@@ -201,11 +210,13 @@ public abstract class EnrichmentItem implements java.io.Serializable {
   public abstract void updateMyGeometry(CrackGrowthDirectionLaw dirLaw, CrackGrowthIncrementLaw incLaw);
 
   /**
+   * updateEnrichment.
    * @param model The provided XFemModel.
    */
   public abstract void updateEnrichment(XFemModel model);
 
   /**
+   * getNumDofOnWhichEnrichFnsAct.
    * @return Returns the numDofOnWhichEnrichFnsAct.
    */
   public int[] getNumDofOnWhichEnrichFnsAct() {
@@ -213,6 +224,7 @@ public abstract class EnrichmentItem implements java.io.Serializable {
   }
 
   /**
+   * setNumDofOnWhichEnrichFnsAct.
    * @param numDofOnWhichEnrichFnsAct The numDofOnWhichEnrichFnsAct to set.
    */
   public void setNumDofOnWhichEnrichFnsAct(int[] numDofOnWhichEnrichFnsAct) {
@@ -220,6 +232,7 @@ public abstract class EnrichmentItem implements java.io.Serializable {
   }
 
   /**
+   * getTotalNumberOfAdditionalDofs.
    * @return Returns the totalNumberOfAdditionalDofs.
    */
   public int getTotalNumberOfAdditionalDofs() {
@@ -227,6 +240,7 @@ public abstract class EnrichmentItem implements java.io.Serializable {
   }
 
   /**
+   * setTotalNumberOfAdditionalDofs.
    * @param totalNumberOfAdditionalDofs The totalNumberOfAdditionalDofs to set.
    */
   public void setTotalNumberOfAdditionalDofs(int totalNumberOfAdditionalDofs) {

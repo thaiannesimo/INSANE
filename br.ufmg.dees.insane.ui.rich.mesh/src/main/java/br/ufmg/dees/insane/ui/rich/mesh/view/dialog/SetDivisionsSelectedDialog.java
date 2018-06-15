@@ -49,6 +49,7 @@ import javax.swing.JLabel;
 import javax.swing.WindowConstants;
 
 /**
+ * SetDivisionsSelectedDialog.
  * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since September, 2014.
  */
@@ -56,7 +57,6 @@ public class SetDivisionsSelectedDialog extends JDialog implements ActionListene
 
   /**
    * The constructor.
-   * 
    * @param parent parent
    * @param modal modal
    */
@@ -66,8 +66,7 @@ public class SetDivisionsSelectedDialog extends JDialog implements ActionListene
     this.intFrame = parent;
     this.controller = (Controller) ((IView) intFrame.getView()).getController();
     this.da = ((IView) intFrame.getView()).getDrawingArea();
-    this.bundle = ResourceBundle.getBundle("UiRichPrep",
-        intFrame.getOwner().getLocale());
+    this.bundle = ResourceBundle.getBundle("UiRichPrep", intFrame.getOwner().getLocale());
     initComponents();
   }
 
@@ -94,8 +93,7 @@ public class SetDivisionsSelectedDialog extends JDialog implements ActionListene
    * initComponents.
    */
   public void initComponents() {
-    Image ico = Toolkit.getDefaultToolkit()
-        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     this.setIconImage(ico);
 
     Dimension dim = new Dimension(300, 150);

@@ -52,6 +52,7 @@ public class AddSequencesCommand implements Command {
       "TXT Files");
 
   /**
+   * Constructor.
    * @param parent parent interface.
    */
   public AddSequencesCommand(InsaneInternalInterface parent) {

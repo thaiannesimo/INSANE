@@ -299,6 +299,7 @@ public class SlfiCmMicropolarMazarsA extends IsotropicConstitutiveModelFilter im
   }
 
   /**
+   * getActivationVector.
    * @param tStrains tension strains
    * @param cStrains copmpression strains
    * @return vector.

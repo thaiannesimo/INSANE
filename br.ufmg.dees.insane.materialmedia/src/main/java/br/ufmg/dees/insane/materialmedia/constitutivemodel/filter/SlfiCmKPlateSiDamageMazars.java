@@ -72,6 +72,7 @@ public class SlfiCmKPlateSiDamageMazars extends SlfiCmKirchhoffPlate implements 
   }
 
   /**
+   * getEquivalentStrain.
    * @param strainTensor strain.
    * @return eqv strain.
    */

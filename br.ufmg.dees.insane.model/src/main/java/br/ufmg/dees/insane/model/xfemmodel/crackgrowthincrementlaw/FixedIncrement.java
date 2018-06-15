@@ -47,6 +47,7 @@ public class FixedIncrement extends CrackGrowthIncrementLaw {
   }
 
   /**
+   * getDelta.
    * @return Returns the delta.
    */
   public double getDelta() {
@@ -54,6 +55,7 @@ public class FixedIncrement extends CrackGrowthIncrementLaw {
   }
 
   /**
+   * setDelta.
    * @param delta The delta to set.
    */
   public void setDelta(double delta) {

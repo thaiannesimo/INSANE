@@ -55,6 +55,7 @@ public class AreaMeshingType1 extends AreaMeshing {
   public static final String CONSTANT_GIVEN_DIRECTION = "CONSTANT_GIVEN_DIRECTION";
 
   /**
+   * Constructor.
    * @param initialI A AreaMeshLayer.
    * @param domainDiscretizationLength A double.
    * @param lambdaFactor A double.
@@ -72,6 +73,7 @@ public class AreaMeshingType1 extends AreaMeshing {
   }
 
   /**
+   * Constructor.
    * @param initialI A AreaMeshLayer.
    * @param domainDiscretizationLength A Double.
    * @param lambdaFactor A double.
@@ -120,6 +122,7 @@ public class AreaMeshingType1 extends AreaMeshing {
   }
 
   /**
+   * createInternalNodesForGivenRow.
    * @param model A BemModel.
    * @param surfaceGeometry A GeometrySurface.
    * @param initialRow A CellMeshingLayer.
@@ -168,6 +171,7 @@ public class AreaMeshingType1 extends AreaMeshing {
   }
 
   /**
+   * getCoords.
    * @param model A BemModel.
    * @param initialRow A CellMeshLayer.
    * @param previousRow A CellMeshLayer.
@@ -193,6 +197,7 @@ public class AreaMeshingType1 extends AreaMeshing {
   }
 
   /**
+   * getInwardDirectionVector.
    * @param model A BemModel.
    * @param initialNode A BemNode.
    * @return The inward direction vector.
@@ -229,6 +234,7 @@ public class AreaMeshingType1 extends AreaMeshing {
   }
 
   /**
+   * getAvgSideLengthOfARow.
    * @param previousRow A CellMeshingLayer.
    * @return The sideLength.
    */

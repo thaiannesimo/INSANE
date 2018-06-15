@@ -78,12 +78,22 @@ public class GFemModel extends FemModel {
    */
   private boolean onlyOneCrack = false;
 
+
   /**
    * @return Enrichment's list.
    */
   public ArrayList<EnrichmentType> getEnrichList() {
     return enrich;
   }
+
+	/** 
+	 * Returns this Model's Values list.
+	 * @return This Model's Values list.
+	 */
+	public ArrayList<FemValues> getRestraintsList() {
+		return (restraints);
+	}
+
 
   /**
    * @param enrich A kind of enrichment
@@ -211,14 +221,6 @@ public class GFemModel extends FemModel {
     return (restraints.size());
   }
 
-  /**
-   * Returns this Model's Values list.
-   * 
-   * @return This Model's Values list.
-   */
-  public ArrayList<FemValues> getRestraintsList() {
-    return (restraints);
-  }
 
   /**
    * Returns the Values with the specified label.
