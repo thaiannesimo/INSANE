@@ -1537,6 +1537,7 @@
         <xs:element ref="IPCoord" />
         <xs:element ref="GeneralizedStrains" />
         <xs:element ref="GeneralizedStresses" />
+        <xs:element ref="DiscontinuitySurface" />
         <xs:element ref="Damage" />
         <xs:element ref="EquivalentStrain" />
         <xs:element ref="TemperatureGradient" />
@@ -1552,6 +1553,7 @@
   <xs:element name="IPCoord" type="xs:string" />
   <xs:element name="GeneralizedStrains" type="xs:string" />
   <xs:element name="GeneralizedStresses" type="xs:string" />
+  <xs:element name="DiscontinuitySurface" type="xs:string" />
   <xs:element name="Damage" type="xs:string" />
   <xs:element name="EquivalentStrain" type="xs:string" />
   <xs:element name="TemperatureGradient" type="xs:string" />

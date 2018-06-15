@@ -528,6 +528,5 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
   public void setDiscontinuitySurface(String s, IVector n) {
     this.discontinuitySurface.put(DISCONTINUITY_SURFACE, n);
   }
-  
   //END_CHANGE
 }

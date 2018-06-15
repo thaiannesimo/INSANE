@@ -111,7 +111,7 @@ public abstract class Degeneration implements Serializable {
   public static final String FORM_FACTOR_Z = "FORM_FACTOR_Z";
   
   //BEGIN_CHANGE
-  public static final String DISCONTINUITY_SURFACE = "Discontinuity_Surface";
+  public static final String DISCONTINUITY_SURFACE = "DiscontinuitySurface";
   //END_CHANGE
   
   /** The label of this Degeneration. */
