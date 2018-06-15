@@ -260,6 +260,14 @@ public abstract class EnrichmentType {
 		if (enr instanceof CrackEnrichmentMode1) {
 			return CrackEnrichmentMode1.class.getSimpleName();
 		}
+		
+		if (enr instanceof CrackEnrichmentMode2) {
+      return CrackEnrichmentMode2.class.getSimpleName();
+    }
+		
+		if (enr instanceof DiscontinuousEnrichment) {
+      return DiscontinuousEnrichment.class.getSimpleName();
+    }
 		if (enr instanceof GlobalLocalEnrichment) {
 			return GlobalLocalEnrichment.class.getSimpleName();
 		}
