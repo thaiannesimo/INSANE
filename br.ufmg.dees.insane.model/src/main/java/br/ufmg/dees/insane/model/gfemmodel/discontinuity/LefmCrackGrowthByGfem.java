@@ -1536,7 +1536,7 @@ public class LefmCrackGrowthByGfem {
       int[] fracModes = { this.fractureModes };
       interacIntegral = new StressIntensityFactors(point, theta0, this.integralRadiusMultiplier, fracModes, globalModel);
 
-      kI = interacIntegral.getInteractionIntegral().get(this.fractureModes - 1);
+      kI = interacIntegral.getInteractionIntegral_new().get(this.fractureModes - 1);
 
       System.out.println("mode_" + Integer.toString(this.fractureModes) + " SIF of the \"" + pointName + "\" is " + kI);
 
@@ -1557,8 +1557,8 @@ public class LefmCrackGrowthByGfem {
       int[] fracModes = { 1, 2 };
 
       interacIntegral = new StressIntensityFactors(point, theta0, this.integralRadiusMultiplier, fracModes, globalModel);
-      kI = interacIntegral.getInteractionIntegral().get(0);
-      kII = interacIntegral.getInteractionIntegral().get(1);
+      kI = interacIntegral.getInteractionIntegral_new().get(0);
+      kII = interacIntegral.getInteractionIntegral_new().get(1);
       System.out.println("modeI SIF of the " + pointName + " is " + kI);
       System.out.println("modeII SIF of the " + pointName + " is " + kII);
 

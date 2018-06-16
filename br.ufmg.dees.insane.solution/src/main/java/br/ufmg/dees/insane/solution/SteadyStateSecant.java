@@ -29,6 +29,7 @@ import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
+import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuper;
 import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.FlameMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -123,39 +124,41 @@ public class SteadyStateSecant extends Solution {
 
       IVector xuEn = sel.getXVector();
       assembler.setXu(sel.getXVector());
+      
+      System.out.println("Displacements local: = " + xuEn);
 
-      sel.setAMatrix(assembler.getTotalCpu());
-      sel.setXVector(assembler.getXu());
-      sel.solverB();
-      sel.subFromBVector(assembler.getEu());
-      sel.addToBVector(this.getCppXp());
-      // Subtracting possibles dual variables previously set.
-      sel.subFromBVector(assembler.getNu());
-
-      assembler.setNu(sel.getBVector());
-      assembler.setXp();
-      assembler.update();
-
-      if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
-        IVector desl = null;
-        IVector desl1 = null;
-        if (this.assembler.getModel() instanceof HpCloudModel) {
-          desl = xuEn;
-          IConsole.println("Displacement parameter = [" + xuEn + "]");
-          desl1 = assembler.getX();
-          IConsole.println("Displacement = [" + desl1 + "]");
-        } else {
-          desl = assembler.getX();
-        }
-        IVector forc = assembler.getE();
-        IConsole.println("Force = [" + forc + "]");
-
-        forc.add(assembler.getN());
-        double strainEnergy = (desl.dot(forc)) / 2;
-        int ngl = forc.getSize();
-        System.out.println("Strain Energy = " + strainEnergy);
-        System.out.println("Degrees of freedom = " + ngl);
-      }
+//      sel.setAMatrix(assembler.getTotalCpu());
+//      sel.setXVector(assembler.getXu());
+//      sel.solverB();
+//      sel.subFromBVector(assembler.getEu());
+//      sel.addToBVector(this.getCppXp());
+//      // Subtracting possibles dual variables previously set.
+//      sel.subFromBVector(assembler.getNu());
+//
+//      assembler.setNu(sel.getBVector());
+//      assembler.setXp();
+//      assembler.update();
+//
+//      if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
+//        IVector desl = null;
+//        IVector desl1 = null;
+//        if (this.assembler.getModel() instanceof HpCloudModel) {
+//          desl = xuEn;
+//          IConsole.println("Displacement parameter = [" + xuEn + "]");
+//          desl1 = assembler.getX();
+//          IConsole.println("Displacement = [" + desl1 + "]");
+//        } else {
+//          desl = assembler.getX();
+//        }
+//        IVector forc = assembler.getE();
+//        IConsole.println("Force = [" + forc + "]");
+//
+//        forc.add(assembler.getN());
+//        double strainEnergy = (desl.dot(forc)) / 2;
+//        int ngl = forc.getSize();
+//        System.out.println("Strain Energy = " + strainEnergy);
+//        System.out.println("Degrees of freedom = " + ngl);
+//      }
 
     } else {
 

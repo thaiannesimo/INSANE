@@ -114,6 +114,9 @@ public class GFemElement extends ParametricElement {
   
   //GMF
   private String discontTypeLabel;
+  
+  /** The Degeneration list of this Element. */
+  private final ArrayList<Degeneration> additionalDegenerations = new ArrayList<Degeneration>();
 
   /**
    * Return the Internal Variables in a provided point.
@@ -1063,6 +1066,13 @@ public class GFemElement extends ParametricElement {
         degeneration.update();
       }
     }
+    
+    ListIterator<Degeneration> mps2 = getAdditionalDegenerations().listIterator();
+    while (mps2.hasNext()) {
+      Degeneration degeneration = mps2.next();
+      ((GlobalLocalDegeneration) degeneration).additionalUpdate();
+    }
+    
   }
 
   /**
@@ -1400,5 +1410,10 @@ public class GFemElement extends ParametricElement {
   public void setDiscontTypeLabel(String discontTypeLabel) {
     this.discontTypeLabel = discontTypeLabel;
   }
+
+  public ArrayList<Degeneration> getAdditionalDegenerations() {
+    return additionalDegenerations;
+  }
+  
 
 }

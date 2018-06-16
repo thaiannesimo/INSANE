@@ -10,10 +10,12 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -38,8 +40,9 @@ public class LatticeModelTreatTypeSetuperTest {
    * Main method for tests.
    * 
    * @param args the args of main method.
+   * @throws Exception
    */
-  public static void main(String[] args) {
+  public static void main(String[] args) throws Exception {
     LatticeModelTreatTypeSetuperTest lmttTest = new LatticeModelTreatTypeSetuperTest();
     // lmttTest.testDivideAllParticles();
     // lmttTest.testHalfEdge();
@@ -50,7 +53,7 @@ public class LatticeModelTreatTypeSetuperTest {
     // lmttTest.testModelGeneration();
   }
 
-  private void testSetUp() {
+  private void testSetUp() throws Exception {
     lmtt.setUp(model, pdm);
   }
 
@@ -206,12 +209,24 @@ public class LatticeModelTreatTypeSetuperTest {
     n3.setNodeValues(Node.RESTRAINTS, ff);
     n4.setNodeValues(Node.RESTRAINTS, tf);
 
+    // state Variable
+
+    StringPointValues statevariable = new StringPointValues();
+    statevariable.addPointValue("dx");
+    statevariable.addPointValue("dy");
+    n1.setNodeValues(Node.STATE_VARIABLE, statevariable);
+    n2.setNodeValues(Node.STATE_VARIABLE, statevariable);
+    n3.setNodeValues(Node.STATE_VARIABLE, statevariable);
+    n4.setNodeValues(Node.STATE_VARIABLE, statevariable);
+
     // Atribuing to model
     model.getNodesList().add(n1);
     model.getNodesList().add(n2);
     model.getNodesList().add(n3);
     model.getNodesList().add(n4);
 
+    LinearElasticConstModel cm = new LinearElasticConstModel();
+    model.add(cm);
     // Materials
     Material mat = Material.createInstance("LinearElasticIsotropic");
     mat.setLabel("mat");
@@ -219,12 +234,32 @@ public class LatticeModelTreatTypeSetuperTest {
     mat.setMaterialValues(Material.POISSON, 0.2);
     model.getMaterialsList().add(mat);
 
+    Material mat2 = Material.createInstance("LinearElasticIsotropic");
+    mat.setLabel("mat2");
+    mat.setMaterialValues(Material.ELASTICITY, 80000);
+    mat.setMaterialValues(Material.POISSON, 0.2);
+    model.getMaterialsList().add(mat2);
+
     // Degenerations
     PrescribedDegeneration deg = new PrescribedDegeneration();
+    deg.setLabel("Matriz");
+    deg.setOriginalLabel("Matriz");
+    deg.setArea(10);
     deg.setThickness(1.0);
     deg.setMaterial(mat);
-    model.getDegenerationsList().add(deg);
+    deg.setIx(100);
 
+    model.getDegenerationsList().add(deg);
+    // Degenerations
+    PrescribedDegeneration deg2 = new PrescribedDegeneration();
+    deg2.setThickness(1.0);
+    deg2.setMaterial(mat2);
+    deg2.setArea(10);
+    deg2.setIx(100);
+    deg2.setLabel("Agregado");
+    deg.setOriginalLabel("Agregado");
+
+    model.getDegenerationsList().add(deg2);
     // Elements
     ArrayList<ElementNode> inc1 = new ArrayList<ElementNode>();
     inc1.add(new ElementNode(n1));
@@ -244,7 +279,6 @@ public class LatticeModelTreatTypeSetuperTest {
     element1.addDegeneration(deg); // clones the degeneration of Model
     // element1.init(); // creates the other integration points of the element
     model.add(element1);
-
     // # SET DATA MANAGER ATTRIBUTES #
     // Set particle parameters
     pdm = new ParticleDataManager();
@@ -257,20 +291,12 @@ public class LatticeModelTreatTypeSetuperTest {
     pdm.setMinSieveSize(25.0); // need to change min and max particle number
     pdm.setHalfEdgeDataStructure(heds);
     pdm.setModel(model);
+    ArrayList<String> degLabels = new ArrayList<String>();
+    for (int i = 0; i < model.getDegenerationsList().size(); i++) {
+      degLabels.add(i, model.getDegenerationsList().get(i).getLabel());
+    }
 
-    // // # SET DATA MANAGER ATTRIBUTES #
-    // // Set particle parameters
-    // pdm = new ParticleDataManager();
-    // pdm.setParticleType("SphericalParticle");
-    // pdm.setParticleFraction(0.2); // need to change min and max particle
-    // number
-    // pdm.setDistributionFactor(0.3);
-    // pdm.setDistributionType("Continuous");
-    // pdm.setFullerExp(0.5);
-    // pdm.setMaxSieveSize(50.0); // need to change min and max particle number
-    // pdm.setMinSieveSize(25.0); // need to change min and max particle number
-    // pdm.setHalfEdgeDataStructure(heds);
-    // pdm.setModel(model);
+    pdm.setDegenerationLabels(degLabels);
 
     // # INIT DATA MANAGER #
     // pdm.init();
@@ -430,6 +456,19 @@ public class LatticeModelTreatTypeSetuperTest {
 
     summary += "];";
     System.out.println(summary);
+  }
+
+  public void testModel() throws Exception {
+    for (int i = 0; i < model.getNumberOfElements(); i++) {
+      Element el = model.getElementsList().get(i);
+      System.out.println(model.getElementsList().get(i).getLabel());
+      System.out.println(" Mariz C");
+      System.out.println(model.getElementsList().get(i).getC());
+      System.out.println(" deslocamentos");
+      System.out.println(el.getCartesianNodalDisplacementsVector());
+      System.out.println("Forças");
+      System.out.println(el.getF());
+    }
   }
 
 }

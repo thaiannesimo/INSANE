@@ -37,13 +37,7 @@ public class LocalSetuperGfem2 extends LocalSetuperGfem {
         for (Degeneration globalLocaldegeneration : localElement.getDegenerations()) {
           IVector nCgC = localElement
               .getCartesianPointCoords(globalLocaldegeneration.getRepresentation().getNaturalcoords().toDouble());
-          IPoint3d point = new IPoint3d();
-          double x = nCgC.getElement(0);
-          double y = nCgC.getElement(1);
-          double z = nCgC.getElement(2);
-          point.setX(x);
-          point.setY(y);
-          point.setZ(z);
+          IPoint3d point = new IPoint3d(nCgC.toDoubleArray());
           ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager()
               .getGlobalElementsOfPoint3D(point);
           if (globalElements.size() != 0) {

@@ -132,10 +132,10 @@ public class SetuperTest {
     glsm.getGlobalLocalDataManager().setGlobalModel(model);
 
     // Local Model properties
-    glsm.setLocalProblemCenterPoint(new IPoint3d(5, 12, 0));
-    glsm.setLocalProblemHeight(1.50);
-    glsm.setLocalProblemWidth(1.50);
-    glsm.setDivisionsNumber(2);
+    glsm.setLocalProblemCenterPoint(new IPoint3d(4.5000000, 9.75000000, 0.000000));
+    glsm.setLocalProblemHeight(5.00);
+    glsm.setLocalProblemWidth(5.0);
+    glsm.setDivisionsNumber(3);
     glsm.setBoundaryInformationNumber(3);
     glsm.setLocalSolverType(1);
     this.glsm.setKappaParameter(0);
@@ -198,7 +198,7 @@ public class SetuperTest {
     String label = "D1";
     this.glsm.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(10, 10, 0.0);
+    IPoint3d firstPoint = new IPoint3d(9, 9.75, 0.0);
     this.glsm.setInitialFirstPoint(firstPoint);
 
     double firstTheta = 0.0;
@@ -210,7 +210,7 @@ public class SetuperTest {
     double firstLambda = 0.2;
     this.glsm.setFirstLambda(firstLambda);
 
-    IPoint3d secondPoint = new IPoint3d(8, 10, 0.0);
+    IPoint3d secondPoint = new IPoint3d(7.75, 9.75, 0.0);
     this.glsm.setInitialSecondPoint(secondPoint);
 
     double secondTheta = 3.14159265359;
@@ -283,51 +283,59 @@ public class SetuperTest {
     ProblemDriver pd = new GFemParametric();
     this.global.setProblemDriver(pd);
 
-    Node n1 = new Node(new IPoint3d(0.000000, 0.000000, 0.000000));
+    Node n1 = new Node(new IPoint3d(0.900000, 3.9000000, 0.000000));
     n1.setLabel("1");
 
-    Node n2 = new Node(new IPoint3d(5.000000, 0.00000, 0.000000));
+    Node n2 = new Node(new IPoint3d(4.5000000, 3.900000, 0.000000));
     n2.setLabel("2");
 
-    Node n3 = new Node(new IPoint3d(10.000000, 0.000000, 0.000000));
+    Node n3 = new Node(new IPoint3d(9.000000, 3.900000, 0.000000));
     n3.setLabel("3");
 
-    Node n4 = new Node(new IPoint3d(0.000000, 5.00000, 0.000000));
+    Node n4 = new Node(new IPoint3d(0.00000, 7.80000, 0.000000));
     n4.setLabel("4");
 
-    Node n5 = new Node(new IPoint3d(5.000000, 5.000000, 0.000000));
+    Node n5 = new Node(new IPoint3d(4.500000, 7.8000000, 0.000000));
     n5.setLabel("5");
 
-    Node n6 = new Node(new IPoint3d(10.000000, 5.000000, 0.000000));
+    Node n6 = new Node(new IPoint3d(9.000000, 7.80000, 0.000000));
     n6.setLabel("6");
 
-    Node n7 = new Node(new IPoint3d(0.000000, 12.000000, 0.000000));
+    Node n7 = new Node(new IPoint3d(0.000000, 11.700000, 0.000000));
     n7.setLabel("7");
 
-    Node n8 = new Node(new IPoint3d(5.000000, 12.000000, 0.000000));
+    Node n8 = new Node(new IPoint3d(4.5000000, 11.7000000, 0.000000));
     n8.setLabel("8");
 
-    Node n9 = new Node(new IPoint3d(10.000000, 12.000000, 0.000000));
+    Node n9 = new Node(new IPoint3d(9.000000, 11.7000000, 0.000000));
     n9.setLabel("9");
 
-    Node n10 = new Node(new IPoint3d(0.000000, 15.000000, 0.000000));
+    Node n10 = new Node(new IPoint3d(0.000000, 15.600000, 0.000000));
     n10.setLabel("10");
 
-    Node n11 = new Node(new IPoint3d(5.000000, 15.000000, 0.000000));
+    Node n11 = new Node(new IPoint3d(4.5000000, 15.600000, 0.000000));
     n11.setLabel("11");
 
-    Node n12 = new Node(new IPoint3d(10.000000, 15.000000, 0.000000));
+    Node n12 = new Node(new IPoint3d(9.000000, 15.600000, 0.000000));
     n12.setLabel("12");
 
-    Node n13 = new Node(new IPoint3d(0.000000, 20.000000, 0.000000));
+    Node n13 = new Node(new IPoint3d(0.000000, 19.500000, 0.000000));
     n13.setLabel("13");
 
-    Node n14 = new Node(new IPoint3d(5.000000, 20.000000, 0.000000));
+    Node n14 = new Node(new IPoint3d(4.5000000, 19.5000000, 0.000000));
     n14.setLabel("14");
 
-    Node n15 = new Node(new IPoint3d(10.000000, 20.000000, 0.000000));
+    Node n15 = new Node(new IPoint3d(9.000000, 19.5000000, 0.000000));
     n15.setLabel("15");
 
+    Node n16 = new Node(new IPoint3d(0.000000, 0.000000, 0.000000));
+    n16.setLabel("16");
+    
+    Node n17 = new Node(new IPoint3d(4.5000000, 0.000000, 0.000000));
+    n17.setLabel("17");
+    
+    Node n18 = new Node(new IPoint3d(9.000000, 0.000000, 0.000000));
+    n18.setLabel("18");
     // dof's
 
     this.global.getNodesList().add(n1);
@@ -345,6 +353,9 @@ public class SetuperTest {
     this.global.getNodesList().add(n13);
     this.global.getNodesList().add(n14);
     this.global.getNodesList().add(n15);
+    this.global.getNodesList().add(n16);
+    this.global.getNodesList().add(n17);
+    this.global.getNodesList().add(n18);
 
     // Restraints
     BooleanPointValues tt = new BooleanPointValues(); // Nó 1
@@ -369,9 +380,9 @@ public class SetuperTest {
     ft.addPointValue(false);
     ft.addPointValue(false);
 
-    n1.setNodeValues(Node.RESTRAINTS, tt);
-    n2.setNodeValues(Node.RESTRAINTS, ft);
-    n3.setNodeValues(Node.RESTRAINTS, ft);
+    n1.setNodeValues(Node.RESTRAINTS, ff);
+    n2.setNodeValues(Node.RESTRAINTS, ff);
+    n3.setNodeValues(Node.RESTRAINTS, ff);
     n4.setNodeValues(Node.RESTRAINTS, ff);
     n5.setNodeValues(Node.RESTRAINTS, ff);
     n6.setNodeValues(Node.RESTRAINTS, ff);
@@ -384,6 +395,9 @@ public class SetuperTest {
     n13.setNodeValues(Node.RESTRAINTS, ff);
     n14.setNodeValues(Node.RESTRAINTS, ff);
     n15.setNodeValues(Node.RESTRAINTS, ff);
+    n16.setNodeValues(Node.RESTRAINTS, tt);
+    n17.setNodeValues(Node.RESTRAINTS, ft);
+    n18.setNodeValues(Node.RESTRAINTS, ft);
 
     EnrichmentType enrich = null;
     enrich = new PolynomialEnrichment();
@@ -417,9 +431,12 @@ public class SetuperTest {
     n13.setNodeValues(Node.ENRICHMENT_TYPE, enrichList);
     n14.setNodeValues(Node.ENRICHMENT_TYPE, enrichList);
     n15.setNodeValues(Node.ENRICHMENT_TYPE, enrichList);
+    n16.setNodeValues(Node.ENRICHMENT_TYPE, enrichList);
+    n17.setNodeValues(Node.ENRICHMENT_TYPE, enrichList);
+    n18.setNodeValues(Node.ENRICHMENT_TYPE, enrichList);
 
     DoublePointValues dpv = new DoublePointValues();
-    double h = 7.0710678;
+    double h = 5.955;
     dpv.addPointValue(h);
     n1.setNodeValues(Node.SCALING_FACTOR, dpv);
     n2.setNodeValues(Node.SCALING_FACTOR, dpv);
@@ -436,6 +453,9 @@ public class SetuperTest {
     n13.setNodeValues(Node.SCALING_FACTOR, dpv);
     n14.setNodeValues(Node.SCALING_FACTOR, dpv);
     n15.setNodeValues(Node.SCALING_FACTOR, dpv);
+    n16.setNodeValues(Node.SCALING_FACTOR, dpv);
+    n17.setNodeValues(Node.SCALING_FACTOR, dpv);
+    n18.setNodeValues(Node.SCALING_FACTOR, dpv);
 
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
@@ -460,6 +480,9 @@ public class SetuperTest {
     n13.setNodeValues(Node.DOF_LABELS, spv);
     n14.setNodeValues(Node.DOF_LABELS, spv);
     n15.setNodeValues(Node.DOF_LABELS, spv);
+    n16.setNodeValues(Node.DOF_LABELS, spv);
+    n17.setNodeValues(Node.DOF_LABELS, spv);
+    n18.setNodeValues(Node.DOF_LABELS, spv);
 
     // Materials
     Material mat = Material.createInstance("LinearElasticIsotropic");
@@ -635,6 +658,46 @@ public class SetuperTest {
     // e8.init(); // creates the other integration points of the element
     GFemElement elm8 = new GFemElement();
     elm8.setParametricElm(e8);
+    
+    ParametricElement e9 = new Quadrilateral();
+    ArrayList<ElementNode> inc9 = new ArrayList<ElementNode>();
+    inc9.add(new ElementNode(n16));
+    inc9.add(new ElementNode(n17));
+    inc9.add(new ElementNode(n2));
+    inc9.add(new ElementNode(n1));
+    int[] io9 = { 8, 8, 0 };
+    e9.setLabel("e9");
+    e9.setIntegrationOrder(io9);
+    e9.setIncidence(inc9);
+    e9.setAnalysisModel(am);
+    e9.setGlobalAnalysisModel(am);
+    e9.setShape(new Q4());
+    e9.setProblemDriver(pd);
+    e9.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
+    e9.addDegeneration(deg); // clones the degeneration of Model
+    // e9.init(); // creates the other integration points of the element
+    GFemElement elm9 = new GFemElement();
+    elm9.setParametricElm(e9);
+    
+    ParametricElement e10 = new Quadrilateral();
+    ArrayList<ElementNode> inc10 = new ArrayList<ElementNode>();
+    inc10.add(new ElementNode(n17));
+    inc10.add(new ElementNode(n18));
+    inc10.add(new ElementNode(n3));
+    inc10.add(new ElementNode(n2));
+    int[] io10 = { 8, 8, 0 };
+    e10.setLabel("e10");
+    e10.setIntegrationOrder(io10);
+    e10.setIncidence(inc10);
+    e10.setAnalysisModel(am);
+    e10.setGlobalAnalysisModel(am);
+    e10.setShape(new Q4());
+    e10.setProblemDriver(pd);
+    e10.setConstitutiveModel(ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel()));
+    e10.addDegeneration(deg); // clones the degeneration of Model
+    // e10.init(); // creates the other integration points of the element
+    GFemElement elm10 = new GFemElement();
+    elm10.setParametricElm(e10);
 
     this.global.getElementsList().add(elm1);
     this.global.getElementsList().add(elm2);
@@ -644,6 +707,8 @@ public class SetuperTest {
     this.global.getElementsList().add(elm6);
     this.global.getElementsList().add(elm7);
     this.global.getElementsList().add(elm8);
+    this.global.getElementsList().add(elm9);
+    this.global.getElementsList().add(elm10);
 
     // Loadings
     FemLoading load1 = new FemLoading();
@@ -651,7 +716,7 @@ public class SetuperTest {
     load1.setLabel("load1");
     DoublePointValues dpv1 = new DoublePointValues();
     dpv1.addPointValue(0);
-    dpv1.addPointValue(2.5);
+    dpv1.addPointValue(2.25);
     dpv1.addPointValue(0.0);
     dpv1.addPointValue(0.0);
     dpv1.addPointValue(0.0);
@@ -665,7 +730,7 @@ public class SetuperTest {
     load2.setLabel("load2");
     DoublePointValues dpv2 = new DoublePointValues();
     dpv2.addPointValue(0.0);
-    dpv2.addPointValue(5.0);
+    dpv2.addPointValue(4.50);
     dpv2.addPointValue(0.0);
     dpv2.addPointValue(0.0);
     dpv2.addPointValue(0.0);

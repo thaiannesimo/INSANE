@@ -1,15 +1,10 @@
 package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 
-import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
-import br.ufmg.dees.insane.solution.SteadyState;
-import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuper;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
-import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuper;
+import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem2;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -34,8 +29,8 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
   public void execute() {
    
     this.solveGlobalProblem();
-    this.solveLocalProblem();
-    this.solveEnrichedGlobalProblem();
+   // this.solveLocalProblem();
+   // this.solveEnrichedGlobalProblem();
 //  System.out.println("Fim teste");
 
   }
@@ -49,7 +44,7 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
 
     System.out.println("\n \nSolving Initial Global Problem");
 
-    //this.setUpGlobalProblem();
+    this.setUpGlobalProblem();
     Model globalModel = globalLocalDataManager.getGlobalModel();
 
     globalAssembler.setModel(globalModel);
@@ -125,7 +120,7 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
     System.out.println("\n \nSolving Enriched Global Problem");
 
     //globalSetuper.setUpEnrichedGlobalProblem();
-//    ((GlobalSetuperGfem) globalSetuper).setLocalElementsStage3();
+    //((GlobalSetuperGfem) globalSetuper).setLocalElementsStage3();
     // globalSetuper.getAllEnrichedGlobalNodes();
     ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("8"));
@@ -134,7 +129,7 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
     ((GlobalSetuperGfem) globalSetuper).createGlDofs();
     // Atenção: o método setGlobalLocalEnrichment1() é referente ao enriquecimento GlobalLocalEnrichmentNotNestedIntegration
     ((GlobalSetuperGfem) globalSetuper).setGlobalLocalEnrichment1();
-//    ((GlobalSetuperGfem) globalSetuper).setStep3();
+    //((GlobalSetuperGfem) globalSetuper).setStep3();
     ((GlobalSetuperGfem) globalSetuper).removeDegenerations();
     
     Model globalModel = globalLocalDataManager.getGlobalModel();
@@ -156,6 +151,24 @@ public class GlobalLocalLinearNotNestedIntegration extends GlobalLocalSimulation
       System.out.println("Displacements: \n" + displacements);
       IVector v = ((GlobalSetuperGfem) globalSetuper).getPhysicalVector(displacements);
       System.out.println("Physical Displacements: \n" + v);
+      
+      // TESTE PARA VERFICAR O AUMENTO DE UM VETOR DE DESLOCAMENTOS
+//      IVector displacementsTeste = globalAssembler.getXu();
+//      int[] pos = new int[2];
+//      pos[0] = 45;
+//      pos[1] = 46;
+//      displacementsTeste.reduceOrder(pos);
+//      System.out.println("DisplacementsTeste: \n" + displacementsTeste);
+//      IVector v2 = ((GlobalSetuperGfem2) globalSetuper).getVectorwithDofExtra(displacementsTeste);
+//      System.out.println("DisplacementsTesteNovo: \n" + v2);
+      
+      
+      // TESTE PARA VERIFICAR O MAPEAMENTO DAS DEGENERACOES
+      //Model localModel = globalLocalDataManager.getLocalModelsList().get(0);
+      
+      //globalLocalDataManager.mapIntegrationPointsBetweenModels2(localModel, globalModel);
+      //System.out.println("teste2 \n");
+      
 
     } catch (Exception e) {
       e.printStackTrace();
