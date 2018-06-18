@@ -534,7 +534,7 @@ public class HpCloudModel extends MfreeModel {
     for (int i=0; i<this.getMfreeNodesList().size();i++){
       
       MfreeNode mfnode = this.getMfreeNodesList().get(i);
-   //   System.out.println("HpCloudModel: mfnode Label " + mfnode.getLabel() + " ******************************");
+      System.out.println("HpCloudModel: mfnode Label " + mfnode.getLabel() + " ******************************");
       ArrayList<ParametricElement> nodesElemList = this.getElementsSharingNode(mfnode);
     
       HashMap<String, Object> cloud = new  HashMap<String, Object>();
@@ -641,14 +641,14 @@ public class HpCloudModel extends MfreeModel {
     }
     
     
-    System.out.println(mfnode.getLabel() + " " + (2*maxDist+0.05));
+//    System.out.println(mfnode.getLabel() + " " + (2*maxDist+0.05));
   
 //    //Print Cloud to debug 
-//    System.out.print("[");
-//    for (int is = 0; is < mfreeNodeCloudAux.size(); is++) {
-//      System.out.print(mfreeNodeCloudAux.get(is).getLabel() + " ");
-//    }
-//    System.out.println("]");
+    System.out.print("[");
+    for (int is = 0; is < mfreeNodeCloudAux.size(); is++) {
+      System.out.print(mfreeNodeCloudAux.get(is).getLabel() + " ");
+    }
+    System.out.println("]");
 //   // end debug    
     }
     
