@@ -29,8 +29,8 @@ import java.util.ListIterator;
  * DiscontinuityByGFEM class and works only for two-dimensional models (Plane Stress and Plane
  * Strain).
  * 
- * The propagation status is defined according to Linear Elastic Fracture Mecanics concepts (Stress
- * Intesity Factos x Fracture Toughness).
+ * The propagation status is defined according to Linear Elastic Fracture Mechanics concepts (Stress
+ * Intensity Factors x Fracture Toughness).
  * 
  * @author Mohammad Malekan, Leandro Lopes, Felicio Barros - modified by Gabriela Fonseca
  * 
@@ -223,7 +223,7 @@ public class NewLefmCrackGrowthByGfem {
     }
 
     // Triggers the initial notch construction
-    this.buildNotch2();
+    this.buildNotch();
   }
 
   // ## BEGIN CLASS METHODS #
@@ -239,7 +239,7 @@ public class NewLefmCrackGrowthByGfem {
    * @author Leandro Lopes - modified by Gabriela Fonseca
    */
 
-  private void buildNotch2() {
+  private void buildNotch() {
 
     boolean onlyOneElement = false;
     IPoint3d pIni;
@@ -791,7 +791,7 @@ public class NewLefmCrackGrowthByGfem {
     }
 
     // Enriching the nodes.
-    this.enrichingNodes2(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedWithCrackEnrichmentFirstPoint,
+    this.enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedWithCrackEnrichmentFirstPoint,
         nodesToBeEnrichedWithCrackEnrichmentLastPoint);
 
     for (Element elem : elemDiscontinuity) {
@@ -1310,7 +1310,7 @@ public class NewLefmCrackGrowthByGfem {
 
             // Enriching the nodes
 
-            this.enrichingNodes2(nodesToBeEnrichedByHeaviside, nodesToBeEnrichedByCrackEnrFirstPoint,
+            this.enrichingNodes(nodesToBeEnrichedByHeaviside, nodesToBeEnrichedByCrackEnrFirstPoint,
                 nodesToBeEnrichedByCrackEnrLastPoint);
 
             propagationFirstPoint = false;
@@ -1734,7 +1734,7 @@ public class NewLefmCrackGrowthByGfem {
 
           // Enriching the nodes
 
-          this.enrichingNodes2(nodesToBeEnrichedByHeaviside, nodesToBeEnrichedByCrackEnrFirstPoint,
+          this.enrichingNodes(nodesToBeEnrichedByHeaviside, nodesToBeEnrichedByCrackEnrFirstPoint,
               nodesToBeEnrichedByCrackEnrLastPoint);
 
           // Prints all the enriched nodes of this discontinuity
@@ -2239,7 +2239,7 @@ public class NewLefmCrackGrowthByGfem {
    * @param nodesToBeEnrichedWithCrackEnrichmentLastPoint Nodes that will receive the Crack
    *        Enrichments related to the last crack tip point
    */
-  public void enrichingNodes2(ArrayList<Node> nodesToBeEnrichedWithHeaviside,
+  public void enrichingNodes(ArrayList<Node> nodesToBeEnrichedWithHeaviside,
       ArrayList<Node> nodesToBeEnrichedWithCrackEnrichmentFirstPoint,
       ArrayList<Node> nodesToBeEnrichedWithCrackEnrichmentLastPoint) {
 

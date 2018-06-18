@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
- * A class to compute Interaction integral, I, aiming to calculate mode I & II SIF for planes stress
+ * A class to compute Interaction Integral, I, aiming to calculate mode I & II SIF for planes stress
  * and plane strain problems.
  * 
  * @see A Finite Element Method for Crack Growth Without Remeshing (Moes, Dolbow and Belytschko
