@@ -534,7 +534,7 @@ public class HpCloudModel extends MfreeModel {
     for (int i=0; i<this.getMfreeNodesList().size();i++){
       
       MfreeNode mfnode = this.getMfreeNodesList().get(i);
-      System.out.println("HpCloudModel: mfnode Label " + mfnode.getLabel() + " ******************************");
+   //   System.out.println("HpCloudModel: mfnode Label " + mfnode.getLabel() + " ******************************");
       ArrayList<ParametricElement> nodesElemList = this.getElementsSharingNode(mfnode);
     
       HashMap<String, Object> cloud = new  HashMap<String, Object>();
@@ -632,17 +632,38 @@ public class HpCloudModel extends MfreeModel {
 //    }
     mfnode.setNodeValues(Node.CLOUD, mfreeNodeCloudAux);
     
-    //Print Cloud to debug 
-    System.out.print("[");
+    double maxDist = 0.0;
     for (int is = 0; is < mfreeNodeCloudAux.size(); is++) {
-      System.out.print(mfreeNodeCloudAux.get(is).getLabel() + " ");
+      double dist = this.getDist(mfnode.getPoint(), mfreeNodeCloudAux.get(is).getPoint());
+      if(dist>maxDist){
+        maxDist = dist;
+      }
     }
-    System.out.println("]");
-   // end debug    
+    
+    
+    System.out.println(mfnode.getLabel() + " " + (2*maxDist+0.05));
+  
+//    //Print Cloud to debug 
+//    System.out.print("[");
+//    for (int is = 0; is < mfreeNodeCloudAux.size(); is++) {
+//      System.out.print(mfreeNodeCloudAux.get(is).getLabel() + " ");
+//    }
+//    System.out.println("]");
+//   // end debug    
     }
     
    
     
+  }
+  
+  public double getDist(IPoint3d n0, IPoint3d n1){
+    double dist = 0.0; 
+    
+    double dx = n0.getX() - n1.getX();
+    double dy = n0.getY() - n1.getY();
+    
+    dist = Math.sqrt(dx*dx+ dy*dy); 
+    return dist;
   }
   
   public ArrayList<ParametricElement> getElementsSharingNode(MfreeNode mfnode) {
@@ -674,6 +695,7 @@ public class HpCloudModel extends MfreeModel {
   //setting sides 
   for (int j=0; j<this.getMfreeElementsList().size();j++){
     ParametricElement e = (ParametricElement) this.getMfreeElementsList().get(j);
+    System.out.println("e: " + e.getLabel());
     
     ArrayList<ElementNode> incidence = e.getIncidence();
           

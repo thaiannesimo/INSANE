@@ -463,8 +463,6 @@ public class GFemAssembler extends FemAssembler {
     return (efv);
   }
 
-
-
   /**
    * Adds restraints.
    * @param vc value combination
@@ -747,6 +745,7 @@ public class GFemAssembler extends FemAssembler {
         // for (int i = dpv.getSize(); i < dof; i++) {
         // dpvEnrich.setPointValueAsDouble(i, 0.0);
         // }
+        System.out.println("gfemassembler: n: " + node.getLabel());
         node.addNodeValues(Node.DUAL_VARIABLE, dpv);
       }
 
