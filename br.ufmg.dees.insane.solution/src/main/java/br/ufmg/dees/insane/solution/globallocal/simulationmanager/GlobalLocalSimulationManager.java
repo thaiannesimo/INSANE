@@ -9,7 +9,7 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.solution.Solution;
@@ -127,7 +127,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   // BEGIN GMF - Crack Propagation
 
-  protected String discontinuityType = LefmCrackGrowthByGfem.class.getSimpleName();
+  protected String discontinuityType = NewLefmCrackGrowthByGfem.class.getSimpleName();
 
   protected String discontinuityLabel;
   protected IPoint3d initialFirstPoint;

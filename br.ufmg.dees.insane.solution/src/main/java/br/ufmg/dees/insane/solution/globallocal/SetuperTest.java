@@ -14,7 +14,7 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Q4;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
@@ -174,53 +174,41 @@ public class SetuperTest {
 
     // Enrichment
 
-    PolynomialEnrichment enrich = new PolynomialEnrichment();
-    enrich.setLabel("poly");
-    ArrayList<Integer> parX = new ArrayList<Integer>();
-    parX.add(1);
-    parX.add(0);
-    ArrayList<Integer> parY = new ArrayList<Integer>();
-    parY.add(0);
-    parY.add(1);
-    ArrayList<Integer> parZ = new ArrayList<Integer>();
-    parZ.add(0);
-    parZ.add(0);
-    enrich.setEnrichmentParameters(parX, parY, parZ);
+//    PolynomialEnrichment enrich = new PolynomialEnrichment();
+//    enrich.setLabel("poly");
+//    ArrayList<Integer> parX = new ArrayList<Integer>();
+//    parX.add(1);
+//    parX.add(0);
+//    ArrayList<Integer> parY = new ArrayList<Integer>();
+//    parY.add(0);
+//    parY.add(1);
+//    ArrayList<Integer> parZ = new ArrayList<Integer>();
+//    parZ.add(0);
+//    parZ.add(0);
+//    enrich.setEnrichmentParameters(parX, parY, parZ);
     ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-    enrichList.add(enrich);
+//    enrichList.add(enrich);
     this.glsm.setLocalEnrichmentsList(enrichList);
 
     // Crack Propagation
 
-    String discontinuityType = LefmCrackGrowthByGfem.class.getSimpleName();
+    String discontinuityType = NewLefmCrackGrowthByGfem.class.getSimpleName();
     this.glsm.setDiscontinuityType(discontinuityType);
 
     String label = "D1";
     this.glsm.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(9, 9.75, 0.0);
+    IPoint3d firstPoint = new IPoint3d(0, 9.75, 0.0);
     this.glsm.setInitialFirstPoint(firstPoint);
 
     double firstTheta = 0.0;
     this.glsm.setInitialFirstTheta(firstTheta);
 
-    double firstQ = 0.33333;
-    this.glsm.setFirstQ(firstQ);
-
-    double firstLambda = 0.2;
-    this.glsm.setFirstLambda(firstLambda);
-
-    IPoint3d secondPoint = new IPoint3d(7.75, 9.75, 0.0);
+    IPoint3d secondPoint = new IPoint3d(0.8, 9.75, 0.0);
     this.glsm.setInitialSecondPoint(secondPoint);
 
-    double secondTheta = 3.14159265359;
+    double secondTheta = 0.0;
     this.glsm.setInitialSecondTheta(secondTheta);
-
-    double secondQ = 0.33333;
-    this.glsm.setSecondQ(secondQ);
-
-    double secondLambda = 0.5;
-    this.glsm.setSecondLambda(secondLambda);
 
     int fracModes = 4;
     this.glsm.setFracModes(fracModes);
@@ -330,10 +318,10 @@ public class SetuperTest {
 
     Node n16 = new Node(new IPoint3d(0.000000, 0.000000, 0.000000));
     n16.setLabel("16");
-    
+
     Node n17 = new Node(new IPoint3d(4.5000000, 0.000000, 0.000000));
     n17.setLabel("17");
-    
+
     Node n18 = new Node(new IPoint3d(9.000000, 0.000000, 0.000000));
     n18.setLabel("18");
     // dof's
@@ -361,24 +349,12 @@ public class SetuperTest {
     BooleanPointValues tt = new BooleanPointValues(); // Nó 1
     tt.addPointValue(true);
     tt.addPointValue(true);
-    tt.addPointValue(true);
-    tt.addPointValue(true);
-    tt.addPointValue(false);
-    tt.addPointValue(false);
     BooleanPointValues ff = new BooleanPointValues(); // Nós 4 a 15
-    ff.addPointValue(false);
-    ff.addPointValue(false);
-    ff.addPointValue(false);
-    ff.addPointValue(false);
     ff.addPointValue(false);
     ff.addPointValue(false);
     BooleanPointValues ft = new BooleanPointValues(); // Nós 2 e 3
     ft.addPointValue(false);
     ft.addPointValue(true);
-    ft.addPointValue(false);
-    ft.addPointValue(true);
-    ft.addPointValue(false);
-    ft.addPointValue(false);
 
     n1.setNodeValues(Node.RESTRAINTS, ff);
     n2.setNodeValues(Node.RESTRAINTS, ff);
@@ -399,22 +375,22 @@ public class SetuperTest {
     n17.setNodeValues(Node.RESTRAINTS, ft);
     n18.setNodeValues(Node.RESTRAINTS, ft);
 
-    EnrichmentType enrich = null;
-    enrich = new PolynomialEnrichment();
-    enrich.setLabel("poly");
-    ArrayList<Integer> parX = new ArrayList<Integer>();
-    parX.add(1);
-    parX.add(0);
-    ArrayList<Integer> parY = new ArrayList<Integer>();
-    parY.add(0);
-    parY.add(1);
-    ArrayList<Integer> parZ = new ArrayList<Integer>();
-    parZ.add(0);
-    parZ.add(0);
-    enrich.setEnrichmentParameters(parX, parY, parZ);
+    // EnrichmentType enrich = null;
+    // enrich = new PolynomialEnrichment();
+    // enrich.setLabel("poly");
+    // ArrayList<Integer> parX = new ArrayList<Integer>();
+    // parX.add(1);
+    // parX.add(0);
+    // ArrayList<Integer> parY = new ArrayList<Integer>();
+    // parY.add(0);
+    // parY.add(1);
+    // ArrayList<Integer> parZ = new ArrayList<Integer>();
+    // parZ.add(0);
+    // parZ.add(0);
+    // enrich.setEnrichmentParameters(parX, parY, parZ);
     ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-    enrichList.add(enrich);
-    this.global.add(enrich);
+    // enrichList.add(enrich);
+    // this.global.add(enrich);
 
     n1.setNodeValues(Node.ENRICHMENT_TYPE, enrichList);
     n2.setNodeValues(Node.ENRICHMENT_TYPE, enrichList);
@@ -435,35 +411,35 @@ public class SetuperTest {
     n17.setNodeValues(Node.ENRICHMENT_TYPE, enrichList);
     n18.setNodeValues(Node.ENRICHMENT_TYPE, enrichList);
 
-    DoublePointValues dpv = new DoublePointValues();
-    double h = 5.955;
-    dpv.addPointValue(h);
-    n1.setNodeValues(Node.SCALING_FACTOR, dpv);
-    n2.setNodeValues(Node.SCALING_FACTOR, dpv);
-    n3.setNodeValues(Node.SCALING_FACTOR, dpv);
-    n4.setNodeValues(Node.SCALING_FACTOR, dpv);
-    n5.setNodeValues(Node.SCALING_FACTOR, dpv);
-    n6.setNodeValues(Node.SCALING_FACTOR, dpv);
-    n7.setNodeValues(Node.SCALING_FACTOR, dpv);
-    n8.setNodeValues(Node.SCALING_FACTOR, dpv);
-    n9.setNodeValues(Node.SCALING_FACTOR, dpv);
-    n10.setNodeValues(Node.SCALING_FACTOR, dpv);
-    n11.setNodeValues(Node.SCALING_FACTOR, dpv);
-    n12.setNodeValues(Node.SCALING_FACTOR, dpv);
-    n13.setNodeValues(Node.SCALING_FACTOR, dpv);
-    n14.setNodeValues(Node.SCALING_FACTOR, dpv);
-    n15.setNodeValues(Node.SCALING_FACTOR, dpv);
-    n16.setNodeValues(Node.SCALING_FACTOR, dpv);
-    n17.setNodeValues(Node.SCALING_FACTOR, dpv);
-    n18.setNodeValues(Node.SCALING_FACTOR, dpv);
+    // DoublePointValues dpv = new DoublePointValues();
+    // double h = 5.955;
+    // dpv.addPointValue(h);
+    // n1.setNodeValues(Node.SCALING_FACTOR, dpv);
+    // n2.setNodeValues(Node.SCALING_FACTOR, dpv);
+    // n3.setNodeValues(Node.SCALING_FACTOR, dpv);
+    // n4.setNodeValues(Node.SCALING_FACTOR, dpv);
+    // n5.setNodeValues(Node.SCALING_FACTOR, dpv);
+    // n6.setNodeValues(Node.SCALING_FACTOR, dpv);
+    // n7.setNodeValues(Node.SCALING_FACTOR, dpv);
+    // n8.setNodeValues(Node.SCALING_FACTOR, dpv);
+    // n9.setNodeValues(Node.SCALING_FACTOR, dpv);
+    // n10.setNodeValues(Node.SCALING_FACTOR, dpv);
+    // n11.setNodeValues(Node.SCALING_FACTOR, dpv);
+    // n12.setNodeValues(Node.SCALING_FACTOR, dpv);
+    // n13.setNodeValues(Node.SCALING_FACTOR, dpv);
+    // n14.setNodeValues(Node.SCALING_FACTOR, dpv);
+    // n15.setNodeValues(Node.SCALING_FACTOR, dpv);
+    // n16.setNodeValues(Node.SCALING_FACTOR, dpv);
+    // n17.setNodeValues(Node.SCALING_FACTOR, dpv);
+    // n18.setNodeValues(Node.SCALING_FACTOR, dpv);
 
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
-    spv.addPointValue("e1");
-    spv.addPointValue("e2");
-    spv.addPointValue("e3");
-    spv.addPointValue("e4");
+    // spv.addPointValue("e1");
+    // spv.addPointValue("e2");
+    // spv.addPointValue("e3");
+    // spv.addPointValue("e4");
 
     n1.setNodeValues(Node.DOF_LABELS, spv);
     n2.setNodeValues(Node.DOF_LABELS, spv);
@@ -505,7 +481,7 @@ public class SetuperTest {
     inc1.add(new ElementNode(n2));
     inc1.add(new ElementNode(n5));
     inc1.add(new ElementNode(n4));
-    int[] io1 = { 8, 8, 0 };
+    int[] io1 = { 4, 4, 0 };
     e1.setLabel("e1");
     e1.setIntegrationOrder(io1);
     e1.setIncidence(inc1);
@@ -525,7 +501,7 @@ public class SetuperTest {
     inc2.add(new ElementNode(n3));
     inc2.add(new ElementNode(n6));
     inc2.add(new ElementNode(n5));
-    int[] io2 = { 8, 8, 0 };
+    int[] io2 = { 4, 4, 0 };
     e2.setLabel("e2");
     e2.setIntegrationOrder(io2);
     e2.setIncidence(inc2);
@@ -545,7 +521,7 @@ public class SetuperTest {
     inc3.add(new ElementNode(n5));
     inc3.add(new ElementNode(n8));
     inc3.add(new ElementNode(n7));
-    int[] io3 = { 8, 8, 0 };
+    int[] io3 = { 4, 4, 0 };
     e3.setLabel("e3");
     e3.setIntegrationOrder(io3);
     e3.setIncidence(inc3);
@@ -565,7 +541,7 @@ public class SetuperTest {
     inc4.add(new ElementNode(n6));
     inc4.add(new ElementNode(n9));
     inc4.add(new ElementNode(n8));
-    int[] io4 = { 8, 8, 0 };
+    int[] io4 = { 4, 4, 0 };
     e4.setLabel("e4");
     e4.setIntegrationOrder(io4);
     e4.setIncidence(inc4);
@@ -585,7 +561,7 @@ public class SetuperTest {
     inc5.add(new ElementNode(n8));
     inc5.add(new ElementNode(n11));
     inc5.add(new ElementNode(n10));
-    int[] io5 = { 8, 8, 0 };
+    int[] io5 = { 4, 4, 0 };
     e5.setLabel("e5");
     e5.setIntegrationOrder(io5);
     e5.setIncidence(inc5);
@@ -605,7 +581,7 @@ public class SetuperTest {
     inc6.add(new ElementNode(n9));
     inc6.add(new ElementNode(n12));
     inc6.add(new ElementNode(n11));
-    int[] io6 = { 8, 8, 0 };
+    int[] io6 = { 4, 4, 0 };
     e6.setLabel("e6");
     e6.setIntegrationOrder(io6);
     e6.setIncidence(inc6);
@@ -625,7 +601,7 @@ public class SetuperTest {
     inc7.add(new ElementNode(n11));
     inc7.add(new ElementNode(n14));
     inc7.add(new ElementNode(n13));
-    int[] io7 = { 8, 8, 0 };
+    int[] io7 = { 4, 4, 0 };
     e7.setLabel("e7");
     e7.setIntegrationOrder(io7);
     e7.setIncidence(inc7);
@@ -645,7 +621,7 @@ public class SetuperTest {
     inc8.add(new ElementNode(n12));
     inc8.add(new ElementNode(n15));
     inc8.add(new ElementNode(n14));
-    int[] io8 = { 8, 8, 0 };
+    int[] io8 = { 4, 4, 0 };
     e8.setLabel("e8");
     e8.setIntegrationOrder(io8);
     e8.setIncidence(inc8);
@@ -658,14 +634,14 @@ public class SetuperTest {
     // e8.init(); // creates the other integration points of the element
     GFemElement elm8 = new GFemElement();
     elm8.setParametricElm(e8);
-    
+
     ParametricElement e9 = new Quadrilateral();
     ArrayList<ElementNode> inc9 = new ArrayList<ElementNode>();
     inc9.add(new ElementNode(n16));
     inc9.add(new ElementNode(n17));
     inc9.add(new ElementNode(n2));
     inc9.add(new ElementNode(n1));
-    int[] io9 = { 8, 8, 0 };
+    int[] io9 = { 4, 4, 0 };
     e9.setLabel("e9");
     e9.setIntegrationOrder(io9);
     e9.setIncidence(inc9);
@@ -678,14 +654,14 @@ public class SetuperTest {
     // e9.init(); // creates the other integration points of the element
     GFemElement elm9 = new GFemElement();
     elm9.setParametricElm(e9);
-    
+
     ParametricElement e10 = new Quadrilateral();
     ArrayList<ElementNode> inc10 = new ArrayList<ElementNode>();
     inc10.add(new ElementNode(n17));
     inc10.add(new ElementNode(n18));
     inc10.add(new ElementNode(n3));
     inc10.add(new ElementNode(n2));
-    int[] io10 = { 8, 8, 0 };
+    int[] io10 = { 4, 4, 0 };
     e10.setLabel("e10");
     e10.setIntegrationOrder(io10);
     e10.setIncidence(inc10);
