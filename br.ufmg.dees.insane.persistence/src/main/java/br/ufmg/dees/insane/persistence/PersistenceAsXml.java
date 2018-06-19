@@ -225,6 +225,7 @@ import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.globallocal.GfemParametricNotNestedIntegration;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.globallocal.GfemPhysicallyNonLinearNotNestedIntegration;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.gfemmodel.shape.NewEnrichedShape;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudHexahedralCell;
@@ -4675,6 +4676,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               PrescribedDegeneration pdg = new PrescribedDegeneration();
               dg = pdg;
             } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim()
+                .equals(GlobalLocalDegeneration.class.getSimpleName())) {
+              PrescribedDegeneration pdg = new GlobalLocalDegeneration();
+              dg = pdg;
+            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim()
                 .equals("NonLinearPrescribedDegeneration")) {
               NonLinearPrescribedDegeneration pdg = new NonLinearPrescribedDegeneration();
               dg = pdg;
@@ -5233,6 +5238,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
             if (this.getModel().getProblemDriver() instanceof GFemParametric
                 || this.getModel().getProblemDriver() instanceof GFemPhysicallyNonLinear) {
+              Element oldElm = elm;
+              elm = new GFemElement();
+              elm.setParametricElm(oldElm);
+            }
+            //Larissa
+            if (this.getModel().getProblemDriver() instanceof GfemParametricNotNestedIntegration
+                || this.getModel().getProblemDriver() instanceof GfemPhysicallyNonLinearNotNestedIntegration) {
               Element oldElm = elm;
               elm = new GFemElement();
               elm.setParametricElm(oldElm);
