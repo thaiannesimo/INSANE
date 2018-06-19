@@ -370,6 +370,24 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
       
       return glSimulationManager;
     }
+    
+    // GlobalLocalPhysicallyNonlinearTesteLarissa2 - entrada pela persistence
+    if (glsmType.equals(GlobalLocalPhyssicallyNonLinearTesteLarissa2.class.getSimpleName())) {
+      glSimulationManager = new GlobalLocalPhyssicallyNonLinearTesteLarissa2();
+      globalSetuper.setGlobalLocalSimulationManager(glSimulationManager);
+      localSetuper.setGlobalLocalSimulationManager(glSimulationManager);
+      glSimulationManager.setGlobalProblemSetuper(globalSetuper);
+      glSimulationManager.setLocalProblemSetuper(localSetuper);
+      glSimulationManager.setGlobalLocalDataManager(glDataManager);
+      Solution solutionGlobal = new StaticEquilibriumPath();
+      Solution solutionLocal = new SteadyStateSecant();
+      glSimulationManager.setGlobalSolution(solutionGlobal);
+      glSimulationManager.setLocalSolution(solutionLocal);
+      glSimulationManager.setGlobalAssembler(globalAssembler);
+      glSimulationManager.setLocalAssembler(localAssembler);
+      
+      return glSimulationManager;
+    }
 
 
     System.out.println("GLSM null!");
