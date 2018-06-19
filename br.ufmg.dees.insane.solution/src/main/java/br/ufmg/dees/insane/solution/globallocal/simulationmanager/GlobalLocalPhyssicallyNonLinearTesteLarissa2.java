@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
@@ -40,26 +41,27 @@ public class GlobalLocalPhyssicallyNonLinearTesteLarissa2 extends GlobalLocalSim
 
     System.out.println("\n \nSolving Initial Global Problem");
 
-    // ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
-    //// globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("8"));
-    // globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("9"));
-    //// globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("13"));
-    // this.setGlobalEnrichedNodes(globalEnrichedNodes);
-    //
-    // ((GlobalSetuperGfem) globalSetuper).createGlDofs();
-    // // Atenção: o método setGlobalLocalEnrichment1() é referente ao enriquecimento
-    // GlobalLocalEnrichmentNotNestedIntegration
-    // ((GlobalSetuperGfem2) globalSetuper).setGlobalLocalEnrichment();
+    ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
+    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("25"));
+    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("26"));
+    //globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("28"));
+    //globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("30"));
+    //globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("32"));
+    this.setGlobalEnrichedNodes(globalEnrichedNodes);
+
+    ((GlobalSetuperGfem) globalSetuper).createGlDofs();
+    // Atenção: o método setGlobalLocalEnrichment1() é referente ao enriquecimento GlobalLocalEnrichmentNotNestedIntegration
+    ((GlobalSetuperGfem2) globalSetuper).setGlobalLocalEnrichment();
 
     Model globalModel = globalLocalDataManager.getGlobalModel();
 
     globalAssembler.setModel(globalModel);
     globalAssembler.init();
-    
+
     this.setUpLocalProblem();
     ((GlobalSetuperGfem) globalSetuper).setLocalandGlobalElementInTheDegenerationGlobal();
 
-    ((EquilibriumPath) globalSolution).setNumMaxSteps(50);
+    ((EquilibriumPath) globalSolution).setNumMaxSteps(100);
     // Step step = new StandardNewtonRaphsonGlobalLocalNew();
     Step step = new StandardNewtonRaphsonGLLarissa();
 
@@ -70,7 +72,7 @@ public class GlobalLocalPhyssicallyNonLinearTesteLarissa2 extends GlobalLocalSim
     // ((StandardNewtonRaphsonGlobalLocalNew) step).setLocalSolver(localSolution);
 
     step.setSolverAdapter(new GfemSolverAdapter());
-    step.setNumMaxIterations(50);
+    step.setNumMaxIterations(100);
     step.setTolerance(0.0001);
     step.setConvType((byte) 2);
     step.setEquilibriumType((byte) 2);
@@ -81,7 +83,7 @@ public class GlobalLocalPhyssicallyNonLinearTesteLarissa2 extends GlobalLocalSim
     // IterativeStrategy is = new CilindricalArcLengthControl();
     ((DisplacementControlGlobalLocal) is).setNodeControl("1");
     ((DisplacementControlGlobalLocal) is).setDirectionControl(2);
-    is.setLoadFactor(0.02);
+    is.setLoadFactor(0.01);
     // is.setLoadFactor(0.25);
     isList.add(is);
     IterativeStrategy[] isVector = new IterativeStrategy[isList.size()];
@@ -97,7 +99,7 @@ public class GlobalLocalPhyssicallyNonLinearTesteLarissa2 extends GlobalLocalSim
     // teste para calculo da equacao de controle
     int numberEq = ((GlobalSetuperGfem2) globalSetuper).getEquationControl(2, "1");
     ((DisplacementControlGlobalLocal) is).setEqCtrl(numberEq);
-    
+
     Model localModel = globalLocalDataManager.getLocalModelsList().get(0);
 
     localAssembler.setModel(localModel);
