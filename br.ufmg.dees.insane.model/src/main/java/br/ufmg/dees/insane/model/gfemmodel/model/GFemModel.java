@@ -24,9 +24,8 @@ package br.ufmg.dees.insane.model.gfemmodel.model;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.FemValues;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.util.values.ValueCombination;
@@ -61,7 +60,7 @@ public class GFemModel extends FemModel {
 
   /** This FemModel's discontinuity by GFEM list. */
   private final ArrayList<DiscontinuityByGfem> discontinuities = new ArrayList<DiscontinuityByGfem>();
-  private final ArrayList<CrackGrowthByGfem> discontinuities1 = new ArrayList<CrackGrowthByGfem>();
+  private  ArrayList<NewLefmCrackGrowthByGfem> discontinuitiesNewLefmCrack = new ArrayList<NewLefmCrackGrowthByGfem>();
 
   /** DiscontinuityType. */
   private String discontinuityType;
@@ -78,9 +77,9 @@ public class GFemModel extends FemModel {
    * nucleated.
    */
   private boolean onlyOneCrack = false;
-
-  // GMF
-  private final ArrayList<LefmCrackGrowthByGfem> discontinuitiesLEFMcrack = new ArrayList<LefmCrackGrowthByGfem>();
+  
+  
+  private boolean enrichingNodes;
 
   /**
    * getEnrichList.
@@ -171,8 +170,11 @@ public class GFemModel extends FemModel {
         } else if (this.discontinuities.size() == 0) {
           this.evaluateCracksNucleation();
         }
-      } else if (this.getDiscontinuityType().equals(LefmCrackGrowthByGfem.class.getSimpleName())) {
-        this.evaluateCracksPropagationLEFM();
+
+      }
+
+      else if (this.getDiscontinuityType().equals(NewLefmCrackGrowthByGfem.class.getSimpleName())) {
+        this.evaluateCracksPropagationNewLefm();
       }
     }
   }
@@ -358,15 +360,6 @@ public class GFemModel extends FemModel {
   }
 
   /**
-   * Returns the discontinuities1.
-   * 
-   * @return the discontinuities1
-   */
-  public ArrayList<CrackGrowthByGfem> getDiscontinuities1() {
-    return discontinuities1;
-  }
-
-  /**
    * setWithCrackPropagation.
    * 
    * @param withCrackPropagation the withCrackPropagation to set
@@ -412,6 +405,15 @@ public class GFemModel extends FemModel {
   }
 
   /**
+   * Method responsible for evaluating the cracks propagation for LEFMcrackGrowthByGfem
+   */
+  private void evaluateCracksPropagationNewLefm() throws Exception {
+    for (int i = 0; i < discontinuitiesNewLefmCrack.size(); i++) {
+      discontinuitiesNewLefmCrack.get(i).update();
+    }
+  }
+
+  /**
    * Method responsible for evaluating the cracks nucleation phenomenon.
    */
   private void evaluateCracksNucleation() {
@@ -435,19 +437,21 @@ public class GFemModel extends FemModel {
 
   public void setDiscontinuityType(String discontinuityType) {
     this.discontinuityType = discontinuityType;
-    // this.element.setDiscontinuityType(discontinuityType);
-  }
-
-  public ArrayList<LefmCrackGrowthByGfem> getDiscontinuitiesLEFMcrack() {
-    return discontinuitiesLEFMcrack;
-  }
-
-  /**
-   * Method responsible for evaluating the cracks propagation for LEFMcrackGrowthByGfem
-   */
-  private void evaluateCracksPropagationLEFM() throws Exception {
-    for (int i = 0; i < discontinuitiesLEFMcrack.size(); i++) {
-      discontinuitiesLEFMcrack.get(i).update();
+    for (int i = 0; i < this.getNumberOfElements(); i++) {
+      ((GFemElement) this.getElementsList().get(i)).setDiscontinuityType(discontinuityType);
     }
   }
+
+  public ArrayList<NewLefmCrackGrowthByGfem> getDiscontinuitiesNewLefmCrack() {
+    return discontinuitiesNewLefmCrack;
+  }
+
+  public boolean isEnrichingNodes() {
+    return enrichingNodes;
+  }
+
+  public void setEnrichingNodes(boolean enrichingNodes) {
+    this.enrichingNodes = enrichingNodes;
+  }
+
 }
