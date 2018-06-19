@@ -86,6 +86,7 @@ public class PostpController extends Controller {
   private VerticesComposer verticesComposer;
   private VerticesStateComposer verticesStateComposer;
   private DegenerationComposer degenerationComposer;
+  private CrackDirectionComposer crackDirectionComposer;
   private ModalAnalysisComposer modalAnalysisComposer;
   // private ElementValuesComposer elementValuesComposer;
   // private MeshTriangleComposer meshTriangleComposer;
@@ -171,6 +172,9 @@ public class PostpController extends Controller {
 
     degenerationComposer = new DegenerationComposer(this.view, this.model);
     this.addComposer(degenerationComposer);
+    
+    crackDirectionComposer = new CrackDirectionComposer(this.view, this.model);
+    this.addComposer(crackDirectionComposer);
 
     // nodalLoadsComposer = new NodalLoadsComposer(this.view, this.model);
     // this.addComposer(nodalLoadsComposer);
