@@ -106,6 +106,10 @@ public class DiscontinuityByGfem {
 
   /** The second point of discontinuity in the element. */
   public static final String ELM_SECOND_POINT = "ELM_SECOND_POINT";
+  
+  public String getThisClassLabel() {
+    return "DiscontinuityByGfem";
+  }
 
   /**
    * The default constructor of this Discontinuity.
