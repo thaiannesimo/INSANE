@@ -187,6 +187,7 @@ public class StandardNewtonRaphsonGLLarissa extends Observable implements Step, 
         return;
       }
     }
+    
   }
 
   public IVector getXp() {
@@ -693,9 +694,6 @@ public class StandardNewtonRaphsonGLLarissa extends Observable implements Step, 
   public void setLocalSolver(Solution localSolver) {
     this.localSolver = localSolver;
   }
-  
-  
-  
   
 
 }

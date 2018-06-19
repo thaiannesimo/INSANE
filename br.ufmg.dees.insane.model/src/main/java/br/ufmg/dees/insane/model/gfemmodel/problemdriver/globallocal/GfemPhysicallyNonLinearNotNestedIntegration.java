@@ -24,7 +24,7 @@ public class GfemPhysicallyNonLinearNotNestedIntegration extends GfemParametricN
 
   @Override
   public String getLabel() {
-    return "GFEMPhysicallyNonLinearNotNestedIntegration";
+    return GfemPhysicallyNonLinearNotNestedIntegration.class.getSimpleName();
   }
 
   @Override
