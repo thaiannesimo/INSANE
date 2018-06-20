@@ -47,15 +47,15 @@ public class GlobalLocalPhyssicallyNonLinearTesteLarissa extends GlobalLocalSimu
 
     System.out.println("\n \nSolving Initial Global Problem");
     
-//    ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
-////    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("8"));
-//    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("9"));
-////    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("13"));
-//    this.setGlobalEnrichedNodes(globalEnrichedNodes);
-//    
-//    ((GlobalSetuperGfem) globalSetuper).createGlDofs();
-//    // Atenção: o método setGlobalLocalEnrichment1() é referente ao enriquecimento GlobalLocalEnrichmentNotNestedIntegration
-//    ((GlobalSetuperGfem2) globalSetuper).setGlobalLocalEnrichment();
+    ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
+//    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("8"));
+    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("9"));
+//    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("13"));
+    this.setGlobalEnrichedNodes(globalEnrichedNodes);
+    
+    ((GlobalSetuperGfem) globalSetuper).createGlDofs();
+    // Atenção: o método setGlobalLocalEnrichment1() é referente ao enriquecimento GlobalLocalEnrichmentNotNestedIntegration
+    ((GlobalSetuperGfem2) globalSetuper).setGlobalLocalEnrichment();
 
     Model globalModel = globalLocalDataManager.getGlobalModel();
 
@@ -75,10 +75,10 @@ public class GlobalLocalPhyssicallyNonLinearTesteLarissa extends GlobalLocalSimu
     
     
     step.setSolverAdapter(new GfemSolverAdapter());
-    step.setNumMaxIterations(100);
+    step.setNumMaxIterations(50);
     step.setTolerance(0.0001);
     step.setConvType((byte) 2);
-    step.setEquilibriumType((byte) 1);
+    step.setEquilibriumType((byte) 2);
     ((StaticEquilibriumPath) globalSolution).setStep(step);
     ArrayList<IterativeStrategy> isList = new ArrayList<IterativeStrategy>();
     //IterativeStrategy is = new LoadControl();

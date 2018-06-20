@@ -131,7 +131,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
     this.step.setConstantLoad(this.getAssembler().setConstantLoad());
     
     // Larissa
-    String summary = "m = [";
+    String summary = "m = [0, 0;";
 
     do {
       if (step.getAssembler() instanceof XFemAssembler) {
@@ -164,6 +164,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
     
     // Larissa 
     summary += "];";
+    System.out.println(summary);
   }
 
   /**

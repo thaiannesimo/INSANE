@@ -53,6 +53,16 @@ public class GlobalLocalTestePersistence {
     GlobalLocalTestePersistence smTest = new GlobalLocalTestePersistence();
     smTest.prepareTest();
     smTest.simulationManager.addObserver(p);
+    
+    // Configuring persistence
+    String path = System.getProperty("user.home") + File.separator + "InsaneSimulations";
+    p.setPath(path);
+    p.setModel(smTest.simulationManager.getGlobalLocalDataManager().getGlobalModel());
+    p.getModel().addObserver(p);
+    p.setSolution(smTest.simulationManager.getGlobalSolution());
+
+    // Setei o datamanager na persistencia
+    p.setGlobalLocaldataManager(smTest.simulationManager.getGlobalLocalDataManager());
     // Running tests
     smTest.testGlobalLocal();
   }
@@ -117,6 +127,10 @@ public class GlobalLocalTestePersistence {
     // Enrichment
     ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
     simulationManager.setLocalEnrichmentsList(enrichList);
+    
+ // SimilationManager - GlobalLocalLinearNotNestedIntegration
+    simulationManager.setGlobalSolverType(1);
+    simulationManager.setLocalSolverType(1);
 
   } // end setUp
 
