@@ -1147,7 +1147,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         printSteps = 1;
       }
 
-
       // Read "<Step ...>"
       OMElement stepElement = solElement.getFirstChildWithName(new QName(ns, "Step"));
       if (!(stepElement == null)) {
@@ -3652,8 +3651,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(ThermalIsotropicMaterial.EMISSIVITY, Double.parseDouble(text));
             }
-            
-         // Read "<FractureToughness ...>"
+
+            // Read "<FractureToughness ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "FractureToughness"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
@@ -5172,7 +5171,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               elm = new GFemElement();
               elm.setParametricElm(oldElm);
             }
-            //Larissa
+            // Larissa
             if (this.getModel().getProblemDriver() instanceof GfemParametricNotNestedIntegration
                 || this.getModel().getProblemDriver() instanceof GfemPhysicallyNonLinearNotNestedIntegration) {
               Element oldElm = elm;
@@ -7558,10 +7557,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 crackIncrement = Double.parseDouble(text);
               }
 
-              ((GFemModel) model).getDiscontinuitiesNewLefmCrack()
-                  .add(new NewLefmCrackGrowthByGfem(firstPoint, secondPoint, label, model, firstTheta0, lastTheta0,
-                      fracModes, integRadiusMult, singleOrDoubleCrackTip, crackIncrement));
-              ((GFemModel) model).setDiscontinuityType(DiscontinuityType);
+//              ((GFemModel) model).getDiscontinuitiesNewLefmCrack()
+//                  .add(new NewLefmCrackGrowthByGfem(firstPoint, secondPoint, label, model, firstTheta0, lastTheta0,
+//                      fracModes, integRadiusMult, singleOrDoubleCrackTip, crackIncrement));
+//              ((GFemModel) model).setDiscontinuityType(DiscontinuityType);
             }
           }
         }
@@ -11133,7 +11132,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         elmModel.addChild(elmDiscontinuityList);
 
         // Creating DOM elements "Discontinuity"
-        ListIterator<NewLefmCrackGrowthByGfem> discontinuities = ((GFemModel) model).getDiscontinuitiesNewLefmCrack().listIterator();
+        ListIterator<NewLefmCrackGrowthByGfem> discontinuities = ((GFemModel) model).getDiscontinuitiesNewLefmCrack()
+            .listIterator();
         ArrayList<IPoint3d> allPoints;
         while (discontinuities.hasNext()) {
           discontinuity = discontinuities.next();
