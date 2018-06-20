@@ -149,7 +149,7 @@ public class NewStressIntensityFactors {
     // Calculating SIFs
 
     double E = this.getElasticModule();
-
+    
     ArrayList<Double> stressIntensityFactors = new ArrayList<Double>();
 
     for (int i = 0; i < interactionIntegralAux.length; i++) {
