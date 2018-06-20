@@ -50,6 +50,10 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.FlatShellShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.globallocal.GfemParametricNotNestedIntegration;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.globallocal.GfemPhysicallyNonLinearNotNestedIntegration;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.gfemmodel.shape.NewEnrichedShape;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudHexahedralCell;
@@ -1555,8 +1559,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * element.
    */
   public void setProblemDriver() {
-    if (this.problemDriver.getLabel().equals("GFemParametricNotNestedIntegration")
-        || this.problemDriver.getLabel().equals("GFEMPhysicallyNonLinearNotNestedIntegration")) {
+    if (this.problemDriver.getLabel().equals(GfemParametricNotNestedIntegration.class.getSimpleName())
+        || this.problemDriver.getLabel().equals(GfemPhysicallyNonLinearNotNestedIntegration.class.getSimpleName())) {
       // changing simple shape to enriched shape
       Shape oldShape = this.getShape(); // store the old shape
       Shape newShape = new NewEnrichedShape(); // make the new shape (now the
@@ -1566,8 +1570,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
                                            // to construct the shapeFuction)
       this.shape = newShape; // now the shape is enriched too
     }
-    if (this.problemDriver.getLabel().equals("GFemParametric")
-        || this.problemDriver.getLabel().equals("GFEMPhysicallyNonLinear")) {
+    if (this.problemDriver.getLabel().equals(GFemParametric.class.getSimpleName())
+        || this.problemDriver.getLabel().equals(GFemPhysicallyNonLinear.class.getSimpleName())) {
       // changing simple shape to enriched shape
       Shape oldShape = this.getShape(); // store the old shape
       Shape newShape = new EnrichedShape(); // make the new shape (now the shape

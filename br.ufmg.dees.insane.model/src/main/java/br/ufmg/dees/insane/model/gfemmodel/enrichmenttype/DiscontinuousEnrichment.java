@@ -1,27 +1,22 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2007
- * Universidade Federal de Minas Gerais
- * Escola de Engenharia
- * Departamento de Engenharia de Estruturas
+ * Copyright (C) 2003-2007 Universidade Federal de Minas Gerais Escola de Engenharia Departamento de
+ * Engenharia de Estruturas
  * 
- * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.insane.dees.ufmg.br
+ * Author's email : insane@dees.ufmg.br Author's website : http://www.insane.dees.ufmg.br
  * 
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version 2
- * of the License, or any later version.
+ * This program is free software; you can redistribute it and/or modify it under the terms of the
+ * GNU General Public License as published by the Free Software Foundation; either version 2 of the
+ * License, or any later version.
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+ * even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ * General Public License for more details.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ * You should have received a copy of the GNU General Public License along with this program; if
+ * not, write to the Free Software Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA
+ * 02111-1307, USA.
  */
 package br.ufmg.dees.insane.model.gfemmodel.enrichmenttype;
 
@@ -31,7 +26,7 @@ import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -45,19 +40,20 @@ import java.util.ArrayList;
  * @since May 2015, last modified January 2017
  */
 public class DiscontinuousEnrichment extends EnrichmentType {
-  
+
   /** The label of this Enrichment. */
   private String label;
-  
+
   /** The discontinuity represented by this discontinuous enrichment. */
-  private LefmCrackGrowthByGfem discontinuityLEFM;
+  private NewLefmCrackGrowthByGfem newDiscontinuityLEFM;
   private DiscontinuityByGfem discontinuity;
   private String discontinuityType;
 
   @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element element) {
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element element) {
     ArrayList<Double> multipliers = new ArrayList<Double>();
-    
+
     IPoint3d firstPoint = null;
     IPoint3d secondPoint = null;
     IPoint3d analysisPoint = null;
@@ -65,148 +61,105 @@ public class DiscontinuousEnrichment extends EnrichmentType {
       if (this.discontinuity.getElemDiscontinuity().contains(element)) {
         firstPoint = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
         secondPoint = (IPoint3d) element.getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
-        analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());  
+        analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
       } else {
         for (int i = 0; i < this.discontinuity.getElemDiscontinuity().size(); i++) {
           if (this.discontinuity.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
-            firstPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i).getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
-            secondPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i).getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+            firstPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
+                .getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+            secondPoint = (IPoint3d) this.discontinuity.getElemDiscontinuity().get(i)
+                .getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
             break;
           }
         }
         analysisPoint = currentNode.getPoint();
       }
-      
-      IPoint3d ab = new IPoint3d(secondPoint.getX() - firstPoint.getX(), secondPoint.getY() - firstPoint.getY(), secondPoint.getZ() - firstPoint.getZ());
-      IPoint3d ac = new IPoint3d(analysisPoint.getX() - firstPoint.getX(), analysisPoint.getY() - firstPoint.getY(), analysisPoint.getZ() - firstPoint.getZ());
-      
+
+      IPoint3d ab = new IPoint3d(secondPoint.getX() - firstPoint.getX(), secondPoint.getY() - firstPoint.getY(),
+          secondPoint.getZ() - firstPoint.getZ());
+      IPoint3d ac = new IPoint3d(analysisPoint.getX() - firstPoint.getX(), analysisPoint.getY() - firstPoint.getY(),
+          analysisPoint.getZ() - firstPoint.getZ());
+
       double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
-      
+
       if (abxac < 0) { // On the right of the vector ab.
         multipliers.add(1.0);
-      } else {     // On the left or on the vector ab.
+      } else { // On the left or on the vector ab.
         multipliers.add(0.0);
       }
-    } else if (this.discontinuityType.equals(LefmCrackGrowthByGfem.class.getSimpleName())) {
-      //To have Discontinuity label only, without additional expression due to discontinuity type defined in LEFMcrackGrowthByGfem class
+
+      // GMF
+
+    } else if (this.discontinuityType.equals(NewLefmCrackGrowthByGfem.class.getSimpleName())) {
+      // To have Discontinuity label only, without additional expression due to discontinuity type
+      // defined in NewLefmCrackGrowthByGfem class
       String elemLabel = label.substring(0, label.length() - 8);
-      if (this.discontinuityLEFM.getElemDiscontinuity().contains(element)) {
-        if (element.getElementValues(elemLabel + "-" + LefmCrackGrowthByGfem.ELM_FIRST_POINT) != null) {
-          firstPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + LefmCrackGrowthByGfem.ELM_FIRST_POINT);
-        } else if (element.getElementValues(elemLabel + "-" + LefmCrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL) != null) {
-          firstPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + LefmCrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL);
+      if (this.newDiscontinuityLEFM.getElemDiscontinuity().contains(element)) {
+        if (element.getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT) != null) {
+          firstPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT);
+        } else if (element
+            .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL) != null) {
+          firstPoint = (IPoint3d) element
+              .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL);
         }
-//          ArrayList<ElementLine> currentElementEdges = element.getShape().getLines(element.getIncidence());
-//          IPoint3d pIni = null;
-//          IPoint3d pFin = null;
-//          IPoint3d intersection;
-//          for (int j = 0; j < currentElementEdges.size(); j++) {
-//            pIni = currentElementEdges.get(j).getNodes().get(0);
-//            pFin = currentElementEdges.get(j).getNodes().get(currentElementEdges.get(j).getNodes().size() - 1);
-//            intersection = ComputationalGeometry.intersectionIncludingExtension(firstPoint, secondPoint, pIni, pFin);
-//            if (ComputationalGeometry.isPointInOrOnPolygon(intersection, element.getVertices())) {
-//              if (!intersection.equals(firstPoint)) {
-//                firstPoint = intersection;
-//                break;
-//              }
-//            }
-//          }
-//        }
-          
-        //if there is ELM_SECOND_POINT, get and use this point. If not, use an extension of the ELM_SECOND_POINT_INTERNAL that connects
-        //to one of the element edges as the second point.
-        if (element.getElementValues(elemLabel + "-" + LefmCrackGrowthByGfem.ELM_SECOND_POINT) != null) {
-          secondPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + LefmCrackGrowthByGfem.ELM_SECOND_POINT);
-        } else if (element.getElementValues(elemLabel + "-" + LefmCrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL) != null) {
-          secondPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + LefmCrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL);
+
+        // if there is ELM_SECOND_POINT, get and use this point. If not, use an extension of the
+        // ELM_SECOND_POINT_INTERNAL that connects
+        // to one of the element edges as the second point.
+        if (element.getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT) != null) {
+          secondPoint = (IPoint3d) element
+              .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
+        } else if (element
+            .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL) != null) {
+          secondPoint = (IPoint3d) element
+              .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL);
         }
-//          ArrayList<ElementLine> currentElementEdges = element.getShape().getLines(element.getIncidence());
-//          IPoint3d pIni = null;
-//          IPoint3d pFin = null;
-//          IPoint3d intersection;
-//          for (int j = 0; j < currentElementEdges.size(); j++) {
-//            pIni = currentElementEdges.get(j).getNodes().get(0);
-//            pFin = currentElementEdges.get(j).getNodes().get(currentElementEdges.get(j).getNodes().size() - 1);
-//            intersection = ComputationalGeometry.intersectionIncludingExtension(firstPoint, secondPoint, pIni, pFin);
-//            if (ComputationalGeometry.isPointInOrOnPolygon(intersection, element.getVertices())) {
-//              if (!intersection.equals(firstPoint) || !intersection.equals(secondPoint)) {
-//                secondPoint = intersection;
-//                break;
-//              }
-//            }
-//          }
-//        }
-        
-        analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());  
+
+        analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
       } else {
-        for (int i = 0; i < this.discontinuityLEFM.getElemDiscontinuity().size(); i++) {
-          if (this.discontinuityLEFM.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
-            if (this.discontinuityLEFM.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + LefmCrackGrowthByGfem.ELM_FIRST_POINT) != null) {
-              firstPoint = (IPoint3d) this.discontinuityLEFM.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + LefmCrackGrowthByGfem.ELM_FIRST_POINT);
-            } else if (this.discontinuityLEFM.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + LefmCrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL) != null) {
-              firstPoint = (IPoint3d) this.discontinuityLEFM.getElemDiscontinuity().get(i)
-                  .getElementValues(elemLabel + "-" + LefmCrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL);
+        for (int i = 0; i < this.newDiscontinuityLEFM.getElemDiscontinuity().size(); i++) {
+          if (this.newDiscontinuityLEFM.getElemDiscontinuity().get(i).getIncidence().contains(currentNode)) {
+            if (this.newDiscontinuityLEFM.getElemDiscontinuity().get(i)
+                .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT) != null) {
+              firstPoint = (IPoint3d) this.newDiscontinuityLEFM.getElemDiscontinuity().get(i)
+                  .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT);
+            } else if (this.newDiscontinuityLEFM.getElemDiscontinuity().get(i)
+                .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL) != null) {
+              firstPoint = (IPoint3d) this.newDiscontinuityLEFM.getElemDiscontinuity().get(i)
+                  .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL);
             }
-//              Element currentElem = this.discontinuityLEFM.getElemDiscontinuity().get(i);
-//              ArrayList<ElementLine> currentElementEdges = currentElem.getShape().getLines(currentElem.getIncidence());
-//              IPoint3d pIni = null;
-//              IPoint3d pFin = null;
-//              IPoint3d intersection;
-//              for (int j = 0; j < currentElementEdges.size(); j++) {
-//                pIni = currentElementEdges.get(j).getNodes().get(0);
-//                pFin = currentElementEdges.get(j).getNodes().get(currentElementEdges.get(j).getNodes().size() - 1);
-//                intersection = ComputationalGeometry.intersectionIncludingExtension(firstPoint, secondPoint, pIni, pFin);
-//                if (ComputationalGeometry.isPointInOrOnPolygon(intersection, currentElem.getVertices())) {
-//                  if (!intersection.equals(firstPoint)) {
-//                    firstPoint = intersection;
-//                    break;
-//                  }
-//                }
-//              }
-//            }
-              
-            if (this.discontinuityLEFM.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + LefmCrackGrowthByGfem.ELM_SECOND_POINT) != null) {
-              secondPoint = (IPoint3d) this.discontinuityLEFM.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + LefmCrackGrowthByGfem.ELM_SECOND_POINT);
-            } else if (this.discontinuityLEFM.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + LefmCrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL) != null) {
-              secondPoint = (IPoint3d) this.discontinuityLEFM.getElemDiscontinuity().get(i)
-                  .getElementValues(elemLabel + "-" + LefmCrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL);
+
+            if (this.newDiscontinuityLEFM.getElemDiscontinuity().get(i)
+                .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT) != null) {
+              secondPoint = (IPoint3d) this.newDiscontinuityLEFM.getElemDiscontinuity().get(i)
+                  .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
+            } else if (this.newDiscontinuityLEFM.getElemDiscontinuity().get(i)
+                .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL) != null) {
+              secondPoint = (IPoint3d) this.newDiscontinuityLEFM.getElemDiscontinuity().get(i)
+                  .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL);
             }
-//              Element currentElem = this.discontinuityLEFM.getElemDiscontinuity().get(i);
-//              ArrayList<ElementLine> currentElementEdges = currentElem.getShape().getLines(currentElem.getIncidence());
-//              IPoint3d pIni = null;
-//              IPoint3d pFin = null;
-//              IPoint3d intersection;
-//              for (int j = 0; j < currentElementEdges.size(); j++) {
-//                pIni = currentElementEdges.get(j).getNodes().get(0);
-//                pFin = currentElementEdges.get(j).getNodes().get(currentElementEdges.get(j).getNodes().size() - 1);
-//                intersection = ComputationalGeometry.intersectionIncludingExtension(firstPoint, secondPoint, pIni, pFin);
-//                if (ComputationalGeometry.isPointInOrOnPolygon(intersection, currentElem.getVertices())) {
-//                  if (!intersection.equals(firstPoint) || !intersection.equals(secondPoint)) {
-//                    secondPoint = intersection;
-//                    break;
-//                  }
-//                }
-//              }
-//            }
-//            secondPoint = (IPoint3d) this.discontinuityLEFM.getElemDiscontinuity().get(i).getElementValues(elemLabel + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT);
             break;
           }
         }
         analysisPoint = currentNode.getPoint();
       }
-      
-      IPoint3d ab = new IPoint3d(secondPoint.getX() - firstPoint.getX(), secondPoint.getY() - firstPoint.getY(), secondPoint.getZ() - firstPoint.getZ());
-      IPoint3d ac = new IPoint3d(analysisPoint.getX() - firstPoint.getX(), analysisPoint.getY() - firstPoint.getY(), analysisPoint.getZ() - firstPoint.getZ());
-      
+
+      IPoint3d ab = new IPoint3d(secondPoint.getX() - firstPoint.getX(), secondPoint.getY() - firstPoint.getY(),
+          secondPoint.getZ() - firstPoint.getZ());
+      IPoint3d ac = new IPoint3d(analysisPoint.getX() - firstPoint.getX(), analysisPoint.getY() - firstPoint.getY(),
+          analysisPoint.getZ() - firstPoint.getZ());
+
       double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
-      
+
       if (abxac < 0) { // On the right of the vector ab.
         multipliers.add(1.0);
-      } else {     // On the left or on the vector ab.
+      } else { // On the left or on the vector ab.
         multipliers.add(0.0);
       }
     }
-    
+
+    // end GMF
+
     // all nodal dofs have the same multiplier, then:
 
     ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
@@ -221,9 +174,10 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
     ArrayList<Double> xDerivedMult = new ArrayList<Double>();
-    
+
     xDerivedMult.add(0.0);
 
     // all nodal dofs have the same multiplier, then:
@@ -240,11 +194,12 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
     ArrayList<Double> yDerivedMult = new ArrayList<Double>();
-    
+
     yDerivedMult.add(0.0);
-    
+
     // all nodal dofs have the same multiplier, then:
 
     ArrayList<ArrayList<Double>> generalYDerivedMult = new ArrayList<ArrayList<Double>>();
@@ -259,9 +214,10 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
     ArrayList<Double> zDerivedMult = new ArrayList<Double>();
-    
+
     zDerivedMult.add(0.0);
 
     // all nodal dofs have the same multiplier, then:
@@ -274,23 +230,23 @@ public class DiscontinuousEnrichment extends EnrichmentType {
       generalZDerivedMult.add(zDerivedMult);
     }
 
-    return generalZDerivedMult;   
+    return generalZDerivedMult;
   }
-  
+
   @Override
   public String getLabel() {
     return this.label;
   }
-  
+
   /**
    * @param discontinuity the discontinuity to set
    */
-  public void setDiscontinuity(LefmCrackGrowthByGfem discontinuity) {
-    this.discontinuityLEFM = discontinuity;
-    this.discontinuityType = LefmCrackGrowthByGfem.class.getSimpleName();
-    
+  public void setDiscontinuity(NewLefmCrackGrowthByGfem discontinuity) {
+    this.newDiscontinuityLEFM = discontinuity;
+    this.discontinuityType = NewLefmCrackGrowthByGfem.class.getSimpleName();
+
   }
-  
+
   /**
    * @param discontinuity the discontinuity to set
    */
@@ -329,110 +285,101 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element localElement) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element localElement) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode, Element localElement) {
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element localElement) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(
-      IVector coordsOfxq, MfreeNode mfreeNode) {
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(
-      IVector coordsOfxq, MfreeNode mfreeNode) {
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(
-      IVector coordsOfxq, MfreeNode mfreeNode) {
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(
-      IVector coordsOfxq, MfreeNode mfreeNode) {
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(
-      IVector coordsOfxq, MfreeNode currentMfreeNode, Element element,
-      ParametricElement parametricElement, AnalysisModel analysisModel) {
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode currentMfreeNode,
+      Element element, ParametricElement parametricElement, AnalysisModel analysisModel) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(
-      IVector coordsOfxq, MfreeNode mfreeNode, Element element,
-      ParametricElement parametricElement) {
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
+      Element element, ParametricElement parametricElement) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(
-      IVector coordsOfxq, MfreeNode mfreeNode, Element element,
-      ParametricElement parametricElement) {
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
+      Element element, ParametricElement parametricElement) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(
-      IVector coordsOfxq, MfreeNode mfreeNode, Element element,
-      ParametricElement parametricElement) {
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode,
+      Element element, ParametricElement parametricElement) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(
-      IVector naturalCoordsInGlobalCoords, double[] g,
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
       ElementNode currentNode, Element element) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(
-      IVector naturalCoordsInGlobalCoords, double[] g,
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
       ElementNode currentNode, Element localElement) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(
-      IVector naturalCoordsInGlobalCoords, double[] g,
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
       ElementNode currentNode, Element localElement) {
     // TODO Auto-generated method stub
     return null;
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(
-      IVector naturalCoordsInGlobalCoords, double[] g,
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
       ElementNode currentNode, Element localElement) {
     // TODO Auto-generated method stub
     return null;
@@ -447,9 +394,8 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   @Override
   public void setOriginalShape(Shape originalShape) {
     // TODO Auto-generated method stub
-    
+
   }
-  
 
   @Override
   public void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ) {
@@ -476,7 +422,8 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   }
 
   @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {  
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
     // TODO Auto-generated method stub
     return null;
   }

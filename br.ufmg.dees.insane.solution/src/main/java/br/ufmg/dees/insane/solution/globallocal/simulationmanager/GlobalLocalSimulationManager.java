@@ -9,7 +9,7 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.solution.Solution;
@@ -127,7 +127,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   // BEGIN GMF - Crack Propagation
 
-  protected String discontinuityType = LefmCrackGrowthByGfem.class.getSimpleName();
+  protected String discontinuityType = NewLefmCrackGrowthByGfem.class.getSimpleName();
 
   protected String discontinuityLabel;
   protected IPoint3d initialFirstPoint;
@@ -356,6 +356,24 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
  // GlobalLocalPhysicallyNonlinearTesteLarissa
     if (glsmType.equals(GlobalLocalPhyssicallyNonLinearTesteLarissa.class.getSimpleName())) {
       glSimulationManager = new GlobalLocalPhyssicallyNonLinearTesteLarissa();
+      globalSetuper.setGlobalLocalSimulationManager(glSimulationManager);
+      localSetuper.setGlobalLocalSimulationManager(glSimulationManager);
+      glSimulationManager.setGlobalProblemSetuper(globalSetuper);
+      glSimulationManager.setLocalProblemSetuper(localSetuper);
+      glSimulationManager.setGlobalLocalDataManager(glDataManager);
+      Solution solutionGlobal = new StaticEquilibriumPath();
+      Solution solutionLocal = new SteadyStateSecant();
+      glSimulationManager.setGlobalSolution(solutionGlobal);
+      glSimulationManager.setLocalSolution(solutionLocal);
+      glSimulationManager.setGlobalAssembler(globalAssembler);
+      glSimulationManager.setLocalAssembler(localAssembler);
+      
+      return glSimulationManager;
+    }
+    
+    // GlobalLocalPhysicallyNonlinearTesteLarissa2 - entrada pela persistence
+    if (glsmType.equals(GlobalLocalPhyssicallyNonLinearTesteLarissa2.class.getSimpleName())) {
+      glSimulationManager = new GlobalLocalPhyssicallyNonLinearTesteLarissa2();
       globalSetuper.setGlobalLocalSimulationManager(glSimulationManager);
       localSetuper.setGlobalLocalSimulationManager(glSimulationManager);
       glSimulationManager.setGlobalProblemSetuper(globalSetuper);
