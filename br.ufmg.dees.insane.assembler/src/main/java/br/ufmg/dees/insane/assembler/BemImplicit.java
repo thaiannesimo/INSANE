@@ -830,6 +830,7 @@ public class BemImplicit extends BemAssembler {
               ((BemDegenerationForCsda) bn.getDgn())
                   .setGeometricGradientVectorList(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
                     .getGradPhiVector());
+              
               //---------------------------------------------------------------------------------------------------------
               
               ((BemDegenerationForCsda) bn.getDgn())
@@ -851,6 +852,13 @@ public class BemImplicit extends BemAssembler {
               ((BemDegenerationForCsda) bn.getDgn())
               .setMatrixNodalCartCoords(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
                .getCartesianNodalCoordsMatrix()); // inserted by Tiago (27-05-2018)
+              
+              //---------------------------------------------------------------------------------------------------------
+              //((BemDegenerationForCsda) bn.getDgn())
+              //.setFourCollocPointsNatCoord(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
+              //.getFourCollocPointsNatCoord()); // inserted by Tiago (27-05-2018)
+              //---------------------------------------------------------------------------------------------------------
+              
             //---------------------------------------------------------------------------------------------------------
               
             }

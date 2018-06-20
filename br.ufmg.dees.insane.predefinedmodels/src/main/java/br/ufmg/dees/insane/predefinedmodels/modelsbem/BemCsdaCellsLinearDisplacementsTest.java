@@ -74,9 +74,9 @@ public class BemCsdaCellsLinearDisplacementsTest extends BemModelInstance {
   private static double a = 10;
   private static double t = 10.0;
  
-  private static int neL01 = 7;
-  private static int neL02 = 3;
-  private static int neL03 = 1;
+  private static int neL01 = 10;
+  private static int neL02 = 5;
+  private static int neL03 = 2;
   //private static int neL04 = 1;
 
 
@@ -222,17 +222,17 @@ public class BemCsdaCellsLinearDisplacementsTest extends BemModelInstance {
     BemLoadings.applyConstantLoad(dload1, Geometry.getGeometryEdge("edgeC03C04", 
         mesh.get(0).getEdgesGeometry()), model);
 
-  }
+  }   
 
   @Override
   public void activateParticularCells(BemModel model) {
 
-    double tol = 0.01;
+    double tol = w * 0.00001;
 
     double x1 = a - tol;
     double x2 = a + tol;
-    double y1 = (l-w)/2 - tol;
-    double y2 = (l+w)/2 + tol;;
+    double y1 = (l/2)-(w/2) - tol;
+    double y2 = (l/2)+(w/2) + tol;
 
 
     for (int i = 0; i < model.getElementsList().size(); i++) {
