@@ -16,7 +16,6 @@ import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Q4;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
@@ -141,6 +140,8 @@ public class SetuperTest {
     this.glsm.setKappaParameter(0);
     this.glsm.setPenaltyParameter(1E10);
 
+    glsm.setMeshRefinementType("PointBasedMesh");
+
     // Label
     this.glsm.setLocalLabel(localSetUpType);
 
@@ -174,20 +175,20 @@ public class SetuperTest {
 
     // Enrichment
 
-//    PolynomialEnrichment enrich = new PolynomialEnrichment();
-//    enrich.setLabel("poly");
-//    ArrayList<Integer> parX = new ArrayList<Integer>();
-//    parX.add(1);
-//    parX.add(0);
-//    ArrayList<Integer> parY = new ArrayList<Integer>();
-//    parY.add(0);
-//    parY.add(1);
-//    ArrayList<Integer> parZ = new ArrayList<Integer>();
-//    parZ.add(0);
-//    parZ.add(0);
-//    enrich.setEnrichmentParameters(parX, parY, parZ);
+    // PolynomialEnrichment enrich = new PolynomialEnrichment();
+    // enrich.setLabel("poly");
+    // ArrayList<Integer> parX = new ArrayList<Integer>();
+    // parX.add(1);
+    // parX.add(0);
+    // ArrayList<Integer> parY = new ArrayList<Integer>();
+    // parY.add(0);
+    // parY.add(1);
+    // ArrayList<Integer> parZ = new ArrayList<Integer>();
+    // parZ.add(0);
+    // parZ.add(0);
+    // enrich.setEnrichmentParameters(parX, parY, parZ);
     ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-//    enrichList.add(enrich);
+    // enrichList.add(enrich);
     this.glsm.setLocalEnrichmentsList(enrichList);
 
     // Crack Propagation
