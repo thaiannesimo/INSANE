@@ -276,10 +276,16 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 //      double strainEnergy = (desl.dot(forc)) / 2;
 //      System.out.println("Strain Energy, 1st step = " + strainEnergy + "\n");
       
+
+      
+      
       IVector desl = globalAssembler.getX();
       IVector forc = globalAssembler.getE();
       double strainEnergy = (desl.dot(forc)) / 2;
       System.out.println("\nStrain Energy, 1st step X*E= " + strainEnergy + "\n");
+      
+      int ngl = forc.getSize();
+      System.out.println("Degrees of freedom = " + ngl);
       
        desl = globalAssembler.getXu();
        forc = globalAssembler.getFp();
@@ -499,6 +505,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           double strainEnergy = (desl.dot(forc)) / 2;
           System.out.println("\n Strain Energy, 2nd step Xu*Fp= " + strainEnergy);
           
+               
 //          interacIntegral = new StressIntensityFactors(crackTipPoint, theta, 2 * integralRadiusMultiplier, fracModes, localAssembler.getModel());
 //          KI = interacIntegral.getInteractionIntegral().get(0);
 //          KII = interacIntegral.getInteractionIntegral().get(1);
@@ -652,6 +659,9 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         IVector forc = globalAssembler.getE();
         double strainEnergy = (desl.dot(forc)) / 2;
         System.out.println("\nStrain Energy, 3rd step X*E= " + strainEnergy + "\n");
+        
+        int ngl = forc.getSize();
+        System.out.println("Degrees of freedom = " + ngl);
         
          desl = globalAssembler.getXu();
          forc = globalAssembler.getFp();
