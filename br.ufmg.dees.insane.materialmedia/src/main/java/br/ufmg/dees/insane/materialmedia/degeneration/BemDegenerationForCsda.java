@@ -80,7 +80,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
   private int maxIter = 1000; // original
   
-  //private int maxIter = 100;
+  //private int maxIter = 10000;
   
   private boolean conv = false;
 
@@ -103,7 +103,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
   IMatrix matrixNodalCartCoords;;
   
   //private ArrayList<IPoint3d>
-  //private ArrayList<IPoint3d> fourCollocPointsNatCoord; 
+  private ArrayList<IPoint3d> fourCollocPointsNatCoord; 
   
 
   // --------------------------------------------------------------------
@@ -128,9 +128,9 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     this.matrixNodalCartCoords = matrixNodalCartCoords;
   }
   
-  //public void setFourCollocPointsNatCoord(ArrayList<IPoint3d> fourCollocPointsNatCoord){
-  //  this.fourCollocPointsNatCoord = fourCollocPointsNatCoord;
-  //}
+  public void setFourCollocPointsNatCoord(ArrayList<IPoint3d> fourCollocPointsNatCoord){
+    this.fourCollocPointsNatCoord = fourCollocPointsNatCoord;
+  }
  
   // --------------------------------------------------------------------
 
@@ -372,7 +372,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       
       f.scale(-1.0);
       IMatrix dfdu = this.getTangOpForInterfaceEquilibriumEqEvaluation();
-      //System.out.println(dfdu.determinantLU()); 
+      System.out.println(dfdu.determinantLU()); 
       //System.out.println(dfdu.determinantCho());
       duJump.set(new LinearEquationSystems().croutSolver(dfdu, f));
       displJump.add(duJump);
@@ -429,6 +429,10 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       
       //graPhiVector = this.geometricGradient.get(i);
       //collPoint = this.fourCollocPointsNatCoord.get(i);
+      
+      //graPhiVector = this.geometricGradient.get(i);
+      //collPoint = this.collPointsListNatCoord.get(i);
+        
         
       gradPhiMatrix = ((BemAnalysisModel) am)
           .getSymmetricPartOfAGradientVectorAsMatrix(graPhiVector);
@@ -539,6 +543,9 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     
     //graPhiVector = this.geometricGradient.get(i);
     //collPoint = this.fourCollocPointsNatCoord.get(i);
+      
+    //graPhiVector = this.geometricGradient.get(i);
+    //collPoint = this.collPointsListNatCoord.get(i);
 
     gradPhiMatrix = ((BemAnalysisModel) am)
         .getSymmetricPartOfAGradientVectorAsMatrix(graPhiVector);

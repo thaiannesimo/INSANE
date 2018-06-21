@@ -70,13 +70,13 @@ public class BemCsdaCellsLinearDisplacementsTest extends BemModelInstance {
   private static double gf = 0.1;
 
   private static double l = 50.0;
-  private static double w = 1;
+  private static double w = 3;
   private static double a = 10;
-  private static double t = 10.0;
+  private static double t = 1.0;
  
-  private static int neL01 = 10;
-  private static int neL02 = 5;
-  private static int neL03 = 2;
+  private static int neL01 = 8;
+  private static int neL02 = 4;
+  private static int neL03 = 1;
   //private static int neL04 = 1;
 
 
@@ -233,7 +233,6 @@ public class BemCsdaCellsLinearDisplacementsTest extends BemModelInstance {
     double x2 = a + tol;
     double y1 = (l/2)-(w/2) - tol;
     double y2 = (l/2)+(w/2) + tol;
-
 
     for (int i = 0; i < model.getElementsList().size(); i++) {
 

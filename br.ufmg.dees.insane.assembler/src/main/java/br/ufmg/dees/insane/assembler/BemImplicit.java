@@ -854,9 +854,9 @@ public class BemImplicit extends BemAssembler {
                .getCartesianNodalCoordsMatrix()); // inserted by Tiago (27-05-2018)
               
               //---------------------------------------------------------------------------------------------------------
-              //((BemDegenerationForCsda) bn.getDgn())
-              //.setFourCollocPointsNatCoord(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
-              //.getFourCollocPointsNatCoord()); // inserted by Tiago (27-05-2018)
+              ((BemDegenerationForCsda) bn.getDgn())
+              .setFourCollocPointsNatCoord(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
+              .getFourCollocPointsNatCoord()); // inserted by Tiago (27-05-2018)
               //---------------------------------------------------------------------------------------------------------
               
             //---------------------------------------------------------------------------------------------------------
