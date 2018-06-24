@@ -2596,10 +2596,10 @@
     <xs:element name="SimulationManager">
       <xs:complexType>
 	    <xs:all>
-	      <xs:element minOccurs="1" ref="DiscreteModelType" />
+	      <xs:element minOccurs="0" ref="DiscreteModelType" />
 	      <xs:element minOccurs="0" ref="GlobaAnalysisModels" />
 		  <xs:element minOccurs="0" ref="ProblemDrivers" />		
-		  <xs:element minOccurs="1" ref="SolutionType" />
+		  <xs:element minOccurs="0" ref="SolutionType" />
 		  <xs:element minOccurs="1" ref="CombinationsList" />
 		  <xs:element minOccurs="0" ref="MultiphysicsCombinationsList" />	            
       </xs:all>	  

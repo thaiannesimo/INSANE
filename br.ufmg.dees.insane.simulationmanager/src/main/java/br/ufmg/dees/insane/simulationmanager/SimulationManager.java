@@ -26,106 +26,101 @@
 
 package br.ufmg.dees.insane.simulationmanager;
 
-import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Observable;
 
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.conditions.CombinationSet;
 import br.ufmg.dees.insane.conditions.Conditions;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+import datamanager.DataManager;
 import setuper.Setuper;
+import simulationManagerMessages.SolutionOutputMessage;
 
 /**
- * Manage the solution of the referred model.
- * @author Guilherme Botelho, Roque Pitangueira, Rodrigo Peixoto
+ * Manage the simulation by controlling the solution process.
+ * @author Guilherme Botelho, Roque Pitangueira, Rodrigo Peixoto, Humberto Monteiro
  * @since October 2017
+ * @modified June 2018
  */
-public abstract class SimulationManager {
+public abstract class SimulationManager extends Observable {
 
-  
-  protected ArrayList<TestDataManager> dataManagers;
-  protected ArrayList<Solution> solutions;
-  protected ArrayList<Assembler> assemblers;
-  protected Conditions conditions;
-  protected ArrayList<Setuper> setupers;
-  protected CombinationSet activeCombSet;
-  
+  protected HashMap<String, Solution> solutions;
+  protected HashMap<String, DataManager> dataManagers;
+  protected HashMap<String, Setuper> setupers;
+
   /**
    * Constructor.
    */
   public SimulationManager() {
-    this.solutions = new ArrayList<Solution>();
-    this.assemblers = new ArrayList<Assembler>();
-    this.setupers = new ArrayList<Setuper>();    
-  }
-  
-  public abstract void solve();
-  public abstract void setModel(Model model);
-  public abstract void setConditions(Conditions conditions);
-  public abstract boolean isAutoFilled();
-  
-  
-  
-  public void addSolution(Solution s) {
-    this.solutions.add(s);
-  }
-  
-  public void addAssembler(Assembler a) {
-    this.assemblers.add(a);
-  }
-  
-  public void addSetuper(Setuper s) {
-    this.setupers.add(s);
-  }      
-      
-  
-  public void addDataManager(TestDataManager d) {
-    this.dataManagers.add(d);
-  }  
-    
-  public ArrayList<TestDataManager> getDataManagers() {
-    return dataManagers;
-  }
-
-  public ArrayList<Solution> getSolutions() {
-    return solutions;
-  }
-
-  public void setSolutions(ArrayList<Solution> solutions) {
-    this.solutions = solutions;
-  }
-
-  public ArrayList<Assembler> getAssemblers() {
-    return assemblers;
-  }
-
-  public Conditions getConditions() {
-    return conditions;
-  }
-
-
-  public ArrayList<Setuper> getSetupers() {
-    return setupers;
-  }
-
-
-  public CombinationSet getActiveCombSet() {
-    return activeCombSet;
-  }
-
-  public void setActiveCombSet(CombinationSet activeCombSet) {
-    this.activeCombSet = activeCombSet;
+    this.solutions = new HashMap<String, Solution>();
+    this.dataManagers = new HashMap<String, DataManager>();
+    this.setupers = new HashMap<String, Setuper>();
   }
 
   /**
-   * The method is a factory of the INSANE Simulation Manager
+   * Start the solution process.
+   */
+  public abstract void solve();  
+  
+  /**
+   * Create the output file by asking the persistence to generate it.
+   * @param currentModel The model analyzed;
+   * @param currentSolution The solution class employed for solving the problem;
+   * @param currentLc The load combination relative to the output being generated.
+   */
+  public abstract void generateOutput(
+      Model currentModel,
+      Solution currentSolution,
+      LoadCombination currentLc);
+
+
+  /* Begin of Solutions' list auxiliary methods */  
+  public void addSolution(String key, Solution s) {
+    this.solutions.put(key,s);
+  }
+
+  public Solution getSolution(String key) {
+    return solutions.get(key);
+  }
+  /* End of Solutions' list auxiliary methods */
+
+  
+  /* Begin of DataManagers' list auxiliary methods */  
+  public void addDataManager(String key, DataManager dm) {
+    this.dataManagers.put(key,dm);
+  }
+
+  public DataManager getDataManager(String key) {
+    return dataManagers.get(key);
+  }
+  /* End of DataManagers' list auxiliary methods */    
+
+  /* Begin of Setupers' list auxiliary methods */  
+  public void addSetuper(String key, Setuper s) {
+    this.setupers.put(key,s);
+  }
+
+  public Setuper getSetuper(String key) {
+    return setupers.get(key);
+  }
+  /* End of Setupers' list auxiliary methods */    
+
+  /**
+   * The method is a factory of the INSANE Simulation Manager.
    * @param s an string Identifying an Simulation Manager.
    * @return a instance of an specified Simulation Manager.
    */
   public static SimulationManager createInstance(String s) {
-    return new CompatibilitySimulationManager();
+    if (s.equals(CompatibilitySimulationManager.class.getSimpleName())) {
+      return new CompatibilitySimulationManager();    
+    }     
+    if (s.equals(FemSimulationManager.class.getSimpleName())) {    
+      return new FemSimulationManager();    
+    } else {    
+      return null;
+    }
   }
-  
-  
 
 }

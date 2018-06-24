@@ -1,0 +1,148 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.simulationmanager;
+
+import java.util.Iterator;
+
+import br.ufmg.dees.insane.conditions.BoundaryConditionsSet;
+import br.ufmg.dees.insane.conditions.CombinationSet;
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+import datamanager.GeneralDataManager;
+import setuper.FemSetuper;
+import simulationManagerMessages.SolutionOutputMessage;
+
+/**
+ * Simulation manager for singly physics/scale FEM analysis.
+ * @author Guilherme Botelho, Roque Pitangueira, Rodrigo Peixoto, Humberto Monteiro
+ * @since October 2017
+ * @modified June 2018
+ */
+public class FemSimulationManager extends SimulationManager {
+
+
+  //Local references
+  private Solution solution;
+  private FemSetuper setuper;
+  private GeneralDataManager dataManager;
+
+  //Public keys
+  public static final String SOLUTION = "SOLUTION";
+  public static final String SETUPER = "SETUPER";
+  public static final String DATA_MANAGER = "DATA_MANAGER";
+  
+
+  /**
+   * Constructor.
+   */
+  public FemSimulationManager() {
+    super();    
+    //Instantiate the setuper
+    this.setuper = new FemSetuper();
+    super.addSetuper(SETUPER, setuper);
+    //Instantiate the data manager
+    this.dataManager = new GeneralDataManager();
+    super.addDataManager(DATA_MANAGER, dataManager);
+
+    //
+  }
+
+  @Override
+  public void solve() {
+    setuper.setUp(this);
+    this.solveCombinations();
+  }
+
+  /**
+   * Auxiliary method for looping through the combinations solving each one.
+   */
+  protected void solveCombinations() {
+    Iterator<CombinationSet> combSetsListIterator = dataManager.getConditions()
+        .getCombinationsSetsList().iterator();
+    while (combSetsListIterator.hasNext()) {
+      CombinationSet activeCombSet = combSetsListIterator.next();
+      solveforBcsCombinationsSet(activeCombSet);
+      if (combSetsListIterator.hasNext()) {
+        setuper.reset(this);
+      }
+    }
+  }
+
+  /**
+   * Solves the model for a specific set of boundary conditions .
+   * @param bcSet The Boundary conditions set.
+   */
+  protected void solveforBcsCombinationsSet(CombinationSet combSet) {
+    String bcSetId = combSet.getBoundaryConditionSetId();
+    String initialConditionId = combSet.getInitialConditionSetId();      
+    BoundaryConditionsSet bcSet = dataManager.getConditions().getBoundaryconditionSet(bcSetId);
+    String stateVarBcId = bcSet.getStateVarBcId();
+    String dualVarBcId = bcSet.getDualVarBcId();
+
+    setuper.applyBoundaryConditions(this, stateVarBcId, dualVarBcId);
+    try {
+      solution.getAssembler().numberEquations();
+      setuper.applyInitialCondition(this,initialConditionId);
+      solution.execute();
+      generateOutput(
+          dataManager.getModel(),
+          solution,
+          dataManager.getModel().getLoadCombination(dualVarBcId));
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+  }
+  
+  public GeneralDataManager getDataManager() {
+    return dataManager;
+  }
+
+  public void setDataManager(GeneralDataManager dataManager) {
+    this.dataManager = dataManager;
+    super.addDataManager(DATA_MANAGER, dataManager);
+  }
+
+  public Solution getSolution() {
+    return solution;
+  }
+
+  public void setSolution(Solution solution) {
+    this.solution = solution;
+    super.addSolution(SOLUTION, solution);
+  }
+
+  @Override
+  public void generateOutput(Model currentModel, Solution currentSolution, LoadCombination currentLc) {
+    this.setChanged();
+    this.notifyObservers(new SolutionOutputMessage(currentModel, currentSolution, currentLc));    
+  }  
+  
+  
+
+}

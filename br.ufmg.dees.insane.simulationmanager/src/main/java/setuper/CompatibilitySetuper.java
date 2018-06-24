@@ -1,73 +1,172 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package setuper;
 
-import java.util.Iterator;
-
-import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.BemExplicit;
+import br.ufmg.dees.insane.assembler.BemImplicit;
+import br.ufmg.dees.insane.assembler.FemAssembler;
+import br.ufmg.dees.insane.assembler.FemAssemblerFlameMatrix;
+import br.ufmg.dees.insane.assembler.FemAssemblerSkyline;
+import br.ufmg.dees.insane.assembler.FemAssemblerSparse;
+import br.ufmg.dees.insane.assembler.GFemAssembler;
+import br.ufmg.dees.insane.assembler.GFemAssemblerFlameMatrix;
+import br.ufmg.dees.insane.assembler.GFemAssemblerSkyline;
+import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
+import br.ufmg.dees.insane.assembler.HpCloudAssembler;
+import br.ufmg.dees.insane.assembler.MfreeAssembler;
+import br.ufmg.dees.insane.assembler.MfreeAssemblerFlameMatrix;
+import br.ufmg.dees.insane.assembler.MfreeAssemblerSkyline;
+import br.ufmg.dees.insane.assembler.MfreeAssemblerSparse;
+import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
+import br.ufmg.dees.insane.assembler.NonLocalFemAssemblerSparce;
+import br.ufmg.dees.insane.assembler.XFemAssembler;
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
+import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
+import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.simulationmanager.CompatibilitySimulationManager;
+import br.ufmg.dees.insane.simulationmanager.SimulationManager;
+import br.ufmg.dees.insane.solution.BemSteadyState;
+import br.ufmg.dees.insane.solution.GlobalLocal;
+import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
-import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
-import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 
+/**
+ * The CompatibilitySetuper is responsible for configuring analysis described by
+ * XML files written previously of the introduction of the SimulationManager.
+ * @author Guilherme Botelho, Roque Pitangueira, Rodrigo Peixoto, Humberto Monteiro
+ * @since June 2018
+ */
 public class CompatibilitySetuper extends Setuper {
   
-  public void applyBoundaryConditions(CompatibilitySimulationManager sm, String stateVarBcId, String dualVarBcId) {
-    this.applyDualVarBoundaryCondition(sm, dualVarBcId);    
+  public void applyBoundaryConditions(SimulationManager sm,
+      String stateVarBcId, String dualVarBcId) {
+    this.applyDualVarBoundaryCondition((CompatibilitySimulationManager)sm, dualVarBcId);    
   }
   
   /**
    * Auxiliary method to apply the current dual variable boundary condition.
    */
-  private void applyDualVarBoundaryCondition(CompatibilitySimulationManager sm, String dualVarBcId) {
-    LoadCombination lc = sm.getModel().getLoadCombination(dualVarBcId);
+  private void applyDualVarBoundaryCondition(CompatibilitySimulationManager sm,
+      String dualVarBcId) {
+    LoadCombination lc = sm.getDataManager().getModel().getLoadCombination(dualVarBcId);
     sm.getSolution().setLoadCombination(lc);
   }
-  
-  
-  /**
-   * Resets the information into the nodes to an empty state.
-   */
-  public void resetValues(CompatibilitySimulationManager sm) {
-   try {
-      Iterator<Node> nodeIterator = sm.getModel().getNodesList().iterator();
-      while (nodeIterator.hasNext()) {
-        Node node = nodeIterator.next();
-        node.assignInitialState();
-        node.setNodeValues(Node.RESTRAINTS, this.getEmptyRestraints(sm));
-        node.setNodeValues(Node.PRE_STATE_VARIABLE, this.getEmptyPrescribedValues(sm));
-        node.setNodeValues(Node.DOF_LABELS, sm.getModel().getGlobalAnalysisModel().getDofLabels());
-      }
-    } catch(NullPointerException e) {      
-    }
-  }
-  
-  /**
-   * Auxiliary method for mounting a BooleanPointValues representing
-   * the restraints on a node on its initial state (free).
-   * @return A new vector whose size is given by the number of degrees
-   *     of freedom of the node.
-   */
-  private BooleanPointValues getEmptyRestraints(CompatibilitySimulationManager sm) {
-    BooleanPointValues bpv = new BooleanPointValues();
-    int numberOfDof = sm.getModel().getNodesList().get(0).getNumberOfDegreesOfFreedom();
-    for (int i = 0; i < numberOfDof; i++) {
-      bpv.addPointValue(false);
-    }          
-    return bpv;
-  }
+
 
   /**
-   * Auxiliary method for mounting a DoublePointValues representing
-   * the prescribed values on a node state variable on its initial state (free).
-   * @return A new vector whose size is given by the number of degrees
-   *     of freedom of the node.
+   * Auxiliary method for initializing the Assembler.
    */
-  private DoublePointValues getEmptyPrescribedValues(CompatibilitySimulationManager sm) {
-    DoublePointValues dpv = new DoublePointValues();
-    int numberOfDof = sm.getModel().getNodesList().get(0).getNumberOfDegreesOfFreedom();
-    for (int i = 0 ;i < numberOfDof; i++) {
-      dpv.addPointValue(0.0);    
-    }      
-    return dpv;
+  public void setUp(SimulationManager s) {    
+    CompatibilitySimulationManager sm = (CompatibilitySimulationManager)s;
+    Assembler assembler = null;
+    Model model =  sm.getDataManager().getModel();    
+    Solution solution = sm.getSolution();
+
+    if (model instanceof XFemModel) {
+      assembler = new XFemAssembler();
+    } else if (model instanceof NonLocalFemModel) {
+      if (solution.getSolverType() == 200) {
+        assembler = new NonLocalFemAssemblerSparce();
+      } else {
+        assembler = new NonLocalFemAssembler();
+      }
+    } else if (model instanceof GFemModel) {
+      if (solution instanceof GlobalLocal) {
+        if (solution.getGlobalSolverType() == 200 || solution.getGlobalSolverType() == 201
+            || solution.getLocalSolverType() == 200 || solution.getLocalSolverType() == 201
+            || solution.getGlobalLocalSolverType() == 200
+            || solution.getGlobalLocalSolverType() == 201) {
+          assembler = new GFemAssemblerSparse();
+        } else {
+          assembler = new GFemAssembler();
+        }
+      } else {
+        if (solution.getSolverType() == 100) {
+          assembler = new GFemAssemblerFlameMatrix();
+        } else if (solution.getSolverType() == 9) {
+          assembler = new GFemAssemblerSkyline();
+        } else if (solution.getSolverType() == 200 || solution.getSolverType() == 201) {
+          assembler = new GFemAssemblerSparse();
+        } else {
+          assembler = new GFemAssembler();
+        }
+      }
+    } else if (model instanceof HpCloudModel) {
+      assembler = new HpCloudAssembler();
+    } else if (model instanceof MfreeModel) {
+      if (solution.getSolverType() == 9) {
+        assembler = new MfreeAssemblerSkyline();
+      } else if (solution.getSolverType() == 100) {
+        assembler = new MfreeAssemblerFlameMatrix();
+      } else if (solution.getSolverType() == 200) {
+        assembler = new MfreeAssemblerSparse();
+      } else {
+        assembler = new MfreeAssembler();
+      }
+    } else if (model instanceof BemModel) {
+      if (solution instanceof BemSteadyState) {
+        assembler = new BemExplicit();
+      } else {
+        assembler = new BemImplicit();
+      }
+    } else if (model instanceof FemModel) {
+      if (solution.getSolverType() == 9) {
+        assembler = new FemAssemblerSkyline();
+      } else if (solution.getSolverType() == 100) {
+        assembler = new FemAssemblerFlameMatrix();
+      } else if (solution.getSolverType() == 200) {
+        assembler = new FemAssemblerSparse();
+      } else {
+        assembler = new FemAssembler();
+      }
+    }
+    
+    //Set the assembler on the Simulation Manager
+    sm.getDataManager().setAssembler(assembler);
+    
+    //Set the model on the assembler
+    assembler.setModel(model);
+    
+    //Set the solution on the assembler:
+    solution.setAssembler(assembler);
+  }
+
+  @Override
+  public void reset(SimulationManager sm) {    
+  }
+
+  @Override
+  public void applyInitialCondition(SimulationManager sm, String initialCondId) {   
   }
   
 }

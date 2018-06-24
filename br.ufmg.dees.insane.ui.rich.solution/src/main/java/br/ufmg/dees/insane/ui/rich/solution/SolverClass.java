@@ -69,13 +69,15 @@ public class SolverClass implements Runnable {
     try {
 
       p.setId("Main");
-      p.init();       
-      p.getModel().addObserver(p);
+      p.init();
+      SimulationManager sm = p.getSimulationManager();
+      //p.getModel().addObserver(p);
+      sm.addObserver(p);
           
       if (isSynchSolver) {
         p.addObserver(syncSolverManager);
       }      
-      SimulationManager sm = p.getSimulationManager();
+      
       sm.solve();
       
     } catch (Exception e) {
