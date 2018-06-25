@@ -177,7 +177,7 @@ public class NewLefmCrackGrowthByGfem {
    * @param singleOrDoubleCrackTip Integer to define one or two crack tips
    * @param crackInc The crack increment for propagation
    */
-  public NewLefmCrackGrowthByGfem(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model, Model globalModel,
+  public NewLefmCrackGrowthByGfem(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model, 
       double firstTheta0, double lastTheta0, int fracModes, double integRadiusMult, int singleOrDoubleCrackTip,
       double crackInc) {
 
@@ -185,7 +185,7 @@ public class NewLefmCrackGrowthByGfem {
     this.lastPoint = lastPoint;
     this.label = label;
     this.model = model;
-    this.globalModel = globalModel;
+//    this.globalModel = globalModel;
     this.elements = model.getElementsList();
     this.firstTheta0 = firstTheta0;
     this.lastTheta0 = lastTheta0;
@@ -1321,6 +1321,17 @@ public class NewLefmCrackGrowthByGfem {
               }
             }
 
+            for (Element element : this.elemDiscontinuity) {
+              if (element.getIncidence().size() == 4) {
+                int[] integrationOrder = { 10, 10, 0 };
+                ((ParametricElement) element).setIntegrationOrder(integrationOrder);
+              } else if (element.getIncidence().size() == 3) {
+                int[] integrationOrder = { 9, 0, 0 };
+                ((ParametricElement) element).setIntegrationOrder(integrationOrder);
+              }
+
+            }
+            
             // Enriching the nodes
 
             this.enrichingNodes2(nodesToBeEnrichedByHeaviside, nodesToBeEnrichedByCrackEnrFirstPoint,
@@ -2266,8 +2277,8 @@ public class NewLefmCrackGrowthByGfem {
       ArrayList<Node> nodesToBeEnrichedWithCrackEnrichmentFirstPoint,
       ArrayList<Node> nodesToBeEnrichedWithCrackEnrichmentLastPoint) {
 
-    // nodesToBeEnrichedWithCrackEnrichmentFirstPoint.clear();
-    // nodesToBeEnrichedWithCrackEnrichmentLastPoint.clear();
+//    nodesToBeEnrichedWithCrackEnrichmentFirstPoint.clear();
+//    nodesToBeEnrichedWithCrackEnrichmentLastPoint.clear();
 
     // Prints the enriched nodes:
 
