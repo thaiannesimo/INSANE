@@ -80,8 +80,8 @@ public class LocalProblemParser {
       Degeneration localDegeneration, ConstitutiveModel localConstitutiveModel, LoadCombination localLoadCombination,
       ArrayList<EnrichmentType> localEnrichmentsList, double kappaParameter, double penaltyParameter) {
 
-    GFemModel localModel = fillNodesAndElementsList(localHeds, localAnalysisModel, localProblemDriver, localDegeneration,
-        localConstitutiveModel, localEnrichmentsList, kappaParameter, penaltyParameter);
+    GFemModel localModel = fillNodesAndElementsList(localHeds, localAnalysisModel, localProblemDriver,
+        localDegeneration, localConstitutiveModel, localEnrichmentsList, kappaParameter, penaltyParameter);
 
     localModel.setLabel(localLabel);
 
@@ -296,8 +296,8 @@ public class LocalProblemParser {
             integrationOrder[j] = 2 * defaultIntegrationOrder[j];
           }
         } else {
-          integrationOrder[0] = defaultIntegrationOrder[0];
-          integrationOrder[1] = defaultIntegrationOrder[1];
+          integrationOrder[0] = 4;
+          integrationOrder[1] = 4;
           integrationOrder[2] = 0;
 
         }

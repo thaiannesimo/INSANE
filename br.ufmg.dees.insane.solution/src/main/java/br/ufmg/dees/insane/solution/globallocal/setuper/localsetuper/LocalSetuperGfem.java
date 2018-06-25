@@ -7,10 +7,11 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
+import br.ufmg.dees.insane.model.mesh.nodegeneration.LineBasedMesh;
 import br.ufmg.dees.insane.model.mesh.transfinitemapping.mesh.TransfiniteMapping;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -44,12 +45,21 @@ public class LocalSetuperGfem extends LocalSetuper {
   @Override
   public void buildLocalProblem() {
 
-    GFemModel localModel = LocalProblemParser.translateMeshToModel(this.getLocalModelTfmHeds(),
-        simulationManager.getLocalLabel(), simulationManager.getLocalAnalysisModel(),
-        simulationManager.getLocalProblemDriver(), simulationManager.getLocalMaterial(),
-        simulationManager.getLocalDegeneration(), simulationManager.getLocalConstitutiveModel(),
-        simulationManager.getLocalLoadCombination(), simulationManager.getLocalEnrichmentsList(),
-        simulationManager.getKappaParameter(), simulationManager.getPenaltyParameter());
+    HalfEdgeDataStructure localProblemHeds = new HalfEdgeDataStructure();
+
+    if (simulationManager.getMeshRefinementType().equals("PointBasedMesh")) {
+      localProblemHeds = this.getLocalModelPbmHeds();
+
+    } else if (simulationManager.getMeshRefinementType().equals(TransfiniteMapping.class.getSimpleName())) {
+      localProblemHeds = this.getLocalModelTfmHeds();
+    }
+
+    GFemModel localModel = LocalProblemParser.translateMeshToModel(localProblemHeds, simulationManager.getLocalLabel(),
+        simulationManager.getLocalAnalysisModel(), simulationManager.getLocalProblemDriver(),
+        simulationManager.getLocalMaterial(), simulationManager.getLocalDegeneration(),
+        simulationManager.getLocalConstitutiveModel(), simulationManager.getLocalLoadCombination(),
+        simulationManager.getLocalEnrichmentsList(), simulationManager.getKappaParameter(),
+        simulationManager.getPenaltyParameter());
 
     ArrayList<Model> localModelsList = new ArrayList<Model>();
     localModelsList.add(localModel);
@@ -402,7 +412,7 @@ public class LocalSetuperGfem extends LocalSetuper {
       }
     }
   }
-  
+
   /**
    * Adds the initial notch to the local model of a LEFM Crack Propagation analysis.
    * 
@@ -410,22 +420,61 @@ public class LocalSetuperGfem extends LocalSetuper {
    */
   public void addDiscontinuity() {
 
-    Model localModel = simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
+    GFemModel localModel = (GFemModel) simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
     Model globalModel = simulationManager.getGlobalLocalDataManager().getGlobalModel();
 
-    LefmCrackGrowthByGfem crack = new LefmCrackGrowthByGfem(simulationManager.getInitialFirstPoint(),
-        simulationManager.getInitialSecondPoint(), simulationManager.getDiscontinuityLabel(), localModel, globalModel,
-        simulationManager.getInitialFirstTheta(), simulationManager.getFirstQ(), simulationManager.getFirstLambda(),
-        simulationManager.getInitialSecondTheta(), simulationManager.getSecondQ(), simulationManager.getSecondLambda(),
+    NewLefmCrackGrowthByGfem crack = new NewLefmCrackGrowthByGfem(simulationManager.getInitialFirstPoint(),
+        simulationManager.getInitialSecondPoint(), simulationManager.getDiscontinuityLabel(), localModel, 
+        simulationManager.getInitialFirstTheta(), simulationManager.getInitialSecondTheta(),
         simulationManager.getFracModes(), simulationManager.getInteractIntegRadiusMultiplier(),
         simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement());
 
-    ((GFemModel) localModel).getDiscontinuitiesLEFMcrack().add(crack);
+   
+    ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(crack);
     ((GFemModel) localModel).setDiscontinuityType(simulationManager.getDiscontinuityType());
     // ((GFemModel) localModel).setWithCrackPropagation(true);
     ((GFemModel) localModel).setOnlyOneCrack(true);
   }
 
+  /**
+   * Returns a Half Edge Data Structure (HEDS) of the adaptive local problem, after mesh refinement
+   * using Point Based Mesh (PBM).
+   * 
+   * <p> The point used is the last crack tip point - GlobalLocalCrackPropagationSimulationManager.
+   * 
+   * @author Gabriela Fonseca
+   * 
+   * @return localProblemHeds HalfEdgeDataStructure of the local problem.
+   *
+   */
+  public HalfEdgeDataStructure getLocalModelPbmHeds() {
+
+    ArrayList<Element> globalElements = this.getGlobalElementsForLocalModel();
+    HalfEdgeDataStructure globalElementsHeds = simulationManager.getGlobalLocalDataManager()
+        .getElementsListHalfEdgeDataStructure(globalElements);
+
+    // Mesh refinement around the crack tip
+    IPoint3d point = simulationManager.getInitialSecondPoint();
+
+    ArrayList<IPoint3d> list = new ArrayList<IPoint3d>();
+    list.add(point);
+
+    // Point based mesh parameters
+    double range = 0.5;
+    double size = 1.0;
+    double rate = 0.2;
+    double smoothLevel = 1.4;
+
+    LineBasedMesh lbm = new LineBasedMesh(globalElementsHeds, list, range, size, rate, smoothLevel);
+
+    lbm.generateMesh();
+
+    HalfEdgeDataStructure localProblemHeds = lbm.getNewDataStructure();
+    // System.out.println(localProblemHeds.getSummary());
+
+    return localProblemHeds;
+
+  }
 
   // # END LOCAL SETUPER METHODS #
 

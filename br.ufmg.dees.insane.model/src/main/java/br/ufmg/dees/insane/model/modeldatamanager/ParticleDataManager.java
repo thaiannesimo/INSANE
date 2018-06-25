@@ -775,7 +775,7 @@ public class ParticleDataManager extends ModelDataManager {
   }
 
   /**
-   * Returns the numerical model id which would be used to solve the problem
+   * Returns the numerical model id which would be used to solve the problem.
    * 
    * @return The numerical model id.
    */
@@ -784,7 +784,7 @@ public class ParticleDataManager extends ModelDataManager {
   }
 
   /**
-   * Sets the numerical model id which would be used to solve the problem
+   * Sets the numerical model id which would be used to solve the problem.
    * 
    * @param numericalModel A numerical model id.
    */
@@ -830,7 +830,7 @@ public class ParticleDataManager extends ModelDataManager {
 
   /**
    * Returns the inputed distribution factor (rules the distance between
-   * particles)
+   * particles).
    * 
    * @return The distribution factor.
    */

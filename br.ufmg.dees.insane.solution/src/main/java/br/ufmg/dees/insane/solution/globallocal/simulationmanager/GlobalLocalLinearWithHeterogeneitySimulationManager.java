@@ -4,8 +4,11 @@ import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.model.mesostructuremodel.particles.Particle;
+import br.ufmg.dees.insane.model.mesostructuremodel.particles.SphericalParticle;
 import br.ufmg.dees.insane.model.mesostructuremodel.setuper.Setuper;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.notifications.OutputEvent;
 
@@ -54,7 +57,7 @@ public class GlobalLocalLinearWithHeterogeneitySimulationManager extends GlobalL
     globalAssembler.setModel(globalModel);
 
     globalSolution.setAssembler(globalAssembler);
-    globalSolution.setLoadCombination(globalModel.getLoadCombination("lcomb"));
+    globalSolution.setLoadCombination(globalModel.getLoadCombinationsList().get(0));
 
     try {
 
@@ -83,7 +86,7 @@ public class GlobalLocalLinearWithHeterogeneitySimulationManager extends GlobalL
     localAssembler.setModel(localModel);
 
     localSolution.setAssembler(localAssembler);
-    localSolution.setLoadCombination(localModel.getLoadCombination("lcomb"));
+    localSolution.setLoadCombination(localModel.getLoadCombinationsList().get(0));
     
     try {
 
@@ -117,7 +120,7 @@ public class GlobalLocalLinearWithHeterogeneitySimulationManager extends GlobalL
     globalAssembler.setModel(globalModel);
 
     globalSolution.setAssembler(globalAssembler);
-    globalSolution.setLoadCombination(globalModel.getLoadCombination("lcomb"));
+    globalSolution.setLoadCombination(globalModel.getLoadCombinationsList().get(0));
     //---
     //globalSolution.addObserver(this);
     //---
@@ -151,8 +154,8 @@ public class GlobalLocalLinearWithHeterogeneitySimulationManager extends GlobalL
     //---
     Material mat2 = Material.createInstance("LinearElasticIsotropic");
     mat2.setLabel("aggr");
-    mat2.setMaterialValues(Material.ELASTICITY, 500000);
-    mat2.setMaterialValues(Material.POISSON, 0.2);
+    mat2.setMaterialValues(Material.ELASTICITY, 20000);
+    mat2.setMaterialValues(Material.POISSON, 0.3);
     PrescribedDegeneration deg2 = new PrescribedDegeneration();
     deg2.setThickness(1.0);
     deg2.setMaterial(mat2);
@@ -161,9 +164,12 @@ public class GlobalLocalLinearWithHeterogeneitySimulationManager extends GlobalL
     Model localModel = globalLocalDataManager.getLocalModelsList().get(0);
     
     localModel.add(deg2);
-    particleDataManager.setModel(localModel);
-    particleDataManager.setHalfEdgeDataStructure(globalLocalDataManager.getModelHalfEdgeDataStructure(localModel));
-    particleDataManager.init();
+//    particleDataManager.setModel(localModel);
+//    particleDataManager.setHalfEdgeDataStructure(globalLocalDataManager.getModelHalfEdgeDataStructure(localModel));
+//    particleDataManager.init(); // TESTE!
+    Particle p = new SphericalParticle(new IPoint3d(0.0, 0.0), 10.0);
+    particleDataManager.getParticleList().add(p);
+    
     heterogeneitySetuper.setUp(localModel, particleDataManager);
     //---
     manageLocalListening();

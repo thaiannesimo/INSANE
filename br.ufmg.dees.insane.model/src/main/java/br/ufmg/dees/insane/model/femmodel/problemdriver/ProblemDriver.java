@@ -32,6 +32,8 @@ import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.globallocal.GfemParametricNotNestedIntegration;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.globallocal.GfemPhysicallyNonLinearNotNestedIntegration;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametric;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametricScni;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudPhysicallyNonLinear;
@@ -431,8 +433,14 @@ public abstract class ProblemDriver implements Serializable {
     if (s.equals("PhysicallyNonLinear")) {
       return new PhysicallyNonLinear();
     }
-    if (s.equals("GFEMPhysicallyNonLinear")) {
+    if (s.equals(GFemPhysicallyNonLinear.class.getSimpleName())) {
       return new GFemPhysicallyNonLinear();
+    }
+    if (s.equals(GfemParametricNotNestedIntegration.class.getSimpleName())) {
+      return new GfemParametricNotNestedIntegration();
+    }
+    if (s.equals(GfemPhysicallyNonLinearNotNestedIntegration.class.getSimpleName())) {
+      return new GfemPhysicallyNonLinearNotNestedIntegration();
     }
     if (s.equals("ReissnerMindlinThinPlate")) {
       return new ReissnerMindlinThinPlate();

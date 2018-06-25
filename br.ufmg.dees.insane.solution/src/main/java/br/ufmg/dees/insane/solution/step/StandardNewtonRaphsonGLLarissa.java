@@ -1,7 +1,7 @@
 package br.ufmg.dees.insane.solution.step;
 
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.solution.SteadyStateSecant;
+import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuper;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
@@ -55,7 +55,7 @@ public class StandardNewtonRaphsonGLLarissa extends Observable implements Step, 
   protected byte equilibriumType = 1;
   protected int label;
 
-  protected SteadyStateSecant localSolver;
+  protected Solution localSolver;
   protected GlobalSetuper globalSetuper;
 
   protected ToleranceControl toleranceControl = new ToleranceControl();
@@ -156,8 +156,12 @@ public class StandardNewtonRaphsonGLLarissa extends Observable implements Step, 
       q.sub(r, this.f);
       // this.qPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(this.q);
 
+      //System.out.println("Iteracao" + currentIteration + "\n");
+      //System.out.println("Fator de carga" + loadFactorTotal + "\n");
+      //System.out.println("Displacements global xGfem: \n" + this.xGfem + "\n");
+      //System.out.println("Displacements global x: \n" + this.x + "\n");
       // Resolver o problema local
-      // localSolver.execute();
+      //localSolver.execute();
 
       setConvergence();
       this.hasChanged();
@@ -178,9 +182,12 @@ public class StandardNewtonRaphsonGLLarissa extends Observable implements Step, 
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
         System.out.println("Displacements: \n" + this.initialX);
+        // Resolver o problema local
+        localSolver.execute();
         return;
       }
     }
+    
   }
 
   public IVector getXp() {
@@ -202,6 +209,8 @@ public class StandardNewtonRaphsonGLLarissa extends Observable implements Step, 
     //rPhysical = new IVector(((GlobalSetuperGfem) globalSetuper).getPhysicalVector(r)); 
     dx.add(dxp.scale2(lambda), dxq);
     x.add(dx);
+    IVector dx2 = new IVector(((GlobalSetuperGfem) globalSetuper).getPhysicalVector(dxGfem)); 
+    IVector x2 = new IVector(((GlobalSetuperGfem) globalSetuper).getPhysicalVector(xGfem)); 
     assembler.setXu(xGfem);
     loadFactorTotal += lambda;
   }
@@ -677,7 +686,14 @@ public class StandardNewtonRaphsonGLLarissa extends Observable implements Step, 
   public void setGlobalSetuper(GlobalSetuper globalSetuper) {
     this.globalSetuper = globalSetuper;
   }
-  
+
+  public Solution getLocalSolver() {
+    return localSolver;
+  }
+
+  public void setLocalSolver(Solution localSolver) {
+    this.localSolver = localSolver;
+  }
   
 
 }

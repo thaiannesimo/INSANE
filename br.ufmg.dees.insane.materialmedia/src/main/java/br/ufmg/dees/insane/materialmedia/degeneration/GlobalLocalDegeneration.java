@@ -168,6 +168,11 @@ public class GlobalLocalDegeneration extends PrescribedDegeneration {
   public boolean degenerationElementsContainsKey(String key) {
     return degenerationElements.containsKey(key);
   }
+  
+  public void additionalUpdate() {
+    Representation addRepr = this.getAdditionalRepresentation();
+    addRepr.update();
+  }
 
   // # END GETTERS AND SETTERS #
 
