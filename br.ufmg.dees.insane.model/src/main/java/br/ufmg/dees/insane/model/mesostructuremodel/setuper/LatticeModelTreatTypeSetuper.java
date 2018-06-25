@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.util.geometry.IPolygon;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
@@ -944,12 +945,16 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
             for (int nodes = 0; nodes < numericalModel.getNodesList().size(); nodes++) {
               if (numericalModel.getNodesList().get(nodes).getPoint().equals(coords)) {
                 FemLoading load = new FemLoading();
+                load.setLabel(fm.getLabel());
                 PointLoad pt = new PointLoad();
                 // pt.addLoad(dpv);
                 pt.setLoad(dpv);
                 pt.setCoord(coords);
+                load.setNodalValues(numericalModel.getNodesList().get(nodes), dpv);
                 LoadCase newLoadCase = new LoadCase();
                 newLoadCase.setLabel("NodeLoad");
+               lcomb.add(newLoadCase);
+                
                 for (int e = 0; e < numericalModel.getElementsList().size(); e++) {
                   if (numericalModel.getElementsList().get(e).getIncidence().get(0).getPoint().equals(coords)
                       || numericalModel.getElementsList().get(e).getIncidence().get(1).getPoint().equals(coords)) {
