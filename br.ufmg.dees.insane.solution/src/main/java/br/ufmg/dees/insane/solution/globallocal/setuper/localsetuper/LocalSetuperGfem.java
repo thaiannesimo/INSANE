@@ -424,7 +424,7 @@ public class LocalSetuperGfem extends LocalSetuper {
     Model globalModel = simulationManager.getGlobalLocalDataManager().getGlobalModel();
 
     NewLefmCrackGrowthByGfem crack = new NewLefmCrackGrowthByGfem(simulationManager.getInitialFirstPoint(),
-        simulationManager.getInitialSecondPoint(), simulationManager.getDiscontinuityLabel(), localModel, globalModel,
+        simulationManager.getInitialSecondPoint(), simulationManager.getDiscontinuityLabel(), localModel, 
         simulationManager.getInitialFirstTheta(), simulationManager.getInitialSecondTheta(),
         simulationManager.getFracModes(), simulationManager.getInteractIntegRadiusMultiplier(),
         simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement());
