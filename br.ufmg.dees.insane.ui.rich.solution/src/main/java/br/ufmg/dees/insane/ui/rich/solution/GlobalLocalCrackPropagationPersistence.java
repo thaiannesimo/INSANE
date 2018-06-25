@@ -73,11 +73,11 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setLocalProblemCenterPoint(new IPoint3d(1.75, 9.75, 0.0));
     simulationManager.setLocalProblemHeight(2);
     simulationManager.setLocalProblemWidth(2);
-    simulationManager.setDivisionsNumber(5);
+    simulationManager.setDivisionsNumber(3);
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(4);
     simulationManager.setKappaParameter(0);
-    simulationManager.setPenaltyParameter(3E10);
+    simulationManager.setPenaltyParameter(1E10);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
     simulationManager.setGlobalLocalCycles(3);
 
