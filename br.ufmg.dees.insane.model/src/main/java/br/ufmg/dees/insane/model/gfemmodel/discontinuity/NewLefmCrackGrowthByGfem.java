@@ -5,6 +5,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -25,14 +26,15 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
- * A class representing a crack propagation procedure by GFEM. It is written according to
- * DiscontinuityByGFEM class and works only for two-dimensional models (Plane Stress and Plane
- * Strain).
+ * A class representing a crack propagation procedure by GFEM. It is written
+ * according to DiscontinuityByGFEM class and works only for two-dimensional
+ * models (Plane Stress and Plane Strain).
  * 
- * The propagation status is defined according to Linear Elastic Fracture Mechanics concepts (Stress
- * Intensity Factors x Fracture Toughness).
+ * The propagation status is defined according to Linear Elastic Fracture
+ * Mechanics concepts (Stress Intensity Factors x Fracture Toughness).
  * 
- * @author Mohammad Malekan, Leandro Lopes, Felicio Barros - modified by Gabriela Fonseca
+ * @author Mohammad Malekan, Leandro Lopes, Felicio Barros - modified by
+ *         Gabriela Fonseca
  * 
  * @since June 2016, last modified June 2018
  */
@@ -76,18 +78,20 @@ public class NewLefmCrackGrowthByGfem {
   private ArrayList<Element> elemDiscontinuity = new ArrayList<Element>();
 
   /**
-   * List of enriched nodes to represent this discontinuity by enriching them via Heaviside
-   * enrichment function(Discontinuous enrichment).
+   * List of enriched nodes to represent this discontinuity by enriching them via
+   * Heaviside enrichment function(Discontinuous enrichment).
    */
   private ArrayList<Node> enrichedNodesByHeaviside = new ArrayList<Node>();
 
   /**
-   * List of enriched nodes to be enriched by via crack enrichment functions - first point
+   * List of enriched nodes to be enriched by via crack enrichment functions -
+   * first point
    */
   private ArrayList<Node> enrichedNodesByCrackEnrFirstPoint = new ArrayList<Node>();
 
   /**
-   * List of enriched nodes to be enriched by via crack enrichment functions - last point
+   * List of enriched nodes to be enriched by via crack enrichment functions -
+   * last point
    */
   private ArrayList<Node> enrichedNodesByCrackEnrLastPoint = new ArrayList<Node>();
 
@@ -122,8 +126,8 @@ public class NewLefmCrackGrowthByGfem {
   private ArrayList<IPoint3d> allPoints = new ArrayList<IPoint3d>();
 
   /**
-   * Defines the fracture mode(s): 1 = mode I; 2 = mode II; 3 = mode III; 4 = modes I & II; 5 =
-   * modes I & III; 6 = mode II & III.
+   * Defines the fracture mode(s): 1 = mode I; 2 = mode II; 3 = mode III; 4 =
+   * modes I & II; 5 = modes I & III; 6 = mode II & III.
    */
   private int fractureMode;
 
@@ -158,21 +162,21 @@ public class NewLefmCrackGrowthByGfem {
    * @param lastPoint The last point of the initial notch
    * @param label The label of this discontinuity
    * @param model The model of this discontinuity
-   * @param firstTheta0 The angle of the first point of the initial notch (for CrackEnrichment
-   *        classes)
-   * @param firstQ The Q parameter of the first point of the initial notch (for CrackEnrichment
-   *        classes)
-   * @param firstLambda The lambda parameter of the first point of the initial notch (for
-   *        CrackEnrichment classes)
-   * @param lastTheta0 The angle of the last point of the initial notch (for CrackEnrichment
-   *        classes)
-   * @param lastQ The Q parameter of the last point of the initial notch (for CrackEnrichment
-   *        classes)
-   * @param lastLambda The lambda parameter of the last point of the initial notch (for
-   *        CrackEnrichment classes)
+   * @param firstTheta0 The angle of the first point of the initial notch (for
+   *          CrackEnrichment classes)
+   * @param firstQ The Q parameter of the first point of the initial notch (for
+   *          CrackEnrichment classes)
+   * @param firstLambda The lambda parameter of the first point of the initial
+   *          notch (for CrackEnrichment classes)
+   * @param lastTheta0 The angle of the last point of the initial notch (for
+   *          CrackEnrichment classes)
+   * @param lastQ The Q parameter of the last point of the initial notch (for
+   *          CrackEnrichment classes)
+   * @param lastLambda The lambda parameter of the last point of the initial notch
+   *          (for CrackEnrichment classes)
    * @param fracModes Integer representing the fracture mode(s) of the analysis
-   * @param integRadiusMult Interaction Integral radius multiplier (see StressIntensityFactors
-   *        class)
+   * @param integRadiusMult Interaction Integral radius multiplier (see
+   *          StressIntensityFactors class)
    * @param singleOrDoubleCrackTip Integer to define one or two crack tips
    * @param crackInc The crack increment for propagation
    */
@@ -229,12 +233,13 @@ public class NewLefmCrackGrowthByGfem {
   // ## BEGIN CLASS METHODS #
 
   /**
-   * This method builds a notch through the representation of a "linear" Discontinuity by the nodal
-   * enrichment with discontinuous and crack enrichments.
+   * This method builds a notch through the representation of a "linear"
+   * Discontinuity by the nodal enrichment with discontinuous and crack
+   * enrichments.
    * 
-   * If the crack tip falls inside an element, all the nodes of this element are enriched only with
-   * Crack Enrichment functions. This is the only difference between this method and the one form
-   * "DiscontinuityByGfem" class.
+   * If the crack tip falls inside an element, all the nodes of this element are
+   * enriched only with Crack Enrichment functions. This is the only difference
+   * between this method and the one form "DiscontinuityByGfem" class.
    * 
    * @author Leandro Lopes - modified by Gabriela Fonseca
    */
@@ -746,7 +751,8 @@ public class NewLefmCrackGrowthByGfem {
 
     this.enrichedNodesByHeaviside = nodesToBeEnrichedWithHeaviside;
 
-    // Sets the nodes to be enriched with Crack Enrichment functions (if the crack tip is inside one
+    // Sets the nodes to be enriched with Crack Enrichment functions (if the crack
+    // tip is inside one
     // element):
 
     ArrayList<Node> nodesToBeEnrichedWithCrackEnrichmentLastPoint = new ArrayList<Node>();
@@ -790,6 +796,16 @@ public class NewLefmCrackGrowthByGfem {
       this.enrichedNodesByCrackEnrFirstPoint = nodesToBeEnrichedWithCrackEnrichmentFirstPoint;
     }
 
+    for (Element element : this.elemDiscontinuity) {
+      if (element.getIncidence().size() == 4) {
+        int[] integrationOrder = { 10, 10, 0 };
+        ((ParametricElement) element).setIntegrationOrder(integrationOrder);
+      } else if (element.getIncidence().size() == 3) {
+        int[] integrationOrder = { 9, 0, 0 };
+        ((ParametricElement) element).setIntegrationOrder(integrationOrder);
+      }
+    }
+
     // Enriching the nodes.
     this.enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedWithCrackEnrichmentFirstPoint,
         nodesToBeEnrichedWithCrackEnrichmentLastPoint);
@@ -808,7 +824,8 @@ public class NewLefmCrackGrowthByGfem {
   }
 
   /**
-   * This method updates the representation of the discontinuity due to the propagation.
+   * This method updates the representation of the discontinuity due to the
+   * propagation.
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
    * 
@@ -891,7 +908,8 @@ public class NewLefmCrackGrowthByGfem {
       if (currentFirstPointElem != null) {
 
         // Update first point.
-        // Check if the first point can propagate, if so propagate by crackIncrement value
+        // Check if the first point can propagate, if so propagate by crackIncrement
+        // value
 
         ArrayList<Double> firstPointCrackData = this.getCrackPropagationStatus(firstPoint, this.firstTheta0, 1);
         if (!this.firstPointPropagateStatus) {
@@ -908,7 +926,8 @@ public class NewLefmCrackGrowthByGfem {
 
             System.out.println("New firstPoint: (" + firstElementPoint.getX() + ", " + firstElementPoint.getY() + ")");
 
-            // If current element is FirstElemOnOuterBoundary, so we have to stop the crack first
+            // If current element is FirstElemOnOuterBoundary, so we have to stop the crack
+            // first
             // point near to outer boundary of the problem
             if (this.isFirstElemOnOuterBoundary) {
               double distance = ComputationalGeometry.PointToLineDistance(
@@ -1153,8 +1172,10 @@ public class NewLefmCrackGrowthByGfem {
                 }
               }
 
-              // Identifying if this first element is on the outer boundary of the problem or not.
-              // if so, we have to define outer edge of this element, to not cross by the first
+              // Identifying if this first element is on the outer boundary of the problem or
+              // not.
+              // if so, we have to define outer edge of this element, to not cross by the
+              // first
               // point.
               IPoint3d pointOnEdge = null;
               edgeDiscontinuityTip = new ElementLine();
@@ -1204,7 +1225,8 @@ public class NewLefmCrackGrowthByGfem {
             // Nodes to be enriched with Crack Enrichment functions - first crack tip
             ArrayList<Node> nodesToBeEnrichedByCrackEnrFirstPoint = new ArrayList<Node>();
 
-            // Nodes to be enriched with Crack Enrichment functions - last crack tip (will remain
+            // Nodes to be enriched with Crack Enrichment functions - last crack tip (will
+            // remain
             // empty)
             ArrayList<Node> nodesToBeEnrichedByCrackEnrLastPoint = new ArrayList<Node>();
 
@@ -1307,6 +1329,17 @@ public class NewLefmCrackGrowthByGfem {
                 }
               }
             }
+            
+            
+            for (Element element : this.elemDiscontinuity) {
+              if (element.getIncidence().size() == 4) {
+                int[] integrationOrder = { 10, 10, 0 };
+                ((ParametricElement) element).setIntegrationOrder(integrationOrder);
+              } else if (element.getIncidence().size() == 3) {
+                int[] integrationOrder = { 9, 0, 0 };
+                ((ParametricElement) element).setIntegrationOrder(integrationOrder);
+              }
+            }
 
             // Enriching the nodes
 
@@ -1322,7 +1355,8 @@ public class NewLefmCrackGrowthByGfem {
 
       // Update last point.
 
-      // Check if the last point can propagate, if so propagate by crackIncrement value
+      // Check if the last point can propagate, if so propagate by crackIncrement
+      // value
       ArrayList<Double> lastPointCrackData = this.getCrackPropagationStatus(lastPoint, this.getLastTheta0(), 2);
       if (!this.lastPointPropagateStatus) {
         if (lastPointCrackData.get(0) == 1) {
@@ -1337,7 +1371,8 @@ public class NewLefmCrackGrowthByGfem {
 
           System.out.println("New secondPoint: (" + secondElementPoint.getX() + ", " + secondElementPoint.getY() + ")");
 
-          // If current element is LastElemOnOuterBoundary, so we have to stop the crack last point
+          // If current element is LastElemOnOuterBoundary, so we have to stop the crack
+          // last point
           // near to outer boundary of the problem
           if (this.isLastElemOnOuterBoundary) {
             double distance = ComputationalGeometry.PointToLineDistance(
@@ -1575,8 +1610,10 @@ public class NewLefmCrackGrowthByGfem {
                 }
               }
             }
-            // Identifying if this last element is on the outer boundary of the problem or not.
-            // if so, we have to define outer edge of this element, to not cross by the last point.
+            // Identifying if this last element is on the outer boundary of the problem or
+            // not.
+            // if so, we have to define outer edge of this element, to not cross by the last
+            // point.
             IPoint3d pointOnEdge = null;
             edgeDiscontinuityTip = new ElementLine();
             boolean isOuterContourEdge = true;
@@ -1621,7 +1658,8 @@ public class NewLefmCrackGrowthByGfem {
           // Nodes to be enriched by Heaviside function.
           ArrayList<Node> nodesToBeEnrichedByHeaviside = new ArrayList<Node>();
 
-          // Nodes to be enriched with Crack Enrichment functions - first crack tip (will remain
+          // Nodes to be enriched with Crack Enrichment functions - first crack tip (will
+          // remain
           // empty)
           ArrayList<Node> nodesToBeEnrichedByCrackEnrFirstPoint = new ArrayList<Node>();
 
@@ -1731,6 +1769,16 @@ public class NewLefmCrackGrowthByGfem {
               }
             }
           }
+          
+          for (Element element : this.elemDiscontinuity) {
+            if (element.getIncidence().size() == 4) {
+              int[] integrationOrder = { 10, 10, 0 };
+              ((ParametricElement) element).setIntegrationOrder(integrationOrder);
+            } else if (element.getIncidence().size() == 3) {
+              int[] integrationOrder = { 9, 0, 0 };
+              ((ParametricElement) element).setIntegrationOrder(integrationOrder);
+            }
+          }
 
           // Enriching the nodes
 
@@ -1764,7 +1812,8 @@ public class NewLefmCrackGrowthByGfem {
   }
 
   /**
-   * This method removes an enrichment, identified by its label, from a specific node.
+   * This method removes an enrichment, identified by its label, from a specific
+   * node.
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
    * 
@@ -1942,8 +1991,8 @@ public class NewLefmCrackGrowthByGfem {
   }
 
   /**
-   * A method to calculate the SIFs and return the status of crack propagation and its required
-   * parameters.
+   * A method to calculate the SIFs and return the status of crack propagation and
+   * its required parameters.
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
    * 
@@ -1953,8 +2002,9 @@ public class NewLefmCrackGrowthByGfem {
    * 
    * @param firstOrLastPoint 1 for single crack tip and 2 for double crack tip
    * 
-   * @return ArrayList<Double> The first term represents the propagation status (1.0 for propagation
-   *         occurrence and 0.0 otherwise) and the second term is the new direction angle.
+   * @return ArrayList<Double> The first term represents the propagation status
+   *         (1.0 for propagation occurrence and 0.0 otherwise) and the second
+   *         term is the new direction angle.
    * 
    * @throws Exception
    */
@@ -2109,8 +2159,8 @@ public class NewLefmCrackGrowthByGfem {
   }
 
   /**
-   * Checks if a node can be enriched by Heaviside or must neglected during enrichment process,
-   * accoriding to Dolbow (1999) criterion.
+   * Checks if a node can be enriched by Heaviside or must neglected during
+   * enrichment process, accoriding to Dolbow (1999) criterion.
    * 
    * @see Section 5.2.1.3 from
    *      "Crack Propagation Modeling in Plane Structures Using Two-Scale Generalized/Extended Finite Elment Method"
@@ -2227,21 +2277,24 @@ public class NewLefmCrackGrowthByGfem {
   }
 
   /**
-   * This method adds new enrichments to the nodes selected to represent the discontinuity.
+   * This method adds new enrichments to the nodes selected to represent the
+   * discontinuity.
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
    * 
-   * @param nodesToBeEnrichedWithHeaviside Nodes that will receive the discontinuous enrichment
+   * @param nodesToBeEnrichedWithHeaviside Nodes that will receive the
+   *          discontinuous enrichment
    * 
-   * @param nodesToBeEnrichedWithCrackEnrichmentFirstPoint Nodes that will receive the Crack
-   *        Enrichments related to the first crack tip point
+   * @param nodesToBeEnrichedWithCrackEnrichmentFirstPoint Nodes that will receive
+   *          the Crack Enrichments related to the first crack tip point
    * 
-   * @param nodesToBeEnrichedWithCrackEnrichmentLastPoint Nodes that will receive the Crack
-   *        Enrichments related to the last crack tip point
+   * @param nodesToBeEnrichedWithCrackEnrichmentLastPoint Nodes that will receive
+   *          the Crack Enrichments related to the last crack tip point
    */
   public void enrichingNodes(ArrayList<Node> nodesToBeEnrichedWithHeaviside,
       ArrayList<Node> nodesToBeEnrichedWithCrackEnrichmentFirstPoint,
       ArrayList<Node> nodesToBeEnrichedWithCrackEnrichmentLastPoint) {
+    
 
     // Prints the enriched nodes:
 
@@ -2320,7 +2373,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes pre state variable relating to Heaviside enrichment, if the node requires this
+      // Includes pre state variable relating to Heaviside enrichment, if the node
+      // requires this
       // information.
       if (nodesToBeEnrichedWithHeaviside.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
         for (int j = 0; j < dofLabels.size(); j++) {
@@ -2329,7 +2383,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes state variable relating to Heaviside enrichment, if the node requires this
+      // Includes state variable relating to Heaviside enrichment, if the node
+      // requires this
       // information.
       if (nodesToBeEnrichedWithHeaviside.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
         for (int j = 0; j < dofLabels.size(); j++) {
@@ -2338,7 +2393,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes derived state variable relating to Heaviside enrichment, if the node requires this
+      // Includes derived state variable relating to Heaviside enrichment, if the node
+      // requires this
       // information.
       if (nodesToBeEnrichedWithHeaviside.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
         for (int j = 0; j < dofLabels.size(); j++) {
@@ -2347,7 +2403,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes second derived state variable relating to Heaviside enrichment, if the node
+      // Includes second derived state variable relating to Heaviside enrichment, if
+      // the node
       // requires this information.
       if (nodesToBeEnrichedWithHeaviside.get(i).nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
         for (int j = 0; j < dofLabels.size(); j++) {
@@ -2356,7 +2413,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes unknown dual variable relating to Heaviside enrichment, if the node requires this
+      // Includes unknown dual variable relating to Heaviside enrichment, if the node
+      // requires this
       // information.
       if (nodesToBeEnrichedWithHeaviside.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
         for (int j = 0; j < dofLabels.size(); j++) {
@@ -2365,7 +2423,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes nodal loads relating to Heaviside enrichment, if the node requires this
+      // Includes nodal loads relating to Heaviside enrichment, if the node requires
+      // this
       // information.
       for (int j = 0; j < model.getLoadingList().size(); j++) {
         if (model.getLoadingList().get(j).getNodalValues().containsKey(nodesToBeEnrichedWithHeaviside.get(i))) {
@@ -2427,7 +2486,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes spring relating to Crack Enrichment Mode I, if the node requires this
+      // Includes spring relating to Crack Enrichment Mode I, if the node requires
+      // this
       // information.
       if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
         for (int j = 0; j < dofLabels.size(); j++) {
@@ -2436,7 +2496,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes pre state variable relating to Crack Enrichment Mode I, if the node requires this
+      // Includes pre state variable relating to Crack Enrichment Mode I, if the node
+      // requires this
       // information.
       if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
         for (int j = 0; j < dofLabels.size(); j++) {
@@ -2445,7 +2506,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes state variable relating to Crack Enrichment Mode I, if the node requires this
+      // Includes state variable relating to Crack Enrichment Mode I, if the node
+      // requires this
       // information.
       if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
         for (int j = 0; j < dofLabels.size(); j++) {
@@ -2454,7 +2516,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes derived state variable relating to Crack Enrichment Mode I, if the node requires
+      // Includes derived state variable relating to Crack Enrichment Mode I, if the
+      // node requires
       // this
       // information.
       if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
@@ -2464,7 +2527,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes second derived state variable relating to Crack Enrichment Mode I, if the node
+      // Includes second derived state variable relating to Crack Enrichment Mode I,
+      // if the node
       // requires this information.
       if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i)
           .nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
@@ -2474,7 +2538,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes unknown dual variable relating to Crack Enrichment Mode I, if the node requires
+      // Includes unknown dual variable relating to Crack Enrichment Mode I, if the
+      // node requires
       // this
       // information.
       if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
@@ -2484,7 +2549,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes nodal loads relating to Crack Enrichment Mode I, if the node requires this
+      // Includes nodal loads relating to Crack Enrichment Mode I, if the node
+      // requires this
       // information.
       for (int j = 0; j < model.getLoadingList().size(); j++) {
         if (model.getLoadingList().get(j).getNodalValues()
@@ -2547,7 +2613,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes spring relating to Crack Enrichment Mode II, if the node requires this
+      // Includes spring relating to Crack Enrichment Mode II, if the node requires
+      // this
       // information.
       if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
         for (int j = 0; j < dofLabels.size(); j++) {
@@ -2556,7 +2623,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes pre state variable relating to Crack Enrichment Mode II, if the node requires this
+      // Includes pre state variable relating to Crack Enrichment Mode II, if the node
+      // requires this
       // information.
       if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
         for (int j = 0; j < dofLabels.size(); j++) {
@@ -2565,7 +2633,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes state variable relating to Crack Enrichment Mode II, if the node requires this
+      // Includes state variable relating to Crack Enrichment Mode II, if the node
+      // requires this
       // information.
       if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
         for (int j = 0; j < dofLabels.size(); j++) {
@@ -2574,7 +2643,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes derived state variable relating to Crack Enrichment Mode II, if the node requires
+      // Includes derived state variable relating to Crack Enrichment Mode II, if the
+      // node requires
       // this
       // information.
       if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
@@ -2584,7 +2654,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes second derived state variable relating to Crack Enrichment Mode II, if the node
+      // Includes second derived state variable relating to Crack Enrichment Mode II,
+      // if the node
       // requires this information.
       if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i)
           .nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
@@ -2594,7 +2665,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes unknown dual variable relating to Crack Enrichment Mode II, if the node requires
+      // Includes unknown dual variable relating to Crack Enrichment Mode II, if the
+      // node requires
       // this
       // information.
       if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
@@ -2604,7 +2676,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes nodal loads relating to Crack Enrichment Mode II, if the node requires this
+      // Includes nodal loads relating to Crack Enrichment Mode II, if the node
+      // requires this
       // information.
       for (int j = 0; j < model.getLoadingList().size(); j++) {
         if (model.getLoadingList().get(j).getNodalValues()
@@ -2667,7 +2740,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes spring relating to Crack Enrichment Mode I, if the node requires this
+      // Includes spring relating to Crack Enrichment Mode I, if the node requires
+      // this
       // information.
       if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
         for (int j = 0; j < dofLabels.size(); j++) {
@@ -2676,7 +2750,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes pre state variable relating to Crack Enrichment Mode I, if the node requires this
+      // Includes pre state variable relating to Crack Enrichment Mode I, if the node
+      // requires this
       // information.
       if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
         for (int j = 0; j < dofLabels.size(); j++) {
@@ -2685,7 +2760,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes state variable relating to Crack Enrichment Mode I, if the node requires this
+      // Includes state variable relating to Crack Enrichment Mode I, if the node
+      // requires this
       // information.
       if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
         for (int j = 0; j < dofLabels.size(); j++) {
@@ -2694,7 +2770,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes derived state variable relating to Crack Enrichment Mode I, if the node requires
+      // Includes derived state variable relating to Crack Enrichment Mode I, if the
+      // node requires
       // this
       // information.
       if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
@@ -2704,7 +2781,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes second derived state variable relating to Crack Enrichment Mode I, if the node
+      // Includes second derived state variable relating to Crack Enrichment Mode I,
+      // if the node
       // requires this information.
       if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i)
           .nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
@@ -2714,7 +2792,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes unknown dual variable relating to Crack Enrichment Mode I, if the node requires
+      // Includes unknown dual variable relating to Crack Enrichment Mode I, if the
+      // node requires
       // this
       // information.
       if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
@@ -2724,7 +2803,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes nodal loads relating to Crack Enrichment Mode I, if the node requires this
+      // Includes nodal loads relating to Crack Enrichment Mode I, if the node
+      // requires this
       // information.
       for (int j = 0; j < model.getLoadingList().size(); j++) {
         if (model.getLoadingList().get(j).getNodalValues()
@@ -2787,7 +2867,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes spring relating to Crack Enrichment Mode II, if the node requires this
+      // Includes spring relating to Crack Enrichment Mode II, if the node requires
+      // this
       // information.
       if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
         for (int j = 0; j < dofLabels.size(); j++) {
@@ -2796,7 +2877,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes pre state variable relating to Crack Enrichment Mode II, if the node requires this
+      // Includes pre state variable relating to Crack Enrichment Mode II, if the node
+      // requires this
       // information.
       if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
         for (int j = 0; j < dofLabels.size(); j++) {
@@ -2805,7 +2887,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes state variable relating to Crack Enrichment Mode II, if the node requires this
+      // Includes state variable relating to Crack Enrichment Mode II, if the node
+      // requires this
       // information.
       if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
         for (int j = 0; j < dofLabels.size(); j++) {
@@ -2814,7 +2897,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes derived state variable relating to Crack Enrichment Mode II, if the node requires
+      // Includes derived state variable relating to Crack Enrichment Mode II, if the
+      // node requires
       // this
       // information.
       if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
@@ -2824,7 +2908,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes second derived state variable relating to Crack Enrichment Mode II, if the node
+      // Includes second derived state variable relating to Crack Enrichment Mode II,
+      // if the node
       // requires this information.
       if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i)
           .nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
@@ -2834,7 +2919,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes unknown dual variable relating to Crack Enrichment Mode II, if the node requires
+      // Includes unknown dual variable relating to Crack Enrichment Mode II, if the
+      // node requires
       // this
       // information.
       if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
@@ -2844,7 +2930,8 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes nodal loads relating to Crack Enrichment Mode II, if the node requires this
+      // Includes nodal loads relating to Crack Enrichment Mode II, if the node
+      // requires this
       // information.
       for (int j = 0; j < model.getLoadingList().size(); j++) {
         if (model.getLoadingList().get(j).getNodalValues()
@@ -2893,8 +2980,8 @@ public class NewLefmCrackGrowthByGfem {
    * 
    * @author Mohammad Malekan
    * 
-   * @return All points, sequentially, defining this discontinuity (first point up to the last
-   *         point).
+   * @return All points, sequentially, defining this discontinuity (first point up
+   *         to the last point).
    */
   public ArrayList<IPoint3d> getAllPoints() {
     ArrayList<IPoint3d> allPoints = new ArrayList<IPoint3d>();
@@ -2924,7 +3011,8 @@ public class NewLefmCrackGrowthByGfem {
       int counter = this.allFirstPoints.size() - 1;
       currentPoint = this.allFirstPoints.get(counter);
       // allPoints.add(currentPoint);
-      // adding all first points, starting from last firstPoint to the initial fristPoint
+      // adding all first points, starting from last firstPoint to the initial
+      // fristPoint
       if (this.allFirstPoints.size() > 1) {
         do {
           if (!this.allFirstPoints.get(counter).isTheSame(currentPoint)) {
@@ -2944,7 +3032,8 @@ public class NewLefmCrackGrowthByGfem {
         allPoints.add(currentPoint);
       }
 
-      // adding all last point, starting from initial first point to the last lastPoint
+      // adding all last point, starting from initial first point to the last
+      // lastPoint
       counter = 0;
       currentPoint = initFirstPoint;
       if (this.allLastPoints.size() > 1) {
