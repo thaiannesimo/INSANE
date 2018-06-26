@@ -7557,10 +7557,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 crackIncrement = Double.parseDouble(text);
               }
 
-//              ((GFemModel) model).getDiscontinuitiesNewLefmCrack()
-//                  .add(new NewLefmCrackGrowthByGfem(firstPoint, secondPoint, label, model, firstTheta0, lastTheta0,
-//                      fracModes, integRadiusMult, singleOrDoubleCrackTip, crackIncrement));
-//              ((GFemModel) model).setDiscontinuityType(DiscontinuityType);
+              ((GFemModel) model).getDiscontinuitiesNewLefmCrack()
+                  .add(new NewLefmCrackGrowthByGfem(firstPoint, secondPoint, label, model, firstTheta0, lastTheta0,
+                      fracModes, integRadiusMult, singleOrDoubleCrackTip, crackIncrement));
+              ((GFemModel) model).setDiscontinuityType(DiscontinuityType);
             }
           }
         }
@@ -11801,8 +11801,23 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               shape = ((NewEnrichedShape) auxElement.getShape()).getShapeFunction(naturalCoords, auxElement,
                   localElement);
             } else {
-              shape = ((EnrichedShape) auxElement.getShape()).getShapeFunction(naturalCoords, auxElement);
+
+              // BEGIN GMF
+
+              ArrayList<Element> localElements = globalLocaldataManager.getLocalElementsOfGlobalNode(node);
+              Element localElement = localElements.get(0);
+
+              // Transformando para o sistema natural do local:
+              double[] natCoordInLocalElement = localElement
+                  .getNaturalCoords(new IPoint3d(naturalCoordsInGlobalCoords.getElement(0),
+                      naturalCoordsInGlobalCoords.getElement(1), naturalCoordsInGlobalCoords.getElement(2)))
+                  .getCoords();
+
+              shape = ((EnrichedShape) auxElement.getShape()).getShapeFunction(natCoordInLocalElement, localElement);
+
             }
+
+            // END GMF
 
             IMatrix n = auxElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
 
