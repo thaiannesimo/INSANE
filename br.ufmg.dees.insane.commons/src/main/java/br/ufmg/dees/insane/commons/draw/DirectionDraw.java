@@ -87,7 +87,7 @@ public class DirectionDraw extends Draw {
 
 	@Override
 	public void draw(GL2 gl) {
-		double delta = 5.0 * this.getDelta();
+		double delta = 2.5 * this.getDelta();
 
 		gl.glEnable(GL2.GL_DEPTH_TEST);
 		// gl.glPointSize(size);
@@ -157,43 +157,43 @@ public class DirectionDraw extends Draw {
 			p5 = rotate(p5);
 			p5 = translateBack(this.point, p5);
 			
-			IPoint3d p7 = new IPoint3d(this.point.getX()-0.125*delta, this.point.getY()+0.375*delta, this.point.getZ());
+			IPoint3d p7 = new IPoint3d(this.point.getX()-0.015625*delta, this.point.getY()+0.375*delta, this.point.getZ());
 			p7 = translate(this.point, p7);
 			p7 = rotate(p7);
 			p7 = translateBack(this.point, p7);
 			
-			IPoint3d p8 = new IPoint3d(this.point.getX()+0.125*delta, this.point.getY()+0.250*delta, this.point.getZ());
+			IPoint3d p8 = new IPoint3d(this.point.getX()+0.015625*delta, this.point.getY()+0.250*delta, this.point.getZ());
 			p8 = translate(this.point, p8);
 			p8 = rotate(p8);
 			p8 = translateBack(this.point, p8);
 			
-			IPoint3d p9 = new IPoint3d(this.point.getX()-0.125*delta, this.point.getY()+0.125*delta, this.point.getZ());
+			IPoint3d p9 = new IPoint3d(this.point.getX()-0.015625*delta, this.point.getY()+0.125*delta, this.point.getZ());
 			p9 = translate(this.point, p9);
 			p9 = rotate(p9);
 			p9 = translateBack(this.point, p9);
 			
-			IPoint3d p10 = new IPoint3d(this.point.getX()+0.125*delta, this.point.getY()+0.0*delta, this.point.getZ());
+			IPoint3d p10 = new IPoint3d(this.point.getX()+0.015625*delta, this.point.getY()+0.0*delta, this.point.getZ());
 			p10 = translate(this.point, p10);
 			p10 = rotate(p10);
 			p10 = translateBack(this.point, p10);
 			
 
-			IPoint3d p11 = new IPoint3d(this.point.getX()-0.125*delta, this.point.getY()-0.375*delta, this.point.getZ());
+			IPoint3d p11 = new IPoint3d(this.point.getX()-0.015625*delta, this.point.getY()-0.375*delta, this.point.getZ());
 			p11 = translate(this.point, p11);
 			p11 = rotate(p11);
 			p11 = translateBack(this.point, p11);
 			
-			IPoint3d p12 = new IPoint3d(this.point.getX()+0.125*delta, this.point.getY()-0.250*delta, this.point.getZ());
+			IPoint3d p12 = new IPoint3d(this.point.getX()+0.015625*delta, this.point.getY()-0.250*delta, this.point.getZ());
 			p12 = translate(this.point, p12);
 			p12 = rotate(p12);
 			p12 = translateBack(this.point, p12);
 			
-			IPoint3d p13 = new IPoint3d(this.point.getX()-0.125*delta, this.point.getY()-0.125*delta, this.point.getZ());
+			IPoint3d p13 = new IPoint3d(this.point.getX()-0.015625*delta, this.point.getY()-0.125*delta, this.point.getZ());
 			p13 = translate(this.point, p13);
 			p13 = rotate(p13);
 			p13 = translateBack(this.point, p13);
 			
-			IPoint3d p14 = new IPoint3d(this.point.getX()+0.125*delta, this.point.getY()-0.0*delta, this.point.getZ());
+			IPoint3d p14 = new IPoint3d(this.point.getX()+0.015625*delta, this.point.getY()-0.0*delta, this.point.getZ());
 			p14 = translate(this.point, p14);
 			p14 = rotate(p14);
 			p14 = translateBack(this.point, p14);

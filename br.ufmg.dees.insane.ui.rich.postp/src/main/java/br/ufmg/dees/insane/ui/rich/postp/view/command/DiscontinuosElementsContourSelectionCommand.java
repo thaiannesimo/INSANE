@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.ContoursDiscontinuousElementResultsDialog;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
 
@@ -73,7 +74,7 @@ public class DiscontinuosElementsContourSelectionCommand implements Command {
             if (!this.checkKey(keys, key)) {
               keys.add(key);
             }
-          }
+          } 
         }
       }
       String[] keysString = new String[keys.size()];
