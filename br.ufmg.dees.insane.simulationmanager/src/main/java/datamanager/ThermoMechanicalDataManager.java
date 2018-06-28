@@ -1,5 +1,9 @@
 package datamanager;
 
-public class ThermoMechanicalDataManager extends DataManager {
+public class ThermoMechanicalDataManager extends GeneralDataManager {
+  
+  public ThermoMechanicalDataManager() {
+    super();
+  }
 
 }
