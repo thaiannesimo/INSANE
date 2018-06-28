@@ -717,7 +717,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           //It is necessary to transform coordinates.
           
           Node n = globalAssembler.getModel().getNode(bcElem.getIncidence().get(i).getX(), bcElem.getIncidence().get(i).getY());
-          System.out.println("bcElem node: " + bcElem.getIncidence().get(i).getX() + " " + bcElem.getIncidence().get(i).getY() + "**************************************");
+         // System.out.println("bcElem node: " + bcElem.getIncidence().get(i).getX() + " " + bcElem.getIncidence().get(i).getY() + "**************************************");
           
           //if the local node is not also a global node
           if (n == (null)){
@@ -745,7 +745,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                
                 //Global Element that contains the current point
                 globalElem = currentElem; 
-                System.out.println("Global Element label: " + globalElem.getLabel());
+            //    System.out.println("Global Element label: " + globalElem.getLabel());
                 
                 //Shape 
                 EnrichedShape shape = (EnrichedShape) globalElem.getShape();
@@ -782,7 +782,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
             
             DoublePointValues displacement = (DoublePointValues) n.getNodeValues(Node.STATE_VARIABLE);
             bcElem.getIncidence().get(i).setNodeValues(Node.PRE_STATE_VARIABLE, displacement);
-            System.out.println("Global Node displ: " + displacement.getDoublePointValue(0) + " " + displacement.getDoublePointValue(1)); 
+       //     System.out.println("Global Node displ: " + displacement.getDoublePointValue(0) + " " + displacement.getDoublePointValue(1)); 
           }
           
         }
