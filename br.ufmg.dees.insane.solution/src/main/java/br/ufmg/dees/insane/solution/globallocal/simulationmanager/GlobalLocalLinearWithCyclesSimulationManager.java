@@ -1,9 +1,14 @@
 package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
+import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
-import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.notifications.OutputEvent;
 
 /**
  * This class runs a Linear Global-Local analysis, considering multiple Global-Local cycles (Local
@@ -50,12 +55,13 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
     globalAssembler.setModel(globalModel);
 
     globalSolution.setAssembler(globalAssembler);
-    globalSolution.setLoadCombination(globalModel.getLoadCombination("lcomb"));
+    globalSolution.setLoadCombination(globalModel.getLoadCombinationsList().get(0)); //HM
     globalSolution.setSolverType(this.getGlobalSolverType());
 
     try {
 
       globalSolution.execute();
+      globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
       IVector displacements = globalAssembler.getXu();
       System.out.println("Displacements: \n" + displacements);
@@ -63,6 +69,8 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
     } catch (Exception e) {
       e.printStackTrace();
     }
+    
+    sendMessage();
   }
 
   /**
@@ -82,12 +90,13 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
     localAssembler.setModel(localModel);
 
     localSolution.setAssembler(localAssembler);
-    localSolution.setLoadCombination(localModel.getLoadCombination("lcomb"));
+    localSolution.setLoadCombination(localModel.getLoadCombinationsList().get(0)); //HM
     localSolution.setSolverType(this.getLocalSolverType());
 
     try {
 
       localSolution.execute();
+      localSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
       IVector displacements = localAssembler.getXu();
       System.out.println("Displacements: \n" + displacements);
@@ -99,6 +108,8 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
     } catch (Exception e) {
       e.printStackTrace();
     }
+    
+    sendMessage();
 
   }
 
@@ -118,12 +129,13 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
     globalAssembler.setModel(globalModel);
 
     globalSolution.setAssembler(globalAssembler);
-    globalSolution.setLoadCombination(globalModel.getLoadCombination("lcomb"));
+    globalSolution.setLoadCombination(globalModel.getLoadCombinationsList().get(0));
     globalSolution.setSolverType(this.getGlobalSolverType());
 
     try {
 
       globalSolution.execute();
+      globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
       IVector displacements = globalAssembler.getXu();
       System.out.println("Displacements: \n" + displacements);
@@ -131,6 +143,8 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
     } catch (Exception e) {
       e.printStackTrace();
     }
+    
+    sendMessage();
 
   }
 
@@ -165,12 +179,14 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
   @Override
   public void setUpGlobalProblem() {
     globalSetuper.setUpGlobalProblem();
+    manageGlobalListening();
   }
 
   @Override
   public void setUpLocalProblem() {
     localSetuper.buildLocalProblem();
     localSetuper.setUpLocalProblem();
+    manageLocalListening();
   }
 
   @Override
@@ -178,6 +194,16 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
     globalSetuper.setUpEnrichedGlobalProblem();
   }
 
+//  private IMatrix getShapeFunction() {
+//    Model globalModel = this.getGlobalLocalDataManager().getGlobalModel();
+//    for (Node node : globalEnrichedNodes) {
+//     Element element = globalLocalDataManager.getGlobalElementsOfPoint3D(node.getPoint()).get(0); 
+//     double[] g = new double[2];
+//     g[0] = node.getX();
+//     g
+//     ((EnrichedShape) ((GFemElement) element).getShape().getShapeFunction(g, cN);
+//    }
+//  }
   // # END METHODS #
 
 }
