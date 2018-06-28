@@ -1147,7 +1147,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         printSteps = 1;
       }
 
-
       // Read "<Step ...>"
       OMElement stepElement = solElement.getFirstChildWithName(new QName(ns, "Step"));
       if (!(stepElement == null)) {
@@ -3652,8 +3651,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(ThermalIsotropicMaterial.EMISSIVITY, Double.parseDouble(text));
             }
-            
-         // Read "<FractureToughness ...>"
+
+            // Read "<FractureToughness ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "FractureToughness"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
@@ -5172,7 +5171,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               elm = new GFemElement();
               elm.setParametricElm(oldElm);
             }
-            //Larissa
+            // Larissa
             if (this.getModel().getProblemDriver() instanceof GfemParametricNotNestedIntegration
                 || this.getModel().getProblemDriver() instanceof GfemPhysicallyNonLinearNotNestedIntegration) {
               Element oldElm = elm;
@@ -11133,7 +11132,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         elmModel.addChild(elmDiscontinuityList);
 
         // Creating DOM elements "Discontinuity"
-        ListIterator<NewLefmCrackGrowthByGfem> discontinuities = ((GFemModel) model).getDiscontinuitiesNewLefmCrack().listIterator();
+        ListIterator<NewLefmCrackGrowthByGfem> discontinuities = ((GFemModel) model).getDiscontinuitiesNewLefmCrack()
+            .listIterator();
         ArrayList<IPoint3d> allPoints;
         while (discontinuities.hasNext()) {
           discontinuity = discontinuities.next();
@@ -11801,8 +11801,23 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               shape = ((NewEnrichedShape) auxElement.getShape()).getShapeFunction(naturalCoords, auxElement,
                   localElement);
             } else {
-              shape = ((EnrichedShape) auxElement.getShape()).getShapeFunction(naturalCoords, auxElement);
+
+              // BEGIN GMF
+
+              ArrayList<Element> localElements = globalLocaldataManager.getLocalElementsOfGlobalNode(node);
+              Element localElement = localElements.get(0);
+
+              // Transformando para o sistema natural do local:
+              double[] natCoordInLocalElement = localElement
+                  .getNaturalCoords(new IPoint3d(naturalCoordsInGlobalCoords.getElement(0),
+                      naturalCoordsInGlobalCoords.getElement(1), naturalCoordsInGlobalCoords.getElement(2)))
+                  .getCoords();
+
+              shape = ((EnrichedShape) auxElement.getShape()).getShapeFunction(natCoordInLocalElement, localElement);
+
             }
+
+            // END GMF
 
             IMatrix n = auxElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
 

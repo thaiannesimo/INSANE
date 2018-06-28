@@ -79,7 +79,7 @@ public class EnrichedShape extends Shape implements Serializable {
     }
 
     IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
-    IVector originalShapeFunction = originalShape.getShapeFunction(g, cN);
+    IVector originalShapeFunction = originalShape.getShapeFunction(g, cN); 
     IVector nCgC = e.getCartesianPointCoords(g);
 
     if (((GFemElement) elementSon).isStep3()) {
@@ -88,7 +88,8 @@ public class EnrichedShape extends Shape implements Serializable {
       // element --> to get the partition of unity
       double[] natCoordInGlobalElement = e
           .getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
-      originalShapeFunction = originalShape.getShapeFunction(natCoordInGlobalElement, cN);
+      
+      originalShapeFunction = originalShape.getShapeFunction(natCoordInGlobalElement, cN); //aqui é do filho (T3)
     }
 
     int problemDimension = cN.getNumCol();
@@ -183,7 +184,7 @@ public class EnrichedShape extends Shape implements Serializable {
           // currentNode.getNodeValues("LOCAL_ENRICHER").getStringPointValue(0);
 
           // - GMF if (localEnricher.equalsIgnoreCase("0")) {
-          (enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+          (enrichmentArray.get(contEnrich)).setOriginalShape(elementSon.getShape().getOriginalShape());
           nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g,
               incidence.get(contNode), elementSon);
           // -GMF
