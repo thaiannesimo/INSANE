@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 
 /**
@@ -645,6 +646,7 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     x2 = matrixNodalCartCoords.getElement(1, 0);
     x3 = matrixNodalCartCoords.getElement(2, 0);
     x4 = matrixNodalCartCoords.getElement(3, 0);
+    
     y1 = matrixNodalCartCoords.getElement(0, 1);
     y2 = matrixNodalCartCoords.getElement(1, 1);
     y3 = matrixNodalCartCoords.getElement(2, 1);
@@ -685,6 +687,7 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     x2 = matrixNodalCartCoords.getElement(1, 0);
     x3 = matrixNodalCartCoords.getElement(2, 0);
     x4 = matrixNodalCartCoords.getElement(3, 0);
+    
     y1 = matrixNodalCartCoords.getElement(0, 1);
     y2 = matrixNodalCartCoords.getElement(1, 1);
     y3 = matrixNodalCartCoords.getElement(2, 1);
@@ -1099,43 +1102,71 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     
     IMatrix matrixNodalCartCoords = this.getCartesianNodalCoordsMatrix();
     
+    Double x1, x2, x3, x4, y1, y2, y3, y4;
+    
+    x1 = matrixNodalCartCoords.getElement(0, 0);
+    x2 = matrixNodalCartCoords.getElement(1, 0);
+    x3 = matrixNodalCartCoords.getElement(2, 0);
+    x4 = matrixNodalCartCoords.getElement(3, 0);
+    y1 = matrixNodalCartCoords.getElement(0, 1);
+    y2 = matrixNodalCartCoords.getElement(1, 1);
+    y3 = matrixNodalCartCoords.getElement(2, 1);
+    y4 = matrixNodalCartCoords.getElement(3, 1);
+    
+    Double xi = this.geomIncOfDiscontInitialEdge.get(0).getNode().getPoint().getX();
+    Double yi = this.geomIncOfDiscontInitialEdge.get(0).getNode().getPoint().getY();
+    
+    Double xf = this.geomIncOfDiscontFinalEdge.get(0).getNode().getPoint().getX();
+    Double yf = this.geomIncOfDiscontFinalEdge.get(0).getNode().getPoint().getY();
+    
+    //BigDecimal initialEdgeX = new BigDecimal("this.geomIncOfDiscontInitialEdge.get(0).getNode().getPoint().getX()");
+    //BigDecimal initialEdgeY = new BigDecimal("this.geomIncOfDiscontInitialEdge.get(0).getNode().getPoint().getY()");
+    
+    //BigDecimal x1 = new BigDecimal("x1Aux");
+    //BigDecimal x2 = new BigDecimal("x2Aux");
+    //BigDecimal x3 = new BigDecimal("x3Aux");
+    //BigDecimal x4 = new BigDecimal("x4Aux");
+    //BigDecimal y1 = new BigDecimal("y1Aux");
+    //BigDecimal y2 = new BigDecimal("y2Aux");
+    //BigDecimal y3 = new BigDecimal("y3Aux");
+    //BigDecimal y4 = new BigDecimal("y4Aux");
+    
+    System.out.println(this.geomIncOfDiscontInitialEdge.get(0).getLabel());
+    System.out.println(this.geomIncOfDiscontInitialEdge.get(1).getLabel());
+    
+    System.out.println(this.geomIncOfDiscontFinalEdge.get(0).getLabel());
+    System.out.println(this.geomIncOfDiscontFinalEdge.get(1).getLabel());
+    
+    //this.geomIncOfDiscontInitialEdge.get(0).getLabel().equals("1");
     IPoint3d pi = new IPoint3d();
     IPoint3d pf = new IPoint3d();
     
-    if(this.geomIncOfDiscontInitialEdge.get(0).getNode().getPoint().getX() == matrixNodalCartCoords.getElement(0, 0) &&
-       this.geomIncOfDiscontInitialEdge.get(0).getNode().getPoint().getY() == matrixNodalCartCoords.getElement(0, 1) ){
+    if(xi.equals(x1) && yi.equals(y1)){
        pi.setY(-1.0);
        pi.setX((this.initDiscontPos-0.5)*2);
-    }else if(this.geomIncOfDiscontInitialEdge.get(0).getNode().getPoint().getX() == matrixNodalCartCoords.getElement(1, 0) &&
-       this.geomIncOfDiscontInitialEdge.get(0).getNode().getPoint().getY() == matrixNodalCartCoords.getElement(1, 1) ){
+    }else if(xi.equals(x2) && yi.equals(y2)){
        pi.setX(+1.0);
        pi.setY((this.initDiscontPos-0.5)*2); 
-    }else if(this.geomIncOfDiscontInitialEdge.get(0).getNode().getPoint().getX() == matrixNodalCartCoords.getElement(2, 0) &&
-       this.geomIncOfDiscontInitialEdge.get(0).getNode().getPoint().getY() == matrixNodalCartCoords.getElement(2, 1) ){
+    }else if(xi.equals(x3) && yi.equals(y3)){
        pi.setY(+1.0);
        pi.setX((this.initDiscontPos-0.5)*-2); 
-    }else if(this.geomIncOfDiscontInitialEdge.get(0).getNode().getPoint().getX() == matrixNodalCartCoords.getElement(3, 0) &&
-       this.geomIncOfDiscontInitialEdge.get(0).getNode().getPoint().getY() == matrixNodalCartCoords.getElement(3, 1) ){
+    }else if(xi.equals(x4) && yi.equals(y4)){
        pi.setX(-1.0); 
        pi.setY((this.initDiscontPos-0.5)*-2);
     }
     
     //------------------------------------------------------------------------------------------------------------------
     
-    if(this.geomIncOfDiscontFinalEdge.get(0).getNode().getPoint().getX() == matrixNodalCartCoords.getElement(0, 0) &&
-        this.geomIncOfDiscontFinalEdge.get(0).getNode().getPoint().getY() == matrixNodalCartCoords.getElement(0, 1) ){
+    if(xf.equals(x1) && yf.equals(y1)){
         pf.setY(-1.0);
         pf.setX((this.finalDiscontPos-0.5)*2); 
-     }else if(this.geomIncOfDiscontFinalEdge.get(0).getNode().getPoint().getX() == matrixNodalCartCoords.getElement(1, 0) &&
-        this.geomIncOfDiscontFinalEdge.get(0).getNode().getPoint().getY() == matrixNodalCartCoords.getElement(1, 1) ){
+     }else if(xf.equals(x2) && yf.equals(y2)){
         pf.setX(+1.0);
         pf.setY((this.finalDiscontPos-0.5)*2); 
-     }else if(this.geomIncOfDiscontFinalEdge.get(0).getNode().getPoint().getX() == matrixNodalCartCoords.getElement(2, 0) &&
-        this.geomIncOfDiscontFinalEdge.get(0).getNode().getPoint().getY() == matrixNodalCartCoords.getElement(2, 1) ){
+     }else if(xf.equals(x3) && yf.equals(y3)){
         pf.setY(+1.0);
         pf.setX((this.finalDiscontPos-0.5)*-2); 
-     }else if(this.geomIncOfDiscontFinalEdge.get(0).getNode().getPoint().getX() == matrixNodalCartCoords.getElement(3, 0) &&
-        this.geomIncOfDiscontFinalEdge.get(0).getNode().getPoint().getY() == matrixNodalCartCoords.getElement(3, 1) ){
+     }else if(xf.equals(x4) && yf.equals(y4)){
         pf.setX(-1.0); 
         pf.setY((this.finalDiscontPos-0.5)*-2); 
      }
