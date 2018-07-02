@@ -55,7 +55,7 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_LINEAR_DISPLACEMENTS_TEST;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_LINEAR_DISPLACEMENTS_TEST2;
   private static MethodSelector method = MethodSelector.AUTO;
 
   // -------------------------------------------------------------------------------
@@ -73,7 +73,7 @@ public class Solver {
 
   private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
 
-  private static int maxNumberOfIterations = 10000;
+  private static int maxNumberOfIterations = 100000;
   private static double convergenceTolerance = 1E-4;
   private static int convergenceType = 1;
 
@@ -1316,7 +1316,8 @@ public class Solver {
     BEM_CSDA_PETERSSON1981,
     BEM_CSDA_ARREAINGRAFFEA1982,
     BEM_CSDA_SHI2000,
-    BEM_CSDA_LINEAR_DISPLACEMENTS_TEST
+    BEM_CSDA_LINEAR_DISPLACEMENTS_TEST,
+    BEM_CSDA_LINEAR_DISPLACEMENTS_TEST2
 
   }
 

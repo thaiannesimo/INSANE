@@ -161,6 +161,9 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_LINEAR_DISPLACEMENTS_TEST)) {
       modI = new BemCsdaCellsLinearDisplacementsTest();
     }
+    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_LINEAR_DISPLACEMENTS_TEST2)) {
+      modI = new BemCsdaCellsLinearDisplacementsTest2();
+    }
 
     // ----------------------------------------------------------------
 

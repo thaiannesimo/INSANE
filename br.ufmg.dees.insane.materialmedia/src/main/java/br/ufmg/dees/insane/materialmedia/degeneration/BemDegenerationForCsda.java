@@ -372,7 +372,13 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       
       f.scale(-1.0);
       IMatrix dfdu = this.getTangOpForInterfaceEquilibriumEqEvaluation();
-      System.out.println(dfdu.determinantLU()); 
+      double det = dfdu.determinantLU(); 
+      if (Math.abs(det) < 1e-6) {
+      System.out.print("Matrix singular!!! ..............................");
+
+      }
+
+      //System.out.println(dfdu.determinantLU()); 
       duJump.set(new LinearEquationSystems().croutSolver(dfdu, f));
       displJump.add(duJump);
 
@@ -387,7 +393,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       }
     } while (!conv);
     
-    System.out.println("Convergência Saltos! ....................................");
+    //System.out.println("Convergência Saltos! ....................................");
 
   }
 
@@ -429,6 +435,9 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
         graPhiVector = this.geometricGradient.get(1);
         collPoint = this.collPointsListNatCoord.get(1);
       }
+      
+      //graPhiVector = this.geometricGradient.get(i);
+      //collPoint = this.collPointsListNatCoord.get(i);
         
       gradPhiMatrix = ((BemAnalysisModel) am)
           .getSymmetricPartOfAGradientVectorAsMatrix(graPhiVector);
@@ -585,20 +594,16 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     for(int i=0; i<4; i++){
       
      if((i == 0) || (i == 1)){
-        
-       graPhiVector = this.geometricGradient.get(0);
-       collPoint = this.collPointsListNatCoord.get(0);
-        
-     }else{
-        
-       graPhiVector = this.geometricGradient.get(1);
-       collPoint = this.collPointsListNatCoord.get(1);
-        
-     }
-    
-    //graPhiVector = this.geometricGradient.get(i);
-    //collPoint = this.fourCollocPointsNatCoord.get(i);
       
+      graPhiVector = this.geometricGradient.get(0);
+      collPoint = this.collPointsListNatCoord.get(0);
+      
+    }else{
+      
+      graPhiVector = this.geometricGradient.get(1);
+      collPoint = this.collPointsListNatCoord.get(1);
+    }
+    
     //graPhiVector = this.geometricGradient.get(i);
     //collPoint = this.collPointsListNatCoord.get(i);
 

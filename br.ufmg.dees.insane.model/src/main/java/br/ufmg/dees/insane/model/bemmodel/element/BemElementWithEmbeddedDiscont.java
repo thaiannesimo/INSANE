@@ -34,6 +34,9 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.shape.BQ1;
+import br.ufmg.dees.insane.model.femmodel.shape.BQ4;
+import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -50,6 +53,8 @@ import java.util.ArrayList;
 public class BemElementWithEmbeddedDiscont extends BemConstantElement {
 
   private static final long serialVersionUID = 1L;
+
+  //private Shape BQ4;
 
   // --------------------------------------------------------------------
 
@@ -78,6 +83,9 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
   
   //Two collocation points in cartesian coordinates
   private ArrayList<IPoint3d> collPointsListCartCoord = new ArrayList<>(); // inserted variable (Tiago 28-05-2018)
+  
+  //Two collocation points in cartesian coordinates
+  private ArrayList<IPoint3d> collPointsListCartCoordAux = new ArrayList<>(); // inserted variable (Tiago 28-05-2018)
   
   //Three collocation points in cartesian coordinates
   private ArrayList<IPoint3d> collPointsListNatCoord = new ArrayList<>(); // inserted variable (Tiago 27-05-2018)
@@ -403,16 +411,11 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     
     this.calcCollPointsCartCoord(); // Ok 2 collocation points
     
-    //this.calcCollPointsCartCoordNew();
+    //this.calcCollPointsCartCoordNew(); // Ok 4 collocation points
     
-    //this.calcCollPointsCartCoordNew2();
-    //this.calcCollPointsCartCoordNew3();
+    this.calcCollPointsNatCoord(); // Ok 3 points
     
-    this.calcCollPointsNatCoord(); // Ok
-   // this.calcCollPointsNatCoord3();
-    
-    this.calcMfunctionValues();
-    //this.calcMfunctionValues3();
+    this.calcMfunctionValues(); // 5 values
     
     ArrayList<IVector> gradPhiList = new ArrayList<IVector>(); // Ok
 
@@ -476,6 +479,9 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     
     this.collPointsListCartCoord.add(initialCollPoint);
     this.collPointsListCartCoord.add(finalCollPoint);
+    
+    //this.collPointsListCartCoordAux.add(initialCollPoint);
+    //this.collPointsListCartCoordAux.add(finalCollPoint);
     
   }
   
@@ -594,31 +600,43 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
   
   public void calcCollPointsNatCoord(){
     
-    double x, y, xi, eta;
     IPoint3d p;
+    this.setShape(new BQ4());
     
-    if(this.checkIfSquareCell() == true){
-      this.calcNatCoordDiscontPoints(); 
-      this.calcCollocPointsForSquareCell();
-      //this.calcCollocPointsForSquareCellNew();
-      //this.calcCollocPointsForSquareCellNew2();
-    }else{
-      
-      for(IPoint3d collPointCartCoord : this.collPointsListCartCoord){
-        p = new IPoint3d();
-        x = collPointCartCoord.getX();
-        y = collPointCartCoord.getY();
-        xi = this.getNatCoordXiForNonSquareCell(x, y);
-        eta = this.getNatCoordEtaForNonSquareCell(x, y);
-        p.setX(xi);
-        p.setY(eta);
-        //p = this.getNaturalCoords(collPointCartCoord);
-        this.collPointsListNatCoord.add(p);
-      }
-      
+    for(IPoint3d collPointCartCoord : this.collPointsListCartCoord){
+      p = new IPoint3d();
+      p = this.getNaturalCoords(collPointCartCoord);
+      this.collPointsListNatCoord.add(p);
     }
     
     this.collPointsListNatCoord.add(new IPoint3d(0.0,0.0));
+    this.setShape(new BQ1());
+    
+    //if(this.checkIfSquareCell() == true){
+    //  this.calcNatCoordDiscontPoints(); 
+    //  this.calcCollocPointsForSquareCell();
+      //this.calcCollocPointsForSquareCellNew();
+      //this.calcCollocPointsForSquareCellNew2();
+   // }else{
+      
+     // for(IPoint3d collPointCartCoord : this.collPointsListCartCoord){
+     //   p = new IPoint3d();
+      //  x = collPointCartCoord.getX();
+      //  y = collPointCartCoord.getY();
+      //  xi = this.getNatCoordXiForNonSquareCell(x, y);
+      //  eta = this.getNatCoordEtaForNonSquareCell(x, y);
+      //  p.setX(xi);
+      //  p.setY(eta);
+     //   this.setShape(new BQ4());
+     //   System.out.println(this.getShape().getType());
+     //   p = this.getNaturalCoords(collPointCartCoord);
+      //  this.setShape(new BQ1());
+      //  this.collPointsListNatCoord.add(p);
+      //}
+      
+      
+      
+    //}
      
   }
   
@@ -729,17 +747,31 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
   }
   
  public void calcMfunctionValues(){
-   
-    ArrayList<IPoint3d> mFunctionPoints = this.calcMfunctionPointsNatCoord();
-    //ArrayList<IPoint3d> mFunctionPoints = calcMfunctionPointsNatCoordNew();
-    //ArrayList<IPoint3d> mFunctionPoints = this.calcMfunctionPointsNatCoordNew2();
+  
+    ArrayList<IPoint3d> mFunctionPointsCartCoord = this.calcMfunctionPointsCartCoord(); // 4 points
     
-    //---------------------------------------------------------------------------------------------
-    this.fourCollocPointsNatCoord = mFunctionPoints;
-    //---------------------------------------------------------------------------------------------
+    //this.collPointsListCartCoord = this.calcMfunctionPointsCartCoord();
+
+    //ArrayList<IPoint3d> mFunctionPointsNatCoord = new ArrayList<>();
+    
+    IPoint3d pNatCoord;
+    
+    this.setShape(new BQ4());
+    
+    for(IPoint3d collPointCartCoord : mFunctionPointsCartCoord){
+      pNatCoord = new IPoint3d();
+      pNatCoord = this.getNaturalCoords(collPointCartCoord);
+      this.collPointsListNatCoord.add(pNatCoord);
+      //mFunctionPointsNatCoord.add(pNatCoord);
+    }
+    
+    this.collPointsListNatCoord.add(new IPoint3d(0.0, 0.0));
+    
+    this.setShape(new BQ1());
+    
     double mFunctionValue = 0.0;
     
-    for(IPoint3d p : mFunctionPoints){
+    for(IPoint3d p : this.collPointsListNatCoord){
       
       mFunctionValue = this.calcMfunction(p);
       
@@ -781,7 +813,7 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     
     discLength = Math.sqrt(Math.pow(pFinalDisc.getX() - pInitialDisc.getX(), 2) + 
         Math.pow(pFinalDisc.getY() - pInitialDisc.getY(), 2));
-    lengthFactor = discLength/10;
+    lengthFactor = discLength/100;
      
     double x1r, y1r, x2r, y2r;
     double x1, x2, x3, x4, y1, y2, y3, y4;
@@ -830,6 +862,57 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
        mFunctionPoints.add(new IPoint3d(0.0, 0.0));
        return mFunctionPoints;
      }
+     
+  }
+  
+  public ArrayList<IPoint3d> calcMfunctionPointsCartCoord(){
+    
+    ArrayList<IPoint3d> mFunctionPoints = new ArrayList<>();
+    double lengthFactor;
+    double discLength;
+    
+    IPoint3d pInitialDisc, pFinalDisc, pInitialColloc, pFinalColloc;
+
+    pInitialDisc = this.iniFinDiscPointsCartCoord.get(0);
+    pFinalDisc = this.iniFinDiscPointsCartCoord.get(1);
+    
+    pInitialColloc = this.collPointsListCartCoord.get(0);
+    pFinalColloc = this.collPointsListCartCoord.get(1);
+
+    discLength = Math.sqrt(Math.pow(pFinalDisc.getX() - pInitialDisc.getX(), 2) + 
+        Math.pow(pFinalDisc.getY() - pInitialDisc.getY(), 2));
+    lengthFactor = discLength/50;
+     
+    double x1r, y1r, x2r, y2r;
+    double x1, x2, x3, x4, y1, y2, y3, y4;
+     
+    x1r = pFinalDisc.getX() - pInitialColloc.getX();
+    y1r = pFinalDisc.getY() - pInitialColloc.getY();
+    
+    x2r = pFinalDisc.getX() - pFinalColloc.getX();
+    y2r = pFinalDisc.getY() - pFinalColloc.getY();
+     
+    x1 = Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x1r, 2)/Math.pow(y1r, 2)))) + pInitialColloc.getX();
+    y1 = (-(x1r/y1r)*(x1-pInitialColloc.getX()))+pInitialColloc.getY();
+    IPoint3d p1 = new IPoint3d(x1,y1);
+    mFunctionPoints.add(p1);
+     
+    x2 = -Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x1r, 2)/Math.pow(y1r, 2)))) + pInitialColloc.getX();
+    y2 = (-(x1r/y1r)*(x2-pInitialColloc.getX()))+pInitialColloc.getY();
+    IPoint3d p2 = new IPoint3d(x2,y2);
+    mFunctionPoints.add(p2);
+    
+    x3 = Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x2r, 2)/Math.pow(y2r, 2)))) + pFinalColloc.getX();
+    y3 = (-(x2r/y2r)*(x3-pFinalColloc.getX()))+pFinalColloc.getY();
+    IPoint3d p3 = new IPoint3d(x3,y3);
+    mFunctionPoints.add(p3);
+     
+    x4 = -Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x2r, 2)/Math.pow(y2r, 2)))) + pFinalColloc.getX();
+    y4 = (-(x2r/y2r)*(x4-pFinalColloc.getX()))+pFinalColloc.getY();
+    IPoint3d p4 = new IPoint3d(x4,y4);
+    mFunctionPoints.add(p4);
+
+    return mFunctionPoints;
      
   }
   
