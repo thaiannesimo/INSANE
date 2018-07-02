@@ -270,14 +270,14 @@ public class HpCloudPhysicallyNonLinear extends HpCloudParametric {
       // cartesianNodalCoordsMatrix);
       // Find degeneration's Cartesian coordinates
       // IPoint3d xq = new
-      // IPoint3d(e.getCartesianPointCoords(naturalCoords).toDoubleArray());
+      // IPoint3d(e.getCartesianPoint Coords(naturalCoords).toDoubleArray());
       // Find degeneration's support domain
       // ArrayList<MfreeNode> degsd = e.findPointSupportDomain(xq, sd);
       ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues()
           .get(Degeneration.SUPPORT_DOMAIN);
       couplingElement = (Element) degeneration.getMeshFreeValues().get(Degeneration.COUPLING_ELEMENT);
       IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
-
+      
       // Finally, evaluates shape function and its derivatives
       // couplingElement = ((QuadrilateralCell) e).getElementContainingPoint(xq,
       // ((QuadrilateralCell) e).getCouplingElementsList());
