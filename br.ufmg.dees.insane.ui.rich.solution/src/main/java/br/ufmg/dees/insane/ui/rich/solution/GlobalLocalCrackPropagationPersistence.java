@@ -26,7 +26,7 @@ public class GlobalLocalCrackPropagationPersistence {
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
   static final String ROOT_PATH = "/home/users/insane/gabrielafonseca/Desktop/ArquivosEntrada2";
-  
+
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
   // # TEST CLASS ATTRIBUTES #
@@ -41,10 +41,12 @@ public class GlobalLocalCrackPropagationPersistence {
   /**
    * Main method to run the tests.
    * 
-   * <p>ATTENTION! Take a look at each method to see what they're doing.
+   * <p>
+   * ATTENTION! Take a look at each method to see what they're doing.
    * 
-   * <p>*NOTE 1*: If you change the models, take a look at each test method and see if they are
-   * checking what needs to be checked.
+   * <p>
+   * *NOTE 1*: If you change the models, take a look at each test method and see
+   * if they are checking what needs to be checked.
    * 
    * @param args string
    */
@@ -84,7 +86,6 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setGlobalLocalCycles(3);
     simulationManager.setEvaluationModel("Global");
 
-
     // Label
     simulationManager.setLocalLabel("GfemModel");
 
@@ -100,13 +101,8 @@ public class GlobalLocalCrackPropagationPersistence {
     ConstitutiveModel cm = new LinearElasticConstModel();
     simulationManager.setLocalConstitutiveModel(cm);
 
-    // Materials
     // Material
-    Material mat = Material.createInstance("LinearElasticIsotropic");
-    mat.setLabel("mat");
-    mat.setMaterialValues(Material.ELASTICITY, 1);
-    mat.setMaterialValues(Material.POISSON, 0.3);
-    mat.setMaterialValues(Material.FRACTURE_TOUGHNESS, 0.001);
+    Material mat = global.getMaterialsList().get(0);
     simulationManager.setLocalMaterial(mat);
 
     // Degenerations
