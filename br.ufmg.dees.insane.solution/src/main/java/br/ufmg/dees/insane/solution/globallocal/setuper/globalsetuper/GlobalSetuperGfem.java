@@ -25,12 +25,15 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
- * This class prepares (sets-up) a particularly GFEM model, known as global model, in the so-called
- * Global-Local Analysis.
+ * This class prepares (sets-up) a particularly GFEM model, known as global
+ * model, in the so-called Global-Local Analysis.
  * 
- * <p>Different methods are called for the first and third stages of Global-Local Analysis.
+ * <p>
+ * Different methods are called for the first and third stages of Global-Local
+ * Analysis.
  * 
- * <p>*NOTE*: Works only for two-dimensional problems.
+ * <p>
+ * *NOTE*: Works only for two-dimensional problems.
  *
  * @see GlobalSetuper
  * 
@@ -42,7 +45,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   // # BEGIN GLOBAL SETUPER METHODS #
 
   /**
-   * This method sets up the GFEM global model of the first stage of Global-Local Analysis.
+   * This method sets up the GFEM global model of the first stage of Global-Local
+   * Analysis.
    * 
    * @author Gabriela Fonseca
    */
@@ -54,7 +58,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * This method sets up the GFEM global model of the third stage of Global-Local Analysis.
+   * This method sets up the GFEM global model of the third stage of Global-Local
+   * Analysis.
    * 
    * @author Gabriela Fonseca
    */
@@ -69,8 +74,9 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Fills the "LOCAL_ELEMENTS" field for the global model's elements in the first stage of
-   * Global-Local analysis. Each global element is defined as his own local element.
+   * Fills the "LOCAL_ELEMENTS" field for the global model's elements in the first
+   * stage of Global-Local analysis. Each global element is defined as his own
+   * local element.
    * 
    * 
    * @author Gabriela Fonseca
@@ -88,11 +94,14 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Fills the "LOCAL_ELEMENTS" field for the global model's elements in the third stage of
-   * Global-Local analysis. If the global element has local elements associated with it, the global
-   * element is no longer defined as his own local element.
+   * Fills the "LOCAL_ELEMENTS" field for the global model's elements in the third
+   * stage of Global-Local analysis. If the global element has local elements
+   * associated with it, the global element is no longer defined as his own local
+   * element.
    * 
-   * <p>*NOTE*: This method does not consider the possibility of overlapping local problems.
+   * <p>
+   * *NOTE*: This method does not consider the possibility of overlapping local
+   * problems.
    * 
    * @author Gabriela Fonseca
    */
@@ -163,7 +172,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
           }
 
         }
-        // // Se a nuvem do nó global corrente é formada apenas por elementos globais pertencentes
+        // // Se a nuvem do nó global corrente é formada apenas por elementos globais
+        // pertencentes
         // ao
         // // conjunto globalElementsForLocalModel, este nó também pode ser enriquecido.
         //
@@ -236,11 +246,310 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     }
   }
 
+  public void eraseGFemGlobalDofs() {
+
+    GFemElement e = (GFemElement) simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()
+        .get(0);
+    IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
+    int problemDimension = cN.getNumCol();
+
+    for (int i = 0; i < simulationManager.getGlobalLocalDataManager().getGlobalModel().getNumberOfNodes(); i++) {
+      ArrayList<Node> globalEnrichedNodes = simulationManager.getGlobalEnrichedNodes();
+
+      for (int j = 0; j < globalEnrichedNodes.size(); j++) {
+        if (simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(i).getLabel()
+            .equals(globalEnrichedNodes.get(j).getLabel())) {
+          Node currentNode = simulationManager.getGlobalLocalDataManager().getGlobalModel()
+              .getNode(globalEnrichedNodes.get(j).getLabel());
+
+          ArrayList<EnrichmentType> enrichmentArray = currentNode.getArrayNodeValues("ENRICHMENT_TYPE"); // storing the
+                                                                                                         // enrichment
+                                                                                                         // matrix
+          int numberOfEnrichTypes = enrichmentArray.size();
+
+          GFemElement auxElemGlobal = null;
+          boolean stop = false;
+          for (int k = 0; k < simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()
+              .size(); k++) {
+            for (int l = 0; l < simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(k)
+                .getIncidence().size(); l++) {
+              if (simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(k).getIncidence()
+                  .get(l).getNode().equals(currentNode)) {
+                auxElemGlobal = (GFemElement) simulationManager.getGlobalLocalDataManager().getGlobalModel()
+                    .getElementsList().get(k);
+                stop = true;
+                break;
+              }
+            }
+            if (stop) {
+              break;
+            }
+          }
+
+          ListIterator<GFemElement> le = ((ArrayList<GFemElement>) auxElemGlobal.getElementValues("LOCAL_ELEMENTS"))
+              .listIterator();
+          stop = false;
+          GFemElement auxElement = null;
+          do {
+            auxElement = le.next();
+            for (int k = 0; k < auxElement.getIncidence().size(); k++) {
+              double x = currentNode.getCoords()[0];
+              double y = currentNode.getCoords()[1];
+              double z = currentNode.getCoords()[2];
+              if (auxElement.getIncidence().get(k).getNode().getCoords()[0] == x
+                  && auxElement.getIncidence().get(k).getNode().getCoords()[1] == y
+                  && auxElement.getIncidence().get(k).getNode().getCoords()[2] == z) {
+                stop = true;
+                break;
+              }
+            }
+          } while (le.hasNext() && !stop);
+
+          IVector nodalDispFromLocalElement = this.giveMeDisplacement(currentNode.getCoords(), auxElement);
+          int numberOfNodalDofLabels = currentNode.getNumberOfDegreesOfFreedom();
+          DoublePointValues stateVariable = new DoublePointValues();
+
+          if (numberOfEnrichTypes == 1) {
+            // this node has only globalLocal enrichment function
+            if (problemDimension == 2) {
+
+              StringPointValues newDofLabel = new StringPointValues();
+              String dof1 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
+              String dof2 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(1);
+              newDofLabel.addPointValue(dof1);
+              newDofLabel.addPointValue(dof2);
+              currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
+
+              // add restraints
+              BooleanPointValues newRestraints = new BooleanPointValues();
+              for (int k = 0; k < numberOfNodalDofLabels - 2; k++) {
+                newRestraints.addPointValue(currentNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
+              }
+              currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
+
+              ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
+              currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
+
+              double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
+              // nodal enriched displacement
+              double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
+                  .getDoublePointValue(numberOfNodalDofLabels - 2);
+              double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
+              stateVariable.addDoublePointValue(0, finalNodalDisp);
+
+              // 2nd dof
+              stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
+              glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
+                  .getDoublePointValue(numberOfNodalDofLabels - 1);
+              finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(1);
+              stateVariable.addDoublePointValue(1, finalNodalDisp);
+
+              currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
+              // ((DoublePointValues)
+              // currentNode.getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(finalNodalDisp1);
+              // currentNode.setNodeValues(Node.STATE_VARIABLE,
+              // finalNodalDisp);
+              // currentNode.addNodeValues("STATE_VARIABLE", stateVariable);
+
+            }
+            if (problemDimension == 3) {
+              StringPointValues newDofLabel = new StringPointValues();
+              String dof1 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
+              String dof2 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(1);
+              String dof3 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(2);
+              newDofLabel.addPointValue(dof1);
+              newDofLabel.addPointValue(dof2);
+              newDofLabel.addPointValue(dof3);
+              currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
+
+              double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
+              // nodal enriched displacement
+              double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
+                  .getDoublePointValue(numberOfNodalDofLabels - 3);
+              double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
+              stateVariable.addDoublePointValue(0, finalNodalDisp);
+
+              // 2nd dof
+              stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
+              glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
+                  .getDoublePointValue(numberOfNodalDofLabels - 2);
+              finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(1);
+              stateVariable.addDoublePointValue(1, finalNodalDisp);
+
+              // 3rd dof
+              stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(2);
+              glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
+                  .getDoublePointValue(numberOfNodalDofLabels - 1);
+              finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(2);
+              stateVariable.addDoublePointValue(2, finalNodalDisp);
+
+              currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
+
+              // add restraints
+              BooleanPointValues newRestraints = new BooleanPointValues();
+              for (int k = 0; k < numberOfNodalDofLabels - 3; k++) {
+                newRestraints.addPointValue(currentNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
+              }
+              currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
+
+              ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
+              currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
+            }
+          } else {
+            StringPointValues newDofLabel = new StringPointValues();
+            // there are other enrichment types along with globalLocal
+            // enrichment for this node
+            if (problemDimension == 2) {
+
+              String dof1 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
+              String dof2 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(1);
+              newDofLabel.addPointValue(dof1);
+              newDofLabel.addPointValue(dof2);
+              for (int k = 2; k < numberOfNodalDofLabels; k++) {
+                if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl1")
+                    && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl2")) {
+                  newDofLabel.addPointValue(currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k));
+                }
+              }
+
+              currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
+
+              double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
+              // nodal enriched displacement
+              double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
+                  .getDoublePointValue(numberOfNodalDofLabels - 2);
+              double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
+              stateVariable.addDoublePointValue(0, finalNodalDisp);
+
+              // 2nd dof
+              stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
+              glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
+                  .getDoublePointValue(numberOfNodalDofLabels - 1);
+              finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(1);
+              stateVariable.addDoublePointValue(1, finalNodalDisp);
+
+              for (int k = 2; k < numberOfNodalDofLabels - 2; k++) {
+                stateVariable.addDoublePointValue(k,
+                    currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
+              }
+
+              currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
+
+              // add restraints
+              BooleanPointValues newRestraints = new BooleanPointValues();
+              for (int k = 0; k < numberOfNodalDofLabels - 2; k++) {
+                newRestraints.addPointValue(currentNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
+              }
+              currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
+
+            }
+            if (problemDimension == 3) {
+              String dof1 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
+              String dof2 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(1);
+              String dof3 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(3);
+              newDofLabel.addPointValue(dof1);
+              newDofLabel.addPointValue(dof2);
+              newDofLabel.addPointValue(dof3);
+              for (int k = 3; k < numberOfNodalDofLabels; k++) {
+                if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl1")
+                    && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl2")
+                    && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl3")) {
+                  newDofLabel.addPointValue(currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k));
+                }
+              }
+              currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
+
+              double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
+              // nodal enriched displacement
+              double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
+                  .getDoublePointValue(numberOfNodalDofLabels - 3);
+              double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
+              stateVariable.addDoublePointValue(0, finalNodalDisp);
+
+              // 2nd dof
+              stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
+              glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
+                  .getDoublePointValue(numberOfNodalDofLabels - 2);
+              finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(1);
+              stateVariable.addDoublePointValue(1, finalNodalDisp);
+
+              // 3rd dof
+              stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(2);
+              glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
+                  .getDoublePointValue(numberOfNodalDofLabels - 1);
+              finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(2);
+              stateVariable.addDoublePointValue(2, finalNodalDisp);
+
+              for (int k = 3; k < numberOfNodalDofLabels - 3; k++) {
+                stateVariable.addDoublePointValue(k,
+                    currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
+              }
+
+              currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
+
+              // add restraints
+              BooleanPointValues newRestraints = new BooleanPointValues();
+              for (int k = 0; k < numberOfNodalDofLabels - 3; k++) {
+                newRestraints.addPointValue(currentNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
+              }
+              currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
+            }
+
+            ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
+            for (int k = 0; k < numberOfEnrichTypes; k++) {
+              if (!enrichmentArray.get(k).getLabel().equals("GlobalLocalEnrichment")
+                  && !enrichmentArray.get(k).getLabel().equals("StableGlobalLocalEnrichment")) {
+                newEnrichmentArray.add(enrichmentArray.get(k));
+              }
+            }
+            currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
+          }
+        }
+      }
+    }
+  }
+
+  public IVector giveMeDisplacement(double[] b, GFemElement e1) {
+    GFemElement e2 = e1;
+    if (((GFemElement) e1).isStep3()) {
+      e2 = ((GFemElement) e1.getElementValues("GLOBAL_ELEMENT"));
+      e2.setElementValues(e2.STEP_GL, 2);
+    }
+    double[] g = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+    double[] nodalDisplacementOnDouble = e1.getStateVariables();
+    IVector displacement = null;
+    IMatrix shapeFunction = ((EnrichedShape) e1.getShape()).getShapeFunction(g, e1);
+    IMatrix cN = e1.getLocalCartesianNodalCoordsMatrix();
+    IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
+    IMatrix shapeFunc = e1.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, cN);
+    int problemDimension = cN.getNumCol();
+    //
+    if (problemDimension == 2) {
+
+      IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+      for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+        nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+        nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+      }
+      IMatrix shapeF = ((EnrichedShape) e1.getShape()).getShapeFunction(g, e1);
+      displacement = shapeF.mulDiagonal(nodalDisplacement);
+
+    } else if (problemDimension == 3) {
+      IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
+      displacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
+    }
+    if (((GFemElement) e1).isStep3()) {
+      e2.setElementValues(e2.STEP_GL, 3);
+    }
+    return displacement;
+  }
+
   /**
-   * Erases the additional degreees of freedom for the global nodes enriched with the Global-Local
-   * enrichment function.
+   * Erases the additional degreees of freedom for the global nodes enriched with
+   * the Global-Local enrichment function.
    * 
-   * <p>This method must be called before the start of a new Global-Local cycle.
+   * <p>
+   * This method must be called before the start of a new Global-Local cycle.
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
    */

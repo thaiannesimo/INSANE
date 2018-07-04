@@ -20,11 +20,12 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 
 /**
- * This class prepares (sets-up) a GFEM Model, known as local model, in the so-called Global-Local
- * Analysis. Basically, it builds the local model (when needed) and configures it with any further
- * specific properties (for GFEM).
+ * This class prepares (sets-up) a GFEM Model, known as local model, in the
+ * so-called Global-Local Analysis. Basically, it builds the local model (when
+ * needed) and configures it with any further specific properties (for GFEM).
  * 
- * <p>*NOTE*: Works only for two-dimensional problems.
+ * <p>
+ * *NOTE*: Works only for two-dimensional problems.
  * 
  * @see LocalSetuper
  * 
@@ -36,8 +37,9 @@ public class LocalSetuperGfem extends LocalSetuper {
   // # BEGIN LOCAL SETUPER METHODS #
 
   /**
-   * Given a global model, this method extracts the local model to be solved later on. The
-   * constructed local model is stored in the GlobalLocalDataManager object.
+   * Given a global model, this method extracts the local model to be solved later
+   * on. The constructed local model is stored in the GlobalLocalDataManager
+   * object.
    * 
    * @author Gabriela Fonseca
    * 
@@ -68,7 +70,8 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * This method is responsible for the configuration of the GFEM local adaptive model.
+   * This method is responsible for the configuration of the GFEM local adaptive
+   * model.
    * 
    * @author Gabriela Fonseca
    */
@@ -81,8 +84,9 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * Return the vertices of the adaptive local problem polygon, based on the height, width and
-   * center point. These properties are initially informed by the user.
+   * Return the vertices of the adaptive local problem polygon, based on the
+   * height, width and center point. These properties are initially informed by
+   * the user.
    * 
    * @author Gabriela Fonseca
    * 
@@ -116,11 +120,13 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * Returns the global elements that will form the adaptive local problem, to be refined later.
+   * Returns the global elements that will form the adaptive local problem, to be
+   * refined later.
    * 
    * @author Gabriela Fonseca
    * 
-   * @return globalElementsForLocalModel A list with global elements that will form the local model.
+   * @return globalElementsForLocalModel A list with global elements that will
+   *         form the local model.
    */
   public ArrayList<Element> getGlobalElementsForLocalModel() {
 
@@ -150,8 +156,8 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * Returns a Half Edge Data Structure (HEDS) of the adaptive local problem, after mesh refinement
-   * using Transfinite Mapping (TFM).
+   * Returns a Half Edge Data Structure (HEDS) of the adaptive local problem,
+   * after mesh refinement using Transfinite Mapping (TFM).
    * 
    * @author Gabriela Fonseca
    * 
@@ -184,8 +190,9 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * Sets the field which determines the type of boundary conditions to be transferred to the edges
-   * of a local element. The numbering follows the order of the element's incidence.
+   * Sets the field which determines the type of boundary conditions to be
+   * transferred to the edges of a local element. The numbering follows the order
+   * of the element's incidence.
    * 
    * @author Gabriela Fonseca
    * 
@@ -270,7 +277,8 @@ public class LocalSetuperGfem extends LocalSetuper {
    * 
    * @param localModelBoundaryEdgesList The boundary edges set
    * 
-   * @return <code>true</code> if the edge belongs to the set or <code>false</code> otherwise.
+   * @return <code>true</code> if the edge belongs to the set or
+   *         <code>false</code> otherwise.
    * 
    * 
    */
@@ -289,8 +297,8 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * Fills the "GLOBAL_ELEMENT" field for each element that belongs to a local model, stating the
-   * corresponding global (or "father") element.
+   * Fills the "GLOBAL_ELEMENT" field for each element that belongs to a local
+   * model, stating the corresponding global (or "father") element.
    * 
    * @author Gabriela Fonseca
    * 
@@ -330,8 +338,9 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * Fills the "LOCAL_ELEMENTS" field for the local model's elements in the second stage of
-   * Global-Local analysis. Each local element is defined as his own local element.
+   * Fills the "LOCAL_ELEMENTS" field for the local model's elements in the second
+   * stage of Global-Local analysis. Each local element is defined as his own
+   * local element.
    * 
    * 
    * @author Gabriela Fonseca
@@ -351,7 +360,8 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * Fills the "LOCAL_ELEMENT" and "GLOBAL_ELEMENT" fields in the GlobalLocalDegeneration.
+   * Fills the "LOCAL_ELEMENT" and "GLOBAL_ELEMENT" fields in the
+   * GlobalLocalDegeneration.
    * 
    * 
    * @author Larissa Novelli
@@ -385,9 +395,9 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * This method removes the cloned degenerations when have a extra "init()" in the elements to set
-   * global and local elements in the degenerations. Method to GlobalLocalDegeneration and
-   * GlobalLocalPhysicallyNonlinearSimulationManager.
+   * This method removes the cloned degenerations when have a extra "init()" in
+   * the elements to set global and local elements in the degenerations. Method to
+   * GlobalLocalDegeneration and GlobalLocalPhysicallyNonlinearSimulationManager.
    * 
    * @author Larissa Novelli
    */
@@ -414,7 +424,8 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * Adds the initial notch to the local model of a LEFM Crack Propagation analysis.
+   * Adds the initial notch to the local model of a LEFM Crack Propagation
+   * analysis.
    * 
    * @author Gabriela Fonseca
    */
@@ -424,12 +435,11 @@ public class LocalSetuperGfem extends LocalSetuper {
     Model globalModel = simulationManager.getGlobalLocalDataManager().getGlobalModel();
 
     NewLefmCrackGrowthByGfem crack = new NewLefmCrackGrowthByGfem(simulationManager.getInitialFirstPoint(),
-        simulationManager.getInitialSecondPoint(), simulationManager.getDiscontinuityLabel(), localModel, 
+        simulationManager.getInitialSecondPoint(), simulationManager.getDiscontinuityLabel(), localModel,
         simulationManager.getInitialFirstTheta(), simulationManager.getInitialSecondTheta(),
         simulationManager.getFracModes(), simulationManager.getInteractIntegRadiusMultiplier(),
         simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement());
 
-   
     ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(crack);
     ((GFemModel) localModel).setDiscontinuityType(simulationManager.getDiscontinuityType());
     // ((GFemModel) localModel).setWithCrackPropagation(true);
@@ -437,10 +447,12 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * Returns a Half Edge Data Structure (HEDS) of the adaptive local problem, after mesh refinement
-   * using Point Based Mesh (PBM).
+   * Returns a Half Edge Data Structure (HEDS) of the adaptive local problem,
+   * after mesh refinement using Point Based Mesh (PBM).
    * 
-   * <p> The point used is the last crack tip point - GlobalLocalCrackPropagationSimulationManager.
+   * <p>
+   * The point used is the last crack tip point -
+   * GlobalLocalCrackPropagationSimulationManager.
    * 
    * @author Gabriela Fonseca
    * 
@@ -474,6 +486,27 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     return localProblemHeds;
 
+  }
+
+  /**
+   * This method removes the cloned degenerations from the local elements.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void removeDegenerations() {
+    Model localModel = simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
+
+    for (Element localElement : localModel.getElementsList()) {
+
+      ArrayList<Degeneration> degList = localElement.getDegenerations();
+      Degeneration deg = degList.get(0);
+      degList.clear();
+      // The list will contain only one degeneration - to be cloned later in the
+      // "init()" method of
+      // GfemElement class.
+      degList.add(deg);
+
+    }
   }
 
   // # END LOCAL SETUPER METHODS #

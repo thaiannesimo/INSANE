@@ -25,7 +25,8 @@ public class GlobalLocalCrackPropagationPersistence {
   static String glsmType = "GlobalLocalCrackPropagationSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\Gabriela\\Documents\\ArquivosEntrada";
+  static final String ROOT_PATH = "/home/users/insane/gabrielafonseca/Downloads/ArquivosEntrada";
+  
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
   // # TEST CLASS ATTRIBUTES #
@@ -56,7 +57,7 @@ public class GlobalLocalCrackPropagationPersistence {
     smTest.testGlobalLocal();
   }
 
-  // # TEST CLASS METHODS #
+  // # TEST CLASS METHODS #this.removeDegenerationsLocal();
 
   /**
    * Sets up the Insane models for tests.
@@ -70,12 +71,13 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
     // Local Model properties
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(1.75, 9.75, 0.0));
-    simulationManager.setLocalProblemHeight(2);
-    simulationManager.setLocalProblemWidth(2);
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(4.5, 9.75, 0.0));
+    simulationManager.setLocalProblemHeight(4);
+    simulationManager.setLocalProblemWidth(10);
     simulationManager.setDivisionsNumber(3);
     simulationManager.setBoundaryInformationNumber(3);
-    simulationManager.setLocalSolverType(4);
+    simulationManager.setLocalSolverType(1);
+    simulationManager.setGlobalSolverType(1);
     simulationManager.setKappaParameter(0);
     simulationManager.setPenaltyParameter(1E10);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
@@ -125,16 +127,16 @@ public class GlobalLocalCrackPropagationPersistence {
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(0, 9.75, 0.0);
+    IPoint3d firstPoint = new IPoint3d(9.0, 9.75, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
 
     double firstTheta = 0.0;
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(1.75, 9.75, 0.0);
+    IPoint3d secondPoint = new IPoint3d(7.75, 9.75, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
-    double secondTheta = 0.0;
+    double secondTheta = 3.14159265359;
     this.simulationManager.setInitialSecondTheta(secondTheta);
 
     int fracModes = 4;
@@ -146,10 +148,10 @@ public class GlobalLocalCrackPropagationPersistence {
     int singleOrDoubleCrackTip = 1;
     this.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
 
-    double crackIncrement = 0.4;
+    double crackIncrement = 0.375;
     this.simulationManager.setCrackIncrement(crackIncrement);
 
-    int crackPropagationSteps = 3;
+    int crackPropagationSteps = 1;
     this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
 
   } // end setUp
