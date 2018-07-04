@@ -70,12 +70,12 @@ public class BemCsdaCellsLinearDisplacementsTest2 extends BemModelInstance {
   private static double gf = 0.1;
   
   private static double t = 10.0;
-  private static double w = 5.0;
+  private static double w = 2.0;
   private static double e = 2.0;
-  private static double l1 = 30.0;
+  private static double l1 = 20.0;
   private static double l2 = 100.0;
   private static double l3 = ((2*l2)+w)/4;
-  private static double h = 60.0;
+  private static double h = 50.0;
   private static double a = 20;
 
  

@@ -919,6 +919,11 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
       IMatrix dfduT = this.getTangOpForInterfaceEquilibriumEqEvaluationNew();
       
+      //----------------------------------------------------------------------------------------------------
+      //IMatrix dfduT = this.getTangOpForInterfaceEquilibriumEqEvaluation();
+      //IMatrix dfduTInv = dfduT.inverse();
+      //----------------------------------------------------------------------------------------------------
+      
       IMatrix dfdu = new IMatrix(dfduT);
       dfduT.transpose();
       
@@ -938,7 +943,15 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       IMatrix mAux1 = mEo.add2(mInterfaceEt); // Ok
       IMatrix mAux2 = mbNcT.mul2(mAux1); // Ok
       
+    //----------------------------------------------------------------------------------------------------
+      //IMatrix dFde = this.fillsDfDeMatrix(mAux2); 
+    //----------------------------------------------------------------------------------------------------
+      
       IMatrix mAux3 = aT_a_aT_inv.mul2(mAux2); // Error
+      
+    //----------------------------------------------------------------------------------------------------
+      //IMatrix mAux3 = dfduTInv.mul2(dFde); // Error
+    //----------------------------------------------------------------------------------------------------
       
       IMatrix mMatrix = this.calcMmatrix(new IPoint3d(0.0,0.0));
       IMatrix natCoordGradMatrix = this.calcNatCoordGradMatrix(new IPoint3d(0.0,0.0));
