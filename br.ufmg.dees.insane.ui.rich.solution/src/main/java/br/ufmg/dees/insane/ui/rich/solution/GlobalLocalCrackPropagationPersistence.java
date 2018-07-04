@@ -71,9 +71,9 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
     // Local Model properties
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(4.5, 9.75, 0.0));
-    simulationManager.setLocalProblemHeight(4);
-    simulationManager.setLocalProblemWidth(10);
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(8.0, 0.4, 0.0));
+    simulationManager.setLocalProblemHeight(2);
+    simulationManager.setLocalProblemWidth(2);
     simulationManager.setDivisionsNumber(3);
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(1);
@@ -82,6 +82,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setPenaltyParameter(1E10);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
     simulationManager.setGlobalLocalCycles(3);
+    simulationManager.setEvaluationModel("Global");
 
 
     // Label
@@ -128,16 +129,16 @@ public class GlobalLocalCrackPropagationPersistence {
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(9.0, 9.75, 0.0);
+    IPoint3d firstPoint = new IPoint3d(8.0, 0.0, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
 
-    double firstTheta = 0.0;
+    double firstTheta = 4.712338;
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(7.75, 9.75, 0.0);
+    IPoint3d secondPoint = new IPoint3d(8.0, 0.4, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
-    double secondTheta = 3.14159265359;
+    double secondTheta = 1.570796;
     this.simulationManager.setInitialSecondTheta(secondTheta);
 
     int fracModes = 4;
@@ -152,7 +153,7 @@ public class GlobalLocalCrackPropagationPersistence {
     double crackIncrement = 0.375;
     this.simulationManager.setCrackIncrement(crackIncrement);
 
-    int crackPropagationSteps = 3;
+    int crackPropagationSteps = 1;
     this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
 
   } // end setUp

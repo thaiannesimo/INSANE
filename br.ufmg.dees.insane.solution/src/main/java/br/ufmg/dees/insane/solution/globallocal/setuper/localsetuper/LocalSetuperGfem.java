@@ -37,9 +37,9 @@ public class LocalSetuperGfem extends LocalSetuper {
   // # BEGIN LOCAL SETUPER METHODS #
 
   /**
-   * Given a global model, this method extracts the local model to be solved later
-   * on. The constructed local model is stored in the GlobalLocalDataManager
-   * object.
+   * Given a global model, this method extracts the local model to be solved
+   * later on. The constructed local model is stored in the
+   * GlobalLocalDataManager object.
    * 
    * @author Gabriela Fonseca
    * 
@@ -120,8 +120,8 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * Returns the global elements that will form the adaptive local problem, to be
-   * refined later.
+   * Returns the global elements that will form the adaptive local problem, to
+   * be refined later.
    * 
    * @author Gabriela Fonseca
    * 
@@ -191,8 +191,8 @@ public class LocalSetuperGfem extends LocalSetuper {
 
   /**
    * Sets the field which determines the type of boundary conditions to be
-   * transferred to the edges of a local element. The numbering follows the order
-   * of the element's incidence.
+   * transferred to the edges of a local element. The numbering follows the
+   * order of the element's incidence.
    * 
    * @author Gabriela Fonseca
    * 
@@ -338,9 +338,9 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * Fills the "LOCAL_ELEMENTS" field for the local model's elements in the second
-   * stage of Global-Local analysis. Each local element is defined as his own
-   * local element.
+   * Fills the "LOCAL_ELEMENTS" field for the local model's elements in the
+   * second stage of Global-Local analysis. Each local element is defined as his
+   * own local element.
    * 
    * 
    * @author Gabriela Fonseca
@@ -396,8 +396,9 @@ public class LocalSetuperGfem extends LocalSetuper {
 
   /**
    * This method removes the cloned degenerations when have a extra "init()" in
-   * the elements to set global and local elements in the degenerations. Method to
-   * GlobalLocalDegeneration and GlobalLocalPhysicallyNonlinearSimulationManager.
+   * the elements to set global and local elements in the degenerations. Method
+   * to GlobalLocalDegeneration and
+   * GlobalLocalPhysicallyNonlinearSimulationManager.
    * 
    * @author Larissa Novelli
    */
@@ -432,7 +433,6 @@ public class LocalSetuperGfem extends LocalSetuper {
   public void addDiscontinuity() {
 
     GFemModel localModel = (GFemModel) simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
-    Model globalModel = simulationManager.getGlobalLocalDataManager().getGlobalModel();
 
     NewLefmCrackGrowthByGfem crack = new NewLefmCrackGrowthByGfem(simulationManager.getInitialFirstPoint(),
         simulationManager.getInitialSecondPoint(), simulationManager.getDiscontinuityLabel(), localModel,
@@ -442,8 +442,11 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(crack);
     ((GFemModel) localModel).setDiscontinuityType(simulationManager.getDiscontinuityType());
-    // ((GFemModel) localModel).setWithCrackPropagation(true);
+
     ((GFemModel) localModel).setOnlyOneCrack(true);
+
+    crack.setGlobalModel(simulationManager.getGlobalLocalDataManager().getGlobalModel());
+    crack.setEvaluationModel(simulationManager.getEvaluationModel());
   }
 
   /**
