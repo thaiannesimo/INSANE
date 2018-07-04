@@ -25,7 +25,7 @@ public class GlobalLocalCrackPropagationPersistence {
   static String glsmType = "GlobalLocalCrackPropagationSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "/home/users/insane/gabrielafonseca/Downloads/ArquivosEntrada";
+  static final String ROOT_PATH = "/home/users/insane/gabrielafonseca/Desktop/ArquivosEntrada2";
   
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -82,6 +82,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setPenaltyParameter(1E10);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
     simulationManager.setGlobalLocalCycles(3);
+
 
     // Label
     simulationManager.setLocalLabel("GfemModel");
@@ -151,7 +152,7 @@ public class GlobalLocalCrackPropagationPersistence {
     double crackIncrement = 0.375;
     this.simulationManager.setCrackIncrement(crackIncrement);
 
-    int crackPropagationSteps = 1;
+    int crackPropagationSteps = 3;
     this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
 
   } // end setUp

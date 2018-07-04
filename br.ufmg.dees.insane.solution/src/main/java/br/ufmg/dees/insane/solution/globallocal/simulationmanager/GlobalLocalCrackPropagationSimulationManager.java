@@ -45,7 +45,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     localSetuper.buildLocalProblem();
 
-    // ((LocalSetuperGfem) localSetuper).addDiscontinuity();
+    ((LocalSetuperGfem) localSetuper).addDiscontinuity();
 
     // Loop over the steps of crack propagation.
 

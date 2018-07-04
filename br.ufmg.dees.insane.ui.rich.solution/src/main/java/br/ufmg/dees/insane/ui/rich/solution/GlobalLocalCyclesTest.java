@@ -76,10 +76,10 @@ public class GlobalLocalCyclesTest {
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
     // Local Model properties
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(0.0, 0.0, 0.0));
-    simulationManager.setLocalProblemHeight(0.1);
-    simulationManager.setLocalProblemWidth(0.1);
-    simulationManager.setDivisionsNumber(1);
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(4.5, 9.75, 0.0));
+    simulationManager.setLocalProblemHeight(4);
+    simulationManager.setLocalProblemWidth(10);
+    simulationManager.setDivisionsNumber(3);
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(1);
     simulationManager.setGlobalSolverType(1);
