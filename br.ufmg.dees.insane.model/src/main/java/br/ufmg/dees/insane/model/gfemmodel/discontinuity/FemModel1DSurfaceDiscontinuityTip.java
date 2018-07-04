@@ -37,114 +37,148 @@ public class FemModel1DSurfaceDiscontinuityTip {
     unorderedEdges.addAll(tipEdges);
     List<FacetEdge> orderedEdges = new ArrayList<FacetEdge>(tipEdges.size());
     List<Vertex> orderedVertices = new ArrayList<Vertex>();
-    ListIterator<FacetEdge> unordEdges = unorderedEdges.listIterator();
-    while (unordEdges.hasNext()) {
-      FacetEdge tipEdge = unordEdges.next();
-      List<Vertex> verticesTipEdge = tipEdge.getMyVertices();
-      if (verticesTipEdge.size() == 3) {
-        Vertex v0 = verticesTipEdge.get(0);
-        Vertex v1 = verticesTipEdge.get(1);
-        Vertex v2 = verticesTipEdge.get(2);
-        if (v0.getLabel() == 9999900 || v1.getLabel() == 9999900 || v2.getLabel() == 9999900) {
-          if (v2.isOnBoundary()) {
-            if (v0.isOutsideBoundaries()) {
-              orderedVertices.add(v0);
-              orderedVertices.add(v2);
-              orderedVertices.add(v1);
-            } else {
-              orderedVertices.add(v1);
-              orderedVertices.add(v2);
-              orderedVertices.add(v0);
-            }
-          } else if (v0.isOnBoundary()) {
-            if (v1.isOutsideBoundaries()) {
-              orderedVertices.add(v1);
-              orderedVertices.add(v0);
-              orderedVertices.add(v2);
-            } else {
-              orderedVertices.add(v2);
-              orderedVertices.add(v0);
-              orderedVertices.add(v1);
-            }
-          } else if (v1.isOnBoundary()) {
-            if (v0.isOutsideBoundaries()) {
-              orderedVertices.add(v0);
-              orderedVertices.add(v1);
-              orderedVertices.add(v2);
-            } else {
-              orderedVertices.add(v2);
-              orderedVertices.add(v1);
-              orderedVertices.add(v0);
+    if (!tipEdges.isEmpty() && tipEdges.size() == 1) {
+      orderedEdges.addAll(tipEdges);
+      ListIterator<FacetEdge> ordEdges = orderedEdges.listIterator();
+      while (ordEdges.hasNext()) {
+        FacetEdge tipEdge = ordEdges.next();
+        List<Vertex> unorderedVertices = tipEdge.getMyVertices();
+        Vertex refVtx = unorderedVertices.get(0);
+        Vertex nextVertex = null;
+        orderedVertices.add(refVtx);
+        unorderedVertices.remove(refVtx);
+        double minorDist = Double.MAX_VALUE;
+        while (unorderedVertices.size() > 0) {
+          List<Vertex> unorderedVerticesCopy = new ArrayList<Vertex>();
+          unorderedVerticesCopy.addAll(unorderedVertices);
+          ListIterator<Vertex> unordVertices = unorderedVerticesCopy.listIterator();
+          while (unordVertices.hasNext()) {
+            Vertex unordVertex = unordVertices.next();
+            if (refVtx.getCoords().distance(unordVertex.getCoords()) < minorDist) {
+              minorDist = refVtx.getCoords().distance(unordVertex.getCoords());
+              nextVertex = unordVertex;
             }
           }
-          orderedEdges.add(0, tipEdge);
-        } 
+          orderedVertices.add(nextVertex);
+          unorderedVertices.remove(nextVertex);
+          refVtx = nextVertex;
+          minorDist = Double.MAX_VALUE;
+        }
+        if (tipEdge.getMyVertices().isEmpty()) {
+          tipEdge.getMyVertices().addAll(orderedVertices);
+        }
       }
-    }
-    unorderedEdges.removeAll(orderedEdges);
-    Vertex currentConnectionVertex = orderedVertices.get(2);
-    int countEdges = 1;
-    while (unorderedEdges.size() > 1) {
+    } else if (!tipEdges.isEmpty() && tipEdges.size() > 1) {
+      ListIterator<FacetEdge> unordEdges = unorderedEdges.listIterator();
+      while (unordEdges.hasNext()) {
+        FacetEdge tipEdge = unordEdges.next();
+        List<Vertex> verticesTipEdge = tipEdge.getMyVertices();
+        if (verticesTipEdge.size() == 3) {
+          Vertex v0 = verticesTipEdge.get(0);
+          Vertex v1 = verticesTipEdge.get(1);
+          Vertex v2 = verticesTipEdge.get(2);
+          if (v0.getLabel() == 9999900 || v1.getLabel() == 9999900 || v2.getLabel() == 9999900) {
+            if (v2.isOnBoundary()) {
+              if (v0.isOutsideBoundaries()) {
+                orderedVertices.add(v0);
+                orderedVertices.add(v2);
+                orderedVertices.add(v1);
+              } else {
+                orderedVertices.add(v1);
+                orderedVertices.add(v2);
+                orderedVertices.add(v0);
+              }
+            } else if (v0.isOnBoundary()) {
+              if (v1.isOutsideBoundaries()) {
+                orderedVertices.add(v1);
+                orderedVertices.add(v0);
+                orderedVertices.add(v2);
+              } else {
+                orderedVertices.add(v2);
+                orderedVertices.add(v0);
+                orderedVertices.add(v1);
+              }
+            } else if (v1.isOnBoundary()) {
+              if (v0.isOutsideBoundaries()) {
+                orderedVertices.add(v0);
+                orderedVertices.add(v1);
+                orderedVertices.add(v2);
+              } else {
+                orderedVertices.add(v2);
+                orderedVertices.add(v1);
+                orderedVertices.add(v0);
+              }
+            }
+            orderedEdges.add(0, tipEdge);
+          } 
+        }
+      }
+      unorderedEdges.removeAll(orderedEdges);
+      Vertex currentConnectionVertex = orderedVertices.get(2);
+      int countEdges = 1;
+      while (unorderedEdges.size() > 1) {
+        unordEdges = unorderedEdges.listIterator();
+        while (unordEdges.hasNext()) {
+          FacetEdge tipEdge = unordEdges.next();
+          List<Vertex> verticesTipEdge = tipEdge.getMyVertices();
+          if (verticesTipEdge.size() == 2) {
+            Vertex v0 = verticesTipEdge.get(0);
+            Vertex v1 = verticesTipEdge.get(1);
+            if (v0.equals(currentConnectionVertex) || v1.equals(currentConnectionVertex)) {
+              orderedEdges.add(countEdges, tipEdge);
+              if (v0.equals(currentConnectionVertex)) {
+                orderedVertices.add(v1);
+                currentConnectionVertex = v1;
+              } else if (v1.equals(currentConnectionVertex)) {
+                orderedVertices.add(v0);
+                currentConnectionVertex = v0;
+              }
+              countEdges++;
+            }
+          }
+        }
+        unorderedEdges.removeAll(orderedEdges);
+      }
       unordEdges = unorderedEdges.listIterator();
       while (unordEdges.hasNext()) {
         FacetEdge tipEdge = unordEdges.next();
         List<Vertex> verticesTipEdge = tipEdge.getMyVertices();
-        if (verticesTipEdge.size() == 2) {
+        if (verticesTipEdge.size() == 3) {
           Vertex v0 = verticesTipEdge.get(0);
           Vertex v1 = verticesTipEdge.get(1);
-          if (v0.equals(currentConnectionVertex) || v1.equals(currentConnectionVertex)) {
-            orderedEdges.add(countEdges, tipEdge);
-            if (v0.equals(currentConnectionVertex)) {
-              orderedVertices.add(v1);
-              currentConnectionVertex = v1;
-            } else if (v1.equals(currentConnectionVertex)) {
-              orderedVertices.add(v0);
-              currentConnectionVertex = v0;
+          Vertex v2 = verticesTipEdge.get(2);
+          if (v0.getLabel() == 9999901 || v1.getLabel() == 9999901 || v2.getLabel() == 9999901) {
+            if (v2.isOnBoundary()) {
+              if (v0.isOutsideBoundaries()) {
+                orderedVertices.add(v2);
+                orderedVertices.add(v0);
+              } else {
+                orderedVertices.add(v2);
+                orderedVertices.add(v1);
+              }
+            } else if (v0.isOnBoundary()) {
+              if (v1.isOutsideBoundaries()) {
+                orderedVertices.add(v0);
+                orderedVertices.add(v1);
+              } else {
+                orderedVertices.add(v0);
+                orderedVertices.add(v2);
+              }
+            } else if (v1.isOnBoundary()) {
+              if (v0.isOutsideBoundaries()) {
+                orderedVertices.add(v1);
+                orderedVertices.add(v0);
+              } else {
+                orderedVertices.add(v1);
+                orderedVertices.add(v2);
+              }
             }
-            countEdges++;
+            orderedEdges.add(tipEdges.size() - 1, tipEdge);
           }
         }
       }
-      unorderedEdges.removeAll(orderedEdges);
     }
-    unordEdges = unorderedEdges.listIterator();
-    while (unordEdges.hasNext()) {
-      FacetEdge tipEdge = unordEdges.next();
-      List<Vertex> verticesTipEdge = tipEdge.getMyVertices();
-      if (verticesTipEdge.size() == 3) {
-        Vertex v0 = verticesTipEdge.get(0);
-        Vertex v1 = verticesTipEdge.get(1);
-        Vertex v2 = verticesTipEdge.get(2);
-        if (v0.getLabel() == 9999901 || v1.getLabel() == 9999901 || v2.getLabel() == 9999901) {
-          if (v2.isOnBoundary()) {
-            if (v0.isOutsideBoundaries()) {
-              orderedVertices.add(v2);
-              orderedVertices.add(v0);
-            } else {
-              orderedVertices.add(v2);
-              orderedVertices.add(v1);
-            }
-          } else if (v0.isOnBoundary()) {
-            if (v1.isOutsideBoundaries()) {
-              orderedVertices.add(v0);
-              orderedVertices.add(v1);
-            } else {
-              orderedVertices.add(v0);
-              orderedVertices.add(v2);
-            }
-          } else if (v1.isOnBoundary()) {
-            if (v0.isOutsideBoundaries()) {
-              orderedVertices.add(v1);
-              orderedVertices.add(v0);
-            } else {
-              orderedVertices.add(v1);
-              orderedVertices.add(v2);
-            }
-          }
-          orderedEdges.add(tipEdges.size() - 1, tipEdge);
-        }
-      }
-    }
+    
     int nodeCounter = 0;
     ListIterator<Vertex> orderedVerticesIterator = orderedVertices.listIterator();
     while (orderedVerticesIterator.hasNext()) {

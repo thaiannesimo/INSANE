@@ -1383,8 +1383,12 @@ public abstract class Element implements Serializable, Comparable<Element> {
       // changing simple shape to enriched shape
       Shape oldShape = this.getShape(); // store the old shape
       Shape newShape; // make the new shape (now the shape is enriched)
-      if ((boolean) this.getElementValues("SurfaceDiscontinuityByGfem") == true) {
-        newShape = new EnrichedShape3D();
+      if ((boolean) this.getElementValues().containsKey("SurfaceDiscontinuityByGfem")) {
+        if ((boolean) this.getElementValues("SurfaceDiscontinuityByGfem") == true) {
+          newShape = new EnrichedShape3D();
+        } else {
+          newShape = new EnrichedShape();
+        }
       } else {
         newShape = new EnrichedShape();
       }

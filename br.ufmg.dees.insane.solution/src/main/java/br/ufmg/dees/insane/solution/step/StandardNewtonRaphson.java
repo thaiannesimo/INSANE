@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.solution.step;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.solution.solveradapter.SolverAdapter;
@@ -263,6 +264,11 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
         w = ((SparseMatrix) cuu).sparseSolver(q.getVector(), w);
       }
       dxq = new IVector(w);
+    } else if (this.getAssembler().getModel() instanceof GFemModel && 
+        !((GFemModel) this.getAssembler().getModel()).getDiscontinuities2().isEmpty()) {
+        IMatrix cuuInv = cuu.inverseJeigen();
+        dxp = cuuInv.mul(p);
+        dxq = cuuInv.mul(q);
     } else { // LU with pivoting : the LU decomposition overwrites cuu
       IVector permutation = new IVector(this.cuu.getNumRow());
       this.cuu.ludOwr(permutation);
