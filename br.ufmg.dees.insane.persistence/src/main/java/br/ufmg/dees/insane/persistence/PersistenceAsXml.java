@@ -68,9 +68,11 @@ import br.ufmg.dees.insane.analysismodel.PlaneFrame;
 import br.ufmg.dees.insane.analysismodel.PlaneTruss;
 import br.ufmg.dees.insane.analysismodel.SpaceFrame;
 import br.ufmg.dees.insane.analysismodel.SpaceTruss;
+import br.ufmg.dees.insane.analysismodel.ThermoMechanicalAm;
 import br.ufmg.dees.insane.conditions.BoundaryConditionsSet;
 import br.ufmg.dees.insane.conditions.CombinationSet;
 import br.ufmg.dees.insane.conditions.Conditions;
+import br.ufmg.dees.insane.conditions.MultiphysicsBcSet;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuouspointmodel.EulerPoint;
 import br.ufmg.dees.insane.continuouspointmodel.KirchhoffPlaneShellPoint;
@@ -321,6 +323,7 @@ import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XfemElementNode;
 import br.ufmg.dees.insane.simulationmanager.CompatibilitySimulationManager;
 import br.ufmg.dees.insane.simulationmanager.FemSimulationManager;
 import br.ufmg.dees.insane.simulationmanager.SimulationManager;
+import br.ufmg.dees.insane.simulationmanager.ThermoMechanicalSimulationManager;
 import br.ufmg.dees.insane.solution.AccelerationSuperposition;
 import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.CentralDifference;
@@ -604,7 +607,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
       // Read "<SimulationManager ...>"
       OMElement simulationManagerElement = root.getFirstChildWithName(new QName(ns, "SimulationManager"));
-      if (!(simulationManagerElement == null)) {        
+      if (!(simulationManagerElement == null)) {       
         text = simulationManagerElement.getAttributeValue(new QName(null, "class")).trim();                        
         simulationManager = SimulationManager.createInstance(text);
         
@@ -657,119 +660,140 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       //********************************************************************** 
       // BEGIN <<  ThermoMechanicalSimulationManager >>        
       //**********************************************************************
-//        if(simulationManager instanceof ThermoMechanicalSimulationManager) {
-//          //Set the reference to the model
-//          //simulationManager.setModel(model);  //Descomentar!!!      
-//          //simulationManager.setConditions(conditions); //Descomentar!!
-//          OMElement analysisModelsElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "GlobaAnalysisModels"));
-//          if ((!(analysisModelsElement == null)) && simulationManager
-//              instanceof ThermoMechanicalSimulationManager) {
-//            //Read <MainAnalysisModel>
-//            OMElement mainAnalysisModelElement = analysisModelsElement.getFirstChildWithName(new QName(ns, "MainAnalysisModel"));
-//            if (!(mainAnalysisModelElement == null)) {
-//              text = mainAnalysisModelElement.getText().trim();
-//              //Check for the existence of the referred analysis model. Otherwise create it.
-//              if (model.getAnalysisModel(text) == null) {
-//                model.add(AnalysisModel.createInstance(text));
-//              }
-//              ((ThermoMechanicalSimulationManager)simulationManager).setMainAnalysisModel(model.getAnalysisModel(text));
-//              model.setGlobalAnalysisModel(model.getAnalysisModel(text));  
-//            }
-//            //Read <ThermalAnalysisModel>
-//            OMElement thermalAnalysisModelElement = analysisModelsElement
-//                .getFirstChildWithName(new QName(ns, "ThermalAnalysisModel"));
-//            if (!(thermalAnalysisModelElement == null)) {
-//              text = thermalAnalysisModelElement.getText().trim();
-//              //Check for the existence of the referred analysis model. Otherwise create it.
-//              if (model.getAnalysisModel(text) == null) {
-//                model.add(AnalysisModel.createInstance(text));              
-//              }
-//              ((ThermoMechanicalSimulationManager)simulationManager).setThermalAnalysisModel(model.getAnalysisModel(text));              
-//            }
-//            //Read <StructuralAnalysisModel>
-//            OMElement structuralAnalysisModelElement = analysisModelsElement
-//                .getFirstChildWithName(new QName(ns, "StructuralAnalysisModel"));
-//            if (!(structuralAnalysisModelElement == null)) {
-//              text = structuralAnalysisModelElement.getText().trim();
-//              //Check for the existence of the referred analysis model. Otherwise create it.
-//              if (model.getAnalysisModel(text) == null) {
-//                model.add(AnalysisModel.createInstance(text));
-//              }
-//              ((ThermoMechanicalSimulationManager)simulationManager).setStructuralAnalysisModel(model.getAnalysisModel(text));  
-//            }
-//          }        
-//          //Fill the ProblemDrivers list:
-//          OMElement problemDriversElement = simulationManagerElement
-//              .getFirstChildWithName(new QName(ns, "ProblemDrivers"));
-//          if ((!(problemDriversElement == null)) && simulationManager
-//              instanceof ThermoMechanicalSimulationManager) {
-//            //Read <ThermalProblemDriver>
-//            OMElement thermalProblemDriverElement = problemDriversElement
-//                .getFirstChildWithName(new QName(ns, "ThermalProblemDriver"));
-//            if (!(thermalProblemDriverElement == null)) {
-//              text = thermalProblemDriverElement.getText().trim();
-//              ((ThermoMechanicalSimulationManager)simulationManager).setThermalProblemDriver(ProblemDriver.createInstance(text));  
-//            }
-//            //Read <StructuralProblemDriver>
-//            OMElement structuralProblemDriverElement = problemDriversElement
-//                .getFirstChildWithName(new QName(ns, "StructuralProblemDriver"));
-//            if (!(structuralProblemDriverElement == null)) {
-//              text = structuralProblemDriverElement.getText().trim();
-//              ((ThermoMechanicalSimulationManager)simulationManager).setStructuralProblemDriver(ProblemDriver.createInstance(text));  
-//            }                   
-//          }
-//        }               
-//        //Fill the GlobalAnalysisModels list:
-//        //Set the solution
-//        OMElement solutionElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "SolutionType"));        
-//        String solutuionType = solutionElement.getText().trim();       
-//        //Fill the combinations list
-//        OMElement combSetsList = simulationManagerElement.getFirstChildWithName(new QName(ns, "CombinationsList"));
-//        Iterator<OMElement> combSetsListIter = combSetsList.getChildElements();       
-//        while (combSetsListIter.hasNext()) {
-//          // Read each "<CombinationSet ...>"                              
-//          OMElement xmlElement = combSetsListIter.next();
-//          String combSetLabel = xmlElement.getAttributeValue(new QName(null, "label")).trim();
-//          CombinationSet combinationSet = new CombinationSet(combSetLabel);
-//          if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("CombinationSet"))) {            
-//            //Read the <BoundaryConditionSet>
-//            OMElement bcXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "BoundaryConditionSet"));
-//            if (!(bcXmlElement == null)) {            
-//              String label = bcXmlElement.getAttributeValue(new QName(null, "label")).trim();
-//              String stateVarBcCombinationId = bcXmlElement.getAttributeValue(new QName(null, "StateVarBcCombinationId")).trim();
-//              String dualVarBcCombinationId = bcXmlElement.getAttributeValue(new QName(null, "DualVarBcCombinationId")).trim();
-//              BoundaryConditionsSet bcSet = new BoundaryConditionsSet(
-//                  label, stateVarBcCombinationId, dualVarBcCombinationId);
-//              conditions.addBoundaryConditionsSet(bcSet);
-//              combinationSet.setBoundaryConditionSetId(label);
-//            }
-//            //Read the <InitialConditionSet>
-//            OMElement icXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "InitialConditionSet"));
-//            if (!(icXmlElement == null)) {            
-//              String label = icXmlElement.getAttributeValue(new QName(null, "label")).trim();
-//              combinationSet.setInitialConditionSetId(label);
-//            }
-//            conditions.addCombinationSet(combinationSet);
-//          }    // end of Read each "<CombinationSet ...>"   
-//        } // end of while (combSetsListIter.hasNext()) {       
-//        //Read <MultiphysicsCombinationsList>
-//        OMElement multiphysicsCombElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "MultiphysicsCombinationsList"));
-//        if ((!(multiphysicsCombElement == null)) && simulationManager
-//            instanceof ThermoMechanicalSimulationManager) {
-//          Iterator<OMElement> multiphysicsCombListIter = multiphysicsCombElement.getChildElements();
-//          while (multiphysicsCombListIter.hasNext()) {
-//            // Read each "<MultiphysicsBcSet ...>"
-//            OMElement xmlElement = multiphysicsCombListIter.next();
-//            if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("MultiphysicsBcSet"))) {                      
-//              String label = xmlElement.getAttributeValue(new QName(null, "label")).trim();
-//              String thermalBcSetId = xmlElement.getAttributeValue(new QName(null, "ThermalBcSetId")).trim();
-//              String structuralBcSetId = xmlElement.getAttributeValue(new QName(null, "StructuralBcSetId")).trim();
-//              MultiphysicsBcSet multiBcSet = new MultiphysicsBcSet(
-//                  label, thermalBcSetId, structuralBcSetId);
-//              conditions.addMultiphysicsBcSet(multiBcSet);
-//            } // end of Read each "<BoundaryConditionSet ...>"
-//          } // end of while (bcSetsListIter.hasNext()) {
-//        } 
+        if(simulationManager instanceof ThermoMechanicalSimulationManager) {
+          //Set the reference to the model
+          ((ThermoMechanicalSimulationManager) simulationManager).getDataManager().setModel(model);
+          //Set the reference to the conditions
+          ((ThermoMechanicalSimulationManager) simulationManager).getDataManager().setConditions(conditions);
+          
+          OMElement analysisModelsElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "GlobaAnalysisModels"));
+          if ((!(analysisModelsElement == null)) && simulationManager
+              instanceof ThermoMechanicalSimulationManager) {
+            //Read <ThermoMechanicalAnalysisModel>
+            OMElement mainAnalysisModelElement = analysisModelsElement.getFirstChildWithName(new QName(ns, "ThermoMechanicalAnalysisModel"));
+            if (!(mainAnalysisModelElement == null)) {
+              text = mainAnalysisModelElement.getText().trim();
+              //Check for the existence of the referred analysis model. Otherwise create it.
+              if (model.getAnalysisModel(text) == null) {
+                model.add(AnalysisModel.createInstance(text));
+              }
+              ((ThermoMechanicalSimulationManager)simulationManager).setThermoMechanicalAnalysisModel(model.getAnalysisModel(text));
+              model.setGlobalAnalysisModel(model.getAnalysisModel(text));  
+            }
+            //Read <ThermalAnalysisModel>
+            OMElement thermalAnalysisModelElement = analysisModelsElement
+                .getFirstChildWithName(new QName(ns, "ThermalAnalysisModel"));
+            if (!(thermalAnalysisModelElement == null)) {
+              text = thermalAnalysisModelElement.getText().trim();
+              //Check for the existence of the referred analysis model. Otherwise create it.
+              if (model.getAnalysisModel(text) == null) {
+                model.add(AnalysisModel.createInstance(text));              
+              }
+              ((ThermoMechanicalSimulationManager)simulationManager).setThermalGlobalAnalysisModel(model.getAnalysisModel(text));              
+            }
+            //Read <StructuralAnalysisModel>
+            OMElement structuralAnalysisModelElement = analysisModelsElement
+                .getFirstChildWithName(new QName(ns, "StructuralAnalysisModel"));
+            if (!(structuralAnalysisModelElement == null)) {
+              text = structuralAnalysisModelElement.getText().trim();
+              //Check for the existence of the referred analysis model. Otherwise create it.
+              if (model.getAnalysisModel(text) == null) {
+                model.add(AnalysisModel.createInstance(text));
+              }
+              ((ThermoMechanicalSimulationManager)simulationManager).setMechanicalGlobalAnalysisModel(model.getAnalysisModel(text));  
+            }
+          }        
+          //Fill the ProblemDrivers list:
+          OMElement problemDriversElement = simulationManagerElement
+              .getFirstChildWithName(new QName(ns, "ProblemDrivers"));
+          if ((!(problemDriversElement == null)) && simulationManager
+              instanceof ThermoMechanicalSimulationManager) {
+            //Read <ThermalProblemDriver>
+            OMElement thermalProblemDriverElement = problemDriversElement
+                .getFirstChildWithName(new QName(ns, "ThermalProblemDriver"));
+            if (!(thermalProblemDriverElement == null)) {
+              text = thermalProblemDriverElement.getText().trim();
+              ((ThermoMechanicalSimulationManager)simulationManager).setThermalProblemDriver(ProblemDriver.createInstance(text));  
+            }
+            //Read <MechanicalProblemDriver>
+            OMElement structuralProblemDriverElement = problemDriversElement
+                .getFirstChildWithName(new QName(ns, "MechanicalProblemDriver"));
+            if (!(structuralProblemDriverElement == null)) {
+              text = structuralProblemDriverElement.getText().trim();
+              ((ThermoMechanicalSimulationManager)simulationManager).setMechanicalProblemDriver(ProblemDriver.createInstance(text));  
+            }                   
+          }
+        }               
+        
+        //Set the solution
+        OMElement solversElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "Solvers"));   
+        if ((!(solversElement == null)) && simulationManager
+            instanceof ThermoMechanicalSimulationManager) {
+          //Read <ThermalSolver>
+          OMElement thermalSolverElement = solversElement
+              .getFirstChildWithName(new QName(ns, "ThermalSolver"));
+          if (!(thermalSolverElement == null)) {
+            text = thermalSolverElement.getText().trim();
+            ((ThermoMechanicalSimulationManager)simulationManager).setThermalSolution(Solution.createInstance(text));  
+          }
+          //Read <MechanicalProblemDriver>
+          OMElement mechanicalSolverElement = solversElement
+              .getFirstChildWithName(new QName(ns, "MechanicalSolver"));
+          if (!(mechanicalSolverElement == null)) {
+            text = mechanicalSolverElement.getText().trim();
+            ((ThermoMechanicalSimulationManager)simulationManager).setMechanicalSolution(Solution.createInstance(text));  
+          }                   
+        }        
+        
+        //Fill the combinations list
+        combSetsList = simulationManagerElement.getFirstChildWithName(new QName(ns, "CombinationsList"));
+        if (!(combSetsList == null)) {
+        combSetsListIter = combSetsList.getChildElements();       
+        while (combSetsListIter.hasNext()) {
+          // Read each "<CombinationSet ...>"                              
+          OMElement xmlElement = combSetsListIter.next();
+          String combSetLabel = xmlElement.getAttributeValue(new QName(null, "label")).trim();
+          CombinationSet combinationSet = new CombinationSet(combSetLabel);
+          if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("CombinationSet"))) {            
+            //Read the <BoundaryConditionSet>
+            OMElement bcXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "BoundaryConditionSet"));
+            if (!(bcXmlElement == null)) {            
+              String label = bcXmlElement.getAttributeValue(new QName(null, "label")).trim();
+              String stateVarBcCombinationId = bcXmlElement.getAttributeValue(new QName(null, "StateVarBcCombinationId")).trim();
+              String dualVarBcCombinationId = bcXmlElement.getAttributeValue(new QName(null, "DualVarBcCombinationId")).trim();
+              BoundaryConditionsSet bcSet = new BoundaryConditionsSet(
+                  label, stateVarBcCombinationId, dualVarBcCombinationId);
+              conditions.addBoundaryConditionsSet(bcSet);
+              combinationSet.setBoundaryConditionSetId(label);
+            }
+            //Read the <InitialConditionSet>
+            OMElement icXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "InitialConditionSet"));
+            if (!(icXmlElement == null)) {            
+              String label = icXmlElement.getAttributeValue(new QName(null, "label")).trim();
+              combinationSet.setInitialConditionSetId(label);
+            }
+            conditions.addCombinationSet(combinationSet);
+          }    // end of Read each "<CombinationSet ...>"   
+        } // end of while (combSetsListIter.hasNext()) {       
+        //Read <MultiphysicsCombinationsList>
+        OMElement multiphysicsCombElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "MultiphysicsCombinationsList"));
+        if ((!(multiphysicsCombElement == null)) && simulationManager
+            instanceof ThermoMechanicalSimulationManager) {
+          Iterator<OMElement> multiphysicsCombListIter = multiphysicsCombElement.getChildElements();
+          while (multiphysicsCombListIter.hasNext()) {
+            // Read each "<MultiphysicsBcSet ...>"
+            OMElement xmlElement = multiphysicsCombListIter.next();
+            if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("MultiphysicsBcSet"))) {                      
+              String label = xmlElement.getAttributeValue(new QName(null, "label")).trim();
+              String thermalBcSetId = xmlElement.getAttributeValue(new QName(null, "ThermalBcSetId")).trim();
+              String structuralBcSetId = xmlElement.getAttributeValue(new QName(null, "StructuralBcSetId")).trim();
+              MultiphysicsBcSet multiBcSet = new MultiphysicsBcSet(
+                  label, thermalBcSetId, structuralBcSetId);
+              conditions.addMultiphysicsBcSet(multiBcSet);
+            } // end of Read each "<BoundaryConditionSet ...>"
+          } // end of while (bcSetsListIter.hasNext()) {
+        }
+      }
       //end of if (!(xmlElement==null))  
       //********************************************************************** 
       // END <<  ThermoMechanicalSimulationManager >>        
@@ -5661,6 +5685,27 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 model.add(AnalysisModel.createInstance(text));
               }
               elm.setAnalysisModel(model.getAnalysisModel(text));
+              
+              if ((elm.getAnalysisModel()) instanceof ThermoMechanicalAm) {
+                // Read "<ThermalMultiphysicsAnalysisModel...>"
+                xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ThermalMultiphysicsAnalysisModel"));
+                text = xmlElement.getText().trim();
+                if (model.getAnalysisModel(text) == null) {
+                  model.add(AnalysisModel.createInstance(text));
+                }
+                ((ThermoMechanicalAm)elm.getAnalysisModel()).setThermalMultiphysicsAnalysisModel(model.getAnalysisModel(text));
+                // end of Read "<ThermalMultiphysicsAnalysisModel...>"
+
+                // Read "<MechanicalMultiphysicsAnalysisModel...>"
+                xmlElement = elementNode.getFirstChildWithName(new QName(ns, "MechanicalMultiphysicsAnalysisModel"));
+                text = xmlElement.getText().trim();
+                if (model.getAnalysisModel(text) == null) {
+                  model.add(AnalysisModel.createInstance(text));
+                }
+                ((ThermoMechanicalAm)elm.getAnalysisModel()).setMechanicalMultiphysicsAnalysisModel(model.getAnalysisModel(text));
+                // end of Read "<MechanicalMultiphysicsAnalysisModel...>"
+              } 
+              
             } // end of Read "<AnalysisModel...>"
 
             // Leitura da orientacao dos elementos de mola end a Read "<angle>"

@@ -24,6 +24,7 @@ public class ThermoMechanicalSimulationManager extends SimulationManager {
   private ThermoMechanicalDataManager dataManager;
   private ProblemDriver thermalProblemDriver;
   private ProblemDriver mechanicalProblemDriver;
+  private AnalysisModel thermoMechanicalAnalysisModel;
   private AnalysisModel thermalGlobalAnalysisModel;
   private AnalysisModel mechanicalGlobalAnalysisModel;
 
@@ -114,6 +115,14 @@ public class ThermoMechanicalSimulationManager extends SimulationManager {
 
   public void setMechanicalGlobalAnalysisModel(AnalysisModel mechanicalGlobalAnalysisModel) {
     this.mechanicalGlobalAnalysisModel = mechanicalGlobalAnalysisModel;
+  }
+
+  public AnalysisModel getThermoMechanicalAnalysisModel() {
+    return thermoMechanicalAnalysisModel;
+  }
+
+  public void setThermoMechanicalAnalysisModel(AnalysisModel thermoMechanicalAnalysisModel) {
+    this.thermoMechanicalAnalysisModel = thermoMechanicalAnalysisModel;
   }
   
   

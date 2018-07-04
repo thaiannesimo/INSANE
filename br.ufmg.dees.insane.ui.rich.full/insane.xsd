@@ -1473,7 +1473,7 @@
         <xs:element minOccurs="0" ref="TractionPrescribed" />
         <!-- BEM end -->
         <!-- Multiphysics begin -->
-          <xs:element minOccurs="0" ref="StructuralMultiphysicsAnalysisModel" />
+          <xs:element minOccurs="0" ref="MechanicalMultiphysicsAnalysisModel" />
           <xs:element minOccurs="0" ref="ThermalMultiphysicsAnalysisModel" />
         <!-- Multiphysics end -->
         <xs:element minOccurs="0" ref="ElementCrackPropagation" />
@@ -1511,7 +1511,7 @@
   <xs:element name="ValuesInterpolationFrom" type="xs:string" />
   <xs:element name="GlobalElement" type="xs:string" />
   <xs:element name="BoundaryInformation" type="xs:string" />
-  <xs:element name="StructuralMultiphysicsAnalysisModel" type="xs:NCName" />
+  <xs:element name="MechanicalMultiphysicsAnalysisModel" type="xs:NCName" />
   <xs:element name="ThermalMultiphysicsAnalysisModel" type="xs:NCName" />
 
   <xs:element name="ElementInternalValues">
@@ -2596,19 +2596,31 @@
     <xs:element name="SimulationManager">
       <xs:complexType>
 	    <xs:all>
-	      <xs:element minOccurs="0" ref="DiscreteModelType" />
 	      <xs:element minOccurs="0" ref="GlobaAnalysisModels" />
 		  <xs:element minOccurs="0" ref="ProblemDrivers" />		
-		  <xs:element minOccurs="0" ref="SolutionType" />
+		  <xs:element minOccurs="1" ref="Solvers" />
 		  <xs:element minOccurs="1" ref="CombinationsList" />
 		  <xs:element minOccurs="0" ref="MultiphysicsCombinationsList" />	            
       </xs:all>	  
       <xs:attribute name="class" type="xs:NCName"  use="required"/>
 	  </xs:complexType>    	  
     </xs:element>
-
-  <xs:element name="DiscreteModelType" type="xs:string" />
-  <xs:element name="SolutionType" type="xs:string" /> 
+  
+  <!-- ************************************************************************************************************************** -->
+  <!-- Solvers begin -->
+  <!-- XML Schema for Solvers -->
+  <!-- ************************************************************************************************************************** -->   
+    <xs:element name="Solvers">
+	  <xs:complexType>
+        <xs:all>
+	      <xs:element minOccurs="0" ref="ThermalSolver" />
+	      <xs:element minOccurs="0" ref="MechanicalSolver" />
+        </xs:all>
+	  </xs:complexType>
+    </xs:element>
+	
+	<xs:element name="ThermalSolver" type="xs:string" />
+	<xs:element name="MechanicalSolver" type="xs:string" />
 
   <!-- ************************************************************************************************************************** -->
   <!-- CombinationsList begin -->
@@ -2668,14 +2680,14 @@
   <xs:element name="GlobaAnalysisModels">
   <xs:complexType>
   <xs:all>
-    <xs:element minOccurs="0" ref="MainAnalysisModel" />
+    <xs:element minOccurs="0" ref="ThermoMechanicalAnalysisModel" />
 	<xs:element minOccurs="0" ref="ThermalAnalysisModel" />
 	<xs:element minOccurs="0" ref="StructuralAnalysisModel" />
   </xs:all>
   </xs:complexType>
   </xs:element>
   
-  <xs:element name="MainAnalysisModel" type="xs:string" />
+  <xs:element name="ThermoMechanicalAnalysisModel" type="xs:string" />
   <xs:element name="ThermalAnalysisModel" type="xs:string" />
   <xs:element name="StructuralAnalysisModel" type="xs:string" />
   
@@ -2691,13 +2703,13 @@
   <xs:complexType>
   <xs:all>
 	<xs:element minOccurs="0" ref="ThermalProblemDriver" />
-	<xs:element minOccurs="0" ref="StructuralProblemDriver" />
+	<xs:element minOccurs="0" ref="MechanicalProblemDriver" />
   </xs:all>
   </xs:complexType>
   </xs:element>
   
   <xs:element name="ThermalProblemDriver" type="xs:string" />
-  <xs:element name="StructuralProblemDriver" type="xs:string" />
+  <xs:element name="MechanicalProblemDriver" type="xs:string" />
   
   <!-- ProblemDrivers end -->
   

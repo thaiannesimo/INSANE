@@ -39,24 +39,24 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
  * @author Guilherme Botelho, Rodrigo Peixoto, Roque Pitangueira
  * @since November 2017
  */
-public class ThermoStructuralAm extends AnalysisModel {
+public class ThermoMechanicalAm extends AnalysisModel {
   
   private static final long serialVersionUID = 1L;
   
   //Keys to change the active behavior
   public static boolean THERMAL = true;
-  public static boolean STRUCTURAL = false;
+  public static boolean MECHANICAL = false;
   
   private boolean activePhysics;
   
   //Inner references to both Analysis Models
   private AnalysisModel thermalAnalysisModel;
-  private AnalysisModel structuralAnalysisModel;
+  private AnalysisModel mechanicalAnalysisModel;
   
   /**
    * The empty constructor.
    */
-  public ThermoStructuralAm() {
+  public ThermoMechanicalAm() {
     super();
     this.activePhysics = THERMAL;
   }
@@ -64,20 +64,20 @@ public class ThermoStructuralAm extends AnalysisModel {
   /**
    * The complete constructor.
    */
-  public ThermoStructuralAm(AnalysisModel thermalAnalysisModel,
+  public ThermoMechanicalAm(AnalysisModel thermalAnalysisModel,
       AnalysisModel structuralAnalysisModel) {
     super();
     this.thermalAnalysisModel = thermalAnalysisModel;
-    this.structuralAnalysisModel = structuralAnalysisModel;
+    this.mechanicalAnalysisModel = structuralAnalysisModel;
     this.activePhysics = THERMAL;
   }  
   
   /**
-   * Set the structural analysis model of this analysis model object.
-   * @param am The structural analysis model.
+   * Set the mechanical analysis model of this analysis model object.
+   * @param am The mechanical analysis model.
    */
-  public void setStructuralMultiphysicsAnalysisModel(AnalysisModel am) {
-    this.structuralAnalysisModel = am;
+  public void setMechanicalMultiphysicsAnalysisModel(AnalysisModel am) {
+    this.mechanicalAnalysisModel = am;
   }
 
   /**
@@ -96,10 +96,10 @@ public class ThermoStructuralAm extends AnalysisModel {
   }
 
   /**
-   * Get the structural analysis model of this analysis model object.
+   * Get the mechanical analysis model of this analysis model object.
    */
-  public AnalysisModel getStructuralAnalysisModel() {
-    return structuralAnalysisModel;
+  public AnalysisModel getMechanicalAnalysisModel() {
+    return mechanicalAnalysisModel;
   }
   
   /**
@@ -121,7 +121,7 @@ public class ThermoStructuralAm extends AnalysisModel {
     if (activePhysics == THERMAL) {
       return "THERMAL";
     } else {
-      return "STRUCTURAL";
+      return "MECHANICAL";
     }
   }
 
@@ -138,7 +138,7 @@ public class ThermoStructuralAm extends AnalysisModel {
     if (activePhysics == THERMAL) {
       return null;
     } else {
-      return structuralAnalysisModel.getTemperatureAffectedInternalVariables();
+      return mechanicalAnalysisModel.getTemperatureAffectedInternalVariables();
     }
   }
 
@@ -147,7 +147,7 @@ public class ThermoStructuralAm extends AnalysisModel {
     if (activePhysics == THERMAL) {
       return thermalAnalysisModel.getInternalVariablesOperator(d, d2,n,c);
     } else {
-      return structuralAnalysisModel.getInternalVariablesOperator(d, d2,n,c);
+      return mechanicalAnalysisModel.getInternalVariablesOperator(d, d2,n,c);
     }
   }
 
@@ -156,7 +156,7 @@ public class ThermoStructuralAm extends AnalysisModel {
     if (activePhysics == THERMAL) {
       return thermalAnalysisModel.getDualInternalVariablesOperator(e);
     } else {
-      return structuralAnalysisModel.getDualInternalVariablesOperator(e);
+      return mechanicalAnalysisModel.getDualInternalVariablesOperator(e);
     }
   }
 
@@ -165,7 +165,7 @@ public class ThermoStructuralAm extends AnalysisModel {
     if (activePhysics == THERMAL) {
       return thermalAnalysisModel.modifyDualInternalVariablesOperator(e,gps);
     } else {
-      return structuralAnalysisModel.modifyDualInternalVariablesOperator(e,gps);
+      return mechanicalAnalysisModel.modifyDualInternalVariablesOperator(e,gps);
     }
   }
 
@@ -174,7 +174,7 @@ public class ThermoStructuralAm extends AnalysisModel {
     if (activePhysics == THERMAL) {
       return thermalAnalysisModel.modifyDualInternalVariablesVector(s,gps);
     } else {
-      return structuralAnalysisModel.modifyDualInternalVariablesVector(s,gps);
+      return mechanicalAnalysisModel.modifyDualInternalVariablesVector(s,gps);
     }
   }
 
@@ -183,7 +183,7 @@ public class ThermoStructuralAm extends AnalysisModel {
     if (activePhysics == THERMAL) {
       return thermalAnalysisModel.getStateVariablesOperator(d,n,c);
     } else {
-      return structuralAnalysisModel.getStateVariablesOperator(d,n,c);
+      return mechanicalAnalysisModel.getStateVariablesOperator(d,n,c);
     }
   }
 
@@ -192,7 +192,7 @@ public class ThermoStructuralAm extends AnalysisModel {
     if (activePhysics == THERMAL) {
       return thermalAnalysisModel.getNumberOfInternalVariables();
     } else {
-      return structuralAnalysisModel.getNumberOfInternalVariables();
+      return mechanicalAnalysisModel.getNumberOfInternalVariables();
     }
   }
 
@@ -201,7 +201,7 @@ public class ThermoStructuralAm extends AnalysisModel {
     if (activePhysics == THERMAL) {
       return thermalAnalysisModel.getNumberOfDualInternalVariables();
     } else {
-      return structuralAnalysisModel.getNumberOfDualInternalVariables();
+      return mechanicalAnalysisModel.getNumberOfDualInternalVariables();
     }
   }
 
@@ -210,7 +210,7 @@ public class ThermoStructuralAm extends AnalysisModel {
     if (activePhysics == THERMAL) {
       return thermalAnalysisModel.getInternalVariablesLabels();
     } else {
-      return structuralAnalysisModel.getInternalVariablesLabels();
+      return mechanicalAnalysisModel.getInternalVariablesLabels();
     }
   }
 
@@ -219,7 +219,7 @@ public class ThermoStructuralAm extends AnalysisModel {
     if (activePhysics == THERMAL) {
       return thermalAnalysisModel.getDualInternalVariablesLabels();
     } else {
-      return structuralAnalysisModel.getDualInternalVariablesLabels();
+      return mechanicalAnalysisModel.getDualInternalVariablesLabels();
     }
   }
 
@@ -233,7 +233,7 @@ public class ThermoStructuralAm extends AnalysisModel {
     if (activePhysics == THERMAL) {
       return thermalAnalysisModel.getDominion();
     } else {
-      return structuralAnalysisModel.getDominion();
+      return mechanicalAnalysisModel.getDominion();
     }
   }
 
@@ -242,7 +242,7 @@ public class ThermoStructuralAm extends AnalysisModel {
     if (activePhysics == THERMAL) {
       return thermalAnalysisModel.getTransformationMatrix(dl,cN);
     } else {
-      return structuralAnalysisModel.getTransformationMatrix(dl,cN);
+      return mechanicalAnalysisModel.getTransformationMatrix(dl,cN);
     }
   }
 
@@ -251,7 +251,7 @@ public class ThermoStructuralAm extends AnalysisModel {
     if (activePhysics == THERMAL) {
       return thermalAnalysisModel.getDofLabels();
     } else {
-      return structuralAnalysisModel.getDofLabels();
+      return mechanicalAnalysisModel.getDofLabels();
     }
   }
 
@@ -260,7 +260,7 @@ public class ThermoStructuralAm extends AnalysisModel {
     if (activePhysics == THERMAL) {
       return thermalAnalysisModel.getDofLabels(n);
     } else {
-      return structuralAnalysisModel.getDofLabels(n);
+      return mechanicalAnalysisModel.getDofLabels(n);
     }
   }
 
@@ -269,7 +269,7 @@ public class ThermoStructuralAm extends AnalysisModel {
     if (activePhysics == THERMAL) {
       return thermalAnalysisModel.getNumberOfDof(n);
     } else {
-      return structuralAnalysisModel.getNumberOfDof(n);
+      return mechanicalAnalysisModel.getNumberOfDof(n);
     }
   }
 
@@ -278,7 +278,7 @@ public class ThermoStructuralAm extends AnalysisModel {
     if (activePhysics == THERMAL) {
       return thermalAnalysisModel.getDofIndex(s,nDof);
     } else {
-      return structuralAnalysisModel.getDofIndex(s,nDof);
+      return mechanicalAnalysisModel.getDofIndex(s,nDof);
     }
   }
 
@@ -287,7 +287,7 @@ public class ThermoStructuralAm extends AnalysisModel {
     if (activePhysics == THERMAL) {
       return thermalAnalysisModel.containsDofLabel(d);
     } else {
-      return structuralAnalysisModel.containsDofLabel(d);
+      return mechanicalAnalysisModel.containsDofLabel(d);
     }
   }
   
@@ -296,7 +296,7 @@ public class ThermoStructuralAm extends AnalysisModel {
     if (activePhysics == THERMAL) {
       return thermalAnalysisModel.modifyInternalVariablesOperator(e,p);
     } else {
-      return structuralAnalysisModel.modifyInternalVariablesOperator(e,p);
+      return mechanicalAnalysisModel.modifyInternalVariablesOperator(e,p);
     }
   }
   
@@ -305,7 +305,7 @@ public class ThermoStructuralAm extends AnalysisModel {
     if (activePhysics == THERMAL) {
       return thermalAnalysisModel.getJacobianTransformation(dl,cN);
     } else {
-      return structuralAnalysisModel.getJacobianTransformation(dl,cN);
+      return mechanicalAnalysisModel.getJacobianTransformation(dl,cN);
     }
   }
   
@@ -314,7 +314,7 @@ public class ThermoStructuralAm extends AnalysisModel {
     if (activePhysics == THERMAL) {
       return thermalAnalysisModel.getIntegrationFactor(n,cN,gps);
     } else {
-      return structuralAnalysisModel.getIntegrationFactor(n,cN,gps);
+      return mechanicalAnalysisModel.getIntegrationFactor(n,cN,gps);
     }
   }
 }

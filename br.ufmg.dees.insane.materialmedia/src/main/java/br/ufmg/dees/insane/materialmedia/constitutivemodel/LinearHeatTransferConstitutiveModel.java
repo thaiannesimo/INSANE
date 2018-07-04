@@ -29,7 +29,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.HeatTransfer;
-import br.ufmg.dees.insane.analysismodel.ThermoStructuralAm;
+import br.ufmg.dees.insane.analysismodel.ThermoMechanicalAm;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.LinearThermoStructuralIsotropicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -125,7 +125,7 @@ public class LinearHeatTransferConstitutiveModel extends ThermalConstitutiveMode
   @Override
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof HeatTransfer
-      || am instanceof ThermoStructuralAm) {
+      || am instanceof ThermoMechanicalAm) {
       return true;
     }
     return false;

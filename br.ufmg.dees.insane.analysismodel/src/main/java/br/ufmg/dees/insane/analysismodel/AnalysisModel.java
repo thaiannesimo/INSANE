@@ -26,15 +26,15 @@
 
 package br.ufmg.dees.insane.analysismodel;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
-
-import java.io.Serializable;
-import java.util.ArrayList;
 
 /**
  * A class representing an analysis model.
@@ -1225,6 +1225,9 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(TimoshenkoSpaceFrame.class.getSimpleName())) {
       return new TimoshenkoSpaceFrame();
     }
+    if (s.equals(ThermoMechanicalAm.class.getSimpleName())) {
+      return new ThermoMechanicalAm();
+    } 
     if (s.equals(EmbeddedBond.class.getSimpleName())) {
       return new EmbeddedBond();
     }

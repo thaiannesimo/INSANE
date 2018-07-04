@@ -3,7 +3,7 @@ package setuper;
 import java.util.Iterator;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.ThermoStructuralAm;
+import br.ufmg.dees.insane.analysismodel.ThermoMechanicalAm;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearThermoStructConstModel;
 import br.ufmg.dees.insane.materialmedia.material.LinearThermoStructuralIsotropicMaterial;
@@ -59,8 +59,8 @@ public class ThermalSetuper extends Setuper {
     Iterator<AnalysisModel> analysisModelsListIerator = model.getAnalysisModelsList().iterator();
     while (analysisModelsListIerator.hasNext()) {
       aux = analysisModelsListIerator.next();
-      if (aux instanceof ThermoStructuralAm) {
-        ((ThermoStructuralAm) aux).setActivePhysics(ThermoStructuralAm.THERMAL);               
+      if (aux instanceof ThermoMechanicalAm) {
+        ((ThermoMechanicalAm) aux).setActivePhysics(ThermoMechanicalAm.THERMAL);               
       }
     }
   }
