@@ -104,7 +104,7 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
 
       IVector forc = localAssembler.getFp();
       double strainEnergy = (displacements.dot(forc)) / 2;
-      System.out.println("StrainEnergyXuFp = " + strainEnergy);
+      System.out.println("Strain Energy Local (XuFp) = " + strainEnergy);
 
     } catch (Exception e) {
       e.printStackTrace();
@@ -161,7 +161,9 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
 
     for (int i = 0; i < this.getGlobalLocalCycles(); i++) {
 
-      System.out.println("\n ----   Global-Local Cycle Number " + (i + 1) + "   ---- ");
+      System.out.println("\n---------------------------------------------");
+      System.out.println("----  Global-Local Cycle Number " + (i + 1) + "   ----");
+      System.out.println("---------------------------------------------");
 
       if (i > 0) {
 
@@ -206,7 +208,8 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
   // double[] g = new double[2];
   // g[0] = node.getX();
   // g
-  // ((EnrichedShape) ((GFemElement) element).getShape().getShapeFunction(g, cN);
+  // ((EnrichedShape) ((GFemElement) element).getShape().getShapeFunction(g,
+  // cN);
   // }
   // }
   // # END METHODS #

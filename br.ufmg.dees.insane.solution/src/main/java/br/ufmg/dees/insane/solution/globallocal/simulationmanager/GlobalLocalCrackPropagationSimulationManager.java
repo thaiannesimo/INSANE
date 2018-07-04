@@ -3,7 +3,6 @@ package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
@@ -66,7 +65,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       for (int cycleNumber = 0; cycleNumber < this.getGlobalLocalCycles(); cycleNumber++) {
 
-        // Crack propagation will only be evaluated in the last global-local cycle (or
+        // Crack propagation will only be evaluated in the last global-local
+        // cycle (or
         // if there is
         // only one global-local cycle).
 
@@ -129,10 +129,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       globalSolution.execute();
 
       IVector displacements = globalAssembler.getXu();
-      IVector forc = globalAssembler.getFp();
-      double strainEnergy = (displacements.dot(forc) / 2);
-      System.out.println("Displacements: \n" + displacements);
-      System.out.println("Strain Energy = " + strainEnergy);
+      System.out.println("\nDisplacements: \n" + displacements);
 
     } catch (Exception e) {
       e.printStackTrace();
@@ -166,11 +163,11 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       localSolution.execute();
 
       IVector displacements = localAssembler.getXu();
-      System.out.println("Displacements: \n" + displacements);
+      System.out.println("\nDisplacements: \n" + displacements);
 
       IVector forc = localAssembler.getFp();
       double strainEnergy = (displacements.dot(forc)) / 2;
-      System.out.println("StrainEnergyXuFp = " + strainEnergy);
+      System.out.println("Strain Energy Local (XuFp) = " + strainEnergy);
 
     } catch (Exception e) {
       e.printStackTrace();
@@ -202,7 +199,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       globalSolution.execute();
 
       IVector displacements = globalAssembler.getXu();
-      System.out.println("Displacements: \n" + displacements);
+      System.out.println("\nDisplacements: \n" + displacements);
 
     } catch (Exception e) {
       e.printStackTrace();
