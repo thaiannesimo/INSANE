@@ -197,6 +197,9 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     }
 
     simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
+    for(Node node : globalEnrichedNodes){
+      System.out.println("\nNós globais enriquecidos: " + node.getLabel());
+    }
 
   }
 
