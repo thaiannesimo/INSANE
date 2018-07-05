@@ -31,7 +31,8 @@ public class GlobalLocalCyclesTest {
   static String glsmType = "GlobalLocalLinearWithCyclesSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "/home/users/insane/gabrielafonseca/Desktop/ArquivosEntrada2";
+//  static final String ROOT_PATH = "/home/users/insane/gabrielafonseca/Desktop/ArquivosEntrada2"; 
+  static final String ROOT_PATH = System.getProperty("user.home") + File.separator + "InsaneSimulations"; // TROQUEI - HM
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
   // # TEST CLASS ATTRIBUTES #
@@ -76,17 +77,17 @@ public class GlobalLocalCyclesTest {
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
     // Local Model properties
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(3.0, 9.75, 0.0));
-    simulationManager.setLocalProblemHeight(3);
-    simulationManager.setLocalProblemWidth(5);
-    simulationManager.setDivisionsNumber(3);
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(0.5, 0.0, 0.0)); // TROQUEI - HM
+    simulationManager.setLocalProblemHeight(0.1); // TROQUEI - HM
+    simulationManager.setLocalProblemWidth(0.1); // TROQUEI - HM
+    simulationManager.setDivisionsNumber(1); // TROQUEI - HM
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(1);
     simulationManager.setGlobalSolverType(1);
     simulationManager.setKappaParameter(0);
     simulationManager.setPenaltyParameter(1E10);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
-    simulationManager.setGlobalLocalCycles(3);
+    simulationManager.setGlobalLocalCycles(2); // TROQUEI - HM
 
     // Label
     simulationManager.setLocalLabel(localSetUpType);
