@@ -71,6 +71,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     this.setGlobalLocalEnrichment();
     this.setStep3();
     this.removeDegenerations();
+//    this.setGlobalElement(); // - HM
   }
 
   /**
@@ -941,6 +942,12 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       for (int i = 0; i < numberDegOriginal; i++) {
         degList.add(newDegList.get(i));      
       }         
+    }
+  }
+  
+  public void setGlobalElement() {
+    for (Element element : simulationManager.getGlobalLocalDataManager().getAllGlobalElements()) {
+      element.setElementValues(GFemElement.GLOBAL_ELEMENT, element);
     }
   }
 
