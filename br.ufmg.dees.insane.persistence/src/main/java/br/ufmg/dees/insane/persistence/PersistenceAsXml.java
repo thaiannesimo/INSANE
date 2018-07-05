@@ -11802,7 +11802,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   localElement);
             } else {
 
-              // BEGIN GMF
+              // BEGIN GMF 
+              
+              //"Erro no calculo dos deslocamentos do global enriquecido corrigido!" - HM
 
               ArrayList<Element> localElements = globalLocaldataManager.getLocalElementsOfGlobalNode(node);
               Element localElement = localElements.get(0);
@@ -11814,6 +11816,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   .getCoords();
 
               shape = ((EnrichedShape) auxElement.getShape()).getShapeFunction(natCoordInLocalElement, localElement);
+//              shape = ((EnrichedShape) auxElement.getShape()).getShapeFunction(naturalCoords, auxElement);
 
             }
 
