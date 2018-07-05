@@ -75,6 +75,7 @@ public class GlobalLocalCyclesTest {
     // SimulationManager
     simulationManager = GlobalLocalLinearSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
+    p.setGlobalLocaldataManager(simulationManager.getGlobalLocalDataManager());
 
     // Local Model properties
     simulationManager.setLocalProblemCenterPoint(new IPoint3d(0.5, 0.0, 0.0)); // TROQUEI - HM
