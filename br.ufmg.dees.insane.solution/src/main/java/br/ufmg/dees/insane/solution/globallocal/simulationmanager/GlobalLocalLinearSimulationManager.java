@@ -60,7 +60,7 @@ public class GlobalLocalLinearSimulationManager extends GlobalLocalSimulationMan
     globalAssembler.setModel(globalModel);
 
     globalSolution.setAssembler(globalAssembler);
-    globalSolution.setLoadCombination(globalModel.getLoadCombination("lcomb"));
+    globalSolution.setLoadCombination(globalModel.getLoadCombinationsList().get(0));
     globalSolution.setSolverType(this.getGlobalSolverType());
 
     try {
@@ -94,7 +94,7 @@ public class GlobalLocalLinearSimulationManager extends GlobalLocalSimulationMan
 
     localSolution.setAssembler(localAssembler);
     
-    localSolution.setLoadCombination(localModel.getLoadCombination("lcomb"));
+    localSolution.setLoadCombination(localModel.getLoadCombinationsList().get(0));
     localSolution.setSolverType(this.getLocalSolverType());
 
     try {
@@ -130,7 +130,7 @@ public class GlobalLocalLinearSimulationManager extends GlobalLocalSimulationMan
     globalAssembler.setModel(globalModel);
 
     globalSolution.setAssembler(globalAssembler);
-    globalSolution.setLoadCombination(globalModel.getLoadCombination("lcomb"));
+    globalSolution.setLoadCombination(globalModel.getLoadCombinationsList().get(0));
     globalSolution.setSolverType(this.getGlobalSolverType());
 
     try {
