@@ -452,7 +452,10 @@ public class BranchEnrichment3D extends EnrichmentType {
 
     ArrayList<Double> multipliersD1 = new ArrayList<Double>();
     for (int i = 0; i < 4; i++) {
-      double correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      double correctionFactor = 1.0;
+      if (currentShapeFunctionLocalIp.getElement(i) != 0) {
+        correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      }
       multipliersD1.add((dActFs.get(i).getElement(0, 0)) * correctionFactor);
     }
     
@@ -512,7 +515,10 @@ public class BranchEnrichment3D extends EnrichmentType {
 
     ArrayList<Double> multipliersD1 = new ArrayList<Double>();
     for (int i = 0; i < 4; i++) {
-      double correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      double correctionFactor = 1.0;
+      if (currentShapeFunctionLocalIp.getElement(i) != 0) {
+        correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      }
       multipliersD1.add((dActFs.get(i).getElement(0, 0) * correctionFactor * rampFunction + aCTFs.getElement(i) * derivedRampFunction));
     }
     
@@ -565,7 +571,10 @@ public class BranchEnrichment3D extends EnrichmentType {
 
     ArrayList<Double> multipliersD1 = new ArrayList<Double>();
     for (int i = 0; i < 4; i++) {
-      double correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      double correctionFactor = 1.0;
+      if (currentShapeFunctionLocalIp.getElement(i) != 0) {
+        correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      }
       multipliersD1.add((dActFs.get(i).getElement(0, 0) - dActFsNode.get(i).getElement(0, 0)) * correctionFactor);
     }
     
@@ -643,7 +652,10 @@ public class BranchEnrichment3D extends EnrichmentType {
 
     ArrayList<Double> multipliersD1 = new ArrayList<Double>();
     for (int i = 0; i < 4; i++) {
-      double correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      double correctionFactor = 1.0;
+      if (currentShapeFunctionLocalIp.getElement(i) != 0) {
+        correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      }
       double correctionFactorNode = 1.0;
       multipliersD1.add(((dActFs.get(i).getElement(0, 0) * correctionFactor) - (dActFsNode.get(i).getElement(0, 0) * correctionFactorNode))  * rampFunction +
           (aCTFs.getElement(i) - aCTFsNode.getElement(i)) * derivedRampFunction);
@@ -876,7 +888,10 @@ public class BranchEnrichment3D extends EnrichmentType {
 
     ArrayList<Double> multipliersD2 = new ArrayList<Double>();
     for (int i = 0; i < 4; i++) {
-      double correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      double correctionFactor = 1.0;
+      if (currentShapeFunctionLocalIp.getElement(i) != 0) {
+        correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      }
       multipliersD2.add((dActFs.get(i).getElement(1, 0)) * correctionFactor);
     }
 
@@ -936,7 +951,10 @@ public class BranchEnrichment3D extends EnrichmentType {
 
     ArrayList<Double> multipliersD2 = new ArrayList<Double>();
     for (int i = 0; i < 4; i++) {
-      double correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      double correctionFactor = 1.0;
+      if (currentShapeFunctionLocalIp.getElement(i) != 0) {
+        correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      }
       multipliersD2.add((dActFs.get(i).getElement(1, 0) * correctionFactor * rampFunction + aCTFs.getElement(i) * derivedRampFunction));
     }
 
@@ -989,7 +1007,10 @@ public class BranchEnrichment3D extends EnrichmentType {
 
     ArrayList<Double> multipliersD2 = new ArrayList<Double>();
     for (int i = 0; i < 4; i++) {
-      double correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      double correctionFactor = 1.0;
+      if (currentShapeFunctionLocalIp.getElement(i) != 0) {
+        correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      }
       multipliersD2.add((dActFs.get(i).getElement(1, 0) - dActFsNode.get(i).getElement(1, 0)) * correctionFactor);
     }
 
@@ -1067,7 +1088,10 @@ public class BranchEnrichment3D extends EnrichmentType {
 
     ArrayList<Double> multipliersD1 = new ArrayList<Double>();
     for (int i = 0; i < 4; i++) {
-      double correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      double correctionFactor = 1.0;
+      if (currentShapeFunctionLocalIp.getElement(i) != 0) {
+        correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      }
       double correctionFactorNode = 1.0;
       multipliersD1.add(((dActFs.get(i).getElement(1, 0) * correctionFactor) - (dActFsNode.get(i).getElement(1, 0) * correctionFactorNode))  * rampFunction +
           (aCTFs.getElement(i) - aCTFsNode.getElement(i)) * derivedRampFunction);
@@ -1113,7 +1137,10 @@ public class BranchEnrichment3D extends EnrichmentType {
 
     ArrayList<Double> multipliersD3 = new ArrayList<Double>();
     for (int i = 0; i < 4; i++) {
-      double correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      double correctionFactor = 1.0;
+      if (currentShapeFunctionLocalIp.getElement(i) != 0) {
+        correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      }
       multipliersD3.add((dActFs.get(i).getElement(2, 0)) * correctionFactor);
     }
 
@@ -1173,7 +1200,10 @@ public class BranchEnrichment3D extends EnrichmentType {
 
     ArrayList<Double> multipliersD3 = new ArrayList<Double>();
     for (int i = 0; i < 4; i++) {
-      double correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      double correctionFactor = 1.0;
+      if (currentShapeFunctionLocalIp.getElement(i) != 0) {
+        correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      }
       multipliersD3.add((dActFs.get(i).getElement(2, 0) * correctionFactor * rampFunction + aCTFs.getElement(i) * derivedRampFunction));
     }
 
@@ -1226,7 +1256,10 @@ public class BranchEnrichment3D extends EnrichmentType {
 
     ArrayList<Double> multipliersD3 = new ArrayList<Double>();
     for (int i = 0; i < 4; i++) {
-      double correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      double correctionFactor = 1.0;
+      if (currentShapeFunctionLocalIp.getElement(i) != 0) {
+        correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      }
       multipliersD3.add((dActFs.get(i).getElement(2, 0) - dActFsNode.get(i).getElement(2, 0)) * correctionFactor);
     }
 
@@ -1304,7 +1337,10 @@ public class BranchEnrichment3D extends EnrichmentType {
 
     ArrayList<Double> multipliersD1 = new ArrayList<Double>();
     for (int i = 0; i < 4; i++) {
-      double correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      double correctionFactor = 1.0;
+      if (currentShapeFunctionLocalIp.getElement(i) != 0) {
+        correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      }
       double correctionFactorNode = 1.0;
       multipliersD1.add(((dActFs.get(i).getElement(2, 0) * correctionFactor) - (dActFsNode.get(i).getElement(2, 0) * correctionFactorNode))  * rampFunction +
           (aCTFs.getElement(i) - aCTFsNode.getElement(i)) * derivedRampFunction);

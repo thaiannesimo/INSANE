@@ -123,8 +123,12 @@ public class BooleanPointValues extends PointValues implements Serializable {
   
   @Override
   public void setPointValueAsBoolean(ArrayList<Boolean> bpv) {
-    for (int i = 0; i < booleanPointValue.size(); i++) {
-      this.booleanPointValue.set(i, bpv.get(i));
+    if (this.booleanPointValue.isEmpty()) {
+      this.booleanPointValue.addAll(bpv);
+    } else {
+      for (int i = 0; i < bpv.size(); i++) {
+        this.booleanPointValue.set(i, bpv.get(i));
+      }
     }
   }
 

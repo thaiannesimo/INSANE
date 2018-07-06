@@ -780,7 +780,9 @@ public class SurfaceDiscontinuityByGfem {
             }
             tipFacetEdgeOutsideBoundaries.addVertex(boundaryVertex);
             this.surfaceTip.add(boundaryVertex);
-            //this.surfaceGeometry.addVertex(boundaryVertex);
+            if (this.nStep != 0) {
+              this.surfaceGeometry.addVertex(boundaryVertex);
+            }
             borderVertexCounter++;
           }
         }
@@ -2288,39 +2290,88 @@ public class SurfaceDiscontinuityByGfem {
         nodeFromGfemModel.getNodeValues().put(Node.ENRICHMENT_TYPE, o);
       }
       if (nodeFromGfemModel.nodeValuesContainsKey(Node.DOF_LABELS)) {
-        StringPointValues o = ((StringPointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_DOF_LABELS"));
+        StringPointValues o = new StringPointValues();
+        o.setPointValueAsString(((StringPointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_DOF_LABELS")).getStringPointValue());
         nodeFromGfemModel.getNodeValues().put(Node.DOF_LABELS, o);
       }
       if (nodeFromGfemModel.nodeValuesContainsKey(Node.RESTRAINTS)) {
-        BooleanPointValues o = ((BooleanPointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_RESTRAINTS"));
+        BooleanPointValues o = new BooleanPointValues();
+        o.setPointValueAsBoolean(((BooleanPointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_RESTRAINTS")).getBooleanPointValue());
         nodeFromGfemModel.getNodeValues().put(Node.RESTRAINTS, o);
       }
       if (nodeFromGfemModel.nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
-        DoublePointValues o = ((DoublePointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_COEFFICIENTS_A"));
+        DoublePointValues o = new DoublePointValues();
+        o.setPointValueAsDouble(((DoublePointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_COEFFICIENTS_A")).getDoublePointValue());
         nodeFromGfemModel.getNodeValues().put(Node.COEFFICIENTS_A, o);
       }
       if (nodeFromGfemModel.nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
-        DoublePointValues o = ((DoublePointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_COEFFICIENTS_B"));
+        DoublePointValues o = new DoublePointValues();
+        o.setPointValueAsDouble(((DoublePointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_COEFFICIENTS_B")).getDoublePointValue());
         nodeFromGfemModel.getNodeValues().put(Node.COEFFICIENTS_B, o);
       }
       if (nodeFromGfemModel.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-        DoublePointValues o = ((DoublePointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_COEFFICIENTS_C"));
+        DoublePointValues o = new DoublePointValues();
+        o.setPointValueAsDouble(((DoublePointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_COEFFICIENTS_C")).getDoublePointValue());
         nodeFromGfemModel.getNodeValues().put(Node.COEFFICIENTS_C, o);
       }
       if (nodeFromGfemModel.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
-        DoublePointValues o = ((DoublePointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_PRE_STATE_VARIABLE"));
+        DoublePointValues o = new DoublePointValues();
+        o.setPointValueAsDouble(((DoublePointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_PRE_STATE_VARIABLE")).getDoublePointValue());
         nodeFromGfemModel.getNodeValues().put(Node.PRE_STATE_VARIABLE, o);
       }
       if (nodeFromGfemModel.nodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
-        DoublePointValues o = ((DoublePointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_ELEMENT_PRE_STATE_VARIABLE"));
+        DoublePointValues o = new DoublePointValues();
+        o.setPointValueAsDouble(((DoublePointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_ELEMENT_PRE_STATE_VARIABLE")).getDoublePointValue());
         nodeFromGfemModel.getNodeValues().put(ElementNode.ELEMENT_PRE_STATE_VARIABLE, o);
       }
       if (nodeFromGfemModel.nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
-        DoublePointValues o = ((DoublePointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_PRE_DERIVED_STATE_VARIABLE"));
+        DoublePointValues o = new DoublePointValues();
+        o.setPointValueAsDouble(((DoublePointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_PRE_DERIVED_STATE_VARIABLE")).getDoublePointValue());
         nodeFromGfemModel.getNodeValues().put(Node.PRE_DERIVED_STATE_VARIABLE, o);
       }
-      StringPointValues dofLabels = ((StringPointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_DOF_LABELS"));
-      nodeFromGfemModel.init(dofLabels);
+      int dofs = ((StringPointValues) nodeFromGfemModel.getNodeValues().get("ORIGINAL_DOF_LABELS")).getSize();
+      if (nodeFromGfemModel.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+        DoublePointValues o = new DoublePointValues(); 
+        for (int i = 0; i < dofs; i++) {
+          o.addPointValue(0.0);
+        }
+        nodeFromGfemModel.getNodeValues().put(Node.STATE_VARIABLE, o);
+      }
+      if (nodeFromGfemModel.nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
+        DoublePointValues o = new DoublePointValues(); 
+        for (int i = 0; i < dofs; i++) {
+          o.addPointValue(0.0);
+        } 
+        nodeFromGfemModel.getNodeValues().put(Node.DERIVED_STATE_VARIABLE, o);
+      }
+      if (nodeFromGfemModel.nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
+        DoublePointValues o = new DoublePointValues(); 
+        for (int i = 0; i < dofs; i++) {
+          o.addPointValue(0.0);
+        } 
+        nodeFromGfemModel.getNodeValues().put(Node.SECOND_DERIVED_STATE_VARIABLE, o);
+      }
+      if (nodeFromGfemModel.nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
+        DoublePointValues o = new DoublePointValues(); 
+        for (int i = 0; i < dofs; i++) {
+          o.addPointValue(0.0);
+        } 
+        nodeFromGfemModel.getNodeValues().put(Node.UNKNOWN_DUAL_VARIABLE, o);
+      }
+      if (nodeFromGfemModel.nodeValuesContainsKey(Node.EQUATIONS)) {
+        IntPointValues o = new IntPointValues(); 
+        for (int i = 0; i < dofs; i++) {
+          o.addPointValue(0);
+        } 
+        nodeFromGfemModel.getNodeValues().put(Node.EQUATIONS, o);
+      }
+      if (nodeFromGfemModel.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
+        DoublePointValues o = new DoublePointValues(); 
+        for (int i = 0; i < dofs; i++) {
+          o.addPointValue(0.0);
+        } 
+        nodeFromGfemModel.getNodeValues().put(Node.DUAL_VARIABLE, o);
+      }
     }
   }
   
@@ -4713,9 +4764,10 @@ public class SurfaceDiscontinuityByGfem {
         Point_3 vtx2 = halfEdges.next().vertex().point();
         String vtx2Coords = vtx2.toString();
         int vtx2Number = vIndex.get(vtx2Coords);
-        tri.GetPointIds().SetId(0, vtx0Number);
+        // Sets the id vtk triangles CCW 
+        tri.GetPointIds().SetId(0, vtx2Number); 
         tri.GetPointIds().SetId(1, vtx1Number);
-        tri.GetPointIds().SetId(2, vtx2Number);
+        tri.GetPointIds().SetId(2, vtx0Number);
         double l0 = Math.sqrt(CGAL_Kernel.squared_distance(vtx0, vtx1));
         double l1 = Math.sqrt(CGAL_Kernel.squared_distance(vtx1, vtx2));
         double l2 = Math.sqrt(CGAL_Kernel.squared_distance(vtx2, vtx0));
