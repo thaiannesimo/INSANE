@@ -234,4 +234,15 @@ public abstract class Solution extends Observable {
     GlobalLocalIterations = globalLocalIterations;
   }
   
+  /**
+   * Returns a string identifying the type of the solution.
+   */
+  public abstract String getOutputFileIdentifier();
+  
+  /**
+   * Returns an int identifying the sequential number of the solved file.
+   */
+  public abstract int getOutputSeqNumber();
+  
+  
 }

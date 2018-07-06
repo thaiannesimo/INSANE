@@ -85,5 +85,12 @@ public abstract class EquilibriumPath extends Solution implements Observer, Seri
   public void setCurrentStep(int cStep) {
     this.currentStep = cStep;
   }
+  
+  public String getOutputFileIdentifier() {
+    return "-STEP-";
+  }
 
+  public int getOutputSeqNumber() {
+    return this.getCurrentStep();
+  }
 }

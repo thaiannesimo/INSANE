@@ -180,5 +180,15 @@ public class BemSteadyState extends Solution implements Observer, Serializable {
   @Override
   public void setRestraintCombination(ValueCombination rc) {
   }
+  
+  public String getOutputFileIdentifier() {
+    return "-LOAD_COMBINATION-";
+  }
+  
+  public int getOutputSeqNumber() {
+    return ((this.getAssembler().getModel().getLoadCombinationsList()
+        .indexOf(this.loadCombination)) + 1);
+  }
+  
 
 }

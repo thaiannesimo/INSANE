@@ -1,15 +1,22 @@
 package br.ufmg.dees.insane.simulationmanager;
 
+import java.util.Iterator;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.conditions.BoundaryConditionsSet;
+import br.ufmg.dees.insane.conditions.Conditions;
+import br.ufmg.dees.insane.conditions.MultiphysicsBcSet;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import datamanager.GeneralDataManager;
 import datamanager.ThermoMechanicalDataManager;
+import setuper.FemSetuper;
 import setuper.ThermalSetuper;
 import setuper.ThermoMechanicalSetuper;
 
-public class ThermoMechanicalSimulationManager extends SimulationManager {
+public class ThermoMechanicalSimulationManager extends FemSimulationManager {
   
   private static final boolean THERMAL = true;
   private static final boolean MECHANICAL = false;
@@ -37,6 +44,18 @@ public class ThermoMechanicalSimulationManager extends SimulationManager {
 
   public ThermoMechanicalSimulationManager() {
     super();
+  }
+  
+  
+  protected void initSetupers() {
+    //Instantiate the setupers
+    this.thermalSetuper = new ThermalSetuper();
+    super.addSetuper(THERMAL_SETUPER, thermalSetuper);
+    this.thermoMechanicalSetuper = new ThermoMechanicalSetuper();
+    super.addSetuper(MECHANICAL_SETUPER, thermoMechanicalSetuper);
+  }
+  
+  protected void initDataManagers() {
     //Instantiate the data manager
     this.dataManager = new ThermoMechanicalDataManager();
     super.addDataManager(DATA_MANAGER, dataManager);
@@ -44,14 +63,46 @@ public class ThermoMechanicalSimulationManager extends SimulationManager {
   
   @Override
   public void solve() {
-    // TODO Auto-generated method stub
-    
+    this.solveCombinations();    
   }
-
-  @Override
-  public void generateOutput(Model currentModel, Solution currentSolution, LoadCombination currentLc) {
-    // TODO Auto-generated method stub
+  
+  
+  protected void solveCombinations() {    
+    MultiphysicsBcSet activeMultiphysicsBcSet;
     
+    Iterator<MultiphysicsBcSet> multiphysicsBcSetIterator = dataManager.getConditions()
+        .getBoundaryConditionsSetsList(Conditions.multiphysicsBcs).iterator();        
+    
+    while (multiphysicsBcSetIterator.hasNext()) {
+      //Get the current multiphysics set
+      activeMultiphysicsBcSet = multiphysicsBcSetIterator.next();
+      
+      //Get the thermal boundary condition set from the multiphysics set
+      String thermalBcSetId = activeMultiphysicsBcSet.getThermalBcSetId(); 
+      this.solveThermalProblem(thermalBcSetId);
+      
+      //Generate the thermal strain loads
+      
+      
+    }
+  }
+  
+  private void solveThermalProblem(String thermalBcSetId) {
+    thermalSetuper.setUp(this);
+    BoundaryConditionsSet activeThermalBcSet = 
+        dataManager.getConditions().getBoundaryconditionSet(thermalBcSetId);
+    thermalSetuper.applyBoundaryConditions(
+        this,
+        activeThermalBcSet.getStateVarBcId(),
+        activeThermalBcSet.getDualVarBcId());
+    LoadCombination lc = dataManager.getModel().getLoadCombination(activeThermalBcSet.getDualVarBcId());
+    thermalSolution.getAssembler().numberEquations();
+    try {
+      thermalSolution.execute();
+      generateOutput(dataManager.getModel(),thermalSolution,lc);
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
   }
   
   public boolean isActivePhysicsThermal() {

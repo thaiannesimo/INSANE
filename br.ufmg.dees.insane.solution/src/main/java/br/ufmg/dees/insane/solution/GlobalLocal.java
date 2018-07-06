@@ -1824,5 +1824,14 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     IVector desloca = shapeF.mulDiagonal(nodalDisplacement);
     return desloca;
   }
+  
+  public String getOutputFileIdentifier() {
+    return "-LOAD_COMBINATION-";
+  }
+  
+  public int getOutputSeqNumber() {
+    return ((this.getAssembler().getModel().getLoadCombinationsList()
+        .indexOf(this.loadCombination)) + 1);
+  }
 
 }

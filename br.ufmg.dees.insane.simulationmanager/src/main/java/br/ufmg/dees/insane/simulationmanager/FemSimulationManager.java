@@ -61,15 +61,21 @@ public class FemSimulationManager extends SimulationManager {
    * Constructor.
    */
   public FemSimulationManager() {
-    super();    
+    super();
+    initSetupers();
+    initDataManagers();
+  }
+  
+  protected void initSetupers() {
     //Instantiate the setuper
     this.setuper = new FemSetuper();
     super.addSetuper(SETUPER, setuper);
+  }
+  
+  protected void initDataManagers() {
     //Instantiate the data manager
     this.dataManager = new GeneralDataManager();
     super.addDataManager(DATA_MANAGER, dataManager);
-
-    //
   }
 
   @Override

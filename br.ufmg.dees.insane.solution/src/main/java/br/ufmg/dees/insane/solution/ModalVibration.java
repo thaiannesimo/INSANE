@@ -270,5 +270,13 @@ public class ModalVibration extends Solution implements ModalSolution, Observer,
   public void setRestraintCombination(ValueCombination rc) {
     // TODO Auto-generated method stub
   }
+  
+  public String getOutputFileIdentifier() {
+    return "-MODE-";
+  }
+  
+  public int getOutputSeqNumber() {
+    return this.getCurrentMode();
+  }
 
 }
