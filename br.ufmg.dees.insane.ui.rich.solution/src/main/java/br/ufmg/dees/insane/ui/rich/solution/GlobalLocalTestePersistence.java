@@ -26,7 +26,8 @@ public class GlobalLocalTestePersistence {
   static String glsmType = "GlobalLocalPhyssicallyNonLinearTesteLarissa2";
   static String globalSetUpType = "GlobalSetuperGfem2";
   static String localSetUpType = "LocalSetuperGfem2";
-  static final String ROOT_PATH = "D:\\usuarios\\Larissa\\Desktop\\ModelosGL";
+  //static final String ROOT_PATH = "D:\\usuarios\\Larissa\\Desktop\\ModelosGL";
+  static final String ROOT_PATH = "C:\\Users\\humbe_000\\InsaneSimulations";
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
   // # TEST CLASS ATTRIBUTES #
@@ -82,7 +83,7 @@ public class GlobalLocalTestePersistence {
 
     // Local Model properties
     simulationManager.setLocalProblemCenterPoint(new IPoint3d(375.0, 250.0, 0.0)); // enrich n2
-    simulationManager.setLocalProblemHeight(4);
+    simulationManager.setLocalProblemHeight(377);
     simulationManager.setLocalProblemWidth(252);
     simulationManager.setDivisionsNumber(1);
     simulationManager.setBoundaryInformationNumber(3);
