@@ -296,8 +296,8 @@ public class LocalProblemParser {
             integrationOrder[j] = 2 * defaultIntegrationOrder[j];
           }
         } else {
-          integrationOrder[0] = 4;
-          integrationOrder[1] = 4;
+          integrationOrder[0] = defaultIntegrationOrder[0];
+          integrationOrder[1] = defaultIntegrationOrder[0];
           integrationOrder[2] = 0;
 
         }

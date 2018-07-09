@@ -73,6 +73,12 @@ public class EnrichedShape extends Shape implements Serializable {
     // verifying if is global-local step 3 analysis - if is step 3, now the
     // element is global - to verify if the element is in step 3, observe if
     // there is more than 1 element son
+//    if (((GFemElement) elementSon).simplifiedIsStep3()) {
+//      if (e.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) { 
+//        GFemElement elementFather = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
+//        e = elementFather;
+//      }
+//    }
     if (((GFemElement) elementSon).isStep3()) {
       GFemElement elementFather = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
       e = elementFather;

@@ -139,6 +139,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected int singleOrDoubleCrackTip;
   protected double crackIncrement;
   protected int crackPropagationSteps;
+  protected String evaluationModel;
 
   /** The type of mesh refinement of the local model - Transfinite Mapping or Point Based Mesh. */
   protected String meshRefinementType;
@@ -732,6 +733,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setMeshRefinementType(String meshRefinementType) {
     this.meshRefinementType = meshRefinementType;
+  }
+
+  public String getEvaluationModel() {
+    return evaluationModel;
+  }
+
+  public void setEvaluationModel(String evaluationModel) {
+    this.evaluationModel = evaluationModel;
   }
 
 } // end class

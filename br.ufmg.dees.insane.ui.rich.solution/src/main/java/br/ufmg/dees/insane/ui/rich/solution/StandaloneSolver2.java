@@ -166,7 +166,10 @@ public class StandaloneSolver2 {
 
             // Setting loads
             System.out.println("\nSetting loads...");
-            Iterator<LoadCombination> it = p.getModel().getLoadCombinationsList().iterator();
+            // Iterator<LoadCombination> it =
+            // p.getModel().getLoadCombinationsList().iterator();
+            Iterator<LoadCombination> it = ((RandomParticleDistributionModel) p.getModel()).getNumericalModel()
+                .getLoadCombinationsList().iterator();
             while (it.hasNext()) {
               LoadCombination loadCombination = it.next();
               p.getSolution().setLoadCombination(loadCombination);
