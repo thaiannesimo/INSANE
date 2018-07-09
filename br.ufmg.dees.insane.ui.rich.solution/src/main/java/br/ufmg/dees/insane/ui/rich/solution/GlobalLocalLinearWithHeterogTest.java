@@ -106,10 +106,10 @@ public class GlobalLocalLinearWithHeterogTest {
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
     // Local Model properties 
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(20.0, 0.0, 0.0)); // enrich n2
-    simulationManager.setLocalProblemHeight(4);
-    simulationManager.setLocalProblemWidth(42);
-    simulationManager.setDivisionsNumber(4);
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(-0.333, -1.0, 0.0)); // enrich n2
+    simulationManager.setLocalProblemHeight(0.1);
+    simulationManager.setLocalProblemWidth(0.1);
+    simulationManager.setDivisionsNumber(2);
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(4);
     simulationManager.setKappaParameter(1E4);
@@ -145,20 +145,20 @@ public class GlobalLocalLinearWithHeterogTest {
     simulationManager.setLocalDegeneration(deg); 
 
     // Enrichment
-    PolynomialEnrichment enrich = new PolynomialEnrichment();
-    enrich.setLabel("poly");
-    ArrayList<Integer> parX = new ArrayList<Integer>();
-    parX.add(1);
-    parX.add(0);
-    ArrayList<Integer> parY = new ArrayList<Integer>();
-    parY.add(0);
-    parY.add(1);
-    ArrayList<Integer> parZ = new ArrayList<Integer>();
-    parZ.add(0);
-    parZ.add(0);
-    enrich.setEnrichmentParameters(parX, parY, parZ);
+//    PolynomialEnrichment enrich = new PolynomialEnrichment();
+//    enrich.setLabel("poly");
+//    ArrayList<Integer> parX = new ArrayList<Integer>();
+//    parX.add(1);
+//    parX.add(0);
+//    ArrayList<Integer> parY = new ArrayList<Integer>();
+//    parY.add(0);
+//    parY.add(1);
+//    ArrayList<Integer> parZ = new ArrayList<Integer>();
+//    parZ.add(0);
+//    parZ.add(0);
+//    enrich.setEnrichmentParameters(parX, parY, parZ);
     ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-    enrichList.add(enrich);
+//    enrichList.add(enrich);
     simulationManager.setLocalEnrichmentsList(enrichList); 
   
   } // end setUp
