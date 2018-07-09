@@ -162,7 +162,7 @@ public class CompatibilitySetuper extends Setuper {
   }
 
   @Override
-  public void reset(SimulationManager sm) {    
+  public void resetToDefaultValues(SimulationManager sm) {    
   }
 
   @Override

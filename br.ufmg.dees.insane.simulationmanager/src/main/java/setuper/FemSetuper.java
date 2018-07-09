@@ -76,86 +76,32 @@ import br.ufmg.dees.insane.util.pointvalues.PointValues;
  * @since June 2018
  */
 public class FemSetuper extends Setuper {
+  
+  
 
   @Override
   public void setUp(SimulationManager s) {
-    FemSimulationManager sm = (FemSimulationManager)s;
-    Assembler assembler = null;
+    FemSimulationManager sm = (FemSimulationManager)s;    
     Model model =  sm.getDataManager().getModel();    
-    Solution solution = sm.getSolution();
-
-    if (model instanceof XFemModel) {
-      assembler = new XFemAssembler();
-    } else if (model instanceof NonLocalFemModel) {
-      if (solution.getSolverType() == 200) {
-        assembler = new NonLocalFemAssemblerSparce();
-      } else {
-        assembler = new NonLocalFemAssembler();
-      }
-    } else if (model instanceof GFemModel) {
-      if (solution instanceof GlobalLocal) {
-        if (solution.getGlobalSolverType() == 200 || solution.getGlobalSolverType() == 201
-            || solution.getLocalSolverType() == 200 || solution.getLocalSolverType() == 201
-            || solution.getGlobalLocalSolverType() == 200
-            || solution.getGlobalLocalSolverType() == 201) {
-          assembler = new GFemAssemblerSparse();
-        } else {
-          assembler = new GFemAssembler();
-        }
-      } else {
-        if (solution.getSolverType() == 100) {
-          assembler = new GFemAssemblerFlameMatrix();
-        } else if (solution.getSolverType() == 9) {
-          assembler = new GFemAssemblerSkyline();
-        } else if (solution.getSolverType() == 200 || solution.getSolverType() == 201) {
-          assembler = new GFemAssemblerSparse();
-        } else {
-          assembler = new GFemAssembler();
-        }
-      }
-    } else if (model instanceof HpCloudModel) {
-      assembler = new HpCloudAssembler();
-    } else if (model instanceof MfreeModel) {
-      if (solution.getSolverType() == 9) {
-        assembler = new MfreeAssemblerSkyline();
-      } else if (solution.getSolverType() == 100) {
-        assembler = new MfreeAssemblerFlameMatrix();
-      } else if (solution.getSolverType() == 200) {
-        assembler = new MfreeAssemblerSparse();
-      } else {
-        assembler = new MfreeAssembler();
-      }
-    } else if (model instanceof BemModel) {
-      if (solution instanceof BemSteadyState) {
-        assembler = new BemExplicit();
-      } else {
-        assembler = new BemImplicit();
-      }
-    } else if (model instanceof FemModel) {
-      if (solution.getSolverType() == 9) {
-        assembler = new FemAssemblerSkyline();
-      } else if (solution.getSolverType() == 100) {
-        assembler = new FemAssemblerFlameMatrix();
-      } else if (solution.getSolverType() == 200) {
-        assembler = new FemAssemblerSparse();
-      } else {
-        assembler = new FemAssembler();
-      }
-    }
-
+    Solution solution = sm.getSolution();    
+    initAssembler(model, solution);
+    
+    //Init the assembler
+    Assembler assembler = initAssembler(model, solution);
+    
     //Set the assembler on the Simulation Manager
     sm.getDataManager().setAssembler(assembler);
 
     //Set the model on the assembler
     assembler.setModel(model);
 
-    //Set the solution on the assembler:
+    //Set the assembler on the solution
     solution.setAssembler(assembler);
-
   }
 
   @Override
-  public void applyBoundaryConditions(SimulationManager sm, String stateVarBcId, String dualVarBcId) {
+  public void applyBoundaryConditions(
+      SimulationManager sm, String stateVarBcId, String dualVarBcId) {
     this.applyStateVarBoundaryCondition((FemSimulationManager)sm, stateVarBcId);
     this.applyDualVarBoundaryCondition((FemSimulationManager)sm, dualVarBcId);
   }
@@ -238,28 +184,31 @@ public class FemSetuper extends Setuper {
 
 
 
-  public void reset(SimulationManager sm) {
-      Iterator<Node> nodeIterator = ((FemSimulationManager)sm).getDataManager().getModel().getNodesList().iterator();
-      while (nodeIterator.hasNext()) {
-        Node node = nodeIterator.next();
-        node.assignInitialState();
-        //Reset the restraints to its default values
-        PointValues restraints = node.getNodeValues(Node.RESTRAINTS);
-        if (restraints != null) {
-          for (int i=0 ; i < restraints.getSize() ; i++) {
-            restraints.setPointValueAsBoolean(i, false);
-          }
+  /**
+   * Return the model to the default condition.
+   */
+  public void resetToDefaultValues(SimulationManager sm) {
+    Iterator<Node> nodeIterator = 
+        ((FemSimulationManager)sm).getDataManager().getModel().getNodesList().iterator();
+    while (nodeIterator.hasNext()) {
+      Node node = nodeIterator.next();
+      node.assignInitialState();
+      //Reset the restraints to its default values
+      PointValues restraints = node.getNodeValues(Node.RESTRAINTS);
+      if (restraints != null) {
+        for (int i = 0; i < restraints.getSize(); i++) {
+          restraints.setPointValueAsBoolean(i, false);
         }
-        
-        //Reset the prescribed state variable to its default values; 
-        PointValues preStateVar = node.getNodeValues(Node.PRE_STATE_VARIABLE);
-        if (preStateVar != null) {
-          for (int i=0 ; i < preStateVar.getSize() ; i++) {
-            preStateVar.setPointValueAsDouble(i, 0.0);
+      }
+
+      //Reset the prescribed state variable to its default values; 
+      PointValues preStateVar = node.getNodeValues(Node.PRE_STATE_VARIABLE);
+      if (preStateVar != null) {
+        for (int i = 0; i < preStateVar.getSize(); i++) {
+          preStateVar.setPointValueAsDouble(i, 0.0);
         }        
       }
     }
-
   }
 
   @Override

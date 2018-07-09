@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.HeatTransfer;
 import br.ufmg.dees.insane.analysismodel.ThermoMechanicalAm;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.material.LinearThermoStructuralIsotropicMaterial;
+import br.ufmg.dees.insane.materialmedia.material.LinearThermoMechanicalIsotropicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.ThermalIsotropicMaterial;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -73,7 +73,7 @@ public class LinearHeatTransferConstitutiveModel extends ThermalConstitutiveMode
    */
   public void check(Material mat) throws MaterialNotValid {
     if (!(mat instanceof ThermalIsotropicMaterial
-      || mat instanceof LinearThermoStructuralIsotropicMaterial)) {
+      || mat instanceof LinearThermoMechanicalIsotropicMaterial)) {
       throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
     }
   }

@@ -37,22 +37,22 @@ import java.util.HashMap;
  * @author Guilherme Botelho, Rodrigo Peixoto, Roque Pitangueira
  * @since November 2017
  */
-public class LinearThermoStructConstModel extends ConstitutiveModel {
+public class LinearThermoMechanicalConstModel extends ConstitutiveModel {
   
   //Keys to change the active properties
   public static boolean THERMAL = true;
-  public static boolean STRUCTURAL = false;  
+  public static boolean MECHANICAL = false;  
   private boolean activePhysics;
   
   //Inner references to both Constitutive Models
-  private LinearElasticConstModel structuralCm;
+  private LinearElasticConstModel mechanicalCm;
   private LinearHeatTransferConstitutiveModel thermalCm;  
   
   /**
    * Constructs this Constitutive Model.
    */
-  public LinearThermoStructConstModel() {
-    this.structuralCm = new LinearElasticConstModel();
+  public LinearThermoMechanicalConstModel() {
+    this.mechanicalCm = new LinearElasticConstModel();
     this.thermalCm = new LinearHeatTransferConstitutiveModel();
     this.activePhysics = THERMAL;
   }
@@ -65,7 +65,7 @@ public class LinearThermoStructConstModel extends ConstitutiveModel {
     if (activePhysics == THERMAL) {
       return "THERMAL";
     } else {
-      return "STRUCTURAL";
+      return "MECHANICAL";
     }
   }
 
@@ -85,7 +85,7 @@ public class LinearThermoStructConstModel extends ConstitutiveModel {
     if (activePhysics == THERMAL) {
       return thermalCm.mountC(am, mat, cv);
     } else {
-      return structuralCm.mountC(am, mat, cv);
+      return mechanicalCm.mountC(am, mat, cv);
     }
   }
   
@@ -95,7 +95,7 @@ public class LinearThermoStructConstModel extends ConstitutiveModel {
     if (activePhysics == THERMAL) {
       return thermalCm.mountCs(am, mat, cv);
     } else {
-      return structuralCm.mountCs(am, mat, cv);
+      return mechanicalCm.mountCs(am, mat, cv);
     }
   }
 
@@ -105,7 +105,7 @@ public class LinearThermoStructConstModel extends ConstitutiveModel {
     if (activePhysics == THERMAL) {
       return thermalCm.mountCt(am, mat, cv);
     } else {
-      return structuralCm.mountCt(am, mat, cv);
+      return mechanicalCm.mountCt(am, mat, cv);
     }
   }
   
@@ -116,7 +116,7 @@ public class LinearThermoStructConstModel extends ConstitutiveModel {
     if (activePhysics == THERMAL) {
       return thermalCm.mountDualInternalVariableVector(e, am, mat, cv, pr);
     } else {
-      return structuralCm.mountDualInternalVariableVector(e, am, mat, cv, pr);
+      return mechanicalCm.mountDualInternalVariableVector(e, am, mat, cv, pr);
     }
   }
   
@@ -126,7 +126,7 @@ public class LinearThermoStructConstModel extends ConstitutiveModel {
     if (activePhysics == THERMAL) {
       thermalCm.init(previous, cv, am, mat);
     } else {
-      structuralCm.init(previous, cv, am, mat);
+      mechanicalCm.init(previous, cv, am, mat);
     }
   }
   
@@ -135,7 +135,7 @@ public class LinearThermoStructConstModel extends ConstitutiveModel {
     if (activePhysics == THERMAL) {
       thermalCm.check(mat);
     } else {
-      structuralCm.check(mat);
+      mechanicalCm.check(mat);
     }
   }
   
@@ -146,7 +146,7 @@ public class LinearThermoStructConstModel extends ConstitutiveModel {
     if (activePhysics == THERMAL) {
       thermalCm.check(am);
     } else {
-      structuralCm.check(am);
+      mechanicalCm.check(am);
     }
   } 
   
@@ -161,7 +161,7 @@ public class LinearThermoStructConstModel extends ConstitutiveModel {
     if (activePhysics == THERMAL) {
       thermalCm.update(previous, cv);
     } else {
-      structuralCm.update(previous, cv);
+      mechanicalCm.update(previous, cv);
     }
 
   }
@@ -171,7 +171,7 @@ public class LinearThermoStructConstModel extends ConstitutiveModel {
     if (activePhysics == THERMAL) {
       return thermalCm.getNumberOfVariables();
     } else {
-      return structuralCm.getNumberOfVariables();
+      return mechanicalCm.getNumberOfVariables();
     }
   }
 
@@ -180,7 +180,7 @@ public class LinearThermoStructConstModel extends ConstitutiveModel {
     if (activePhysics == THERMAL) {
       return thermalCm.getNumberOfPreviousVariables();
     } else {
-      return structuralCm.getNumberOfPreviousVariables();
+      return mechanicalCm.getNumberOfPreviousVariables();
     }
   }
 
@@ -189,7 +189,7 @@ public class LinearThermoStructConstModel extends ConstitutiveModel {
     if (activePhysics == THERMAL) {
       return thermalCm.isCombinable(a);
     } else {
-      return structuralCm.isCombinable(a);
+      return mechanicalCm.isCombinable(a);
     }
   }
 

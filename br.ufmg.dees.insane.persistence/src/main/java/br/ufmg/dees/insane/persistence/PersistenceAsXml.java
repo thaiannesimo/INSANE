@@ -794,6 +794,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           } // end of while (bcSetsListIter.hasNext()) {
         }
       }
+        
+      //Init the Assembler and set it on the solutions
+       ((ThermoMechanicalSimulationManager)simulationManager).initAssemblerOnSolutions();
+      
       //end of if (!(xmlElement==null))  
       //********************************************************************** 
       // END <<  ThermoMechanicalSimulationManager >>        

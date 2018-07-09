@@ -38,9 +38,9 @@ import br.ufmg.dees.insane.model.Model;
  */
 public class GeneralDataManager extends DataManager {
 
-  private Assembler assembler;
-  private Model model;
-  private Conditions conditions;
+  protected Assembler assembler;
+  protected Model model;
+  protected Conditions conditions;
   
   //Public keys
   public static final String ASSEMBLER = "ASSEMBLER"; 

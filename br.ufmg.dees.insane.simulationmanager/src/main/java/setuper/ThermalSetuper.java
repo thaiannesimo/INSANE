@@ -4,26 +4,33 @@ import java.util.Iterator;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.ThermoMechanicalAm;
+import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearThermoStructConstModel;
-import br.ufmg.dees.insane.materialmedia.material.LinearThermoStructuralIsotropicMaterial;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearThermoMechanicalConstModel;
+import br.ufmg.dees.insane.materialmedia.material.LinearThermoMechanicalIsotropicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.simulationmanager.SimulationManager;
 import br.ufmg.dees.insane.simulationmanager.ThermoMechanicalSimulationManager;
+import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
 
-public class ThermalSetuper extends Setuper {
+public class ThermalSetuper extends FemSetuper {
 
   @Override
   public void setUp(SimulationManager simulationManager) {
     ThermoMechanicalSimulationManager sm = (ThermoMechanicalSimulationManager)simulationManager;
     Model model = sm.getDataManager().getModel();
+    Solution solution = sm.getThermalSolution();    
+    Assembler assembler = initAssembler(model, solution);
+    solution.setAssembler(assembler);    
     model.setProblemDriver(sm.getThermalProblemDriver());
     //Set information on elements:
     Iterator<Element> elemIterator = model.getElementsList().iterator();
     Element aux;
-    while(elemIterator.hasNext()) {
+    while (elemIterator.hasNext()) {
       aux = elemIterator.next();
       aux.setProblemDriver(sm.getThermalProblemDriver());      
       aux.setGlobalAnalysisModel(sm.getThermalGlobalAnalysisModel());
@@ -31,24 +38,6 @@ public class ThermalSetuper extends Setuper {
       this.setPhysicsOnConstitutiveModels(model);
       this.setPhysicsOnMaterials(model);
     }
-  }
-
-  @Override
-  public void applyBoundaryConditions(SimulationManager sm, String stateVarBcId, String dualVarBcId) {
-    // TODO Auto-generated method stub
-    
-  }
-
-  @Override
-  public void applyInitialCondition(SimulationManager sm, String initialCondId) {
-    // TODO Auto-generated method stub
-    
-  }
-
-  @Override
-  public void reset(SimulationManager sm) {
-    // TODO Auto-generated method stub
-    
   }
   
   /**
@@ -74,9 +63,9 @@ public class ThermalSetuper extends Setuper {
         model.getConstitutiveModelsList().iterator();
     while (constModelListIerator.hasNext()) {
       aux = constModelListIerator.next();
-      if (aux instanceof LinearThermoStructConstModel) {
-        ((LinearThermoStructConstModel) aux)
-        .setActivePhysics(LinearThermoStructConstModel.THERMAL);
+      if (aux instanceof LinearThermoMechanicalConstModel) {
+        ((LinearThermoMechanicalConstModel) aux)
+        .setActivePhysics(LinearThermoMechanicalConstModel.THERMAL);
       }
     }
   }
@@ -90,13 +79,40 @@ public class ThermalSetuper extends Setuper {
     Iterator<Material> materialListIerator = model.getMaterialsList().iterator();
     while (materialListIerator.hasNext()) {
       aux = materialListIerator.next();
-      if (aux instanceof LinearThermoStructuralIsotropicMaterial) {
-        ((LinearThermoStructuralIsotropicMaterial) aux)
-        .setActivePhysics(LinearThermoStructuralIsotropicMaterial.THERMAL);
+      if (aux instanceof LinearThermoMechanicalIsotropicMaterial) {
+        ((LinearThermoMechanicalIsotropicMaterial) aux)
+        .setActivePhysics(LinearThermoMechanicalIsotropicMaterial.THERMAL);
 
       }
     }
   }
 
+  @Override
+  public void resetToDefaultValues(SimulationManager sm) {
+    Model model = ((ThermoMechanicalSimulationManager)sm).getDataManager().getModel();
+    Iterator<Node> nodeIterator = model.getNodesList().iterator();        
+    while (nodeIterator.hasNext()) {
+
+      Node node = nodeIterator.next();
+      node.assignInitialState();
+      node.setNodeValues(Node.DOF_LABELS, model.getGlobalAnalysisModel().getDofLabels());
+      int ndof = node.getNumberOfDegreesOfFreedom();
+      //Reset the restraints to its default values
+      PointValues restraints = node.getNodeValues(Node.RESTRAINTS);
+      if (restraints != null) {
+        for (int i = 0; i < ndof; i++) {
+          restraints.setPointValueAsBoolean(i, false);
+        }
+      }
+
+      //Reset the prescribed state variable to its default values; 
+      PointValues preStateVar = node.getNodeValues(Node.PRE_STATE_VARIABLE);
+      if (preStateVar != null) {
+        for (int i = 0; i < ndof; i++) {
+          preStateVar.setPointValueAsDouble(i, 0.0);
+        }        
+      }
+    }
+  }
 
 }

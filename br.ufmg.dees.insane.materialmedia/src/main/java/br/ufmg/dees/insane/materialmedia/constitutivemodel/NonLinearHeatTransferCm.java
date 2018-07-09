@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.material.LinearThermoStructuralIsotropicMaterial;
+import br.ufmg.dees.insane.materialmedia.material.LinearThermoMechanicalIsotropicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.NonLinearThermalIsotropicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.ThermalIsotropicMaterial;
@@ -61,7 +61,7 @@ public class NonLinearHeatTransferCm extends LinearHeatTransferConstitutiveModel
    */
   public void check(Material mat) throws MaterialNotValid {
     if (!(mat instanceof ThermalIsotropicMaterial
-        || mat instanceof LinearThermoStructuralIsotropicMaterial)) {
+        || mat instanceof LinearThermoMechanicalIsotropicMaterial)) {
       throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
     }
   }

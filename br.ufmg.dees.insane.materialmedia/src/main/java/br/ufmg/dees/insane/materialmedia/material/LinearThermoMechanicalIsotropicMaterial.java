@@ -39,19 +39,19 @@ import java.util.HashMap;
  * @author Guilherme Botelho, Rodrigo Peixoto, Roque Pitangueira
  * @since November 2017
  */
-public class LinearThermoStructuralIsotropicMaterial extends MultiphysicsMaterial {
+public class LinearThermoMechanicalIsotropicMaterial extends MultiphysicsMaterial {
   
   private static final long serialVersionUID = 1L;
   
   //Keys to change the acive properties
   public static boolean THERMAL = true;
-  public static boolean STRUCTURAL = false;
+  public static boolean MECHANICAL = false;
   
   private boolean activePhysics;
   
   //Inner references to both materials
   private ThermalIsotropicMaterial thermalMaterial;
-  private LinearElasticIsotropic structuralMaterial;
+  private LinearElasticIsotropic mechanicalMaterial;
   
   /**
    * Inform the user the active physics as a String.
@@ -61,7 +61,7 @@ public class LinearThermoStructuralIsotropicMaterial extends MultiphysicsMateria
     if (activePhysics == THERMAL) {
       return "THERMAL";
     } else {
-      return "STRUCTURAL";
+      return "MECHANICAL";
     }
   }
 
@@ -77,11 +77,11 @@ public class LinearThermoStructuralIsotropicMaterial extends MultiphysicsMateria
    * Constructs a Linear Thermo-structural Isotropic Material and sets its
    * label to "LinearThermoStructuralMaterial".
    */
-  public LinearThermoStructuralIsotropicMaterial() {
+  public LinearThermoMechanicalIsotropicMaterial() {
     String label = this.getClass().getSimpleName();
     this.setLabel(label);
     thermalMaterial = new ThermalIsotropicMaterial();
-    structuralMaterial = new LinearElasticIsotropic();
+    mechanicalMaterial = new LinearElasticIsotropic();
     activePhysics = THERMAL;
   }
   
@@ -89,7 +89,7 @@ public class LinearThermoStructuralIsotropicMaterial extends MultiphysicsMateria
    * Constructs a Linear Thermo-structural Isotropic Material and sets its
    * label to "LinearThermoStructuralMaterial".
    */
-  public LinearThermoStructuralIsotropicMaterial(
+  public LinearThermoMechanicalIsotropicMaterial(
       double elast, double shearmod,double ni, double shearfactor,
       double thermalcoeff, double density, double conductivity, 
       double specificHeat, double emissivity) {
@@ -97,7 +97,7 @@ public class LinearThermoStructuralIsotropicMaterial extends MultiphysicsMateria
     this.setLabel(label);
     this.thermalMaterial =
         new ThermalIsotropicMaterial(conductivity, density, specificHeat, emissivity);
-    this.structuralMaterial =
+    this.mechanicalMaterial =
         new LinearElasticIsotropic(elast, shearmod, ni, shearfactor, thermalcoeff, density);
     activePhysics = THERMAL;
   }
@@ -121,7 +121,7 @@ public class LinearThermoStructuralIsotropicMaterial extends MultiphysicsMateria
     if (activePhysics == THERMAL) {
       return thermalMaterial.isCombinable(constModel, am);
     } else {
-      return structuralMaterial.isCombinable(constModel, am);
+      return mechanicalMaterial.isCombinable(constModel, am);
     }
   }
   
@@ -132,7 +132,7 @@ public class LinearThermoStructuralIsotropicMaterial extends MultiphysicsMateria
     if (activePhysics == THERMAL) {
       return thermalMaterial.getPt();
     } else {
-      return structuralMaterial.getPt();
+      return mechanicalMaterial.getPt();
     }
   }
   
@@ -141,7 +141,7 @@ public class LinearThermoStructuralIsotropicMaterial extends MultiphysicsMateria
     if (activePhysics == THERMAL) {
       return thermalMaterial.getPt(e);
     } else {
-      return structuralMaterial.getPt(e);
+      return mechanicalMaterial.getPt(e);
     }
   }
   
@@ -150,7 +150,7 @@ public class LinearThermoStructuralIsotropicMaterial extends MultiphysicsMateria
     if (activePhysics == THERMAL) {
       return thermalMaterial.getPs();
     } else {
-      return structuralMaterial.getPs();
+      return mechanicalMaterial.getPs();
     }
   }
   
@@ -159,7 +159,7 @@ public class LinearThermoStructuralIsotropicMaterial extends MultiphysicsMateria
     if (activePhysics == THERMAL) {
       return thermalMaterial.getConstitutiveModels();
     } else {
-      return structuralMaterial.getConstitutiveModels();
+      return mechanicalMaterial.getConstitutiveModels();
     }
   }
   
@@ -168,7 +168,7 @@ public class LinearThermoStructuralIsotropicMaterial extends MultiphysicsMateria
     if (activePhysics == THERMAL) {
       return thermalMaterial.getMaterialValues(key);
     } else {
-      return structuralMaterial.getMaterialValues(key);
+      return mechanicalMaterial.getMaterialValues(key);
     }
   }
   
@@ -177,7 +177,7 @@ public class LinearThermoStructuralIsotropicMaterial extends MultiphysicsMateria
     if (activePhysics == THERMAL) {
       return thermalMaterial.getMaterialValues();
     } else {
-      return structuralMaterial.getMaterialValues();
+      return mechanicalMaterial.getMaterialValues();
     }
   }
   
@@ -186,7 +186,7 @@ public class LinearThermoStructuralIsotropicMaterial extends MultiphysicsMateria
     if (activePhysics == THERMAL) {
       return thermalMaterial.getMaterialValues(am);
     } else {
-      return structuralMaterial.getMaterialValues(am);
+      return mechanicalMaterial.getMaterialValues(am);
     }
   }
   
@@ -196,13 +196,13 @@ public class LinearThermoStructuralIsotropicMaterial extends MultiphysicsMateria
    * @param d The values to set.
    */
   public void setMaterialValues(String key, double d) {
-    //Check if key is structural or thermal
+    //Check if key is mechanical or thermal
     if (key.equalsIgnoreCase(Material.ELASTICITY)
         || key.equalsIgnoreCase(Material.SHEAR_MODULUS)
         || key.equalsIgnoreCase(Material.POISSON)
         || key.equalsIgnoreCase(Material.SHEAR_FACTOR) 
         || key.equalsIgnoreCase(Material.THERMAL_COEFF)) {  
-      structuralMaterial.setMaterialValues(key, d);
+      mechanicalMaterial.setMaterialValues(key, d);
       return;  
     } 
     if (key.equalsIgnoreCase(Material.CONDUCTIVITY) 
@@ -212,7 +212,7 @@ public class LinearThermoStructuralIsotropicMaterial extends MultiphysicsMateria
       return;
     }
     if (key.equalsIgnoreCase(Material.DENSITY)) {
-      structuralMaterial.setMaterialValues(key, d);
+      mechanicalMaterial.setMaterialValues(key, d);
       thermalMaterial.setMaterialValues(key, d);
       return;
     }

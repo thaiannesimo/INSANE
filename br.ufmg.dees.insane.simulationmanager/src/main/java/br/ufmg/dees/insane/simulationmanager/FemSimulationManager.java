@@ -94,7 +94,7 @@ public class FemSimulationManager extends SimulationManager {
       CombinationSet activeCombSet = combSetsListIterator.next();
       solveforBcsCombinationsSet(activeCombSet);
       if (combSetsListIterator.hasNext()) {
-        setuper.reset(this);
+        setuper.resetToDefaultValues(this);
       }
     }
   }

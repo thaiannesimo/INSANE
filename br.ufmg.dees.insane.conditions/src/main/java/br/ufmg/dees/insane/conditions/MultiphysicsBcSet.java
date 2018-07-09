@@ -29,14 +29,14 @@ package br.ufmg.dees.insane.conditions;
 public class MultiphysicsBcSet {
   String label;
   String thermalBcSetId;
-  String structuralBcSetId;
+  String mechanicalBcSetId;
   
   
-  public MultiphysicsBcSet(String label, String thermalBcSetId, String structuralBcSetId) {
+  public MultiphysicsBcSet(String label, String thermalBcSetId, String mechanicalBcSetId) {
     super();
     this.label = label;
     this.thermalBcSetId = thermalBcSetId;
-    this.structuralBcSetId = structuralBcSetId;
+    this.mechanicalBcSetId = mechanicalBcSetId;
   }
   
   public MultiphysicsBcSet() {
@@ -59,12 +59,12 @@ public class MultiphysicsBcSet {
     this.thermalBcSetId = thermalBcSetId;
   }
 
-  public String getStructuralBcSetId() {
-    return structuralBcSetId;
+  public String getMechanicalBcSetId() {
+    return mechanicalBcSetId;
   }
 
-  public void setStructuralBcSetId(String structuralBcSetId) {
-    this.structuralBcSetId = structuralBcSetId;
+  public void setMechanicalBcSetId(String mechanicalBcSetId) {
+    this.mechanicalBcSetId = mechanicalBcSetId;
   }  
   
 }

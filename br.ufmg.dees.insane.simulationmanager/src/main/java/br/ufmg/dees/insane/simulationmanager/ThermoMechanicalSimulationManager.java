@@ -3,6 +3,7 @@ package br.ufmg.dees.insane.simulationmanager;
 import java.util.Iterator;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.conditions.BoundaryConditionsSet;
 import br.ufmg.dees.insane.conditions.Conditions;
 import br.ufmg.dees.insane.conditions.MultiphysicsBcSet;
@@ -10,19 +11,15 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
-import datamanager.GeneralDataManager;
 import datamanager.ThermoMechanicalDataManager;
-import setuper.FemSetuper;
+import setuper.Setuper;
 import setuper.ThermalSetuper;
 import setuper.ThermoMechanicalSetuper;
 
 public class ThermoMechanicalSimulationManager extends FemSimulationManager {
-  
-  private static final boolean THERMAL = true;
-  private static final boolean MECHANICAL = false;
-  
+
   private boolean activePhysics;
-  
+
   //Local references
   private Solution thermalSolution;
   private Solution mechanicalSolution;
@@ -44,9 +41,25 @@ public class ThermoMechanicalSimulationManager extends FemSimulationManager {
 
   public ThermoMechanicalSimulationManager() {
     super();
+    initSetupers();
+    initDataManagers();    
   }
-  
-  
+
+  /**
+   * Init the assembler and set it on both solutions classes.
+   * The solver type must be the same for all solutions classes.
+   */
+  public void initAssemblerOnSolutions() {
+    if (thermalSolution.getSolverType() == mechanicalSolution.getSolverType()) {
+      Model model = dataManager.getModel();    
+      Assembler assembler = Setuper.initAssembler(model, thermalSolution);   
+      thermalSolution.setAssembler(assembler);
+      dataManager.setAssembler(assembler);
+      mechanicalSolution.setAssembler(assembler);
+    }
+  }
+
+
   protected void initSetupers() {
     //Instantiate the setupers
     this.thermalSetuper = new ThermalSetuper();
@@ -54,61 +67,94 @@ public class ThermoMechanicalSimulationManager extends FemSimulationManager {
     this.thermoMechanicalSetuper = new ThermoMechanicalSetuper();
     super.addSetuper(MECHANICAL_SETUPER, thermoMechanicalSetuper);
   }
-  
+
   protected void initDataManagers() {
     //Instantiate the data manager
     this.dataManager = new ThermoMechanicalDataManager();
     super.addDataManager(DATA_MANAGER, dataManager);
   }
-  
+
   @Override
   public void solve() {
     this.solveCombinations();    
   }
-  
-  
+
+
   protected void solveCombinations() {    
     MultiphysicsBcSet activeMultiphysicsBcSet;
-    
+
     Iterator<MultiphysicsBcSet> multiphysicsBcSetIterator = dataManager.getConditions()
         .getBoundaryConditionsSetsList(Conditions.multiphysicsBcs).iterator();        
-    
+
     while (multiphysicsBcSetIterator.hasNext()) {
       //Get the current multiphysics set
       activeMultiphysicsBcSet = multiphysicsBcSetIterator.next();
-      
+
       //Get the thermal boundary condition set from the multiphysics set
-      String thermalBcSetId = activeMultiphysicsBcSet.getThermalBcSetId(); 
-      this.solveThermalProblem(thermalBcSetId);
-      
-      //Generate the thermal strain loads
-      
-      
+      String thermalBcSetId = activeMultiphysicsBcSet.getThermalBcSetId();
+
+      //Set the environment to thermal
+      this.setUp(thermalSetuper);
+
+      //Apply the thermal boundary conditions
+      this.applyBoundaryCondition(thermalSetuper, thermalBcSetId);
+
+      //Solve the thermal problem
+      this.solve(thermalBcSetId, thermalSolution);
+
+      //Get the mechanical boundary condition set from the multiphysics set
+      String mechanicalBcSetId = activeMultiphysicsBcSet.getMechanicalBcSetId();
+
+      //Generate the temperature variation loads and get their label for further removal
+      String tempVarLoadCaseLabel = dataManager.generateTempVarLoads(mechanicalBcSetId);
+
+      //
+
+      //Set the environment to mechanical
+      this.setUp(thermoMechanicalSetuper);
+
+      //Apply the mechanical boundary conditions
+      this.applyBoundaryCondition(thermoMechanicalSetuper, mechanicalBcSetId);
+
+      //Solve the mechanical problem
+      this.solve(mechanicalBcSetId, mechanicalSolution);            
+
+      //Remove the automatically created temperature variation load
+      dataManager.removeTempVarLoadFromLoadComb(tempVarLoadCaseLabel, mechanicalBcSetId);
     }
   }
-  
-  private void solveThermalProblem(String thermalBcSetId) {
-    thermalSetuper.setUp(this);
-    BoundaryConditionsSet activeThermalBcSet = 
-        dataManager.getConditions().getBoundaryconditionSet(thermalBcSetId);
-    thermalSetuper.applyBoundaryConditions(
+
+  private void applyBoundaryCondition(Setuper setuper, String boundaryCondLabel) {
+    BoundaryConditionsSet activeBcSet = 
+        dataManager.getConditions().getBoundaryconditionSet(boundaryCondLabel);
+    setuper.applyBoundaryConditions(
         this,
-        activeThermalBcSet.getStateVarBcId(),
-        activeThermalBcSet.getDualVarBcId());
-    LoadCombination lc = dataManager.getModel().getLoadCombination(activeThermalBcSet.getDualVarBcId());
-    thermalSolution.getAssembler().numberEquations();
+        activeBcSet.getStateVarBcId(),
+        activeBcSet.getDualVarBcId());
+  }
+
+  private void setUp(Setuper setuper) {
+    setuper.setUp(this);
+  }
+
+  private void solve(String boundaryConditionLabel, Solution solution) {
+    BoundaryConditionsSet boundaryCondSet = 
+        dataManager.getConditions().getBoundaryconditionSet(boundaryConditionLabel);
+    LoadCombination lc = dataManager.getModel().getLoadCombination(boundaryCondSet.getDualVarBcId());
+    solution.setLoadCombination(lc);
+    solution.getAssembler().numberEquations();
     try {
-      thermalSolution.execute();
-      generateOutput(dataManager.getModel(),thermalSolution,lc);
+      solution.execute();
+      generateOutput(dataManager.getModel(),solution,lc);
     } catch (Exception e) {
       e.printStackTrace();
     }
   }
-  
+
   public boolean isActivePhysicsThermal() {
     return activePhysics;
   }
-  
+
   public ThermoMechanicalDataManager getDataManager() {
     return dataManager;
   }
@@ -126,7 +172,7 @@ public class ThermoMechanicalSimulationManager extends FemSimulationManager {
     this.thermalSolution = thermalSolution;
     super.addSolution(THERMAL_SOLUTION, thermalSolution);
   }
-  
+
   public Solution getMechanicalSolution() {
     return mechanicalSolution;
   }
@@ -175,8 +221,8 @@ public class ThermoMechanicalSimulationManager extends FemSimulationManager {
   public void setThermoMechanicalAnalysisModel(AnalysisModel thermoMechanicalAnalysisModel) {
     this.thermoMechanicalAnalysisModel = thermoMechanicalAnalysisModel;
   }
-  
-  
-  
+
+
+
 
 }

@@ -28,9 +28,38 @@ package setuper;
 
 import java.util.Iterator;
 
+import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.BemExplicit;
+import br.ufmg.dees.insane.assembler.BemImplicit;
+import br.ufmg.dees.insane.assembler.FemAssembler;
+import br.ufmg.dees.insane.assembler.FemAssemblerFlameMatrix;
+import br.ufmg.dees.insane.assembler.FemAssemblerSkyline;
+import br.ufmg.dees.insane.assembler.FemAssemblerSparse;
+import br.ufmg.dees.insane.assembler.GFemAssembler;
+import br.ufmg.dees.insane.assembler.GFemAssemblerFlameMatrix;
+import br.ufmg.dees.insane.assembler.GFemAssemblerSkyline;
+import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
+import br.ufmg.dees.insane.assembler.HpCloudAssembler;
+import br.ufmg.dees.insane.assembler.MfreeAssembler;
+import br.ufmg.dees.insane.assembler.MfreeAssemblerFlameMatrix;
+import br.ufmg.dees.insane.assembler.MfreeAssemblerSkyline;
+import br.ufmg.dees.insane.assembler.MfreeAssemblerSparse;
+import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
+import br.ufmg.dees.insane.assembler.NonLocalFemAssemblerSparce;
+import br.ufmg.dees.insane.assembler.XFemAssembler;
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
+import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
+import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.simulationmanager.SimulationManager;
+import br.ufmg.dees.insane.solution.BemSteadyState;
+import br.ufmg.dees.insane.solution.GlobalLocal;
+import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryCondition;
 import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCase;
 import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCombination;
@@ -74,6 +103,78 @@ public abstract class Setuper {
   /**
    * Reset the model to a predefined state. Applicable to multiphysics problems. 
    */
-  public abstract void reset(SimulationManager sm);
+  public abstract void resetToDefaultValues(SimulationManager sm);
+  
+  
+  /**
+   * Returns the appropriate assembler depending on the Model and the Solution classes.
+   * @param model The model being analyzed
+   * @param solution The solution class
+   * @return The appropriate Assembler instance.
+   */
+  public static Assembler initAssembler(Model model, Solution solution) {    
+    Assembler assembler = null;
+    
+    if (model instanceof XFemModel) {
+      assembler = new XFemAssembler();
+    } else if (model instanceof NonLocalFemModel) {
+      if (solution.getSolverType() == 200) {
+        assembler = new NonLocalFemAssemblerSparce();
+      } else {
+        assembler = new NonLocalFemAssembler();
+      }
+    } else if (model instanceof GFemModel) {
+      if (solution instanceof GlobalLocal) {
+        if (solution.getGlobalSolverType() == 200 || solution.getGlobalSolverType() == 201
+            || solution.getLocalSolverType() == 200 || solution.getLocalSolverType() == 201
+            || solution.getGlobalLocalSolverType() == 200
+            || solution.getGlobalLocalSolverType() == 201) {
+          assembler = new GFemAssemblerSparse();
+        } else {
+          assembler = new GFemAssembler();
+        }
+      } else {
+        if (solution.getSolverType() == 100) {
+          assembler = new GFemAssemblerFlameMatrix();
+        } else if (solution.getSolverType() == 9) {
+          assembler = new GFemAssemblerSkyline();
+        } else if (solution.getSolverType() == 200 || solution.getSolverType() == 201) {
+          assembler = new GFemAssemblerSparse();
+        } else {
+          assembler = new GFemAssembler();
+        }
+      }
+    } else if (model instanceof HpCloudModel) {
+      assembler = new HpCloudAssembler();
+    } else if (model instanceof MfreeModel) {
+      if (solution.getSolverType() == 9) {
+        assembler = new MfreeAssemblerSkyline();
+      } else if (solution.getSolverType() == 100) {
+        assembler = new MfreeAssemblerFlameMatrix();
+      } else if (solution.getSolverType() == 200) {
+        assembler = new MfreeAssemblerSparse();
+      } else {
+        assembler = new MfreeAssembler();
+      }
+    } else if (model instanceof BemModel) {
+      if (solution instanceof BemSteadyState) {
+        assembler = new BemExplicit();
+      } else {
+        assembler = new BemImplicit();
+      }
+    } else if (model instanceof FemModel) {
+      if (solution.getSolverType() == 9) {
+        assembler = new FemAssemblerSkyline();
+      } else if (solution.getSolverType() == 100) {
+        assembler = new FemAssemblerFlameMatrix();
+      } else if (solution.getSolverType() == 200) {
+        assembler = new FemAssemblerSparse();
+      } else {
+        assembler = new FemAssembler();
+      }
+    }    
+    assembler.setModel(model);    
+    return assembler;
+  }
  
 }
