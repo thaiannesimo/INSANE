@@ -13104,7 +13104,24 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                               .getDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT);
                           intvar = ((GFemElement) elm).getPointInternalVariables2(dg, eSon);
                         } else {
-                          intvar = elm.getPointInternalVariables(dg);
+                          // HM
+                          if (model instanceof GFemModel && ((GFemElement) elm).simplifiedIsStep3() && ((GFemElement) elm).isEnrichedAsGlobalLocal()) {
+                            // Getting natural and physical coords of the dg. (global)
+                            double[] dgNaturalCoords = dg.getRepresentation().getNaturalcoords().toDouble();
+                            IVector dgCartesianCoordsVec = elm.getCartesianPointCoords(dgNaturalCoords);
+                            IPoint3d dgCartesianCoords = new IPoint3d(dgCartesianCoordsVec.toDoubleArray());
+                            
+                            // Getting the local element in which the dg can be found 
+                            ArrayList<Element> localElements = globalLocaldataManager.getLocalElementsOfPoint3D(dgCartesianCoords);
+                            Element localElement = localElements.get(0);
+
+                            // Evaluating the internal variables in the dg (using the global dgNatCoords and the local element)
+                            // Original -> intvar = elm.getPointInternalVariables(dg);
+                            intvar = ((GFemElement) elm).getPointInternalVariables(dgNaturalCoords, localElement);
+                          } else {
+                            intvar = elm.getPointInternalVariables(dg);
+                          }
+                          
                         }
 
                         if (elm instanceof CompositeElement) {
