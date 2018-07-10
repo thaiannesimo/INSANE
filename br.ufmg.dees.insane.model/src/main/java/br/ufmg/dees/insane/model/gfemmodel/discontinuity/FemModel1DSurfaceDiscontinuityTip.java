@@ -6,6 +6,7 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.geometry.surface3d.FacetEdge;
 import br.ufmg.dees.insane.geometry.surface3d.Vertex;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -31,22 +32,22 @@ public class FemModel1DSurfaceDiscontinuityTip {
   /**
    * Initializes the parameters of the class FemModel1DSurfaceDiscontinuityTip
    * @param tipEdges the list of edges located at the tip of the surface discontinuity
+   * @param tipVertices the list of vertices located at the tip of the surface discontinuity
    */
-  public void init(List<FacetEdge> tipEdges) {
-    List<FacetEdge> unorderedEdges = new ArrayList<FacetEdge>();
+  public void init(List<FacetEdge> tipEdges, List<Vertex> tipVertices) {
+    /*List<FacetEdge> unorderedEdges = new ArrayList<FacetEdge>();
     unorderedEdges.addAll(tipEdges);
     List<FacetEdge> orderedEdges = new ArrayList<FacetEdge>(tipEdges.size());
     List<Vertex> orderedVertices = new ArrayList<Vertex>();
     if (!tipEdges.isEmpty() && tipEdges.size() == 1) {
-      orderedEdges.addAll(tipEdges);
-      ListIterator<FacetEdge> ordEdges = orderedEdges.listIterator();
-      while (ordEdges.hasNext()) {
-        FacetEdge tipEdge = ordEdges.next();
+      Vertex refVtx = new Vertex();
+      refVtx.setCoords(new IPoint3d(0.0, 0.0, 0.0));
+      //orderedEdges.addAll(tipEdges);
+      ListIterator<FacetEdge> unordEdges = unorderedEdges.listIterator();
+      while (unordEdges.hasNext()) {
+        FacetEdge tipEdge = unordEdges.next();
         List<Vertex> unorderedVertices = tipEdge.getMyVertices();
-        Vertex refVtx = unorderedVertices.get(0);
         Vertex nextVertex = null;
-        orderedVertices.add(refVtx);
-        unorderedVertices.remove(refVtx);
         double minorDist = Double.MAX_VALUE;
         while (unorderedVertices.size() > 0) {
           List<Vertex> unorderedVerticesCopy = new ArrayList<Vertex>();
@@ -177,10 +178,11 @@ public class FemModel1DSurfaceDiscontinuityTip {
           }
         }
       }
-    }
+    }*/
     
     int nodeCounter = 0;
-    ListIterator<Vertex> orderedVerticesIterator = orderedVertices.listIterator();
+    ListIterator<Vertex> orderedVerticesIterator = tipVertices.listIterator();
+    //ListIterator<Vertex> orderedVerticesIterator = orderedVertices.listIterator();
     while (orderedVerticesIterator.hasNext()) {
       Vertex orderedVertex = orderedVerticesIterator.next();
       if (!orderedVertex.isOutsideBoundaries()) {
@@ -194,14 +196,25 @@ public class FemModel1DSurfaceDiscontinuityTip {
       }
     }
     int elmCounter = 0;
-    ListIterator<FacetEdge> orderedEdgesIterator = orderedEdges.listIterator();
+    ListIterator<FacetEdge> orderedEdgesIterator = tipEdges.listIterator();
+    //ListIterator<FacetEdge> orderedEdgesIterator = orderedEdges.listIterator();
     while (orderedEdgesIterator.hasNext()) {
       FacetEdge orderedEdge = orderedEdgesIterator.next();
-      FemModel1DElement element = new FemModel1DElement();
-      element.setLabel(elmCounter);
-      element.setMyEdge(orderedEdge);
-      this.elements.add(element);
-      elmCounter++;
+      int numberOfValidVertices = 0;
+      ListIterator<Vertex> myVertices = orderedEdge.getMyVertices().listIterator();
+      while (myVertices.hasNext()) {
+        Vertex myVtx = myVertices.next();
+        if (myVtx.isInsideBoundaries() || myVtx.isOnBoundary()) {
+          numberOfValidVertices++;
+        }
+      }
+      if (numberOfValidVertices > 1) {
+        FemModel1DElement element = new FemModel1DElement();
+        element.setLabel(elmCounter);
+        element.setMyEdge(orderedEdge);
+        this.elements.add(element);
+        elmCounter++;
+      }
     }
     ListIterator<FemModel1DElement> elms = this.elements.listIterator();
     while (elms.hasNext()) {

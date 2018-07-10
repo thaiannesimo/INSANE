@@ -35,8 +35,10 @@ import java.io.IOException;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -2418,8 +2420,9 @@ public class SurfaceDiscontinuityByGfem {
             }
           }
           double initialBetaAveraged = initialBeta / numberOfInitialBeta;
+          orderingSurfaceTipVertices();
           FemModel1DSurfaceDiscontinuityTip femModel1D = new FemModel1DSurfaceDiscontinuityTip(initialBetaAveraged);
-          femModel1D.init(getSurfaceTipEdges());
+          femModel1D.init(this.getSurfaceTipEdges(), this.getSurfaceTip());
           femModel1D.solve();
           // updates this.surface - the surface geometry
           computeAdvanceVectors();
@@ -2434,10 +2437,10 @@ public class SurfaceDiscontinuityByGfem {
           /////
           List<Point_3> newCrackTipPointsOutside = new ArrayList<Point_3>();
           newCrackTipPointsOutside.addAll(newCrackTipPoints);
-          offsetSurfaceDiscontinuityFront(newCrackTipPointsOutside);
+          //offsetSurfaceDiscontinuityFront(newCrackTipPointsOutside);
           List<Point_3> currentCrackTipPointsOutside = new ArrayList<Point_3>();
           currentCrackTipPointsOutside.addAll(currentCrackTipPoints);
-          offsetSurfaceDiscontinuityFront(currentCrackTipPointsOutside);
+          //offsetSurfaceDiscontinuityFront(currentCrackTipPointsOutside);
           List<Point_3> crackTipPointsOutside = new ArrayList<Point_3>();
           crackTipPointsOutside.addAll(currentCrackTipPointsOutside);
           crackTipPointsOutside.addAll(newCrackTipPointsOutside);
@@ -5026,13 +5029,15 @@ public class SurfaceDiscontinuityByGfem {
     // creates new parametric positions equally distributed along the new crack front
     List<Double> redistributedS = new ArrayList<Double>();
     double dist = s / (nodes.size() - 1);
-    //redistributedS.add(-(dist));
+    redistributedS.add(-(0.5 * dist));
+    redistributedS.add((0.5 * dist));
     double newS = 0.0;
-    for (int i = 0; i < (currentS.size()); i++) {
-      redistributedS.add(newS);
+    for (int i = 1; i < (currentS.size() - 1); i++) {
       newS = newS + (dist);
+      redistributedS.add(newS);
     }
-    //redistributedS.add(newS);
+    redistributedS.add(newS + ((0.5 * dist)));
+    redistributedS.add(newS + ((1.5 * dist)));
     
     System.out.println("s = " + currentS.toString());
     System.out.println("redistributed s = " + redistributedS.toString());
@@ -5234,6 +5239,88 @@ public class SurfaceDiscontinuityByGfem {
         tipPoints.set(indexOfPoint1, newPoint);
       }
     }
+  }
+  
+  private void orderingSurfaceTipVertices() {
+    Vertex refVtx = getReferenceVertexAtSurfaceTip();
+    
+    Set<Vertex> points = new HashSet<Vertex>();
+    points.addAll(this.getSurfaceTip());
+    // distances
+    final Map<Vertex, Double> distanceCache = new IdentityHashMap<Vertex, Double>();
+    for (Vertex point : points) {
+      distanceCache.put(point, refVtx.getCoords().distance(point.getCoords()));
+    }
+    // sort
+    List<Vertex> tmp = new ArrayList<Vertex>(points);
+    Collections.sort(tmp, new Comparator<Vertex>() {
+      @Override
+      public int compare(Vertex o1, Vertex o2) {
+        return Double.compare(distanceCache.get(o1),
+            distanceCache.get(o2));
+      }
+    });
+    this.surfaceTip.clear();
+    this.surfaceTip.addAll(tmp);
+    
+    Set<FacetEdge> edges = new HashSet<FacetEdge>();
+    edges.addAll(this.getSurfaceTipEdges());
+    // distances
+    final Map<FacetEdge, Double> distanceCacheEdges = new IdentityHashMap<FacetEdge, Double>();
+    for (FacetEdge edge : edges) {
+      ListIterator<Vertex> unorderedVertices = edge.getMyVertices().listIterator();
+      double minorDist = Double.MAX_VALUE;
+      while (unorderedVertices.hasNext()) {
+        Vertex unordVertex = unorderedVertices.next();
+        if (refVtx.getCoords().distance(unordVertex.getCoords()) < minorDist) {
+          minorDist = refVtx.getCoords().distance(unordVertex.getCoords());
+        }
+      }
+      distanceCacheEdges.put(edge, minorDist);
+    }
+    // sort
+    List<FacetEdge> tmpEdges = new ArrayList<FacetEdge>(edges);
+    Collections.sort(tmpEdges, new Comparator<FacetEdge>() {
+      @Override
+      public int compare(FacetEdge o1, FacetEdge o2) {
+        return Double.compare(distanceCacheEdges.get(o1),
+            distanceCacheEdges.get(o2));
+      }
+    });
+    this.surfaceTipEdges.clear();
+    this.surfaceTipEdges.addAll(tmpEdges);
+  }
+  
+  /**
+   * Returns the vertex located far most from the centroid of the points belonging to the surface tip.
+   * @return the vertex located at beginning/end of the aligned path formed by the surface tip vertices.
+   */
+  private Vertex getReferenceVertexAtSurfaceTip() {
+    double x = 0;
+    double y = 0;
+    double z = 0;
+    ListIterator<Vertex> tipVertices = this.surfaceTip.listIterator();
+    while (tipVertices.hasNext()) {
+      Vertex tipVertex = tipVertices.next();
+      x = x + tipVertex.getCoords().getX();
+      y = y + tipVertex.getCoords().getY();
+      z = z + tipVertex.getCoords().getZ();
+    }
+    double xm = x / ((double) this.surfaceTip.size());
+    double ym = y / ((double) this.surfaceTip.size());
+    double zm = z / ((double) this.surfaceTip.size());
+    double maxDist = 0;
+    IPoint3d centroid = new IPoint3d(xm, ym, zm);
+    Vertex result = null;
+    tipVertices = this.surfaceTip.listIterator();
+    while (tipVertices.hasNext()) {
+      Vertex tipVertex = tipVertices.next();
+      if (centroid.distance(tipVertex.getCoords()) > maxDist) {
+        result = tipVertex;
+        maxDist = centroid.distance(tipVertex.getCoords());
+      }
+    }
+    return result;
   }
   
 }
