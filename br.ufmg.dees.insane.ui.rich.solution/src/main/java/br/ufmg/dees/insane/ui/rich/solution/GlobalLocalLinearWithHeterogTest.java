@@ -104,16 +104,18 @@ public class GlobalLocalLinearWithHeterogTest {
     simulationManager.setParticleDataManager(pdm);
     simulationManager.setHeterogeneitySetuper(heterogSetuper);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
+    p.setGlobalLocaldataManager(simulationManager.getGlobalLocalDataManager());
 
     // Local Model properties 
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(-0.333, -1.0, 0.0)); // enrich n2
-    simulationManager.setLocalProblemHeight(0.1);
-    simulationManager.setLocalProblemWidth(0.1);
-    simulationManager.setDivisionsNumber(2);
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(50, 50, 0.0)); // enrich n2
+    simulationManager.setLocalProblemHeight(21);
+    simulationManager.setLocalProblemWidth(21);
+    simulationManager.setDivisionsNumber(4);
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(4);
     simulationManager.setKappaParameter(1E4);
     simulationManager.setPenaltyParameter(3E10);
+    simulationManager.setMeshRefinementType("TransfiniteMapping");
 
     // Label
     simulationManager.setLocalLabel(localSetUpType); 
@@ -134,7 +136,7 @@ public class GlobalLocalLinearWithHeterogTest {
     Material mat = Material.createInstance("LinearElasticIsotropic");
     mat.setLabel("matrix");
     mat.setMaterialValues(Material.ELASTICITY, 20000);
-    mat.setMaterialValues(Material.POISSON, 0.3);
+    mat.setMaterialValues(Material.POISSON, 0.2);
     simulationManager.setLocalMaterial(mat); 
 
     // Degenerations
