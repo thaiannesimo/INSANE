@@ -848,30 +848,56 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     
     x2r = pFinalDisc.getX() - pFinalColloc.getX();
     y2r = pFinalDisc.getY() - pFinalColloc.getY();
-     
+    
     x1 = Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x1r, 2)/Math.pow(y1r, 2)))) + pInitialColloc.getX();
     y1 = (-(x1r/y1r)*(x1-pInitialColloc.getX()))+pInitialColloc.getY();
-    IPoint3d p1 = new IPoint3d(x1,y1);
-    mFunctionPoints.add(p1);
-    //xAux = x1 - pInitialColloc.getX();
-    //yAux = y1 - pInitialColloc.getY();
-    //if((xAux*y1r)-(y1r*)){
-    //}
     
     x2 = -Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x1r, 2)/Math.pow(y1r, 2)))) + pInitialColloc.getX();
     y2 = (-(x1r/y1r)*(x2-pInitialColloc.getX()))+pInitialColloc.getY();
-    IPoint3d p2 = new IPoint3d(x2,y2);
-    mFunctionPoints.add(p2);
+    
+    xAux = x1 - pInitialColloc.getX();
+    yAux = y1 - pInitialColloc.getY();
+    
+    if(((xAux*y1r)-(yAux*x1r)) > 0){
+      IPoint3d p1 = new IPoint3d(x1,y1);
+      mFunctionPoints.add(p1);
+      
+      IPoint3d p2 = new IPoint3d(x2,y2);
+      mFunctionPoints.add(p2);
+    }else{
+      IPoint3d p1 = new IPoint3d(x2,y2);
+      mFunctionPoints.add(p1);
+      
+      IPoint3d p2 = new IPoint3d(x1,y1);
+      mFunctionPoints.add(p2);
+    }
     
     x3 = Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x2r, 2)/Math.pow(y2r, 2)))) + pFinalColloc.getX();
     y3 = (-(x2r/y2r)*(x3-pFinalColloc.getX()))+pFinalColloc.getY();
-    IPoint3d p3 = new IPoint3d(x3,y3);
-    mFunctionPoints.add(p3);
-     
+
     x4 = -Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x2r, 2)/Math.pow(y2r, 2)))) + pFinalColloc.getX();
     y4 = (-(x2r/y2r)*(x4-pFinalColloc.getX()))+pFinalColloc.getY();
-    IPoint3d p4 = new IPoint3d(x4,y4);
-    mFunctionPoints.add(p4);
+
+    xAux = x3 - pFinalColloc.getX();
+    yAux = y3 - pFinalColloc.getY();
+    
+    if(((xAux*y2r)-(yAux*x2r)) > 0){
+      
+      IPoint3d p3 = new IPoint3d(x3,y3);
+      mFunctionPoints.add(p3);
+      
+      IPoint3d p4 = new IPoint3d(x4,y4);
+      mFunctionPoints.add(p4);
+      
+    }else{
+      
+      IPoint3d p3 = new IPoint3d(x4,y4);
+      mFunctionPoints.add(p3);
+      
+      IPoint3d p4 = new IPoint3d(x3,y3);
+      mFunctionPoints.add(p4);
+      
+    }
 
     return mFunctionPoints;
      
