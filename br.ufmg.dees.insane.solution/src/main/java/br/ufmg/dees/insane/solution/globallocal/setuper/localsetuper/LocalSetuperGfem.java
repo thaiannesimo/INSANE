@@ -13,6 +13,7 @@ import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
 import br.ufmg.dees.insane.model.mesh.nodegeneration.LineBasedMesh;
 import br.ufmg.dees.insane.model.mesh.transfinitemapping.mesh.TransfiniteMapping;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalCrackPropagationSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -20,12 +21,11 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 
 /**
- * This class prepares (sets-up) a GFEM Model, known as local model, in the
- * so-called Global-Local Analysis. Basically, it builds the local model (when
- * needed) and configures it with any further specific properties (for GFEM).
+ * This class prepares (sets-up) a GFEM Model, known as local model, in the so-called Global-Local
+ * Analysis. Basically, it builds the local model (when needed) and configures it with any further
+ * specific properties (for GFEM).
  * 
- * <p>
- * *NOTE*: Works only for two-dimensional problems.
+ * <p> *NOTE*: Works only for two-dimensional problems.
  * 
  * @see LocalSetuper
  * 
@@ -37,9 +37,8 @@ public class LocalSetuperGfem extends LocalSetuper {
   // # BEGIN LOCAL SETUPER METHODS #
 
   /**
-   * Given a global model, this method extracts the local model to be solved
-   * later on. The constructed local model is stored in the
-   * GlobalLocalDataManager object.
+   * Given a global model, this method extracts the local model to be solved later on. The
+   * constructed local model is stored in the GlobalLocalDataManager object.
    * 
    * @author Gabriela Fonseca
    * 
@@ -66,12 +65,12 @@ public class LocalSetuperGfem extends LocalSetuper {
     ArrayList<Model> localModelsList = new ArrayList<Model>();
     localModelsList.add(localModel);
     simulationManager.getGlobalLocalDataManager().setLocalModelsList(localModelsList);
+    System.out.println("\nNúmero de elementos do modelo local = " + localModel.getElementsList().size());
 
   }
 
   /**
-   * This method is responsible for the configuration of the GFEM local adaptive
-   * model.
+   * This method is responsible for the configuration of the GFEM local adaptive model.
    * 
    * @author Gabriela Fonseca
    */
@@ -84,9 +83,8 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * Return the vertices of the adaptive local problem polygon, based on the
-   * height, width and center point. These properties are initially informed by
-   * the user.
+   * Return the vertices of the adaptive local problem polygon, based on the height, width and
+   * center point. These properties are initially informed by the user.
    * 
    * @author Gabriela Fonseca
    * 
@@ -120,20 +118,26 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * Returns the global elements that will form the adaptive local problem, to
-   * be refined later.
+   * Returns the global elements that will form the adaptive local problem, to be refined later.
    * 
    * @author Gabriela Fonseca
    * 
-   * @return globalElementsForLocalModel A list with global elements that will
-   *         form the local model.
+   * @return globalElementsForLocalModel A list with global elements that will form the local model.
    */
   public ArrayList<Element> getGlobalElementsForLocalModel() {
 
     ArrayList<Element> globalElementsForLocalModel = new ArrayList<Element>();
 
-    ArrayList<IPoint3d> polygonVertices = this.getLocalProblemPolygon();
+    ArrayList<IPoint3d> polygonVertices = new ArrayList<IPoint3d>();
 
+    if (simulationManager.getClass().getSimpleName()
+        .equals(GlobalLocalCrackPropagationSimulationManager.class.getSimpleName())) {
+
+      polygonVertices = this.getLocalProblemPolygonCrackPropagation();
+
+    } else {
+      polygonVertices = this.getLocalProblemPolygon();
+    }
     ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager().getAllGlobalElements();
 
     for (Element globalElement : globalElements) {
@@ -156,8 +160,8 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * Returns a Half Edge Data Structure (HEDS) of the adaptive local problem,
-   * after mesh refinement using Transfinite Mapping (TFM).
+   * Returns a Half Edge Data Structure (HEDS) of the adaptive local problem, after mesh refinement
+   * using Transfinite Mapping (TFM).
    * 
    * @author Gabriela Fonseca
    * 
@@ -167,6 +171,7 @@ public class LocalSetuperGfem extends LocalSetuper {
   public HalfEdgeDataStructure getLocalModelTfmHeds() {
 
     ArrayList<Element> globalElements = this.getGlobalElementsForLocalModel();
+
     HalfEdgeDataStructure globalElementsHeds = simulationManager.getGlobalLocalDataManager()
         .getElementsListHalfEdgeDataStructure(globalElements);
 
@@ -190,9 +195,8 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * Sets the field which determines the type of boundary conditions to be
-   * transferred to the edges of a local element. The numbering follows the
-   * order of the element's incidence.
+   * Sets the field which determines the type of boundary conditions to be transferred to the edges
+   * of a local element. The numbering follows the order of the element's incidence.
    * 
    * @author Gabriela Fonseca
    * 
@@ -277,8 +281,7 @@ public class LocalSetuperGfem extends LocalSetuper {
    * 
    * @param localModelBoundaryEdgesList The boundary edges set
    * 
-   * @return <code>true</code> if the edge belongs to the set or
-   *         <code>false</code> otherwise.
+   * @return <code>true</code> if the edge belongs to the set or <code>false</code> otherwise.
    * 
    * 
    */
@@ -297,8 +300,8 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * Fills the "GLOBAL_ELEMENT" field for each element that belongs to a local
-   * model, stating the corresponding global (or "father") element.
+   * Fills the "GLOBAL_ELEMENT" field for each element that belongs to a local model, stating the
+   * corresponding global (or "father") element.
    * 
    * @author Gabriela Fonseca
    * 
@@ -338,9 +341,8 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * Fills the "LOCAL_ELEMENTS" field for the local model's elements in the
-   * second stage of Global-Local analysis. Each local element is defined as his
-   * own local element.
+   * Fills the "LOCAL_ELEMENTS" field for the local model's elements in the second stage of
+   * Global-Local analysis. Each local element is defined as his own local element.
    * 
    * 
    * @author Gabriela Fonseca
@@ -360,8 +362,7 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * Fills the "LOCAL_ELEMENT" and "GLOBAL_ELEMENT" fields in the
-   * GlobalLocalDegeneration.
+   * Fills the "LOCAL_ELEMENT" and "GLOBAL_ELEMENT" fields in the GlobalLocalDegeneration.
    * 
    * 
    * @author Larissa Novelli
@@ -395,9 +396,8 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * This method removes the cloned degenerations when have a extra "init()" in
-   * the elements to set global and local elements in the degenerations. Method
-   * to GlobalLocalDegeneration and
+   * This method removes the cloned degenerations when have a extra "init()" in the elements to set
+   * global and local elements in the degenerations. Method to GlobalLocalDegeneration and
    * GlobalLocalPhysicallyNonlinearSimulationManager.
    * 
    * @author Larissa Novelli
@@ -425,8 +425,7 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * Adds the initial notch to the local model of a LEFM Crack Propagation
-   * analysis.
+   * Adds the initial notch to the local model of a LEFM Crack Propagation analysis.
    * 
    * @author Gabriela Fonseca
    */
@@ -442,7 +441,6 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(crack);
     ((GFemModel) localModel).setDiscontinuityType(simulationManager.getDiscontinuityType());
-
     ((GFemModel) localModel).setOnlyOneCrack(true);
 
     crack.setGlobalModel(simulationManager.getGlobalLocalDataManager().getGlobalModel());
@@ -450,12 +448,10 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * Returns a Half Edge Data Structure (HEDS) of the adaptive local problem,
-   * after mesh refinement using Point Based Mesh (PBM).
+   * Returns a Half Edge Data Structure (HEDS) of the adaptive local problem, after mesh refinement
+   * using Point Based Mesh (PBM).
    * 
-   * <p>
-   * The point used is the last crack tip point -
-   * GlobalLocalCrackPropagationSimulationManager.
+   * <p> The point used is the last crack tip point - GlobalLocalCrackPropagationSimulationManager.
    * 
    * @author Gabriela Fonseca
    * 
@@ -512,6 +508,67 @@ public class LocalSetuperGfem extends LocalSetuper {
     }
   }
 
+  /**
+   * Returns the length of the global elements (considering a regular global mesh).
+   * 
+   * @author Gabriela Fonseca
+   * 
+   * @return The length of the global elements, measured in x direction.
+   */
+  public double getGlobalElementsLength() {
+
+    GFemElement globalElement = (GFemElement) simulationManager.getGlobalLocalDataManager().getGlobalModel()
+        .getElementsList().get(0);
+
+    ArrayList<IPoint3d> vertices = globalElement.getVertices2();
+
+    double l = Math.abs(vertices.get(0).getX() - vertices.get(2).getX());
+
+    return l;
+  }
+
+  /**
+   * Return the vertices of the adaptive local problem polygon, based on the height, width and
+   * center point. These properties are calculated from the crack tip point.
+   * 
+   * @author Gabriela Fonseca
+   * 
+   * @return A list with the boundary vertices of the local problem polygon.
+   * 
+   */
+  public ArrayList<IPoint3d> getLocalProblemPolygonCrackPropagation() {
+
+    double height = (2 * this.getGlobalElementsLength());
+    double width = (simulationManager.getInitialSecondPoint().getX() + this.getGlobalElementsLength());
+    IPoint3d centerPoint = new IPoint3d((width / 2), simulationManager.getInitialSecondPoint().getY(), 0.0);
+
+    simulationManager.setLocalProblemCenterPoint(centerPoint);
+    simulationManager.setLocalProblemHeight(height);
+    simulationManager.setLocalProblemWidth(width);
+
+    ArrayList<IPoint3d> polygonVertices = new ArrayList<IPoint3d>();
+
+    IPoint3d v1 = new IPoint3d(
+        simulationManager.getLocalProblemCenterPoint().getX() - simulationManager.getLocalProblemWidth() / 2.0,
+        simulationManager.getLocalProblemCenterPoint().getY() - simulationManager.getLocalProblemHeight() / 2.0, 0.0);
+    IPoint3d v2 = new IPoint3d(
+        simulationManager.getLocalProblemCenterPoint().getX() + simulationManager.getLocalProblemWidth() / 2.0,
+        simulationManager.getLocalProblemCenterPoint().getY() - simulationManager.getLocalProblemHeight() / 2.0, 0.0);
+    IPoint3d v3 = new IPoint3d(
+        simulationManager.getLocalProblemCenterPoint().getX() + simulationManager.getLocalProblemWidth() / 2.0,
+        simulationManager.getLocalProblemCenterPoint().getY() + simulationManager.getLocalProblemHeight() / 2.0, 0.0);
+    IPoint3d v4 = new IPoint3d(
+        simulationManager.getLocalProblemCenterPoint().getX() - simulationManager.getLocalProblemWidth() / 2.0,
+        simulationManager.getLocalProblemCenterPoint().getY() + simulationManager.getLocalProblemHeight() / 2.0, 0.0);
+
+    polygonVertices.add(v1);
+    polygonVertices.add(v2);
+    polygonVertices.add(v3);
+    polygonVertices.add(v4);
+
+    return polygonVertices;
+
+  }
   // # END LOCAL SETUPER METHODS #
 
 } // end class
