@@ -154,8 +154,8 @@ public class GlobalLocalLinearWithHeterogeneitySimulationManager extends GlobalL
     //---
     Material mat2 = Material.createInstance("LinearElasticIsotropic");
     mat2.setLabel("aggr");
-    mat2.setMaterialValues(Material.ELASTICITY, 30000);
-    mat2.setMaterialValues(Material.POISSON, 0.3);
+    mat2.setMaterialValues(Material.ELASTICITY, 0.000000001);
+    mat2.setMaterialValues(Material.POISSON, 0.5);
     PrescribedDegeneration deg2 = new PrescribedDegeneration();
     deg2.setThickness(1.0);
     deg2.setMaterial(mat2);
