@@ -25,15 +25,12 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
- * This class prepares (sets-up) a particularly GFEM model, known as global
- * model, in the so-called Global-Local Analysis.
+ * This class prepares (sets-up) a particularly GFEM model, known as global model, in the so-called
+ * Global-Local Analysis.
  * 
- * <p>
- * Different methods are called for the first and third stages of Global-Local
- * Analysis.
+ * <p> Different methods are called for the first and third stages of Global-Local Analysis.
  * 
- * <p>
- * *NOTE*: Works only for two-dimensional problems.
+ * <p> *NOTE*: Works only for two-dimensional problems.
  *
  * @see GlobalSetuper
  * 
@@ -45,8 +42,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   // # BEGIN GLOBAL SETUPER METHODS #
 
   /**
-   * This method sets up the GFEM global model of the first stage of Global-Local
-   * Analysis.
+   * This method sets up the GFEM global model of the first stage of Global-Local Analysis.
    * 
    * @author Gabriela Fonseca
    */
@@ -58,8 +54,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * This method sets up the GFEM global model of the third stage of Global-Local
-   * Analysis.
+   * This method sets up the GFEM global model of the third stage of Global-Local Analysis.
    * 
    * @author Gabriela Fonseca
    */
@@ -71,13 +66,12 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     this.setGlobalLocalEnrichment();
     this.setStep3();
     this.removeDegenerations();
-//    this.setGlobalElement(); // - HM
+    // this.setGlobalElement(); // - HM
   }
 
   /**
-   * Fills the "LOCAL_ELEMENTS" field for the global model's elements in the first
-   * stage of Global-Local analysis. Each global element is defined as his own
-   * local element.
+   * Fills the "LOCAL_ELEMENTS" field for the global model's elements in the first stage of
+   * Global-Local analysis. Each global element is defined as his own local element.
    * 
    * 
    * @author Gabriela Fonseca
@@ -95,14 +89,11 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Fills the "LOCAL_ELEMENTS" field for the global model's elements in the third
-   * stage of Global-Local analysis. If the global element has local elements
-   * associated with it, the global element is no longer defined as his own local
-   * element.
+   * Fills the "LOCAL_ELEMENTS" field for the global model's elements in the third stage of
+   * Global-Local analysis. If the global element has local elements associated with it, the global
+   * element is no longer defined as his own local element.
    * 
-   * <p>
-   * *NOTE*: This method does not consider the possibility of overlapping local
-   * problems.
+   * <p> *NOTE*: This method does not consider the possibility of overlapping local problems.
    * 
    * @author Gabriela Fonseca
    */
@@ -177,30 +168,28 @@ public class GlobalSetuperGfem extends GlobalSetuper {
         // pertencentes
         // ao
         // // conjunto globalElementsForLocalModel, este nó também pode ser enriquecido.
-        //
-        // ArrayList<Element> cloud =
-        // simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(globalNode);
-        // int cont = 0;
-        // for (Element cloudGlobalElement : cloud) {
-        // if (!globalElementsForLocalModel.contains(cloudGlobalElement)) {
-        // cont++;
-        // }
-        // }
-        // if (cont == 0) {
-        // if (!globalEnrichedNodes.contains(globalNode)) {
-        // globalEnrichedNodes.add(globalNode);
-        //
-        // }
-        // }
+
+        ArrayList<Element> cloud = simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(globalNode);
+        int cont = 0;
+        for (Element cloudGlobalElement : cloud) {
+          if (!globalElementsForLocalModel.contains(cloudGlobalElement)) {
+            cont++;
+          }
+        }
+        if (cont == 0) {
+          if (!globalEnrichedNodes.contains(globalNode)) {
+            globalEnrichedNodes.add(globalNode);
+
+          }
+        }
 
       }
 
     }
 
     simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
-    for(Node node : globalEnrichedNodes){
-      System.out.println("\nNós globais enriquecidos: " + node.getLabel());
-    }
+
+    System.out.println("\nNúmero de nós globais enriquecidos: " + globalEnrichedNodes.size());
 
   }
 
@@ -266,7 +255,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
           Node currentNode = simulationManager.getGlobalLocalDataManager().getGlobalModel()
               .getNode(globalEnrichedNodes.get(j).getLabel());
 
-          ArrayList<EnrichmentType> enrichmentArray = currentNode.getArrayNodeValues("ENRICHMENT_TYPE"); // storing the
+          ArrayList<EnrichmentType> enrichmentArray = currentNode.getArrayNodeValues("ENRICHMENT_TYPE"); // storing
+                                                                                                         // the
                                                                                                          // enrichment
                                                                                                          // matrix
           int numberOfEnrichTypes = enrichmentArray.size();
@@ -549,11 +539,10 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Erases the additional degreees of freedom for the global nodes enriched with
-   * the Global-Local enrichment function.
+   * Erases the additional degreees of freedom for the global nodes enriched with the Global-Local
+   * enrichment function.
    * 
-   * <p>
-   * This method must be called before the start of a new Global-Local cycle.
+   * <p> This method must be called before the start of a new Global-Local cycle.
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
    */
@@ -932,19 +921,19 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
       ArrayList<Degeneration> degList = globalElement.getDegenerations();
       ArrayList<Degeneration> newDegList = new ArrayList<Degeneration>();
-      
+
       int numberDegOriginal = ((GFemElement) globalElement).getIntegrationOrder()[0]
-          * ((GFemElement) globalElement).getIntegrationOrder()[1];     
+          * ((GFemElement) globalElement).getIntegrationOrder()[1];
       for (int i = 0; i < numberDegOriginal; i++) {
-        newDegList.add(degList.get(i));      
+        newDegList.add(degList.get(i));
       }
       degList.clear();
       for (int i = 0; i < numberDegOriginal; i++) {
-        degList.add(newDegList.get(i));      
-      }         
+        degList.add(newDegList.get(i));
+      }
     }
   }
-  
+
   public void setGlobalElement() {
     for (Element element : simulationManager.getGlobalLocalDataManager().getAllGlobalElements()) {
       element.setElementValues(GFemElement.GLOBAL_ELEMENT, element);
