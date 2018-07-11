@@ -1,30 +1,22 @@
 package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
-import java.util.ArrayList;
 
 /**
  * This class runs a Global-Local analysis with LEFM crack propagation .
  * 
- * <p>
- * In this simulation, both global and local problems are ('physically') linear.
+ * <p>In this simulation, both global and local problems are ('physically') linear.
  * 
- * <p>
- * The local adaptive model is built on the scope of "solveLocalProblem()"
- * method.
+ * <p>The local adaptive model is built on the scope of "solveLocalProblem()" method.
  * 
- * <p>
- * *NOTE*: This simulation considers only one adaptive local problem.
+ * <p>*NOTE*: This simulation considers only one adaptive local problem.
  * 
- * <p>
- * *NOTE*: Works only for two-dimensional problems.
+ * <p>*NOTE*: Works only for two-dimensional problems.
  * 
  * @author Humberto Monteiro and Gabriela Fonseca
  *
@@ -32,19 +24,13 @@ import java.util.ArrayList;
 public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSimulationManager {
 
   // # BEGIN METHODS #
-
   /**
-   * This method runs the 3 stages of a Global-Local analysis with LEFM crack
-   * propagation.
+   * This method runs the 3 stages of a Global-Local analysis with LEFM crack propagation.
    * 
    * @author Gabriela Fonseca and Humberto Monteiro
    */
   @Override
   public void execute() {
-
-    localSetuper.buildLocalProblem();
-
-    ((LocalSetuperGfem) localSetuper).addDiscontinuity();
 
     // Loop over the steps of crack propagation.
 
@@ -54,8 +40,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       System.out.println("----  Crack Propagation Step Number " + (stepNumber + 1) + "   ----");
       System.out.println("---------------------------------------------");
 
-      // The initial global problem is solved only in the first step of crack
-      // propagation.
+      // The initial global problem is solved only in the first step of crack propagation.
       if (stepNumber == 0) {
 
         this.solveGlobalProblem();
@@ -65,11 +50,29 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       for (int cycleNumber = 0; cycleNumber < this.getGlobalLocalCycles(); cycleNumber++) {
 
-        // Crack propagation will only be evaluated in the last global-local
-        // cycle (or
-        // if there is
-        // only one global-local cycle).
+        System.out.println(
+            "\n ----------------------  Global-Local Cycle Number " + (cycleNumber + 1) + "   ---------------------- ");
 
+        // Erases the additional degrees of freedom due to crack propagation or global-local cycles.
+        if (cycleNumber > 0 || stepNumber > 0) {
+
+          ((GlobalSetuperGfem) globalSetuper).setStep2();
+
+          ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
+
+          ((LocalSetuperGfem) localSetuper).removeDegenerations();
+
+        }
+
+        // Builds a new local model at the beginning of each global-local cycle.
+        if (cycleNumber == 0) {
+
+          localSetuper.buildLocalProblem();
+          this.setUpLocalProblem();
+          ((LocalSetuperGfem) localSetuper).addDiscontinuity();
+        }
+
+        // Crack propagation will only be evaluated in the last global-local cycle
         if (this.getGlobalLocalCycles() > 1 && (cycleNumber + 1) < this.getGlobalLocalCycles()) {
           ((GFemModel) globalLocalDataManager.getLocalModelsList().get(0)).setWithCrackPropagation(false);
         }
@@ -82,24 +85,32 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
           ((GFemModel) globalLocalDataManager.getLocalModelsList().get(0)).setWithCrackPropagation(true);
         }
 
-        // Erases the additional degrees of freedom due to crack propagation or
-        // global-local cycles.
+        // Solves local and global enriched problems
+        this.solveLocalProblem();
 
-        if (cycleNumber > 0 || stepNumber > 0) {
+        this.solveEnrichedGlobalProblem();
 
-          ((GlobalSetuperGfem) globalSetuper).setStep2();
+        // Updates the crack tip point
+        if (this.getGlobalLocalCycles() > 1 && (cycleNumber + 1) == this.getGlobalLocalCycles()) {
 
-          ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
+          IPoint3d firstPoint = ((GFemModel) globalLocalDataManager.getLocalModelsList().get(0))
+              .getDiscontinuitiesNewLefmCrack().get(0).getFirstPoint();
 
-          ((LocalSetuperGfem) localSetuper).removeDegenerations();
+          IPoint3d lastPoint = ((GFemModel) globalLocalDataManager.getLocalModelsList().get(0))
+              .getDiscontinuitiesNewLefmCrack().get(0).getLastPoint();
+
+          double firstTheta = ((GFemModel) globalLocalDataManager.getLocalModelsList().get(0))
+              .getDiscontinuitiesNewLefmCrack().get(0).getFirstTheta0();
+
+          double lastTheta = ((GFemModel) globalLocalDataManager.getLocalModelsList().get(0))
+              .getDiscontinuitiesNewLefmCrack().get(0).getLastTheta0();
+
+          this.setInitialFirstPoint(firstPoint);
+          this.setInitialSecondPoint(lastPoint);
+          this.setInitialFirstTheta(firstTheta);
+          this.setInitialSecondTheta(lastTheta);
 
         }
-
-        System.out.println(
-            "\n ----------------------  Global-Local Cycle Number " + (cycleNumber + 1) + "   ---------------------- ");
-
-        this.solveLocalProblem();
-        this.solveEnrichedGlobalProblem();
       }
     }
   }
@@ -205,22 +216,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       e.printStackTrace();
     }
 
-  }
-
-  public void removeDegenerationsLocal() {
-    Model localModel = globalLocalDataManager.getLocalModelsList().get(0);
-
-    for (Element localElement : localModel.getElementsList()) {
-
-      ArrayList<Degeneration> degList = localElement.getDegenerations();
-      Degeneration deg = degList.get(0);
-      degList.clear();
-      // The list will contain only one degeneration - to be cloned later in the
-      // "init()" method of
-      // GfemElement class.
-      degList.add(deg);
-
-    }
   }
 
   @Override
