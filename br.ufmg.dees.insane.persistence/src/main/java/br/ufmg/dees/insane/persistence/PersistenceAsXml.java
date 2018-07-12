@@ -7790,7 +7790,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fillVtkFilesFromDisplacedMesh();
       fillVtkTipNormalVectorsFileFromSurfaceDiscontinuity();
       fillVtkEnrichedNodesFileFromSurfaceDiscontinuity();
-      //fillVtkNormalVectorsFileFromSurfaceDiscontinuity();
+      fillVtkNormalVectorsFileFromSurfaceDiscontinuity();
       fillVtkSurfaceFrontFileFromSurfaceDiscontinuity();
       fillVtkSurfaceFileFromSurfaceDiscontinuity();
     }
@@ -13811,7 +13811,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fmt.applyPattern("000");
       StringBuilder completeFilename = new StringBuilder(sbBaseFileName);
       if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
+        completeFilename.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
       }
       completeFilename.append("-GXFEM_Visualization");
       completeFilename.append(".vtk"); 
@@ -13948,21 +13948,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fmt.applyPattern("000");
       StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
       if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename1.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
+        completeFilename1.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
       }
       completeFilename1.append("-Tip_Normal_Vectors");
       completeFilename1.append(".vtk");
       
       StringBuilder completeFilename2 = new StringBuilder(sbBaseFileName);
       if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename2.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
+        completeFilename2.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
       }
       completeFilename2.append("-Tip_Tangent_Vectors");
       completeFilename2.append(".vtk");
       
       StringBuilder completeFilename3 = new StringBuilder(sbBaseFileName);
       if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename3.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
+        completeFilename3.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
       }
       completeFilename3.append("-Tip_Conormal_Vectors");
       completeFilename3.append(".vtk");
@@ -14020,9 +14020,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fmt.applyPattern("000");
       StringBuilder completeFilename = new StringBuilder(sbBaseFileName);
       if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
+        completeFilename.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
       }
-      completeFilename.append("-Normal_Vectors");
+      completeFilename.append("-Surface_Normal_Vectors");
       completeFilename.append(".vtk");
       
       Facet facet = surfaceGeometry.getMyFacets().get(0);
@@ -14046,21 +14046,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fmt.applyPattern("000");
       StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
       if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename1.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
+        completeFilename1.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
       }
       completeFilename1.append("-Branch_Enriched_Nodes");
       completeFilename1.append(".vtk");
       
       StringBuilder completeFilename2 = new StringBuilder(sbBaseFileName);
       if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename2.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
+        completeFilename2.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
       }
       completeFilename2.append("-Sign_Enriched_Nodes");
       completeFilename2.append(".vtk");
       
       StringBuilder completeFilename3 = new StringBuilder(sbBaseFileName);
       if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename3.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
+        completeFilename3.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
       }
       completeFilename3.append("-Blend_Branch_Enriched_Nodes");
       completeFilename3.append(".vtk");
@@ -14121,8 +14121,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
       StringBuilder completeFilename2 = new StringBuilder(sbBaseFileName);
       if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename1.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
-        completeFilename2.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()));
+        completeFilename1.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
+        completeFilename2.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()));
       }
       completeFilename1.append("-Crack_2D_Front_Inside_Boundaries");
       completeFilename1.append(".vtk");
@@ -14151,8 +14151,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
       StringBuilder completeFilename2 = new StringBuilder(sbBaseFileName);
       if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename1.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
-        completeFilename2.append("-STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()));
+        completeFilename1.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
+        completeFilename2.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()));
       }
       completeFilename1.append("-Crack_2D_Inside_Boundaries");
       completeFilename1.append(".vtk");

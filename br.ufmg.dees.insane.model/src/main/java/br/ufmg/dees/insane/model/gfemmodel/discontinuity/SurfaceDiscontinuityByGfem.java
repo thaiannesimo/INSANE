@@ -782,9 +782,9 @@ public class SurfaceDiscontinuityByGfem {
             }
             tipFacetEdgeOutsideBoundaries.addVertex(boundaryVertex);
             this.surfaceTip.add(boundaryVertex);
-            if (this.nStep != 0) {
+            /*if (this.nStep != 0) {
               this.surfaceGeometry.addVertex(boundaryVertex);
-            }
+            }*/
             borderVertexCounter++;
           }
         }
@@ -2391,7 +2391,7 @@ public class SurfaceDiscontinuityByGfem {
         double ft = this.elemDiscontinuity.get(0).getDegenerations().get(0).getMaterial().getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
         if (verifiesPropagationCriterion(ft)) {
           // Computation of SIFs
-          List<Double[]> sIFsAtVertices = this.computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip2();
+          List<Double[]> sIFsAtVertices = this.computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip();
           this.writeSifsFile(sIFsAtVertices);
           // Crack propagation
           double initialBeta = 0;
@@ -2427,7 +2427,8 @@ public class SurfaceDiscontinuityByGfem {
           // updates this.surface - the surface geometry
           computeAdvanceVectors();
           //checkSelfIntersections(femModel1D.getNodes());
-          List<Point_3> newCrackTipPoints = updateCrackFrontPosition(femModel1D.getNodes());
+          List<Point_3> newCrackTipPoints = updateCrackFrontPosition(femModel1D.getNodes()); // !!!!!
+          removeOutliers(newCrackTipPoints);
           List<Point_3> crackTipPoints = new ArrayList<Point_3>();
           crackTipPoints.addAll(currentCrackTipPoints);
           crackTipPoints.addAll(newCrackTipPoints);
@@ -3805,472 +3806,7 @@ public class SurfaceDiscontinuityByGfem {
     return sIFsAtVertices;
   }
   
-  public List<Double[]> computeLinearLeastSquareSiFsAtPlanarSurfaceTip() {
-    List<Double[]> sIFsAtVertices = new ArrayList<Double[]>();
-    DisplacementCorrelationMethodLinearLeastSquare dcm = new DisplacementCorrelationMethodLinearLeastSquare();
-    double nu = this.elemDiscontinuity.get(0).getDegenerations().get(0).getMaterial().getMaterialValues(Material.POISSON);
-    double E = this.elemDiscontinuity.get(0).getDegenerations().get(0).getMaterial().getMaterialValues(Material.ELASTICITY);
-    double kapa = 3.0 - (4.0 * nu);
-    double G = (E) / (2.0 * (1.0 + nu));
-    dcm.setG(G);
-    dcm.setKapa(kapa);
-    ListIterator<Vertex> vertices = this.getSurfaceTip().listIterator();
-    while (vertices.hasNext()) {
-      /////////////////
-      List<IPoint3d> dataPoints = new ArrayList<IPoint3d>();
-      /////////////////
-      Vertex vertex = vertices.next();
-      ListIterator<Facet> myFacets = vertex.getFacetsIbelongTo().listIterator();
-      double sumLength = 0;
-      while (myFacets.hasNext()) {
-        Facet facet = myFacets.next();
-        sumLength = sumLength + Math.sqrt(facet.getMyArea());
-      }
-      double facetCharacteristicLength = sumLength / vertex.getFacetsIbelongTo().size();
-      IVector pt = vertex.getCoords().toVector();
-      double ra = 0.5 * facetCharacteristicLength;
-      IVector pa = vertex.getConormalVector().scaleVector(-ra);
-      double[] pga = pt.add2(pa).toDoubleArray();
-      
-      double tetraCharacteristicLength = 0;
-      Element elmThatOwnsVertex = this.getElementThatOwnsPoint(vertex.getCoords().getCoords());
-      if (elmThatOwnsVertex == null) {
-        tetraCharacteristicLength = Math.pow(this.getVolumeOfTetra4(this.elements.get(0)), 1.0 / 3.0);
-      } else {
-        tetraCharacteristicLength = Math.pow(this.getVolumeOfTetra4(elmThatOwnsVertex), 1.0 / 3.0);
-      }
-      
-      
-      while (ra <= 2.5 * tetraCharacteristicLength && this.pointLiesInsideDominion(pga)) {
-        
-        dcm.addR(ra);
-
-        IVector globalDispJumpRa = this.getGlobalDisplacementJumpAt(pga);
-
-        Facet currentFacet = this.getFacetThatContainsPoint(pga);
-        IVector currentFacetNormalVector = null;
-        if (currentFacet != null) {
-          currentFacetNormalVector = currentFacet.getNormalVector();
-        } else {
-          currentFacetNormalVector = vertex.getNormalVector();
-        }
-
-        if (globalDispJumpRa.dot(currentFacetNormalVector) < 0) {
-          globalDispJumpRa.scale(-1);
-        }
-        
-        IMatrix rotation = new IMatrix(3, 3);
-        rotation.setRow(0, vertex.getConormalVector().toDoubleArray());
-        rotation.setRow(1, vertex.getNormalVector().toDoubleArray());
-        rotation.setRow(2, vertex.getTangentVector().toDoubleArray());
-        
-        IVector localDispJumpRa = rotation.mul(globalDispJumpRa);
-        dcm.addU1r(localDispJumpRa.getElement(0));
-        dcm.addU2r(localDispJumpRa.getElement(1));
-        dcm.addU3r(localDispJumpRa.getElement(2));
-        
-        ////////////
-        double y = Math.sqrt((2.0 * Math.PI) / ra) * ((G) / (kapa + 1.0)) * localDispJumpRa.getElement(1);
-        double x = ra;
-        IPoint3d dataPoint = new IPoint3d();
-        dataPoint.setX(x);
-        dataPoint.setY(y);
-        dataPoints.add(dataPoint);
-        ////////////
-        
-        ra = 1.1 * ra;
-        pa = vertex.getConormalVector().scaleVector(-ra);
-        pga = pt.add2(pa).toDoubleArray();
-      }
-      //////////////
-      if (!dataPoints.isEmpty()) {
-        this.writeDcmTipVertices(vertex, dataPoints);
-      }
-      //////////////
-      dcm.computeSiFs();
-      
-      double K_I = dcm.getK_I();
-      double K_II = dcm.getK_II();
-      double K_III = dcm.getK_III();
-      
-      Double[] sIFs = new Double[3];
-      sIFs[0] = K_I;
-      sIFs[1] = K_II;
-      sIFs[2] = K_III;
-      sIFsAtVertices.add(sIFs);
-      
-    }
-    
-    return sIFsAtVertices;
-  }
-  
-  public List<Double[]> computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip() {
-    List<Double[]> sIFsAtVertices = new ArrayList<Double[]>();
-    DisplacementCorrelationMethodLinearLeastSquare dcm = new DisplacementCorrelationMethodLinearLeastSquare();
-    double nu = this.elemDiscontinuity.get(0).getDegenerations().get(0).getMaterial().getMaterialValues(Material.POISSON);
-    double E = this.elemDiscontinuity.get(0).getDegenerations().get(0).getMaterial().getMaterialValues(Material.ELASTICITY);
-    double kapa = 3.0 - (4.0 * nu);
-    double G = (E) / (2.0 * (1.0 + nu));
-    dcm.setG(G);
-    dcm.setKapa(kapa);
-    ListIterator<Vertex> vertices = this.getSurfaceTip().listIterator();
-    while (vertices.hasNext()) {
-      /////////////////
-      List<IPoint3d> dataPoints = new ArrayList<IPoint3d>();
-      /////////////////
-      Vertex vertex = vertices.next();
-      
-      double tetraCharacteristicLength = 0;
-      Element elmThatOwnsVertex = this.getElementThatOwnsPoint(vertex.getCoords().getCoords());
-      if (elmThatOwnsVertex == null) {
-        tetraCharacteristicLength = Math.pow(this.getVolumeOfTetra4(this.elements.get(0)), 1.0 / 3.0);
-      } else {
-        tetraCharacteristicLength = Math.pow(this.getVolumeOfTetra4(elmThatOwnsVertex), 1.0 / 3.0);
-      }
-      
-      List<Double> raList = new ArrayList<Double>();
-      
-      /*List<Facet> myFacetsWithNeighbors = new ArrayList<Facet>();
-      ListIterator<Facet> myFacets = vertex.getFacetsIbelongTo().listIterator();
-      while (myFacets.hasNext()) {
-        Facet facet = myFacets.next();
-        myFacetsWithNeighbors.add(facet);
-        myFacetsWithNeighbors.addAll(facet.getMyNeighbors());
-      }
-      List<Facet> myFacetsWithNeighbors2 = new ArrayList<Facet>();
-      ListIterator<Facet> myFacets2 = myFacetsWithNeighbors.listIterator();
-      while (myFacets2.hasNext()) {
-        Facet facet = myFacets2.next();
-        myFacetsWithNeighbors2.add(facet);
-        myFacetsWithNeighbors2.addAll(facet.getMyNeighbors());
-      }
-      List<Facet> myFacetsWithNeighbors3 = new ArrayList<Facet>();
-      ListIterator<Facet> myFacets3 = myFacetsWithNeighbors2.listIterator();
-      while (myFacets3.hasNext()) {
-        Facet facet = myFacets3.next();
-        myFacetsWithNeighbors3.add(facet);
-        myFacetsWithNeighbors3.addAll(facet.getMyNeighbors());
-      }
-      Set<Facet> hs1 = new HashSet<Facet>(); 
-      hs1.addAll(myFacetsWithNeighbors3);
-      myFacetsWithNeighbors3.clear();
-      myFacetsWithNeighbors3.addAll(hs1);
-      
-      ListIterator<Facet> facets = myFacetsWithNeighbors3.listIterator();*/
-      ListIterator<Facet> facets = this.getSurfaceGeometry().getMyFacets().listIterator();
-      while (facets.hasNext()) {
-        Facet facet = facets.next();
-        // Finds the intersection between two planes
-        // Normal vector of plane 1: the tangent vector of vertex
-        IVector n1 = vertex.getTangentVector();
-        // Point on the plane 1: the vertex coordinates
-        IPoint3d p1 = vertex.getCoords();
-        // Normal vector of plane 2: the normal vector of facet
-        IVector n2 = facet.getNormalVector();
-        // Point on the plane 2: the centroid of the facet
-        IPoint3d p2 = facet.getMyCentroid();
-        // Plane's intersection normal vector
-        IVector a_int = n1.cross(n2);
-        IVector n_int = new IVector(3);
-        n_int.normalize(a_int);
-        
-        // Creates a list of near intersection points between planes 1 and 2
-        List<IPoint3d> nearIntersectionPoints = new ArrayList<IPoint3d>();
-        nearIntersectionPoints.add(facet.getMyCentroid());
-        ListIterator<Vertex> myVertices = facet.getMyVertices().listIterator();
-        while (myVertices.hasNext()) {
-          Vertex vtx = myVertices.next();
-          nearIntersectionPoints.add(vtx.getCoords());
-        }
-        ListIterator<FacetEdge> myEdges = facet.getMyEdges().listIterator();
-        while (myEdges.hasNext()) {
-          FacetEdge edge = myEdges.next();
-          nearIntersectionPoints.add(edge.getMyMidPoint());
-        }
-        // Creates a list of points located inside of the current facet and on the intersection of planes 1 and 2
-        List<IPoint3d> insideFacetPoints = new ArrayList<IPoint3d>();
-        ListIterator<IPoint3d> nearIntersectionPointsListIterator = nearIntersectionPoints.listIterator();
-        while (nearIntersectionPointsListIterator.hasNext()) {
-          IPoint3d nearPoint = nearIntersectionPointsListIterator.next();
-          IPoint3d intersectionPoint = this.pointOnIntersectionOfTwoPlanes(p1, n1, p2, n2, nearPoint);
-          double tolerance = 2.0E-4;
-          if (facet.pointLiesInsideMe(intersectionPoint.getCoords())) {
-            insideFacetPoints.add(intersectionPoint);
-            double ra = p1.distance(intersectionPoint);
-            if (ra > tolerance) {
-              raList.add(ra);
-            }
-          }
-        }
-      }
-      
-      Set<Double> hs2 = new HashSet<Double>();
-      hs2.addAll(raList);
-      raList.clear();
-      raList.addAll(hs2);
-      Collections.sort(raList);
-      if (raList.contains(new Double(0))) {
-        raList.remove(0);
-      }
-      
-      boolean stop = false;
-      IVector pt = vertex.getCoords().toVector();
-      ListIterator<Double> raListIterator = raList.listIterator();
-      while (raListIterator.hasNext() && !stop) {
-        double ra = raListIterator.next();
-        IVector pa = vertex.getConormalVector().scaleVector(-ra);
-        double[] pga = pt.add2(pa).toDoubleArray();
-        
-        if (ra <= 2.5 * tetraCharacteristicLength && this.pointLiesInsideDominion(pga)) {
-          dcm.addR(ra);
-
-          IVector globalDispJumpRa = this.getGlobalDisplacementJumpAt(pga);
-
-          Facet currentFacet = this.getFacetThatContainsPoint(pga);
-          IVector currentFacetNormalVector = null;
-          if (currentFacet != null) {
-            currentFacetNormalVector = currentFacet.getNormalVector();
-          } else {
-            currentFacetNormalVector = vertex.getNormalVector();
-          }
-
-          if (globalDispJumpRa.dot(currentFacetNormalVector) < 0) {
-            globalDispJumpRa.scale(-1);
-          }
-
-          IMatrix rotation = new IMatrix(3, 3);
-          rotation.setRow(0, vertex.getConormalVector().toDoubleArray());
-          rotation.setRow(1, vertex.getNormalVector().toDoubleArray());
-          rotation.setRow(2, vertex.getTangentVector().toDoubleArray());
-
-          IVector localDispJumpRa = rotation.mul(globalDispJumpRa);
-          dcm.addU1r(localDispJumpRa.getElement(0));
-          dcm.addU2r(localDispJumpRa.getElement(1));
-          dcm.addU3r(localDispJumpRa.getElement(2));
-
-          ////////////
-          double y = Math.sqrt((2.0 * Math.PI) / ra) * ((G) / (kapa + 1.0)) * localDispJumpRa.getElement(1);
-          double x = ra;
-          IPoint3d dataPoint = new IPoint3d();
-          dataPoint.setX(x);
-          dataPoint.setY(y);
-          dataPoints.add(dataPoint);
-          ////////////
-        } else {
-          stop = true;
-        }
-      }
-      //////////////
-      if (!dataPoints.isEmpty()) {
-        this.writeDcmTipVertices(vertex, dataPoints);
-      }
-      //////////////
-      dcm.computeSiFs();
-      
-      double K_I = dcm.getK_I();
-      double K_II = dcm.getK_II();
-      double K_III = dcm.getK_III();
-      
-      Double[] sIFs = new Double[3];
-      sIFs[0] = K_I;
-      sIFs[1] = K_II;
-      sIFs[2] = K_III;
-      sIFsAtVertices.add(sIFs);
-    }
-    
-    return sIFsAtVertices;
-  }
-  
-  public List<Double[]> computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip1() {
-    List<Double[]> sIFsAtVertices = new ArrayList<Double[]>();
-    DisplacementCorrelationMethodLinearLeastSquare dcm = new DisplacementCorrelationMethodLinearLeastSquare();
-    double nu = this.elemDiscontinuity.get(0).getDegenerations().get(0).getMaterial().getMaterialValues(Material.POISSON);
-    double E = this.elemDiscontinuity.get(0).getDegenerations().get(0).getMaterial().getMaterialValues(Material.ELASTICITY);
-    double kapa = 3.0 - (4.0 * nu);
-    double G = (E) / (2.0 * (1.0 + nu));
-    dcm.setG(G);
-    dcm.setKapa(kapa);
-    ListIterator<Vertex> vertices = this.getSurfaceTip().listIterator();
-    while (vertices.hasNext()) {
-      /////////////////
-      List<IPoint3d> dataPoints = new ArrayList<IPoint3d>();
-      /////////////////
-      Vertex vertex = vertices.next();
-      
-      double tetraCharacteristicLength = 0;
-      Element elmThatOwnsVertex = this.getElementThatOwnsPoint(vertex.getCoords().getCoords());
-      if (elmThatOwnsVertex == null) {
-        tetraCharacteristicLength = Math.pow(this.getVolumeOfTetra4(this.elements.get(0)), 1.0 / 3.0);
-      } else {
-        tetraCharacteristicLength = Math.pow(this.getVolumeOfTetra4(elmThatOwnsVertex), 1.0 / 3.0);
-      }
-      
-      List<Double> raList = new ArrayList<Double>();
-      Map<Double, IPoint3d> map = new HashMap<Double, IPoint3d>();
-      
-      //ListIterator<Facet> myFacets = vertex.getFacetsIbelongTo().listIterator();
-      /*List<Facet> myFacetsWithNeighbors = new ArrayList<Facet>();
-        while (myFacets.hasNext()) {
-        Facet facet = myFacets.next();
-        myFacetsWithNeighbors.add(facet);
-        myFacetsWithNeighbors.addAll(facet.getMyNeighbors());
-      }
-      List<Facet> myFacetsWithNeighbors2 = new ArrayList<Facet>();
-      ListIterator<Facet> myFacets2 = myFacetsWithNeighbors.listIterator();
-      while (myFacets2.hasNext()) {
-        Facet facet = myFacets2.next();
-        myFacetsWithNeighbors2.add(facet);
-        myFacetsWithNeighbors2.addAll(facet.getMyNeighbors());
-      }
-      List<Facet> myFacetsWithNeighbors3 = new ArrayList<Facet>();
-      ListIterator<Facet> myFacets3 = myFacetsWithNeighbors2.listIterator();
-      while (myFacets3.hasNext()) {
-        Facet facet = myFacets3.next();
-        myFacetsWithNeighbors3.add(facet);
-        myFacetsWithNeighbors3.addAll(facet.getMyNeighbors());
-      }
-      Set<Facet> hs1 = new HashSet<Facet>(); 
-      hs1.addAll(myFacetsWithNeighbors3);
-      myFacetsWithNeighbors3.clear();
-      myFacetsWithNeighbors3.addAll(hs1);*/
-      
-      //ListIterator<Facet> facets = myFacetsWithNeighbors3.listIterator();
-      ListIterator<Facet> facets = this.getSurfaceGeometry().getMyFacets().listIterator();
-      while (facets.hasNext()) {
-        Facet facet = facets.next();
-        // Finds the intersection between two planes
-        // Normal vector of plane 1: the tangent vector of vertex
-        IVector n1 = vertex.getTangentVector();
-        // Point on the plane 1: the vertex coordinates
-        IPoint3d p1 = vertex.getCoords();
-        // Normal vector of plane 2: the normal vector of facet
-        IVector n2 = facet.getNormalVector();
-        // Point on the plane 2: the centroid of the facet
-        IPoint3d p2 = facet.getMyCentroid();
-        /*// Plane's intersection normal vector
-        IVector a_int = n1.cross(n2);
-        IVector n_int = new IVector(3);
-        n_int.normalize(a_int);*/
-        
-        // Creates a list of near intersection points between planes 1 and 2
-        List<IPoint3d> nearIntersectionPoints = new ArrayList<IPoint3d>();
-        nearIntersectionPoints.add(facet.getMyCentroid());
-        ListIterator<Vertex> myVertices = facet.getMyVertices().listIterator();
-        while (myVertices.hasNext()) {
-          Vertex vtx = myVertices.next();
-          nearIntersectionPoints.add(vtx.getCoords());
-        }
-        ListIterator<FacetEdge> myEdges = facet.getMyEdges().listIterator();
-        while (myEdges.hasNext()) {
-          FacetEdge edge = myEdges.next();
-          nearIntersectionPoints.add(edge.getMyMidPoint());
-          nearIntersectionPoints.addAll(edge.getAlignedPointsOnMe(10));
-        }
-        // Creates a list of points located inside of the current facet and on the intersection of planes 1 and 2
-        // Additionally the points will be inside the first layer of solid tetrahedrons.
-        List<IPoint3d> insideFacetPoints = new ArrayList<IPoint3d>();
-        ListIterator<IPoint3d> nearIntersectionPointsListIterator = nearIntersectionPoints.listIterator();
-        while (nearIntersectionPointsListIterator.hasNext()) {
-          IPoint3d nearPoint = nearIntersectionPointsListIterator.next();
-          IPoint3d intersectionPoint = this.pointOnIntersectionOfTwoPlanes(p1, n1, p2, n2, nearPoint);
-          double tolerance = 2.0E-4;
-          if (facet.pointLiesInsideMe(intersectionPoint.getCoords()) 
-              && (this.isInsideTetrahedron(intersectionPoint.getCoords(), elmThatOwnsVertex)
-              || this.isOnTetrahedronBoundaries(intersectionPoint.getCoords(), elmThatOwnsVertex))) {
-            insideFacetPoints.add(intersectionPoint);
-            double ra = p1.distance(intersectionPoint);
-            if (ra > tolerance) {
-              raList.add(ra);
-              map.put(ra, intersectionPoint);
-            }
-          }
-        }
-      }
-      
-      Set<Double> hs2 = new HashSet<Double>();
-      hs2.addAll(raList);
-      raList.clear();
-      raList.addAll(hs2);
-      Collections.sort(raList);
-      if (raList.contains(new Double(0))) {
-        raList.remove(0);
-      }
-      
-      boolean stop = false;
-      //IVector pt = vertex.getCoords().toVector();
-      ListIterator<Double> raListIterator = raList.listIterator();
-      while (raListIterator.hasNext() && !stop) {
-        double ra = raListIterator.next();
-        /*IVector pa = vertex.getConormalVector().scaleVector(-ra);
-        double[] pga = pt.add2(pa).toDoubleArray();*/
-        IPoint3d ptG = map.get(ra);
-        double[] pga = ptG.getCoords();
-        
-        if (ra <= 2.5 * tetraCharacteristicLength && this.pointLiesInsideDominion(pga)) {
-          dcm.addR(ra);
-          
-          this.addVerticesDisplacementCorrelationMethodPoint(pga); 
-
-          IVector globalDispJumpRa = this.getGlobalDisplacementJumpAt(pga);
-
-          Facet currentFacet = this.getFacetThatContainsPoint(pga);
-          IVector currentFacetNormalVector = null;
-          if (currentFacet != null) {
-            currentFacetNormalVector = currentFacet.getNormalVector();
-          } else {
-            currentFacetNormalVector = vertex.getNormalVector();
-          }
-
-          if (globalDispJumpRa.dot(currentFacetNormalVector) < 0) {
-            globalDispJumpRa.scale(-1);
-          }
-
-          IMatrix rotation = new IMatrix(3, 3);
-          rotation.setRow(0, vertex.getConormalVector().toDoubleArray());
-          rotation.setRow(1, vertex.getNormalVector().toDoubleArray());
-          rotation.setRow(2, vertex.getTangentVector().toDoubleArray());
-
-          IVector localDispJumpRa = rotation.mul(globalDispJumpRa);
-          dcm.addU1r(localDispJumpRa.getElement(0));
-          dcm.addU2r(localDispJumpRa.getElement(1));
-          dcm.addU3r(localDispJumpRa.getElement(2));
-
-          ////////////
-          double y = Math.sqrt((2.0 * Math.PI) / ra) * ((G) / (kapa + 1.0)) * localDispJumpRa.getElement(1);
-          double x = ra;
-          IPoint3d dataPoint = new IPoint3d();
-          dataPoint.setX(x);
-          dataPoint.setY(y);
-          dataPoints.add(dataPoint);
-          ////////////
-        } else {
-          stop = true;
-        }
-      }
-      //////////////
-      if (!dataPoints.isEmpty()) {
-        this.writeDcmTipVertices(vertex, dataPoints);
-      }
-      //////////////
-      dcm.computeSiFs();
-      
-      double K_I = dcm.getK_I();
-      double K_II = dcm.getK_II();
-      double K_III = dcm.getK_III();
-      
-      Double[] sIFs = new Double[3];
-      sIFs[0] = K_I;
-      sIFs[1] = K_II;
-      sIFs[2] = K_III;
-      sIFsAtVertices.add(sIFs);
-    }
-    
-    this.writeDcmPoints(this.getVerticesDisplacementCorrelationMethodPoints()); 
-    
-    return sIFsAtVertices;
-  }
-  
-  public List<Double[]> computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip2() {
+  private List<Double[]> computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip() {
     List<Double[]> sIFsAtVertices = new ArrayList<Double[]>();
     DisplacementCorrelationMethodLinearLeastSquare dcm = new DisplacementCorrelationMethodLinearLeastSquare();
     double nu = this.elemDiscontinuity.get(0).getDegenerations().get(0).getMaterial().getMaterialValues(Material.POISSON);
@@ -4284,8 +3820,6 @@ public class SurfaceDiscontinuityByGfem {
       List<IPoint3d> dataPoints = new ArrayList<IPoint3d>();
       Vertex vertex = vertices.next();
       if (!vertex.isOutsideBoundaries()) { 
-        String elmLabel = vertex.getElementThatOwnsMe();
-        Element elmThatOwnsVertex = this.model.getElement(elmLabel);
         List<Double> raList = new ArrayList<Double>();
         Map<Double, IPoint3d> map = new HashMap<Double, IPoint3d>();
         
@@ -4345,8 +3879,6 @@ public class SurfaceDiscontinuityByGfem {
           raList.remove(0);
         }
         
-        int solidEnrichedLayer = 0;
-        Element oldElm = elmThatOwnsVertex;
         ListIterator<Double> raListIterator = raList.listIterator();
         while (raListIterator.hasNext()) {
           double ra = raListIterator.next();
@@ -4354,10 +3886,6 @@ public class SurfaceDiscontinuityByGfem {
           double[] pga = ptG.getCoords();
           if (this.pointLiesInsideDominion(pga)) {
             Element currentElmThatHasPga = this.getElementThatOwnsPoint(pga);
-            if (!currentElmThatHasPga.equals(oldElm)) {
-              solidEnrichedLayer++;
-              oldElm = currentElmThatHasPga;
-            }
             boolean elmIsOnlySignEnriched = (Boolean) currentElmThatHasPga.getElementValues().get("ONLY_SIGN_ENRICHED");
             boolean computeDcm = true;
             if (this.isDiscardBranchEnrichedElementsOnDCMComputations() && elmIsOnlySignEnriched) {
@@ -4367,7 +3895,159 @@ public class SurfaceDiscontinuityByGfem {
             } else if (!this.isDiscardBranchEnrichedElementsOnDCMComputations()) {
               computeDcm = true;
             }
-            if (computeDcm /*&& (solidEnrichedLayer >= 1)*/) {
+            if (computeDcm) {
+              dcm.addR(ra);
+              
+              this.addVerticesDisplacementCorrelationMethodPoint(pga); 
+
+              IVector globalDispJumpRa = this.getGlobalDisplacementJumpOnSurfaceDiscontinuity(pga);
+
+              Facet currentFacet = this.getFacetThatContainsPoint(pga);
+              IVector currentFacetNormalVector = null;
+              if (currentFacet != null) {
+                currentFacetNormalVector = currentFacet.getNormalVector();
+              } else {
+                currentFacetNormalVector = vertex.getNormalVector();
+              }
+
+              if (globalDispJumpRa.dot(currentFacetNormalVector) < 0) {
+                globalDispJumpRa.scale(-1);
+                //System.out.println("======> The displacement jump at " + pga[0] + " " + pga[1] + " " + pga[2] + " " + " = " + globalDispJumpRa.toString());
+              }
+
+              IMatrix rotation = new IMatrix(3, 3);
+              rotation.setRow(0, vertex.getConormalVector().toDoubleArray());
+              rotation.setRow(1, vertex.getNormalVector().toDoubleArray());
+              rotation.setRow(2, vertex.getTangentVector().toDoubleArray());
+
+              IVector localDispJumpRa = rotation.mul(globalDispJumpRa);
+              dcm.addU1r(localDispJumpRa.getElement(0));
+              dcm.addU2r(localDispJumpRa.getElement(1));
+              dcm.addU3r(localDispJumpRa.getElement(2));
+
+              double y = Math.sqrt((2.0 * Math.PI) / ra) * ((G) / (kapa + 1.0)) * localDispJumpRa.getElement(1);
+              double x = ra;
+              IPoint3d dataPoint = new IPoint3d();
+              dataPoint.setX(x);
+              dataPoint.setY(y);
+              dataPoints.add(dataPoint);
+            }
+          } 
+        }
+        
+        if (!dataPoints.isEmpty()) {
+          this.writeDcmTipVertices(vertex, dataPoints);
+        }
+       
+        dcm.computeSiFs();
+        
+        double K_I = dcm.getK_I();
+        double K_II = dcm.getK_II();
+        double K_III = dcm.getK_III();
+        
+        Double[] sIFs = new Double[3];
+        sIFs[0] = K_I;
+        sIFs[1] = K_II;
+        sIFs[2] = K_III;
+        sIFsAtVertices.add(sIFs);
+      }
+    }
+    
+    this.writeDcmPoints(this.getVerticesDisplacementCorrelationMethodPoints()); 
+    
+    return sIFsAtVertices;
+  }
+  
+  private List<Double[]> computeLinearLeastSquareSiFsAtNonPlanarSurfaceTipRemovingOutliers() {
+    List<Double[]> sIFsAtVertices = new ArrayList<Double[]>();
+    DisplacementCorrelationMethodLinearLeastSquare dcm = new DisplacementCorrelationMethodLinearLeastSquare();
+    double nu = this.elemDiscontinuity.get(0).getDegenerations().get(0).getMaterial().getMaterialValues(Material.POISSON);
+    double E = this.elemDiscontinuity.get(0).getDegenerations().get(0).getMaterial().getMaterialValues(Material.ELASTICITY);
+    double kapa = 3.0 - (4.0 * nu);
+    double G = (E) / (2.0 * (1.0 + nu));
+    dcm.setG(G);
+    dcm.setKapa(kapa);
+    ListIterator<Vertex> vertices = this.getSurfaceTip().listIterator();
+    while (vertices.hasNext()) {
+      List<IPoint3d> dataPoints = new ArrayList<IPoint3d>();
+      Vertex vertex = vertices.next();
+      if (!vertex.isOutsideBoundaries()) { 
+        List<Double> raList = new ArrayList<Double>();
+        Map<Double, IPoint3d> map = new HashMap<Double, IPoint3d>();
+        
+        ListIterator<Facet> facets = this.getSurfaceGeometry().getMyFacets().listIterator();
+        while (facets.hasNext()) {
+          Facet facet = facets.next();
+          // Finds the intersection between two planes
+          // Normal vector of plane 1: the tangent vector of vertex
+          IVector n1 = vertex.getTangentVector();
+          // Point on the plane 1: the vertex coordinates
+          IPoint3d p1 = vertex.getCoords();
+          // Normal vector of plane 2: the normal vector of facet
+          IVector n2 = facet.getNormalVector();
+          // Point on the plane 2: the centroid of the facet
+          IPoint3d p2 = facet.getMyCentroid();
+          
+          // Creates a list of near intersection points between planes 1 and 2
+          List<IPoint3d> nearIntersectionPoints = new ArrayList<IPoint3d>();
+          nearIntersectionPoints.add(facet.getMyCentroid());
+          ListIterator<Vertex> myVertices = facet.getMyVertices().listIterator();
+          while (myVertices.hasNext()) {
+            Vertex vtx = myVertices.next();
+            nearIntersectionPoints.add(vtx.getCoords());
+          }
+          ListIterator<FacetEdge> myEdges = facet.getMyEdges().listIterator();
+          while (myEdges.hasNext()) {
+            FacetEdge edge = myEdges.next();
+            nearIntersectionPoints.add(edge.getMyMidPoint());
+            nearIntersectionPoints.addAll(edge.getAlignedPointsOnMe(10));
+          }
+          // Creates a list of points located inside of the current facet and on the intersection of planes 1 and 2
+          // Additionally the points will be inside the first layer of solid tetrahedrons.
+          List<IPoint3d> insideFacetPoints = new ArrayList<IPoint3d>();
+          ListIterator<IPoint3d> nearIntersectionPointsListIterator = nearIntersectionPoints.listIterator();
+          while (nearIntersectionPointsListIterator.hasNext()) {
+            IPoint3d nearPoint = nearIntersectionPointsListIterator.next();
+            IPoint3d intersectionPoint = this.pointOnIntersectionOfTwoPlanes(p1, n1, p2, n2, nearPoint);
+            double tolerance = 2.0E-4;
+            if (facet.pointLiesInsideMe(intersectionPoint.getCoords())) {
+              insideFacetPoints.add(intersectionPoint);
+              double ra = p1.distance(intersectionPoint);
+              if (ra > tolerance) {
+                Double rA = new Double(ra); 
+                raList.add(rA);
+                map.put(rA, intersectionPoint);
+              }
+            }
+          }
+        }
+        
+        Set<Double> hs2 = new HashSet<Double>();
+        hs2.addAll(raList);
+        raList.clear();
+        raList.addAll(hs2);
+        Collections.sort(raList);
+        if (raList.contains(new Double(0))) {
+          raList.remove(0);
+        }
+        
+        ListIterator<Double> raListIterator = raList.listIterator();
+        while (raListIterator.hasNext()) {
+          double ra = raListIterator.next();
+          IPoint3d ptG = map.get(ra);
+          double[] pga = ptG.getCoords();
+          if (this.pointLiesInsideDominion(pga)) {
+            Element currentElmThatHasPga = this.getElementThatOwnsPoint(pga);
+            boolean elmIsOnlySignEnriched = (Boolean) currentElmThatHasPga.getElementValues().get("ONLY_SIGN_ENRICHED");
+            boolean computeDcm = true;
+            if (this.isDiscardBranchEnrichedElementsOnDCMComputations() && elmIsOnlySignEnriched) {
+              computeDcm = true;
+            } else if (this.isDiscardBranchEnrichedElementsOnDCMComputations() && !elmIsOnlySignEnriched) {
+              computeDcm = false;
+            } else if (!this.isDiscardBranchEnrichedElementsOnDCMComputations()) {
+              computeDcm = true;
+            }
+            if (computeDcm) {
               dcm.addR(ra);
               
               this.addVerticesDisplacementCorrelationMethodPoint(pga); 
@@ -5025,52 +4705,70 @@ public class SurfaceDiscontinuityByGfem {
       sAndY.put(vtxAndS.get(key), point.getY());
       sAndZ.put(vtxAndS.get(key), point.getZ());
     }
-    
+
     // creates new parametric positions equally distributed along the new crack front
-    List<Double> redistributedS = new ArrayList<Double>();
-    double dist = s / (nodes.size() - 1);
-    redistributedS.add(-(0.5 * dist));
-    redistributedS.add((0.5 * dist));
-    double newS = 0.0;
-    for (int i = 1; i < (currentS.size() - 1); i++) {
-      newS = newS + (dist);
-      redistributedS.add(newS);
-    }
-    redistributedS.add(newS + ((0.5 * dist)));
-    redistributedS.add(newS + ((1.5 * dist)));
-    
-    System.out.println("s = " + currentS.toString());
-    System.out.println("redistributed s = " + redistributedS.toString());
-    
-    // Applies moving least squares method for "X, Y, Z" coordinates
-    MovingLeastSquaresApproximation approx = new MovingLeastSquaresApproximation();
-    int numberOfTerms = 3;
-    BasisFunction basisFct = new PolynomialsBasisFunction1D(numberOfTerms);
-    WeightingFunction weightFct = new CubicSplineWeightingFunction1D();
-    double beta = 2.4;
-    double dmi = 10.0 * dist;
-    weightFct.setInfluencingRadius(dmi);
-    weightFct.setShapeParameter(beta);
-    approx.setBasisFct(basisFct);
-    approx.setWeightFct(weightFct);
-    Map<Double, Double> resultX = approx.getApproximationFunction(redistributedS, sAndX);
-    Map<Double, Double> resultY = approx.getApproximationFunction(redistributedS, sAndY);
-    Map<Double, Double> resultZ = approx.getApproximationFunction(redistributedS, sAndZ);
     List<Point_3> newCrackFront = new ArrayList<Point_3>();
-    List<double[]> points = new ArrayList<double[]>();
-    for (Double key : resultX.keySet()) {
-      double x = resultX.get(key);
-      double y = resultY.get(key);
-      double z = resultZ.get(key);
-      Point_3 newPoint = new Point_3(x, y, z);
-      newCrackFront.add(newPoint);
-      double[] point = new double[3];
-      point[0] = x;
-      point[1] = y;
-      point[2] = z;
-      points.add(point);
+    List<Double> redistributedS = new ArrayList<Double>();
+    if (nodes.size() >= 2) {
+      double dist = s / (nodes.size() - 1);
+      if (nodes.size() == 2) {
+        redistributedS.add(-(0.5 * dist));
+        redistributedS.add((0.5 * dist));
+        redistributedS.add((1.5 * dist));
+      } else if (nodes.size() == 3) {
+        redistributedS.add(-(0.5 * dist));
+        redistributedS.add((0.5 * dist));
+        redistributedS.add((1.5 * dist));
+        redistributedS.add((2.5 * dist));
+      } else if (nodes.size() >= 4) {
+        redistributedS.add(-(0.5 * dist));
+        redistributedS.add((0.5 * dist));
+        double dist2 = (s - dist) / (nodes.size() - 3);
+        double newS = 0.5 * dist;
+        for (int i = 0; i < (nodes.size() - 3); i++) {
+          newS = newS + (dist2);
+          redistributedS.add(newS);
+        }
+        redistributedS.add(newS + dist);
+      }
+      // Applies moving least squares method for "X, Y, Z" coordinates
+      MovingLeastSquaresApproximation approx = new MovingLeastSquaresApproximation();
+      int numberOfTerms = 3;
+      BasisFunction basisFct = new PolynomialsBasisFunction1D(numberOfTerms);
+      WeightingFunction weightFct = new CubicSplineWeightingFunction1D();
+      double beta = 2.4;
+      double dmi = 10.0 * dist;
+      weightFct.setInfluencingRadius(dmi);
+      weightFct.setShapeParameter(beta);
+      approx.setBasisFct(basisFct);
+      approx.setWeightFct(weightFct);
+      Map<Double, Double> resultX = approx.getApproximationFunction(redistributedS, sAndX);
+      Map<Double, Double> resultY = approx.getApproximationFunction(redistributedS, sAndY);
+      Map<Double, Double> resultZ = approx.getApproximationFunction(redistributedS, sAndZ);
+      List<double[]> points = new ArrayList<double[]>();
+      for (Double key : resultX.keySet()) {
+        double x = resultX.get(key);
+        double y = resultY.get(key);
+        double z = resultZ.get(key);
+        Point_3 newPoint = new Point_3(x, y, z);
+        newCrackFront.add(newPoint);
+        double[] point = new double[3];
+        point[0] = x;
+        point[1] = y;
+        point[2] = z;
+        points.add(point);
+      }
+      this.writeUpdatedCrackTipPoints(points);
+    } else {
+      System.out.println("Error in class SurfaceDiscontinuityByGfem, at method updateCrackFrontPosition:");
+      System.out.println("The crack tip surface has less than 2 vertices, verify it!!!");
     }
-    this.writeUpdatedCrackTipPoints(points);
+    
+    //////////////////////////////////////////////////////////////////////
+    /*System.out.println("s = " + currentS.toString());
+    System.out.println("redistributed s = " + redistributedS.toString());*/
+    ///////////////////////////////////////////////////////////////////////
+    
     return newCrackFront;
   }
   
@@ -5321,6 +5019,69 @@ public class SurfaceDiscontinuityByGfem {
       }
     }
     return result;
+  }
+  
+  private static List<Double> getOutliers(List<Double> input) {
+    List<Double> output = new ArrayList<Double>();
+    List<Double> data1 = new ArrayList<Double>();
+    List<Double> data2 = new ArrayList<Double>();
+    if (input.size() % 2 == 0) {
+      data1 = input.subList(0, input.size() / 2);
+      data2 = input.subList(input.size() / 2, input.size());
+    } else {
+      data1 = input.subList(0, input.size() / 2);
+      data2 = input.subList(input.size() / 2 + 1, input.size());
+    }
+    double q1 = getMedian(data1);
+    double q3 = getMedian(data2);
+    double iqr = q3 - q1;
+    double lowerFence = q1 - 1.5 * iqr;
+    double upperFence = q3 + 1.5 * iqr;
+    for (int i = 0; i < input.size(); i++) {
+      if (input.get(i) < lowerFence || input.get(i) > upperFence)
+        output.add(input.get(i));
+    }
+    return output;
+  }
+
+  private static double getMedian(List<Double> data) {
+    if (data.size() % 2 == 0)
+      return (data.get(data.size() / 2) + data.get(data.size() / 2 - 1)) / 2;
+    else
+      return data.get(data.size() / 2);
+  }
+  
+  private static void removeOutliers(List<Point_3> newCrackTipPoints) {
+    List<Double> xData = new ArrayList<Double>();
+    List<Double> yData = new ArrayList<Double>();
+    List<Double> zData = new ArrayList<Double>();
+    List<Point_3> newCrackTipPointsCopy = new ArrayList<Point_3>();
+    newCrackTipPointsCopy.addAll(newCrackTipPoints);
+    ListIterator<Point_3> newCrackTipPointsCopyIterator = newCrackTipPointsCopy.listIterator();
+    while (newCrackTipPointsCopyIterator.hasNext()) {
+      Point_3 crackTipPoint = newCrackTipPointsCopyIterator.next();
+      xData.add(crackTipPoint.x());
+      yData.add(crackTipPoint.y());
+      zData.add(crackTipPoint.z());
+    }
+    Collections.sort(xData);
+    List<Double> xOutliers = getOutliers(xData);
+    Collections.sort(yData);
+    List<Double> yOutliers = getOutliers(yData);
+    Collections.sort(zData);
+    List<Double> zOutliers = getOutliers(zData);
+    newCrackTipPointsCopyIterator = newCrackTipPointsCopy.listIterator();
+    while (newCrackTipPointsCopyIterator.hasNext()) {
+      Point_3 crackTipPoint = newCrackTipPointsCopyIterator.next();
+      double x = crackTipPoint.x();
+      double y = crackTipPoint.y();
+      double z = crackTipPoint.z();
+      if (xOutliers.contains(x) || yOutliers.contains(y) || zOutliers.contains(z)) {
+        newCrackTipPoints.remove(crackTipPoint);
+        System.out.println();
+        System.out.println("The point " + crackTipPoint.toString() + " was classified as an outlier and was removed from crack tip points list");
+      }
+    }
   }
   
 }
