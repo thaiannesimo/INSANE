@@ -116,7 +116,7 @@ public class NonConformMeshSinglephaseElementTreatTypeSetuper implements Setuper
          * degenerations, among other things)
          */
         // TODO set if(hasAlreadyBeenInit) in Element
-        //initElement(element);
+        //initElement(element); // THIS LINE SHOULD BE UNCOMMENTED TO RUN RandomParticleDistModel; BUT COMMENTED IF GL SIM MANAGER (FIX!!!)
       }
 
     } // end for each element
