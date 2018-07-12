@@ -44,6 +44,7 @@ import br.ufmg.dees.insane.continuouspointmodel.MicroplanePointOzbolt;
 import br.ufmg.dees.insane.continuouspointmodel.ReissnerMindlinPlaneShellPoint;
 import br.ufmg.dees.insane.continuouspointmodel.ReissnerMindlinPlatePoint;
 import br.ufmg.dees.insane.continuouspointmodel.TimoPoint;
+import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.Voronoi;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
@@ -13152,7 +13153,25 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                             this.getModel().getProblemDriver().getInternalDualVariableLabel(),
                             "http://www.dees.ufmg.br", null);
                         fmt.applyPattern("0.000E00");
-                        IVector dualIntVar = dg.mountDualInternalVariableVector(intvar);
+                        // HM
+                        IVector dualIntVar = null;
+                        if (model instanceof GFemModel && ((GFemElement) elm).simplifiedIsStep3() && ((GFemElement) elm).isEnrichedAsGlobalLocal()) {
+                          // Getting natural and physical coords of the dg. (global)
+                          double[] dgNaturalCoords = dg.getRepresentation().getNaturalcoords().toDouble();
+                          IVector dgCartesianCoordsVec = elm.getCartesianPointCoords(dgNaturalCoords);
+                          IPoint3d dgCartesianCoords = new IPoint3d(dgCartesianCoordsVec.toDoubleArray());
+                          
+                          // Getting the local element in which the dg can be found 
+                          ArrayList<Element> localElements = globalLocaldataManager.getLocalElementsOfPoint3D(dgCartesianCoords);
+                          Element localElement = localElements.get(0);
+
+                          // Evaluating the internal variables in the dg (using the global dgNatCoords and the local element)
+                          // Original -> intvar = elm.getPointInternalVariables(dg);
+                          dualIntVar = ((GFemElement) elm).getPointDualInternalVariables(dgNaturalCoords, localElement);
+                        } else {
+                          dualIntVar = dg.mountDualInternalVariableVector(intvar);
+                        }
+                        
                         if (elm instanceof CompositeElement) {
 
                           for (int i = 0; i < ((CompositeReinforcedConcrete) (elm.getAnalysisModel()))
@@ -13488,12 +13507,51 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               intDualVar = elm.getNodalPointDualInternalVariables();
             } else {
               if (this.getModel() instanceof GFemModel) {
-                // intVar = elm.getNodalPointInternalVariables();
-                // intDualVar = elm.getNodalPointDualInternalVariables();
-                int nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
-                int nCols = elm.getDegenerations().size();
-                intVar = elm.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
-                intDualVar = elm.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
+                // HM
+                if (((GFemElement) elm).simplifiedIsStep3() && ((GFemElement) elm).isEnrichedAsGlobalLocal()) {
+                  // Initializing auxiliary intVar and dualVar matrices 
+                  int numNodes = elm.getIncidence().size();
+                  int numIntVar = elm.getAnalysisModel().getNumberOfInternalVariables();
+                  int numDualVar = elm.getAnalysisModel().getNumberOfDualInternalVariables();
+                  IMatrix auxIntVar = new IMatrix(numIntVar, numNodes);
+                  IMatrix auxDualVar = new IMatrix(numDualVar, numNodes);
+                  @SuppressWarnings("unchecked")
+                  ArrayList<Element> localElements = (ArrayList<Element>) elm.getElementValues(GFemElement.LOCAL_ELEMENTS);
+                  for (int currNode = 0; currNode < elm.getIncidence().size(); currNode ++) {
+                    // Getting current element node
+                    Node node = elm.getIncidence().get(currNode).getNode();
+                    // Getting first local element in which the current node can be found
+                    Element localElement = null;
+                    for (Element element : localElements) {
+                      if (ComputationalGeometry.isPointInOrOnPolygonByRayCast2(element.getVertices2(), node.getPoint())) {
+                        localElement = element;
+                        break;
+                      }
+                    }
+                    // Getting global natural coords. of this node
+                    IMatrix naturalNodalCoords = ((GFemElement) elm).getElm().getShape().getNaturalNodalCoords();
+                    double[] naturalCoords = new double[naturalNodalCoords.getNumRow()];
+                    for (int i = 0; i < naturalNodalCoords.getNumRow(); i++) {
+                      naturalCoords[i] = naturalNodalCoords.getElement(i, currNode);
+                    }
+                    // Evaluating the internal variables in the node (using the global dgNatCoords and the local element)
+                    double[] currIntVar  = ((GFemElement) elm).getPointInternalVariables(naturalCoords, localElement).toDoubleArray();
+                    double[] currDualVar = ((GFemElement) elm).getPointDualInternalVariables(naturalCoords, localElement).toDoubleArray();
+                    // Mounting the aux. intVar and dualVar matrices
+                    auxIntVar.setColumn(currNode, currIntVar);
+                    auxDualVar.setColumn(currNode, currDualVar);
+                  }
+                  // Setting the post-proc variables intVar e intDualVar which will be used to fill the file
+                  intVar = auxIntVar;
+                  intDualVar = auxDualVar;
+                } else {
+                  //intVar = elm.getNodalPointInternalVariables();
+                  //intDualVar = elm.getNodalPointDualInternalVariables();
+                  int nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
+                  int nCols = elm.getDegenerations().size();
+                  intVar = elm.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
+                  intDualVar = elm.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
+                }
               } else {
                 intVar = elm.getNodalPointInternalVariables();
                 intDualVar = elm.getNodalPointDualInternalVariables();
