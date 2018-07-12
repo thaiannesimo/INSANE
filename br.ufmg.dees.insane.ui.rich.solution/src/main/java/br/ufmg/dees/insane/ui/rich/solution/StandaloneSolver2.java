@@ -31,8 +31,11 @@ import br.ufmg.dees.insane.assembler.FemAssemblerSparse;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.RandomDegenerationModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.RandomParticleDistributionModel;
+import br.ufmg.dees.insane.model.mesostructuremodel.particles.Particle;
+import br.ufmg.dees.insane.model.mesostructuremodel.particles.SphericalParticle;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 import java.io.BufferedWriter;
@@ -153,10 +156,16 @@ public class StandaloneSolver2 {
             // RandomParticleDistributionModel
             if (p.getModel() instanceof RandomParticleDistributionModel) {
               System.out.println("\nSetuping numerical model with particles info...");
+              // TEST
+              //((RandomParticleDistributionModel) p.getModel()).getDataManager().getParticleList().clear();
+              //Particle part = new SphericalParticle(new IPoint3d(50.0, 50.0), 10.0);
+              //((RandomParticleDistributionModel) p.getModel()).getDataManager().getParticleList().add(part);
+              // TEST
               ((RandomParticleDistributionModel) p.getModel()).setUpNumericalModel();
               printParticlesListInFile(dir, file.getName().replace(".xml", ""), p);
-              a.numberEquations(); // !!! THIS NEED TO BE DONE, BECAUSE THE NEW
-                                   // MESH DO HASN'T BEEN NUMBERED !!! - HM
+              //a.numberEquations(); // !!! CONFORMMESH - THIS NEED TO BE DONE, BECAUSE THE NEW
+                                   // MESH HASN'T BEEN NUMBERED !!! - HM
+              
 
             }
             // RandomDegenerationModel
