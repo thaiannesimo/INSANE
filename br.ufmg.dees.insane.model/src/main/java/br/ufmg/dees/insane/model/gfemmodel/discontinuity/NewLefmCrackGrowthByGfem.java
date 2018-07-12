@@ -26,15 +26,14 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
- * A class representing a crack propagation procedure by GFEM. It is written
- * according to DiscontinuityByGFEM class and works only for two-dimensional
- * models (Plane Stress and Plane Strain).
+ * A class representing a crack propagation procedure by GFEM. It is written according to
+ * DiscontinuityByGFEM class and works only for two-dimensional models (Plane Stress and Plane
+ * Strain).
  * 
- * The propagation status is defined according to Linear Elastic Fracture
- * Mecanics concepts (Stress Intesity Factos x Fracture Toughness).
+ * The propagation status is defined according to Linear Elastic Fracture Mecanics concepts (Stress
+ * Intesity Factos x Fracture Toughness).
  * 
- * @author Mohammad Malekan, Leandro Lopes, Felicio Barros - modified by
- *         Gabriela Fonseca
+ * @author Mohammad Malekan, Leandro Lopes, Felicio Barros - modified by Gabriela Fonseca
  * 
  * @since June 2016, last modified June 2018
  */
@@ -60,11 +59,11 @@ public class NewLefmCrackGrowthByGfem {
   /** The discontinuous enrichment. */
   private DiscontinuousEnrichment enrichmentDiscontinuous = new DiscontinuousEnrichment();
 
-  /** The crack enrichments for last crack tip point */
+  /** The crack enrichments for last crack tip point. */
   private CrackEnrichmentMode1 enrichmentCrackILastPoint = new CrackEnrichmentMode1();
   private CrackEnrichmentMode2 enrichmentCrackIILastPoint = new CrackEnrichmentMode2();
 
-  /** The crack enrichments for first crack tip point */
+  /** The crack enrichments for first crack tip point. */
   private CrackEnrichmentMode1 enrichmentCrackIFirstPoint = new CrackEnrichmentMode1();
   private CrackEnrichmentMode2 enrichmentCrackIIFirstPoint = new CrackEnrichmentMode2();
 
@@ -80,20 +79,18 @@ public class NewLefmCrackGrowthByGfem {
   private ArrayList<Element> elemDiscontinuity = new ArrayList<Element>();
 
   /**
-   * List of enriched nodes to represent this discontinuity by enriching them
-   * via Heaviside enrichment function(Discontinuous enrichment).
+   * List of enriched nodes to represent this discontinuity by enriching them via Heaviside
+   * enrichment function(Discontinuous enrichment).
    */
   private ArrayList<Node> enrichedNodesByHeaviside = new ArrayList<Node>();
 
   /**
-   * List of enriched nodes to be enriched by via crack enrichment functions -
-   * first point
+   * List of enriched nodes to be enriched by via crack enrichment functions - first point
    */
   private ArrayList<Node> enrichedNodesByCrackEnrFirstPoint = new ArrayList<Node>();
 
   /**
-   * List of enriched nodes to be enriched by via crack enrichment functions -
-   * last point
+   * List of enriched nodes to be enriched by via crack enrichment functions - last point
    */
   private ArrayList<Node> enrichedNodesByCrackEnrLastPoint = new ArrayList<Node>();
 
@@ -128,26 +125,26 @@ public class NewLefmCrackGrowthByGfem {
   private ArrayList<IPoint3d> allPoints = new ArrayList<IPoint3d>();
 
   /**
-   * Defines the fracture mode(s): 1 = mode I; 2 = mode II; 3 = mode III; 4 =
-   * modes I & II; 5 = modes I & III; 6 = mode II & III.
+   * Defines the fracture mode(s): 1 = mode I; 2 = mode II; 3 = mode III; 4 = modes I & II; 5 =
+   * modes I & III; 6 = mode II & III.
    */
   private int fractureMode;
 
-  /** For SIF calculation */
+  /** For SIF calculation. */
   private NewStressIntensityFactors interacIntegral;
 
-  /** Interaction Integral radius multiplier */
+  /** Interaction Integral radius multiplier. */
   private double integralRadiusMultiplier;
 
-  /** 1 for single crackTip 2 for double crackTips */
+  /** 1 for single crackTip 2 for double crackTips. */
   private int SingleOrDoubleCrackTip;
 
-  /** Crack Increment for propagation */
+  /** Crack Increment for propagation. */
   private double crackIncrement;
 
   /**
-   * "Global" if the propagation status is evaluated in the global model;
-   * "Local" for the local model.
+   * "Global" if the propagation status is evaluated in the global model; "Local" for the local
+   * model.
    */
   private String evaluationModel;
 
@@ -169,21 +166,21 @@ public class NewLefmCrackGrowthByGfem {
    * @param lastPoint The last point of the initial notch
    * @param label The label of this discontinuity
    * @param model The model of this discontinuity
-   * @param firstTheta0 The angle of the first point of the initial notch (for
-   *          CrackEnrichment classes)
-   * @param firstQ The Q parameter of the first point of the initial notch (for
-   *          CrackEnrichment classes)
-   * @param firstLambda The lambda parameter of the first point of the initial
-   *          notch (for CrackEnrichment classes)
-   * @param lastTheta0 The angle of the last point of the initial notch (for
-   *          CrackEnrichment classes)
-   * @param lastQ The Q parameter of the last point of the initial notch (for
-   *          CrackEnrichment classes)
-   * @param lastLambda The lambda parameter of the last point of the initial
-   *          notch (for CrackEnrichment classes)
+   * @param firstTheta0 The angle of the first point of the initial notch (for CrackEnrichment
+   *        classes)
+   * @param firstQ The Q parameter of the first point of the initial notch (for CrackEnrichment
+   *        classes)
+   * @param firstLambda The lambda parameter of the first point of the initial notch (for
+   *        CrackEnrichment classes)
+   * @param lastTheta0 The angle of the last point of the initial notch (for CrackEnrichment
+   *        classes)
+   * @param lastQ The Q parameter of the last point of the initial notch (for CrackEnrichment
+   *        classes)
+   * @param lastLambda The lambda parameter of the last point of the initial notch (for
+   *        CrackEnrichment classes)
    * @param fracModes Integer representing the fracture mode(s) of the analysis
-   * @param integRadiusMult Interaction Integral radius multiplier (see
-   *          StressIntensityFactors class)
+   * @param integRadiusMult Interaction Integral radius multiplier (see StressIntensityFactors
+   *        class)
    * @param singleOrDoubleCrackTip Integer to define one or two crack tips
    * @param crackInc The crack increment for propagation
    */
@@ -241,13 +238,12 @@ public class NewLefmCrackGrowthByGfem {
   // ## BEGIN CLASS METHODS #
 
   /**
-   * This method builds a notch through the representation of a "linear"
-   * Discontinuity by the nodal enrichment with discontinuous and crack
-   * enrichments.
+   * This method builds a notch through the representation of a "linear" Discontinuity by the nodal
+   * enrichment with discontinuous and crack enrichments.
    * 
-   * If the crack tip falls inside an element, all the nodes of this element are
-   * enriched only with Crack Enrichment functions. This is the only difference
-   * between this method and the one form "DiscontinuityByGfem" class.
+   * If the crack tip falls inside an element, all the nodes of this element are enriched only with
+   * Crack Enrichment functions. This is the only difference between this method and the one form
+   * "DiscontinuityByGfem" class.
    * 
    * @author Leandro Lopes - modified by Gabriela Fonseca
    */
@@ -837,8 +833,7 @@ public class NewLefmCrackGrowthByGfem {
   }
 
   /**
-   * This method updates the representation of the discontinuity due to the
-   * propagation.
+   * This method updates the representation of the discontinuity due to the propagation.
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
    * 
@@ -1834,8 +1829,7 @@ public class NewLefmCrackGrowthByGfem {
   }
 
   /**
-   * This method removes an enrichment, identified by its label, from a specific
-   * node.
+   * This method removes an enrichment, identified by its label, from a specific node.
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
    * 
@@ -2016,8 +2010,8 @@ public class NewLefmCrackGrowthByGfem {
   }
 
   /**
-   * A method to calculate the SIFs and return the status of crack propagation
-   * and its required parameters.
+   * A method to calculate the SIFs and return the status of crack propagation and its required
+   * parameters.
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
    * 
@@ -2027,9 +2021,8 @@ public class NewLefmCrackGrowthByGfem {
    * 
    * @param firstOrLastPoint 1 for single crack tip and 2 for double crack tip
    * 
-   * @return ArrayList<Double> The first term represents the propagation status
-   *         (1.0 for propagation occurrence and 0.0 otherwise) and the second
-   *         term is the new direction angle.
+   * @return ArrayList<Double> The first term represents the propagation status (1.0 for propagation
+   *         occurrence and 0.0 otherwise) and the second term is the new direction angle.
    * 
    * @throws Exception
    */
@@ -2072,7 +2065,7 @@ public class NewLefmCrackGrowthByGfem {
           evaluationModel);
 
       kI = interactionIntegral.getInteractionIntegral().get(this.fractureMode - 1);
-      
+
       System.out.println("\n \n ----- SIFs evaluated in the " + this.evaluationModel + " Model -----");
 
       System.out.println("Mode " + Integer.toString(this.fractureMode) + " SIF of the \"" + pointName + ":  " + kI);
@@ -2196,8 +2189,8 @@ public class NewLefmCrackGrowthByGfem {
   }
 
   /**
-   * Checks if a node can be enriched by Heaviside or must neglected during
-   * enrichment process, accoriding to Dolbow (1999) criterion.
+   * Checks if a node can be enriched by Heaviside or must neglected during enrichment process,
+   * accoriding to Dolbow (1999) criterion.
    * 
    * @see Section 5.2.1.3 from
    *      "Crack Propagation Modeling in Plane Structures Using Two-Scale Generalized/Extended Finite Elment Method"
@@ -2315,19 +2308,17 @@ public class NewLefmCrackGrowthByGfem {
   }
 
   /**
-   * This method adds new enrichments to the nodes selected to represent the
-   * discontinuity.
+   * This method adds new enrichments to the nodes selected to represent the discontinuity.
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
    * 
-   * @param nodesToBeEnrichedWithHeaviside Nodes that will receive the
-   *          discontinuous enrichment
+   * @param nodesToBeEnrichedWithHeaviside Nodes that will receive the discontinuous enrichment
    * 
-   * @param nodesToBeEnrichedWithCrackEnrichmentFirstPoint Nodes that will
-   *          receive the Crack Enrichments related to the first crack tip point
+   * @param nodesToBeEnrichedWithCrackEnrichmentFirstPoint Nodes that will receive the Crack
+   *        Enrichments related to the first crack tip point
    * 
-   * @param nodesToBeEnrichedWithCrackEnrichmentLastPoint Nodes that will
-   *          receive the Crack Enrichments related to the last crack tip point
+   * @param nodesToBeEnrichedWithCrackEnrichmentLastPoint Nodes that will receive the Crack
+   *        Enrichments related to the last crack tip point
    */
   public void enrichingNodes2(ArrayList<Node> nodesToBeEnrichedWithHeaviside,
       ArrayList<Node> nodesToBeEnrichedWithCrackEnrichmentFirstPoint,
@@ -3053,8 +3044,8 @@ public class NewLefmCrackGrowthByGfem {
    * 
    * @author Mohammad Malekan
    * 
-   * @return All points, sequentially, defining this discontinuity (first point
-   *         up to the last point).
+   * @return All points, sequentially, defining this discontinuity (first point up to the last
+   *         point).
    */
   public ArrayList<IPoint3d> getAllPoints() {
     ArrayList<IPoint3d> allPoints = new ArrayList<IPoint3d>();

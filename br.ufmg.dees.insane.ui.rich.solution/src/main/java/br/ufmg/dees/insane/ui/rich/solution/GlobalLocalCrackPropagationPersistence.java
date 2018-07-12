@@ -10,6 +10,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
@@ -25,7 +26,7 @@ public class GlobalLocalCrackPropagationPersistence {
   static String glsmType = "GlobalLocalCrackPropagationSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "/home/users/insane/gabrielafonseca/Desktop/ArquivosEntrada2";
+  static final String ROOT_PATH = "C:\\Users\\Gabriela\\Documents\\ArquivosEntrada";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -41,12 +42,10 @@ public class GlobalLocalCrackPropagationPersistence {
   /**
    * Main method to run the tests.
    * 
-   * <p>
-   * ATTENTION! Take a look at each method to see what they're doing.
+   * <p>ATTENTION! Take a look at each method to see what they're doing.
    * 
-   * <p>
-   * *NOTE 1*: If you change the models, take a look at each test method and see
-   * if they are checking what needs to be checked.
+   * <p>*NOTE 1*: If you change the models, take a look at each test method and see if they are
+   * checking what needs to be checked.
    * 
    * @param args string
    */
@@ -73,9 +72,9 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
     // Local Model properties
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(8.0, 0.4, 0.0));
-    simulationManager.setLocalProblemHeight(2);
-    simulationManager.setLocalProblemWidth(2);
+    // simulationManager.setLocalProblemCenterPoint(new IPoint3d(4.20, 9.75, 0.0));
+    // simulationManager.setLocalProblemHeight(3);
+    // simulationManager.setLocalProblemWidth(3);
     simulationManager.setDivisionsNumber(3);
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(1);
@@ -84,7 +83,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setPenaltyParameter(1E10);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
     simulationManager.setGlobalLocalCycles(3);
-    simulationManager.setEvaluationModel("Global");
+    simulationManager.setEvaluationModel("Local");
 
     // Label
     simulationManager.setLocalLabel("GfemModel");
@@ -115,6 +114,25 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // Enrichment
     ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
+    EnrichmentType enrich = new PolynomialEnrichment();
+    ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
+    enrichmentParametersX.add(1);
+    enrichmentParametersX.add(0);
+
+    ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
+    enrichmentParametersY.add(0);
+    enrichmentParametersY.add(1);
+
+    ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
+    enrichmentParametersZ.add(0);
+    enrichmentParametersZ.add(0);
+
+    enrich.setEnrichmentParameterX(enrichmentParametersX);
+    enrich.setEnrichmentParameterY(enrichmentParametersY);
+    enrich.setEnrichmentParameterZ(enrichmentParametersZ);
+
+    enrichList.add(enrich);
+
     simulationManager.setLocalEnrichmentsList(enrichList);
 
     // Crack Propagation
@@ -125,16 +143,16 @@ public class GlobalLocalCrackPropagationPersistence {
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(8.0, 0.0, 0.0);
+    IPoint3d firstPoint = new IPoint3d(0.0, 9.75, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
 
-    double firstTheta = 4.712338;
+    double firstTheta = 0.0;
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(8.0, 0.4, 0.0);
+    IPoint3d secondPoint = new IPoint3d(1.25, 9.75, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
-    double secondTheta = 1.570796;
+    double secondTheta = 0.0;
     this.simulationManager.setInitialSecondTheta(secondTheta);
 
     int fracModes = 4;
