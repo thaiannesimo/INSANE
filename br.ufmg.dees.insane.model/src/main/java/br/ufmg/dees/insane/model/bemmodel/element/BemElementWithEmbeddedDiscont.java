@@ -916,7 +916,11 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     pFourthColloc = this.collPointsListCartCoord.get(3);
 
     discLength = Math.sqrt(Math.pow(pFinalDisc.getX() - pInitialDisc.getX(), 2) + Math.pow(pFinalDisc.getY() - pInitialDisc.getY(), 2));
-    lengthFactor = discLength/10;
+    lengthFactor = discLength/50;
+    //double lengthFactor1 = discLength/20;
+    //double lengthFactor2 = discLength/100;
+    //double lengthFactor3 = discLength/500;
+    //double lengthFactor4 = discLength/2000;
      
     double x1r, y1r, x2r, y2r, x3r, y3r, x4r, y4r;
     double x1, x2, x3, x4, y1, y2, y3, y4;
@@ -1125,7 +1129,7 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     mMatrix.setElement(0, 0, m1);
     mMatrix.setElement(1, 1, m1);
     mMatrix.setElement(0, 2, m2);
-    mMatrix.setElement(1, 3, m2);   
+    mMatrix.setElement(1, 3, m2);
     mMatrix.setElement(0, 4, m3);
     mMatrix.setElement(1, 5, m3);   
     mMatrix.setElement(0, 6, m4);
@@ -1165,13 +1169,13 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     
     xdf = this.iniFinDiscPointsCartCoord.get(1).getX();
     ydf = this.iniFinDiscPointsCartCoord.get(1).getY();
-
+    
     x = cartCoordPoint.getX() - xdi; 
     y = cartCoordPoint.getY() - ydi;
     xd = xdf - xdi;
     yd = ydf - ydi;
 
-    double d = (x*yd) - (y*xd);
+    double verifyPoinPosition = (x*yd) - (y*xd);
     
     double xNodalCartCoord, yNodalCartCoord, dAux;
     
@@ -1198,7 +1202,7 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
      
     }
     
-    if(d>0){
+    if(verifyPoinPosition > 0){
       mFunction = mFunction - 1; 
     }
     

@@ -60,8 +60,8 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
   private boolean discontActive = false;
 
-  //private IVector displJump = new IVector(8); // modified from 2 to 8 (Tiago 22-05-2018)
-  private IVector displJump = new IVector(2); // modified from 2 to 8 (Tiago 22-05-2018)
+  private IVector displJump = new IVector(8); // modified from 2 to 8 (Tiago 22-05-2018)
+  //private IVector displJump = new IVector(2); // modified from 2 to 8 (Tiago 22-05-2018)
   //private IVector geoGradCentroid;
   
   private ArrayList<IVector> geometricGradient = new ArrayList<>();
@@ -407,7 +407,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     
     IVector resDiscontEqVector = new IVector(8); // Ok
     
-    //IVector resDiscontEqVectorCollocPoint = new IVector(2); // Ok
+    IVector resDiscontEqVectorCollocPoint;
     
     Representation repr = this.getRepresentation(); // Ok
     AnalysisModel am = repr.getAnalysisModel(); // Ok
@@ -442,38 +442,48 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       gradPhiMatrix = ((BemAnalysisModel) am)
           .getSymmetricPartOfAGradientVectorAsMatrix(graPhiVector);
       
-      IMatrix mMatrix = this.calcMmatrix(collPoint); // Ok
+      //----------------------------------------------------------------------------------- // Ok
       
-      IMatrix matrixAux1 = gradPhiMatrix.mul2(mMatrix); // Ok
+      IMatrix mMatrix = this.calcMmatrix(collPoint);
+      
+      IMatrix matrixAux1 = gradPhiMatrix.mul2(mMatrix); 
+      
+      IVector vectorAux1 = matrixAux1.mul(this.displJump); 
+      
+      vectorAux1.scale(-1.0);
+      
+      //----------------------------------------------------------------------------------- // Ok
+      
+      IMatrix natCoordGrad = this.calcNatCoordGradMatrix(collPoint);
+      
+      IMatrix mGradMatrix = this.calcMgradMatrix(collPoint); 
+
+      IMatrix matrixAux2 = natCoordGrad.mul2(mGradMatrix); 
+      
+      IVector vectorAux2 = matrixAux2.mul(this.displJump);
+      
+      vectorAux2.scale(this.mFunctionValues.get(i)/2); 
+      
+      //----------------------------------------------------------------------------------- // Ok
+      
+      IMatrix matrixAux3 = matrixNc.mul2(mMatrix);
+      
+      IVector vectorAux3 = matrixAux3.mul(this.displJump);
+      
+      vectorAux3.scale(1.0 / discontBandwidth);
+      
+      //----------------------------------------------------------------------------------- // Ok
+      
+      IVector interfaceStrain = new IVector(regStrain); 
+
+      interfaceStrain.add(vectorAux1); 
+      
+      interfaceStrain.add(vectorAux2); 
+      
+      interfaceStrain.add(vectorAux3); 
+      
+      //----------------------------------------------------------------------------------- // Ok
      
-      IMatrix natCoordGrad = this.calcNatCoordGradMatrix(collPoint); // Ok
-      
-      IMatrix mGradMatrix = this.calcMgradMatrix(collPoint); // Ok
-      
-      IMatrix matrixAux2 = natCoordGrad.mul2(mGradMatrix); // Ok
-
-      matrixAux2.scale(-this.mFunctionValues.get(i)/2); // Ok
-      
-      IMatrix matrixAux3 = matrixAux1.add2(matrixAux2); // Ok
-
-      IVector matrixAux4 = matrixAux3.mul(this.displJump); // Ok
-      
-      IVector matrixAux41 = new IVector(matrixAux4); // Ok
-      
-      IVector interfaceStrain = new IVector(regStrain); // Ok
-      
-      matrixAux41.scale(-1.0); // Ok
-
-      interfaceStrain.add(matrixAux41); // Ok
-      
-      IVector matrixAux51 = mMatrix.mul(this.displJump);
-      
-      IVector matrixAux52 = matrixNc.mul(matrixAux51);
-      
-      IVector matrixAux53 = matrixAux52.scale2(1.0 / discontBandwidth);
-      
-      interfaceStrain.add(matrixAux53);
-      
       IVector interfaceStress = repr.getCm().mountDualInternalVariableVector(interfaceStrain, am,
           this.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
       interfaceStress = am.modifyDualInternalVariablesVector(interfaceStress,
@@ -484,15 +494,12 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs()); // Ok
       
       resid.add(matrixEo.mul(regStrain)); // Ok
-
-      IVector matrixAux6 = matrixEo.mul(matrixAux4);
       
-      matrixAux6.scale(-1.0);
-
-      resid.add(matrixAux6); // Ok
-
-      //IVector resDiscontEqVectorCollocPoint = mbNcT.mul(resid); 
-      IVector resDiscontEqVectorCollocPoint = new IVector(mbNcT.mul(resid));
+      resid.add(matrixEo.mul(vectorAux1)); // Ok
+      
+      resid.add(matrixEo.mul(vectorAux2)); // Ok
+   
+      resDiscontEqVectorCollocPoint = mbNcT.mul(resid);
       
       resDiscontEqVector.setElement(2*i, resDiscontEqVectorCollocPoint.getElement(0));
       
@@ -569,6 +576,8 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
   public IMatrix getTangOpForInterfaceEquilibriumEqEvaluation() throws Exception { // Verified in 27/06/2018
     
     IMatrix tangOpFinal = new IMatrix(8,8); // Ok
+    
+    IMatrix tangOpFinalCollocPoint;
 
     Representation repr = this.getRepresentation(); // Ok
     
@@ -610,47 +619,57 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     gradPhiMatrix = ((BemAnalysisModel) am)
         .getSymmetricPartOfAGradientVectorAsMatrix(graPhiVector);
     
-    IMatrix mMatrix = this.calcMmatrix(collPoint); // Ok
+    //------------------------------------------------------------------------------- // Ok
     
-    IMatrix matrixAux11 = gradPhiMatrix.mul2(mMatrix); // Ok
+    IMatrix mMatrix = this.calcMmatrix(collPoint);
+    
+    IMatrix matrixAux1 = gradPhiMatrix.mul2(mMatrix);
+    
+    matrixAux1.scale(-1.0);
+    
+    //------------------------------------------------------------------------------- // Ok
     
     IMatrix natCoordGradMatrix = this.calcNatCoordGradMatrix(collPoint);
     
     IMatrix mGradMatrix = this.calcMgradMatrix(collPoint);
     
-    IMatrix matrixAux12 = natCoordGradMatrix.mul2(mGradMatrix); // Ok
+    IMatrix matrixAux2 = natCoordGradMatrix.mul2(mGradMatrix); // Ok
     
-    matrixAux12.scale(-this.mFunctionValues.get(i)/2); // Ok
+    matrixAux2.scale(this.mFunctionValues.get(i)/2); // Ok
+    
+    //------------------------------------------------------------------------------- // Ok
 
-    IMatrix matrixAux1 = matrixAux11.add2(matrixAux12); // Ok
+    IMatrix matrixAux3 = matrixNc.mul2(mMatrix);
+    
+    matrixAux3.scale2(1.0 / this.discontBandwidth);
+    
+    //------------------------------------------------------------------------------- // Ok
+    
+    IMatrix matrixAux4 = new IMatrix(matrixAux1);
+    
+    matrixAux4.add(matrixAux2);
+    
+    matrixAux4.add(matrixAux3);
+    
+    //------------------------------------------------------------------------------- // Ok
 
-    IMatrix matrixAux13 = new IMatrix(matrixAux1);
+    IMatrix matrixAux5 = matrixInterfaceEt.mul2(matrixAux4);
 
-    matrixAux1.scale(-1.0); // Ok
-
-    IMatrix matrixAux21 = matrixNc.scale2(1.0 / this.discontBandwidth);
-
-    IMatrix matrixAux2 = matrixAux21.mul2(mMatrix); // Ok
-
-    IMatrix matrixAux3 = matrixAux1.add2(matrixAux2); // Ok
-
-    IMatrix matrixAux4 = matrixInterfaceEt.mul2(matrixAux3);
-
-    matrixAux4.scale(-1.0); // Ok
+    matrixAux5.scale(-1.0);
+    
+    //------------------------------------------------------------------------------- // Ok
    
     IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
     
-    IMatrix matrixAux5 = matrixEo.mul2(matrixAux13);
-
-    matrixAux5.scale(-1.0);
-
-    IMatrix matrixAux6 = matrixAux5.add2(matrixAux4);
+    matrixAux5.add(matrixEo.mul2(matrixAux1));
     
-    IMatrix matrixAux7 = mbNcT.mul2(matrixAux6);
+    matrixAux5.add(matrixEo.mul2(matrixAux2));
+    
+    tangOpFinalCollocPoint = mbNcT.mul2(matrixAux5);
     
       for(int j=0; j<8; j++){
-        tangOpFinal.setElement(2*i, j, matrixAux7.getElement(0, j));
-        tangOpFinal.setElement((2*i)+1, j, matrixAux7.getElement(1, j));
+        tangOpFinal.setElement(2*i, j, tangOpFinalCollocPoint.getElement(0, j));
+        tangOpFinal.setElement((2*i)+1, j, tangOpFinalCollocPoint.getElement(1, j));
       }
 
     }
@@ -698,10 +717,13 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     
     dM1dE = (0.25)*(-1+n);
     dM1dN = (0.25)*(-1+e);   
+    
     dM2dE = (0.25)*(1-n);
-    dM2dN = (0.25)*(-1-e);   
+    dM2dN = (0.25)*(-1-e);
+    
     dM3dE = (0.25)*(1+n);
     dM3dN = (0.25)*(1+e);
+  
     dM4dE = (0.25)*(-1-n);
     dM4dN = (0.25)*(1-e);
     
@@ -808,35 +830,43 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       
     } else {
       
-      updateBandwidthFromInelasticLaw(); // Ok
-      this.updateDiplacementJump(strain); // Ok
-      IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs()); // Ok
+      updateBandwidthFromInelasticLaw(); 
+      this.updateDiplacementJump(strain); 
+      IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs()); 
       
-      IVector regStrain = new IVector(strain); // Ok
+      IVector regStrain = new IVector(strain); 
       
       IMatrix mdPhi = ((BemAnalysisModel) am)
-          .getSymmetricPartOfAGradientVectorAsMatrix(this.geometricGradient.get(4)); // 
+          .getSymmetricPartOfAGradientVectorAsMatrix(this.geometricGradient.get(4)); 
    
-      IMatrix mMatrix = this.calcMmatrix(new IPoint3d(0.0,0.0)); // Ok
+      IMatrix mMatrix = this.calcMmatrix(new IPoint3d(0.0,0.0)); 
       
-      IMatrix mGmatrix = this.calcMgradMatrix(new IPoint3d(0.0,0.0)); // Ok
+      IMatrix mGmatrix = this.calcMgradMatrix(new IPoint3d(0.0,0.0));
       
-      IMatrix natCoordGradMatrix = this.calcNatCoordGradMatrix(new IPoint3d(0.0,0.0)); // Ok
+      IMatrix natCoordGradMatrix = this.calcNatCoordGradMatrix(new IPoint3d(0.0,0.0));
       
-      IMatrix matrixAux11 = mdPhi.mul2(mMatrix); // Ok
+      //-----------------------------------------------------------------------------------------------------
+      
+      IMatrix matrixAux1 = mdPhi.mul2(mMatrix);
+      
+      IVector vectorAux1 = matrixAux1.mul(this.displJump);
+      
+      vectorAux1.scale(-1.0);
 
-      IMatrix matrixAux12 = natCoordGradMatrix.mul2(mGmatrix); // Ok
+      //-----------------------------------------------------------------------------------------------------
       
-      IMatrix matrixAux13 = matrixAux12.scale2(-this.mFunctionValues.get(4)/2);
-          
-      IMatrix matrixAux1 = matrixAux11.add2(matrixAux13); // Ok
+      IMatrix matrixAux2 = natCoordGradMatrix.mul2(mGmatrix); 
       
-      IVector matrixAux2 = matrixAux1.mul(this.displJump);
+      IVector vectorAux2 = matrixAux2.mul(this.displJump);
       
-      matrixAux2.scale(-1.0);
+      vectorAux2.scale(this.mFunctionValues.get(4)/2);
       
-      regStrain.add(matrixAux2); // Ok
-    
+      //-----------------------------------------------------------------------------------------------------
+      
+      regStrain.add(vectorAux1); 
+      
+      regStrain.add(vectorAux2); 
+   
       IVector stress = matrixEo.mul(regStrain);
       
       stress = am.modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
@@ -917,12 +947,12 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
     if (this.getDiscontActiveStatus()) {
 
-      IMatrix dfduT = this.getTangOpForInterfaceEquilibriumEqEvaluationNew();
-      
       //----------------------------------------------------------------------------------------------------
       //IMatrix dfduT = this.getTangOpForInterfaceEquilibriumEqEvaluation();
       //IMatrix dfduTInv = dfduT.inverse();
       //----------------------------------------------------------------------------------------------------
+      
+      IMatrix dfduT = this.getTangOpForInterfaceEquilibriumEqEvaluationNew();
       
       IMatrix dfdu = new IMatrix(dfduT);
       dfduT.transpose();
@@ -930,47 +960,49 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       IMatrix a_aT = dfdu.mul2(dfduT);
       IMatrix a_aT_inv = a_aT.inverse();
       
-      IMatrix aT_a_aT_inv = dfduT.mul2(a_aT_inv);
+      IMatrix dfduTInv = dfduT.mul2(a_aT_inv);
       
-      IMatrix mDPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient.get(4)); // Ok
-      IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal); // Ok
-      mbNcT.transpose(); // Ok
+      //----------------------------------------------------------------------------------------------------
       
-      IMatrix mInterfaceEt = repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables()); // Ok
-      mInterfaceEt = am.modifyDualInternalVariablesOperator(mInterfaceEt, this.getGeometricProperties()); // Ok
+      IMatrix mDPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient.get(4)); 
+      IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal); 
+      mbNcT.transpose();
+      
+      IMatrix mInterfaceEt = repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables()); 
+      mInterfaceEt = am.modifyDualInternalVariablesOperator(mInterfaceEt, this.getGeometricProperties()); 
 
       mInterfaceEt.scale(-1.0); // Ok
       IMatrix mAux1 = mEo.add2(mInterfaceEt); // Ok
-      IMatrix mAux2 = mbNcT.mul2(mAux1); // Ok
+      IMatrix dFde = mbNcT.mul2(mAux1); // Ok
       
-    //----------------------------------------------------------------------------------------------------
-      //IMatrix dFde = this.fillsDfDeMatrix(mAux2); 
-    //----------------------------------------------------------------------------------------------------
+      //----------------------------------------------------------------------------------------------------
+      //IMatrix dFdeTotal = this.fillsDfDeMatrix(dFde); 
+      //----------------------------------------------------------------------------------------------------
       
-      IMatrix mAux3 = aT_a_aT_inv.mul2(mAux2); // Error
+      IMatrix mAux2 = dfduTInv.mul2(dFde); // Error
       
-    //----------------------------------------------------------------------------------------------------
-      //IMatrix mAux3 = dfduTInv.mul2(dFde); // Error
-    //----------------------------------------------------------------------------------------------------
+      //----------------------------------------------------------------------------------------------------
+      //IMatrix mAux2 = dfduTInv.mul2(dFdeTotal); // Error
+      //----------------------------------------------------------------------------------------------------
       
       IMatrix mMatrix = this.calcMmatrix(new IPoint3d(0.0,0.0));
       IMatrix natCoordGradMatrix = this.calcNatCoordGradMatrix(new IPoint3d(0.0,0.0));
       IMatrix mGradMatrix = this.calcMgradMatrix(new IPoint3d(0.0,0.0));
           
-      IMatrix mAux4 = mDPhi.mul2(mMatrix);
+      IMatrix mAux3 = mDPhi.mul2(mMatrix);
 
-      IMatrix mAux5 = natCoordGradMatrix.mul2(mGradMatrix);
-      mAux5.scale(-mFunctionValues.get(4)/2);
+      IMatrix mAux4 = natCoordGradMatrix.mul2(mGradMatrix);
+      mAux4.scale(-mFunctionValues.get(4)/2);
       
-      IMatrix mAux6 = mAux4.add2(mAux5);
+      IMatrix dEdu = mAux3.add2(mAux4);
       
-      IMatrix mAux7 = mAux6.mul2(mAux3);
+      IMatrix mAux5 = dEdu.mul2(mAux2);
       
-      mAux7.scale(-1.0);
+      mAux5.scale(-1.0);
       
-      IMatrix mI = new IMatrix(mAux7.getNumRow(), mAux7.getNumCol());
+      IMatrix mI = new IMatrix(mAux5.getNumRow(), mAux5.getNumCol());
       mI.setIdentity();
-      mEo.mul(mI.add2(mAux7));
+      mEo.mul(mI.add2(mAux5));
 
     }
 
@@ -978,69 +1010,87 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
   }
   
-  public IMatrix getTangOpForInterfaceEquilibriumEqEvaluationNew() throws Exception { // Verified in 27/06/2018
+public IMatrix getTangOpForInterfaceEquilibriumEqEvaluationNew() throws Exception { // Verified in 27/06/2018
     
+    IMatrix tangOpFinalCollocPoint;
+
     Representation repr = this.getRepresentation();
-    AnalysisModel am = repr.getAnalysisModel();
+    
+    AnalysisModel am = repr.getAnalysisModel(); 
     
     IMatrix matrixNc = ((BemAnalysisModel) am)
         .getSymmetricPartOfAGradientVectorAsMatrix(discontNormal);
     
-    IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
+    IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal); 
     
-    mbNcT.transpose();
+    mbNcT.transpose(); 
     
     IMatrix matrixInterfaceEt = repr.getCm()
-        .mountCt(am, this.getMaterial(), repr.getConstitutiveVariables());
+        .mountCt(am, this.getMaterial(), repr.getConstitutiveVariables()); 
     
     matrixInterfaceEt = am
-        .modifyDualInternalVariablesOperator(matrixInterfaceEt, this.getGeometricProperties());
+        .modifyDualInternalVariablesOperator(matrixInterfaceEt, this.getGeometricProperties()); 
     
-    IVector graPhiVector = this.geometricGradient.get(4);
-    IPoint3d collPoint = new IPoint3d(0.0,0.0);
+    IVector graPhiVector;
+    IPoint3d collPoint;
+    IMatrix gradPhiMatrix;
     
-    IMatrix gradPhiMatrix = ((BemAnalysisModel) am)
+    graPhiVector = this.geometricGradient.get(4);
+    collPoint = this.collPointsListNatCoord.get(4);
+
+    gradPhiMatrix = ((BemAnalysisModel) am)
         .getSymmetricPartOfAGradientVectorAsMatrix(graPhiVector);
     
-    IMatrix mMatrix = this.calcMmatrix(collPoint); 
+    //------------------------------------------------------------------------------- // Ok
     
-    IMatrix matrixAux11 = gradPhiMatrix.mul2(mMatrix);
+    IMatrix mMatrix = this.calcMmatrix(collPoint);
+    
+    IMatrix matrixAux1 = gradPhiMatrix.mul2(mMatrix);
+    
+    matrixAux1.scale(-1.0);
+    
+    //------------------------------------------------------------------------------- // Ok
     
     IMatrix natCoordGradMatrix = this.calcNatCoordGradMatrix(collPoint);
     
     IMatrix mGradMatrix = this.calcMgradMatrix(collPoint);
     
-    IMatrix matrixAux12 = natCoordGradMatrix.mul2(mGradMatrix); 
+    IMatrix matrixAux2 = natCoordGradMatrix.mul2(mGradMatrix); // Ok
     
-    matrixAux12.scale(-this.mFunctionValues.get(4)/2); 
+    matrixAux2.scale(this.mFunctionValues.get(4)/2); // Ok
+    
+    //------------------------------------------------------------------------------- // Ok
 
-    IMatrix matrixAux1 = matrixAux11.add2(matrixAux12); 
+    IMatrix matrixAux3 = matrixNc.mul2(mMatrix);
+    
+    matrixAux3.scale2(1.0 / this.discontBandwidth);
+    
+    //------------------------------------------------------------------------------- // Ok
+    
+    IMatrix matrixAux4 = new IMatrix(matrixAux1);
+    
+    matrixAux4.add(matrixAux2);
+    
+    matrixAux4.add(matrixAux3);
+    
+    //------------------------------------------------------------------------------- // Ok
 
-    IMatrix matrixAux13 = new IMatrix(matrixAux1);
-
-    matrixAux1.scale(-1.0); 
-    
-    IMatrix matrixAux21 = matrixNc.scale2(1.0 / this.discontBandwidth);
-
-    IMatrix matrixAux2 = matrixAux21.mul2(mMatrix);
-    
-    IMatrix matrixAux3 = matrixAux1.add2(matrixAux2); 
-    
-    IMatrix matrixAux4 = matrixInterfaceEt.mul2(matrixAux3);
-
-    matrixAux4.scale(-1.0);
-    
-    IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
-    
-    IMatrix matrixAux5 = matrixEo.mul2(matrixAux13);
+    IMatrix matrixAux5 = matrixInterfaceEt.mul2(matrixAux4);
 
     matrixAux5.scale(-1.0);
     
-    IMatrix matrixAux6 = matrixAux5.add2(matrixAux4);
+    //------------------------------------------------------------------------------- // Ok
+   
+    IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
     
-    IMatrix matrixAux7 = mbNcT.mul2(matrixAux6);
+    matrixAux5.add(matrixEo.mul2(matrixAux1));
+    
+    matrixAux5.add(matrixEo.mul2(matrixAux2));
+    
+    tangOpFinalCollocPoint = mbNcT.mul2(matrixAux5);
+ 
 
-    return matrixAux7;
+    return tangOpFinalCollocPoint;
 
   }
   
