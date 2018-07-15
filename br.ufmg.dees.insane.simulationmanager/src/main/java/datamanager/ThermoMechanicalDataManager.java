@@ -25,6 +25,28 @@ public class ThermoMechanicalDataManager extends GeneralDataManager {
   public ThermoMechanicalDataManager() {
     super();
   }
+  
+  /**
+   * Fill the key TEMPERATURE at each ElementNode with the values
+   * calculated during the thermal analysis.
+   */
+  public void fillTemperatureOnElementNodes() {
+    //Auxiliary fields
+    Element auxElement;   
+    ElementNode auxNode;
+    Iterator<ElementNode> incidenceIterator;
+    Iterator<Element> elementListIterator = model.getElementsList().iterator();    
+    while (elementListIterator.hasNext()) {
+      auxElement = elementListIterator.next();
+      incidenceIterator = auxElement.getIncidence().iterator(); 
+      while (incidenceIterator.hasNext()) {
+        auxNode = incidenceIterator.next();
+        auxNode.addNodeValues(
+            ElementNode.TEMPERATURE,
+            (DoublePointValues)(auxNode.getNode().getNodeValues(ElementNode.STATE_VARIABLE)));
+      }   
+    }
+  }
 
 
   /**
