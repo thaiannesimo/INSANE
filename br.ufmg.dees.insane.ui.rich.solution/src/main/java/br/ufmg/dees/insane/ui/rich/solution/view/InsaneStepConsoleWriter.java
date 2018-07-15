@@ -325,11 +325,18 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
       this.textArea.append(s);
       cont++;
     } else {
+      //TODO: REVIEW THE CODE BELOW.
       s = bundle.getString("swSteadyState") + " \n";
       s += bundle.getString("swSolvingFor") + " " + bundle.getString("swLoadComb") + " " + bundle.getString("swNo")
-          + " " + ((Model) o).getLoadCombinationsList().get(cont).getLabel() + "\n";
-      s += bundle.getString("gmFile") + " \"" + "LoadComb" + ((Model) o).getLoadCombinationsList().get(cont).getLabel()
-          + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
+          + " " + "xxx" + "\n";
+      s += bundle.getString("gmFile") + " \"" + "LoadComb" + "XXX"
+          + "\" " + bundle.getString("swSuccessSaved") + "\n\n";     
+      
+//      s = bundle.getString("swSteadyState") + " \n";
+//      s += bundle.getString("swSolvingFor") + " " + bundle.getString("swLoadComb") + " " + bundle.getString("swNo")
+//          + " " + ((Model) o).getLoadCombinationsList().get(cont).getLabel() + "\n";
+//      s += bundle.getString("gmFile") + " \"" + "LoadComb" + ((Model) o).getLoadCombinationsList().get(cont).getLabel()
+//          + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
 
       this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight() + 50);
       this.textArea.append(s);

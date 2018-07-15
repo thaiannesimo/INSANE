@@ -614,14 +614,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       //********************************************************************** 
       // BEGIN <<  FemSimulationManager >>        
       //**********************************************************************
-        if (simulationManager instanceof FemSimulationManager) {
+        if ((simulationManager.getClass().getSimpleName()).equalsIgnoreCase(FemSimulationManager.getClassName())) {
           //Set the reference to the model
           ((FemSimulationManager) simulationManager).getDataManager().setModel(model);
           //Set the reference to the conditions
           ((FemSimulationManager) simulationManager).getDataManager().setConditions(conditions);
           //Set the reference to solution
           ((FemSimulationManager) simulationManager).setSolution(solution);
-        }
+       
         
         //Fill the combinations list
         OMElement combSetsList = simulationManagerElement.getFirstChildWithName(new QName(ns, "CombinationsList"));
@@ -652,7 +652,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             conditions.addCombinationSet(combinationSet);
           }    // end of Read each "<CombinationSet ...>"   
         } // end of while (combSetsListIter.hasNext())
-        
+      }
         //********************************************************************** 
         // END <<  FemSimulationManager >>        
         //**********************************************************************           
@@ -660,15 +660,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       //********************************************************************** 
       // BEGIN <<  ThermoMechanicalSimulationManager >>        
       //**********************************************************************
-        if(simulationManager instanceof ThermoMechanicalSimulationManager) {
+        if((simulationManager.getClass().getSimpleName()).equalsIgnoreCase(ThermoMechanicalSimulationManager.getClassName())) {
           //Set the reference to the model
           ((ThermoMechanicalSimulationManager) simulationManager).getDataManager().setModel(model);
           //Set the reference to the conditions
           ((ThermoMechanicalSimulationManager) simulationManager).getDataManager().setConditions(conditions);
-          
+
           OMElement analysisModelsElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "GlobaAnalysisModels"));
-          if ((!(analysisModelsElement == null)) && simulationManager
-              instanceof ThermoMechanicalSimulationManager) {
+          if (!(analysisModelsElement == null)) {
             //Read <ThermoMechanicalAnalysisModel>
             OMElement mainAnalysisModelElement = analysisModelsElement.getFirstChildWithName(new QName(ns, "ThermoMechanicalAnalysisModel"));
             if (!(mainAnalysisModelElement == null)) {
@@ -723,80 +722,83 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               ((ThermoMechanicalSimulationManager)simulationManager).setMechanicalProblemDriver(ProblemDriver.createInstance(text));  
             }                   
           }
-        }               
-        
-        //Set the solution
-        OMElement solversElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "Solvers"));   
-        if ((!(solversElement == null)) && simulationManager
-            instanceof ThermoMechanicalSimulationManager) {
-          //Read <ThermalSolver>
-          OMElement thermalSolverElement = solversElement
-              .getFirstChildWithName(new QName(ns, "ThermalSolver"));
-          if (!(thermalSolverElement == null)) {
-            text = thermalSolverElement.getText().trim();
-            ((ThermoMechanicalSimulationManager)simulationManager).setThermalSolution(Solution.createInstance(text));  
+
+
+          //Set the solution
+          OMElement solversElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "Solvers"));   
+          if ((!(solversElement == null)) && simulationManager
+              instanceof ThermoMechanicalSimulationManager) {
+            //Read <ThermalSolver>
+            OMElement thermalSolverElement = solversElement
+                .getFirstChildWithName(new QName(ns, "ThermalSolver"));
+            if (!(thermalSolverElement == null)) {
+              OMElement thermalSolutionElement = thermalSolverElement.getFirstChildWithName(new QName(ns, "Solution"));
+              Solution thermalSolution = getSolutionFromOMElement(thermalSolutionElement, ns);
+              ((ThermoMechanicalSimulationManager)simulationManager).setThermalSolution(thermalSolution);  
+            }
+            //Read <MechanicalSolver>
+            OMElement mechanicalSolverElement = solversElement
+                .getFirstChildWithName(new QName(ns, "MechanicalSolver"));
+            if (!(mechanicalSolverElement == null)) {
+              OMElement mechanicalSolutionElement = mechanicalSolverElement.getFirstChildWithName(new QName(ns, "Solution"));
+              Solution mechanicalSolution = getSolutionFromOMElement(mechanicalSolutionElement, ns);
+              ((ThermoMechanicalSimulationManager)simulationManager).setMechanicalSolution(mechanicalSolution);  
+            }                   
+          }        
+
+          //Fill the combinations list
+          OMElement combSetsList = simulationManagerElement.getFirstChildWithName(new QName(ns, "CombinationsList"));
+          if (!(combSetsList == null)) {
+            Iterator<OMElement> combSetsListIter = combSetsList.getChildElements();       
+            while (combSetsListIter.hasNext()) {
+              // Read each "<CombinationSet ...>"                              
+              OMElement xmlElement = combSetsListIter.next();
+              String combSetLabel = xmlElement.getAttributeValue(new QName(null, "label")).trim();
+              CombinationSet combinationSet = new CombinationSet(combSetLabel);
+              if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("CombinationSet"))) {            
+                //Read the <BoundaryConditionSet>
+                OMElement bcXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "BoundaryConditionSet"));
+                if (!(bcXmlElement == null)) {            
+                  String label = bcXmlElement.getAttributeValue(new QName(null, "label")).trim();
+                  String stateVarBcCombinationId = bcXmlElement.getAttributeValue(new QName(null, "StateVarBcCombinationId")).trim();
+                  String dualVarBcCombinationId = bcXmlElement.getAttributeValue(new QName(null, "DualVarBcCombinationId")).trim();
+                  BoundaryConditionsSet bcSet = new BoundaryConditionsSet(
+                      label, stateVarBcCombinationId, dualVarBcCombinationId);
+                  conditions.addBoundaryConditionsSet(bcSet);
+                  combinationSet.setBoundaryConditionSetId(label);
+                }
+                //Read the <InitialConditionSet>
+                OMElement icXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "InitialConditionSet"));
+                if (!(icXmlElement == null)) {            
+                  String label = icXmlElement.getAttributeValue(new QName(null, "label")).trim();
+                  combinationSet.setInitialConditionSetId(label);
+                }
+                conditions.addCombinationSet(combinationSet);
+              }    // end of Read each "<CombinationSet ...>"   
+            } // end of while (combSetsListIter.hasNext()) {       
+            //Read <MultiphysicsCombinationsList>
+            OMElement multiphysicsCombElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "MultiphysicsCombinationsList"));
+            if ((!(multiphysicsCombElement == null)) && simulationManager
+                instanceof ThermoMechanicalSimulationManager) {
+              Iterator<OMElement> multiphysicsCombListIter = multiphysicsCombElement.getChildElements();
+              while (multiphysicsCombListIter.hasNext()) {
+                // Read each "<MultiphysicsBcSet ...>"
+                OMElement xmlElement = multiphysicsCombListIter.next();
+                if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("MultiphysicsBcSet"))) {                      
+                  String label = xmlElement.getAttributeValue(new QName(null, "label")).trim();
+                  String thermalBcSetId = xmlElement.getAttributeValue(new QName(null, "ThermalBcSetId")).trim();
+                  String structuralBcSetId = xmlElement.getAttributeValue(new QName(null, "StructuralBcSetId")).trim();
+                  MultiphysicsBcSet multiBcSet = new MultiphysicsBcSet(
+                      label, thermalBcSetId, structuralBcSetId);
+                  conditions.addMultiphysicsBcSet(multiBcSet);
+                } // end of Read each "<BoundaryConditionSet ...>"
+              } // end of while (bcSetsListIter.hasNext()) {
+            }
           }
-          //Read <MechanicalProblemDriver>
-          OMElement mechanicalSolverElement = solversElement
-              .getFirstChildWithName(new QName(ns, "MechanicalSolver"));
-          if (!(mechanicalSolverElement == null)) {
-            text = mechanicalSolverElement.getText().trim();
-            ((ThermoMechanicalSimulationManager)simulationManager).setMechanicalSolution(Solution.createInstance(text));  
-          }                   
-        }        
-        
-        //Fill the combinations list
-        combSetsList = simulationManagerElement.getFirstChildWithName(new QName(ns, "CombinationsList"));
-        if (!(combSetsList == null)) {
-        combSetsListIter = combSetsList.getChildElements();       
-        while (combSetsListIter.hasNext()) {
-          // Read each "<CombinationSet ...>"                              
-          OMElement xmlElement = combSetsListIter.next();
-          String combSetLabel = xmlElement.getAttributeValue(new QName(null, "label")).trim();
-          CombinationSet combinationSet = new CombinationSet(combSetLabel);
-          if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("CombinationSet"))) {            
-            //Read the <BoundaryConditionSet>
-            OMElement bcXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "BoundaryConditionSet"));
-            if (!(bcXmlElement == null)) {            
-              String label = bcXmlElement.getAttributeValue(new QName(null, "label")).trim();
-              String stateVarBcCombinationId = bcXmlElement.getAttributeValue(new QName(null, "StateVarBcCombinationId")).trim();
-              String dualVarBcCombinationId = bcXmlElement.getAttributeValue(new QName(null, "DualVarBcCombinationId")).trim();
-              BoundaryConditionsSet bcSet = new BoundaryConditionsSet(
-                  label, stateVarBcCombinationId, dualVarBcCombinationId);
-              conditions.addBoundaryConditionsSet(bcSet);
-              combinationSet.setBoundaryConditionSetId(label);
-            }
-            //Read the <InitialConditionSet>
-            OMElement icXmlElement = xmlElement.getFirstChildWithName(new QName(ns, "InitialConditionSet"));
-            if (!(icXmlElement == null)) {            
-              String label = icXmlElement.getAttributeValue(new QName(null, "label")).trim();
-              combinationSet.setInitialConditionSetId(label);
-            }
-            conditions.addCombinationSet(combinationSet);
-          }    // end of Read each "<CombinationSet ...>"   
-        } // end of while (combSetsListIter.hasNext()) {       
-        //Read <MultiphysicsCombinationsList>
-        OMElement multiphysicsCombElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "MultiphysicsCombinationsList"));
-        if ((!(multiphysicsCombElement == null)) && simulationManager
-            instanceof ThermoMechanicalSimulationManager) {
-          Iterator<OMElement> multiphysicsCombListIter = multiphysicsCombElement.getChildElements();
-          while (multiphysicsCombListIter.hasNext()) {
-            // Read each "<MultiphysicsBcSet ...>"
-            OMElement xmlElement = multiphysicsCombListIter.next();
-            if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("MultiphysicsBcSet"))) {                      
-              String label = xmlElement.getAttributeValue(new QName(null, "label")).trim();
-              String thermalBcSetId = xmlElement.getAttributeValue(new QName(null, "ThermalBcSetId")).trim();
-              String structuralBcSetId = xmlElement.getAttributeValue(new QName(null, "StructuralBcSetId")).trim();
-              MultiphysicsBcSet multiBcSet = new MultiphysicsBcSet(
-                  label, thermalBcSetId, structuralBcSetId);
-              conditions.addMultiphysicsBcSet(multiBcSet);
-            } // end of Read each "<BoundaryConditionSet ...>"
-          } // end of while (bcSetsListIter.hasNext()) {
         }
-      }
         
       //Init the Assembler and set it on the solutions
-       ((ThermoMechanicalSimulationManager)simulationManager).initAssemblerOnSolutions();
+       ((ThermoMechanicalSimulationManager)simulationManager).initAssemblerAndSetOnSolutions();
       
       //end of if (!(xmlElement==null))  
       //********************************************************************** 
@@ -1397,14 +1399,37 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
     }
   }
-
+  
   /**
    * This method fill the solution.
    * @param fileName the with data.
    * @throws Exception The exception.
    */
-  @SuppressWarnings("unchecked")
   public void fillSolutionFromFile(String fileName) throws Exception {
+    try {
+      OMElement root = readXmlFile(fileName);
+      String ns = root.getNamespace().getNamespaceURI();
+
+      // ***TAGS FOR SOLUTION DATA INPUT***
+      // Read "<Solution ...>"
+      OMElement solElement = root.getFirstChildWithName(new QName(ns, "Solution"));
+      solution = getSolutionFromOMElement(solElement, ns);
+    } catch (Exception e) {
+      System.out.println("Error loading Solution from file!");
+    }
+  }
+  
+
+  /**
+   * This method instantiate and fill a solution component.
+   * @param solElement The OMElement pointing to the solution element in a XML file
+   * @param ns The XML file name space.
+   * @return An instance of a solution class. 
+   * @throws Exception The exception.
+   */
+  @SuppressWarnings("unchecked")
+  public Solution getSolutionFromOMElement(OMElement solElement, String ns) throws Exception {
+    Solution solution = null;
     Step step;
     IterativeStrategy is;
     IterativeStrategy[] isVector;
@@ -1413,12 +1438,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     ComputeInteractionIntegral interacInteg;
 
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
-
-      // ***TAGS FOR SOLUTION DATA INPUT***
-      // Read "<Solution ...>"
-      OMElement solElement = root.getFirstChildWithName(new QName(ns, "Solution"));
       if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("SteadyState")) {
         solution = new SteadyState();
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("InfluenceLine")) {
@@ -2009,11 +2028,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           }
         }
         ((InfluenceLine) solution).setSectionsMap(sectionsMap);
-      }
-
+      }      
     } catch (Exception e) {
       System.out.println("Error loading Solution from file!");
     }
+    return solution;
   }
 
   /**

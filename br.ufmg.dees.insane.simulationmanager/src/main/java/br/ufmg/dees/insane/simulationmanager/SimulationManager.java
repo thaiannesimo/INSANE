@@ -49,6 +49,11 @@ public abstract class SimulationManager extends Observable {
   protected HashMap<String, Solution> solutions;
   protected HashMap<String, DataManager> dataManagers;
   protected HashMap<String, Setuper> setupers;
+  
+  public static String getClassName() {
+    return "SimulationManager";
+  }
+
 
   /**
    * Constructor.
@@ -75,6 +80,11 @@ public abstract class SimulationManager extends Observable {
       Solution currentSolution,
       LoadCombination currentLc);
 
+  public abstract Model getCurrentModel();
+  
+  public abstract Conditions getCurrentConditions();
+  
+  public abstract Solution getCurrentSolution();
 
   /* Begin of Solutions' list auxiliary methods */  
   public void addSolution(String key, Solution s) {
@@ -118,6 +128,9 @@ public abstract class SimulationManager extends Observable {
     }     
     if (s.equals(FemSimulationManager.class.getSimpleName())) {    
       return new FemSimulationManager();    
+    }    
+    if (s.equals(ThermoMechanicalSimulationManager.class.getSimpleName())) {    
+      return new ThermoMechanicalSimulationManager();    
     } else {    
       return null;
     }

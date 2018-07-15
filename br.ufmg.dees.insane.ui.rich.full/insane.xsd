@@ -2612,15 +2612,28 @@
   <!-- ************************************************************************************************************************** -->   
     <xs:element name="Solvers">
 	  <xs:complexType>
-        <xs:all>
+	    <xs:all>
 	      <xs:element minOccurs="0" ref="ThermalSolver" />
-	      <xs:element minOccurs="0" ref="MechanicalSolver" />
-        </xs:all>
+		  <xs:element minOccurs="0" ref="MechanicalSolver" />
+	    </xs:all>  
 	  </xs:complexType>
     </xs:element>
 	
-	<xs:element name="ThermalSolver" type="xs:string" />
-	<xs:element name="MechanicalSolver" type="xs:string" />
+	<xs:element name="ThermalSolver">
+	  <xs:complexType>
+	    <xs:all>
+	      <xs:element ref="Solution" />   
+		</xs:all>
+      </xs:complexType>		  
+    </xs:element>
+	
+    <xs:element name="MechanicalSolver">
+	  <xs:complexType>
+	    <xs:all>
+	      <xs:element ref="Solution" />   
+		</xs:all>
+      </xs:complexType>	         	  
+    </xs:element>
 
   <!-- ************************************************************************************************************************** -->
   <!-- CombinationsList begin -->

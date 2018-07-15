@@ -30,6 +30,7 @@ import java.util.Iterator;
 
 import br.ufmg.dees.insane.conditions.BoundaryConditionsSet;
 import br.ufmg.dees.insane.conditions.CombinationSet;
+import br.ufmg.dees.insane.conditions.Conditions;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -56,6 +57,10 @@ public class FemSimulationManager extends SimulationManager {
   public static final String SETUPER = "SETUPER";
   public static final String DATA_MANAGER = "DATA_MANAGER";
   
+  
+  public static String getClassName() {
+    return "FemSimulationManager";
+  }
 
   /**
    * Constructor.
@@ -147,7 +152,23 @@ public class FemSimulationManager extends SimulationManager {
   public void generateOutput(Model currentModel, Solution currentSolution, LoadCombination currentLc) {
     this.setChanged();
     this.notifyObservers(new SolutionOutputMessage(currentModel, currentSolution, currentLc));    
+  }
+
+  @Override
+  public Model getCurrentModel() {
+    return this.dataManager.getModel();
+  }
+
+  @Override
+  public Conditions getCurrentConditions() {
+    return this.dataManager.getConditions();
+  }
+
+  @Override
+  public Solution getCurrentSolution() {
+    return this.solution;
   }  
+  
   
   
 

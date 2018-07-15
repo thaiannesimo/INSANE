@@ -102,28 +102,25 @@ public class FemSetuper extends Setuper {
   @Override
   public void applyBoundaryConditions(
       SimulationManager sm, String stateVarBcId, String dualVarBcId) {
-    this.applyStateVarBoundaryCondition((FemSimulationManager)sm, stateVarBcId);
-    this.applyDualVarBoundaryCondition((FemSimulationManager)sm, dualVarBcId);
+    this.applyStateVarBoundaryCondition(sm.getCurrentModel(), sm.getCurrentConditions().getStateVarBcCombination(stateVarBcId));
+    this.applyDualVarBoundaryCondition(sm.getCurrentModel(), sm.getCurrentSolution(), dualVarBcId);
   }
 
   /**
    * Auxiliary method to apply the current dual variable boundary condition.
    */
-  private void applyDualVarBoundaryCondition(FemSimulationManager sm,
+  private void applyDualVarBoundaryCondition(Model model, Solution solution,
       String dualVarBcId) {
-    LoadCombination lc = sm.getDataManager().getModel().getLoadCombination(dualVarBcId);
-    sm.getSolution().setLoadCombination(lc);
+    LoadCombination lc = model.getLoadCombination(dualVarBcId);    
+    solution.setLoadCombination(lc);
   }
 
   /**
    * Auxiliary method to apply the current state variable boundary condition.
    */
-  private void applyStateVarBoundaryCondition(FemSimulationManager sm,
-      String stateVarBcId) {
-    Conditions conditions = sm.getDataManager().getConditions();
-    Model model = sm.getDataManager().getModel();
-    StateVariableBoundaryConditionCombination svbcc = 
-        conditions.getStateVarBcCombination(stateVarBcId);
+  private void applyStateVarBoundaryCondition(
+      Model model,
+      StateVariableBoundaryConditionCombination svbcc) {
     Iterator<StateVariableBoundaryConditionCase> cases = 
         svbcc.getStateVariableBoundaryConditionCases().iterator();
     StateVariableBoundaryConditionCase bcCase;

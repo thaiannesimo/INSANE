@@ -26,17 +26,18 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
+import java.io.Serializable;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.material.LinearElasticOrthotropic;
+import br.ufmg.dees.insane.materialmedia.material.LinearThermoMechanicalIsotropicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.PolarLinearElasticIsotropic;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
-import java.io.Serializable;
-import java.util.HashMap;
 
 /**
  * Class representing LinearElasticConstModel.
@@ -93,7 +94,7 @@ public class LinearElasticConstModel extends ConstitutiveModel implements Serial
 
   @Override
   public void check(Material mat) throws MaterialNotValid {
-    if (!(mat instanceof LinearElasticIsotropic || mat instanceof LinearElasticOrthotropic || mat instanceof PolarLinearElasticIsotropic)) {
+    if (!(mat instanceof LinearElasticIsotropic || mat instanceof LinearElasticOrthotropic || mat instanceof PolarLinearElasticIsotropic || mat instanceof LinearThermoMechanicalIsotropicMaterial)) {
       throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
     }
   }

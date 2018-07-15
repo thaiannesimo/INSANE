@@ -2063,8 +2063,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * Removes all entries inside the list of degenerations, except the first.
    */
   public void resetDegenerationsList() {
-    for (int i = degenerations.size(); i > 0; i--) {
-      degenerations.remove(i);
+    for (int i = degenerations.size(); i > 1; i--) {
+      degenerations.remove(i - 1);
     }
   }
 

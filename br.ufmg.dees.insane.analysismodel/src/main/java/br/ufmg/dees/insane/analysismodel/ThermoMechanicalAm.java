@@ -225,7 +225,7 @@ public class ThermoMechanicalAm extends AnalysisModel {
 
   @Override
   public String getLabel() {
-    return "ThermoStructuralAm";
+    return "ThermoMechanicalAm";
   }
 
   @Override

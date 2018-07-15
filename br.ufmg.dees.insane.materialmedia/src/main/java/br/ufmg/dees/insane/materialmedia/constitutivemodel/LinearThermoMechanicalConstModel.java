@@ -153,7 +153,7 @@ public class LinearThermoMechanicalConstModel extends ConstitutiveModel {
 
   @Override
   public String getLabel() {
-    return "LinearThermoStructConstModel";    
+    return "LinearThermoMechanicalConstModel";    
   }
 
   @Override

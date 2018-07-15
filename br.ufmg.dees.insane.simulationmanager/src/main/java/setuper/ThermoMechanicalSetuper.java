@@ -27,8 +27,7 @@ public class ThermoMechanicalSetuper extends FemSetuper {
   @Override
   public void setUp(SimulationManager simulationManager) {
     ThermoMechanicalSimulationManager sm = (ThermoMechanicalSimulationManager)simulationManager;
-    Model model = sm.getDataManager().getModel();
-    Solution solution = sm.getThermalSolution();               
+    Model model = sm.getDataManager().getModel();         
     model.setProblemDriver(sm.getMechanicalProblemDriver());
     //Set information on elements:
     Iterator<Element> elemIterator = model.getElementsList().iterator();
@@ -40,8 +39,9 @@ public class ThermoMechanicalSetuper extends FemSetuper {
       this.setPhysicsOnAnalysisModels(model);
       this.setPhysicsOnConstitutiveModels(model);
       this.setPhysicsOnMaterials(model);
+      aux.resetDegenerationsList();
     }
-
+    model.init();
   }
 
   /**
@@ -106,7 +106,13 @@ public class ThermoMechanicalSetuper extends FemSetuper {
       PointValues restraints = node.getNodeValues(Node.RESTRAINTS);
       if (restraints != null) {
         for (int i = 0; i < ndof; i++) {
-          restraints.setPointValueAsBoolean(i, false);
+          if (restraints.getSize() < ndof) {
+            restraints.addPointValue(false);
+            restraints.setPointValueAsBoolean(i, false);
+          } else {
+            restraints.setPointValueAsBoolean(i, false);
+          }
+          
         }
       }
 
@@ -114,7 +120,92 @@ public class ThermoMechanicalSetuper extends FemSetuper {
       PointValues preStateVar = node.getNodeValues(Node.PRE_STATE_VARIABLE);
       if (preStateVar != null) {
         for (int i = 0; i < ndof; i++) {
-          preStateVar.setPointValueAsDouble(i, 0.0);
+          if (preStateVar.getSize() < ndof) {
+            preStateVar.addPointValue(0.0);
+            preStateVar.setPointValueAsDouble(i, 0.0);
+          } else {
+            preStateVar.setPointValueAsDouble(i, 0.0);
+          }          
+        }        
+      }
+      
+      //Reset the derived state variable to its default values; 
+      PointValues derivedStateVar = node.getNodeValues(Node.DERIVED_STATE_VARIABLE);
+      if (derivedStateVar != null) {
+        for (int i = 0; i < ndof; i++) {
+          if (derivedStateVar.getSize() < ndof) {
+            derivedStateVar.addPointValue(0.0);
+            derivedStateVar.setPointValueAsDouble(i, 0.0);
+          } else {
+            derivedStateVar.setPointValueAsDouble(i, 0.0);
+          }          
+        }        
+      }
+      
+      //Reset the derived state variable to its default values; 
+      PointValues dualVar = node.getNodeValues(Node.DUAL_VARIABLE);
+      if (dualVar != null) {
+        for (int i = 0; i < ndof; i++) {
+          if (dualVar.getSize() < ndof) {
+            dualVar.addPointValue(0.0);
+            dualVar.setPointValueAsDouble(i, 0.0);
+          } else {
+            dualVar.setPointValueAsDouble(i, 0.0);
+          }          
+        }        
+      }
+      
+      //Reset the derived state variable to its default values; 
+      PointValues equations = node.getNodeValues(Node.EQUATIONS);
+      if (equations != null) {
+        for (int i = 0; i < ndof; i++) {
+          if (equations.getSize() < ndof) {
+            equations.addPointValue(0);
+            equations.setPointValueAsDouble(i, 0);
+          } else {
+            equations.setPointValueAsDouble(i, 0);
+          }          
+        }        
+      }
+      
+      
+      //Reset the second derived state variable to its default values; 
+      PointValues secDerStateVar = node.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE);
+      if (secDerStateVar != null) {
+        for (int i = 0; i < ndof; i++) {
+          if (secDerStateVar.getSize() < ndof) {
+            secDerStateVar.addPointValue(0.0);
+            secDerStateVar.setPointValueAsDouble(i, 0.0);
+          } else {
+            secDerStateVar.setPointValueAsDouble(i, 0.0);
+          }          
+        }        
+      }
+      
+      //Reset the unknown dual variable to its default values; 
+      PointValues unknowDualVar = node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE);
+      if (unknowDualVar != null) {
+        for (int i = 0; i < ndof; i++) {
+          if (unknowDualVar.getSize() < ndof) {
+            unknowDualVar.addPointValue(0.0);
+            unknowDualVar.setPointValueAsDouble(i, 0.0);
+          } else {
+            unknowDualVar.setPointValueAsDouble(i, 0.0);
+          }          
+        }        
+      }
+      
+      
+      //Reset the state variable to its default values; 
+      PointValues stateVar = node.getNodeValues(Node.STATE_VARIABLE);
+      if (stateVar != null) {
+        for (int i = 0; i < ndof; i++) {
+          if (stateVar.getSize() < ndof) {
+            stateVar.addPointValue(0.0);
+            stateVar.setPointValueAsDouble(i, 0.0);
+          } else {
+            stateVar.setPointValueAsDouble(i, 0.0);
+          }          
         }        
       }
     }

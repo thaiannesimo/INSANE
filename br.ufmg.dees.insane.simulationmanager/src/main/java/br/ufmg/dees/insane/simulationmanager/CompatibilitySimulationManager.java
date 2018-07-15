@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.simulationmanager;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.conditions.Conditions;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -44,7 +45,7 @@ import simulationManagerMessages.SolutionOutputMessage;
  */
 public class CompatibilitySimulationManager extends SimulationManager {
 
-  
+
   //Local fields
   private Solution solution;
   private CompatibilitySetuper setuper;
@@ -61,7 +62,7 @@ public class CompatibilitySimulationManager extends SimulationManager {
    */
   public CompatibilitySimulationManager() {
     super();
-    
+
     //Instantiate the compatibility setuper
     this.setuper = new CompatibilitySetuper();
     super.addSetuper(SETUPER, setuper);
@@ -69,7 +70,7 @@ public class CompatibilitySimulationManager extends SimulationManager {
     this.dataManager = new GeneralDataManager();
     super.addDataManager(DATA_MANAGER, dataManager);
   }
-  
+
   /* Begin of DataManager's auxiliary methods */
   public GeneralDataManager getDataManager() {
     return dataManager;
@@ -80,7 +81,7 @@ public class CompatibilitySimulationManager extends SimulationManager {
     super.addDataManager(DATA_MANAGER, dataManager);
   }
   /* End of DataManager's auxiliary methods */
-  
+
   /* Begin of Solution's auxiliary methods */
   public Solution getSolution() {
     return solution;
@@ -114,7 +115,7 @@ public class CompatibilitySimulationManager extends SimulationManager {
       } catch (Exception e) {
         e.printStackTrace();
       }
-      
+
     }
   }
 
@@ -126,5 +127,20 @@ public class CompatibilitySimulationManager extends SimulationManager {
     this.setChanged();
     notifyObservers(new SolutionOutputMessage(currentModel, currentSolution, currentLc));    
   }
-  
+
+  @Override
+  public Model getCurrentModel() {
+    return this.dataManager.getModel();
+  }
+
+  @Override
+  public Conditions getCurrentConditions() {
+    return this.dataManager.getConditions();
+  }
+
+  @Override
+  public Solution getCurrentSolution() {
+    return this.solution;
+  }
+
 }

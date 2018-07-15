@@ -23,9 +23,9 @@ public class ThermalSetuper extends FemSetuper {
   public void setUp(SimulationManager simulationManager) {
     ThermoMechanicalSimulationManager sm = (ThermoMechanicalSimulationManager)simulationManager;
     Model model = sm.getDataManager().getModel();
-    Solution solution = sm.getThermalSolution();    
-    Assembler assembler = initAssembler(model, solution);
-    solution.setAssembler(assembler);    
+    //Solution solution = sm.getThermalSolution();    
+    //Assembler assembler = initAssembler(model, solution);
+    //solution.setAssembler(assembler);    
     model.setProblemDriver(sm.getThermalProblemDriver());
     //Set information on elements:
     Iterator<Element> elemIterator = model.getElementsList().iterator();
