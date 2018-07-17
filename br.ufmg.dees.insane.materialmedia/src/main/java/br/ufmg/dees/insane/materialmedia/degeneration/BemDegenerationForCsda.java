@@ -100,7 +100,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
   //m function values in 5 colocation points
   private ArrayList<Double> mFunctionValues;
   
-  IMatrix matrixNodalCartCoords;;
+  IMatrix matrixNodalCartCoords;
   
   //private ArrayList<IPoint3d>
   private ArrayList<IPoint3d> fourCollocPointsNatCoord; 
@@ -511,62 +511,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
   }
   
-  public IVector getResidualDiscontEquilibriumVectorOriginal(IVector regStrain) throws Exception {
-
-    Representation repr = this.getRepresentation();
-    AnalysisModel am = repr.getAnalysisModel();
-    
-    IVector graPhiVector = new IVector(0);
-    IPoint3d collPoint;
-    IMatrix gradPhiMatrix;
-    
-    for(int i=0; i<4; i++){
-      if((i == 0) || (i == 1)){
-        
-        graPhiVector = this.geometricGradient.get(0);
-        collPoint = this.collPointsListNatCoord.get(0);
-        
-      }else{
-        
-        graPhiVector = this.geometricGradient.get(1);
-        collPoint = this.collPointsListNatCoord.get(1);
-      }
-    }
-
-
-    IMatrix mdPhi = ((BemAnalysisModel) am)
-        .getSymmetricPartOfAGradientVectorAsMatrix(graPhiVector);
-    
-    IMatrix matrixNc = ((BemAnalysisModel) am)
-        .getSymmetricPartOfAGradientVectorAsMatrix(discontNormal);
-    
-    IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
-    mbNcT.transpose();
-
-    IVector vdPhiJumpU = mdPhi.mul(displJump);
-
-    IVector interfaceStrain = new IVector(regStrain);
-    interfaceStrain.add(vdPhiJumpU.scale2(-1.0));
-    interfaceStrain.add((matrixNc.mul(displJump)).scale2(1.0 / discontBandwidth));
-
-    IVector interfaceStress = repr.getCm().mountDualInternalVariableVector(interfaceStrain, am,
-        this.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
-    interfaceStress = am.modifyDualInternalVariablesVector(interfaceStress,
-        this.getGeometricProperties());
-
-    IVector resid = new IVector(interfaceStress.scale2(-1.0));
-    IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
-    resid.add(matrixEo.mul(regStrain));
-    resid.add((matrixEo.mul(vdPhiJumpU)).scale2(-1.0));
-
-    IVector resDiscontEqVector = mbNcT.mul(resid);
-
-    return resDiscontEqVector;
-
-  }
   
-  
-
   /**
    * A method to evaluates the tangential operator for linearization of the
    * discontinuity surface equilibrium equation, used in Newton's method.
@@ -607,11 +552,11 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       //graPhiVector = this.geometricGradient.get(0);
       //collPoint = this.collPointsListNatCoord.get(0);
       
-    //}else{
+      //}else{
       
-      //graPhiVector = this.geometricGradient.get(1);
-      //collPoint = this.collPointsListNatCoord.get(1);
-    //}
+        //graPhiVector = this.geometricGradient.get(1);
+        //collPoint = this.collPointsListNatCoord.get(1);
+      //}
     
     graPhiVector = this.geometricGradient.get(i);
     collPoint = this.collPointsListNatCoord.get(i);
@@ -677,7 +622,6 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     return tangOpFinal;
 
   }
-  
 
   
   public IMatrix calcMmatrix(IPoint3d pNatCoord){ // Verified 20/06/2018
@@ -806,8 +750,6 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     
   }
   
- 
-  
   // --------------------------------------------------------------------
 
   // (* Stresses and Tangent Operator. *)
@@ -878,6 +820,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     }
 
   }
+  
 
   @Override
   public IMatrix mountCt() throws Exception { // Verified in 19/06/2018

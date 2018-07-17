@@ -424,8 +424,27 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     
     //-----------------------------------------------------------------------------------------------------------------------
     //5 different collocation points and 5 M function values
-    this.calcCollPointsCartCoordFourDifferentPoints();
-    this.calcMfunctionValuesFourDifferentCollocationPoints();
+    //this.calcCollPointsCartCoordFourDifferentPoints();
+    //this.calcMfunctionValuesFourDifferentCollocationPoints();
+    //-----------------------------------------------------------------------------------------------------------------------
+    
+    //-----------------------------------------------------------------------------------------------------------------------
+    //null n Value and nodal points evaluation
+    this.collPointsListNatCoord.add(new IPoint3d(-0.99,-0.99));
+    this.collPointsListNatCoord.add(new IPoint3d(+0.99,-0.99));
+    this.collPointsListNatCoord.add(new IPoint3d(+0.99,+0.99));
+    this.collPointsListNatCoord.add(new IPoint3d(-0.99,+0.99));
+    this.collPointsListNatCoord.add(new IPoint3d(0.0,0.0));
+    //-----------------------------------------------------------------------------------------------------------------------
+    
+    double mFunctionValue;
+    
+    for(IPoint3d mFunctionPoint : this.collPointsListNatCoord){
+      mFunctionValue = this.calcMfunction(mFunctionPoint);
+      this.mFunctionValues.add(mFunctionValue);
+    }
+
+    
     //-----------------------------------------------------------------------------------------------------------------------
     
     ArrayList<IVector> gradPhiList = new ArrayList<IVector>(); // Ok
@@ -753,16 +772,16 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
  
  public void calcMfunctionValuesFourDifferentCollocationPoints(){
    
-   IPoint3d p;
+  // IPoint3d p;
    
    this.setShape(new BQ4()); 
    
-   for(IPoint3d collPointCartCoord : this.collPointsListCartCoord){
-     p = this.getNaturalCoords(collPointCartCoord);
-     this.collPointsListNatCoord.add(p);
-   }
+   //for(IPoint3d collPointCartCoord : this.collPointsListCartCoord){
+   //  p = this.getNaturalCoords(collPointCartCoord);
+   //  this.collPointsListNatCoord.add(p);
+   //}
    
-   this.collPointsListNatCoord.add(new IPoint3d(0.0, 0.0));
+  // this.collPointsListNatCoord.add(new IPoint3d(0.0, 0.0));
    
    //------------------------------------------------------------------------------------------------------------
    
@@ -774,9 +793,12 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
    
    for(IPoint3d mFunctionPoint : mFunctionPointsCartCoord){
      pNatCoord = this.getNaturalCoords(mFunctionPoint);
+     this.collPointsListNatCoord.add(pNatCoord); //------
      mFunctionValue = this.calcMfunction(pNatCoord);
      this.mFunctionValues.add(mFunctionValue);
    }
+   
+   this.collPointsListNatCoord.add(new IPoint3d(0.0, 0.0));
    
    IPoint3d centroidePoint = new IPoint3d(0.0,0.0);
    
