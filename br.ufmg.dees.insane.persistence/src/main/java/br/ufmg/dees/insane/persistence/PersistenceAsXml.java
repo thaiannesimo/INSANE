@@ -14018,17 +14018,25 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       }
       DecimalFormat fmt = new DecimalFormat();
       fmt.applyPattern("000");
-      StringBuilder completeFilename = new StringBuilder(sbBaseFileName);
+      StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
       if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
+        completeFilename1.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
       }
-      completeFilename.append("-Surface_Normal_Vectors");
-      completeFilename.append(".vtk");
+      completeFilename1.append("-Surface_Normal_Vectors");
+      completeFilename1.append(".vtk");
+      
+      StringBuilder completeFilename2 = new StringBuilder(sbBaseFileName);
+      if (this.getSolution() instanceof StaticEquilibriumPath) {
+        completeFilename2.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
+      }
+      completeFilename2.append("-Facets_Normal_Vectors");
+      completeFilename2.append(".vtk");
       
       Facet facet = surfaceGeometry.getMyFacets().get(0);
       double sizeOfFacet = Math.sqrt(facet.getMyArea());
       double scale = 0.5 * sizeOfFacet;
-      sd.writeVertexNormalVectorsToVtkFile(completeFilename.toString(), scale);
+      sd.writeVertexNormalVectorsToVtkFile(completeFilename1.toString(), scale);
+      sd.writeFacetsNormalVectorsToVtkFile(completeFilename2.toString(), scale);
     }
   }
   
