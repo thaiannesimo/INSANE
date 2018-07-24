@@ -218,6 +218,7 @@ public class StandaloneSolver2 {
     return dir.listFiles(new FilenameFilter() {
       @Override
       public boolean accept(File dir, String name) {
+        
         return name.toLowerCase().endsWith(".xml");
       }
     });
