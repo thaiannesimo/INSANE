@@ -116,7 +116,7 @@ public class NonConformMeshSinglephaseElementTreatTypeSetuper implements Setuper
          * degenerations, among other things)
          */
         // TODO set if(hasAlreadyBeenInit) in Element
-        //initElement(element);
+        initElement(element);
       }
 
     } // end for each element

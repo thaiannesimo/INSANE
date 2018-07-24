@@ -31,16 +31,22 @@ import br.ufmg.dees.insane.assembler.FemAssemblerSparse;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.RandomDegenerationModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.RandomParticleDistributionModel;
+import br.ufmg.dees.insane.model.mesostructuremodel.particles.SphericalParticle;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
+import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.FilenameFilter;
 import java.io.IOException;
 import java.util.Iterator;
+import java.util.StringTokenizer;
 
 /**
  * This class is a stand-alone solver (don't use the Graphical User Interface)
@@ -133,7 +139,6 @@ public class StandaloneSolver2 {
 
             if (p.getModel() instanceof RandomParticleDistributionModel) {
               ((RandomParticleDistributionModel) p.getModel()).initDataManager();
-              // ((RandomParticleDistributionModel)
               // p.getModel()).setupNumericalModel();
               ((RandomParticleDistributionModel) p.getModel()).mirror();
               a.setModel(((RandomParticleDistributionModel) p.getModel()).getNumericalModel());
@@ -153,13 +158,16 @@ public class StandaloneSolver2 {
             // RandomParticleDistributionModel
             if (p.getModel() instanceof RandomParticleDistributionModel) {
               System.out.println("\nSetuping numerical model with particles info...");
+              // testParticleListFixed(p, dir);
+
               ((RandomParticleDistributionModel) p.getModel()).setUpNumericalModel();
-              printParticlesListInFile(dir, file.getName().replace(".xml", ""), p);
+              // printParticlesListInFile(dir, file.getName().replace(".xml",
+              // ""), p);
               a.numberEquations(); // !!! THIS NEED TO BE DONE, BECAUSE THE NEW
                                    // MESH DO HASN'T BEEN NUMBERED !!! - HM
 
             }
-            // RandomDegenerationModel
+
             if (p.getModel() instanceof RandomDegenerationModel) {
               ((RandomDegenerationModel) p.getModel()).setUp();
             }
@@ -168,8 +176,8 @@ public class StandaloneSolver2 {
             System.out.println("\nSetting loads...");
             // Iterator<LoadCombination> it =
             // p.getModel().getLoadCombinationsList().iterator();
-            Iterator<LoadCombination> it = ((RandomParticleDistributionModel) p.getModel()).getNumericalModel()
-                .getLoadCombinationsList().iterator();
+            Iterator<LoadCombination> it = ((RandomParticleDistributionModel) p.getModel()).getLoadCombinationsList()
+                .iterator();
             while (it.hasNext()) {
               LoadCombination loadCombination = it.next();
               p.getSolution().setLoadCombination(loadCombination);
@@ -216,6 +224,21 @@ public class StandaloneSolver2 {
   }
 
   /**
+   * Gets all the .m files inside a given directory.
+   * 
+   * @param dir A directory.
+   * @return An array of .xml files inside dir.
+   */
+  public static File[] getMatlabFiles(File dir) {
+    return dir.listFiles(new FilenameFilter() {
+      @Override
+      public boolean accept(File dir, String name) {
+        return name.toLowerCase().endsWith(".m");
+      }
+    });
+  }
+
+  /**
    * Create a .m file to be used to plot the particle distribution in
    * MATLAB/OCTAVE.
    * 
@@ -243,6 +266,49 @@ public class StandaloneSolver2 {
 
     } catch (IOException e) {
       System.out.println("Error printing particles list");
+      e.printStackTrace();
+    }
+
+  }
+
+  public static void testParticleListFixed(PersistenceAsXml p, File dir) throws IOException {
+    ((ParticleDataManager) p.getDataManager()).getParticleList().clear();
+    File[] fileM = getMatlabFiles(dir);
+    FileReader re;
+    try {
+      re = new FileReader(fileM[0]);
+      BufferedReader bf = new BufferedReader(re);
+      String line = null;
+      line = bf.readLine();
+      boolean stop = false;
+      while (!line.isEmpty() && stop == false) {
+        line = bf.readLine();
+        if (line.contains("p=[")) {
+          while (!line.contains("]")) {
+            line = bf.readLine();
+            StringTokenizer stk = new StringTokenizer(line);
+            double coordx = Double.parseDouble(stk.nextToken());
+            double coordY = Double.parseDouble(stk.nextToken());
+            double radio;
+            String aux = stk.nextToken();
+            if (aux.contains("];")) {
+              StringTokenizer stk2 = new StringTokenizer(aux, "]");
+
+              radio = Double.parseDouble(stk2.nextToken());
+              stop = true;
+            } else {
+              radio = Double.parseDouble(aux);
+            }
+
+            ((ParticleDataManager) p.getDataManager()).getParticleList()
+                .add(new SphericalParticle(new IPoint3d(coordx, coordY, 0), radio));
+            System.out.println(" trocou particulas ");
+          }
+        }
+      }
+
+    } catch (FileNotFoundException e) {
+      // TODO Auto-generated catch block
       e.printStackTrace();
     }
 

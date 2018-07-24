@@ -12,6 +12,8 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
+import br.ufmg.dees.insane.model.femmodel.load.ElementLineLoad;
+import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -27,14 +29,15 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IPolygon;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
-import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
-import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedList;
+import java.util.Set;
 
 /**
  * This class represents the following numerical treatment type of random
@@ -66,13 +69,13 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
   public void setUp(Model model, ModelDataManager dataManager) {
     // Dividing particles boundary to generate mesh
     this.divideAllParticles(dataManager);
-    
+
     // Generating new mesh
     HalfEdgeDataStructure mesh = this.generateMesh(dataManager);
-    
+
     // Translate the previous mesh to model
     this.translateMeshToModel(mesh, model, dataManager);
-    
+
     // Changing elements degeneration
     // Picking elements
     for (Element element : model.getElementsList()) {
@@ -89,8 +92,9 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
       // Changing particle degeneration
       changeParticleDegenerationInSinglephaseElementApproach(model, (ParticleDataManager) dataManager, element,
           barycentre);
-      
-      // Inits the element (the elements of the new mesh need to be "re-init'ed")
+
+      // Inits the element (the elements of the new mesh need to be
+      // "re-init'ed")
       element.init(); // !!! THIS IS THE INIT() WE NEED - HM !!!
     }
   }
@@ -213,10 +217,12 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
     // Tic-
     long start = System.currentTimeMillis();
 
-    // TODO !!! CHANGE THE INPUT HEDS HERE (INSTEAD OF PICKING THE ORIGINAL HEDS,
-    // GETTING THE BOUNDARY OF THE HEDS AND THEN PERFORM THE DIVISIONS, CAVENDISH
+    // TODO !!! CHANGE THE INPUT HEDS HERE (INSTEAD OF PICKING THE ORIGINAL
+    // HEDS,
+    // GETTING THE BOUNDARY OF THE HEDS AND THEN PERFORM THE DIVISIONS,
+    // CAVENDISH
     // AND TRIANGULATION) !!! - HM
-    
+
     // Creating a Boundary object based on the input Model HEDS (stored in PDM)
     Boundary boundary = new Boundary(((ParticleDataManager) dataManager).getHalfEdgeDataStructure());
 
@@ -278,7 +284,7 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
     for (int j = 0; j < mesh.getVerticesList().size(); j++) {
       mesh.getVerticesList().get(j).setId(j + "");
     }
-    
+
     System.out.println(mesh.getEdgesSummary());
     System.out.println(mesh.getSummary());
 
@@ -289,7 +295,7 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
 
     return mesh;
   }
-  
+
   // TODO !!! ORGANIZE AND REVIEW THE FOLLOWING METHOD !!! - HM
 
   /**
@@ -338,7 +344,8 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
       newNode.setNodeValues(Node.PRE_STATE_VARIABLE, preDisplacements);
       newNode.setAngle(0.0);
 
-      // If new mesh node has the same coords. of inputed model, copy the inputed map
+      // If new mesh node has the same coords. of inputed model, copy the
+      // inputed map
       for (Node oldNode : numericalModel.getNodesList()) {
         if (newNode.getPoint().equals(oldNode.getPoint())) {
           newNode.setNodeValues(oldNode.getNodeValues());
@@ -366,11 +373,11 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
 
       // Set shape
       element.setShape(new T3());
-      
+
       // Set integration order
       int[] io = { 3, 0, 0 };
       element.setIntegrationOrder(io);
-      
+
       // Set constitutive model
       element.setConstitutiveModel(numericalModel.getElementsList().get(0).getConstitutiveModel());
 
@@ -407,43 +414,133 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
       elementList.add(element);
     }
 
+    // TODO !!! TREAT LOADINGS PROPERLY, I.E., CHECK THE LINE IN WHICH THE LOAD
+    // IS APPLIED ON THE INPUTED MODEL AND THEN CREATING THE NODALLOADS ON THE
+    // NEW MESH !!! (obs: the persistence will need to handle the new loading
+    // for
+    // the output print) - HM
+
+    // Loadings
+    HashMap<Element, ArrayList<ElementLoad>> newLoadList = new HashMap<Element, ArrayList<ElementLoad>>();
+    LoadCombination loadCombinationNew = new LoadCombination();
+    ArrayList<FemLoading> newFemLoadList = new ArrayList();
+    if (numericalModel.getLoadCombinationsList() != null) {
+      int numbCom = numericalModel.getLoadCombinationsList().size();
+      for (int i = 0; i < numbCom; i++) {
+        String comblabel = numericalModel.getLoadCombinationsList().get(i).getLabel();
+        ArrayList<LoadCase> loadCases = numericalModel.getLoadCombinationsList().get(i).getLoadCasesList();
+        for (int j = 0; j < loadCases.size(); j++) {
+          // This string has to have the same label of the loading label of
+          // numerical model
+          String caseLabel = loadCases.get(j).getLabel();
+          loadCases.get(j).getLoading();
+          // String ScalarFunctionLAbel =
+          // loadCases.get(j).getScalarFunction().getLabel();
+          for (int k = 0; k < numericalModel.getLoadingList().size(); k++) {
+            FemLoading loadCurrent = numericalModel.getLoadingList().get(k);
+            loadCurrent.getElmLineLoads().keySet();
+            // String LoadingLabelCurrent = LoadCurrent.getLabel();
+            Set<Element> elementLabels = loadCurrent.getElmLineLoads().keySet();
+            // Object[] elementsLabelsInArray = elementLabels.toArray();
+            // elementsLabelsInArray.
+            Element elLoaded = elementLabels.iterator().next();
+            ArrayList<ElementNode> elIncidence = elLoaded.getIncidence();
+
+            for (int inc = 0; inc < elIncidence.size(); inc++) {
+              double[] coord = elIncidence.get(inc).getCoords();
+              for (int n = 0; n < nodeList.size(); n++) {
+
+                for (int el = 0; el < elementList.size(); el++) {
+                  ArrayList<ElementNode> incOfNewElemnt = elementList.get(el).getIncidence();
+                  ArrayList<ElementLoad> newElementLoadList = new ArrayList<ElementLoad>();
+                  for (int incNew = 0; incNew < incOfNewElemnt.size(); incNew++) {
+                    if (incOfNewElemnt.get(incNew).getCoords().equals(coord)) {
+                      FemLoading femLoadNew = new FemLoading();
+                      ElementLineLoad newLineLoad = new ElementLineLoad();
+                      femLoadNew.setLabel(caseLabel + " Novo" + el);
+                      PointLoad ptLoad = new PointLoad();
+                      ptLoad.setCoord(incOfNewElemnt.get(incNew).getPoint());
+                      DoublePointValues dpv = new DoublePointValues();
+                      PointValues nodeValues = incOfNewElemnt.get(inc).getNode()
+                          .getNodeValues(ElementNode.STATE_VARIABLE);
+                      double loadLine = nodeValues.getDoublePointValue().get(0);
+                      dpv.addPointValue(loadLine);
+                      dpv.setPoint(incOfNewElemnt.get(inc).getNode().getPoint());
+                      ptLoad.setLoad(dpv);
+                      newLineLoad.add(ptLoad);
+                      newLineLoad.initShape();
+                      femLoadNew.addLineLoad(elementList.get(el), newLineLoad);
+                      // LoadNew.addLineLoad(elementList.get(el),
+                      // LoadCurrent.getElmLineLoad(elLoaded).get(0));
+                      newElementLoadList.add(newLineLoad);
+                      newFemLoadList.add(femLoadNew);
+                      newLoadList.get(elementList.get(el)).addAll(newElementLoadList);
+                      newLoadList.put(elementList.get(el), loadCurrent.getElmLineLoad(elLoaded));
+
+                      LoadCase lcNew = new LoadCase();
+                      lcNew.setLabel(caseLabel + " Novo" + el);
+                      lcNew.setScalarFunction(numericalModel.getLoadCombinationsList().get(i).getLoadCasesList().get(0)
+                          .getScalarFunction());
+                      lcNew.setIsIncremental(
+                          numericalModel.getLoadCombinationsList().get(i).getLoadCasesList().get(0).isIncremental());
+                      loadCombinationNew.add(lcNew);
+
+                    }
+                  }
+
+                }
+              }
+            }
+
+          }
+        }
+
+      }
+    }
+
     numericalModel.getNodesList().clear();
     numericalModel.getElementsList().clear();
 
     numericalModel.getNodesList().addAll(nodeList);
     numericalModel.getElementsList().addAll(elementList);
-    
-    // TODO !!! TREAT LOADINGS PROPERLY, I.E., CHECK THE LINE IN WHICH THE LOAD
-    // IS APPLIED ON THE INPUTED MODEL AND THEN CREATING THE NODALLOADS ON THE 
-    // NEW MESH !!! (obs: the persistence will need to handle the new loading for 
-    // the output print) - HM
-    
-    // Loadings
-    FemLoading load = new FemLoading();
-    load.setLabel("load");
-    DoublePointValues dpv = new DoublePointValues();
-    dpv.addPointValue(1.0);
-    dpv.addPointValue(0.0);
-    int numb = numericalModel.getNodesList().size() - 1 ;
-    load.setNodalValues(numericalModel.getNodesList().get(numb), dpv);
-    //load.setNodalValues(numericalModel.getNodesList().get(4), dpv);
+    System.out.println(" Load list before changing");
+    System.out.println(numericalModel.getLoadingList().get(0).toString());
+    numericalModel.getLoadingList().clear();
 
-    ScalarFunction sf = new ConstantFunction();
-    sf.setLabel("sf");
-    sf.setAmplitude(1.0);
+    for (int i = 0; i < newFemLoadList.size(); i++) {
+      numericalModel.getLoadingList().set(i, newFemLoadList.get(i));
+      // numericalModel.getLoadingList().add(newFemLoadList.get(i));
+    }
+    System.out.println(" Load list after changing");
+    System.out.println(numericalModel.getLoadingList().get(0).toString());
 
-    LoadCase lcase = new LoadCase();
-    lcase.setLabel(load.getLabel());
-    lcase.setScalarFunction(sf);
-    lcase.setIsIncremental(false);
+    numericalModel.getLoadCombinationsList().clear();
+    numericalModel.getLoadCombinationsList().add(loadCombinationNew);
+    // FemLoading load = new FemLoading();
+    // load.setLabel("load");
+    // DoublePointValues dpv = new DoublePointValues();
+    // dpv.addPointValue(1.0);
+    // dpv.addPointValue(0.0);
+    // int numb = numericalModel.getNodesList().size() - 1;
+    // load.setNodalValues(numericalModel.getNodesList().get(numb), dpv);
+    // // load.setNodalValues(numericalModel.getNodesList().get(4), dpv);
+    //
+    // ScalarFunction sf = new ConstantFunction();
+    // sf.setLabel("sf");
+    // sf.setAmplitude(1.0);
+    //
+    // LoadCase lcase = new LoadCase();
+    // lcase.setLabel(load.getLabel());
+    // lcase.setScalarFunction(sf);
+    // lcase.setIsIncremental(false);
+    //
+    // LoadCombination lcomb = new LoadCombination();
+    // lcomb.setLabel("lcomb");
+    // lcomb.add(lcase);
+    //
+    // numericalModel.getLoadingList().add(load);
+    // numericalModel.getLoadCombinationsList().add(lcomb);
 
-    LoadCombination lcomb = new LoadCombination();
-    lcomb.setLabel("lcomb");
-    lcomb.add(lcase);
-
-    numericalModel.getLoadingList().add(load);
-    numericalModel.getLoadCombinationsList().add(lcomb);
-    
   } // end generate mesh
 
   /**
@@ -458,7 +555,8 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
    *
    * @param numericalModel The numerical model used to solve the problem.
    * @param dataManager The particle data manager with the particles info.
-   * @param element The current element in #{@link ConformMeshTreatTypeSetuper#setUp(Model, ModelDataManager)}.
+   * @param element The current element in
+   *        #{@link ConformMeshTreatTypeSetuper#setUp(Model, ModelDataManager)}.
    * @param barycentre The current element barycentre.
    * 
    */
@@ -519,7 +617,7 @@ public class ConformMeshTreatTypeSetuper implements Setuper {
     }
     return isInsideParticle;
   }
-  
+
   public double getElementSize() {
     return elementSize;
   }
