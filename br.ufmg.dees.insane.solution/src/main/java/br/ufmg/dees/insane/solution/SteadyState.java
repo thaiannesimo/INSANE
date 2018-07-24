@@ -1,27 +1,24 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2007
- * Universidade Federal de Minas Gerais
- * Escola de Engenharia
- * Departamento de Engenharia de Estruturas
+ * Copyright (C) 2003-2007 Universidade Federal de Minas Gerais Escola de
+ * Engenharia Departamento de Engenharia de Estruturas
  * 
- * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.insane.dees.ufmg.br
+ * Author's email : insane@dees.ufmg.br Author's website :
+ * http://www.insane.dees.ufmg.br
  * 
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version 2
- * of the License, or any later version.
+ * This program is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU General Public License as published by the Free Software
+ * Foundation; either version 2 of the License, or any later version.
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU General Public License for more
+ * details.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ * You should have received a copy of the GNU General Public License along with
+ * this program; if not, write to the Free Software Foundation, Inc., 59 Temple
+ * Place - Suite 330, Boston, MA 02111-1307, USA.
  */
 
 package br.ufmg.dees.insane.solution;
@@ -76,7 +73,9 @@ import java.util.Observer;
 
 /**
  * A class representing a Linear Solver.
- * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca, Felipe Felix, Alexandre Lopes
+ * 
+ * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca, Felipe Felix,
+ *         Alexandre Lopes
  * @since July 2005, last modified August 2010
  */
 public class SteadyState extends Solution implements Observer, Serializable {
@@ -96,11 +95,12 @@ public class SteadyState extends Solution implements Observer, Serializable {
   @Override
   public void setAssembler(Assembler asb) {
     this.assembler = asb;
-    asb.init();    
+    asb.init();
   }
 
   /**
    * Returns keys.
+   * 
    * @return keys
    */
   public String[] getKeys() {
@@ -120,7 +120,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       IVector v = assembler.getNp();
       sel.addToBVector(v);
       sel.addToBVector(assembler.getEp());
-     sel.addToBVector(this.getCupXp());
+      sel.addToBVector(this.getCupXp());
 
       if (this.assembler.getModel() instanceof MfreeModel || this.assembler.getModel() instanceof HpCloudModel) {
         if (!this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase("")) {
@@ -139,15 +139,17 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
       long startTime = System.currentTimeMillis();
       IMatrix cuu = assembler.getCuu();
-//      //GMF
-//      System.out.println(cuu);
+      // //GMF
+      // System.out.println(cuu);
       long endTime = System.currentTimeMillis();
-      System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
+      System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(),
+          (endTime - startTime));
       sel.setAMatrix(cuu);
 
       // Choice of the solver:
       String solverName = new String();
-      if (this.getSolverType() == 1) { // Babuska Method with Pre-Conditioned Conjugate Gradients
+      if (this.getSolverType() == 1) { // Babuska Method with Pre-Conditioned
+                                       // Conjugate Gradients
         sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
         solverName = "babuskaSolverWithPCCGDiag";
       } else if (this.getSolverType() == 2) { // Babuska Method with Crout
@@ -158,7 +160,9 @@ public class SteadyState extends Solution implements Observer, Serializable {
         sel.babuskaSolverWithCholesky(cuu, sel.getBVector());
         solverName = "babuskaSolverWithCholesky";
 
-      } else if (this.getSolverType() == 4) { // Babuska Method with with Pre-Conditioned Conjugate Gradients and Cholesky
+      } else if (this.getSolverType() == 4) { // Babuska Method with with
+                                              // Pre-Conditioned Conjugate
+                                              // Gradients and Cholesky
         sel.babuskaSolverWithPccgCholInc(cuu, sel.getBVector());
         solverName = "babuskaSolverWithPCCGCholInc";
 
@@ -170,7 +174,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
         sel.croutSolver(cuu, sel.getBVector());
         solverName = "Crout";
 
-      } else if (this.getSolverType() == 7) { // Pre-Conditioned Conjugate Gradients Method
+      } else if (this.getSolverType() == 7) { // Pre-Conditioned Conjugate
+                                              // Gradients Method
         sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
         solverName = "preconditionedConjugateGradientsSolver";
 
@@ -202,7 +207,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       }
       System.out.printf("\nSolver type: ", solverName);
       sel.setAMatrix(cuu);
-      
+
       IVector xuEn = sel.getXVector();
       assembler.setXu(sel.getXVector());
 
@@ -259,11 +264,12 @@ public class SteadyState extends Solution implements Observer, Serializable {
   /**
    * Returns the Cup*Xp of this Assembler FemModel.
    * 
-   * <p>The data is stored in the same order of equations.<br>
-   * Ex.: CupXp[0] is related to equation -1.
+   * <p>The data is stored in the same order of equations.<br> Ex.: CupXp[0] is
+   * related to equation -1.
+   * 
    * @return The Cup*Xp of this Assembler FemModel.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
-   *           substitution of system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+   *         execution when runned by web Service - substitution of system.exit)
    */
   private IVector getCupXp() throws Exception {
     IMatrix cup = assembler.getCup();
@@ -276,11 +282,12 @@ public class SteadyState extends Solution implements Observer, Serializable {
   /**
    * Returns the Cpp*Xp of this Assembler FemModel.
    * 
-   * <p>The data is stored in the same order of equations.<br>
-   * Ex.: CppXp[0] is related to equation -1.
+   * <p>The data is stored in the same order of equations.<br> Ex.: CppXp[0] is
+   * related to equation -1.
+   * 
    * @return The Cpp*Xp of this Assembler FemModel.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
-   *           substitution of system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+   *         execution when runned by web Service - substitution of system.exit)
    */
   private IVector getCppXp() throws Exception {
     IMatrix cpp = assembler.getCpp();
@@ -318,10 +325,14 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BfsKirchhoffPlate || am instanceof CkzKirchhoffPlate || am instanceof CowperKirchhoffPlate || am instanceof EulerSpaceFrame
-        || am instanceof Grid || am instanceof Heterosis || am instanceof Line1D || am instanceof Line2D || am instanceof Line3D || am instanceof MzcKirchhoffPlate || am instanceof PlaneFrame
-        || am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PlaneTruss || am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof ReissnerMindlinPlate
-        || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss || am instanceof TimoshenkoSpaceFrame) {
+    if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BfsKirchhoffPlate
+        || am instanceof CkzKirchhoffPlate || am instanceof CowperKirchhoffPlate || am instanceof EulerSpaceFrame
+        || am instanceof Grid || am instanceof Heterosis || am instanceof Line1D || am instanceof Line2D
+        || am instanceof Line3D || am instanceof MzcKirchhoffPlate || am instanceof PlaneFrame
+        || am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PlaneTruss
+        || am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof ReissnerMindlinPlate
+        || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss
+        || am instanceof TimoshenkoSpaceFrame) {
       return true;
     }
     return false;
@@ -329,6 +340,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
   /**
    * Returns the sel.
+   * 
    * @return the sel
    */
   public LinearEquationSystems getSel() {
@@ -337,6 +349,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
   /**
    * giveMeDisplacement.
+   * 
    * @param b global coordinate
    * @param e1 is the element that b lies on it
    * @return Ivector.
