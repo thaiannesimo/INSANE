@@ -924,8 +924,8 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
   
     Iterator<ElementNode> incidenceInterator;
     ElementLoad elementLoad = null;
-    FemLoading loading = null;
-    FemLoading CurrentLoad = null;
+    FemLoading femLoading = null;
+    FemLoading currentFemLoad = null;
     ArrayList<FemLoading> newLoadingList = new ArrayList<FemLoading>();
     Iterator<Element> elementListIterator = numericalModel.getElementsList().iterator();
     // percorrendo a lsita de carregamentos
@@ -958,7 +958,7 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
             boolean finPtOnLine = ComputationalGeometry.isPointOnStraightLine(finalPoint1, loadPoint1, loadPoint2);
             if (iniPtOnLine && finPtOnLine) {
               elementLoad = new ElementLineLoad();
-              loading.setLabel(currentLoading.getLabel());
+              femLoading.setLabel(currentLoading.getLabel());
 
               PointLoad pLInicial = new PointLoad();
               PointLoad pLFinal = new PointLoad();
@@ -973,8 +973,8 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
               pLFinal.setLoad(dpv);
               elementLoad.add(pLInicial);
               elementLoad.add(pLFinal);
-              loading.addLineLoad(elementList.get(elementNew), elementLoad);
-              newLoadingList.add(loading);
+              femLoading.addLineLoad(elementList.get(elementNew), elementLoad);
+              newLoadingList.add(femLoading);
               elementLoad.initShape();
              // elementLoad.setShape(currentLoading.getElmLineLoad(currentElement).get(0).getShape());
 

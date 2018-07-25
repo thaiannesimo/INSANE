@@ -272,6 +272,12 @@ public class StandaloneSolver2 {
 
   }
 
+  /**
+   * Method to use a prescribed particle distribution already made in a matlab sort of file.
+   * @param p the persistence current
+   * @param dir the file that should be read.
+   * @throws IOException
+   */
   public static void testParticleListFixed(PersistenceAsXml p, File dir) throws IOException {
     ((ParticleDataManager) p.getDataManager()).getParticleList().clear();
     File[] fileM = getMatlabFiles(dir);
