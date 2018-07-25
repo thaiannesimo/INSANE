@@ -205,7 +205,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
         sel.croutSolver(cuu, sel.getBVector());
         solverName = "Default (Crout)";
       }
-      System.out.printf("\nSolver type: ", solverName);
+      System.out.println("\nSolver type: " +  solverName);
       sel.setAMatrix(cuu);
 
       IVector xuEn = sel.getXVector();
@@ -240,7 +240,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
         forc.add(assembler.getN());
         double strainEnergy = (desl.dot(forc)) / 2;
         int ngl = forc.getSize();
-        System.out.println("Strain Energy = " + strainEnergy);
+        System.out.println("\nStrain Energy = " + strainEnergy);
         System.out.println("Degrees of freedom = " + ngl);
       }
 

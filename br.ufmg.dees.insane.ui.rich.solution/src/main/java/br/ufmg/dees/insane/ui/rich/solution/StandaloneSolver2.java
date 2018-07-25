@@ -32,6 +32,8 @@ import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.RandomDegenerationModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.RandomParticleDistributionModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.particles.SphericalParticle;
+import br.ufmg.dees.insane.model.mesostructuremodel.particles.Particle;
+import br.ufmg.dees.insane.model.mesostructuremodel.particles.SphericalParticle;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -139,6 +141,7 @@ public class StandaloneSolver2 {
 
             if (p.getModel() instanceof RandomParticleDistributionModel) {
               ((RandomParticleDistributionModel) p.getModel()).initDataManager();
+              // ((RandomParticleDistributionModel)
               // p.getModel()).setupNumericalModel();
               ((RandomParticleDistributionModel) p.getModel()).mirror();
               a.setModel(((RandomParticleDistributionModel) p.getModel()).getNumericalModel());
