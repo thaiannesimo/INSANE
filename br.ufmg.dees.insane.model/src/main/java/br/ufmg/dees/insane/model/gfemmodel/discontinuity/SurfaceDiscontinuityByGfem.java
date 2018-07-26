@@ -53,6 +53,7 @@ import org.apache.commons.math3.analysis.differentiation.UnivariateDifferentiabl
 import org.apache.commons.math3.analysis.solvers.BrentSolver;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 
+import CGAL.AABB_tree.AABB_tree_Polyhedron_3_Facet_handle;
 import CGAL.Advancing_front_surface_reconstruction.CGAL_Advancing_front_surface_reconstruction;
 import CGAL.Kernel.CGAL_Kernel;
 import CGAL.Kernel.Line_3;
@@ -64,7 +65,9 @@ import CGAL.Kernel.Vector_3;
 import CGAL.Polyhedron_3.Polyhedron_3;
 import CGAL.Polyhedron_3.Polyhedron_3_Facet_handle;
 import CGAL.Polyhedron_3.Polyhedron_3_Halfedge_around_facet_circulator;
+import CGAL.Polyhedron_3.Polyhedron_3_Halfedge_handle;
 import CGAL.Polyhedron_3.Polyhedron_3_Vertex_handle;
+import CGAL.Polyhedron_3.Polyhedron_3_Vertex_iterator;
 import br.ufmg.dees.insane.geometry.surface3d.Facet;
 import br.ufmg.dees.insane.geometry.surface3d.FacetEdge;
 import br.ufmg.dees.insane.geometry.surface3d.Surface3d;
@@ -246,6 +249,11 @@ public class SurfaceDiscontinuityByGfem {
   private int nStep;
   
   /**
+   * The map that associates a layer number to each surface tip point.
+   */
+  private Map<String, Integer> surfaceTipLayersMap;
+  
+  /**
    * The default constructor of class SurfaceDiscontinuityByGfem.
    */
   public SurfaceDiscontinuityByGfem() {
@@ -283,6 +291,7 @@ public class SurfaceDiscontinuityByGfem {
     this.discardBranchEnrichedElementsOnDCMComputations = discardBranchEnrichedElementsOnDCMComputations;
     this.treatBlendingElements = treatBlendingElements;
     this.surfaceTipPointsInsideBoundaries = new ArrayList<Point_3>();
+    this.surfaceTipLayersMap = new HashMap<String, Integer>();
     this.storeOriginalInformationFromNodes();
     this.buildCrack();
     this.buildSurfaceDiscontinuityTip(crackTipVertices);
@@ -317,6 +326,7 @@ public class SurfaceDiscontinuityByGfem {
     this.discardBranchEnrichedElementsOnDCMComputations = discardBranchEnrichedElementsOnDCMComputations;
     this.treatBlendingElements = treatBlendingElements;
     this.surfaceTipPointsInsideBoundaries = new ArrayList<Point_3>();
+    this.surfaceTipLayersMap = new HashMap<String, Integer>();
     this.storeOriginalInformationFromNodes();
     this.buildCrack();
     this.buildSurfaceDiscontinuityTip(null);
@@ -789,6 +799,30 @@ public class SurfaceDiscontinuityByGfem {
             tipFacetEdgeOutsideBoundaries.addVertex(boundaryVertex);
             this.surfaceTip.add(boundaryVertex);
             borderVertexCounter++;
+          }
+        }
+      }
+    }
+    if (this.nStep == 0) {
+      tipVertices = this.getSurfaceTip().listIterator();
+      while (tipVertices.hasNext()) {
+        Vertex tipVertex = tipVertices.next();
+        double[] k = tipVertex.getCoords().getCoords();
+        String key = Double.toString(k[0]) + " " + Double.toString(k[1]) + " " + Double.toString(k[2]);
+        int value = 0;
+        if (!this.surfaceTipLayersMap.containsKey(key)) {
+          this.surfaceTipLayersMap.put(key, value);
+        }
+      }
+      ListIterator<Vertex> vertices = this.getSurfaceGeometry().getMyVertices().listIterator();
+      while (vertices.hasNext()) {
+        Vertex vertex = vertices.next();
+        if (!this.getSurfaceTip().contains(vertex)) {
+          double[] k = vertex.getCoords().getCoords();
+          String key = Double.toString(k[0]) + " " + Double.toString(k[1]) + " " + Double.toString(k[2]);
+          int value = -1;
+          if (!this.surfaceTipLayersMap.containsKey(key)) {
+            this.surfaceTipLayersMap.put(key, value);
           }
         }
       }
@@ -4315,23 +4349,25 @@ public class SurfaceDiscontinuityByGfem {
     }
     vtkUnstructuredGrid grid = new vtkUnstructuredGrid();
     grid.Allocate(1, 1);
-    double shapeQuality = 1.0;
     Iterator<Polyhedron_3_Facet_handle> itFacets = poly.facets().iterator();
     while (itFacets.hasNext()) {
-      vtkTriangle tri = new vtkTriangle();
       Polyhedron_3_Facet_handle facet = itFacets.next();
       if (facet.is_triangle()) {
         Polyhedron_3_Halfedge_around_facet_circulator halfEdges = facet.facet_begin();
         Point_3 vtx0 = halfEdges.next().vertex().point();
         String vtx0Coords = vtx0.toString();
+        String vtx0String = Double.toString(vtx0.x()) + " " + Double.toString(vtx0.y()) + " " + Double.toString(vtx0.z());
         int vtx0Number = vIndex.get(vtx0Coords);
         Point_3 vtx1 = halfEdges.next().vertex().point();
         String vtx1Coords = vtx1.toString();
+        String vtx1String = Double.toString(vtx1.x()) + " " + Double.toString(vtx1.y()) + " " + Double.toString(vtx1.z());
         int vtx1Number = vIndex.get(vtx1Coords);
         Point_3 vtx2 = halfEdges.next().vertex().point();
         String vtx2Coords = vtx2.toString();
+        String vtx2String = Double.toString(vtx2.x()) + " " + Double.toString(vtx2.y()) + " " + Double.toString(vtx2.z());
         int vtx2Number = vIndex.get(vtx2Coords);
         // Sets the id vtk triangles CCW 
+        vtkTriangle tri = new vtkTriangle();
         tri.GetPointIds().SetId(0, vtx2Number); 
         tri.GetPointIds().SetId(1, vtx1Number);
         tri.GetPointIds().SetId(2, vtx0Number);
@@ -4342,13 +4378,27 @@ public class SurfaceDiscontinuityByGfem {
         Vector_3 v = vtx2.minus(vtx0);
         Vector_3 crossProduct = CGAL_Kernel.cross_product(u, v);
         double area = 0.5 * Math.sqrt(crossProduct.squared_length());
-        shapeQuality = 4.0 * Math.sqrt(3) * area / (Math.pow(l0, 2.0) + Math.pow(l1, 2.0) + Math.pow(l2, 2.0)); 
+        double shapeQuality = 4.0 * Math.sqrt(3) * area / (Math.pow(l0, 2.0) + Math.pow(l1, 2.0) + Math.pow(l2, 2.0));
+        boolean includeFacet = true;
+        if (this.surfaceTipLayersMap.containsKey(vtx0String) 
+            && this.surfaceTipLayersMap.containsKey(vtx1String)
+            && this.surfaceTipLayersMap.containsKey(vtx2String)) {
+          int layerVtx0 = this.surfaceTipLayersMap.get(vtx0String);
+          int layerVtx1 = this.surfaceTipLayersMap.get(vtx1String);
+          int layerVtx2 = this.surfaceTipLayersMap.get(vtx2String);
+          int diffA = Math.abs(layerVtx0 - layerVtx1);
+          int diffB = Math.abs(layerVtx0 - layerVtx2);
+          int diffC = Math.abs(layerVtx1 - layerVtx2);
+          if (diffA > 1 || diffB > 1 || diffC > 1) {
+            includeFacet = false;
+          }
+        }
+        if (includeFacet && shapeQuality > 0.5) {
+          grid.InsertNextCell(tri.GetCellType(), tri.GetPointIds());
+        }
       } else {
         System.out.println("Not triangle");
-      }
-      if (shapeQuality > 0.5) {
-        grid.InsertNextCell(tri.GetCellType(), tri.GetPointIds());
-      }
+      } 
     }
     grid.SetPoints(points);
 
@@ -4642,6 +4692,13 @@ public class SurfaceDiscontinuityByGfem {
           point[1] = y;
           point[2] = z;
           points.add(point);
+          ///
+          int layer = new Integer(this.nStep);
+          String k = Double.toString(x) + " " + Double.toString(y) + " " + Double.toString(z);
+          if (!this.surfaceTipLayersMap.containsKey(k)) {
+            this.surfaceTipLayersMap.put(k, layer);
+          }
+          ///
         }
         this.writeUpdatedCrackTipPointsAll(points);
         this.surfaceTipPointsAll.addAll(newCrackFrontAll);

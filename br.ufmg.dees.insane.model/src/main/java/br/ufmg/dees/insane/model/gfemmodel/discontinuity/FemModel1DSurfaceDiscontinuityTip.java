@@ -30,8 +30,8 @@ public class FemModel1DSurfaceDiscontinuityTip {
   
   /**
    * Initializes the parameters of the class FemModel1DSurfaceDiscontinuityTip
-   * @param tipEdges the list of edges located at the tip of the surface discontinuity
-   * @param tipVertices the list of vertices located at the tip of the surface discontinuity
+   * @param tipEdges the list of ordered edges located at the tip of the surface discontinuity
+   * @param tipVertices the list of ordered vertices located at the tip of the surface discontinuity
    */
   public void init(List<FacetEdge> tipEdges, List<Vertex> tipVertices) { 
     int nodeCounter = 0;
@@ -51,7 +51,6 @@ public class FemModel1DSurfaceDiscontinuityTip {
     }
     int elmCounter = 0;
     ListIterator<FacetEdge> orderedEdgesIterator = tipEdges.listIterator();
-    //ListIterator<FacetEdge> orderedEdgesIterator = orderedEdges.listIterator();
     while (orderedEdgesIterator.hasNext()) {
       FacetEdge orderedEdge = orderedEdgesIterator.next();
       int numberOfValidVertices = 0;
