@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsda;
 import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsdaLinearDisplacements;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
@@ -53,8 +54,6 @@ import java.util.ArrayList;
 public class BemElementWithEmbeddedDiscont extends BemConstantElement {
 
   private static final long serialVersionUID = 1L;
-
-  //private Shape BQ4;
 
   // --------------------------------------------------------------------
 
@@ -95,6 +94,14 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
   
   //private ArrayList<IPoint3d>
   private ArrayList<IPoint3d> fourCollocPointsNatCoord = new ArrayList<>(); 
+  
+  private ArrayList<Representation> representationList = new ArrayList<>();
+  
+  private AnalysisModel am;
+  
+  private ConstitutiveModel cm;
+  
+  private Material mat;
 
   // --------------------------------------------------------------------
   
@@ -116,6 +123,10 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
   
   public ArrayList<IPoint3d> getFourCollocPointsNatCoord(){
     return this.fourCollocPointsNatCoord;
+  }
+  
+  public ArrayList<Representation> getRepresentationList(){
+    return this.representationList;
   }
   
   // --------------------------------------------------------------------
@@ -356,19 +367,24 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
    * @param cm ConstitutiveModel.
    */
   public void init(AnalysisModel am, Material mat, ConstitutiveModel cm) {
-
+    
+    this.am = am;  // modified variable 
+    this.mat = mat;  // modified variable 
+    this.cm = cm;  // modified variable 
+    
     super.init();
 
     if (((BemNode) this.getIncidence().get(0).getNode()).getDgn() == null) {
 
       BemDegenerationForCsda dgn = 
-          new  BemDegenerationForCsda(); // modified variable (Tiago 22-05-2018)
+          new BemDegenerationForCsda(); // modified variable 
       
       dgn.setOriginalLabel("BEMDegenerationForCSDA");
       Representation rep = new Representation(cm, am);
       dgn.setMaterial(mat);
-      rep.setCartesianCoords(this.getIncidence().get(0).getNode().getPoint());
-      dgn.setRepresentation(rep);
+      //rep.setCartesianCoords(this.getIncidence().get(0).getNode().getPoint());
+      rep.setCartesianCoords(new IPoint3d(23,15));
+      dgn.setRepresentation(rep); // modified variable 
       dgn.init(this.getInitialLocBandwidth());
 
       ((BemNode) this.getIncidence().get(0).getNode()).setDgn(dgn);
@@ -409,43 +425,13 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
    */
   public ArrayList<IVector> getGradPhiVector() {
     
-    //-----------------------------------------------------------------------------------------------------------------------
-    // 3 collocation points and 5 M function values
-    //this.calcCollPointsCartCoord(); // Ok 2 collocation points
-    //this.calcCollPointsNatCoord(); // Ok 3 points
-    //this.calcMfunctionValues(); // 5 values
-    //-----------------------------------------------------------------------------------------------------------------------
+    this.calcCollPointsCartesianCoordinates();
     
-    //-----------------------------------------------------------------------------------------------------------------------
-    // 5 collocation points and 5 M function values
-    //this.calcCollPointsCartCoord();
-    //this.calcMfunctionValues();
-    //-----------------------------------------------------------------------------------------------------------------------
+    this.calcCollPointsNaturalCoordinates();
     
-    //-----------------------------------------------------------------------------------------------------------------------
-    //5 different collocation points and 5 M function values
-    //this.calcCollPointsCartCoordFourDifferentPoints();
-    //this.calcMfunctionValuesFourDifferentCollocationPoints();
-    //-----------------------------------------------------------------------------------------------------------------------
+    this.calcMfunctionValues();
     
-    //-----------------------------------------------------------------------------------------------------------------------
-    //null n Value and nodal points evaluation
-    this.collPointsListNatCoord.add(new IPoint3d(-0.99,-0.99));
-    this.collPointsListNatCoord.add(new IPoint3d(+0.99,-0.99));
-    this.collPointsListNatCoord.add(new IPoint3d(+0.99,+0.99));
-    this.collPointsListNatCoord.add(new IPoint3d(-0.99,+0.99));
-    this.collPointsListNatCoord.add(new IPoint3d(0.0,0.0));
-    //-----------------------------------------------------------------------------------------------------------------------
-    
-    double mFunctionValue;
-    
-    for(IPoint3d mFunctionPoint : this.collPointsListNatCoord){
-      mFunctionValue = this.calcMfunction(mFunctionPoint);
-      this.mFunctionValues.add(mFunctionValue);
-    }
-
-    
-    //-----------------------------------------------------------------------------------------------------------------------
+    this.initRepresentations();
     
     ArrayList<IVector> gradPhiList = new ArrayList<IVector>(); // Ok
 
@@ -484,131 +470,119 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
 
   }
   
+  public void initRepresentations(){
+    
+    for(int i=0; i<4; i++){
+      Representation rep = new Representation(this.cm, this.am);
+      rep.setCartesianCoords(this.collPointsListCartCoord.get(i));
+      rep.init();
+      rep.getCm().init(rep.getPreviousVariables(), rep.getConstitutiveVariables(), rep.getAnalysisModel(),
+          this.mat);
+      rep.getConstitutiveVariables().put(Degeneration.IVAR,
+          new IVector(rep.getAnalysisModel().getNumberOfInternalVariables()));
+      rep.getConstitutiveVariables().put(Degeneration.DIVAR,
+          new IVector(rep.getAnalysisModel().getNumberOfDualInternalVariables()));
+      this.representationList.add(rep);
+    }
+    
+  }
+  
   // inserted method (Tiago 24-05-2018)
   
-  public void calcCollPointsCartCoord(){
+  //public void calcCollPointsCartCoord(){
     
-    IPoint3d initialDiscontPoint = this.iniFinDiscPointsCartCoord.get(0);
+    //IPoint3d initialDiscontPoint = this.iniFinDiscPointsCartCoord.get(0);
     
-    IPoint3d finalDiscontPoint = this.iniFinDiscPointsCartCoord.get(1);
+   // IPoint3d finalDiscontPoint = this.iniFinDiscPointsCartCoord.get(1);
     
-    IPoint3d initialCollPoint = new IPoint3d(); 
+   // IPoint3d initialCollPoint = new IPoint3d(); 
     
-    IPoint3d finalCollPoint = new IPoint3d(); 
+   // IPoint3d finalCollPoint = new IPoint3d(); 
     
-    initialCollPoint.setX(((finalDiscontPoint.getX() 
-        - initialDiscontPoint.getX()) / 3) + initialDiscontPoint.getX());
-    initialCollPoint.setY(((finalDiscontPoint.getY() 
-        - initialDiscontPoint.getY()) / 3) + initialDiscontPoint.getY());
+    //initialCollPoint.setX(((finalDiscontPoint.getX() 
+    //    - initialDiscontPoint.getX()) / 3) + initialDiscontPoint.getX());
+    //initialCollPoint.setY(((finalDiscontPoint.getY() 
+    //    - initialDiscontPoint.getY()) / 3) + initialDiscontPoint.getY());
     
-    finalCollPoint.setX((((finalDiscontPoint.getX()
-        - initialDiscontPoint.getX()) / 3)*2) + initialDiscontPoint.getX());
+    //finalCollPoint.setX((((finalDiscontPoint.getX()
+    //    - initialDiscontPoint.getX()) / 3)*2) + initialDiscontPoint.getX());
     
-    finalCollPoint.setY((((finalDiscontPoint.getY()
-        - initialDiscontPoint.getY()) / 3)*2) + initialDiscontPoint.getY());
+    //finalCollPoint.setY((((finalDiscontPoint.getY()
+     //   - initialDiscontPoint.getY()) / 3)*2) + initialDiscontPoint.getY());
     
-    this.collPointsListCartCoord.add(initialCollPoint);
-    this.collPointsListCartCoord.add(finalCollPoint);
+   // this.collPointsListCartCoord.add(initialCollPoint);
+   // this.collPointsListCartCoord.add(finalCollPoint);
     
     //this.collPointsListCartCoordAux.add(initialCollPoint);
     //this.collPointsListCartCoordAux.add(finalCollPoint);
     
-  } 
+ // } 
   
-  public void calcCollPointsCartCoordFourDifferentPoints(){
+  public void calcCollPointsCartesianCoordinates(){
     
     IPoint3d initialDiscontPoint = this.iniFinDiscPointsCartCoord.get(0);
     IPoint3d finalDiscontPoint = this.iniFinDiscPointsCartCoord.get(1);
     
-    IPoint3d firstCollPoint = new IPoint3d(); 
-    IPoint3d secondCollPoint = new IPoint3d(); 
-    IPoint3d thirdCollPoint = new IPoint3d(); 
-    IPoint3d fourthCollPoint = new IPoint3d(); 
+    IPoint3d p1CartesianCoord = new IPoint3d(); 
+    IPoint3d p2CartesianCoord = new IPoint3d(); 
+    IPoint3d p3CartesianCoord = new IPoint3d(); 
+    IPoint3d p4CartesianCoord = new IPoint3d(); 
     
-    firstCollPoint.setX(((finalDiscontPoint.getX() 
+    p1CartesianCoord.setX(((finalDiscontPoint.getX() 
         - initialDiscontPoint.getX()) / 5) + initialDiscontPoint.getX());
-    firstCollPoint.setY(((finalDiscontPoint.getY() 
+    p1CartesianCoord.setY(((finalDiscontPoint.getY() 
         - initialDiscontPoint.getY()) / 5) + initialDiscontPoint.getY());
+    this.collPointsListCartCoord.add(p1CartesianCoord);
     
-    secondCollPoint.setX((((finalDiscontPoint.getX()
+    p2CartesianCoord.setX((((finalDiscontPoint.getX()
         - initialDiscontPoint.getX()) / 5)*2) + initialDiscontPoint.getX());
-    secondCollPoint.setY((((finalDiscontPoint.getY()
+    p2CartesianCoord.setY((((finalDiscontPoint.getY()
         - initialDiscontPoint.getY()) / 5)*2) + initialDiscontPoint.getY());
+    this.collPointsListCartCoord.add(p2CartesianCoord);
     
-    thirdCollPoint.setX((((finalDiscontPoint.getX()
+    p3CartesianCoord.setX((((finalDiscontPoint.getX()
         - initialDiscontPoint.getX()) / 5)*3) + initialDiscontPoint.getX());
-    thirdCollPoint.setY((((finalDiscontPoint.getY()
+    p3CartesianCoord.setY((((finalDiscontPoint.getY()
         - initialDiscontPoint.getY()) / 5)*3) + initialDiscontPoint.getY());
+    this.collPointsListCartCoord.add(p3CartesianCoord);
     
-    fourthCollPoint.setX((((finalDiscontPoint.getX()
+    p4CartesianCoord.setX((((finalDiscontPoint.getX()
         - initialDiscontPoint.getX()) / 5)*4) + initialDiscontPoint.getX());
-    fourthCollPoint.setY((((finalDiscontPoint.getY()
+    p4CartesianCoord.setY((((finalDiscontPoint.getY()
         - initialDiscontPoint.getY()) / 5)*4) + initialDiscontPoint.getY());
-    
-    this.collPointsListCartCoord.add(firstCollPoint);
-    this.collPointsListCartCoord.add(secondCollPoint);
-    this.collPointsListCartCoord.add(thirdCollPoint);
-    this.collPointsListCartCoord.add(fourthCollPoint);
+    this.collPointsListCartCoord.add(p4CartesianCoord);
     
   } 
+  
+  public void calcCollPointsNaturalCoordinates(){
+    
+    this.setShape(new BQ4());
+    
+    this.collPointsListNatCoord.add(this.getNaturalCoords(this.collPointsListCartCoord.get(0)));
+    this.collPointsListNatCoord.add(this.getNaturalCoords(this.collPointsListCartCoord.get(1)));
+    this.collPointsListNatCoord.add(this.getNaturalCoords(this.collPointsListCartCoord.get(2)));
+    this.collPointsListNatCoord.add(this.getNaturalCoords(this.collPointsListCartCoord.get(3)));
+    this.collPointsListNatCoord.add(new IPoint3d(0.0,0.0));
+    
+    this.setShape(new BQ1());
+    
+  }
    
   // inserted method (Tiago 25-05-2018)
   
-  public void calcCollPointsNatCoord(){
+  //public void calcCollPointsNatCoord(){
     
-    IPoint3d p;
-    this.setShape(new BQ4());
+   // IPoint3d p;
+  //  this.setShape(new BQ4());
     
-    for(IPoint3d collPointCartCoord : this.collPointsListCartCoord){
-      p = new IPoint3d();
-      p = this.getNaturalCoords(collPointCartCoord);
-      this.collPointsListNatCoord.add(p);
-    }
+  //  for(IPoint3d collPointCartCoord : this.collPointsListCartCoord){
+   //   p = new IPoint3d();
+   //   p = this.getNaturalCoords(collPointCartCoord);
+   //   this.collPointsListNatCoord.add(p);
+   // }
     
-    this.collPointsListNatCoord.add(new IPoint3d(0.0,0.0));
-    this.setShape(new BQ1());
-    
-    //if(this.checkIfSquareCell() == true){
-    //  this.calcNatCoordDiscontPoints(); 
-    //  this.calcCollocPointsForSquareCell();
-      //this.calcCollocPointsForSquareCellNew();
-      //this.calcCollocPointsForSquareCellNew2();
-   // }else{
-      
-     // for(IPoint3d collPointCartCoord : this.collPointsListCartCoord){
-     //   p = new IPoint3d();
-      //  x = collPointCartCoord.getX();
-      //  y = collPointCartCoord.getY();
-      //  xi = this.getNatCoordXiForNonSquareCell(x, y);
-      //  eta = this.getNatCoordEtaForNonSquareCell(x, y);
-      //  p.setX(xi);
-      //  p.setY(eta);
-     //   this.setShape(new BQ4());
-     //   System.out.println(this.getShape().getType());
-     //   p = this.getNaturalCoords(collPointCartCoord);
-      //  this.setShape(new BQ1());
-      //  this.collPointsListNatCoord.add(p);
-      //}
-      
-      
-      
-    //}
-     
-  }
-  
-  public void calcCollPointsNatCoordOther(){
-    
-    IPoint3d p;
-    this.setShape(new BQ4());
-    
-    for(IPoint3d collPointCartCoord : this.collPointsListCartCoord){
-      p = new IPoint3d();
-      p = this.getNaturalCoords(collPointCartCoord);
-      this.collPointsListNatCoord.add(p);
-    }
-    
-    this.collPointsListNatCoord.add(new IPoint3d(0.0,0.0));
-    this.setShape(new BQ1());
+  //  this.collPointsListNatCoord.add(new IPoint3d(0.0,0.0));
+   // this.setShape(new BQ1());
     
     //if(this.checkIfSquareCell() == true){
     //  this.calcNatCoordDiscontPoints(); 
@@ -636,145 +610,170 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
       
     //}
      
-  }
+ // }
+  
+  //public void calcCollPointsNatCoordOther(){
+    
+   // IPoint3d p;
+   // this.setShape(new BQ4());
+    
+   // for(IPoint3d collPointCartCoord : this.collPointsListCartCoord){
+   //   p = new IPoint3d();
+   //   p = this.getNaturalCoords(collPointCartCoord);
+   //   this.collPointsListNatCoord.add(p);
+   // }
+    
+    //this.collPointsListNatCoord.add(new IPoint3d(0.0,0.0));
+    //this.setShape(new BQ1());
+    
+    //if(this.checkIfSquareCell() == true){
+    //  this.calcNatCoordDiscontPoints(); 
+    //  this.calcCollocPointsForSquareCell();
+      //this.calcCollocPointsForSquareCellNew();
+      //this.calcCollocPointsForSquareCellNew2();
+   // }else{
+      
+     // for(IPoint3d collPointCartCoord : this.collPointsListCartCoord){
+     //   p = new IPoint3d();
+      //  x = collPointCartCoord.getX();
+      //  y = collPointCartCoord.getY();
+      //  xi = this.getNatCoordXiForNonSquareCell(x, y);
+      //  eta = this.getNatCoordEtaForNonSquareCell(x, y);
+      //  p.setX(xi);
+      //  p.setY(eta);
+     //   this.setShape(new BQ4());
+     //   System.out.println(this.getShape().getType());
+     //   p = this.getNaturalCoords(collPointCartCoord);
+      //  this.setShape(new BQ1());
+      //  this.collPointsListNatCoord.add(p);
+      //}
+      
+      
+      
+    //}
+     
+  //}
   
   
-  public double getNatCoordXiForNonSquareCell(double x, double y){
+ // public double getNatCoordXiForNonSquareCell(double x, double y){
     
-    double x1, x2, x3, x4, y1, y2, y3, y4; 
+    //double x1, x2, x3, x4, y1, y2, y3, y4; 
     
-    double xi = 0;
+    //double xi = 0;
     
-    double aux1, aux2, aux3;
+    //double aux1, aux2, aux3;
     
-    IMatrix matrixNodalCartCoords = this.getCartesianNodalCoordsMatrix();
+    //IMatrix matrixNodalCartCoords = this.getCartesianNodalCoordsMatrix();
     
-    x1 = matrixNodalCartCoords.getElement(0, 0);
-    x2 = matrixNodalCartCoords.getElement(1, 0);
-    x3 = matrixNodalCartCoords.getElement(2, 0);
-    x4 = matrixNodalCartCoords.getElement(3, 0);
+    //x1 = matrixNodalCartCoords.getElement(0, 0);
+    //x2 = matrixNodalCartCoords.getElement(1, 0);
+   // x3 = matrixNodalCartCoords.getElement(2, 0);
+    //x4 = matrixNodalCartCoords.getElement(3, 0);
     
-    y1 = matrixNodalCartCoords.getElement(0, 1);
-    y2 = matrixNodalCartCoords.getElement(1, 1);
-    y3 = matrixNodalCartCoords.getElement(2, 1);
-    y4 = matrixNodalCartCoords.getElement(3, 1);
+    //y1 = matrixNodalCartCoords.getElement(0, 1);
+    //y2 = matrixNodalCartCoords.getElement(1, 1);
+   // y3 = matrixNodalCartCoords.getElement(2, 1);
+   // y4 = matrixNodalCartCoords.getElement(3, 1);
 
 
-    aux1 = (x1*y3 - x3*y1 - x1*y4 - x2*y3 + x3*y2 + x4*y1 + x2*y4 - x4*y2);
-    aux2 = Math.sqrt(Math.pow(x,2)*Math.pow(y1,2) - 2*Math.pow(x,2)*y1*y2 + 2*Math.pow(x,2)*y1*y3 - 2*Math.pow(x,2)*y1*y4 + Math.pow(x,2)*Math.pow(y2,2) - 2*Math.pow(x,2)*y2*y3 + 2*Math.pow(x,2)*y2*y4 + 
-           Math.pow(x,2)*Math.pow(y3,2) - 2*Math.pow(x,2)*y3*y4 + Math.pow(x,2)*Math.pow(y4,2) - 2*x*x1*y*y1 + 2*x*x1*y*y2 - 2*x*x1*y*y3 + 2*x*x1*y*y4 + 
-           2*x*x1*y1*y3 + 2*x*x1*y2*y3 - 4*x*x1*y2*y4 - 2*x*x1*Math.pow(y3,2) + 2*x*x1*y3*y4 + 2*x*x2*y*y1 - 2*x*x2*y*y2 + 
-           2*x*x2*y*y3 - 2*x*x2*y*y4 - 4*x*x2*y1*y3 + 2*x*x2*y1*y4 + 2*x*x2*y2*y4 + 2*x*x2*y3*y4 - 2*x*x2*Math.pow(y4,2) - 
-           2*x*x3*y*y1 + 2*x*x3*y*y2 - 2*x*x3*y*y3 + 2*x*x3*y*y4 - 2*x*x3*Math.pow(y1,2) + 2*x*x3*y1*y2 + 2*x*x3*y1*y3 + 
-           2*x*x3*y1*y4 - 4*x*x3*y2*y4 + 2*x*x4*y*y1 - 2*x*x4*y*y2 + 2*x*x4*y*y3 - 2*x*x4*y*y4 + 2*x*x4*y1*y2 - 
-           4*x*x4*y1*y3 - 2*x*x4*Math.pow(y2,2) + 2*x*x4*y2*y3 + 2*x*x4*y2*y4 + Math.pow(x1,2)*Math.pow(y,2) - 2*Math.pow(x1,2)*y*y3 + Math.pow(x1,2)*Math.pow(y3,2) - 
-           2*x1*x2*Math.pow(y,2) + 2*x1*x2*y*y3 + 2*x1*x2*y*y4 - 2*x1*x2*y3*y4 + 2*x1*x3*Math.pow(y,2) + 2*x1*x3*y*y1 - 4*x1*x3*y*y2 + 
-           2*x1*x3*y*y3 - 4*x1*x3*y*y4 - 2*x1*x3*y1*y3 + 4*x1*x3*y2*y4 - 2*x1*x4*Math.pow(y,2) + 2*x1*x4*y*y2 + 2*x1*x4*y*y3 - 
-           2*x1*x4*y2*y3 + Math.pow(x2,2)*Math.pow(y,2) - 2*Math.pow(x2,2)*y*y4 + Math.pow(x2,2)*Math.pow(y4,2) - 2*x2*x3*Math.pow(y,2) + 2*x2*x3*y*y1 + 2*x2*x3*y*y4 - 
-           2*x2*x3*y1*y4 + 2*x2*x4*Math.pow(y,2) - 4*x2*x4*y*y1 + 2*x2*x4*y*y2 - 4*x2*x4*y*y3 + 2*x2*x4*y*y4 + 4*x2*x4*y1*y3 - 
-           2*x2*x4*y2*y4 + Math.pow(x3,2)*Math.pow(y,2) - 2*Math.pow(x3,2)*y*y1 + Math.pow(x3,2)*Math.pow(y1,2) - 2*x3*x4*Math.pow(y,2) + 2*x3*x4*y*y1 + 2*x3*x4*y*y2 - 
-           2*x3*x4*y1*y2 + Math.pow(x4,2)*Math.pow(y,2) - 2*Math.pow(x4,2)*y*y2 + Math.pow(x4,2)*Math.pow(y2,2));
-    aux3 = x*y1 - x1*y - x*y2 + x2*y + x*y3 - x3*y - x*y4 + x4*y + x1*y4 - x2*y3 + x3*y2 - x4*y1;
+    //aux1 = (x1*y3 - x3*y1 - x1*y4 - x2*y3 + x3*y2 + x4*y1 + x2*y4 - x4*y2);
+    //aux2 = Math.sqrt(Math.pow(x,2)*Math.pow(y1,2) - 2*Math.pow(x,2)*y1*y2 + 2*Math.pow(x,2)*y1*y3 - 2*Math.pow(x,2)*y1*y4 + Math.pow(x,2)*Math.pow(y2,2) - 2*Math.pow(x,2)*y2*y3 + 2*Math.pow(x,2)*y2*y4 + 
+      //     Math.pow(x,2)*Math.pow(y3,2) - 2*Math.pow(x,2)*y3*y4 + Math.pow(x,2)*Math.pow(y4,2) - 2*x*x1*y*y1 + 2*x*x1*y*y2 - 2*x*x1*y*y3 + 2*x*x1*y*y4 + 
+      //     2*x*x1*y1*y3 + 2*x*x1*y2*y3 - 4*x*x1*y2*y4 - 2*x*x1*Math.pow(y3,2) + 2*x*x1*y3*y4 + 2*x*x2*y*y1 - 2*x*x2*y*y2 + 
+      //     2*x*x2*y*y3 - 2*x*x2*y*y4 - 4*x*x2*y1*y3 + 2*x*x2*y1*y4 + 2*x*x2*y2*y4 + 2*x*x2*y3*y4 - 2*x*x2*Math.pow(y4,2) - 
+      //     2*x*x3*y*y1 + 2*x*x3*y*y2 - 2*x*x3*y*y3 + 2*x*x3*y*y4 - 2*x*x3*Math.pow(y1,2) + 2*x*x3*y1*y2 + 2*x*x3*y1*y3 + 
+      //     2*x*x3*y1*y4 - 4*x*x3*y2*y4 + 2*x*x4*y*y1 - 2*x*x4*y*y2 + 2*x*x4*y*y3 - 2*x*x4*y*y4 + 2*x*x4*y1*y2 - 
+      //     4*x*x4*y1*y3 - 2*x*x4*Math.pow(y2,2) + 2*x*x4*y2*y3 + 2*x*x4*y2*y4 + Math.pow(x1,2)*Math.pow(y,2) - 2*Math.pow(x1,2)*y*y3 + Math.pow(x1,2)*Math.pow(y3,2) - 
+      //     2*x1*x2*Math.pow(y,2) + 2*x1*x2*y*y3 + 2*x1*x2*y*y4 - 2*x1*x2*y3*y4 + 2*x1*x3*Math.pow(y,2) + 2*x1*x3*y*y1 - 4*x1*x3*y*y2 + 
+      //     2*x1*x3*y*y3 - 4*x1*x3*y*y4 - 2*x1*x3*y1*y3 + 4*x1*x3*y2*y4 - 2*x1*x4*Math.pow(y,2) + 2*x1*x4*y*y2 + 2*x1*x4*y*y3 - 
+       //    2*x1*x4*y2*y3 + Math.pow(x2,2)*Math.pow(y,2) - 2*Math.pow(x2,2)*y*y4 + Math.pow(x2,2)*Math.pow(y4,2) - 2*x2*x3*Math.pow(y,2) + 2*x2*x3*y*y1 + 2*x2*x3*y*y4 - 
+       ////    2*x2*x3*y1*y4 + 2*x2*x4*Math.pow(y,2) - 4*x2*x4*y*y1 + 2*x2*x4*y*y2 - 4*x2*x4*y*y3 + 2*x2*x4*y*y4 + 4*x2*x4*y1*y3 - 
+       //    2*x2*x4*y2*y4 + Math.pow(x3,2)*Math.pow(y,2) - 2*Math.pow(x3,2)*y*y1 + Math.pow(x3,2)*Math.pow(y1,2) - 2*x3*x4*Math.pow(y,2) + 2*x3*x4*y*y1 + 2*x3*x4*y*y2 - 
+       //    2*x3*x4*y1*y2 + Math.pow(x4,2)*Math.pow(y,2) - 2*Math.pow(x4,2)*y*y2 + Math.pow(x4,2)*Math.pow(y2,2));
+   // aux3 = x*y1 - x1*y - x*y2 + x2*y + x*y3 - x3*y - x*y4 + x4*y + x1*y4 - x2*y3 + x3*y2 - x4*y1;
  
-    xi = -(aux3+aux2)/aux1;
+   // xi = -(aux3+aux2)/aux1;
     
-    return xi;
+   // return xi;
     
-  }
+ // }
   
-  public double getNatCoordEtaForNonSquareCell(double x, double y){
+  //public double getNatCoordEtaForNonSquareCell(double x, double y){
     
-    double eta, x1, x2, x3, x4, y1, y2, y3, y4; 
+    //double eta, x1, x2, x3, x4, y1, y2, y3, y4; 
     
-    double aux1, aux2, aux3, aux4;
+    //double aux1, aux2, aux3, aux4;
     
-    IMatrix matrixNodalCartCoords = this.getCartesianNodalCoordsMatrix();
+    //IMatrix matrixNodalCartCoords = this.getCartesianNodalCoordsMatrix();
     
-    x1 = matrixNodalCartCoords.getElement(0, 0);
-    x2 = matrixNodalCartCoords.getElement(1, 0);
-    x3 = matrixNodalCartCoords.getElement(2, 0);
-    x4 = matrixNodalCartCoords.getElement(3, 0);
+   // x1 = matrixNodalCartCoords.getElement(0, 0);
+   // x2 = matrixNodalCartCoords.getElement(1, 0);
+   // x3 = matrixNodalCartCoords.getElement(2, 0);
+   /// x4 = matrixNodalCartCoords.getElement(3, 0);
     
-    y1 = matrixNodalCartCoords.getElement(0, 1);
-    y2 = matrixNodalCartCoords.getElement(1, 1);
-    y3 = matrixNodalCartCoords.getElement(2, 1);
-    y4 = matrixNodalCartCoords.getElement(3, 1);
+    //y1 = matrixNodalCartCoords.getElement(0, 1);
+    //y2 = matrixNodalCartCoords.getElement(1, 1);
+    //y3 = matrixNodalCartCoords.getElement(2, 1);
+    //y4 = matrixNodalCartCoords.getElement(3, 1);
     
-    aux1 = (2*x*y1 - 2*x1*y - 2*x*y2 + 2*x2*y + 2*x*y3 + x1*y2 - x2*y1 - 2*x3*y - 
-            2*x*y4 + 2*x4*y + x1*y4 - x2*y3 + x3*y2 - x4*y1 + x3*y4 - x4*y3)/(x1*y2 - 
-            x2*y1 - x1*y3 + x3*y1 + x2*y4 - x4*y2 - x3*y4 + x4*y3);
+    //aux1 = (2*x*y1 - 2*x1*y - 2*x*y2 + 2*x2*y + 2*x*y3 + x1*y2 - x2*y1 - 2*x3*y - 
+    //        2*x*y4 + 2*x4*y + x1*y4 - x2*y3 + x3*y2 - x4*y1 + x3*y4 - x4*y3)/(x1*y2 - 
+    //        x2*y1 - x1*y3 + x3*y1 + x2*y4 - x4*y2 - x3*y4 + x4*y3);
         
-    aux2 = x*y1 - x1*y - x*y2 + x2*y + x*y3 - x3*y - x*y4 + x4*y + x1*y4 - x2*y3 + x3*y2 - x4*y1;
+   // aux2 = x*y1 - x1*y - x*y2 + x2*y + x*y3 - x3*y - x*y4 + x4*y + x1*y4 - x2*y3 + x3*y2 - x4*y1;
     
-    aux3 = Math.sqrt(Math.pow(x,2)*Math.pow(y1,2) - 2*Math.pow(x,2)*y1*y2 + 
-         2*Math.pow(x,2)*y1*y3 - 2*Math.pow(x,2)*y1*y4 + Math.pow(x,2)*Math.pow(y2,2) - 
-         2*Math.pow(x,2)*y2*y3 + 2*Math.pow(x,2)*y2*y4 + Math.pow(x,2)*Math.pow(y3,2) - 
-         2*Math.pow(x,2)*y3*y4 + Math.pow(x,2)*Math.pow(y4,2) - 2*x*x1*y*y1 + 2*x*x1*y*y2 - 
-         2*x*x1*y*y3 + 2*x*x1*y*y4 + 2*x*x1*y1*y3 + 2*x*x1*y2*y3 - 4*x*x1*y2*y4 - 2*x*x1*Math.pow(y3,2) + 
-         2*x*x1*y3*y4 + 2*x*x2*y*y1 - 2*x*x2*y*y2 + 2*x*x2*y*y3 - 2*x*x2*y*y4 - 4*x*x2*y1*y3 + 2*x*x2*y1*y4 + 
-         2*x*x2*y2*y4 + 2*x*x2*y3*y4 - 2*x*x2*Math.pow(y4,2) - 2*x*x3*y*y1 + 2*x*x3*y*y2 - 2*x*x3*y*y3 + 
-         2*x*x3*y*y4 - 2*x*x3*Math.pow(y1,2) + 2*x*x3*y1*y2 + 2*x*x3*y1*y3 + 2*x*x3*y1*y4 - 4*x*x3*y2*y4 + 
-         2*x*x4*y*y1 - 2*x*x4*y*y2 + 2*x*x4*y*y3 - 2*x*x4*y*y4 + 2*x*x4*y1*y2 - 4*x*x4*y1*y3 - 
-         2*x*x4*Math.pow(y2,2) + 2*x*x4*y2*y3 + 2*x*x4*y2*y4 + Math.pow(x1,2)*Math.pow(y,2) - 
-         2*Math.pow(x1,2)*y*y3 + Math.pow(x1,2)*Math.pow(y3,2) - 2*x1*x2*Math.pow(y,2) + 2*x1*x2*y*y3 + 
-         2*x1*x2*y*y4 - 2*x1*x2*y3*y4 + 2*x1*x3*Math.pow(y,2) + 2*x1*x3*y*y1 - 4*x1*x3*y*y2 + 
-         2*x1*x3*y*y3 - 4*x1*x3*y*y4 - 2*x1*x3*y1*y3 + 4*x1*x3*y2*y4 - 2*x1*x4*Math.pow(y,2) + 
-         2*x1*x4*y*y2 + 2*x1*x4*y*y3 - 2*x1*x4*y2*y3 + Math.pow(x2,2)*Math.pow(y,2) - 
-         2*Math.pow(x2,2)*y*y4 + Math.pow(x2,2)*Math.pow(y4,2) - 2*x2*x3*Math.pow(y,2) + 2*x2*x3*y*y1 + 2*x2*x3*y*y4 - 
-         2*x2*x3*y1*y4 + 2*x2*x4*Math.pow(y,2) - 4*x2*x4*y*y1 + 2*x2*x4*y*y2 - 4*x2*x4*y*y3 + 
-         2*x2*x4*y*y4 + 4*x2*x4*y1*y3 - 2*x2*x4*y2*y4 + Math.pow(x3,2)*Math.pow(y,2) - 
-         2*Math.pow(x3,2)*y*y1 + Math.pow(x3,2)*Math.pow(y1,2) - 2*x3*x4*Math.pow(y,2) + 
-         2*x3*x4*y*y1 + 2*x3*x4*y*y2 - 2*x3*x4*y1*y2 + Math.pow(x4,2)*Math.pow(y,2) - 
-         2*Math.pow(x4,2)*y*y2 + Math.pow(x4,2)*Math.pow(y2,2));
+    //aux3 = Math.sqrt(Math.pow(x,2)*Math.pow(y1,2) - 2*Math.pow(x,2)*y1*y2 + 
+      //   2*Math.pow(x,2)*y1*y3 - 2*Math.pow(x,2)*y1*y4 + Math.pow(x,2)*Math.pow(y2,2) - 
+      //   2*Math.pow(x,2)*y2*y3 + 2*Math.pow(x,2)*y2*y4 + Math.pow(x,2)*Math.pow(y3,2) - 
+      //   2*Math.pow(x,2)*y3*y4 + Math.pow(x,2)*Math.pow(y4,2) - 2*x*x1*y*y1 + 2*x*x1*y*y2 - 
+      //   2*x*x1*y*y3 + 2*x*x1*y*y4 + 2*x*x1*y1*y3 + 2*x*x1*y2*y3 - 4*x*x1*y2*y4 - 2*x*x1*Math.pow(y3,2) + 
+      //   2*x*x1*y3*y4 + 2*x*x2*y*y1 - 2*x*x2*y*y2 + 2*x*x2*y*y3 - 2*x*x2*y*y4 - 4*x*x2*y1*y3 + 2*x*x2*y1*y4 + 
+      //   2*x*x2*y2*y4 + 2*x*x2*y3*y4 - 2*x*x2*Math.pow(y4,2) - 2*x*x3*y*y1 + 2*x*x3*y*y2 - 2*x*x3*y*y3 + 
+      //   2*x*x3*y*y4 - 2*x*x3*Math.pow(y1,2) + 2*x*x3*y1*y2 + 2*x*x3*y1*y3 + 2*x*x3*y1*y4 - 4*x*x3*y2*y4 + 
+      //   2*x*x4*y*y1 - 2*x*x4*y*y2 + 2*x*x4*y*y3 - 2*x*x4*y*y4 + 2*x*x4*y1*y2 - 4*x*x4*y1*y3 - 
+      //   2*x*x4*Math.pow(y2,2) + 2*x*x4*y2*y3 + 2*x*x4*y2*y4 + Math.pow(x1,2)*Math.pow(y,2) - 
+      //   2*Math.pow(x1,2)*y*y3 + Math.pow(x1,2)*Math.pow(y3,2) - 2*x1*x2*Math.pow(y,2) + 2*x1*x2*y*y3 + 
+      //   2*x1*x2*y*y4 - 2*x1*x2*y3*y4 + 2*x1*x3*Math.pow(y,2) + 2*x1*x3*y*y1 - 4*x1*x3*y*y2 + 
+       //  2*x1*x3*y*y3 - 4*x1*x3*y*y4 - 2*x1*x3*y1*y3 + 4*x1*x3*y2*y4 - 2*x1*x4*Math.pow(y,2) + 
+       //  2*x1*x4*y*y2 + 2*x1*x4*y*y3 - 2*x1*x4*y2*y3 + Math.pow(x2,2)*Math.pow(y,2) - 
+       //  2*Math.pow(x2,2)*y*y4 + Math.pow(x2,2)*Math.pow(y4,2) - 2*x2*x3*Math.pow(y,2) + 2*x2*x3*y*y1 + 2*x2*x3*y*y4 - 
+       //  2*x2*x3*y1*y4 + 2*x2*x4*Math.pow(y,2) - 4*x2*x4*y*y1 + 2*x2*x4*y*y2 - 4*x2*x4*y*y3 + 
+       //  2*x2*x4*y*y4 + 4*x2*x4*y1*y3 - 2*x2*x4*y2*y4 + Math.pow(x3,2)*Math.pow(y,2) - 
+       //  2*Math.pow(x3,2)*y*y1 + Math.pow(x3,2)*Math.pow(y1,2) - 2*x3*x4*Math.pow(y,2) + 
+       //  2*x3*x4*y*y1 + 2*x3*x4*y*y2 - 2*x3*x4*y1*y2 + Math.pow(x4,2)*Math.pow(y,2) - 
+       //  2*Math.pow(x4,2)*y*y2 + Math.pow(x4,2)*Math.pow(y2,2));
     
-    aux4 = (x1*y2 - x2*y1 - x1*y3 + x3*y1 + x2*y4 - x4*y2 - x3*y4 + x4*y3);
+    //aux4 = (x1*y2 - x2*y1 - x1*y3 + x3*y1 + x2*y4 - x4*y2 - x3*y4 + x4*y3);
     
-    eta = aux1 - ((aux2+aux3)/aux4);
+    //eta = aux1 - ((aux2+aux3)/aux4);
     
-    return eta;
+    //return eta;
     
-  }
+  //}
   
  public void calcMfunctionValues(){
-  
-    ArrayList<IPoint3d> mFunctionPointsCartCoord = this.calcMfunctionPointsCartCoord(); // 4 points
-    
-    //this.collPointsListCartCoord = this.calcMfunctionPointsCartCoord();
-
-    //ArrayList<IPoint3d> mFunctionPointsNatCoord = new ArrayList<>();
-    
-    IPoint3d pNatCoord;
-    
-    this.setShape(new BQ4());
-    
-    for(IPoint3d collPointCartCoord : mFunctionPointsCartCoord){
-      pNatCoord = new IPoint3d();
-      pNatCoord = this.getNaturalCoords(collPointCartCoord);
-      this.collPointsListNatCoord.add(pNatCoord);
-      //mFunctionPointsNatCoord.add(pNatCoord);
-    }
-    
-    this.collPointsListNatCoord.add(new IPoint3d(0.0, 0.0));
-    
-    this.setShape(new BQ1());
-    
-    double mFunctionValue = 0.0;
-    
-    for(IPoint3d p : this.collPointsListNatCoord){
-      
-      mFunctionValue = this.calcMfunction(p);
-      
-      this.mFunctionValues.add(mFunctionValue);
-      
-    }
-              
+   
+   double lambda = 0.1;
+   
+   IPoint3d p1 = new IPoint3d(-1.0+lambda,-1.0+lambda);
+   IPoint3d p2 = new IPoint3d(+1.0-lambda,-1.0+lambda);
+   IPoint3d p3 = new IPoint3d(+1.0-lambda,+1.0-lambda);
+   IPoint3d p4 = new IPoint3d(-1.0+lambda,+1.0-lambda);
+   IPoint3d centroid = new IPoint3d(0.0, 0.0);
+   
+   this.mFunctionValues.add(this.calcMfunction(p1));
+   this.mFunctionValues.add(this.calcMfunction(p2));
+   this.mFunctionValues.add(this.calcMfunction(p3));
+   this.mFunctionValues.add(this.calcMfunction(p4));
+   this.mFunctionValues.add(this.calcMfunction(centroid));
+           
   }
  
- public void calcMfunctionValuesFourDifferentCollocationPoints(){
+ //public void calcMfunctionValuesFourDifferentCollocationPoints(){
    
   // IPoint3d p;
    
-   this.setShape(new BQ4()); 
+  // this.setShape(new BQ4()); 
    
    //for(IPoint3d collPointCartCoord : this.collPointsListCartCoord){
    //  p = this.getNaturalCoords(collPointCartCoord);
@@ -785,353 +784,241 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
    
    //------------------------------------------------------------------------------------------------------------
    
-   ArrayList<IPoint3d> mFunctionPointsCartCoord = this.calcMfunctionPointsCartCoord(); // 4 points
+  // ArrayList<IPoint3d> mFunctionPointsCartCoord = this.calcMfunctionPointsCartCoord(); // 4 points
    
-   double mFunctionValue = 0.0;
+  // double mFunctionValue = 0.0;
    
-   IPoint3d pNatCoord;
+  // IPoint3d pNatCoord;
    
-   for(IPoint3d mFunctionPoint : mFunctionPointsCartCoord){
-     pNatCoord = this.getNaturalCoords(mFunctionPoint);
-     this.collPointsListNatCoord.add(pNatCoord); //------
-     mFunctionValue = this.calcMfunction(pNatCoord);
-     this.mFunctionValues.add(mFunctionValue);
-   }
+   //for(IPoint3d mFunctionPoint : mFunctionPointsCartCoord){
+   //  pNatCoord = this.getNaturalCoords(mFunctionPoint);
+   //  this.collPointsListNatCoord.add(pNatCoord); //------
+   //  mFunctionValue = this.calcMfunction(pNatCoord);
+   //  this.mFunctionValues.add(mFunctionValue);
+   //}
    
-   this.collPointsListNatCoord.add(new IPoint3d(0.0, 0.0));
+   //this.collPointsListNatCoord.add(new IPoint3d(0.0, 0.0));
    
-   IPoint3d centroidePoint = new IPoint3d(0.0,0.0);
+   //IPoint3d centroidePoint = new IPoint3d(0.0,0.0);
    
-   double mCentroide = this.calcMfunction(centroidePoint);
+   //double mCentroide = this.calcMfunction(centroidePoint);
    
-   this.mFunctionValues.add(mCentroide);
+   //this.mFunctionValues.add(mCentroide);
    
-   this.setShape(new BQ1());
+   //this.setShape(new BQ1());
          
- }
+ //}
  
- public void calcMfunctionValuesOther(){
+ //public void calcMfunctionValuesOther(){
    
-   ArrayList<IPoint3d> mFunctionPointsCartCoord = this.calcMfunctionPointsCartCoord(); // 4 points
+  // ArrayList<IPoint3d> mFunctionPointsCartCoord = this.calcMfunctionPointsCartCoord(); // 4 points
    
    //this.collPointsListCartCoord = this.calcMfunctionPointsCartCoord();
 
    //ArrayList<IPoint3d> mFunctionPointsNatCoord = new ArrayList<>();
    
-   IPoint3d pNatCoord;
+  // IPoint3d pNatCoord;
    
-   this.setShape(new BQ4());
+   //this.setShape(new BQ4());
    
-   for(IPoint3d collPointCartCoord : mFunctionPointsCartCoord){
-     pNatCoord = new IPoint3d();
-     pNatCoord = this.getNaturalCoords(collPointCartCoord);
-     this.collPointsListNatCoord.add(pNatCoord);
+   //for(IPoint3d collPointCartCoord : mFunctionPointsCartCoord){
+   //  pNatCoord = new IPoint3d();
+   //  pNatCoord = this.getNaturalCoords(collPointCartCoord);
+   //  this.collPointsListNatCoord.add(pNatCoord);
      //mFunctionPointsNatCoord.add(pNatCoord);
-   }
+  // }
    
-   this.collPointsListNatCoord.add(new IPoint3d(0.0, 0.0));
+   //this.collPointsListNatCoord.add(new IPoint3d(0.0, 0.0));
    
-   this.setShape(new BQ1());
+   //this.setShape(new BQ1());
    
-   double mFunctionValue = 0.0;
+  // double mFunctionValue = 0.0;
    
-   for(IPoint3d p : this.collPointsListNatCoord){
+  // for(IPoint3d p : this.collPointsListNatCoord){
      
-     mFunctionValue = this.calcMfunction(p);
+     //mFunctionValue = this.calcMfunction(p);
      
-     this.mFunctionValues.add(mFunctionValue);
+     //this.mFunctionValues.add(mFunctionValue);
      
-   }
+   //}
              
- }
+ //}
  
  
-  public ArrayList<IPoint3d> calcMfunctionPointsNatCoord(){
+ // public ArrayList<IPoint3d> calcMfunctionPointsNatCoord(){
     
-    ArrayList<IPoint3d> mFunctionPoints = new ArrayList<>();
-    double lengthFactor;
-    double discLength;
+   // ArrayList<IPoint3d> mFunctionPoints = new ArrayList<>();
+   //// double lengthFactor;
+  //  double discLength;
     
-    IPoint3d pInitialDisc, pFinalDisc, pInitialColloc, pFinalColloc;
+  //  IPoint3d pInitialDisc, pFinalDisc, pInitialColloc, pFinalColloc;
     
-    if(this.checkIfSquareCell() == true){
-      pInitialDisc = this.iniFinDiscPointsNatCoord.get(0);
-      pFinalDisc = this.iniFinDiscPointsNatCoord.get(1);
-      pInitialColloc = this.collPointsListNatCoord.get(0);
-      pFinalColloc = this.collPointsListNatCoord.get(1);
-    }else{
-      pInitialDisc = this.iniFinDiscPointsCartCoord.get(0);
-      pFinalDisc = this.iniFinDiscPointsCartCoord.get(1);
-      pInitialColloc = this.collPointsListCartCoord.get(0);
-      pFinalColloc = this.collPointsListCartCoord.get(1);
-    }
+   // if(this.checkIfSquareCell() == true){
+   //   pInitialDisc = this.iniFinDiscPointsNatCoord.get(0);
+   //   pFinalDisc = this.iniFinDiscPointsNatCoord.get(1);
+   //   pInitialColloc = this.collPointsListNatCoord.get(0);
+   //   pFinalColloc = this.collPointsListNatCoord.get(1);
+   // }else{
+   //   pInitialDisc = this.iniFinDiscPointsCartCoord.get(0);
+   //   pFinalDisc = this.iniFinDiscPointsCartCoord.get(1);
+   //   pInitialColloc = this.collPointsListCartCoord.get(0);
+   //   pFinalColloc = this.collPointsListCartCoord.get(1);
+   // }
     
-    discLength = Math.sqrt(Math.pow(pFinalDisc.getX() - pInitialDisc.getX(), 2) + 
-        Math.pow(pFinalDisc.getY() - pInitialDisc.getY(), 2));
-    lengthFactor = discLength/100;
+   // discLength = Math.sqrt(Math.pow(pFinalDisc.getX() - pInitialDisc.getX(), 2) + 
+   //     Math.pow(pFinalDisc.getY() - pInitialDisc.getY(), 2));
+   // lengthFactor = discLength/100;
      
-    double x1r, y1r, x2r, y2r;
-    double x1, x2, x3, x4, y1, y2, y3, y4;
-    double x, y;
+   // double x1r, y1r, x2r, y2r;
+    //double x1, x2, x3, x4, y1, y2, y3, y4;
+    //double x, y;
      
-    x1r = pFinalDisc.getX() - pInitialColloc.getX();
-    y1r = pFinalDisc.getY() - pInitialColloc.getY();
-    x2r = pFinalDisc.getX() - pFinalColloc.getX();
-    y2r = pFinalDisc.getY() - pFinalColloc.getY();
+    //x1r = pFinalDisc.getX() - pInitialColloc.getX();
+    //y1r = pFinalDisc.getY() - pInitialColloc.getY();
+    //x2r = pFinalDisc.getX() - pFinalColloc.getX();
+    //y2r = pFinalDisc.getY() - pFinalColloc.getY();
      
-    x1 = Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x1r, 2)/Math.pow(y1r, 2)))) + pInitialColloc.getX();
-    y1 = (-(x1r/y1r)*(x1-pInitialColloc.getX()))+pInitialColloc.getY();
-    IPoint3d p1 = new IPoint3d(x1,y1);
-    mFunctionPoints.add(p1);
+   // x1 = Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x1r, 2)/Math.pow(y1r, 2)))) + pInitialColloc.getX();
+   // y1 = (-(x1r/y1r)*(x1-pInitialColloc.getX()))+pInitialColloc.getY();
+   // IPoint3d p1 = new IPoint3d(x1,y1);
+   // mFunctionPoints.add(p1);
      
-    x2 = -Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x1r, 2)/Math.pow(y1r, 2)))) + pInitialColloc.getX();
-    y2 = (-(x1r/y1r)*(x2-pInitialColloc.getX()))+pInitialColloc.getY();
-    IPoint3d p2 = new IPoint3d(x2,y2);
-    mFunctionPoints.add(p2);
+   // x2 = -Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x1r, 2)/Math.pow(y1r, 2)))) + pInitialColloc.getX();
+   // y2 = (-(x1r/y1r)*(x2-pInitialColloc.getX()))+pInitialColloc.getY();
+    //IPoint3d p2 = new IPoint3d(x2,y2);
+   // mFunctionPoints.add(p2);
     
-    x3 = Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x2r, 2)/Math.pow(y2r, 2)))) + pFinalColloc.getX();
-    y3 = (-(x2r/y2r)*(x3-pFinalColloc.getX()))+pFinalColloc.getY();
-    IPoint3d p3 = new IPoint3d(x3,y3);
-    mFunctionPoints.add(p3);
+    //x3 = Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x2r, 2)/Math.pow(y2r, 2)))) + pFinalColloc.getX();
+    //y3 = (-(x2r/y2r)*(x3-pFinalColloc.getX()))+pFinalColloc.getY();
+    //IPoint3d p3 = new IPoint3d(x3,y3);
+   // mFunctionPoints.add(p3);
      
-    x4 = -Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x2r, 2)/Math.pow(y2r, 2)))) + pFinalColloc.getX();
-    y4 = (-(x2r/y2r)*(x4-pFinalColloc.getX()))+pFinalColloc.getY();
-    IPoint3d p4 = new IPoint3d(x4,y4);
-    mFunctionPoints.add(p4);
+   // x4 = -Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x2r, 2)/Math.pow(y2r, 2)))) + pFinalColloc.getX();
+    //y4 = (-(x2r/y2r)*(x4-pFinalColloc.getX()))+pFinalColloc.getY();
+   // IPoint3d p4 = new IPoint3d(x4,y4);
+   // mFunctionPoints.add(p4);
 
-     if(this.checkIfSquareCell() == false){
+    // if(this.checkIfSquareCell() == false){
        
-       double e, n;
-       ArrayList<IPoint3d> aux = new ArrayList<>();
+     //  double e, n;
+     //  ArrayList<IPoint3d> aux = new ArrayList<>();
        
-       for(IPoint3d p : mFunctionPoints){
-         e = this.getNatCoordXiForNonSquareCell(p.getX(), p.getY());
-         n = this.getNatCoordEtaForNonSquareCell(p.getX(), p.getY());
-         aux.add(new IPoint3d(e,n));
-       }
+      // for(IPoint3d p : mFunctionPoints){
+      //   e = this.getNatCoordXiForNonSquareCell(p.getX(), p.getY());
+      //   n = this.getNatCoordEtaForNonSquareCell(p.getX(), p.getY());
+       //  aux.add(new IPoint3d(e,n));
+      // }
        
-       aux.add(new IPoint3d(0.0,0.0));
-       return aux;
+       //aux.add(new IPoint3d(0.0,0.0));
+       //return aux;
        
-     }else{
-       mFunctionPoints.add(new IPoint3d(0.0, 0.0));
-       return mFunctionPoints;
-     }
+     //}else{
+     //  mFunctionPoints.add(new IPoint3d(0.0, 0.0));
+     //  return mFunctionPoints;
+     //}
      
-  }
+ // }
   
-  public ArrayList<IPoint3d> calcMfunctionPointsCartCoord(){
+ // public ArrayList<IPoint3d> calcMfunctionPointsCartCoord(){
     
-    ArrayList<IPoint3d> mFunctionPoints = new ArrayList<>();
-    double lengthFactor;
-    double discLength;
+  //  ArrayList<IPoint3d> mFunctionPoints = new ArrayList<>();
+  //  double lengthFactor;
+  //  double discLength;
     
-    IPoint3d pInitialDisc, pFinalDisc;
-    IPoint3d pFirstColloc, pSecondColloc, pThirdColloc, pFourthColloc;
+  //  IPoint3d pInitialDisc, pFinalDisc;
+   // IPoint3d pFirstColloc, pSecondColloc, pThirdColloc, pFourthColloc;
 
-    pInitialDisc = this.iniFinDiscPointsCartCoord.get(0);
-    pFinalDisc = this.iniFinDiscPointsCartCoord.get(1);
+   // pInitialDisc = this.iniFinDiscPointsCartCoord.get(0);
+   // pFinalDisc = this.iniFinDiscPointsCartCoord.get(1);
     
-    pFirstColloc = this.collPointsListCartCoord.get(0);
-    pSecondColloc = this.collPointsListCartCoord.get(1);
-    pThirdColloc = this.collPointsListCartCoord.get(2);
-    pFourthColloc = this.collPointsListCartCoord.get(3);
+   // pFirstColloc = this.collPointsListCartCoord.get(0);
+   // pSecondColloc = this.collPointsListCartCoord.get(1);
+   // pThirdColloc = this.collPointsListCartCoord.get(2);
+  //  pFourthColloc = this.collPointsListCartCoord.get(3);
 
-    discLength = Math.sqrt(Math.pow(pFinalDisc.getX() - pInitialDisc.getX(), 2) + Math.pow(pFinalDisc.getY() - pInitialDisc.getY(), 2));
-    lengthFactor = discLength/50;
+    //discLength = Math.sqrt(Math.pow(pFinalDisc.getX() - pInitialDisc.getX(), 2) + Math.pow(pFinalDisc.getY() - pInitialDisc.getY(), 2));
+    //lengthFactor = discLength/50;
     //double lengthFactor1 = discLength/20;
     //double lengthFactor2 = discLength/100;
     //double lengthFactor3 = discLength/500;
     //double lengthFactor4 = discLength/2000;
      
-    double x1r, y1r, x2r, y2r, x3r, y3r, x4r, y4r;
-    double x1, x2, x3, x4, y1, y2, y3, y4;
-    double xAux, yAux;
+    //double x1r, y1r, x2r, y2r, x3r, y3r, x4r, y4r;
+    //double x1, x2, x3, x4, y1, y2, y3, y4;
+   // double xAux, yAux;
      
-    x1r = pFinalDisc.getX() - pFirstColloc.getX();
-    y1r = pFinalDisc.getY() - pFirstColloc.getY();
+   // x1r = pFinalDisc.getX() - pFirstColloc.getX();
+    //y1r = pFinalDisc.getY() - pFirstColloc.getY();
     
-    x2r = pFinalDisc.getX() - pSecondColloc.getX();
-    y2r = pFinalDisc.getY() - pSecondColloc.getY();
+    //x2r = pFinalDisc.getX() - pSecondColloc.getX();
+    //y2r = pFinalDisc.getY() - pSecondColloc.getY();
     
-    x3r = pFinalDisc.getX() - pThirdColloc.getX();
-    y3r = pFinalDisc.getY() - pThirdColloc.getY();
+    //x3r = pFinalDisc.getX() - pThirdColloc.getX();
+   // y3r = pFinalDisc.getY() - pThirdColloc.getY();
     
-    x4r = pFinalDisc.getX() - pFourthColloc.getX();
-    y4r = pFinalDisc.getY() - pFourthColloc.getY();
+   // x4r = pFinalDisc.getX() - pFourthColloc.getX();
+   // y4r = pFinalDisc.getY() - pFourthColloc.getY();
     
-    x1 = Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x1r, 2)/Math.pow(y1r, 2)))) + pFirstColloc.getX();
-    y1 = (-(x1r/y1r)*(x1-pFirstColloc.getX()))+pFirstColloc.getY();
+   // x1 = Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x1r, 2)/Math.pow(y1r, 2)))) + pFirstColloc.getX();
+   // y1 = (-(x1r/y1r)*(x1-pFirstColloc.getX()))+pFirstColloc.getY();
     
-    x2 = Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x2r, 2)/Math.pow(y2r, 2)))) + pSecondColloc.getX();
-    y2 = (-(x2r/y2r)*(x2-pSecondColloc.getX()))+pSecondColloc.getY();
+   // x2 = Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x2r, 2)/Math.pow(y2r, 2)))) + pSecondColloc.getX();
+   // y2 = (-(x2r/y2r)*(x2-pSecondColloc.getX()))+pSecondColloc.getY();
     
-    x3 = Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x3r, 2)/Math.pow(y3r, 2)))) + pThirdColloc.getX();
-    y3 = (-(x3r/y3r)*(x3-pThirdColloc.getX()))+pThirdColloc.getY();
+   // x3 = Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x3r, 2)/Math.pow(y3r, 2)))) + pThirdColloc.getX();
+   // y3 = (-(x3r/y3r)*(x3-pThirdColloc.getX()))+pThirdColloc.getY();
 
-    x4 = Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x4r, 2)/Math.pow(y4r, 2)))) + pFourthColloc.getX();
-    y4 = (-(x4r/y4r)*(x4-pFourthColloc.getX()))+pFourthColloc.getY();
+   // x4 = Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x4r, 2)/Math.pow(y4r, 2)))) + pFourthColloc.getX();
+   // y4 = (-(x4r/y4r)*(x4-pFourthColloc.getX()))+pFourthColloc.getY();
     
-    xAux = x1 - pFirstColloc.getX();
-    yAux = y1 - pFirstColloc.getY();
+   // xAux = x1 - pFirstColloc.getX();
+   // yAux = y1 - pFirstColloc.getY();
     
-    if(((xAux*y1r)-(yAux*x1r)) < 0){
-      x1 = -Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x1r, 2)/Math.pow(y1r, 2)))) + pFirstColloc.getX();
-      y1 = (-(x1r/y1r)*(x1-pFirstColloc.getX()))+pFirstColloc.getY(); 
-    }
+   // if(((xAux*y1r)-(yAux*x1r)) < 0){
+   //   x1 = -Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x1r, 2)/Math.pow(y1r, 2)))) + pFirstColloc.getX();
+   //   y1 = (-(x1r/y1r)*(x1-pFirstColloc.getX()))+pFirstColloc.getY(); 
+   // }
     
-    xAux = x2 - pSecondColloc.getX();
-    yAux = y2 - pSecondColloc.getY();
+   // xAux = x2 - pSecondColloc.getX();
+   // yAux = y2 - pSecondColloc.getY();
     
-    if(((xAux*y2r)-(yAux*x2r)) > 0){
-      x2 = -Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x2r, 2)/Math.pow(y2r, 2)))) + pSecondColloc.getX();
-      y2 = (-(x2r/y2r)*(x2-pSecondColloc.getX()))+pSecondColloc.getY();
-    } 
+  //  if(((xAux*y2r)-(yAux*x2r)) > 0){
+   //   x2 = -Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x2r, 2)/Math.pow(y2r, 2)))) + pSecondColloc.getX();
+   //   y2 = (-(x2r/y2r)*(x2-pSecondColloc.getX()))+pSecondColloc.getY();
+   // } 
     
-    xAux = x3 - pThirdColloc.getX();
-    yAux = y3 - pThirdColloc.getY();
+   // xAux = x3 - pThirdColloc.getX();
+   // yAux = y3 - pThirdColloc.getY();
     
-    if(((xAux*y3r)-(yAux*x3r)) < 0){
-      x3 = -Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x3r, 2)/Math.pow(y3r, 2)))) + pThirdColloc.getX();
-      y3 = (-(x3r/y3r)*(x3-pThirdColloc.getX()))+pThirdColloc.getY();
-    }
+   // if(((xAux*y3r)-(yAux*x3r)) < 0){
+   //   x3 = -Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x3r, 2)/Math.pow(y3r, 2)))) + pThirdColloc.getX();
+   //   y3 = (-(x3r/y3r)*(x3-pThirdColloc.getX()))+pThirdColloc.getY();
+   // }
     
-    xAux = x4 - pFourthColloc.getX();
-    yAux = y4 - pFourthColloc.getY();
+   // xAux = x4 - pFourthColloc.getX();
+   // yAux = y4 - pFourthColloc.getY();
     
-    if(((xAux*y4r)-(yAux*x4r)) > 0){
-      x4 = -Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x4r, 2)/Math.pow(y4r, 2)))) + pFourthColloc.getX();
-      y4 = (-(x4r/y4r)*(x4-pFourthColloc.getX()))+pFourthColloc.getY();
-    }
+   // if(((xAux*y4r)-(yAux*x4r)) > 0){
+   //   x4 = -Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x4r, 2)/Math.pow(y4r, 2)))) + pFourthColloc.getX();
+  //    y4 = (-(x4r/y4r)*(x4-pFourthColloc.getX()))+pFourthColloc.getY();
+  //  }
     
-    IPoint3d p1 = new IPoint3d(x1,y1);
-    mFunctionPoints.add(p1);
+   // IPoint3d p1 = new IPoint3d(x1,y1);
+   // mFunctionPoints.add(p1);
     
-    IPoint3d p2 = new IPoint3d(x2,y2);
-    mFunctionPoints.add(p2);
+   // IPoint3d p2 = new IPoint3d(x2,y2);
+   // mFunctionPoints.add(p2);
     
-    IPoint3d p3 = new IPoint3d(x3,y3);
-    mFunctionPoints.add(p3);
+   // IPoint3d p3 = new IPoint3d(x3,y3);
+   // mFunctionPoints.add(p3);
     
-    IPoint3d p4 = new IPoint3d(x4,y4);
-    mFunctionPoints.add(p4);
+   // IPoint3d p4 = new IPoint3d(x4,y4);
+   // mFunctionPoints.add(p4);
 
-    return mFunctionPoints;
+   // return mFunctionPoints;
      
-  }
-  
-  public ArrayList<IPoint3d> calcMfunctionPointsNatCoordNew(){
-    
-    ArrayList<IPoint3d> mFunctionPoints = new ArrayList<>();
-    double lengthFactor;
-    double discLength;
-    
-    IPoint3d pInitialDisc, pFinalDisc, pc1, pc2, pc3, pc4;
-    
-    if(this.checkIfSquareCell() == true){
-      pInitialDisc = this.iniFinDiscPointsNatCoord.get(0);
-      pFinalDisc = this.iniFinDiscPointsNatCoord.get(1);
-      pc1 = this.collPointsListNatCoord.get(0);
-      pc2 = this.collPointsListNatCoord.get(1);
-      pc3 = this.collPointsListNatCoord.get(2);
-      pc4 = this.collPointsListNatCoord.get(3);
-    }else{
-      pInitialDisc = this.iniFinDiscPointsCartCoord.get(0);
-      pFinalDisc = this.iniFinDiscPointsCartCoord.get(1);
-      pc1 = this.collPointsListCartCoord.get(0);
-      pc2 = this.collPointsListCartCoord.get(1);
-      pc3 = this.collPointsListCartCoord.get(2);
-      pc4 = this.collPointsListCartCoord.get(3);
-    }
-    
-    discLength = Math.sqrt(Math.pow(pFinalDisc.getX() - pInitialDisc.getX(), 2) + 
-        Math.pow(pFinalDisc.getY() - pInitialDisc.getY(), 2));
-    lengthFactor = discLength/10;
-     
-    double x1r, y1r, x2r, y2r, x3r, y3r, x4r, y4r;
-    double x1, x2, x3, x4, y1, y2, y3, y4;
-    double x, y;
-     
-    x1r = pFinalDisc.getX() - pc1.getX();
-    y1r = pFinalDisc.getY() - pc1.getY();
-    
-    x2r = pFinalDisc.getX() - pc2.getX();
-    y2r = pFinalDisc.getY() - pc2.getY();
-    
-    x3r = pFinalDisc.getX() - pc3.getX();
-    y3r = pFinalDisc.getY() - pc3.getY();
-    
-    x4r = pFinalDisc.getX() - pc4.getX();
-    y4r = pFinalDisc.getY() - pc4.getY();
-     
-    x1 = Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x1r, 2)/Math.pow(y1r, 2)))) + pc1.getX();
-    y1 = (-(x1r/y1r)*(x1-pc1.getX()))+pc1.getY();
-    IPoint3d p1 = new IPoint3d(x1,y1);
-    mFunctionPoints.add(p1);
-     
-    x2 = -Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x2r, 2)/Math.pow(y2r, 2)))) + pc2.getX();
-    y2 = (-(x2r/y2r)*(x2-pc2.getX()))+pc2.getY();
-    IPoint3d p2 = new IPoint3d(x2,y2);
-    mFunctionPoints.add(p2);
-    
-    x3 = Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x3r, 2)/Math.pow(y3r, 2)))) + pc3.getX();
-    y3 = (-(x3r/y3r)*(x3-pc3.getX()))+pc3.getY();
-    IPoint3d p3 = new IPoint3d(x3,y3);
-    mFunctionPoints.add(p3);
-     
-    x4 = -Math.sqrt(Math.pow(lengthFactor, 2)/(1+(Math.pow(x4r, 2)/Math.pow(y4r, 2)))) + pc4.getX();
-    y4 = (-(x4r/y4r)*(x4-pc4.getX()))+pc4.getY();
-    IPoint3d p4 = new IPoint3d(x4,y4);
-    mFunctionPoints.add(p4);
+ // }
 
-     if(this.checkIfSquareCell() == false){
-       
-       double e, n;
-       ArrayList<IPoint3d> aux = new ArrayList<>();
-       
-       for(IPoint3d p : mFunctionPoints){
-         e = this.getNatCoordXiForNonSquareCell(p.getX(), p.getY());
-         n = this.getNatCoordEtaForNonSquareCell(p.getX(), p.getY());
-         aux.add(new IPoint3d(e,n));
-       }
-       
-       aux.add(new IPoint3d(0.0,0.0));
-       return aux;
-       
-     }else{
-       mFunctionPoints.add(new IPoint3d(0.0, 0.0));
-       return mFunctionPoints;
-     }
-     
-  }
-  
-  public ArrayList<IPoint3d> calcMfunctionPointsNatCoordNew2(){
-    
-    ArrayList<IPoint3d> mFunctionPoints = this.collPointsListCartCoord;
-
-     if(this.checkIfSquareCell() == false){
-       
-       double e, n;
-       ArrayList<IPoint3d> aux = new ArrayList<>();
-       
-       for(IPoint3d p : mFunctionPoints){
-         e = this.getNatCoordXiForNonSquareCell(p.getX(), p.getY());
-         n = this.getNatCoordEtaForNonSquareCell(p.getX(), p.getY());
-         aux.add(new IPoint3d(e,n));
-       }
-       
-       aux.add(new IPoint3d(0.0,0.0));
-       return aux;
-       
-     }else{
-       mFunctionPoints = this.collPointsListNatCoord;
-       mFunctionPoints.add(new IPoint3d(0.0,0.0));
-       return mFunctionPoints;
-     }
-     
-  }
-  
-  
   public IPoint3d calcCartesianCoord(IPoint3d pNatCoord){
     
     IMatrix matrixNodalCartCoords = this.getCartesianNodalCoordsMatrix();
@@ -1232,79 +1119,27 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     
   }
   
-  public boolean checkIfSquareCell(){
-    
-    IMatrix matrixNodalCartCoords = this.getCartesianNodalCoordsMatrix();
-    boolean equalSides = false;
-    boolean squareCell = false;
-    double d;
-    double xi, xf, yi, yf;
-    ArrayList<Double> distance = new ArrayList<>();
-    
-    for(int i=0; i<matrixNodalCartCoords.getNumRow(); i++){
-
-      if(i==0){
-        xi = matrixNodalCartCoords.getElement(3, 0);
-        yi = matrixNodalCartCoords.getElement(3, 1);
-        xf = matrixNodalCartCoords.getElement(i, 0);
-        yf = matrixNodalCartCoords.getElement(i, 1);
-      }else{
-        xi = matrixNodalCartCoords.getElement(i-1, 0);
-        yi = matrixNodalCartCoords.getElement(i-1, 1);
-        xf = matrixNodalCartCoords.getElement(i, 0);
-        yf = matrixNodalCartCoords.getElement(i, 1);
-      }
-      
-      d = Math.sqrt(Math.pow(xf-xi, 2)+Math.pow(yf-yi, 2));
-      
-      distance.add(d);
-      
-    }
-    
-    if(distance.get(0).equals(distance.get(1)) && distance.get(2).equals(distance.get(3))){
-      if(distance.get(0).equals(distance.get(3))){
-        equalSides = true;
-      }
-    }
-    
-    double x1, x2, x4, y1, y2, y4;
-    
-    x1 = matrixNodalCartCoords.getElement(0, 0);
-    y1 = matrixNodalCartCoords.getElement(0, 1);
-    x2 = matrixNodalCartCoords.getElement(1, 0);
-    y2 = matrixNodalCartCoords.getElement(1, 1);
-    x4 = matrixNodalCartCoords.getElement(3, 0);
-    y4 = matrixNodalCartCoords.getElement(3, 1);
-    
-    double isOrtogonal = ((x2-x1)*(x4-x1))+((y2-y1)*(y4-y1));
-    
-    if(equalSides == true && isOrtogonal == 0.0){
-      squareCell = true;
-    }
-    
-    return squareCell;
-  }
   
-  public void calcNatCoordDiscontPoints(){
+ // public void calcNatCoordDiscontPoints(){
     
-    IMatrix matrixNodalCartCoords = this.getCartesianNodalCoordsMatrix();
+   // IMatrix matrixNodalCartCoords = this.getCartesianNodalCoordsMatrix();
     
-    Double x1, x2, x3, x4, y1, y2, y3, y4;
+   // Double x1, x2, x3, x4, y1, y2, y3, y4;
     
-    x1 = matrixNodalCartCoords.getElement(0, 0);
-    x2 = matrixNodalCartCoords.getElement(1, 0);
-    x3 = matrixNodalCartCoords.getElement(2, 0);
-    x4 = matrixNodalCartCoords.getElement(3, 0);
-    y1 = matrixNodalCartCoords.getElement(0, 1);
-    y2 = matrixNodalCartCoords.getElement(1, 1);
-    y3 = matrixNodalCartCoords.getElement(2, 1);
-    y4 = matrixNodalCartCoords.getElement(3, 1);
+   // x1 = matrixNodalCartCoords.getElement(0, 0);
+   // x2 = matrixNodalCartCoords.getElement(1, 0);
+  //  x3 = matrixNodalCartCoords.getElement(2, 0);
+    //x4 = matrixNodalCartCoords.getElement(3, 0);
+    //y1 = matrixNodalCartCoords.getElement(0, 1);
+   // y2 = matrixNodalCartCoords.getElement(1, 1);
+   // y3 = matrixNodalCartCoords.getElement(2, 1);
+   // y4 = matrixNodalCartCoords.getElement(3, 1);
     
-    Double xi = this.geomIncOfDiscontInitialEdge.get(0).getNode().getPoint().getX();
-    Double yi = this.geomIncOfDiscontInitialEdge.get(0).getNode().getPoint().getY();
+   // Double xi = this.geomIncOfDiscontInitialEdge.get(0).getNode().getPoint().getX();
+   // Double yi = this.geomIncOfDiscontInitialEdge.get(0).getNode().getPoint().getY();
     
-    Double xf = this.geomIncOfDiscontFinalEdge.get(0).getNode().getPoint().getX();
-    Double yf = this.geomIncOfDiscontFinalEdge.get(0).getNode().getPoint().getY();
+   // Double xf = this.geomIncOfDiscontFinalEdge.get(0).getNode().getPoint().getX();
+   // Double yf = this.geomIncOfDiscontFinalEdge.get(0).getNode().getPoint().getY();
     
     //BigDecimal initialEdgeX = new BigDecimal("this.geomIncOfDiscontInitialEdge.get(0).getNode().getPoint().getX()");
     //BigDecimal initialEdgeY = new BigDecimal("this.geomIncOfDiscontInitialEdge.get(0).getNode().getPoint().getY()");
@@ -1318,153 +1153,74 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     //BigDecimal y3 = new BigDecimal("y3Aux");
     //BigDecimal y4 = new BigDecimal("y4Aux");
     
-    System.out.println(this.geomIncOfDiscontInitialEdge.get(0).getLabel());
-    System.out.println(this.geomIncOfDiscontInitialEdge.get(1).getLabel());
+    //System.out.println(this.geomIncOfDiscontInitialEdge.get(0).getLabel());
+    //System.out.println(this.geomIncOfDiscontInitialEdge.get(1).getLabel());
     
-    System.out.println(this.geomIncOfDiscontFinalEdge.get(0).getLabel());
-    System.out.println(this.geomIncOfDiscontFinalEdge.get(1).getLabel());
+   // System.out.println(this.geomIncOfDiscontFinalEdge.get(0).getLabel());
+   // System.out.println(this.geomIncOfDiscontFinalEdge.get(1).getLabel());
     
     //this.geomIncOfDiscontInitialEdge.get(0).getLabel().equals("1");
-    IPoint3d pi = new IPoint3d();
-    IPoint3d pf = new IPoint3d();
+   // IPoint3d pi = new IPoint3d();
+   // IPoint3d pf = new IPoint3d();
     
-    if(xi.equals(x1) && yi.equals(y1)){
-       pi.setY(-1.0);
-       pi.setX((this.initDiscontPos-0.5)*2);
-    }else if(xi.equals(x2) && yi.equals(y2)){
-       pi.setX(+1.0);
-       pi.setY((this.initDiscontPos-0.5)*2); 
-    }else if(xi.equals(x3) && yi.equals(y3)){
-       pi.setY(+1.0);
-       pi.setX((this.initDiscontPos-0.5)*-2); 
-    }else if(xi.equals(x4) && yi.equals(y4)){
-       pi.setX(-1.0); 
-       pi.setY((this.initDiscontPos-0.5)*-2);
-    }
+  //  if(xi.equals(x1) && yi.equals(y1)){
+     //  pi.setY(-1.0);
+    //   pi.setX((this.initDiscontPos-0.5)*2);
+   // }else if(xi.equals(x2) && yi.equals(y2)){
+     //  pi.setX(+1.0);
+    //   pi.setY((this.initDiscontPos-0.5)*2); 
+   // }else if(xi.equals(x3) && yi.equals(y3)){
+   //    pi.setY(+1.0);
+   //   pi.setX((this.initDiscontPos-0.5)*-2); 
+  //  }else if(xi.equals(x4) && yi.equals(y4)){
+     //  pi.setX(-1.0); 
+     //  pi.setY((this.initDiscontPos-0.5)*-2);
+    /////}
     
     //------------------------------------------------------------------------------------------------------------------
     
-    if(xf.equals(x1) && yf.equals(y1)){
-        pf.setY(-1.0);
-        pf.setX((this.finalDiscontPos-0.5)*2); 
-     }else if(xf.equals(x2) && yf.equals(y2)){
-        pf.setX(+1.0);
-        pf.setY((this.finalDiscontPos-0.5)*2); 
-     }else if(xf.equals(x3) && yf.equals(y3)){
-        pf.setY(+1.0);
-        pf.setX((this.finalDiscontPos-0.5)*-2); 
-     }else if(xf.equals(x4) && yf.equals(y4)){
-        pf.setX(-1.0); 
-        pf.setY((this.finalDiscontPos-0.5)*-2); 
-     }
+    //if(xf.equals(x1) && yf.equals(y1)){
+     ///   pf.setY(-1.0);
+    //    pf.setX((this.finalDiscontPos-0.5)*2); 
+    // }else if(xf.equals(x2) && yf.equals(y2)){
+    //    pf.setX(+1.0);
+    //    pf.setY((this.finalDiscontPos-0.5)*2); 
+    // }else if(xf.equals(x3) && yf.equals(y3)){
+    //    pf.setY(+1.0);
+   //     pf.setX((this.finalDiscontPos-0.5)*-2); 
+   //  }else if(xf.equals(x4) && yf.equals(y4)){
+   //     pf.setX(-1.0); 
+   //     pf.setY((this.finalDiscontPos-0.5)*-2); 
+   //  }
     
-    this.iniFinDiscPointsNatCoord.add(pi);
-    this.iniFinDiscPointsNatCoord.add(pf);
+   // this.iniFinDiscPointsNatCoord.add(pi);
+   // this.iniFinDiscPointsNatCoord.add(pf);
     
-  }
+  //}
   
-  public void calcCollocPointsForSquareCell(){
+ // public void calcCollocPointsForSquareCell(){
     
-    IPoint3d p1 = new IPoint3d();
-    IPoint3d p2 = new IPoint3d();
-    IPoint3d pi = this.iniFinDiscPointsNatCoord.get(0);
-    IPoint3d pf = this.iniFinDiscPointsNatCoord.get(1);
+  //  IPoint3d p1 = new IPoint3d();
+  //  IPoint3d p2 = new IPoint3d();
+  //  IPoint3d pi = this.iniFinDiscPointsNatCoord.get(0);
+  //  IPoint3d pf = this.iniFinDiscPointsNatCoord.get(1);
     
-    double x1, x2, y1, y2;
+   // double x1, x2, y1, y2;
     
-    x1 = ((pf.getX()-pi.getX())/3)+pi.getX();
-    y1 = ((pf.getY()-pi.getY())/3)+pi.getY();
-    x2 = (((pf.getX()-pi.getX())/3)*2)+pi.getX();
-    y2 = (((pf.getY()-pi.getY())/3)*2)+pi.getY();
+  //  x1 = ((pf.getX()-pi.getX())/3)+pi.getX();
+  //  y1 = ((pf.getY()-pi.getY())/3)+pi.getY();
+  //  x2 = (((pf.getX()-pi.getX())/3)*2)+pi.getX();
+  //  y2 = (((pf.getY()-pi.getY())/3)*2)+pi.getY();
     
-    p1.setX(x1);
-    p1.setY(y1);
-    p2.setX(x2);
-    p2.setY(y2);
+   // p1.setX(x1);
+   // p1.setY(y1);
+   // p2.setX(x2);
+   // p2.setY(y2);
 
-    this.collPointsListNatCoord.add(p1);
-    this.collPointsListNatCoord.add(p2);
+   // this.collPointsListNatCoord.add(p1);
+   // this.collPointsListNatCoord.add(p2);
  
-  }
-  
-  public void calcCollocPointsForSquareCellNew(){
-    
-    IPoint3d p1 = new IPoint3d();
-    IPoint3d p2 = new IPoint3d();
-    IPoint3d p3 = new IPoint3d();
-    IPoint3d p4 = new IPoint3d();
-    IPoint3d pi = this.iniFinDiscPointsNatCoord.get(0);
-    IPoint3d pf = this.iniFinDiscPointsNatCoord.get(1);
-    
-    double x1, y1, x2, y2, x3, y3, x4, y4;
-    
-    x1 = ((pf.getX()-pi.getX())/5)+pi.getX();
-    y1 = ((pf.getY()-pi.getY())/5)+pi.getY();
-    p1.setX(x1);
-    p1.setY(y1);
-    
-    x2 = (((pf.getX()-pi.getX())/5)*2)+pi.getX();
-    y2 = (((pf.getY()-pi.getY())/5)*2)+pi.getY();
-    p2.setX(x2);
-    p2.setY(y2);
-    
-    x3 = (((pf.getX()-pi.getX())/5)*3)+pi.getX();
-    y3 = (((pf.getY()-pi.getY())/5)*3)+pi.getY();
-    p3.setX(x3);
-    p3.setY(y3);
-    
-    x4 = (((pf.getX()-pi.getX())/5)*4)+pi.getX();
-    y4 = (((pf.getY()-pi.getY())/5)*4)+pi.getY();
-    p4.setX(x4);
-    p4.setY(y4);
-
-    this.collPointsListNatCoord.add(p1);
-    this.collPointsListNatCoord.add(p2);
-    this.collPointsListNatCoord.add(p3);
-    this.collPointsListNatCoord.add(p4);
- 
-  }
-  
-  public void calcCollocPointsForSquareCellNew2(){
-    
-    
-    double x1, y1, x2, y2, x3, y3, x4, y4;
-    
-    x1 = -1.0;
-    y1 = -1.0;
-        
-    x2 = 1.0;
-    y2 = -1.0;
-    
-    x3 = 1.0;
-    y3 = 1.0;
-    
-    x4 = -1.0;
-    y4 = 1.0;
-    
-    IPoint3d p1 = new IPoint3d(); 
-    IPoint3d p2 = new IPoint3d(); 
-    IPoint3d p3 = new IPoint3d(); 
-    IPoint3d p4 = new IPoint3d(); 
-    
-    p1.setX(((x3 - x1) / 3) + x1);
-    p1.setY(((y3 - y1) / 3) + y1);
-    
-    p3.setX((((x3 - x1) / 3)*2) + x1);
-    p3.setY((((y3 - y1) / 3)*2) + y1);
-    
-    p2.setX(((x4 - x2) / 3) + x2);
-    p2.setY(((y4 - y2) / 3) + y2);
-    
-    p4.setX((((x4 - x2) / 3)*2) + x2);
-    p4.setY((((y4 - y2) / 3)*2) + y2);
-
-    this.collPointsListNatCoord.add(p1);
-    this.collPointsListNatCoord.add(p2);
-    this.collPointsListNatCoord.add(p3);
-    this.collPointsListNatCoord.add(p4);
- 
-  }
+//  }
 
   /**
    * A method to return a cartesian point of an element edge

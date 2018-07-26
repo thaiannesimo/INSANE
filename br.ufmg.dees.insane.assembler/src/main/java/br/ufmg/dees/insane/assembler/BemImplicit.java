@@ -834,6 +834,10 @@ public class BemImplicit extends BemAssembler {
               //---------------------------------------------------------------------------------------------------------
               
               ((BemDegenerationForCsda) bn.getDgn())
+              .setRepresentationList(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
+                .getRepresentationList());
+              
+              ((BemDegenerationForCsda) bn.getDgn())
                   .setCollPointsListNatCoord(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
                   .getCollPointsListNatCoord()); // inserted by Tiago (27-05-2018)
               
