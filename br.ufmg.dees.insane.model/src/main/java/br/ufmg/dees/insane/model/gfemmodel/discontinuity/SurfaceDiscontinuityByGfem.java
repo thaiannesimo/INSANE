@@ -2463,6 +2463,7 @@ public class SurfaceDiscontinuityByGfem {
           }
           double initialBetaAveraged = initialBeta / numberOfInitialBeta;
           orderingSurfaceTipVertices();
+          offsetSurfaceDiscontinuityFront();
           FemModel1DSurfaceDiscontinuityTip femModel1D = new FemModel1DSurfaceDiscontinuityTip(initialBetaAveraged);
           femModel1D.init(this.getSurfaceTipEdges(), this.getSurfaceTip());
           femModel1D.solve();
@@ -2515,6 +2516,8 @@ public class SurfaceDiscontinuityByGfem {
           updatedSurfaceVerticesInside.addAll(this.surfaceTipPointsInsideBoundaries);
           Polyhedron_3 newSurface = advancingFrontSurfaceReconstruction(updatedSurfaceVerticesInside);
           writePolyhedronToVtkFile(newSurface, this.totalUpdatedSurfaceInsideBoundaries);
+          
+          System.out.println("=== There was crack propagation at step " + this.nStep + " !!! ===");
         } else {
           propagation = false;
         }
@@ -4303,8 +4306,6 @@ public class SurfaceDiscontinuityByGfem {
       bw = new BufferedWriter(fw);
       bw.write(content.toString());
 
-      System.out.println("Done");
-
     } catch (IOException e) {
 
       e.printStackTrace();
@@ -4459,7 +4460,7 @@ public class SurfaceDiscontinuityByGfem {
   /**
    * Computes the advance vector dj for each vertex at the tip of this surface discontinuity.
    */
-  private void computeAdvanceVectors() {
+  /*private void computeAdvanceVectors() {
     ListIterator<Vertex> currentTipVertices = this.getSurfaceTip().listIterator();
     while (currentTipVertices.hasNext()) {
       Vertex currentTipVertex = currentTipVertices.next();
@@ -4480,10 +4481,36 @@ public class SurfaceDiscontinuityByGfem {
         rotation.setColumn(2, currentTipVertex.getTangentVector());
         IVector djGlobal = rotation.mul(djLocal);
         currentTipVertex.setAdvanceVectorDj(djGlobal);
-        /*System.out.println("Vertex " + currentTipVertex.getLabel() + " ==> " + "phi = " + currentTipVertex.getCrackDeflectionAnglePhi() +
+        System.out.println("Vertex " + currentTipVertex.getLabel() + " ==> " + "phi = " + currentTipVertex.getCrackDeflectionAnglePhi() +
+            ", psi = " + currentTipVertex.getCrackDeflectionAnglePsi() + ", w = " + currentTipVertex.getVerticalDisplacementW() +
+            ", dj = " + djGlobal.toString());
+      }
+    }
+    System.out.println();
+  }*/
+  private void computeAdvanceVectors() {
+    ListIterator<Vertex> currentTipVertices = this.getSurfaceTip().listIterator();
+    while (currentTipVertices.hasNext()) {
+      Vertex currentTipVertex = currentTipVertices.next();
+      double deltaAj = currentTipVertex.getPrescribedCrackFrontAdvance();
+      double wj = currentTipVertex.getVerticalDisplacementW();
+      double phij = currentTipVertex.getCrackDeflectionAnglePhi();
+      double dj1 = (deltaAj * Math.cos(phij)) -  (wj * Math.sin(phij));
+      double dj2 = (deltaAj * Math.sin(phij)) +  (wj * Math.cos(phij));
+      double dj3 = 0;
+      IVector djLocal = new IVector(3);
+      djLocal.setElement(0, dj1);
+      djLocal.setElement(1, dj2);
+      djLocal.setElement(2, dj3);
+      IMatrix rotation = new IMatrix(3, 3);
+      rotation.setColumn(0, currentTipVertex.getConormalVector());
+      rotation.setColumn(1, currentTipVertex.getNormalVector());
+      rotation.setColumn(2, currentTipVertex.getTangentVector());
+      IVector djGlobal = rotation.mul(djLocal);
+      currentTipVertex.setAdvanceVectorDj(djGlobal);
+      /*System.out.println("Vertex " + currentTipVertex.getLabel() + " ==> " + "phi = " + currentTipVertex.getCrackDeflectionAnglePhi() +
             ", psi = " + currentTipVertex.getCrackDeflectionAnglePsi() + ", w = " + currentTipVertex.getVerticalDisplacementW() +
             ", dj = " + djGlobal.toString());*/
-      }
     }
     System.out.println();
   }
@@ -4826,52 +4853,69 @@ public class SurfaceDiscontinuityByGfem {
   
   /**
    * Offsets the crack front surface in such a way that it keeps its boundaries outside the solid's boundaries.
-   * This is needed when the surface's boundaries are located on solid's boundaries. For a provided list of aligned
-   * points move the points located on solid's boundaries to a position located outside solid's boundaries.
-   * @param tipPoints the provided list of aligned points
+   * This is needed when the surface's boundaries are located on solid's boundaries. The way to accomplish such task 
+   * is by applying a SIF (Stress Intensity Factor) value to the vertices located outside of the solid domain.
    */
-  private void offsetSurfaceDiscontinuityFront(List<Point_3> tipPoints) {
-    List<Point_3> tipPointsCopy = new ArrayList<Point_3>();
-    tipPointsCopy.addAll(tipPoints);
-    ListIterator<Point_3> points1 = tipPointsCopy.listIterator();
-    while (points1.hasNext()) {
-      Point_3 point1 = points1.next();
-      IPoint3d p1 = new IPoint3d(point1.x(), point1.y(), point1.z());
-      if (pointLiesOnDominionBoundaries(p1.getCoords())) {
-        Point_3 closestPoint = null;
-        double shortDistance = Double.MAX_VALUE;
-        List<Point_3> points2 = tipPointsCopy;
-        ListIterator<Point_3> points2It = points2.listIterator();
-        while (points2It.hasNext()) {
-          Point_3 point2 = points2It.next();
-          if (!point2.equals(point1)) {
-            IPoint3d p2 = new IPoint3d(point2.x(), point2.y(), point2.z());
-            double distance = p1.distance(p2);
-            if (distance < shortDistance) {
-              shortDistance = distance;
-              closestPoint = point2;
-            }
-          }
+  private void offsetSurfaceDiscontinuityFront() {
+    List<Vertex> surfaceTipVertices = new ArrayList<Vertex>();
+    surfaceTipVertices.addAll(this.getSurfaceTip());
+    List<Vertex> outsideVertices1 = new ArrayList<Vertex>();
+    Vertex nearBoundaryVertex1 = null;
+    ListIterator<Vertex> tipVertices = this.getSurfaceTip().listIterator();
+    boolean stop = false;
+    while (tipVertices.hasNext() && !stop) {
+      Vertex tipVtx = tipVertices.next();
+      if (tipVtx.isOutsideBoundaries()) {
+        outsideVertices1.add(tipVtx);
+        surfaceTipVertices.remove(tipVtx);
+      } else if (tipVtx.isOnBoundary() || tipVtx.isInsideBoundaries()) {
+        nearBoundaryVertex1 = tipVtx;
+        surfaceTipVertices.remove(tipVtx);
+        stop = true;
+      }
+    }
+    
+    stop = false;
+    Vertex nearBoundaryVertex2 = null;
+    List<Vertex> outsideVertices2 = new ArrayList<Vertex>();
+    outsideVertices2.addAll(surfaceTipVertices);
+    tipVertices = surfaceTipVertices.listIterator();
+    while (tipVertices.hasNext() && !stop) {
+      Vertex tipVtx = tipVertices.next();
+      if (tipVtx.isInsideBoundaries()) {
+        outsideVertices2.remove(tipVtx);
+      } else if (tipVtx.isOnBoundary() || tipVtx.isOutsideBoundaries()) {
+        if (tipVtx.isOnBoundary()) {
+          nearBoundaryVertex2 = tipVtx;
+          outsideVertices2.remove(tipVtx);
+        } else {
+          nearBoundaryVertex2 = tipVertices.previous();
         }
-        IPoint3d closestP = new IPoint3d(closestPoint.x(), closestPoint.y(), closestPoint.z());
-        IVector p1Vector = new IVector(3);
-        p1Vector.set(p1.getCoords());
-        IVector closestPVector = new IVector(3);
-        closestPVector.set(closestP.getCoords());
-        IVector v = p1Vector.sub2(closestPVector);
-        IVector newPVector = p1Vector.add2(v);
-        IPoint3d newP = new IPoint3d(newPVector.getVector());
-        double d = p1.distance(closestP);
-        double d1 = newP.distance(p1);
-        double d2 = newP.distance(closestP);
-        if (d1 + d2 == d) {
-          v.scale(-1.0);
-          newPVector = p1Vector.add2(v);
-          newP = new IPoint3d(newPVector.getVector());
-        }
-        Point_3 newPoint = new Point_3(newP.getX(), newP.getY(), newP.getZ());
-        int indexOfPoint1 = tipPoints.indexOf(point1);
-        tipPoints.set(indexOfPoint1, newPoint);
+        stop = true;
+      }
+    }
+    
+    tipVertices = outsideVertices1.listIterator();
+    while (tipVertices.hasNext()) {
+      Vertex tipVtx = tipVertices.next();
+      if (tipVtx.isOutsideBoundaries() && nearBoundaryVertex1 != null) {
+        tipVtx.setNormalVector(nearBoundaryVertex1.getNormalVector());
+        tipVtx.setTangentVector(nearBoundaryVertex1.getTangentVector());
+        tipVtx.setConormalVector(nearBoundaryVertex1.getConormalVector());
+        tipVtx.setCrackDeflectionAnglePhi(nearBoundaryVertex1.getCrackDeflectionAnglePhi());
+        tipVtx.setCrackDeflectionAnglePsi(nearBoundaryVertex1.getCrackDeflectionAnglePsi());
+      }
+    }
+    
+    tipVertices = outsideVertices2.listIterator();
+    while (tipVertices.hasNext()) {
+      Vertex tipVtx = tipVertices.next();
+      if (tipVtx.isOutsideBoundaries() && nearBoundaryVertex2 != null) {
+        tipVtx.setNormalVector(nearBoundaryVertex2.getNormalVector());
+        tipVtx.setTangentVector(nearBoundaryVertex2.getTangentVector());
+        tipVtx.setConormalVector(nearBoundaryVertex2.getConormalVector());
+        tipVtx.setCrackDeflectionAnglePhi(nearBoundaryVertex2.getCrackDeflectionAnglePhi());
+        tipVtx.setCrackDeflectionAnglePsi(nearBoundaryVertex2.getCrackDeflectionAnglePsi());
       }
     }
   }
